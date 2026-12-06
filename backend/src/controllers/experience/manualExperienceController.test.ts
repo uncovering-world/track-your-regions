@@ -24,7 +24,6 @@ const KIND_ID = 3;
 const SOURCE_ID = 3;
 const REGION_ID = 20;
 const EXPERIENCE_ID = 555;
-const LOCATION_ID = 777;
 const MEMBERSHIP_ID = 888;
 
 const BODY = {
@@ -60,9 +59,6 @@ function queueQueries() {
   mockClientQuery.mockImplementation(async (sql: string) => {
     if (typeof sql === 'string' && sql.includes('INSERT INTO experiences')) {
       return { rows: [{ id: EXPERIENCE_ID }] };
-    }
-    if (typeof sql === 'string' && sql.includes('INSERT INTO experience_locations')) {
-      return { rows: [{ id: LOCATION_ID }] };
     }
     if (typeof sql === 'string' && sql.includes('INSERT INTO source_records')) {
       return { rows: [{ id: MEMBERSHIP_ID, kind_id: KIND_ID }] };
@@ -140,15 +136,10 @@ describe('createManualExperience curation state', () => {
     expect(insert?.[0]).toContain(`CASE WHEN $4::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END`);
   });
 
-  it('writes the location verified too - the curator placed the point by hand', async () => {
-    const { done } = callCreateManualExperience();
-    await done;
+  it('writes no stored point: the place holds the coordinate (#2652)', async () => {
+    await callCreateManualExperience().done;
 
-    const sql = statementFor(/INSERT INTO experience_locations/);
-    expect(sql).toMatch(/curation_state/);
-    expect(sql).toMatch(/'verified'/);
-    expect(sql).not.toMatch(/requires_curation/);
-    expect(sql).not.toMatch(/CASE/);
+    expect(mockClientQuery.mock.calls.some(([sql]) => typeof sql === 'string' && sql.includes('experience_locations'))).toBe(false);
   });
 
   it('records the region it was created in, why, and the curator\'s words (#863)', async () => {

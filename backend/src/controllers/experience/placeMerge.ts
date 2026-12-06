@@ -4,14 +4,18 @@
  *
  * A merge folds one place into another in one transaction, under both places'
  * locks taken in the place order (`lockTwoExperiences`): the folded place's
- * memberships, points, work links, changeset rows, answers and part-of
- * relations (ADR-0100 decision 4) move to the survivor, a point or a link both hold
- * is folded into the survivor's, and every traveller's visit is reconciled as
- * ADR-0046 decision 5 says — the earlier date, both notes, the later visit's
- * rating. The folded place is kept, marked `merged_into_id`; it keeps no
- * membership, so no reader offers it. What moved is the merge's record
- * (`experience_merges.moved`), and the undo moves exactly that back: anything
- * written to the survivor after the merge stays with it.
+ * memberships, work links, changeset rows, answers and part-of relations
+ * (ADR-0100 decision 4) move to the survivor, with its stored points, of
+ * which a World Heritage line point is the one a run still reads, so the
+ * site's next run finds its component on the survivor (#2652). A link both
+ * hold is folded into the survivor's, and every traveller's visit is
+ * reconciled as ADR-0046 decision 5 says — the earlier date, both notes, the
+ * later visit's rating. The folded place is kept, marked `merged_into_id`, at
+ * its own coordinate; it keeps no membership, so no reader offers it, and the
+ * survivor keeps its own coordinate, its records holding their views of it.
+ * What moved is the merge's record (`experience_merges.moved`), and the undo
+ * moves exactly that back: anything written to the survivor after the merge
+ * stays with it.
  *
  * A place made of parts is never merged, and two parts of one whole stay two
  * places (ADR-0203, `partsBarMerge`): what is one place with another kind's
@@ -29,7 +33,7 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveConflictDecisions } from './conflictDecisions.js';
-import { foldPoints, movePoints, unfoldPoints, type FoldedPoints } from './experienceLocationWriter.js';
+import { movePoints } from './experienceLocationWriter.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveWholeRecords } from './membershipWriter.js';
 import { partsBarMerge } from './partWriter.js';
@@ -75,7 +79,6 @@ interface ReconciledVisits {
 export interface MergeRecord {
   memberships: number[];
   points: number[];
-  foldedPoints: FoldedPoints;
   links: number[];
   foldedLinks: FoldedLinks;
   changes: number[];
@@ -177,7 +180,7 @@ export async function mergePlaces(
   }
   // The survivor holds the folded place's records now, and with them its
   // ground; the folded place's own ground is placed nowhere any more.
-  await placeAfterRelease(survivorId, 'Merging into experience %d moved its points');
+  await placeAfterRelease(survivorId, 'Merging into experience %d moved its records');
   await placeAfterRelease(foldedId, 'Merging experience %d into another folded its ground');
   return { result: { mergeId } };
 }
@@ -185,7 +188,6 @@ export async function mergePlaces(
 /** The moves, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */
 async function moveEverything(client: PoolClient, folded: LockedExperience, survivor: LockedExperience): Promise<MergeRecord> {
   await lockPartsAndRegionKeys(client, [folded, survivor]);
-  const foldedPoints = await foldPoints(client, folded, survivor);
   const points = await movePoints(client, folded, survivor);
   const foldedLinks = await foldLinks(client, folded, survivor);
   const links = await moveLinks(client, folded, survivor);
@@ -199,7 +201,7 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   const wholeRecords = await moveWholeRecords(client, folded, survivor);
   const visits = await reconcileVisits(client, folded.id, survivor.id);
   return {
-    memberships, points, foldedPoints, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
+    memberships, points, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
     assignments, viewChoices, wholeRecords, visits,
   };
 }
@@ -439,8 +441,8 @@ export async function undoMerge(
   } finally {
     client.release(unusable);
   }
-  await placeAfterRelease(merge.survivor_id, 'Undoing a merge moved points off experience %d');
-  await placeAfterRelease(merge.folded_id, 'Undoing a merge moved points back to experience %d');
+  await placeAfterRelease(merge.survivor_id, 'Undoing a merge moved records off experience %d');
+  await placeAfterRelease(merge.folded_id, 'Undoing a merge moved records back to experience %d');
   return { result: { survivorId: merge.survivor_id, foldedId: merge.folded_id } };
 }
 
@@ -451,8 +453,7 @@ async function moveEverythingBack(
   await restoreVisits(client, record);
   await unfoldLinks(client, record.foldedLinks);
   await moveLinks(client, survivor, folded, record.links);
-  await unfoldPoints(client, folded, record.foldedPoints);
-  await movePoints(client, survivor, folded, record.points);
+  await movePoints(client, survivor, folded, record.points ?? []);
   await moveMemberships(client, survivor, folded, record.memberships);
   await moveChangesOfPlace(client, survivor, folded, record.changes);
   await moveHeldDecisions(client, survivor, folded, record.heldDecisions);
@@ -463,8 +464,8 @@ async function moveEverythingBack(
   await moveViewChoices(client, survivor, folded, record.viewChoices ?? []);
   await moveWholeRecords(client, survivor, folded, record.wholeRecords ?? []);
   // Whichever of the two is a component part again is named and placed for its
-  // point: while the merge stood, the site's run may have renamed or moved the
-  // point it had folded, and a place no relation named did not follow.
+  // line: while the merge stood, the site's run may have renamed or moved it,
+  // and a place no relation named did not follow.
   await followTheirPoints(client, folded, null);
   await followTheirPoints(client, survivor, null);
 }

@@ -26,7 +26,6 @@ vi.mock('./syncOrchestrator.js', () => ({
 }));
 vi.mock('./syncUtils.js', () => ({
   upsertExperienceRecord: vi.fn(),
-  upsertSingleLocation: vi.fn(),
 }));
 vi.mock('./wikidataCache.js', () => ({
   pruneExpired: vi.fn().mockResolvedValue(0),
@@ -94,7 +93,7 @@ vi.mock('./imageCredit.js', () => ({
 
 import { pool } from '../../db/index.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { admittedExternalIds } from './admission.js';
 import { collectPlacesOfWorship, type CollectedPlaceOfWorship } from './worship/pipeline.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
@@ -107,7 +106,6 @@ const mockedCollect = collectPlacesOfWorship as unknown as ReturnType<typeof vi.
 const mockedAdmitted = admittedExternalIds as unknown as ReturnType<typeof vi.fn>;
 const mockedWriter = upsertVenueTreasures as unknown as ReturnType<typeof vi.fn>;
 const mockedUpsert = upsertExperienceRecord as unknown as ReturnType<typeof vi.fn>;
-const mockedLocation = upsertSingleLocation as unknown as ReturnType<typeof vi.fn>;
 
 /** Cologne Cathedral, whose Shrine of the Three Kings is what the works door names. */
 const COLOGNE = 'Q4176';
@@ -196,10 +194,7 @@ function wrote(experienceId = 7301): void {
     },
     nameSnapshot: 'Cologne Cathedral',
     returnedFromMissing: false,
-  });
-  mockedLocation.mockResolvedValue({
-    unchanged: [1], needsAssignment: [], unoffered: 0,
-    delta: { added: [], withdrawn: [], returned: [], changed: [] },
+    groundMoved: false,
   });
 }
 
@@ -480,11 +475,11 @@ describe('what the worship run writes', () => {
 
     const result = await (await afterFetch()).processItem(place(), progress(), context);
 
-    expect(mockedLocation).not.toHaveBeenCalled();
     expect(mockedWriter).not.toHaveBeenCalled();
+    expect(context.onLocationsChanged).not.toHaveBeenCalled();
     // Undefined rather than an empty delta: a preview never asked the question
     // (ADR-0026), and 0 is the upsert's stand-in for a row that does not exist.
-    expect(result.contents).toEqual({ locations: undefined, treasures: undefined });
+    expect(result.contents).toEqual({ treasures: undefined });
     expect(result.experienceId).toBeNull();
   });
 });

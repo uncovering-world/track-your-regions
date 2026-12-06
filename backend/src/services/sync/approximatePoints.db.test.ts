@@ -54,7 +54,7 @@ const records = async () => (await pool.query<{ ref: string; rough: string | nul
     WHERE source_id = $2 AND whole_id = $1 ORDER BY external_id`, [SITE, COMPONENT_SOURCE_ID],
 )).rows;
 
-const RUN = { syncLogId: null, sourceId: UNESCO, components: true };
+const RUN = { syncLogId: null, sourceId: UNESCO };
 
 const SHARED = { lon: 44.2951388889, lat: 40.1593055556 };
 const points = [
@@ -93,7 +93,7 @@ afterAll(async () => {
 
 describe('how roughly the list placed a component', () => {
   it('records a shared point and a whole minute, and nothing for a point given to the second', async () => {
-    await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO, components: true });
+    await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO });
 
     expect(await recorded()).toEqual([
       { ref: '1011-001', approximate: 'shared' },
@@ -105,7 +105,7 @@ describe('how roughly the list placed a component', () => {
   });
 
   it('leaves the mark of a point a curator placed as the curator left it', async () => {
-    await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO, components: true });
+    await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO });
     // A point whose coordinate is claimed and whose mark is cleared.
     await pool.query(
       `UPDATE experience_locations SET curated_fields = '{location}', approximate = NULL
@@ -115,7 +115,7 @@ describe('how roughly the list placed a component', () => {
     );
     // A second run with a component more, so the writer leaves its fast path.
     const added = { externalRef: '1011-008', name: 'A component given to the second', lon: 44.3112222222, lat: 40.1612777778 };
-    await writeExperienceLocations(SITE, [...points, added], { syncLogId: null, sourceId: UNESCO, components: true });
+    await writeExperienceLocations(SITE, [...points, added], { syncLogId: null, sourceId: UNESCO });
 
     const after = await recorded();
     expect(after.find(p => p.ref === '1011-007')?.approximate).toBeNull();
@@ -128,7 +128,7 @@ describe('how roughly the list placed a component', () => {
     await writeExperienceLocations(SITE, [
       { externalRef: '1011-009', name: 'Across the border (one side)', lon: 44.3, lat: 40.15 },
       { externalRef: '1011-009', name: 'Across the border (other side)', lon: 44.3112222222, lat: 40.1612777778 },
-    ], { syncLogId: null, sourceId: UNESCO, components: true });
+    ], { syncLogId: null, sourceId: UNESCO });
 
     const rows = (await pool.query<{ lon: number; approximate: string | null }>(
       `SELECT ST_X(location) AS lon, approximate FROM experience_locations
@@ -143,7 +143,7 @@ describe('how roughly the list placed a component', () => {
     // The Okavango Delta, 2 023 590 ha, given one point to the whole minute: it stands for the delta well enough.
     await inscribe(2023590);
     await writeExperienceLocations(SITE, [{ externalRef: '9853', name: 'Okavango fixture', lon: 22.9, lat: -19.3 }],
-      { syncLogId: null, sourceId: UNESCO, components: true });
+      { syncLogId: null, sourceId: UNESCO });
     expect(await recorded()).toEqual([{ ref: '9853', approximate: null }]);
     // The run resolves the area on the record, so a reader compares only the point with it.
     expect(await records()).toEqual([{ ref: '9853', rough: null }]);
@@ -153,13 +153,13 @@ describe('how roughly the list placed a component', () => {
     // The Longmen Grottoes, 331 ha, whose list point stands 10 km from the caves: still asked.
     await inscribe(331);
     await writeExperienceLocations(SITE, [{ externalRef: '9853', name: 'Longmen fixture', lon: 112.4666666667, lat: 34.4666666667 }],
-      { syncLogId: null, sourceId: UNESCO, components: true });
+      { syncLogId: null, sourceId: UNESCO });
     expect(await recorded()).toEqual([{ ref: '9853', approximate: 'whole-minute' }]);
   });
 
   it('marks the same point again when only the site\'s area crosses its minute ten times', async () => {
     const wholeSite = [{ externalRef: '9853', name: 'Okavango fixture', lon: 22.9, lat: -19.3 }];
-    const run = { syncLogId: null, sourceId: UNESCO, components: true };
+    const run = { syncLogId: null, sourceId: UNESCO };
     await inscribe(331);
     await writeExperienceLocations(SITE, wholeSite, run);
     expect(await recorded()).toEqual([{ ref: '9853', approximate: 'whole-minute' }]);

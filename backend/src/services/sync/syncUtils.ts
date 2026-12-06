@@ -16,9 +16,6 @@ import {
   ORPHANED_RUN_MARKER, PLACEMENT_FAILED_MARKER, PLACEMENT_STOPPED_MARKER, placementStoppedByRestartSql,
   stoppedByRestartSql,
 } from './syncLogMarkers.js';
-import {
-  writeExperienceLocations, type LocationWriteResult, type LocationWriteRun,
-} from './locationWriter.js';
 import { openRunLog } from '../dumps/runInputs.js';
 
 export {
@@ -26,30 +23,6 @@ export {
   type ExperienceUpsertParams,
   type UpsertOutcome,
 } from './experienceUpsert.js';
-
-// =============================================================================
-// Single-Location Upsert
-// =============================================================================
-
-/**
- * Write the one location a venue has.
- *
- * Used by museum and landmark syncs; UNESCO has its own multi-location path.
- * Both go through `writeExperienceLocations`, which keeps the row — and so the
- * region assignments — of a point that has not moved; deleting and re-inserting
- * would force a full re-assignment after every run.
- */
-export async function upsertSingleLocation(
-  experienceId: number,
-  externalRef: string,
-  lon: number,
-  lat: number,
-  run: LocationWriteRun,
-): Promise<LocationWriteResult> {
-  return writeExperienceLocations(experienceId, [
-    { name: null, externalRef, lon, lat },
-  ], run);
-}
 
 // =============================================================================
 // Sync Log Operations

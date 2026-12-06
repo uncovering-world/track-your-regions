@@ -78,7 +78,7 @@ beforeEach(async () => {
   const heritage = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: heritage.id, components: true };
+  run = { syncLogId: null, sourceId: heritage.id };
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9864', 'Kakadu National Park (site line fixture)', ST_SetSRID(ST_MakePoint(132.80, -12.43), 4326))`,

@@ -82,7 +82,7 @@ beforeEach(async () => {
      VALUES ($1, $2, $3, '9490', 'auto', NOW())`,
     [SITE, unesco.kind_id, heritage],
   );
-  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage, components: true });
+  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
   // The component-items pass binds the component's record to the item it found.
   await pool.query(
     'UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND source_id = 10 AND external_id = $2',

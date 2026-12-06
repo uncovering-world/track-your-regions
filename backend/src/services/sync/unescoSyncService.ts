@@ -5,12 +5,7 @@
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
-import {
-  writeExperienceLocations,
-  type LocationWriteResult,
-  type LocationWriteRun,
-} from './locationWriter.js';
-import type { IncomingLocation } from './locationIncoming.js';
+import { writeExperienceLocations } from './locationWriter.js';
 import { capitalizedName, untypeset } from '@tyr/shared/labels';
 import { feedText } from './unescoText.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
@@ -493,7 +488,7 @@ async function upsertExperience(
   wikidataItems: string[] | null,
   site: Pick<UpsertOptions, 'heritage' | 'arrivesHeld'>,
 ): Promise<ProcessItemResult> {
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing } = await upsertExperienceRecord({
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: exp.sourceId,
     externalId: exp.externalId,
     name: exp.name,
@@ -511,14 +506,20 @@ async function upsertExperience(
     wikidataItems,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
-  // A preview writes nothing downstream either: locations would belong to a row
+  // A preview writes nothing downstream either: points would belong to a row
   // that was never touched.
   let contents: ContentsByKind | undefined;
   if (!context.dryRun) {
-    const written = await upsertExperienceLocations(
-      experienceId, exp, { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID, components: true },
+    // A site's components, until they are paired over their records (#2652);
+    // a site the list gives none keeps one point at its own coordinate, which
+    // the identifier registry reads its item by (`site-items`) until then.
+    const incoming = exp.locations.length > 0
+      ? exp.locations.map(loc => ({ name: loc.name, externalRef: loc.externalRef, lon: loc.lon, lat: loc.lat }))
+      : [{ name: null, externalRef: null, lon: exp.lon, lat: exp.lat }];
+    const written = await writeExperienceLocations(
+      experienceId, incoming, { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
     );
-    if (written.needsAssignment.length > 0 || written.unoffered > 0) {
+    if (groundMoved || written.needsAssignment.length > 0 || written.unoffered > 0) {
       context.onLocationsChanged(experienceId);
     }
     // The serial sites are here — hundreds of objects hold more than one point, and a
@@ -537,36 +538,6 @@ async function upsertExperience(
     returnedFromMissing,
     contents,
   };
-}
-
-/**
- * Upsert locations for an experience
- *
- * For multi-location experiences (with components_list):
- *   - Only create locations from the parsed components (ordinal 1, 2, 3...)
- *   - Do NOT create a redundant ordinal 0 from the main coordinates
- *
- * For single-location experiences (no components_list):
- *   - Create one location (ordinal 1) from the experience's main coordinates
- */
-async function upsertExperienceLocations(
-  experienceId: number,
-  exp: ProcessedExperience,
-  run: LocationWriteRun,
-): Promise<LocationWriteResult> {
-  // Components when the site has them, the main point otherwise. The write
-  // itself keeps every point that is still offered on its existing row — see
-  // `locationWriter.ts` for why deleting first destroyed region assignments.
-  const incoming: IncomingLocation[] = exp.locations.length > 0
-    ? exp.locations.map(loc => ({
-        name: loc.name,
-        externalRef: loc.externalRef,
-        lon: loc.lon,
-        lat: loc.lat,
-      }))
-    : [{ name: null, externalRef: null, lon: exp.lon, lat: exp.lat }];
-
-  return writeExperienceLocations(experienceId, incoming, run);
 }
 
 // =============================================================================

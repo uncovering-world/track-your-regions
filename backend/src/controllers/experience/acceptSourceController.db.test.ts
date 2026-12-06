@@ -6,14 +6,14 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 /**
  * Taking the source's value writes it at once, whatever the field (#2222),
  * executed against PostgreSQL: the coordinate is a geometry built from the
- * recorded pair, the pin is found by the coordinate the same transaction then
- * overwrites, and a metadata key is merged into the stored object.
+ * recorded pair, the place's pin follows it (#2652), and a metadata key is
+ * merged into the stored object.
  *
  * The fixture is Aqua Virgo as the Bridges & engineering marvels runs of
  * 2026-10-31 left it: a curator moved it to Vicus Caprarius by the Trevi
  * Fountain, where the aqueduct can be seen, and the run proposes Wikidata's
- * coordinate near Salone, 12 km east, where it takes its water, for the place
- * and for its one point. Deleted before and after.
+ * coordinate near Salone, 12 km east, where it takes its water. Deleted before
+ * and after.
  */
 
 const PLACE = 9612;
@@ -23,7 +23,6 @@ const SALONE = { lon: 12.62688889, lat: 41.91022222 };
 
 let userId = 0;
 let sourceId = 0;
-let pointId = 0;
 const syncLogs: number[] = [];
 
 async function clear(): Promise<void> {
@@ -67,11 +66,8 @@ async function place(): Promise<{ lon: number; lat: number; curated_fields: stri
   return row.rows[0];
 }
 
-async function pin(): Promise<{ lon: number; lat: number; curated_fields: string[] }> {
-  const row = await pool.query(
-    `SELECT ST_X(location) AS lon, ST_Y(location) AS lat, curated_fields FROM experience_locations WHERE id = $1`,
-    [pointId],
-  );
+async function pin(): Promise<{ lon: number; lat: number }> {
+  const row = await pool.query('SELECT ST_X(pin) AS lon, ST_Y(pin) AS lat FROM experiences WHERE id = $1', [PLACE]);
   return row.rows[0];
 }
 
@@ -96,13 +92,6 @@ beforeEach(async () => {
      VALUES ($1, $2, $3, 'Q9612001', 'admitted', 'verified')`,
     [PLACE, source.rows[0].kind_id, sourceId],
   );
-  const stored = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, external_ref, name, location, curation_state, curated_fields)
-     VALUES ($1, 'Q9612001', 'Vicus Caprarius, by the Trevi Fountain', ST_SetSRID(ST_MakePoint($2, $3), 4326),
-             'verified', '{name,location}') RETURNING id`,
-    [PLACE, TREVI.lon, TREVI.lat],
-  );
-  pointId = stored.rows[0].id;
 });
 
 afterAll(async () => {
@@ -118,13 +107,13 @@ describe('taking the source\'s value', () => {
 
     expect(refusal).toBeUndefined();
     expect(result).toMatchObject({
-      applied: ['location', 'metadata.website'], released: [], releasedPoints: [pointId], movedPoints: [pointId],
+      applied: ['location', 'metadata.website'], released: [],
     });
-    // The place and its one point move together, 12 km east, and nothing claims either coordinate.
+    // The place and its pin move together, 12 km east, and nothing claims the coordinate.
     expect(await place()).toEqual({
       lon: SALONE.lon, lat: SALONE.lat, curated_fields: [], website: 'https://source.example/aqua-virgo',
     });
-    expect(await pin()).toEqual({ lon: SALONE.lon, lat: SALONE.lat, curated_fields: ['name'] });
+    expect(await pin()).toEqual({ lon: SALONE.lon, lat: SALONE.lat });
   });
 
   it('writes nothing where a newer run proposes something else', async () => {

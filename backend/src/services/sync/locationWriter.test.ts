@@ -25,7 +25,6 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { OBJECT_LOCK } from '../../db/locks.js';
-import { foldedPointsSql } from '../../db/placePoints.js';
 import {
   mockedQuery, mockedConnect, writeExperienceLocations, A, B, fakeClient,
   RESURRECT, KEEP, MARK, INSERT, DECAY, HOLD,
@@ -125,10 +124,9 @@ describe('writeExperienceLocations', () => {
   });
 
   it('lets the fast path forgive a claimed name the source never offers', async () => {
-    // `upsertSingleLocation` synthesises a null name for every museum's and every
-    // landmark's one point, so without this term a curator who names such a point
-    // buys the slow path for ever — and buys nothing with it, since `noNameOffered`
-    // suppresses the only change that run could have reported.
+    // A point offered without a name: without this term a curator who names such
+    // a point buys the slow path for ever — and buys nothing with it, since
+    // `noNameOffered` suppresses the only change that run could have reported.
     mockedQuery.mockResolvedValue({ rows: [{ stored: '1', matched: '1', ids: [7] }] });
 
     await writeExperienceLocations(1, [A]);
@@ -251,9 +249,7 @@ describe('writeExperienceLocations', () => {
     // Asserted as a property of every subquery rather than as a tally of the term: the
     // count went stale the moment a subquery was added, and a count above a list always
     // will. What the fast path promises is that *no* part of it reads a marked row.
-    // The points a merge folded (#1662) are a table the terms below read, each
-    // term asking the folded point's own state, as the places-shown arrays are.
-    const sql = String(mockedQuery.mock.calls[0][0]).replaceAll(foldedPointsSql('ARRAY[$1::int]'), 'folded_points');
+    const sql = String(mockedQuery.mock.calls[0][0]);
     // The places-shown arrays (`ARRAY(SELECT …)`, ADR-0100) are no read of a point.
     const subqueries = sql.split(/(?<!ARRAY)\(SELECT/).filter(part => part.includes('experience_locations'));
     expect(subqueries.length).toBeGreaterThan(1);
@@ -286,9 +282,8 @@ describe('writeExperienceLocations', () => {
     expect(place).toBeGreaterThan(-1);
     expect(place).toBeLessThan(mark);
     expect(statements[place]).toContain('FROM paired_rows p');
-    // A placement already there is kept; only the reference an adopted point is
-    // placed under is brought up to date (ADR-0137).
-    expect(statements[place]).toContain('ON CONFLICT (location_id, membership_id) DO UPDATE SET adopted_ref = EXCLUDED.adopted_ref');
+    // A placement already there is kept.
+    expect(statements[place]).toContain('ON CONFLICT (location_id, membership_id) DO NOTHING');
   });
 
   it('withdraws only a point the run answers for, and marks it once no placement is left', async () => {

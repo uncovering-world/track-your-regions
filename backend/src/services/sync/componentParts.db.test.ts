@@ -64,7 +64,7 @@ beforeEach(async () => {
   const source = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: source.id, components: true };
+  run = { syncLogId: null, sourceId: source.id };
   for (const [id, name] of [[THEBES, 'Ancient Thebes (parts fixture)'], [GIZA, 'Pyramids of Giza (parts fixture)']] as const) {
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)

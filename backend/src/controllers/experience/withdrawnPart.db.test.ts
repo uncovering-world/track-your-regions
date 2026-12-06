@@ -38,7 +38,7 @@ beforeEach(async () => {
   const source = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: source.id, components: true };
+  run = { syncLogId: null, sourceId: source.id };
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9970', 'Ancient Thebes (withdrawal fixture)', ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326))`,

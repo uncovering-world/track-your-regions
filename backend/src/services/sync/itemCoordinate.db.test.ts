@@ -92,7 +92,6 @@ describe("a run's coordinate among its item's (ADR-0204)", () => {
       imageUrl: null, metadata: {},
     }, { dryRun: true });
 
-    expect(outcome.location).toEqual(MAVROMATI);
     // 15.6 km is no short move, so the gate holds it for a curator (ADR-0140).
     expect(outcome.changeSet.heldFields.find(field => field.field === 'location')).toMatchObject({ new: MAVROMATI });
   });

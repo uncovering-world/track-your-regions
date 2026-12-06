@@ -33,7 +33,7 @@ import type { DrawnGround, PlaceGround } from '../../api/responses/experiences.j
 import { ExperienceLocationDetail, RegionExperienceLocation } from '../../api/responses/experiences.js';
 import { placeShownSql } from '../../db/membership.js';
 import { pinRoughSql } from '../../db/placePins.js';
-import { hideLostSql, offeredLocationSql, placeOrPartOfferedSql, readableByIdSql } from '../../db/readerPredicates.js';
+import { hideLostSql, placeOrPartOfferedSql, readableByIdSql } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes, experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
@@ -303,10 +303,10 @@ describe('the by-id relaxation on /:id/locations', () => {
     expect(mockedQuery).toHaveBeenCalledTimes(2);
     expect((mockedQuery.mock.calls[0] as [string, unknown[]])[1]).toEqual([1, true]);
     const [listSql, listParams] = mockedQuery.mock.calls[1] as [string, unknown[]];
-    // A leaf a reader is shown, or an unread one whose point still stands:
-    // never one a curator judged lost, nor one its source withdrew.
+    // A leaf a reader is shown, or an unread one that still stands: never one
+    // gone from the world, nor one whose every record in a whole is withdrawn.
     expect(listSql).toContain(`(wl.offered AND lf.pin IS NOT NULL OR lf.pin IS NOT NULL AND ${hideLostSql('lf')}`);
-    expect(listSql).toContain(`lf_pt.experience_id = lf.id AND ${offeredLocationSql('lf_pt')})`);
+    expect(listSql).toContain("lf_rec.admission <> 'refused' AND lf_rec.source_membership = 'present'");
     expect(listParams).toEqual([1]);
   });
 

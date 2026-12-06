@@ -22,7 +22,6 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
 import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { pointAnsweredBySql, unreadPointSql } from './waitingCounts.js';
 import { partRecordAnswerSql, type PartRecordAnswer } from './membershipWriter.js';
@@ -30,7 +29,6 @@ import { shownBySql } from '../../db/placePoints.js';
 import {
   followTheirPoints, isPartField, writePartFields, type PartField, type PartWrite,
 } from '../../db/partFieldsWriter.js';
-import { claimedSql, withoutClaimSql } from '../../db/claims.js';
 
 /** `AND id = ANY($2)` where the caller named points, nothing where it meant all of them. */
 /**
@@ -53,39 +51,6 @@ function namedPoints(
     sql += ` AND ${pointAnsweredBySql('experience_locations', bound)}`;
   }
   return { sql, params };
-}
-
-/**
- * The one point of a place a curator adds by hand: `verified`, because the
- * curator placed it, as the place itself is. Under the token the manual
- * create's own insert hands back (`insertCuratedExperience`).
- */
-export async function insertCuratedPoint(
-  client: PoolClient,
-  lock: LockedExperience,
-  name: unknown,
-  longitude: unknown,
-  latitude: unknown,
-): Promise<number> {
-  const inserted = await client.query(`
-    INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-    VALUES (
-      $1, $2, 0, ST_SetSRID(ST_MakePoint($3, $4), 4326),
-      -- Same reasoning as the experience row: the curator placed this point by
-      -- hand, so it carries the same verdict.
-      'verified'
-    )
-    RETURNING id
-  `, [lock.id, name, longitude, latitude]);
-  const id = inserted.rows[0].id as number;
-  // Placed by the place's manual membership (ADR-0084), written just before by
-  // the manual create: a membership no run brings, so no run withdraws the point.
-  await client.query(`
-    INSERT INTO experience_location_placements (location_id, membership_id)
-    SELECT $2, m.id FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1
-    ON CONFLICT DO NOTHING
-  `, [lock.id, id]);
-  return id;
 }
 
 /**
@@ -331,47 +296,6 @@ export async function setPointVerdict(
 }
 
 /**
- * Release the coordinate claim on the point the object's anchor was taken from,
- * together with the object's own (`accept-source` on `location`), and say which
- * points. `acceptSourceController` says why the two go together.
- */
-export async function releaseAnchorPointClaim(
-  client: PoolClient,
-  lock: LockedExperience,
-): Promise<Array<{ id: number; external_ref: string | null; name: string | null }>> {
-  const released = await client.query(
-    `UPDATE experience_locations el
-        -- Qualified on the right-hand side: both tables carry the column, and
-        -- unqualified it is ambiguous rather than wrong-but-working.
-        SET curated_fields = ${withoutClaimSql('el', 'location')}
-       FROM experiences e
-      WHERE e.id = $1 AND ${shownBySql('el', 'ARRAY[e.id]')}
-        AND ${claimedSql('el', 'location')}
-        AND el.location = e.location
-      RETURNING el.id, el.external_ref, el.name`,
-    [lock.id],
-  );
-  return released.rows;
-}
-
-/** Put one point where its source says it is: an accepted source coordinate, its part with it. */
-export async function movePointTo(
-  client: PoolClient,
-  lock: LockedExperience,
-  locationId: number,
-  longitude: number,
-  latitude: number,
-): Promise<void> {
-  await client.query(
-    `UPDATE experience_locations
-        SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326)
-      WHERE id = $1 AND ${shownBySql('experience_locations', 'ARRAY[$4::int]')}`,
-    [locationId, longitude, latitude, lock.id],
-  );
-  await followTheirPoints(client, lock, [locationId]);
-}
-
-/**
  * A field a held proposal about a point can carry, and so the only ones a
  * published held point writes: its name, which is the point's, and the
  * picture, its credit, the subtitle and the article, which are its part's own
@@ -424,109 +348,11 @@ export async function writeHeldPointFields(
   await writePartFields(client, lock, [{ pointId: locationId, fields: ofPart }]);
 }
 
-/** A point folded into one of the survivor's on a merge, and the placements that moved with it. */
-export interface FoldedPoints {
-  points: { point: number; target: number }[];
-  /** Placements the survivor's points gained, which the undo takes away again. */
-  added: { location: number; membership: number }[];
-  /** The folded points' own placements, which the undo puts back. */
-  removed: { location: number; membership: number }[];
-}
-
 /**
- * Fold the folded place's points into the survivor's where they are one point
- * (ADR-0086 decision 3, narrowed by ADR-0088): the same `external_ref`, which
- * both sources read off one Wikidata item; or the one standing point of a place
- * of one standing point folded into another such place — a point its source
- * withdrew is on no map and is not counted (#1360), and where the survivor holds
- * the reference twice, withdrawn and standing (a moved coordinate), the folded
- * point folds onto the standing one — a World Heritage site and the
- * cathedral it is name the place by different references, and it is still one
- * place on the ground, where two pins would be the bug the merge exists to
- * end. The folded point's placements move onto the survivor's point, and the
- * folded point is marked `merged_into_id` and kept, hidden by
- * `offeredLocationSql` like a point the source withdrew.
- */
-export async function foldPoints(
-  client: PoolClient,
-  folded: LockedExperience,
-  survivor: LockedExperience,
-): Promise<FoldedPoints> {
-  const pairs = await client.query<{ point: number; target: number }>(
-    `WITH standing AS (
-       SELECT id, experience_id, external_ref, missing_since IS NULL AS offered FROM experience_locations
-        WHERE experience_id IN ($1, $2) AND merged_into_id IS NULL
-     ), by_ref AS (
-       SELECT f.id AS point, s.id AS target, s.offered AS onto_offered
-         FROM standing f JOIN standing s ON s.experience_id = $2 AND s.external_ref = f.external_ref
-        WHERE f.experience_id = $1 AND f.external_ref IS NOT NULL
-     ), one_each AS (
-       SELECT f.id AS point, s.id AS target, s.offered AS onto_offered
-         FROM standing f JOIN standing s ON s.experience_id = $2 AND s.offered
-        WHERE f.experience_id = $1 AND f.offered
-          AND (SELECT count(*) FROM standing WHERE experience_id = $1 AND offered) = 1
-          AND (SELECT count(*) FROM standing WHERE experience_id = $2 AND offered) = 1
-     )
-     SELECT DISTINCT ON (point) point, target
-       FROM (SELECT * FROM by_ref UNION ALL SELECT * FROM one_each) pair
-      ORDER BY point, onto_offered DESC, target`,
-    [folded.id, survivor.id],
-  );
-  const points = pairs.rows;
-  if (points.length === 0) return { points, added: [], removed: [] };
-  const from = points.map(pair => pair.point);
-  const into = points.map(pair => pair.target);
-  const added = await client.query<{ location: number; membership: number }>(
-    `INSERT INTO experience_location_placements (location_id, membership_id)
-     SELECT pair.target, p.membership_id
-       FROM unnest($1::int[], $2::int[]) AS pair(point, target)
-       JOIN experience_location_placements p ON p.location_id = pair.point
-     ON CONFLICT DO NOTHING
-     RETURNING location_id AS location, membership_id AS membership`,
-    [from, into],
-  );
-  const removed = await client.query<{ location: number; membership: number }>(
-    `DELETE FROM experience_location_placements WHERE location_id = ANY($1::int[])
-     RETURNING location_id AS location, membership_id AS membership`,
-    [from],
-  );
-  await client.query(
-    `UPDATE experience_locations el SET merged_into_id = pair.target
-       FROM unnest($1::int[], $2::int[]) AS pair(point, target)
-      WHERE el.id = pair.point AND el.experience_id = $3`,
-    [from, into, folded.id],
-  );
-  return { points, added: added.rows, removed: removed.rows };
-}
-
-/** Undo `foldPoints`: the folded points come back with their own placements. */
-export async function unfoldPoints(
-  client: PoolClient,
-  folded: LockedExperience,
-  record: FoldedPoints,
-): Promise<void> {
-  if (record.points.length === 0) return;
-  await client.query(
-    `DELETE FROM experience_location_placements p
-      USING unnest($1::int[], $2::int[]) AS gained(location, membership)
-      WHERE p.location_id = gained.location AND p.membership_id = gained.membership`,
-    [record.added.map(row => row.location), record.added.map(row => row.membership)],
-  );
-  await client.query(
-    `INSERT INTO experience_location_placements (location_id, membership_id)
-     SELECT * FROM unnest($1::int[], $2::int[]) ON CONFLICT DO NOTHING`,
-    [record.removed.map(row => row.location), record.removed.map(row => row.membership)],
-  );
-  await client.query(
-    'UPDATE experience_locations SET merged_into_id = NULL WHERE id = ANY($1::int[]) AND experience_id = $2',
-    [record.points.map(pair => pair.point), folded.id],
-  );
-}
-
-/**
- * Move points from one place to another (ADR-0086): every point of the folded
- * place not folded into one of the survivor's on a merge, or the ones a merge
- * moved, named, on its undo.
+ * Move a place's points to another place: a serial site's line points, when a
+ * curator gives the line to another place (`partLineController.ts`), or when a
+ * merge moves the records that place them (`placeMerge.ts`). `only` names the
+ * points to move; an empty list moves none.
  */
 export async function movePoints(
   client: PoolClient,
@@ -541,43 +367,4 @@ export async function movePoints(
     [from.id, to.id, only ?? null],
   );
   return result.rows.map(row => row.id);
-}
-
-/**
- * A point another membership places too, given to the place a curator's
- * separation made (ADR-0144): a copy there, which the separated membership
- * places instead of the original, so each place keeps a point its own
- * memberships place. Answers each original point's id with its copy's.
- */
-export async function copyPointsFor(
-  client: PoolClient,
-  from: LockedExperience,
-  to: LockedExperience,
-  membershipId: number,
-  ids: number[],
-): Promise<Array<{ from: number; to: number }>> {
-  const copies: Array<{ from: number; to: number }> = [];
-  for (const id of ids) {
-    const copied = await client.query<{ id: number }>(
-      `INSERT INTO experience_locations (
-         experience_id, name, external_ref, ordinal, location, missing_since,
-         curation_state, refused_at, curated_fields, source_membership, existence,
-         state_decided_by, state_decided_at, state_note
-       )
-       SELECT $2, name, external_ref, ordinal, location, missing_since,
-              curation_state, refused_at, curated_fields, source_membership, existence,
-              state_decided_by, state_decided_at, state_note
-         FROM experience_locations WHERE id = $3 AND experience_id = $1
-       RETURNING id`,
-      [from.id, to.id, id],
-    );
-    const copy = copied.rows[0]?.id;
-    if (copy === undefined) continue;
-    await client.query(
-      'UPDATE experience_location_placements SET location_id = $1 WHERE location_id = $2 AND membership_id = $3',
-      [copy, id, membershipId],
-    );
-    copies.push({ from: id, to: copy });
-  }
-  return copies;
 }

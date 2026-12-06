@@ -8,7 +8,7 @@ import {
   PLACE_PIN_ARMS, overPlacePins, pinNameSql, pinsShownSql, placePinsSql, readerPositionSql, wholeFocusSql,
 } from './placePins.js';
 import { componentRecordSql } from './membership.js';
-import { hasPinSql, hideLostSql, offeredLocationSql, shownByPartsSql } from './readerPredicates.js';
+import { hasPinSql, hideLostSql, shownByPartsSql } from './readerPredicates.js';
 
 describe('the pins a place shows', () => {
   it("reads the place's own pin and its leaves', never a stored point", () => {
@@ -24,9 +24,10 @@ describe('the pins a place shows', () => {
     const leaves = PLACE_PIN_ARMS[1];
     expect(leaves.from).toContain('whole_leaves wl');
     expect(leaves.where).toBe(`wl.offered AND ${hasPinSql('lf')}`);
-    // Never a leaf its source withdrew, no point of it standing, or a curator judged lost.
+    // Never a leaf gone from the world, or one whose every record in a whole is withdrawn or turned down (#2652).
     expect(leaves.pinned).toContain(`${hasPinSql('lf')} AND ${hideLostSql('lf')}`);
-    expect(leaves.pinned).toContain(`lf_pt.experience_id = lf.id AND ${offeredLocationSql('lf_pt')}`);
+    expect(leaves.pinned).toContain("lf_rec.admission <> 'refused' AND lf_rec.source_membership = 'present'");
+    expect(leaves.pinned).not.toContain('experience_locations');
     expect(leaves.wholes).toBe('SELECT whole_id FROM whole_leaves');
   });
 
@@ -43,7 +44,7 @@ describe('the pins a place shows', () => {
     const pinned = pinsShownSql('$1', 'p', 'pinned');
     expect(pinned).toContain('WHERE p_wl.whole_id = $1 AND (p_wl.offered AND p_leaf.pin IS NOT NULL OR p_leaf.pin IS NOT NULL AND');
     expect(pinned).toContain(`p_leaf.pin IS NOT NULL AND ${hideLostSql('p_leaf')}`);
-    expect(pinned).toContain(`p_leaf_pt.experience_id = p_leaf.id AND ${offeredLocationSql('p_leaf_pt')}`);
+    expect(pinned).toContain("p_leaf_rec.admission <> 'refused' AND p_leaf_rec.source_membership = 'present'");
   });
 });
 
@@ -82,10 +83,10 @@ describe('readerPositionSql', () => {
     expect(relaxed).toContain(`CASE WHEN $2::boolean THEN ${wholeFocusSql('e.id', 'pinned')} ELSE ${wholeFocusSql('e.id')} END`);
     expect(readerPositionSql('e')).not.toContain('::boolean');
     // The two branches frame by different leaves: the curator's by the unread
-    // ones whose point still stands too, the reader's by the offered alone.
+    // ones still given in their whole too, the reader's by the offered alone.
     const [curator, reader] = relaxed.split(' ELSE ');
-    expect(curator).toContain(`wf_pin_leaf_pt.experience_id = wf_pin_leaf.id AND ${offeredLocationSql('wf_pin_leaf_pt')}`);
+    expect(curator).toContain(`${hasPinSql('wf_pin_leaf')} AND ${hideLostSql('wf_pin_leaf')}`);
     expect(reader).toContain('wf_pin_wl.offered AND wf_pin_leaf.pin IS NOT NULL');
-    expect(reader).not.toContain('wf_pin_leaf_pt');
+    expect(reader).not.toContain('wf_pin_leaf_rec');
   });
 });

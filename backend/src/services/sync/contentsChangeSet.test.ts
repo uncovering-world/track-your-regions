@@ -30,11 +30,10 @@ describe('pointChanges', () => {
   });
 
   it('says nothing when a claimed name meets a source that offers none', () => {
-    // `upsertSingleLocation` writes `name: null` for the one point of every museum
-    // and every landmark — a venue's point has no name of its own — so this is not
-    // a proposal to blank the label, it is silence about it. Reported, a curator
-    // who names such a point gets "renamed, kept over the source" on every run for
-    // ever, about something Wikidata never said.
+    // A point offered with no name of its own is not a proposal to blank the
+    // label, it is silence about it. Reported, a curator who names such a point
+    // gets "renamed, kept over the source" on every run for ever, about
+    // something the source never said.
     const named = { name: 'Main entrance', lon: 4.0, lat: 49.0 };
     expect(pointChanges(named, { ...named, name: null }, ['name'])).toEqual([]);
 

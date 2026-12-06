@@ -4113,7 +4113,7 @@ CREATE TABLE IF NOT EXISTS whole_leaves (
 );
 CREATE INDEX IF NOT EXISTS idx_whole_leaves_leaf ON whole_leaves(leaf_id);
 CREATE INDEX IF NOT EXISTS idx_whole_leaves_offered ON whole_leaves(whole_id) WHERE offered;
-COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the places reached down experience_parts, at any depth, that have no parts of their own, once per whole, each with whether a reader is shown one of its points (offered). Written by refresh_whole_leaves() alone, from the triggers that follow a part relation and a point''s state; what a whole''s k of N counts.';
+COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the places reached down experience_parts, at any depth, that have no parts of their own, once per whole, each with whether a reader is shown it (offered: it stands, and a record placing it in a whole is listed). Written by refresh_whole_leaves() alone, from the triggers that follow a part relation, a record in a whole and a place''s standing; what a whole''s k of N counts.';
 
 -- The wholes above the places `places`, at any depth: the wholes they are
 -- parts of, the wholes those are parts of, and so on. A part relation is
@@ -4587,7 +4587,7 @@ CREATE TABLE IF NOT EXISTS experience_pairing_due (
     experience_id INTEGER PRIMARY KEY REFERENCES experiences(id) ON DELETE CASCADE,
     marked_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-COMMENT ON TABLE experience_pairing_due IS 'The places whose near-places pairing inputs changed since the pass last read them (#1950): a name, a source''s name or a local name, an offered point, the reach, whether a reader is offered the place, its kinds, its parts, a merge or a separation. Marked by mark_pairing_due(), drained by the backend (drainPairing), which pairs them again.';
+COMMENT ON TABLE experience_pairing_due IS 'The places whose near-places pairing inputs changed since the pass last read them (#1950): a name, a source''s name or a local name, the pin, the reach, whether a reader is offered the place, its kinds, its parts, a merge or a separation. Marked by mark_pairing_due(), drained by the backend (drainPairing), which pairs them again.';
 
 CREATE TABLE IF NOT EXISTS experience_pairing_rule (
     only_row BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (only_row),
@@ -4601,7 +4601,6 @@ COMMENT ON TABLE experience_pairing_rule IS 'The version of the near-places pair
 CREATE OR REPLACE FUNCTION mark_pairing_due() RETURNS TRIGGER AS $$
 DECLARE
   ids INTEGER[];
-  row_kind INTEGER;
 BEGIN
   IF TG_TABLE_NAME = 'experiences' THEN
     ids := ARRAY[CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE NEW.id END,
@@ -4611,22 +4610,7 @@ BEGIN
   ELSIF TG_TABLE_NAME = 'experience_separations' THEN
     ids := ARRAY[NEW.original_id, NEW.separated_id];
   ELSE
-    -- A record in a whole changes nothing the pairing reads (ADR-0198): the
-    -- part it records was marked when it was parted. Its own IF, since an AND
-    -- would not keep the other tables' rows from being asked for a kind_id
-    -- they do not have.
-    IF TG_TABLE_NAME = 'source_records' THEN
-      IF TG_OP = 'DELETE' THEN
-        row_kind := OLD.kind_id;
-      ELSE
-        row_kind := NEW.kind_id;
-      END IF;
-      IF row_kind IS NULL THEN
-        RETURN NULL;
-      END IF;
-    END IF;
-    -- source_records and experience_locations: the row's place, and
-    -- the place it left where it moved.
+    -- source_records: the row's place, and the place it left where it moved.
     ids := ARRAY[CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE NEW.experience_id END,
                  CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE OLD.experience_id END];
   END IF;
@@ -4641,10 +4625,12 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- The inputs the pass reads (candidatePairsSql): a place's names, whether it
--- is folded into another; a membership's name, kind, whether it offers the
--- place and the reach its inscribed area gives; a point's position and whether it is offered; the parts;
--- the separations. Only a change of one of them marks.
+-- The inputs the pass reads (candidatePairsSql): a place's names and whether
+-- it is folded into another; a record's name, kind, whether it offers the
+-- place (a part's record in its whole among them) and the reach its inscribed
+-- area gives; the parts; the separations. Only a change of one of them marks;
+-- a place's pin and its standing mark through trg_place_pin_marks_pairing
+-- (db/init/08-ground.sql), which declares those columns' trigger beside them.
 DROP TRIGGER IF EXISTS pairing_due_experience_insert ON experiences;
 CREATE TRIGGER pairing_due_experience_insert AFTER INSERT ON experiences
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
@@ -4660,24 +4646,14 @@ CREATE TRIGGER pairing_due_membership AFTER INSERT OR DELETE ON source_records
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
 DROP TRIGGER IF EXISTS pairing_due_membership_update ON source_records;
 CREATE TRIGGER pairing_due_membership_update AFTER UPDATE ON source_records
+  -- A part's record in its whole decides whether the part is offered, and the pairing reads nothing
+  -- else of it: its name or its view changes nothing.
   FOR EACH ROW WHEN (OLD.experience_id IS DISTINCT FROM NEW.experience_id
-                     OR OLD.reported_name IS DISTINCT FROM NEW.reported_name
-                     OR OLD.kind_id IS DISTINCT FROM NEW.kind_id
                      OR OLD.admission IS DISTINCT FROM NEW.admission
-                     OR OLD.curation_state IS DISTINCT FROM NEW.curation_state)
-  EXECUTE FUNCTION mark_pairing_due();
-
-DROP TRIGGER IF EXISTS pairing_due_location ON experience_locations;
-CREATE TRIGGER pairing_due_location AFTER INSERT OR DELETE ON experience_locations
-  FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
-DROP TRIGGER IF EXISTS pairing_due_location_update ON experience_locations;
-CREATE TRIGGER pairing_due_location_update AFTER UPDATE ON experience_locations
-  FOR EACH ROW WHEN (OLD.experience_id IS DISTINCT FROM NEW.experience_id
-                     OR NOT ST_Equals(OLD.location, NEW.location)
-                     OR OLD.missing_since IS DISTINCT FROM NEW.missing_since
-                     OR OLD.existence IS DISTINCT FROM NEW.existence
-                     OR OLD.merged_into_id IS DISTINCT FROM NEW.merged_into_id
-                     OR OLD.curation_state IS DISTINCT FROM NEW.curation_state)
+                     OR OLD.curation_state IS DISTINCT FROM NEW.curation_state
+                     OR OLD.source_membership IS DISTINCT FROM NEW.source_membership
+                     OR (NEW.kind_id IS NOT NULL AND (OLD.reported_name IS DISTINCT FROM NEW.reported_name
+                                                      OR OLD.kind_id IS DISTINCT FROM NEW.kind_id)))
   EXECUTE FUNCTION mark_pairing_due();
 
 DROP TRIGGER IF EXISTS pairing_due_part ON experience_parts;
@@ -5312,45 +5288,8 @@ CREATE TRIGGER trg_whole_identifiers_part_delete
 -- The table and the walk up (place_ancestors) are declared beside
 -- experience_parts, since the region refresh reads both.
 
--- The rows the wholes `wholes` are expected to hold in whole_leaves; NULL
--- names every whole. The walk down is the walk up's mirror, with the same
--- path guard and depth. A leaf is a place that is no whole itself, so a
--- nested whole's leaves are its parent's too and the nested whole is not;
--- a place reached twice (a pond named a part of Fujisan and of Oshino Hakkai
--- inside it) is one row. Both ends are read from experiences, so a place
--- being deleted, whose relations the cascade has not reached yet, is no row.
--- The planner reads the walk as some forty times its size, and joined or
--- hashed every test below over the whole catalogue for a refresh of one
--- whole (65 ms for the Rock Art's 758 leaves); each is a probe per row
--- instead, written as a scalar subquery so no plan turns it into a join.
--- offered: one of the leaf's points is shown to a reader: offeredLocationSql,
--- not turned down (ADR-0053), and publishedContentSql
--- (backend/src/db/readerPredicates.ts), held to these by
--- placeRegionsSchema.test.ts.
-CREATE OR REPLACE FUNCTION whole_leaves_expected(wholes INTEGER[])
-RETURNS TABLE (whole_id INTEGER, leaf_id INTEGER, offered BOOLEAN)
-LANGUAGE sql STABLE AS $$
-  WITH RECURSIVE down (whole_id, place_id, path) AS (
-    SELECT prt.whole_id, prt.part_id, ARRAY[prt.whole_id, prt.part_id]
-      FROM experience_parts prt WHERE wholes IS NULL OR prt.whole_id = ANY(wholes)
-    UNION ALL
-    SELECT down.whole_id, prt.part_id, down.path || prt.part_id
-      FROM down JOIN experience_parts prt ON prt.whole_id = down.place_id
-     WHERE NOT prt.part_id = ANY(down.path) AND cardinality(down.path) <= 8),
-  leaves AS (
-    SELECT DISTINCT down.whole_id, down.place_id FROM down
-     WHERE (SELECT true FROM experience_parts below WHERE below.whole_id = down.place_id LIMIT 1) IS NULL)
-  SELECT leaves.whole_id, leaves.place_id,
-         (SELECT true FROM experience_locations el
-           WHERE el.experience_id = leaves.place_id
-             AND el.missing_since IS NULL AND el.existence <> 'lost' AND el.merged_into_id IS NULL
-             AND el.refused_at IS NULL AND el.curation_state <> 'pending'
-           LIMIT 1) IS NOT NULL
-    FROM leaves
-   WHERE (SELECT true FROM experiences whole WHERE whole.id = leaves.whole_id) IS NOT NULL
-     AND (SELECT true FROM experiences leaf WHERE leaf.id = leaves.place_id) IS NOT NULL
-$$;
-COMMENT ON FUNCTION whole_leaves_expected(INTEGER[]) IS 'The whole_leaves rows these wholes are expected to hold; NULL names every whole (ADR-0206): what refresh_whole_leaves() writes and the catalogue check whole-leaves-out-of-step compares.';
+-- The rows a whole is expected to hold, whole_leaves_expected(), are read in
+-- db/init/09-placement.sql, beside the place's standing it reads.
 
 -- Rewrites the whole_leaves rows of every whole a change of the places
 -- `places` reaches: the places themselves and every whole above them; NULL
@@ -5428,10 +5367,10 @@ BEGIN
   RETURN written;
 END;
 $$;
-COMMENT ON FUNCTION refresh_whole_leaves(INTEGER[]) IS 'Rewrites the whole_leaves rows of these places and of every whole above them, as whole_leaves_expected() makes them, under their region keys (ADR-0206); NULL names every whole. Called by the triggers that follow a part relation and a point''s state.';
+COMMENT ON FUNCTION refresh_whole_leaves(INTEGER[]) IS 'Rewrites the whole_leaves rows of these places and of every whole above them, as whole_leaves_expected() makes them, under their region keys (ADR-0206); NULL names every whole. Called by the triggers that follow a part relation, a record in a whole and a place''s standing.';
 
 -- A part relation made, moved or taken away changes the leaves of its whole
--- and of every whole above it. Its part is locked too: a point of it being
+-- and of every whole above it. Its part is locked too: a record of it being
 -- written meanwhile decides whether it is offered. One refresh over the old
 -- and the new relations together, so one statement takes its keys in one
 -- order. Its write of whole_leaves refreshes the wholes' regions under these
@@ -5472,48 +5411,55 @@ CREATE TRIGGER trg_place_leaves_part_delete
   REFERENCING OLD TABLE AS old_parts
   FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_parts();
 
--- A point's state decides whether its place is an offered leaf: a curator's
--- publish or refusal, a source's withdrawal, a verdict, a merge folding it, a
--- point moved to another place, a point added or deleted. One refresh per
--- statement, never per row.
-CREATE OR REPLACE FUNCTION whole_leaves_follow_points() RETURNS trigger
+-- A record decides whether its place is an offered leaf: a record in a whole
+-- by a curator's publish or refusal, a line the list stops giving, a record
+-- moved to another place, a record added or deleted; any record of a part by
+-- whether it is read (partReadSql). One refresh per statement, never per row,
+-- and only for a place that is a part.
+CREATE OR REPLACE FUNCTION whole_leaves_follow_records() RETURNS trigger
 LANGUAGE plpgsql AS $$
+DECLARE
+  places INTEGER[];
 BEGIN
   IF TG_OP = 'INSERT' THEN
-    PERFORM refresh_whole_leaves(ARRAY(SELECT DISTINCT n.experience_id FROM new_points n));
+    places := ARRAY(SELECT DISTINCT n.experience_id FROM new_records n);
   END IF;
   IF TG_OP = 'UPDATE' THEN
-    PERFORM refresh_whole_leaves(ARRAY(
-      SELECT o.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE (o.experience_id, o.curation_state, o.refused_at, o.missing_since, o.existence, o.merged_into_id)
-             IS DISTINCT FROM
-             (n.experience_id, n.curation_state, n.refused_at, n.missing_since, n.existence, n.merged_into_id)
-      UNION
-      SELECT n.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE n.experience_id IS DISTINCT FROM o.experience_id));
+    places := ARRAY(
+      SELECT x.place FROM old_records o JOIN new_records n ON n.id = o.id
+       CROSS JOIN LATERAL (VALUES (o.experience_id), (n.experience_id)) AS x(place)
+       WHERE (o.experience_id, o.whole_id, o.admission, o.curation_state, o.source_membership)
+             IS DISTINCT FROM (n.experience_id, n.whole_id, n.admission, n.curation_state, n.source_membership));
   END IF;
   IF TG_OP = 'DELETE' THEN
-    PERFORM refresh_whole_leaves(ARRAY(SELECT DISTINCT o.experience_id FROM old_points o));
+    places := ARRAY(SELECT DISTINCT o.experience_id FROM old_records o);
+  END IF;
+  places := ARRAY(SELECT DISTINCT p.part_id FROM experience_parts p WHERE p.part_id = ANY(places));
+  IF cardinality(places) > 0 THEN
+    PERFORM refresh_whole_leaves(places);
   END IF;
   RETURN NULL;
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_place_leaves_point_insert ON experience_locations;
-CREATE TRIGGER trg_place_leaves_point_insert
-  AFTER INSERT ON experience_locations
-  REFERENCING NEW TABLE AS new_points
-  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_points();
-DROP TRIGGER IF EXISTS trg_place_leaves_point_update ON experience_locations;
-CREATE TRIGGER trg_place_leaves_point_update
-  AFTER UPDATE ON experience_locations
-  REFERENCING OLD TABLE AS old_points NEW TABLE AS new_points
-  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_points();
-DROP TRIGGER IF EXISTS trg_place_leaves_point_delete ON experience_locations;
-CREATE TRIGGER trg_place_leaves_point_delete
-  AFTER DELETE ON experience_locations
-  REFERENCING OLD TABLE AS old_points
-  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_points();
+-- Named to sort before trg_place_regions_record_* (db/init/09-placement.sql),
+-- so the region refresh after it takes no key out of order.
+DROP TRIGGER IF EXISTS trg_place_leaves_record_insert ON source_records;
+CREATE TRIGGER trg_place_leaves_record_insert
+  AFTER INSERT ON source_records
+  REFERENCING NEW TABLE AS new_records
+  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_records();
+DROP TRIGGER IF EXISTS trg_place_leaves_record_update ON source_records;
+CREATE TRIGGER trg_place_leaves_record_update
+  AFTER UPDATE ON source_records
+  REFERENCING OLD TABLE AS old_records NEW TABLE AS new_records
+  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_records();
+DROP TRIGGER IF EXISTS trg_place_leaves_record_delete ON source_records;
+CREATE TRIGGER trg_place_leaves_record_delete
+  AFTER DELETE ON source_records
+  REFERENCING OLD TABLE AS old_records
+  FOR EACH STATEMENT EXECUTE FUNCTION whole_leaves_follow_records();
+
 
 -- One row per build of a public dump (ADR-0101 decision 3): which dump, which
 -- file of which date, how it was read, whether it was verified, and what the

@@ -1,7 +1,6 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { upsertSingleLocation } from './syncUtils.js';
 
 /**
  * A run finds the place its Wikidata item identifies before it creates one
@@ -131,21 +130,18 @@ describe('a run finds the place its item identifies (ADR-0143 decision 3)', () =
     expect(merges.rowCount).toBe(0);
   });
 
-  it('keeps a place of one point one point when its run of one point stands 750 m off', async () => {
-    const { experienceId } = await upsertExperienceRecord(params(worship, ITEM), { syncLogId: null });
-    await upsertSingleLocation(experienceId, ITEM, AJANTA_POINT.lon + 0.0072, AJANTA_POINT.lat, { syncLogId: null, sourceId: worship });
+  it('keeps the place at its coordinate when the run reports it 750 m off, its record holding the run\'s view', async () => {
+    await upsertExperienceRecord(params(worship, ITEM), { syncLogId: null });
+    await upsertExperienceRecord(params(worship, ITEM), { syncLogId: null });
 
-    const points = await pool.query<{ id: number; lon: number; placed_by: number }>(
-      `SELECT el.id, ST_X(el.location) AS lon, count(p.membership_id)::int AS placed_by
-         FROM experience_locations el
-         LEFT JOIN experience_location_placements p ON p.location_id = el.id
-        WHERE el.experience_id = $1 AND el.merged_into_id IS NULL AND el.missing_since IS NULL
-        GROUP BY el.id`,
-      [AJANTA],
+    const { rows: [place] } = await pool.query<{ lon: number; reported: number }>(
+      `SELECT ST_X(e.location) AS lon, ST_X(m.reported_location) AS reported
+         FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2
+        WHERE e.id = $1`,
+      [AJANTA, worship],
     );
-    expect(points.rows).toHaveLength(1);
-    expect(points.rows[0].lon).toBeCloseTo(AJANTA_POINT.lon, 6);
-    expect(points.rows[0].placed_by).toBe(2);
+    expect(place.lon).toBeCloseTo(AJANTA_POINT.lon, 6);
+    expect(place.reported).toBeCloseTo(AJANTA_POINT.lon + 0.0072, 6);
   });
 
   it('finds its own membership on its next run', async () => {

@@ -94,7 +94,7 @@ beforeEach(async () => {
   sourceId = source.id;
   wasGated ??= source.requires_curation;
   await gate(false);
-  run = { syncLogId: null, sourceId, components: true };
+  run = { syncLogId: null, sourceId };
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9953', 'Western Tien-Shan (renumbering fixture)', ST_SetSRID(ST_MakePoint(70.27, 42.40), 4326))`,

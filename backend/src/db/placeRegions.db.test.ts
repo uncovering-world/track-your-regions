@@ -5,6 +5,7 @@ import {
 } from '../controllers/experience/curationRegionController.js';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 import { assignExperiencesToRegions, assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getExperienceRegionCounts, getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
 import { getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
@@ -19,13 +20,14 @@ import {
  * PostgreSQL: the rows `refresh_place_regions()` writes after placement has
  * placed each place by its ground (its coordinate, outline or line, ADR-0232
  * decision 5), and the ones the triggers on a whole's leaves and a part
- * relation rewrite. A point row still says whether a reader is shown a part
- * (`whole_leaves.offered`); it never says where a place is.
+ * relation rewrite. A part's record in its whole says whether a reader is
+ * shown the part (`whole_leaves.offered`, #2652); it never says where a place
+ * is.
  *
  * The fixture is a world view of its own: a root (9641) over two one-degree
  * leaves side by side, A (9642) and B (9643). A museum (9645) stands in A. A
  * serial site (9646) is made of two parts with no kind of their own, one in A
- * (9647) and one in B (9648) whose point is still unread, as a gated run left
+ * (9647) and one in B (9648) whose record is still unread, as a gated run left
  * a seventh temple of Malta's Megalithic Temples in Ċentrali. A frontier
  * (9649) is there to hold the site as a part of its own. The places a
  * scenario of their geometry adds (9650–9653) are named there (ADR-0207).
@@ -52,8 +54,6 @@ const CAST_B = 9657;
 const PLACES = [MUSEUM, SITE, PART_A, PART_B, FRONTIER, ISLAND, BRIDGE, OUTLINED, ALTAR, TWICE, WORK, CAST_A, CAST_B];
 const CURATOR = '00000000-0000-4000-8000-000000009640';
 
-const points: Record<number, number> = {};
-
 const REFUSING_TRIGGER = 'fixture_9640_refuse_museum_row';
 
 async function clear(): Promise<void> {
@@ -75,22 +75,32 @@ async function place(id: number, name: string, lon: number, lat: number): Promis
   );
 }
 
-/** A membership a reader is shown, so the place is in a region's list where its rows say so. */
-async function offeredMembership(id: number): Promise<void> {
+/**
+ * A membership a reader is shown, so the place is in a region's list where its
+ * rows say so: an art museum's, or the World Heritage list's of a site, which
+ * makes a site with parts a whole shown by them.
+ */
+async function offeredMembership(id: number, heritage = false): Promise<void> {
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`],
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s
+      WHERE s.name = CASE WHEN $3 THEN 'UNESCO World Heritage Sites' ELSE 'Art Museums' END`,
+    [id, heritage ? String(id) : `Q${id}001`, heritage],
   );
 }
 
-async function point(placeId: number, lon: number, lat: number, state: 'auto' | 'pending'): Promise<void> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     VALUES ($1, 'fixture point', 1, ST_SetSRID(ST_MakePoint($2, $3), 4326), $4) RETURNING id`,
-    [placeId, lon, lat, state],
+/**
+ * The list's records of the site's parts as its components, each read or
+ * waiting for a curator, in one statement as the run writes them, so the site
+ * is shaped by both at once; the relations follow them.
+ */
+async function components(parts: Array<[number, 'auto' | 'pending']>): Promise<void> {
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state)
+     SELECT part, $1::int, 10, $1::int || '-00' || n, 'admitted', state
+       FROM unnest($2::int[], $3::text[]) WITH ORDINALITY AS u(part, state, n)`,
+    [SITE, parts.map(([id]) => id), parts.map(([, state]) => state)],
   );
-  points[placeId] = row.rows[0].id;
 }
 
 /** A place's rows in the fixture's world view: region and listing, in region order. */
@@ -116,8 +126,12 @@ async function listed(regionId: number): Promise<number[]> {
   return response.experiences.map(row => row.id).filter(id => PLACES.includes(id)).sort();
 }
 
-const setPoint = (placeId: number, assignment: string) =>
-  pool.query(`UPDATE experience_locations SET ${assignment} WHERE id = $1`, [points[placeId]]);
+const setRecord = (partId: number, assignment: string) =>
+  pool.query(`UPDATE source_records SET ${assignment} WHERE experience_id = $1 AND whole_id = $2`, [partId, SITE]);
+
+/** The part's record struck off the site's list, through its listing periods. */
+const unlisted = async (partId: number) =>
+  setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [partId, SITE]), 'former');
 
 /** A place's coordinate moved, as a run or a curator moves it; its point row stays where it was. */
 const moveTo = (placeId: number, lon: number, lat: number) =>
@@ -137,18 +151,12 @@ beforeEach(async () => {
   );
   await place(MUSEUM, 'A museum (place regions fixture)', 10.1, 50.0);
   await offeredMembership(MUSEUM);
-  await point(MUSEUM, 10.1, 50.0, 'auto');
 
   await place(SITE, 'A serial site (place regions fixture)', 10.2, 50.1);
-  await offeredMembership(SITE);
+  await offeredMembership(SITE, true);
   await place(PART_A, 'A temple in A (place regions fixture)', 10.2, 50.1);
-  await point(PART_A, 10.2, 50.1, 'auto');
   await place(PART_B, 'A temple in B (place regions fixture)', 11.0, 50.0);
-  await point(PART_B, 11.0, 50.0, 'pending');
-  await pool.query(
-    `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator'), ($1, $3, 'curator')`,
-    [SITE, PART_A, PART_B],
-  );
+  await components([[PART_A, 'auto'], [PART_B, 'pending']]);
 
   await assignRegionsForExperiences([MUSEUM, SITE], WORLD_VIEW);
 
@@ -186,8 +194,8 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await listed(LEAF_B)).toEqual([]);
   });
 
-  it("turns the site's row offered when a curator publishes the part, through the point's trigger alone", async () => {
-    await setPoint(PART_B, "curation_state = 'verified'");
+  it("turns the site's row offered when a curator publishes the part, through the record's trigger alone", async () => {
+    await setRecord(PART_B, "curation_state = 'verified', published_at = NOW()");
 
     expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
     expect(await rows(PART_B)).toEqual(offered(ROOT, LEAF_B));
@@ -195,9 +203,9 @@ describe("a place's regions (ADR-0197)", () => {
   });
 
   it('holds a site none of whose parts a reader may see as fallback, listed for nobody, where its parts stand', async () => {
-    // The read temple's point goes, so no reader is shown it; its coordinate
-    // still says where it stands, for curators.
-    await pool.query('DELETE FROM experience_locations WHERE id = $1', [points[PART_A]]);
+    // The list strikes the read temple off, so no reader is shown it; its
+    // coordinate still says where it stands, for curators.
+    await unlisted(PART_A);
 
     expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
     expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
@@ -205,19 +213,25 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await listed(LEAF_B)).toEqual([]);
   });
 
-  it("lists a part for curators only once its point is turned down, withdrawn or gone, and keeps it where its coordinate is", async () => {
-    // A point row says whether a reader is shown the part; where the part is
+  it("lists a part for curators only once its record is turned down or withdrawn, or it is gone, and keeps it where its coordinate is", async () => {
+    // Its record says whether a reader is shown the part; where the part is
     // is its own coordinate's, which none of these moves (ADR-0232 decision 5).
-    await setPoint(PART_B, 'refused_at = NOW()');
+    await setRecord(PART_B, "admission = 'refused'");
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
     expect(await rows(PART_B)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
 
-    await setPoint(PART_A, 'missing_since = NOW()');
+    await unlisted(PART_A);
     // No part is shown, so the site falls back to where its parts stand.
     expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
     expect(await listed(LEAF_A)).toEqual([MUSEUM]);
 
-    await setPoint(PART_A, "missing_since = NULL, existence = 'lost'");
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [PART_A, SITE]), 'present');
+    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
+    // A curator's word that the temple is gone ends its standing.
+    await pool.query(
+      `INSERT INTO place_periods (experience_id, says, ordinal, ended, source_id, decided_at)
+       VALUES ($1, 'stood', 1, true, (SELECT id FROM experience_sources WHERE name = 'Curators'), NOW())`, [PART_A],
+    );
     expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
   });
 
@@ -246,10 +260,8 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await rows(FRONTIER)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
     expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [PART_A] });
 
-    // A point of the site's own is the site's to show, not the frontier's,
+    // The site's own coordinate is the site's to show, not the frontier's,
     // whose count counts the temples alone.
-    await point(SITE, 10.3, 50.2, 'auto');
-    await assignRegionsForExperiences([SITE], WORLD_VIEW);
     expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [PART_A] });
 
     await pool.query('DELETE FROM experience_parts WHERE whole_id = $1', [FRONTIER]);
@@ -331,9 +343,7 @@ describe("a place's regions (ADR-0197)", () => {
   // causes to the end of the outer statement), so a refresh never reaches a
   // deleted place's points through a relation not yet taken away, and never
   // writes a row for a place the statement deleted.
-  it('deletes a whole with its own point and its parts in one statement, and writes no row for any of them', async () => {
-    await point(SITE, 10.3, 50.2, 'auto');
-    await assignRegionsForExperiences([SITE], WORLD_VIEW);
+  it('deletes a whole with its own coordinate and its parts in one statement, and writes no row for any of them', async () => {
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
 
     await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, PART_A, PART_B]]);
@@ -346,8 +356,6 @@ describe("a place's regions (ADR-0197)", () => {
     await pool.query('DELETE FROM experiences WHERE id = $1', [PART_B]);
     expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_A));
 
-    await point(SITE, 10.3, 50.2, 'auto');
-    await assignRegionsForExperiences([SITE], WORLD_VIEW);
     await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
     expect(await rows(SITE)).toEqual([]);
     // The part stays where its coordinate is, for a curator: it holds no kind of
@@ -588,11 +596,10 @@ describe("a place's regions (ADR-0197)", () => {
 });
 
 describe("a place's regions from its own geometry (ADR-0207)", () => {
-  /** A place a reader is shown, with one point. */
+  /** A place a reader is shown. */
   async function shownPlace(id: number, name: string, lon: number, lat: number): Promise<void> {
     await place(id, name, lon, lat);
     await offeredMembership(id);
-    await point(id, lon, lat, 'auto');
   }
 
   /** The outline of the place's record, as a run writes it (ADR-0232 decision 2); the place's copy follows. */
@@ -641,7 +648,7 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
       `UPDATE ${MEMBERSHIPS} SET reported_location = ST_SetSRID(ST_MakePoint(10.0, 50.0), 4326) WHERE experience_id = $1`,
       [SITE],
     );
-    await pool.query('DELETE FROM experience_locations WHERE id = $1', [points[PART_A]]);
+    await unlisted(PART_A);
     await assignRegionsForExperiences([SITE], WORLD_VIEW);
 
     // The unread temple's region stays the curators'.
@@ -650,7 +657,7 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
 
     // Once a part is read, it places the site, and the record's point no
     // longer does; the temple no reader is shown is the curators'.
-    await setPoint(PART_B, "curation_state = 'verified'");
+    await setRecord(PART_B, "curation_state = 'verified', published_at = NOW()");
     expect(await rows(SITE)).toEqual([[ROOT, 'offered', 'auto'], [LEAF_A, 'scope', 'auto'], [LEAF_B, 'offered', 'auto']]);
   });
 
@@ -683,13 +690,14 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
     expect(await rows(OUTLINED)).toEqual(offered(ROOT, LEAF_B));
   });
 
-  it("places a place by its own coordinate alone, never by a second source's point, as Virunga", async () => {
-    // Two sources' points 70 km apart; the place holds the one in A (#1246),
-    // and the other is its record's view, which places nothing.
+  it("places a place by its own coordinate alone, never by a second source's view, as Virunga", async () => {
+    // Two sources' coordinates 70 km apart; the place holds the one in A
+    // (#1246), and the other is its second record's view, which places nothing.
     await shownPlace(TWICE, 'A park two sources place apart (place regions fixture)', 10.0, 50.0);
     await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-       VALUES ($1, 'the other source''s point', 2, ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326), 'auto')`, [TWICE],
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
+       SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326)
+         FROM experience_sources s WHERE s.name = 'Archaeology'`, [TWICE, `Q${TWICE}001`],
     );
     await assignRegionsForExperiences([TWICE], WORLD_VIEW);
 
@@ -715,7 +723,7 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   it("lists a whole in a region's list and counts it in the region's count from the same rows, as Haghpat and Sanahin", async () => {
     // Map mode's list and Discover's tree count read one table (ADR-0232
     // decision 5): a published part puts its site in both, or in neither.
-    await setPoint(PART_B, "curation_state = 'verified'");
+    await setRecord(PART_B, "curation_state = 'verified', published_at = NOW()");
     const counted = async (regionId: number) => {
       const counts = await getExperienceRegionCounts({
         query: experienceRegionCountsQuerySchema.parse({ worldViewId: String(WORLD_VIEW), parentRegionId: String(ROOT) }),

@@ -87,8 +87,11 @@ describe('attachRegionCrossings', () => {
     expect(items[0].proposed![1].proposedNear).toEqual({ name: 'Comoé Gate', what: 'place' });
     // One question for the page: the one place whose own coordinate moves, both of its points.
     expect(mockedQuery).toHaveBeenCalledTimes(1);
-    const [, params] = mockedQuery.mock.calls[0];
+    const [sql, params] = mockedQuery.mock.calls[0];
     expect(params).toEqual([[1, 2], [-4, -3.758], [9, 9.077], [1, 1]]);
+    // A place is found by its pin, as the short-move rule finds it, never by a stored point (#2652).
+    expect(sql).toContain('other.pin && ST_Expand(pt.at, 0.02)');
+    expect(sql).not.toContain('experience_locations');
   });
 
   it('leaves the proposed coordinate unnamed where neither a place nor a region holds it', async () => {

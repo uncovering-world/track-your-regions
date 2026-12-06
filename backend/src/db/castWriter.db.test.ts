@@ -3,7 +3,6 @@ import { pool } from './index.js';
 import { writeCasts, type CastWrite } from './castWriter.js';
 import { MEMBERSHIPS } from './membership.js';
 import { admittedExternalIds } from '../services/sync/admission.js';
-import { writeExperienceLocations } from '../services/sync/locationWriter.js';
 
 /**
  * A work cast more than once is a whole of its casts (ADR-0225 decision 24,
@@ -183,15 +182,9 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     // A record in the second work, on the place the first one's created: no place created.
     expect(written?.standing.map(cast => cast.created)).toEqual([false]);
     expect(await castsOf(THINKER)).toEqual([inGates]);
-
-    // Each work's write of the cast's point finds the one place, under either record.
-    const point = { name: HEIMPLATZ.name, externalRef: HEIMPLATZ.key, lon: HEIMPLATZ.lon, lat: HEIMPLATZ.lat };
-    await writeExperienceLocations(inGates.place, [point], run());
-    await writeExperienceLocations(inGates.place, [point], run());
-    const points = await pool.query(
-      'SELECT count(*)::int AS n FROM experience_locations WHERE experience_id = $1 AND missing_since IS NULL', [inGates.place],
-    );
-    expect(points.rows[0].n).toBe(1);
+    // The cast stands at its coordinate, with no stored point (#2652).
+    const points = await pool.query('SELECT 1 FROM experience_locations WHERE experience_id = $1', [inGates.place]);
+    expect(points.rowCount).toBe(0);
   });
 
   it('leaves a cast one work stops naming standing while the other still holds it, and answers it once neither does', async () => {

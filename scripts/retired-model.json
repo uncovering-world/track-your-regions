@@ -402,14 +402,13 @@
         "place_shown_points",
         "is_part_line_point",
         "part_record_gates_follow_points",
-        "whole_leaves_follow_points",
         "place_identifiers_follow_point",
         "moved_to_location_id",
         "withdrawal_deferred_for_location_id",
         "offeredLocationSql",
         "pointNotLostSql"
       ],
-      "pattern": "\\btrg_\\w+_point_(?:insert|update|delete)\\b|\\bpairing_due_location(?:_update)?\\b",
+      "pattern": "\\btrg_\\w+_point_(?:insert|update|delete)\\b",
       "slice": "S5",
       "issue": 2652,
       "state": "pending"
@@ -530,6 +529,33 @@
         "ExperiencePoint"
       ],
       "pattern": "/locations/:locationId/(?:edit|take-back-item|nearby-pictures)\\b|GET /:id/points\\b|`/:id/points`",
+      "slice": "S5",
+      "issue": 2652,
+      "state": "retired"
+    },
+    {
+      "id": "run-point-writes",
+      "what": "the runs' writes of a place's point and what followed a point beside the place: the single-point write, the 10 m adoption of another source's point, a merge folding points into the survivor's, a separation copying them, an accepted coordinate moving a point, a curator's new place's point, a leaf and the pairing following a point; a run writes the place's coordinate and its record's view, and a leaf follows its records (#2652)",
+      "names": [
+        "upsertSingleLocation",
+        "adoptableSql",
+        "placedByAnotherSql",
+        "placedAsOwnSql",
+        "standsForFolded",
+        "foldPoints",
+        "unfoldPoints",
+        "FoldedPoints",
+        "copyPointsFor",
+        "POINTS_PLACED",
+        "standsAtItsLine",
+        "leaveThePartStanding",
+        "releaseAnchorPointClaim",
+        "movePointTo",
+        "insertCuratedPoint",
+        "whole_leaves_follow_points",
+        "pointPlacementOfAnotherPlace"
+      ],
+      "pattern": "\\bpairing_due_location(?:_update)?\\b|point-placed-by-another-places-membership|\\btrg_place_leaves_point_(?:insert|update|delete)\\b",
       "slice": "S5",
       "issue": 2652,
       "state": "retired"

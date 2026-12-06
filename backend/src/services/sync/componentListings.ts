@@ -141,27 +141,23 @@ export async function partsBehind(experienceId: number): Promise<boolean> {
  * The site's parts as the run left their points, under the site's lock: what
  * the list says of each component, on the part's record (ADR-0156 decision 2),
  * once a component that arrived is a part with one; and each part named,
- * placed and numbered for its point (`followTheirPoints`), whichever source's
- * run wrote the point.
+ * placed and numbered for its point (`followTheirPoints`).
  */
 export async function writeParts(
   client: PoolClient,
   lock: LockedExperience,
-  run: { components?: boolean },
   cte: string,
   params: unknown[],
   incoming: readonly IncomingLocation[],
 ): Promise<void> {
-  if (run.components) {
-    // The site's record of its own line first, so its listing is written with the parts'.
-    await followTheSiteLine(client, lock);
-    const listings = await client.query<{ record_id: number; name: string | null; lon: number; lat: number; ordinal: number }>(
-      `WITH ${cte} ${COMPONENT_LISTINGS}`, params,
-    );
-    const rough = listingRoughness(incoming);
-    await writePartListings(client, lock, listings.rows.map(row => (
-      { recordId: row.record_id, name: row.name, lon: row.lon, lat: row.lat, ordinal: row.ordinal,
-        rough: rough[row.ordinal - 1] ?? null })), incoming.length);
-  }
+  // The site's record of its own line first, so its listing is written with the parts'.
+  await followTheSiteLine(client, lock);
+  const listings = await client.query<{ record_id: number; name: string | null; lon: number; lat: number; ordinal: number }>(
+    `WITH ${cte} ${COMPONENT_LISTINGS}`, params,
+  );
+  const rough = listingRoughness(incoming);
+  await writePartListings(client, lock, listings.rows.map(row => (
+    { recordId: row.record_id, name: row.name, lon: row.lon, lat: row.lat, ordinal: row.ordinal,
+      rough: rough[row.ordinal - 1] ?? null })), incoming.length);
   await followTheirPoints(client, lock, null);
 }

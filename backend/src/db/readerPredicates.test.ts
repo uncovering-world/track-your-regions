@@ -187,11 +187,13 @@ describe('readableByIdSql', () => {
 });
 
 describe('partOfferedSql', () => {
-  it('offers a part where its whole is offered and its own point may be shown, as a place readers claim', () => {
+  it('offers a part where its whole is offered and it has a pin, stands and is read, as a place readers claim', () => {
     const sql = partOfferedSql('x');
     expect(sql).toContain('WHERE po.part_id = x.id');
     expect(sql).toContain(placeOfferedSql('pw'));
-    expect(sql).toContain(`${offeredLocationSql('pel')} AND ${publishedContentSql('pel')}`);
+    expect(sql).toContain(`${hasPinSql('x')} AND ${hideLostSql('x')}`);
+    expect(sql).toContain("read_rec.curation_state <> 'pending'");
+    expect(sql).not.toContain('experience_locations');
     expect(placeOrPartOfferedSql('x')).toBe(`(${placeOfferedSql('x')} OR ${sql})`);
   });
 

@@ -1,31 +1,26 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { writeExperienceLocations } from './locationWriter.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import type { ContentsDelta, ProcessedContent } from './types.js';
 
 /**
- * A point's or a work's change on a refused membership (#2393), executed
- * against PostgreSQL, since each part's hold is decided in SQL and the pointer
- * under the place's lock: asked by the kind that placed the part where some
- * kind offers the place, since readers see the part there, and by nobody
- * where no kind does.
+ * A work's change on a refused membership (#2393), executed against
+ * PostgreSQL, since each work's hold is decided in SQL and the pointer under
+ * the place's lock: asked by the kind that placed the work where some kind
+ * offers the place, since readers see the work there, and by nobody where no
+ * kind does. A place's own field on a refused membership is the upsert's
+ * (`experienceUpsert.ts`); a run writes no point of a kind (#2652).
  *
- * Two fixtures, as the dev catalogue held them on 2026-11-09. The Cave of
- * Altamira is refused by Public art and offered by Archaeology, each kind with
- * a point of its own. The Museum of Fine Arts Ghent is refused by Art Museums
- * and offered by no kind, and Art Museums' runs kept proposing Bosch's *Christ
- * Carrying the Cross* as of 1515 rather than 1510. Every source is gated. Ids
- * are the fixtures' own, deleted before and after.
+ * The fixture is the Museum of Fine Arts Ghent as the dev catalogue held it on
+ * 2026-11-09: refused by Art Museums and offered by no kind, and Art Museums'
+ * runs kept proposing Bosch's *Christ Carrying the Cross* as of 1515 rather
+ * than 1510. Every source is gated. Ids are the fixture's own, deleted before
+ * and after.
  */
 
-const ALTAMIRA = 9480;
-const ALTAMIRA_QID = 'Q9480901';
 const GHENT = 9490;
 const GHENT_QID = 'Q9490902';
 const WORK_QID = 'Q9490-christ-carrying-the-cross-fixture';
-
-const pointOf = (source: string) => ({ externalRef: `Q9480-${source}`, lon: -4.11975, lat: 43.376944 });
 
 const WORK: ProcessedContent = {
   externalId: WORK_QID,
@@ -39,7 +34,7 @@ const WORK: ProcessedContent = {
 
 type Source = { id: number; kind_id: number };
 type Admission = 'admitted' | 'refused';
-let sources: Record<'publicArt' | 'archaeology' | 'artMuseums', Source>;
+let sources: Record<'archaeology' | 'artMuseums', Source>;
 /** Each source's run log: the pointer a run sets names its own run. */
 let logs: Record<number, number> = {};
 
@@ -54,13 +49,13 @@ async function sourceNamed(name: string): Promise<Source> {
 async function clear(): Promise<void> {
   const ids = Object.values(logs);
   await pool.query(
-    'UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = ANY($1::int[])',
-    [[ALTAMIRA, GHENT]],
+    'UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1',
+    [GHENT],
   );
   if (ids.length > 0) await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [ids]);
   logs = {};
   await pool.query('DELETE FROM treasures WHERE external_id = $1', [WORK_QID]);
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[ALTAMIRA, GHENT]]);
+  await pool.query('DELETE FROM experiences WHERE id = $1', [GHENT]);
 }
 
 /** The place, with each kind's membership as the test sets it: admitted or refused, passed by a curator. */
@@ -90,23 +85,6 @@ const pointers = async (id: number) => Object.fromEntries((await pool.query<{ so
 
 const asked = (delta: ContentsDelta) => delta.changed.flatMap(entry => entry.fields.filter(f => f.held).map(f => f.field));
 
-/** A point each kind wrote for the cave, published by a curator. */
-async function altamira(publicArt: Admission, archaeology: Admission): Promise<void> {
-  await place(ALTAMIRA, ALTAMIRA_QID, 'Cave of Altamira', [[sources.publicArt, publicArt], [sources.archaeology, archaeology]]);
-  for (const [key, source] of [['public-art', sources.publicArt], ['archaeology', sources.archaeology]] as const) {
-    await writeExperienceLocations(ALTAMIRA, [{ ...pointOf(key), name: 'Cave of Altamira' }], { syncLogId: null, sourceId: source.id });
-  }
-  await pool.query("UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1", [ALTAMIRA]);
-}
-
-const renamed = (key: string, source: Source) => writeExperienceLocations(
-  ALTAMIRA, [{ ...pointOf(key), name: 'Altamira Cave' }], { syncLogId: logs[source.id], sourceId: source.id },
-);
-
-const pointNames = async () => (await pool.query<{ name: string }>(
-  'SELECT DISTINCT name FROM experience_locations WHERE experience_id = $1', [ALTAMIRA],
-)).rows.map(row => row.name);
-
 /** The work at the museum, published by a curator, as each kind's run placed it. */
 async function ghent(kinds: [Source, Admission][]): Promise<void> {
   await place(GHENT, GHENT_QID, 'Museum of Fine Arts Ghent', kinds);
@@ -127,7 +105,6 @@ const year = async () => (await pool.query<{ made_year: number }>(
 beforeEach(async () => {
   await clear();
   sources = {
-    publicArt: await sourceNamed('Public art'),
     archaeology: await sourceNamed('Archaeology'),
     artMuseums: await sourceNamed('Art Museums'),
   };
@@ -136,32 +113,6 @@ beforeEach(async () => {
 afterAll(async () => {
   await clear();
   await pool.end();
-});
-
-describe("a point's change on a refused membership (#2393)", () => {
-  it('is asked by the kind that placed the point, where another kind offers the place', async () => {
-    // Readers see both points of the cave, whichever kind placed them.
-    await altamira('refused', 'admitted');
-    const { publicArt, archaeology } = sources;
-
-    const refusing = await renamed('public-art', publicArt);
-
-    expect(asked(refusing.delta)).toEqual(['name']);
-    expect(await pointNames()).toEqual(['Cave of Altamira']);
-    expect(await pointers(ALTAMIRA)).toEqual({ [publicArt.id]: logs[publicArt.id], [archaeology.id]: null });
-  });
-
-  it('is asked by nobody, and kept as the point holds it, where no kind offers the place', async () => {
-    await altamira('refused', 'refused');
-    const { publicArt, archaeology } = sources;
-
-    for (const [key, source] of [['public-art', publicArt], ['archaeology', archaeology]] as const) {
-      const outcome = await renamed(key, source);
-      expect(asked(outcome.delta)).toEqual([]);
-    }
-    expect(await pointNames()).toEqual(['Cave of Altamira']);
-    expect(await pointers(ALTAMIRA)).toEqual({ [publicArt.id]: null, [archaeology.id]: null });
-  });
 });
 
 describe("a work's change on a refused membership (#2393)", () => {

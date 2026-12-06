@@ -98,7 +98,7 @@ beforeEach(async () => {
      VALUES ($1, $2, $3, '9491', 'auto', NOW())`,
     [SITE, unesco.kind_id, heritage],
   );
-  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage, components: true });
+  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
   componentRecord = (await pool.query<{ id: number }>(
     `SELECT rec.id FROM experience_parts p
        JOIN source_records rec ON rec.experience_id = p.part_id AND rec.whole_id = p.whole_id AND rec.source_id = 10

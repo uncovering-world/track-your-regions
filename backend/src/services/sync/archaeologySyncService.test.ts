@@ -26,7 +26,6 @@ vi.mock('./syncOrchestrator.js', () => ({
 }));
 vi.mock('./syncUtils.js', () => ({
   upsertExperienceRecord: vi.fn(),
-  upsertSingleLocation: vi.fn(),
 }));
 vi.mock('./wikidataCache.js', () => ({
   pruneExpired: vi.fn().mockResolvedValue(0),
@@ -113,7 +112,7 @@ vi.mock('./imageCredit.js', () => ({
 
 import { pool } from '../../db/index.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { admittedExternalIds } from './admission.js';
 import { worksShownByOtherSources } from './shownElsewhere.js';
 import {
@@ -146,7 +145,6 @@ const mockedAdmitted = admittedExternalIds as unknown as ReturnType<typeof vi.fn
 const mockedElsewhere = worksShownByOtherSources as unknown as ReturnType<typeof vi.fn>;
 const mockedWriter = upsertVenueTreasures as unknown as ReturnType<typeof vi.fn>;
 const mockedUpsert = upsertExperienceRecord as unknown as ReturnType<typeof vi.fn>;
-const mockedLocation = upsertSingleLocation as unknown as ReturnType<typeof vi.fn>;
 const mockedOsmDoor = qleverOsmDoor as unknown as ReturnType<typeof vi.fn>;
 const mockedOverpassDoor = overpassOsmDoor as unknown as ReturnType<typeof vi.fn>;
 const mockedFreshLayer = vi.mocked(freshLayerInPlace);
@@ -291,10 +289,7 @@ function wrote(experienceId = 8104): void {
     },
     nameSnapshot: 'British Museum',
     returnedFromMissing: false,
-  });
-  mockedLocation.mockResolvedValue({
-    unchanged: [1], needsAssignment: [], unoffered: 0,
-    delta: { added: [], withdrawn: [], returned: [], changed: [] },
+    groundMoved: false,
   });
 }
 
@@ -951,11 +946,10 @@ describe('what the archaeology run writes', () => {
       ...writing(), dryRun: true,
     });
 
-    expect(mockedLocation).not.toHaveBeenCalled();
     expect(mockedWriter).not.toHaveBeenCalled();
     // Undefined rather than an empty delta: a preview never asked the question
     // (ADR-0026), and 0 is the upsert's stand-in for a row that does not exist.
-    expect(result.contents).toEqual({ locations: undefined, treasures: undefined });
+    expect(result.contents).toEqual({ treasures: undefined });
     expect(result.experienceId).toBeNull();
   });
 });

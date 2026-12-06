@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { inscribedAreaSql } from '../../db/inscription.js';
-import { offeredLocationSql, placeOrPartOfferedSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { BASE_REACH_M, EXACT_DISTANCE_M, MIN_SIMILARITY, PROPOSAL_ROWS_SQL, WIDEST_REACH_M, candidatePairsSql, foldedNamesSql, reachSql, GENERIC_NAME_WORDS, MIN_WORD_LENGTH, pairingSentence } from './mergeProposalFinder.js';
 
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
@@ -20,24 +20,24 @@ describe('the pairs the rule finds', () => {
     expect(sql).not.toContain('prt.part_id = e.id');
   });
 
-  it('measures between the places\' offered, published points, on both sides of a pair', () => {
-    expect(sql).toContain(collapse(offeredLocationSql('el')));
-    expect(sql).toContain(collapse(publishedContentSql('el')));
-    expect(sql).toContain(collapse(offeredLocationSql('pb')));
-    expect(sql).toContain(collapse(publishedContentSql('pb')));
+  it('measures between the places\' pins, a place standing on both sides of a pair (#2652)', () => {
+    expect(sql).toContain(`${hasPinSql('e')} ), near_points AS (`);
+    expect(sql).toContain(`WHERE pb.id <> pa.place_id AND ${hasPinSql('pb')}`);
+    expect(sql).toContain(`${collapse(placeOrPartOfferedSql('e'))} AND ${hideLostSql('e')}`);
+    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain('min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m');
   });
 
   it('prefilters in degrees for the index, widening with the latitude, over the world by a pole and across the antimeridian, then tests the geography at the pair\'s reach', () => {
-    // Both arms read the near point's own column, so its spatial index answers either.
-    expect(sql).toContain('(ST_DWithin(pb.location, pa.location, pa.degrees) OR ST_DWithin(pb.location, pa.twin, pa.degrees))');
-    expect(sql).toContain('ST_Translate(el.location, CASE WHEN ST_X(el.location) >= 0 THEN -360 ELSE 360 END, 0) AS twin');
-    expect(sql).toContain('cos(radians(ST_Y(el.location)))');
+    // Both arms read the near place's own pin, so its spatial index answers either.
+    expect(sql).toContain('(ST_DWithin(pb.pin, pa.location, pa.degrees) OR ST_DWithin(pb.pin, pa.twin, pa.degrees))');
+    expect(sql).toContain('ST_Translate(e.pin, CASE WHEN ST_X(e.pin) >= 0 THEN -360 ELSE 360 END, 0) AS twin');
+    expect(sql).toContain('cos(radians(ST_Y(e.pin)))');
     expect(sql).toContain('>= 84 THEN 360');
     expect(sql).toContain('ST_DWithin(n.due_location::geography, n.other_location::geography, GREATEST(pd.reach_m, po.reach_m))');
   });
 
-  it('reads what the rule reads only of the places the near points hold (#2719)', () => {
+  it('reads what the rule reads only of the places the near pins stand for (#2719)', () => {
     expect(sql).toContain('WHERE e.id IN (SELECT n.due_id FROM near_points n UNION SELECT n.other_id FROM near_points n)');
   });
 
@@ -45,13 +45,13 @@ describe('the pairs the rule finds', () => {
     expect(sql).toContain('LEAST(n.due_id, n.other_id) AS place_a, GREATEST(n.due_id, n.other_id) AS place_b');
     expect(sql).toContain('GROUP BY LEAST(n.due_id, n.other_id), GREATEST(n.due_id, n.other_id)');
     // The whole pass reads each pair from its lower id.
-    expect(sql).toContain('AND pa.place_id < pb.experience_id');
+    expect(sql).toContain('AND pa.place_id < pb.id');
   });
 
   it('pairs again only the places named, reading a pair of two named places once (#2719)', () => {
     const scoped = collapse(candidatePairsSql('$1::int[]'));
     expect(scoped).toContain('WHERE e.id = ANY($1::int[]) AND e.merged_into_id IS NULL');
-    expect(scoped).toContain('AND (pa.place_id < pb.experience_id OR pb.experience_id <> ALL($1::int[]))');
+    expect(scoped).toContain('AND (pa.place_id < pb.id OR pb.id <> ALL($1::int[]))');
     expect(sql).not.toContain('$1');
   });
 

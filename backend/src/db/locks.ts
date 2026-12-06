@@ -115,10 +115,9 @@
  *   region refresh's, objects, then keys, then `whole_leaves` rows, and only
  *   it writes those rows. Its triggers fire before the region triggers on
  *   the same statement, and its keys are a superset of theirs, so the region
- *   refresh after it takes none out of order. Unlike the region refresh it
- *   follows a point's INSERT too (`trg_place_leaves_point_insert`), so every
- *   point insert takes its place's keys, and its wholes', inside the
- *   inserting writer's transaction. `createManualExperience` takes only its
+ *   refresh after it takes none out of order. It follows a record in a whole
+ *   (`trg_place_leaves_record_insert`), so every such record written takes
+ *   its place's keys, and its wholes', inside the writer's transaction. `createManualExperience` takes only its
  *   new place's key, which another place's refresh may hold; it can wait for
  *   it and never be half of a cycle, since nothing waits for a place that did
  *   not exist. The site's run (`writeExperienceLocations`) is the longest such

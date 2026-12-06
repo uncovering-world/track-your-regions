@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 import { getVisitedIds, markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
 import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experience/placesVisitController.js';
 import { markTreasureViewed } from '../controllers/experience/experienceTreasureController.js';
@@ -38,7 +39,6 @@ const WORLD_VIEW = 'Visits fixture world view (#2121)';
 const TRAVELLER = '00000000-0000-4000-8000-000000009431';
 const WORK = 'Q9431-visits-fixture-work';
 
-const points: Record<number, number[]> = {};
 let userId = 0;
 let workId = 0;
 
@@ -64,14 +64,18 @@ async function place(id: number, name: string, offered: boolean, lon: number | n
   }
 }
 
-async function point(placeId: number, lon: number): Promise<void> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     VALUES ($1, 'fixture point', 1, ST_SetSRID(ST_MakePoint($2, 41.1), 4326), 'auto') RETURNING id`,
-    [placeId, lon],
+/** The site list's records of its parts, read; the part relations follow them. */
+async function components(ids: number[]): Promise<void> {
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+     SELECT part, $1::int, 10, $1::int || '-00' || n, 'admitted', 'auto', NOW() FROM unnest($2::int[]) WITH ORDINALITY AS u(part, n)`,
+    [SITE, ids],
   );
-  points[placeId] = [...(points[placeId] ?? []), row.rows[0].id];
 }
+
+/** The site's list stops naming these parts, through their records' listing periods. */
+const unlisted = async (ids: number[]) =>
+  setListed(await recordIds('r.experience_id = ANY($1::int[]) AND r.whole_id = $2', [ids, SITE]), 'former');
 
 const traveller = () => ({ id: userId, role: 'user' }) as Express.User;
 const visit = (placeId: number) =>
@@ -104,7 +108,6 @@ async function states(): Promise<number[]> {
 
 beforeEach(async () => {
   await clear();
-  for (const key of Object.keys(points)) delete points[Number(key)];
   userId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
   )).rows[0].id;
@@ -113,14 +116,7 @@ beforeEach(async () => {
   await place(PART_A, 'A cathedral and museum (visits fixture)', true);
   await place(PART_B, 'A monastery (visits fixture)', false);
   await place(PART_C, 'A bridge (visits fixture)', false);
-  await point(PART_A, 44.70);
-  await point(PART_B, 44.71);
-  await point(PART_C, 44.72);
-  await pool.query(
-    `INSERT INTO experience_parts (whole_id, part_id, reason)
-     SELECT $1, part, 'curator' FROM unnest($2::int[]) AS part`,
-    [SITE, [PART_A, PART_B, PART_C]],
-  );
+  await components([PART_A, PART_B, PART_C]);
   await place(FOLDED_TWIN, 'The first part again (visits fixture)', false);
   await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [PART_A, FOLDED_TWIN]);
 
@@ -128,8 +124,6 @@ beforeEach(async () => {
   await place(CAST_WORK, 'A sculpture cast twice (visits fixture)', true, null);
   await place(CAST_A, 'Bilbao (visits fixture)', false);
   await place(CAST_B, 'Ottawa (visits fixture)', false);
-  await point(CAST_A, 2.93);
-  await point(CAST_B, -75.70);
   await pool.query(
     `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, part, 'copy' FROM unnest($2::int[]) AS part`,
     [CAST_WORK, [CAST_A, CAST_B]],
@@ -208,14 +202,14 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
   });
 
   it('marks only the places a reader is shown, never a part its source stopped listing', async () => {
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[PART_C][0]]);
+    await unlisted([PART_C]);
     const marked = await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
     expect(marked.placesMarked).toBe(2);
     expect(await held()).toEqual([PART_A, PART_B]);
   });
 
   it("keeps a visit on a part the traveller is not shown when the site's places are all unmarked", async () => {
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[PART_C][0]]);
+    await unlisted([PART_C]);
     await visit(PART_B);
     await visit(PART_C);
 
@@ -306,7 +300,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
   });
 
   it('reads a visit to a part since withdrawn as ? of the parts still offered, never 0 of them', async () => {
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[PART_C][0]]);
+    await unlisted([PART_C]);
     await visit(PART_C);
 
     expect(await counts()).toEqual({ [SITE]: { visited: null, total: 2 } });
@@ -318,10 +312,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
   it('gives a whole with no offered part, and a work cast more than once, no count', async () => {
     // No part a reader is shown, as none of Wudang's 45, which all wait for a
     // curator: here the source no longer lists them.
-    await pool.query(
-      'UPDATE experience_locations SET missing_since = NOW() WHERE experience_id = ANY($1::int[])',
-      [[PART_A, PART_B, PART_C]],
-    );
+    await unlisted([PART_A, PART_B, PART_C]);
     await visit(SITE);
     await visit(CAST_A);
 
@@ -336,9 +327,8 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect((await getExperience({ params: { id: SITE }, caller: undefined })).cast_group).toBe(false);
   });
 
-  it("sends a whole's offered leaves as its leaf_count, each place once however many points it holds", async () => {
-    // The Cave of Altamira's part holds its point twice.
-    await point(PART_A, 44.705);
+  it("sends a whole's offered leaves as its leaf_count, each place once however many records it holds", async () => {
+    // The cathedral is also a museum's place: two records, one place.
 
     expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
   });

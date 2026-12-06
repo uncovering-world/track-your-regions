@@ -50,7 +50,7 @@ beforeEach(async () => {
     { externalRef: '1011-001', name: 'Mother Cathedral of Echmiatsin', ...SHARED },
     { externalRef: '1011-003', name: 'Cemetery of Congregation', ...SHARED },
     { externalRef: '1011-007', name: 'A component to the whole minute', lon: 44.3, lat: 40.15 },
-  ], { syncLogId: null, sourceId: UNESCO, components: true });
+  ], { syncLogId: null, sourceId: UNESCO });
 });
 
 afterAll(async () => {

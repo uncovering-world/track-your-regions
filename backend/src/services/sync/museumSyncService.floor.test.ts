@@ -25,7 +25,6 @@ vi.mock('./syncOrchestrator.js', () => ({
 }));
 vi.mock('./syncUtils.js', () => ({
   upsertExperienceRecord: vi.fn(),
-  upsertSingleLocation: vi.fn(),
 }));
 vi.mock('./wikidataCache.js', () => ({
   pruneExpired: vi.fn().mockResolvedValue(0),
@@ -69,7 +68,7 @@ vi.mock('./imageCredit.js', () => ({
 import { pool } from '../../db/index.js';
 import { orchestrateSync } from './syncOrchestrator.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { collectTier1Museums } from './museum/pipeline.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import { syncMuseums } from './museumSyncService.js';
@@ -181,10 +180,7 @@ describe('the museum run and its floor', () => {
       },
       nameSnapshot: 'Louvre Museum',
       returnedFromMissing: false,
-    });
-    (upsertSingleLocation as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
-      unchanged: [1], needsAssignment: [], unoffered: 0,
-      delta: { added: [], withdrawn: [], returned: [], changed: [] },
+      groundMoved: false,
     });
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 42, onLocationsChanged: vi.fn(),
@@ -225,10 +221,7 @@ describe('the museum run and its floor', () => {
       },
       nameSnapshot: 'Louvre Museum',
       returnedFromMissing: false,
-    });
-    (upsertSingleLocation as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
-      unchanged: [1], needsAssignment: [], unoffered: 0,
-      delta: { added: [], withdrawn: [], returned: [], changed: [] },
+      groundMoved: false,
     });
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 42, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,

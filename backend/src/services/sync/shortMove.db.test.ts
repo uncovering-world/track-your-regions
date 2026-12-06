@@ -125,22 +125,6 @@ describe('a point a reader sees, moved a short way', () => {
     })]);
   });
 
-  it('leaves alone a point the run placed as adopted from another source (ADR-0137)', async () => {
-    await pool.query(
-      `UPDATE experience_location_placements SET adopted_ref = $2
-        WHERE location_id IN (SELECT id FROM experience_locations WHERE experience_id = $1)`,
-      [LYSICRATES, QID],
-    );
-    await writeExperienceLocations(
-      LYSICRATES, [{ externalRef: QID, name: null, ...ONTO_THE_MONUMENT }], { syncLogId: null, sourceId: archaeology },
-    );
-
-    // The arrival waits for a curator, and the adopted point stays where readers see it.
-    const [old, arrived] = await points();
-    expect(old).toMatchObject({ lon: STORED.lon, missing: false, moved_to: null });
-    expect(arrived).toMatchObject({ state: 'pending' });
-  });
-
   it('waits for a curator where the point moves 300 m', async () => {
     await writeExperienceLocations(
       LYSICRATES, [{ externalRef: QID, name: null, lon: STORED.lon, lat: STORED.lat + 0.0027 }],

@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 import { MEMBERSHIPS } from './membership.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
@@ -146,8 +147,15 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
     expect(listedInB.experiences.map(row => row.id)).toContain(MOUNTAIN);
   });
 
-  it("rewrites the whole's rows in the statement that withdraws a pond two levels down", async () => {
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[POND_B]]);
+  it("rewrites the whole's rows in the statement that withdraws a pond's record two levels down", async () => {
+    // A list's record of the pond in its spring group, then withdrawn from it (#2652).
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+       VALUES ($1, $2, 10, $3, 'admitted', 'auto', NOW())`,
+      [POND_B, SPRINGS, `${SPRINGS}-002`],
+    );
+    expect(await rows(MOUNTAIN)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [POND_B, SPRINGS]), 'former');
     // The pond still stands in B, and no reader is shown it there: the mountain
     // stays in B for a curator alone.
     expect(await rows(MOUNTAIN)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope']]);

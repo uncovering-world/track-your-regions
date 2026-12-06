@@ -12,7 +12,7 @@
 
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import type { PlaceGather } from './places/gather.js';
@@ -383,7 +383,7 @@ async function upsertMuseumExperience(
   museum: CollectedMuseum,
   context: SyncRunContext,
 ): Promise<{ experienceId: number; changeSet: ChangeSetResult; nameSnapshot: string;
-             returnedFromMissing: boolean; locations?: ContentsDelta }> {
+             returnedFromMissing: boolean }> {
   const details = museum.details!;
 
   // A fame measure over the works this pass placed, recorded on the venue and
@@ -406,7 +406,7 @@ async function upsertMuseumExperience(
   // Store remote Wikimedia URL directly (thumbnailing handled by frontend)
   const imageUrl = details.imageUrl || null;
 
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: MUSEUM_SOURCE_ID,
     externalId: museum.qid,
     name: details.museumLabel,
@@ -433,26 +433,13 @@ async function upsertMuseumExperience(
     admittedFor: museum.admittedFor ?? null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
-  // Undefined on a preview, which writes no point and so has none to report — as
-  // against an empty delta, which says the question was asked (ADR-0026).
-  let locations: ContentsDelta | undefined;
+  // The place holds the coordinate and the record its view of it (#1246);
+  // registered here rather than returned: `upsertVenueTreasures` runs after
+  // this and can throw, and a returned field would be lost with it while the
+  // place had already moved on disk.
+  if (groundMoved) context.onLocationsChanged(experienceId);
 
-  if (!context.dryRun) {
-    // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-    const written = await upsertSingleLocation(
-      experienceId, museum.qid, location?.lon ?? details.lon!, location?.lat ?? details.lat!,
-      { syncLogId: context.syncLogId, sourceId: MUSEUM_SOURCE_ID },
-    );
-    // Registered here rather than returned: `upsertVenueTreasures` runs after
-    // this and can throw, and a returned field would be lost with it while the
-    // point had already moved on disk.
-    if (written.needsAssignment.length > 0 || written.unoffered > 0) {
-      context.onLocationsChanged(experienceId);
-    }
-    locations = written.delta;
-  }
-
-  return { experienceId, changeSet, nameSnapshot, returnedFromMissing, locations };
+  return { experienceId, changeSet, nameSnapshot, returnedFromMissing };
 }
 
 /**
@@ -463,7 +450,7 @@ async function processMuseum(
   _progress: SyncProgress,
   context: SyncRunContext,
 ): Promise<ProcessItemResult> {
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, locations } =
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing } =
     await upsertMuseumExperience(museum, context);
 
   // Treasures hang off a row a preview never wrote. The floor's verdict goes
@@ -493,10 +480,8 @@ async function processMuseum(
     nameSnapshot,
     changeSet,
     returnedFromMissing,
-    // Both kinds a museum holds, from the two writers that touched them. The
-    // recorder drops whichever did nothing, so a venue that only gained a
-    // painting carries no points key at all.
-    contents: { locations, treasures },
+    // The works a museum holds; the recorder drops the key where the writer did nothing.
+    contents: { treasures },
   };
 }
 

@@ -25,11 +25,9 @@ vi.mock('./syncOrchestrator.js', () => ({
   getSyncStatus: vi.fn(),
   cancelSync: vi.fn(),
 }));
-vi.mock('./locationWriter.js', () => ({ writeExperienceLocations: vi.fn() }));
 vi.mock('../../db/castWriter.js', () => ({ writeCasts: vi.fn() }));
 vi.mock('./syncUtils.js', () => ({
   upsertExperienceRecord: vi.fn(),
-  upsertSingleLocation: vi.fn(),
 }));
 vi.mock('./wikidataCache.js', () => ({
   pruneExpired: vi.fn().mockResolvedValue(0),
@@ -154,8 +152,7 @@ vi.mock('./imageCredit.js', () => ({
 import { pool } from '../../db/index.js';
 import { orchestrateSync } from './syncOrchestrator.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
-import { writeExperienceLocations } from './locationWriter.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { writeCasts } from '../../db/castWriter.js';
 import { withCache } from './wikidataCache.js';
 import { classifyPublicArt, monumentCategoryCandidates, PUBLIC_ART_KIND, streetArtCandidates } from './publicArt/pipeline.js';
@@ -181,7 +178,6 @@ const mockedOrchestrate = orchestrateSync as unknown as ReturnType<typeof vi.fn>
 const mockedGather = gatherPlaces as unknown as ReturnType<typeof vi.fn>;
 const mockedCollect = classifyPublicArt as unknown as ReturnType<typeof vi.fn>;
 /** A write that changed no point. */
-const NO_DELTA = { added: [], withdrawn: [], returned: [], changed: [] };
 /** Public art's share of the gather; the classification is what the tests say. */
 const SHARE = { trees: {}, pool: new Map(), facts: new Map(), containers: new Map() };
 const GATHERED = {
@@ -227,9 +223,8 @@ beforeEach(() => {
   placeContents.write.mockResolvedValue(undefined);
   mockedUpsert.mockResolvedValue({
     experienceId: 7, changeSet: { changeType: 'unchanged' }, nameSnapshot: 'Freedom Monument', returnedFromMissing: false,
+    groundMoved: false,
   });
-  (upsertSingleLocation as unknown as ReturnType<typeof vi.fn>)
-    .mockResolvedValue({ needsAssignment: [], unoffered: 0, delta: {} });
   vi.mocked(writeCasts).mockResolvedValue({ standing: [], left: [] });
 });
 
@@ -505,7 +500,7 @@ describe('public art in the place pass', () => {
     expect(fetched.withdrawalSkippedReason).toBe('placed 0 of the 7 works');
     const result = await config.processItem(landmark(), progress(), context);
     expect(placeContents.write).toHaveBeenCalledWith(7, 'Q337179', context, expect.any(Map));
-    expect(result.contents).toEqual({ locations: {}, treasures: works });
+    expect(result.contents).toEqual({ treasures: works });
 
     vi.clearAllMocks();
     const monuments = await configOf({}, 6);
@@ -533,11 +528,7 @@ describe('public art in the place pass', () => {
     // not clear Public art's question either.
   });
 
-  it('writes a work cast more than once as a whole of its casts, each a place at its own point (ADR-0232 decision 4)', async () => {
-    const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
-    mockedWrite.mockImplementation(async (id: number) => ({
-      unchanged: 0, needsAssignment: id === 7 ? [] : [id], unoffered: 0, delta: { ...NO_DELTA, added: id === 7 ? [] : [`cast ${id}`] },
-    }));
+  it('writes a work cast more than once as a whole of its casts, each a place at its own coordinate (ADR-0232 decision 4)', async () => {
     // Maman: the kept point is Minato's, the casts stand on three continents; London's cast left Wikidata's list.
     const casts = [
       { key: 'Q180887$ottawa', name: 'Ottawa', lat: 45.429333, lon: -75.697277 },
@@ -545,8 +536,10 @@ describe('public art in the place pass', () => {
       { key: 'Q180887$minato', name: 'Minato', lat: 35.6610104, lon: 139.7296602 },
     ];
     vi.mocked(writeCasts).mockResolvedValue({
-      // Ottawa's cast held a place already; Bilbao's and Minato's are new.
-      standing: casts.map((cast, i) => ({ key: cast.key, name: cast.name, lat: cast.lat, lon: cast.lon, placeId: 70 + i, created: i > 0 })),
+      // Ottawa's cast held a place already and stayed where it was; Bilbao's and Minato's are new.
+      standing: casts.map((cast, i) => ({
+        key: cast.key, name: cast.name, lat: cast.lat, lon: cast.lon, placeId: 70 + i, created: i > 0, moved: i > 0,
+      })),
       left: [73],
     });
     const config = await configOf();
@@ -565,19 +558,11 @@ describe('public art in the place pass', () => {
     expect(params.locationIsAnchor).toBeUndefined();
     expect([params.lat, params.lon]).toEqual([35.6610104, 139.7296602]);
     expect(writeCasts).toHaveBeenCalledWith(7, casts, { syncLogId: 9, sourceId: 3 });
-    // Each cast's one point, under its key, on its own place; the cast that left
-    // and the work itself hold none.
-    expect(upsertSingleLocation).not.toHaveBeenCalled();
-    expect(mockedWrite.mock.calls).toEqual([
-      [70, [{ name: 'Ottawa', externalRef: 'Q180887$ottawa', lon: -75.697277, lat: 45.429333 }], { syncLogId: 9, sourceId: 3 }],
-      [71, [{ name: 'Bilbao', externalRef: 'Q180887$bilbao', lon: -2.932958, lat: 43.269189 }], { syncLogId: 9, sourceId: 3 }],
-      [72, [{ name: 'Minato', externalRef: 'Q180887$minato', lon: 139.7296602, lat: 35.6610104 }], { syncLogId: 9, sourceId: 3 }],
-      [73, [], { syncLogId: 9, sourceId: 3 }],
-      [7, [], { syncLogId: 9, sourceId: 3 }],
-    ]);
-    // A cast placed anew places the work again, which shows its points.
-    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual(expect.arrayContaining([70, 71, 72, 73, 7]));
-    expect(outcome.contents?.locations?.added).toEqual(['cast 70', 'cast 71', 'cast 72', 'cast 73']);
+    // A cast placed anew is placed, and the work with it, since a whole is
+    // placed by its leaves; Ottawa's, which did not move, is not.
+    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat().sort()).toEqual([7, 71, 72]);
+    // No stored point is reported: a cast is a place at its coordinate.
+    expect(outcome.contents).toBeUndefined();
     // The casts given a place this run, which the run counts as created (#2790).
     expect(outcome.castsCreated).toEqual([
       { experienceId: 71, externalId: 'Q180887$bilbao', name: 'Bilbao' },
@@ -585,12 +570,9 @@ describe('public art in the place pass', () => {
     ]);
   });
 
-  it('writes the one cast left as a place of its own too: a work cast more than once, however few the catalogue holds', async () => {
-    // The Gates of Hell: the one cast Wikidata names a point of stands at Heimplatz, Zurich.
-    const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
-    mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [], unoffered: 0, delta: NO_DELTA });
+  it('places the work again when a cast left it, though none moved', async () => {
     const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480 };
-    vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80, created: false }], left: [] });
+    vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80, created: false, moved: false }], left: [81] });
     const config = await configOf();
     await config.fetchItems(progress(), []);
     const context: SyncRunContext = {
@@ -600,10 +582,26 @@ describe('public art in the place pass', () => {
       qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, casts: [cast],
     }), progress(), context);
 
-    expect(mockedWrite.mock.calls.map(call => call[0])).toEqual([80, 7]);
-    expect(upsertSingleLocation).not.toHaveBeenCalled();
+    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual([7]);
     // Its place stood before this run: nothing created.
     expect(outcome.castsCreated).toBeUndefined();
+  });
+
+  it('places a work standing in one place again only where its ground moved', async () => {
+    const config = await configOf();
+    await config.fetchItems(progress(), []);
+    const context: SyncRunContext = {
+      dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
+    };
+    await config.processItem(landmark(), progress(), context);
+    expect(context.onLocationsChanged).not.toHaveBeenCalled();
+
+    mockedUpsert.mockResolvedValueOnce({
+      experienceId: 7, changeSet: { changeType: 'updated' }, nameSnapshot: 'Freedom Monument', returnedFromMissing: false,
+      groundMoved: true,
+    });
+    await config.processItem(landmark(), progress(), context);
+    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual([7]);
   });
 });
 
