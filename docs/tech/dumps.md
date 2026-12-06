@@ -1322,15 +1322,26 @@ command line.
    layer keeps its members as points, so Bremen's Town Hall and Roland, whose
    number only its site relation carries, stays a pin (#2742). A record the
    kind refuses holds none, unless another kind admits its place: then it is
-   left out of the statement and keeps the outline last read (ADR-0236). Then
-   every place showing an outline, whichever source's, and every place an
-   outline placed before is placed again (`placedByOutlines`), so a place
+   left out of the statement and keeps the outline last read (ADR-0236). A
+   serial site holds none: its areas are its parts'. A second statement
+   writes each part's outline onto its record in its site
+   (`readPartOutlines`, `services/sync/osm/partOutlines.ts`, ADR-0242), by
+   the order of trust `docs/tech/experiences.md` § A serial site's parts'
+   outlines gives, moves a part an area names by its reference and its item
+   onto that area (`followTheirPoints`, each site under its lock), and reads
+   the parts again while a read changes one, up to `PART_READ_PASSES`, so a
+   part freed by its neighbour's own outline is outlined in the same build;
+   on build 85 one read takes about 5 s. Then
+   every place showing an outline, whichever source's, every place an
+   outline placed before and every part that followed is placed again
+   (`placedByOutlines`), so a place
    whose shown outline passed to another source's is among them: the
    outlines commit first and the world views are placed one after another,
    so a build stopped anywhere in between leaves the next build to place
    them. The summary says how
-   many sites and squares hold an outline, how many changed and how many places
-   were placed; a failure is a note, and the layer stays.
+   many sites and squares hold an outline, how many parts of serial sites do,
+   how many of each changed and how many places were placed; a failure is a
+   note, and the layer stays.
 
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes

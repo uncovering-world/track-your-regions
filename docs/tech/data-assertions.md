@@ -316,6 +316,19 @@ until it keeps them whole (#2742): Bremen's Town Hall and Roland, whose relation
 16138006 groups the Roland and the Town Hall, among 180 sites on the development
 layer on 2026-12-02.
 
+`part-outline-held` (`outlineAssertions.ts`) is a number to watch as well: the
+parts of serial World Heritage sites that hold no outline because the area that
+would be theirs is no single part's to take (ADR-0242 decision 4,
+`PART_OUTLINES_HELD_SQL` in `services/sync/osm/partOutlines.ts`). Each row names
+the part, the object and why: `several`, an area holding the pins of several
+parts, as Pompeii's way 26707240 holds the Villa dei Misteri's; or `far`, an area
+carrying one of the part's two ids over 1 km from it, as way 169651622 carrying
+one of Cité de Rimbert's. A curator's card for answering them belongs to #2181;
+until then the part stays a pin. On the development layer of build 85, 252 parts
+of 58 sites on 2026-12-06: 186 `several`, 68 `far`. A site's polygon refused for
+its size against the part's own item or the property (ADR-0242 decision 2) is not
+listed: the part takes its item's area by itself where one is near.
+
 `place-regions-out-of-step` (`unplacedAssertions.ts`) holds a place's
 region rows to what its ground gives (ADR-0197, ADR-0207, ADR-0232 decision 5). Nothing writes a place's
 automatic rows of `experience_regions` but `refresh_place_regions()`, which

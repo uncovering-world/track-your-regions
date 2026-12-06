@@ -480,6 +480,19 @@
       "floor": true
     },
     {
+      "id": "serial-whole-outline",
+      "what": "a serial whole's own outline drawn under its parts' pins (ADR-0239 decision 3); a serial site holds no outline, each part holds its own on its record in the site (ADR-0242)",
+      "names": [
+        "whole_outline_zoom",
+        "drawsItsGroundSql",
+        "StandingGround",
+        "standsOnGround"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "retired"
+    },
+    {
       "id": "visit-tables",
       "what": "three visit tables; one visit table with its trips (visits, visit_trips in the reference model)",
       "names": [
