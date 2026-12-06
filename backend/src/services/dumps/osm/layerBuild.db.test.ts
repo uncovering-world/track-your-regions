@@ -263,9 +263,9 @@ describe('buildLayer (#1437)', () => {
     ]);
     const work = join(dir, 'osm-layer-cut');
     // One extract of the polygon around the items' points, its ways whole, then its highways and places: never a list of names in tags-filter.
-    expect(calls[4]).toEqual(['osmium', 'extract', '-p', join(work, 'near-streets.geojson'), '-s', 'complete_ways', join(dir, 'planet-current.osm.pbf'),
+    expect(calls[4]).toEqual(['osmium', 'extract', '-p', join(work, 'near-streets.geojson'), '-s', 'smart', join(dir, 'planet-current.osm.pbf'),
       '-o', join(work, 'near-streets.osm.pbf'), '--output-format=pbf,pbf_compression=lz4', '--overwrite']);
-    expect(calls[5]).toEqual(['osmium', 'tags-filter', join(work, 'near-streets.osm.pbf'), 'w/highway', 'w/place',
+    expect(calls[5]).toEqual(['osmium', 'tags-filter', join(work, 'near-streets.osm.pbf'), 'w/highway', 'w/place', 'r/highway', 'r/place',
       '-o', join(work, 'street-ways.osm.pbf'), '--output-format=pbf,pbf_compression=lz4', '--overwrite']);
     expect(calls[6]).toEqual(expect.arrayContaining([join(work, 'selected.osm.pbf'), join(work, 'linked.osm.pbf'), join(work, 'street-ways.osm.pbf')]));
     expect(await rows("SELECT osm_id, street_item, GeometryType(geom) AS geom FROM osm_objects WHERE street_item IS NOT NULL ORDER BY osm_id")).toEqual([

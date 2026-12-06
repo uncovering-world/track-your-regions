@@ -12,8 +12,8 @@
  *    the nodes and members they are drawn from (`layerSelection.ts`);
  * 2. cuts every object the catalogue names with `osmium getid -r`, with what
  *    it is drawn from, so a linked object is kept whatever its tags
- *    (decision 3), and the highway and place ways near the points of Squares &
- *    streets' candidates (`layerStreets.ts`, ADR-0194), and merges the three;
+ *    (decision 3), and the highway and place ways and relations near the
+ *    points of Squares & streets' candidates (`layerStreets.ts`, ADR-0194), and merges the three;
  * 3. loads the cut through the flex style (`layer.lua`) into the `_next` copy,
  *    with osm2pgsql's node store in the database and dropped after the load;
  * 4. indexes the copy and swaps it in with the planet's replication timestamp,
@@ -87,7 +87,7 @@ const CUT_DIRECTORY = 'osm-layer-cut';
 /** The street items the flex style reads, written in the cut's directory (`streetsFile`). */
 const STREETS_FILE = 'streets.txt';
 
-/** The highway and place ways near the street items' points, merged into the load. */
+/** The highway and place ways and relations near the street items' points, merged into the load. */
 const STREET_WAYS = 'street-ways.osm.pbf';
 
 /** How many of the gone objects' ids a build's note names. */
@@ -134,11 +134,11 @@ interface Cut {
 /** One part of the cut, run side by side with the others; `osmium getid`'s answer is the one read after. */
 type CutPart = (each: AbortSignal) => Promise<ToolResult | null>;
 
-/** The cut of the street lines (ADR-0194): the planet's ways within the polygon around the items' points, whole, then its highway and place ways. */
+/** The cut of the street lines (ADR-0194): the planet's ways within the polygon around the items' points, whole, then its highway and place ways and relations. */
 function streetWaysCut(planet: string, polygon: string, work: string): CutPart {
   const near = join(work, 'near-streets.osm.pbf');
   return async (each) => {
-    // Complete ways: a street matched by name that runs past the cells keeps its whole line, not the stretch inside them.
+    // `STREET_WAYS_CUT.strategy` (`smart`): a street matched by name keeps its whole line past the cells, and a multipolygon every ring.
     await runTool(OSMIUM, ['extract', '-p', polygon, '-s', STREET_WAYS_CUT.strategy, planet, '-o', near, OSMIUM_OUTPUT, '--overwrite'], { signal: each });
     await runTool(OSMIUM, ['tags-filter', near, ...STREET_WAYS_CUT.filter, '-o', join(work, STREET_WAYS), OSMIUM_OUTPUT, '--overwrite'], { signal: each });
     await rm(near, { force: true });
@@ -161,9 +161,10 @@ function goneCount(found: ToolResult, options: LayerBuildOptions): number {
 /**
  * Cut the layer's objects from `planet` into `work`: the selected objects
  * (`osmium tags-filter`), the objects the catalogue names (`osmium getid -r`,
- * with what they are drawn from) and the highway and place ways near a
- * street item's point (`osmium extract -s complete_ways` of `streetArea`,
- * which reads the planet twice, then a `tags-filter` of that small cut),
+ * with what they are drawn from) and the highway and place ways and
+ * relations near a street item's point (`osmium extract -s smart` of
+ * `streetArea`, which reads the planet three times, then a `tags-filter` of
+ * that small cut),
  * merged into one file. The parts run side by side, so their reads overlap
  * rather than add up (10.8 and 6 minutes one after the other on the first
  * build for the first two).
