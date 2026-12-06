@@ -268,6 +268,8 @@ describe("a curator's hand on a place in a region", () => {
   const params = { id: CAPITOLINE, regionId: LAZIO };
 
   it('records where the place stood before it was placed there, and before it was taken out', async () => {
+    // A hand placement needs a region with ground (#2652): Lazio drawn as an outline.
+    await pool.query('UPDATE regions SET geom = ST_Multi(ST_MakeEnvelope(11.4, 40.8, 14.0, 42.9, 4326)) WHERE id = $1', [LAZIO]);
     await assignExperienceToRegion({
       params: { id: CAPITOLINE }, body: { regionId: LAZIO, reasonCode: 'other', note: 'its Lazio branch' }, caller: caller(),
     });

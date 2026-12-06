@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { deleteRegions, inRegionTransaction, lockSubtree, restoreRegions, setRegionName } from './regionWriter.js';
+import { deleteRegions, inRegionTransaction, lockSubtree, restoreRegions, retireRegions, setRegionName } from './regionWriter.js';
 
 /**
  * The region writer's transaction and locks (#689), executed against
@@ -80,7 +80,7 @@ describe('inRegionTransaction', () => {
   it('leaves nothing of a change that fails part-way', async () => {
     await expect(inRegionTransaction(async (tx) => {
       await setRegionName(tx, PAPHOS, 'Pafos');
-      await deleteRegions(tx, [POLIS]);
+      await deleteRegions(tx, await retireRegions(tx, [POLIS], { act: 'deleted', landHanded: false, decidedBy: null }));
       throw new Error('the next statement failed');
     })).rejects.toThrow('the next statement failed');
 
@@ -96,7 +96,9 @@ describe('restoreRegions', () => {
       { id: PAPHOS, name: 'Paphos', parent_region_id: 9910, is_leaf: true, world_view_id: WORLD_VIEW_ID },
       { id: 9910, name: 'Pafos District', parent_region_id: WEST, is_leaf: false, world_view_id: WORLD_VIEW_ID },
     ];
-    await inRegionTransaction((tx) => deleteRegions(tx, [PAPHOS]));
+    await inRegionTransaction(async (tx) => deleteRegions(
+      tx, await retireRegions(tx, [PAPHOS], { act: 'deleted', landHanded: false, decidedBy: null }),
+    ));
 
     await inRegionTransaction((tx) => restoreRegions(tx, snapshot));
 

@@ -16,7 +16,7 @@ import {
   undoEntries,
 } from './wvImportUtils.js';
 import {
-  beginRegionTransaction, deleteRegions, invalidateRegionGeometry, lockSubtree, moveChildRegions, type RegionTx,
+  beginRegionTransaction, deleteRegions, invalidateRegionGeometry, lockSubtree, moveChildRegions, retireRegions, type RegionTx,
 } from '../../db/regionWriter.js';
 import { moveMembersToRegion, syncImportMatchStatus } from '../worldView/helpers.js';
 import { runSimplifyHierarchy } from './wvImportSimplifyShared.js';
@@ -138,7 +138,9 @@ async function copyChildImportStateToParent(
 }
 
 export async function mergeChildIntoParent(
-  { params: { worldViewId }, body: input }: { params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema> },
+  { params: { worldViewId }, body: input, caller }: {
+    params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema>; caller: Express.User;
+  },
 ): Promise<ChildMerged> {
   const { regionId } = input;
   console.log(`[WV Import] POST /matches/${worldViewId}/merge-child — regionId=${regionId}`);
@@ -159,8 +161,10 @@ export async function mergeChildIntoParent(
     }
 
     // Verify exactly 1 child
+    // Under the child's lock, so a reparent of it cannot land between this
+    // read and the merge: its members and its placements go to one parent.
     const children = await client.query(
-      'SELECT id, name FROM regions WHERE parent_region_id = $1 AND world_view_id = $2',
+      'SELECT id, name FROM regions WHERE parent_region_id = $1 AND world_view_id = $2 FOR UPDATE',
       [regionId, worldViewId],
     );
     if (children.rows.length !== 1) {
@@ -170,11 +174,15 @@ export async function mergeChildIntoParent(
     const childId = children.rows[0].id as number;
     const childName = children.rows[0].name as string;
 
+    // Read before its members move: a hand placement in the child moves to
+    // the parent with the change, plainly where the two hold the same bricks
+    // (ADR-0219 decision 7).
+    const retiring = await retireRegions(tx, [childId], { act: 'merged', landHanded: true, decidedBy: caller.id });
     await moveChildDataToParent(tx, regionId, childId);
     await copyChildImportStateToParent(tx, regionId, childId);
 
     // Delete the child (CASCADE handles region_import_state, suggestions, map_images)
-    await deleteRegions(tx, [childId]);
+    await deleteRegions(tx, retiring);
 
     // The parent absorbed the child's members and grandchildren. The
     // grandchildren changed parents but kept every member they had, so their
@@ -202,9 +210,10 @@ export async function mergeChildIntoParent(
  * If reparentChildren=false, the entire branch (all descendants) is deleted.
  */
 export async function removeRegionFromImport(
-  { params: { worldViewId }, body: { regionId, reparentChildren, reparentDivisions } }: {
+  { params: { worldViewId }, body: { regionId, reparentChildren, reparentDivisions }, caller }: {
     params: z.output<typeof worldViewIdParamSchema>;
     body: z.output<typeof wvImportRemoveRegionSchema>;
+    caller: Express.User;
   },
 ): Promise<RegionRemoved> {
   console.log(`[WV Import] POST /matches/${worldViewId}/remove-region — regionId=${regionId}, reparentChildren=${reparentChildren}, reparentDivisions=${reparentDivisions ?? false}`);
@@ -215,8 +224,9 @@ export async function removeRegionFromImport(
     const tx = await beginRegionTransaction(client);
 
     // Verify region belongs to this world view
+    // Locked, so the parent its members, children and placements go to is the one read here.
     const region = await client.query(
-      'SELECT id, name, parent_region_id FROM regions WHERE id = $1 AND world_view_id = $2',
+      'SELECT id, name, parent_region_id FROM regions WHERE id = $1 AND world_view_id = $2 FOR UPDATE',
       [regionId, worldViewId],
     );
     if (region.rows.length === 0) {
@@ -225,6 +235,24 @@ export async function removeRegionFromImport(
 
     const regionName = region.rows[0].name as string;
     const parentRegionId = region.rows[0].parent_region_id as number | null;
+
+    // The branch that goes with the region unless its children move up,
+    // locked so it is the branch that goes, and read before anything moves: a
+    // hand placement on it moves with the change (ADR-0219 decision 7).
+    const descendantIds = reparentChildren ? [] : (await lockSubtree(tx, [regionId], false)).map((row) => row.id);
+    // Its land goes to the parent where its divisions do, or where it holds
+    // none and its children, moving up, carry all of it; and nothing under it
+    // is lost with it: its children moved up, or none to lose (a leaf).
+    const throughChildren = reparentChildren && !reparentDivisions && (await client.query<{ only: boolean }>(
+      `SELECT NOT EXISTS (SELECT 1 FROM region_members WHERE region_id = $1)
+              AND EXISTS (SELECT 1 FROM regions WHERE parent_region_id = $1) AS only`, [regionId],
+    )).rows[0]?.only === true;
+    const retiring = await retireRegions(tx, [...descendantIds, regionId], {
+      act: 'deleted',
+      landHanded: parentRegionId != null && (Boolean(reparentDivisions) || throughChildren)
+        && (reparentChildren || descendantIds.length === 0),
+      decidedBy: caller.id,
+    });
 
     // Move divisions to parent if requested (before deleting the region)
     let divisionsReparented = 0;
@@ -238,7 +266,7 @@ export async function removeRegionFromImport(
       const childrenReparented = await moveChildRegions(tx, regionId, parentRegionId, worldViewId);
 
       // Delete the region itself (CASCADE cleans up region_import_state, suggestions, map_images, members)
-      await deleteRegions(tx, [regionId]);
+      await deleteRegions(tx, retiring);
 
       // The parent lost a child and gained its children, and may have gained
       // its divisions as well. The children that moved up kept their own
@@ -252,16 +280,8 @@ export async function removeRegionFromImport(
       return { removed: true, regionName, childrenReparented, divisionsReparented };
     }
 
-    // Delete the entire branch, locked first so it is the branch that goes
-    const descendantIds = (await lockSubtree(tx, [regionId], false)).map((row) => row.id);
-
-    if (descendantIds.length > 0) {
-      // Delete descendants (CASCADE handles related tables)
-      await deleteRegions(tx, descendantIds);
-    }
-
-    // Delete the region itself
-    await deleteRegions(tx, [regionId]);
+    // Delete the entire branch (CASCADE handles related tables)
+    await deleteRegions(tx, retiring);
 
     // The whole branch is gone, so the parent covers less than it did.
     if (parentRegionId != null) await invalidateRegionGeometry(tx, parentRegionId);
@@ -283,7 +303,9 @@ export async function removeRegionFromImport(
  * POST /api/admin/wv-import/matches/:worldViewId/dismiss-children
  */
 export async function dismissChildren(
-  { params: { worldViewId }, body: input }: { params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema> },
+  { params: { worldViewId }, body: input, caller }: {
+    params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema>; caller: Express.User;
+  },
 ): Promise<ChildrenDismissed> {
   const { regionId } = input;
   console.log(`[WV Import] POST /matches/${worldViewId}/dismiss-children — regionId=${regionId}`);
@@ -309,6 +331,7 @@ export async function dismissChildren(
     if (descendantIds.length === 0) {
       throw badRequest('Region has no children to dismiss');
     }
+    const retiring = await retireRegions(tx, descendantIds, { act: 'deleted', landHanded: false, decidedBy: caller.id });
 
     // Snapshot for undo: parent import state + members, all descendant regions + import state + suggestions + members
     const parentImportStateResult = await client.query(
@@ -354,7 +377,7 @@ export async function dismissChildren(
 
     // Delete every descendant region
     // CASCADE deletes region_import_state, region_match_suggestions, region_map_images
-    await deleteRegions(tx, descendantIds);
+    await deleteRegions(tx, retiring);
 
     // Update parent: if it has its own divisions, keep them and mark as matched;
     // otherwise clear to no_candidates so the user can re-match at this level.
@@ -414,7 +437,9 @@ export async function dismissChildren(
  * POST /api/admin/wv-import/matches/:worldViewId/prune-to-leaves
  */
 export async function pruneToLeaves(
-  { params: { worldViewId }, body: input }: { params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema> },
+  { params: { worldViewId }, body: input, caller }: {
+    params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema>; caller: Express.User;
+  },
 ): Promise<DescendantsPruned> {
   const { regionId } = input;
   console.log(`[WV Import] POST /matches/${worldViewId}/prune-to-leaves — regionId=${regionId}`);
@@ -457,6 +482,7 @@ export async function pruneToLeaves(
     }
 
     const grandDescIds = grandDescendants.map(r => r.id);
+    const retiring = await retireRegions(tx, grandDescIds, { act: 'pruned', landHanded: false, decidedBy: caller.id });
 
     // Snapshot for undo
     const descRegionsResult = await client.query(
@@ -488,7 +514,7 @@ export async function pruneToLeaves(
     );
 
     // Delete the grandchildren and everything below them
-    await deleteRegions(tx, grandDescIds);
+    await deleteRegions(tx, retiring);
 
     // The children that lost descendants, and only those: it is their unions
     // that changed rather than the pruned region's own -- and clearing a child

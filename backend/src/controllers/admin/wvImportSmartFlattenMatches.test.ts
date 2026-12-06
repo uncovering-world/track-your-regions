@@ -69,8 +69,9 @@ const POOL: Array<[RegExp, Row[]]> = [
   [/COUNT\(\*\) AS cnt/, [{ cnt: '1' }]],
 ];
 
+/** An admin's request: a region change records who decided it (#2652). */
 function makeReq(): AuthenticatedRequest {
-  return { params: { worldViewId: '31' }, body: { regionId: GERMANY } } as unknown as AuthenticatedRequest;
+  return { params: { worldViewId: '31' }, body: { regionId: GERMANY }, user: { id: 1, role: 'admin' } } as unknown as AuthenticatedRequest;
 }
 
 function makeRes(): Response & { _body?: unknown } {

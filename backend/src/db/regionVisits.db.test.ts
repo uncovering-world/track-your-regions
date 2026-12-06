@@ -105,6 +105,8 @@ describe('a visited region', () => {
     const req = {
       params: { regionId: String(EUROPE_ID) },
       query: { moveChildrenToParent: 'true' },
+      // The admin's edit is recorded with who decided it (#2652); the traveller stands in.
+      user: { id: userId, role: 'admin' },
     } as unknown as Request;
     const res = answer();
     await answerRoute(deleteRegionRoute, req, res);

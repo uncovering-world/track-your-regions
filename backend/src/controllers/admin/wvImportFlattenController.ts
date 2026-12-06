@@ -23,7 +23,7 @@ import {
   type SuggestionSnapshot,
   undoEntries,
 } from './wvImportUtils.js';
-import { beginRegionTransaction, deleteRegions, invalidateRegionGeometry, lockSubtree } from '../../db/regionWriter.js';
+import { beginRegionTransaction, deleteRegions, invalidateRegionGeometry, lockSubtree, retireRegions } from '../../db/regionWriter.js';
 import type { AreaGeometry } from '../../api/responses/regions.js';
 import {
   ChildrenCollapsed, ChildrenGrouped, FlattenPreviewResult, SmartFlattenResult,
@@ -282,7 +282,7 @@ async function flattenPreviewOf(
  * descendants, in one transaction, keeping an undo entry.
  */
 async function absorbDescendants(
-  worldViewId: number, regionId: number, descendantIds: number[], matches: readonly DescendantMatch[],
+  worldViewId: number, regionId: number, descendantIds: number[], matches: readonly DescendantMatch[], decidedBy: number,
 ): Promise<FlattenDone> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -349,6 +349,17 @@ async function absorbDescendants(
       );
     }
 
+    // Read once the region holds what it absorbs and before the descendants
+    // lose their members: a hand placement on a descendant moves to the region
+    // with the change, plainly where the two hold the same bricks (ADR-0219
+    // decision 7).
+    // Every division absorbed may be new ground for the region and those
+    // above it: one the plan matched to a descendant that had none, and one a
+    // descendant held only a cut of, which the region now holds whole.
+    const retiring = await retireRegions(tx, descendantIds, {
+      act: 'flattened', landHanded: true, gainedDivisions: uniqueDivisionIds, decidedBy,
+    });
+
     // Delete descendant members first
     await client.query(
       'DELETE FROM region_members WHERE region_id = ANY($1)',
@@ -356,7 +367,7 @@ async function absorbDescendants(
     );
 
     // Delete every descendant
-    await deleteRegions(tx, descendantIds);
+    await deleteRegions(tx, retiring);
 
     // Update parent status
     await client.query(
@@ -464,7 +475,9 @@ export async function smartFlattenPreview(
  * POST /api/admin/wv-import/matches/:worldViewId/smart-flatten
  */
 export async function smartFlatten(
-  { params: { worldViewId }, body: input }: { params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema> },
+  { params: { worldViewId }, body: input, caller }: {
+    params: z.output<typeof worldViewIdParamSchema>; body: z.output<typeof wvImportRegionIdSchema>; caller: Express.User;
+  },
 ): Promise<SmartFlattenResult> {
   const { regionId } = input;
   console.log(`[WV Import] POST /matches/${worldViewId}/smart-flatten — regionId=${regionId}`);
@@ -508,7 +521,7 @@ export async function smartFlatten(
     const { matches, stillUnmatched } = await planDescendantMatches(descendants.rows);
     body = stillUnmatched.length > 0
       ? { blocked: true, unmatched: stillUnmatched }
-      : await absorbDescendants(worldViewId, regionId, descendantIds, matches);
+      : await absorbDescendants(worldViewId, regionId, descendantIds, matches, caller.id);
   } catch (err) {
     // absorbDescendants has rolled back; a visited descendant is errorHandler's
     // 409, not this handler's 500 with the driver's text (#764).
