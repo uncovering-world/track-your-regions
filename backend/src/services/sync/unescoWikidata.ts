@@ -43,12 +43,21 @@ export interface SitePicture {
   ref: string;
   /** Every picture the item that gave it carries at its best rank, `url` among them (#1778). */
   itemPictures: string[];
+  /** The Wikidata item whose `P18` it is (`Q677659`), which a curator's card names as where it was read (#2695). */
+  item?: string;
 }
 
 export interface SiteFacts {
   /** The English Wikipedia article about the property itself. */
   article: string | null;
+  /** The Wikidata item whose English sitelink `article` is, which a curator's card names (#2695). */
+  articleItem?: string;
   picture: SitePicture | null;
+  /**
+   * The item read as the property itself, where one carries its id: where a
+   * picture or an article is no longer stated, the card names it (#2695).
+   */
+  item?: string;
 }
 
 /**
@@ -381,12 +390,11 @@ export function factsForSite(index: WorldHeritageIndex, idNo: string, name?: str
   // Where an item is named as the property, a tier's first carrier is only
   // another carrier, and stands in for the article as any other does.
   const standsIn = (c: Candidate) => c.article !== null && c.sitelinks >= ARTICLE_STAND_IN_MIN_SITELINKS;
-  let article: string | null = named.find((c) => c.article)?.article ?? null;
+  let articled: Candidate | undefined = named.find((c) => c.article);
   for (const { own, others } of property) {
-    if (article) break;
-    article = (named.length === 0 ? own.article : null)
-      ?? [...(named.length === 0 ? [] : [own]), ...others].sort(byRenown).find(standsIn)?.article
-      ?? null;
+    if (articled) break;
+    articled = (named.length === 0 && own.article ? own : undefined)
+      ?? [...(named.length === 0 ? [] : [own]), ...others].sort(byRenown).find(standsIn);
   }
 
   const carriers = property.flatMap(({ own, others }) => [own, ...others]).filter((c) => !named.includes(c));
@@ -396,10 +404,19 @@ export function factsForSite(index: WorldHeritageIndex, idNo: string, name?: str
     : [...named, ...carriers.filter(answers), ...candidates.component, ...carriers.filter((c) => !answers(c))]
   ).find((c) => c.image);
 
+  // Each fact names the item it was read off, where the answer named one (#2695).
+  const articleItem = itemId(articled?.item ?? null);
+  const pictureItem = itemId(pictured?.item ?? null);
+  const siteItem = itemId((named[0] ?? property[0]?.own)?.item ?? null);
   return {
-    article,
+    article: articled?.article ?? null,
+    ...(articleItem ? { articleItem } : {}),
+    ...(siteItem ? { item: siteItem } : {}),
     picture: pictured?.image
-      ? { url: pictured.image, via: tierOf(pictured.ref), ref: pictured.ref.raw, itemPictures: pictured.images }
+      ? {
+        url: pictured.image, via: tierOf(pictured.ref), ref: pictured.ref.raw, itemPictures: pictured.images,
+        ...(pictureItem ? { item: pictureItem } : {}),
+      }
       : null,
   };
 }

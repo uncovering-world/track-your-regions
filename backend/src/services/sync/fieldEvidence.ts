@@ -14,7 +14,13 @@
  * (`metadata.unesco`, ADR-0149) names the fields it took from UNESCO's
  * `whc001`; an outline names the OpenStreetMap object it was drawn from
  * (`metadata.osm`, ADR-0059 decision 2); every other field of a place a
- * Wikidata run reads is the item's statement for it. A field with no known
+ * Wikidata run reads is the item's statement for it. A run whose record does
+ * not say which item a field was read off names it itself (`readFrom`): the
+ * World Heritage run reads a site's picture and article off the item that
+ * carries its World Heritage id, which its record of the site does not hold
+ * (#2695). A value proposed as cleared, with no statement of its own,
+ * carries the record that no longer holds it: Beijing Central Axis's subtitle
+ * going to none was read off UNESCO's site 1714. A field with no known
  * statement carries none, and the card shows a dash.
  */
 
@@ -42,12 +48,19 @@ const WIKIDATA_STATEMENTS: Readonly<Record<string, string>> = {
   imageUrl: 'P18',
   location: 'P625',
   stood: 'P571',
+  // A use ends at the latest end the item states that no start follows
+  // (`places/lifetime.ts`), or at an end time where it states no lifetime:
+  // Malpasset Dam's, read where those ends are stated.
+  used: 'P576 and P3999 and P582',
   'metadata.imageCredit': 'P18',
   'metadata.website': 'P856',
   'metadata.wikipediaUrl': 'sitelink',
   'subjects.commemorates': 'P547',
   'subjects.depicts': 'P180',
   makers: 'P170 and P84',
+  // The item a Wikidata kind's record is: Piazza del Duomo's Places of worship
+  // record moving from Q750245 to Q1754247 was read off that record's item.
+  'metadata.wikidataQid': 'item',
 };
 
 /** The field of UNESCO's `whc001` each field the World Heritage run takes from it is read from. */
@@ -65,11 +78,20 @@ const WHC001_FIELDS: Readonly<Record<string, string>> = {
 
 const WIKIDATA_ITEM = /^Q[1-9]\d*$/;
 
+/**
+ * Where a Wikidata run read a field, as the run itself names it: the item and
+ * the statement, and the day where it is not the run's own (a value offered
+ * back from what an earlier run read).
+ */
+export type WikidataReading = Pick<FieldEvidence, 'of' | 'statement'> & { readAt?: string };
+
 /** The run's record of the place, as much of it as says where a field came from. */
 export interface EvidenceRecord {
   sourceId: number;
   externalId: string;
   metadata: Record<string, unknown> | null;
+  /** The Wikidata item and statement of each field the run read off an item its record does not hold. */
+  readFrom?: Readonly<Record<string, WikidataReading>>;
 }
 
 interface UnescoMark { id?: unknown; readAt?: unknown; facts?: unknown; text?: unknown }
@@ -106,6 +128,10 @@ function unescoEvidence(field: string, mark: UnescoMark | undefined): FieldEvide
 export function fieldEvidence(field: string, record: EvidenceRecord, wikidataReadAt: string): FieldEvidence | null {
   const metadata = record.metadata ?? {};
   if (field === 'boundary') return outlineEvidence(metadata.osm as OsmMark | undefined);
+  const named = record.readFrom && Object.hasOwn(record.readFrom, field) ? record.readFrom[field] : undefined;
+  if (named && WIKIDATA_ITEM.test(named.of)) {
+    return { door: 'wikidata', of: named.of, statement: named.statement, readAt: named.readAt ?? wikidataReadAt };
+  }
   if (record.sourceId === UNESCO_SOURCE_ID) {
     const fromUnesco = unescoEvidence(field, metadata.unesco as UnescoMark | undefined);
     if (fromUnesco) return fromUnesco;
@@ -116,17 +142,36 @@ export function fieldEvidence(field: string, record: EvidenceRecord, wikidataRea
   return { door: 'wikidata', of: item, statement, readAt: wikidataReadAt };
 }
 
+/** A field of a change set: its name, the value proposed, and where it was read. */
+type Evidenced = { field: string; new?: unknown; evidence?: FieldEvidence };
+
+/**
+ * The record itself, as what a cleared value was read off: UNESCO's site by its
+ * mark, or the Wikidata item the record is. Null where the record names neither.
+ */
+function recordEvidence(record: EvidenceRecord, wikidataReadAt: string): FieldEvidence | null {
+  const mark = record.metadata?.unesco as UnescoMark | undefined;
+  if (record.sourceId === UNESCO_SOURCE_ID && typeof mark?.id === 'string' && typeof mark.readAt === 'string') {
+    return { door: 'unesco', of: mark.id, statement: 'id_no', readAt: mark.readAt.slice(0, 10) };
+  }
+  const item = WIKIDATA_ITEM.test(record.externalId) ? record.externalId : record.metadata?.wikidataQid;
+  if (typeof item !== 'string' || !WIKIDATA_ITEM.test(item)) return null;
+  return { door: 'wikidata', of: item, statement: 'item', readAt: wikidataReadAt };
+}
+
 /** The fields of a change set, each with where it was read. */
-export function withEvidence<T extends { field: string; evidence?: FieldEvidence }>(
+export function withEvidence<T extends Evidenced>(
   fields: T[], record: EvidenceRecord, wikidataReadAt: string,
 ): T[] {
   return fields.map(change => {
-    const evidence = fieldEvidence(change.field, record, wikidataReadAt);
+    // A side that holds none of a value leaves it out (`changeRecorder.ts`).
+    const cleared = 'new' in change && (change.new === null || change.new === undefined);
+    const evidence = fieldEvidence(change.field, record, wikidataReadAt)
+      ?? (cleared ? recordEvidence(record, wikidataReadAt) : null);
     return evidence ? { ...change, evidence } : change;
   });
 }
 
-type Evidenced = { field: string; evidence?: FieldEvidence };
 type EvidencedChangeSet = { changedFields: Evidenced[]; curatedConflicts: Evidenced[]; heldFields: Evidenced[] };
 
 /**

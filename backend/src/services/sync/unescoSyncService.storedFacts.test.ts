@@ -61,6 +61,42 @@ describe('indexOfWhatIsStored', () => {
     expect(credits.has(fossil)).toBe(false);
   });
 
+  it('keeps what a held picture or article it offers back was read from (#2695)', async () => {
+    // The Maison Carrée's held picture, proposed on 2026-12-05 off Q677659: a run
+    // Wikidata does not answer proposes it again, with that reading.
+    const held = { door: 'wikidata', of: 'Q677659', statement: 'P18', readAt: '2026-12-05' };
+    mockedQuery.mockResolvedValueOnce({ rows: [
+      { external_id: '1569', image_url: COMMONS, article: null, image_evidence: held, article_evidence: null },
+      { external_id: '166', image_url: COMMONS, article: null, image_evidence: { ...held, door: 'unesco' } },
+    ] });
+
+    const { readings } = await indexOfWhatIsStored();
+    expect(readings.get('1569')).toEqual({
+      imageUrl: { of: 'Q677659', statement: 'P18', readAt: '2026-12-05' },
+      'metadata.imageCredit': { of: 'Q677659', statement: 'P18', readAt: '2026-12-05' },
+    });
+    expect(readings.has('166')).toBe(false);
+    // Only the held proposal of the value the view reports.
+    const sql = mockedQuery.mock.calls[0][0] as string;
+    expect(sql).toContain('ch.sync_log_id = sm.pending_change_sync_log_id');
+    // A held clear proposes a json null, and the view then reports none.
+    expect(sql).toContain("x.field = 'imageUrl' AND x.held");
+    expect(sql).toContain("COALESCE(x.new, 'null'::jsonb) = COALESCE(to_jsonb(sm.reported_image_url), 'null'::jsonb)");
+  });
+
+  it('keeps what a credit held on its own was read from (#2695)', async () => {
+    // The same file under a changed licence: only its credit waits on a curator.
+    const held = { door: 'wikidata', of: 'Q677659', statement: 'P18', readAt: '2026-12-05' };
+    mockedQuery.mockResolvedValueOnce({ rows: [
+      { external_id: '1569', image_url: COMMONS, article: null, image_evidence: null, credit_evidence: held, article_evidence: null },
+    ] });
+
+    const { readings } = await indexOfWhatIsStored();
+    expect(readings.get('1569')).toEqual({ 'metadata.imageCredit': { of: 'Q677659', statement: 'P18', readAt: '2026-12-05' } });
+    const sql = mockedQuery.mock.calls[0][0] as string;
+    expect(sql).toContain("COALESCE(x.new, 'null'::jsonb) = COALESCE(to_jsonb(sm.reported_image_credit), 'null'::jsonb)");
+  });
+
   it('does not offer back a picture the writer would refuse', async () => {
     // A row still carrying the portal's photograph, on a database the repair
     // has not been run on: offered back, the run would propose it and the

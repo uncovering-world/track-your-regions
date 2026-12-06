@@ -194,13 +194,36 @@ describe('the picture a site is shown with', () => {
   it('shows the Commons picture Wikidata states, with whoever took it', () => {
     const site = transformRecord(
       sited(),
-      { article: 'https://en.wikipedia.org/wiki/Bamiyan', picture: { url: COMMONS, via: 'exact', ref: '208', itemPictures: [COMMONS] } },
+      { article: 'https://en.wikipedia.org/wiki/Bamiyan', articleItem: 'Q180788', picture: { url: COMMONS, via: 'exact', ref: '208', itemPictures: [COMMONS], item: 'Q180788' } },
       new Map([[COMMONS, { author: 'Ko Hon Chiu Vincent', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null }]]),
     );
 
     expect(site?.imageUrl).toBe(COMMONS);
     expect(site?.metadata.imageCredit).toMatchObject({ author: 'Ko Hon Chiu Vincent' });
     expect(site?.metadata.wikipediaUrl).toBe('https://en.wikipedia.org/wiki/Bamiyan');
+  });
+
+  it('names the item it read the picture, its credit and the article off, for a curator\'s card (#2695)', () => {
+    const site = transformRecord(
+      sited(),
+      { article: 'https://en.wikipedia.org/wiki/Bamiyan', articleItem: 'Q180788', picture: { url: COMMONS, via: 'exact', ref: '208', itemPictures: [COMMONS], item: 'Q180788' } },
+    );
+
+    expect(site?.readFrom).toEqual({
+      imageUrl: { of: 'Q180788', statement: 'P18' },
+      'metadata.imageCredit': { of: 'Q180788', statement: 'P18' },
+      'metadata.wikipediaUrl': { of: 'Q180788', statement: 'sitelink' },
+    });
+    expect(transformRecord(sited())?.readFrom).toEqual({});
+  });
+
+  it('names the site\'s own item where its picture or article is no longer stated (#2695)', () => {
+    // A picture going to none was read where the item states none, not off UNESCO's site.
+    expect(transformRecord(sited(), { article: null, picture: null, item: 'Q180788' })?.readFrom).toEqual({
+      imageUrl: { of: 'Q180788', statement: 'P18' },
+      'metadata.imageCredit': { of: 'Q180788', statement: 'P18' },
+      'metadata.wikipediaUrl': { of: 'Q180788', statement: 'sitelink' },
+    });
   });
 
   it('leaves the credit for the next run when Commons could not answer', () => {

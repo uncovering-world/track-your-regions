@@ -59,4 +59,51 @@ describe('fieldEvidence (#2650)', () => {
       { field: 'tags' },
     ]);
   });
+
+  it("names a site's picture and article by the item the World Heritage run read them off (#2695)", () => {
+    // The Maison Carrée's picture is read off Q677659, which its UNESCO record does not hold.
+    const nimes = {
+      sourceId: UNESCO_SOURCE_ID,
+      externalId: '1569',
+      metadata: { unesco: { id: '1569', readAt: '2026-12-05T06:00:00Z', facts: ['name'], text: [] } },
+      readFrom: {
+        imageUrl: { of: 'Q677659', statement: 'P18' },
+        'metadata.wikipediaUrl': { of: 'Q677659', statement: 'sitelink' },
+      },
+    };
+    expect(fieldEvidence('imageUrl', nimes, READ_AT))
+      .toEqual({ door: 'wikidata', of: 'Q677659', statement: 'P18', readAt: READ_AT });
+    expect(fieldEvidence('metadata.wikipediaUrl', nimes, READ_AT)?.of).toBe('Q677659');
+    // What the run took from the dataset is still the dataset's.
+    expect(fieldEvidence('name', nimes, READ_AT)?.door).toBe('unesco');
+    // A value offered back from an earlier run's reading keeps that reading's day.
+    const offeredBack = { ...nimes, readFrom: { imageUrl: { of: 'Q677659', statement: 'P18', readAt: '2026-12-05' } } };
+    expect(fieldEvidence('imageUrl', offeredBack, READ_AT)?.readAt).toBe('2026-12-05');
+  });
+
+  it("names a change of the record's item by that item, and a use's end by the ends it reads (#2695)", () => {
+    // Piazza del Duomo's Places of worship record is Q1754247.
+    const pisa = { sourceId: 4, externalId: 'Q1754247', metadata: null };
+    expect(fieldEvidence('metadata.wikidataQid', pisa, READ_AT))
+      .toEqual({ door: 'wikidata', of: 'Q1754247', statement: 'item', readAt: READ_AT });
+    expect(fieldEvidence('used', { sourceId: 5, externalId: 'Q808809', metadata: null }, READ_AT)?.statement)
+      .toBe('P576 and P3999 and P582');
+  });
+
+  it('names the record a cleared value was read off, where the field has no statement of its own (#2695)', () => {
+    // Beijing Central Axis: the World Heritage run's record holds no subtitle.
+    const beijing = {
+      sourceId: UNESCO_SOURCE_ID,
+      externalId: '1714',
+      metadata: { unesco: { id: '1714', readAt: '2026-12-01T06:00:00Z', facts: ['name'], text: [] } },
+    };
+    expect(withEvidence([{ field: 'subtitle', new: null }], beijing, READ_AT)).toEqual([
+      { field: 'subtitle', new: null, evidence: { door: 'unesco', of: '1714', statement: 'id_no', readAt: '2026-12-01' } },
+    ]);
+    expect(withEvidence([{ field: 'tags', new: null }], { sourceId: 8, externalId: 'Q600139', metadata: null }, READ_AT))
+      .toEqual([{ field: 'tags', new: null, evidence: { door: 'wikidata', of: 'Q600139', statement: 'item', readAt: READ_AT } }]);
+    // A value proposed, not cleared, with no statement known, carries none.
+    expect(withEvidence([{ field: 'tags', new: ['x'] }], { sourceId: 8, externalId: 'Q600139', metadata: null }, READ_AT))
+      .toEqual([{ field: 'tags', new: ['x'] }]);
+  });
 });
