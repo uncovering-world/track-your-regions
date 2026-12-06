@@ -4024,9 +4024,11 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    and `P170` with the blank-node
    filter (six rows of the old sculpture query named a `.well-known/genid/…` creator); `P547`,
    whom the candidate commemorates, which admits it to Monuments & memorials, and `P180`, what it
-   depicts (#1807). The subset answers the last two from the entity it holds
+   depicts (#1807); `P189`, where it was found, and the earliest `P571`, when it was made, which
+   tell an exhibit (#2730). The subset answers them from the entity it holds
    (`subsetEntityFacts`), so reading them needed no new claim property. `P195` the
-   rule reads only when nothing says where a work stands: whose collection a work is in is
+   rule reads only when nothing says where a work stands, or for an exhibit a museum holds
+   (`exhibitHeldBy`, below): whose collection a work is in is
    ownership, not a place — HAM Helsinki Art Museum owns the city's outdoor sculpture, and the
    first dry run, which read `P195` as a container, refused the Sibelius Monument as a work
    inside it (#804). Then what the containers are (label,
@@ -4136,7 +4138,20 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    (the Horses of Saint Mark, whose nine locations every one carry an end time). Any other owner
    says nothing — Akademgorodok, a campus, owns the Monument to the laboratory mouse — and an
    owner is never walked up or read as a room. A work something places keeps its place whoever
-   owns it: the Sibelius Monument stands in its park. Measured on the 171 rows the tier admitted,
+   owns it: the Sibelius Monument stands in its park. **An exhibit is its museum's, wherever its
+   location points** (`exhibitHeldBy`, #2730): a work that names where it was found (`P189`) or was
+   made before 1500 (`EXHIBIT_MADE_BEFORE`, its earliest `P571`), and that a museum's collection holds,
+   is that museum's before anything else places it, since its location then names the findspot or
+   the country it comes from. Only a museum or a church it stands in comes first: the Pergamon
+   Altar is the Pergamon Museum's, not its collection's. Like such a venue, the museum is no
+   holder for a colossal statue or an obelisk no kind offers (`strandedOutdoors`).
+   The Moschophoros, located on the Acropolis of Athens, and the Peplos Kore are the Acropolis
+   Museum's, and the Venus figurines of Kostenki, located in Ukraine, the Hermitage's.
+   The Sibelius Monument, Havis Amanda and the Mannerheim statue, made in the twentieth century and
+   found nowhere, stay places in the parks and squares of the city that gave them to its art museum.
+   Measured on the subset on 2026-12-06: of the 13 Public art and Monuments & memorials places a
+   museum's collection holds, the rule hands over five, those three and the Antenor Kore and the
+   Mourning Athena. Measured on the 171 rows the tier admitted,
    2026-09-05: 72 carry no container, three of those an owner, and the fallback changes exactly
    the two verdicts it was written for. A coordinate match against museums was measured on the
    same 72 rows and not built: none shares a coordinate with a museum or a church, while eleven
