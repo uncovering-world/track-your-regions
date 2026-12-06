@@ -2,12 +2,14 @@ import { useState, type ComponentProps } from 'react';
 import type { CurationDialog } from './CurationDialog';
 import type { AddExperienceDialog } from './AddExperienceDialog';
 import type { PinCorrectionDialog } from './PinCorrectionDialog';
+import type { WorkPreviewDialog } from './WorkPreviewDialog';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from './ChunkBoundary';
 
 const CurationDialogChunk = lazyChunk(() => import('./CurationDialog').then(m => ({ default: m.CurationDialog })));
 const AddExperienceDialogChunk = lazyChunk(() => import('./AddExperienceDialog').then(m => ({ default: m.AddExperienceDialog })));
 const PinCorrectionDialogChunk = lazyChunk(() => import('./PinCorrectionDialog').then(m => ({ default: m.PinCorrectionDialog })));
+const WorkPreviewDialogChunk = lazyChunk(() => import('./WorkPreviewDialog').then(m => ({ default: m.WorkPreviewDialog })));
 
 /**
  * The curation dialogs, loaded the first time a curator opens one (#643).
@@ -53,6 +55,19 @@ export function LazyPinCorrectionDialog(props: ComponentProps<typeof PinCorrecti
   return (
     <ChunkBoundary>
       <PinCorrectionDialogChunk {...props} />
+    </ChunkBoundary>
+  );
+}
+
+/**
+ * `WorkPreviewDialog`, fetched once a curator opens a work from a museum's
+ * contents: it renders nothing without one, and a visitor never opens one.
+ */
+export function LazyWorkPreviewDialog(props: ComponentProps<typeof WorkPreviewDialog>) {
+  if (!props.work) return null;
+  return (
+    <ChunkBoundary>
+      <WorkPreviewDialogChunk {...props} />
     </ChunkBoundary>
   );
 }

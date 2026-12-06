@@ -23,7 +23,8 @@
 
 import { Dialog, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { WorkCorrection, type WorkToCorrect } from './WorkCorrection';
+import { WorkCorrection } from './WorkCorrection';
+import type { WorkToCorrect } from './workToCorrect';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 

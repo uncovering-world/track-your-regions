@@ -32,9 +32,8 @@ import { typeWordFor } from '../../utils/experienceTypes';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
 import { useAuth } from '../../hooks/useAuth';
-import { LazyPinCorrectionDialog } from '../shared/lazyCurationDialogs';
-import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
-import { workToCorrect, type WorkToCorrect } from '../shared/WorkCorrection';
+import { LazyPinCorrectionDialog, LazyWorkPreviewDialog } from '../shared/lazyCurationDialogs';
+import { workToCorrect, type WorkToCorrect } from '../shared/workToCorrect';
 import { LocationsSection, type PanelLocation } from './LocationsSection';
 import {
   usePinVisits,
@@ -446,7 +445,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         )}
         {/* Mounted beside the point's dialog and reporting into the same line:
             the panel has one place to say what a correction did. */}
-        <WorkPreviewDialog
+        <LazyWorkPreviewDialog
           work={correctingWork}
           onClose={() => setCorrectingWork(null)}
           onDone={setCorrectionNotice}

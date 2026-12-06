@@ -52,9 +52,8 @@ import { unrejectExperience, removeExperienceFromRegion } from '../api/curation'
 import type { Reasoned } from './shared/ReasonMenu';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { useNavigation } from '../hooks/useNavigation';
-import { LazyAddExperienceDialog, LazyCurationDialog, LazyPinCorrectionDialog } from './shared/lazyCurationDialogs';
-import { WorkPreviewDialog } from './shared/WorkPreviewDialog';
-import { workToCorrect, type WorkToCorrect } from './shared/WorkCorrection';
+import { LazyAddExperienceDialog, LazyCurationDialog, LazyPinCorrectionDialog, LazyWorkPreviewDialog } from './shared/lazyCurationDialogs';
+import { workToCorrect, type WorkToCorrect } from './shared/workToCorrect';
 import type { LocationRowData } from './ExperienceList/LocationRow';
 import { invalidateExperiences } from '../utils/queryInvalidation';
 import { LoadingSpinner } from './shared/LoadingSpinner';
@@ -713,7 +712,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       {/* One work of a museum, opened from its row on the same card. The region
           is not named for a work — a correction moves no pin — but the object is,
           so the card's contents refetch and the row reads what was just written. */}
-      <WorkPreviewDialog
+      <LazyWorkPreviewDialog
         work={workTarget}
         onClose={closeWorkCorrection}
         onDone={setCorrectionNotice}

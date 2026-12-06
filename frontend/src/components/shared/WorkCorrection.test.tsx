@@ -24,7 +24,8 @@ vi.mock('../../api/curation', () => ({
   editWork: vi.fn(),
 }));
 
-import { WorkCorrection, correctionOutcome, refusals, type WorkToCorrect } from './WorkCorrection';
+import { WorkCorrection, correctionOutcome, refusals } from './WorkCorrection';
+import type { WorkToCorrect } from './workToCorrect';
 import { editWork } from '../../api/curation';
 import { chosenDay, NOTHING_TYPED } from './DayChoice';
 import { EARLIEST_MADE_YEAR } from '@tyr/shared/lifetime';
