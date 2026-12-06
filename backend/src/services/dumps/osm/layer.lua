@@ -7,10 +7,10 @@
 -- ADR-0242).
 --
 -- The cut osm2pgsql reads holds the selected objects, the objects the
--- catalogue names, the highway and place ways near a street item's point,
--- and what those are drawn from: a kept way's nodes and a kept relation's
--- members. Only the first two, and the ways that are a street item's line,
--- become rows. The selection is
+-- catalogue names, the highway and place ways and relations near a street
+-- item's point, and what those are drawn from: a kept way's nodes and a kept
+-- relation's members. Only the first two, and the ways and multipolygons that
+-- are a street item's line or area, become rows. The selection is
 -- the same expression file `osmium tags-filter` cut with (layerSelection.ts),
 -- and the named objects are the file `osmium getid` read, so the rows and the
 -- cut cannot disagree. The drawn rule, the drawn items, the parts' items and
@@ -122,7 +122,8 @@ local objects = osm2pgsql.define_table({
     { column = 'wikidata', type = 'text' },
     { column = 'wikipedia', type = 'text' },
     { column = 'geom', type = 'geometry', projection = 4326 },
-    -- The Squares & streets item a highway or a place way is the line of.
+    -- The Squares & streets item a highway or a place way, or such an area
+    -- relation, is the line or the area of.
     { column = 'street_item', type = 'text' },
   },
   -- The build gives the table the live table's indexes once it is loaded.
@@ -211,8 +212,11 @@ local function within(point, west, south, east, north)
   return point.lat >= south - dLat and point.lat <= north + dLat and point.lon >= west - dLon and point.lon <= east + dLon
 end
 
--- The item a highway or a place way is the line of: its own wikidata tag's
--- where that item is near, else the first item of one of its names that is.
+-- The item a highway or a place way, or a multipolygon of either, is the
+-- line or the area of: its own wikidata tag's where that item is near, else
+-- the first item of one of its names that is. A square mapped as a
+-- multipolygon (Leipzig's Naschmarkt, relation 1067725) is matched as its way
+-- would be.
 local function streetOf(object)
   local tags = object.tags
   if not (streetHighways[tags.highway] or tags.place) then return nil end
@@ -261,14 +265,17 @@ function osm2pgsql.process_way(object)
 end
 
 -- An area relation as its multipolygon; any other (a site, a route) as the
--- collection of its members' geometries.
+-- collection of its members' geometries. A multipolygon may be a square's or
+-- a street's area; a boundary never is.
 function osm2pgsql.process_relation(object)
   local kind = object.tags.type
   local geometry
+  local street = nil
   if kind == 'multipolygon' or kind == 'boundary' then
     geometry = object:as_multipolygon()
+    if kind == 'multipolygon' then street = streetOf(object) end
   else
     geometry = object:as_geometrycollection()
   end
-  keep(object, 'r', geometry)
+  keep(object, 'r', geometry, street)
 end

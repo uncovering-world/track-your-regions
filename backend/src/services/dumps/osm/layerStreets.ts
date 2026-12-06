@@ -6,7 +6,7 @@
  *
  * The build cuts the ways near those points from the planet once
  * (`streetArea`, an `osmium extract` polygon) and the flex style keeps a
- * highway or a place way whole where its `wikidata` tag is one of the items,
+ * highway or a place way, or a multipolygon of either, whole where its `wikidata` tag is one of the items,
  * or one of its names is an item's name and it lies near that item's point
  * (`streetsFile`). The names are matched in the flex style from a table,
  * never as an `osmium tags-filter` list: tags-filter tries every expression
@@ -50,10 +50,15 @@ export const STREET_CELL = 0.01;
 
 /**
  * How the street lines are cut from the polygon: `osmium extract`'s strategy,
- * whose `complete_ways` keeps a way that runs past the cells whole, and the
- * `tags-filter` expressions that keep its highway and place ways.
+ * whose `smart` keeps a way that runs past the cells whole and every member of
+ * a multipolygon one of whose members lies in them, and the `tags-filter`
+ * expressions that keep its highway and place ways, and the relations of the
+ * same tags with their members: a square mapped as a multipolygon has no way
+ * of its own that names it (#2751). `complete_ways` would leave out a ring
+ * lying past the cells, and osm2pgsql would build the area from the rings it
+ * holds, a part of the square.
  */
-export const STREET_WAYS_CUT = { strategy: 'complete_ways', filter: ['w/highway', 'w/place'] } as const;
+export const STREET_WAYS_CUT = { strategy: 'smart', filter: ['w/highway', 'w/place', 'r/highway', 'r/place'] } as const;
 
 const METRES_PER_DEGREE = 111_000;
 
