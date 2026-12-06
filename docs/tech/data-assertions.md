@@ -332,7 +332,19 @@ rings read (ADR-0243), 241 parts of 59 sites, 181 `several` and 61 `far`, 11 of
 them under a ring holding several parts' pins, as relation 8756343 rings the
 Colline Saint-Nicaise with the Champagne houses' cellars under it. A site's polygon refused for
 its size against the part's own item or the property (ADR-0242 decision 2) is not
-listed: the part takes its item's area by itself where one is near.
+listed: the part takes its item's area by itself where one is near. The check
+names a third case with them, `far` too (`PART_POINTS_HELD_SQL`, #2816): a part
+whose own outline, read from an area only one of its ids names, lies over 500 m
+from its pin, so it keeps its pin rather than stand on the area unasked
+(`part_stands_at()`). A part a kind offers is measured from the pin its kind's
+run last wrote, so one whose run's own view lies on the area is named until that
+run stands it there. The row gives the distance, the pin and a
+point on the outline, the two places a curator chooses between: Binarowa's
+church, way 298800497, 907 m from the list's point. On the development layer of
+build 90 on 2026-12-06 (an estimate before the kind runs of migration 293), 10
+parts: Susan-ri, Anak Tomb No. 2 and No. 3 and Shuseikan by their reference;
+Lestiny, the Rákóczi Wine Cellar and Binarowa by their site's number; Moers-Asberg,
+Bijača and the Eglésia de la Nativitat by their item.
 
 `place-regions-out-of-step` (`unplacedAssertions.ts`) holds a place's
 region rows to what its ground gives (ADR-0197, ADR-0207, ADR-0232 decision 5). Nothing writes a place's
