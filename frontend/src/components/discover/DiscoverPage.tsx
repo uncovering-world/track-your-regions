@@ -64,10 +64,12 @@ export function DiscoverPage() {
     setSelectedExperienceId,
     selectedPointId,
     openPoint,
+    openPart,
     closePoint,
     dropPoint,
     selectedExperienceLocations,
     selectedExperienceGround,
+    selectedPartGrounds,
     selectedLocationsResolved,
     findExperience,
     tail,
@@ -291,9 +293,11 @@ export function DiscoverPage() {
           onBack={closeExperienceView}
           onSelectExperience={setSelectedExperienceId}
           onOpenPoint={openPointByDot}
+          onOpenPart={openPart}
           selectedExperienceId={selectedExperienceId}
           selectedExperienceLocations={selectedExperienceLocations}
           selectedExperienceGround={selectedExperienceGround}
+          selectedPartGrounds={selectedPartGrounds}
           selectedLocationsResolved={selectedLocationsResolved}
         />
       </Box>

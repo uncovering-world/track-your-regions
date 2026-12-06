@@ -60,8 +60,8 @@ import { tailPins } from '../hooks/useRegionTail';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { useGroundsInView } from '../hooks/useGroundsInView';
-import { standsOnGround, withShapes } from '../api/experiences';
-import type { Experience, ExperienceLocation } from '../api/experiences';
+import { withShapes } from '../api/experiences';
+import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
 import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
@@ -75,9 +75,12 @@ function tryHoverSpecificLocation(
   getExperienceById: (id: number) => Experience | undefined,
   setHoverPreview: (preview: HoverPreview | null) => void,
   setHoverData: (data: GeoJSON.FeatureCollection) => void,
+  grounds: Readonly<Record<number, HeldGround>>,
 ): boolean {
   const loc = locationsByExp[expId]?.find(l => l.id === locId);
   if (!loc) return false;
+  // A part standing on its own ground is ringed at its pin, and only while its pin is drawn (ADR-0242).
+  const ground = loc.id === expId ? undefined : grounds[loc.id];
   const exp = getExperienceById(expId);
   if (exp) {
     setHoverPreview({
@@ -96,7 +99,7 @@ function tryHoverSpecificLocation(
       latitude: loc.latitude,
     });
   }
-  setHoverData(buildPointHoverData([loc.longitude, loc.latitude]));
+  setHoverData(ground ? buildPointsHoverData([groundPinPlace(ground)]) : buildPointHoverData([loc.longitude, loc.latitude]));
   return true;
 }
 
@@ -205,10 +208,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // stays drawn, stronger: its outline is what the reader selected (#2763).
   const groundGeoJson = useMemo(
     () => buildGroundFeatures(
-      buildGroundedPlaces(drawnPlaces, groundsByExperience, foldedKindNames, null, kindTypes),
+      buildGroundedPlaces(drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, null, kindTypes),
       selectedExperienceId,
     ),
-    [drawnPlaces, groundsByExperience, foldedKindNames, kindTypes, selectedExperienceId],
+    [drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, kindTypes, selectedExperienceId],
   );
 
   // The outline of whichever place the reader is looking at, written straight
@@ -260,7 +263,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     // its own pin stood before the selection took it off the markers, until
     // the zoom its pin gives way to its ground at, which then marks it (#2763).
     const ground = groundsByExperience[selectedExperienceId];
-    if (standsOnGround(ground) && !getExperienceById(selectedExperienceId)?.has_parts) {
+    if (ground && !getExperienceById(selectedExperienceId)?.has_parts) {
       return buildHighlightData([groundPinPlace(ground)]);
     }
 
@@ -277,13 +280,15 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
 
     // Named as the pin is: the one point of a museum is the museum and carries
     // no name of its own, so its hover card names no part (#1268, #1917); the
-    // popup falls back to the object's name in `useMarkerInteractions`.
+    // popup falls back to the object's name in `useMarkerInteractions`. A place
+    // of the object standing on its own outline is marked at its pin until
+    // that outline's zoom, as its own pin is (ADR-0242).
     const objectPoints = locationsByExperience[selectedExperienceId]?.length ?? shown.length;
-    return buildHighlightData(shown.map(loc => ({
-      coordinates: [loc.longitude, loc.latitude],
-      locationId: loc.id,
-      name: pinLabel(loc, objectPoints),
-    })));
+    return buildHighlightData(shown.map(loc => {
+      const place = { coordinates: [loc.longitude, loc.latitude] as [number, number], locationId: loc.id, name: pinLabel(loc, objectPoints) };
+      const placeGround = loc.id === selectedExperienceId ? undefined : groundsByExperience[loc.id];
+      return placeGround ? { ...groundPinPlace(placeGround), locationId: loc.id, name: place.name } : place;
+    }));
   }, [selectedExperienceId, shownPlacesFor, getExperienceById, locationsByExperience, groundsByExperience]);
 
   // ── Imperative event handlers (registered on the map, not rendered) ──
@@ -307,6 +312,15 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     return true;
   }, [openPoint, getExperienceById]);
 
+  // A place's ground opens what its pin opens (#2776): one of an object's
+  // places, a Berlin estate, its own card with its object's (#1271, ADR-0242).
+  const openGround = useCallback((experienceId: number, locationId: number | null) => {
+    if (locationId == null || !openPart(experienceId, locationId)) toggleSelectedExperience(experienceId);
+  }, [openPart, toggleSelectedExperience]);
+  const chooseGround = useCallback((experienceId: number, locationId: number | null) => {
+    if (locationId == null || !openPart(experienceId, locationId)) setSelectedExperienceId(experienceId);
+  }, [openPart, setSelectedExperienceId]);
+
   useMarkerInteractions({
     mapRef,
     markersRef,
@@ -329,10 +343,19 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // nothing left to take it down.
   const updateHoverFromList = useCallback((expId: number | null, locId: number | null) => {
     // A row's place is marked on its outline or line from its zoom, where it
-    // has no pin to ring (#2772); a part's row names a point, never the ground.
+    // has no pin to ring (#2772): the object's own, or the one of its places
+    // the row names, drawn as its own ground (ADR-0242).
+    // A whole's row marks each of its parts drawn as its own ground.
     const map = mapRefLatest.current?.getMap();
-    const drawnAsGround = expId != null && locId == null && groundsRef.current[expId]?.geometry != null;
-    if (map) markHoveredGround(map, drawnAsGround ? [expId] : []);
+    const placeId = locId ?? expId;
+    const drawn = (id: number) => groundsRef.current[id]?.geometry != null;
+    // Read off the whole's places, not its pins: a part also shown by its own
+    // row shares one pin, which that row owns.
+    const partsDrawn = locId == null && expId != null
+      ? (locationsByExpRef.current[expId] ?? []).map(loc => loc.id).filter(id => id !== expId && drawn(id))
+      : [];
+    const marked = placeId != null && drawn(placeId) ? [placeId, ...partsDrawn] : partsDrawn;
+    if (map) markHoveredGround(map, marked);
     if (expId == null) {
       setHoverData(EMPTY_FC);
       setHoverPreview(null);
@@ -343,7 +366,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     // highlight layer rather than in the markers source, so the ring goes on
     // that location rather than on the experience's primary marker.
     if (locId != null && shownPlacesFor(expId) !== null
-      && tryHoverSpecificLocation(expId, locId, locationsByExpRef.current, getExperienceById, setHoverPreview, setHoverData)) {
+      && tryHoverSpecificLocation(expId, locId, locationsByExpRef.current, getExperienceById, setHoverPreview, setHoverData,
+        groundsRef.current)) {
       return;
     }
 
@@ -397,7 +421,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   //
   // To the *target* only. `updateHoverFromList` writes the preview card, and a
   // subscriber that heard that write would answer it by writing again — see
-  // `subscribeToHoverTarget`.
+  // `subscribeToHoverTarget`. Subscribed again when the grounds change, which
+  // draws a row still hovered once more over an outline that just arrived.
   useEffect(() => subscribeToHoverTarget(hoverStore, (
     { hoveredExperienceId, hoveredLocationId, hoverSource },
   ) => {
@@ -407,7 +432,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     if (hoverSource === null && hoveredExperienceId === null) {
       updateHoverFromList(null, null);
     }
-  }), [hoverStore, updateHoverFromList]);
+  }), [hoverStore, updateHoverFromList, groundsByExperience]);
 
   // No auto-fit on a marker click. Framing every place of the object clicked is
   // the whole content of that click only while an object is one dot: "show me
@@ -429,10 +454,9 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       const flyLocs = shownPlacesFor(flyToExperienceId) ?? [];
       // An area or a line is framed whole, through its anchor where its frame
       // crosses the antimeridian (#672, #2652), close enough to be drawn as itself.
-      // A serial object's drawn outline is framed by its places, as a whole is.
       const ground = groundsByExperience[flyToExperienceId];
 
-      if (standsOnGround(ground)) {
+      if (ground) {
         smartFitBounds(map, ground.extent, {
           anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: Math.max(ground.shape_min_zoom, 12),
         });
@@ -493,7 +517,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       {/* A click inside an outline, or on a line, is its pin's click (#2652),
           and where outlines overlap it asks which (#2776); a pin drawn over
           the outline answers for itself. */}
-      <GroundChooser map={mapRef?.getMap()} open={toggleSelectedExperience} choose={setSelectedExperienceId} />
+      <GroundChooser map={mapRef?.getMap()} open={openGround} choose={chooseGround} />
 
       {/* Main markers source — heatmap below the threshold, markers above it */}
       <Source

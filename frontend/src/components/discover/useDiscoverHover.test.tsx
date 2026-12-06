@@ -21,6 +21,7 @@ import { useDiscoverHover } from './useDiscoverHover';
 import type { Experience } from '../../api/experiences';
 import { SCENE_SOURCES } from '../experienceMarkers/scene';
 import { SOURCE_GROUND } from '../experienceMarkers/groundLayers';
+import { LAYER_CLUSTERS } from './discoverMapLayers';
 
 let actions: ReturnType<typeof useHoverActions>;
 function GrabActions() {
@@ -28,15 +29,16 @@ function GrabActions() {
   return null;
 }
 
-function renderDiscoverHover() {
+function renderDiscoverHover(experiences: Experience[] = []) {
   const wiring = {
     // No map: every ring path declines to act without one, which is exactly
     // what lets the store logic be tested on its own.
     mapRef: { current: null as maplibregl.Map | null },
-    experiences: [],
+    experiences,
     findExperience: () => undefined,
     drawnCoordsRef: { current: () => [] as [number, number][] },
     groundZoomRef: { current: () => undefined },
+    groundPlacesRef: { current: (id: number) => [id] },
     selectedExpIdRef: { current: 5 as number | null },
     selectedLocsRef: { current: null },
   };
@@ -46,6 +48,22 @@ function renderDiscoverHover() {
     ),
   });
 }
+
+describe("useDiscoverHover's ground hover", () => {
+  it("names the Berlin estate whose own outline is under the pointer, on the site's card (ADR-0242)", () => {
+    const estates = { id: 552, name: 'Berlin Modernism Housing Estates', kind_id: 1, has_parts: true } as Experience;
+    const { result } = renderDiscoverHover([estates]);
+    act(() => {
+      result.current.mapHoverCallbackRef.current(552, [13.4507, 52.4485], [
+        { experienceId: 552, locationId: 38553, placeId: 38553, name: 'Großsiedlung Britz', kindName: null, color: '#7b1fa2' },
+      ]);
+    });
+    expect(actions.store.getState()).toMatchObject({ hoveredExperienceId: 552, hoveredLocationId: 38553 });
+    expect(actions.store.getState().hoverPreview).toMatchObject({
+      experienceId: 552, experienceName: estates.name, locationId: 38553, locationName: 'Großsiedlung Britz',
+    });
+  });
+});
 
 describe("useDiscoverHover's highlight-dot callback", () => {
   it('names the selected object and the place on a dot hover, and clears its own hover on leave', () => {
@@ -104,6 +122,7 @@ describe("a Discover card's hover over a place standing on its outline (#2772)",
       findExperience: (id: number) => (id === MEIDAN_EMAM.id ? MEIDAN_EMAM : undefined),
       drawnCoordsRef: { current: () => [PIN] },
       groundZoomRef: { current: () => untilZoom },
+      groundPlacesRef: { current: (id: number) => [id] },
       selectedExpIdRef: { current: null },
       selectedLocsRef: { current: null },
     }), { wrapper: ({ children }: { children: ReactNode }) => <HoverProvider>{children}</HoverProvider> });
@@ -134,11 +153,98 @@ describe("a Discover card's hover over a place standing on its outline (#2772)",
     expect(rings).toEqual([[{ untilZoom: 11 }]]);
   });
 
+  it('draws a card still hovered once more when its outline arrives under it', () => {
+    const { map, hover } = mapAt();
+    const zoom = { current: (): number | undefined => undefined };
+    const { result, rerender } = renderHook(({ grounds }: { grounds: object }) => useDiscoverHover({
+      mapRef: { current: map as unknown as maplibregl.Map },
+      experiences: [MEIDAN_EMAM],
+      findExperience: (id: number) => (id === MEIDAN_EMAM.id ? MEIDAN_EMAM : undefined),
+      drawnCoordsRef: { current: () => [PIN] },
+      groundZoomRef: zoom,
+      groundPlacesRef: { current: (id: number) => [id] },
+      selectedExpIdRef: { current: null },
+      selectedLocsRef: { current: null },
+      grounds,
+    }), { initialProps: { grounds: {} }, wrapper: ({ children }: { children: ReactNode }) => <HoverProvider>{children}</HoverProvider> });
+    act(() => result.current.onCardMouseEnter(MEIDAN_EMAM.id));
+    expect((hover.setData.mock.lastCall?.[0] as GeoJSON.FeatureCollection).features.map(f => f.properties)).toEqual([{}]);
+    // The view reads the square's outline while the card is still hovered.
+    zoom.current = () => 11;
+    rerender({ grounds: { [MEIDAN_EMAM.id]: 'outline' } });
+    expect((hover.setData.mock.lastCall?.[0] as GeoJSON.FeatureCollection).features.map(f => f.properties)).toEqual([{ untilZoom: 11 }]);
+  });
+
+  it('keeps the cluster read of the first draw from painting over the redraw an arriving outline made', async () => {
+    const { map, hover } = mapAt();
+    // At first the square's pin is inside a bubble, whose members answer later.
+    let answerLeaves: (leaves: unknown[]) => void = () => {};
+    const markers = { getClusterLeaves: vi.fn(() => new Promise(resolve => { answerLeaves = resolve; })) };
+    const sources: Record<string, unknown> = { [SCENE_SOURCES.hover]: hover, [SCENE_SOURCES.markers]: markers };
+    map.getSource.mockImplementation((id: string) => sources[id] ?? {});
+    const bubble = { properties: { cluster_id: 7, point_count: 2 }, geometry: { type: 'Point', coordinates: [51.67, 32.65] } };
+    const pin = { properties: { experienceId: MEIDAN_EMAM.id }, geometry: { type: 'Point', coordinates: PIN } };
+    let pins: unknown[] = [];
+    map.queryRenderedFeatures.mockImplementation(((query: { layers: string[] }) =>
+      (query.layers.includes(LAYER_CLUSTERS) ? [bubble] : pins)) as never);
+    const zoom = { current: (): number | undefined => undefined };
+    const { result, rerender } = renderHook(({ grounds }: { grounds: object }) => useDiscoverHover({
+      mapRef: { current: map as unknown as maplibregl.Map },
+      experiences: [MEIDAN_EMAM],
+      findExperience: (id: number) => (id === MEIDAN_EMAM.id ? MEIDAN_EMAM : undefined),
+      drawnCoordsRef: { current: () => [PIN] },
+      groundZoomRef: zoom,
+      groundPlacesRef: { current: (id: number) => [id] },
+      selectedExpIdRef: { current: null },
+      selectedLocsRef: { current: null },
+      grounds,
+    }), { initialProps: { grounds: {} }, wrapper: ({ children }: { children: ReactNode }) => <HoverProvider>{children}</HoverProvider> });
+    act(() => result.current.onCardMouseEnter(MEIDAN_EMAM.id));
+    // The outline arrives, and the pin now stands on its own: the redraw rings it and returns.
+    pins = [pin];
+    zoom.current = () => 11;
+    rerender({ grounds: { [MEIDAN_EMAM.id]: 'outline' } });
+    const redrawn = hover.setData.mock.lastCall?.[0];
+    await act(async () => { answerLeaves([{ properties: { experienceId: MEIDAN_EMAM.id } }]); });
+    expect(hover.setData.mock.lastCall?.[0]).toBe(redrawn);
+    expect((redrawn as GeoJSON.FeatureCollection).features.map(f => f.properties)).toEqual([{ untilZoom: 11 }]);
+  });
+
   it('rings the pin of a place whose outline is not drawn at every zoom', () => {
     const { map, hover } = mapAt();
     const { result } = mount(map, undefined);
     act(() => result.current.onCardMouseEnter(MEIDAN_EMAM.id));
     const ring = hover.setData.mock.lastCall?.[0] as GeoJSON.FeatureCollection;
     expect(ring.features.map(f => f.properties)).toEqual([{}]);
+  });
+});
+
+describe("a Discover panel row's hover over a part standing on its outline (ADR-0242)", () => {
+  // Britz, one of the Berlin estates, its outline from zoom 14: its row in the
+  // open card's place list marks the outline and rings its pin until then.
+  const BRITZ = { id: 38553, lng: 13.45, lat: 52.45, name: 'Großsiedlung Britz (Hufeisensiedlung)' };
+  const ground = {
+    shape: 'area' as const, pin: [13.4507, 52.4485] as [number, number], extent: [13.4466, 52.4459, 13.4544, 52.4513] as [number, number, number, number],
+    shape_min_zoom: 14, geometry: { type: 'MultiPolygon' as const, coordinates: [] },
+  };
+
+  it('marks the part\'s outline, and rings its pin only until the outline is drawn', () => {
+    const hover = { setData: vi.fn() };
+    const map = { getSource: vi.fn((id: string) => (id === SCENE_SOURCES.hover ? hover : {})), setFeatureState: vi.fn() };
+    renderHook(() => useDiscoverHover({
+      mapRef: { current: map as unknown as maplibregl.Map },
+      experiences: [],
+      findExperience: () => undefined,
+      drawnCoordsRef: { current: () => [] },
+      groundZoomRef: { current: () => undefined },
+      groundPlacesRef: { current: (id: number) => [id] },
+      selectedExpIdRef: { current: 552 },
+      selectedLocsRef: { current: [BRITZ] },
+      partGroundRef: { current: (id: number | undefined) => (id === BRITZ.id ? ground : undefined) },
+    }), { wrapper: ({ children }: { children: ReactNode }) => <HoverProvider><GrabActions />{children}</HoverProvider> });
+    act(() => actions.setHoveredFromList(552, BRITZ.id));
+    expect(map.setFeatureState).toHaveBeenCalledWith({ source: SOURCE_GROUND, id: BRITZ.id }, { hovered: true });
+    const ring = hover.setData.mock.lastCall?.[0] as GeoJSON.FeatureCollection;
+    expect(ring.features.map(f => f.properties)).toEqual([{ untilZoom: 14 }]);
   });
 });

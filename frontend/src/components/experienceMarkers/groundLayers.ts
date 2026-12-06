@@ -32,9 +32,10 @@ export const SOURCE_GROUND = 'exp-ground';
  * The property each ground feature is keyed by for its hover's feature state:
  * a place is one feature in this source, so its id is unique here, which the
  * marker sources' ids are not (`docs/tech/maplibre-patterns.md` § Where a
- * feature's id comes from).
+ * feature's id comes from). The place's own id, never its object's: each of
+ * the Berlin Modernism Housing Estates is a feature of its own (ADR-0242).
  */
-export const GROUND_PROMOTE_ID = 'experienceId';
+export const GROUND_PROMOTE_ID = 'placeId';
 
 export const LAYER_GROUND_FILL = 'exp-ground-fill';
 export const LAYER_GROUND_EDGE = 'exp-ground-edge';
@@ -60,11 +61,8 @@ export const UNTIL_ITS_GROUND: ExpressionSpecification = [
 
 /** A place's ground is drawn from its zoom on. */
 const FROM_ITS_ZOOM: ExpressionSpecification = ['>=', ['zoom'], ['get', 'fromZoom']];
-/**
- * An outline: an area's, and a serial object's drawn under its parts' pins
- * (ADR-0239), which is washed and edged the same.
- */
-const AN_OUTLINE: ExpressionSpecification = ['all', ['in', ['get', 'shape'], ['literal', ['area', 'none']]], FROM_ITS_ZOOM];
+/** An area's outline. */
+const AN_OUTLINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'area'], FROM_ITS_ZOOM];
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
 
 /**
@@ -84,6 +82,13 @@ const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
 const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
 
 /**
+ * The order outlines are drawn in, within a layer: the selected place on top,
+ * and otherwise the smaller over the larger, so the Villa dei Misteri's outline
+ * stays readable inside Pompeii's (ADR-0242).
+ */
+const SMALLER_ABOVE: ExpressionSpecification = ['case', SELECTED, 1, ['-', ['get', 'size']]];
+
+/**
  * The wash inside an outline: the kind's colour at 15 %, the figure the extent
  * of an archaeology site is drawn at (`layers.ts`), where 30 % hid the basemap's
  * own names inside Pompeii; the selected square at 30 %, which still leaves
@@ -96,7 +101,7 @@ export const groundFillLayer: FillLayerSpecification = {
   source: SOURCE_GROUND,
   filter: AN_OUTLINE,
   layout: {
-    'fill-sort-key': ['case', SELECTED, 1, 0],
+    'fill-sort-key': SMALLER_ABOVE,
   },
   paint: {
     'fill-color': ['get', 'color'],
@@ -110,6 +115,9 @@ export const groundEdgeLayer: LineLayerSpecification = {
   type: 'line',
   source: SOURCE_GROUND,
   filter: AN_OUTLINE,
+  layout: {
+    'line-sort-key': SMALLER_ABOVE,
+  },
   paint: {
     'line-color': ['get', 'color'],
     'line-width': ['case', HOVERED, 4, 2],
@@ -180,12 +188,20 @@ export const GROUND_ORDER = [
 ] as const;
 
 /**
- * A place drawn as its ground: which place, its name and kinds, the colour its
- * pin takes, and its ground. The name and the kinds are what a list of the
- * places under the pointer reads, where outlines overlap.
+ * A place drawn as its ground: which place, the object whose card it opens,
+ * its name and kinds, the colour its pin takes, and its ground. The name and
+ * the kinds are what a list of the places under the pointer reads, where
+ * outlines overlap.
  */
 export interface GroundedPlace {
+  /** The place the ground is: the object itself, or one of its places (ADR-0242). */
+  placeId: number;
+  /** The object the place is listed under, whose card its click opens. */
   experienceId: number;
+  /** The other objects listing the place, whose selection marks it too: the site of an estate shown by its own row. */
+  alsoOf?: number[];
+  /** The place, where it is one of the object's places, as its pin names it; null for the object's own ground. */
+  locationId: number | null;
   name: string;
   kindName: string | null;
   color: string;
@@ -244,13 +260,17 @@ export function buildGroundFeatures(
       type: 'Feature' as const,
       geometry: place.ground.geometry as GeoJSON.Geometry,
       properties: {
+        placeId: place.placeId,
         experienceId: place.experienceId,
+        // MapLibre drops a null property, so an object's own ground carries none.
+        ...(place.locationId != null ? { locationId: place.locationId } : {}),
         name: place.name,
         kindName: place.kindName ?? '',
         color: place.color,
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
-        selected: place.experienceId === selectedExperienceId,
+        selected: selectedExperienceId != null
+          && (place.experienceId === selectedExperienceId || (place.alsoOf?.includes(selectedExperienceId) ?? false)),
         size: groundSize(place.ground.geometry),
       },
     })),

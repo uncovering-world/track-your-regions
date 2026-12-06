@@ -18,7 +18,7 @@
  */
 
 import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
-import type { HeldGround, StandingGround } from '../../api/experiences';
+import type { HeldGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
@@ -335,7 +335,7 @@ export interface HighlightPlace {
  * the ground marks the selection from its zoom on. It stands for no one place
  * and is called nothing of its own. Both maps mark such a place through here.
  */
-export function groundPinPlace(ground: Pick<StandingGround, 'pin' | 'shape_min_zoom'> & Pick<HeldGround, 'geometry'>): HighlightPlace {
+export function groundPinPlace(ground: Pick<HeldGround, 'pin' | 'shape_min_zoom' | 'geometry'>): HighlightPlace {
   // Until its outline or line is read the place is its pin at every zoom
   // (ADR-0241), and so is its dot.
   const place: HighlightPlace = { coordinates: ground.pin, locationId: null, name: null };

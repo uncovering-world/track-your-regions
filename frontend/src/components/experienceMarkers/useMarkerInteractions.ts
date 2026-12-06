@@ -67,7 +67,7 @@ function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview
   };
 }
 
-/** The same card for a place with no pin of its own: a serial object's outline (ADR-0239). */
+/** The same card from the place's own row, where no pin of it is at hand. */
 function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
   return {
     experienceId: exp.id,
@@ -219,12 +219,17 @@ export function useMarkerInteractions({
     /**
      * The card for the places under the pointer: the first one's, listing them
      * all where there are several. A place standing on its ground has one pin,
-     * whose card it is; a serial object's pins are its parts', so its outline
-     * shows the object's own card, not whichever part's pin comes first.
+     * whose card it is: the object's own, or the pin of the one of its places
+     * the ground is (ADR-0242), which names that place.
      */
     const groundPreview = (places: GroundUnder[], at: [number, number]): HoverPreview | null => {
       const [first] = places;
-      const marker = markersRef.current.find(m => m.experienceId === first.experienceId && m.ground);
+      // The object's own ground is its own pin's, never one of its parts' that stands on its own.
+      const ofThePlace = (locationId: number | null) => (first.locationId == null
+        ? locationId == null || locationId === first.experienceId
+        : locationId === first.locationId);
+      // The pin of the place hovered, never another one's sharing its point: its card names that other one.
+      const marker = markersRef.current.find(m => m.ground && m.experienceId === first.experienceId && ofThePlace(m.locationId));
       const exp = getExperienceByIdRef.current(first.experienceId);
       let preview: HoverPreview | null = null;
       if (marker) preview = previewOfMarker(marker, at);
@@ -249,7 +254,7 @@ export function useMarkerInteractions({
       popup.setDOMContent(buildPopupContent(groundPopupName(places))).addTo(map);
 
       const [first] = places;
-      setHoveredRef.current(first.experienceId, null);
+      setHoveredRef.current(first.experienceId, first.locationId ?? null);
       setHoverPreview(groundPreview(places, at));
     };
 

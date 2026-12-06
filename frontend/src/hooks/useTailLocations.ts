@@ -87,6 +87,8 @@ export function useTailLocations(
       if (!answer) continue;
       points[answer.experienceId] = asRegionPins(answer);
       if (answer.ground) grounds[answer.experienceId] = answer.ground;
+      // A serial site's parts, each on its own ground (ADR-0242).
+      for (const [placeId, part] of Object.entries(answer.partGrounds ?? {})) grounds[Number(placeId)] = part;
     }
     return { points, grounds };
   }, [answers]);
