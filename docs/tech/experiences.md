@@ -10576,7 +10576,10 @@ place it is and its row under the map saying what it is (#2273) — *Bisotun (th
 Heritage site, beside *Bisotūn*, part of The Persian Caravanserai, the caravanserai at the foot of
 the rock 451 m off — so whether one stands within the other is read from the ground (`pairPins`,
 `PointPreviewDialog`'s `pins`, #2202). The card (`MergeProposalsCard.tsx`) gives each pair three
-answers, `POST /api/experiences/:id/merge-proposals` (`mergeProposalController.ts`), each pair its
+answers, beside the other place where the card has room for both and wrapped onto a line of their own
+under it where it has not, as on a phone, so the place's name keeps its width (`ANSWERED_ROW` in `queueCard.tsx`, #2735; a serial site's
+candidate items lay out their *Same place* and *Not it* the same way).
+They are sent to `POST /api/experiences/:id/merge-proposals` (`mergeProposalController.ts`), each pair its
 own act: *one place* runs `mergePlaces` with the anchor as the survivor and `reason: 'curator'` —
 its own transaction and locks, so a pair the merge refuses (both places in one kind, ADR-0086
 decision 4) is reported with why while the other pairs stand — and then records the answer with

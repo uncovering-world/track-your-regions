@@ -33,7 +33,7 @@ import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
 import { JEV_SURE } from './ComponentItemsCard';
-import { ItemHeader, partOfLead } from './queueCard';
+import { ANSWERED_ROW, ItemHeader, partOfLead } from './queueCard';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { SAID } from './selection/answerWords';
 
@@ -212,47 +212,49 @@ function PairRow({ item, pair, judgement, answer, onAnswer }: {
   const pins = located ? pairPins(item, pair) : [];
   return (
     <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, px: 1.5, py: 1 }}>
-      <Stack direction="row" spacing={1.25} alignItems="flex-start">
-        {/* The other place's picture, its credit the badge on it; the room is kept so the rows line up. */}
-        <DenseThumbnail imageUrl={pair.otherImageUrl} title={pair.otherName} credit={pair.otherImageCredit} reserve />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
-            <Typography variant="body1" sx={{ fontWeight: 600 }}>{pair.otherName}</Typography>
-            {pair.otherKinds.map(kind => <Chip key={kind} label={kind} size="small" variant="outlined" />)}
-            {pair.otherPartOf && <Chip label={`${partOfLead()}${pair.otherPartOf}`} size="small" variant="outlined" />}
-            {pair.exact && <Chip label="same name, same spot" size="small" color="success" variant="outlined" />}
-            <CuratePlaceButton placeId={pair.otherId} name={pair.otherName} />
-          </Stack>
-          <Typography variant="body2" color="text.secondary">
-            {distanceLabel(pair.distanceM)} apart · {similarityWords(pair)}
-          </Typography>
-          <PairItems item={item} pair={pair} />
-          {judgement && (
-            // In grey, apart from the facts: a judgement is not a state of the places.
-            <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
-              {judgementWords(judgement)}
+      <Stack {...ANSWERED_ROW.row} columnGap={1.25}>
+        <Stack direction="row" spacing={1.25} alignItems="flex-start" sx={ANSWERED_ROW.body}>
+          {/* The other place's picture, its credit the badge on it; the room is kept so the rows line up. */}
+          <DenseThumbnail imageUrl={pair.otherImageUrl} title={pair.otherName} credit={pair.otherImageCredit} reserve />
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>{pair.otherName}</Typography>
+              {pair.otherKinds.map(kind => <Chip key={kind} label={kind} size="small" variant="outlined" />)}
+              {pair.otherPartOf && <Chip label={`${partOfLead()}${pair.otherPartOf}`} size="small" variant="outlined" />}
+              {pair.exact && <Chip label="same name, same spot" size="small" color="success" variant="outlined" />}
+              <CuratePlaceButton placeId={pair.otherId} name={pair.otherName} />
+            </Stack>
+            <Typography variant="body2" color="text.secondary">
+              {distanceLabel(pair.distanceM)} apart · {similarityWords(pair)}
             </Typography>
-          )}
-          {located && (
-            <Button size="small" variant="text" onClick={() => setLooking(true)}>
-              {pins.length > 1 ? 'Show both on the map' : 'Show where it stands'}
-            </Button>
-          )}
-          {answer?.answer === 'part_of' && (
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={answer.partId}
-              onChange={(_event, partId: number | null) => { if (partId !== null) onAnswer({ answer: 'part_of', partId }); }}
-              aria-label={`Which is the part: ${pair.otherName} or ${item.name}`}
-              sx={{ mt: 0.5 }}
-            >
-              <ToggleButton value={pair.otherId}>{pair.otherName} is part of {item.name}</ToggleButton>
-              <ToggleButton value={item.id}>{item.name} is part of {pair.otherName}</ToggleButton>
-            </ToggleButtonGroup>
-          )}
-        </Box>
-        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+            <PairItems item={item} pair={pair} />
+            {judgement && (
+              // In grey, apart from the facts: a judgement is not a state of the places.
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
+                {judgementWords(judgement)}
+              </Typography>
+            )}
+            {located && (
+              <Button size="small" variant="text" onClick={() => setLooking(true)}>
+                {pins.length > 1 ? 'Show both on the map' : 'Show where it stands'}
+              </Button>
+            )}
+            {answer?.answer === 'part_of' && (
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={answer.partId}
+                onChange={(_event, partId: number | null) => { if (partId !== null) onAnswer({ answer: 'part_of', partId }); }}
+                aria-label={`Which is the part: ${pair.otherName} or ${item.name}`}
+                sx={{ mt: 0.5 }}
+              >
+                <ToggleButton value={pair.otherId}>{pair.otherName} is part of {item.name}</ToggleButton>
+                <ToggleButton value={item.id}>{item.name} is part of {pair.otherName}</ToggleButton>
+              </ToggleButtonGroup>
+            )}
+          </Box>
+        </Stack>
+        <Stack {...ANSWERED_ROW.answers}>
           <Button
             size="small"
             variant={answer?.answer === 'one' ? 'contained' : 'outlined'}

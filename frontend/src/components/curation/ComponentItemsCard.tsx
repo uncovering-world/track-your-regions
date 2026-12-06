@@ -47,7 +47,7 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
-import { ItemHeader } from './queueCard';
+import { ANSWERED_ROW, ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
 
 /** The source whose components the search reads: UNESCO's World Heritage sites. */
@@ -176,8 +176,8 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
     // Picked, never hovered: a pointer crossing the list on its way to the map would re-target it (#1691).
     // A click anywhere on the row picks it; the keyboard picks with the row's own button, which names the
     // candidate and says which one the map shows (`aria-current`: a pick is one of a set, never toggled off).
-    <Stack direction="row" spacing={2} alignItems="flex-start" onClick={onPick} sx={{ py: 0.75, cursor: 'pointer' }}>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
+    <Stack {...ANSWERED_ROW.row} columnGap={2} onClick={onPick} sx={{ py: 0.75, cursor: 'pointer' }}>
+      <Box sx={ANSWERED_ROW.body}>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
           <Tooltip title="Show on the map" describeChild>
             <IconButton size="small" aria-label={`Show ${candidate.label} on the map`} aria-current={picked || undefined}
@@ -208,7 +208,7 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
           </Typography>
         )}
       </Box>
-      <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+      <Stack {...ANSWERED_ROW.answers}>
         <Button
           size="small"
           variant={answer === 'accepted' ? 'contained' : 'outlined'}
