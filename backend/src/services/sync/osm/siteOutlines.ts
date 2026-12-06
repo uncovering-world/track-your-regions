@@ -20,7 +20,9 @@
  *
  * Only area geometry is an outline, never a hull (ADR-0233): a closed way, as
  * Museum Island's way 330840129, or a multipolygon or boundary relation. A
- * site relation groups objects, and the layer keeps its members as points, so
+ * site relation groups objects: the layer keeps each member object as a point
+ * and the relation as its member ways' lines, which a serial site's parts read
+ * (`partOutlines.ts`, ADR-0243) and a site's own outline does not, so
  * Bremen's Town Hall and Roland, whose number only relation 16138006 carries,
  * holds none from it yet (#2742). The layer keeps
  * these areas whole (`layerSelection.ts`). The views are written by
