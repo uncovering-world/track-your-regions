@@ -104,7 +104,7 @@ since a sample pays the full load's per-geometry steps for each row it keeps.
 1. Seed the source in `experience_sources`, naming the kind it fills: `kind_id` is `NOT NULL`, so pick a row of `experience_kinds` or seed a new kind first — migration 046 refuses a source row that names no kind.
 2. Implement sync service under `backend/src/services/sync/`. Reuse shared utilities:
    - `wikidataUtils.ts` for SPARQL queries (if Wikidata-sourced)
-   - `experienceUpsert.ts` for `upsertExperienceRecord()` (re-exported from `syncUtils.ts`), `syncUtils.ts` for `upsertSingleLocation()`, `createSyncLog()`/`updateSyncLog()`
+   - `experienceUpsert.ts` for `upsertExperienceRecord()` (re-exported from `syncUtils.ts`), which writes the place and its record, its coordinate included; `syncUtils.ts` for `createSyncLog()`/`updateSyncLog()`
 3. Wire sync controller/admin route behavior.
 4. Confirm the kind appears via `/api/experiences/kinds`, and the source in the admin panel's Sources tab.
 
