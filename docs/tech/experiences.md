@@ -2087,8 +2087,20 @@ read it through (`wikidata`, `unesco` or `openstreetmap`), the item or object (`
 Heritage number, `way/123`), the statement (`P625`, a `whc001` column, the outline's way) and the
 day it was read. A run that reads the Wikidata subset names the subset's dump date
 (`wikidataReadDay`), since that is the day the statement said what it says; a live read names the
-run's day. Evidence is printed on the card's fold, never filtered on, and a field no statement
-names (a run's derived count, a merged list) carries none. Field rows are read in field order;
+run's day. A field read off an item the run's record does not hold names that item, as the run
+gives it (`readFrom` on the record): the World Heritage run reads a site's picture, its credit and
+its English article off the item that carries the site's World Heritage id (`factsForSite`,
+`unescoWikidata.ts`), so the Maison Carrée's picture names Q677659's `P18`; where the answer states
+no picture or no article, the item read as the property is where it is no longer stated. On a run
+Wikidata did not answer, a held picture or article the run offers back from the rows keeps the item
+and the day its held proposal names (`indexOfWhatIsStored`). A change of the item a Wikidata kind's
+record is (`metadata.wikidataQid`) names that item, a use's end names the ends the item states
+(`P576`, `P3999`, or `P582` where it states no lifetime), and a value proposed as cleared that no
+statement names carries the record that no longer holds it: UNESCO's site, or the record's item
+(#2695). Evidence is
+printed on the card's fold, never filtered on, and a field no statement names (a run's derived
+count, a merged list) carries none; a held one is a Catalogue Check
+(`held-field-without-evidence`). Field rows are read in field order;
 `changeFieldsSql` in `backend/src/db/changeFields.ts` gives them back as the list of entries the
 readers handle, and `hasChangeFieldSql` asks whether one with a flag exists, so no reader spells
 the join.
