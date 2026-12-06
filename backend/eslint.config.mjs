@@ -299,7 +299,8 @@ const SEASON_WRITE_RULES = [...spelledWriteRules('place_seasons', SEASON_WRITE)]
 /**
  * Each source's outline and line of a place, on its record (ADR-0232 decision
  * 2): `src/db/recordGeometryWriter.ts`, which Archaeology's run and the layer
- * build's lines and site outlines call. The place's copy follows by trigger.
+ * build's lines, site outlines and parts' outlines call. The place's copy
+ * follows by trigger.
  */
 const RECORD_GEOMETRY_WRITE = 'record_geometries is written by its writer module only (ADR-0069): add a named write to '
   + 'src/db/recordGeometryWriter.ts.';

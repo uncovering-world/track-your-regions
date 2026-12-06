@@ -65,9 +65,8 @@ CREATE INDEX IF NOT EXISTS idx_experiences_pin ON experiences USING gist (pin) W
 
 -- The box an area or a line is framed by, [west, south, east, north] with west > east across the
 -- antimeridian (geometry_focus()), and the zoom from which it reads on screen: set exactly where the
--- place traded its coordinate for its own outline or line, NULL everywhere else. A serial object
--- whose outline is drawn (whole_outline_zoom(), ADR-0239) holds the zoom and no box: it is framed by
--- its parts (ADR-0218 decision 11).
+-- place traded its coordinate for its own outline or line, NULL everywhere else. A serial object holds
+-- neither: it has no ground of its own, and each of its parts is drawn as its own (ADR-0242).
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS extent double precision[];
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_min_zoom smallint;
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_extent_ok;
@@ -75,7 +74,7 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_extent_ok CHECK (extent IS NU
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_min_zoom_ok;
 ALTER TABLE experiences ADD CONSTRAINT experiences_min_zoom_ok
     CHECK ((shape_min_zoom IS NULL OR shape_min_zoom BETWEEN 0 AND 22)
-           AND (extent IS NOT NULL OR shape_min_zoom IS NULL OR shape = 'none'));
+           AND (extent IS NOT NULL OR shape_min_zoom IS NULL));
 
 -- A curator's coordinate the place gave up (ADR-0218 decision 5), to an outline or a line of its own
 -- or as a record of shape none: kept here while the claim stays in curated_fields, and the first
@@ -246,16 +245,44 @@ LANGUAGE sql STABLE AS $$
     FROM said, made
 $$;
 
+-- Class (b): the point a part of a serial site stands at where an OpenStreetMap area names it by both
+-- its component's reference and its own Wikidata item (ADR-0242): a point on that outline, read on
+-- the part's record in its whole, the first whole's where it is a part of two. Two ids agreeing are
+-- the part, wherever the list put it: Thessaloniki's Panagia Chalkeon, 1.5 km from the list's point,
+-- is way 50445383. NULL where no such outline is held, or where the one held is a curator's kept
+-- outline the layer no longer reads (missing_since): it names the part no longer. PL/pgSQL, so
+-- record_geometries, made further down this file, is read at call time.
+CREATE OR REPLACE FUNCTION part_named_point(place integer) RETURNS geometry
+LANGUAGE plpgsql STABLE AS $$
+BEGIN
+  RETURN (SELECT ST_PointOnSurface(g.geom)
+            FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
+           WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place
+             AND g.tag_read LIKE 'ref:whc=% wikidata=%' AND g.missing_since IS NULL
+           ORDER BY r.whole_id
+           LIMIT 1);
+END;
+$$;
+
 -- Class (b): the point a place that must hold a coordinate again takes back (ADR-0218 decision 5),
 -- and the point an outline or a line is tested against while it holds none: the coordinate a curator
 -- claimed, where one is kept; else the point its kind records report, an admitted record's before a
 -- refused one's, the kind with the lowest id first. The Canal du Midi's is its World Heritage record's.
+-- A part of a serial site that no kind offers has none of those: it takes the point of the object
+-- that names it by its component's reference and its item (part_named_point()), else the point the
+-- site's list gives its line, on its record in the whole (source 10, ADR-0198, ADR-0242). Weiße
+-- Stadt, an area on its own outline, stands at its list point again if OpenStreetMap stops drawing
+-- it; Khor Rori, whose list point lies 106 km from its walls, stands on them.
 CREATE OR REPLACE FUNCTION place_reference_point(place integer, claimed geometry) RETURNS geometry
 LANGUAGE sql STABLE AS $$
   SELECT coalesce(claimed, (
     SELECT r.reported_location FROM source_records r
      WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
      ORDER BY r.admission = 'refused', r.kind_id, r.id
+     LIMIT 1), part_named_point(place), (
+    SELECT r.reported_location FROM source_records r
+     WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
+     ORDER BY r.whole_id, r.id
      LIMIT 1))
 $$;
 
@@ -354,32 +381,6 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
   SELECT min(extent_min_zoom(ground_extent(piece.geom)))::smallint FROM ST_Dump(outline) piece
 $$;
 
--- Class (b): the zoom from which a serial object's outline is drawn, its parts' pins over it
--- (ADR-0218 decision 11, ADR-0239): outline_min_zoom(), where every piece of the outline holds a pin
--- of one of the whole's parts or lies within 1 km of one (outline_reaches_place()) and the outline is
--- no buffer zone (outline_over_its_property()). NULL otherwise, and the outline stays a drawing of the
--- open card. The Berlin Modernism Housing Estates' eight areas each hold an estate, and the
--- Hufeisensiedlung, which OpenStreetMap draws none for, stays its pin; the Erzgebirge's one 0.2 ha
--- area lies near none of its 22 parts and is not the mining region. A part merged away or gone is
--- left out, as parts_lie_apart() leaves it.
-CREATE OR REPLACE FUNCTION whole_outline_zoom(place integer, outline geometry) RETURNS smallint
-LANGUAGE plpgsql STABLE AS $$
-BEGIN
-  IF outline IS NULL OR outline_over_its_property(place, outline) THEN
-    RETURN NULL;
-  END IF;
-  IF EXISTS (
-    SELECT 1 FROM ST_Dump(outline) piece
-     WHERE NOT EXISTS (
-       SELECT 1 FROM experience_parts p JOIN experiences pe ON pe.id = p.part_id
-        WHERE p.whole_id = place AND pe.pin IS NOT NULL AND pe.merged_into_id IS NULL AND NOT pe.gone
-          AND outline_reaches_place(piece.geom, pe.pin))) THEN
-    RETURN NULL;
-  END IF;
-  RETURN outline_min_zoom(outline);
-END;
-$$;
-
 -- Class (b): a place's ground follows what it holds, on every insert and every write of its
 -- coordinate, outline, line, shape or claims (ADR-0218 decisions 3 to 6), whoever writes: a run, a curator,
 -- a part gained or lost. The shape is settled first (default_shape(), which tests the outline against
@@ -390,7 +391,7 @@ $$;
 -- curator's claim on it is released; anything else keeps its coordinate, or takes back its reference
 -- point where it holds none. The pin, the box and the zoom are derived last from what stays, and no
 -- other writer sets them: an outline's zoom is its first piece's (outline_min_zoom()), a line's its
--- box's, and a serial object's the zoom its outline is drawn from, where it is (whole_outline_zoom()).
+-- box's. A serial object holds none of them: its parts are drawn, each as its own ground (ADR-0242).
 -- The Øresund Bridge holds its line and no coordinate; Palace Square holds its coordinate until its
 -- own outline arrives.
 CREATE OR REPLACE FUNCTION place_ground() RETURNS trigger
@@ -419,10 +420,7 @@ BEGIN
   own := CASE WHEN NEW.location IS NULL THEN ground_drawn(NEW.shape, NEW.boundary, NEW.path) END;
   NEW.pin := coalesce(NEW.location, ground_pin(NEW.shape, own));
   NEW.extent := ground_extent(own);
-  NEW.shape_min_zoom := CASE NEW.shape
-    WHEN 'none' THEN whole_outline_zoom(NEW.id, NEW.boundary)
-    WHEN 'area' THEN outline_min_zoom(own)
-    ELSE extent_min_zoom(NEW.extent) END;
+  NEW.shape_min_zoom := CASE NEW.shape WHEN 'area' THEN outline_min_zoom(own) ELSE extent_min_zoom(NEW.extent) END;
   RETURN NEW;
 END;
 $$;
@@ -435,20 +433,22 @@ CREATE TRIGGER trg_place_ground
 
 -- Class (b): the shape of the places `places` follows what its default reads from other tables, a
 -- part gained or lost, a kind record's type and a World Heritage record's inscribed area (ADR-0218
--- decision 3, ADR-0239): only where the default differs, or where a serial object's outline is drawn
--- from another zoom now that its parts changed, rewritten through place_ground(), which settles the
--- shape, the coordinate and the zoom in the same write. A curator's pinned shape is read by
--- default_shape() and stands.
+-- decision 3, ADR-0239): only where the default differs, rewritten through place_ground(), which
+-- settles the shape, the coordinate and the zoom in the same write. A curator's pinned shape is read
+-- by default_shape() and stands.
 CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[]) RETURNS void
 LANGUAGE sql AS $$
   UPDATE experiences e
      SET shape = e.shape, updated_at = now()
    WHERE e.id = ANY (places)
-     AND (e.shape IS DISTINCT FROM default_shape(e.id, e.boundary, e.path,
-                                                 coalesce(e.location, place_reference_point(e.id, e.claimed_location)),
-                                                 e.shape, e.shape_pinned_by IS NOT NULL)
-          OR (e.shape = 'none' AND e.shape_min_zoom IS DISTINCT FROM whole_outline_zoom(e.id, e.boundary)))
+     AND e.shape IS DISTINCT FROM default_shape(e.id, e.boundary, e.path,
+                                                coalesce(e.location, place_reference_point(e.id, e.claimed_location)),
+                                                e.shape, e.shape_pinned_by IS NOT NULL)
 $$;
+
+-- A serial whole holds no outline and no zoom of its own (ADR-0242): the zoom its outline was drawn
+-- from goes, once place_ground() and settle_place_shapes() above no longer call it.
+DROP FUNCTION IF EXISTS whole_outline_zoom(integer, geometry);
 
 -- Class (b): a whole's shape follows its parts (ADR-0218 decision 3): a point that gains its first
 -- part takes the shape its parts give it, an area whose parts spread past 1 km stays the area it was.
@@ -584,9 +584,10 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 $$;
 
 -- One source's outline or line of a place (ADR-0232 decision 2). Writer: db/recordGeometryWriter.ts,
--- for Archaeology's run (its dig outline), the layer build's lines (db/pathWriter.ts) and the
--- layer build's site outlines (services/sync/osm/siteOutlines.ts). Read by place_ground_views(),
--- which copies the view a place shows into experiences.boundary or path.
+-- for Archaeology's run (its dig outline), the layer build's lines (db/pathWriter.ts), the layer
+-- build's site outlines (services/sync/osm/siteOutlines.ts) and its outlines of a serial site's parts
+-- on their records in the site (services/sync/osm/partOutlines.ts, ADR-0242). Read by
+-- place_ground_views(), which copies the view a place shows into experiences.boundary or path.
 CREATE TABLE IF NOT EXISTS record_geometries (
     id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
     -- The source record whose view this is; its source owns it (ADR-0146): Archaeology's (5)
@@ -607,7 +608,9 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     -- The objects it was read from: {relation/15540548} for Naqsh-e Jahan Square's surface.
     object_refs   text[] NOT NULL,
     -- The tag that made the object count, 'historic=archaeological_site'; NULL where the source read
-    -- the object by its item or its number alone.
+    -- the object by its item or its number alone. On a part's record in its serial site, the tags it
+    -- was taken by (ADR-0242): 'ref:whc=456-007 wikidata=Q1650229' where the object carries both the
+    -- component's reference and its item, which moves the part's point onto it.
     tag_read      varchar(100),
     -- The door OpenStreetMap answered through (ADR-0134): 'local' (the layer), 'qlever', 'overpass'.
     door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass')),
@@ -630,7 +633,7 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     CONSTRAINT record_geometries_valid CHECK (public.ST_IsValid(geom) AND NOT public.ST_IsEmpty(geom)),
     CONSTRAINT record_geometries_osm_refs CHECK (origin <> 'osm' OR public.osm_objects_named(object_refs))
 );
-COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines and its site outlines; read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
+COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
 
 -- The views a place holds in a role, on every pick of the view it shows.
 CREATE INDEX IF NOT EXISTS idx_record_geometries_experience ON record_geometries (experience_id, role);

@@ -1,0 +1,475 @@
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
+import { pool } from '../../../db/index.js';
+import { PART_OUTLINES_HELD_SQL, followPartOutlines, readPartOutlines } from './partOutlines.js';
+import { writeSiteOutlines } from './siteOutlines.js';
+
+/**
+ * Each part of a serial World Heritage site outlined as itself from the
+ * OpenStreetMap layer (ADR-0242), against PostgreSQL.
+ *
+ * The fixture is shaped on the real cases. The Berlin Modernism Housing
+ * Estates: Weiße Stadt in an area tagged with the site's number, Britz in an
+ * area carrying only its item (way 256541563, Q644490) beside its district's
+ * boundary carrying the same item, Siemensstadt in three pieces of one
+ * relation, and an area tagged with the site's number 8,940 km away, as two
+ * German mine buildings carry Mount Wuyi's. Trier's Cathedral and
+ * Liebfrauenkirche in two areas that touch. A Thessaloniki church whose object
+ * carries its reference and its item 1.4 km from the list's point, the same
+ * reference copied onto a neighbour, and an area carrying the neighbour's
+ * reference alone 2 km from it. Pompeii's area holding the Villa dei Misteri.
+ * Dorrigo in the site's polygon and in its national park's larger area
+ * carrying its item; Werrikimbe in a polygon of the site three times its
+ * national park, as relation 361693 draws Werrikimbe with the parks beside it
+ * (100,767 ha against the park's 35,066). Mount Wuyi's second part nearest a
+ * 1.6 ha piece of the site 794 m from its point, and a chapel 25 m from its
+ * own small piece. Fixture numbers, items and coordinates near the real
+ * ones; everything is deleted before and after, the dependants cascade.
+ */
+
+const BERLIN = 96500;
+const WEISSE = 96501;
+const BRITZ = 96502;
+const SIEMENS = 96503;
+const TRIER = 96510;
+const CATHEDRAL = 96511;
+const LIEBFRAU = 96512;
+const THESSALONIKI = 96520;
+const CHALKEON = 96521;
+const NEIGHBOUR = 96522;
+const POMPEII_SITE = 96530;
+const POMPEII = 96531;
+const VILLA = 96532;
+const GONDWANA = 96540;
+const DORRIGO = 96541;
+const FAR_PARK = 96542;
+const WERRIKIMBE = 96543;
+const WUYI = 96550;
+const WUYI_ONE = 96551;
+const WUYI_TWO = 96552;
+const CHAPEL = 96553;
+const TOWER = 96554;
+const TIE_SITE = 96560;
+const TIE_NEAR = 96561;
+const TIE_FAR = 96562;
+const PLACES = [BERLIN, WEISSE, BRITZ, SIEMENS, TRIER, CATHEDRAL, LIEBFRAU, THESSALONIKI, CHALKEON, NEIGHBOUR,
+  POMPEII_SITE, POMPEII, VILLA, GONDWANA, DORRIGO, FAR_PARK, WERRIKIMBE, WUYI, WUYI_ONE, WUYI_TWO, CHAPEL, TOWER,
+  TIE_SITE, TIE_NEAR, TIE_FAR];
+const AT = new Date('2026-12-05T00:00:00Z');
+
+async function clear(): Promise<void> {
+  await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 96500001 AND 96509999');
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+}
+
+const at = (lon: number, lat: number) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}), 4326)`;
+
+/** A site on the list under its own number, inscribed with `hectares`. */
+async function site(id: number, lon: number, lat: number, hectares: number): Promise<void> {
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, 1, $2, $3, ${at(lon, lat)})`,
+    [id, String(id), `Serial site fixture ${id}`],
+  );
+  await pool.query(
+    `WITH r AS (
+       INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.id = 1
+       RETURNING id)
+     INSERT INTO record_heritage_inscriptions (record_id, area_ha) SELECT id, $3 FROM r`,
+    [id, String(id), hectares],
+  );
+}
+
+/** A part of `whole` the list places at `lon`, `lat` under `reference`, carrying `item` where given. */
+async function part(id: number, whole: number, reference: string, lon: number, lat: number, item?: string): Promise<void> {
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, 1, $2, $3, ${at(lon, lat)})`,
+    [id, `part:${id}`, `Part fixture ${id}`],
+  );
+  await pool.query(
+    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
+     VALUES ($1, $2, $3, ${at(lon, lat)}, 'auto')`,
+    [id, `Part fixture ${id}`, reference],
+  );
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_location)
+     VALUES ($1, $2, 10, $3, $4, ${at(lon, lat)})`,
+    [id, whole, reference, item ? [item] : null],
+  );
+}
+
+async function object(type: 'W' | 'R', id: number, tags: Record<string, string>, wkt: string): Promise<void> {
+  await pool.query(
+    'INSERT INTO osm_objects (osm_type, osm_id, tags, wikidata, geom) VALUES ($1, $2, $3, $4, ST_GeomFromText($5, 4326))',
+    [type, id, tags, tags.wikidata ?? null, wkt],
+  );
+}
+
+/** A square ring `metres` from its centre each way, as WKT. */
+function ring(lon: number, lat: number, metres: number): string {
+  const dlat = metres / 111_320;
+  const dlon = dlat / Math.cos(lat * Math.PI / 180);
+  return `(${lon - dlon} ${lat - dlat}, ${lon + dlon} ${lat - dlat}, ${lon + dlon} ${lat + dlat}, ${lon - dlon} ${lat + dlat}, ${lon - dlon} ${lat - dlat})`;
+}
+const square = (lon: number, lat: number, metres: number) => `POLYGON(${ring(lon, lat, metres)})`;
+
+/** The outline each fixture place's records hold: the objects it was read from and the tags that made it count. */
+const outlines = async () => (await pool.query<{ experience_id: number; object_refs: string[]; tag_read: string | null }>(
+  `SELECT experience_id, object_refs, tag_read FROM record_geometries
+    WHERE experience_id = ANY($1::int[]) AND role = 'outline' ORDER BY experience_id`, [PLACES],
+)).rows;
+
+const outlineOf = async (id: number) => (await outlines()).find(row => row.experience_id === id);
+
+/** The parts held for a person, of the fixture. */
+const held = async () => (await pool.query<{ part_id: number; ref: string; why: string }>(
+  `SELECT part_id, ref, why FROM (${PART_OUTLINES_HELD_SQL}) h WHERE part_id = ANY($1::int[]) ORDER BY part_id, ref`,
+  [PLACES],
+)).rows;
+
+/** Whether the place stands at a point inside the object `osmId`. */
+const standsOn = async (id: number, osmId: number) => (await pool.query<{ on: boolean }>(
+  `SELECT ST_Covers(o.geom, e.pin) AS on FROM experiences e, osm_objects o WHERE e.id = $1 AND o.osm_id = $2`,
+  [id, osmId],
+)).rows[0]?.on;
+
+beforeEach(async () => {
+  await clear();
+
+  await site(BERLIN, 13.40, 52.50, 88);
+  await part(WEISSE, BERLIN, '96500-001', 13.30, 52.57);
+  await part(BRITZ, BERLIN, '96500-002', 13.45, 52.45, 'Q96502');
+  await part(SIEMENS, BERLIN, '96500-003', 13.27, 52.54);
+  await object('W', 96500001, { 'ref:whc': '96500', landuse: 'residential' }, square(13.30, 52.57, 150));
+  await object('W', 96500002, { landuse: 'residential', wikidata: 'Q96502' }, square(13.4501, 52.45, 300));
+  await object('R', 96500003, { type: 'boundary', boundary: 'administrative', admin_level: '10', wikidata: 'Q96502' },
+    `MULTIPOLYGON((${ring(13.45, 52.45, 400)}))`);
+  await object('R', 96500004, { type: 'multipolygon', 'ref:whc': '96500' },
+    `MULTIPOLYGON((${ring(13.27, 52.54, 100)}), (${ring(13.2745, 52.54, 60)}), (${ring(13.2775, 52.54, 60)}))`);
+  await object('W', 96500005, { 'ref:whc': '96500', building: 'industrial' }, square(13.0, 50.6, 40));
+
+  await site(TRIER, 6.64, 49.756, 10);
+  await part(CATHEDRAL, TRIER, '96510-001', 6.6428, 49.7565);
+  await part(LIEBFRAU, TRIER, '96510-002', 6.6428, 49.7559);
+  await object('W', 96500011, { 'ref:whc': '96510', building: 'cathedral' },
+    'POLYGON((6.6420 49.7562, 6.6436 49.7562, 6.6436 49.7568, 6.6420 49.7568, 6.6420 49.7562))');
+  await object('W', 96500012, { 'ref:whc': '96510', building: 'church' },
+    'POLYGON((6.6420 49.7556, 6.6436 49.7556, 6.6436 49.7562, 6.6420 49.7562, 6.6420 49.7556))');
+
+  await site(THESSALONIKI, 22.95, 40.64, 10);
+  await part(CHALKEON, THESSALONIKI, '96520-007', 22.94, 40.64, 'Q96521');
+  await part(NEIGHBOUR, THESSALONIKI, '96520-008', 22.96, 40.64);
+  // The church itself, 1.4 km from the list's point, carrying both ids.
+  await object('W', 96500021, { 'ref:whc': '96520-007', wikidata: 'Q96521', building: 'church' }, square(22.95, 40.630, 15));
+  // Its reference copied onto the neighbour, which it holds.
+  await object('W', 96500022, { 'ref:whc': '96520-007', building: 'church' }, square(22.96, 40.64, 15));
+  // The neighbour's reference alone on an area 2 km from it.
+  await object('W', 96500023, { 'ref:whc': '96520-008', building: 'church' }, square(22.96, 40.622, 15));
+
+  await site(POMPEII_SITE, 14.48, 40.75, 98);
+  await part(POMPEII, POMPEII_SITE, '96530-001', 14.4850, 40.7490);
+  await part(VILLA, POMPEII_SITE, '96530-002', 14.4780, 40.7535, 'Q96532');
+  await object('W', 96500031, { 'ref:whc': '96530', historic: 'archaeological_site' },
+    'POLYGON((14.4750 40.7450, 14.4920 40.7450, 14.4920 40.7560, 14.4750 40.7560, 14.4750 40.7450))');
+
+  await site(GONDWANA, 152.73, -30.37, 370_000);
+  await part(DORRIGO, GONDWANA, '96540-001', 152.73, -30.37, 'Q96541');
+  await part(FAR_PARK, GONDWANA, '96540-002', 153.0, -28.5);
+  await object('W', 96500041, { 'ref:whc': '96540', boundary: 'protected_area' }, square(152.73, -30.37, 500));
+  await object('R', 96500042, { type: 'multipolygon', boundary: 'national_park', wikidata: 'Q96541' },
+    `MULTIPOLYGON((${ring(152.73, -30.37, 800)}))`);
+  await part(WERRIKIMBE, GONDWANA, '96540-013', 152.25, -31.17, 'Q96543');
+  await object('W', 96500043, { 'ref:whc': '96540', boundary: 'protected_area' }, square(152.25, -31.17, 1600));
+  await object('R', 96500044, { type: 'multipolygon', boundary: 'protected_area', wikidata: 'Q96543' },
+    `MULTIPOLYGON((${ring(152.25, -31.17, 900)}))`);
+
+  await site(WUYI, 117.68, 27.66, 108_000);
+  await part(WUYI_ONE, WUYI, '96550-001', 117.68, 27.66);
+  await part(WUYI_TWO, WUYI, '96550-002', 118.03, 27.76);
+  await part(CHAPEL, WUYI, '96550-003', 117.90, 27.70);
+  await object('W', 96500051, { 'ref:whc': '96550', boundary: 'protected_area' }, square(117.68, 27.66, 5000));
+  // A 1.6 ha piece 794 m north of the second part's point: no ground of a large natural component.
+  await object('W', 96500052, { 'ref:whc': '96550', building: 'yes' }, square(118.03, 27.7680, 63));
+  // The chapel's own 0.1 ha piece, 25 m from the list's point.
+  await object('W', 96500053, { 'ref:whc': '96550', building: 'chapel' }, square(117.90, 27.7004, 15));
+  // A tower its object names by both ids, 300 m from the list's point.
+  await part(TOWER, WUYI, '96550-004', 117.80, 27.80, 'Q96554');
+  await object('W', 96500054, { 'ref:whc': '96550-004', wikidata: 'Q96554', man_made: 'tower' }, square(117.80, 27.8027, 15));
+});
+
+afterAll(async () => {
+  await clear();
+  await pool.end();
+});
+
+describe('a serial site holds no outline, each of its parts holds its own (ADR-0242)', () => {
+  it("never outlines the site itself from the areas tagged with its number", async () => {
+    await writeSiteOutlines(AT);
+    expect((await outlines()).filter(row => [BERLIN, TRIER, POMPEII_SITE, GONDWANA].includes(row.experience_id))).toEqual([]);
+  });
+
+  it("outlines each of Berlin's estates: by the site's area, by its item alone, in three pieces, and drops the stray", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(WEISSE)).toEqual({ experience_id: WEISSE, object_refs: ['way/96500001'], tag_read: 'ref:whc=96500' });
+    // Britz by its own area, never its district's boundary carrying the same item.
+    expect(await outlineOf(BRITZ)).toEqual({ experience_id: BRITZ, object_refs: ['way/96500002'], tag_read: 'wikidata=Q96502' });
+    expect(await outlineOf(SIEMENS)).toEqual({ experience_id: SIEMENS, object_refs: ['relation/96500004'], tag_read: 'ref:whc=96500' });
+    const pieces = await pool.query<{ n: number }>(
+      `SELECT ST_NumGeometries(geom) AS n FROM record_geometries WHERE experience_id = $1 AND role = 'outline'`, [SIEMENS],
+    );
+    expect(pieces.rows).toEqual([{ n: 3 }]);
+    // The building 8,940 km off is no estate's, and the site stays drawn by its parts.
+    const stray = await pool.query(
+      `SELECT 1 FROM record_geometries g, osm_objects o
+        WHERE o.osm_id = 96500005 AND ST_Intersects(g.geom, o.geom) AND g.experience_id = ANY($1::int[])`, [PLACES],
+    );
+    expect(stray.rows).toEqual([]);
+    const estates = await pool.query<{ id: number; shape: string }>(
+      'SELECT id, shape FROM experiences WHERE id = ANY($1::int[]) ORDER BY id', [[BERLIN, WEISSE, BRITZ, SIEMENS]],
+    );
+    expect(estates.rows).toEqual([
+      { id: BERLIN, shape: 'none' }, { id: WEISSE, shape: 'area' }, { id: BRITZ, shape: 'area' }, { id: SIEMENS, shape: 'area' },
+    ]);
+  });
+
+  it("keeps Trier's Cathedral and Liebfrauenkirche apart, though their areas touch", async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(CATHEDRAL))?.object_refs).toEqual(['way/96500011']);
+    expect((await outlineOf(LIEBFRAU))?.object_refs).toEqual(['way/96500012']);
+  });
+
+  it('gives no part an outline over three times its site\'s inscribed area', async () => {
+    await pool.query(
+      `UPDATE record_heritage_inscriptions SET area_ha = 0.1
+        WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 1)`, [TRIER],
+    );
+    await readPartOutlines(AT);
+    expect(await outlineOf(CATHEDRAL)).toBeUndefined();
+    expect(await outlineOf(LIEBFRAU)).toBeUndefined();
+  });
+
+  it('takes Dorrigo by the site\'s polygon, never the whole national park its item names', async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(DORRIGO)).toEqual({ experience_id: DORRIGO, object_refs: ['way/96500041'], tag_read: 'ref:whc=96540' });
+  });
+
+  it("takes Werrikimbe by its own park, never a polygon of the site over twice the park's area", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(WERRIKIMBE)).toEqual({
+      experience_id: WERRIKIMBE, object_refs: ['relation/96500044'], tag_read: 'wikidata=Q96543',
+    });
+  });
+
+  it("gives a part no piece it is only nearest to that lies farther off than the piece reaches, and a chapel its own", async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(WUYI_ONE))?.object_refs).toEqual(['way/96500051']);
+    expect(await outlineOf(WUYI_TWO)).toBeUndefined();
+    expect((await outlineOf(CHAPEL))?.object_refs).toEqual(['way/96500053']);
+  });
+
+  it("gives neither part a piece the second stands about as near to, though only the first is within 1 km", async () => {
+    // A piece of the site 950 m from one part and 1,050 m from the other: a tie
+    // (the second under one and a half times the first plus 50 m).
+    const dlon = (metres: number) => metres / (111_320 * Math.cos(27.7 * Math.PI / 180));
+    await site(TIE_SITE, 117.5, 27.7, 500);
+    await part(TIE_NEAR, TIE_SITE, '96560-001', 117.5, 27.7, 'Q96561');
+    await part(TIE_FAR, TIE_SITE, '96560-002', 117.5 + dlon(2030), 27.7);
+    await object('W', 96500061, { 'ref:whc': '96560', building: 'yes' }, square(117.5 + dlon(965), 27.7, 15));
+    // The first part's item, an area of the same size 5 km off, which sizes it.
+    await object('W', 96500062, { wikidata: 'Q96561', building: 'yes' }, square(117.5, 27.745, 15));
+    await readPartOutlines(AT);
+    expect(await outlineOf(TIE_NEAR)).toBeUndefined();
+    expect(await outlineOf(TIE_FAR)).toBeUndefined();
+  });
+
+  it("gives a part no piece it is only nearest to under a quarter of its own item's area", async () => {
+    // A shed of the site's 200 m from Britz, inside its 36 ha estate: Britz stays its estate.
+    await object('W', 96500007, { 'ref:whc': '96500', building: 'shed' }, square(13.4501, 52.4482, 10));
+    await readPartOutlines(AT);
+    expect((await outlineOf(BRITZ))?.object_refs).toEqual(['way/96500002']);
+  });
+});
+
+describe('a part named by its reference and its item stands on its object (ADR-0242)', () => {
+  it('moves the Thessaloniki church onto its object 1.4 km off, and never onto the neighbour its reference was copied to', async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(CHALKEON)).toEqual({
+      experience_id: CHALKEON, object_refs: ['way/96500021'], tag_read: 'ref:whc=96520-007 wikidata=Q96521',
+    });
+    expect(await standsOn(CHALKEON, 96500021)).toBe(true);
+    // Under a hectare, the church stays a point, on its object.
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [CHALKEON])).rows).toEqual([{ shape: 'point' }]);
+    expect(await outlineOf(NEIGHBOUR)).toBeUndefined();
+    expect(await standsOn(NEIGHBOUR, 96500022)).toBe(true);
+  });
+
+  it("goes back to the list's point once the object no longer names it", async () => {
+    await readPartOutlines(AT);
+    await pool.query('DELETE FROM osm_objects WHERE osm_id = 96500021');
+    await readPartOutlines(AT);
+    const back = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(pin, ${at(22.94, 40.64)}) AS there FROM experiences WHERE id = $1`, [CHALKEON],
+    );
+    expect(back.rows).toEqual([{ there: true }]);
+  });
+
+  it("moves a part whose point a reader sees past the gate's short move, since no source's point moves (ADR-0242 decision 3)", async () => {
+    // The list's point as a reader sees it: arrived from the run, not waiting for a curator.
+    const before = await pool.query<{ id: number; state: string }>(
+      'SELECT id, curation_state AS state FROM experience_locations WHERE experience_id = $1', [CHALKEON],
+    );
+    expect(before.rows.map(r => r.state)).not.toContain('pending');
+    await readPartOutlines(AT);
+    const moved = await pool.query<{ metres: number }>(
+      `SELECT ST_Distance(e.pin::geography, ${at(22.94, 40.64)}::geography) AS metres FROM experiences e WHERE e.id = $1`,
+      [CHALKEON],
+    );
+    // A move the gate would hold if a run proposed it (ADR-0140): far past the short move.
+    expect(moved.rows[0].metres).toBeGreaterThan(SHORT_MOVE_METERS);
+    expect(await standsOn(CHALKEON, 96500021)).toBe(true);
+    // The list's point is untouched and still the verified one: no arrival, no withdrawal, no question.
+    const points = await pool.query<{ id: number; state: string; there: boolean; missing: boolean }>(
+      `SELECT id, curation_state AS state, ST_Equals(location, ${at(22.94, 40.64)}) AS there, missing_since IS NOT NULL AS missing
+         FROM experience_locations WHERE experience_id = $1`, [CHALKEON],
+    );
+    expect(points.rows).toEqual(before.rows.map(r => ({ ...r, there: true, missing: false })));
+    const changes = await pool.query('SELECT 1 FROM experience_sync_changes WHERE experience_id = $1', [CHALKEON]);
+    expect(changes.rows).toEqual([]);
+  });
+
+  it("goes back to the list's point in the same build once its object loses one of the two ids, the outline unchanged", async () => {
+    await readPartOutlines(AT);
+    expect(await standsOn(TOWER, 96500054)).toBe(true);
+    await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
+    await readPartOutlines(AT);
+    // Still its outline, by its reference within the reach, but no longer the point it stands on.
+    expect((await outlineOf(TOWER))?.tag_read).toBe('ref:whc=96550-004');
+    const back = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(pin, ${at(117.80, 27.80)}) AS there FROM experiences WHERE id = $1`, [TOWER],
+    );
+    expect(back.rows).toEqual([{ there: true }]);
+  });
+
+  it("goes back to the list's point once the object of an outline a curator kept loses one of the two ids", async () => {
+    await readPartOutlines(AT);
+    expect(await standsOn(TOWER, 96500054)).toBe(true);
+    await pool.query(
+      `UPDATE experiences SET curated_fields = array_append(curated_fields, 'boundary')::varchar[] WHERE id = $1`, [TOWER],
+    );
+    const outlineNow = async () => (await pool.query<{ wkt: string; tag_read: string }>(
+      `SELECT ST_AsText(geom) AS wkt, tag_read FROM record_geometries WHERE experience_id = $1 AND role = 'outline'`, [TOWER],
+    )).rows;
+    const [claimed] = await outlineNow();
+    await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
+    await readPartOutlines(AT);
+    // The curator's outline stays; the tags it is read by now name the tower by its reference alone.
+    expect(await outlineNow()).toEqual([{ wkt: claimed.wkt, tag_read: 'ref:whc=96550-004' }]);
+    const back = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(pin, ${at(117.80, 27.80)}) AS there FROM experiences WHERE id = $1`, [TOWER],
+    );
+    expect(back.rows).toEqual([{ there: true }]);
+  });
+
+  it("holds no part whose object names it by both ids and is refused for its size alone", async () => {
+    // The Panagia Chalkeon's building, 1.5 km off, over three times a property shrunk to 0.001 ha.
+    await pool.query(
+      `UPDATE record_heritage_inscriptions SET area_ha = 0.001
+        WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 1)`, [THESSALONIKI],
+    );
+    await readPartOutlines(AT);
+    expect(await outlineOf(CHALKEON)).toBeUndefined();
+    // Its own building is not reported as far; the area it shares with a neighbour still is held.
+    expect((await held()).filter(row => row.part_id === CHALKEON && row.ref === 'way/96500021')).toEqual([]);
+  });
+
+  it("keeps a part a curator placed where the curator put it, though its object names it by both ids", async () => {
+    // The curator's correction is the place's claim (`correctPlace`), 200 m from the list's point.
+    await pool.query(
+      `UPDATE experiences SET location = ${at(22.9420, 40.6410)},
+              curated_fields = array_append(curated_fields, 'location')::varchar[] WHERE id = $1`, [CHALKEON],
+    );
+    await readPartOutlines(AT);
+    expect(await standsOn(CHALKEON, 96500021)).toBe(false);
+    const kept = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(location, ${at(22.9420, 40.6410)}) AS there FROM experiences WHERE id = $1`, [CHALKEON],
+    );
+    expect(kept.rows).toEqual([{ there: true }]);
+  });
+  it("goes back to the list's point once the object a curator kept the outline of is gone", async () => {
+    await readPartOutlines(AT);
+    expect(await standsOn(CHALKEON, 96500021)).toBe(true);
+    // The curator keeps the outline the church shows; its object then leaves the layer.
+    await pool.query(
+      `UPDATE experiences SET curated_fields = array_append(curated_fields, 'boundary')::varchar[] WHERE id = $1`, [CHALKEON],
+    );
+    await pool.query('DELETE FROM osm_objects WHERE osm_id = 96500021');
+    await readPartOutlines(AT);
+    // The kept outline is missing from the layer, and names the church no longer.
+    const kept = await pool.query<{ missing: boolean }>(
+      `SELECT missing_since IS NOT NULL AS missing FROM record_geometries WHERE experience_id = $1 AND role = 'outline'`, [CHALKEON],
+    );
+    expect(kept.rows).toEqual([{ missing: true }]);
+    const back = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(pin, ${at(22.94, 40.64)}) AS there FROM experiences WHERE id = $1`, [CHALKEON],
+    );
+    expect(back.rows).toEqual([{ there: true }]);
+    // Back where its point puts it, the church is not followed again by the next build.
+    expect(await followPartOutlines([])).not.toContain(CHALKEON);
+  });
+
+  it("follows no part again that stands where its point puts it, a curator's placing included", async () => {
+    await readPartOutlines(AT);
+    // The neighbour church placed by a curator 300 m from the list's point: no object names it by both ids.
+    await pool.query(
+      `UPDATE experiences SET location = ${at(22.9630, 40.6400)},
+              curated_fields = array_append(curated_fields, 'location')::varchar[] WHERE id = $1`, [NEIGHBOUR],
+    );
+    const followed = await followPartOutlines([]);
+    expect(followed).not.toContain(NEIGHBOUR);
+    expect(followed).not.toContain(WUYI_ONE);
+    // The church its object names by both ids is followed on every read.
+    expect(followed).toContain(CHALKEON);
+  });
+
+  it("follows a part back that stands off the point it follows, though a withdrawn point of its own lies there", async () => {
+    await readPartOutlines(AT);
+    // The tower stands on its object; the list's point is withdrawn and a withdrawn copy of it lies on the object.
+    expect(await standsOn(TOWER, 96500054)).toBe(true);
+    await pool.query(
+      `INSERT INTO experience_locations (experience_id, name, location, curation_state, missing_since)
+       SELECT el.experience_id, el.name, ST_SetSRID(e.pin, 4326), el.curation_state, now() FROM experience_locations el
+         JOIN experiences e ON e.id = el.experience_id WHERE el.experience_id = $1 LIMIT 1`, [TOWER],
+    );
+    await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
+    await pool.query('DELETE FROM record_geometries WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1)', [TOWER]);
+    expect(await followPartOutlines([])).toContain(TOWER);
+  });
+});
+
+describe('an area no rule can give a part is held for a person (ADR-0242)', () => {
+  it("holds Pompeii's area while it holds the Villa dei Misteri, and an area 2 km from the part it names", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(POMPEII)).toBeUndefined();
+    expect(await outlineOf(VILLA)).toBeUndefined();
+    expect(await held()).toEqual([
+      { part_id: NEIGHBOUR, ref: 'way/96500023', why: 'far' },
+      { part_id: POMPEII, ref: 'way/96500031', why: 'several' },
+      { part_id: VILLA, ref: 'way/96500031', why: 'several' },
+    ]);
+  });
+
+  it('gives Pompeii its area once the Villa stands on its own inside it, the smaller drawn on its own', async () => {
+    await object('W', 96500032, { 'ref:whc': '96530-002', wikidata: 'Q96532', historic: 'villa' }, square(14.4780, 40.7535, 70));
+    await readPartOutlines(AT);
+    expect((await outlineOf(VILLA))?.object_refs).toEqual(['way/96500032']);
+    expect(await outlineOf(POMPEII)).toEqual({ experience_id: POMPEII, object_refs: ['way/96500031'], tag_read: 'ref:whc=96530' });
+    const grounds = await pool.query<{ id: number; shape: string; inside: boolean }>(
+      `SELECT v.id, v.shape, ST_CoveredBy(v.boundary, p.boundary) AS inside
+         FROM experiences v, experiences p WHERE v.id = $1 AND p.id = $2`, [VILLA, POMPEII],
+    );
+    expect(grounds.rows).toEqual([{ id: VILLA, shape: 'area', inside: true }]);
+    expect((await held()).map(row => row.part_id)).toEqual([NEIGHBOUR]);
+  });
+});

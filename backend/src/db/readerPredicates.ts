@@ -217,17 +217,6 @@ export function standsOnGroundSql(e = 'e'): string {
 }
 
 /**
- * Whether a map draws the record `e` as its ground from a zoom: a place that
- * stands on its own outline or line (`standsOnGroundSql`), and a serial object
- * whose outline is drawn under its parts' pins (ADR-0239), the Berlin
- * Modernism Housing Estates, which holds no `extent` and no pin.
- * `place_ground()` sets `shape_min_zoom` exactly there.
- */
-export function drawsItsGroundSql(e = 'e'): string {
-  return `${e}.shape_min_zoom IS NOT NULL`;
-}
-
-/**
  * Columns a card needs to label what it is showing.
  *
  * `gone` (`experiences.gone`) travels even where a place that is gone is filtered

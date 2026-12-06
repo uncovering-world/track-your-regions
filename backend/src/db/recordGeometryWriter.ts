@@ -13,8 +13,9 @@
  * records whose view it decides; this module writes the difference. A view the
  * source no longer reads is deleted, unless the place shows it under a
  * curator's claim on its outline or line, which keeps it and marks it missing
- * (ADR-0146 decision 4); a view the place shows under such a claim is never
- * rewritten either. Which view a place shows, and the copy of it in
+ * (ADR-0146 decision 4); a view the place shows under such a claim never has
+ * its geometry rewritten either, only the tags the source reads it by now
+ * (`tag_read`). Which view a place shows, and the copy of it in
  * `experiences.boundary` and `path`, follow by trigger (`place_ground_views()`,
  * `db/init/08-ground.sql`).
  *
@@ -86,7 +87,7 @@ export async function writeRecordViews(
        SELECT e.id, CASE WHEN ${claimedSql('e', CLAIM[write.role])} THEN e.${SHOWN[write.role]} END AS kept_view
          FROM experiences e WHERE e.id IN (SELECT place FROM owned) ORDER BY e.id FOR UPDATE OF e),
      kept AS MATERIALIZED (
-       -- A view the place shows under a curator's claim, which no run rewrites or removes.
+       -- A view the place shows under a curator's claim, whose geometry no run rewrites or removes.
        SELECT g.id FROM record_geometries g
          JOIN owned ON owned.record_id = g.record_id
          JOIN locked ON locked.id = g.experience_id AND locked.kept_view = g.id
@@ -124,10 +125,15 @@ export async function writeRecordViews(
          FROM lost WHERE g.id = lost.id AND lost.claimed AND g.missing_since IS NULL
        RETURNING g.experience_id AS place),
      refound AS (
-       -- A kept view its source reads again is no longer missing; its geometry stays the claimed one.
-       UPDATE record_geometries g SET missing_since = NULL, updated_at = now()
-        WHERE g.id IN (SELECT id FROM kept) AND g.missing_since IS NOT NULL
-          AND EXISTS (SELECT 1 FROM read WHERE read.record_id = g.record_id AND NOT ST_IsEmpty(read.geom))
+       -- A kept view its source reads is not missing, and carries the tags the
+       -- source reads it by now: they say what names the place (a part's two
+       -- ids, part_named_point()), and an object that lost one names it no
+       -- longer. Its geometry stays the claimed one.
+       UPDATE record_geometries g SET missing_since = NULL, tag_read = now_read.tag_read, updated_at = now()
+         FROM (SELECT DISTINCT ON (record_id) record_id, tag_read FROM read
+                WHERE NOT ST_IsEmpty(geom) ORDER BY record_id) now_read
+        WHERE g.id IN (SELECT id FROM kept) AND now_read.record_id = g.record_id
+          AND (g.missing_since IS NOT NULL OR g.tag_read IS DISTINCT FROM now_read.tag_read)
        RETURNING g.experience_id AS place)
      SELECT place, true AS changed, false AS held FROM dropped
      UNION ALL SELECT place, false, false FROM marked

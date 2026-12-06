@@ -76,3 +76,19 @@ describe('a site OpenStreetMap only groups', () => {
       + 'relation/16138006, a site relation (experience 969)');
   });
 });
+
+describe('a part whose outline is held', () => {
+  const assertion = byId('part-outline-held');
+
+  it('is a number to watch, read off the statement the layer build holds by (ADR-0242)', () => {
+    expect(assertion.kind).toBe('watch');
+    expect(collapse(assertion.sql)).toContain('held AS (');
+  });
+
+  it('says which object it is held over, and why, in a curator\'s words', () => {
+    expect(assertion.describe({ experience_id: 37816, experience_name: 'Pompeii', site_name: 'Archaeological Areas of Pompei, Herculaneum and Torre Annunziata', object: 'way/26707240', why: 'several' }))
+      .toBe('Pompeii (Archaeological Areas of Pompei, Herculaneum and Torre Annunziata): way/26707240 holds another part of the site too (experience 37816)');
+    expect(assertion.describe({ experience_id: 35149, experience_name: 'Cité de Rimbert', site_name: 'Nord-Pas de Calais Mining Basin', object: 'way/169651622', why: 'far' }))
+      .toBe('Cité de Rimbert (Nord-Pas de Calais Mining Basin): way/169651622 carries one of its ids and lies over 1 km away (experience 35149)');
+  });
+});

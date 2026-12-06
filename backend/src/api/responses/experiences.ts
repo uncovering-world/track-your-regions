@@ -182,25 +182,20 @@ export const MultiLineString = z.strictObject({
 export type MultiLineString = z.infer<typeof MultiLineString>;
 
 export const PlaceGround = z.strictObject({
-  shape: z.enum(['area', 'line', 'none']).describe(
-    'An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under'
-    + ' its parts\' pins.',
-  ),
-  pin: AnchorPoint.nullable().describe(
+  shape: z.enum(['area', 'line']).describe('An area drawn as its outline, or a line drawn as its line.'),
+  pin: AnchorPoint.describe(
     'Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline\'s surface, or the point of'
-    + ' its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it.',
+    + ' its line nearest the middle.',
   ),
-  extent: FocusBbox.nullable().describe(
-    'The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts.',
-  ),
+  extent: FocusBbox.describe('The frame of the outline or line, which a fly-to fits.'),
   shape_min_zoom: z.number().int().describe(
     'The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.',
   ),
 }).describe(
   'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'
-  + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object\'s outline'
-  + ' (ADR-0239): the Berlin Modernism Housing Estates from zoom 10. The outline or line itself is read for the'
-  + ' view (`GroundShape`, ADR-0241).',
+  + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line, each of the Berlin Modernism'
+  + ' Housing Estates its own outline (ADR-0242). The outline or line itself is read for the view (`GroundShape`,'
+  + ' ADR-0241).',
 );
 export type PlaceGround = z.infer<typeof PlaceGround>;
 
@@ -228,6 +223,10 @@ export const ExperienceLocationsResponse = z.strictObject({
     'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
     + ' is read here rather than in its region\'s batch.',
   ),
+  partGrounds: z.record(z.string(), DrawnGround).optional().describe(
+    'The outline of each of the object\'s places that stands on its own ground (ADR-0242), keyed by the id of the'
+    + ' place, as `groundsByExperience` is: a serial site\'s parts, each drawn as itself on a crowded-out card.',
+  ),
 }).describe("Where a reader finds an object: its pin and its places'.");
 export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
 
@@ -235,8 +234,9 @@ export const RegionExperienceLocationsResponse = z.strictObject({
   locationsByExperience: z.record(z.string(), z.array(RegionExperienceLocation))
     .describe('The pins of every object the region list shows, its own and its places\', keyed by the object id.'),
   groundsByExperience: z.record(z.string(), PlaceGround).describe(
-    'The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object'
-    + ' that holds a coordinate has none here. Its outline or line is the region\'s grounds read\'s, for the view'
+    'The ground of each of those pins whose place stands on its own outline or line, keyed by the id of the place'
+    + ' the pin is: the object, or one of a serial object\'s places, each drawn as its own (ADR-0242). A place that'
+    + ' holds a coordinate has none here. Its outline or line is the region\'s grounds read\'s, for the view'
     + ' (ADR-0241).',
   ),
 }).describe("The pins of a region's objects, in one read rather than one per object.");
@@ -244,8 +244,8 @@ export type RegionExperienceLocationsResponse = z.infer<typeof RegionExperienceL
 
 export const RegionGroundsResponse = z.strictObject({
   shapesByExperience: z.record(z.string(), GroundShape).describe(
-    'The outline or line of each object of the region\'s points read that is drawn as its ground at the zoom asked'
-    + ' and meets the box, keyed by the object id.',
+    'The outline or line of each pin of the region\'s points read whose place is drawn as its ground at the zoom'
+    + ' asked and meets the box, keyed by the id of the place the pin is, as `groundsByExperience` is.',
   ),
 }).describe("The outlines and lines of a region's objects in view, from the zoom each is drawn at (ADR-0241).");
 export type RegionGroundsResponse = z.infer<typeof RegionGroundsResponse>;
@@ -584,8 +584,7 @@ export const ExperienceDetail = z.strictObject({
     'The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place.',
   ),
   shape_min_zoom: z.number().int().nullable().describe(
-    'The zoom from which that outline or line reads on screen, and a pin below it; on a serial object whose outline is'
-    + ' drawn under its parts\' pins (ADR-0239), the zoom from which that outline is drawn, with no extent. Null otherwise.',
+    'The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place.',
   ),
   shape_by: z.enum(['kinds', 'parts', 'outline', 'curator', 'components', 'casts']).describe(
     'What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place\'s kinds for its type (a square is an area);'

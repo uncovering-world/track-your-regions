@@ -359,42 +359,19 @@ describe('an outline of its own of a hectare or more (ADR-0239)', () => {
   });
 });
 
-describe("a serial object's outline under its parts' pins (ADR-0239)", () => {
-  /** An outline of 100 m round each part's pin, as the Berlin Modernism Housing Estates' areas hold their estates. */
+describe('a serial object holds no ground of its own (ADR-0242)', () => {
+  /** An outline of 100 m round each part's pin, as the areas tagged with the Berlin Modernism Housing Estates' number hold their estates. */
   const roundTheParts = `(SELECT ST_Multi(ST_Union(ST_Buffer(pin::geography, 100)::geometry))
                             FROM experiences WHERE id BETWEEN ${WHOLE + 1} AND ${WHOLE + 99})`;
 
-  it('is drawn from the zoom of its first piece, with no pin and no frame, where every piece holds a part', async () => {
+  it('is drawn by its parts alone, with no zoom, pin or frame, whatever outline a source still gives it', async () => {
     expect(await shapeOf([[0, 0], [3000, 0], [3000, 90]])).toBe('none');
     await onTheList(WHOLE);
     await view(WHOLE, 'outline', roundTheParts);
 
-    const whole = await groundOf(WHOLE);
-    expect(whole).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
-    const first = await pool.query<{ zoom: number }>(`SELECT outline_min_zoom(${roundTheParts}) AS zoom`);
-    expect(whole.zoom).toBe(first.rows[0].zoom);
-    // A region's batch sends it to be drawn under the parts' pins, with neither of its own, and the
-    // outline the map reads for its view.
-    expect((await groundsOf([WHOLE]))[WHOLE]).toEqual({ shape: 'none', pin: null, extent: null, shape_min_zoom: whole.zoom });
-    expect((await drawnGroundsOf([WHOLE]))[WHOLE]).toMatchObject({ shape: 'none', geometry: { type: 'MultiPolygon' } });
-  });
-
-  it('is not drawn while one piece lies near none of its parts, as the Erzgebirge\'s stray area does', async () => {
-    expect(await shapeOf([[0, 0], [3000, 0]])).toBe('none');
-    await onTheList(WHOLE);
-    const stray = `ST_Multi(ST_Union(${roundTheParts}, ST_Buffer(ST_Project(${point(CENTRE.lon, CENTRE.lat)}::geography, 6000, radians(180))::geography, 100)::geometry))`;
-    await view(WHOLE, 'outline', stray);
-    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', pin: null, extent: null, zoom: null });
-
-    // Its parts change, and the whole is settled again: a part at the stray piece makes it drawn.
-    await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1::int, s.id, 'Q' || $1::int, 'Whole shape fixture ' || $1::int,
-              ST_Project(${point(CENTRE.lon, CENTRE.lat)}::geography, 6000, radians(180))::geometry
-         FROM experience_sources s WHERE s.name = 'Art Museums'`,
-      [WHOLE + 50],
-    );
-    await pool.query("INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')", [WHOLE, WHOLE + 50]);
-    expect((await groundOf(WHOLE)).zoom).toEqual(expect.any(Number));
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null, zoom: null });
+    // Neither the region's batch nor its own read sends the whole a ground: each part is drawn as its own.
+    expect(await groundsOf([WHOLE])).toEqual({});
+    expect(await drawnGroundsOf([WHOLE])).toEqual({});
   });
 });

@@ -501,7 +501,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000010\n');
-    expect(result.summary).toMatch(/\. 2 World Heritage sites and squares hold an outline, and 2 outlines changed\. \d+ places were placed by their outlines$/);
+    expect(result.summary).toMatch(/\. 2 World Heritage sites and squares hold an outline, and 2 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed\. \d+ places were placed by their outlines$/);
     expect(placed.flat()).toEqual(expect.arrayContaining([SITE, SQUARE]));
     expect(await rows(
       `SELECT experience_id, object_refs, tag_read FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
