@@ -2996,7 +2996,7 @@ export interface RegionExperienceLocation {
 export type RegionExperienceLocationsResponseLocationsByExperience = {[key: string]: RegionExperienceLocation[]};
 
 /**
- * An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins.
+ * An area drawn as its outline, or a line drawn as its line.
  */
 export type PlaceGroundShape = typeof PlaceGroundShape[keyof typeof PlaceGroundShape];
 
@@ -3004,19 +3004,18 @@ export type PlaceGroundShape = typeof PlaceGroundShape[keyof typeof PlaceGroundS
 export const PlaceGroundShape = {
   area: 'area',
   line: 'line',
-  none: 'none',
 } as const;
 
 /**
- * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object's outline (ADR-0239): the Berlin Modernism Housing Estates from zoom 10. The outline or line itself is read for the view (`GroundShape`, ADR-0241).
+ * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line, each of the Berlin Modernism Housing Estates its own outline (ADR-0242). The outline or line itself is read for the view (`GroundShape`, ADR-0241).
  */
 export interface PlaceGround {
-  /** An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins. */
+  /** An area drawn as its outline, or a line drawn as its line. */
   shape: PlaceGroundShape;
-  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it. */
-  pin: AnchorPoint | null;
-  /** The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts. */
-  extent: FocusBbox | null;
+  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. */
+  pin: AnchorPoint;
+  /** The frame of the outline or line, which a fly-to fits. */
+  extent: FocusBbox;
   /**
      * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
      * @minimum -9007199254740991
@@ -3026,7 +3025,7 @@ export interface PlaceGround {
 }
 
 /**
- * The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241).
+ * The ground of each of those pins whose place stands on its own outline or line, keyed by the id of the place the pin is: the object, or one of a serial object's places, each drawn as its own (ADR-0242). A place that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241).
  */
 export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string]: PlaceGround};
 
@@ -3036,7 +3035,7 @@ export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string
 export interface RegionExperienceLocationsResponse {
   /** The pins of every object the region list shows, its own and its places', keyed by the object id. */
   locationsByExperience: RegionExperienceLocationsResponseLocationsByExperience;
-  /** The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241). */
+  /** The ground of each of those pins whose place stands on its own outline or line, keyed by the id of the place the pin is: the object, or one of a serial object's places, each drawn as its own (ADR-0242). A place that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241). */
   groundsByExperience: RegionExperienceLocationsResponseGroundsByExperience;
 }
 
@@ -3055,7 +3054,7 @@ export interface MultiLineString {
 export type GroundShape = MultiPolygon | MultiLineString;
 
 /**
- * The outline or line of each object of the region's points read that is drawn as its ground at the zoom asked and meets the box, keyed by the object id.
+ * The outline or line of each pin of the region's points read whose place is drawn as its ground at the zoom asked and meets the box, keyed by the id of the place the pin is, as `groundsByExperience` is.
  */
 export type RegionGroundsResponseShapesByExperience = {[key: string]: GroundShape};
 
@@ -3063,7 +3062,7 @@ export type RegionGroundsResponseShapesByExperience = {[key: string]: GroundShap
  * The outlines and lines of a region's objects in view, from the zoom each is drawn at (ADR-0241).
  */
 export interface RegionGroundsResponse {
-  /** The outline or line of each object of the region's points read that is drawn as its ground at the zoom asked and meets the box, keyed by the object id. */
+  /** The outline or line of each pin of the region's points read whose place is drawn as its ground at the zoom asked and meets the box, keyed by the id of the place the pin is, as `groundsByExperience` is. */
   shapesByExperience: RegionGroundsResponseShapesByExperience;
 }
 
@@ -3512,7 +3511,7 @@ export interface ExperienceDetail {
   pin: AnchorPoint | null;
   /** The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place. */
   extent: FocusBbox | null;
-  /** The zoom from which that outline or line reads on screen, and a pin below it; on a serial object whose outline is drawn under its parts' pins (ADR-0239), the zoom from which that outline is drawn, with no extent. Null otherwise. */
+  /** The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place. */
   shape_min_zoom: number | null;
   /** What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses. */
   shape_by: ExperienceDetailShapeBy;
@@ -3554,6 +3553,41 @@ export interface ExperienceDetail {
   /** Its season, or null where it is open all year or no curator confirmed one. */
   season: SeasonMark | null;
 }
+
+/**
+ * An area drawn as its outline, or a line drawn as its line.
+ */
+export type DrawnGroundShape = typeof DrawnGroundShape[keyof typeof DrawnGroundShape];
+
+
+export const DrawnGroundShape = {
+  area: 'area',
+  line: 'line',
+} as const;
+
+/**
+ * A place's ground with its outline or line, as one place's own read carries it.
+ */
+export interface DrawnGround {
+  /** An area drawn as its outline, or a line drawn as its line. */
+  shape: DrawnGroundShape;
+  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. */
+  pin: AnchorPoint;
+  /** The frame of the outline or line, which a fly-to fits. */
+  extent: FocusBbox;
+  /**
+     * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shape_min_zoom: number;
+  geometry: GroundShape;
+}
+
+/**
+ * The outline of each of the object's places that stands on its own ground (ADR-0242), keyed by the id of the place, as `groundsByExperience` is: a serial site's parts, each drawn as itself on a crowded-out card.
+ */
+export type ExperienceLocationsResponsePartGrounds = {[key: string]: DrawnGround};
 
 /**
  * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
@@ -3633,37 +3667,6 @@ export interface ExperienceLocationDetail {
 }
 
 /**
- * An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins.
- */
-export type DrawnGroundShape = typeof DrawnGroundShape[keyof typeof DrawnGroundShape];
-
-
-export const DrawnGroundShape = {
-  area: 'area',
-  line: 'line',
-  none: 'none',
-} as const;
-
-/**
- * A place's ground with its outline or line, as one place's own read carries it.
- */
-export interface DrawnGround {
-  /** An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins. */
-  shape: DrawnGroundShape;
-  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it. */
-  pin: AnchorPoint | null;
-  /** The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts. */
-  extent: FocusBbox | null;
-  /**
-     * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  shape_min_zoom: number;
-  geometry: GroundShape;
-}
-
-/**
  * Where a reader finds an object: its pin and its places'.
  */
 export interface ExperienceLocationsResponse {
@@ -3684,6 +3687,8 @@ export interface ExperienceLocationsResponse {
   regionId: number | null;
   /** The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place's card is read here rather than in its region's batch. */
   ground?: DrawnGround;
+  /** The outline of each of the object's places that stands on its own ground (ADR-0242), keyed by the id of the place, as `groundsByExperience` is: a serial site's parts, each drawn as itself on a crowded-out card. */
+  partGrounds?: ExperienceLocationsResponsePartGrounds;
 }
 
 /**

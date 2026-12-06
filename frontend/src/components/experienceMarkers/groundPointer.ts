@@ -25,8 +25,11 @@ import { GROUND_LAYERS, SOURCE_GROUND } from './groundLayers';
 import { POINTER_LAYERS } from './markerUnderPointer';
 import type { PlaceHere } from '../../hooks/useHoverContext';
 
-/** A place whose ground is under the pointer, as its feature names it: what a hover card lists. */
-export type GroundUnder = PlaceHere;
+/**
+ * A place whose ground is under the pointer, as its feature names it: what a
+ * hover card lists, and the place it is (`placeId`), which a hover marks.
+ */
+export type GroundUnder = PlaceHere & { placeId: number };
 
 /** What is asked of the map: whether a layer is on it, and what is drawn at a point. */
 type QueryableMap = Pick<maplibregl.Map, 'getLayer' | 'queryRenderedFeatures'>;
@@ -55,10 +58,12 @@ export function groundsUnderPointer(
   const byPlace = new Map<number, GroundUnder & { size: number }>();
   for (const feature of map.queryRenderedFeatures(point, { layers: grounds })) {
     const props = feature.properties ?? {};
-    const id = props.experienceId;
-    if (typeof id !== 'number' || byPlace.has(id)) continue;
-    byPlace.set(id, {
-      experienceId: id,
+    const { placeId, experienceId, locationId } = props;
+    if (typeof placeId !== 'number' || typeof experienceId !== 'number' || byPlace.has(placeId)) continue;
+    byPlace.set(placeId, {
+      placeId,
+      experienceId,
+      locationId: typeof locationId === 'number' ? locationId : null,
       name: String(props.name ?? ''),
       kindName: props.kindName ? String(props.kindName) : null,
       color: String(props.color ?? ''),
@@ -67,12 +72,12 @@ export function groundsUnderPointer(
   }
   // A stable sort: places of one size keep the order they are drawn in, top first.
   return [...byPlace.values()].sort((a, b) => a.size - b.size)
-    .map(({ experienceId, name, kindName, color }) => ({ experienceId, name, kindName, color }));
+    .map(({ size: _size, ...place }) => place);
 }
 
 /** The places' ids, in their order. */
 export function placeIds(places: ReadonlyArray<GroundUnder>): number[] {
-  return places.map(place => place.experienceId);
+  return places.map(place => place.placeId);
 }
 
 /** The key a hover over these places dedupes by, in the pins' key space: a ground's never reads as a pin's. */
@@ -138,17 +143,19 @@ const markedOn = new WeakMap<object, readonly number[]>();
  * the place is its ground, so a hover from the map or from its row in the list
  * draws its outline or line stronger, as a selection does. Feature state, so a
  * hover writes flags and rebuilds no source; an id the source does not hold
- * yet keeps its flag for when its outline arrives with the view's read.
+ * yet keeps its flag for when its outline arrives with the view's read. The
+ * ids are the places' own (`GROUND_PROMOTE_ID`): an object's, or one of its
+ * places' (ADR-0242).
  */
-export function markHoveredGround(map: StatefulMap, experienceIds: readonly number[]): void {
+export function markHoveredGround(map: StatefulMap, placeIdsHovered: readonly number[]): void {
   if (!map.getSource(SOURCE_GROUND)) {
     // The source is mounted again with no state, so nothing is left to take back.
     markedOn.delete(map);
     return;
   }
   for (const id of markedOn.get(map) ?? []) {
-    if (!experienceIds.includes(id)) map.setFeatureState({ source: SOURCE_GROUND, id }, { hovered: false });
+    if (!placeIdsHovered.includes(id)) map.setFeatureState({ source: SOURCE_GROUND, id }, { hovered: false });
   }
-  for (const id of experienceIds) map.setFeatureState({ source: SOURCE_GROUND, id }, { hovered: true });
-  markedOn.set(map, experienceIds);
+  for (const id of placeIdsHovered) map.setFeatureState({ source: SOURCE_GROUND, id }, { hovered: true });
+  markedOn.set(map, placeIdsHovered);
 }

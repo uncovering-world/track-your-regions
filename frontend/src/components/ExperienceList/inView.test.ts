@@ -81,6 +81,21 @@ describe('experienceIdsInView', () => {
     // Its parts at hand, it is in view where one of them is.
     expect(experienceIdsInView([whole], { 1175: [place(10, -5.99, 37.39)] }, PRAGUE).has(1175)).toBe(false);
   });
+
+  it("keeps a serial site whose part's own outline meets the view, its pin elsewhere (ADR-0242)", () => {
+    // Waldsiedlung Zehlendorf, one of the Berlin estates: zoomed to its eastern
+    // edge, its pin is off screen while its outline crosses the view.
+    const berlin = { ...exp(552, 0, 0), has_parts: true, longitude: null, latitude: null } as Experience;
+    const zehlendorf: HeldGround = {
+      shape: 'area', pin: [13.2420, 52.4440], extent: [13.2330, 52.4400, 13.2560, 52.4480], shape_min_zoom: 14,
+      geometry: { type: 'MultiPolygon', coordinates: [[[[13.2330, 52.4400], [13.2560, 52.4400], [13.2560, 52.4480], [13.2330, 52.4480], [13.2330, 52.4400]]]] },
+    };
+    const view = { west: 13.2540, south: 52.4420, east: 13.2600, north: 52.4460, zoom: 16 };
+    const locations = { 552: [place(38552, 13.2420, 52.4440)] };
+    expect(experienceIdsInView([berlin], locations, view, { 38552: zehlendorf }).has(552)).toBe(true);
+    // Below its zoom the estate is its pin, which is not in this view.
+    expect(experienceIdsInView([berlin], locations, { ...view, zoom: 12 }, { 38552: zehlendorf }).has(552)).toBe(false);
+  });
 });
 
 describe('a place standing on its own outline (#2782)', () => {
@@ -144,18 +159,6 @@ describe('a place standing on its own outline (#2782)', () => {
     // Between the two parks, nothing of either is on screen.
     const between = { west: 13.055, south: 52.398, east: 13.063, north: 52.402, zoom: 15 };
     expect(experienceIdsInView([potsdam], {}, between, { 559: parks }).has(559)).toBe(false);
-  });
-
-  it("keeps a serial object's drawn outline to its parts' rule", () => {
-    // The Berlin Modernism Housing Estates: an outline with no pin, drawn under
-    // its estates' pins. The view over the outline holds no estate.
-    const estates = { ...exp(552, 0, 0), has_parts: true } as Experience;
-    const outline: HeldGround = {
-      shape: 'none', pin: null, extent: null, shape_min_zoom: 10,
-      geometry: { type: 'MultiPolygon', coordinates: [[[[13.25, 52.44], [13.26, 52.44], [13.26, 52.45], [13.25, 52.45], [13.25, 52.44]]]] },
-    };
-    const view = { west: 13.252, south: 52.442, east: 13.258, north: 52.448, zoom: 15 };
-    expect(experienceIdsInView([estates], { 552: [place(931, 13.3, 52.5)] }, view, { 552: outline }).has(552)).toBe(false);
   });
 });
 

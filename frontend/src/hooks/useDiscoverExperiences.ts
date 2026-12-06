@@ -346,6 +346,8 @@ export function useDiscoverExperiences() {
     enabled: !!selectedExperienceId,
     staleTime: 300000,
   });
+  // The open card's own read, while a card is open.
+  const selectedRead = selectedExperienceId ? selectedLocationsData : undefined;
 
   // Locations for the map: when experience is selected, show its locations
   const selectedExperienceLocations = useMemo(() => {
@@ -418,6 +420,12 @@ export function useDiscoverExperiences() {
     if (address === null) return;
     go(at => ({ ...at, pointId }), { names: { point: pointName } });
   }, [address, go]);
+  // A part chosen on the map, on its object's card at once: Britz's outline
+  // opens Britz on the Berlin estates' card, one step.
+  const openPart = useCallback((experienceId: number, pointId: number, pointName: string) => {
+    if (address === null) return;
+    go(at => ({ ...at, experienceId, pointId }), { names: { experience: findExperience(experienceId)?.name, point: pointName } });
+  }, [address, findExperience, go]);
   const closePoint = useCallback(() => {
     if (address === null) return;
     go(at => ({ ...at, pointId: null }));
@@ -473,6 +481,7 @@ export function useDiscoverExperiences() {
     setSelectedExperienceId,
     selectedPointId,
     openPoint,
+    openPart,
     closePoint,
     dropPoint,
     selectedExperienceLocations,
@@ -481,7 +490,9 @@ export function useDiscoverExperiences() {
      * read (#2652): a crowded-out place's card is read there, not in the
      * region's batch, and is marked and framed by it all the same.
      */
-    selectedExperienceGround: selectedExperienceId ? selectedLocationsData?.ground : undefined,
+    selectedExperienceGround: selectedRead?.ground,
+    /** The selected object's parts' grounds from the same read, each keyed by its place (ADR-0242). */
+    selectedPartGrounds: selectedRead?.partGrounds,
     /**
      * The selected object's own location fetch has *settled* — so
      * `selectedExperienceLocations` is as good as it will get, rather than the

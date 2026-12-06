@@ -48,23 +48,6 @@ export type {
 export type ExperienceLocation = Omit<RegionExperienceLocation, 'region_path'>;
 
 /**
- * The ground of a place that stands on its own outline or line (ADR-0218
- * decision 5): it holds a pin, which it is marked and labelled at, and a frame,
- * which a fly-to fits. A serial object's outline drawn under its parts' pins
- * holds neither (ADR-0239): the Berlin Modernism Housing Estates are marked and
- * framed by their estates.
- */
-export type StandingGround = PlaceGround & {
-  pin: NonNullable<PlaceGround['pin']>;
-  extent: NonNullable<PlaceGround['extent']>;
-};
-
-/** Whether `ground` is a place's own outline or line it stands on, rather than a serial object's drawn outline. */
-export function standsOnGround<G extends PlaceGround>(ground: G | undefined): ground is G & StandingGround {
-  return ground?.pin != null && ground.extent != null;
-}
-
-/**
  * A place's ground as a map holds it: where it stands and from which zoom it
  * is drawn, from the region's points read, and its outline or line once the
  * view has read it (ADR-0241). Without `geometry` the place is its pin at

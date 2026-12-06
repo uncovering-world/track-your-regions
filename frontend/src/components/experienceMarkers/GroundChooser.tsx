@@ -16,13 +16,14 @@ import { Box, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import type * as maplibregl from 'maplibre-gl';
 import { groundsUnderPointer, type GroundUnder } from './groundPointer';
 import { POINTER_LAYERS } from './markerUnderPointer';
+import type { PlaceHere } from '../../hooks/useHoverContext';
 
 interface GroundChooserProps {
   map: maplibregl.Map | null | undefined;
-  /** A click on one place's ground: what its pin's click does. */
-  open: (experienceId: number) => void;
+  /** A click on one place's ground: what its pin's click does; `locationId` names one of the object's places. */
+  open: (experienceId: number, locationId: number | null) => void;
   /** A place picked from the menu; `open` where the map has no other answer. */
-  choose?: (experienceId: number) => void;
+  choose?: (experienceId: number, locationId: number | null) => void;
   /** The layers drawn over the grounds that answer a click themselves; a stable array. */
   above?: readonly string[];
 }
@@ -46,7 +47,7 @@ export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: Gro
     const onClick = (e: maplibregl.MapMouseEvent) => {
       const places = groundsUnderPointer(map, e.point, above);
       if (places.length === 1) {
-        openRef.current(places[0].experienceId);
+        openRef.current(places[0].experienceId, places[0].locationId ?? null);
       } else if (places.length > 1) {
         setAsked({ left: e.originalEvent.clientX, top: e.originalEvent.clientY, places });
       }
@@ -66,8 +67,8 @@ export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: Gro
     >
       {asked?.places.map(place => (
         <MenuItem
-          key={place.experienceId}
-          onClick={() => { close(); chooseRef.current(place.experienceId); }}
+          key={place.placeId}
+          onClick={() => { close(); chooseRef.current(place.experienceId, place.locationId ?? null); }}
           sx={{ gap: 1, maxWidth: 320 }}
         >
           <PlaceSwatch color={place.color} />
@@ -104,13 +105,13 @@ export const PLACES_LISTED = 5;
  * with its colour, its name and its kinds, smallest first, then how many more,
  * then what a click does. Both maps' hover cards draw it.
  */
-export function GroundPlacesList({ places }: { places: ReadonlyArray<GroundUnder> }) {
+export function GroundPlacesList({ places }: { places: ReadonlyArray<PlaceHere> }) {
   const listed = places.slice(0, PLACES_LISTED);
   const more = places.length - listed.length;
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
       {listed.map(place => (
-        <Box key={place.experienceId} sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
+        <Box key={`${place.experienceId}-${place.locationId ?? ''}`} sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
           <PlaceSwatch color={place.color} />
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>

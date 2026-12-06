@@ -31,10 +31,14 @@ const MEIDAN_EMAM = { id: 591, name: 'Meidan Emam, Esfahan', color: '#7b1fa2', k
 const RED_SQUARE = { id: 41063, name: 'Red Square (Moscow)', color: '#00897b', kindName: 'Squares & streets', size: 3e-6 };
 const KREMLIN = { id: 733, name: 'Kremlin and Red Square, Moscow', color: '#7b1fa2', kindName: 'World Heritage Sites', size: 4e-5 };
 
-type Ground = typeof MEIDAN_EMAM;
+type Ground = typeof MEIDAN_EMAM & { locationId?: number };
+/** A ground's feature, keyed by its place: the object's own, or one of its places' (ADR-0242). */
 const groundFeature = (g: Ground, layer = LAYER_GROUND_FILL) => ({
   layer: { id: layer },
-  properties: { experienceId: g.id, name: g.name, color: g.color, kindName: g.kindName, size: g.size },
+  properties: {
+    placeId: g.locationId ?? g.id, experienceId: g.id, ...(g.locationId != null ? { locationId: g.locationId } : {}),
+    name: g.name, color: g.color, kindName: g.kindName, size: g.size,
+  },
   geometry: { type: 'Polygon', coordinates: [] },
 } as unknown as maplibregl.MapGeoJSONFeature);
 /** A dot of the selected object's places, drawn over the grounds. */
@@ -110,8 +114,14 @@ describe('the places under the pointer', () => {
     // The Kremlin's outline is cut by a tile edge under the pointer, and comes back twice.
     under({ grounds: [groundFeature(KREMLIN), groundFeature(RED_SQUARE), groundFeature(KREMLIN)] });
     expect(groundsUnderPointer(map as unknown as maplibregl.Map, [1, 1])).toEqual([
-      { experienceId: RED_SQUARE.id, name: RED_SQUARE.name, kindName: RED_SQUARE.kindName, color: RED_SQUARE.color },
-      { experienceId: KREMLIN.id, name: KREMLIN.name, kindName: KREMLIN.kindName, color: KREMLIN.color },
+      {
+        placeId: RED_SQUARE.id, experienceId: RED_SQUARE.id, locationId: null,
+        name: RED_SQUARE.name, kindName: RED_SQUARE.kindName, color: RED_SQUARE.color,
+      },
+      {
+        placeId: KREMLIN.id, experienceId: KREMLIN.id, locationId: null,
+        name: KREMLIN.name, kindName: KREMLIN.kindName, color: KREMLIN.color,
+      },
     ]);
   });
 
@@ -187,10 +197,12 @@ const BY_ID = new Map<number, Experience>([[meidanEmam.id, meidanEmam], [redSqua
 // A grounded place's one pin, at the point the database put on its outline.
 const PIN: [number, number] = [51.6773, 32.6575];
 /**
- * The Berlin Modernism Housing Estates: a serial object whose outline is drawn
- * under its six estates' pins, each a pin of the object at its own point.
+ * The Berlin Modernism Housing Estates: a serial object holding no outline of
+ * its own, each estate a pin of the object and, from its zoom, its own outline
+ * (ADR-0242): Gartenstadt Falkenberg's.
  */
 const BERLIN_ESTATES = { id: 2001, name: 'Berlin Modernism Housing Estates', color: '#7b1fa2', kindName: 'World Heritage Sites', size: 2e-5 };
+const FALKENBERG = { ...BERLIN_ESTATES, name: 'Gartenstadt Falkenberg', size: 5e-7, locationId: 71 };
 const berlinEstates = {
   ...meidanEmam, id: BERLIN_ESTATES.id, name: BERLIN_ESTATES.name, subtitle: null, has_parts: true,
   image_url: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Hufeisensiedlung.jpg',
@@ -203,6 +215,7 @@ const markers: MarkerData[] = [
     id: '2001-71', experienceId: berlinEstates.id, experienceIds: [berlinEstates.id], locationId: 71, experience: berlinEstates,
     longitude: 13.5583, latitude: 52.4136, locationName: 'Gartenstadt Falkenberg',
     location: { id: 71, name: 'Gartenstadt Falkenberg', image_url: FALKENBERG_PICTURE } as unknown as ExperienceLocation,
+    ground: { shape: 'area', pin: [13.5583, 52.4136], extent: [13.5560, 52.4120, 13.5610, 52.4150], shape_min_zoom: 14 },
   },
   {
     id: '591-null', experienceId: meidanEmam.id, experienceIds: [meidanEmam.id], locationId: null, experience: meidanEmam,
@@ -278,17 +291,27 @@ describe("Map mode's hover of a ground (#2776)", () => {
     }));
   });
 
-  it("shows a serial object's own card over its outline, never the card of one of its estates' pins", () => {
+  it("names the whole over an outline of its own, never one of its parts that stands on its own", () => {
     const fake = mount();
     fake.under({ grounds: [groundFeature(BERLIN_ESTATES)] });
-    fake.move(5, [13.3, 52.45]);
+    fake.move(5, [13.4, 52.5]);
+    expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({
+      experienceId: BERLIN_ESTATES.id, experienceName: BERLIN_ESTATES.name, locationId: null, locationName: null,
+    }));
+  });
+
+  it("shows an estate's own card over its outline, and marks that estate alone (ADR-0242)", () => {
+    const fake = mount();
+    fake.under({ grounds: [groundFeature(FALKENBERG)] });
+    fake.move(5, [13.558, 52.4135]);
+    expect(setHoveredFromMarker).toHaveBeenLastCalledWith(BERLIN_ESTATES.id, 71);
     expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({
       experienceId: BERLIN_ESTATES.id,
-      experienceName: BERLIN_ESTATES.name,
-      locationId: null,
-      locationName: null,
-      imageUrl: berlinEstates.image_url,
+      locationId: 71,
+      locationName: 'Gartenstadt Falkenberg',
+      imageUrl: FALKENBERG_PICTURE,
     }));
+    expect(fake.map.setFeatureState).toHaveBeenLastCalledWith({ source: SOURCE_GROUND, id: 71 }, { hovered: true });
   });
 
   it("takes the square's mark back when a dot over it takes the hover", () => {
@@ -319,7 +342,7 @@ describe('a click where outlines overlap (#2776)', () => {
     render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} />);
     fake.under({ grounds: [groundFeature(MEIDAN_EMAM)] });
     act(() => fake.click(5, ON_THE_SQUARE));
-    expect(open).toHaveBeenCalledWith(MEIDAN_EMAM.id);
+    expect(open).toHaveBeenCalledWith(MEIDAN_EMAM.id, null);
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
@@ -339,7 +362,7 @@ describe('a click where outlines overlap (#2776)', () => {
     // The first is where the keyboard lands.
     expect(document.activeElement).toBe(items[0]);
     fireEvent.click(items[1]);
-    expect(choose).toHaveBeenCalledWith(KREMLIN.id);
+    expect(choose).toHaveBeenCalledWith(KREMLIN.id, null);
     expect(open).not.toHaveBeenCalled();
   });
 
@@ -352,6 +375,15 @@ describe('a click where outlines overlap (#2776)', () => {
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
     await vi.waitFor(() => expect(screen.queryByRole('menuitem')).toBeNull());
     expect(choose).not.toHaveBeenCalled();
+  });
+
+  it("opens an estate's own card from its outline, as its pin does (ADR-0242)", () => {
+    const fake = fakeMap();
+    const open = vi.fn();
+    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} />);
+    fake.under({ grounds: [groundFeature(FALKENBERG)] });
+    act(() => fake.click(7, [13.558, 52.4135]));
+    expect(open).toHaveBeenCalledWith(BERLIN_ESTATES.id, 71);
   });
 
   it('leaves a pin over the outline to answer its own click', () => {

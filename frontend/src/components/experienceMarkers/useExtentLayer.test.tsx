@@ -200,6 +200,24 @@ describe('useExtentLayer', () => {
 
     await waitFor(() => expect(lastWrite(setData).features).toEqual([]));
   });
+
+  it("draws no outline for a serial site, which its parts' outlines draw (ADR-0242)", async () => {
+    const { setData, mapRef, wrapper } = harness((client) => {
+      // Another source's outline a serial whole still holds, which no reader is shown.
+      client.setQueryData(['experience', 9], { ...detail(9, POLYGON), shape: 'none' });
+    });
+
+    renderHook(
+      () => useExtentLayer({
+        mapRef, hoverStore: useHoverActions().store,
+        selectedExperienceId: 9, placeOf,
+      }),
+      { wrapper },
+    );
+
+    await waitFor(() => expect(setData).toHaveBeenCalled());
+    expect(lastWrite(setData).features).toEqual([]);
+  });
 });
 
 describe('what a hover costs', () => {

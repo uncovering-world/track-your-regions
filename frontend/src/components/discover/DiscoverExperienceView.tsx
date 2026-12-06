@@ -18,8 +18,8 @@ import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
-import { standsOnGround, withShapes } from '../../api/experiences';
-import type { DrawnGround, Experience, HeldGround, StandingGround } from '../../api/experiences';
+import { withShapes } from '../../api/experiences';
+import type { DrawnGround, Experience, HeldGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { useGroundsInView } from '../../hooks/useGroundsInView';
 import { useRegionLocations } from '../../hooks/useRegionLocations';
@@ -27,6 +27,7 @@ import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from
 import { buildGroundFeatures, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 import { GroundCredit } from '../experienceMarkers/GroundCredit';
 import { GroundChooser } from '../experienceMarkers/GroundChooser';
+import { locationLabel } from '../../utils/locationLabel';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
 import { OVER_THE_GROUNDS } from './discoverMapLayers';
 import { ownPoint } from '../../utils/placePosition';
@@ -40,7 +41,7 @@ import { isWebGLAvailable } from '../../utils/webgl';
 import { SCENE_SOURCES, buildHighlightData, buildMarkerFeatures } from '../experienceMarkers/scene';
 import { useDiscoverMap } from './useDiscoverMap';
 import { useDiscoverHover } from './useDiscoverHover';
-import { groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor } from './discoverSelection';
+import { clickedPart, groundLocations, groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor, type SelectedPlace } from './discoverSelection';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../../utils/mapUtils';
 import { foldLabel } from '@tyr/shared/labels';
 import { narrowToType, offeredType, typeChoices } from '../../utils/typeChoices';
@@ -89,11 +90,15 @@ interface DiscoverExperienceViewProps {
   onSelectExperience: (id: number) => void;
   /** Open one of the open object's places on its own card, from its dot (#1271); absent for a one-place object. */
   onOpenPoint?: (locationId: number) => void;
+  /** A part chosen on the map by its own ground: its object's card with the part open. */
+  onOpenPart?: (experienceId: number, locationId: number, name: string) => void;
   selectedExperienceId: number | null;
   /** Locations of the selected experience, for map fly-to */
-  selectedExperienceLocations: { id?: number; lng: number; lat: number; name?: string }[] | null;
+  selectedExperienceLocations: SelectedPlace[] | null;
   /** The outline or line the selected place stands on, from its own read: a tail place's, which the batch leaves out (#2652). */
   selectedExperienceGround?: DrawnGround;
+  /** Its parts' grounds from the same read, keyed by place: a crowded-out serial site's (ADR-0242). */
+  selectedPartGrounds?: Record<string, DrawnGround>;
   /** That fetch has answered, so the set above is real rather than the fallback. */
   selectedLocationsResolved: boolean;
 }
@@ -111,9 +116,11 @@ export function DiscoverExperienceView({
   onBack,
   onSelectExperience,
   onOpenPoint,
+  onOpenPart,
   selectedExperienceId,
   selectedExperienceLocations,
   selectedExperienceGround,
+  selectedPartGrounds,
   selectedLocationsResolved,
 }: DiscoverExperienceViewProps) {
   // A batch of its own, and deliberately: `includeChildren` is part of the query
@@ -134,7 +141,21 @@ export function DiscoverExperienceView({
   // included, so the two maps draw the same grounds at the same zooms (ADR-0241).
   const [discoverMap, setDiscoverMap] = useState<maplibregl.Map | null>(null);
   const shapesInView = useGroundsInView(discoverMap, activeView?.regionId ?? null, true);
-  const groundsByExperience = useMemo(() => withShapes(regionGrounds, shapesInView), [regionGrounds, shapesInView]);
+  const groundsByExperience = useMemo(() => {
+    const held = withShapes(regionGrounds, shapesInView);
+    if (!selectedPartGrounds) return held;
+    // The open card's own read draws a part the view has not read, or the batch left out.
+    const merged: Record<number, HeldGround> = { ...held };
+    for (const [placeId, part] of Object.entries(selectedPartGrounds)) {
+      if (!merged[Number(placeId)]?.geometry) merged[Number(placeId)] = part;
+    }
+    return merged;
+  }, [regionGrounds, shapesInView, selectedPartGrounds]);
+  // The places the grounds are read over: the open card's own read's for it (ADR-0242).
+  const groundPlaces = useMemo(
+    () => groundLocations(locationsByExperience, selectedExperienceId, selectedExperienceLocations),
+    [locationsByExperience, selectedExperienceId, selectedExperienceLocations],
+  );
   /** Set when the reader themself moved the map — see the fit below. */
   const movedByReaderRef = useRef(false);
   /**
@@ -155,25 +176,32 @@ export function DiscoverExperienceView({
 
   /**
    * The outline or line a place stands on (#2652), which it is marked, ringed
-   * and framed at; a whole of parts is marked at its parts, and a serial
-   * object's drawn outline holds no pin to mark (ADR-0239). The region's batch
-   * carries it, and the open card's own read does for a place the batch leaves
-   * out, a crowded city's tail.
+   * and framed at; a whole of parts is marked at its parts, each on its own
+   * ground where it stands on one (ADR-0242). The region's batch carries it,
+   * and the open card's own read does for a place the batch leaves out, a
+   * crowded city's tail.
    */
-  const groundOf = (expId: number): (HeldGround & StandingGround) | undefined => {
+  const groundOf = (expId: number): HeldGround | undefined => {
     if (findExperience(expId)?.has_parts) return undefined;
     // The open card's own read carries its outline or line, which the view
     // may not have read yet (ADR-0241).
     const listed: HeldGround | undefined = groundsByExperience[expId];
-    const ground = expId === selectedExperienceId && !listed?.geometry
+    return expId === selectedExperienceId && !listed?.geometry
       ? selectedExperienceGround ?? listed
       : listed;
-    return standsOnGround(ground) ? ground : undefined;
   };
   const selectedGround = selectedExperienceId == null ? undefined : groundOf(selectedExperienceId);
   const selectedGroundRef = useRef(selectedGround);
   selectedGroundRef.current = selectedGround;
 
+  /**
+   * A part's own ground (ADR-0242): its pin marks the part as its marker stands,
+   * and its zoom once the outline is read (`groundPinPlace`).
+   */
+  const partGround = (placeId: number | undefined): HeldGround | undefined =>
+    placeId == null ? undefined : groundsByExperience[placeId];
+  const partGroundRef = useRef(partGround);
+  partGroundRef.current = partGround;
   /**
    * Where an object is drawn, for the hover ring: the pin of the ground it
    * stands on, its places, or the place's own point when the batch holds none
@@ -191,11 +219,11 @@ export function DiscoverExperienceView({
     // forty dots, which is the thing this ring exists to stop.
     if (expId === selectedExpIdRef.current && selectedExperienceLocations
         && selectedExperienceLocations.length > 0) {
-      return selectedExperienceLocations.map(loc => [loc.lng, loc.lat] as [number, number]);
+      return selectedExperienceLocations.map(loc => partGround(loc.id)?.pin ?? [loc.lng, loc.lat] as [number, number]);
     }
     const representable = representablePlaces(locationsByExperience[expId]);
     if (representable.length > 0) {
-      return representable.map(loc => [loc.longitude, loc.latitude] as [number, number]);
+      return representable.map(loc => partGround(loc.id)?.pin ?? [loc.longitude, loc.latitude] as [number, number]);
     }
     // The list's row, or the tail's for a card a crowded city leaves out (#2224).
     const exp = findExperience(expId);
@@ -203,11 +231,26 @@ export function DiscoverExperienceView({
     return own ? [own] : [];
   };
 
-  /** The zoom from which a place is drawn as its outline or line, once the view has read it (#2772). */
-  const groundZoomRef = useRef((_expId: number): number | undefined => undefined);
-  groundZoomRef.current = (expId: number): number | undefined => {
+  /**
+   * The zoom from which the place ringed at `at` is drawn as its outline or
+   * line, once the view has read it (#2772): the place's own, or for a whole
+   * the part whose pin `at` is (ADR-0242).
+   */
+  const groundZoomRef = useRef((_expId: number, _at: [number, number]): number | undefined => undefined);
+  groundZoomRef.current = (expId: number, at: [number, number]): number | undefined => {
     const ground = groundOf(expId);
-    return ground?.geometry ? ground.shape_min_zoom : undefined;
+    if (ground) return ground.geometry ? ground.shape_min_zoom : undefined;
+    const part = (groundPlaces[expId] ?? []).map(loc => partGround(loc.id))
+      .find(own => own != null && own.pin[0] === at[0] && own.pin[1] === at[1]);
+    return part?.geometry ? part.shape_min_zoom : undefined;
+  };
+
+  const groundPlacesRef = useRef((expId: number): number[] => [expId]);
+  groundPlacesRef.current = (expId: number): number[] => {
+    if (!findExperience(expId)?.has_parts) return [expId];
+    const places = (groundPlaces[expId] ?? []).map(loc => loc.id)
+      .filter(id => id !== expId && groundsByExperience[id]?.geometry != null);
+    return [expId, ...places];
   };
 
   /** The set this map last framed, so a redraw — or a reveal of lost places — does not re-frame. */
@@ -254,7 +297,8 @@ export function DiscoverExperienceView({
   const {
     mapHoverCallbackRef, highlightHoverCallbackRef, onCardMouseEnter, onCardMouseLeave,
   } = useDiscoverHover({
-    mapRef, experiences, findExperience, drawnCoordsRef, groundZoomRef, selectedExpIdRef, selectedLocsRef,
+    mapRef, experiences, findExperience, drawnCoordsRef, groundZoomRef, groundPlacesRef, selectedExpIdRef, selectedLocsRef,
+    partGroundRef, grounds: groundsByExperience,
   });
 
   // Not `utils/kindColors.shortKindName`: this heading has room for
@@ -281,7 +325,8 @@ export function DiscoverExperienceView({
   const drawnGrounds = useMemo(() => groundedRows(
     [...typedExperiences, ...noLonger.shown], groundsByExperience,
     selectedExperienceId == null ? undefined : findExperience(selectedExperienceId), selectedGround,
-  ), [typedExperiences, noLonger.shown, groundsByExperience, selectedExperienceId, findExperience, selectedGround]);
+    selectedPartGrounds != null && Object.keys(selectedPartGrounds).length > 0,
+  ), [typedExperiences, noLonger.shown, groundsByExperience, selectedExperienceId, findExperience, selectedGround, selectedPartGrounds]);
 
   // Client-side search filtering. Both sides folded, so a search finds what
   // the screen shows whatever the row holds (#835).
@@ -325,10 +370,13 @@ export function DiscoverExperienceView({
   }, [activeView?.regionId, activeView?.kindId]);
 
   // A selection made on the map, which the delayed fly-to stands down for.
-  const selectFromMap = useCallback((id: number) => {
+  // A part's own ground opens that part on its object's card (ADR-0242).
+  const selectFromMap = useCallback((id: number, locationId: number | null = null) => {
     selectedFromMapIdRef.current = id;
-    onSelectExperience(id);
-  }, [onSelectExperience]);
+    const part = clickedPart(groundPlaces, id, locationId);
+    if (part && onOpenPart) onOpenPart(id, part.id, locationLabel(part));
+    else onSelectExperience(id);
+  }, [onSelectExperience, onOpenPart, groundPlaces]);
 
   const openPointRef = useRef<((locationId: number) => void) | null>(null);
   openPointRef.current = onOpenPoint ?? null;
@@ -410,7 +458,8 @@ export function DiscoverExperienceView({
       // stronger: its outline is what the reader selected (#2763).
       const ground = map.getSource(SOURCE_GROUND) as maplibregl.GeoJSONSource | undefined;
       ground?.setData(buildGroundFeatures(buildGroundedPlaces(
-        drawnGrounds.rows, drawnGrounds.grounds, NO_KIND_FILTER, activeView?.kindId ?? null,
+        drawnGrounds.rows, drawnGrounds.grounds, groundPlaces, NO_KIND_FILTER, activeView?.kindId ?? null,
+        undefined, selectedExperienceId,
       ), selectedExperienceId));
 
       // The features Map mode builds from the same markers: the handlers
@@ -461,7 +510,7 @@ export function DiscoverExperienceView({
     // own snapshot and each evaluating the fit.
     map.on('load', updateData);
     return () => { map.off('load', updateData); };
-  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId, drawnGrounds]);
+  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId, drawnGrounds, groundPlaces]);
 
   // The frame of the selected whole's places, for a selection whose places
   // did not arrive (#2122): the list's row or the tail's carries it.
@@ -493,7 +542,7 @@ export function DiscoverExperienceView({
       // drawn, and its hover names no place, since the panel has no row to
       // light for one. Its index in the list stood in once, and the panel reads
       // that number as a location id — another place's, or nobody's.
-      source.setData(buildHighlightData(highlightPlaces(selectedGround, selectedExperienceLocations)));
+      source.setData(buildHighlightData(highlightPlaces(selectedGround, selectedExperienceLocations, partGroundRef.current)));
     };
 
     if (map.getSource(SCENE_SOURCES.highlight)) {
@@ -551,7 +600,7 @@ export function DiscoverExperienceView({
       clearTimeout(flyTimer);
       map.off('load', updateHighlight);
     };
-  }, [selectedExperienceLocations, selectedExperienceId, selectedLocationsResolved, selectedFocus, selectedGround]);
+  }, [selectedExperienceLocations, selectedExperienceId, selectedLocationsResolved, selectedFocus, selectedGround, groundsByExperience]);
 
 
   const handleVisitedToggle = useCallback(

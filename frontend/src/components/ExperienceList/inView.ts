@@ -24,7 +24,6 @@
  * of 0.1 ms. The outlines and lines are those the map read for the same view.
  */
 
-import { standsOnGround } from '../../api/experiences';
 import type { Experience, ExperienceLocation, GroundShape, HeldGround } from '../../api/experiences';
 import { representablePlaces } from '../experienceMarkers/buildMarkers';
 import { ownPoint } from '../../utils/placePosition';
@@ -48,9 +47,9 @@ const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
  * And the map's hand-over from a pin to its ground (`groundLayers.ts`): a
  * place standing on its outline or line is drawn as one pin at its `pin`, and
  * from the whole zoom its ground is drawn at, as the ground, so it is in view
- * where that ground meets the view. A whole is drawn by its parts, and a
- * serial object's outline drawn under its parts' pins is not the place's
- * ground: its parts decide.
+ * where that ground meets the view. A whole is drawn by its parts, each part
+ * standing on its own ground asked the same way (ADR-0242): the Berlin
+ * Modernism Housing Estates are in view where one estate's outline is.
  */
 export function experienceIdsInView(
   experiences: Experience[],
@@ -60,7 +59,7 @@ export function experienceIdsInView(
 ): Set<number> {
   const ids = new Set<number>();
   for (const exp of experiences) {
-    if (groundInView(grounds[exp.id], exp, bounds) ?? pointsInView(exp, locationsByExperience, bounds)) ids.add(exp.id);
+    if (groundInView(grounds[exp.id], exp, bounds) ?? pointsInView(exp, locationsByExperience, bounds, grounds)) ids.add(exp.id);
   }
   return ids;
 }
@@ -72,18 +71,32 @@ export function experienceIdsInView(
  * zoom. Null for a place drawn by its points.
  */
 function groundInView(ground: HeldGround | undefined, exp: Experience, bounds: ViewBounds & { zoom?: number }): boolean | null {
-  if (exp.has_parts || !standsOnGround(ground)) return null;
+  if (exp.has_parts || !ground) return null;
+  return onGroundInView(ground, bounds);
+}
+
+/** Whether a ground is in view as the map draws it: its shape from its zoom, its pin below. */
+function onGroundInView(ground: HeldGround, bounds: ViewBounds & { zoom?: number }): boolean {
   if (ground.geometry && bounds.zoom != null && Math.floor(bounds.zoom) >= ground.shape_min_zoom) {
     return shapeMeetsView(ground.geometry, bounds);
   }
   return pointInView(ground.pin[0], ground.pin[1], bounds);
 }
 
-/** Whether one of the points a place is drawn at is in view, or its own while none is at hand. */
-function pointsInView(exp: Experience, locationsByExperience: Record<number, ExperienceLocation[]>, bounds: ViewBounds): boolean {
+/**
+ * Whether one of the points a place is drawn at is in view, or its own while
+ * none is at hand: a part standing on its own ground where that ground is.
+ */
+function pointsInView(
+  exp: Experience, locationsByExperience: Record<number, ExperienceLocation[]>, bounds: ViewBounds & { zoom?: number },
+  grounds: Readonly<Record<number, HeldGround>>,
+): boolean {
   const places = representablePlaces(locationsByExperience[exp.id]);
   return places.length > 0
-    ? places.some(loc => pointInView(loc.longitude, loc.latitude, bounds))
+    ? places.some(loc => {
+      const own = loc.id === exp.id ? undefined : grounds[loc.id];
+      return own ? onGroundInView(own, bounds) : pointInView(loc.longitude, loc.latitude, bounds);
+    })
     : inViewWithout(ownPoint(exp), bounds);
 }
 

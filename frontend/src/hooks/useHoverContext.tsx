@@ -68,6 +68,8 @@ export interface HoverPreview {
 /** A place in a hover card's list of the places under the pointer. */
 export interface PlaceHere {
   experienceId: number;
+  /** The place, where it is one of the object's places drawn as its own ground (ADR-0242). */
+  locationId?: number | null;
   name: string;
   /** Every kind of the place, as the hover card names them. */
   kindName: string | null;

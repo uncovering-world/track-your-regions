@@ -151,8 +151,10 @@ export function useExtentLayer({
       const detail = await queryClient.fetchQuery(experienceDetailsQuery(experienceId));
       // The reader has moved on; this answer is about the previous place.
       if (showing.current !== experienceId) return;
+      // A serial site holds no ground: its parts' outlines are drawn, never
+      // an outline another source left on the whole (ADR-0242).
       write(buildExtentData(
-        detail.boundary_geojson,
+        detail.shape === 'none' ? null : detail.boundary_geojson,
         experienceColor(detail.kind_id, detail.type),
       ));
     } catch {
