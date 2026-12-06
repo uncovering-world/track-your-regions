@@ -110,6 +110,14 @@ describe('where it was read', () => {
       .toEqual({ label: 'Wikidata Q600139', href: 'https://www.wikidata.org/wiki/Q600139', detail: 'its description' });
   });
 
+  it('names a record\'s own item, and the ends a use is read from (#2695)', () => {
+    // Piazza del Duomo's Places of worship record is Q1754247; Malpasset Dam's use ends where its item states an end.
+    expect(evidenceSource({ door: 'wikidata', of: 'Q1754247', statement: 'item', readAt: '2026-12-06' })?.detail)
+      .toBe('the item itself');
+    expect(evidenceSource({ door: 'wikidata', of: 'Q808809', statement: 'P576 and P3999 and P582', readAt: '2026-12-06' })?.detail)
+      .toBe('dissolved, abolished or demolished (P576) and date of official closure (P3999) and end time (P582)');
+  });
+
   it('links the World Heritage list page with the text’s credit, and an OpenStreetMap object with its own', () => {
     expect(evidenceSource({ door: 'unesco', of: '15', statement: 'short_description_en', readAt: '2026-11-30' })).toEqual({
       label: 'UNESCO, site 15', href: 'https://whc.unesco.org/en/list/15', detail: 'UNESCO World Heritage Centre, CC BY-SA 4.0',

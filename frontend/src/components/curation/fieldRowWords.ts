@@ -152,13 +152,14 @@ const WHC_ID = /^[1-9]\d*(?:bis|ter)?$/;
 const PROPERTY_WORDS: Record<string, string> = {
   P17: 'country', P18: 'image', P31: 'instance of', P84: 'architect', P138: 'named after', P170: 'creator',
   P180: 'depicts', P195: 'collection', P276: 'location', P547: 'commemorates', P571: 'inception', P625: 'coordinates',
-  P793: 'significant event',
+  P576: 'dissolved, abolished or demolished', P793: 'significant event', P3999: 'date of official closure', P582: 'end time',
   P856: 'official website', P921: 'main subject',
 };
 
 /** What else of an item a value is read from: its label, its description, its Wikipedia link. */
 const ITEM_PARTS: Record<string, string> = {
   label: 'its label', description: 'its description', sitelink: 'its English Wikipedia link',
+  item: 'the item itself',
 };
 
 /**
