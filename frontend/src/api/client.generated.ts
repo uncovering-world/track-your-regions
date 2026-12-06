@@ -4998,6 +4998,7 @@ export const ProposedFieldPassedTheGate = {
   'short-move': 'short-move',
   'first-date': 'first-date',
   'first-makers': 'first-makers',
+  'named-object': 'named-object',
 } as const;
 
 /**
@@ -5169,6 +5170,7 @@ export const ChangedFieldPassedTheGate = {
   'short-move': 'short-move',
   'first-date': 'first-date',
   'first-makers': 'first-makers',
+  'named-object': 'named-object',
 } as const;
 
 /**
@@ -8659,18 +8661,6 @@ export interface AcceptSourceResult {
   applied: string[];
   /** Fields whose claim was given up without a write: a dispersed whole's coordinate, which it holds none of. */
   released: string[];
-  /**
-     * The points whose own claim on the coordinate went with the object's, because the object's coordinate and its one visible point's are the same fact.
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  releasedPoints: number[];
-  /**
-     * Those of them also put back on the coordinate the run offered.
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  movedPoints: number[];
   /** Whether taking the source's picture also dropped the credit the curator's own edit wrote for it. */
   releasedCredit: boolean;
   /**

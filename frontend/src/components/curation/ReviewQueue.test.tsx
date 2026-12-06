@@ -454,8 +454,6 @@ describe('ReviewQueue', () => {
       experienceId: 88,
       applied: ['imageUrl'],
       released: [],
-      releasedPoints: [],
-      movedPoints: [],
       releasedCredit: true,
       fromSyncLogId: 41,
     });
@@ -472,13 +470,12 @@ describe('ReviewQueue', () => {
     expect(await screen.findByText(/picture credit dropped with it/)).toBeInTheDocument();
   });
 
-  it('says that accepting the coordinate handed the pin back too', async () => {
+  it('says where an accepted coordinate left the regions behind', async () => {
     mockedAccept.mockResolvedValue({
       experienceId: 88,
-      applied: [],
-      released: ['location'],
-      releasedPoints: [41],
-      movedPoints: [41],
+      applied: ['location'],
+      released: [],
+      releasedCredit: false,
       placementFailed: true,
       placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
       fromSyncLogId: 41,
@@ -490,10 +487,8 @@ describe('ReviewQueue', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
-    // The card asked about the object and never mentioned a point, while the
-    // answer moves the pin a curator placed by hand — and leaves its regions
-    // behind when placement fails, which only an admin can fix.
-    expect(await screen.findByText(/its point moved back to the source's coordinate/)).toBeInTheDocument();
+    // The place moved and its regions did not follow, which only an admin can fix.
+    expect(await screen.findByText(/coordinates applied now/)).toBeInTheDocument();
     expect(screen.getByText(/Wikivoyage \(world view 4\)/)).toBeInTheDocument();
   });
 });
