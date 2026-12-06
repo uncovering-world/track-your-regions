@@ -81,11 +81,10 @@ beforeEach(async () => {
   await pool.query("INSERT INTO world_views (id, name, is_default, tile_version) VALUES ($1, 'Log fixture', false, 0)", [WORLD_VIEW]);
   await pool.query("INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Lazio (log fixture)')", [LAZIO, WORLD_VIEW]);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT v.id, s.id, v.qid, v.name, ST_SetSRID(ST_MakePoint(v.lon, v.lat), 4326)
-       FROM (VALUES ($1::int, 'Q86310001', 'Capitoline Museums (log fixture)', 12.48278, 41.89306),
-                    ($2::int, 'Q86311001', 'Ostia Antica (log fixture)', 12.29222, 41.75583)) AS v(id, qid, name, lon, lat)
-       CROSS JOIN experience_sources s WHERE s.name = 'Art Museums'`,
+    `INSERT INTO experiences (id, name, location)
+     SELECT v.id, v.name, ST_SetSRID(ST_MakePoint(v.lon, v.lat), 4326)
+       FROM (VALUES ($1::int, 'Capitoline Museums (log fixture)', 12.48278, 41.89306),
+                    ($2::int, 'Ostia Antica (log fixture)', 12.29222, 41.75583)) AS v(id, name, lon, lat)`,
     [CAPITOLINE, OSTIA],
   );
   ({ id: artMembership, kind_id: artKind } = (await pool.query<{ id: number; kind_id: number }>(

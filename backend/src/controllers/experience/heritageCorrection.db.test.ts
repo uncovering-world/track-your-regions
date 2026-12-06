@@ -68,9 +68,9 @@ async function underLock<T>(id: number, write: (client: PoolClient, lock: Locked
 async function site(id: number, name: string, year: number, criteria: string[], areaHa: number | null) {
   const reference = String(id);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(-5.99, 37.38), 4326) FROM experience_sources s WHERE s.id = 1`,
-    [id, reference, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(-5.99, 37.38), 4326))`,
+    [id, name],
   );
   records[id] = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, published_at)

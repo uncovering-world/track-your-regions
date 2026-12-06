@@ -39,19 +39,19 @@ describe('an object no region holds', () => {
     // Quảng Ninh, the bay's own province. The next region is what makes the
     // first a question rather than an answer.
     expect(assertion.describe({
-      experience_id: 821, experience_name: 'Ha Long Bay', external_id: '672',
+      experience_id: 821, experience_name: 'Ha Long Bay',
       suggestions: [{ view: 'Administrative', region: 'Hải Phòng', metres: 6425, next: 'Quảng Ninh', next_metres: 10124 }],
-    })).toBe('Ha Long Bay (672): in no region; nearest Hải Phòng (Administrative) at 6.4 km, '
+    })).toBe('Ha Long Bay: in no region; nearest Hải Phòng (Administrative) at 6.4 km, '
       + 'next Quảng Ninh at 10.1 km (experience 821)');
     expect(assertion.describe({
-      experience_id: 1163, experience_name: 'Island of Gorée', external_id: '26',
+      experience_id: 1163, experience_name: 'Island of Gorée',
       suggestions: [{ view: 'Administrative', region: 'Dakar', metres: 14, next: null, next_metres: null }],
     })).toContain('nearest Dakar (Administrative) at 14 m, nothing else within 30 km');
   });
 
   it('says when no region is near enough to suggest', () => {
     expect(assertion.describe({
-      experience_id: 496, experience_name: 'Malpelo', external_id: '1216', suggestions: null,
+      experience_id: 496, experience_name: 'Malpelo', suggestions: null,
     })).toContain('in no region; no region within 30 km');
   });
 });

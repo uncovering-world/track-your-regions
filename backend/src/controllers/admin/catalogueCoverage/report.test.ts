@@ -738,10 +738,10 @@ describe('the statements', () => {
     expect(sql).toContain('x.wikidata_id AS id');
     expect(sql).toContain('unnest(x.same_as) AS same(id)');
     expect(sql).toContain('SELECT x.region_slug, x.slug, x.unesco_id');
-    // A place by every id it is known by: its own, each membership's, the items a membership resolves a site to.
+    // A place by every id it is known by: its first membership's, each membership's, the items a membership resolves a site to.
     expect(sql).toContain('JOIN known_as k ON k.id = ids.id');
     expect(sql).toContain('JOIN experiences e ON e.id = k.experience_id');
-    for (const known of ['e.external_id AS id', 'm.external_id', 'unnest(m.wikidata_items) AS item']) expect(sql).toContain(known);
+    for (const known of ['m.external_id AS id, true AS own', 'm.external_id', 'unnest(m.wikidata_items) AS item']) expect(sql).toContain(known);
     expect(sql).toContain('JOIN treasures t ON t.external_id = ids.id');
     expect(sql).not.toMatch(/\bname\s*=|ILIKE|similarity\(/i);
   });
@@ -749,14 +749,12 @@ describe('the statements', () => {
   it('count as standing at the spot only a pin an offered place shows, its own or an offered leaf\'s', () => {
     const sql = collapse(coverageSql.NEARBY_SQL);
     expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
-    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
   });
 
   it('count as offered and unnamed only a pin an offered place shows, by the identifiers the lists match by', () => {
     const sql = collapse(coverageSql.UNNAMED_SQL);
     expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
-    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
     expect(sql).toContain('rc.radius_km * 1000');
     // The prefilter in degrees widens with the latitude, covers the world by a pole, and is tested on both sides of the antimeridian.
@@ -773,7 +771,7 @@ describe('the statements', () => {
     const sql = collapse(coverageSql.CALIBRATION_SQL);
     expect(sql).toContain(collapse(countedMembershipSql('m')));
     expect(sql).toContain('m.kind_id = ck.experience_kind_id');
-    for (const identifier of ['e.external_id AS id', 'm.external_id, false', 'unnest(m.wikidata_items) AS item']) {
+    for (const identifier of ['m.external_id AS id, true AS own', 'm.external_id, false', 'unnest(m.wikidata_items) AS item']) {
       expect(sql).toContain(identifier);
     }
     // Joined once and aggregated per entry, never a subquery per top over the whole union:

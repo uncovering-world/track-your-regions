@@ -54,22 +54,16 @@ async function clear(): Promise<void> {
 
 let sourceId = 0;
 
-/** A place of Bridges & engineering marvels with one point, its record offered or waiting. */
+/** A place of Bridges & engineering marvels standing at its coordinate, its record offered or waiting. */
 async function bridge(id: number, lon: number, lat: number, state: 'auto' | 'pending'): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, sourceId, ITEM(id), `A crossing (line fixture ${id})`, lon, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, `A crossing (line fixture ${id})`, lon, lat],
   );
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      SELECT $1, s.kind_id, s.id, $2, $3::text, CASE WHEN $3::text = 'auto' THEN NOW() END FROM experience_sources s WHERE s.id = $4`,
     [id, ITEM(id), state, sourceId],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     VALUES ($1, 'fixture point', 1, ST_SetSRID(ST_MakePoint($2, $3), 4326), 'auto')`,
-    [id, lon, lat],
   );
 }
 

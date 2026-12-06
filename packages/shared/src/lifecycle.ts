@@ -23,19 +23,12 @@ export const ADMISSIONS = ['admitted', 'refused'] as const;
 
 export type Admission = (typeof ADMISSIONS)[number];
 
-/**
- * `existence` on a point: whether it still stands. A place's is its periods
- * (ADR-0217 decision 5); a point's goes with the point tables (ADR-0225).
- */
-export const EXISTENCES = ['extant', 'lost'] as const;
-export type Existence = (typeof EXISTENCES)[number];
-
-/** `source_membership` on a place and on a point: whether its source still lists it. */
+/** `source_membership` on a membership: whether its source still lists it. */
 export const SOURCE_MEMBERSHIPS = ['present', 'former'] as const;
 export type SourceMembership = (typeof SOURCE_MEMBERSHIPS)[number];
 
 /**
- * `curation_state` on a membership, a point, a work and a work's link: has
+ * `curation_state` on a membership, a work and a work's link: has
  * anyone looked at it (ADR-0025). `pending` is a gated arrival nobody has
  * passed, hidden from readers; `auto` came from a trusted source and is shown;
  * `verified` is one a curator passed.
@@ -62,7 +55,6 @@ export type CurationMove = readonly [from: CurationState, to: CurationState];
  */
 export const CURATION_MOVES = {
   source_records: [['pending', 'verified'], ['auto', 'verified'], ['verified', 'auto']],
-  experience_locations: [['pending', 'verified']],
   treasures: [['pending', 'verified']],
   experience_treasures: [['pending', 'verified'], ['auto', 'pending']],
 } as const satisfies Record<string, readonly CurationMove[]>;

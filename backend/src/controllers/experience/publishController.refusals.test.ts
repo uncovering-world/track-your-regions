@@ -210,7 +210,7 @@ describe('refusing to publish', () => {
       row: { curation_state: 'auto', admission: 'refused' },
     });
 
-    const res = await publish({ locationIds: [11] }, client);
+    const res = await publish({ recordIds: [11] }, client);
 
     // A refused museum's unread paintings raise no `contents` card either —
     // that query carries `placeOfferedSql()` on the container — so this path

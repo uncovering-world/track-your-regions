@@ -65,9 +65,9 @@ beforeEach(async () => {
   const source = await pool.query<{ id: number }>(`SELECT id FROM experience_sources WHERE name = 'Places of worship'`);
   sourceId = source.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, 'Q1056', 'My Son Sanctuary', ST_SetSRID(ST_MakePoint(108.12, 15.76), 4326))`,
-    [PLACE, sourceId],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'My Son Sanctuary', ST_SetSRID(ST_MakePoint(108.12, 15.76), 4326))`,
+    [PLACE],
   );
 });
 

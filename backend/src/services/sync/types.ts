@@ -37,6 +37,8 @@ export interface SyncProgress {
    * many works (#2790): what the run's line says beside the count.
    */
   castsCreated?: { places: number; works: number };
+  /** How many of `created` are parts of serial sites, and of how many sites (#2652). */
+  partsCreated?: { places: number; sites: number };
   updated: number;
   /** Rows the run touched that turned out identical — counted, never stored. */
   unchanged: number;

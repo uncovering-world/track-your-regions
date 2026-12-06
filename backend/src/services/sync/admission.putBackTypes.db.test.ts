@@ -51,10 +51,9 @@ beforeEach(async () => {
   await clear();
   for (const [i, f] of FIXTURES.entries()) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(21.0, 52.2), 4326)
-         FROM experience_sources s WHERE s.name = 'Monuments & memorials'`,
-      [FIRST + i, qid(i), f.name],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(21.0, 52.2), 4326))`,
+      [FIRST + i, f.name],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, type, curated_fields)

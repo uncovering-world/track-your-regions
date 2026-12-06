@@ -33,7 +33,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { contentsAnswerableSql } from './waitingCounts.js';
+import { contentsAnswerableSql, partRecordsReachedSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 
@@ -78,7 +78,7 @@ function makeClient(
           && missingSince === null;
         return { rows: [{ ...(membership ?? {}), answerable }], rowCount: 1 };
       }
-      if (sql.includes('UPDATE experience_locations')) return { rows: points, rowCount: points.length };
+      if (sql.includes(PART_RECORDS_RESTORE)) return { rows: points, rowCount: points.length };
       if (sql.includes('UPDATE experience_treasures')) return { rows: links, rowCount: links.length };
       return { rows: [], rowCount: 0 };
     }),
@@ -87,6 +87,9 @@ function makeClient(
   mockedConnect.mockResolvedValue(client);
   return client;
 }
+
+/** The statement that asks again about a place's parts' records (`answerPartRecords`, ADR-0213). */
+const PART_RECORDS_RESTORE = "UPDATE source_records rec SET admission = 'admitted'";
 
 const ARRIVAL = { membership_id: 40, admission: 'admitted', curation_state: 'pending' };
 const VISIBLE = { membership_id: 40, kind_id: 4, admission: 'admitted', curation_state: 'auto' };
@@ -135,14 +138,15 @@ describe('unrefuseContents', () => {
 
     await answerRoute(postUnrefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, res as never);
 
-    const points = client.queries.find(q => q.sql.includes('UPDATE experience_locations'));
-    expect(points?.sql).toContain('SET refused_at = NULL');
-    expect(points?.sql).toContain('refused_at IS NOT NULL');
-    expect(points?.sql).toContain('RETURNING id');
-    // The state is not this act's to write — on either kind; the membership
-    // filter in the WHERE reads it, and may.
-    expect(points?.sql).not.toContain('SET curation_state');
-    expect(points?.sql).not.toMatch(/curation_state\s*=\s*'/);
+    const parts = client.queries.find(q => q.sql.includes(PART_RECORDS_RESTORE));
+    // The curator's refusal taken back, its code with it, on the parts' records
+    // the curator turned down.
+    expect(parts?.sql).toContain('admission_code = NULL');
+    expect(parts?.sql).toContain(partRecordsReachedSql('$1::int', '$2::int', 'refused'));
+    expect(parts?.sql).toContain('RETURNING rec.id');
+    // The state is not this act's to write — on either kind.
+    expect(parts?.sql).not.toContain('SET curation_state');
+    expect(parts?.sql).not.toMatch(/curation_state\s*=\s*'/);
 
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain('SET refused_at = NULL');
@@ -154,28 +158,17 @@ describe('unrefuseContents', () => {
   });
 
   it('reaches a part the source has stopped offering, which nothing else can', async () => {
-    // A refused point is always `pending`, and the withdrawn card asks for
-    // `curation_state <> 'pending'` — so one the source then drops raises no card
-    // of its own. An offered term here would leave it on no screen at all, with
-    // the answer that put it there permanently unanswerable.
+    // A refused part is always `pending`, and the withdrawn card asks for
+    // `curation_state <> 'pending'` — so one whose line the list then drops
+    // raises no card of its own. A listed term here would leave it on no screen
+    // at all, with the answer that put it there permanently unanswerable.
     const client = makeClient(VISIBLE);
     await answerRoute(postUnrefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, makeRes() as never);
 
-    const points = client.queries.find(q => q.sql.includes('UPDATE experience_locations'));
-    expect(points?.sql).not.toContain('missing_since IS NULL');
+    const parts = client.queries.find(q => q.sql.includes(PART_RECORDS_RESTORE));
+    expect(parts?.sql).not.toContain('missing_since IS NULL');
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).not.toContain('missing_since IS NULL');
-  });
-
-  it('never re-acquires a withdrawal the refusal released', async () => {
-    // The old pin is a withdrawn point asking its own question now, on its own
-    // card with its own two answers. Re-pairing it here would answer that card
-    // from a screen that never mentioned it.
-    const client = makeClient(VISIBLE);
-    await answerRoute(postUnrefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, makeRes() as never);
-
-    expect(client.queries.some(q => q.sql.includes('withdrawal_deferred_for_location_id'))).toBe(false);
-    expect(client.queries.some(q => q.sql.includes('missing_since = NULL'))).toBe(false);
   });
 
   it('names the act and the rows it actually brought back', async () => {
@@ -189,28 +182,28 @@ describe('unrefuseContents', () => {
     // them: the statement returns exactly the rows it touched, and this row is
     // the only place a part that has come and gone can be followed.
     expect(JSON.parse(log?.params?.[4] as string)).toEqual({
-      locations: 2, treasureLinks: 1, locationIds: [31, 32], treasureIds: [88], note: 'mis-click',
+      locations: 2, treasureLinks: 1, recordIds: [31, 32], treasureIds: [88], note: 'mis-click',
     });
     expect(log?.params?.slice(6, 8)).toEqual([40, 4]);
   });
 
-  it('touches no point when only works are named, and no work when only points are', async () => {
+  it('touches no part when only works are named, and no work when only parts are', async () => {
     const works = makeClient(VISIBLE);
     await answerRoute(postUnrefuseContents, 
       { params: { id: '5' }, user: CURATOR, body: { treasureIds: [88, 89] } } as never, makeRes() as never);
-    expect(works.queries.some(q => q.sql.includes('UPDATE experience_locations'))).toBe(false);
+    expect(works.queries.some(q => q.sql.includes(PART_RECORDS_RESTORE))).toBe(false);
     const links = works.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain('ANY($2::int[])');
     expect(links?.params).toEqual([5, [88, 89], 40]);
 
     const points = makeClient(VISIBLE);
     await answerRoute(postUnrefuseContents, 
-      { params: { id: '5' }, user: CURATOR, body: { locationIds: [31] } } as never, makeRes() as never);
+      { params: { id: '5' }, user: CURATOR, body: { recordIds: [31] } } as never, makeRes() as never);
     expect(points.queries.some(q => q.sql.includes('UPDATE experience_treasures'))).toBe(false);
   });
 
-  it('re-places the object after a point comes back, and carries a failed world view', async () => {
-    // Placement's insert carries `refused_at IS NULL`, so a point asked about
+  it('re-places the object after a part comes back, and carries a failed world view', async () => {
+    // Placement reads a whole's parts by their records' gate, so a part asked about
     // again has to be counted toward its regions once more — after the COMMIT
     // and after this client is back in the pool, as its opposite does it.
     mockedPlace.mockResolvedValueOnce([{ worldViewId: 5, worldViewName: 'Administrative' }]);
@@ -225,7 +218,7 @@ describe('unrefuseContents', () => {
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       locationsRestored: 1,
       treasureLinksRestored: 1,
-      locationIds: [31],
+      recordIds: [31],
       treasureIds: [88],
       placementFailed: true,
       placementFailedWorldViews: [{ id: 5, name: 'Administrative' }],
@@ -297,7 +290,7 @@ describe('unrefuseContents', () => {
       if (sql.includes('AS membership_id')) {
         return { rows: [{ ...VISIBLE, answerable: true }], rowCount: 1 };
       }
-      if (sql.includes('UPDATE experience_locations')) throw new Error('boom');
+      if (sql.includes(PART_RECORDS_RESTORE)) throw new Error('boom');
       return { rows: [], rowCount: 0 };
     });
 

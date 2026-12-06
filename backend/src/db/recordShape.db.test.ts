@@ -43,11 +43,10 @@ async function clear(): Promise<void> {
  */
 async function store(id: number, name: string, shape: string | null, held: { location?: string; boundary?: string; path?: string } = {}) {
   const drawn = held.boundary ?? held.path;
+  const location = held.location ?? (drawn ? 'ST_PointOnSurface(' + drawn + ')' : 'NULL');
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, shape, shape_pinned_by, shape_pinned_at, location)
-     SELECT $1::int, s.id, 'Q' || $1::text || '001', $2, $3, $4, NOW(),
-            ${held.location ?? (drawn ? `ST_PointOnSurface(${drawn})` : 'NULL')}
-       FROM experience_sources s WHERE s.name = 'Art Museums'`,
+    `INSERT INTO experiences (id, name, shape, shape_pinned_by, shape_pinned_at, location)
+     VALUES ($1::int, $2, $3, $4, NOW(), ${location})`,
     [id, name, shape, curatorId],
   );
   if (!drawn) return;
@@ -105,8 +104,8 @@ describe('a record states its shape (ADR-0218)', () => {
 
   it('is a point where nothing states a shape', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q924001001', 'Uffizi Gallery', ${POINT} FROM experience_sources s WHERE s.name = 'Art Museums'`, [UFFIZI],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Uffizi Gallery', ${POINT})`, [UFFIZI],
     );
     expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [UFFIZI])).rows[0].shape).toBe('point');
   });

@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { openViewFieldsSql, placeViewSourcesSql } from '../../db/sourceViews.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
-import { writeExperienceLocations } from '../../services/sync/locationWriter.js';
+import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
 import { querySources } from './reviewQueueSources.js';
 import { chooseViewsUnderLock } from './viewChoiceController.js';
 
@@ -14,7 +14,7 @@ import { chooseViewsUnderLock } from './viewChoiceController.js';
  * (ADR-0156 decision 2), and named by that record.
  *
  * The fixture is the Roman Cologne components of the Frontiers of the Roman
- * Empire as `sourceView.part.db.test.ts` builds them: the Praetorium's point
+ * Empire as `sourceView.part.db.test.ts` builds them: the Praetorium's record
  * bound to the item of Roman Cologne as a whole, which an Archaeology run then
  * reads with the city's name and a coordinate about 350 m away, past the
  * 250 m the card asks about (ADR-0140). Ids and items are the fixture's own,
@@ -24,8 +24,8 @@ import { chooseViewsUnderLock } from './viewChoiceController.js';
 const SITE = 9491;
 const ITEM = 'Q9491001';
 const CURATOR = '00000000-0000-4000-8000-000000009491';
-const PRAETORIUM = { name: 'Köln-Praetorium', externalRef: '9491-076', lon: 6.9588889, lat: 50.9380528 };
-const DEUTZ = { name: 'Köln-Deutz', externalRef: '9491-077', lon: 6.9709, lat: 50.9364 };
+const PRAETORIUM = { name: 'Köln-Praetorium', ref: '9491-076', lon: 6.9588889, lat: 50.9380528 };
+const DEUTZ = { name: 'Köln-Deutz', ref: '9491-077', lon: 6.9709, lat: 50.9364 };
 
 let heritage = 0;
 let archaeology = 0;
@@ -52,7 +52,7 @@ async function praetorium(): Promise<{ id: number; name: string; lon: number }> 
     `SELECT e.id, e.name, ST_X(e.location) AS lon
        FROM experience_parts p JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10 JOIN experiences e ON e.id = p.part_id
       WHERE p.whole_id = $1 AND pr.external_id = $2`,
-    [SITE, PRAETORIUM.externalRef],
+    [SITE, PRAETORIUM.ref],
   )).rows[0];
 }
 
@@ -88,26 +88,26 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, metadata)
-     VALUES ($1, $2, '9491', 'Frontiers of the Roman Empire (fixture)', ST_SetSRID(ST_MakePoint(6.96, 50.94), 4326),
+    `INSERT INTO experiences (id, name, location, metadata)
+     VALUES ($1, 'Frontiers of the Roman Empire (fixture)', ST_SetSRID(ST_MakePoint(6.96, 50.94), 4326),
              '{"unescoUrl": "https://whc.unesco.org/en/list/9491"}')`,
-    [SITE, heritage],
+    [SITE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      VALUES ($1, $2, $3, '9491', 'auto', NOW())`,
     [SITE, unesco.kind_id, heritage],
   );
-  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
+  await writeComponentLines(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
   componentRecord = (await pool.query<{ id: number }>(
     `SELECT rec.id FROM experience_parts p
        JOIN source_records rec ON rec.experience_id = p.part_id AND rec.whole_id = p.whole_id AND rec.source_id = 10
       WHERE p.whole_id = $1 AND rec.external_id = $2`,
-    [SITE, PRAETORIUM.externalRef],
+    [SITE, PRAETORIUM.ref],
   )).rows[0].id;
   await pool.query(
     'UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND source_id = 10 AND external_id = $2',
-    [SITE, PRAETORIUM.externalRef, ITEM],
+    [SITE, PRAETORIUM.ref, ITEM],
   );
   await upsertExperienceRecord(record(), { syncLogId: null });
 });
@@ -135,13 +135,13 @@ describe("the curator is asked which view a serial site's part shows (#2063)", (
 
     expect(card.part_of).toEqual({
       id: SITE, name: 'Frontiers of the Roman Empire (fixture)', unesco_id: '9491',
-      unesco_url: 'https://whc.unesco.org/en/list/9491', component_ref: PRAETORIUM.externalRef,
+      unesco_url: 'https://whc.unesco.org/en/list/9491', component_ref: PRAETORIUM.ref,
     });
     const location = card.source_views.find((row: { field: string }) => row.field === 'location');
     expect(location.metres).toBeGreaterThan(250);
     expect(location.views).toEqual(expect.arrayContaining([
       expect.objectContaining({
-        membership_id: componentRecord, component: true, external_id: PRAETORIUM.externalRef,
+        membership_id: componentRecord, component: true, external_id: PRAETORIUM.ref,
         source_page: 'https://whc.unesco.org/en/list/9491',
       }),
       expect.objectContaining({ component: false, external_id: ITEM }),
@@ -166,23 +166,5 @@ describe("the curator is asked which view a serial site's part shows (#2063)", (
     expect(stored.name).toBe('Colonia Claudia Ara Agrippinensium');
     expect(stored.lon).toBeCloseTo(PRAETORIUM.lon, 6);
     expect(await open(part.id)).toEqual([]);
-  });
-
-  it("keeps the site's view on the record when a merge folds the component's point into another", async () => {
-    const part = await praetorium();
-    // As Karnak's "Temple of Karnak" was folded into the temple's Archaeology point.
-    const kept = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, 'Colonia Claudia Ara Agrippinensium', $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)) RETURNING id`,
-      [part.id, ITEM, PRAETORIUM.lon + 0.002, PRAETORIUM.lat],
-    )).rows[0].id;
-    await pool.query(
-      'UPDATE experience_locations SET merged_into_id = $3 WHERE experience_id = $1 AND external_ref = $2',
-      [part.id, PRAETORIUM.externalRef, kept],
-    );
-
-    expect(await viewsOfName(part.id)).toEqual(expect.arrayContaining([
-      expect.objectContaining({ membership_id: componentRecord, value: 'Köln-Praetorium' }),
-    ]));
   });
 });

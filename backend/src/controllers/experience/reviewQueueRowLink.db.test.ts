@@ -32,10 +32,9 @@ beforeEach(async () => {
   for (const [i, id] of IDS.entries()) {
     const qid = `Q${id}001`;
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(12.3 + $4::int * 0.5, 41.7), 4326)
-         FROM experience_sources s WHERE s.name = 'Archaeology'`,
-      [id, qid, `${NAMES[i]} ${TAG}`, i],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.3 + $3::int * 0.5, 41.7), 4326))`,
+      [id, `${NAMES[i]} ${TAG}`, i],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)

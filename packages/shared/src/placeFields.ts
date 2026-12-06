@@ -150,7 +150,6 @@ export const CLAIM_FIELDS = {
   source_records: [
     'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger',
   ],
-  experience_locations: ['name', 'location'],
   // A work's: its title, its makers, when it was made (the made_* date,
   // #2651) and its picture; the list is the CHECK of db/init/06-works.sql.
   treasures: ['name', 'artists', 'made', 'image_url'],

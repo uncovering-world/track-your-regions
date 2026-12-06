@@ -38,8 +38,7 @@
  * place's own field by neither, a serial site's part by its record in the site
  * (ADR-0213 decision 4), which the entry's reference and name resolve to
  * (`itemRecordSql`), so a line the list renumbers or renames keeps its answer,
- * a museum's work by the work, which the entry's reference names, and any
- * other place's point by the point. An answer about the place's or a work's
+ * and a museum's work by the work, which the entry's reference names. An answer about the place's or a work's
  * fact is about the value, whichever kind's run proposed it (#1599): a no to
  * the Apollo's made date AD 120 is a no to Archaeology's AD 120 as well. The type
  * within a kind is the membership's (ADR-0125), so its answer is the proposing
@@ -57,7 +56,6 @@ import { tidyLabelSql } from '../../services/sync/labelFold.js';
 import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import { MEMBERSHIPS, partRecordSql } from '../../db/membership.js';
 import { CHANGE_FIELDS } from '../../db/changeFields.js';
-import { recordedLocationSql } from './partRecord.js';
 
 /** The two answers a curator can give one held row — the column's own CHECK list. */
 export type HeldAnswer = CheckValue<'experience_held_decisions', 'answer'>;
@@ -118,7 +116,7 @@ function answersThisRunSql(syncLog: string): string {
  */
 function objectAnswerSql(experience: string, syncLog: string, cf: string): string {
   return `d.experience_id = ${experience}
-         AND d.record_id IS NULL AND d.treasure_id IS NULL AND d.location_id IS NULL
+         AND d.record_id IS NULL AND d.treasure_id IS NULL
          AND d.field = ${cf}.field
          AND ${answeredValueSql(`${cf}.field`, 'd.value', `${cf}.new`)}
          AND ${answersThisRunSql(syncLog)}`;
@@ -181,34 +179,18 @@ function itemWorkSql(kind: string, ref: string): string {
   return `(CASE WHEN ${kind} = 'treasures' THEN (SELECT iw.id FROM treasures iw WHERE iw.external_id = ${ref}) END)`;
 }
 
-/**
- * The point a held row of any other place's points names, where no record of
- * the site gives it: the point the card opens and publishing writes
- * (`recordedLocationSql`), by its reference and its name, and only where that
- * rule can tell it from a sibling. Maman's casts share the reference Q180887,
- * so the name the run saw is what says which cast.
- */
-function itemLocationSql(experience: string, kind: string, ref: string, name: string, record: string): string {
-  return `(CASE WHEN ${kind} = 'locations' AND ${record} IS NULL THEN (
-      SELECT pt.id FROM (${recordedLocationSql({ experienceId: experience, ref, name })}) AS pt WHERE pt.identified) END)`;
-}
-
-/**
- * What a part's answer is keyed by: its record for a serial site's part, the
- * work for a museum's, the point for any other place's point.
- */
-function partKeySql(experience: string, kind: string, item: string): { record: string; work: string; location: string } {
+/** What a part's answer is keyed by: its record for a serial site's part, the work for a museum's. */
+function partKeySql(experience: string, kind: string, item: string): { record: string; work: string } {
   const ref = `(${item}->'item'->>'ref')`;
   const name = `(${item}->'item'->>'name')`;
-  const record = itemRecordSql(experience, kind, ref, name);
-  return { record, work: itemWorkSql(kind, ref), location: itemLocationSql(experience, kind, ref, name, record) };
+  return { record: itemRecordSql(experience, kind, ref, name), work: itemWorkSql(kind, ref) };
 }
 
 /** The answer `d` is about the part the contents entry `item` names, and the value its field `entry` proposes. */
 function partAnswerSql(experience: string, kind: string, item: string, entry: string, syncLog: string): string {
   const key = partKeySql(experience, kind, item);
   return `d.experience_id = ${experience}
-         AND (d.record_id = ${key.record} OR d.treasure_id = ${key.work} OR d.location_id = ${key.location})
+         AND (d.record_id = ${key.record} OR d.treasure_id = ${key.work})
          AND d.field = ${entry}->>'field'
          AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
          AND ${answersThisRunSql(syncLog)}`;
@@ -216,13 +198,13 @@ function partAnswerSql(experience: string, kind: string, item: string, entry: st
 
 /**
  * The part the entry names resolves to nothing an answer could be about: no
- * record of the site's for a point, no work for a museum's work. Such an entry
+ * record of the site's for a line, no work for a museum's work. Such an entry
  * is not asked, and Catalogue Checks lists it (`held-part-with-nothing-to-answer`)
  * rather than letting the proposal drop out of sight.
  */
 export function partGoneSql(experience: string, kind: string, item: string): string {
   const key = partKeySql(experience, kind, item);
-  return `(${key.record} IS NULL AND ${key.work} IS NULL AND ${key.location} IS NULL)`;
+  return `(${key.record} IS NULL AND ${key.work} IS NULL)`;
 }
 
 /**
@@ -359,25 +341,24 @@ export async function recordHeldAnswers(
     // stores a name (`tidyLabel`, #835). One it no longer resolves to is asked
     // about by no reader, so there is nothing to record.
     const name = row.name === null ? null : tidyLabel(row.name);
-    const record = itemRecordSql('$1::int', '$2::text', '$3::text', '$4::text');
-    const key = row.kind === null ? null : (await client.query<{ record: number | null; work: number | null; location: number | null }>(
-      `SELECT ${record} AS record, ${itemWorkSql('$2::text', '$3::text')} AS work,
-              ${itemLocationSql('$1::int', '$2::text', '$3::text', '$4::text', record)} AS location`,
+    const key = row.kind === null ? null : (await client.query<{ record: number | null; work: number | null }>(
+      `SELECT ${itemRecordSql('$1::int', '$2::text', '$3::text', '$4::text')} AS record,
+              ${itemWorkSql('$2::text', '$3::text')} AS work`,
       [experienceId, row.kind, row.ref, name],
     )).rows[0];
-    if (key !== null && (key === undefined || (key.record === null && key.work === null && key.location === null))) continue;
+    if (key !== null && (key === undefined || (key.record === null && key.work === null))) continue;
     await client.query(
       `INSERT INTO experience_held_decisions
-              (experience_id, record_id, treasure_id, location_id, field, answer, value, decided_by, source_id)
-       VALUES ($1, $2, $3, $9, $4, $5, $6::jsonb, $7,
-               CASE WHEN $10::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $8) END)
+              (experience_id, record_id, treasure_id, field, answer, value, decided_by, source_id)
+       VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7,
+               CASE WHEN $9::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $8) END)
        ON CONFLICT ON CONSTRAINT experience_held_decisions_key
        DO UPDATE SET answer = EXCLUDED.answer,
                      value = EXCLUDED.value,
                      decided_by = EXCLUDED.decided_by,
                      decided_at = NOW()`,
       [experienceId, key?.record ?? null, key?.work ?? null, row.field, answer,
-        JSON.stringify(tidyNameValue(row.field, value ?? null)), userId, syncLogId, key?.location ?? null,
+        JSON.stringify(tidyNameValue(row.field, value ?? null)), userId, syncLogId,
         row.kind === null && KIND_FIELDS.has(row.field)],
     );
   }
@@ -420,8 +401,7 @@ export async function moveHeldDecisions(
           SELECT 1 FROM experience_held_decisions s
            WHERE s.experience_id = $2 AND s.field = f.field AND s.source_id IS NOT DISTINCT FROM f.source_id
              AND s.record_id IS NOT DISTINCT FROM m.record_id
-             AND s.treasure_id IS NOT DISTINCT FROM f.treasure_id
-             AND s.location_id IS NOT DISTINCT FROM f.location_id)
+             AND s.treasure_id IS NOT DISTINCT FROM f.treasure_id)
       RETURNING f.id`,
     [from.id, to.id, only ?? null],
   );

@@ -10,8 +10,8 @@
  * regions or into them.
  *
  * One statement per page: every coordinate move on the page's cards — the
- * object's own and its parts' held or conflicted coordinate, and an unread
- * point that replaces a stored one — is looked up at once, after the cards are
+ * object's own and its parts' held or conflicted coordinate — is looked up at
+ * once, after the cards are
  * built, and the answer is written onto each move.
  *
  * The object's own proposed coordinate is also named, so its card can say
@@ -25,7 +25,7 @@
 
 import { pool } from '../../db/index.js';
 import { placeOfferedSql } from '../../db/membership.js';
-import { madeOfSql, withWholesSql } from '../../db/placePoints.js';
+import { madeOfSql, withWholesSql } from '../../db/placeWholes.js';
 import { hasPinSql, partOfferedSql } from '../../db/readerPredicates.js';
 import { regionsHoldingPoints } from '../../services/sync/regionAssignmentService.js';
 import type { PlaceNear, RegionCrossing, ReviewQueueItem } from '../../api/responses/reviewQueue.js';
@@ -42,7 +42,7 @@ function pointOf(value: unknown): Point | null {
   return Number.isFinite(point.lon) && Number.isFinite(point.lat) ? { lon: point.lon, lat: point.lat } : null;
 }
 
-/** What a move's crossings are written onto: a coordinate field, or a point the source moved. */
+/** What a move's crossings are written onto: a coordinate field, the place's own or a part's line. */
 type MoveHolder = { regionCrossings?: RegionCrossing[]; proposedNear?: PlaceNear | null; currentNear?: PlaceNear | null };
 
 interface Move {
@@ -64,15 +64,7 @@ function movesOf(items: readonly ReviewQueueItem[]): Move[] {
     const to = pointOf(field.new);
     return from && to ? [{ holder: field as MoveHolder, from, to, named }] : [];
   });
-  const ofPoints = items.flatMap(item => item.pending_points ?? []).flatMap((point) => {
-    if (!point.replaces || point.latitude == null || point.longitude == null) return [];
-    return [{
-      holder: point as MoveHolder,
-      from: { lon: point.replaces.longitude, lat: point.replaces.latitude },
-      to: { lon: point.longitude, lat: point.latitude },
-    }];
-  });
-  return [...ofFields, ...ofPoints];
+  return ofFields;
 }
 
 type Placed = Awaited<ReturnType<typeof regionsHoldingPoints>>[number];

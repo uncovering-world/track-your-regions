@@ -77,9 +77,9 @@ beforeEach(async () => {
     [OCEAN_ID, SQUARE_ID, STALE_ID, WORLD_VIEW_ID],
   );
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, 'Q9764001', 'Rebuild buoy', ST_SetSRID(ST_MakePoint(-140, -40), 4326))`,
-    [EXPERIENCE_ID, source.rows[0].id],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Rebuild buoy', ST_SetSRID(ST_MakePoint(-140, -40), 4326))`,
+    [EXPERIENCE_ID],
   );
   // A place is in a region's lists through a membership (ADR-0100): one with
   // none is a part, whose site the lists find instead.

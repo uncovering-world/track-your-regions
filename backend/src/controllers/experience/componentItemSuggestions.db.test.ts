@@ -37,8 +37,6 @@ const BOLOGA_TOWER = 'Q98602';
 const BUCIUMI_FORT = 'Q98603';
 
 let curatorId = 0;
-let membershipId = 0;
-let points: Record<string, number> = {};
 let records: Record<string, number> = {};
 let proposals: Record<string, number> = {};
 
@@ -49,16 +47,24 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-async function point(ref: string, name: string, lat: number, lon: number): Promise<number> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'auto') RETURNING id`,
-    [SITE, name, ref, lon, lat],
+/**
+ * A component of the site as its run leaves one: a part standing at its line,
+ * with its record in the site under the line's reference (ADR-0198, ADR-0200).
+ * Answers the record, which a confirmed item is written on.
+ */
+async function component(ref: string, name: string, lat: number, lon: number, ordinal: number): Promise<number> {
+  const part = await pool.query<{ id: number }>(
+    `INSERT INTO experiences (name, location) VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+    [name, lon, lat],
   );
-  await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [row.rows[0].id, membershipId],
+  const record = await pool.query<{ id: number }>(
+    `INSERT INTO source_records
+       (experience_id, whole_id, source_id, external_id, curation_state, published_at,
+        reported_name, reported_location, listing_ordinal, last_seen_at)
+     VALUES ($1, $2, 10, $3, 'auto', NOW(), $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, NOW()) RETURNING id`,
+    [part.rows[0].id, SITE, ref, name, lon, lat, ordinal],
   );
-  return row.rows[0].id;
+  return record.rows[0].id;
 }
 
 async function proposal(recordId: number, item: string, label: string, metres: number, similarity: number, exact: boolean): Promise<number> {
@@ -70,13 +76,6 @@ async function proposal(recordId: number, item: string, label: string, metres: n
   );
   return row.rows[0].id;
 }
-
-/** The record the run made in the site of a point's part. */
-const recordOf = async (locationId: number) => (await pool.query<{ id: number }>(
-  `SELECT rec.id FROM experience_locations el
-     JOIN source_records rec ON rec.experience_id = el.experience_id AND rec.source_id = 10 AND rec.whole_id = $2
-    WHERE el.id = $1`, [locationId, SITE],
-)).rows[0].id;
 
 /** The name a candidate's question goes by in the ask: its component's record and its item. */
 const q = (name: string, item: string) => `r${records[name]}_${item}`;
@@ -104,23 +103,21 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, '9860', 'Component judgement fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Component judgement fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326))`,
     [SITE],
   );
-  membershipId = (await pool.query<{ id: number }>(
+  await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, '9860', 'auto', NOW() FROM experience_sources s WHERE s.id = 1 RETURNING id`,
+     SELECT $1, s.kind_id, s.id, '9860', 'auto', NOW() FROM experience_sources s WHERE s.id = 1`,
     [SITE],
-  )).rows[0].id;
-  points = {
-    bologa: await point('9860-001', 'Bologa', 46.8853, 22.8752),
-    buciumi: await point('9860-002', 'Buciumi', 47.0383, 23.0581),
+  );
+  // Each component a part of the site, as the run leaves a serial site: a
+  // confirmed item is its part's record's (ADR-0156, ADR-0200).
+  records = {
+    bologa: await component('9860-001', 'Bologa', 46.8853, 22.8752, 1),
+    buciumi: await component('9860-002', 'Buciumi', 47.0383, 23.0581, 2),
   };
-  // Each component a part of the site, as the run leaves a site of several
-  // points: a confirmed item is its part's record's (ADR-0156, ADR-0200).
-  await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
-  records = { bologa: await recordOf(points.bologa), buciumi: await recordOf(points.buciumi) };
   proposals = {
     fort: await proposal(records.bologa, BOLOGA_FORT, 'Castrul Bologa', 20, 1, true),
     tower: await proposal(records.bologa, BOLOGA_TOWER, 'Turnul Bologa', 410, 0.52, false),

@@ -63,15 +63,15 @@ beforeEach(async () => {
   );
   userId = user.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Egyptian Museum of Berlin', ST_SetSRID(ST_MakePoint(13.3975, 52.5206), 4326))`,
-    [EXPERIENCE_ID, sourceId, EXTERNAL_ID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Egyptian Museum of Berlin', ST_SetSRID(ST_MakePoint(13.3975, 52.5206), 4326))`,
+    [EXPERIENCE_ID],
   );
   await pool.query(
     `INSERT INTO source_records
        (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence, curation_state)
-     VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), 'refused', $4, $5, 'auto')`,
-    [EXPERIENCE_ID, source.rows[0].kind_id, sourceId, REASON.code, JSON.stringify(REASON.evidence)],
+     VALUES ($1, $2, $3, $4, 'refused', $5, $6, 'auto')`,
+    [EXPERIENCE_ID, source.rows[0].kind_id, sourceId, EXTERNAL_ID, REASON.code, JSON.stringify(REASON.evidence)],
   );
 });
 

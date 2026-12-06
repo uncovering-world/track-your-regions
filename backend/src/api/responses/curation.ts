@@ -93,11 +93,9 @@ const publication = z.strictObject({
     'Held rows this call left open, at both levels. Non-zero exactly when the card is still standing, because the'
     + ' pointer that keys it was kept. Zero on every call that names no selection.',
   ),
-  locationsPublished: z.number().int().describe('Points shown to readers now.'),
+  locationsPublished: z.number().int().describe("Parts of a serial site shown to readers now."),
   treasureLinksPublished: z.number().int().describe("Links to the object's works shown to readers now."),
   treasuresPublished: z.number().int().describe('Works shown to readers now.'),
-  withdrawalsReleased: z.number().int()
-    .describe('Points the source had replaced, no longer shown now that their replacement is.'),
   // The flag and the list travel together or not at all. A flag without the
   // list is a dead end for the curator, and a list without the flag would make
   // every reader re-derive "did it fail" from an array's length.
@@ -359,24 +357,12 @@ export const ExperienceStandingResult = z.strictObject({
 }).describe("Whether a place stands, as a curator's answer left it.");
 export type ExperienceStandingResult = z.infer<typeof ExperienceStandingResult>;
 
-export const LocationStateResult = placement.extend({
-  locationId: z.number().int(),
-  experienceId: z.number().int(),
-  sourceMembership: z.enum(CHECK_VALUES.experience_locations.source_membership),
-  existence: z.enum(CHECK_VALUES.experience_locations.existence),
-  offeredToReaders: z.boolean().describe(
-    'Whether a reader sees the point now. A verdict can move it either way, and both axes decide it, so the answer'
-    + ' says it rather than leaving a card to work it out.',
-  ),
-}).superRefine(placementTogether).describe("A point's lifecycle as a curator's verdict left it.");
-export type LocationStateResult = z.infer<typeof LocationStateResult>;
-
 export const PartRecordStateResult = placement.extend({
   recordId: z.number().int(),
   experienceId: z.number().int().describe('The place whose card asked, which the answer was logged under.'),
   sourceMembership: z.enum(CHECK_VALUES.source_records.source_membership),
-  existence: z.enum(CHECK_VALUES.experience_locations.existence).describe(
-    "Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods).",
+  gone: z.boolean().describe(
+    "Whether the part is gone from the world: a curator said so, and its standing periods are closed.",
   ),
   offeredToReaders: z.boolean().describe('Whether a reader is shown the part now.'),
 }).superRefine(placementTogether).describe("A part's line the list withdrew, as a curator's verdict on its record left it.");
@@ -468,16 +454,14 @@ export const DeclinedPart = z.strictObject({
 }).describe('One part a refusal of held rows reached.');
 export type DeclinedPart = z.infer<typeof DeclinedPart>;
 
-export const DeclineHeldResult = placement.extend({
+export const DeclineHeldResult = z.strictObject({
   experienceId: z.number().int(),
   declinedFields: z.array(z.string()).describe("The object's own fields refused now."),
   declinedParts: z.array(DeclinedPart).describe('The parts refused now, grouped as the card grouped them.'),
   fromSyncLogId: z.number().int(),
   heldLeftOpen: z.number().int()
     .describe('Held rows still open. Zero means the card is gone and the pointer with it.'),
-  movedPointRefused: z.number().int().nullable()
-    .describe("The unread point turned down with the object's coordinate, being the same move (#1233), or null."),
-}).superRefine(placementTogether).describe('What refusing held rows of a gated proposal settled.');
+}).describe('What refusing held rows of a gated proposal settled.');
 export type DeclineHeldResult = z.infer<typeof DeclineHeldResult>;
 
 export const RefuseArrivalResult = z.strictObject({
@@ -498,7 +482,7 @@ export const UnrefuseContentsResult = placement.extend({
   experienceId: z.number().int(),
   locationsRestored: z.number().int(),
   treasureLinksRestored: z.number().int(),
-  locationIds: z.array(z.number().int()).describe('Exactly which points came back.'),
+  recordIds: z.array(z.number().int()).describe('Exactly which points came back.'),
   treasureIds: z.array(z.number().int()).describe('Exactly which works came back, by treasure id.'),
 }).superRefine(placementTogether).describe('What asking again about turned-down points and works did.');
 export type UnrefuseContentsResult = z.infer<typeof UnrefuseContentsResult>;

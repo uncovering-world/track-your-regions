@@ -61,8 +61,7 @@ async function sourceId(name: string): Promise<number> {
 
 async function clear(): Promise<void> {
   await pool.query(
-    `DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($1::text[]))
-        OR external_id = ANY($1::text[])`,
+    `DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($1::text[]))`,
     [FIXTURE_IDS],
   );
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [logIds]);

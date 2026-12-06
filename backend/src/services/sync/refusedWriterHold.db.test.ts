@@ -74,9 +74,9 @@ async function given(memberships: { publicArt: [string, string]; monuments: [str
   publicArt = art.id;
   monuments = mon.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, metadata, location)
-     VALUES ($1, $2, $3, 'Karl Marx Monument', $4, ST_SetSRID(ST_MakePoint(12.9206, 50.8357), 4326))`,
-    [MONUMENT, mon.id, MONUMENT_QID, JSON.stringify({ wikidataQid: MONUMENT_QID })],
+    `INSERT INTO experiences (id, name, metadata, location)
+     VALUES ($1, 'Karl Marx Monument', $2, ST_SetSRID(ST_MakePoint(12.9206, 50.8357), 4326))`,
+    [MONUMENT, JSON.stringify({ wikidataQid: MONUMENT_QID })],
   );
   // The line Monuments & memorials' run wrote: Karl Marx alone.
   await pool.query(`INSERT INTO experience_subject_lines (experience_id, line, via) VALUES ($1, 'commemorates', 'commemorates')`, [MONUMENT]);

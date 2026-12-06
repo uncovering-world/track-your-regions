@@ -66,7 +66,11 @@ async function run(item: WikidataLandmark): Promise<{ line: string | null; creat
 }
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE source_id = $1 AND external_id = ANY($2::text[])', [PUBLIC_ART, IDS]);
+  // The work and its casts, each found by the id its record in Public art carries.
+  await pool.query(
+    'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE source_id = $1 AND external_id = ANY($2::text[]))',
+    [PUBLIC_ART, IDS],
+  );
 }
 
 beforeAll(clear);

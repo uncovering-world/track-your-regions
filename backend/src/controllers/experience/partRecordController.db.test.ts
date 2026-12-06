@@ -56,9 +56,9 @@ async function place(
   id: number, name: string, sourceId: number, kindId: number | null, lon = -5.9927, lat = 37.3846,
 ): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, sourceId, `Q98610${id}`, name, lon, lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
   if (kindId !== null) {
     await pool.query(

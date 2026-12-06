@@ -9,58 +9,63 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { pointChanges, workChanges } from './contentsChangeSet.js';
+import { lineChanges, workChanges, type LineSnapshot } from './contentsChangeSet.js';
+
+/** A line's changes, with the writer holding both fields or neither. */
+function changesOf(before: LineSnapshot, after: LineSnapshot, claims: readonly string[] = [], held = false) {
+  return lineChanges(before, after, claims, { name: held, location: held });
+}
 
 const BOMA = { name: 'Boma-Badingilo Migratory Landscape', lon: 31.5, lat: 6.1 };
 
-describe('pointChanges', () => {
+describe('lineChanges', () => {
   it('says nothing about a name the source only re-typeset', () => {
     // The real one: a hyphen became an en dash between two runs. A card asking a
     // curator to rule on that is a card that teaches them to skim.
-    expect(pointChanges(BOMA, { ...BOMA, name: 'Boma–Badingilo Migratory Landscape' })).toEqual([]);
+    expect(changesOf(BOMA, { ...BOMA, name: 'Boma–Badingilo Migratory Landscape' })).toEqual([]);
   });
 
   it('reports a name that lost its subtitle', () => {
     // The other real rename: the source dropped everything after the colon.
     const before = { name: 'Village de Sidi Bou Saïd : Hub d’inspiration Culturelle', lon: 10.3, lat: 36.8 };
-    const changes = pointChanges(before, { ...before, name: 'Village de Sidi Bou Saïd' });
+    const changes = changesOf(before, { ...before, name: 'Village de Sidi Bou Saïd' });
 
     expect(changes).toHaveLength(1);
     expect(changes[0]).toMatchObject({ field: 'name', significance: 'minor' });
   });
 
   it('says nothing when a claimed name meets a source that offers none', () => {
-    // A point offered with no name of its own is not a proposal to blank the
-    // label, it is silence about it. Reported, a curator who names such a point
+    // A line offered with no name of its own is not a proposal to blank the
+    // label, it is silence about it. Reported, a curator who names such a part
     // gets "renamed, kept over the source" on every run for ever, about
     // something the source never said.
     const named = { name: 'Main entrance', lon: 4.0, lat: 49.0 };
-    expect(pointChanges(named, { ...named, name: null }, ['name'])).toEqual([]);
+    expect(changesOf(named, { ...named, name: null }, ['name'])).toEqual([]);
 
     // Unclaimed, the same null still reports: there the writer really does blank
     // the stored name, and a record that hid it would describe a different run.
-    expect(pointChanges(named, { ...named, name: null })).toHaveLength(1);
+    expect(changesOf(named, { ...named, name: null })).toHaveLength(1);
   });
 
   it('ignores a coordinate rewritten more precisely', () => {
     // ADR-0027's ten metres, asked of a component instead of an object — one
     // arithmetic for both, or a site and its parts disagree about what a move is.
-    expect(pointChanges(BOMA, { ...BOMA, lat: BOMA.lat + 0.00005 })).toEqual([]);
+    expect(changesOf(BOMA, { ...BOMA, lat: BOMA.lat + 0.00005 })).toEqual([]);
   });
 
   it('calls a re-survey major and a small correction minor', () => {
     // 1465-001 moved 2.0 km when Champagne Hillsides was re-surveyed; the small
     // one is the shape of the other five moves that fortnight.
-    const far = pointChanges(BOMA, { ...BOMA, lat: BOMA.lat + 0.02 });
+    const far = changesOf(BOMA, { ...BOMA, lat: BOMA.lat + 0.02 });
     expect(far).toHaveLength(1);
     expect(far[0]).toMatchObject({ field: 'location', significance: 'major' });
 
-    const near = pointChanges(BOMA, { ...BOMA, lat: BOMA.lat + 0.0005 });
+    const near = changesOf(BOMA, { ...BOMA, lat: BOMA.lat + 0.0005 });
     expect(near[0]).toMatchObject({ field: 'location', significance: 'minor' });
   });
 
   it('marks what a curator had claimed, by the column name the claim uses', () => {
-    const changes = pointChanges(
+    const changes = changesOf(
       BOMA,
       { name: 'Something else entirely', lon: BOMA.lon, lat: BOMA.lat + 0.02 },
       ['location'],
@@ -72,12 +77,12 @@ describe('pointChanges', () => {
     expect(changes.every(c => c.held === false)).toBe(true);
   });
 
-  it('says the gate held a rename on a point readers can already see', () => {
+  it('says the gate held a rename of a part readers can already see', () => {
     // Château de Montésgur → Château de Montségur: a typo fix from the source
     // that landed on a gated source without anyone looking (#717). Under
     // ADR-0037 the writer keeps the stored name, and this is how it says so.
     const before = { name: 'Château de Montésgur', lon: 1.83, lat: 42.88 };
-    const changes = pointChanges(before, { ...before, name: 'Château de Montségur' }, [], true);
+    const changes = changesOf(before, { ...before, name: 'Château de Montségur' }, [], true);
 
     expect(changes).toHaveLength(1);
     expect(changes[0]).toMatchObject({ field: 'name', held: true, curatedConflict: false });
@@ -87,7 +92,7 @@ describe('pointChanges', () => {
     // The claim is the narrower and separately answerable refusal: accept-source
     // owns it, and publishing leaves a claimed field alone — so a field carrying
     // both would raise two contradictory cards over one value (changeSet.ts).
-    const changes = pointChanges(
+    const changes = changesOf(
       BOMA,
       { name: 'Something else entirely', lon: BOMA.lon, lat: BOMA.lat + 0.02 },
       ['location'],
@@ -96,24 +101,6 @@ describe('pointChanges', () => {
 
     expect(changes.find(c => c.field === 'location')).toMatchObject({ curatedConflict: true, held: false });
     expect(changes.find(c => c.field === 'name')).toMatchObject({ curatedConflict: false, held: true });
-  });
-
-  it('stamps the hold on the name alone, since the coordinate is written whatever the gate says', () => {
-    // The writer's guard covers `name`; the keeping arm adopts the source's
-    // coordinate regardless (ADR-0027 decision 4). A kept row is within the
-    // pairing's ten metres, but the pairing measures on the spheroid and this
-    // diff on a sphere, and the two disagree by up to 0.6 % — so a point kept at
-    // 9.95 m can still report a move here, and a `location` entry stamped held
-    // would be one publishing cannot write: a card no answer clears.
-    const changes = pointChanges(
-      BOMA,
-      { name: 'Something else entirely', lon: BOMA.lon, lat: BOMA.lat + 0.0001 },
-      [],
-      true,
-    );
-
-    expect(changes.find(c => c.field === 'name')).toMatchObject({ held: true });
-    expect(changes.find(c => c.field === 'location')).toMatchObject({ held: false, curatedConflict: false });
   });
 });
 

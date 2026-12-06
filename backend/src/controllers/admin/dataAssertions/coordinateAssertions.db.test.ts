@@ -5,25 +5,22 @@ import { coordinateAssertions, itemCoordinateAssertions } from './coordinateAsse
 /**
  * The checks on a place's coordinate (ADR-0204), against PostgreSQL: a site
  * whose item's two coordinates, 4 km apart, nothing tells apart (Seleucia on
- * the Tigris as the development catalogue held it), and a place whose pin
- * stands 6.5 km from its own coordinate (Nemrut Dag); and places two sources'
+ * the Tigris as the development catalogue held it), and places two sources'
  * records put apart, as Virunga National Park's two views 114 km apart and a
  * pair within a short move, which is one spot. Ids are the fixture's own,
  * deleted before and after.
  */
 
 const UNDECIDED = 9621;
-const PIN_AWAY = 9622;
 const FAR = 9623;
 const NEAR = 9624;
 const SITE = 9625;
 const PART = 9626;
-const PLACES = [UNDECIDED, PIN_AWAY, FAR, NEAR, SITE, PART];
+const PLACES = [UNDECIDED, FAR, NEAR, SITE, PART];
 const COMPONENTS_SOURCE = 10;
 const WORLD_HERITAGE_SOURCE = 1;
 const UNDECIDED_ITEM = 'Q9621001';
-const PIN_AWAY_ITEM = 'Q9622001';
-const ITEMS = [UNDECIDED_ITEM, PIN_AWAY_ITEM];
+const ITEMS = [UNDECIDED_ITEM];
 
 let archaeology: { id: number; kind_id: number };
 let worship: { id: number; kind_id: number };
@@ -33,23 +30,10 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM wikidata_claims WHERE subject = ANY($1::text[])', [ITEMS]);
 }
 
-/** An Archaeology place shown at `at`, its record published, its one point published at `pointAt`. */
-async function place(id: number, item: string, at: { lon: number; lat: number }, pointAt = at): Promise<void> {
-  await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, archaeology.id, item, `Coordinate fixture ${id}`, at.lon, at.lat],
-  );
-  await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
-     VALUES ($1, $2, $3, $4, 'auto', NOW(), ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, archaeology.kind_id, archaeology.id, item, at.lon, at.lat],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'auto')`,
-    [id, `Coordinate fixture ${id}`, item, pointAt.lon, pointAt.lat],
-  );
+/** An Archaeology place shown at `at`, its record published, its source's view at the same spot. */
+async function place(id: number, item: string, at: { lon: number; lat: number }): Promise<void> {
+  await bare(id, at);
+  await kindRecord(id, archaeology, item, at);
 }
 
 /** The item's coordinates as the local Wikidata copy holds them, at normal rank. */
@@ -66,9 +50,9 @@ async function coordinates(item: string, points: Array<{ lon: number; lat: numbe
 /** A place standing at `at`, holding no record yet. */
 async function bare(id: number, at: { lon: number; lat: number }): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, archaeology.id, `coordinate-fixture:${id}`, `Coordinate fixture ${id}`, at.lon, at.lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, `Coordinate fixture ${id}`, at.lon, at.lat],
   );
 }
 
@@ -110,15 +94,6 @@ describe("the checks on a place's coordinate", () => {
 
     await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [UNDECIDED]);
     expect(await listed()).toEqual([]);
-  });
-
-  it('list a place whose pin stands a kilometre from where its row and card send a reader', async () => {
-    await place(PIN_AWAY, PIN_AWAY_ITEM, { lon: 38.76369, lat: 38.03661 }, { lon: 38.7409837, lat: 37.9807940 });
-    const rule = coordinateAssertions.find(assertion => assertion.id === 'pin-away-from-its-place')!;
-    const rows = (await pool.query<Record<string, unknown>>(rule.sql)).rows.filter(row => PLACES.includes(Number(row.experience_id)));
-
-    expect(rows.map(row => row.experience_id)).toEqual([PIN_AWAY]);
-    expect(rule.describe(rows[0])).toMatch(/its pin stands 6\.5 km from where its row and card send a reader$/);
   });
 
   describe('a source that puts a place far from where it stands', () => {

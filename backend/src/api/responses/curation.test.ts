@@ -8,23 +8,20 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  AcceptSourceResult, AdmissionResult, PlaceCorrected, LocationStateResult, PublishResult, RefuseContentsResult,
+  AcceptSourceResult, AdmissionResult, PlaceCorrected, PublishResult, RefuseContentsResult,
   UnrefuseContentsResult,
 } from './curation.js';
 
 const publication = {
   experienceId: 6205, curationState: 'verified', appliedFields: [], claimedFieldsSkipped: [],
   appliedParts: [], fromSyncLogId: null, heldLeftOpen: 0,
-  locationsPublished: 1, treasureLinksPublished: 12, treasuresPublished: 12, withdrawalsReleased: 1,
+  locationsPublished: 1, treasureLinksPublished: 12, treasuresPublished: 12,
 };
 const admission = { ...publication, admission: 'admitted', published: true };
 const stale = [{ id: 5, name: 'Administrative' }];
 
 // Every other answer whose call can re-place the object, each in the shape its
 // handler sends when the placement went through.
-const pointVerdict = {
-  locationId: 13211, experienceId: 6205, sourceMembership: 'present', existence: 'extant', offeredToReaders: true,
-};
 const placeCorrection = { success: true, placeId: 6205 };
 const acceptSource = {
   experienceId: 6205, applied: ['location'], released: [],
@@ -32,13 +29,12 @@ const acceptSource = {
 };
 const refuseContents = { experienceId: 6205, locationsRefused: 2, treasureLinksRefused: 0 };
 const unrefuseContents = {
-  experienceId: 6205, locationsRestored: 1, treasureLinksRestored: 0, locationIds: [13211], treasureIds: [],
+  experienceId: 6205, locationsRestored: 1, treasureLinksRestored: 0, recordIds: [13211], treasureIds: [],
 };
 
 describe.each([
   ['PublishResult', PublishResult, publication],
   ['AdmissionResult', AdmissionResult, admission],
-  ['LocationStateResult', LocationStateResult, pointVerdict],
   ['PlaceCorrected', PlaceCorrected, placeCorrection],
   ['AcceptSourceResult', AcceptSourceResult, acceptSource],
   ['RefuseContentsResult', RefuseContentsResult, refuseContents],

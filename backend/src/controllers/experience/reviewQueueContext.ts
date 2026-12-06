@@ -9,10 +9,12 @@
  * controller, or copy it.
  */
 
-import { offeredLinkSql, offeredLocationSql, pinGroundSql } from '../../db/readerPredicates.js';
-import { admissionWhySql, descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS } from '../../db/membership.js';
+import { offeredLinkSql, partRecordShownSql, pinGroundSql } from '../../db/readerPredicates.js';
+import {
+  admissionWhySql, descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS, partRecordSql, recordsAnsweredUnderSql,
+} from '../../db/membership.js';
 import { dangerSelectSql } from './experienceDanger.js';
-import { partOfFactsSql, pointsShownSql } from '../../db/placePoints.js';
+import { partOfFactsSql } from '../../db/placeWholes.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { claimedSql } from '../../db/claims.js';
 import { madeJsonSql } from '../../db/workColumns.js';
@@ -26,26 +28,6 @@ import { madeJsonSql } from '../../db/workColumns.js';
  * second literal that agrees by luck.
  */
 export const QUEUE_PAGE_SIZE = 25;
-
-/**
- * A point that is one of the places an object is made of: offered, and not
- * the unread arrival of a move whose stored pin is still offered — a gated run
- * keeps the stored pin and writes the moved one as an arrival that names what
- * it replaces (locationWriter.ts), and for as long as the move waits the
- * object is still made of one place there. Only while the pin it replaces is
- * itself offered: a curator may declare that pin gone while the move waits,
- * and leaving both rows out would lose the place.
- *
- * What "made of N places" counts and what the component-items card draws as
- * the site's places (#1342), so the number and the pins cannot disagree.
- */
-export function placeOfObjectSql(alias: string): string {
-  return `${offeredLocationSql(alias)}
-              AND NOT EXISTS (
-                SELECT 1 FROM experience_locations replaced
-                 WHERE replaced.id = ${alias}.withdrawal_deferred_for_location_id
-                   AND ${offeredLocationSql('replaced')})`;
-}
 
 /**
  * What the object *is*, for a card that asks a question about it.
@@ -147,16 +129,16 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- object's own shape now, and a fragment that answers "what is this"
           -- cannot answer it differently per card. Two indexed counts per row,
           -- 25 rows a page.
-          -- Through the fragment, not spelled out: this count is what every card
-          -- turns "made of N places" on, and a point a curator declared gone from the
-          -- world is not one of them. Written by hand it would have counted one, which
-          -- is the divergence reviewQueueContents.ts's own join already learned once,
-          -- and says so where it composes the same fragment.
-          --
-          -- And a point is counted once while it moves (placeOfObjectSql):
-          -- Ephesus, run 146, read "made of 2 places" over a 158 m correction.
-          (SELECT count(*) FROM ${pointsShownSql(`${alias}.id`, 'off')}
-            WHERE ${placeOfObjectSql('off')})::int
+          -- The parts a reader is shown, by their records in the place
+          -- (partRecordShownSql), whose lines the list still gives: what every
+          -- card turns "made of N places" on, and what the withdrawn card says
+          -- is left beside the line it asks about. A part a curator declared
+          -- gone from the world is not one of them. A place of no parts counts
+          -- none, and its card shows its own pin.
+          (SELECT count(*) FROM ${recordsAnsweredUnderSql(`${alias}.id`, 'off')}
+             JOIN experiences off_part ON off_part.id = off.experience_id
+            WHERE ${partRecordSql('off')} AND ${partRecordShownSql('off', 'off_part')}
+              AND off.missing_since IS NULL)::int
             AS offered_locations,
           (SELECT count(*) FROM experience_treasures et
             WHERE et.experience_id = ${alias}.id
@@ -166,8 +148,8 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- the property's own page does not show (#2183). The parts the list
           -- numbers only, since the table is the list's: a part Wikidata or a
           -- curator names is in no such table. Counted off the relations, not the
-          -- offered points: a site whose components were renumbered keeps its
-          -- parts while their points are withdrawn.
+          -- shown parts: a site whose components were renumbered keeps its
+          -- parts while their lines are withdrawn.
           (SELECT count(*) FROM experience_parts whole_of
             WHERE whole_of.whole_id = ${alias}.id AND whole_of.reason = 'component')::int AS parts_total`;
 }

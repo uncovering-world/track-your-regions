@@ -1,8 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
-import { recordComponentItems } from '../../services/sync/locationWriter.js';
-import { writePointContents } from '../../services/sync/pointContentWriter.js';
+import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
+import { writeComponentContents } from '../../services/sync/componentContentWriter.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import {
   answerComponentItems, answerComponentItemsUnderLock, componentItemsSourceIds, openCandidates,
@@ -16,9 +16,9 @@ import { queryComponentItems } from './reviewQueueComponentItems.js';
  * The fixture is a stretch of the Dacian frontier as the finder leaves it:
  * three components, Bologa with two candidates — the fort of Bologa, the same
  * name 20 m off, and a nearby tower with a name half alike — Buciumi with one,
- * and a third point already resolved by its reference, which is asked nothing.
+ * and a third line already resolved by its reference, which is asked nothing.
  * Each component is a part of the site, as the run parts a site of several
- * points, and is asked about by its record in the site (a candidate is that
+ * lines, and is asked about by its record in the site (a candidate is that
  * record and an item), so what a confirmed item gives a component lands on its
  * part's row (ADR-0156 decision 3) and the item on the record (ADR-0200).
  */
@@ -41,7 +41,6 @@ const CREDIT = { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: 
 
 let curatorId = 0;
 let membershipId = 0;
-let points: Record<string, number> = {};
 let records: Record<string, number> = {};
 let parts: Record<string, number> = {};
 let proposals: Record<string, number> = {};
@@ -51,18 +50,6 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = $1', [SITE]);
   await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
-}
-
-async function point(ref: string, name: string, lat: number, lon: number): Promise<number> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'auto') RETURNING id`,
-    [SITE, name, ref, lon, lat],
-  );
-  await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [row.rows[0].id, membershipId],
-  );
-  return row.rows[0].id;
 }
 
 async function proposal(recordId: number, item: string, label: string, metres: number, similarity: number, exact: boolean,
@@ -77,13 +64,11 @@ async function proposal(recordId: number, item: string, label: string, metres: n
   return row.rows[0].id;
 }
 
-/** The part the run made of a point, and its record in the site. */
-async function partOf(locationId: number): Promise<{ part: number; record: number }> {
+/** The part the run made of the line under `ref`, and its record in the site. */
+async function partOf(ref: string): Promise<{ part: number; record: number }> {
   const row = await pool.query<{ part: number; record: number }>(
-    `SELECT el.experience_id AS part, rec.id AS record
-       FROM experience_locations el
-       JOIN source_records rec ON rec.experience_id = el.experience_id AND rec.source_id = 10 AND rec.whole_id = $2
-      WHERE el.id = $1`, [locationId, SITE],
+    `SELECT rec.experience_id AS part, rec.id AS record FROM source_records rec
+      WHERE rec.source_id = 10 AND rec.whole_id = $1 AND rec.external_id = $2`, [SITE, ref],
   );
   return row.rows[0];
 }
@@ -117,8 +102,8 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, '9850', 'Component answers fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Component answers fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326))`,
     [SITE],
   );
   membershipId = (await pool.query<{ id: number }>(
@@ -126,19 +111,18 @@ beforeEach(async () => {
      SELECT $1, s.kind_id, s.id, '9850', 'auto', NOW() FROM experience_sources s WHERE s.id = 1 RETURNING id`,
     [SITE],
   )).rows[0].id;
-  points = {
-    bologa: await point('9850-001', 'Bologa', 46.8853, 22.8752),
-    buciumi: await point('9850-002', 'Buciumi', 47.0383, 23.0581),
-    resolved: await point('9850-003', 'Resolved', 46.9, 22.9),
-  };
   // Each component a part of the site, as the run leaves a site of several
-  // points, and the third resolved by its reference, on its part's record.
-  await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
-  await recordComponentItems(SITE, [{ ref: '9850-003', item: RESOLVED }], 1);
+  // lines, and the third resolved by its reference, on its part's record.
+  await writeComponentLines(SITE, [
+    { name: 'Bologa', ref: '9850-001', lat: 46.8853, lon: 22.8752 },
+    { name: 'Buciumi', ref: '9850-002', lat: 47.0383, lon: 23.0581 },
+    { name: 'Resolved', ref: '9850-003', lat: 46.9, lon: 22.9 },
+  ], { sourceId: 1, syncLogId: null });
+  await writeLineItems(SITE, [{ ref: '9850-003', item: RESOLVED }]);
   records = {};
   parts = {};
-  for (const [name, id] of Object.entries(points)) {
-    const { part, record } = await partOf(id);
+  for (const [name, ref] of Object.entries({ bologa: '9850-001', buciumi: '9850-002', resolved: '9850-003' })) {
+    const { part, record } = await partOf(ref);
     parts[name] = part;
     records[name] = record;
   }
@@ -275,12 +259,12 @@ describe("a site's candidate component items (#1272)", () => {
     // Another site's component with the same item proposed: named under this
     // site, it is no candidate of this site's, and nothing is written.
     const other = await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES (1, '9851', 'Another site', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
+      `INSERT INTO experiences (name, location)
+       VALUES ('Another site', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
     );
     const otherPart = await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES (1, '9851-001', 'Another fort', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
+      `INSERT INTO experiences (name, location)
+       VALUES ('Another fort', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
     );
     const otherRecord = (await pool.query<{ id: number }>(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at)
@@ -335,7 +319,7 @@ describe("a site's candidate component items (#1272)", () => {
     await answerComponentItemsUnderLock(SITE, curatorId, null, [{ ...key('bologa', BOLOGA_FORT), answer: 'accepted' }],
       content(PICTURE, CREDIT));
     // The run resolves Bologa's reference to no item and offers it nothing.
-    const changed = await writePointContents(SITE, [
+    const changed = await writeComponentContents(SITE, [
       { ref: '9850-001', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null },
     ], { syncLogId: null, sourceId: 1 });
 

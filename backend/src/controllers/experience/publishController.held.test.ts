@@ -195,7 +195,7 @@ describe('publishing a held proposal', () => {
     const { client, queries } = makeClient({
       row: { curation_state: 'auto', pending_change_sync_log_id: 53 },
       proposal: HELD,
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 4 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 4 },
     });
 
     const res = await publish({ heldFields: ['name'], expectedSyncLogId: 53 }, client);
@@ -203,7 +203,7 @@ describe('publishing a held proposal', () => {
     // Naming held rows is a fields publish, the way naming ids is a contents
     // one: answering one sentence must not put four unread points on the map
     // as a side effect (#524).
-    expect(none(queries, 'UPDATE experience_locations SET curation_state')).toBe(true);
+    expect(none(queries, 'UPDATE source_records rec SET curation_state')).toBe(true);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ locationsPublished: 0 }));
   });
 
@@ -520,7 +520,7 @@ describe('publishing only the object\'s held fields ({ fieldsOnly: true })', () 
       // `held: true` is what makes a proposed field one the gate refused and a
       // publication can apply; without it there is nothing here to publish.
       proposal: [{ field: 'name', new: 'Museo Nacional del Prado', held: true }],
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 2, 'UPDATE experience_treasures': 12 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 2, 'UPDATE experience_treasures': 12 },
     });
 
     const res = await publish({ fieldsOnly: true, expectedSyncLogId: 53 }, client);
@@ -529,7 +529,7 @@ describe('publishing only the object\'s held fields ({ fieldsOnly: true })', () 
     // contents statements are never sent, so the counts are zero rather than
     // whatever those rowCounts would have made them.
     expect(only(queries, 'UPDATE experiences').sql).toContain('name');
-    expect(none(queries, 'UPDATE experience_locations SET curation_state')).toBe(true);
+    expect(none(queries, 'UPDATE source_records rec SET curation_state')).toBe(true);
     expect(none(queries, 'UPDATE experience_treasures')).toBe(true);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       appliedFields: ['name'],

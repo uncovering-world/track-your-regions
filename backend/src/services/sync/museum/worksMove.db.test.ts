@@ -63,9 +63,9 @@ async function clear(): Promise<void> {
 async function run(venue: Venue, source: Source, works: ProcessedContent[]): Promise<void> {
   const id = VENUES[venue];
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326)) ON CONFLICT (id) DO NOTHING`,
-    [id, source.id, `Q${id}901`, venue],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326)) ON CONFLICT (id) DO NOTHING`,
+    [id, venue],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, published_at)

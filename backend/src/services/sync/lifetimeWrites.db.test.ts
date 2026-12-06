@@ -52,7 +52,7 @@ const write = (lifetime: RecordPeriods, dryRun = false) =>
   upsertExperienceRecord(record(), { syncLogId: logId, dryRun, lifetimes: new Map([[QID, { place: lifetime }]]) });
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE external_id = $1', [QID]);
+  await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = $1)', [QID]);
   if (logId) {
     await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [logId]);
     await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [logId]);
@@ -61,8 +61,8 @@ async function clear(): Promise<void> {
 
 const placePeriods = async () => (await pool.query(
   `SELECT p.says, p.ordinal, p.from_year, p.from_statement, p.ended, p.until_year, p.source_id = $2 AS own
-     FROM place_periods p JOIN experiences e ON e.id = p.experience_id
-    WHERE e.external_id = $1 ORDER BY p.says, p.ordinal`,
+     FROM place_periods p JOIN source_records m ON m.experience_id = p.experience_id
+    WHERE m.source_id = $2 AND m.external_id = $1 ORDER BY p.says, p.ordinal`,
   [QID, archaeology],
 )).rows;
 const recordPeriods = async () => (await pool.query(
@@ -77,7 +77,7 @@ const askedLists = async () => (await pool.query<{ says: string }>(
   [archaeology, QID],
 )).rows.map((row) => row.says);
 const standsToday = async () => (await pool.query<{ stands_today: boolean }>(
-  'SELECT stands_today FROM experiences WHERE external_id = $1', [QID],
+  'SELECT stands_today FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = $1)', [QID],
 )).rows[0].stands_today;
 
 beforeEach(async () => {

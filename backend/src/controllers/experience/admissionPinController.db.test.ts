@@ -32,9 +32,8 @@ const VILLA = why('site-not-venue', { classes: ['villa'] });
 
 async function pinned(id: number, name: string, admission: 'admitted' | 'refused', reason: AdmissionWhy): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(12.47, 41.89), 4326) FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`, name],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.47, 41.89), 4326))`,
+    [id, name],
   );
   memberships[id] = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence,

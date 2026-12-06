@@ -145,10 +145,6 @@ export const kindOfPlaceParamSchema = z.object({
   kindId: rowIdSchema,
 });
 
-export const locationIdParamSchema = z.object({
-  locationId: rowIdSchema,
-});
-
 export const treasureIdParamSchema = z.object({
   treasureId: rowIdSchema,
 });
@@ -379,9 +375,7 @@ export const editExperienceBodySchema = z.object({
 );
 
 export const createManualExperienceBodySchema = z.object({
-  // Written as the place's name and again as its first location's, so the
-  // bound is whichever column is narrower.
-  name: storedName(Math.min(COLUMN_WIDTHS.experiences.name, COLUMN_WIDTHS.experience_locations.name)),
+  name: storedName(COLUMN_WIDTHS.experiences.name),
   description: z.string().max(10000).optional(),
   type: z.string().max(COLUMN_WIDTHS.source_records.type).optional()
     .describe('The type within the kind the place is created under, never the kind itself, which is `kindId`.'),
@@ -679,39 +673,35 @@ export const reviewQueueMapQuerySchema = reviewQueueQuerySchema.pick({
 });
 
 /**
- * A lifecycle verdict on one point inside an object: delisted, gone, or never
- * gone (ADR-0026). Only the false alarm clears the point's flag, because there
- * the flag is one of the two terms that keep a point off the map — `former` is
- * held by the flag, `lost` by the point's own axis whatever the flag says
- * (ADR-0026 decision 7). So the false alarm is the only answer that clears the
- * flag, though not the only one that can reveal a point: taking a `lost`
- * verdict back on a row whose flag is already clear reveals it too. The point
- * keeps its `existence` until the point tables go (ADR-0225); the place's own
- * verdict is `placeStateBodySchema`.
+ * A curator's verdict on a part's line the list withdrew (ADR-0216): delisted,
+ * gone, or never gone. Only the false alarm clears the record's mark, which is
+ * what keeps a *former* part off the map; *gone* is held by the part's own
+ * standing periods whatever the mark says (ADR-0217 decision 5). The place's
+ * own verdict is `placeStateBodySchema`.
  */
 export const lifecycleStateBodySchema = z.object({
-  membership: z.enum(CHECK_VALUES.experience_locations.source_membership).optional(),
-  existence: z.enum(CHECK_VALUES.experience_locations.existence).optional(),
+  membership: z.enum(CHECK_VALUES.source_records.source_membership).optional(),
+  gone: z.boolean().optional(),
   note: z.string().max(1000).optional(),
   /**
-   * The row as the curator was looking at it: both axes and whether it was
-   * flagged. Required, and compared under the write lock — it is the only
-   * thing that distinguishes a card drawn before the question was answered
-   * from a deliberate correction made with the current state in view.
+   * The record as the curator was looking at it: its listing, whether the
+   * part is gone, and whether the line was flagged. Required, and compared
+   * under the write lock — it is the only thing that distinguishes a card
+   * drawn before the question was answered from a deliberate correction made
+   * with the current state in view.
    *
-   * `flagged` is not redundant with the axes. A run that finds the object
-   * again clears `missing_since` and touches neither axis, so a queue card
-   * still matches on both while the question it was asking has been withdrawn
-   * — and answering "former" then records as delisted an object the source
-   * currently lists.
+   * `flagged` is not redundant with the axes. A run that finds the line again
+   * clears `missing_since` and touches neither axis, so a queue card still
+   * matches on both while the question it was asking has been withdrawn — and
+   * answering "former" then records as delisted a part the list gives.
    */
   expected: z.object({
-    membership: z.enum(CHECK_VALUES.experience_locations.source_membership),
-    existence: z.enum(CHECK_VALUES.experience_locations.existence),
+    membership: z.enum(CHECK_VALUES.source_records.source_membership),
+    gone: z.boolean(),
     flagged: z.boolean(),
   }),
-}).refine(b => b.membership !== undefined || b.existence !== undefined, {
-  message: 'Pass membership, existence, or both',
+}).refine(b => b.membership !== undefined || b.gone !== undefined, {
+  message: 'Pass membership, gone, or both',
 });
 
 /** The admission pins a curator may read (#1369): every one in scope, or one place's. */
@@ -887,13 +877,13 @@ export const plannedKindAnswerBodySchema = z.object({
 });
 
 /**
- * A curator turning down unread contents (#852, ADR-0053): the named points
- * and works, or all of them when neither list is sent — the same two lists,
+ * A curator turning down unread contents (#852, ADR-0053): the named parts
+ * (by their record in the whole) and works, or all of them when neither list is sent — the same two lists,
  * the same bounds and the same reading `publishExperienceBodySchema` gives
  * them, since this answers the same card the other way.
  */
 export const refuseContentsBodySchema = z.object({
-  locationIds: z.array(bodyRowIdSchema).min(1).max(2000).optional(),
+  recordIds: z.array(bodyRowIdSchema).min(1).max(2000).optional(),
   treasureIds: z.array(bodyRowIdSchema).min(1).max(2000).optional(),
   note: z.string().max(1000).optional(),
   /**
@@ -950,7 +940,7 @@ export const declineSourceBodySchema = z.object({
  */
 const heldPartSelectionSchema = z.object({
   kind: z.enum(CONTENT_KINDS),
-  ref: z.string().max(COLUMN_WIDTHS.experience_locations.external_ref).nullable().optional(),
+  ref: z.string().max(COLUMN_WIDTHS.source_records.external_id).nullable().optional(),
   name: z.string().max(COLUMN_WIDTHS.experiences.name).nullable().optional(),
   fields: z.array(z.string().min(1).max(100)).min(1).max(50),
 });
@@ -984,8 +974,9 @@ export const declineHeldBodySchema = z.object({
 
 export const publishExperienceBodySchema = z.object({
   /**
-   * Which unread points to publish. Naming any (with or without `treasureIds`
-   * beside it) makes this a *named-contents* publish: only these points, and
+   * Which unread parts to publish, by their record in the whole. Naming any
+   * (with or without `treasureIds` beside it) makes this a *named-contents*
+   * publish: only these parts, and
    * the experience's own state left alone, because a visible museum that
    * gained three checked paintings has not thereby been read (ADR-0025 § 4.4).
    *
@@ -994,11 +985,11 @@ export const publishExperienceBodySchema = z.object({
    * either", which no caller can want and which would silently answer a card
    * without changing anything.
    *
-   * Bounded above the largest object the catalogue actually holds — 758 points
-   * on one UNESCO nomination — because a request answers a card, not an
+   * Bounded above the largest object the catalogue actually holds — 758 parts
+   * of one UNESCO nomination — because a request answers a card, not an
    * arbitrary list, and the ids go into an `= ANY($n::int[])`.
    */
-  locationIds: z.array(bodyRowIdSchema).min(1).max(2000).optional(),
+  recordIds: z.array(bodyRowIdSchema).min(1).max(2000).optional(),
   /**
    * Treasure ids, not link ids: that is what the queue counts
    * (`COUNT(DISTINCT et.treasure_id)`) and what a card can therefore name, and
@@ -1026,11 +1017,10 @@ export const publishExperienceBodySchema = z.object({
    * - absent, with no ids: an object publish — the experience and every
    *   pending content row it holds. The arrival case.
    * - `{ contentsOnly: true }`: every pending content row, object untouched.
-   * - `{ locationIds }` / `{ treasureIds }` (or both): those ids only, object
+   * - `{ recordIds }` / `{ treasureIds }` (or both): those ids only, object
    *   untouched.
    * - `{ fieldsOnly: true }`: the object's held fields and none of its unread
-   *   contents, except the point that is the object's held coordinate moving
-   *   (#1233) — the field below, and the mirror of `contentsOnly`.
+   *   contents — the field below, and the mirror of `contentsOnly`.
    * - `{ heldFields }` / `{ heldParts }` (or both) with `expectedSyncLogId`:
    *   that mirror narrowed to the held rows named, the rest left open (#722).
    *   The run id is required here and nowhere else in this schema, because a
@@ -1039,9 +1029,8 @@ export const publishExperienceBodySchema = z.object({
   contentsOnly: z.literal(true).optional(),
   /**
    * The fourth shape, and the mirror of the one above: apply what the run
-   * proposed for the object's own fields and leave every unread point and work
-   * where it is — except the point that is the object's held coordinate moving,
-   * which goes with that coordinate (#1233, `pointMovedWithObject`).
+   * proposed for the object's own fields and leave every unread part and work
+   * where it is.
    *
    * What #524 asked for, in the words of the case that raised it: a museum whose
    * label is held *and* which gained twelve paintings could be answered only as
@@ -1059,7 +1048,7 @@ export const publishExperienceBodySchema = z.object({
    * The held fields of the object's own this call answers, rather than all of
    * them (#722).
    *
-   * The fields publish narrowed the way `locationIds` narrows the contents one,
+   * The fields publish narrowed the way `recordIds` narrows the contents one,
    * and for the same reason: the endpoint has always been able to answer part of
    * a proposal, and it was the screen that could not say "this one". What is not
    * named stays open and keeps the pointer, so the card comes back with the rows
@@ -1117,7 +1106,7 @@ export const publishExperienceBodySchema = z.object({
   membershipId: answeredMembershipSchema,
 }).refine(
   b => !((b.heldFields !== undefined || b.heldParts !== undefined)
-    && (b.contentsOnly === true || b.locationIds !== undefined || b.treasureIds !== undefined)),
+    && (b.contentsOnly === true || b.recordIds !== undefined || b.treasureIds !== undefined)),
   {
     // Naming held rows already says "the fields half", so a contents shape
     // beside it asks for two different publishes in one body. Refused on the
@@ -1127,7 +1116,7 @@ export const publishExperienceBodySchema = z.object({
   },
 ).refine(
   b => !(b.fieldsOnly === true
-    && (b.contentsOnly === true || b.locationIds !== undefined || b.treasureIds !== undefined)),
+    && (b.contentsOnly === true || b.recordIds !== undefined || b.treasureIds !== undefined)),
   {
     // The two halves of one object, asked for together, are the object publish a
     // body says by naming neither. Refused rather than resolved, on the same
@@ -1135,12 +1124,12 @@ export const publishExperienceBodySchema = z.object({
     message: 'fieldsOnly and a contents publish are the two halves of an object publish; send neither to ask for both',
   },
 ).refine(
-  b => !(b.contentsOnly === true && (b.locationIds !== undefined || b.treasureIds !== undefined)),
+  b => !(b.contentsOnly === true && (b.recordIds !== undefined || b.treasureIds !== undefined)),
   {
     // Two ways of saying "contents only" in the same body say nothing a
     // caller could not have said with one of them, and inventing a rule for
     // which one wins is worse than refusing the ambiguity.
-    message: 'contentsOnly already means every pending content row; naming locationIds or treasureIds beside it is redundant',
+    message: 'contentsOnly already means every pending content row; naming recordIds or treasureIds beside it is redundant',
   },
 ).refine(
   b => (b.heldFields === undefined && b.heldParts === undefined)
@@ -1156,7 +1145,7 @@ export const publishExperienceBodySchema = z.object({
   },
 ).refine(
   b => b.expectedSyncLogId === undefined
-    || (b.locationIds === undefined && b.treasureIds === undefined && b.contentsOnly === undefined),
+    || (b.recordIds === undefined && b.treasureIds === undefined && b.contentsOnly === undefined),
   {
     // A contents publish, named or bare, touches neither the held fields nor
     // the pointer, so accepting the run id beside it would let a caller

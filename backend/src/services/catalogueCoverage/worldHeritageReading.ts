@@ -10,19 +10,14 @@
  * holds rather than fetch the dataset a second time.
  *
  * A property is a place holding a membership of the World Heritage source the
- * source still lists; its components are the points the place shows (its own
- * and its parts') under the property's number, whatever extension renumbered
- * it (`1459-113` of 1459, `91quater-001` of 91), and
- * the points a merge folded into one it shows (`foldedPointsSql`), which keep
- * UNESCO's reference and name while the property's membership still places
- * the point they were folded into; a component the source no longer lists is
- * left out. In reference order.
+ * source still lists; its components are its list lines, its records in World
+ * Heritage components (ADR-0198, ADR-0200): a part's line by the part's name,
+ * a site of one line's own line by the name the list gives it. A line the
+ * list no longer gives is left out. In reference order.
  */
 
 import type { Pool, PoolClient } from 'pg';
-import { MEMBERSHIPS } from '../../db/membership.js';
-import { foldedPointsSql, placePointsSql, pointNameAsHeldSql } from '../../db/placePoints.js';
-import { offeredLocationSql } from '../../db/readerPredicates.js';
+import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 
 /** The World Heritage source, as seeded. */
 const UNESCO_SOURCE_ID = 1;
@@ -48,28 +43,11 @@ export async function worldHeritageReading(
   const result = await query.query<{ id: string; name: string; countries: string[] | null; components: Array<{ ref: string; name: string | null }> | null }>(
     `SELECT m.external_id AS id, e.name, i.states_parties::text[] AS countries,
             (SELECT json_agg(json_build_object('ref', c.ref, 'name', c.name) ORDER BY c.ref)
-               FROM (SELECT el.external_ref AS ref, ${pointNameAsHeldSql('el')} AS name
-                       FROM ${placePointsSql()} pp
-                       JOIN experience_locations el ON el.id = pp.location_id
-                      WHERE pp.place_id = e.id AND ${offeredLocationSql('el')}
-                        -- UNESCO's own components: a reference under the property's
-                        -- number, whatever extension renumbered it (1459-113 of 1459,
-                        -- 91quater-001 of 91), never another kind's point a merge brought.
-                        AND substring(el.external_ref from '^[0-9]+') = substring(m.external_id from '^[0-9]+')
-                     UNION
-                     -- A component whose point a merge folded into another kind's
-                     -- point (ADR-0088 decision 3): the kept point is shown, and
-                     -- the folded one still carries UNESCO's reference and name.
-                     -- A reference the source dropped leaves the folded point as it
-                     -- was, so what says the source still lists it is the property's
-                     -- placement of the kept point, which the run takes away.
-                     SELECT f.external_ref, f.name
-                       FROM ${foldedPointsSql('ARRAY[e.id]')} fp
-                       JOIN experience_locations f ON f.id = fp.id
-                       JOIN experience_locations kept ON kept.id = fp.kept_id
-                      WHERE ${offeredLocationSql('kept')} AND substring(f.external_ref from '^[0-9]+') = substring(m.external_id from '^[0-9]+')
-                        AND EXISTS (SELECT 1 FROM experience_location_placements pl
-                                     WHERE pl.location_id = kept.id AND pl.membership_id = m.id)) c) AS components
+               FROM (SELECT rec.external_id AS ref,
+                            CASE WHEN rec.experience_id = rec.whole_id THEN rec.reported_name ELSE part.name END AS name
+                       FROM ${MEMBERSHIPS} rec
+                       JOIN experiences part ON part.id = rec.experience_id
+                      WHERE rec.whole_id = e.id AND ${componentRecordSql('rec')} AND rec.missing_since IS NULL) c) AS components
        FROM ${MEMBERSHIPS} m
        JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
        LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id

@@ -20,7 +20,7 @@ import { openFindProposalsSql } from './siteFinds.js';
 /** The cards of `ids`, each with the number of its finds still asked about. */
 export async function queryFindSites(ids: number[]): Promise<QueryResult> {
   return pool.query(`
-    SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
+    SELECT e.id, mk.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'find-sites' AS kind, NULL::jsonb AS proposed,
            ${openFindProposalsSql('e')} AS find_proposals

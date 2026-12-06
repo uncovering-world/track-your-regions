@@ -40,9 +40,9 @@ beforeEach(async () => {
   artMuseums = ids.find((s) => s.name === 'Art Museums')!.id;
   archaeology = ids.find((s) => s.name === 'Archaeology')!.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Uffizi Gallery (fixture)', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))`,
-    [UFFIZI, artMuseums, UFFIZI_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Uffizi Gallery (fixture)', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))`,
+    [UFFIZI],
   );
   venus = (await pool.query<{ id: number }>(
     `INSERT INTO treasures (external_id, name, treasure_type, sitelinks_count) VALUES ($1, 'Venus de'' Medici', 'statue', 25) RETURNING id`,

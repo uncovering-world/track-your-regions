@@ -32,9 +32,9 @@ beforeEach(async () => {
   artSource = await sourceId('Art Museums');
   regionId = (await pool.query<{ id: number }>('SELECT id FROM regions ORDER BY id LIMIT 1')).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
-    [PLACE, artSource, QID, NAME],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
+    [PLACE, NAME],
   );
   // Archaeology admitted but unread; Art Museums passed but refused by its rule.
   await pool.query(

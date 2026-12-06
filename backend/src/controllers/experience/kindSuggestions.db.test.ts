@@ -73,11 +73,10 @@ beforeEach(async () => {
     [PLANNED],
   );
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, subtitle, location, metadata)
-     SELECT $1, s.id, 'Q92342001', 'Cellular Jail', 'colonial prison in India',
+    `INSERT INTO experiences (id, name, subtitle, location, metadata)
+     VALUES ($1, 'Cellular Jail', 'colonial prison in India',
             ST_SetSRID(ST_MakePoint(92.7488, 11.6745), 4326),
-            jsonb_build_object('wikipediaUrl', 'https://en.wikipedia.org/wiki/Cellular_Jail')
-       FROM experience_sources s WHERE s.name = 'Monuments & memorials'`,
+            jsonb_build_object('wikipediaUrl', 'https://en.wikipedia.org/wiki/Cellular_Jail'))`,
     [JAIL],
   );
   await pool.query(

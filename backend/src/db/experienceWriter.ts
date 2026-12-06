@@ -14,10 +14,8 @@
  * `LockedExperience`, which nothing outside this module produces; every write
  * made under that lock requires one, so a write issued before the lock, or on a
  * path that never took it, does not type-check. The curator's writes to the
- * object's points and to its works take it too
- * (`controllers/experience/experienceLocationWriter.ts`,
- * `controllers/experience/workWriter.ts`), so for a point and a work alike "the
- * object first" is a property of the types.
+ * object's works take it too (`controllers/experience/workWriter.ts`), so for
+ * a work "the object first" is a property of the types.
  *
  * A write outside the lock rule takes no token, and `db/locks.ts` names why.
  */
@@ -28,7 +26,7 @@ import { claimedSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
 import { shownByPartsSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
-import { madeOfSql } from './placePoints.js';
+import { madeOfSql } from './placeWholes.js';
 import { castGroupSql } from './visits.js';
 
 declare const locked: unique symbol;
@@ -154,8 +152,7 @@ export async function markFolded(client: PoolClient, folded: LockedExperience, i
 /**
  * The same lock, found by the source's own name for the object — what a run
  * knows before it knows the id — through the source's membership (ADR-0084:
- * a place belongs to no source, so the place's own `source_id` is not the
- * key). Null where the source is offering it for the first time: there is no
+ * a place belongs to no source). Null where the source is offering it for the first time: there is no
  * row yet, and the insert's own row lock is the object lock (`db/locks.ts`).
  *
  * The membership is read again once the lock is held. The first statement
@@ -168,7 +165,8 @@ export async function markFolded(client: PoolClient, folded: LockedExperience, i
  * (`pg_advisory_xact_lock`): where there is no place yet there is no row to
  * lock, and two writers offering the same new object — two processes, which
  * the in-memory `runningSyncs` guard cannot see — would both find nothing and
- * both insert, the second refused by the place's own unique pair. With the
+ * both insert two places, the second's membership refused by the source's
+ * unique id. With the
  * name locked, the second waits, then finds the membership the first wrote.
  * Nothing else takes this lock, so it is always taken before the row's.
  */
@@ -422,8 +420,6 @@ export async function pinShape(
 export async function insertCuratedExperience(
   client: PoolClient,
   row: {
-    sourceId: number;
-    externalId: string;
     name: unknown;
     description: unknown;
     longitude: unknown;
@@ -436,20 +432,20 @@ export async function insertCuratedExperience(
 ): Promise<LockedExperience> {
   const inserted = await client.query(`
     INSERT INTO experiences (
-      source_id, external_id, name, description,
+      name, description,
       location, image_url, tags,
       metadata, is_manual, created_by, status, curated_fields
     ) VALUES (
-      $1, $2, $3, $4,
-      ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, $8,
-      $9, true, $10, 'active',
+      $1, $2,
+      ST_SetSRID(ST_MakePoint($3, $4), 4326), $5, $6,
+      $7, true, $8, 'active',
       -- The curator wrote the description, so it is claimed from the start: a
       -- merge that later brings a source's membership here neither credits the
       -- text to that source nor lets its next run replace it (ADR-0149).
-      CASE WHEN $4::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
+      CASE WHEN $2::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
     ) RETURNING id
   `, [
-    row.sourceId, row.externalId, row.name, row.description,
+    row.name, row.description,
     row.longitude, row.latitude, row.imageUrl, row.tags,
     row.metadata, row.createdBy,
   ]);
@@ -544,19 +540,10 @@ export async function insertSeparatedExperience(
   const inserted = await client.query(`
     WITH next AS (SELECT nextval(pg_get_serial_sequence('experiences', 'id')) AS id)
     INSERT INTO experiences (
-      id, source_id, external_id, name, name_local, subtitle, description, tags, location,
+      id, name, name_local, subtitle, description, tags, location,
       image_url, metadata, status, curated_fields
     )
-    SELECT next.id, m.source_id,
-           -- Which source first brought a place, and under what id, is all
-           -- these two say (ADR-0143 decision 6): the new place's pair is the
-           -- membership's own where no place holds it. Where one does — the
-           -- original, which keeps its own pair, or a place a merge folded, the
-           -- place an undone separation of this membership made among them —
-           -- this place is named after itself, a name no other place can take,
-           -- and the check membership-source-disagrees-with-row knows that name.
-           CASE WHEN EXISTS (SELECT 1 FROM experiences taken WHERE taken.source_id = m.source_id AND taken.external_id = m.external_id)
-                THEN 'separated-' || next.id ELSE m.external_id END,
+    SELECT next.id,
            COALESCE(m.reported_name, e.name), e.name_local,
            CASE WHEN m.reported_name IS NULL THEN e.subtitle ELSE m.reported_subtitle END,
            CASE WHEN m.source_id = $3 AND NOT (${claimedSql('e', 'description')} AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
@@ -584,7 +571,7 @@ export async function insertSeparatedExperience(
       -- dispersed whole holds no point of its own (ADR-0210).
       CROSS JOIN LATERAL (SELECT COALESCE(m.reported_location, ${placeStandsAtSql('e')}) AS point) stands
      WHERE e.id = $1 AND stands.point IS NOT NULL
-    RETURNING id, source_id
+    RETURNING id, (SELECT source_id FROM ${MEMBERSHIPS} WHERE id = $2) AS source_id
   `, [original.id, membershipId, DESCRIPTION_SOURCE_ID]);
   if (inserted.rows.length === 0) return null;
   if (inserted.rows[0].source_id === DESCRIPTION_SOURCE_ID) await releaseUnescoText(client, original);

@@ -83,9 +83,9 @@ export async function getFindSiteLinks(
               -- One row per building, as the site's list of finds names it:
               -- a museum held as two rows until the catalogue merges them
               -- (#1247) is named once.
-              FROM (SELECT DISTINCT ON (sv.external_id) sv.id, sv.name, svk.id AS kind_id
+              FROM (SELECT DISTINCT ON (svm.external_id) sv.id, sv.name, svk.id AS kind_id
                     ${venuesShowingSql('t')}
-                    ORDER BY sv.external_id, sv.id) v) AS shown_at
+                    ORDER BY svm.external_id, sv.id) v) AS shown_at
       FROM find_site_links fsl
       JOIN treasures t ON t.id = fsl.treasure_id
      WHERE fsl.site_id = $1
@@ -190,9 +190,9 @@ export async function getFindSiteCandidates(
                      'id', v.id, 'name', v.name, 'kind_id', v.kind_id,
                      'regions', ${readerRegionsJsonSql('v.id')})
                    ORDER BY v.name, v.id), '[]'::json)
-              FROM (SELECT DISTINCT ON (sv.external_id) sv.id, sv.name, svk.id AS kind_id
+              FROM (SELECT DISTINCT ON (svm.external_id) sv.id, sv.name, svk.id AS kind_id
                     ${venuesShowingSql('t')}
-                    ORDER BY sv.external_id, sv.id) v) AS shown_at
+                    ORDER BY svm.external_id, sv.id) v) AS shown_at
       FROM treasures t
       JOIN experiences e ON e.id = $1
      WHERE t.name ILIKE $2

@@ -6,7 +6,7 @@
  *
  * Reads the batch from the curation log (`admission_overridden`, 16:33:50–
  * 16:34:00 UTC), follows each row through `experience_merges` to the place that
- * carries it today, and takes the membership of the kind the batch pinned.
+ * carries it today, and takes its memberships whose admission is pinned.
  * A place named in `--keep` stays pinned, and the curator's decision is
  * recorded as an `admission_overridden` row, once: a run stopped part-way and
  * run again does not record it twice. `--keep` is required, and `none` is how
@@ -45,7 +45,7 @@ function argument(name: string): string | undefined {
   return at === -1 ? undefined : process.argv[at + 1];
 }
 
-/** The batch's pins as they stand today: the place after any merge, the membership of the kind the batch pinned. */
+/** The batch's pins as they stand today: the place after any merge, its memberships whose admission is pinned. */
 async function batchPins(): Promise<BatchPin[]> {
   const result = await pool.query<{
     place_id: number; membership_id: number; kind_id: number; name: string; kind: string; reason: string;
@@ -55,7 +55,7 @@ async function batchPins(): Promise<BatchPin[]> {
          FROM experience_curation_log l
         WHERE l.action = 'admission_overridden' AND l.created_at BETWEEN $1 AND $2
      ), now_at AS (
-       SELECT b.experience_id AS orig, b.reason,
+       SELECT b.reason,
               COALESCE((SELECT m.survivor_id FROM experience_merges m
                          WHERE m.folded_id = b.experience_id AND m.undone_at IS NULL
                          ORDER BY m.id DESC LIMIT 1), b.experience_id) AS place
@@ -63,10 +63,8 @@ async function batchPins(): Promise<BatchPin[]> {
      )
      SELECT n.place AS place_id, km.id AS membership_id, km.kind_id, e.name, k.name AS kind, n.reason
        FROM now_at n
-       JOIN experiences o ON o.id = n.orig
-       JOIN experience_sources s ON s.id = o.source_id
        JOIN experiences e ON e.id = n.place
-       JOIN source_records km ON km.experience_id = n.place AND km.kind_id = s.kind_id
+       JOIN source_records km ON km.experience_id = n.place AND km.kind_id IS NOT NULL
        JOIN experience_kinds k ON k.id = km.kind_id
       WHERE ${claimedSql('km', 'admission')}
       ORDER BY k.name, e.name`,

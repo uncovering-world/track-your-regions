@@ -1,22 +1,23 @@
 /**
  * A World Heritage run's components, resolved to their Wikidata items (#1269).
  *
- * A component of a serial site is a point with a name, a coordinate and its
- * UNESCO reference; Wikidata records many components as items of their own,
+ * A component of a serial site is a line of its list with a name, a
+ * coordinate and its UNESCO reference, held as its record in the site
+ * (ADR-0198); Wikidata records many components as items of their own,
  * carrying that reference as their World Heritage Site ID (P757). The run
- * records the item on the point, site by site (`resolveComponents`,
- * `recordComponentItems`), and keeps a count for its own log: how many
- * components of each site resolved, and which references more than one item
- * carries, read where an admin reads the run. What the item says about the
- * component — its picture, its description and its English article — becomes
- * the point's own (#1270, #1963, `writePointContents`).
+ * records the item on the line's record, site by site (`resolveComponents`,
+ * `writeLineItems`), and keeps a count for its own log: how many components of
+ * each site resolved, and which references more than one item carries, read
+ * where an admin reads the run. What the item says about the component — its
+ * picture, its description and its English article — becomes its part's own
+ * (#1270, #1963, `writeComponentContents`).
  */
 
 import { pool } from '../../db/index.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
-import { recordComponentItems, type LocationWriteRun } from './locationWriter.js';
-import { writePointContents } from './pointContentWriter.js';
+import { writeLineItems } from './componentLineWriter.js';
+import { writeComponentContents } from './componentContentWriter.js';
 import type { ComponentItemsReport } from './syncUtils.js';
 import type { ContentItemChange } from './types.js';
 import { componentContents, resolveComponents, resolvedComponents, type WorldHeritageIndex } from './unescoWikidata.js';
@@ -26,8 +27,6 @@ interface SiteComponents {
   locations: ReadonlyArray<{ externalRef: string | null }>;
 }
 
-/** The World Heritage source, as seeded. */
-const UNESCO_SOURCE_ID = 1;
 
 /** The run's record of its components' items, as it accumulates. */
 export function newComponentReport(): ComponentItemsReport {
@@ -45,10 +44,10 @@ export function finishComponentReport(report: ComponentItemsReport): ComponentIt
 }
 
 /**
- * The component pictures this run is about to write that no point holds a
+ * The component pictures this run is about to write that no place holds a
  * credit for yet (#1270): the run asks Commons about those only, beside the
- * sites' own pictures, and a point receiving one of the others takes the
- * credit a point already holds for that file (`writePointContents`).
+ * sites' own pictures, and a part receiving one of the others takes the
+ * credit a place already holds for that file (`writeComponentContents`).
  */
 export async function componentPicturesToCredit(
   facts: WorldHeritageIndex,
@@ -72,12 +71,11 @@ export async function componentPicturesToCredit(
 }
 
 /**
- * Resolve a serial site's components to their Wikidata items and record them
- * on the points (#1269), counting what resolved for the run's log, then write
+ * Resolve a site's components to their Wikidata items and record them on the
+ * lines' records (#1269), counting what resolved for the run's log, then write
  * what each item says about its component — picture, credit, subtitle, article —
  * on its part (#1270, ADR-0156). Answers what that write changed or held, for the run's
- * contents record. A site of one point has no component reference and nothing
- * to resolve.
+ * contents record. A site the list gives no component has nothing to resolve.
  */
 export async function resolveSiteComponents(
   facts: WorldHeritageIndex,
@@ -85,18 +83,18 @@ export async function resolveSiteComponents(
   processed: SiteComponents,
   experienceId: number,
   report: ComponentItemsReport,
-  run: LocationWriteRun,
+  run: { sourceId: number; syncLogId: number | null },
   credits: ReadonlyMap<string, ImageCredit>,
 ): Promise<ContentItemChange[]> {
-  const refs = processed.locations.map(loc => loc.externalRef).filter((ref): ref is string => !!ref);
+  const refs = processed.locations.map(line => line.externalRef).filter((ref): ref is string => !!ref);
   if (refs.length === 0) return [];
   const site = String(record.id_no);
   const resolution = resolveComponents(facts, site, refs);
   const known = resolvedComponents(resolution);
   let changed: ContentItemChange[];
   try {
-    await recordComponentItems(experienceId, known, UNESCO_SOURCE_ID);
-    changed = await writePointContents(experienceId, componentContents(facts, site, known).map(one => ({
+    await writeLineItems(experienceId, known);
+    changed = await writeComponentContents(experienceId, componentContents(facts, site, known).map(one => ({
       ref: one.ref,
       imageUrl: one.image,
       imageCredit: (one.image && credits.get(one.image)) || null,
@@ -104,7 +102,7 @@ export async function resolveSiteComponents(
       articleUrl: one.article,
     })), run);
   } catch (error) {
-    // The site and its points are written already; a side record that failed
+    // The site and its lines are written already; a side record that failed
     // is counted on the report and the site is not turned into an error.
     console.error('[UNESCO Sync] Could not record the components of site %s:', site, error);
     report.failedSites += 1;

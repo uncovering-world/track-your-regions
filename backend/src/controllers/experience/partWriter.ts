@@ -27,7 +27,7 @@ import { MEMBERSHIPS } from '../../db/membership.js';
  * Parts of two different wholes may be one place: each keeps its record in
  * its own whole. Read under both places' locks. A record in a whole is
  * written under the whole's lock (`partFieldsWriter.ts`,
- * `part_site_components()`), so a place that became a whole while the merge
+ * `componentLineWriter.ts`), so a place that became a whole while the merge
  * waited is seen as one.
  */
 export async function partsBarMerge(

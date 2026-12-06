@@ -61,9 +61,9 @@ async function membership(
   row: { admission: string; state: string; code?: string; evidence?: object; tier?: 'world' | 'surroundings' },
 ): Promise<number> {
   await db.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, wikipedia_url)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326), $5)`,
-    [id, source.id, `Q${id}`, name, `https://en.wikipedia.org/wiki/${name.replaceAll(' ', '_')}`],
+    `INSERT INTO experiences (id, name, location, wikipedia_url)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326), $3)`,
+    [id, name, `https://en.wikipedia.org/wiki/${name.replaceAll(' ', '_')}`],
   );
   return (await db.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code,
@@ -141,10 +141,10 @@ beforeAll(async () => {
 
   // The kind, filled with places readers are offered.
   await db.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT i, $1, 'Q' || i, 'Chapel ' || i, ST_SetSRID(ST_MakePoint(7.68, 45.07), 4326)
-       FROM generate_series($2::int, $3::int) AS i`,
-    [worship.id, FIRST_NEIGHBOUR, FIRST_NEIGHBOUR + NEIGHBOURS - 1],
+    `INSERT INTO experiences (id, name, location)
+     SELECT i, 'Chapel ' || i, ST_SetSRID(ST_MakePoint(7.68, 45.07), 4326)
+       FROM generate_series($1::int, $2::int) AS i`,
+    [FIRST_NEIGHBOUR, FIRST_NEIGHBOUR + NEIGHBOURS - 1],
   );
   await db.query(
     `WITH placed AS (

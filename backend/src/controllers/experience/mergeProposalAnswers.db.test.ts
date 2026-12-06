@@ -30,7 +30,6 @@ const PAIRS = { cathedral: 0, plaque: 0, chapels: 0 };
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1) OR place_b = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [PLACES]);
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1)', [PLACES]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experience_regions WHERE experience_id = ANY($1)', [PLACES]);
@@ -42,23 +41,13 @@ async function place(id: number, name: string, source: string, lon: number): Pro
   // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
   const key = source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}001`;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 54.7745), 4326) FROM experience_sources s WHERE s.name = $5`,
-    [id, key, name, lon, source],
-  );
-  const membership = await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
-    [id, key, source],
-  );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, 54.7745), 4326), 'auto') RETURNING id`,
-    [id, name, `fixture-${id}`, lon],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 54.7745), 4326))`,
+    [id, name, lon],
   );
   await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-    [point.rows[0].id, membership.rows[0].id],
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3`,
+    [id, key, source],
   );
 }
 

@@ -185,10 +185,10 @@ describe('errorHandler', () => {
   it('answers a refusal with its body as written and its status, and logs nothing', () => {
     // A stale card's 409 carries the row as it now stands, which the client
     // redraws from: the keys beside the sentence are the answer, not details.
-    const sent = handle(new Refusal(409, { error: 'Someone else answered this first', existence: 'lost' }));
+    const sent = handle(new Refusal(409, { error: 'Someone else answered this first', gone: true }));
 
     expect(sent.status).toBe(409);
-    expect(sent.body).toEqual({ error: 'Someone else answered this first', existence: 'lost' });
+    expect(sent.body).toEqual({ error: 'Someone else answered this first', gone: true });
     expect(console.error).not.toHaveBeenCalled();
   });
 

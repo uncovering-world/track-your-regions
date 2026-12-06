@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { PART_POINTS_HELD_SQL } from './osm/partOutlines.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { writeExperienceLocations } from './locationWriter.js';
+import { writeComponentLines } from './componentLineWriter.js';
 
 /**
  * A part of a serial site stands on the object its own outline was read from
@@ -20,8 +20,8 @@ import { writeExperienceLocations } from './locationWriter.js';
 const SITE = 9456;
 const ITEM = 'Q9456007';
 const CHURCH = { lon: 22.943665, lat: 40.63679 };
-const CHALKEON = { name: 'Church of Panagia Chalkeon', externalRef: '9456-007', lon: 22.9576666667, lat: 40.6444444444 };
-const ROTUNDA = { name: 'Rotunda', externalRef: '9456-001', lon: 22.9527, lat: 40.6333 };
+const CHALKEON = { name: 'Church of Panagia Chalkeon', ref: '9456-007', lon: 22.9576666667, lat: 40.6444444444 };
+const ROTUNDA = { name: 'Rotunda', ref: '9456-001', lon: 22.9527, lat: 40.6333 };
 
 let heritage = 0;
 let worship = 0;
@@ -44,7 +44,7 @@ async function partId(): Promise<number> {
   return (await pool.query<{ id: number }>(
     `SELECT pr.experience_id AS id FROM source_records pr
       WHERE pr.whole_id = $1 AND pr.source_id = 10 AND pr.external_id = $2`,
-    [SITE, CHALKEON.externalRef],
+    [SITE, CHALKEON.ref],
   )).rows[0].id;
 }
 
@@ -56,7 +56,7 @@ async function outline(tagRead: string): Promise<void> {
             ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography, 20)::geometry),
             '{way/50445383}', $5, 'local', now()
        FROM source_records r WHERE r.whole_id = $1 AND r.source_id = 10 AND r.external_id = $2`,
-    [SITE, CHALKEON.externalRef, CHURCH.lon, CHURCH.lat, tagRead],
+    [SITE, CHALKEON.ref, CHURCH.lon, CHURCH.lat, tagRead],
   );
 }
 
@@ -91,20 +91,20 @@ beforeEach(async () => {
   heritage = unesco.id;
   worship = sources.rows.find(row => row.name === 'Places of worship')!.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9456', 'Monuments of Thessaloniki (fixture)', ST_SetSRID(ST_MakePoint(22.95, 40.64), 4326))`,
-    [SITE, heritage],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Monuments of Thessaloniki (fixture)', ST_SetSRID(ST_MakePoint(22.95, 40.64), 4326))`,
+    [SITE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      VALUES ($1, $2, $3, '9456', 'auto', NOW())`,
     [SITE, unesco.kind_id, heritage],
   );
-  await writeExperienceLocations(SITE, [CHALKEON, ROTUNDA], { syncLogId: null, sourceId: heritage });
+  await writeComponentLines(SITE, [CHALKEON, ROTUNDA], { syncLogId: null, sourceId: heritage });
   // The component-items pass binds the component's record to the item it found.
   await pool.query(
     'UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND source_id = 10 AND external_id = $2',
-    [SITE, CHALKEON.externalRef, ITEM],
+    [SITE, CHALKEON.ref, ITEM],
   );
 });
 
@@ -124,7 +124,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
       [part, worship],
     );
     expect((await ground(part)).from_church).toBeGreaterThan(1_000);
-    await outline(`ref:whc=${CHALKEON.externalRef} wikidata=${ITEM}`);
+    await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
@@ -147,7 +147,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
 
   it('stands on the church on its arrival too, when the object is held already', async () => {
     const part = await partId();
-    await outline(`ref:whc=${CHALKEON.externalRef} wikidata=${ITEM}`);
+    await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
@@ -159,7 +159,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
   it('stands on the object when the item states a point far off, the record keeping that point', async () => {
     // Suyab: the item states the list's point, 5 km from the ruins the object outlines.
     const part = await partId();
-    await outline(`ref:whc=${CHALKEON.externalRef} wikidata=${ITEM}`);
+    await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
     const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
 
     await upsertExperienceRecord(record(far), { syncLogId: null });
@@ -183,7 +183,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
       [part, worship],
     );
     expect((await ground(part)).from_church).toBeGreaterThan(1_000);
-    await outline(`ref:whc=${CHALKEON.externalRef}`);
+    await outline(`ref:whc=${CHALKEON.ref}`);
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
@@ -198,7 +198,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
   it('keeps its point where an object names it by one id over 500 m from every point a source gives, and the check names it by its pin', async () => {
     // Binarowa: the church lies 907 m from the list's point and 592 m from its item's.
     const part = await partId();
-    await outline(`ref:whc=${CHALKEON.externalRef}`);
+    await outline(`ref:whc=${CHALKEON.ref}`);
     const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
 
     const outcome = await upsertExperienceRecord(record(far), { syncLogId: null });
@@ -214,7 +214,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
 
   it('keeps a coordinate a curator claimed on the part', async () => {
     const part = await partId();
-    await outline(`ref:whc=${CHALKEON.externalRef} wikidata=${ITEM}`);
+    await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
     await pool.query(
       `UPDATE experiences SET curated_fields = array_append(curated_fields, 'location') WHERE id = $1`,
       [part],

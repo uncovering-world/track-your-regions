@@ -101,7 +101,7 @@ describe('seedE2eFixture', () => {
     await seedE2eFixture();
 
     const memberships = calls(client)
-      .filter(([sql]) => /INSERT INTO source_records/.test(sql))
+      .filter(([sql]) => /INSERT INTO source_records\s*\(experience_id, kind_id/.test(sql))
       .map(([, params]) => [params?.[0], params?.[3], params?.[4], params?.[5] instanceof Date]);
     // Each under the id its place was written with, which is what a run would
     // find it by (ADR-0084).
@@ -127,29 +127,21 @@ describe('seedE2eFixture', () => {
     expect(placements.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9006, 9004, 9005, SITES]);
   });
 
-  it("seeds the Walls' gates as lines of its list before the run parts its components", async () => {
+  it("seeds the Walls' gates and the Aqueduct's lines as records in their sites, the north arch turned down", async () => {
     const client = makeClient([{ id: 1, kind_id: 1 }]);
 
     await seedE2eFixture();
 
-    // A point is a component only under a line's reference (part_site_components).
-    const gates = calls(client).filter(([sql]) => /INSERT INTO experience_locations \(experience_id, name, external_ref/.test(sql));
-    expect(gates.map(([, params]) => params?.slice(0, 4))).toEqual([
-      [9006, 'North Gate', '9006-001', 1],
-      [9006, 'South Gate', '9006-002', 2],
+    // A line is a part's record in its site under the line's reference (ADR-0198).
+    const lines = calls(client)
+      .filter(([sql]) => /INSERT INTO source_records\s*\(experience_id, whole_id/.test(sql))
+      .map(([, params]) => [params?.[0], params?.[1], params?.[2], params?.[3], params?.[4], params?.[6]]);
+    expect(lines).toEqual([
+      [9101, 9003, 10, '9003-001', 'auto', 'admitted'],
+      [9102, 9003, 10, '9003-002', 'pending', 'refused'],
+      [9103, 9006, 10, '9006-001', 'auto', 'admitted'],
+      [9104, 9006, 10, '9006-002', 'auto', 'admitted'],
     ]);
-    const lastGate = calls(client).lastIndexOf(gates[1]);
-    expect(lastGate).toBeLessThan(indexOf(client, /part_site_components/));
-  });
-
-  it('seeds the refused point already marked, under the Aqueduct', async () => {
-    const client = makeClient([{ id: 1, kind_id: 1 }]);
-
-    await seedE2eFixture();
-
-    const refused = calls(client).find(([sql]) => /refused_at/.test(sql));
-    expect(refused?.[0]).toMatch(/VALUES \(\$1, \$2, 1, 'pending', NOW\(\)/);
-    expect(refused?.[1]?.[0]).toBe(9003);
   });
 
   it('seeds the curator verified, local, and assigned globally by themself', async () => {

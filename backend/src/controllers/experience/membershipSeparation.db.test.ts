@@ -11,9 +11,9 @@ import { mergePlaces, undoMerge } from './placeMerge.js';
  *
  * The fixture is the Pantheon as one place of Places of worship and
  * Archaeology on one Wikidata item (Q99309). The two memberships both place
- * one point and one work; Archaeology alone places a second point, the
- * portico's. One traveller marked the place visited. Ids are the fixture's
- * own, deleted before and after.
+ * one work; Archaeology's view of the place is the portico's coordinate. One
+ * traveller marked the place visited. Ids are the fixture's own, deleted
+ * before and after.
  */
 
 const PANTHEON = 9710;
@@ -37,7 +37,6 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1) OR separated_id = ANY($1)', [places]);
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [places]);
   await pool.query('DELETE FROM place_identifier_verdicts WHERE experience_id = ANY($1)', [places]);
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1)', [places]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1)', [places]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1)', [places]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [places]);
@@ -53,18 +52,6 @@ const membershipOf = async (source: string): Promise<number> => (await pool.quer
   [PANTHEON, source === 'UNESCO World Heritage Sites' ? '9710' : QID, source, NAME],
 )).rows[0].id;
 
-const pointPlacedBy = async (name: string, lon: number, memberships: number[]): Promise<number> => {
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, 41.8986), 4326)) RETURNING id`,
-    [PANTHEON, name, QID, lon],
-  );
-  for (const membership of memberships) {
-    await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [point.rows[0].id, membership]);
-  }
-  return point.rows[0].id;
-};
-
 beforeEach(async () => {
   await clear();
   const users = await pool.query<{ id: number }>(
@@ -78,9 +65,9 @@ beforeEach(async () => {
   worshipSource = sources.find(s => s.name === 'Places of worship')!.id;
   archaeologySource = sources.find(s => s.name === 'Archaeology')!.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
-    [PANTHEON, worshipSource, QID, NAME],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
+    [PANTHEON, NAME],
   );
   worshipMembership = await membershipOf('Places of worship');
   siteMembership = await membershipOf('Archaeology');
@@ -107,9 +94,8 @@ beforeEach(async () => {
 /** A place of `source` on the same item. */
 async function otherPlace(source: string): Promise<number> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326) FROM experience_sources s WHERE s.name = $4`,
-    [OTHER, QID, NAME, source],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
+    [OTHER, NAME],
   );
   const membership = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -139,9 +125,10 @@ const held = async (...ids: number[]) => {
   return ids.flatMap(id => rows.filter(row => row.experience_id === id).map(row => `${id}:${holding(row)}`));
 };
 
-const pairOf = async (id: number) => (await pool.query<{ source_id: number; external_id: string }>(
-  'SELECT source_id, external_id FROM experiences WHERE id = $1', [id],
-)).rows[0];
+/** The source and the id each of the place's kind records knows it by, in source order. */
+const recordsOf = async (id: number) => (await pool.query<{ source_id: number; external_id: string }>(
+  'SELECT source_id, external_id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL ORDER BY source_id', [id],
+)).rows;
 
 describe('a separation of one kind into a place of its own (ADR-0144)', () => {
   it('takes the membership, what it alone places, and a copy of what both place, standing at its view; the visit stays and its traveller is asked', async () => {
@@ -177,9 +164,9 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     const asked = await pool.query('SELECT user_id, answer FROM separated_visit_questions WHERE separation_id = $1', [outcome.result!.separationId]);
     expect(asked.rows).toEqual([{ user_id: travellerId, answer: null }]);
 
-    // The new place is keyed by the membership's own pair; the original keeps its own.
-    expect(await pairOf(separatedId)).toEqual({ source_id: archaeologySource, external_id: QID });
-    expect(await pairOf(PANTHEON)).toEqual({ source_id: worshipSource, external_id: QID });
+    // The new place is found by the membership's own id; the original by the record it keeps.
+    expect(await recordsOf(separatedId)).toEqual([{ source_id: archaeologySource, external_id: QID }]);
+    expect(await recordsOf(PANTHEON)).toEqual([{ source_id: worshipSource, external_id: QID }]);
     const log = await pool.query<{ experience_id: number; details: Record<string, unknown> }>(
       "SELECT experience_id, details FROM experience_curation_log WHERE action = 'separated' AND curator_id = $1",
       [curatorId],
@@ -230,20 +217,11 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(original.rows).toEqual([{ merged_into_id: null }]);
   });
 
-  it('separates the kind that brought the place too: the original keeps its pair, the new place is named by the separation', async () => {
+  it('separates the kind that brought the place too: each place keeps the records it holds', async () => {
     const outcome = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
     expect(outcome.refusal).toBeUndefined();
-    expect(await pairOf(PANTHEON)).toEqual({ source_id: worshipSource, external_id: QID });
-    expect(await pairOf(outcome.result!.separatedId)).toEqual({
-      source_id: worshipSource, external_id: `separated-${outcome.result!.separatedId}`,
-    });
-    // The pair the original keeps is carried by a live membership on the new
-    // place, where its run finds it: not a mis-keyed place.
-    const { objectAssertions } = await import('../admin/dataAssertions/objectAssertions.js');
-    const check = objectAssertions.find(a => a.id === 'membership-source-disagrees-with-row')!;
-    const flagged = await pool.query<{ experience_id: number }>(check.sql);
-    expect(flagged.rows.map(row => row.experience_id)).not.toContain(PANTHEON);
-    expect(flagged.rows.map(row => row.experience_id)).not.toContain(outcome.result!.separatedId);
+    expect(await recordsOf(PANTHEON)).toEqual([{ source_id: archaeologySource, external_id: QID }]);
+    expect(await recordsOf(outcome.result!.separatedId)).toEqual([{ source_id: worshipSource, external_id: QID }]);
   });
 
   it('refuses to undo a merge whose kind was separated since, which would strand the folded place', async () => {
@@ -256,22 +234,18 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(undo.refusal).toMatchObject({ status: 409 });
     const folded = await pool.query('SELECT merged_into_id FROM experiences WHERE id = $1', [OTHER]);
     expect(folded.rows).toEqual([{ merged_into_id: PANTHEON }]);
-    // The folded place still holds the membership's pair, so the new place is named by the separation.
+    // The membership the merge brought is the new place's, where its run finds it.
     const museums = (await pool.query<{ id: number }>(`SELECT id FROM experience_sources WHERE name = 'Art Museums'`)).rows[0].id;
-    expect(await pairOf(separation.result!.separatedId)).toEqual({
-      source_id: museums, external_id: `separated-${separation.result!.separatedId}`,
-    });
+    expect(await recordsOf(separation.result!.separatedId)).toEqual([{ source_id: museums, external_id: QID }]);
   });
 
-  it('separates the same kind again after an undo: the folded place keeps its name, the new one has its own', async () => {
+  it('separates the same kind again after an undo: the folded place stays folded, the new one is a place of its own', async () => {
     const first = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
     expect((await undoSeparation(first.result!.separationId, curatorId)).refusal).toBeUndefined();
     const again = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
     expect(again.refusal).toBeUndefined();
     expect(again.result!.separatedId).not.toBe(first.result!.separatedId);
-    expect(await pairOf(again.result!.separatedId)).toEqual({
-      source_id: worshipSource, external_id: `separated-${again.result!.separatedId}`,
-    });
+    expect(await recordsOf(again.result!.separatedId)).toEqual([{ source_id: worshipSource, external_id: QID }]);
     expect(await held(PANTHEON, again.result!.separatedId)).toEqual([`${PANTHEON}:mentions`, `${again.result!.separatedId}:identifies`]);
   });
 
@@ -334,7 +308,6 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
 
   it("takes UNESCO's text with UNESCO's membership, and brings it back on the undo (ADR-0149)", async () => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
-    await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
       `UPDATE experiences SET description = 'A curator''s edit of UNESCO''s paragraph', curated_fields = '{description}',
               metadata = '{"unesco": {"dataset": "whc001"}, "descriptionAdaptedFrom": "unesco"}'
@@ -378,7 +351,6 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
 
   it("takes the site's record of its own list line with UNESCO's membership, and brings it back on the undo (ADR-0200)", async () => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
-    await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, curated_fields)
        VALUES ($1, $1, 10, '9710-001', ARRAY['Q9710002'], '{wikidata_items}')`,
@@ -400,7 +372,6 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
 
   it("keeps a curator's own description on the original when UNESCO's membership leaves (ADR-0149)", async () => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
-    await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
       `UPDATE experiences SET description = 'A curator''s own paragraph', curated_fields = '{description}',
               metadata = '{"unesco": {"dataset": "whc001"}}' WHERE id = $1`,
@@ -466,8 +437,11 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(article).toBe('https://en.wikipedia.org/wiki/Santa_Maria_ad_Martyres');
   });
 
-  /** The Pantheon made a dispersed whole of one part, as a serial site is (ADR-0210), its UNESCO record's point at `reported`. */
-  const dispersedWhole = async (reported: { lon: number } | null): Promise<void> => {
+  /**
+   * The Pantheon made a dispersed whole of one part, as a serial site is (ADR-0210), its UNESCO
+   * record's coordinate at `reported`. Answers the part.
+   */
+  const dispersedWhole = async (reported: { lon: number } | null): Promise<number> => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
     // Archaeology gives the place no coordinate of its own here.
     await pool.query('UPDATE source_records SET reported_location = NULL WHERE id = $1', [siteMembership]);
@@ -478,8 +452,8 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
       );
     }
     const part = await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES (1, 'part:9710-001', $1, ST_SetSRID(ST_MakePoint(12.4770, 41.8990), 4326)) RETURNING id`, [NAME],
+      `INSERT INTO experiences (name, location)
+       VALUES ($1, ST_SetSRID(ST_MakePoint(12.4770, 41.8990), 4326)) RETURNING id`, [NAME],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, '9710-001')`,
@@ -487,6 +461,7 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     );
     const shape = await pool.query('SELECT shape, location FROM experiences WHERE id = $1', [PANTHEON]);
     expect(shape.rows[0]).toEqual({ shape: 'none', location: null });
+    return part.rows[0].id;
   };
 
   it('places a kind separated from a dispersed whole where the whole stands, its own source giving no point (ADR-0210)', async () => {
@@ -502,9 +477,9 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
   });
 
   it('refuses to separate a kind from a dispersed whole where nothing gives it a point, and changes nothing', async () => {
-    await dispersedWhole(null);
+    const part = await dispersedWhole(null);
     // Its one part stands nowhere yet either.
-    await pool.query("UPDATE experiences SET location = NULL WHERE external_id = 'part:9710-001'");
+    await pool.query('UPDATE experiences SET location = NULL WHERE id = $1', [part]);
 
     const outcome = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
 

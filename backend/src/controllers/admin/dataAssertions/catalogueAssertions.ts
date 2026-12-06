@@ -24,7 +24,7 @@
  * now, whoever put it there and whenever.
  *
  * **A rule is absolute; the catalogue it is asked about is not.** This list
- * will grow — points without coordinates, objects no region holds, geometry
+ * will grow — places without a pin, objects no region holds, geometry
  * that covers nothing, whatever a new kind of data brings with it — and much
  * of what it will find is already there. Measured on the dev catalogue the day
  * this landed: 28 objects a reader is offered sit in no region at all, and 173
@@ -42,7 +42,7 @@
  *
  * **Why this sits in the controller layer.** Most of the assertions have to ask
  * the product's own question — is this a row a reader may be shown, is this a
- * point placement should have placed, is this a proposal the queue is holding —
+ * place placement should have placed, is this a proposal the queue is holding —
  * and the only correct way to ask it is to compose the fragments those reads
  * compose (`db/readerPredicates.ts`, `waitingCounts.ts`). The second is a
  * controller module, which the service layer may not import, so these live in
@@ -52,31 +52,25 @@
  * assertion: it reports clear while the screens disagree.
  */
 
+import { placeOrPartOfferedSql, hideLostSql } from '../../../db/readerPredicates.js';
 import {
-  placeOrPartOfferedSql,
-  hideLostSql,
-  offeredLocationSql,
-  publishedContentSql,
-} from '../../../db/readerPredicates.js';
-import { MEMBERSHIPS, placeHoldsKindSql, placeOfferedSql } from '../../../db/membership.js';
-import {
-  answeringPlaceSql, pointOfComponentSql, pointsShownSql,
-} from '../../../db/placePoints.js';
+  MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, placeOfferedSql,
+} from '../../../db/membership.js';
+import { pinsShownSql } from '../../../db/placePins.js';
+import { answeringPlaceOfSql } from '../../../db/placeWholes.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
 import { heldFieldRefusedSql, heldPartRefusedSql, partGoneSql } from '../../experience/heldDecisions.js';
 import { changeFieldEntriesSql } from '../../../db/changeFields.js';
-import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 
 import { PICTURE_HOSTS, PICTURE_EXTENSIONS } from '@tyr/shared/pictures';
 
 import { count, text } from './assertion.js';
-import type { AnyAssertion, AssertionRow, CatalogueAssertion } from './assertion.js';
+import type { AnyAssertion, CatalogueAssertion } from './assertion.js';
 import { coverageAssertions } from './coverageAssertions.js';
 import { divisionTreeAssertions } from './divisionTreeAssertions.js';
 import { objectAssertions } from './objectAssertions.js';
 import { identifierAssertions } from './identifierAssertions.js';
 import { partAssertions } from './partAssertions.js';
-import { partLineAssertions } from './partLineAssertions.js';
 import { coordinateAssertions, itemCoordinateAssertions } from './coordinateAssertions.js';
 import { roughPointAssertions } from './roughPointAssertions.js';
 import { workAssertions } from './workAssertions.js';
@@ -89,164 +83,6 @@ import { closureAssertions } from './closureAssertions.js';
 export type { AnyAssertion, AssertionRow, CatalogueAssertion } from './assertion.js';
 
 /**
- * Metres to millimetres, because the case this file exists for is 12 mm and
- * "0.0 m" would read as nothing at all.
- */
-const metres = (row: AssertionRow, key: string): string => Number(row[key] ?? 0).toFixed(3);
-/** A `timestamptz` arrives as a `Date`; the day is the part an operator needs. */
-const day = (row: AssertionRow, key: string): string => {
-  const value = row[key];
-  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? 'an unknown day');
-};
-
-/**
- * Two stored rows of one object that the source is talking about as one place.
- *
- * The pair rule of ADR-0027 — the reference decides which row is a candidate,
- * the geometry decides whether the source means the same place — applied
- * between two rows *already in the table* rather than between a stored row and
- * an incoming one. `samePointSql` cannot be reused for it: it compares against
- * the incoming list, which is not what either of the first two assertions is
- * about. The tolerance is imported rather than spelled, so a change to it
- * cannot leave the assertion guarding the old number.
- *
- * A null reference never matches. Without one there is nothing to make a
- * candidate of, and a distance-only pairing would be catastrophic here for the
- * same reason it is in the writer: 4172 pairs of points of one experience lie
- * within a kilometre of each other, many at exactly nought metres, because
- * what separates two rock shelters in one cliff is the component number.
- */
-function samePlaceSql(left: string, right: string): string {
-  return `${left}.external_ref IS NOT NULL
-      AND ${right}.external_ref IS NOT DISTINCT FROM ${left}.external_ref
-      AND ST_DWithin(${left}.location::geography, ${right}.location::geography,
-                     ${LOCATION_UNCHANGED_METERS})`;
-}
-
-/**
- * A place marked as withdrawn while its replacement stands beside it.
- *
- * #543's shape exactly, and the query is the detection half of
- * `db/migrations/026-collapse-false-withdrawals.sql` — promoting it from a
- * one-shot repair into a standing assertion is most of what #547 is worth.
- *
- * Wider than the repair, deliberately. The migration takes only pairs it can
- * collapse safely, so it wants a survivor holding an ordinal and a ghost
- * carrying neither a visit nor a region assignment. An assertion is not
- * repairing anything: a pair a migration must leave standing because a
- * traveller's visit hangs off it is still a pair the catalogue should not
- * hold, and it is the one a person most needs to be told about, since only a
- * curator can decide which place that person went to.
- *
- * The **survivor** is offered in the sense every reader-facing read means it,
- * which is `offeredLocationSql` and not the flag alone. `location_marked_lost`
- * is a real verdict a curator can record on a place, and a survivor carrying
- * it is on no map: calling it "the one offered under reference" would be a
- * sentence that is simply untrue, and the pair would report for ever with
- * nobody able to act on it.
- *
- * The **ghost** keeps its own predicate, and that asymmetry is the finding
- * rather than an oversight. A ghost is by definition not offered — that is
- * what marks it — and a curator's verdict on it is what this assertion is
- * reporting *about*: #543 is a curator answering `location_marked_former` on a
- * museum that never moved. A pair does not stop being a false withdrawal
- * because somebody answered the false question.
- *
- * What the ghost must be is **published** (`publishedContentSql`): the defect
- * is a pin readers had and lost. A point still `pending` was never on a
- * reader's map and the queue asks nothing about it once withdrawn — the
- * renumbered arrival ADR-0090 folds into the row it repeats is withdrawn on
- * purpose, beside that row, at that reference.
- */
-const withdrawnBesideItsReplacement: CatalogueAssertion = {
-  id: 'withdrawn-beside-its-replacement',
-  area: 'places',
-  title: 'A place marked as withdrawn while its replacement stands within ten metres of it',
-  kind: 'invariant',
-  meaning:
-    'The source rewrote a coordinate rather than moving a place, and the run read it as a departure. '
-    + 'Only a point readers had is counted: the pin left every reader-facing read and a curator is being asked a question with no true answer. '
-    + 'Repair with db/migrations/026-collapse-false-withdrawals.sql, which collapses the pairs it can '
-    + 'and names the ones a curator has to settle.',
-  sql: `SELECT ghost.id AS ghost_id,
-               survivor.id AS survivor_id,
-               ghost.missing_since AS marked_at,
-               ghost.external_ref AS external_ref,
-               e.name AS experience_name,
-               ST_Distance(ghost.location::geography, survivor.location::geography) AS metres
-          FROM experience_locations ghost
-          JOIN experience_locations survivor
-            ON ${answeringPlaceSql('survivor')} = ${answeringPlaceSql('ghost')}
-           AND survivor.id <> ghost.id
-           AND ${offeredLocationSql('survivor')}
-           AND ${samePlaceSql('ghost', 'survivor')}
-          JOIN experiences e ON e.id = ${answeringPlaceSql('ghost')}
-         WHERE ghost.missing_since IS NOT NULL
-           AND ${publishedContentSql('ghost')}
-         ORDER BY e.name, ghost.id`,
-  describe: row =>
-    `${text(row, 'experience_name')}: a place marked as withdrawn on ${day(row, 'marked_at')} `
-    + `stands ${metres(row, 'metres')} m from the one offered under reference `
-    + `${text(row, 'external_ref')} (locations ${count(row, 'ghost_id')} and ${count(row, 'survivor_id')})`,
-};
-
-/**
- * Two places of one object, on offer, at one reference, within ten metres.
- *
- * The floor under the writer. ADR-0027 stopped it creating this shape and
- * migration 026 removed the ones it had already made, so a row matching here
- * means either the writer regressed or something wrote points around it.
- *
- * It is also where the *held* shape lands. Under a gated source a false
- * withdrawal is not a marked row at all: the arrival waits beside the visible
- * point, both offered, and only the arrival's `curation_state` tells them
- * apart. The sentence says which one is unread, because the two shapes are
- * repaired in opposite directions.
- *
- * "On offer" is `offeredLocationSql` on both rows rather than the flag alone,
- * for the reason the assertion above states about its survivor: a curator who
- * settles a duplicate by recording one of the two as gone has taken it off
- * every map, and a rule that went on reporting "a reader is shown the same
- * door as two destinations" would be describing a screen nobody sees.
- */
-const twoOfferedPlacesAtOneReference: CatalogueAssertion = {
-  id: 'two-offered-places-at-one-reference',
-  area: 'places',
-  title: 'Two places of one object on offer under one reference, within ten metres of each other',
-  kind: 'invariant',
-  meaning:
-    'One place is stored twice. A reader is shown the same door as two destinations, and every count '
-    + 'of the object disagrees with every other by one. Where one of the two is unread, this is a '
-    + 'false withdrawal held by the gate rather than marked.',
-  sql: `SELECT first.id AS first_id,
-               second.id AS second_id,
-               first.external_ref AS external_ref,
-               first.curation_state AS first_state,
-               second.curation_state AS second_state,
-               e.name AS experience_name,
-               ST_Distance(first.location::geography, second.location::geography) AS metres
-          FROM experience_locations first
-          JOIN experience_locations second
-            ON ${answeringPlaceSql('second')} = ${answeringPlaceSql('first')}
-           AND second.id > first.id
-           AND ${offeredLocationSql('second')}
-           AND ${samePlaceSql('first', 'second')}
-          JOIN experiences e ON e.id = ${answeringPlaceSql('first')}
-         WHERE ${offeredLocationSql('first')}
-         ORDER BY e.name, first.id`,
-  describe: row => {
-    const unread = [
-      text(row, 'first_state') === 'pending' ? count(row, 'first_id') : null,
-      text(row, 'second_state') === 'pending' ? count(row, 'second_id') : null,
-    ].filter(id => id !== null);
-    const note = unread.length > 0 ? `, unread: ${unread.join(' and ')}` : '';
-    return `${text(row, 'experience_name')}: two places on offer under reference `
-      + `${text(row, 'external_ref')} stand ${metres(row, 'metres')} m apart `
-      + `(locations ${count(row, 'first_id')} and ${count(row, 'second_id')}${note})`;
-  },
-};
-
-/**
  * An object a reader can reach, with no place a reader can see.
  *
  * A list entry with no pin, in a product where the list and the map are two
@@ -254,12 +90,11 @@ const twoOfferedPlacesAtOneReference: CatalogueAssertion = {
  * for a one-place object it is the whole object: named in every list, absent
  * from the map, and opening it shows nowhere to go.
  *
- * Two routes reach it and both are live. Under a gate, an object's only place
- * can be written unread while the object itself is published. Without one, a
- * withdrawal applied with no arrival to hold it leaves the same emptiness. A
- * third is a curator's manual region claim outliving every visible point of
- * the object it holds: the residue a manual row's always being `offered`
- * leaves (#521, ADR-0197).
+ * A place a reader is shown is drawn at its pin, and a whole at its leaves'
+ * pins (`pinsShownSql`). Two routes leave it nothing to draw. A serial site
+ * has no pin of its own, so under a gate its parts can all be unread, or all
+ * turned down, while the site itself is published. And a place that holds
+ * no coordinate, no outline and no line has no pin at all.
  *
  * `lost` objects are excluded rather than counted: a place that no longer
  * stands is deliberately off every list and map while staying in a visit
@@ -274,23 +109,22 @@ const listedWithNowhereToGo: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'The object is in lists, counts and search, and the map has nothing to draw for it. Either its '
-    + 'places are unread and want publishing, or the source withdrew them and a curator has to say '
-    + 'whether the object is still somewhere a traveller can go.',
+    + 'places are unread and want publishing, or they were turned down and a curator has to say '
+    + 'whether the object is still somewhere a traveller can go, or it holds no coordinate and wants one.',
+  // The places held are the pins a curator in scope is shown, unread leaves
+  // included: what publishing would put on a reader's map.
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
-               e.external_id AS external_id,
-               (SELECT count(*) FROM ${pointsShownSql('e.id', 'el')}) AS places_held
+               (SELECT count(*) FROM ${pinsShownSql('e.id', 'held', 'pinned')}) AS places_held
           FROM experiences e
          WHERE ${hideLostSql()}
            AND ${placeOfferedSql()}
-           AND NOT EXISTS (SELECT 1 FROM ${pointsShownSql('e.id', 'el')}
-                            WHERE ${offeredLocationSql()}
-                              AND ${publishedContentSql('el')})
+           AND NOT EXISTS (SELECT 1 FROM ${pinsShownSql('e.id', 'shown')})
          ORDER BY e.name`,
   describe: row => {
     const held = count(row, 'places_held');
     const stock = held === 0 ? 'holds no place at all' : `holds ${held} none of which a reader may see`;
-    return `${text(row, 'experience_name')} (${text(row, 'external_id')}): offered to readers and `
+    return `${text(row, 'experience_name')}: offered to readers and `
       + `${stock} (experience ${count(row, 'experience_id')})`;
   },
 };
@@ -321,16 +155,15 @@ const visitsOnPlacesNoReaderIsShown: CatalogueAssertion = {
     + 'one is a record somebody can no longer see.',
   // A visit is a row on the place ticked (#2120). No reader is shown the
   // place: it is not one a reader may claim (a part through its site,
-  // ADR-0100), or no point it shows, its own or its parts', is offered. A
-  // visit on a place a merge folded is never read and is not counted.
+  // ADR-0100), or it shows no pin, its own or its leaves'. A visit on a place
+  // a merge folded is never read and is not counted.
   sql: `SELECT v.experience_id,
                e.name AS experience_name,
                count(*) AS ticks
           FROM user_visited_experiences v
           JOIN experiences e ON e.id = v.experience_id AND e.merged_into_id IS NULL
          WHERE NOT (${placeOrPartOfferedSql('e')}
-                    AND EXISTS (SELECT 1 FROM ${pointsShownSql('e.id', 'sp')}
-                                 WHERE ${offeredLocationSql('sp')} AND ${publishedContentSql('sp')}))
+                    AND EXISTS (SELECT 1 FROM ${pinsShownSql('e.id', 'sp')}))
          GROUP BY v.experience_id, e.name
          ORDER BY count(*) DESC, e.name`,
   describe: row => {
@@ -472,8 +305,8 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
            -- photograph on show needing a photographer (ADR-0043).
            AND ${drawableHostSql('e.image_url')}
            AND e.metadata->>'imageCredit' IS NULL
-           -- A serial site's part with no kind of its own is reported through
-           -- its point below, whose credit waits on its site's card (ADR-0156).
+           -- A serial site's part with no kind of its own is reported by the
+           -- part arm below, whose credit waits on its site's card (ADR-0156).
            AND (${placeHoldsKindSql('e.id')}
                 OR NOT EXISTS (SELECT 1 FROM experience_parts own_part
                                 WHERE own_part.part_id = e.id AND own_part.reason = 'component'))
@@ -508,10 +341,10 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
          UNION ALL
         -- A component's own picture (#1270), on its part's row (ADR-0156),
         -- whose held credit rides in its site's contents record the way a
-        -- work's does in its museum's. A point of any other place holds none
-        -- (#2117).
-        SELECT 'point', el.id, COALESCE(el.name, el.external_ref),
-               split_part(split_part(shown.image_url, '//', 2), '/', 1),
+        -- work's does in its museum's, under the reference of the part's
+        -- line in that site.
+        SELECT 'part', part.id, part.name,
+               split_part(split_part(part.image_url, '//', 2), '/', 1),
                EXISTS (SELECT 1
                          FROM experiences e
                          JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
@@ -520,19 +353,23 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
                          CROSS JOIN LATERAL jsonb_array_elements(
                            COALESCE(ch.contents -> 'locations' -> 'changed', '[]'::jsonb)) AS c
                          CROSS JOIN LATERAL jsonb_array_elements(c -> 'fields') AS f
-                        WHERE e.id = ${answeringPlaceSql()}
+                        WHERE e.id = ${answeringPlaceOfSql('part.id')}
                           AND ${heldWaitingSql('e', 'm')}
-                          AND c -> 'item' ->> 'ref' = el.external_ref
+                          AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} line_rec
+                                       WHERE line_rec.experience_id = part.id AND line_rec.whole_id = e.id
+                                         AND ${componentRecordSql('line_rec')}
+                                         AND lower(line_rec.external_id) = lower(c -> 'item' ->> 'ref'))
                           AND f ->> 'field' = 'metadata.imageCredit'
                           AND (f->>'held')::boolean
                           AND NOT ${heldPartRefusedSql('e.id', "'locations'", 'ch.sync_log_id')}
                           AND jsonb_typeof(f -> 'new') = 'object') AS credit_waiting
-          FROM experience_locations el
-          JOIN experiences shown ON shown.id = el.experience_id
-         WHERE shown.image_url IS NOT NULL AND shown.image_url <> '' AND el.merged_into_id IS NULL
-           AND ${pointOfComponentSql('el')} AND NOT ${placeHoldsKindSql('el.experience_id')}
-           AND ${drawableHostSql('shown.image_url')}
-           AND shown.metadata->>'imageCredit' IS NULL
+          FROM experiences part
+         WHERE part.image_url IS NOT NULL AND part.image_url <> ''
+           AND EXISTS (SELECT 1 FROM experience_parts own_part
+                        WHERE own_part.part_id = part.id AND own_part.reason = 'component')
+           AND NOT ${placeHoldsKindSql('part.id')}
+           AND ${drawableHostSql('part.image_url')}
+           AND part.metadata->>'imageCredit' IS NULL
          ORDER BY 1, 3`,
   describe: row => {
     const waiting = row.credit_waiting === true
@@ -547,23 +384,22 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
  * A held proposal about a part that names nothing a curator could answer for.
  *
  * A held field of a part is answered by what it is about (#2650, ADR-0225):
- * a serial site's point by its record in the site, a museum's work by the
- * work, any other place's point by the point. An entry that resolves to none
- * of them (a point withdrawn since, or one its siblings under the same
- * reference leave unidentified, a work the catalogue no longer holds) is not asked, since an
- * answer could be about nothing, and the queue counts it settled. This check
- * keeps that from being silent: each row is a proposal a run held that no card
+ * a line of a serial site's list by its record in the site, a museum's work by
+ * the work. An entry that resolves to neither (a line the list renumbered
+ * since, a work the catalogue no longer holds) is not asked, since an answer
+ * could be about nothing, and the queue counts it settled. This check keeps
+ * that from being silent: each row is a proposal a run held that no card
  * shows, with the part's reference and name as the run sent them, so a person
  * can tell a part the list renumbered from a writer that filed the wrong kind.
  */
 const heldPartWithNothingToAnswer: CatalogueAssertion = {
   id: 'held-part-with-nothing-to-answer',
   area: 'objects',
-  title: 'A held proposal about a part that names no record, work or point',
+  title: 'A held proposal about a part that names no record or work',
   kind: 'invariant',
   meaning:
-    'A run held a change to one of a place\'s parts. The part names no record of the site, no work '
-    + 'the catalogue holds and no point a card can tell apart. So no card asks about it.',
+    'A run held a change to one of a place\'s parts. The part names no record of the site and no work '
+    + 'the catalogue holds. So no card asks about it.',
   sql: `SELECT e.id AS experience_id, e.name AS experience_name, k.key AS contents_key,
                c -> 'item' ->> 'ref' AS item_ref, c -> 'item' ->> 'name' AS item_name,
                string_agg(DISTINCT f ->> 'field', ', ') AS fields, ch.sync_log_id
@@ -582,8 +418,8 @@ const heldPartWithNothingToAnswer: CatalogueAssertion = {
          GROUP BY e.id, e.name, k.key, c -> 'item' ->> 'ref', c -> 'item' ->> 'name', ch.sync_log_id
          ORDER BY e.name, item_ref`,
   describe: row => `${text(row, 'experience_name')}: run ${count(row, 'sync_log_id')} holds `
-    + `${text(row, 'fields')} of ${text(row, 'contents_key') === 'treasures' ? 'work' : 'point'} `
-    + `${text(row, 'item_ref')} (${text(row, 'item_name')}), which names no record, work or point `
+    + `${text(row, 'fields')} of ${text(row, 'contents_key') === 'treasures' ? 'work' : 'line'} `
+    + `${text(row, 'item_ref')} (${text(row, 'item_name')}), which names no record or work `
     + `(experience ${count(row, 'experience_id')})`,
 };
 
@@ -665,12 +501,12 @@ const pictureTheProductMayNotShow: CatalogueAssertion = {
 };
 
 /**
- * The list, in the order a person reads it: the two that say a place is stored
- * twice, the one that says an object has nowhere to go, the count that is not
- * a violation, the two about where things are, the rules about regions and
- * about the boundaries under them, the rules about an object as a row, and the
- * pair about pictures — a stored one the product may not draw, then a drawn
- * one nobody is credited for.
+ * The list, in the order a person reads it: the rules about a whole's parts and
+ * a place's coordinate, the one that says an object has nowhere to go, the
+ * count that is not a violation, the rules about where things are, about
+ * regions and about the boundaries under them, the rules about an object as a
+ * row, and the pair about pictures — a stored one the product may not draw,
+ * then a drawn one nobody is credited for.
  *
  * Adding to it is the whole extension mechanism — an object with an id, an
  * area, a sentence, a query and a way to say one of its rows out loud. Nothing
@@ -679,10 +515,7 @@ const pictureTheProductMayNotShow: CatalogueAssertion = {
  * of its area where one exists, and the registry spreads that file's list.
  */
 export const catalogueAssertions: CatalogueAssertion[] = [
-  withdrawnBesideItsReplacement,
-  twoOfferedPlacesAtOneReference,
   ...partAssertions,
-  ...partLineAssertions,
   ...coordinateAssertions,
   listedWithNowhereToGo,
   visitsOnPlacesNoReaderIsShown,

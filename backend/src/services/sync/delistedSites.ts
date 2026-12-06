@@ -16,15 +16,20 @@
  * Wikidata calls a delisted site is no decision of the World Heritage Committee
  * a run has read.
  *
- * A site another property took in never left the List, so its ended
- * designation is no delisting and the run does not take it in: the Burgess
- * Shale (`133`, 1980 -> 1984, into the Canadian Rocky Mountain Parks) and the
+ * A site another property took in never left the List: the Burgess Shale
+ * (`133`, 1980 -> 1984, into the Canadian Rocky Mountain Parks, `304`) and the
  * Château de Chambord (`161`, 1981 -> 2000, into the Loire Valley, `933`).
  * Their items state an open designation as part of a World Heritage Site
- * (`P1435` = `Q43113623`), which the three delisted ones do not; an item that
- * names a reference the dataset lists (`P757`) is left out the same way. The
- * run neither records such a site as dropped nor ties it to the property that
- * took it in: that pairing is #2652's.
+ * (`P1435` = `Q43113623`), which the three delisted ones do not, or name a
+ * reference the dataset lists (`P757`). The run takes such a site in as the
+ * others, its own listing ended *dropped* rather than delisted: the List
+ * stopped giving it under its own number, and no Committee struck it off. It
+ * is no part of the property that took it in: the Loire Valley is one
+ * landscape with its own ground, and Chambord stands inside it, so a part
+ * relation would draw the valley as Chambord's pin and count it "1 of 1".
+ * What ties the two is that Chambord stands inside the valley, which is read
+ * from the ground (#2652); until it is, a visit to Chambord counts Chambord
+ * alone.
  *
  * A site the catalogue already holds, listed or former, is not taken in again
  * (`heldAlready`): a listed one's silence on the List is a curator's question
@@ -45,7 +50,7 @@ import { bestStatements, itemOf } from './subset/values.js';
 /** Wikidata's hectare and square kilometre, the units an area is read in. */
 const HECTARES: Readonly<Record<string, number>> = { Q35852: 1, Q712226: 100 };
 
-/** What the run reads of a delisted site. */
+/** What the run reads of a site struck off, or taken in by another property. */
 interface StruckOffSite {
   /** UNESCO's reference for the site: `1150`. */
   site: string;
@@ -75,22 +80,24 @@ export function areaOf(statements: CompactStatement[] | undefined): number | nul
 
 /**
  * The sites whose own items state a designation that ended and none still
- * open, and that the dataset does not list, leaving out a site another
- * property took in: one whose item is still designated part of a World
- * Heritage Site, or names a reference the dataset lists.
+ * open, and that the dataset does not list, each with whether another
+ * property took it in (`absorbed`): its item is still designated part of a
+ * World Heritage Site, or names a reference the dataset lists.
  */
-function struckOff(statements: HeritageStatements, listed: ReadonlySet<string>): Array<{ site: string; designation: Designation }> {
+function struckOff(
+  statements: HeritageStatements, listed: ReadonlySet<string>,
+): Array<{ site: string; designation: Designation; absorbed: boolean }> {
   const inListed = new Set([...listed].flatMap((site) => {
     const items = statements.itemsBySite.get(site);
     return items ? [...items.own, ...items.components] : [];
   }));
-  const found: Array<{ site: string; designation: Designation }> = [];
+  const found: Array<{ site: string; designation: Designation; absorbed: boolean }> = [];
   for (const [site, { own }] of statements.itemsBySite) {
     if (listed.has(site)) continue;
-    if (own.some((item) => statements.partOfSite.has(item) || inListed.has(item))) continue;
     const designations = own.flatMap((item) => statements.designations.get(item) ?? []);
     if (designations.length === 0 || designations.some((d) => !d.ended)) continue;
-    found.push({ site, designation: designations.find((d) => d.until !== null) ?? designations[0] });
+    const absorbed = own.some((item) => statements.partOfSite.has(item) || inListed.has(item));
+    found.push({ site, designation: designations.find((d) => d.until !== null) ?? designations[0], absorbed });
   }
   return found;
 }
@@ -123,7 +130,7 @@ export async function delistedSites(statements: HeritageStatements, listed: Read
   const held = await heldRecords(candidates.map((c) => c.site));
   const kept = await entitiesOf(candidates.map((c) => c.designation.item));
   const sites: Array<DelistedSite | HeldDelistedSite> = [];
-  for (const { site, designation } of candidates) {
+  for (const { site, designation, absorbed } of candidates) {
     const { item } = designation;
     const record = held.get(site);
     if (record && (!record.former || record.written)) continue;
@@ -135,7 +142,7 @@ export async function delistedSites(statements: HeritageStatements, listed: Read
       reading: {
         criteria: criteriaOf(entity.claims.P2614),
         areaHa: areaOf(entity.claims.P2046),
-        listing: { from: designation.from, ended: true, until: designation.until, ending: 'delisted' },
+        listing: { from: designation.from, ended: true, until: designation.until, ending: absorbed ? 'dropped' : 'delisted' },
         openStay: null,
         stated: historyOfSite(statements, site).stays,
         // The dataset no longer holds a site struck off the List.

@@ -2,16 +2,12 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
 import { correctPlace as writeCorrection, lockExperience } from './experienceWriter.js';
-import { setPointVerdict } from '../controllers/experience/experienceLocationWriter.js';
-import { pointsShownSql } from './placePoints.js';
-import { someoneVisitedPointSql } from './visits.js';
+import { madeOfSql } from './placeWholes.js';
 import { getExperienceLocations, getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
 import { correctPlace } from '../controllers/experience/placeCorrectionController.js';
 import { addPart } from '../controllers/experience/partRecordController.js';
 import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experience/placesVisitController.js';
 import { getVisitedIds, markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
-import { getReviewQueue } from '../controllers/experience/reviewQueueController.js';
-import { ReviewQueue } from '../api/responses/reviewQueue.js';
 import { catalogueAssertions } from '../controllers/admin/dataAssertions/catalogueAssertions.js';
 import { getExperience, getExperiencesByRegion, searchExperiences } from '../controllers/experience/experienceQueryController.js';
 import { queryComponentItems } from '../controllers/experience/reviewQueueComponentItems.js';
@@ -19,17 +15,17 @@ import { getWorldPoints } from '../controllers/experience/worldPointsController.
 import { assignExperiencesToRegions, assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import {
   experienceLocationsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema,
-  reviewQueueQuerySchema, worldPointsQuerySchema,
+  worldPointsQuerySchema,
 } from '../types/index.js';
 
 /**
- * The points a place shows are its own and its parts' (ADR-0100), against
- * PostgreSQL: Ancient Thebes holds the Luxor Temple as a stored point of its
- * own and the Temple of Karnak as a part place. The curator's card and region
- * placement read both; a reader is told where the site is by its places' pins
- * (ADR-0232 decision 3, `placePins.db.test.ts`), so a serial site, which
- * holds no coordinate, is shown by the Temple of Karnak. The part has no
- * membership of its own, so nothing offers it as a place of its own.
+ * A whole is made of its places (ADR-0100, `placeWholes.ts`), against
+ * PostgreSQL: Ancient Thebes holds the Temple of Karnak as a part place, by
+ * its record in the site. The curator's card and region placement read the
+ * part; a reader is told where the site is by its places' pins (ADR-0232
+ * decision 3, `placePins.db.test.ts`), so a serial site, which holds no
+ * coordinate, is shown by the Temple of Karnak. The part has no membership of
+ * its own, so nothing offers it as a place of its own.
  */
 
 const SITE = 9890;
@@ -53,8 +49,6 @@ let regionId = 0;
 let userId = 0;
 let adminId = 0;
 let membershipId = 0;
-let luxorPoint = 0;
-let karnakPoint = 0;
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, KARNAK, OTHER_SITE, OTHER_PART, TOWER, LUXOR]]);
@@ -65,20 +59,19 @@ async function clear(): Promise<void> {
 
 async function place(id: number, name: string, lon: number, lat: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [id, `${id}`, name, lon, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
 }
 
-async function point(placeId: number, name: string, ref: string, lon: number, lat: number, region: number): Promise<number> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), 'auto') RETURNING id`,
-    [placeId, name, ref, ref.endsWith('1') ? 1 : 2, lon, lat],
+/** The site's list line `ref` on `part`: its record in the site, with the list's view of the line. */
+async function line(part: number, whole: number, ref: string, name: string, lon: number, lat: number, ordinal: number): Promise<void> {
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 listing_ordinal, curation_state, published_at, admission)
+     VALUES ($1, $2, 10, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, 'auto', NOW(), 'admitted')`,
+    [part, whole, ref, name, lon, lat, ordinal],
   );
-  await standsIn(placeId, region);
-  return row.rows[0].id;
 }
 
 /**
@@ -124,15 +117,10 @@ beforeEach(async () => {
     `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
     [SITE, regionId],
   );
-  luxorPoint = await point(SITE, 'Luxor Temple', '87-002', 32.6390, 25.6995, regionId);
 
   await place(KARNAK, 'Temple of Karnak (parts fixture)', 32.6573, 25.7188);
-  karnakPoint = await point(KARNAK, 'Temple of Karnak', '87-001', 32.6573, 25.7188, regionId);
-  await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id)
-     VALUES ($2, $1, 10, '87-001')`,
-    [SITE, KARNAK],
-  );
+  await line(KARNAK, SITE, '87-001', 'Temple of Karnak', 32.6573, 25.7188, 1);
+  await standsIn(KARNAK, regionId);
 });
 
 afterAll(async () => {
@@ -145,10 +133,10 @@ const traveller = () => ({ id: userId, role: 'user' }) as Express.User;
 const recordInSite = async (part: number) => (await pool.query<{ id: number }>(
   'SELECT id FROM source_records WHERE experience_id = $1 AND whole_id = $2 AND source_id = 10', [part, SITE],
 )).rows[0].id;
-/** The places the traveller holds a visit to, and the points. */
+/** The places the traveller holds a visit to. */
 const HELD = 'SELECT experience_id FROM user_visited_experiences WHERE user_id = $1 ORDER BY experience_id';
 
-describe("a place's points are its own and its parts' (ADR-0100)", () => {
+describe('a whole is read through its parts (ADR-0100)', () => {
   it('draws the part on the map under the site, and the part alone nowhere', async () => {
     const { locationsByExperience } = await getRegionExperienceLocations({
       params: { regionId }, query: regionLocationsQuerySchema.parse({}),
@@ -178,8 +166,7 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     const card = (await queryComponentItems([SITE])).rows[0];
     expect(card.component_items.map((c: { recordId: number; placeId: number }) => [c.recordId, c.placeId]))
       .toEqual([[karnakRecord, KARNAK]]);
-    expect(card.offered_locations).toBe(2);
-    // The site's components are its records in it: Luxor's point has no line record here.
+    expect(card.offered_locations).toBe(1);
     expect(card.site_points.map((p: { placeId: number }) => p.placeId)).toEqual([KARNAK]);
   });
 
@@ -266,20 +253,6 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     expect((await pool.query(HELD, [userId])).rows).toEqual([{ experience_id: SITE }]);
   });
 
-  it("raises the site's card for its part's unread point (#1428)", async () => {
-    // A second point of the part, unread: the Hypostyle Hall as the source now lists it.
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, location, curation_state)
-       VALUES ($1, 'Great Hypostyle Hall', ST_SetSRID(ST_MakePoint(32.6575, 25.7186), 4326), 'pending')`,
-      [KARNAK],
-    );
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: 'parts fixture' }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-    expect(queue.contents).toEqual([expect.objectContaining({ id: SITE, membership_id: membershipId })]);
-  });
-
   it('is nothing the catalogue checks report (#1428)', async () => {
     await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
     for (const id of [
@@ -292,19 +265,24 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     }
   });
 
-  it("counts a site's own parts only, whatever alias the outer read names the site by (#1430)", async () => {
+  it("counts a site's own places only, whatever alias the outer read names the site by (#1430)", async () => {
+    // The finder names the site by the parts table's own alias.
+    const counted = async () => (await pool.query<{ count: number }>(
+      `SELECT (SELECT count(DISTINCT made) FROM unnest(${madeOfSql('ARRAY[prt.whole_id]')}) made)::int AS count
+         FROM experience_parts prt WHERE prt.whole_id = $1`, [SITE],
+    )).rows;
+    const before = await counted();
+    expect(before.length).toBeGreaterThan(0);
     await place(OTHER_SITE, 'Another serial site (parts fixture)', 10, 50);
     await place(OTHER_PART, 'Another part (parts fixture)', 10.01, 50.01);
-    await point(OTHER_PART, 'Another part', '99-001', 10.01, 50.01, regionId);
+    // A curator's word makes it the other site's part.
     await pool.query(
-      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [OTHER_SITE, OTHER_PART],
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-9892-1', 'admitted', 'verified', NOW())`,
+      [OTHER_PART, OTHER_SITE],
     );
-    // The finder names the site by the parts table's own alias.
-    const counted = await pool.query<{ count: number }>(
-      `SELECT (SELECT count(*)::int FROM ${pointsShownSql('prt.whole_id', 's')}) AS count
-         FROM experience_parts prt WHERE prt.whole_id = $1`, [SITE],
-    );
-    expect(counted.rows).toEqual([{ count: 2 }]);
+    // Another site's part is none of this site's places.
+    expect(await counted()).toEqual(before);
   });
 
   it('gives the site no coordinate when a curator moves it, since it is shown by its parts (ADR-0210)', async () => {
@@ -331,85 +309,19 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     });
     expect(list.experiences.map(e => e.id)).toEqual([SITE]);
   });
-
-  it("answers the review queue in its schema, a part's answered point on the site's card (#1424)", async () => {
-    // A curator called Karnak's point gone: the answered list walks every
-    // place, and the part would otherwise carry it on a card with no kind.
-    await pool.query(`UPDATE experience_locations SET existence = 'lost', state_decided_at = NOW() WHERE id = $1`, [karnakPoint]);
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: 'parts fixture' }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-    expect(ReviewQueue.safeParse(queue).success).toBe(true);
-    expect(queue.answeredWithdrawals.map(card => card.id)).toEqual([SITE]);
-  });
-
-  it('keeps a point a published move replaced off the answered withdrawals (#1448)', async () => {
-    // The Luxor Temple's point published 24 m away: the publish answered its old spot.
-    const moved = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-       VALUES ($1, 'Luxor Temple', '87-002', ST_SetSRID(ST_MakePoint(32.6392, 25.6996), 4326), 'verified') RETURNING id`,
-      [SITE],
-    )).rows[0].id;
-    await pool.query(
-      `UPDATE experience_locations
-          SET missing_since = NOW(), source_membership = 'former', moved_to_location_id = $2, state_decided_at = NOW()
-        WHERE id = $1`,
-      [luxorPoint, moved],
-    );
-    const answered = async () => (await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: 'parts fixture' }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    })).answeredWithdrawals;
-    expect(await answered()).toEqual([]);
-    // The same answer by a curator, with no move behind it, is on the card.
-    await pool.query('UPDATE experience_locations SET moved_to_location_id = NULL WHERE id = $1', [luxorPoint]);
-    expect((await answered()).map(card => card.id)).toEqual([SITE]);
-  });
-
-  it("clears where a point moved when a curator answers it still listed (#1448)", async () => {
-    const moved = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-       VALUES ($1, 'Luxor Temple', '87-002', ST_SetSRID(ST_MakePoint(32.6392, 25.6996), 4326), 'verified') RETURNING id`,
-      [SITE],
-    )).rows[0].id;
-    await pool.query(
-      `UPDATE experience_locations SET missing_since = NOW(), source_membership = 'former', moved_to_location_id = $2
-        WHERE id = $1`,
-      [luxorPoint, moved],
-    );
-    const client = await pool.connect();
-    try {
-      await client.query('BEGIN');
-      const locked = await lockExperience(client, SITE);
-      await setPointVerdict(client, locked!.lock, luxorPoint, {
-        sourceMembership: 'present', existence: 'extant', clearFlag: true, decidedBy: adminId, note: null,
-      });
-      await client.query('COMMIT');
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw error;
-    } finally {
-      client.release();
-    }
-    const row = await pool.query('SELECT source_membership, moved_to_location_id FROM experience_locations WHERE id = $1', [luxorPoint]);
-    expect(row.rows[0]).toEqual({ source_membership: 'present', moved_to_location_id: null });
-  });
 });
 
-describe("a part's point with no name of its own (#1924)", () => {
-  it("is named on the curator's card by its place, whatever its point holds", async () => {
+describe('a part that holds a kind of its own names itself (#1924)', () => {
+  it("is named on the curator's card by its place", async () => {
     // Etchmiadzin Cathedral's shape: a place of worship, holding its kind of its
     // own, which became the site's part 1011-001 when the two were found to be
-    // one place; its point, which that kind placed, carries no name. A part
-    // that holds a kind names itself (`followTheirPoints` skips it), so the
-    // point's emptied name does not rename the part.
+    // one place. A part that holds a kind names itself (`followTheirRecords`
+    // skips it).
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        SELECT $1, s.kind_id, s.id, $2, 'verified', NOW() FROM experience_sources s WHERE s.id = 4`,
       [KARNAK, KARNAK_ITEM],
     );
-    await pool.query('UPDATE experience_locations SET name = NULL WHERE id = $1', [karnakPoint]);
 
     // The card asks about the component by its record and names it by its
     // place, which a curator corrects (#2652); the part holds a kind of its
@@ -427,7 +339,7 @@ describe("a part's point with no name of its own (#1924)", () => {
       .toBe('Temple of Karnak (parts fixture)');
   });
 
-  it("renames a part that holds a kind of its own on the part, the point keeping the list's name", async () => {
+  it("renames the part, the record keeping the list's name", async () => {
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        SELECT $1, s.kind_id, s.id, $2, 'verified', NOW() FROM experience_sources s WHERE s.id = 4`,
@@ -439,13 +351,13 @@ describe("a part's point with no name of its own (#1924)", () => {
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
 
-    const named = await pool.query<{ point: string; claims: string[]; part: string; part_claims: string[] | null }>(
-      `SELECT el.name AS point, el.curated_fields AS claims, e.name AS part, e.curated_fields AS part_claims
-         FROM experience_locations el JOIN experiences e ON e.id = el.experience_id WHERE el.id = $1`,
-      [karnakPoint],
+    const named = await pool.query<{ line: string; part: string; part_claims: string[] | null }>(
+      `SELECT rec.reported_name AS line, e.name AS part, e.curated_fields AS part_claims
+         FROM experiences e JOIN source_records rec ON rec.experience_id = e.id AND rec.source_id = 10 AND rec.whole_id = $2
+        WHERE e.id = $1`,
+      [KARNAK, SITE],
     );
-    expect(named.rows[0]).toMatchObject({ point: 'Temple of Karnak', part: 'Great Temple of Amun' });
-    expect(named.rows[0].claims).not.toContain('name');
+    expect(named.rows[0]).toMatchObject({ line: 'Temple of Karnak', part: 'Great Temple of Amun' });
     expect(named.rows[0].part_claims).toContain('name');
   });
 });
@@ -456,14 +368,13 @@ describe("a part a curator's word made (#2531)", () => {
   const TOWER_ARTICLE = 'https://en.wikipedia.org/wiki/Tower_fixture';
 
   /**
-   * The Giralda's shape: a tower Towers holds, its point placed by that kind
-   * with no name of its own, which a curator puts into the site by a word on
-   * its card. `state` is its Towers record's.
+   * The Giralda's shape: a tower Towers holds, which a curator puts into the
+   * site by a word on its card. `state` is its Towers record's.
    */
   async function curatorsPart(state: 'verified' | 'pending'): Promise<void> {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location, image_url, metadata)
-       VALUES ($1, 7, 'Q9894001', 'Tower of the site (parts fixture)', ST_SetSRID(ST_MakePoint(32.6580, 25.7190), 4326), $2,
+      `INSERT INTO experiences (id, name, location, image_url, metadata)
+       VALUES ($1, 'Tower of the site (parts fixture)', ST_SetSRID(ST_MakePoint(32.6580, 25.7190), 4326), $2,
                jsonb_build_object('imageCredit', $3::jsonb, 'wikipediaUrl', $4::text))`,
       [TOWER, TOWER_PICTURE, JSON.stringify(TOWER_CREDIT), TOWER_ARTICLE],
     );
@@ -472,11 +383,6 @@ describe("a part a curator's word made (#2531)", () => {
        SELECT $1, s.kind_id, s.id, 'Q9894001', $2::text, CASE WHEN $2::text = 'verified' THEN NOW() END
          FROM experience_sources s WHERE s.id = 7`,
       [TOWER, state],
-    );
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-       VALUES ($1, NULL, 'Q9894001', 3, ST_SetSRID(ST_MakePoint(32.6580, 25.7190), 4326), 'auto')`,
-      [TOWER],
     );
     await standsIn(TOWER, regionId);
     await addPart({
@@ -535,7 +441,7 @@ describe("a part a curator's word made (#2531)", () => {
   });
 });
 
-describe("a part's point with no picture of its own (#1946)", () => {
+describe("a part's picture (#1946)", () => {
   const CHURCH = 'http://commons.wikimedia.org/wiki/Special:FilePath/Karnak%20fixture.jpg';
   const CHURCH_CREDIT = { author: 'E.3', license: 'CC0', detailsUrl: 'https://commons.wikimedia.org/wiki/File:Karnak_fixture.jpg' };
   const MONTAGE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Thebes%20fixture.png';
@@ -557,9 +463,7 @@ describe("a part's point with no picture of its own (#1946)", () => {
 
   it("shows the part place's picture with its credit, and the site's own on no pin of it", async () => {
     // The Church of the Intercession on the Nerl's shape: a place of worship
-    // holding its picture on the place, which a merge made the site's part;
-    // its point, which that kind placed, carries none, and the component's
-    // point that carried one was folded into it.
+    // holding its picture on the place, which a merge made the site's part.
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        SELECT $1, s.kind_id, s.id, $2, 'verified', NOW() FROM experience_sources s WHERE s.id = 4`,
@@ -619,8 +523,7 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
       id: KARNAK, name: 'Temple of Karnak (parts fixture)', kind_id: 1, kinds: [],
       part_of: { id: SITE, name: 'Ancient Thebes with its Necropolis (parts fixture)' },
     });
-    // The site's card opens at the part by the part's own id (`p/<part>`), and no point is named.
-    expect(card.part_of).not.toHaveProperty('point_id');
+    // The site's card opens at the part by the part's own id (`p/<part>`).
     expect((await getExperience({ params: { id: SITE }, caller: undefined })).part_of).toBeNull();
     // The visitor's "Part of … · N places" counts the parts a reader is shown (#2118).
     expect(card.part_of?.places).toBe(1);
@@ -659,7 +562,7 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
     await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() });
     const marked = await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
     expect(marked.placesMarked).toBe(1);
-    // The part at its pin: no stored point of the site is a place.
+    // The part at its pin.
     expect(marked.ticked).toEqual([
       { experienceId: KARNAK, name: 'Temple of Karnak (parts fixture)', longitude: 32.6573, latitude: 25.7188 },
     ]);
@@ -672,21 +575,9 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
     expect((await pool.query(HELD, [userId])).rows).toEqual([]);
   });
 
-  it("tells a curator a point was visited when the visit is its own place's", async () => {
-    const visited = `SELECT ${someoneVisitedPointSql('el')} AS visited FROM experience_locations el WHERE el.id = $1`;
-    expect((await pool.query(visited, [karnakPoint])).rows).toEqual([{ visited: false }]);
+  it("watches a part's visit once the list no longer gives it", async () => {
     await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
-    expect((await pool.query(visited, [karnakPoint])).rows).toEqual([{ visited: true }]);
-    // A visit to the site is a visit to its own point, never to a part's.
-    await pool.query('DELETE FROM user_visited_experiences WHERE user_id = $1', [userId]);
-    await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, SITE]);
-    expect((await pool.query(visited, [luxorPoint])).rows).toEqual([{ visited: true }]);
-    expect((await pool.query(visited, [karnakPoint])).rows).toEqual([{ visited: false }]);
-  });
-
-  it("watches a part's visit once its point leaves every map, as it watches a point's", async () => {
-    await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [karnakPoint]);
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [KARNAK, SITE]), 'former');
     const check = catalogueAssertions.find(a => a.id === 'visits-on-places-no-reader-is-shown');
     const rows = (await pool.query(check!.sql)).rows.filter(row => row.experience_id === KARNAK);
     expect(rows).toEqual([expect.objectContaining({ experience_name: 'Temple of Karnak (parts fixture)', ticks: '1' })]);
@@ -705,11 +596,8 @@ describe('a whole is framed by its places, and stands at none of them (#2122)', 
   beforeEach(async () => {
     // The Luxor Temple as the site's second component, a place of its own.
     await place(LUXOR, 'Luxor Temple (parts fixture)', 32.6390, 25.6995);
-    await point(LUXOR, 'Luxor Temple', '87-002', 32.6390, 25.6995, regionId);
-    await pool.query(
-      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($2, $1, 10, '87-002')`,
-      [SITE, LUXOR],
-    );
+    await line(LUXOR, SITE, '87-002', 'Luxor Temple', 32.6390, 25.6995, 2);
+    await standsIn(LUXOR, regionId);
   });
 
   /**

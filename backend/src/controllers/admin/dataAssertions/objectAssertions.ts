@@ -24,7 +24,7 @@ import { tidyLabelSql } from '../../../services/sync/labelFold.js';
 import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js';
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
-import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { hasPinSql, hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import { claimedSql } from '../../../db/claims.js';
 
 /**
@@ -267,8 +267,8 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
  * why. Migration 046 refuses to commit with such a row, and the three writers
  * that create a place (the sync upsert, a curator's create, the e2e fixture)
  * write the membership in the same transaction; a row here means a writer
- * arrived that does not. Its source's run finds no membership to reach it by
- * and fails on that item on every run until one is written (ADR-0084).
+ * arrived that does not. No run finds it either: a run finds its places by
+ * the id on their memberships (ADR-0084).
  */
 const placeWithoutMembership: CatalogueAssertion = {
   id: 'place-without-membership',
@@ -279,13 +279,11 @@ const placeWithoutMembership: CatalogueAssertion = {
     'The row has no membership in any kind, so no list, map, count or search offers it and no '
     + 'queue asks about it: it is not refused and not unread, it is simply never asked. Every '
     + 'writer that creates a place writes its membership with it; a row here came in by a path '
-    + 'that did not, and wants one written by hand for the kind its source fills. Until then its '
-    + 'source\'s run fails on it on every run, finding no membership to reach it by.',
+    + 'that did not, and wants one written by hand for the kind it belongs to. Until then no '
+    + 'source\'s run finds it, since a run finds its places by the id on their memberships.',
   sql: `SELECT e.id AS experience_id,
-               e.name AS experience_name,
-               c.name AS source_name
+               e.name AS experience_name
           FROM experiences e
-          JOIN experience_sources c ON c.id = e.source_id
          WHERE NOT EXISTS (
            SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${kindRecordSql('m')}
          )
@@ -295,76 +293,7 @@ const placeWithoutMembership: CatalogueAssertion = {
            AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.part_id = e.id)
          ORDER BY e.name`,
   describe: row =>
-    `${text(row, 'experience_name')}: keyed on ${text(row, 'source_name')} and a member of no `
-    + `kind (experience ${count(row, 'experience_id')})`,
-};
-
-/**
- * A place none of whose memberships carries the source and id it was brought
- * under.
- *
- * A run finds its places through its memberships — `(source_id,
- * external_id)` on the membership (ADR-0084) — and the place's own pair says
- * which source first brought the row and under what id, which no reader reads
- * (ADR-0143 decision 6). A place where none matches has lost the membership
- * its first source would find it by: that source's next run does not find it,
- * tries to create the place, and fails on that item on every run, since the
- * place's own pair is still unique among places. A pair a live membership
- * carries on another place is in order: the run finds that membership, and
- * the place's pair says only where it first came from — a separation leaves
- * the original its pair while the membership that carried it is the new
- * place's (ADR-0144). A serial site's component part is brought under a pair
- * of its own (`part:<id>`) that no membership carries, and its run finds it
- * through its whole (ADR-0100), so a part that holds a kind's membership —
- * the Tower of Belem as a tower — is not one.
- */
-const membershipSourceDisagreesWithRow: CatalogueAssertion = {
-  id: 'membership-source-disagrees-with-row',
-  area: 'objects',
-  title: 'A place none of whose memberships carries the source and id it was brought under',
-  kind: 'invariant',
-  meaning:
-    'The place says which source first brought it and under what id, and no membership of it '
-    + 'carries that pair. A run finds its places by the pair on the membership, so that source\'s '
-    + 'next run does not find this one, tries to create it, and fails on it on every run, since the '
-    + 'place\'s own pair is still taken. Either the membership was written for the wrong source or id, or '
-    + 'the row was re-keyed by hand; whichever it is, the two have to be made to agree. A pair a '
-    + 'membership of another live place carries is in order: that is where the run finds it.',
-  sql: `SELECT e.id AS experience_id,
-               e.name AS experience_name,
-               e.external_id,
-               row_source.name AS row_source_name
-          FROM experiences e
-          JOIN experience_sources row_source ON row_source.id = e.source_id
-         WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${kindRecordSql('m')})
-           AND NOT EXISTS (
-             SELECT 1 FROM ${MEMBERSHIPS} m
-              WHERE m.experience_id = e.id
-                AND m.source_id = e.source_id
-                AND m.external_id = e.external_id
-           )
-           -- The pair a live membership carries elsewhere is where the run finds it
-           -- (ADR-0143 decision 6): the original of a separation keeps its pair.
-           AND NOT EXISTS (
-             SELECT 1 FROM ${MEMBERSHIPS} elsewhere
-             JOIN experiences holder ON holder.id = elsewhere.experience_id AND holder.merged_into_id IS NULL
-              WHERE elsewhere.source_id = e.source_id AND elsewhere.external_id = e.external_id
-           )
-           -- A component part's pair is its own, found through its whole (ADR-0100).
-           AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.part_id = e.id)
-           -- A place a curator's separation made, named after itself because the
-           -- membership's own pair was still held (ADR-0144): its run finds it
-           -- by the membership, and the row's source still names its kind.
-           AND NOT EXISTS (
-             SELECT 1 FROM experience_separations sep
-              WHERE sep.separated_id = e.id AND e.external_id = 'separated-' || e.id
-                AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND m.source_id = e.source_id)
-           )
-         ORDER BY e.name`,
-  describe: row =>
-    `${text(row, 'experience_name')}: brought by ${text(row, 'row_source_name')} as `
-    + `${text(row, 'external_id')}, and no membership of it carries that pair `
-    + `(experience ${count(row, 'experience_id')})`,
+    `${text(row, 'experience_name')}: a member of no kind (experience ${count(row, 'experience_id')})`,
 };
 
 /**
@@ -472,7 +401,7 @@ const untidy = (column: string) => `${column} IS NOT NULL AND ${column} <> ${tid
  * a future source reaches around, or a hand-run UPDATE, is named here rather
  * than found by a reader whose search returns nothing. Asked of every column a
  * person types into a filter: a place's name, each language of its local
- * names, a monument's makers, a point's name, a work's title and its makers.
+ * names, a monument's makers, a work's title and its makers.
  *
  * Not composed from the writers' own code on purpose — the second rule in
  * `docs/tech/data-assertions.md` § Adding an assertion: an assertion that
@@ -507,10 +436,6 @@ const nameCarriesWhitespaceNobodyTyped: CatalogueAssertion = {
               FROM experiences e
               JOIN experience_makers mk ON mk.experience_id = e.id
              WHERE ${untidy('mk.maker_label')}
-            UNION ALL
-            SELECT 'point', el.id, el.name, 'name'
-              FROM experience_locations el
-             WHERE ${untidy('el.name')}
             UNION ALL
             SELECT 'work', t.id, t.name, 'name'
               FROM treasures t
@@ -563,10 +488,6 @@ const nameCarriesMarkup: CatalogueAssertion = {
              WHERE jsonb_typeof(kv.value) = 'string'
                AND ${carriesMarkup("(kv.value #>> '{}')")}
             UNION ALL
-            SELECT 'point', el.id, el.name, 'name'
-              FROM experience_locations el
-             WHERE ${carriesMarkup('el.name')}
-            UNION ALL
             SELECT 'work', t.id, t.name, 'name'
               FROM treasures t
              WHERE ${carriesMarkup('t.name')}
@@ -593,7 +514,7 @@ const nameCarriesMarkup: CatalogueAssertion = {
  *
  * What the number is for is that merge. It says how much work #755 has in front
  * of it, and it says when a run has produced more of it than expected — a site
- * door that started admitting the *point* of every serial World Heritage site
+ * door that started admitting the *components* of every serial World Heritage site
  * would show up here as a jump before it showed up anywhere else.
  *
  * A hundred metres, which is the distance the places rules already use for
@@ -613,9 +534,10 @@ const nameCarriesMarkup: CatalogueAssertion = {
  * every direction up to 84° — the catalogue's northernmost row sits at 71.2° —
  * so it only ever lets through more than the exact test below, which decides.
  *
- * **Measured to the World Heritage row's points, its parts' included.** A
- * serial site holds no point of its own (ADR-0210), so a site standing on any
- * of its components is on its ground; one already its part is the merge done.
+ * **Measured to the pins the World Heritage row shows, its leaves' included**
+ * (`whole_leaves.offered`, as `PLACE_PIN_ARMS` reads them). A serial site has
+ * no pin of its own (ADR-0210), so a site standing on any of its components is
+ * on its ground; one already its part is the merge done.
  */
 const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
   id: 'archaeology-site-twin-of-a-world-heritage-row',
@@ -632,7 +554,7 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
                e.name AS experience_name,
                w.id AS world_heritage_id,
                w.name AS world_heritage_name,
-               round(min(ST_Distance(e.pin::geography, wp.location::geography))::numeric)::int AS metres
+               round(min(ST_Distance(e.pin::geography, wp.pin::geography))::numeric)::int AS metres
           FROM experiences e
           -- Admitted on both sides, because the meaning says "the sites this
           -- kind admits": a site a curator turned down keeps its row and its
@@ -642,14 +564,14 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
                                AND ${membershipAdmittedSql('m')}
           -- The index-served prefilter first, in degrees, and then the metre
           -- test that decides.
-          JOIN experience_locations wp ON ${offeredLocationSql('wp')}
-                                      AND ST_DWithin(e.pin, wp.location, 0.01)
-                                      AND ST_DWithin(e.pin::geography, wp.location::geography, 100)
-          -- The point's own place, and the whole it is a part of.
-          CROSS JOIN LATERAL (SELECT wp.experience_id AS place_id
+          JOIN experiences wp ON ${hasPinSql('wp')} AND ${hideLostSql('wp')}
+                             AND ST_DWithin(e.pin, wp.pin, 0.01)
+                             AND ST_DWithin(e.pin::geography, wp.pin::geography, 100)
+          -- The pin's own place, and the wholes that show it as a leaf.
+          CROSS JOIN LATERAL (SELECT wp.id AS place_id
                               UNION ALL
-                              SELECT prt.whole_id FROM experience_parts prt WHERE prt.part_id = wp.experience_id) pp
-          JOIN experiences w ON w.id = pp.place_id AND w.source_id = 1 AND w.id <> e.id
+                              SELECT wl.whole_id FROM whole_leaves wl WHERE wl.leaf_id = wp.id AND wl.offered) pp
+          JOIN experiences w ON w.id = pp.place_id AND w.id <> e.id
           JOIN ${MEMBERSHIPS} wm ON wm.experience_id = w.id AND wm.kind_id = 1
                                 AND ${membershipAdmittedSql('wm')}
          WHERE m.type = 'site'
@@ -707,7 +629,7 @@ const nearPlacesUnanswered: CatalogueAssertion = {
  * nobody has arranged, the public-art row the rule would refuse, the
  * archaeology site standing where a World Heritage row already stands, the
  * pairs that are one Wikidata item and the near pairs waiting for a person,
- * the two facts every reader rests on since the place and its membership came
+ * the facts every reader rests on since the place and its membership came
  * apart, then the name a filter cannot find.
  */
 export const objectAssertions: CatalogueAssertion[] = [
@@ -716,7 +638,6 @@ export const objectAssertions: CatalogueAssertion[] = [
   archaeologySiteTwinOfWorldHeritage,
   nearPlacesUnanswered,
   placeWithoutMembership,
-  membershipSourceDisagreesWithRow,
   placeListingDisagreesWithMemberships,
   placementOfAnotherPlace,
   nameCarriesWhitespaceNobodyTyped,

@@ -3,15 +3,15 @@
  *
  * Split out of `reviewQueueController.ts` when the itemised `contents` card took
  * that file past the eight-hundred-line line `docs/tech/development-guide.md`
- * draws (#569). They belong together and away from the rest: they read
- * `experience_locations` rather than `experiences`, they are about a component
- * rather than an object, and between them they carry the only per-row lists the
- * queue returns — so the cap that bounds those lists lives here too.
+ * draws (#569). They belong together and away from the rest: they read a
+ * serial site's parts by their records and a museum's works rather than the
+ * object, and between them they carry the only per-row lists the queue returns
+ * — so the cap that bounds those lists lives here too.
  *
  * Two of them ask a question — `contents`, unread rows under a visible object, and
- * `withdrawn`, a point the source stopped offering. The third asks nothing:
+ * `withdrawn`, a part whose line the list stopped giving. The third asks nothing:
  * `answeredWithdrawals` is the withdrawn card's own answered half, carried because
- * answering one takes the point off every screen there is (#544).
+ * answering one takes the part off every screen there is (#544).
  *
  * Each takes what the handler already computed for every kind — the scope
  * fragments, their parameters, and the ids of this kind on the page the keys
@@ -27,19 +27,14 @@ import { KINDS, MEMBERSHIPS, partRecordSql, recordsAnsweredUnderSql, rowKindJoin
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import {
-  lifecycleSelectSql, linkedForReaderSql, offeredLocationSql, placedLinkSql, publishedContentSql, venueCountSql, venuesSql,
+  lifecycleSelectSql, linkedForReaderSql, partRecordShownSql, placedLinkSql, publishedContentSql, venueCountSql, venuesSql,
 } from '../../db/readerPredicates.js';
-import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
+import { contentsWaitingSql, linkMembershipSql, partRecordsReachedSql, unreadLinkSql } from './waitingCounts.js';
 import { objectContextSelectSql, QUEUE_PAGE_SIZE } from './reviewQueueContext.js';
-import { recordedLocationSql, recordedTreasureSql } from './partRecord.js';
-import { CHANGE_FIELDS } from '../../db/changeFields.js';
-import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
-import { pointMovedToSql } from './movedPoint.js';
+import { recordedLineSql, recordedTreasureSql } from './partRecord.js';
+import { heldPartAnsweredSql } from './heldDecisions.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
-import {
-  withdrawnContainerOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
-} from './reviewQueuePredicates.js';
-import { answeringPlaceSql, pointOfComponentSql, pointsShownSql } from '../../db/placePoints.js';
+import { withdrawnContainerOpenSql, withdrawnPartRecordOpenSql } from './reviewQueuePredicates.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
 import { madeJsonSql } from '../../db/workColumns.js';
@@ -84,7 +79,7 @@ import { madeJsonSql } from '../../db/workColumns.js';
  * the object's.
  */
 export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
-  const location = recordedLocationSql({
+  const location = recordedLineSql({
     experienceId: `${experience}.id`, ref: "c->'item'->>'ref'", name: "c->'item'->>'name'",
   });
   const treasure = recordedTreasureSql({ experienceId: `${experience}.id`, ref: "c->'item'->>'ref'" });
@@ -101,7 +96,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'fields', (SELECT jsonb_agg(f) FROM jsonb_array_elements(c -> 'fields') AS f
                                     WHERE (f->>'held')::boolean
                                       AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind', `${changes}.sync_log_id`)}),
-                        'locationId', loc.id, 'placeId', loc.place_id, 'latitude', loc.latitude, 'longitude', loc.longitude,
+                        'recordId', loc.id, 'placeId', loc.place_id, 'latitude', loc.latitude, 'longitude', loc.longitude,
                         'ordinal', loc.ordinal, 'curatedFields', loc.curated_fields,
                         'treasureId', work.id, 'artists', work.artists,
                         'artistsCurated', work.artists_curated, 'made', work.made,
@@ -143,13 +138,13 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
 }
 
 /**
- * How many unread points or works one `contents` card lists.
+ * How many unread parts or works one `contents` card lists.
  *
  * The count beside the list is always the whole number, so this caps what is
  * shown and never what is said. The page size by construction rather than by
  * coincidence: a card is a page's worth of rows at most, and beyond that the
  * answer a curator needs is the object's, not each row's — the catalogue's
- * largest serial nomination holds 758 points, and a list of 758 is a wall rather
+ * largest serial nomination holds 758 parts, and a list of 758 is a wall rather
  * than a question.
  */
 export const CONTENTS_ROWS_SHOWN = QUEUE_PAGE_SIZE;
@@ -199,97 +194,51 @@ export interface AnsweredQueryContext extends Omit<QueueQueryContext, 'ids'> {
 export async function queryContents(
   { scopeFilter, sourceFilter, params, ids }: QueueQueryContext,
 ): Promise<QueryResult> {
-  // contents: a visible experience holding unread points or works of its own
+  // contents: a visible experience holding unread parts or works of its own
   // (ADR-0025 decision 2 — the gate is on the content row, not only on its
   // container). Counted *and* listed: the count is the whole number and the list
   // is its first `CONTENTS_ROWS_SHOWN` rows, because neither alone is a card a
   // curator can answer — a count asks them to approve twelve works they cannot
-  // see (#524), and an unbounded list turns a 758-point site into 758 rows.
+  // see (#524), and an unbounded list turns a 758-part site into 758 rows.
   //
-  // `offeredLocationSql()` alongside `el.curation_state = 'pending'`, and both of
-  // its terms carry: a point the source has withdrawn, or one a curator has declared
-  // gone from the world, is not "unread" in any sense a reader would ever notice,
-  // since every reader-facing location read carries the same fragment — publishing
-  // either changes nothing on screen.
+  // A part is asked by its record in the whole (ADR-0213), the rows
+  // `partRecordsReachedSql` reads, which the count by source, the publish and
+  // the refusal read too.
   //
   // Treasures need a second table, not a second column on one: a link's own
   // `curation_state` and its treasure's are independent axes (a work is
   // "checked once, globally", a link "as being HERE" — ADR-0025), so
-  // `getExperienceTreasures` gates both separately (three predicates, not
-  // one) and this count has to ask the same two questions or it would miss a
-  // treasure whose link was already reviewed while the work itself was not
-  // (a treasure shared across venues is exactly this shape). Both questions sit
-  // in the works lateral's own `WHERE`, which is where they can be asked at all:
-  // `t.curation_state` is not visible from inside `et`'s JOIN condition.
+  // `getExperienceTreasures` gates both separately and this count has to ask
+  // the same two questions or it would miss a treasure whose link was already
+  // reviewed while the work itself was not.
   //
   // `::int` on both counts: `COUNT(*)` is `bigint`, which `pg` hands to
-  // JavaScript as a *string* to keep values above 2^53 exact. No count here can
-  // reach that — 758 locations is the catalogue's largest — so the cast costs
-  // nothing and stops
-  // `"12"` reaching a client. It matters beyond arithmetic, where coercion would
-  // cover for it: a plural rule compares against 1, and `'1' === 1` is false, so
-  // an uncast count reads "1 points" on the queue page. Every other count in
-  // this codebase casts for the same reason (`missingDetection.ts`,
-  // `admission.ts`, `experienceRegionQuery.ts`).
+  // JavaScript as a *string*, and a plural rule compares against 1, so
+  // `"1" === 1` would read "1 points" on the queue page.
   //
-  // Two lateral subqueries rather than two joins, and it is the joins' own
-  // problem that decides it: `el` and `et` are independent one-to-many on the
-  // same experience, so their combined rows are a product — 3 pending points and
-  // 12 pending works make 36. `COUNT(DISTINCT ...)` survived that; `jsonb_agg`
-  // would not, listing each point twelve times. Aggregated apart, each side also
-  // gets to carry its own `LIMIT`, which is what keeps a serial nomination's 93
-  // unread components from arriving as 93 rows nobody asked for.
-  //
-  // The counts stay beside the lists deliberately: they are the *whole* number,
-  // and the list is the first `CONTENTS_ROWS_SHOWN` of it. A card saying "12 new
-  // works" over a list of 25 of 93 points is telling the truth twice rather than
-  // once, and a list without its total is a silent cap.
+  // Two lateral subqueries rather than two joins: the parts and the works are
+  // independent one-to-many on the same experience, so their combined rows
+  // are a product, and aggregated apart each side carries its own `LIMIT`.
   return pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
-    SELECT e.id, COALESCE(m.external_id, e.external_id) AS external_id, e.name, m.kind_id,
+    SELECT e.id, m.external_id, e.name, m.kind_id,
            kd.name AS kind_name, m.type AS kind_type, ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'contents' AS kind,
            m.id AS membership_id,
            points.total AS pending_locations,
-           points.moved AS pending_moved_locations,
            works.total AS pending_treasures,
            works.on_show AS pending_treasures_on_show,
            points.items AS pending_points,
            works.items AS pending_works,
-           pair.id AS coordinates_move_point_id,
            NULL::jsonb AS proposed
     FROM experiences e
-    -- One card per membership holding unread rows it placed (#1290), which
-    -- the card names back and the section is drawn under. Its source is the
-    -- one the scope and the source chip read, as for every other waiting
-    -- question; the rows below are the ones asked through it.
+    -- One card per membership holding unread rows it is asked through
+    -- (#1290), which the card names back and the section is drawn under. Its
+    -- source is the one the scope and the source chip read, as for every other
+    -- waiting question.
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
     LEFT JOIN ${KINDS} kd ON kd.id = m.kind_id
-    -- The unread point the object's held coordinate would take along, by the
-    -- rule the publish asks (pointMovedToSql): the card marks this row and no
-    -- other, and it leads the capped list below so it is always among the rows
-    -- the card is sent (#1233). Asked of the coordinate the run's held, still
-    -- unanswered proposal offers; NULL where there is none.
-    CROSS JOIN LATERAL (
-      SELECT ${pointMovedToSql('e.id', 'proposed.at')} AS id
-        -- The change row the publish reads -- the run's newest for the object
-        -- -- and nothing where a curator has since claimed the coordinate: the
-        -- publish then skips the field, and with it the point.
-        FROM (SELECT (
-          SELECT ST_SetSRID(ST_MakePoint((cf.new->>'lon')::float8, (cf.new->>'lat')::float8), 4326)
-            FROM (SELECT id FROM experience_sync_changes
-                   WHERE sync_log_id = m.pending_change_sync_log_id AND experience_id = e.id
-                   ORDER BY id DESC LIMIT 1) AS held
-            JOIN ${CHANGE_FIELDS} cf ON cf.change_id = held.id
-           WHERE cf.field = 'location' AND cf.held
-             AND NOT ${heldFieldAnsweredSql('e.id', 'm.pending_change_sync_log_id')}
-             AND NOT ${claimedSql('e', 'location')}
-           LIMIT 1) AS at) AS proposed
-    ) pair
     CROSS JOIN LATERAL (
       SELECT COUNT(*)::int AS total,
-             -- Counted whole, like the total and for its reason: the list under
-             -- it is capped, and the card's sentence is about all of them.
-             COUNT(*) FILTER (WHERE replaces IS NOT NULL)::int AS moved,
              COALESCE(jsonb_agg(jsonb_build_object(
                'id', id,
                'placeId', place_id,
@@ -297,43 +246,17 @@ export async function queryContents(
                'externalRef', external_ref,
                'latitude', lat,
                'longitude', lon,
-               'curatedFields', curated_fields,
-               'replaces', replaces
+               'curatedFields', curated_fields
              ) ORDER BY rn) FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.experience_id AS place_id, el.name, el.external_ref, el.ordinal, el.curated_fields,
-               ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
-               -- The stored point this one replaces, where the source moved a
-               -- point rather than added one: the run keeps the old pin until
-               -- the arrival is published and records the pairing on the
-               -- arrival (locationWriter.ts). Without it the card calls a pin
-               -- that moved 158 m a new point -- Ephesus, run 146. Only a pin
-               -- still offered is replaced: one a curator has since declared
-               -- gone is on no map, so the arrival is the object's point and
-               -- the count of places (objectContextSelectSql) reads it so too.
-               (SELECT jsonb_build_object('latitude', ST_Y(old.location), 'longitude', ST_X(old.location))
-                  FROM experience_locations old
-                 WHERE old.id = el.withdrawal_deferred_for_location_id
-                   AND ${offeredLocationSql('old')}) AS replaces,
-               -- The point the held coordinate takes along leads the list,
-               -- then every other point that replaces a pin still offered,
-               -- then the source's own numbering: the list is capped, and the
-               -- card marks the first and says the others moved.
-               row_number() OVER (
-                 ORDER BY el.id IS DISTINCT FROM pair.id,
-                          NOT EXISTS (
-                            SELECT 1 FROM experience_locations ranked
-                             WHERE ranked.id = el.withdrawal_deferred_for_location_id
-                               AND ${offeredLocationSql('ranked')}),
-                          el.ordinal) AS rn
-        -- The shared fragment rather than the predicate spelled out, because
-        -- contentsWaitingSql composes it and the two are written to count the same
-        -- rows: spelled out here, this join missed the existence term when the
-        -- fragment gained it, so the badge and the card would have disagreed about
-        -- an object holding one unread point a curator had declared gone.
-        FROM ${pointsShownSql('e.id', 'el')}
-        WHERE ${pointAskedUnreadSql('el')}
-          AND ${pointMembershipSql('el')} = m.id
+        -- The part by its list line: the record, which the answer names, and
+        -- the part it stands for, which a correction is written on.
+        SELECT rec.id, part.id AS place_id, part.name, rec.external_id AS external_ref, part.curated_fields,
+               ST_Y(rec.reported_location) AS lat, ST_X(rec.reported_location) AS lon,
+               row_number() OVER (ORDER BY rec.listing_ordinal NULLS LAST, rec.id) AS rn
+          FROM ${MEMBERSHIPS} rec
+          JOIN experiences part ON part.id = rec.experience_id
+         WHERE rec.id IN (${partRecordsReachedSql('e.id', 'm.id', 'unread')})
       ) el
     ) points
     CROSS JOIN LATERAL (
@@ -443,30 +366,20 @@ export async function queryContents(
 }
 
 /**
- * The record of the part whose line point `el` is (ADR-0216), or NULL for any
- * other point: a verdict on it, and taking it back, is the record's
- * (`partRecordStateController.ts`), which keeps the point in step.
- */
-function lineRecordOfSql(el: string): string {
-  return `(SELECT lrec.id FROM ${MEMBERSHIPS} lrec
-            WHERE lrec.experience_id = ${el}.experience_id AND ${partRecordSql('lrec')}
-              AND is_part_line_point(${el}.id, lrec.whole_id)
-            ORDER BY lrec.whole_id LIMIT 1)`;
-}
-
-/**
  * The withdrawn card's lines for the parts the place `e` answers for whose
  * line the list withdrew (`withdrawnPartRecordOpenSql`), as `(line, since,
  * ord)`: the part as a place (`id`, its pin, its claims) and its record in
  * the whole (`recordId`, the reference), which the answer is written on
  * (`partRecordStateController.ts`). What replaces it is another line of the
- * same whole the list still gives under the same name, under its reference
- * where the list renumbered it (#2182), measured between the two lines'
- * coordinates.
+ * same whole the list still gives under the same name and whose part a
+ * reader is shown, under its reference where the list renumbered it (#2182),
+ * measured from the withdrawn part's pin. A withdrawn line's record holds no
+ * view any more (`componentLineWriter.ts`), so its part's name and pin, which
+ * stay as they stood, are what the list's lines are compared with.
  */
 function withdrawnPartLinesSql(e: string): string {
-  const nearest = `FROM ${MEMBERSHIPS} wnow WHERE ${replacingLineSql('wnow', 'wrec')}
-                   ORDER BY ST_Distance(wrec.reported_location::geography, wnow.reported_location::geography), wnow.id
+  const nearest = `FROM ${MEMBERSHIPS} wnow WHERE ${replacingLineSql('wnow', 'wrec', 'wpart')}
+                   ORDER BY ST_Distance(wpart.pin::geography, wnow.reported_location::geography), wnow.id
                    LIMIT 1`;
   return `SELECT jsonb_build_object(
              'id', wpart.id,
@@ -479,7 +392,7 @@ function withdrawnPartLinesSql(e: string): string {
              'longitude', ST_X(wpart.pin),
              'curatedFields', wpart.curated_fields,
              'visited', ${someoneVisitedPointSql('wrec')},
-             'replacedMetres', (SELECT round(ST_Distance(wrec.reported_location::geography,
+             'replacedMetres', (SELECT round(ST_Distance(wpart.pin::geography,
                                                          wnow.reported_location::geography)::numeric, 2) ${nearest}),
              'replacedRef', (SELECT NULLIF(wnow.external_id, wrec.external_id) ${nearest})) AS line,
            wrec.missing_since AS since, wrec.id AS ord
@@ -488,163 +401,41 @@ function withdrawnPartLinesSql(e: string): string {
      WHERE ${withdrawnPartRecordOpenSql('wrec', 'wpart')}`;
 }
 
-/** `now` is a line of `rec`'s whole the list still gives under `rec`'s name: what replaces `rec`. */
-function replacingLineSql(now: string, rec: string): string {
+/**
+ * `now` is a line of `rec`'s whole the list still gives under the name of
+ * `rec`'s part `part`, whose own part a reader is shown
+ * (`partRecordShownSql`): what replaces `rec`, the new spot the card says
+ * readers already see.
+ */
+function replacingLineSql(now: string, rec: string, part: string): string {
+  const nowPart = `${now}_part`;
   return `${now}.whole_id = ${rec}.whole_id AND ${now}.id <> ${rec}.id AND ${now}.source_id = ${rec}.source_id
           AND ${now}.missing_since IS NULL AND ${now}.reported_location IS NOT NULL
-          AND name_match_key(${now}.reported_name) = name_match_key(${rec}.reported_name)`;
+          AND name_match_key(${now}.reported_name) = name_match_key(${part}.name)
+          AND EXISTS (SELECT 1 FROM experiences ${nowPart}
+                       WHERE ${nowPart}.id = ${now}.experience_id AND ${partRecordShownSql(now, nowPart)})`;
 }
 
-// A point the source stopped offering, waiting on a verdict (ADR-0026, #541).
+// A part whose line the list stopped giving, waiting on a verdict (ADR-0026,
+// ADR-0216, #541).
 //
-// One row per container listing the points inside it, not one row per point: the
+// One row per container listing the parts inside it, not one row per part: the
 // queue is a list of objects, and a serial site can lose two components in one
-// run. The decision stays per point — `POST /locations/:locationId/state` — which
-// is the shape the gated `contents` card already has; a part's line the list
-// withdrew is a line of the same card, answered on its record
-// (`POST /:id/part-records/:recordId/state`, ADR-0216).
+// run. The decision stays per line, answered on its record
+// (`POST /:id/part-records/:recordId/state`).
 //
-// What makes a point's card answerable exactly once: the reasoning is on
-// `withdrawnPointOpenSql` (`reviewQueuePredicates.ts`).
+// What makes a line's card answerable exactly once: the reasoning is on
+// `withdrawnPartRecordOpenSql` (`reviewQueuePredicates.ts`).
 export async function queryWithdrawn(
   { scopeFilter, sourceFilter, params, ids }: QueueQueryContext,
 ): Promise<QueryResult> {
-  // What replaces the withdrawn point `el` as the same component: a point of
-  // its reference. A part's point is replaced on its own part, where a serial
-  // site's component lands when it moves, under its old number or a new one,
-  // or by a point of its reference and name: a renumbered list gives a dropped
-  // component's number to another, so Western Tien-Shan's Karabastau area,
-  // dropped as 1490-003, is not "35 km away now" as the Boraldaitau area that
-  // number names now (#2182).
-  // A part's line withdrawn on its record stands (ADR-0216), and is not its own replacement.
-  const sameComponentSql = `(moved.id <> el.id AND CASE WHEN ${pointOfComponentSql('el')}
-                         THEN moved.experience_id = el.experience_id
-                              OR (moved.external_ref IS NOT DISTINCT FROM el.external_ref
-                                  AND name_match_key(moved.name) = name_match_key(el.name))
-                         ELSE moved.external_ref IS NOT DISTINCT FROM el.external_ref END)`;
   return pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT * FROM (
-    SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
+    SELECT e.id, mk.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'withdrawn' AS kind,
-           (SELECT jsonb_agg(w.line ORDER BY w.since DESC, w.ord) FROM (
-           SELECT jsonb_build_object(
-             'id', el.id,
-             'placeId', el.experience_id,
-             'name', el.name,
-             'externalRef', el.external_ref,
-             'missingSince', ${withdrawnSinceSql('el')},
-             'latitude', ST_Y(el.location),
-             'longitude', ST_X(el.location),
-             -- Which of its fields a curator has claimed (migration 027): the card's
-             -- map offers the correction, and the row has to say when one stands.
-             'curatedFields', el.curated_fields,
-             -- Whether anyone had been there. It is what makes the verdict matter
-             -- rather than tidy-up: the visit survives either answer (ADR-0022), and
-             -- the point it is attached to stops being shown.
-             'visited', ${someoneVisitedPointSql('el')},
-             -- How far away the source now offers this same component, or NULL where
-             -- it offers it nowhere. Identity is the point together with the
-             -- reference, so a coordinate rewritten far enough is a withdrawal plus an
-             -- arrival, and this is the difference between "the component is gone" and
-             -- "the source moved it". Since ADR-0027 "far enough" is ten metres: a
-             -- rewrite inside that is absorbed by the writer and raises no card at all.
-             -- So a distance up to ten metres reaching here is not a contradiction, and it
-             -- is worth knowing which of three ways it got in rather than assuming one.
-             -- Migration 026 left the pair standing, on either of its carve-outs: a visit
-             -- on the marked row, or a region assignment on it -- the second needing no
-             -- visit anywhere near it, because placement only ever deletes auto rows, so a
-             -- curator's manual assignment outlives the withdrawal. Or the database has
-             -- not had 026 applied -- which the ledger now answers (ADR-0041), though
-             -- answering it is not applying it. Or,
-             -- **on an ungated source only**, this row lost the pairing: since ADR-0117 only
-             -- where no one-to-one pairing could keep it, the greedy loss of ADR-0027
-             -- decision 5a-i being found by the pairing's completion. The loser is marked
-             -- while a row is inserted for the ordinal it lost, both within ten metres of one
-             -- incoming point by construction and sharing the reference this subquery joins
-             -- on. Ungated only because the deferral is what decides it -- see the note
-             -- further down.
-             --
-             -- Or the deferral ran short: two points of one reference dropped against a
-             -- single unread arrival, one held and the other marked at once. That one has
-             -- nothing to do with the tolerance and predates it; what the tolerance
-             -- changed is that its distance can land in the band the card reads as a
-             -- rewrite. The subquery below stops measuring against the held row, so this
-             -- route no longer reaches the card as a short distance -- and it is left
-             -- named rather than deleted, because that is the route a reader will
-             -- otherwise re-derive from the note further down. Up to ten, not under one: the card that
-             -- reads this splits at the same number the writer uses.
-             --
-             -- A distance rather than a flag, because the flag was not enough to
-             -- decide with: Bilbao's replacement is **1.2 cm** away — the stored
-             -- latitude had been rounded to six decimals and a later run wrote the
-             -- source's full value — and a card showing two coordinates rounded to
-             -- four decimals showed the same numbers twice. The number is what tells
-             -- a rewritten coordinate from a component that really moved.
-             --
-             -- Nearest, because nine (experience_id, external_ref) pairs cover two
-             -- points: with two candidates the question is what replaced *this* one.
-             'replacedMetres', (
-               SELECT round(MIN(ST_Distance(el.location::geography, moved.location::geography))::numeric, 2)
-               FROM ${pointsShownSql('e.id', 'moved')}
-               WHERE ${offeredLocationSql('moved')}
-                 -- The same fragment, and worth stating what it does *not* carry: it has
-                 -- no term on curation_state, so a pending arrival counts as a replacement
-                 -- here. That is right for the question the distance answers -- whether
-                 -- the source still lists this part, and where -- and it is why the card's
-                 -- sentences about what readers see are true of every pair reachable
-                 -- today rather than of every pair in principle. A gated arrival is
-                 -- invisible, and a row can be marked beside one whenever the deferral
-                 -- runs short: two rows withdrawn under one reference against a single
-                 -- arrival, where the pairing by position gives the slot to one and the
-                 -- other is marked at once. That is the documented min(withdrawals,
-                 -- arrivals) behaviour and older than the tolerance; what changed is that
-                 -- the distance can now land in the band the card reads as a rewrite.
-                 --
-                 -- Not the pairing's loser, and here the gate is what decides it,
-                 -- which is why route 3 above says "ungated only". Under a gate the insert
-                 -- lands pending, so the deferral statement runs, the loser satisfies its
-                 -- withdrawn set, the row inserted for the ordinal it lost shares its
-                 -- reference and pairs with it, and the mark passes it over: held, never
-                 -- marked, never on this card. Ungated, every insert is auto, the deferral
-                 -- statement is skipped for want of an unread arrival, and the mark marks
-                 -- the loser at once -- with a *visible* replacement metres away, which is
-                 -- the case route 3 names (ADR-0027 decision 5a-i, narrowed by ADR-0117).
-                 -- And not a row whose own withdrawal is merely waiting its turn. A
-                 -- deferral holds one departure per unread arrival, so where a run drops
-                 -- two points of one reference and offers a single arrival, the second
-                 -- stays visible with an arrival pointing at it -- offered by this
-                 -- predicate, metres away, and about to go. Measured as a replacement it
-                 -- makes the card say "the source still lists this part, 5 m from here,
-                 -- readers never lost it" about a part the source stopped listing and a
-                 -- pin that is leaving. It is the same departure paused, not a
-                 -- replacement.
-                 AND NOT EXISTS (
-                   SELECT 1 FROM ${pointsShownSql('e.id', 'pausing')}
-                   WHERE pausing.withdrawal_deferred_for_location_id = moved.id
-                 )
-                 AND ${sameComponentSql}
-             ),
-             -- The number the source lists the part under now, where it renumbered
-             -- it as well as moved it (#2182), so the card can say where it went:
-             -- the nearest replacement's, as the distance is.
-             'replacedRef', (
-               SELECT NULLIF(moved.external_ref, el.external_ref)
-               FROM ${pointsShownSql('e.id', 'moved')}
-               WHERE ${offeredLocationSql('moved')}
-                 AND NOT EXISTS (
-                   SELECT 1 FROM ${pointsShownSql('e.id', 'pausing')}
-                   WHERE pausing.withdrawal_deferred_for_location_id = moved.id
-                 )
-                 AND ${sameComponentSql}
-               ORDER BY ST_Distance(el.location::geography, moved.location::geography), moved.id
-               LIMIT 1
-             )
-           ) AS line, ${withdrawnSinceSql('el')} AS since, el.id AS ord
-             FROM ${pointsShownSql('e.id', 'el')}
-            WHERE ${withdrawnPointOpenSql('el')}
-           UNION ALL
-           ${withdrawnPartLinesSql('e')}) w) AS withdrawn_points,
+           (SELECT jsonb_agg(w.line ORDER BY w.since DESC, w.ord) FROM (${withdrawnPartLinesSql('e')}) w)
+             AS withdrawn_points,
            NULL::jsonb AS proposed
     FROM experiences e
     ${rowKindJoinSql('e', 'mk', 'kd')}
@@ -660,91 +451,45 @@ export async function queryWithdrawn(
 }
 
 /**
- * The points a curator has answered, and which no reader can see — the only surface
- * they appear on at all (#544).
+ * The parts' lines a curator has answered, and which no reader can see — the
+ * only surface they appear on at all (#544).
  *
- * The mirror of `keptOut` one level down, and it exists for the same reason that list
- * does. Answering a withdrawal is what removes the row from `queryWithdrawn`: that query
- * asks about a flagged point whose two axes are still clean, so a verdict on either axis
- * takes it out — by design, or a card would come back with its own answer written on it.
- * Nothing then showed it. A point is not reachable at its own address, and every
- * reader-facing read carries `offeredLocationSql`, so an answered-and-hidden point was
- * on no screen in the product and the verdict could not be taken back from it.
+ * The mirror of `keptOut` one level down, and it exists for the same reason that
+ * list does. Answering a withdrawal is what removes the line from
+ * `queryWithdrawn`, by design, or a card would come back with its own answer
+ * written on it. Nothing then showed it, and the verdict could not be taken
+ * back from it.
  *
- * **Two predicates, and both halves matter.** A verdict *stands* — `former` or `lost` —
- * and no reader can see the point.
+ * A verdict *stands* — *former* on the record's listing, or the part *gone* —
+ * and either keeps the part from every reader, so the two sets are disjoint by
+ * construction: `queryWithdrawn` asks about a line whose listing is still
+ * present and whose part still stands.
  *
- * The first is what there is to take back, and it is also what makes this row not a
- * waiting one: `queryWithdrawn` asks about a flagged point whose two axes are still
- * clean, so the two sets are disjoint by construction rather than by a guard either one
- * carries. It is asked of the axes rather than of `state_decided_at`, though that column
- * has a single writer and would answer nearly the same question, because the axes are
- * *themselves* the record of a person: no arm of `locationWriter` ever writes `former` or
- * `lost` — the schema comments on both columns say "set by a curator only", and ADR-0026
- * decision 6 has the restore move toward `present` and never away. A row carrying a
- * verdict and no timestamp would be a bug, and hiding it from the only screen that can
- * undo it is the wrong way to answer one.
+ * Who decided, when and why are read from the curation log's latest verdict
+ * on the record, one act, under the log's own scope: a curation act belongs
+ * to the region it was made in, and a reader scoped elsewhere is shown that a
+ * curator decided, not who, when or with what note. One row, so the card
+ * never composes a sentence no single act performed.
  *
- * The second is what makes this list the only way back rather than a second copy of the
- * map, and it earns its place on one state: `{former, extant, flag NULL}`, which is
- * visible, because membership is in no reader-facing read. A point in it is on the map at
- * its own address, where its standing claim can be read, so listing it here would put a
- * reachable point in a list whose whole premise is that nothing else reaches it.
+ * **No object-level lifecycle guards, unlike every kind above.** This asks
+ * nothing, so there is nothing to contradict, and each of those guards hides
+ * the *object* from readers, which makes the part inside it more unreachable
+ * rather than less. Scope is the one filter that stays.
  *
- * **No run produces that state**, and it is worth saying which does, since a wrong example
- * here is what the next reader would build the next criterion from. Every arm of
- * `locationWriter` that clears the flag restores membership in the same statement — the
- * `returned` arm writes `missing_since = NULL` and `source_membership = 'present'`
- * together, and its own note says why (a row returning visible while recorded as delisted
- * could never be asked about again). What reaches it is a *person*: `POST
- * /locations/:locationId/state` accepts `former` on a row whose flag is already clear, and
- * leaves it clear, because only an answer with both axes clean clears anything. No card in
- * the product sends that — the open card asks about flagged points and this one sends
- * take-backs — so it is the documented endpoint's other clients, the audience
- * `locationStateController.ts` names for its own unreachable-from-a-card branch.
- *
- * The pair also decides what one card can offer. Each standing verdict is taken back on
- * its own, and the point returns to readers only where both axes come clear — which is
- * `offeredLocationSql` read forward rather than a rule this list invents.
- *
- * **No object-level lifecycle guards, unlike every kind above.**
- * `placeOfferedSql` and `e.missing_since IS NULL` are on the queue's questions so that one
- * row never raises two cards whose answers contradict each other. This asks nothing, so
- * there is nothing to contradict — and each of those guards hides the *object* from
- * readers, which makes the point inside it more unreachable rather than less. Scope is
- * the one filter that stays, because it is about who may look rather than about what is
- * being asked.
- *
- * **`replacedMetres` is deliberately absent**, though `queryWithdrawn` carries it: that
- * field exists to tell a rewritten coordinate from a component that really moved, which
- * is the open question. This card is not re-asking it — it says what was answered and
- * offers the way back — so paying for a nearest-neighbour distance per point would buy
- * a sentence nobody is deciding from.
- *
- * **Capped like `contents` and unlike `withdrawn`**, and the difference between those two
- * is why. A withdrawal card drains: a run raises it, a curator answers it, the row leaves.
- * This one only ever *grows* — a point enters when it is answered and leaves only if the
- * verdict is taken back — so on the catalogue's largest serial nomination, 758 points, a
- * curator working through components over months would accumulate the answered ones into
- * a single card, each row carrying its own state and its own map. The cap is
- * `CONTENTS_ROWS_SHOWN` with the whole number beside it, which is the module's own rule:
- * a list without its total is a silent cap.
+ * **Capped like `contents` and unlike `withdrawn`**: a withdrawal card drains,
+ * and this one only ever *grows*, so the cap is `CONTENTS_ROWS_SHOWN` with the
+ * whole number beside it.
  */
 export async function queryAnsweredWithdrawals(
   {
     scopeFilter, sourceFilter, nameFilter, logScopeFilter, params, pageSize, offset,
   }: AnsweredQueryContext,
 ): Promise<QueryResult> {
-  // The log is asked for the actions a verdict on a point writes — all four of
-  // `POINT_VERDICT_ACTIONS` (`@tyr/shared/curationLog`, the same four the
-  // history's formatter reads on the drawing side), not only the two that hide
-  // a point: the question is *who last decided*, and taking one axis back is as
-  // much a decision as setting it — a curator who undid a `lost` while a
-  // `former` still stands is the person the next reader of the card should be
-  // shown. `locationStateController.ts` names them one branch at a time and has
-  // no list to import.
+  // The log is asked for the actions a verdict on a line writes — all four of
+  // `POINT_VERDICT_ACTIONS` (`@tyr/shared/curationLog`): the question is *who
+  // last decided*, and taking one axis back is as much a decision as setting it.
   return pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
-    SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
+    SELECT e.id, mk.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'withdrawn-answered' AS kind,
            answered.total AS answered_points_total,
@@ -754,13 +499,11 @@ export async function queryAnsweredWithdrawals(
     ${rowKindJoinSql('e', 'mk', 'kd')}
     -- A lateral rather than a join and a GROUP BY, for the cap: the rows have to be
     -- numbered before they are aggregated, or the list cannot be cut without cutting
-    -- the count with it. queryContents above has the same shape for the same reason.
+    -- the count with it.
     CROSS JOIN LATERAL (
       SELECT COUNT(*)::int AS total,
-             -- Newest answer first, which is the opposite of the queue's own ordering
-             -- and for the opposite reason: this list is not walked down. Someone comes
-             -- to it having just noticed a mis-click, and the row they want is the last
-             -- one they touched — which is also what makes the cap take the right rows.
+             -- Newest answer first: someone comes to this list having just noticed
+             -- a mis-click, and the row they want is the last one they touched.
              MAX(decided_at) AS newest,
              COALESCE(jsonb_agg(jsonb_build_object(
                'id', id,
@@ -772,12 +515,10 @@ export async function queryAnsweredWithdrawals(
                'latitude', lat,
                'longitude', lon,
                'curatedFields', curated_fields,
-               -- Both axes, because the card offers a way back from each one separately
-               -- and the point returns to readers only where both come clear. They are
-               -- also what the endpoint's own expected block is built from, so a card
-               -- drawn before someone else answered collides rather than overwrites.
+               -- Both axes, because the card offers a way back from each one
+               -- separately, and the endpoint's expected block is built from them.
                'sourceMembership', source_membership,
-               'existence', existence,
+               'gone', gone,
                'decidedAt', decided_at,
                'note', note,
                'decidedBy', decided_by,
@@ -785,62 +526,32 @@ export async function queryAnsweredWithdrawals(
              ) ORDER BY decided_at DESC NULLS LAST, id)
                FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.experience_id AS place_id, ${lineRecordOfSql('el')} AS record_id,
-               el.name, el.external_ref, el.missing_since, el.curated_fields,
-               ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
-               el.source_membership, el.existence,
-               el.state_decided_at AS decided_at, el.state_note AS note,
-               -- Who answered, read from the log rather than from
-               -- el.state_decided_by, and the difference is the scope. A curation act
-               -- belongs to the region it was made in, and the log endpoint drops an act
-               -- made by a curator of region B for a reader scoped only to A; the column
-               -- carries no region and would name them anyway. The conflict card takes
-               -- the same care with the same predicate, for the same reason.
-               --
-               -- NULL where the act is out of this reader's scope, or predates the log:
-               -- the card says "a curator" then, because someone still decided.
-               --
-               -- **The scope test is in the select list, not in the WHERE**, and the
-               -- difference is which act gets named. In the WHERE it picks the newest
-               -- act this reader may see; here it picks the newest act, then decides
-               -- whether it can be named. Those differ exactly when the newest act is
-               -- out of scope and an older one is not — and the row's own columns are
-               -- not scoped at all, so the WHERE form composed a sentence no single act
-               -- performed: curator A of R1 marks a point former, curator B of R2 marks
-               -- it lost with a note, and a reader scoped to R1 is shown B's timestamp
-               -- and B's words under A's name. Worse than no name, because it is a
-               -- claim rather than a gap. The conflict card takes its by and at off the
-               -- same log row and so cannot have this; here two of the three fields
-               -- come from experience_locations.
-               (SELECT CASE WHEN ${logScopeFilter} THEN u.display_name END
-                  FROM experience_curation_log log
-                  JOIN users u ON u.id = log.curator_id
-                 WHERE log.experience_id = e.id
-                   AND log.action = ANY($${params.length + 1}::text[])
-                   -- Compared as text rather than cast to int: the audit row is written
-                   -- by hand as JSON, and a cast is a statement-level error on any row
-                   -- whose value is not a number, where a comparison is simply false.
-                   AND (log.details->>'locationId' = el.id::text
-                        OR log.details->>'recordId' = (${lineRecordOfSql('el')})::text)
-                 ORDER BY log.created_at DESC, log.id DESC
-                 LIMIT 1) AS decided_by,
-               -- Whether anyone had been there, as the open card carries it: the visit
-               -- survives either answer (ADR-0022) and it is the weight of the decision
-               -- being taken back.
-               ${someoneVisitedPointSql('el')} AS visited,
-               row_number() OVER (
-                 ORDER BY el.state_decided_at DESC NULLS LAST, el.id) AS rn
-        FROM ${pointsShownSql('e.id', 'el')}
-        WHERE (el.source_membership = 'former' OR el.existence = 'lost')
-          AND NOT (${offeredLocationSql('el')})
-          -- A point that moved is no departure anybody answered: the publish that
-          -- moved it is its record, and taking it back would set a second pin
-          -- beside the one it moved to (#1448).
-          AND el.moved_to_location_id IS NULL
-          -- Under the place that answers for the point, a part's under its site
-          -- (ADR-0100): the list walks every place, parts included, and a part
-          -- would otherwise carry its point on a card of its own.
-          AND ${answeringPlaceSql('el')} = e.id
+        SELECT part.id, part.id AS place_id, rec.id AS record_id,
+               part.name, rec.external_id AS external_ref, rec.missing_since, part.curated_fields,
+               ST_Y(part.pin) AS lat, ST_X(part.pin) AS lon,
+               rec.source_membership, part.gone,
+               act.decided_at, act.note, act.decided_by,
+               ${someoneVisitedPointSql('rec')} AS visited,
+               row_number() OVER (ORDER BY act.decided_at DESC NULLS LAST, rec.id) AS rn
+          FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+          JOIN experiences part ON part.id = rec.experience_id
+          -- The latest verdict on the record, named only where the reader's
+          -- scope reaches the act; NULL where it predates the log.
+          LEFT JOIN LATERAL (
+            SELECT CASE WHEN ${logScopeFilter} THEN log.created_at END AS decided_at,
+                   CASE WHEN ${logScopeFilter} THEN log.details->>'note' END AS note,
+                   CASE WHEN ${logScopeFilter} THEN u.display_name END AS decided_by
+              FROM experience_curation_log log
+              JOIN users u ON u.id = log.curator_id
+             WHERE log.experience_id = e.id
+               AND log.action = ANY($${params.length + 1}::text[])
+               -- Compared as text: a cast is a statement-level error on any row
+               -- whose value is not a number, where a comparison is simply false.
+               AND log.details->>'recordId' = rec.id::text
+             ORDER BY log.created_at DESC, log.id DESC
+             LIMIT 1) act ON TRUE
+         WHERE ${partRecordSql('rec')}
+           AND (rec.source_membership = 'former' OR part.gone)
       ) el
     ) answered
     WHERE answered.total > 0

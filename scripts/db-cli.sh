@@ -810,9 +810,8 @@ cmd_status() {
 
         echo ""
         echo -e "${BLUE}Experience data:${NC}"
-        local exp_count exp_loc_count exp_reg_count exp_content_count exp_treasure_link_count exp_reject_count exp_curation_count
+        local exp_count exp_reg_count exp_content_count exp_treasure_link_count exp_reject_count exp_curation_count
         exp_count=$(table_count "$active" "experiences")
-        exp_loc_count=$(table_count "$active" "experience_locations")
         exp_reg_count=$(table_count "$active" "experience_regions")
         exp_content_count=$(table_count "$active" "treasures")
         exp_treasure_link_count=$(table_count "$active" "experience_treasures")
@@ -820,7 +819,6 @@ cmd_status() {
         exp_curation_count=$(table_count "$active" "experience_curation_log")
 
         echo "  experiences:              $exp_count"
-        echo "  experience_locations:     $exp_loc_count"
         echo "  experience_regions:       $exp_reg_count"
         echo "  treasures:                $exp_content_count"
         echo "  experience_treasures:     $exp_treasure_link_count"
@@ -830,9 +828,9 @@ cmd_status() {
         if table_exists "$active" "experience_sources" && table_exists "$active" "experiences"; then
             local source_breakdown
             source_breakdown=$(psql_cmd -d "$active" -tAc "
-                SELECT c.name, COUNT(e.id)
+                SELECT c.name, COUNT(DISTINCT r.experience_id)
                 FROM experience_sources c
-                LEFT JOIN experiences e ON e.source_id = c.id
+                LEFT JOIN source_records r ON r.source_id = c.id
                 GROUP BY c.id, c.name, c.display_priority
                 ORDER BY c.display_priority, c.id
             " 2>/dev/null || true)

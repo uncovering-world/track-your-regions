@@ -221,7 +221,6 @@ describe('publishWaiting', () => {
       locationsPublished: 1,
       treasureLinksPublished: 0,
       treasuresPublished: 0,
-      withdrawalsReleased: 0,
       placementFailed: true,
       placementFailedWorldViews: [{ id: 4, name: 'Continents' }],
     });
@@ -307,29 +306,11 @@ describe('publishWaiting', () => {
         locationsPublished: 3,
         treasureLinksPublished: 12,
         treasuresPublished: 12,
-        withdrawalsReleased: 0,
       }],
       refused: [],
       outOfScope: 0,
       heldLeftForReview: 2,
     });
-  });
-
-  it('carries the pins a release took off the map, per object', async () => {
-    mockSelection([{ id: 6206, name: 'Museo Nacional del Prado', kind: 'contents' }], 0);
-    // Reachable from a batch rather than only from a card: publishing a visible row's
-    // unread points releases every withdrawal deferred behind them, so a pin a reader
-    // could see yesterday is gone — and "1 object published." would be the only thing
-    // said about it. The audit log keeps it per object, which is the forty-clicks
-    // answer this endpoint exists to avoid.
-    mockedPublish.mockResolvedValue({
-      result: { locationsPublished: 3, treasuresPublished: 0, withdrawalsReleased: 2 },
-    });
-    const res = makeRes();
-
-    await answerRoute(postSourcesPublishWaiting, REQ, res as never);
-
-    expect(res.json.mock.calls[0][0].published[0].withdrawalsReleased).toBe(2);
   });
 
   it('reports a work released as a link only, which the work count alone reads as zero', async () => {

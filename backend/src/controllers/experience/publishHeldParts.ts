@@ -8,7 +8,8 @@
  * attribution, picture and credit — and adds the two things a part needs that
  * the object does not: the row has to be *found*, since the record names a
  * part and never identifies it (`partRecord.ts` is the one rule, shared with
- * the card), and a part the record names that no row answers to any more — or
+ * the card): a list line is its part's record in the site, a work its row.
+ * A part the record names that no row answers to any more — or
  * that more than one row answers to and nothing tells apart — is reported rather than
  * refused, because 409ing over a place the source has since withdrawn would
  * leave a card no answer can clear.
@@ -18,13 +19,13 @@
  * only, so the caller can still refuse the whole call over an unwritable field
  * or a stale pointer with nothing to roll back but locks. `applyHeldPartWrites`
  * runs the statements the plan produced. Both take the client inside the
- * caller's transaction, under the object lock it already holds; the part row
- * is locked after it, which is `OBJECT_LOCK`'s order (`db/locks.ts`).
+ * caller's transaction, under the object lock it already holds; the line's
+ * record or the work is locked after it, which is `OBJECT_LOCK`'s order
+ * (`db/locks.ts`).
  */
 
 import type { PoolClient } from 'pg';
-import { recordedLocationSql, recordedTreasureSql } from './partRecord.js';
-import { pointOfComponentSql } from '../../db/placePoints.js';
+import { recordedLineSql, recordedTreasureSql } from './partRecord.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { heldRowKey, tidyNameValue, type HeldAnswer, type HeldRowRef } from './heldDecisions.js';
 import { namedRowReached, selectedFilter, type HeldSelection } from './heldSelection.js';
@@ -32,21 +33,23 @@ import type { ContentKind, ContentsByKind, ContentItemChange } from '../../servi
 // The part a publish wrote to and the part it could not reach are the response's
 // own shapes, and the audit row records the same ones (ADR-0066).
 import type { AppliedPart, PartNotFound } from '../../api/responses/curation.js';
-import { isHeldPointField, writeHeldPointFields, HELD_POINT_FIELDS, type HeldPointField } from './experienceLocationWriter.js';
+import {
+  HELD_LINE_FIELDS, isHeldLineField, writeHeldLineFields, type HeldLineField,
+} from '../../db/partFieldsWriter.js';
 import { HELD_WORK_FIELDS, isHeldWorkField, writeHeldWorkFields, type HeldWorkField } from './workWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { LINK_PERIODS_FIELD } from '@tyr/shared/lifetime';
 import { linkPeriodsOfValue, writeLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
 
 /**
- * One write the plan will make, with the part it is about: a point's held
+ * One write the plan will make, with the part it is about: a line's held
  * fields or a work's, as data. Each goes through its writer under the
- * object's token (`experienceLocationWriter.ts`, `workWriter.ts`). Empty where
- * every held field was claimed since.
+ * object's token (`partFieldsWriter.ts`, `workWriter.ts`). Empty where every
+ * held field was claimed since.
  */
 interface PlannedWrite {
   part: AppliedPart;
-  point?: { id: number; fields: Array<{ field: HeldPointField; value: unknown }> };
+  line?: { id: number; fields: Array<{ field: HeldLineField; value: unknown }> };
   work?: { id: number; fields: Array<{ field: HeldWorkField; value: unknown }> };
   /** A work's time at the place (#2622): the periods the card showed, written onto the link as the proposing source's. */
   link?: { id: number; sourceId: number; periods: LinkPeriod[] };
@@ -77,11 +80,8 @@ export interface HeldPartPlan {
 
 /** The columns publishing may write on each kind of part, per its `curated_fields` vocabulary. */
 const WRITABLE: Record<ContentKind, ReadonlySet<string>> = {
-  // `location` is deliberately absent: a held coordinate cannot occur — a kept
-  // row is within ten metres of the source's point, and a claimed one is the
-  // claim's to refuse — so a record carrying one is a shape this code has never
-  // seen, and refusing it is the safety net the object's own writer has.
-  locations: HELD_POINT_FIELDS,
+  // A line's name and coordinate, written on its view, and its part's own fields.
+  locations: HELD_LINE_FIELDS,
   // A work's own columns, and its time at this place, which is the link's (#2622).
   treasures: new Set([...HELD_WORK_FIELDS, LINK_PERIODS_FIELD]),
 };
@@ -128,20 +128,19 @@ function heldEntries(
  *
  * Locked here and not merely read: the value is written by id in the next
  * phase, and a claim landing on the part between the read and the write would
- * otherwise be overwritten — the same window `correctPlace` closes by locking
- * the place it corrects. `FOR UPDATE OF el` for a place, because the row comes
- * through a subquery that reads window functions and a locking clause
- * reaching it is refused. A place the rule cannot tell from its sibling is
+ * otherwise be overwritten. `FOR UPDATE OF rec` for a line, because the row
+ * comes through a subquery that reads window functions and a locking clause
+ * reaching it is refused. A line the rule cannot tell from its sibling is
  * returned by that rule with `identified` false (#833) and is `ambiguous`
- * here — the row is held for the rest of the transaction, which writes
- * nothing to it, rather than looked up twice to avoid a lock on a refusal.
+ * here. A line's claims are its part's (ADR-0156 decision 3): a curator's
+ * name or coordinate for the part keeps it whatever the list's view says.
  */
 async function lockPart(
   client: PoolClient, experienceId: number, kind: ContentKind, entry: ContentItemChange,
 ): Promise<{ id: number; curated_fields: string[] } | PartNotFound['reason']> {
   const found = kind === 'locations'
     ? await client.query(
-      `${recordedLocationSql({ experienceId: '$1', ref: '$2', name: '$3' })} FOR UPDATE OF el`,
+      `${recordedLineSql({ experienceId: '$1', ref: '$2', name: '$3' })} FOR UPDATE OF rec`,
       [experienceId, entry.item.ref, entry.item.name],
     )
     : await client.query(
@@ -152,28 +151,6 @@ async function lockPart(
     { id: number; curated_fields: string[] | null; identified?: boolean } | undefined;
   if (!row) return 'withdrawn';
   if (kind === 'locations' && row.identified !== true) return 'ambiguous';
-  if (kind === 'locations') {
-    // A held name is written on the point, the run's record of what the list
-    // calls the component, so only the point's own claim on it counts; a
-    // curator's name for the part is a claim on the part's row, which the part
-    // keeps however the point is renamed (`followTheirPoints`). The rest is
-    // claimed on the part's own row (ADR-0156 decision 3), which the site's lock
-    // this transaction holds guards for every writer of it.
-    const part = await client.query<{ claims: string[] | null; own_claims: string[] }>(
-      `SELECT CASE WHEN ${pointOfComponentSql('el')} THEN part.curated_fields END AS claims, el.curated_fields AS own_claims
-         FROM experience_locations el JOIN experiences part ON part.id = el.experience_id
-        WHERE el.id = $1`,
-      [row.id],
-    );
-    const found = part.rows[0];
-    if (found?.claims == null) {
-      // A point that is no part's keeps its own claims: its name and its
-      // coordinate, since it holds no picture or text of its own (#2117).
-      return { id: row.id, curated_fields: found?.own_claims ?? [] };
-    }
-    const pointClaims = (row.curated_fields ?? []).filter(claim => claim === 'name');
-    return { id: row.id, curated_fields: [...pointClaims, ...found.claims.filter(claim => claim !== 'name')] };
-  }
   return { id: row.id, curated_fields: row.curated_fields ?? [] };
 }
 
@@ -184,18 +161,17 @@ async function lockPart(
  */
 function writeFor(
   kind: ContentKind, rowId: number, writable: ContentItemChange['fields'],
-): Pick<PlannedWrite, 'point' | 'work'> | null {
+): Pick<PlannedWrite, 'line' | 'work'> | null {
   if (writable.length === 0) return null;
 
   if (kind === 'locations') {
-    // A name tidied at the write (#835): a rename recorded before the writers
-    // tidied carries the run of spaces the run saw, and publishing it verbatim
-    // would put back into the column what migration 047 took out. The picture,
-    // its credit and the description are values as recorded (#1270).
+    // A name tidied at the write (#835), as the catalogue stores one. The
+    // coordinate, the picture, its credit and the description are values as
+    // recorded (#1270).
     return {
-      point: {
+      line: {
         id: rowId,
-        fields: writable.flatMap(field => (isHeldPointField(field.field)
+        fields: writable.flatMap(field => (isHeldLineField(field.field)
           ? [{
             field: field.field,
             value: field.field === 'name' && typeof field.new === 'string' ? tidyLabel(field.new) : field.new ?? null,
@@ -206,9 +182,7 @@ function writeFor(
   }
 
   // A title and the makers as a person would type them (`tidyNameValue`,
-  // #835), for the reason the point's name above is: a record written by a
-  // backend that did not tidy must not put a run of spaces back into the
-  // columns migration 047 cleaned. The credit is a value like the rest; the
+  // #835), as the line's name above is. The credit is a value like the rest; the
   // writer turns the list into assignments (`writeHeldWorkFields`).
   return {
     work: {
@@ -307,7 +281,7 @@ async function planOnePart(
     : undefined;
   if (link === null) return { notFound: { kind, name, reason: 'withdrawn' } };
   return {
-    write: { part, point: write?.point, work: write?.work, link },
+    write: { part, line: write?.line, work: write?.work, link },
     written: writable.map(field => ({ row: partRow(kind, entry, field.field), value: field.new })),
   };
 }
@@ -440,7 +414,7 @@ export async function applyHeldPartWrites(
 ): Promise<AppliedPart[]> {
   const applied: AppliedPart[] = [];
   for (const write of plan.writes) {
-    if (write.point) await writeHeldPointFields(client, lock, write.point.id, write.point.fields);
+    if (write.line) await writeHeldLineFields(client, lock, write.line.id, write.line.fields);
     else if (write.work) await writeHeldWorkFields(client, lock, write.work.id, write.work.fields);
     // The periods the curator was shown, decided by them, which the runs then keep (`linkPeriodWrites.ts`).
     if (write.link) {

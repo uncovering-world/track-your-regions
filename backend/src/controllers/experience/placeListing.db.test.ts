@@ -56,7 +56,10 @@ async function stopListing(sourceId: number) {
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = $1', [LOUVRE]);
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [LOUVRE, LOUVRE_QID]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE external_id = $2)',
+    [LOUVRE, LOUVRE_QID],
+  );
   await pool.query('DELETE FROM users WHERE uuid = $1', [USER_UUID]);
 }
 
@@ -74,9 +77,9 @@ beforeEach(async () => {
   );
   userId = user.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
-    [LOUVRE, artMuseums, LOUVRE_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [LOUVRE],
   );
   await pool.query(
     `INSERT INTO source_records

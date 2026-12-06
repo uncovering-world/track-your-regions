@@ -116,14 +116,14 @@ describe('createManualExperience curation state', () => {
     const [, membershipParams] = mockClientQuery.mock.calls.find(
       ([callSql]) => typeof callSql === 'string' && /INSERT INTO source_records/.test(callSql),
     ) as [string, unknown[]];
-    expect(membershipParams).toEqual([EXPERIENCE_ID, SOURCE_ID, null]);
+    expect(membershipParams).toEqual([EXPERIENCE_ID, SOURCE_ID, expect.stringMatching(/^curator-\d+-\d+$/), null]);
 
     // The state values are literals, not new bound parameters; the type within
-    // the kind went to the membership (ADR-0084), so the place binds ten.
+    // the kind went to the membership (ADR-0084), so the place binds eight.
     const [, params] = mockClientQuery.mock.calls.find(
       ([callSql]) => typeof callSql === 'string' && /INSERT INTO experiences/.test(callSql),
     ) as [string, unknown[]];
-    expect(params).toHaveLength(10);
+    expect(params).toHaveLength(8);
 
     expect(res.status).toHaveBeenCalledWith(201);
   });
@@ -133,13 +133,7 @@ describe('createManualExperience curation state', () => {
     await callCreateManualExperience().done;
 
     const insert = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
-    expect(insert?.[0]).toContain(`CASE WHEN $4::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END`);
-  });
-
-  it('writes no stored point: the place holds the coordinate (#2652)', async () => {
-    await callCreateManualExperience().done;
-
-    expect(mockClientQuery.mock.calls.some(([sql]) => typeof sql === 'string' && sql.includes('experience_locations'))).toBe(false);
+    expect(insert?.[0]).toContain(`CASE WHEN $2::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END`);
   });
 
   it('records the region it was created in, why, and the curator\'s words (#863)', async () => {

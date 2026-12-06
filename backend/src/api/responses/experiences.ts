@@ -26,13 +26,6 @@ const DescriptionAdapted = z.boolean().describe(
   "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149).",
 );
 
-export const LocationCurationState = z.enum(CHECK_VALUES.experience_locations.curation_state)
-  .describe(
-    'Whether readers see the point yet. `pending` is shown to nobody but a curator until it is published.'
-    + ' `auto` and `verified` are shown to readers.',
-  );
-export type LocationCurationState = z.infer<typeof LocationCurationState>;
-
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true }).nullable();
 

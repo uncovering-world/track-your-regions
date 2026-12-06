@@ -8,7 +8,8 @@
  * joined them: a traveller at Mycenae could not read that the Mask of Agamemnon
  * is in Athens, and the Rosetta Stone's row named Fort Julien as words.
  *
- * Exact match, and only that: `found_at_item = experiences.external_id`. A find
+ * Exact match, and only that: `found_at_item` equals the id on one of the site's
+ * memberships (`source_records.external_id`). A find
  * filed under a place *inside* a site — the tomb of Tutankhamun rather than the
  * Valley of the Kings, the House of the Faun rather than Pompeii — is not
  * reached, because following that relation is a source read of the spot's own
@@ -79,11 +80,11 @@ export async function getSiteFinds(
                 'regions', ${readerRegionsJsonSql('v.id')})
               ORDER BY v.name, v.id), '[]'::json)
        FROM (
-         SELECT DISTINCT ON (sv.external_id) sv.id, sv.name, svk.id AS kind_id
+         SELECT DISTINCT ON (svm.external_id) sv.id, sv.name, svk.id AS kind_id
          ${venuesShowingSql('t')}
          -- One row per building; one sharing a kind with the site first, then
          -- the id, so the choice is total.
-         ORDER BY sv.external_id,
+         ORDER BY svm.external_id,
                   EXISTS (SELECT 1 FROM ${MEMBERSHIPS} venue_kind
                             JOIN ${MEMBERSHIPS} site_kind ON site_kind.kind_id = venue_kind.kind_id
                            WHERE venue_kind.experience_id = sv.id AND site_kind.experience_id = e.id

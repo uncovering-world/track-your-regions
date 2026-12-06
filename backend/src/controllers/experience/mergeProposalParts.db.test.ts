@@ -30,37 +30,25 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experience_parts WHERE whole_id = ANY($1) OR part_id = ANY($1)', [PLACES]);
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1)', [PLACES]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-async function place(id: number, name: string, source: string | null, lon: number): Promise<number | null> {
-  // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
-  const key = source === null || source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}001`;
+/** A place standing at `lon`, with its record in `source`'s kind; a part, with `source` null, holds no kind. */
+async function place(id: number, name: string, source: string | null, lon: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 41.8421), 4326)
-       FROM experience_sources s WHERE s.name = COALESCE($5, 'UNESCO World Heritage Sites')`,
-    [id, key, name, lon, source],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 41.8421), 4326))`,
+    [id, name, lon],
   );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, 41.8421), 4326), 'auto') RETURNING id`,
-    [id, name, `fixture-${id}`, lon],
-  );
-  if (source === null) return null;
-  const membership = await pool.query<{ id: number }>(
+  if (source === null) return;
+  // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
+  const key = source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}001`;
+  await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3`,
     [id, key, source],
   );
-  await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-    [point.rows[0].id, membership.rows[0].id],
-  );
-  return membership.rows[0].id;
 }
 
 beforeEach(async () => {
@@ -71,7 +59,7 @@ beforeEach(async () => {
   await place(CATHEDRAL, 'Svetitskhoveli Cathedral', 'Places of worship', 44.7208);
   await place(SITE, 'Historical Monuments of Mtskheta (fixture)', 'UNESCO World Heritage Sites', 44.7200);
   await place(PART, 'Svetitskhoveli Cathedral', null, 44.72155);
-  // The relation's trigger writes the part's record; the run then records the component's item on it.
+  // The part's record in the site makes it a part; the run then records the component's item on it.
   await pool.query(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($2, $1, 10, '108bis-003')`,
     [SITE, PART],

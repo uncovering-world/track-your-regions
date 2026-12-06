@@ -154,7 +154,6 @@ export async function publishWaiting(
       locationsPublished: outcome.result?.locationsPublished ?? 0,
       treasureLinksPublished: outcome.result?.treasureLinksPublished ?? 0,
       treasuresPublished: outcome.result?.treasuresPublished ?? 0,
-      withdrawalsReleased: outcome.result?.withdrawalsReleased ?? 0,
       // Carried rather than dropped, for the reason `publishController.ts` gives
       // where it decided to name them: rebuilding a world view is an admin's job,
       // so the curator's one useful act is telling an admin *which* object and

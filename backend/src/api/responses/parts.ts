@@ -99,7 +99,6 @@ export const PartLineMoved = z.strictObject({
   keptOut: z.boolean().describe(
     'Another source still names the place the line left, so a curator\'s refusal keeps it out.',
   ),
-  points: z.number().int().describe('How many of the line\'s points moved with it.'),
   logId: z.number().int().describe('The move\'s history row on the whole, which an Undo names (undoes).'),
 }).describe("A World Heritage list line moved from the place that held it to the place it names, in one act (#2527).");
 export type PartLineMoved = z.infer<typeof PartLineMoved>;

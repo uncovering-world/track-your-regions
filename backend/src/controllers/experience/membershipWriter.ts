@@ -34,7 +34,7 @@ import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
+  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, kindRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
 } from '../../db/membership.js';
 import { closeListing, reopenListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
@@ -244,22 +244,18 @@ export type PartRecordAnswer = 'publish' | 'refuse' | 'restore';
 /**
  * A curator's answer about a serial site's parts, written on each part's
  * record in its site (ADR-0213): published, turned down, or taken back. The
- * parts are the ones whose list line one of the points `points` is (`points`
- * a `SELECT` of point ids, its parameters from `$2` on), on the place `lock`
- * holds: its own record or a record in it. The record answers for the whole
- * part, so each of its line points follows it, a duplicate the curator did
- * not name among them: the caller writes them in the same statement
- * (`answerPoints`, `experienceLocationWriter.ts`), which is why this is the
- * statement's text, a data-modifying `WITH` item, rather than a statement of
- * its own. `$1` is the place's id in the caller's statement. Only a record the answer is open on is written:
- * an unread one for a publish or a refusal, a turned down one for a take-back.
- * The statement answers each record it changed, as `(experience_id, whole_id)`.
+ * records are the ones `records` selects (a `SELECT` of record ids, its
+ * parameters from `$2` on), of the place `lock` holds: its own record in a
+ * whole or a record in it. Only a record the answer is open on is written: an
+ * unread one for a publish or a refusal, a turned down one for a take-back.
+ * Answers the records it changed.
  */
-export function partRecordAnswerSql(
-  _lock: LockedExperience,
+export async function answerPartRecords(
+  client: PoolClient,
+  lock: LockedExperience,
   answer: PartRecordAnswer,
-  points: string,
-): string {
+  records: { sql: string; params: unknown[] },
+): Promise<number[]> {
   const write = {
     publish: {
       set: "curation_state = 'verified', published_at = COALESCE(rec.published_at, NOW())",
@@ -274,12 +270,14 @@ export function partRecordAnswerSql(
       open: `NOT ${membershipAdmittedSql('rec')}`,
     },
   }[answer];
-  return `UPDATE ${MEMBERSHIPS} rec SET ${write.set}, updated_at = NOW()
+  const answered = await client.query<{ id: number }>(
+    `UPDATE ${MEMBERSHIPS} rec SET ${write.set}, updated_at = NOW()
       WHERE ${partRecordSql('rec')} AND (rec.whole_id = $1 OR rec.experience_id = $1) AND ${write.open}
-        AND EXISTS (SELECT 1 FROM experience_locations line
-                     WHERE line.experience_id = rec.experience_id AND is_part_line_point(line.id, rec.whole_id)
-                       AND line.id IN (${points}))
-      RETURNING rec.experience_id, rec.whole_id`;
+        AND rec.id IN (${records.sql})
+      RETURNING rec.id`,
+    [lock.id, ...records.params],
+  );
+  return answered.rows.map((row) => row.id);
 }
 
 /** A curator's answer to a crowded city: kept in the list, kept in the shadow (ADR-0180). */
@@ -587,10 +585,8 @@ export async function withdrawCuratorPartRecord(
 
 /**
  * Move the list line `from` holds in `whole` to `to` (#2527): the record of
- * World Heritage components, with its reference, its ordinal and the list's
- * name for the line, becomes `to`'s, and its gate follows `to`'s line points
- * (`refresh_part_record_gates()`, through the trigger on the record's place),
- * so the caller moves those points first, under the three places' locks.
+ * World Heritage components, with its reference, its ordinal, its gate and
+ * the list's view of the line, becomes `to`'s, under the three places' locks.
  * Thessaloniki's line "Rotunda", held by the Arch of Galerius and Rotunda,
  * moved to the Rotunda. Answers the record and its reference, or null where
  * `from` holds no line of `whole`.
@@ -747,7 +743,7 @@ export async function publishTypeOnMembership(
  * published from the moment it exists, since a person's judgement does not
  * depend on the source's gate. Under the token the manual create's own insert
  * hands back (`insertCuratedExperience`). Its id within the source is the
- * place's own `curator-<id>-<ts>` key, which no source listing can ever name,
+ * create's `curator-<id>-<ts>` key (`externalId`), which no source listing can ever name,
  * and it carries the type within the kind the curator gave (ADR-0084).
  * Answers the membership and its kind, which the create's log entry names.
  */
@@ -755,17 +751,17 @@ export async function insertManualMembership(
   client: PoolClient,
   lock: LockedExperience,
   sourceId: number,
+  externalId: string,
   type: string | null,
 ): Promise<{ id: number; kindId: number }> {
   const inserted = await client.query<{ id: number; kind_id: number }>(`
     INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
     VALUES (
-      $1, (SELECT kind_id FROM experience_sources WHERE id = $2), $2,
-      (SELECT external_id FROM experiences WHERE id = $1),
-      $3, 'verified', NOW()
+      $1, (SELECT kind_id FROM experience_sources WHERE id = $2), $2, $3,
+      $4, 'verified', NOW()
     )
     RETURNING id, kind_id
-  `, [lock.id, sourceId, type]);
+  `, [lock.id, sourceId, externalId, type]);
   return { id: inserted.rows[0].id, kindId: inserted.rows[0].kind_id };
 }
 
@@ -780,11 +776,12 @@ export async function insertManualMembership(
  *
  * Its id within the source is a Wikidata item the place already carries on
  * another membership, so a run of the kind's source that later lists the item
- * writes this membership rather than a second one. A place with none keeps
- * its own key where that key fits the source's scheme or is a curator's, and
- * otherwise takes a curator's key of its own (`curator-<curator>-<ms>`, as a
- * manual create's is): the place's own key may be another source's id, a World
- * Heritage number or a part's, which the record's scheme refuses (ADR-0198).
+ * writes this membership rather than a second one. A place with none takes
+ * another of its records' keys where that key fits the source's scheme or is
+ * a curator's, and otherwise a curator's key of its own
+ * (`curator-<curator>-<ms>`, as a manual create's is): a record's key may be
+ * another source's id, a World Heritage number or a part's reference, which
+ * the record's scheme refuses (ADR-0198).
  * Another place of the source holding that item is the unique violation the
  * handler answers.
  */
@@ -805,10 +802,11 @@ export async function insertCuratorKindMembership(
         (SELECT other.external_id FROM ${MEMBERSHIPS} other
           WHERE other.experience_id = $1 AND other.external_id ~ '^Q[0-9]+$'
           ORDER BY other.id LIMIT 1),
-        (SELECT e.external_id FROM experiences e
-          WHERE e.id = $1
-            AND (source_id_fits_scheme((SELECT s.id_scheme FROM experience_sources s WHERE s.id = $2), e.external_id)
-                 OR source_id_fits_scheme('curator', e.external_id))),
+        (SELECT other.external_id FROM ${MEMBERSHIPS} other
+          WHERE other.experience_id = $1 AND ${kindRecordSql('other')}
+            AND (source_id_fits_scheme((SELECT s.id_scheme FROM experience_sources s WHERE s.id = $2), other.external_id)
+                 OR source_id_fits_scheme('curator', other.external_id))
+          ORDER BY other.id LIMIT 1),
         $4::text
       ),
       $3::text, 'admitted',

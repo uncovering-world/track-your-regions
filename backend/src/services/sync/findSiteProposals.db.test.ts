@@ -24,10 +24,9 @@ const WORKS = {
 
 async function place(id: number, name: string, lon: number, lat: number, kindName: string, type: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1::int, s.id, 'Q' || $1::text || '001', $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)
-       FROM experience_sources s JOIN experience_kinds k ON k.id = s.kind_id WHERE k.name = $5 LIMIT 1`,
-    [id, name, lon, lat, kindName],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, type)

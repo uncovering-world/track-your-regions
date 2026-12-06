@@ -63,8 +63,8 @@ describe('places no kind offers that hold a famous work no kind shows (#1821)', 
   it('leaves out a venue offered under another key, identified by its item in the registry', async () => {
     // As a World Heritage site is: its membership keyed by its listing, its item an identifying registry row.
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 2, 'Q9972001', 'Beinecke Library (fixture)', ST_SetSRID(ST_MakePoint(-72.93, 41.31), 4326))`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Beinecke Library (fixture)', ST_SetSRID(ST_MakePoint(-72.93, 41.31), 4326))`,
       [LIBRARY_PLACE_ID],
     );
     await pool.query(
@@ -97,9 +97,9 @@ describe('places no kind offers that hold a famous work no kind shows (#1821)', 
   it('leaves out a work offered as a place of its own', async () => {
     await venue(OWN_PLACE, 'Statue of Liberty', 150);
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 3, $2, 'Statue of Liberty', ST_SetSRID(ST_MakePoint(-74.04, 40.69), 4326))`,
-      [OWN_PLACE_ID, OWN_PLACE],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Statue of Liberty', ST_SetSRID(ST_MakePoint(-74.04, 40.69), 4326))`,
+      [OWN_PLACE_ID],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, published_at)

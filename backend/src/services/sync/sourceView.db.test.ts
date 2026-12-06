@@ -61,15 +61,19 @@ async function views(): Promise<Record<number, { name: string; image: string; lo
 }
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = ANY($2::text[])', [CATHEDRAL, [QID, WHC]]);
+  await pool.query(
+    `DELETE FROM experiences WHERE id = $1
+        OR id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($2::text[]))`,
+    [CATHEDRAL, [QID, WHC]],
+  );
 }
 
 /** The place, with both memberships, as `state` says a reader may see it. */
 async function seed(state: 'pending' | 'auto'): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Cologne Cathedral', ST_SetSRID(ST_MakePoint(6.9583, 50.9413), 4326))`,
-    [CATHEDRAL, worship, QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Cologne Cathedral', ST_SetSRID(ST_MakePoint(6.9583, 50.9413), 4326))`,
+    [CATHEDRAL],
   );
   await pool.query(
     `INSERT INTO source_records

@@ -8,7 +8,7 @@ import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienc
  * identifier registry and the place's lock, which only the database answers.
  *
  * The fixture is the Ajanta Caves as the World Heritage run leaves them: a
- * published site of one point whose one item the registry holds as
+ * published site of no parts whose one item the registry holds as
  * identifying. A Places of worship run then reads that item, as it did before
  * a copy was folded into the site after every run. Ids and items are the
  * fixture's own, deleted before and after.
@@ -47,6 +47,10 @@ const params = (sourceId: number, externalId: string, overrides: Partial<Experie
 });
 
 async function clear(): Promise<void> {
+  // A site's parts first: they are places of their own.
+  await pool.query(
+    'DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[]))', [[AJANTA, SERIAL]],
+  );
   await pool.query(
     `DELETE FROM experiences WHERE id = ANY($1::int[])
         OR id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($2::text[]))`,
@@ -55,30 +59,37 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM workbench.wikidata_redirects WHERE source = ANY($1::text[]) OR target = ANY($1::text[])', [ITEMS]);
 }
 
-/** A published World Heritage site with these points, its items on its membership. */
-async function site(id: number, ref: string, items: string[], points: { lon: number; lat: number }[]): Promise<void> {
+/**
+ * A published World Heritage site standing at `at`, its items on its
+ * membership; a serial one is made of `parts`, each a place standing at its
+ * list line with its record in the site.
+ */
+async function site(
+  id: number, ref: string, items: string[], at: { lon: number; lat: number }, parts: { lon: number; lat: number }[] = [],
+): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Ajanta Caves', ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [id, heritage, ref, points[0].lon, points[0].lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, 'Ajanta Caves', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    [id, at.lon, at.lat],
   );
-  const membership = (await pool.query<{ id: number }>(
+  await pool.query(
     `INSERT INTO source_records
        (experience_id, kind_id, source_id, external_id, wikidata_items, curation_state, published_at,
         reported_name, reported_location)
      SELECT $1, kind_id, id, $3, $4, 'auto', NOW(), 'Ajanta Caves', ST_SetSRID(ST_MakePoint($5, $6), 4326)
-       FROM experience_sources WHERE id = $2
-     RETURNING id`,
-    [id, heritage, ref, items, points[0].lon, points[0].lat],
-  )).rows[0].id;
-  for (const [n, point] of points.entries()) {
-    const location = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, external_ref, ordinal, location)
-       VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)) RETURNING id`,
-      [id, `${ref}-${n + 1}`, n + 1, point.lon, point.lat],
+       FROM experience_sources WHERE id = $2`,
+    [id, heritage, ref, items, at.lon, at.lat],
+  );
+  for (const [n, part] of parts.entries()) {
+    const line = `${ref}-${String(n + 1).padStart(3, '0')}`;
+    const place = (await pool.query<{ id: number }>(
+      `INSERT INTO experiences (name, location) VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+      [`Ajanta Caves (${line})`, part.lon, part.lat],
     )).rows[0].id;
     await pool.query(
-      'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [location, membership],
+      `INSERT INTO source_records
+         (experience_id, whole_id, source_id, external_id, curation_state, published_at, reported_location, listing_ordinal)
+       VALUES ($1, $2, 10, $3, 'auto', NOW(), ST_SetSRID(ST_MakePoint($4, $5), 4326), $6)`,
+      [place, id, line, part.lon, part.lat, n + 1],
     );
   }
 }
@@ -100,7 +111,7 @@ beforeEach(async () => {
   heritage = id('UNESCO World Heritage Sites');
   worship = id('Places of worship');
   archaeology = id('Archaeology');
-  await site(AJANTA, '9980', [ITEM], [AJANTA_POINT]);
+  await site(AJANTA, '9980', [ITEM], AJANTA_POINT);
 });
 
 afterAll(async () => {
@@ -159,7 +170,7 @@ describe('a run finds the place its item identifies (ADR-0143 decision 3)', () =
   });
 
   it('creates a place where the item only refers to one: a serial site\'s items name its parts', async () => {
-    await site(SERIAL, '9984', [SERIAL_ITEM], [AJANTA_POINT, { lon: 75.71, lat: 20.56 }]);
+    await site(SERIAL, '9984', [SERIAL_ITEM], AJANTA_POINT, [AJANTA_POINT, { lon: 75.71, lat: 20.56 }]);
     const outcome = await upsertExperienceRecord(params(worship, SERIAL_ITEM), { syncLogId: null });
     expect(outcome.experienceId).not.toBe(SERIAL);
     expect(outcome.changeSet.changeType).toBe('created');

@@ -93,15 +93,12 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (c
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_curated_fields_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_curated_fields_check CHECK (curated_fields <@ ARRAY[
     'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger']::varchar[]);
-ALTER TABLE experience_locations DROP CONSTRAINT IF EXISTS experience_locations_curated_fields_check;
-ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_curated_fields_check CHECK (curated_fields <@ ARRAY[
-    'name', 'location']::varchar[]);
 
 -- What one run did to one object (ADR-0020, ADR-0026): a place created, changed, held, gone,
 -- returned, failed or filtered out, written once and never rewritten. A run that left a place as it
 -- stood writes no row, or every UNESCO run would write a row per site. The row names the membership
 -- the run read the object as (record_id, ADR-0225 decision 3), where it has one: a filtered
--- candidate the kind never took in has none. What the object holds that moved (its points, a
+-- candidate the kind never took in has none. What the object holds that moved (its list lines, a
 -- museum's works) is in contents, keyed by kind (ADR-0026 decision 4); each changed part's fields
 -- carry their own flags and, on a held or claimed field, the run it was first proposed in
 -- (firstAsked, stamp_first_asked()). Writer: services/sync/changeRecorder.ts, which also moves a
@@ -314,11 +311,8 @@ CREATE TABLE IF NOT EXISTS experience_conflict_decisions (
 -- while the proposal is equal to the value answered, so a source that changes its mind asks again.
 -- Keyed by what the field is of (ADR-0225 decision 3, narrowing ADR-0038 decision 3): the place's own
 -- field by neither, a serial site's part by its record in the site (record_id, ADR-0213 decision 4),
--- so a line UNESCO renumbers or renames keeps its answer, a museum's work by the work
--- (treasure_id), and any other place's point by the point (location_id): Maman's casts in Bilbao,
--- Tokyo and London share the item Q180887 as their reference, and a curator's no to the name one
--- of them was proposed settles that cast alone. The point is the one the card opens and publishing
--- writes (recordedLocationSql). An answer about a fact of the place or a work is about the value,
+-- so a line UNESCO renumbers or renames keeps its answer, and a museum's work by the work
+-- (treasure_id). An answer about a fact of the place or a work is about the value,
 -- whichever kind's run proposed it (#1599): a no to the Apollo's made date AD 120 answers Archaeology's AD
 -- 120 too. The type within a kind is the membership's (ADR-0125), so its answer names the proposing
 -- source (source_id, set on the type alone): Manneken Pis's type answered for Public art answers no
@@ -331,8 +325,6 @@ CREATE TABLE IF NOT EXISTS experience_held_decisions (
     record_id integer CONSTRAINT experience_held_decisions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
     -- its key to treasures is added by db/init/06-works.sql, which creates the works after this file
     treasure_id integer,
-    location_id integer
-        CONSTRAINT experience_held_decisions_location_id_fkey REFERENCES experience_locations(id) ON DELETE CASCADE,
     field varchar(40) NOT NULL,
     answer varchar(10) NOT NULL CONSTRAINT experience_held_decisions_answer_check CHECK (answer IN ('published', 'refused')),
     -- Read off the locked proposal, never off the request.
@@ -341,10 +333,10 @@ CREATE TABLE IF NOT EXISTS experience_held_decisions (
         CONSTRAINT experience_held_decisions_source_id_fkey REFERENCES experience_sources(id) ON DELETE CASCADE,
     decided_by integer CONSTRAINT experience_held_decisions_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     decided_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT experience_held_decisions_one_object CHECK (num_nonnulls(record_id, treasure_id, location_id) <= 1),
+    CONSTRAINT experience_held_decisions_one_object CHECK (num_nonnulls(record_id, treasure_id) <= 1),
     -- The kind's fields (KIND_FIELDS in heldDecisions.ts) and nothing else name their source.
     CONSTRAINT experience_held_decisions_kind_source CHECK (
-        (source_id IS NOT NULL) = (field = 'type' AND num_nonnulls(record_id, treasure_id, location_id) = 0)),
+        (source_id IS NOT NULL) = (field = 'type' AND num_nonnulls(record_id, treasure_id) = 0)),
     CONSTRAINT experience_held_decisions_key
-        UNIQUE NULLS NOT DISTINCT (experience_id, record_id, treasure_id, location_id, field, source_id)
+        UNIQUE NULLS NOT DISTINCT (experience_id, record_id, treasure_id, field, source_id)
 );

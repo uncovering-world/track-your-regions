@@ -134,7 +134,7 @@ export function completionMessage(
   const verdict = finalStatus === 'success' ? 'Complete' : `Complete (${finalStatus})`;
   const skipped = (guards.withdrawal === null ? '' : `; withdrew nothing — ${guards.withdrawal}`)
     + (guards.admissionSweep === null ? '' : `; delisted nothing — ${guards.admissionSweep}`);
-  return `${verdict}: ${progress.created} created${castsCreatedPhrase(progress)}, ${progress.updated} updated, `
+  return `${verdict}: ${progress.created} created${createdPhrase(progress)}, ${progress.updated} updated, `
     + `${progress.unchanged} unchanged (${progress.held} held), ${progress.missing} missing, `
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
@@ -145,15 +145,33 @@ export function completionMessage(
 
 /**
  * Which of the places the run created are casts of a work cast more than once,
- * each a place of its own (#2790), and of how many works: "8 created (casts of
- * 3 works)", or "10 created (8 of them casts of 3 works)" beside other places.
- * Nothing where the run created no cast.
+ * each a place of its own (#2790), or parts of a serial site, one for each new
+ * line of its list (#2652), and of how many works or sites: "8 created (casts
+ * of 3 works)", "174 created (parts of 85 sites)", or "10 created (8 of them
+ * casts of 3 works)" beside other places. Nothing where the run created
+ * neither.
  */
-function castsCreatedPhrase(progress: Pick<SyncProgress, 'created' | 'castsCreated'>): string {
+function createdPhrase(progress: Pick<SyncProgress, 'created' | 'castsCreated' | 'partsCreated'>): string {
+  const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+  const kinds: Array<{ places: number; what: string }> = [];
   const casts = progress.castsCreated;
-  if (!casts || casts.places === 0) return '';
-  const castsOf = `${casts.places === 1 ? 'a cast' : 'casts'} of ${casts.works} ${casts.works === 1 ? 'work' : 'works'}`;
-  return casts.places === progress.created ? ` (${castsOf})` : ` (${casts.places} of them ${castsOf})`;
+  if (casts && casts.places > 0) {
+    kinds.push({
+      places: casts.places,
+      what: `${plural(casts.places, 'a cast', 'casts')} of ${casts.works} ${plural(casts.works, 'work', 'works')}`,
+    });
+  }
+  const parts = progress.partsCreated;
+  if (parts && parts.places > 0) {
+    kinds.push({
+      places: parts.places,
+      what: `${plural(parts.places, 'a part', 'parts')} of ${parts.sites} ${plural(parts.sites, 'site', 'sites')}`,
+    });
+  }
+  if (kinds.length === 0) return '';
+  if (kinds.length === 1 && kinds[0].places === progress.created) return ` (${kinds[0].what})`;
+  const each = kinds.map(kind => `${kind.places} of them ${kind.what}`);
+  return ` (${each.join(', ')})`;
 }
 
 /**

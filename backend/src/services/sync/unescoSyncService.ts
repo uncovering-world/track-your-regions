@@ -5,7 +5,7 @@
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
-import { writeExperienceLocations } from './locationWriter.js';
+import { writeComponentLines } from './componentLineWriter.js';
 import { capitalizedName, untypeset } from '@tyr/shared/labels';
 import { feedText } from './unescoText.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
@@ -506,26 +506,27 @@ async function upsertExperience(
     wikidataItems,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
-  // A preview writes nothing downstream either: points would belong to a row
+  // A preview writes nothing downstream either: lines would belong to a row
   // that was never touched.
   let contents: ContentsByKind | undefined;
+  let partsCreated = 0;
   if (!context.dryRun) {
-    // A site's components, until they are paired over their records (#2652);
-    // a site the list gives none keeps one point at its own coordinate, which
-    // the identifier registry reads its item by (`site-items`) until then.
-    const incoming = exp.locations.length > 0
-      ? exp.locations.map(loc => ({ name: loc.name, externalRef: loc.externalRef, lon: loc.lon, lat: loc.lat }))
-      : [{ name: null, externalRef: null, lon: exp.lon, lat: exp.lat }];
-    const written = await writeExperienceLocations(
-      experienceId, incoming, { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
+    // The site's list lines, as its records in World Heritage components
+    // (ADR-0198, ADR-0200); a site the list gives none holds no line.
+    const written = await writeComponentLines(
+      experienceId,
+      exp.locations.map(loc => ({ name: loc.name, ref: loc.externalRef, lon: loc.lon, lat: loc.lat })),
+      { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
     );
-    if (groundMoved || written.needsAssignment.length > 0 || written.unoffered > 0) {
+    if (groundMoved || written.placesMoved.length > 0 || written.delta.withdrawn.length > 0) {
       context.onLocationsChanged(experienceId);
     }
-    // The serial sites are here — hundreds of objects hold more than one point, and a
+    for (const place of written.placesMoved) context.onLocationsChanged(place);
+    // The serial sites are here — hundreds of sites hold more than one line, and a
     // component arriving or leaving is often the only thing a run changed about
     // one of them (ADR-0026).
     contents = { locations: written.delta };
+    partsCreated = written.partsCreated.length;
   }
 
   return {
@@ -537,6 +538,7 @@ async function upsertExperience(
     changeSet,
     returnedFromMissing,
     contents,
+    ...(partsCreated > 0 ? { partsCreated } : {}),
   };
 }
 
@@ -623,8 +625,8 @@ export function syncUnescoSites(
         facts, record, processed, result.experienceId, components,
         { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID }, credits,
       );
-      // A component's new picture or description is a change to a point the
-      // run already holds, reported with the points it wrote (ADR-0026).
+      // A component's new picture or description is a change to a part the
+      // run already holds, reported with the lines it wrote (ADR-0026).
       const locations = result.contents?.locations;
       if (changed.length > 0 && locations) {
         return { ...result, contents: { ...result.contents, locations: { ...locations, changed: [...locations.changed, ...changed] } } };

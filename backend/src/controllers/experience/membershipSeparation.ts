@@ -32,7 +32,7 @@
  * stays, with the relation and its list line. Its only kind may leave, since
  * the part is a place by its site's list: it is then a part like any other,
  * shown through its whole, named and placed for its line again
- * (`followTheirPoints`). The Archaeology side of a component of Ephesus, say,
+ * (`followTheirRecords`). The Archaeology side of a component of Ephesus, say,
  * if its item named another ruin: the site keeps its component.
  *
  * What keeps the two apart is the curator's word in the identifier registry
@@ -49,7 +49,7 @@ import {
   insertSeparatedExperience, lockExperience, lockPartsAndRegionKeys, returnSeparatedUnescoText, type LockedExperience,
 } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
-import { followTheirPoints } from '../../db/partFieldsWriter.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
@@ -157,7 +157,7 @@ async function stillClaimedBy(client: PoolClient, placeId: number, identifier: I
  * Why the membership cannot leave its place, or null where it can: a place's
  * only kind, unless its site's list makes it a place. For a part it also takes
  * the keys its row is written under once the kind has left
- * (`followTheirPoints`): before the first write, as a merge takes them
+ * (`followTheirRecords`): before the first write, as a merge takes them
  * (`db/locks.ts`).
  */
 async function claimOriginal(
@@ -237,8 +237,8 @@ export async function separateMembership(
     separatedId = separated.id;
     const moved = await moveWhatIsItsOwn(client, original, separated, membershipId, found.source_id);
     // A part with no kind of its own left is named and placed for its line again;
-    // one that still holds one is left alone (`followTheirPoints`).
-    if (found.is_part) await followTheirPoints(client, original, null);
+    // one that still holds one is left alone (`followTheirRecords`).
+    if (found.is_part) await followTheirRecords(client, original, null);
     // The curator's word that keeps the two apart (ADR-0144 decision 4): the
     // identifier is the new place's, and only refers to the original.
     const verdictWritten = identifier !== null && await stillClaimedBy(client, original.id, identifier);

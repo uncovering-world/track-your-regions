@@ -27,11 +27,10 @@ async function clear(): Promise<void> {
 
 beforeEach(async () => {
   await clear();
-  const source = await pool.query<{ id: number }>(`SELECT id FROM experience_sources WHERE name = 'Art Museums'`);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, metadata)
-     VALUES ($1, $2, 'Q32659', 'Altes Museum', ST_SetSRID(ST_MakePoint(13.3986, 52.5195), 4326), $3)`,
-    [PLACE, source.rows[0].id, { wikipediaUrl: 'https://en.wikipedia.org/wiki/Altes_Museum' }],
+    `INSERT INTO experiences (id, name, location, metadata)
+     VALUES ($1, 'Altes Museum', ST_SetSRID(ST_MakePoint(13.3986, 52.5195), 4326), $2)`,
+    [PLACE, { wikipediaUrl: 'https://en.wikipedia.org/wiki/Altes_Museum' }],
   );
   await pool.query(
     `INSERT INTO treasures (external_id, name, treasure_type, wikipedia_url)

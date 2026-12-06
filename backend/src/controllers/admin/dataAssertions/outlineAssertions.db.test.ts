@@ -69,8 +69,8 @@ let dig = 0;
 beforeEach(async () => {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, 'outline-fixture', 'Sites of Human Evolution at Mount Carmel (fixture)',
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Sites of Human Evolution at Mount Carmel (fixture)',
              ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
     [SITE],
   );
@@ -145,8 +145,8 @@ describe('a site OpenStreetMap only groups', () => {
 describe('a part whose own outline is too far to stand on (#2816)', () => {
   it('names the part, the object, how far it lies and both points, and not once a curator placed the part', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 1, 'part:9791', 'Kebara Cave (fixture)', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Kebara Cave (fixture)', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
       [PART],
     );
     const record = (await pool.query<{ id: number }>(

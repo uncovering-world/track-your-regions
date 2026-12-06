@@ -26,7 +26,8 @@ import {
 /**
  * The museums showing the treasure `find`, as a `FROM … WHERE` a caller
  * selects from: `sv` is the museum, `svk` its row's kind. The same rows are
- * the list's "shown at" and the count's evidence that the find is on view.
+ * the list's "shown at" and the count's evidence that the find is on view. `svm`
+ * is the membership that row is shown under, whose id names the building.
  */
 export function venuesShowingSql(find: string): string {
   return `FROM experience_treasures sl

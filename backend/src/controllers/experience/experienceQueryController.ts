@@ -25,7 +25,7 @@ import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
-import { wholeOfSql } from '../../db/placePoints.js';
+import { wholeOfSql } from '../../db/placeWholes.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
@@ -108,8 +108,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
   const result = await pool.query<ExperienceDetailRow>(`
     SELECT
       e.id,
-      e.source_id,
-      e.external_id,
+      src.source_id,
+      src.external_id,
       e.name,
       e.name_local,
       e.subtitle,
@@ -207,8 +207,10 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${placeTimeSql('e')} AS time,
       -- Every kind the place is offered in, none the primary one (#1245).
       ${placeKindsSql('e')} AS kinds,
-      -- The source that brought the row, beside the kind it is shown under:
-      -- a curator's screen names both (#819).
+      -- The source of the row's first record, its kinds' before any other, beside
+      -- the kind it is shown under: a curator's screen names both (#819). A place
+      -- belongs to no source (ADR-0084); a part no kind holds is named by its
+      -- line's record in its whole.
       s.name as source_name,
       s.description as source_description
     FROM experiences e
@@ -217,7 +219,10 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     ${rowKindJoinSql('e')}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
     ${rowKindJoinSql('pw', 'wm', 'wk')}
-    JOIN experience_sources s ON e.source_id = s.id
+    JOIN LATERAL (SELECT first_rec.source_id, first_rec.external_id FROM ${MEMBERSHIPS} first_rec
+                   WHERE first_rec.experience_id = e.id
+                   ORDER BY first_rec.kind_id IS NULL, first_rec.id LIMIT 1) src ON true
+    JOIN experience_sources s ON s.id = src.source_id
     WHERE e.id = $1
       -- A by-id read does not offer a *set* to go through, which is what the
       -- lost predicate protects, but it does still offer somewhere to go

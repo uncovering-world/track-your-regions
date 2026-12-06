@@ -23,16 +23,16 @@ vi.mock('../../services/sync/pairingAfterCommit.js', () => ({ pairingSettled: vi
 
 import { pool } from '../../db/index.js';
 import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
-import { admissionAnsweredSql, membershipAdmittedSql, membershipOfferedSql, placeOfferedSql } from '../../db/membership.js';
+import { admissionAnsweredSql, membershipAdmittedSql, membershipOfferedSql, partRecordSql, placeOfferedSql } from '../../db/membership.js';
 import {
-  linkedForReaderSql, offeredLinkSql, offeredLocationSql, venuesSql,
+  linkedForReaderSql, offeredLinkSql, partRecordShownSql, venuesSql,
 } from '../../db/readerPredicates.js';
+import { withdrawnPartRecordOpenSql } from './reviewQueuePredicates.js';
 import { CONTENTS_ROWS_SHOWN } from './reviewQueueContents.js';
-import { contentsTakeableSql, contentsWaitingSql, pointAskedUnreadSql } from './waitingCounts.js';
+import { contentsTakeableSql, contentsWaitingSql, partRecordsReachedSql } from './waitingCounts.js';
 import { ORPHANED_RUN_ERROR } from '../../services/sync/syncLogMarkers.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
-import { pointsShownSql } from '../../db/placePoints.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
 const getReviewQueue2 = routeAt(experienceCurationRoutes, '/review/queue', 'get');
@@ -132,7 +132,6 @@ describe('getReviewQueue', () => {
     expect(refusedSql).toContain("m.admission = 'refused'");
     // Every membership a rule refused, each in scope by its own source (#1264).
     expect(refusedSql).toMatch(/JOIN source_records m ON m\.experience_id = e\.id\s/);
-    expect(refusedSql).not.toContain('m.source_id = e.source_id');
     expect(refusedSql).toContain("jsonb_build_object('code', m.admission_code");
   });
 
@@ -163,7 +162,6 @@ describe('getReviewQueue', () => {
     // and narrowed by its own source (#1264), so another source's refusal does
     // not surface under this source's chip.
     expect(keptOutSql).toMatch(/JOIN source_records m ON m\.experience_id = e\.id\s/);
-    expect(keptOutSql).not.toContain('m.source_id = e.source_id');
   });
 
   it('returns the confirmed refusals under their own key', async () => {
@@ -342,7 +340,7 @@ describe('getReviewQueue', () => {
     const [heldSql] = callMatching("'held' AS kind");
     expect(heldSql).toContain("'curatedFields', loc.curated_fields");
     const [withdrawnSql] = callMatching("'withdrawn' AS kind");
-    expect(withdrawnSql).toContain("'curatedFields', el.curated_fields");
+    expect(withdrawnSql).toContain("'curatedFields', wpart.curated_fields");
     const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
     expect(answeredSql).toContain("'curatedFields', curated_fields");
   });
@@ -676,8 +674,8 @@ describe('getReviewQueue', () => {
     arrival: "'arrival' AS kind",
     missing: 'e.missing_since IS NOT NULL',
     held: "'held' AS kind",
-    contents: "el.curation_state = 'pending'",
-    withdrawn: 'el.missing_since IS NOT NULL',
+    contents: "'contents' AS kind",
+    withdrawn: "'withdrawn' AS kind",
     refused: "'refused' AS kind",
     conflicts: "'conflict' AS kind",
   } as const;
@@ -698,7 +696,6 @@ describe('getReviewQueue', () => {
     // admission are read off the membership, joined to the place — any
     // membership, one card each, in scope by its own source (#1264).
     expect(sql).toMatch(/JOIN source_records m ON m\.experience_id = e\.id\s/);
-    expect(sql).not.toContain('m.source_id = e.source_id');
     expect(sql).toContain('ca.source_id = m.source_id');
     expect(sql).toContain("m.curation_state = 'pending'");
     // A refused row is already invisible for a reason with its own card
@@ -725,7 +722,6 @@ describe('getReviewQueue', () => {
     // on the membership whose source's run made it, so two memberships hold two
     // runs' proposals and never one proposal twice.
     expect(sql).toMatch(/JOIN source_records m ON m\.experience_id = e\.id\s/);
-    expect(sql).not.toContain('m.source_id = e.source_id');
     expect(sql).toContain('ca.source_id = m.source_id');
     // jsonb_agg over an empty set returns NULL, and an empty card is worse than
     // none — on either half: the object's own held fields, or its parts'.
@@ -742,9 +738,7 @@ describe('getReviewQueue', () => {
     const sql = await capturedQueueSql('held');
     expect(sql).toContain('AS proposed_parts');
     expect(sql).toMatch(/ch\.contents/);
-    expect(sql).toMatch(/'locations'/);
     expect(sql).toMatch(/'treasures'/);
-    expect(sql).toMatch(/FROM experience_locations/);
     expect(sql).toMatch(/FROM treasures/);
     // A card whose only held field is a part's is still a card.
     // The object's half is a scalar subquery over the field rows, so the part half
@@ -831,34 +825,22 @@ describe('getReviewQueue', () => {
     expect(sql).toContain('e.missing_since IS NULL');
   });
 
-  it('counts a visible experience holding unread locations, and only unread ones', async () => {
+  it('counts a visible experience holding unread parts, and only unread ones', async () => {
     const sql = await capturedQueueSql('contents');
     // One card per membership holding unread rows it placed (#1290): the
     // membership is offered, so an arrival is the other card.
     expect(sql).toContain(contentsWaitingSql('e', 'm'));
-    // Anchored inside the points subquery rather than on the statement, because the
-    // same fragment is legitimately elsewhere in it: `offeredLocationSql` is what
-    // `contentsWaitingSql` composes too, and a `.toContain` over the whole text
-    // stayed green once already with the clause it was about deleted. Sliced rather
-    // than matched with a nested quantifier — the comment lines inside the subquery
-    // would need `(?:…)*`, which `security/detect-unsafe-regex` objects to, fairly,
-    // in a file whose other guards say a safety check must not itself backtrack.
-    const points = sql.slice(sql.indexOf(`FROM ${pointsShownSql('e.id', 'el')}`));
-    const where = points.slice(0, points.indexOf(') el'));
-    // A part's line point by its part's record, every other point by its own state (ADR-0213).
-    expect(where).toContain(`WHERE ${pointAskedUnreadSql('el')}`);
-    expect(where).toContain("el.missing_since IS NULL AND el.existence <> 'lost'");
-    expect(where).toContain("el.curation_state = 'pending'");
+    // A part is asked by its record in the whole (ADR-0213), the rows the
+    // count, the publish and the refusal reach too.
+    expect(sql).toContain(`WHERE rec.id IN (${partRecordsReachedSql('e.id', 'm.id', 'unread')})`);
   });
 
-  it('does not count a withdrawn or lost pending point as unread', async () => {
-    // Neither a point the source has stopped offering nor one a curator has
-    // declared gone from the world is "unread" in any sense a reader would
-    // notice: every reader-facing location read carries the same fragment, so
-    // publishing either changes nothing on screen. Both terms asserted, because
-    // the count that drops one of them would still pass on the other.
-    const sql = await capturedQueueSql('contents');
-    expect(sql).toContain("el.missing_since IS NULL AND el.existence <> 'lost'");
+  it('does not count a withdrawn or lost unread part as unread', async () => {
+    // Neither a line the list has stopped giving nor a part that no longer
+    // stands is "unread" in any sense a reader would notice: publishing either
+    // changes nothing on screen. Both terms asserted, because the count that
+    // drops one of them would still pass on the other.
+    expect(partRecordsReachedSql('e.id', 'm.id', 'unread')).toContain('pr.missing_since IS NULL AND pp.stands_today');
   });
 
   it('counts a treasure held by either its link or the work itself', async () => {
@@ -887,11 +869,11 @@ describe('getReviewQueue', () => {
     expect(sql.split('COUNT(*)::int AS total')).toHaveLength(3);
   });
 
-  it('cannot multiply locations by treasures, because neither is joined to the other', async () => {
+  it('cannot multiply parts by treasures, because neither is joined to the other', async () => {
     // They are independent one-to-many on the same experience, so joined side by
-    // side their rows are a product — 3 pending points and 12 pending works make
+    // side their rows are a product — 3 unread parts and 12 pending works make
     // 36. `COUNT(DISTINCT ...)` would absorb that; a list cannot, and would show
-    // each point twelve times. Aggregated in their own laterals the product has
+    // each part twelve times. Aggregated in their own laterals the product has
     // nowhere to form, which is a stronger promise than counting distinctly and is
     // asserted as such: no top-level join to either table.
     const sql = await capturedQueueSql('contents');
@@ -899,21 +881,11 @@ describe('getReviewQueue', () => {
     // the same product, and an assertion naming `LEFT JOIN` would have watched
     // the wrong keyword. Neither table is joined at all here — each is read
     // inside its own lateral — so the strings themselves must be absent.
-    // The points an object shows are read through `pointsShownSql` and
-    // `somePointShownSql`, whose own joins reach the points of the place's
-    // leaves, never a product.
-    // And the line points of the parts nobody has read (`pointAskedUnreadSql`),
-    // a set of point ids its own subquery reads, joined to nothing outside it.
-    const outside = sql
-      .replace(/JOIN experience_locations upl ON upl\.experience_id = upr\.experience_id/g, '')
-      .replace(/JOIN experience_locations (\w+)_of_leaf ON \1_of_leaf\.experience_id = \1_wl\.leaf_id/g, '')
-      .replace(/JOIN experience_locations (\w+) ON \1\.experience_id = \1_leaf\.leaf_id/g, '');
-    expect(outside).not.toContain('JOIN experience_locations');
-    expect(outside).not.toContain('JOIN experience_treasures');
-    // Three laterals: the points, the works, and the one point the held
-    // coordinate takes along — a scalar, one row per object, which cannot
-    // multiply anything.
-    expect(sql.split('CROSS JOIN LATERAL')).toHaveLength(4);
+    // The parts nobody has read are a set of record ids their own subquery
+    // reads, joined to nothing outside it.
+    expect(sql).not.toContain('JOIN experience_treasures');
+    // Two laterals: the parts and the works.
+    expect(sql.split('CROSS JOIN LATERAL')).toHaveLength(3);
   });
 
   it('excludes a refused row from the contents card', async () => {
@@ -962,63 +934,52 @@ describe('getReviewQueue', () => {
   });
 
   /**
-   * The eighth kind: a point the source stopped offering, waiting on a verdict
-   * (ADR-0026, #541).
+   * The eighth kind: a part whose line the list stopped giving, waiting on a
+   * verdict (ADR-0026, ADR-0216, #541).
    *
-   * One row per container, listing the points inside it, because the queue is a
+   * One row per container, listing the parts inside it, because the queue is a
    * list of objects and a serial site can lose two components in one run. The
-   * decision is per point — `POST /locations/:locationId/state` — which is the
+   * decision is per line — `POST /:id/part-records/:recordId/state` — which is the
    * same shape the gated `contents` card already has.
    */
-  it('asks about a point the source stopped offering', async () => {
+  it('asks about a line the list stopped giving, once', async () => {
     const sql = await capturedQueueSql('withdrawn');
 
-    expect(sql).toContain('el.missing_since IS NOT NULL');
-    // Only the points nobody has answered for. A verdict leaves `missing_since`
-    // standing (it is what keeps the point off the map), so without these two the
-    // card would come back for ever with the answer already recorded on it.
-    expect(sql).toContain("el.source_membership = 'present'");
-    expect(sql).toContain("el.existence = 'extant'");
+    expect(sql).toContain(withdrawnPartRecordOpenSql('wrec', 'wpart'));
+    const open = withdrawnPartRecordOpenSql('wrec', 'wpart');
+    expect(open).toContain('wrec.missing_since IS NOT NULL');
+    // Only the lines nobody has answered for. A verdict leaves `missing_since`
+    // standing, so without these two the card would come back for ever with
+    // the answer already recorded on it.
+    expect(open).toContain("wrec.source_membership = 'present'");
+    expect(open).toContain('wpart.stands_today');
   });
 
-  it('asks nothing about a point no reader ever saw', async () => {
-    const sql = await capturedQueueSql('withdrawn');
-
+  it('asks nothing about a part no reader ever saw', async () => {
     // The same reasoning ADR-0025 § 3.6 applies to an unread object: the card asks
-    // whether a place readers could see has gone, and about an arrival the gate never
-    // released there is no such fact. Reachable, not theoretical — a gated source can
-    // offer a point and withdraw it before anyone publishes it.
-    expect(sql).toContain("el.curation_state <> 'pending'");
+    // whether a part readers could see has gone, and about an arrival the gate never
+    // released there is no such fact.
+    expect(withdrawnPartRecordOpenSql('wrec', 'wpart')).toContain("wrec.curation_state <> 'pending'");
   });
 
-  it('leaves a held withdrawal out, because the run did not perform one', async () => {
-    const sql = await capturedQueueSql('withdrawn');
-
-    // A withdrawal waiting on its replacement has `missing_since IS NULL` — the
-    // point is still on the map — so it cannot reach this query at all. Asserted
-    // on the arrival's own column rather than trusting that: the pairing is what
-    // says a withdrawal is in flight, and a curator asked "did this go?" about a
-    // point they can still see has no true answer to give.
-    expect(sql).toContain('el.withdrawal_deferred_for_location_id');
-  });
-
-  it('does not offer a point that is itself on its way out as the replacement', async () => {
+  it('measures a replacement only against a line the list still gives', async () => {
     const sql = await capturedQueueSql('withdrawn');
 
     // `replacedMetres` is the difference between "gone" and "moved", and the card turns
-    // its whole sentence on it — including "readers never lost it". A deferral holds one
-    // departure per unread arrival, so a run that drops two points of one reference and
-    // offers a single arrival leaves the second one visible with an arrival pointing at
-    // it: offered by `offeredLocationSql`, metres away, and about to go. Measured as a
-    // replacement it makes the card promise a part the source stopped listing is still
-    // listed. It is the same departure paused.
-    const moved = sql.slice(sql.indexOf("'replacedMetres'"), sql.indexOf('ORDER BY el.missing_since'));
-    expect(moved).toContain('pausing.withdrawal_deferred_for_location_id = moved.id');
-    expect(moved).toContain('NOT EXISTS');
+    // its whole sentence on it. A line the list has dropped too, or an unread
+    // arrival nobody is shown yet, replaces nothing.
+    const moved = sql.slice(sql.indexOf("'replacedMetres'"), sql.indexOf('AS line'));
+    expect(moved).toContain('wnow.missing_since IS NULL');
+    // A withdrawn line's record holds no view, so the line is compared with
+    // its part, which keeps its name and pin.
+    expect(moved).toContain('name_match_key(wnow.reported_name) = name_match_key(wpart.name)');
+    expect(moved).toContain('ST_Distance(wpart.pin::geography, wnow.reported_location::geography)');
+    // And only a line whose part a reader is shown: the card says readers already see the new spot.
+    expect(moved).toContain(partRecordShownSql('wnow', 'wnow_part'));
   });
 
   it('says how much the object holds, on every kind', async () => {
-    // "A point of Berlin Modernism Housing Estates is gone" reads differently at one
+    // "A part of Berlin Modernism Housing Estates is gone" reads differently at one
     // part of seven and at the only part there was — and so does a proposed
     // description of one component, which is the case that found this (UNESCO 1239).
     // So it rides on the shared object-context fragment rather than on the two cards
@@ -1027,15 +988,12 @@ describe('getReviewQueue', () => {
     // case that asked for the count at all.
     for (const kind of ['arrival', 'missing', 'held', 'contents', 'withdrawn', 'conflicts', 'refused'] as const) {
       const sql = await capturedQueueSql(kind);
-      expect(sql, `${kind} lost the point count`).toContain('AS offered_locations');
-      // Both terms, because the count is what "made of N places" reads: written by
-      // hand it counted a point a curator had declared gone from the world.
-      expect(sql, `${kind}'s point count stopped using the shared predicate`)
-        .toMatch(/off\.missing_since IS NULL AND off\.existence <> 'lost'/);
-      // And a point is counted once while it moves: the unread replacement of a
-      // stored pin is the same place, not a second one (Ephesus, run 146).
-      expect(sql, `${kind} counts a moved point twice`)
-        .toMatch(/replaced\.id = off\.withdrawal_deferred_for_location_id\s+AND replaced\.missing_since IS NULL AND replaced\.existence <> 'lost' AND replaced\.merged_into_id IS NULL\)\)::int\s+AS offered_locations/);
+      expect(sql, `${kind} lost the part count`).toContain('AS offered_locations');
+      // The parts a reader is shown, whose lines the list still gives: the count
+      // is what "made of N places" reads.
+      expect(sql, `${kind}'s part count stopped using the shared predicate`)
+        .toContain(partRecordShownSql('off', 'off_part'));
+      expect(sql, `${kind} counts a dropped line`).toMatch(/off\.missing_since IS NULL\)::int\s+AS offered_locations/);
       expect(sql, `${kind} lost the works count`).toContain('AS counted_works_total');
       // The works count is what "N famous works" reads, and a link the source
       // has stopped placing here is not one the museum holds (ADR-0044).
@@ -1048,29 +1006,11 @@ describe('getReviewQueue', () => {
     }
   });
 
-  it('tells a moved point from an arrived one, and a work on show elsewhere from a new one', async () => {
-    // The card's two sentences turn on these: "1 point moved" rather than "1 new
-    // point" where the unread row replaces a stored pin (Ephesus, run 146), and
-    // "readers already see it in another list" where an unread link leads to a
-    // work on show in another museum (Boy with Thorn, the Capitoline Museums).
+  it('tells a work on show elsewhere from a new one', async () => {
+    // The card's sentence turns on it: "readers already see it in another list"
+    // where an unread link leads to a work on show in another museum (Boy with
+    // Thorn, the Capitoline Museums).
     const sql = await capturedQueueSql('contents');
-    // A pin a curator has declared gone is replaced by nothing: the arrival is
-    // then the object's point, and both the row and the count of places say so.
-    expect(sql).toMatch(/WHERE old\.id = el\.withdrawal_deferred_for_location_id\s+AND old\.missing_since IS NULL AND old\.existence <> 'lost' AND old\.merged_into_id IS NULL\) AS replaces/);
-    expect(sql).toContain('COUNT(*) FILTER (WHERE replaces IS NOT NULL)::int AS moved');
-    expect(sql).toContain('points.moved AS pending_moved_locations');
-    // And a move leads the capped list, so the card is sent the row it pairs
-    // with the object's coordinate unless more points moved than the cap holds.
-    // The point the held coordinate takes along leads, by the publish's own
-    // rule, then a move of a pin still offered; one whose pin a curator has
-    // declared gone replaces nothing the card could mark.
-    expect(sql).toContain('pair.id AS coordinates_move_point_id');
-    expect(sql).toMatch(/ORDER BY el\.id IS DISTINCT FROM pair\.id,\s+NOT EXISTS \(/);
-    expect(sql).toContain("cf.field = 'location' AND cf.held");
-    // Asked of the change row the publish reads, and of nothing a curator has
-    // claimed since: the publish skips a claimed field, and the point with it.
-    expect(sql).toMatch(/AND experience_id = e\.id\s+ORDER BY id DESC LIMIT 1\) AS held/);
-    expect(sql).toContain("AND NOT ('location' = ANY(e.curated_fields))");
     expect(sql).toContain('COUNT(*) FILTER (WHERE on_show_elsewhere)::int AS on_show');
     // On show means the reader's whole question, asked of another museum's link.
     expect(sql).toMatch(/shown\.experience_id <> e\.id\s+AND /);
@@ -1104,18 +1044,14 @@ describe('getReviewQueue', () => {
     expect(sql.split('AS counted_works_total')).toHaveLength(2);
   });
 
-  it('names each withdrawn point, rather than counting them', async () => {
+  it('names each withdrawn part, rather than counting them', async () => {
     const sql = await capturedQueueSql('withdrawn');
 
-    // The verdict is per point, so the card needs the id to send it to — and the
-    // name and reference to say which point it is about. Bilbao's is nameless,
-    // which is why the reference travels beside the name rather than instead of it.
+    // The verdict is per line, so the card needs the record to send it to — and
+    // the name and reference to say which part it is about.
     expect(sql).toContain('jsonb_agg');
-    expect(sql).toContain('el.external_ref');
-    expect(sql).toContain('el.id');
-    // The distance measures a replacement a reader can actually see: one that is
-    // itself withdrawn, or declared gone, replaces nothing.
-    expect(sql).toMatch(/moved\.missing_since IS NULL AND moved\.existence <> 'lost'/);
+    expect(sql).toContain("'recordId', wrec.id");
+    expect(sql).toContain("'externalRef', wrec.external_id");
   });
 
   it('excludes a refused or unread container from the withdrawal card', async () => {
@@ -1124,7 +1060,7 @@ describe('getReviewQueue', () => {
     // Same reasoning the other kinds carry: a refused row is already invisible for
     // a reason with its own card, and nobody has seen an unread one, so no point
     // inside it disappeared from in front of anyone.
-    expect(sql).toContain(placeOfferedSql('e'));
+    expect(sql).toContain("km.admission <> 'refused' AND km.curation_state <> 'pending'");
   });
 
   it('limits a curator to what their scope reaches on the withdrawal card too', async () => {
@@ -1219,37 +1155,24 @@ describe('getReviewQueue', () => {
   });
 
   describe('the withdrawals a curator has already answered', () => {
-    it('asks for the points whose verdict stands and which no reader can see', async () => {
+    it('asks for the lines whose verdict stands', async () => {
       await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
-      // Both halves of the criterion, and neither alone is it. A verdict stands —
-      // which is what there is to take back, and what no arm of `locationWriter`
-      // can produce, both columns being a curator's by the schema's own comment —
-      // and no reader-facing read shows the point, which is what makes this list
-      // the only way back rather than a second copy of the map. One whose verdict
-      // a run has since overtaken fails the second half and is on the map.
+      // A verdict stands — the record's listing former, or the part gone — and
+      // either keeps the part from every reader, which is what makes this list
+      // the only way back rather than a second copy of the map.
       const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
-      expect(answeredSql).toContain(
-        "(el.source_membership = 'former' OR el.existence = 'lost')");
-      expect(answeredSql).toContain(
-        `NOT (${offeredLocationSql('el')})`);
+      expect(answeredSql).toContain("(rec.source_membership = 'former' OR part.gone)");
     });
 
-    it('cannot show a point the card above is still asking about', async () => {
+    it('cannot show a line the card above is still asking about', async () => {
       await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
       // Disjoint by construction rather than by a guard: the waiting query wants
-      // both axes clean, this one wants either set. It has to be construction,
-      // because a point can be answered and then withdrawn *again* — a false
-      // alarm clears the flag, the source drops the point once more, and the run
-      // re-flags a row that already carries a decision date. Keyed on that date
-      // the same point would raise two cards at once, one of them with nothing on
-      // it to take back.
-      const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
+      // the listing present and the part standing, this one wants either not.
       const [waitingSql] = callMatching("'withdrawn' AS kind");
-      expect(waitingSql).toContain("el.source_membership = 'present'");
-      expect(waitingSql).toContain("el.existence = 'extant'");
-      expect(answeredSql).not.toContain('el.state_decided_at IS NOT NULL');
+      expect(waitingSql).toContain("wrec.source_membership = 'present'");
+      expect(waitingSql).toContain('wpart.stands_today');
     });
 
     it('carries no object-level guard, because it asks nothing', async () => {
@@ -1272,12 +1195,10 @@ describe('getReviewQueue', () => {
 
       // A curation act belongs to the region it was made in: the log endpoint
       // drops an act made by a curator of region B for a reader scoped only to A,
-      // and the conflict card takes the same care. `state_decided_by` carries no
-      // region and would name them anyway, which is why this reads the log.
+      // and the conflict card takes the same care.
       const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
       expect(answeredSql).toContain('experience_curation_log log');
       expect(answeredSql).toContain('log.region_id IN (SELECT id FROM curator_scoped_regions)');
-      expect(answeredSql).not.toContain('JOIN users u ON u.id = el.state_decided_by');
     });
 
     it('picks the newest verdict first and only then asks whether it can be named', async () => {
@@ -1287,21 +1208,23 @@ describe('getReviewQueue', () => {
       // difference is which act gets named. In the WHERE it returns the newest act this
       // reader may *see*; in the select list it returns the newest act, named or not.
       // Those differ exactly when the newest act is out of scope and an older one is
-      // not — and `decidedAt` and `note` come off `experience_locations`, which carries
-      // no region, so the WHERE form composed one sentence out of two acts: an earlier
-      // curator's name over a later curator's timestamp and words.
+      // not — and the WHERE form would compose one sentence out of two acts: an
+      // earlier curator's name over a later curator's timestamp and words.
       const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
       expect(answeredSql).toMatch(/SELECT CASE WHEN [\s\S]*? THEN u\.display_name END/);
-      // ...and the scope term appears once, so it cannot also still be narrowing the rows.
-      expect(answeredSql.split('log.region_id IS NULL')).toHaveLength(2);
+      // ...and the scope term sits only in the select list, once per column it
+      // names, so it cannot also still be narrowing the rows.
+      const verdict = answeredSql.slice(answeredSql.indexOf('LEFT JOIN LATERAL'), answeredSql.indexOf(') act ON TRUE'));
+      expect(verdict.split('log.region_id IS NULL')).toHaveLength(4);
+      expect(verdict.slice(verdict.indexOf('WHERE log.experience_id'))).not.toContain('log.region_id IS NULL');
     });
 
-    it('caps the points it lists, and says how many there are', async () => {
+    it('caps the lines it lists, and says how many there are', async () => {
       await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
       // Capped where the waiting card is not, and the difference is that this list only
-      // grows: a point enters when it is answered and leaves only if the verdict is taken
-      // back. On the catalogue's largest serial nomination, 758 points, an object worked
+      // grows: a line enters when it is answered and leaves only if the verdict is taken
+      // back. On the catalogue's largest serial nomination, 758 parts, an object worked
       // through over months would arrive as one card of hundreds of rows. The total sits
       // beside the list because a list without one is a silent cap — the module's own rule.
       const [answeredSql] = callMatching("'withdrawn-answered' AS kind");
@@ -1344,11 +1267,11 @@ describe('getReviewQueue', () => {
       await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
       const [sql] = callMatching("'contents-refused' AS kind");
-      expect(sql).toContain('el.refused_at IS NOT NULL');
+      expect(sql).toContain(`WHERE ${partRecordSql('rec')} AND NOT ${membershipAdmittedSql('rec')}`);
       expect(sql).toContain('et.refused_at IS NOT NULL');
-      // The mark alone. A refused part is always `pending`, and the withdrawn
+      // The verdict alone. A refused part is always `pending`, and the withdrawn
       // card asks for `curation_state <> 'pending'` — so a refused part the
-      // source then drops raises no card of its own, and an offered term here
+      // list then drops raises no card of its own, and a listed term here
       // would leave it on no screen at all with its answer unanswerable. The row
       // carries `missingSince` and says so instead.
       //
@@ -1357,8 +1280,8 @@ describe('getReviewQueue', () => {
       // elsewhere in this text — `objectContextSelectSql`'s `counted_works_total`
       // composes it — and a `.not.toContain` over the whole thing would be a guard
       // that can never fail.
-      const points = sql.slice(sql.indexOf(`FROM ${pointsShownSql('e.id', 'el')}`));
-      expect(points.slice(0, points.indexOf(') el'))).not.toContain(offeredLocationSql('el'));
+      const parts = sql.slice(sql.indexOf('FROM source_records rec'));
+      expect(parts.slice(0, parts.indexOf(') el'))).not.toContain('rec.missing_since IS NULL');
       const works = sql.slice(sql.indexOf('FROM experience_treasures et\n        JOIN treasures t'));
       expect(works.slice(0, works.indexOf(') t'))).not.toContain(offeredLinkSql('et'));
       expect(sql).toContain("'missingSince', missing_since");
@@ -1372,8 +1295,9 @@ describe('getReviewQueue', () => {
       // value for a whole transaction, so the instant is the join. Matching the ids
       // the log row carries would name nobody for the batch answer, which writes
       // its refusals without naming any — and that is the answer a run of a
-      // thousand arrivals is turned down by.
-      expect(sql).toContain('log.created_at = el.refused_at');
+      // thousand arrivals is turned down by. A part's record carries no mark of
+      // its own, so its act is the one whose `refusedRecordIds` name it.
+      expect(sql).toContain("act.details->'refusedRecordIds' @> to_jsonb(rec.id)");
       expect(sql).toContain('log.created_at = et.refused_at');
       expect(sql).toContain("log.action = ANY($");
       // Scoped in the select list, never in the WHERE: there it would pick the

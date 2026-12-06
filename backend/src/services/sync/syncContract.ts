@@ -181,6 +181,12 @@ export interface ProcessItemResult {
    * the run's line says they are casts (#2790).
    */
   castsCreated?: CreatedCast[];
+  /**
+   * How many parts of a serial site the item's write created, one for each
+   * line of the site's list no record held (#2652). Each is counted as
+   * created; the site's own row lists them among its added lines.
+   */
+  partsCreated?: number;
 }
 
 /** A cast's place a run created: its place, its key in the work, and the name of where it stands. */

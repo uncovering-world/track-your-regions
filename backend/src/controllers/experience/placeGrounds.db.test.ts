@@ -61,11 +61,7 @@ async function record(
 async function place(
   id: number, name: string, source: string, type: string | null, at: [number, number], state: 'auto' | 'pending' = 'auto',
 ): Promise<void> {
-  await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1::int, s.id, 'Q' || $1::text, $2, ${point(at[0], at[1])} FROM experience_sources s WHERE s.name = $3`,
-    [id, name, source],
-  );
+  await pool.query(`INSERT INTO experiences (id, name, location) VALUES ($1, $2, ${point(at[0], at[1])})`, [id, name]);
   await record(id, source, type, at, state);
 }
 
@@ -85,13 +81,8 @@ async function view(id: number, role: 'outline' | 'line', geom: string, source?:
   );
 }
 
-/** The place's point, standing in the fixture's region, and its place there as placement writes it of its ground. */
-async function standsInRegion(id: number, at: [number, number], region = REGION): Promise<void> {
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-     VALUES ($1::int, 'Point', 'Q' || $1::text, 1, ${point(at[0], at[1])}, 'auto')`,
-    [id],
-  );
+/** The place standing in the fixture's region, and its place there as placement writes it of its ground. */
+async function standsInRegion(id: number, region = REGION): Promise<void> {
   await pool.query(
     `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'point') ON CONFLICT DO NOTHING`,
     [id, region],
@@ -139,11 +130,11 @@ beforeEach(async () => {
   await record(FORTH, 'Bridges & engineering marvels', 'bridge', [-3.3875, 56.0005], 'pending');
   await view(FORTH, 'line', "ST_GeomFromText('MULTILINESTRING((-3.3884 55.9896, -3.3864 56.0127))', 4326)",
     'Bridges & engineering marvels');
-  await standsInRegion(FORTH, [-3.3875, 56.0005]);
+  await standsInRegion(FORTH);
   // The Great Belt's East Bridge waits in every kind: no visitor sees it, nor its deck.
   await place(GREAT_BELT, 'Great Belt East Bridge', 'Bridges & engineering marvels', 'bridge', [11.0300, 55.3360], 'pending');
   await view(GREAT_BELT, 'line', "ST_GeomFromText('MULTILINESTRING((10.9905 55.3291, 11.0889 55.3434))', 4326)");
-  await standsInRegion(GREAT_BELT, [11.0300, 55.3360]);
+  await standsInRegion(GREAT_BELT);
 });
 
 afterAll(async () => {
@@ -302,9 +293,9 @@ describe('the grounds a map reads for its view (ADR-0241)', () => {
   beforeEach(async () => {
     await pool.query(`INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Isfahan, Berlin and the Okavango')`, [VIEWED, WORLD_VIEW]);
     await pool.query(`INSERT INTO regions (id, world_view_id, name, parent_region_id) VALUES ($1, $2, 'Berlin', $3)`, [BERLIN, WORLD_VIEW, VIEWED]);
-    await standsInRegion(SQUARE, [51.6774, 32.6578], VIEWED);
-    await standsInRegion(OKAVANGO, [22.9, -19.3], VIEWED);
-    await standsInRegion(ISLAND, [13.3977, 52.5194], BERLIN);
+    await standsInRegion(SQUARE, VIEWED);
+    await standsInRegion(OKAVANGO, VIEWED);
+    await standsInRegion(ISLAND, BERLIN);
   });
 
   const ISFAHAN = { west: 51.6, south: 32.6, east: 51.8, north: 32.7 };

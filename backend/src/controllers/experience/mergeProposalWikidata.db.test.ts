@@ -44,23 +44,13 @@ async function clear(): Promise<void> {
 /** A published place whose membership knows it by its item, so the item claims its identity. */
 async function place(id: number, name: string, source: 'Places of worship' | 'Archaeology', lon: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326) FROM experience_sources s WHERE s.name = $6`,
-    [id, ITEM[id], name, lon, ISLAND.lat, source],
-  );
-  const membership = await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
-    [id, ITEM[id], source],
-  );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'auto') RETURNING id`,
-    [id, name, `fixture-${id}`, lon, ISLAND.lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, ISLAND.lat],
   );
   await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-    [point.rows[0].id, membership.rows[0].id],
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3`,
+    [id, ITEM[id], source],
   );
 }
 

@@ -7,15 +7,14 @@
  * them. Once the run has resolved a component to its Wikidata item (#1269), the
  * item's picture, its English description and its English article are the
  * part's own, written here on the part row (ADR-0156 decision 3) for the
- * points the run answers for — after the location writer, so the points exist
- * and are parted, and in a transaction of its own under the object's lock. The
+ * site's parts, found by their records in it — after the line writer, so the
+ * parts exist, and in a transaction of its own under the site's lock. The
  * item's English description is the one line under a name, which a place keeps
- * as its subtitle (#1795). A point that is no part — a site of one component, a
- * component standing for the whole site — is given nothing: the site shows its
- * own.
+ * as its subtitle (#1795). A line that is no part — a site of one component —
+ * is given nothing: the site shows its own.
  *
  * Through the gate as a field of a part (ADR-0037), narrowed by ADR-0089: on a
- * point a reader can already see, under a gated source, a value a reader sees
+ * part a reader can already see, under a gated source, a value a reader sees
  * stands and the run records the change as held, for the curator's card on the
  * site to publish; a field that held nothing is filled, since a reader sees
  * nothing there to protect — the site's own picture, said to be the site's. A
@@ -32,19 +31,19 @@
 import { jsonEquals } from '@tyr/shared/equality';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
-import { writePartFields, type PartField, type PartWrite } from '../../db/partFieldsWriter.js';
-import { publishedContentSql } from '../../db/readerPredicates.js';
+import {
+  COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipVisibleSql, partRecordSql, placeHoldsKindSql,
+} from '../../db/membership.js';
+import { writePartPlaceFields, type PartField, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
+import { claimedSql } from '../../db/claims.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { FieldChange } from './changeSet.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
 import type { ImageCredit } from './imageCredit.js';
-import type { LocationWriteRun } from './locationWriter.js';
 import type { ContentItemChange } from './types.js';
-import { pointItemClaimedSql, pointOfComponentSql, shownBySql } from '../../db/placePoints.js';
 
 /** What the source offers one component: a picture, the credit fetched for it, a subtitle and an article. */
-export interface PointContent {
+export interface ComponentContent {
   ref: string;
   imageUrl: string | null;
   /** The credit fetched for `imageUrl` this run, or null where none was fetched. */
@@ -57,7 +56,7 @@ export interface PointContent {
 
 /** One part the statement compared, with both sides of what it compared. */
 interface ContentRow {
-  point_id: number;
+  part_id: number;
   name: string | null;
   external_ref: string | null;
   claims: string[] | null;
@@ -89,10 +88,10 @@ const CLAIM: Record<PartField, string> = {
  * own where only the credit does. A part that holds a kind of its own is only
  * filled.
  */
-function decide(row: ContentRow): { changes: FieldChange[]; write: PartWrite['fields'] } {
+function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrite['fields'] } {
   const claims = new Set(row.claims ?? []);
   const changes: FieldChange[] = [];
-  const write: PartWrite['fields'] = {};
+  const write: PartPlaceWrite['fields'] = {};
   const imageChanges = !jsonEquals(row.old_image ?? null, row.new_image ?? null);
   const consider = (field: PartField, old: unknown, next: unknown, shown: boolean) => {
     if (jsonEquals(old ?? null, next ?? null)) return;
@@ -117,15 +116,15 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartWrite['fi
 }
 
 /**
- * Write each component's picture, credit, subtitle and article on the parts
- * this run answers for, matched by reference (case folded). Answers what it
- * changed or held, in the run's contents record's vocabulary, for the run to
- * report with the points it wrote.
+ * Write each component's picture, credit, subtitle and article on the site's
+ * parts, each found by its record in the site under the component's reference
+ * (case folded). Answers what it changed or held, in the run's contents
+ * record's vocabulary, for the run to report with the lines it wrote.
  */
-export async function writePointContents(
+export async function writeComponentContents(
   experienceId: number,
-  contents: readonly PointContent[],
-  run: LocationWriteRun,
+  contents: readonly ComponentContent[],
+  run: { sourceId: number; syncLogId: number | null },
 ): Promise<ContentItemChange[]> {
   if (contents.length === 0) return [];
   // A picture the run may not write is no picture (ADR-0043), and a credit
@@ -160,10 +159,11 @@ export async function writePointContents(
             AND jsonb_typeof(holder.metadata -> 'imageCredit') = 'object'
           ORDER BY holder.image_url, holder.id
        )
-       SELECT el.id AS point_id, el.name, el.external_ref, part.curated_fields AS claims,
+       SELECT DISTINCT ON (part.id) part.id AS part_id, rec.reported_name AS name, rec.external_id AS external_ref,
+              part.curated_fields AS claims,
               ${placeHoldsKindSql('part.id')} AS kinded,
               ((SELECT requires_curation FROM experience_sources WHERE id = $6)
-               AND ${publishedContentSql('el')}) AS gated_visible,
+               AND ${membershipVisibleSql('rec')}) AS gated_visible,
               NULLIF(part.image_url, '') AS old_image,
               CASE WHEN jsonb_typeof(part.metadata -> 'imageCredit') = 'object' THEN part.metadata -> 'imageCredit' END AS old_credit,
               NULLIF(part.subtitle, '') AS old_subtitle,
@@ -176,21 +176,19 @@ export async function writePointContents(
                    ELSE (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url)
               END AS new_credit,
               i.subtitle AS new_subtitle, i.article AS new_article
-         FROM experience_locations el
-         JOIN incoming i ON lower(el.external_ref) = lower(i.ref)
-         JOIN experiences part ON part.id = el.experience_id
-        WHERE ${shownBySql('el', 'ARRAY[$1::int]')} AND el.missing_since IS NULL AND el.merged_into_id IS NULL
-          AND ${pointOfComponentSql('el')}
-          -- A point whose item a curator chose (#1272) shows what that item
+         FROM ${MEMBERSHIPS} rec
+         JOIN incoming i ON lower(rec.external_id) = lower(i.ref)
+         JOIN experiences part ON part.id = rec.experience_id
+        WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
+          AND rec.missing_since IS NULL
+          AND EXISTS (SELECT 1 FROM experience_parts poc
+                       WHERE poc.part_id = part.id AND poc.whole_id = rec.whole_id AND poc.reason = 'component')
+          -- A line whose item a curator chose (#1272) shows what that item
           -- gives its part, written when it was chosen: the run's contents are
           -- read off the item its index resolves the reference to, which need
           -- not be that one.
-          AND NOT ${pointItemClaimedSql('el')}
-          AND (EXISTS (SELECT 1 FROM experience_location_placements mine
-                         JOIN ${MEMBERSHIPS} m ON m.id = mine.membership_id
-                        WHERE mine.location_id = el.id AND m.experience_id = $1 AND m.source_id = $6)
-               OR NOT EXISTS (SELECT 1 FROM experience_location_placements any_placement
-                               WHERE any_placement.location_id = el.id))`,
+          AND NOT ${claimedSql('rec', 'wikidata_items')}
+        ORDER BY part.id, rec.id`,
       [
         experienceId,
         offered.map(one => one.ref),
@@ -202,7 +200,7 @@ export async function writePointContents(
       ],
     );
     const decided = compared.rows.map(row => ({ row, ...decide(row) }));
-    await writePartFields(client, locked.lock, decided.map(({ row, write }) => ({ pointId: row.point_id, fields: write })));
+    await writePartPlaceFields(client, locked.lock, decided.map(({ row, write }) => ({ partId: row.part_id, fields: write })));
     const changed = decided
       .map(({ row, changes }) => ({ item: { name: row.name, ref: row.external_ref }, fields: changes }))
       .filter(entry => entry.fields.length > 0);

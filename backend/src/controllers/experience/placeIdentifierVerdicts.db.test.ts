@@ -9,7 +9,7 @@ import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
  * so what the registry then holds is decided in SQL.
  *
  * The fixture is a serial site of two parts that both carry the ensemble's
- * item on their points (the chapels of Saint Thaddeus carrying the monastery's
+ * item on their records in the site (the chapels of Saint Thaddeus carrying the monastery's
  * item), and a place of worship that carries that item on its membership.
  */
 
@@ -33,11 +33,10 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-async function place(id: number, source: { id: number }, externalId: string, name: string): Promise<void> {
+async function place(id: number, name: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(44.55, 39.09), 4326))`,
-    [id, source.id, externalId, name],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(44.55, 39.09), 4326))`,
+    [id, name],
   );
 }
 
@@ -83,22 +82,17 @@ beforeEach(async () => {
   curatorId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
-  await place(SITE, heritage, '9990', 'Monastery of Saint Thaddeus');
+  await place(SITE, 'Monastery of Saint Thaddeus');
   await membership(SITE, heritage, '9990');
   for (const [part, ref, name] of [[PART_A, '9990-001', 'The chapel'], [PART_B, '9990-002', 'The village']] as const) {
-    await place(part, heritage, ref, name);
+    await place(part, name);
     await pool.query(
-      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items)
-       VALUES ($2, $1, 10, $3, ARRAY[$4])`,
-      [SITE, part, ref, ENSEMBLE],
-    );
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(44.55, 39.09), 4326))`,
-      [part, name, ref],
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_name, reported_location)
+       VALUES ($2, $1, 10, $3, ARRAY[$4], $5, ST_SetSRID(ST_MakePoint(44.55, 39.09), 4326))`,
+      [SITE, part, ref, ENSEMBLE, name],
     );
   }
-  await place(CHURCH, worship, OWN, 'A church');
+  await place(CHURCH, 'A church');
   await membership(CHURCH, worship, OWN);
 });
 

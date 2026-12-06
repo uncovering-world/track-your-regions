@@ -9,7 +9,7 @@
 
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, membershipToAnswerSql, placeHoldsKindSql } from '../../db/membership.js';
-import { answeringPlaceOfSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 import { contentsMembershipToAnswerSql } from './waitingCounts.js';
 import type { UserRole } from '../../types/auth.js';

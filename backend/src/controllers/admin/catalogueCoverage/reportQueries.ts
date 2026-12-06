@@ -193,13 +193,17 @@ const EXPECTATIONS_SQL = `
    ORDER BY x.region_slug, x.source_count DESC, x.sitelinks DESC NULLS LAST, x.name`;
 
 /**
- * Every identifier a place is known by: its own `external_id`, each membership's
- * (a run finds a place by the id on its membership, ADR-0084), and the Wikidata
- * items a membership resolves a site to. A UNESCO-first place Archaeology knows
- * by its Wikidata item is found by either id. `own` says which is the place's own.
+ * Every identifier a place is known by: each membership's (a run finds a place
+ * by the id on its membership, ADR-0084), and the Wikidata items a membership
+ * resolves a site to. A UNESCO-first place Archaeology knows by its Wikidata
+ * item is found by either id. `own` marks the id of the place's first
+ * membership, the source that brought it.
  */
 const KNOWN_AS_SQL = `
-    SELECT e.id AS experience_id, e.external_id AS id, true AS own FROM experiences e
+    SELECT experience_id, id, own FROM (
+      SELECT DISTINCT ON (m.experience_id) m.experience_id, m.external_id AS id, true AS own
+        FROM ${MEMBERSHIPS} m WHERE ${kindRecordSql('m')}
+       ORDER BY m.experience_id, m.id) first_membership
     UNION
     SELECT m.experience_id, m.external_id, false FROM ${MEMBERSHIPS} m WHERE ${kindRecordSql('m')}
     UNION

@@ -56,17 +56,17 @@ async function inTransaction(body: (client: PoolClient, lock: (id: number) => Pr
   try {
     await client.query('BEGIN');
     await client.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT p.id, $2, p.qid, p.name, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326)
-         FROM jsonb_to_recordset($1::jsonb) AS p(id int, qid text, name text, lon float8, lat float8)`,
+      `INSERT INTO experiences (id, name, location)
+       SELECT p.id, p.name, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326)
+         FROM jsonb_to_recordset($1::jsonb) AS p(id int, name text, lon float8, lat float8)`,
       [JSON.stringify([
-        { id: LINCOLN_MEMORIAL, qid: 'Q9631001', name: 'Lincoln Memorial', lon: -77.0502, lat: 38.8893 },
-        { id: NEPTUNE_FOUNTAIN, qid: 'Q9632001', name: 'Neptune Fountain', lon: 13.4064, lat: 52.5192 },
-        { id: SHAHEED_MINAR, qid: 'Q9633001', name: 'Shaheed Minar', lon: 90.3958, lat: 23.7270 },
-        { id: BIG_VISHNU, qid: 'Q9634001', name: 'Garuda Wisnu Kencana statue', lon: 115.1664, lat: -8.8104 },
-        { id: INDIA_GATE, qid: 'Q9635001', name: 'India Gate', lon: 77.2295, lat: 28.6129 },
-        { id: GODIVA_STATUE, qid: 'Q9636001', name: 'Lady Godiva', lon: -1.5085, lat: 52.4081 },
-      ]), MONUMENTS],
+        { id: LINCOLN_MEMORIAL, name: 'Lincoln Memorial', lon: -77.0502, lat: 38.8893 },
+        { id: NEPTUNE_FOUNTAIN, name: 'Neptune Fountain', lon: 13.4064, lat: 52.5192 },
+        { id: SHAHEED_MINAR, name: 'Shaheed Minar', lon: 90.3958, lat: 23.7270 },
+        { id: BIG_VISHNU, name: 'Garuda Wisnu Kencana statue', lon: 115.1664, lat: -8.8104 },
+        { id: INDIA_GATE, name: 'India Gate', lon: 77.2295, lat: 28.6129 },
+        { id: GODIVA_STATUE, name: 'Lady Godiva', lon: -1.5085, lat: 52.4081 },
+      ])],
     );
     await body(client, async (id) => {
       const locked = await lockExperience(client, id);

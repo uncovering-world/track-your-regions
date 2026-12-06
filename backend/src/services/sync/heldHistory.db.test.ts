@@ -34,9 +34,9 @@ let recordId = 0;
 beforeEach(async () => {
   await pool.query('DELETE FROM experiences WHERE id = $1', [PLACE]);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, $2, 'Liverpool – Maritime Mercantile City (fixture)', ST_SetSRID(ST_MakePoint(-2.99, 53.4), 4326))`,
-    [PLACE, SITE],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Liverpool – Maritime Mercantile City (fixture)', ST_SetSRID(ST_MakePoint(-2.99, 53.4), 4326))`,
+    [PLACE],
   );
   recordId = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id)

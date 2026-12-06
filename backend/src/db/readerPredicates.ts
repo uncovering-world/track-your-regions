@@ -11,7 +11,7 @@
  * |---|---|---|
  * | `stands_today`, from the place's periods | does it still stand? | the world, and a curator's *lost* |
  * | the membership's `admission` | does a kind accept it? | the kind's rule (ADR-0024) |
- * | `experience_locations.missing_since` | does its source still offer this point? | the source |
+ * | the membership's `missing_since` | does its source still list it? | the source |
  * | the membership's `curation_state` | has anyone looked at it? | a curator (ADR-0025) |
  *
  * Two of the four live on the place's membership in a kind since #822
@@ -41,9 +41,6 @@
  * An object carrying only `missing_since` — flagged by a run, not yet judged —
  * looks completely ordinary here. That is the point of leaving both verdicts to
  * a curator: a source outage must not change what anyone sees.
- *
- * One of an experience's *locations* is filtered on `missing_since` even so —
- * `offeredLocationSql` below says why the two are not the same question.
  *
  * `curation_state` is the fourth, and `publishedContentSql` below says why a
  * gated source's unread rows get their own predicate rather than reusing one
@@ -85,84 +82,6 @@ export function hideLostSql(alias = 'e'): string {
  */
 export function stoodPeriodSql(alias: string): string {
   return `${alias}.says = 'stood'`;
-}
-
-/**
- * Hides a point a curator judged `lost` (ADR-0026). `alias` is the
- * `experience_locations` alias. A point has no periods of its own: whether
- * the place stands is the place's (`hideLostSql`).
- */
-export function pointNotLostSql(alias = 'el'): string {
-  return `${alias}.existence <> 'lost'`;
-}
-
-/**
- * Hides a point the source has stopped offering. `alias` is the
- * `experience_locations` alias.
- *
- * A location's `missing_since` is read here where an experience's is not. A
- * withdrawn point is marked rather than deleted, because deleting it would take
- * the visit record with it through the cascade, and this fragment is what keeps
- * a marked row off every list and every map as if the run had removed it.
- * Nothing here is a verdict on the place; that question is still a curator's,
- * and the row is waiting for it.
- *
- * The line is not "visits are exempt", which would be the obvious reading and
- * is wrong. It runs between two kinds of statement:
- *
- * - **removing** what a reader asked to remove is unfiltered, because a record
- *   on a point they can no longer see could otherwise never be cleared. The
- *   lookup that resolves which experience a visit belonged to goes with it.
- * - **recording** a visit was unfiltered too, on the reasoning that a reader is
- *   acting on what they were just shown. ADR-0025 ended that: an id can be
- *   guessed, and under a gate the thing being hidden is the row's *existence*,
- *   so "they were shown it" stopped being an assumption the server may make and
- *   became one it has to check. A write that verifies nothing hands back a name
- *   and manufactures a record for a row nobody was offered — measured on this
- *   branch, `mark-all` then made a badge read *visited* while hiding a point the
- *   reader could see and had not been to. So the rule is now: **adding a claim
- *   requires the row to have been showable; removing one never does.**
- *   `offeredToReaderSql` and `linkedForReaderSql` are what "showable" means, in
- *   one place, because the writers that create these rows were each fixed once
- *   and each came back carrying a different subset of the predicates.
- *
- *   The class, not a list: **any statement that records a claim about a row and
- *   answers with something about that row** belongs here — a visit, a viewed
- *   work, a seen chip, and `markNewBadgesSeen`, which returns the ids it
- *   accepted and so confirms a row exists. A list of the writers invites the
- *   one it misses, which is why the rule is stated by shape.
- * - **what the system decides on their behalf** carries the filter: every read
- *   that puts a point on screen, the per-user visited status included, and
- *   equally the count that infers from what remains whether the
- *   experience-level record should go. Both unmark handlers therefore hold an
- *   unfiltered DELETE and a filtered count, which is not an inconsistency but
- *   this line drawn through one handler.
- *
- * The per-user visited status is the case that shows why: a component the source
- * moved is a withdrawal plus an insert — a coordinate merely rewritten inside ten
- * metres is not, since ADR-0027 — so leaving withdrawn rows in would put the same
- * place on screen twice and disagree with every other count of it.
- *
- * **`existence` joins it with the verdicts (ADR-0026).** A point a curator has
- * declared gone from the world must stay off the map even when the source starts
- * offering it again — and the source doing so is not hypothetical, it is the
- * flapping case of #543. Without this term the run's `returned` arm would clear
- * `missing_since`, and a demolished component would come back. It is the same pair
- * an experience already carries — `hideLostSql` beside the one-direction membership
- * restore — so the two layers answer the two questions the same way: a listing is
- * evidence about the source's list, never about whether the thing still stands.
- *
- * `source_membership` is deliberately *not* here, exactly as it is not in an
- * experience's reads: `former` says the source stopped listing it, and hiding on
- * that would let a curator's reading of a list remove a place that is still there.
- * What keeps a `former` point off the map is its `missing_since`, which the verdict
- * leaves standing.
- *
- * A point folded into another place's point by a merge (`merged_into_id`, ADR-0086)
- * is that point now, and is offered once, as it.
- */
-export function offeredLocationSql(alias = 'el'): string {
-  return `${alias}.missing_since IS NULL AND ${pointNotLostSql(alias)} AND ${alias}.merged_into_id IS NULL`;
 }
 
 /**
@@ -252,14 +171,11 @@ export function readableByIdSql(maySeeExpr: string, alias = 'e'): string {
   return `((${maySeeExpr} AND ${held}) OR ${placeOrPartOfferedSql(alias)})`;
 }
 
-/** A point a reader is shown: offered, and read or published unread. */
-export const shownPointSql = (el: string): string => `${offeredLocationSql(el)} AND ${publishedContentSql(el)}`;
-
 /**
  * A part of a serial site a reader may be sent to (ADR-0100 decision 2): it
  * carries no membership for its whole's kind, so it is offered where its whole
- * is offered and its own point is one a reader may be shown — the Temple of
- * Karnak while Ancient Thebes is offered and UNESCO still lists the temple.
+ * is offered and it has a pin a reader may be shown — the Temple of Karnak
+ * while Ancient Thebes is offered and UNESCO still lists the temple.
  *
  * Composed into the by-id reads and the claims a reader records about one
  * place, never into a set: a part is reached through its whole, and no list,
@@ -273,7 +189,7 @@ export const shownPointSql = (el: string): string => `${offeredLocationSql(el)} 
  * part until a curator answers (ADR-0216). A part no record places in its
  * whole, one a Wikidata statement made, is shown by its pin alone. And a part
  * no source has a read record of is not shown (`partReadSql`): an arrival a
- * curator named a part before anyone passed it waits, as its point did.
+ * curator named a part before anyone passed it waits.
  */
 export function partOfferedSql(alias = 'e'): string {
   return `EXISTS (SELECT 1 FROM experience_parts po
@@ -356,8 +272,8 @@ export function placeClaimableSql(alias = 'e'): string {
 }
 
 /**
- * Has anyone looked at this row? — asked of a content row — a location, a
- * treasure link, a treasure — rather than of the experience that holds it,
+ * Has anyone looked at this row? — asked of a content row — a treasure link,
+ * a treasure — rather than of the experience that holds it,
  * whose unread half `placeOfferedSql` asks through its
  * memberships (ADR-0025).
  *
@@ -373,69 +289,36 @@ export function publishedContentSql(alias: string): string {
 }
 
 /**
- * Everything that must be true of a location before a reader may claim a visit
- * to it: the catalogue accepts its experience, a curator has passed that
- * experience, the source still offers the point, and a curator has passed the
- * point.
- *
- * Composed rather than left to each call site, and the reason is a measurement
- * rather than taste: the four writers that create these rows were each fixed
- * once during ADR-0025's review, and three of them came back carrying three of
- * the four predicates — a different one missing each time. Four separate calls
- * invite three. One call cannot be partly written.
- *
- * The **experience's** standing is deliberately absent, matching the by-id reads:
- * a place that no longer stands is still somewhere a traveller went, and the record
- * of having been there is the one thing that outlives it.
- *
- * A **point's** own `existence` does appear, since ADR-0026, because it arrives
- * inside `offeredLocationSql` — and the two are not the same claim. The exemption
- * above is about the object a visit is remembered against; this is about whether a
- * component is somewhere a reader may be sent, and a curator who has said a
- * component is demolished has answered that. The visit is untouched either way:
- * removing one runs unfiltered, as the note on that fragment sets out.
- */
-export function offeredToReaderSql(experienceAlias = 'e', locationAlias = 'el'): string {
-  return [
-    placeOfferedSql(experienceAlias),
-    offeredLocationSql(locationAlias),
-    publishedContentSql(locationAlias),
-  ].join(' AND ');
-}
-
-/**
- * Membership a reader can see: a point of the place that this reader may be
- * shown lies in this region, or a curator put the place here by hand.
+ * Membership a reader can see: something of the place that this reader may
+ * be shown lies in this region, or a curator put the place here by hand.
  * `membershipAlias` is the `experience_regions` alias.
  *
  * The row says so itself (`listing`, ADR-0197). Placement writes a place's rows
- * from every offered point it shows, unread ones included, on purpose: ADR-0025
- * decision 5 holds contents by writing them invisible rather than by withholding
- * them, and a `pending` point that went unplaced would leave the region curator
- * who has to answer for it with an empty queue. `refresh_place_regions()` marks
- * each row with whether a point a reader may be shown is what put it there
- * (`offered`), the same pair every reader-facing read of a point carries
- * (`offeredLocationSql`, `publishedContentSql`), so a region's read asks the
- * row rather than walking the place's points into the point rows for each.
+ * from all its ground, a serial site's unread parts included, on purpose:
+ * ADR-0025 decision 5 holds contents by writing them invisible rather than by
+ * withholding them, and an unread part that went unplaced would leave the
+ * region curator who has to answer for it with an empty queue.
+ * `refresh_place_regions()` (`db/init/09-placement.sql`) marks each row with
+ * whether a holder a reader may be shown is what put it there (`offered`), so
+ * a region's read asks the row rather than walking the place's parts.
  *
  * Malta's Ċentrali is the shape of it. The Megalithic Temples are six temples
  * across four of Malta's five regions, and Ċentrali is the one they are not in.
  * Let a gated run add a seventh component there: placement gives the site a row
  * in Ċentrali, marked `scope` while the component is unread, so the region's
  * list leaves the site out until a curator publishes the temple, and the
- * publish turns the row `offered` (the trigger on the point's state). A list
- * entry with no pin never forms. A place none of whose points a reader may see
+ * publish turns the row `offered`. A place nothing of which a reader may see
  * is `fallback` everywhere, listed for curators only.
  *
  * A **manual** row is always `offered` (a check on the table): a curator adding
- * a place to a region is saying it belongs here, which is how a place whose only
- * point falls just outside the boundary (#469) or lies offshore (#470) reaches a
+ * a place to a region is saying it belongs here, which is how a place whose
+ * pin falls just outside the boundary (#469) or lies offshore (#470) reaches a
  * region's list at all. The remedy for such a claim that should not stand is
  * `removeExperienceFromRegion`, which deletes a row of either type.
  *
  * The curator's side reads every row: the queue's own scope reads
  * (`experienceScope.ts`, `reviewQueueContext.ts`, `publishWaitingController.ts`)
- * read the place's rows whatever they say, which is what puts the unread point
+ * read the place's rows whatever they say, which is what puts the unread part
  * in front of the curator who is being asked about it.
  */
 export function readerRegionMembershipSql(membershipAlias = 'er'): string {
@@ -449,7 +332,7 @@ export function readerRegionMembershipSql(membershipAlias = 'er'): string {
  * rather than listing region rows.
  *
  * Why the place and not the row: placement writes a place into every ancestor
- * of the region that holds its point, and the places waiting for a curator
+ * of the region that holds its ground, and the places waiting for a curator
  * too (ADR-0025 decision 5), so a large region holds several rows per place,
  * most of them for places no reader sees. Joined, the conditions on the place
  * itself (offered, crowded out, rejected) are asked once per row; asked of the
@@ -479,11 +362,11 @@ export function placedLinkSql(alias = 'et'): string {
  * Concert, stolen from the Gardner in 1990, is in the museum's "No longer
  * here", never among its works. `alias` is the `experience_treasures` alias.
  *
- * The treasures half of `offeredLocationSql` (ADR-0044): a run that saw enough
+ * A link the source's own list still gives (ADR-0044): a run that saw enough
  * of the works its museums hold marks the link of a work it now places elsewhere
  * or nowhere, and every reader-facing read of a museum's works carries this so
- * the work leaves the wall the run says it left. One term rather than a point's
- * two, because nobody declares a work gone from the world through its link —
+ * the work leaves the wall the run says it left. One term, because nobody
+ * declares a work gone from the world through its link —
  * the work is global and the link only says "here". A curator's widening of
  * the gate does not widen this: the mark is not an unread row waiting on a
  * verdict, it is the source's own list.
@@ -582,7 +465,7 @@ export function venuesSql(alias = 't'): string {
                     'id', venue.id,
                     'name', venue.name,
                     'kind', venue_kind.name,
-                    'externalId', venue.external_id,
+                    'externalId', venue_membership.external_id,
                     'onShow', ${linkedForReaderSql('venue', 'venues')} AND ${publishedContentSql(alias)}
                   ) ORDER BY venue.name, venue.id), '[]'::jsonb)
              FROM experience_treasures venues

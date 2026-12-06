@@ -3,10 +3,6 @@ import { pool } from '../../db/index.js';
 import { queryQueueKeys } from './reviewQueueKeys.js';
 import { queryQueueMap, queryQueueMapNames } from './reviewQueueMapController.js';
 import { getReviewQueue } from './reviewQueueController.js';
-import { publishUnderLock } from './publishController.js';
-import { refuseContentsUnderLock } from './curatorRefusalController.js';
-import { unrefuseContentsUnderLock } from './unrefuseContentsController.js';
-import { answerReviewRows } from './reviewAnswerController.js';
 import { answerAdmissionUnderLock, answerStateUnderLock } from './lifecycleController.js';
 import { reviewQueueQuerySchema } from '../../types/index.js';
 
@@ -57,9 +53,9 @@ beforeEach(async () => {
   );
   [adminId, curatorId] = users.rows.map(row => row.id);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
-    [PLACE, artSource, QID, NAME],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
+    [PLACE, NAME],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -76,17 +72,6 @@ afterAll(async () => {
 });
 
 const filters = (over: Record<string, unknown> = {}) => ({ q: NAME, sort: 'date' as const, limit: 25, ...over });
-
-/** Palazzo Nuovo, one of the museums' two palaces, arriving as a point nobody has read. */
-async function unreadPoint(): Promise<number> {
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, location, curation_state)
-     VALUES ($1, 'Palazzo Nuovo', ST_SetSRID(ST_MakePoint(12.48258, 41.89338), 4326), 'pending')
-     RETURNING id`,
-    [PLACE],
-  );
-  return point.rows[0].id;
-}
 
 async function membershipOf(source: number): Promise<number> {
   const result = await pool.query<{ id: number }>(
@@ -135,12 +120,11 @@ describe('a waiting question of each membership (#1264)', () => {
   });
 
   it('draws it on the map at the place, under the chips and the scope the list reads (#2477)', async () => {
-    await unreadPoint();
     const map = await queryQueueMap({ userId: adminId, isAdmin: true, selection: { q: NAME } });
-    // One marker for the place: its arrival and its unread palace are one waiting question.
+    // One marker for the place, at the place, asking its arrival.
     expect(map).toEqual({
       places: [{
-        placeId: PLACE, lon: 12.48278, lat: 41.89306, questions: [{ kind: 'waiting', subs: ['arrival', 'contents'] }],
+        placeId: PLACE, lon: 12.48278, lat: 41.89306, questions: [{ kind: 'waiting', subs: ['arrival'] }],
       }],
       unplaced: 0,
     });
@@ -156,7 +140,7 @@ describe('a waiting question of each membership (#1264)', () => {
     const regionOnly = await queryQueueMap({ userId: adminId, isAdmin: true, selection: { regionId: 2147483000 } });
     expect(regionOnly.places).toEqual([]);
 
-    // A curator of Archaeology alone is asked the arrival and not the art museum's unread palace.
+    // A curator of Archaeology alone is asked the arrival.
     await pool.query(
       `INSERT INTO curator_assignments (user_id, scope_type, source_id, assigned_by) VALUES ($1, 'source', $2, $3)`,
       [curatorId, archaeologySource, adminId],
@@ -193,314 +177,6 @@ describe('a waiting question of each membership (#1264)', () => {
     ]);
     const membership = await membershipOf(archaeologySource);
     expect(queue.arrivals[0].membership_id).toBe(membership);
-  });
-
-  it('names the membership readers see the place through on its unread contents', async () => {
-    await unreadPoint();
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-
-    const membership = await membershipOf(artSource);
-    expect(queue.contents).toEqual([
-      expect.objectContaining({ id: PLACE, kind_name: 'Art Museums', membership_id: membership }),
-    ]);
-  });
-
-  it('publishes an arrival under a second kind without releasing what the first is still asking about', async () => {
-    const point = await unreadPoint();
-
-    const outcome = await publishUnderLock(PLACE, adminId, null, { membershipId: await membershipOf(archaeologySource) });
-
-    expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result?.locationsPublished).toBe(0);
-    const state = await pool.query('SELECT curation_state FROM experience_locations WHERE id = $1', [point]);
-    expect(state.rows[0].curation_state).toBe('pending');
-  });
-
-  it('turns unread contents down beside another kind\'s arrival', async () => {
-    // The server's own pick for a place-keyed answer prefers a pending
-    // membership; the contents are answered through the one they belong to.
-    const point = await unreadPoint();
-
-    const outcome = await refuseContentsUnderLock(PLACE, adminId, null, {});
-
-    expect(outcome.refusal).toBeUndefined();
-    const state = await pool.query('SELECT refused_at FROM experience_locations WHERE id = $1', [point]);
-    expect(state.rows[0].refused_at).not.toBeNull();
-  });
-
-  it('asks the contents of the kind that placed them, before the kinds\' order', async () => {
-    // Both kinds visible, and the unread point is Archaeology's own: Art
-    // Museums comes first in the kinds' order, but the point is not its
-    // question.
-    const archaeology = await membershipOf(archaeologySource);
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE id = $1`,
-      [archaeology],
-    );
-    const point = await unreadPoint();
-    await pool.query(
-      'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [point, archaeology],
-    );
-
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-
-    expect(queue.contents).toEqual([
-      expect.objectContaining({ id: PLACE, kind_name: 'Archaeology', membership_id: archaeology }),
-    ]);
-  });
-
-  it('releases with an arrival the points it brought itself, and only those', async () => {
-    // Palazzo Nuovo placed by the Art Museums membership, Palazzo dei
-    // Conservatori by the Archaeology arrival: publishing the arrival takes
-    // its own point and leaves the other to the Art Museums question.
-    const art = await membershipOf(artSource);
-    const archaeology = await membershipOf(archaeologySource);
-    const artPoint = await unreadPoint();
-    const own = await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, location, curation_state)
-       VALUES ($1, 'Palazzo dei Conservatori', ST_SetSRID(ST_MakePoint(12.48247, 41.89272), 4326), 'pending')
-       RETURNING id`,
-      [PLACE],
-    );
-    await pool.query(
-      `INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2), ($3, $4)`,
-      [artPoint, art, own.rows[0].id, archaeology],
-    );
-
-    const outcome = await publishUnderLock(PLACE, adminId, null, { membershipId: archaeology });
-
-    expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result?.locationsPublished).toBe(1);
-    const states = await pool.query<{ id: number; curation_state: string }>(
-      'SELECT id, curation_state FROM experience_locations WHERE experience_id = $1', [PLACE],
-    );
-    const stateOf = Object.fromEntries(states.rows.map(row => [row.id, row.curation_state]));
-    expect(stateOf[own.rows[0].id]).not.toBe('pending');
-    expect(stateOf[artPoint]).toBe('pending');
-  });
-});
-
-describe('unread contents of each membership that placed them (#1290)', () => {
-  /** Both kinds visible: the Archaeology arrival published, so each run's rows are its own question. */
-  async function bothVisible(): Promise<{ art: number; archaeology: number }> {
-    const art = await membershipOf(artSource);
-    const archaeology = await membershipOf(archaeologySource);
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE id = $1`,
-      [archaeology],
-    );
-    return { art, archaeology };
-  }
-
-  async function placedPoint(name: string, membership: number): Promise<number> {
-    const point = await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, location, curation_state)
-       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.48247, 41.89272), 4326), 'pending') RETURNING id`,
-      [PLACE, name],
-    );
-    await pool.query(
-      'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-      [point.rows[0].id, membership],
-    );
-    return point.rows[0].id;
-  }
-
-  const pointStates = async () => {
-    const rows = await pool.query<{ id: number; curation_state: string; refused_at: Date | null }>(
-      'SELECT id, curation_state, refused_at FROM experience_locations WHERE experience_id = $1', [PLACE],
-    );
-    return Object.fromEntries(rows.rows.map(row => [row.id, { state: row.curation_state, refused: row.refused_at !== null }]));
-  };
-
-  it('asks each kind about the points its own run placed, one card each', async () => {
-    // The Capitoline Museums' new painting gallery is the Art Museums run's,
-    // the new find the Archaeology run's: two questions, each listing its own.
-    const { art, archaeology } = await bothVisible();
-    const painting = await placedPoint('Pinacoteca Capitolina', art);
-    const find = await placedPoint('Palazzo dei Conservatori finds', archaeology);
-
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-
-    const cards = queue.contents.map(card => ({
-      membership: card.membership_id, points: (card.pending_points ?? []).map(point => point.id),
-    }));
-    expect(cards).toEqual(expect.arrayContaining([
-      { membership: art, points: [painting] },
-      { membership: archaeology, points: [find] },
-    ]));
-    expect(cards).toHaveLength(2);
-  });
-
-  it('turns down and takes back through one kind the rows that kind placed, and no other', async () => {
-    const { art, archaeology } = await bothVisible();
-    const painting = await placedPoint('Pinacoteca Capitolina', art);
-    const find = await placedPoint('Palazzo dei Conservatori finds', archaeology);
-
-    const refused = await refuseContentsUnderLock(PLACE, adminId, null, { membershipId: archaeology });
-    expect(refused.refusal).toBeUndefined();
-    expect(refused.result?.locationsRefused).toBe(1);
-    let states = await pointStates();
-    expect(states[find].refused).toBe(true);
-    expect(states[painting]).toEqual({ state: 'pending', refused: false });
-
-    // Art Museums has nothing turned down to ask about again; Archaeology has.
-    const notArt = await unrefuseContentsUnderLock(PLACE, adminId, null, { membershipId: art });
-    expect(notArt.refusal?.status).toBe(409);
-    const back = await unrefuseContentsUnderLock(PLACE, adminId, null, { membershipId: archaeology });
-    expect(back.refusal).toBeUndefined();
-    states = await pointStates();
-    expect(states[find]).toEqual({ state: 'pending', refused: false });
-  });
-
-  it('asks a point both runs placed once, under the first kind, and the other kind\'s answer leaves it', async () => {
-    // Both runs placed the Palazzo Nuovo: it is the Art Museums question (first
-    // by the kinds' order), and a no through Archaeology reaches nothing.
-    const { art, archaeology } = await bothVisible();
-    const shared = await placedPoint('Palazzo Nuovo', art);
-    await pool.query(
-      'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [shared, archaeology],
-    );
-
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-    expect(queue.contents).toEqual([
-      expect.objectContaining({ membership_id: art, pending_points: [expect.objectContaining({ id: shared })] }),
-    ]);
-
-    const no = await refuseContentsUnderLock(PLACE, adminId, null, { membershipId: archaeology });
-    expect(no.refusal?.status).toBe(409);
-    expect((await pointStates())[shared]).toEqual({ state: 'pending', refused: false });
-  });
-
-  it('publishes through one kind the rows that kind placed, leaving the other kind its question', async () => {
-    const { art, archaeology } = await bothVisible();
-    const painting = await placedPoint('Pinacoteca Capitolina', art);
-    const find = await placedPoint('Palazzo dei Conservatori finds', archaeology);
-
-    const outcome = await publishUnderLock(PLACE, adminId, null, { contentsOnly: true, membershipId: art });
-
-    expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result?.locationsPublished).toBe(1);
-    const states = await pointStates();
-    expect(states[painting].state).not.toBe('pending');
-    expect(states[find].state).toBe('pending');
-  });
-
-  it('draws a point an arrival placed under the arrival, and a yes to both sections answers both', async () => {
-    // Archaeology still an arrival: its find is not the Art Museums question,
-    // and answering the two sections together lands both — the owner's is
-    // never "already answered" by the arrival's publish (#1290).
-    const art = await membershipOf(artSource);
-    const archaeology = await membershipOf(archaeologySource);
-    const painting = await placedPoint('Pinacoteca Capitolina', art);
-    const find = await placedPoint('Palazzo dei Conservatori finds', archaeology);
-
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-    expect(queue.contents).toEqual([
-      expect.objectContaining({ membership_id: art, pending_points: [expect.objectContaining({ id: painting })] }),
-    ]);
-
-    const answered = await answerReviewRows({
-      body: {
-        answer: 'accept',
-        rows: [
-          { kind: 'waiting', id: PLACE, membershipId: archaeology },
-          { kind: 'waiting', id: PLACE, membershipId: art },
-        ],
-      },
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    } as never);
-
-    expect(answered.refused).toEqual([]);
-    expect(answered.answered).toHaveLength(2);
-    const states = await pointStates();
-    expect(states[painting].state).not.toBe('pending');
-    expect(states[find].state).not.toBe('pending');
-  });
-
-  it('releases with an arrival only what its section drew, read before the arrival is offered', async () => {
-    // The reverse of the fixture: Archaeology readers see, Art Museums arrives.
-    // A point nothing placed is the Archaeology question before the click; Art
-    // Museums sorts first among the kinds, so once offered it would be asked
-    // through Art — the publish reads its reach before that, and leaves it.
-    // Written afresh: a membership's state never moves back to pending (ADR-0070).
-    await pool.query('DELETE FROM source_records WHERE experience_id = $1', [PLACE]);
-    await pool.query(
-      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-       SELECT $1, s.kind_id, s.id, $2, v.state, CASE WHEN v.state = 'auto' THEN NOW() END
-         FROM (VALUES ('Art Museums', 'pending'), ('Archaeology', 'auto')) AS v(source, state)
-         JOIN experience_sources s ON s.name = v.source`,
-      [PLACE, QID],
-    );
-    const art = await membershipOf(artSource);
-    const legacy = await unreadPoint();
-    const own = await placedPoint('Pinacoteca Capitolina', art);
-
-    const outcome = await publishUnderLock(PLACE, adminId, null, { membershipId: art });
-
-    expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result?.locationsPublished).toBe(1);
-    const states = await pointStates();
-    expect(states[own].state).not.toBe('pending');
-    expect(states[legacy].state).toBe('pending');
-  });
-
-  it('puts a refused arrival back with its own rows alone, leaving the other kind its question', async () => {
-    // Archaeology readers see the place; the Art Museums arrival was refused by
-    // its rule. Putting it back publishes what the arrival's section drew — its
-    // own point — and not the find the Archaeology run placed (#1290).
-    await pool.query('DELETE FROM source_records WHERE experience_id = $1', [PLACE]);
-    await pool.query(
-      `INSERT INTO source_records
-              (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, admission_code)
-       SELECT $1, s.kind_id, s.id, $2, v.state, CASE WHEN v.state = 'auto' THEN NOW() END, v.admission, v.reason
-         FROM (VALUES ('Art Museums', 'pending', 'refused', 'not-a-museum-class'), ('Archaeology', 'auto', 'admitted', NULL))
-              AS v(source, state, admission, reason)
-         JOIN experience_sources s ON s.name = v.source`,
-      [PLACE, QID],
-    );
-    const art = await membershipOf(artSource);
-    const archaeology = await membershipOf(archaeologySource);
-    const own = await placedPoint('Pinacoteca Capitolina', art);
-    const find = await placedPoint('Palazzo dei Conservatori finds', archaeology);
-
-    const outcome = await answerAdmissionUnderLock(PLACE, adminId, null, { decision: 'override', membershipId: art });
-
-    expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result?.locationsPublished).toBe(1);
-    const states = await pointStates();
-    expect(states[own].state).not.toBe('pending');
-    expect(states[find].state).toBe('pending');
-  });
-
-  it('keeps a point nothing placed with the kind that owned it before', async () => {
-    // A point from before placements were recorded: the first offered
-    // membership by the kinds' order, Art Museums, as before (#1264).
-    const { art } = await bothVisible();
-    const legacy = await unreadPoint();
-
-    const queue = await getReviewQueue({
-      query: reviewQueueQuerySchema.parse({ q: NAME }),
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    });
-
-    expect(queue.contents).toEqual([
-      expect.objectContaining({ membership_id: art, pending_points: [expect.objectContaining({ id: legacy })] }),
-    ]);
   });
 });
 

@@ -25,9 +25,9 @@ async function clear(): Promise<void> {
 
 async function place(id: number, name: string, admission: 'admitted' | 'refused', externalId = `Q${id}902`): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 2, $2, $3, ST_SetSRID(ST_MakePoint(16.36, 48.2), 4326))`,
-    [id, `${id}-fixture`, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(16.36, 48.2), 4326))`,
+    [id, name],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, published_at)

@@ -2,7 +2,7 @@
  * The lint rules that hold the catalogue's reads and writes to their one
  * spelling (#791, ADR-0069): a reader predicate is composed from
  * `db/readerPredicates.ts` or `db/membership.ts`, and `experiences`,
- * `experience_locations`, a venue's works, `regions` and a place's periods are
+ * a venue's works, `regions` and a place's periods are
  * written only by their writer modules.
  *
  * Asserted against the repo's own `eslint.config.mjs`, as
@@ -28,7 +28,6 @@ async function reported(code: string, filePath: string): Promise<string[]> {
 
 const PREDICATE = /reader predicate is composed/;
 const WRITE = /^experiences is written by its writer modules only/;
-const POINT_WRITE = /^experience_locations and experience_location_placements are written by their writer modules only/;
 const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_placements are written by their writer modules only/;
 const REGION_WRITE = /^regions is written by its writer modules only/;
 const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
@@ -49,8 +48,8 @@ describe('the catalogue lint rules', () => {
 
   it.each([
     ['a template in a controller', "export const q = (a: string) => `SELECT 1 FROM t WHERE ${a}.curation_state <> 'pending'`;\n", 'src/controllers/lint-fixture.ts'],
-    ['a plain string in a sync service', "export const q = \"SELECT 1 FROM e WHERE existence <> 'lost'\";\n", 'src/services/sync/lint-fixture.ts'],
-    ['a SQL comment inside a statement', "export const q = `SELECT 1 -- existence <> 'lost'\n  FROM e`;\n", 'src/services/lint-fixture.ts'],
+    ['a plain string in a sync service', "export const q = \"SELECT 1 FROM e WHERE curation_state <> 'pending'\";\n", 'src/services/sync/lint-fixture.ts'],
+    ['a SQL comment inside a statement', "export const q = `SELECT 1 -- curation_state <> 'pending'\n  FROM e`;\n", 'src/services/lint-fixture.ts'],
     ['a place\'s standing read in a controller (#1719)', 'export const q = `SELECT id FROM experiences e WHERE e.stands_today`;\n', 'src/controllers/lint-fixture.ts'],
     ['a membership\'s standing in a sync service', "export const q = 'SELECT 1 FROM source_records m WHERE NOT m.stands_today';\n", 'src/services/sync/lint-fixture.ts'],
     ['a place\'s stood periods read in a controller (#2584)', "export const q = `SELECT 1 FROM place_periods p WHERE p.says = 'stood' AND NOT p.ended`;\n", 'src/controllers/lint-fixture.ts'],
@@ -77,31 +76,13 @@ describe('the catalogue lint rules', () => {
   });
 
   it.each([
-    ['another table whose name starts the same', 'export const q = `UPDATE experience_locations SET name = $2`;\n', 'src/controllers/lint-fixture.ts'],
+    ['another table whose name starts the same', 'export const q = `UPDATE experiences_archive SET name = $2`;\n', 'src/controllers/lint-fixture.ts'],
     ['a read', 'export const q = `SELECT id FROM experiences WHERE id = $1`;\n', 'src/controllers/lint-fixture.ts'],
     ['the curator writer', 'export const q = `UPDATE experiences SET name = $2 WHERE id = $1`;\n', 'src/db/experienceWriter.ts'],
     ['the run\'s upsert', 'export const q = `INSERT INTO experiences (name) VALUES ($1)`;\n', 'src/services/sync/experienceUpsert.ts'],
     ['the picture repair', 'export const q = `UPDATE experiences SET image_url = NULL`;\n', 'src/services/sync/pictureRepair.ts'],
   ])('lets a write stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => WRITE.test(m))).toBe(false);
-  });
-
-  it.each([
-    ['an update in a controller', 'export const q = `UPDATE experience_locations SET name = $2 WHERE id = $1`;\n', 'src/controllers/experience/lint-fixture.ts'],
-    ['a lower-case insert in a service', 'export const q = "insert into experience_locations (name) values ($1)";\n', 'src/services/lint-fixture.ts'],
-    ['a placement taken away in a controller', 'export const q = `DELETE FROM experience_location_placements WHERE location_id = $1`;\n', 'src/controllers/experience/lint-fixture.ts'],
-  ])('refuses a write to experience_locations outside its writers: %s', async (_, code, file) => {
-    expect((await reported(code, file)).some(m => POINT_WRITE.test(m))).toBe(true);
-  });
-
-  it.each([
-    ['another table whose name starts the same', 'export const q = `UPDATE experience_locations_archive SET region_id = $2`;\n', 'src/controllers/lint-fixture.ts'],
-    ['the curator writer', 'export const q = `UPDATE experience_locations SET name = $2 WHERE id = $1`;\n', 'src/controllers/experience/experienceLocationWriter.ts'],
-    ['the run\'s location writer', 'export const q = `INSERT INTO experience_locations (name) VALUES ($1)`;\n', 'src/services/sync/locationWriter.ts'],
-    ['the run\'s placements', 'export const q = `DELETE FROM experience_location_placements WHERE location_id = $1`;\n', 'src/services/sync/locationWriter.ts'],
-    ['the seed', 'export const q = `INSERT INTO experience_locations (name) VALUES ($1)`;\n', 'src/db/seed/lint-fixture.ts'],
-  ])('lets a point write stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
-    expect((await reported(code, file)).some(m => POINT_WRITE.test(m))).toBe(false);
   });
 
   it.each([

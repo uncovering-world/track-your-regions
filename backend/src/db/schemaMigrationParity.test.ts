@@ -75,24 +75,6 @@ const migrationLines = readFileSync(
 );
 const publishMigrationLines = publishMigrationRaw;
 /**
- * The migration that adds the turned-down list's indexes, named rather than found.
- *
- * `actionMigrationFile` above is deliberately dynamic, but its reasoning is about
- * the *action list*: every migration widening that list restates it, so the newest
- * one is the live copy. An index does not move to a later file when the action
- * list does — so reading these two assertions out of "whatever last widened the
- * CHECK" would fail on the next unrelated action migration, which creates no
- * index. Named the way `020` is named below, and for the same reason.
- */
-const refusedIndexMigration = collapse(readFileSync(
-  join(migrationsDir, '052-curator-takes-back-a-refused-part.sql'), 'utf8',
-));
-const deferralMigrationRaw = readFileSync(
-  repoFile('db', 'migrations', '020-deferred-withdrawal.sql'),
-  'utf8',
-);
-const deferralMigration = collapse(deferralMigrationRaw);
-/**
  * The newest migration that restates the changeset's type list, found rather than named.
  *
  * The same lesson the action list above learned: every migration widening the list carries
@@ -116,12 +98,6 @@ const contentsMigrationRaw = readFileSync(
   repoFile('db', 'migrations', '023-contents-delta.sql'),
   'utf8',
 );
-const locationVerdictMigrationRaw = readFileSync(
-  repoFile('db', 'migrations', '024-location-verdicts.sql'),
-  'utf8',
-);
-const locationVerdictMigration = collapse(locationVerdictMigrationRaw);
-
 /**
  * The object's own gate columns. Migration 018 put them on `experiences`; since
  * #822 they are the membership's (ADR-0045 decision 7 — a kind holds the gated
@@ -130,18 +106,11 @@ const locationVerdictMigration = collapse(locationVerdictMigrationRaw);
  * `source_records` and never on `experiences` any more.
  */
 const OBJECT_GATE_COLUMNS = ['curation_state', 'published_at', 'pending_change_sync_log_id'];
-/** The parts' gate columns, still where 018 put them. */
+/** The works' and links' gate columns, which migration 018 added to the tables they were then on. */
 const PART_GATE_COLUMNS: Array<[table: string, column: string]> = [
-  ['experience_locations', 'curation_state'],
   ['experience_treasures', 'curation_state'],
   ['treasures', 'curation_state'],
 ];
-/**
- * The works and their links, which `db/init/06-works.sql` creates with the state
- * inline (#2651): the legacy schema no longer adds a column to them, and the
- * domain file is held by the SQL gates and the fresh load rather than by text.
- */
-const IN_A_DOMAIN_FILE = new Set(['experience_treasures', 'treasures']);
 const splitMigrationRaw = readFileSync(
   repoFile('db', 'migrations', '046-a-kind-is-its-own-table-and-a-membership-its-own-row.sql'),
   'utf8',
@@ -156,10 +125,12 @@ const splitMigration = collapse(renamedSince(splitMigrationRaw));
  */
 const UNGATED_SOURCES = ['UNESCO World Heritage Sites', 'World Heritage components', 'Curators'];
 
-/** Where 018 constrained the state column: the object and its three parts. */
-const STATE_TABLES = ['experiences', 'experience_locations', 'experience_treasures', 'treasures'];
-/** Where the schema file constrains it today: the points; the object's is inline on its membership. */
-const PART_STATE_TABLES = STATE_TABLES.filter(table => table !== 'experiences' && !IN_A_DOMAIN_FILE.has(table));
+/**
+ * Where 018 constrained the state column: the object and its works and links.
+ * `db/init/06-works.sql` creates the works and links with the state inline, so the
+ * legacy schema constrains none of them; the object's is inline on its membership.
+ */
+const STATE_TABLES = ['experiences', 'experience_treasures', 'treasures'];
 const STATE_CHECK = "CHECK (curation_state IN ('pending', 'auto', 'verified'))";
 
 /** The seed INSERTs of `01-schema.sql` — what a fresh database learns the rows from. */
@@ -187,19 +158,13 @@ function createTable(sql: string, table: string): string {
  */
 function experiencesTable(sql: string): string {
   const table = createTable(sql, 'experiences');
-  expect(table, 'the experiences block was cut short').toContain('UNIQUE(source_id, external_id)');
+  expect(table, 'the experiences block was cut short').toContain('updated_at TIMESTAMPTZ DEFAULT NOW() );');
   return table;
 }
 const membershipTable = (sql: string) => createTable(sql, 'source_records');
 
 describe('the curation gate exists in both schema homes', () => {
   for (const [table, column] of PART_GATE_COLUMNS) {
-    if (!IN_A_DOMAIN_FILE.has(table)) {
-      it(`01-schema.sql adds ${table}.${column}`, () => {
-        expect(schema).toContain(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column}`);
-      });
-    }
-
     it(`migration 018 adds ${table}.${column}`, () => {
       expect(migration).toContain(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column}`);
     });
@@ -235,9 +200,6 @@ describe('the curation gate exists in both schema homes', () => {
     // table and none on another satisfies a count and leaves a column open.
     for (const table of STATE_TABLES) {
       expect(migration).toContain(`ADD CONSTRAINT ${table}_curation_state_check ${STATE_CHECK}`);
-    }
-    for (const table of PART_STATE_TABLES) {
-      expect(schema).toContain(`ADD CONSTRAINT ${table}_curation_state_check ${STATE_CHECK}`);
     }
     // The object's state is on its membership, constrained inline where the
     // column is declared — in both files, since both declare the table.
@@ -550,75 +512,10 @@ describe('the curation log accepts every action a curator endpoint writes', () =
 });
 
 /**
- * How the turned-down list finds its rows, in both schema homes (#859).
- *
- * The review page's third answered list asks, per object, whether it holds a part
- * a curator turned down. Without the pair below that question is a sequential scan
- * of every point and every link in the catalogue per page of the queue — and it is a question asked
- * on every read of the page, since the list's count is stated whether or not anyone
- * opens it. Indexes drift the way columns do and nothing else compares the two files.
+ * What a trigger on `experiences` may do to the row it fires on.
  */
-describe('a turned-down part is indexed in both schema homes', () => {
-  const pointsIndex =
-    'CREATE INDEX IF NOT EXISTS idx_experience_locations_refused '
-    + 'ON experience_locations(experience_id) WHERE refused_at IS NOT NULL;';
-
-  it('both files index the refused points the same way, partially', () => {
-    // Partial for the reason every other mark's index is: the column is NULL on
-    // all but a handful of rows, and no read wants the unmarked ones through it.
-    expect(schema).toContain(pointsIndex);
-    expect(refusedIndexMigration).toContain(pointsIndex);
-  });
-});
-
-/**
- * Where a held withdrawal is recorded, in both schema homes.
- *
- * One nullable self-reference on `experience_locations`, carried by the arrival
- * and naming the point it replaces. Absent from either file, a gated run writes
- * the pairing into a column that is not there and the whole location write for
- * that experience rolls back on every sync — which is the loudest possible
- * failure and still worth a text-level guard, because the two files are edited
- * separately and nothing else compares them.
- */
-describe('a held withdrawal has a column in both schema homes', () => {
-  const addColumn =
-    'ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS ' +
-    'withdrawal_deferred_for_location_id INTEGER REFERENCES experience_locations(id) ' +
-    'ON DELETE SET NULL;';
-
-  it('both files add the column, with the same reference behaviour', () => {
-    // `ON DELETE SET NULL` and not `CASCADE`, stated as one literal so the two
-    // cannot drift: cascading would make deleting the point a curator wants gone
-    // delete the arrival that replaces it — the row a reader is waiting for.
-    // `ADD COLUMN IF NOT EXISTS` carries the REFERENCES inside it, so a second
-    // application adds neither the column nor a duplicate constraint, whichever
-    // file reached the database first.
-    expect(schema).toContain(addColumn);
-    expect(deferralMigration).toContain(addColumn);
-  });
-
-  it('both files index it the same way, partially', () => {
-    // The withdrawal statement asks, for each stored row, whether anything is
-    // waiting on it — a predicate with no `experience_id` to narrow it, so
-    // without this index every changed object of every run scans the table.
-    // Partial because the column is NULL on every row today and every query
-    // asks only about the ones that are not.
-    const index =
-      'CREATE INDEX IF NOT EXISTS idx_experience_locations_deferred_withdrawal ' +
-      'ON experience_locations(withdrawal_deferred_for_location_id) ' +
-      'WHERE withdrawal_deferred_for_location_id IS NOT NULL;';
-    expect(schema).toContain(index);
-    expect(deferralMigration).toContain(index);
-  });
-
-  it('migration 020 is not defeated by how it is invoked', () => {
-    // db/migrations/README.md: psql exits 0 when a statement in a piped script
-    // fails, so the file sets this itself rather than trusting the caller.
-    expect(deferralMigrationRaw).toMatch(/^\\set ON_ERROR_STOP on$/m);
-  });
-
-  it('nothing on experiences can move a column out from under the upsert', () => {
+describe('a trigger on experiences', () => {
+  it('never moves a column out from under the upsert', () => {
     // The object upsert reads the row it is about to write under a lock it
     // takes first, and its `RETURNING` reads the post-write tuple to label the
     // changeset (`experienceUpsert.ts`). A BEFORE trigger on `experiences` that
@@ -698,99 +595,6 @@ describe('migration 277 clears a pin question with the claim it stands on', () =
     expect(cleared).toBeGreaterThan(-1);
     expect(dropped).toBeGreaterThan(cleared);
     expect(m277).toContain('admission_pin_verdict = NULL, admission_question_verdict = NULL');
-  });
-});
-
-/**
- * A curator's verdict on a point, in both schema homes (ADR-0026, #541).
- *
- * Five columns and two constraints, mirroring the axes `experiences` has carried
- * since ADR-0020. Absent from either file, the endpoint writes to a column that is
- * not there and every verdict 500s — loud, but only for whoever runs the file that
- * lacks them, which is how the dev database and a fresh one come to disagree.
- */
-describe('a point has verdict columns in both schema homes', () => {
-  const VERDICT_COLUMNS: Array<[column: string, definition: string]> = [
-    ['source_membership', "VARCHAR(10) NOT NULL DEFAULT 'present'"],
-    ['existence', "VARCHAR(10) NOT NULL DEFAULT 'extant'"],
-    ['state_decided_by', 'INTEGER REFERENCES users(id)'],
-    ['state_decided_at', 'TIMESTAMPTZ'],
-    ['state_note', 'TEXT'],
-  ];
-
-  for (const [column, definition] of VERDICT_COLUMNS) {
-    it(`both files add experience_locations.${column}`, () => {
-      const addColumn =
-        `ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS ${column} ${definition};`;
-      expect(schema).toContain(addColumn);
-      expect(locationVerdictMigration).toContain(addColumn);
-    });
-  }
-
-  it('both files constrain the two axes to the same words an experience uses', () => {
-    // A column accepting any string is one that eventually holds 'Former', which
-    // silently stops matching every predicate. The words are shared with
-    // `experiences` on purpose: one vocabulary for the same two questions.
-    for (const sql of [schema, locationVerdictMigration]) {
-      expect(sql).toContain(
-        'ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_source_membership_check '
-        + "CHECK (source_membership IN ('present', 'former'))",
-      );
-      expect(sql).toContain(
-        'ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_existence_check '
-        + "CHECK (existence IN ('extant', 'lost'))",
-      );
-    }
-  });
-
-  it('both files carry the rules the two axes have nowhere else', () => {
-    // Neither rule is expressible as a constraint, and neither lives anywhere a
-    // person reading `\d+ experience_locations` can reach — so the column comment
-    // is the whole of it, in both files. The restore clause is the string most
-    // prone to drift: a spelling that claims a curator is the only writer, or
-    // one that credits the `returned` arm alone, is wrong and reads fine.
-    // Pinning the phrase and not the sentence, because the wording
-    // will keep being improved and the rule must not move under it.
-    for (const sql of [schema, locationVerdictMigration]) {
-      expect(sql).toContain('COMMENT ON COLUMN experience_locations.source_membership IS');
-      expect(sql).toContain('sets it back to present, wherever that point is');
-      expect(sql).toContain('what a reader sees also needs existence <> lost');
-      expect(sql).toContain('COMMENT ON COLUMN experience_locations.existence IS');
-      expect(sql).toContain('Independent of whether the source still lists it.');
-    }
-  });
-
-  it('both files index the points still waiting for a verdict', () => {
-    // The queue asks for exactly these rows on every page load, and the predicate
-    // has no experience_id to narrow it. Partial for the same reason as the
-    // experience-level pair: the answered rows are the rare ones and no read asks
-    // for them alone.
-    const index =
-      'CREATE INDEX IF NOT EXISTS idx_experience_locations_undecided '
-      + 'ON experience_locations(experience_id) '
-      + "WHERE missing_since IS NOT NULL AND source_membership = 'present' AND existence = 'extant';";
-    expect(schema).toContain(index);
-    expect(locationVerdictMigration).toContain(index);
-  });
-
-  it('the four location actions are in every copy of the log CHECK', () => {
-    // Two copies live in 01-schema.sql — the CREATE TABLE and the drop/add ALTER —
-    // and a fresh database takes the first. A verdict whose action the CHECK
-    // rejects rolls back the whole endpoint, audit insert and all.
-    for (const action of [
-      'location_marked_former', 'location_marked_lost',
-      'location_state_restored', 'location_missing_dismissed',
-    ]) {
-      // Counted by splitting rather than with a built regex: a non-literal pattern
-      // is what `security/detect-non-literal-regexp` objects to, and a guard about
-      // the schema has no business being the exception.
-      expect(schema.split(`'${action}'`)).toHaveLength(3);
-      expect(locationVerdictMigration).toContain(`'${action}'`);
-    }
-  });
-
-  it('migration 024 is not defeated by how it is invoked', () => {
-    expect(locationVerdictMigrationRaw).toMatch(/^\\set ON_ERROR_STOP on$/m);
   });
 });
 

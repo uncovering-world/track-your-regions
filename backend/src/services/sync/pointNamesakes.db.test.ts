@@ -34,7 +34,9 @@ const far: OverpassElement = {
 let curator = 0;
 
 async function clear(): Promise<void> {
-  await pool.query(`DELETE FROM experiences WHERE id = $1 OR external_id = '9856-003-part'`, [SITE]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE whole_id = $1)', [SITE],
+  );
   await pool.query("DELETE FROM users WHERE uuid = '00000000-0000-4000-8000-000000009856'");
   await pool.query("DELETE FROM osm_objects WHERE osm_type = 'W' AND osm_id = 1095868935");
 }
@@ -47,8 +49,8 @@ let part = 0;
  */
 async function point(name: string): Promise<number> {
   part = (await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location)
-     VALUES (1, '9856-003-part', $1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+    `INSERT INTO experiences (name, location)
+     VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
     [name, SHARED.lon, SHARED.lat],
   )).rows[0].id;
   return (await pool.query<{ id: number }>(
@@ -66,8 +68,8 @@ const hintsOf = async (recordId: number) => (await pool.query<{ source: string; 
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, '9856-fixture', 'Echmiatsin namesakes fixture', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Echmiatsin namesakes fixture', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
     [SITE, SHARED.lon, SHARED.lat],
   );
   curator = (await pool.query<{ id: number }>(

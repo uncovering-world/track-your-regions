@@ -94,8 +94,8 @@ beforeEach(async () => {
   museums = (await pool.query<{ id: number }>("SELECT id FROM experience_sources WHERE name = 'Art Museums'")).rows[0].id;
   for (const [id, name, qid] of [[GARDNER, 'Isabella Stewart Gardner Museum', 'Q9751001'], [MOMA, 'Museum of Modern Art', 'Q9752001']] as const) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(-71.099, 42.338), 4326))`, [id, museums, qid, name],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(-71.099, 42.338), 4326))`, [id, name],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)

@@ -106,18 +106,6 @@ describe('the pins a reader is shown', () => {
     answerPinsAndObject();
   });
 
-  it("reads no stored point in the pin query of the object read or of either shape of the batch", async () => {
-    // A place holds one coordinate (ADR-0232 decision 3): Seville Cathedral,
-    // which UNESCO and Places of worship both placed, is one pin.
-    await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, makeRes() as never);
-    expect(pinRead()).not.toContain('experience_locations');
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      mockedQuery.mockClear();
-      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, makeRes() as never);
-      expect(pinRead()).not.toContain('experience_locations');
-    }
-  });
-
   it("sends a place's pin and no point's id, on the object read and on the batch", async () => {
     // The row's id is the place the pin is of, and nothing names a stored
     // point (#2652).
@@ -293,7 +281,6 @@ describe('the by-id relaxation on /:id/locations', () => {
     const [listSql, listParams] = mockedQuery.mock.calls[1] as [string, unknown[]];
     // A leaf a reader is shown, and no curator's relaxation in the statement.
     expect(listSql).toContain('wl.whole_id = $1 AND wl.offered AND lf.pin IS NOT NULL');
-    expect(listSql).not.toContain('experience_locations');
     expect(listParams).toEqual([1]);
   });
 

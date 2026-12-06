@@ -81,36 +81,23 @@ describe('recordHeldAnswers', () => {
     ], 170);
 
     // The object's field is inserted directly, with no lookup of a record. The
-    // source is read off the run (parameter 8) only where parameter 10 is true:
+    // source is read off the run (parameter 8) only where parameter 9 is true:
     // the object's `type`. Every other field, and every part's, is the place's.
     const writes = query.mock.calls.filter(call => String(call[0]).includes('INSERT INTO experience_held_decisions'));
     expect(writes).toHaveLength(4);
     for (const [sql, params] of writes) {
-      expect(String(sql)).toContain('CASE WHEN $10::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $8) END');
+      expect(String(sql)).toContain('CASE WHEN $9::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $8) END');
       expect((params as unknown[])[7]).toBe(170);
     }
     expect(query.mock.calls.filter(call => String(call[0]).includes('AS record,'))).toHaveLength(1);
-    expect(inserts(query).map(params => [params[3], params[9]])).toEqual([
+    expect(inserts(query).map(params => [params[3], params[8]])).toEqual([
       ['type', true], ['subtitle', false], ['name', false], ['type', false],
     ]);
   });
 
-  it('keys a point of a place that is no serial site by its location', async () => {
+  it('skips a part that resolves to neither a record nor a work', async () => {
     const query = vi.fn(async (sql: string) => (
-      sql.includes('AS record,') ? { rows: [{ record: null, work: null, location: 55 }], rowCount: 1 } : { rows: [], rowCount: 1 }));
-
-    await recordHeldAnswers({ query } as unknown as PoolClient, 6192, 7, 'refused', [
-      { row: { kind: 'locations', ref: 'cast-3', name: 'Cast 3', field: 'name' }, value: 'x' },
-    ], 170);
-
-    const [params] = inserts(query);
-    expect(params.slice(1, 4)).toEqual([null, null, 'name']);
-    expect(params[8]).toBe(55);
-  });
-
-  it('skips a part that resolves to none of a record, a work and a location', async () => {
-    const query = vi.fn(async (sql: string) => (
-      sql.includes('AS record,') ? { rows: [{ record: null, work: null, location: null }], rowCount: 1 } : { rows: [], rowCount: 1 }));
+      sql.includes('AS record,') ? { rows: [{ record: null, work: null }], rowCount: 1 } : { rows: [], rowCount: 1 }));
 
     await recordHeldAnswers({ query } as unknown as PoolClient, 6192, 7, 'refused', [
       { row: { kind: 'locations', ref: 'gone', name: 'Gone', field: 'name' }, value: 'x' },

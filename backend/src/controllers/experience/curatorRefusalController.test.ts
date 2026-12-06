@@ -32,8 +32,8 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { offeredLocationSql, placedLinkSql } from '../../db/readerPredicates.js';
-import { contentsAnswerableSql, unreadLinkSql, unreadPointSql } from './waitingCounts.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
+import { contentsAnswerableSql, partRecordsReachedSql, unreadLinkSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 
@@ -75,8 +75,11 @@ function makeClient(
           && missingSince === null;
         return { rows: [{ ...(membership ?? {}), answerable }], rowCount: 1 };
       }
-      // The points' statement opens with the part records it answers (ADR-0213).
-      if (sql.trimStart().startsWith('UPDATE') || sql.includes('UPDATE experience_locations')) return { rows: [], rowCount };
+      // The parts' records answer with their ids (`answerPartRecords`), the links with a count.
+      if (sql.includes(PART_RECORDS_UPDATE)) {
+        return { rows: Array.from({ length: rowCount }, (_, i) => ({ id: 31 + i })), rowCount };
+      }
+      if (sql.trimStart().startsWith('UPDATE')) return { rows: [], rowCount };
       return { rows: [], rowCount: 0 };
     }),
     release: vi.fn(),
@@ -84,6 +87,9 @@ function makeClient(
   mockedConnect.mockResolvedValue(client);
   return client;
 }
+
+/** The statement that answers a place's parts' records (`answerPartRecords`). */
+const PART_RECORDS_UPDATE = 'UPDATE source_records rec SET';
 
 const ARRIVAL = { membership_id: 40, kind_id: 4, admission: 'admitted', curation_state: 'pending', curated_fields: [] };
 const VISIBLE = { membership_id: 40, kind_id: 4, admission: 'admitted', curation_state: 'auto' };
@@ -173,20 +179,19 @@ describe('refuseArrival', () => {
 });
 
 describe('refuseContents', () => {
-  it('marks every unread offered point and link, through the fragments the card reads', async () => {
+  it('turns down every unread part record and link, through the fragments the card reads', async () => {
     const client = makeClient(VISIBLE);
     const res = makeRes();
 
     await answerRoute(postRefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, res as never);
 
-    const points = client.queries.find(q => q.sql.includes('UPDATE experience_locations'));
-    expect(points?.sql).toContain('SET refused_at = NOW()');
-    expect(points?.sql).toContain(unreadPointSql('experience_locations'));
-    expect(points?.sql).toContain(offeredLocationSql('experience_locations'));
-    expect(points?.sql).not.toContain('SET curation_state');
-    // The place, then the answering membership: the statement reaches its rows alone (#1290).
+    const parts = client.queries.find(q => q.sql.includes(PART_RECORDS_UPDATE));
     // A part's record it turns down takes the code `curator`, spelled in the statement (ADR-0213).
-    expect(points?.params).toEqual([5, 40]);
+    expect(parts?.sql).toContain("SET admission = 'refused', admission_code = 'curator'");
+    expect(parts?.sql).toContain(partRecordsReachedSql('$1::int', '$2::int', 'unread'));
+    expect(parts?.sql).not.toContain('SET curation_state');
+    // The place, then the answering membership: the statement reaches its rows alone (#1290).
+    expect(parts?.params).toEqual([5, 40, null]);
 
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain(unreadLinkSql('et', 't'));
@@ -200,31 +205,17 @@ describe('refuseContents', () => {
     const log = client.queries.find(q => q.sql.includes('experience_curation_log'));
     expect(log?.params[2]).toBe('contents_refused');
     expect(log?.params.slice(6, 8)).toEqual([40, 4]);
-    expect(JSON.parse(log?.params?.[4] as string)).toEqual({ locations: 1, treasureLinks: 1, note: null });
+    expect(JSON.parse(log?.params?.[4] as string)).toEqual({
+      locations: 1, treasureLinks: 1, refusedRecordIds: [31], note: null,
+    });
     expect(res.json).toHaveBeenCalledWith({
       experienceId: 5, locationsRefused: 1, treasureLinksRefused: 1,
     });
   });
 
-  it('keeps the withdrawal a refused arrival was holding, so the old pin stays where readers see it', async () => {
-    // A moved point: the arrival is pending and names the old row it replaces,
-    // and the old row stays on the map until the arrival is answered. A no to
-    // the move is an answer that the old position stands (#1233): nothing is
-    // withdrawn and the pairing stays, which is what keeps the location writer
-    // from withdrawing the old row on the next run.
-    const client = makeClient(VISIBLE);
-    await answerRoute(postRefuseContents, { params: { id: '5' }, user: CURATOR, body: {} } as never, makeRes() as never);
-
-    const updates = client.queries.filter(q => q.sql.includes('UPDATE experience_locations')).map(q => q.sql);
-    expect(updates).toHaveLength(1);
-    expect(updates[0]).toContain('SET refused_at = NOW()');
-    expect(updates[0]).not.toContain('missing_since = NOW()');
-    expect(updates[0]).not.toContain('withdrawal_deferred_for_location_id');
-  });
-
-  it('re-places the object after a refused point, and carries a failed world view', async () => {
-    // Placement's insert takes no point a curator turned down while its clear
-    // is unfiltered, so the refused point's region rows have to go and the union
+  it('re-places the object after a refused part, and carries a failed world view', async () => {
+    // Placement's insert takes no part a curator turned down while its clear
+    // is unfiltered, so the refused part's region rows have to go and the union
     // be recomputed — after the COMMIT, as every other re-place does it.
     const mockedPlace = placeAfterRelease as unknown as ReturnType<typeof vi.fn>;
     mockedPlace.mockResolvedValueOnce([{ worldViewId: 5, worldViewName: 'Administrative' }]);
@@ -246,7 +237,7 @@ describe('refuseContents', () => {
     }));
   });
 
-  it('re-places nothing when no point was refused', async () => {
+  it('re-places nothing when no part was refused', async () => {
     makeClient(VISIBLE);
     await answerRoute(postRefuseContents, 
       { params: { id: '5' }, user: CURATOR, body: { treasureIds: [88] } } as never, makeRes() as never);
@@ -254,13 +245,13 @@ describe('refuseContents', () => {
     expect(placeAfterRelease).not.toHaveBeenCalled();
   });
 
-  it('touches no point when only works are named, and records the ids', async () => {
+  it('touches no part when only works are named, and records the ids', async () => {
     const client = makeClient(VISIBLE);
 
     await answerRoute(postRefuseContents, 
       { params: { id: '5' }, user: CURATOR, body: { treasureIds: [88, 89] } } as never, makeRes() as never);
 
-    expect(client.queries.some(q => q.sql.includes('UPDATE experience_locations'))).toBe(false);
+    expect(client.queries.some(q => q.sql.includes(PART_RECORDS_UPDATE))).toBe(false);
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain('ANY($2::int[])');
     expect(links?.params).toEqual([5, [88, 89], 40]);
@@ -313,7 +304,7 @@ describe('refuseContents', () => {
       if (sql.includes('AS membership_id')) {
         return { rows: [{ ...VISIBLE, answerable: true }], rowCount: 1 };
       }
-      if (sql.includes('UPDATE experience_locations')) throw new Error('boom');
+      if (sql.includes(PART_RECORDS_UPDATE)) throw new Error('boom');
       return { rows: [], rowCount: 0 };
     });
 

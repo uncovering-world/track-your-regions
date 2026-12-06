@@ -2764,8 +2764,6 @@ ON CONFLICT (name) DO NOTHING;
 -- Generic experiences (source-agnostic)
 CREATE TABLE IF NOT EXISTS experiences (
     id SERIAL PRIMARY KEY,
-    source_id INTEGER NOT NULL REFERENCES experience_sources(id) ON DELETE CASCADE,
-    external_id VARCHAR(255) NOT NULL,
 
     -- Names (multilingual support)
     name VARCHAR(500) NOT NULL,
@@ -2801,16 +2799,13 @@ CREATE TABLE IF NOT EXISTS experiences (
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'draft', 'archived')),
 
     created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW(),
-
-    UNIQUE(source_id, external_id)
+    updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 COMMENT ON TABLE experiences IS 'Location-based experiences from various sources (UNESCO sites, museums, etc.)';
 -- A record of shape none holds no point (ADR-0218): the CREATE TABLE above no longer
 -- declares NOT NULL, and a database made before it drops it here.
 ALTER TABLE experiences ALTER COLUMN location DROP NOT NULL;
-COMMENT ON COLUMN experiences.external_id IS 'The id the source that first brought this row knows it by (e.g., a UNESCO id_no). Provenance only since ADR-0084: a run finds a place through its membership''s external_id, never through this.';
 COMMENT ON COLUMN experiences.name_local IS 'Multilingual names: {"en": "...", "fr": "...", ...}';
 COMMENT ON COLUMN experiences.location IS 'The record''s coordinate. Held to its shape by experiences_shape_holds (ADR-0218): none on a record of shape none, which is its parts and has no point of its own.';
 COMMENT ON COLUMN experiences.boundary IS 'The outline the place shows: a copy of one source''s outline view (boundary_view_id), with its area in area_km2, written by place_ground_views() alone (ADR-0232 decision 2). NULL where no source drew one.';
@@ -2837,8 +2832,6 @@ CREATE INDEX IF NOT EXISTS idx_experiences_location ON experiences USING GIST(lo
 CREATE INDEX IF NOT EXISTS idx_experiences_boundary ON experiences USING GIST(boundary) WHERE boundary IS NOT NULL;
 
 CREATE INDEX IF NOT EXISTS idx_experiences_name_trgm ON experiences USING GIN(name gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS idx_experiences_source_id ON experiences(source_id);
-CREATE INDEX IF NOT EXISTS idx_experiences_external_id ON experiences(source_id, external_id);
 
 -- A place's line, beside its outline (ADR-0207): a bridge, a tunnel, a dam,
 -- a causeway drawn from OpenStreetMap's ways. It is a copy of the line view the
@@ -3036,7 +3029,6 @@ END $$;
 COMMENT ON COLUMN experiences.missing_since IS 'Derived from the place''s memberships by derive_place_listing(): when the last of them was flagged, once every membership''s source has stopped listing the place; NULL while any source still lists it. Written only by that trigger (ADR-0084).';
 COMMENT ON COLUMN experiences.source_membership IS 'Derived from the place''s memberships by derive_place_listing(): former once every membership is former, present otherwise. Written only by that trigger (ADR-0084).';
 
-CREATE INDEX IF NOT EXISTS idx_experiences_missing ON experiences(source_id) WHERE missing_since IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_experiences_membership ON experiences(source_membership) WHERE source_membership <> 'present';
 
 -- =============================================================================
@@ -3064,12 +3056,8 @@ CREATE INDEX IF NOT EXISTS idx_experiences_membership ON experiences(source_memb
 --               published_at, pending_change_sync_log_id
 --
 -- A place belongs to no source and no kind (ADR-0084): a run finds its places
--- through its own memberships, by (source_id, external_id) here.
--- `experiences.source_id` and `experiences.external_id` stay as provenance --
--- the source that first brought the row and the id it brought it under -- and
--- nothing arbitrates on them. Every row's membership names that same pair
--- today, and the admin panel's catalogue checks say so
--- (`membership-source-disagrees-with-row`).
+-- through its own memberships, by (source_id, external_id) here, and a place
+-- holds no source's id of its own.
 --
 -- Four columns can take a row off a reader's screen, and they compose rather
 -- than collapse (ADR-0025): `stands_today` answers is it still standing,
@@ -3245,7 +3233,7 @@ COMMENT ON COLUMN source_records.reported_image_credit IS 'The credit of reporte
 COMMENT ON COLUMN source_records.reported_wikipedia_url IS 'The Wikipedia article this membership''s source last reported for the place, the shape of metadata.wikipediaUrl (its view, #1975): two sources of one place under different ids that link different articles are asked about, as for the picture.';
 COMMENT ON COLUMN source_records.reported_label IS 'The label this membership''s source last sent for the place, before a twin''s suffix (#1967): a label another standing place of the catalogue carries is named apart, so every source of one item names it alike.';
 COMMENT ON COLUMN source_records.reported_location IS 'The coordinate this membership''s source last reported for the place (its view, #1246). Two views within ten metres agree (ADR-0027).';
-COMMENT ON COLUMN source_records.reported_location_rough IS 'How roughly the list placed the line this record stands for, on a record of World Heritage components (#1853, ADR-0213): whole-minute, a coordinate to the whole minute (the Longmen Grottoes, 10 km off), or shared, one another line of the site under another reference also stands on (Echmiatsin''s cathedral, church and cemetery). Written with reported_location by the site''s run (approximateReasons, @tyr/shared/precision) whatever a curator made of the place; NULL where the list gives the line to the second, where it no longer gives the line, and where the line stands for its whole site of an area ten cells of its minute or more (listingRoughSql, partFieldsWriter.ts, #1903), resolved by the run that knows the area. Whether the place stands only roughly is read from it by pointRoughSql (placePoints.ts), never stored.';
+COMMENT ON COLUMN source_records.reported_location_rough IS 'How roughly the list placed the line this record stands for, on a record of World Heritage components (#1853, ADR-0213): whole-minute, a coordinate to the whole minute (the Longmen Grottoes, 10 km off), or shared, one another line of the site under another reference also stands on (Echmiatsin''s cathedral, church and cemetery). Written with reported_location by the site''s run (approximateReasons, @tyr/shared/precision) whatever a curator made of the place; NULL where the list gives the line to the second, where it no longer gives the line, and where the line stands for its whole site of an area ten cells of its minute or more (listingRoughSql, partFieldsWriter.ts, #1903), resolved by the run that knows the area. Whether the place stands only roughly is read from it by recordRoughSql (placePins.ts), never stored.';
 COMMENT ON COLUMN source_records.listing_ordinal IS 'Where the line this record stands for comes in its source''s list, on a record of World Heritage components (ADR-0200): the ordinal the run paired the line''s point by, written with the record''s view. NULL on a record in a kind, and where the list gives the line no point.';
 COMMENT ON COLUMN source_records.admission IS 'admitted or refused. Whether this kind accepts the place, independent of whether the source still lists it (ADR-0024). The machine sets this one: a refusal is our own rule applied to an object the run named, not an observation. A place with no admitted membership is hidden from every read that offers somewhere to go, and from none that records a visit.';
 COMMENT ON COLUMN source_records.admission_pin_verdict IS 'The run''s verdict a curator''s admission pin answered (#1367): refused for a put-back or a confirmed refusal, admitted for a refused arrival. With admission_pin_code and admission_pin_evidence, the view a later run is compared with; NULL on a row with no pin.';
@@ -3393,202 +3381,21 @@ CREATE INDEX IF NOT EXISTS idx_source_records_reader
 
 
 -- =============================================================================
--- Experience Locations (Multi-Location Support)
+-- World Heritage references
 -- =============================================================================
--- Supports experiences with multiple physical locations (e.g., UNESCO serial
--- nominations like "Berlin Modernism Housing Estates" with 6 separate buildings).
--- Each location can be visited independently.
-
--- Individual locations for multi-location experiences
-CREATE TABLE IF NOT EXISTS experience_locations (
-    id SERIAL PRIMARY KEY,
-    experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    name VARCHAR(500),                    -- Component name (e.g., "Raigad Fort")
-    external_ref VARCHAR(255),            -- Source reference (e.g., "1739-005")
-    -- Display order; NULL once unoffered. Not unique per place: two sources'
-    -- lists may both start at 1 (ADR-0084), and a run renumbers in place.
-    ordinal INTEGER DEFAULT 0,
-    location GEOMETRY(Point, 4326) NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    missing_since TIMESTAMPTZ             -- NULL = the source still offers this point
-);
--- Dropped on a database that still has it: see the column comment above.
-ALTER TABLE experience_locations DROP CONSTRAINT IF EXISTS experience_locations_experience_id_ordinal_key;
-
-COMMENT ON TABLE experience_locations IS 'Individual locations for multi-location experiences (UNESCO serial nominations, etc.)';
-
--- Which memberships place a point (ADR-0084, #1256). A place two sources fill
--- holds the points each source places there, and a point both place is one
--- point -- the row a visit is recorded on. A run adds its own placement on
--- every point it pairs or inserts and, when it stops offering one, takes its
--- own away; the point is marked missing only once no placement is left
--- (services/sync/locationWriter.ts). A curator's point is placed by its
--- place's manual membership, which no run brings. Deleted rather than marked,
--- unlike the point: a placement is the run's bookkeeping.
-CREATE TABLE IF NOT EXISTS experience_location_placements (
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    membership_id INTEGER NOT NULL REFERENCES source_records(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    adopted_ref TEXT,
-    PRIMARY KEY (location_id, membership_id)
-);
-COMMENT ON TABLE experience_location_placements IS 'Which memberships place a point (ADR-0084): a run adds and takes away only its own, and the point is marked missing once none is left.';
-COMMENT ON COLUMN experience_location_placements.adopted_ref IS 'The reference the membership offers another source''s point under, where its run adopted that point within ten metres of its own (ADR-0137); NULL where the run placed the point as its own.';
-CREATE INDEX IF NOT EXISTS idx_experience_location_placements_membership
-    ON experience_location_placements(membership_id);
-COMMENT ON COLUMN experience_locations.name IS 'Component name (e.g., individual fort name within a serial nomination)';
-COMMENT ON COLUMN experience_locations.external_ref IS 'Source-specific reference (e.g., "1739-005" for UNESCO)';
--- A point's Wikidata item is its list line's record's (ADR-0200): a site's
--- own point's item is on the site's record of itself in World Heritage
--- components, as a part's is on its record there. See db/migrations/234.
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.columns
-                WHERE table_name = 'experience_locations' AND column_name = 'wikidata_item') THEN
-        RAISE EXCEPTION 'experience_locations still carries wikidata_item: apply db/migrations/234-every-list-line-is-a-record.sql before re-applying 01-schema.sql';
-    END IF;
-END $$;
 
 -- A World Heritage reference without the inscription's variant: `829ter-001`
 -- and `829bis-001` are both `829-001`, the property's number and the part. The
--- pairing of a run's incoming points with the stored rows reads it, so a
--- component the list renumbered at an extension is the same row where the
--- geometry says the place is the same (ADR-0090). The grammar is parseWhcRef's
--- in backend/src/services/sync/unescoWikidata.ts, and a parity spec holds the
--- two to each other. Lower-cased and with runs of blanks folded, as the reader
--- compares references. See db/migrations/087.
+-- World Heritage run reads it when it pairs the list's lines with the records
+-- of a site's components (componentLines.ts), so a component the list
+-- renumbered at an extension keeps its record and its part (ADR-0090). The
+-- grammar is parseWhcRef's in backend/src/services/sync/unescoWikidata.ts, and
+-- a parity spec holds the two to each other. Lower-cased and with runs of
+-- blanks folded, as the reader compares references. See db/migrations/087.
 CREATE OR REPLACE FUNCTION whc_ref_bare(ref TEXT) RETURNS TEXT
 LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT AS $$
     SELECT regexp_replace(regexp_replace(lower(btrim(ref)), '\s+', ' ', 'g'), '^(\d+)[a-z]+', '\1')
 $$;
-
--- A location the source stopped offering is marked, not deleted. `ordinal` goes with it — a row the
--- source no longer lists has no position in that list, and NULL sorts last.
--- Repeated as ALTERs so a database created before this picks them up when this
--- file is re-applied; both are no-ops on a fresh one. See db/migrations/013.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS missing_since TIMESTAMPTZ;
-ALTER TABLE experience_locations ALTER COLUMN ordinal DROP NOT NULL;
-
--- After the ALTER, not before it: on a database that predates the column,
--- `CREATE TABLE IF NOT EXISTS` above is a no-op, so commenting the column
--- first aborts the whole re-application with "column does not exist" — which
--- is exactly the workflow the ALTERs exist to serve.
-COMMENT ON COLUMN experience_locations.ordinal IS 'Display order within the experience. A sync numbers from 1; a curator-created first location is 0. NULL when the source no longer lists this point — whether that is already recorded (missing_since) or still waiting on the point that replaces it (withdrawal_deferred_for_location_id).';
-COMMENT ON COLUMN experience_locations.missing_since IS 'When a run first offered this experience without this point. A machine observation, not a verdict. NULL = currently offered.';
-
-CREATE INDEX IF NOT EXISTS idx_experience_locations_experience ON experience_locations(experience_id);
-CREATE INDEX IF NOT EXISTS idx_experience_locations_location ON experience_locations USING GIST(location);
-
--- Every read of an experience's current points carries `missing_since IS NULL`,
--- and the sync's fast path counts them per experience on every object of every
--- run. Partial, because no read ever asks for the marked rows alone.
---
--- Those reads also carry `existence <> 'lost'` since ADR-0026, and this index
--- deliberately does not: the term is a curator's verdict on a component, true of
--- almost no row, so narrowing the index by it would buy nothing while making it
--- unusable for the fast path, which asks only about offered rows. A query with the
--- extra AND still uses this index.
-CREATE INDEX IF NOT EXISTS idx_experience_locations_offered
-    ON experience_locations(experience_id) WHERE missing_since IS NULL;
-
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS curation_state VARCHAR(10) NOT NULL DEFAULT 'auto';
-COMMENT ON COLUMN experience_locations.curation_state IS 'A pending point is written, indexed and placed into regions like any other; keeping it off reader-facing reads is the job of one predicate rather than a reason to withhold the row (ADR-0025).';
-
--- A curator's no to an unread point (#852, ADR-0053): a mark beside the
--- state, never a fourth state. Every reader hides a point by the one word
--- `pending`, spelled in a dozen statements, so a refused point stays
--- `pending` and stays hidden; what the mark changes is the *question* -- the
--- review queue and the publish stop offering the point once it is set. Who
--- refused, and the note, are the curation log's (`contents_refused`).
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS refused_at TIMESTAMPTZ;
-COMMENT ON COLUMN experience_locations.refused_at IS 'When a curator refused this unread point (ADR-0053). The row stays pending and hidden; the queue and the publish stop asking about it, placement stops counting it toward a region, and a withdrawal it was holding is released. NULL = not refused.';
-
--- The review page's turned-down list asks, per object, whether it holds a
--- refused point at all (#859). Partial, because the mark is on a handful of rows
--- and no read ever wants the unmarked ones through this index -- the same shape
--- and the same reason as idx_experience_locations_undecided below.
-CREATE INDEX IF NOT EXISTS idx_experience_locations_refused ON experience_locations(experience_id) WHERE refused_at IS NOT NULL;
-
--- What a curator decided about this point, kept from the next run. Every arm of
--- `locationWriter` writes the source's name and coordinate over whatever is
--- stored, so before this the answer to "that pin is in the wrong place" lasted
--- until the source was asked again. Same shape as `experiences.curated_fields`
--- (#488), NOT NULL because the guard is SQL: 'name' = ANY of a NULL is NULL, not
--- false, which would take the source's value on every unclaimed row. See
--- db/migrations/027.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS curated_fields VARCHAR(40)[] NOT NULL DEFAULT '{}';
-COMMENT ON COLUMN experience_locations.curated_fields IS 'Column names a curator has claimed on this point: name and location, respected by every run. A curator''s confirmed item is a claim on the point''s record (wikidata_items in source_records.curated_fields, ADR-0200). Never external_ref or ordinal — those are the source''s handle on the row and its place in the source''s list, and a claim on them would break the pairing that decides whether a point moved or was replaced.';
-
--- A moved point is a withdrawal plus an insert, and under a gated source the two
--- halves become visible at different moments: the insert lands `pending`, so
--- applying the withdrawal at once would take the old pin off the map while the
--- new one is still invisible. 1119 of 1604 experiences hold exactly one point,
--- so for most of the catalogue that is an object still in every list with
--- nothing on the map. The arrival therefore names the point it replaces, and the
--- withdrawal waits until a curator publishes the arrival — see
--- `locationWriter.ts` for how the pairing is built and `publishController.ts`
--- for the one transaction that releases it.
---
--- `ON DELETE SET NULL` rather than CASCADE: deleting the old point must not take
--- the new one with it. The pairing is then simply gone, which is the right
--- reading — there is no longer a withdrawal to hold.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS withdrawal_deferred_for_location_id INTEGER REFERENCES experience_locations(id) ON DELETE SET NULL;
-COMMENT ON COLUMN experience_locations.withdrawal_deferred_for_location_id IS 'Set on a pending point that replaces another: the named point stopped being offered, and its missing_since is held back until this one is published (ADR-0025 decision 5). NULL on every other row.';
-
--- The withdrawal statement asks, for each stored row, whether anything is
--- waiting on it — a predicate with no experience_id to narrow it. Partial,
--- because the column is NULL on all but the handful of rows in flight, and every
--- query asks only about those. It is also the index the foreign key above needs:
--- Postgres does not create one for a referencing column, so without it every
--- delete of a location scans this table.
-CREATE INDEX IF NOT EXISTS idx_experience_locations_deferred_withdrawal ON experience_locations(withdrawal_deferred_for_location_id) WHERE withdrawal_deferred_for_location_id IS NOT NULL;
-
--- A curator's verdict on a point the source stopped offering (ADR-0026, #541).
--- The same two axes an experience has carried since ADR-0020, and deliberately
--- the same words: `former` is the source's list, `lost` is the world.
--- ADR-0022 held these back until they had consumers -- its rejected alternatives say
--- so in as many words, "nothing would write or read either yet" -- which is the
--- withdrawal card and the endpoint behind it.
---
--- What differs from the experience-level verdict is `missing_since`. There, every
--- answer clears it, because nothing a reader sees is keyed on it. Here it is one of
--- the two terms a reader-facing read carries — `offeredLocationSql` is
--- `missing_since IS NULL AND existence <> 'lost'` — and each verdict is held by a
--- different one: `former` by the flag, so clearing it would put the pin back on the
--- map for a place the source no longer lists; `lost` by its own axis, whatever the
--- flag says, which is what makes that verdict outlive a run (the writer clears the
--- flag when the source offers the point again) and what lets it hide a point readers
--- could see. Only "the source blinked" clears the flag, and leaving it standing is
--- what takes an answered row out of the queue without any read learning a predicate
--- for the queue's sake.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS source_membership VARCHAR(10) NOT NULL DEFAULT 'present';
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS existence VARCHAR(10) NOT NULL DEFAULT 'extant';
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS state_decided_by INTEGER REFERENCES users(id);
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS state_decided_at TIMESTAMPTZ;
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS state_note TEXT;
-
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_locations_source_membership_check') THEN
-        ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_source_membership_check
-            CHECK (source_membership IN ('present', 'former'));
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_locations_existence_check') THEN
-        ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_existence_check
-            CHECK (existence IN ('extant', 'lost'));
-    END IF;
-END $$;
-
-COMMENT ON COLUMN experience_locations.source_membership IS 'present or former. Only a curator sets former: it means the source really did stop offering this point, and the row keeps its missing_since, so every read already hides it and the queue stops asking. A sync that lists the point again sets it back to present, wherever that point is - every arm that matches an offered row, and the fast path counts such a row as unmatched so one of them is reached (ADR-0026 decision 6). It only ever moves toward visibility, and moves nothing on its own: what a reader sees also needs existence <> lost, so a point a curator declared gone stays hidden through the restore (decision 7). Without the restore the point would return visible while recorded as delisted, and its next departure would raise no card at all.';
-COMMENT ON COLUMN experience_locations.existence IS 'extant or lost, set by a curator only. lost = the component itself is gone — a demolished building of a serial site. Independent of whether the source still lists it.';
-
--- The queue asks about points still waiting for that verdict, so it reads the
--- two axes together with the flag. Partial on the same reasoning as the
--- experience-level pair: answered rows are the rare ones, and no read asks for
--- them alone.
-CREATE INDEX IF NOT EXISTS idx_experience_locations_undecided
-    ON experience_locations(experience_id)
-    WHERE missing_since IS NOT NULL AND source_membership = 'present' AND existence = 'extant';
 
 
 -- =============================================================================
@@ -3749,7 +3556,7 @@ SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experie
 
 -- World Heritage components: the World Heritage list's own components, as
 -- records of a part in its whole (ADR-0198), written by the World Heritage run
--- when it parts a site (part_site_components). It fills no kind, and has no
+-- when it parts a site (componentLineWriter.ts). It fills no kind, and has no
 -- run of its own and no gate: a part's record offers nothing to hold back
 -- (ADR-0156 decision 4).
 INSERT INTO experience_sources (id, name, description, api_endpoint, api_config, display_priority, requires_curation, kind_id, id_scheme)
@@ -3819,20 +3626,6 @@ CREATE TABLE IF NOT EXISTS wikipedia_editions (
 CREATE INDEX IF NOT EXISTS idx_wikipedia_editions_title ON wikipedia_editions (wiki, title);
 COMMENT ON TABLE wikipedia_editions IS 'Every Wikipedia edition''s article about each item whose article a place, a part or a work links (#2209): the item (QID), the edition (enwiki, ruwiki, ...) and its title as the edition writes it. A place links an English article and a work the one its run chose, in whichever edition (#2717); a linked article is found by its edition and title, and the item''s other rows are its other languages. Replaced at the end of every real run from the local Wikidata subset (refreshWikipediaEditions, backend/src/services/sync/wikipediaEditions.ts); left as it is where the subset holds no sitelinks.';
 
--- Guarded rather than dropped-and-added: these are new constraints, not widened
--- ones, so the drop/add idiom used for the changeset's change_type check would
--- be doing nothing on a fresh database and hiding a failure on an old one.
--- The object's own state is on its membership (#822), whose CREATE TABLE
--- carries the CHECK inline, as a work's and a link's do (db/init/06-works.sql);
--- a point keeps its own here.
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_locations_curation_state_check') THEN
-        ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_curation_state_check
-            CHECK (curation_state IN ('pending', 'auto', 'verified'));
-    END IF;
-END $$;
-
 -- A curation_state move the gate does not allow is refused (#794, ADR-0070).
 --
 -- Two moves would break the gate of ADR-0025 without anything failing:
@@ -3850,8 +3643,6 @@ BEGIN
   allowed := CASE TG_TABLE_NAME
     WHEN 'source_records' THEN (OLD.curation_state, NEW.curation_state) IN
       (('pending', 'verified'), ('auto', 'verified'), ('verified', 'auto'))
-    WHEN 'experience_locations' THEN (OLD.curation_state, NEW.curation_state) IN
-      (('pending', 'verified'))
     WHEN 'treasures' THEN (OLD.curation_state, NEW.curation_state) IN
       (('pending', 'verified'))
     WHEN 'experience_treasures' THEN (OLD.curation_state, NEW.curation_state) IN
@@ -3870,11 +3661,6 @@ $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS guard_curation_state_move ON source_records;
 CREATE TRIGGER guard_curation_state_move
   BEFORE UPDATE OF curation_state ON source_records
-  FOR EACH ROW WHEN (OLD.curation_state IS DISTINCT FROM NEW.curation_state)
-  EXECUTE FUNCTION guard_curation_state_move();
-DROP TRIGGER IF EXISTS guard_curation_state_move ON experience_locations;
-CREATE TRIGGER guard_curation_state_move
-  BEFORE UPDATE OF curation_state ON experience_locations
   FOR EACH ROW WHEN (OLD.curation_state IS DISTINCT FROM NEW.curation_state)
   EXECUTE FUNCTION guard_curation_state_move();
 
@@ -3975,33 +3761,10 @@ COMMENT ON TABLE experience_curation_log IS 'Audit trail of all curator actions 
 -- Two rows that are one place become one place by a merge that can be undone
 -- (#1247, ADR-0046, ADR-0086). A merge is a row here recording what it moved,
 -- which the undo moves back; merged_by is null on the catalogue's own merge
--- (an equal Wikidata item). The folded place and a point folded into one of
--- the survivor's are marked merged_into_id and kept, never deleted.
+-- (an equal Wikidata item). The folded place is marked merged_into_id and
+-- kept, never deleted.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS merged_into_id INTEGER REFERENCES experiences(id);
 CREATE INDEX IF NOT EXISTS idx_experiences_merged_into ON experiences(merged_into_id) WHERE merged_into_id IS NOT NULL;
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS merged_into_id INTEGER REFERENCES experience_locations(id);
-CREATE INDEX IF NOT EXISTS idx_experience_locations_merged_into
-  ON experience_locations(merged_into_id) WHERE merged_into_id IS NOT NULL;
--- The points a reader may be shown: offered and passed, the predicate
--- offeredLocationSql and publishedContentSql spell (db/readerPredicates.ts).
--- Every reader-facing read of a place's points asks it per place; the unread
--- points of the arrivals that wait for a curator are not in it (#2283). Here,
--- after merged_into_id, because the predicate names it. id is carried so a
--- read that goes on from the point stays in the index.
-CREATE INDEX IF NOT EXISTS idx_experience_locations_reader
-    ON experience_locations(experience_id) INCLUDE (id)
-    WHERE missing_since IS NULL AND existence <> 'lost' AND merged_into_id IS NULL
-      AND curation_state <> 'pending';
--- The point a published move replaced this one with (#1448). See db/migrations/098.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS moved_to_location_id INTEGER
-    REFERENCES experience_locations(id) ON DELETE SET NULL;
-COMMENT ON COLUMN experience_locations.moved_to_location_id IS 'The point a move replaced this one with (#1448, #1837): the old spot of the Trevi Fountain names the point 24 m away. Set by a curator''s published move, with source_membership former, which is its answer; and by a run whose move of a verified point is short (ADR-0140), which leaves the point present and marks it missing as any point the source stops listing. Either way the point raises no withdrawal question and the answered withdrawals leave it out; a run that lists the old spot again, or a curator who answers it still listed, clears it.';
--- How roughly the World Heritage list placed a component (#1853), as the run
--- read it before the line's record held it (reported_location_rough, #2123):
--- kept for the catalogue check that compares the two until the points go.
-ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS approximate VARCHAR(12)
-    CHECK (approximate IN ('whole-minute', 'shared'));
-COMMENT ON COLUMN experience_locations.approximate IS 'Why the World Heritage list''s point for this component only says roughly where it is (#1853), as the run read it before the line''s record held it (source_records.reported_location_rough, #2123). Read for one case only: a point a move held for a curator leaves at the list''s old coordinate, which an unread arrival names (pointRoughSql). The catalogue check point-rough-out-of-step compares it with what the record says, and both go with the points (#2124). Written by the World Heritage run.';
 CREATE TABLE IF NOT EXISTS experience_merges (
     id SERIAL PRIMARY KEY,
     survivor_id INTEGER NOT NULL REFERENCES experiences(id),
@@ -4189,8 +3952,8 @@ COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is made of par
 -- place. The one statement of the rules (ADR-0143 decision 2), which the
 -- equal-item merge reads through the registry:
 -- a Wikidata source's id is its place; a World Heritage site's items are its
--- place only as one item on a place of one standing point, and otherwise name
--- its parts; a list line's item on its record in World Heritage components
+-- place only as one item on a site that is no whole, and otherwise name its
+-- parts; a list line's item on its record in World Heritage components
 -- (ADR-0156, ADR-0200) -- a part's, or a site's own line's on the site's record
 -- of itself -- is its place unless another live place carries it the same way
 -- too, which makes it an ensemble's (the chapels and
@@ -4200,24 +3963,21 @@ COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is made of par
 -- its parts on the ground, so an item it carries names the site, one of its
 -- parts or its ensemble, and is never followed to it or joined with another
 -- place. A curator's word still stands over the columns.
-CREATE OR REPLACE FUNCTION place_identifier_claims(p_scheme TEXT, p_values TEXT[])
+-- The Wikidata arms of place_identifier_claims(), below.
+CREATE OR REPLACE FUNCTION wikidata_identifier_claims(p_values TEXT[])
 RETURNS TABLE (experience_id INTEGER, value TEXT, basis TEXT, claims BOOLEAN)
 LANGUAGE sql STABLE AS $$
   SELECT m.experience_id, m.external_id::text, 'membership', NOT place_is_whole(m.experience_id)
     FROM source_records m
     JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
-   WHERE p_scheme = 'wikidata' AND m.external_id = ANY(p_values) AND m.external_id ~ '^Q[0-9]+$'
+   WHERE m.external_id = ANY(p_values) AND m.external_id ~ '^Q[0-9]+$'
   UNION ALL
   SELECT m.experience_id, item, 'site-items',
-         cardinality(m.wikidata_items) = 1
-           AND (SELECT count(*) FROM experience_locations one_point
-                 WHERE one_point.experience_id = m.experience_id
-                   AND one_point.merged_into_id IS NULL AND one_point.missing_since IS NULL) = 1
-           AND NOT place_is_whole(m.experience_id)
+         cardinality(m.wikidata_items) = 1 AND NOT place_is_whole(m.experience_id)
     FROM source_records m
     JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
     CROSS JOIN LATERAL unnest(m.wikidata_items) AS item
-   WHERE p_scheme = 'wikidata' AND m.wikidata_items && p_values::text[] AND item = ANY(p_values)
+   WHERE m.wikidata_items && p_values::text[] AND item = ANY(p_values)
      AND m.kind_id IS NOT NULL
   UNION ALL
   SELECT rec.experience_id, item, 'component-item',
@@ -4226,24 +3986,25 @@ LANGUAGE sql STABLE AS $$
                         AND other_place.merged_into_id IS NULL
                       WHERE other.source_id = 10 AND other.whole_id IS NOT NULL AND other.wikidata_items @> ARRAY[item]
                         AND other.experience_id <> rec.experience_id
-                        AND EXISTS (SELECT 1 FROM experience_locations other_point
-                                     WHERE other_point.experience_id = other.experience_id
-                                       AND other_point.merged_into_id IS NULL AND other_point.missing_since IS NULL))
+                        AND other.source_membership = 'present')
          AND NOT place_is_whole(rec.experience_id)
     FROM source_records rec
     JOIN experiences e ON e.id = rec.experience_id AND e.merged_into_id IS NULL
     CROSS JOIN LATERAL unnest(rec.wikidata_items) AS item
-   WHERE p_scheme = 'wikidata' AND rec.source_id = 10 AND rec.whole_id IS NOT NULL
+   WHERE rec.source_id = 10 AND rec.whole_id IS NOT NULL
      AND rec.wikidata_items && p_values::text[] AND item = ANY(p_values)
-     -- A place whose point stands: an item on a withdrawn line names nothing.
-     AND EXISTS (SELECT 1 FROM experience_locations standing
-                  WHERE standing.experience_id = rec.experience_id
-                    AND standing.merged_into_id IS NULL AND standing.missing_since IS NULL)
-  UNION ALL
+     -- A line a curator judged gone from the list names nothing by its item.
+     AND rec.source_membership = 'present'
+$$;
+
+-- The World Heritage arms of place_identifier_claims(), below.
+CREATE OR REPLACE FUNCTION whc_identifier_claims(p_values TEXT[])
+RETURNS TABLE (experience_id INTEGER, value TEXT, basis TEXT, claims BOOLEAN)
+LANGUAGE sql STABLE AS $$
   SELECT m.experience_id, m.external_id::text, 'membership', true
     FROM source_records m
     JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
-   WHERE p_scheme = 'whc' AND m.source_id = 1 AND m.external_id = ANY(p_values)
+   WHERE m.source_id = 1 AND m.external_id = ANY(p_values)
   UNION ALL
   SELECT rec.experience_id, rec.external_id::text, 'component',
          NOT EXISTS (SELECT 1 FROM source_records other
@@ -4255,8 +4016,16 @@ LANGUAGE sql STABLE AS $$
     JOIN experiences e ON e.id = rec.experience_id AND e.merged_into_id IS NULL
    -- A site's record of its own line (ADR-0200) names the site by its site's
    -- number, which its World Heritage membership already carries.
-   WHERE p_scheme = 'whc' AND rec.source_id = 10 AND rec.whole_id IS NOT NULL AND rec.whole_id <> rec.experience_id
+   WHERE rec.source_id = 10 AND rec.whole_id IS NOT NULL AND rec.whole_id <> rec.experience_id
      AND rec.external_id = ANY(p_values)
+$$;
+
+CREATE OR REPLACE FUNCTION place_identifier_claims(p_scheme TEXT, p_values TEXT[])
+RETURNS TABLE (experience_id INTEGER, value TEXT, basis TEXT, claims BOOLEAN)
+LANGUAGE sql STABLE AS $$
+  SELECT * FROM wikidata_identifier_claims(p_values) WHERE p_scheme = 'wikidata'
+  UNION ALL
+  SELECT * FROM whc_identifier_claims(p_values) WHERE p_scheme = 'whc'
   UNION ALL
   -- A curator's word (ADR-0143 decision 5): identifies claims whether or not a
   -- column carries the value; refers carries it without claiming; removed is
@@ -4455,20 +4224,6 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION place_identifiers_follow_point() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF TG_OP = 'INSERT' THEN
-    PERFORM refresh_place_identifiers_of(ARRAY[NEW.experience_id]);
-  ELSE
-    PERFORM refresh_place_identifiers_of(
-      array_remove(ARRAY[OLD.experience_id, CASE WHEN TG_OP <> 'DELETE' THEN NEW.experience_id END], NULL));
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-
 CREATE OR REPLACE FUNCTION place_identifiers_follow_place() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -4481,21 +4236,12 @@ CREATE OR REPLACE TRIGGER trg_place_identifiers_membership_write
   AFTER INSERT OR DELETE ON source_records
   FOR EACH ROW EXECUTE FUNCTION place_identifiers_follow_membership();
 CREATE OR REPLACE TRIGGER trg_place_identifiers_membership_update
-  AFTER UPDATE OF experience_id, source_id, external_id, wikidata_items ON source_records
+  AFTER UPDATE OF experience_id, source_id, external_id, wikidata_items, source_membership ON source_records
   FOR EACH ROW
   WHEN ((OLD.experience_id, OLD.source_id, OLD.external_id, OLD.wikidata_items)
-        IS DISTINCT FROM (NEW.experience_id, NEW.source_id, NEW.external_id, NEW.wikidata_items))
+        IS DISTINCT FROM (NEW.experience_id, NEW.source_id, NEW.external_id, NEW.wikidata_items)
+        OR (NEW.whole_id IS NOT NULL AND OLD.source_membership IS DISTINCT FROM NEW.source_membership))
   EXECUTE FUNCTION place_identifiers_follow_membership();
-
-CREATE OR REPLACE TRIGGER trg_place_identifiers_point_write
-  AFTER INSERT OR DELETE ON experience_locations
-  FOR EACH ROW EXECUTE FUNCTION place_identifiers_follow_point();
-CREATE OR REPLACE TRIGGER trg_place_identifiers_point_update
-  AFTER UPDATE OF experience_id, merged_into_id, missing_since ON experience_locations
-  FOR EACH ROW
-  WHEN ((OLD.experience_id, OLD.merged_into_id IS NULL, OLD.missing_since IS NULL)
-        IS DISTINCT FROM (NEW.experience_id, NEW.merged_into_id IS NULL, NEW.missing_since IS NULL))
-  EXECUTE FUNCTION place_identifiers_follow_point();
 
 -- A part relation carries no identifier: a component's reference is its
 -- record's (ADR-0198), which trg_place_identifiers_membership_* follow. Whether
@@ -4680,7 +4426,7 @@ $$ LANGUAGE sql IMMUTABLE;
 -- Historic Centre of Prague; "Historic Centre of Siena (Cathedral)" is a
 -- component). Its item is the site's own and anything near it is a building
 -- inside, so the component-item finder searches nothing for it. It is parted
--- like every other line (part_site_components, ADR-0210).
+-- like every other line (componentLineWriter.ts, ADR-0210).
 CREATE OR REPLACE FUNCTION stands_for_whole_site(point_name TEXT, point_ref TEXT, site_name TEXT, site_ref TEXT,
                                                  standing_points INTEGER) RETURNS BOOLEAN AS $$
   SELECT standing_points <= 1
@@ -4740,9 +4486,8 @@ $$ LANGUAGE plpgsql IMMUTABLE;
 -- Wikipedia article ("Roman villa of Centcelles" for Tarraco's "The "); where
 -- the point has none either, the site's name with the component's reference
 -- ("Via Appia. Regina Viarum (1708-003)"), so a part never reads as a bare
--- reference or an article. part_site_components names a part by it, and so
--- does every writer of what a part is named for (followTheirPoints,
--- partFieldsWriter.ts).
+-- reference or an article. Every writer of what a part is named for names it
+-- by it (followTheirRecords, partFieldsWriter.ts).
 CREATE OR REPLACE FUNCTION component_part_name(point_name TEXT, article_url TEXT, point_ref TEXT, site_name TEXT)
 RETURNS TEXT AS $$
   SELECT CASE WHEN NOT names_nothing(point_name) THEN point_name
@@ -4771,33 +4516,34 @@ LANGUAGE sql STABLE AS $$
   SELECT up.id, btrim(regexp_replace(up.name, '\s*\([^)]*\)\s*$', '')), up.level FROM up
 $$;
 
--- What the component part shown by the point `point` reads as in its site
--- `site`, from `base`, what its point names it (component_part_name). A part
+-- What the component part `part` reads as in its site `site`, from `base`,
+-- what its line names it (component_part_name). A part
 -- named like its site (name_match_key folds them equal: every line of a
 -- serial site is a part, the one named like the site too, ADR-0210) never
 -- reads with the site's name (#2122), since "1 of 2" over two places of one
 -- name tells a traveller nothing. It takes the site's spelling, so
 -- Białowieża's lines, which the list spells "Bialowieza Forest", keep the
 -- Polish letters, and where it stands in parentheses: the most general GADM
--- division its point lies in (divisions_holding) that holds no other line
--- named like the site and not the site's every other part, so a site across
--- several countries reads by country, "Białowieża Forest (Poland)" beside
--- "Białowieża Forest (Belarus)", and one in a single country by region,
--- "Historic Centre of Prague (Praha 1)" beside Průhonice Park. Where every
--- such division holds the site's other parts too and no other line is named
--- like the site, the most local one: "Kakadu National Park (West Arnhem)"
--- beside its two islands. Where no division tells it apart, it keeps the
--- site's name: no reference or other id is ever a name. Every other part
--- reads as its point names it, a sibling's namesake included. A line of the
--- site counts here while its point stands and is no arrival waiting for a
--- curator: a part readers see is not renamed for one nobody has read.
-CREATE OR REPLACE FUNCTION component_part_name_apart(base TEXT, point INTEGER, site INTEGER)
+-- division its line's coordinate lies in (divisions_holding) that holds no
+-- other line named like the site and not the site's every other part, so a
+-- site across several countries reads by country, "Białowieża Forest
+-- (Poland)" beside "Białowieża Forest (Belarus)", and one in a single country
+-- by region, "Historic Centre of Prague (Praha 1)" beside Průhonice Park.
+-- Where every such division holds the site's other parts too and no other
+-- line is named like the site, the most local one: "Kakadu National Park
+-- (West Arnhem)" beside its two islands. Where no division tells it apart, it
+-- keeps the site's name: no reference or other id is ever a name. Every other
+-- part reads as its line names it, a sibling's namesake included. A line is
+-- its record in the site (ADR-0198, ADR-0200), where the list's view
+-- stands; a line counts here while the list gives it, its part stands and it
+-- is no arrival waiting for a curator: a part readers see is not renamed for
+-- one nobody has read.
+CREATE OR REPLACE FUNCTION component_part_name_apart(base TEXT, part INTEGER, site INTEGER)
 RETURNS TEXT LANGUAGE plpgsql STABLE AS $$
 DECLARE
   site_name TEXT;
   site_key TEXT;
   at GEOMETRY;
-  own_part INTEGER;
   namesakes GEOMETRY[];
   others GEOMETRY[];
   hint TEXT;
@@ -4810,17 +4556,21 @@ BEGIN
   IF name_match_key(base) IS DISTINCT FROM site_key THEN
     RETURN base;
   END IF;
-  SELECT el.location, el.experience_id INTO at, own_part FROM experience_locations el WHERE el.id = point;
+  SELECT COALESCE(rec.reported_location, own.pin) INTO at
+    FROM experiences own
+    LEFT JOIN source_records rec ON rec.experience_id = own.id AND rec.whole_id = site AND rec.source_id = 10
+   WHERE own.id = part;
 
   -- The site's other standing lines, and among them those named like it.
-  SELECT array_agg(sp.location) FILTER (WHERE name_match_key(sp.name) = site_key), array_agg(sp.location)
+  SELECT array_agg(COALESCE(sr.reported_location, sp.pin)) FILTER (WHERE name_match_key(sr.reported_name) = site_key),
+         array_agg(COALESCE(sr.reported_location, sp.pin))
     INTO namesakes, others
-    FROM experience_parts wp
-    JOIN experience_locations sp ON sp.experience_id = wp.part_id
-   WHERE wp.whole_id = site AND wp.reason = 'component' AND wp.part_id <> own_part
-     AND sp.merged_into_id IS NULL AND sp.missing_since IS NULL AND sp.existence <> 'lost' AND sp.refused_at IS NULL
-     AND sp.curation_state <> 'pending';
-
+    FROM source_records sr
+    JOIN experiences sp ON sp.id = sr.experience_id
+   WHERE sr.whole_id = site AND sr.source_id = 10 AND sr.experience_id <> site AND sr.experience_id <> part
+     AND sr.missing_since IS NULL AND sr.refused_at IS NULL AND sr.admission <> 'refused'
+     AND sr.curation_state <> 'pending' AND sp.stands_today AND sp.merged_into_id IS NULL
+     AND COALESCE(sr.reported_location, sp.pin) IS NOT NULL;
   WITH own AS (
     SELECT c.division_id, c.division_name, c.depth FROM divisions_holding(at) c
      WHERE position(' ' || name_match_key(c.division_name) || ' ' IN ' ' || site_key || ' ') = 0
@@ -4846,160 +4596,6 @@ BEGIN
   RETURN CASE WHEN hint IS NULL THEN site_name ELSE site_name || ' (' || hint || ')' END;
 END;
 $$;
-
--- A serial site's components are places, part of the site (ADR-0100): the one
--- statement of which of a site's points are its components and how each
--- becomes a part. Called by migration 094 over every World Heritage site and
--- by the World Heritage run after it writes a site's points
--- (writeExperienceLocations, under the site's lock). `site_membership` is the site's
--- World Heritage membership. A component is a point of the site's own that
--- this membership places, or that no membership places (a row from before
--- placements); another source's point on the place (an Archaeology dig the
--- same row holds) is not one. A site whose components are parts already gets
--- every new one parted; one of a single component stays one place (ADR-0088).
--- Each part is a place of one point: the point keeps its id, so its
--- placements, regions, claims and candidates follow it. A traveller's visit
--- to the component becomes a visit to the part (ADR-0100 decision 5), the
--- record a merge reconciles with another kind's visits to the same place.
--- It is named for its point (component_part_name) and stands where its point
--- does, both written by the writers of the point (followTheirPoints); its
--- picture, subtitle and article are the part row's (ADR-0156). A part with no kind of
--- its own is listed nowhere: lists find it through its site. Every line of a
--- serial site is a part, the one named like the site too (ADR-0210): Prague's
--- 616bis-001 is the part "Historic Centre of Prague" beside Průhonice Park,
--- since a dispersed whole holds no point of its own. A part migration 161
--- folded back into its site is revived. Only a point under the site's own
--- reference (Baalbek's 294, the export's site coordinate before its list had
--- lines) is no line and stays the site's. Answers how many points it parted.
-CREATE OR REPLACE FUNCTION part_site_components(site INTEGER, site_membership INTEGER)
-RETURNS INTEGER AS $$
-DECLARE
-  parted INTEGER := 0;
-  component RECORD;
-  part INTEGER;
-BEGIN
-  -- Serial by its standing components: a point the source withdrew, a lost
-  -- one, a refused one, or an arrival that replaces a moved one is no second
-  -- component (the Pilgrimage Church of Wies, moved once, is one place).
-  IF NOT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = site AND reason = 'component')
-     AND (SELECT count(*) FROM experience_locations el
-           WHERE el.experience_id = site AND el.merged_into_id IS NULL
-             AND el.missing_since IS NULL AND el.existence <> 'lost' AND el.refused_at IS NULL
-             AND el.withdrawal_deferred_for_location_id IS NULL
-             AND (EXISTS (SELECT 1 FROM experience_location_placements pl
-                           WHERE pl.location_id = el.id AND pl.membership_id = site_membership)
-                  OR NOT EXISTS (SELECT 1 FROM experience_location_placements pl
-                                  WHERE pl.location_id = el.id))) < 2
-  THEN
-    RETURN 0;
-  END IF;
-
-  FOR component IN
-    SELECT el.id, el.name, el.external_ref, el.location, el.missing_since, el.withdrawal_deferred_for_location_id,
-           el.curation_state
-      FROM experience_locations el
-     WHERE el.experience_id = site AND el.merged_into_id IS NULL
-       AND (EXISTS (SELECT 1 FROM experience_location_placements pl
-                     WHERE pl.location_id = el.id AND pl.membership_id = site_membership)
-            OR NOT EXISTS (SELECT 1 FROM experience_location_placements pl
-                            WHERE pl.location_id = el.id))
-       AND el.external_ref IS DISTINCT FROM (SELECT m.external_id FROM source_records m WHERE m.id = site_membership)
-       -- An arrival the list withdrew before anyone read it was never a
-       -- component a reader knew, and makes no part.
-       AND NOT (el.missing_since IS NOT NULL AND el.curation_state = 'pending')
-     ORDER BY el.id
-  LOOP
-    -- A component that moved is the part it moved from (#2182): its point
-    -- arrives as a new point, the withdrawal of the one it replaces held for
-    -- it under a gate or applied at once without one, and the arrival goes on
-    -- that part rather than making a second place of the same reserve or
-    -- hillside. Found by its name, which carries the component across a new
-    -- number as well as a new spot (Western Tien-Shan's Boraldaitau area,
-    -- 1490-005 to 1490-003 and 85 km): the part's point this one replaces,
-    -- else one the list dropped, of the same name, on a part with no other
-    -- point standing. A name that names nothing finds none.
-    part := NULL;
-    IF component.missing_since IS NULL AND NOT names_nothing(component.name) THEN
-      SELECT p.part_id INTO part
-        FROM experience_parts p
-        JOIN experience_locations old ON old.experience_id = p.part_id AND old.merged_into_id IS NULL
-       WHERE p.whole_id = site AND p.reason = 'component'
-         AND name_match_key(old.name) = name_match_key(component.name)
-         AND (old.id = component.withdrawal_deferred_for_location_id OR old.missing_since IS NOT NULL)
-         AND NOT EXISTS (SELECT 1 FROM experience_locations standing
-                          WHERE standing.experience_id = p.part_id AND standing.merged_into_id IS NULL
-                            AND standing.missing_since IS NULL AND standing.id <> old.id)
-       ORDER BY old.id = component.withdrawal_deferred_for_location_id DESC,
-                whc_ref_bare(old.external_ref) IS NOT DISTINCT FROM whc_ref_bare(component.external_ref) DESC,
-                old.missing_since DESC NULLS FIRST, p.id
-       LIMIT 1;
-    END IF;
-    IF part IS NOT NULL THEN
-      UPDATE experience_locations SET experience_id = part WHERE id = component.id;
-      CONTINUE;
-    END IF;
-    -- A part is a line the list names, under its reference (ADR-0198): a point
-    -- the list gives no reference (a site's one main point, before a list of
-    -- components) is no component and stays the site's own.
-    IF component.external_ref IS NULL THEN
-      CONTINUE;
-    END IF;
-
-    -- A part folded back into this site once its point stood for the whole
-    -- site (migration 161) is revived rather than made again: it keeps the
-    -- point's key, and a link to it opens it again.
-    SELECT folded.id INTO part
-      FROM experiences folded JOIN experiences whole ON whole.id = site
-     WHERE folded.source_id = whole.source_id AND folded.external_id = 'part:' || component.id
-       AND folded.merged_into_id = site;
-    IF part IS NOT NULL THEN
-      UPDATE experiences
-         SET merged_into_id = NULL, location = component.location, updated_at = NOW(),
-             -- The revived part keeps its own article (ADR-0156 decision 3), and
-             -- a name a curator gave it (followTheirPoints leaves it too).
-             name = CASE WHEN 'name' = ANY(curated_fields) THEN name
-                         ELSE component_part_name(component.name, metadata->>'wikipediaUrl', component.external_ref,
-                                                  (SELECT whole.name FROM experiences whole WHERE whole.id = site)) END
-       WHERE id = part;
-    ELSE
-      INSERT INTO experiences (source_id, external_id, name, location)
-      SELECT whole.source_id, 'part:' || component.id,
-             component_part_name(component.name, NULL, component.external_ref, whole.name),
-             component.location
-        FROM experiences whole WHERE whole.id = site
-      RETURNING id INTO part;
-    END IF;
-
-    -- The part's record of World Heritage components in its site, under the
-    -- component's reference; the relation follows it (parts_follow_records).
-    -- A line the site's record of itself stood for (ADR-0200) moves with its
-    -- point, its item, a curator's claim on it and its view with it.
-    UPDATE source_records SET experience_id = part, updated_at = NOW()
-     WHERE source_id = 10 AND whole_id = site AND experience_id = site
-       AND lower(external_id) = lower(component.external_ref);
-    -- A new record arrives by the gate of its whole's source (ADR-0213):
-    -- pending where the site's source holds its new points for a curator, or
-    -- the site itself waits for one, and its line is unread; a line a reader
-    -- already sees (a part revived) is no arrival. A record moves out of
-    -- pending only (guard_curation_state_move).
-    IF NOT FOUND THEN
-      INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state)
-      VALUES (part, site, 10, component.external_ref,
-              CASE WHEN component.curation_state = 'pending'
-                        -- A site with no membership is gated by its points alone.
-                        AND COALESCE((SELECT s.requires_curation OR m.curation_state = 'pending'
-                                        FROM source_records m JOIN experience_sources s ON s.id = m.source_id
-                                       WHERE m.id = site_membership), TRUE)
-                   THEN 'pending' ELSE 'auto' END);
-    END IF;
-
-    UPDATE experience_locations SET experience_id = part WHERE id = component.id;
-
-    parted := parted + 1;
-  END LOOP;
-  RETURN parted;
-END;
-$$ LANGUAGE plpgsql;
 
 -- "Part of" is derived from the records that claim it (ADR-0198 decision 5):
 -- a (whole, part) pair stands while a record in the whole claims it, and a
@@ -5087,149 +4683,6 @@ CREATE TRIGGER trg_parts_follow_records_update
                      AND (OLD.experience_id, OLD.whole_id, OLD.source_id, OLD.admission)
                          IS DISTINCT FROM (NEW.experience_id, NEW.whole_id, NEW.source_id, NEW.admission))
   EXECUTE FUNCTION parts_follow_records();
-
--- A part's gate is its record in its whole (ADR-0213, #2123): World Heritage
--- components' record of the part says whether a curator has read the part
--- (curation_state), turned it down (admission, the shape of a curator's no to
--- an arrival), and whether the list still gives its line (missing_since,
--- source_membership). The read state and the refusal follow the points
--- that are its list line for the writers of a point that do not write the
--- record; the listing is the record's own (ADR-0216).
---
--- A point is the line of the part's record in the whole `whole` when the
--- whole's own record in a kind placed it, or nothing did (a point from before
--- placements): another kind's point on a part merged with that kind's place
--- (Ephesus's Archaeology point) is that kind's, never the line's. The rule
--- recordOfPointSql (partFieldsWriter.ts) reads for the record's reference.
---
--- Parallel safe, since it only reads: the review queue composes it into its
--- statements (pointAskedUnreadSql), and a function left parallel unsafe keeps
--- the whole statement out of a parallel plan.
-CREATE OR REPLACE FUNCTION is_part_line_point(point INTEGER, whole INTEGER) RETURNS BOOLEAN
-LANGUAGE sql STABLE PARALLEL SAFE AS $$
-  SELECT NOT EXISTS (SELECT 1 FROM experience_location_placements pl WHERE pl.location_id = point)
-      OR EXISTS (SELECT 1 FROM experience_location_placements pl
-                   JOIN source_records site ON site.id = pl.membership_id
-                  WHERE pl.location_id = point AND site.experience_id = whole AND site.kind_id IS NOT NULL);
-$$;
-
--- Write the read state and the refusal of the parts' records of the places
--- `places` from their line points, as the old gate reads them: read once one
--- of them is published (verified before auto), turned down while none is and
--- every one still asked about is refused. Whether the list still gives the
--- line is the record's own, written by the site's run (writePartListings) and
--- a curator's verdict, never derived from the points (ADR-0216). A folded
--- point is no line. A move the guard refuses is not made (a new record a run
--- wrote auto before its pending point reached it): the record keeps its
--- state, and the catalogue check part-gate-out-of-step names it. A record
--- with no line point keeps what it holds. Writes only what differs, so a
--- statement that changes no gate writes no record.
-CREATE OR REPLACE FUNCTION refresh_part_record_gates(places INTEGER[]) RETURNS void
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF places IS NULL OR cardinality(places) = 0 THEN
-    RETURN;
-  END IF;
-  WITH line AS (
-    SELECT rec.id AS record_id, el.curation_state, el.refused_at, el.missing_since
-      FROM source_records rec
-      JOIN experience_locations el ON el.experience_id = rec.experience_id AND el.merged_into_id IS NULL
-     WHERE rec.experience_id = ANY(places)
-       AND rec.source_id = 10 AND rec.whole_id IS NOT NULL AND rec.whole_id <> rec.experience_id
-       AND is_part_line_point(el.id, rec.whole_id)
-  ),
-  gate AS (
-    SELECT record_id,
-           CASE WHEN bool_or(curation_state = 'verified') THEN 'verified'
-                WHEN bool_or(curation_state = 'auto') THEN 'auto'
-                ELSE 'pending' END AS curation_state,
-           bool_and(curation_state = 'pending')
-             AND NOT bool_or(refused_at IS NULL AND missing_since IS NULL)
-             AND bool_or(refused_at IS NOT NULL) AS refused
-      FROM line GROUP BY record_id
-  ),
-  wanted AS (
-    SELECT rec.id,
-           CASE WHEN (rec.curation_state, gate.curation_state)
-                     IN (('pending', 'verified'), ('auto', 'verified'), ('verified', 'auto'))
-                THEN gate.curation_state ELSE rec.curation_state END AS curation_state,
-           CASE WHEN gate.refused THEN 'refused' ELSE 'admitted' END AS admission,
-           CASE WHEN gate.refused THEN 'curator' END AS admission_code
-      FROM gate JOIN source_records rec ON rec.id = gate.record_id
-  )
-  UPDATE source_records rec
-     SET curation_state = wanted.curation_state,
-         admission = wanted.admission,
-         admission_code = wanted.admission_code,
-         admission_evidence = NULL,
-         updated_at = NOW()
-    FROM wanted
-   WHERE rec.id = wanted.id
-     AND (rec.curation_state, rec.admission, rec.admission_code)
-         IS DISTINCT FROM
-         (wanted.curation_state, wanted.admission, wanted.admission_code);
-END;
-$$;
-
--- The points' side: a point added, deleted, moved to another place or folded,
--- read or refused, withdrawn or judged former refreshes the records of the
--- places it was and is on. One refresh per statement, never per row. A
--- placement written later is not followed: the run writes a point's placement
--- before it parts it, and parting moves the point, which is followed.
-CREATE OR REPLACE FUNCTION part_record_gates_follow_points() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF TG_OP = 'INSERT' THEN
-    PERFORM refresh_part_record_gates(ARRAY(SELECT DISTINCT n.experience_id FROM new_points n));
-  ELSIF TG_OP = 'UPDATE' THEN
-    PERFORM refresh_part_record_gates(ARRAY(
-      SELECT o.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE (o.experience_id, o.merged_into_id, o.curation_state, o.refused_at, o.missing_since, o.source_membership)
-             IS DISTINCT FROM
-             (n.experience_id, n.merged_into_id, n.curation_state, n.refused_at, n.missing_since, n.source_membership)
-      UNION
-      SELECT n.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE n.experience_id IS DISTINCT FROM o.experience_id));
-  ELSE
-    PERFORM refresh_part_record_gates(ARRAY(SELECT DISTINCT o.experience_id FROM old_points o));
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_part_record_gates_point_insert ON experience_locations;
-CREATE TRIGGER trg_part_record_gates_point_insert
-  AFTER INSERT ON experience_locations
-  REFERENCING NEW TABLE AS new_points
-  FOR EACH STATEMENT EXECUTE FUNCTION part_record_gates_follow_points();
-DROP TRIGGER IF EXISTS trg_part_record_gates_point_update ON experience_locations;
-CREATE TRIGGER trg_part_record_gates_point_update
-  AFTER UPDATE ON experience_locations
-  REFERENCING OLD TABLE AS old_points NEW TABLE AS new_points
-  FOR EACH STATEMENT EXECUTE FUNCTION part_record_gates_follow_points();
-DROP TRIGGER IF EXISTS trg_part_record_gates_point_delete ON experience_locations;
-CREATE TRIGGER trg_part_record_gates_point_delete
-  AFTER DELETE ON experience_locations
-  REFERENCING OLD TABLE AS old_points
-  FOR EACH STATEMENT EXECUTE FUNCTION part_record_gates_follow_points();
-
--- The record's side: a part's record that moves to another place or whole (a
--- merge folding the part, the site's own line record taken by a new part)
--- takes the gate of its new place's line points.
-CREATE OR REPLACE FUNCTION part_record_gate_follows_its_place() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  PERFORM refresh_part_record_gates(ARRAY[NEW.experience_id]);
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_part_record_gate_follows_its_place ON source_records;
-CREATE TRIGGER trg_part_record_gate_follows_its_place
-  AFTER UPDATE OF experience_id, whole_id ON source_records
-  FOR EACH ROW WHEN (NEW.source_id = 10 AND NEW.whole_id IS NOT NULL
-                     AND (OLD.experience_id, OLD.whole_id) IS DISTINCT FROM (NEW.experience_id, NEW.whole_id))
-  EXECUTE FUNCTION part_record_gate_follows_its_place();
 
 -- Whether an outline is the place's own: it holds the place's point or lies
 -- within a kilometre of it. One farther away is another object of the same
@@ -6482,7 +5935,7 @@ BEGIN
 END $$;
 
 -- The ids are held to their shape here because the comparison joins them to
--- experiences.external_id and treasures.external_id as text.
+-- a membership's and a work's external_id as text.
 CREATE TABLE IF NOT EXISTS workbench.coverage_expectations (
     region_slug VARCHAR(80) NOT NULL REFERENCES workbench.coverage_regions(slug) ON DELETE CASCADE,
     slug VARCHAR(120) NOT NULL,

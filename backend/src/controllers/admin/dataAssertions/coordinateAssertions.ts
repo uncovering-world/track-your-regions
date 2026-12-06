@@ -1,7 +1,6 @@
 /**
  * What must be true of a place's coordinate (ADR-0204, #2119): the place
- * stands where its item says, and its pin stands where its row and card send
- * a reader.
+ * stands where its item says, and no source puts it far from where it stands.
  */
 
 import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
@@ -10,18 +9,13 @@ import {
   KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, placeOfferedSql,
 } from '../../../db/membership.js';
 import { viewStandsSql } from '../../../db/sourceViews.js';
-import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { hasChangeFieldSql } from '../../../db/changeFields.js';
 import { BEST } from '../../../services/sync/subset/entities.js';
-import { unreadPointSql } from '../../experience/waitingCounts.js';
+import { heldFieldAnsweredSql } from '../../experience/heldDecisions.js';
 import { chooseItemCoordinate, coordinateEvidence, itemPointsOf } from '../../../services/sync/itemCoordinate.js';
 import { AssertionUnavailable, count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion, Collected, ComputedAssertion } from './assertion.js';
 import { claimedSql } from '../../../db/claims.js';
-
-/** The place `alias` is shown to a reader: a kind offers it, or it is a part of a whole a kind offers. */
-const shownPlaceSql = (alias: string) => `(${placeOfferedSql(alias)}
-  OR EXISTS (SELECT 1 FROM experience_parts shown_part JOIN experiences shown_whole ON shown_whole.id = shown_part.whole_id
-              WHERE shown_part.part_id = ${alias}.id AND ${placeOfferedSql('shown_whole')}))`;
 
 /** Places whose item gives two or more coordinates at its best rank, the item with each. */
 const ITEMS_OF_SEVERAL_POINTS_SQL = `
@@ -31,9 +25,13 @@ const ITEMS_OF_SEVERAL_POINTS_SQL = `
    WHERE e.merged_into_id IS NULL
      AND NOT (${claimedSql('e', 'location')})
      AND NOT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = e.id)
-     -- A move the run proposed is already a question on the review page.
-     AND NOT EXISTS (SELECT 1 FROM experience_locations asked
-                      WHERE asked.experience_id = e.id AND ${unreadPointSql('asked')} AND ${offeredLocationSql('asked')})
+     -- A move the run proposed is already a question on the review page: a held
+     -- location nobody has answered, on the proposal a membership points at.
+     AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} asked
+                       JOIN experience_sync_changes ch ON ch.experience_id = e.id
+                                                      AND ch.sync_log_id = asked.pending_change_sync_log_id
+                      WHERE asked.experience_id = e.id
+                        AND ${hasChangeFieldSql('ch', `cf.held AND cf.field = 'location' AND NOT ${heldFieldAnsweredSql('ch.experience_id', 'ch.sync_log_id')}`)})
      AND ${placeOfferedSql('e')}
      AND (SELECT count(*) FROM wikidata_claims c
            WHERE c.subject = rec.external_id AND c.property = 'P625' AND c.rank >= 0 AND ${BEST('c')}
@@ -82,38 +80,6 @@ const itemCoordinatesDisagree: ComputedAssertion = {
   collect: collectUndecided,
   describe: row => `${text(row, 'name')} (#${count(row, 'experience_id')}): ${text(row, 'item')} gives `
     + `coordinates up to ${(count(row, 'spread_m') / 1000).toFixed(1)} km apart`,
-};
-
-/**
- * A place whose pin stands away from the coordinate its row and card use.
- *
- * The map draws a place's point, while its row, its card and a flight to it
- * read the place's own coordinate. Two sources that disagree on where it
- * stands leave the two apart, and a reader who follows the row arrives
- * somewhere the pin is not. A difference within a short move is one place
- * written twice. A curator's correction of the pin moves both.
- */
-const pinAwayFromItsPlace: CatalogueAssertion = {
-  id: 'pin-away-from-its-place',
-  area: 'places',
-  title: 'A place whose pin stands away from where its row and card send a reader',
-  kind: 'invariant',
-  meaning:
-    'The map\'s pin and the place\'s own coordinate disagree, so the row and the pin send a reader to two spots. '
-    + 'A curator corrects the pin on the card, which moves both.',
-  sql: `SELECT e.id AS experience_id, e.name,
-               min(ST_Distance(e.location::geography, el.location::geography)) AS metres
-          FROM experiences e
-          JOIN experience_locations el ON el.experience_id = e.id
-           AND ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
-         WHERE e.merged_into_id IS NULL
-           AND NOT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = e.id)
-           AND ${shownPlaceSql('e')}
-         GROUP BY e.id, e.name
-        HAVING min(ST_Distance(e.location::geography, el.location::geography)) > ${SHORT_MOVE_METERS}
-         ORDER BY metres DESC, e.id`,
-  describe: (row: AssertionRow) => `${text(row, 'name')} (#${count(row, 'experience_id')}): its pin stands `
-    + `${(count(row, 'metres') / 1000).toFixed(1)} km from where its row and card send a reader`,
 };
 
 /** A distance in the unit a person reads it in: metres under a kilometre, whole kilometres past ten. */
@@ -174,8 +140,8 @@ const coordinateDisagreesWithASource: CatalogueAssertion = {
     + `the ${text(row, 'kind_name')} record puts it ${distance(count(row, 'metres'))} from where the place stands`,
 };
 
-/** The pin's rule and the sources' views, statements over the catalogue. */
-export const coordinateAssertions: CatalogueAssertion[] = [pinAwayFromItsPlace, coordinateDisagreesWithASource];
+/** The sources' views, a statement over the catalogue. */
+export const coordinateAssertions: CatalogueAssertion[] = [coordinateDisagreesWithASource];
 
 /** The item's rule, which the run's own choice answers in code. */
 export const itemCoordinateAssertions: ComputedAssertion[] = [itemCoordinatesDisagree];

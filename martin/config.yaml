@@ -26,7 +26,7 @@ postgres:
   # added later is published the same way, with no edit to this config.
   #
   # Table auto-publication served 27 sources nobody reads — every column of
-  # `experiences` (including `created_by` and `status`), `experience_locations`,
+  # `experiences` (including `created_by` and `status`), the points table,
   # every geometry column of `regions`, `region_members` and
   # `administrative_divisions` — unauthenticated on a public port. The frontend
   # has only ever used those functions (`useTileUrls.ts` is the sole

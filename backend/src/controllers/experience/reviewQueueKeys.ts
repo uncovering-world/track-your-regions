@@ -32,7 +32,7 @@
  * same `reviewQueuePredicates.ts` function its hydration statement in
  * `reviewQueueController.ts` / `reviewQueueContents.ts` does — `missingOpenSql`,
  * `refusedOpenSql`, `arrivalOpenSql`, `heldOpenSql`, `contentsWaitingSql`,
- * `withdrawnPointOpenSql`/`withdrawnContainerOpenSql`, `conflictChangeOpenSql`
+ * `withdrawnPartRecordOpenSql`/`withdrawnContainerOpenSql`, `conflictChangeOpenSql`
  * — plus the same claim-key formula, `claimKeySql`. ADR-0051 names the cost of
  * the design as what makes a question open having two places to land in one
  * endpoint; #805 Task 5 closed the gap that left between them — one function
@@ -62,7 +62,9 @@ import {
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists, curatorUnrestrictedScopeExists } from '../../middleware/auth.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
-import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
+import {
+  contentsWaitingSql, linkMembershipSql, partRecordsReachedSql, unreadLinkSql,
+} from './waitingCounts.js';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import {
@@ -70,10 +72,8 @@ import {
   conflictChangeOpenSql, heldOpenSql,
   membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairMembershipSql, pinQuestionOpenSql,
   refusedOpenSql,
-  sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql,
-  withdrawnSinceSql,
+  sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql,
 } from './reviewQueuePredicates.js';
-import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
 import { heldPeriodsKeysSql } from './heldPeriodPredicates.js';
 import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
@@ -285,18 +285,17 @@ function heldKeysSql(scopeFilter: string): string {
 }
 
 /**
- * Unread contents: a visible row holding pending points or pending works
+ * Unread contents: a visible row holding unread parts or works
  * (`reviewQueueContents.ts` § queryContents). No run pointer exists for it, so
- * the date is the newest such part's own — the row a run wrote when it brought
- * it. `GREATEST` skips a NULL, so a card holding only works is dated by the
+ * the date is the newest such row's own — the record or the link a run wrote
+ * when it brought it. `GREATEST` skips a NULL, so a card holding only works is dated by the
  * works.
  */
 function contentsKeysSql(membershipScopeFilter: string): string {
   return `
         SELECT e.id, e.name, m.source_id, NULL, GREATEST(
-                 (SELECT max(el.created_at) FROM ${pointsShownSql('e.id', 'el')}
-                   WHERE ${pointAskedUnreadSql('el')}
-                     AND ${pointMembershipSql('el')} = m.id),
+                 (SELECT max(pr.created_at) FROM ${MEMBERSHIPS} pr
+                   WHERE pr.id IN (${partRecordsReachedSql('e.id', 'm.id', 'unread')})),
                  (SELECT max(et.created_at) FROM experience_treasures et
                     JOIN treasures t ON t.id = et.treasure_id
                    WHERE et.experience_id = e.id AND ${placedLinkSql('et')}
@@ -362,20 +361,15 @@ function waitingKeysSql(membershipScopeFilter: string): string {
 }
 
 /**
- * The points a run stopped offering and the parts' lines the list withdrew,
- * one row per place that answers for them (`reviewQueueContents.ts`
- * § queryWithdrawn). What counts as open is `withdrawnPointOpenSql`'s and
+ * The parts' lines the list withdrew, one row per place that answers for
+ * them (`reviewQueueContents.ts` § queryWithdrawn). What counts as open is
  * `withdrawnPartRecordOpenSql`'s reasoning (`reviewQueuePredicates.ts`).
  */
 function withdrawnKeysSql(scopeFilter: string): string {
   return `
     SELECT 'withdrawn', ${KIND_RANK.withdrawn}, e.id, e.name, ${placeSourceIdsSql('e')}, NULL,
            max(w.since), ARRAY[]::text[]
-    FROM (SELECT ${answeringPlaceSql()} AS answerer, ${withdrawnSinceSql('el')} AS since
-            FROM experience_locations el
-           WHERE ${withdrawnPointOpenSql('el')}
-          UNION ALL
-          SELECT ${recordAnswererSql('rec')}, rec.missing_since
+    FROM (SELECT ${recordAnswererSql('rec')} AS answerer, rec.missing_since AS since
             FROM ${MEMBERSHIPS} rec JOIN experiences part ON part.id = rec.experience_id
            WHERE ${withdrawnPartRecordOpenSql('rec', 'part')}) w
     JOIN experiences e ON e.id = w.answerer

@@ -119,7 +119,7 @@ describe('region-without-geometry', () => {
 
   it('asks only of a world view whose geometry has been computed', () => {
     // An import that never ran is not a hole.
-    // Most of the world view, not the existence of one computed region:
+    // Most of the world view, not one computed region:
     // geometryComputeSingle computes one on demand, so a curator's first click
     // on the in-flight Wikivoyage import would otherwise turn this rule into
     // every region of it at once.

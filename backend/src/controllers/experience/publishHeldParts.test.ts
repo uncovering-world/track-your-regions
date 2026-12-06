@@ -90,13 +90,12 @@ describe('publishing the held fields of an object\'s parts', () => {
 
     // Resolved and locked through the one rule the card resolves by, scoped to
     // this experience — a reference alone is duplicated on nine objects.
-    const lock = only(queries, 'FOR UPDATE OF el');
-    expect(lock.sql).toContain('FOR UPDATE');
-    expect(lock.sql).toContain('WHERE el_own.experience_id = $1');
+    const lock = only(queries, 'FOR UPDATE OF rec');
+    expect(lock.sql).toContain('WHERE crec.whole_id = $1');
     expect(lock.params).toEqual([5, '1755-004', 'Château de Montésgur']);
-    const write = only(queries, 'UPDATE experience_locations SET name');
-    // The point, the object it has to belong to (the lock's), and its name.
-    expect(write.params).toEqual([88, 5, 'Château de Montségur']);
+    const write = only(queries, 'SET reported_name = COALESCE($3::text');
+    // The line's record, the site it has to be a part of (the lock's), and its name.
+    expect(write.params).toEqual([88, 5, 'Château de Montségur', null, null]);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       appliedParts: [{ kind: 'locations', name: 'Château de Montésgur', fields: ['name'], claimedFieldsSkipped: [] }],
     }));
@@ -120,8 +119,8 @@ describe('publishing the held fields of an object\'s parts', () => {
 
     await publish({ expectedSyncLogId: 64 }, client);
 
-    const write = only(queries, 'UPDATE experience_locations SET name');
-    expect(write.params).toEqual([9972, 5, 'Geoagiu / Drumul Romanilor (Germisara)']);
+    const write = only(queries, 'SET reported_name = COALESCE($3::text');
+    expect(write.params).toEqual([9972, 5, 'Geoagiu / Drumul Romanilor (Germisara)', null, null]);
   });
 
   it("writes a held component's own picture, its credit, its subtitle (#1270) and its article (#1963) on its part", async () => {
@@ -149,39 +148,18 @@ describe('publishing the held fields of an object\'s parts', () => {
     const write = only(queries, 'UPDATE experiences e');
     expect(write.params[0]).toBe(5);
     expect(JSON.parse(write.params[1] as string)).toEqual([{
-      point_id: 9203,
+      part_id: 600,
       fields: {
         image_url: riesi, 'metadata.imageCredit': credit,
         subtitle: 'prehistoric pile dwelling in Switzerland', 'metadata.wikipediaUrl': article,
       },
       add_claims: [], drop_claims: [],
     }]);
-    expect(none(queries, 'UPDATE experience_locations SET image_url')).toBe(true);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       appliedParts: [{
         kind: 'locations', name: 'Riesi', fields: ['image_url', 'metadata.imageCredit', 'subtitle', 'metadata.wikipediaUrl'], claimedFieldsSkipped: [],
       }],
     }));
-  });
-
-  it("writes no held picture or line on a point that is no part's, which holds none of its own (#2117)", async () => {
-    grantScope();
-    const see = 'http://commons.wikimedia.org/wiki/Special:FilePath/See%20Pfahlbau.jpg';
-    const { client, queries } = makeClient({
-      row: HELD_ROW,
-      contents: { locations: { changed: [{
-        item: { name: 'See', ref: '1363-061' },
-        fields: [
-          { field: 'image_url', old: null, new: see, held: true },
-          { field: 'subtitle', old: null, new: 'pile dwelling', held: true },
-        ],
-      }] } },
-      parts: { location: { ...MONTSEGUR_ROW, id: 9204, name: 'See', part_claims: null } },
-    });
-
-    await publish({ expectedSyncLogId: 64 }, client);
-
-    expect(none(queries, 'UPDATE experience_locations SET image_url')).toBe(true);
   });
 
   it('writes a held work\'s title and makers as a person would type them', async () => {
@@ -417,19 +395,19 @@ describe('publishing the held fields of an object\'s parts', () => {
       row: HELD_ROW,
       contents: { locations: { changed: [{
         item: MONTSEGUR.item,
-        fields: [{ field: 'location', old: { lon: 1, lat: 42 }, new: { lon: 2, lat: 43 }, held: true }],
+        fields: [{ field: 'description', old: 'A castle', new: 'A Cathar castle', held: true }],
       }] } },
       parts: { location: MONTSEGUR_ROW },
     });
 
     const res = await publish({ expectedSyncLogId: 64 }, client);
 
-    // A held coordinate cannot occur by construction — a kept row is within ten
-    // metres, and a claimed one is the claim's — so this is the safety net the
-    // object's own writer has: nothing held may be dropped in silence.
+    // A line holds no description of its own, so a record carrying one is a
+    // shape this code has never seen: the safety net the object's own writer
+    // has, since nothing held may be dropped in silence.
     expect(res.status).toHaveBeenCalledWith(409);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      error: expect.stringContaining('location'),
+      error: expect.stringContaining('description'),
       pendingChangeSyncLogId: 64,
     }));
     expect(noWrites(queries)).toBe(true);
@@ -458,8 +436,8 @@ describe('publishing the held fields of an object\'s parts', () => {
       row: HELD_ROW, contents: { locations: { changed: [MONTSEGUR] } }, parts: { location: MONTSEGUR_ROW },
     });
     await publish({ fieldsOnly: true, expectedSyncLogId: 64 }, fields.client);
-    expect(only(fields.queries, 'UPDATE experience_locations SET name').params).toEqual([88, 5, 'Château de Montségur']);
-    expect(none(fields.queries, 'UPDATE experience_locations SET curation_state')).toBe(true);
+    expect(only(fields.queries, 'SET reported_name = COALESCE($3::text').params).toEqual([88, 5, 'Château de Montségur', null, null]);
+    expect(none(fields.queries, 'UPDATE source_records rec SET curation_state')).toBe(true);
 
     grantScope();
     const contents = makeClient({
@@ -468,8 +446,8 @@ describe('publishing the held fields of an object\'s parts', () => {
     await publish({ contentsOnly: true }, contents.client);
     // A contents publish leaves the object's row, its pointer and its held
     // proposal exactly as they were — a part's held field is part of that.
-    expect(none(contents.queries, 'UPDATE experience_locations SET name')).toBe(true);
-    expect(none(contents.queries, 'FOR UPDATE OF el')).toBe(true);
+    expect(none(contents.queries, 'SET reported_name = COALESCE($3::text')).toBe(true);
+    expect(none(contents.queries, 'FOR UPDATE OF rec')).toBe(true);
   });
 
   it('reports a part the record names that no offered row answers to, and publishes the rest', async () => {
@@ -485,7 +463,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     // The source withdrew the place after proposing the rename: the row is
     // shown to nobody, so there is nothing to apply and nothing to refuse — and
     // 409ing would leave a card no answer can clear.
-    expect(none(queries, 'UPDATE experience_locations SET name')).toBe(true);
+    expect(none(queries, 'SET reported_name = COALESCE($3::text')).toBe(true);
     expect(only(queries, 'UPDATE treasures SET artists').params[0]).toBe(3102);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       partsNotFound: [{ kind: 'locations', name: 'Château de Montésgur', reason: 'withdrawn' }],
@@ -520,20 +498,19 @@ describe('publishing the held fields of an object\'s parts', () => {
     // mocked lane cannot run the statement, so it pins the terms and their
     // order; the rule itself was run on the live rows 7485/7486, where the old
     // ordering handed this record to Sehlabathebe.
-    const lock = only(queries, 'FOR UPDATE OF el');
-    expect(lock.sql).toContain('FOR UPDATE OF el');
+    const lock = only(queries, 'FOR UPDATE OF rec');
     expect(lock.params).toEqual([5, '985ter-001', 'uKhahlamba Drakensberg Park']);
     expect(lock.sql).toMatch(/ORDER BY cand\.named DESC, cand\.renamed DESC, cand\.id/);
-    expect(lock.sql).toContain("('name' = ANY(el.curated_fields)) AS renamed");
+    expect(lock.sql).toContain("('name' = ANY(cpart.curated_fields)) AS renamed");
     // And the name term compares by the store rule on both sides: the record
     // holds the name as the run saw it, which before #835 could carry the run
     // of spaces migration 047 has since taken out of the row.
     expect(lock.sql.replace(/\s+/g, ' ')).toContain(
-      `${tidyLabelSql('el.name')} IS NOT DISTINCT FROM ${tidyLabelSql('$3')}`.replace(/\s+/g, ' '),
+      `${tidyLabelSql('crec.reported_name')} IS NOT DISTINCT FROM ${tidyLabelSql('$3')}`.replace(/\s+/g, ' '),
     );
     // The stored name is the curator's, so the run's own proposal — a different
     // spelling — is skipped as claimed rather than written over the correction.
-    expect(none(queries, 'UPDATE experience_locations SET name')).toBe(true);
+    expect(none(queries, 'SET reported_name = COALESCE($3::text')).toBe(true);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       appliedParts: [{
         kind: 'locations', name: 'uKhahlamba Drakensberg Park', fields: [], claimedFieldsSkipped: ['name'],
@@ -553,7 +530,7 @@ describe('publishing the held fields of an object\'s parts', () => {
 
     const res = await publish({ expectedSyncLogId: 64 }, client);
 
-    expect(none(queries, 'UPDATE experience_locations SET name')).toBe(true);
+    expect(none(queries, 'SET reported_name = COALESCE($3::text')).toBe(true);
     expect(res.status).not.toHaveBeenCalledWith(409);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       partsNotFound: [{ kind: 'locations', name: 'uKhahlamba Drakensberg Park', reason: 'ambiguous' }],

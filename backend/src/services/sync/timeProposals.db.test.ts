@@ -17,7 +17,7 @@ import type { SyncProgress } from './types.js';
  * - 9917, offered in Archaeology under one item and on the World Heritage
  *   List under another, whose Archaeology object reads `off`: the World
  *   Heritage run reads the same object and takes nothing back;
- * - 9918, a one-item site with one point, whose object's `off` is proposed
+ * - 9918, a one-item site of no parts, whose object's `off` is proposed
  *   until a curator says the item only refers to it, and is then taken back.
  *
  * The layer's tables are emptied before and after, as the other layer specs
@@ -39,11 +39,10 @@ async function clear(): Promise<void> {
   await clearLayer();
 }
 
-async function place(id: number, source: { id: number }, externalId: string): Promise<void> {
+async function place(id: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(13.4, 52.5), 4326))`,
-    [id, source.id, externalId, `Place ${id} (opening hours fixture)`],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(13.4, 52.5), 4326))`,
+    [id, `Place ${id} (opening hours fixture)`],
   );
 }
 
@@ -100,7 +99,7 @@ afterAll(async () => {
 
 describe("the runs' proposal pass (#2649)", () => {
   it("proposes a place's closure from its own object", async () => {
-    await place(9915, archaeology, 'Q9915001');
+    await place(9915);
     await membership(9915, archaeology, 'Q9915001');
     await layer([[99150, 'Q9915001', 'off']]);
 
@@ -111,7 +110,7 @@ describe("the runs' proposal pass (#2649)", () => {
   });
 
   it("never proposes a serial site closed because one of its parts' objects is", async () => {
-    await place(9916, heritage, '9916');
+    await place(9916);
     await membership(9916, heritage, '9916', ['Q9916001', 'Q9916002']);
     await layer([[99160, 'Q9916001', 'off']]);
 
@@ -120,7 +119,7 @@ describe("the runs' proposal pass (#2649)", () => {
   });
 
   it("reads every offered membership's items, so another source's run takes nothing back", async () => {
-    await place(9917, archaeology, 'Q9917001');
+    await place(9917);
     await membership(9917, archaeology, 'Q9917001');
     await membership(9917, heritage, '9917', ['Q9917002']);
     await layer([[99170, 'Q9917001', 'off']]);
@@ -135,13 +134,8 @@ describe("the runs' proposal pass (#2649)", () => {
   });
 
   it("follows a curator's word that an item only refers to the place", async () => {
-    // One item and one standing point: the site's item claims it until a curator says otherwise.
-    await place(9918, heritage, '9918');
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, 'Site 9918', '9918', ST_SetSRID(ST_MakePoint(13.4, 52.5), 4326))`,
-      [9918],
-    );
+    // One item and no parts: the site's item claims it until a curator says otherwise.
+    await place(9918);
     await membership(9918, heritage, '9918', ['Q9918001']);
     await layer([[99180, 'Q9918001', 'off']]);
     await proposeOpeningTimes(heritage.id, run());

@@ -32,7 +32,6 @@ vi.mock('./declineSourceController.js', () => ({ declineSourceUnderLock: vi.fn()
 vi.mock('./lifecycleController.js', () => ({
   answerAdmissionUnderLock: vi.fn(), answerStateUnderLock: vi.fn(),
 }));
-vi.mock('./locationStateController.js', () => ({ answerLocationStateUnderLock: vi.fn() }));
 vi.mock('./partRecordStateController.js', () => ({ answerPartRecordStateUnderLock: vi.fn(), setPartRecordState: vi.fn() }));
 vi.mock('./standingController.js', () => ({
   answerStandingUnderLock: vi.fn(), getExperienceStanding: vi.fn(), setExperienceStanding: vi.fn(),
@@ -57,10 +56,9 @@ import { refuseUnderLock } from './declineHeldController.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
 import { declineSourceUnderLock } from './declineSourceController.js';
 import { answerAdmissionUnderLock, answerStateUnderLock } from './lifecycleController.js';
-import { answerLocationStateUnderLock } from './locationStateController.js';
 import { answerPartRecordStateUnderLock } from './partRecordStateController.js';
 import { answerStandingUnderLock } from './standingController.js';
-import { missingOpenSql, refusedOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql } from './reviewQueuePredicates.js';
+import { missingOpenSql, refusedOpenSql, withdrawnPartRecordOpenSql } from './reviewQueuePredicates.js';
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -82,7 +80,6 @@ const mockedAcceptSource = acceptSourceUnderLock as unknown as Mock;
 const mockedDeclineSource = declineSourceUnderLock as unknown as Mock;
 const mockedAdmission = answerAdmissionUnderLock as unknown as Mock;
 const mockedState = answerStateUnderLock as unknown as Mock;
-const mockedLocationState = answerLocationStateUnderLock as unknown as Mock;
 const mockedRecordState = answerPartRecordStateUnderLock as unknown as Mock;
 const mockedStanding = answerStandingUnderLock as unknown as Mock;
 
@@ -102,21 +99,20 @@ function req(
 const PUBLISHED = {
   result: {
     appliedFields: [], appliedParts: [], locationsPublished: 2, treasureLinksPublished: 3,
-    treasuresPublished: 1, withdrawalsReleased: 0,
+    treasuresPublished: 1,
   },
 };
 
 /**
  * The pool answers the batch's own reads by their shape: the name lookup, a
  * waiting row's sub-kinds, an open refusal, an open missing row, the open
- * withdrawn points and parts' lines. Everything under a lock is a mocked writer.
+ * withdrawn parts' lines. Everything under a lock is a mocked writer.
  */
 function poolAnswers({
   names = [{ id: 5, name: 'Chartres Cathedral', source_id: 4 }],
   subs = { arrival: true, held: false, contents: false },
   refusedOpen = true,
   missing = { source_membership: 'present', gone: false, missing_since: new Date('2026-09-01T00:00:00Z') },
-  points = [] as Array<Record<string, unknown>>,
   lines = [] as Array<Record<string, unknown>>,
 } = {}) {
   mockedQuery.mockImplementation(async (sql: string) => {
@@ -124,7 +120,6 @@ function poolAnswers({
     if (sql.includes(arrivalWaitingSql())) return { rows: [subs] };
     if (sql.includes(refusedOpenSql('m'))) return { rows: refusedOpen ? [{ '?column?': 1 }] : [] };
     if (sql.includes(missingOpenSql('e'))) return { rows: missing ? [missing] : [] };
-    if (sql.includes(withdrawnPointOpenSql('el'))) return { rows: points };
     if (sql.includes(withdrawnPartRecordOpenSql('rec', 'part'))) return { rows: lines };
     throw new Error(`unexpected statement: ${sql.slice(0, 80)}`);
   });
@@ -137,16 +132,15 @@ beforeEach(() => {
   mockedRefuseArrival.mockResolvedValue({ result: { experienceId: 5, admission: 'refused' } });
   mockedRefuseContents.mockResolvedValue({ result: { locationsRefused: 4, treasureLinksRefused: 0 } });
   mockedRefuseHeld.mockResolvedValue({
-    result: { declinedFields: ['name', 'year'], declinedParts: [{ fields: ['artists'] }], movedPointRefused: null },
+    result: { declinedFields: ['name', 'year'], declinedParts: [{ fields: ['artists'] }] },
   });
   mockedAcceptSource.mockResolvedValue({ result: { applied: ['name'], released: ['location'] } });
   mockedDeclineSource.mockResolvedValue({ result: { declined: ['name'] } });
   mockedAdmission.mockResolvedValue({
-    result: { published: true, locationsPublished: 1, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0 },
+    result: { published: true, locationsPublished: 1, treasureLinksPublished: 0, treasuresPublished: 0 },
   });
   mockedState.mockResolvedValue({ result: { experienceId: 5 } });
   mockedStanding.mockResolvedValue({ result: { experienceId: 5, gone: true } });
-  mockedLocationState.mockResolvedValue({ result: { locationId: 1 } });
   poolAnswers();
 });
 
@@ -239,27 +233,6 @@ describe('the dispatch table', () => {
     });
   });
 
-  it('counts the point a refused coordinate took with it among the points, and its failed re-placement', async () => {
-    // Ephesus: the coordinate's no turns its moved point down too (#1233), so
-    // the contents refusal that follows finds nothing left under the object.
-    poolAnswers({ subs: { arrival: false, held: true, contents: true } });
-    mockedRefuseHeld.mockResolvedValueOnce({
-      result: {
-        declinedFields: ['location'], declinedParts: [], movedPointRefused: 15624,
-        placementFailed: true, placementFailedWorldViews: [{ id: 5, name: 'Administrative' }],
-      },
-    });
-    mockedRefuseContents.mockResolvedValueOnce({ refusal: { status: 409, error: 'Nothing unread is left' } });
-    const res = makeRes();
-    await answerRoute(postReviewAnswer, req([{ kind: 'waiting', id: 5, runId: 105 }], 'reject'), res as never);
-
-    const result = res.json.mock.calls[0][0];
-    expect(result.answered[0].did).toEqual({ fields: 1, locations: 1, treasureLinks: 0 });
-    expect(result.placementFailed).toEqual([
-      expect.objectContaining({ id: 5, worldViews: [{ id: 5, name: 'Administrative' }] }),
-    ]);
-  });
-
   it('reads the sub-kinds from the membership and refuses a row waiting on nothing', async () => {
     poolAnswers({ subs: { arrival: false, held: false, contents: false } });
     const res = makeRes();
@@ -333,21 +306,21 @@ describe('the dispatch table', () => {
     expect(res.json.mock.calls[0][0].refused).toHaveLength(1);
   });
 
-  it('answers every open point of a withdrawn row, each through the point writer', async () => {
-    const point = { source_membership: 'present', existence: 'extant', missing_since: new Date() };
-    poolAnswers({ points: [{ id: 31, ...point }, { id: 32, ...point }, { id: 33, ...point }] });
+  it("answers every open line of a withdrawn row, each through the part record's writer", async () => {
+    const line = { source_membership: 'present', gone: false, missing_since: new Date() };
+    poolAnswers({ lines: [{ id: 801, ...line }, { id: 802, ...line }, { id: 803, ...line }] });
     const failed = { placementFailed: true, placementFailedWorldViews: [{ id: 5, name: 'Administrative' }] };
-    mockedLocationState
-      .mockResolvedValueOnce({ result: { locationId: 31, ...failed } })
+    mockedRecordState
+      .mockResolvedValueOnce({ result: { recordId: 801, ...failed } })
       .mockResolvedValueOnce({ refusal: { status: 409, error: 'Someone else answered this first' } })
-      .mockResolvedValueOnce({ result: { locationId: 33, ...failed } });
+      .mockResolvedValueOnce({ result: { recordId: 803, ...failed } });
     const res = makeRes();
 
     await answerRoute(postReviewAnswer, req([{ kind: 'withdrawn', id: 5 }], 'lost'), res as never);
 
-    expect(mockedLocationState).toHaveBeenCalledTimes(3);
-    expect(mockedLocationState).toHaveBeenCalledWith(31, 5, 7, 12, {
-      existence: 'lost', expected: { membership: 'present', existence: 'extant', flagged: true },
+    expect(mockedRecordState).toHaveBeenCalledTimes(3);
+    expect(mockedRecordState).toHaveBeenCalledWith(801, 5, 7, 12, {
+      gone: true, expected: { membership: 'present', gone: false, flagged: true },
     });
     const result = res.json.mock.calls[0][0];
     expect(result.answered[0].did).toEqual({ points: 2, pointsRefused: 1 });
@@ -355,35 +328,32 @@ describe('the dispatch table', () => {
     expect(result.placementFailed).toEqual([{ id: 5, name: 'Chartres Cathedral', worldViews: [{ id: 5, name: 'Administrative' }] }]);
   });
 
-  it('keeps the batch\'s words with each point of a withdrawn row recorded as lost', async () => {
-    poolAnswers({ points: [{ id: 31, source_membership: 'present', existence: 'extant', missing_since: new Date() }] });
-    mockedLocationState.mockResolvedValueOnce({ result: { locationId: 31 } });
+  it("keeps the batch's words with each line of a withdrawn row recorded as lost", async () => {
+    poolAnswers({ lines: [{ id: 801, source_membership: 'present', gone: false, missing_since: new Date() }] });
+    mockedRecordState.mockResolvedValueOnce({ result: { recordId: 801 } });
     await answerRoute(postReviewAnswer,
       req([{ kind: 'withdrawn', id: 5 }], 'lost', { reasonCode: 'missing-from-rule', note: 'washed away in 2023' }), makeRes() as never);
-    expect(mockedLocationState).toHaveBeenCalledWith(31, 5, 7, 12, {
-      existence: 'lost', note: 'washed away in 2023', expected: { membership: 'present', existence: 'extant', flagged: true },
+    expect(mockedRecordState).toHaveBeenCalledWith(801, 5, 7, 12, {
+      gone: true, note: 'washed away in 2023', expected: { membership: 'present', gone: false, flagged: true },
     });
   });
 
-  it("answers a part's withdrawn line on its record, beside the row's points (ADR-0216)", async () => {
-    const open = { source_membership: 'present', existence: 'extant', missing_since: new Date() };
-    poolAnswers({ points: [{ id: 31, ...open }], lines: [{ id: 801, ...open }] });
-    mockedLocationState.mockResolvedValueOnce({ result: { locationId: 31 } });
+  it("answers a part's withdrawn line as the list's word, on its record (ADR-0216)", async () => {
+    poolAnswers({ lines: [{ id: 801, source_membership: 'present', gone: false, missing_since: new Date() }] });
     mockedRecordState.mockResolvedValueOnce({ result: { recordId: 801 } });
     const res = makeRes();
 
     await answerRoute(postReviewAnswer, req([{ kind: 'withdrawn', id: 5 }], 'accept'), res as never);
 
-    const verdict = { membership: 'former', expected: { membership: 'present', existence: 'extant', flagged: true } };
-    expect(mockedLocationState).toHaveBeenCalledWith(31, 5, 7, 12, verdict);
-    expect(mockedRecordState).toHaveBeenCalledWith(801, 5, 7, 12, verdict);
-    expect(res.json.mock.calls[0][0].answered[0].did).toEqual({ points: 2, pointsRefused: 0 });
+    expect(mockedRecordState).toHaveBeenCalledWith(801, 5, 7, 12, {
+      membership: 'former', expected: { membership: 'present', gone: false, flagged: true },
+    });
+    expect(res.json.mock.calls[0][0].answered[0].did).toEqual({ points: 1, pointsRefused: 0 });
   });
 
-  it('reports a withdrawn row whose every point refused as refused', async () => {
-    const point = { id: 31, source_membership: 'present', existence: 'extant', missing_since: new Date() };
-    poolAnswers({ points: [point] });
-    mockedLocationState.mockResolvedValue({ refusal: { status: 409, error: 'Someone else answered this first' } });
+  it('reports a withdrawn row whose every line refused as refused', async () => {
+    poolAnswers({ lines: [{ id: 801, source_membership: 'present', gone: false, missing_since: new Date() }] });
+    mockedRecordState.mockResolvedValue({ refusal: { status: 409, error: 'Someone else answered this first' } });
     const res = makeRes();
     await answerRoute(postReviewAnswer, req([{ kind: 'withdrawn', id: 5 }], 'accept'), res as never);
     expect(res.json.mock.calls[0][0].refused[0].error).toContain('Someone else');

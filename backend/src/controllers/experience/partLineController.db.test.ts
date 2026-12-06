@@ -1,8 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { followTheirPoints } from '../../db/partFieldsWriter.js';
-import { partAssertions } from '../admin/dataAssertions/partAssertions.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { replacePartPlace } from './partLineController.js';
 import { addPart } from './partRecordController.js';
 import { findPartCandidates, listPlaceParts } from './partRecordRead.js';
@@ -10,7 +9,7 @@ import { findPartCandidates, listPlaceParts } from './partRecordRead.js';
 /**
  * A curator moves a World Heritage list line from the place that holds it to
  * the place it names, in one act (#2527), executed against PostgreSQL: the
- * line's record and its point move together, the place the line left leaves
+ * line's record moves, the place the line left leaves
  * the whole, one history row on each of the three places, and moving it back
  * restores both halves.
  *
@@ -31,7 +30,6 @@ const ADMIN = '00000000-0000-4000-8000-000000009881';
 const LINE = { ref: '456-002', name: 'Rotunda', lon: 22.96967, lat: 40.64133 };
 
 let adminId = 0;
-let siteMembership = 0;
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
@@ -64,38 +62,26 @@ async function lookUpSources(): Promise<void> {
 }
 
 /** A place in a kind, under its source's scheme: a site's number, or an item `Q<id>001`. */
-async function place(id: number, name: string, source: Source, lon: number, lat: number): Promise<number> {
+async function place(id: number, name: string, source: Source, lon: number, lat: number): Promise<void> {
   const external = source === src.site ? String(id) : `Q${id}001`;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, source.id, external, name, lon, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
-  return (await pool.query<{ id: number }>(
+  await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     VALUES ($1, $2, $3, $4, 'auto', NOW()) RETURNING id`,
+     VALUES ($1, $2, $3, $4, 'auto', NOW())`,
     [id, source.kind_id, source.id, external],
-  )).rows[0].id;
+  );
 }
 
-/** A line of the list held by `holder`: its record in the site, and its point, placed by the site's membership. */
+/** A line of the list held by `holder`: its record in the site, with the list's view of the line. */
 async function listLine(holder: number, line: typeof LINE): Promise<void> {
   await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, curation_state, published_at)
-     VALUES ($1, $2, $5, $3, $4, 'auto', NOW())`,
-    [holder, SITE, line.ref, line.name, src.components.id],
-  );
-  await linePoint(holder, line, 'auto');
-}
-
-/** The line's point on `holder`, placed by the site's membership, in the state given (a point moves only pending to verified). */
-async function linePoint(holder: number, line: typeof LINE, state: 'auto' | 'verified'): Promise<void> {
-  await pool.query(
-    `WITH pt AS (
-       INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-       VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), $7) RETURNING id)
-     INSERT INTO experience_location_placements (location_id, membership_id) SELECT id, $6 FROM pt`,
-    [holder, line.name, line.ref, line.lon, line.lat, siteMembership, state],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 curation_state, published_at)
+     VALUES ($1, $2, $5, $3, $4, ST_SetSRID(ST_MakePoint($6, $7), 4326), 'auto', NOW())`,
+    [holder, SITE, line.ref, line.name, src.components.id, line.lon, line.lat],
   );
 }
 
@@ -105,7 +91,7 @@ beforeEach(async () => {
   adminId = (await pool.query<{ id: number }>(
     "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id", [ADMIN],
   )).rows[0].id;
-  siteMembership = await place(SITE, 'Paleochristian and Byzantine Monuments of Thessalonika (fixture)', src.site, 22.9444, 40.6403);
+  await place(SITE, 'Paleochristian and Byzantine Monuments of Thessalonika (fixture)', src.site, 22.9444, 40.6403);
   await place(ARCH, 'Arch of Galerius and Rotunda (fixture)', src.archaeology, 22.95174, 40.63224);
   await place(ROTUNDA, 'Rotunda (fixture)', src.worship, 22.95285, 40.63330);
   await place(SOPHIA, 'Hagia Sophia (fixture)', src.worship, 22.94664, 40.63283);
@@ -152,12 +138,6 @@ async function holderOf(ref: string): Promise<number | null> {
   )).rows[0]?.experience_id ?? null;
 }
 
-async function pointHolderOf(ref: string): Promise<number[]> {
-  return (await pool.query<{ experience_id: number }>(
-    'SELECT experience_id FROM experience_locations WHERE external_ref = $1 AND experience_id = ANY($2::int[])', [ref, ALL],
-  )).rows.map(row => row.experience_id);
-}
-
 async function isPart(id: number): Promise<boolean> {
   return (await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [SITE, id])).rowCount === 1;
 }
@@ -169,22 +149,16 @@ async function history(id: number): Promise<{ action: string; details: Record<st
   )).rows;
 }
 
-async function outOfStep(): Promise<Array<Record<string, unknown>>> {
-  const rule = partAssertions.find(assertion => assertion.id === 'part-gate-out-of-step')!;
-  return (await pool.query<Record<string, unknown>>(rule.sql)).rows.filter(row => Number(row.whole_id) === SITE);
-}
-
 describe('moving a list line to the place it names', () => {
-  it('moves the line\'s record and its point to the Rotunda in one act, and the arch leaves the site', async () => {
+  it('moves the line\'s record to the Rotunda in one act, and the arch leaves the site', async () => {
     expect(await isPart(ARCH)).toBe(true);
 
     const answer = await replace(ARCH, ROTUNDA, 'The line names the Rotunda, not the arch');
 
     expect(answer).toEqual({
-      wholeId: SITE, fromId: ARCH, toId: ROTUNDA, reference: '456-002', keptOut: false, points: 1, logId: expect.any(Number),
+      wholeId: SITE, fromId: ARCH, toId: ROTUNDA, reference: '456-002', keptOut: false, logId: expect.any(Number),
     });
     expect(await holderOf('456-002')).toBe(ROTUNDA);
-    expect(await pointHolderOf('456-002')).toEqual([ROTUNDA]);
     expect(await isPart(ROTUNDA)).toBe(true);
     expect(await isPart(ARCH)).toBe(false);
     // The arch keeps its own place in Archaeology, and the other line is untouched.
@@ -202,33 +176,32 @@ describe('moving a list line to the place it names', () => {
       expect(rows).toHaveLength(1);
       expect(rows[0].details).toMatchObject({
         wholeId: SITE, fromId: ARCH, toId: ROTUNDA, reference: '456-002', lineName: 'Rotunda',
-        note: 'The line names the Rotunda, not the arch', keptOut: false, points: 1,
+        note: 'The line names the Rotunda, not the arch', keptOut: false,
       });
     }
   });
 
-  it('keeps the line\'s record and point on one place, so the gate follows the point and stays in step', async () => {
-    await pool.query("DELETE FROM experience_locations WHERE experience_id = $1 AND external_ref = '456-002'", [ARCH]);
-    await linePoint(ARCH, LINE, 'verified');
+  it('moves the record with its gate, a verified line arriving verified', async () => {
+    await pool.query(
+      "UPDATE source_records SET curation_state = 'verified' WHERE source_id = $2 AND whole_id = $1 AND external_id = '456-002'",
+      [SITE, src.components.id],
+    );
     await replace(ARCH, ROTUNDA);
-    const record = (await pool.query<{ curation_state: string }>(
-      "SELECT curation_state FROM source_records WHERE source_id = $2 AND whole_id = $1 AND external_id = '456-002'",
+    const record = (await pool.query<{ experience_id: number; curation_state: string }>(
+      "SELECT experience_id, curation_state FROM source_records WHERE source_id = $2 AND whole_id = $1 AND external_id = '456-002'",
       [SITE, src.components.id],
     )).rows[0];
-    expect(record.curation_state).toBe('verified');
-    expect(await outOfStep()).toEqual([]);
+    expect(record).toEqual({ experience_id: ROTUNDA, curation_state: 'verified' });
   });
 
-  it('moves back the same way, restoring the record, the point and the arch\'s place in the site', async () => {
+  it('moves back the same way, restoring the record and the arch\'s place in the site', async () => {
     await replace(ARCH, ROTUNDA);
     const back = await replace(ROTUNDA, ARCH);
 
-    expect(back).toMatchObject({ fromId: ROTUNDA, toId: ARCH, reference: '456-002', points: 1 });
+    expect(back).toMatchObject({ fromId: ROTUNDA, toId: ARCH, reference: '456-002' });
     expect(await holderOf('456-002')).toBe(ARCH);
-    expect(await pointHolderOf('456-002')).toEqual([ARCH]);
     expect(await isPart(ARCH)).toBe(true);
     expect(await isPart(ROTUNDA)).toBe(false);
-    expect(await outOfStep()).toEqual([]);
   });
 
   it('lets the list decide a place a curator had kept out, once the line moves to it', async () => {
@@ -264,14 +237,13 @@ describe("the search for the line's new place", () => {
   });
 });
 
-/** What the site's run does to its parts after a list read: names and places them for their points, and parts new lines. */
+/** What the site's run does to its parts after a list read: names and places them for their records. */
 async function runOfTheSite(): Promise<void> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
     const site = (await lockExperience(client, SITE))!;
-    await followTheirPoints(client, site.lock, null);
-    await client.query('SELECT part_site_components($1, $2)', [SITE, siteMembership]);
+    await followTheirRecords(client, site.lock, null);
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
@@ -286,85 +258,12 @@ describe("the site's next run after a move", () => {
     await replace(ARCH, ROTUNDA);
     await runOfTheSite();
     expect(await holderOf('456-002')).toBe(ROTUNDA);
-    expect(await pointHolderOf('456-002')).toEqual([ROTUNDA]);
     expect(await isPart(ARCH)).toBe(false);
     const rotunda = (await pool.query<{ name: string; lon: number }>(
       'SELECT name, ST_X(location) AS lon FROM experiences WHERE id = $1', [ROTUNDA],
     )).rows[0];
     // A place in a kind of its own names and places itself: not "Rotunda" at the list's coordinate 1.6 km off.
     expect(rotunda).toEqual({ name: 'Rotunda (fixture)', lon: 22.95285 });
-  });
-});
-
-describe("a line whose point is the old place's own", () => {
-  /**
-   * As on the development catalogue on 2026-11-16: the site paired its line
-   * 456-002 with the arch's own point (Archaeology's, under the arch's item),
-   * so one point is placed by both records. It stays the arch's, at the arch.
-   */
-  async function shareTheArchsPoint(): Promise<number> {
-    await pool.query("DELETE FROM experience_locations WHERE experience_id = $1 AND external_ref = '456-002'", [ARCH]);
-    return (await pool.query<{ id: number }>(
-      `WITH pt AS (
-         INSERT INTO experience_locations (experience_id, external_ref, location, curation_state)
-         VALUES ($1, 'Q${ARCH}001', ST_SetSRID(ST_MakePoint(22.95174, 40.63224), 4326), 'verified') RETURNING id)
-       INSERT INTO experience_location_placements (location_id, membership_id)
-       SELECT pt.id, m.id FROM pt, source_records m
-        WHERE m.id = $2 OR (m.experience_id = $1 AND m.kind_id IS NOT NULL)
-       RETURNING location_id AS id`,
-      [ARCH, siteMembership],
-    )).rows[0].id;
-  }
-
-  it('moves the record alone, leaves the arch its point, and says no point moved', async () => {
-    const archPoint = await shareTheArchsPoint();
-    const answer = await replace(ARCH, ROTUNDA);
-    expect(answer).toMatchObject({ reference: '456-002', points: 0 });
-    expect(await holderOf('456-002')).toBe(ROTUNDA);
-    expect(await isPart(ROTUNDA)).toBe(true);
-    expect(await isPart(ARCH)).toBe(false);
-    expect((await pool.query('SELECT experience_id FROM experience_locations WHERE id = $1', [archPoint])).rows)
-      .toEqual([{ experience_id: ARCH }]);
-    expect((await history(ROTUNDA))[0].details).toMatchObject({ points: 0 });
-    // The Rotunda holds no line point, so its record is not read by points (part-gate-out-of-step).
-    expect(await outOfStep()).toEqual([]);
-  });
-
-  it('keeps a point under the line\'s own reference on the arch when the arch\'s kind places it too', async () => {
-    const point = (await pool.query<{ id: number }>(
-      "SELECT id FROM experience_locations WHERE experience_id = $1 AND external_ref = '456-002'", [ARCH],
-    )).rows[0].id;
-    await pool.query(
-      `INSERT INTO experience_location_placements (location_id, membership_id)
-       SELECT $1, id FROM source_records WHERE experience_id = $2 AND kind_id IS NOT NULL`,
-      [point, ARCH],
-    );
-    expect(await replace(ARCH, ROTUNDA)).toMatchObject({ points: 0 });
-    expect(await holderOf('456-002')).toBe(ROTUNDA);
-    expect((await pool.query('SELECT experience_id FROM experience_locations WHERE id = $1', [point])).rows)
-      .toEqual([{ experience_id: ARCH }]);
-  });
-
-  it("stays on the Rotunda through the site's next run, the arch keeping its point", async () => {
-    const archPoint = await shareTheArchsPoint();
-    await replace(ARCH, ROTUNDA);
-    await runOfTheSite();
-    expect(await holderOf('456-002')).toBe(ROTUNDA);
-    expect(await isPart(ROTUNDA)).toBe(true);
-    expect(await isPart(ARCH)).toBe(false);
-    expect((await pool.query('SELECT experience_id FROM experience_locations WHERE id = $1', [archPoint])).rows)
-      .toEqual([{ experience_id: ARCH }]);
-    expect(await outOfStep()).toEqual([]);
-  });
-
-  it('moves back the same way, and the arch is the line\'s place again', async () => {
-    await shareTheArchsPoint();
-    await replace(ARCH, ROTUNDA);
-    await replace(ROTUNDA, ARCH);
-    expect(await holderOf('456-002')).toBe(ARCH);
-    expect(await isPart(ARCH)).toBe(true);
-    expect(await isPart(ROTUNDA)).toBe(false);
-    expect(await outOfStep()).toEqual([]);
   });
 });
 
@@ -395,19 +294,6 @@ describe("the snackbar's Undo", () => {
     expect(await isPart(ROTUNDA)).toBe(false);
   });
 
-  it('moves back the points its move moved, and none the place held before', async () => {
-    const own = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, external_ref, location, curation_state)
-       VALUES ($1, '456-002', ST_SetSRID(ST_MakePoint(22.95285, 40.63330), 4326), 'auto') RETURNING id`, [ROTUNDA],
-    )).rows[0].id;
-    const moved = await replace(ARCH, ROTUNDA);
-    expect(moved.points).toBe(1);
-    await undo(moved);
-    expect(await pointHolderOf('456-002')).toEqual(expect.arrayContaining([ARCH, ROTUNDA]));
-    expect((await pool.query('SELECT experience_id FROM experience_locations WHERE id = $1', [own])).rows)
-      .toEqual([{ experience_id: ROTUNDA }]);
-  });
-
   it('refuses to undo a move after a curator said a word on one of its places, which it would erase', async () => {
     const moved = await replace(ARCH, ROTUNDA);
     await addPart({ params: { id: SITE }, body: { partId: ARCH }, caller: admin() });
@@ -415,23 +301,6 @@ describe("the snackbar's Undo", () => {
     await expect(undo(moved)).rejects.toMatchObject({ statusCode: 409 });
     expect(await holderOf('456-002')).toBe(ROTUNDA);
     expect(await wordOn(ARCH)).toBe('admitted');
-  });
-
-  it('leaves a moved point the place\'s own kind has placed since where it is, and moves the record back', async () => {
-    const moved = await replace(ARCH, ROTUNDA);
-    const point = (await pool.query<{ id: number }>(
-      "SELECT id FROM experience_locations WHERE experience_id = $1 AND external_ref = '456-002'", [ROTUNDA],
-    )).rows[0].id;
-    await pool.query(
-      `INSERT INTO experience_location_placements (location_id, membership_id)
-       SELECT $1, id FROM source_records WHERE experience_id = $2 AND kind_id IS NOT NULL`,
-      [point, ROTUNDA],
-    );
-    const back = await undo(moved);
-    expect(back.points).toBe(0);
-    expect(await holderOf('456-002')).toBe(ARCH);
-    expect((await pool.query('SELECT experience_id FROM experience_locations WHERE id = $1', [point])).rows)
-      .toEqual([{ experience_id: ROTUNDA }]);
   });
 
   it('refuses to undo a move that is no longer the line\'s latest, writing nothing', async () => {
@@ -458,7 +327,6 @@ describe('what a move refuses, writing nothing', () => {
   it('refuses a place that holds a line of the list already', async () => {
     await expect(replace(ARCH, SOPHIA)).rejects.toMatchObject({ statusCode: 409 });
     expect(await holderOf('456-002')).toBe(ARCH);
-    expect(await pointHolderOf('456-002')).toEqual([ARCH]);
   });
 
   it('refuses the whole itself, or a place named twice', async () => {

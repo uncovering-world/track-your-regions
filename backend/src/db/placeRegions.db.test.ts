@@ -68,10 +68,9 @@ async function clear(): Promise<void> {
 
 async function place(id: number, name: string, lon: number, lat: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)
-       FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`, name, lon, lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
 }
 

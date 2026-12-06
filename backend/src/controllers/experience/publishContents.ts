@@ -1,7 +1,7 @@
 /**
- * Publishing the unread points and works under an object — the named ones, or
- * all of them — and, since that publish can release a withdrawal, placing the
- * object again afterward.
+ * Publishing the unread parts and works under an object — the named ones, or
+ * all of them — and placing the object again afterward, since a part shown
+ * now places its whole.
  *
  * Its own module rather than functions inside `publishController.ts`, because
  * both questions stand on their own and have no dependency on the transaction
@@ -16,65 +16,62 @@ import { pool } from '../../db/index.js';
 import {
   assignRegionsForExperiences, worldViewsWithGeometry,
 } from '../../services/sync/regionAssignmentService.js';
-import { publishUnreadPoints, releaseDeferredWithdrawals } from './experienceLocationWriter.js';
 import { lockWorksToPublish, publishUnreadLinks, publishUnreadWorks } from './workWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { pointMovedToSql } from './movedPoint.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
-import { linkAnsweredBySql, pointAnsweredBySql, pointAskedUnreadSql, unreadLinkSql } from './waitingCounts.js';
-import { shownBySql } from '../../db/placePoints.js';
+import { linkAnsweredBySql, partRecordsReachedSql, unreadLinkSql } from './waitingCounts.js';
+import { answerPartRecords } from './membershipWriter.js';
 
 /**
- * The unread points and works one membership's answer reaches, by id (#1290):
+ * The unread parts and works one membership's answer reaches, by id (#1290):
  * exactly the rows its section drew — the rows asked through it; for an
  * arrival, the rows its run placed that no offered membership is asked
  * through; and, for an arrival that is the place's only membership, the rows
- * nothing placed and no kind yet answers for (`pointAnsweredBySql`,
- * `linkAnsweredBySql`) — the named ones among them. Read under the lock
- * **before** the caller makes an arriving membership offered: read after, a
- * row another kind's section drew would be asked through the arrival's kind
- * where that kind sorts first, and go out with an arrival no section of that
- * kind showed it under. A kind named alone leaves the other kind's rows
- * untouched, as `publishContents`' own naming rule has it. Read by the publish
- * (`publishController.ts`) and by the admission's override
- * (`lifecycleController.ts`), which both reach `publishContents`.
+ * nothing placed and no kind yet answers for (`partRecordsReachedSql`,
+ * `linkAnsweredBySql`) — the named ones among them. A part is named by its
+ * record in its whole. Read under the lock **before** the caller makes an
+ * arriving membership offered: read after, a row another kind's section drew
+ * would be asked through the arrival's kind where that kind sorts first, and
+ * go out with an arrival no section of that kind showed it under. A kind
+ * named alone leaves the other kind's rows untouched, as `publishContents`'
+ * own naming rule has it. Read by the publish (`publishController.ts`) and by
+ * the admission's override (`lifecycleController.ts`), which both reach
+ * `publishContents`.
  */
 export async function contentsReached(
   client: PoolClient,
   experienceId: number,
-  { locationIds, treasureIds, membershipId }: { locationIds?: number[]; treasureIds?: number[]; membershipId: number },
-): Promise<{ locationIds?: number[]; treasureIds?: number[] }> {
-  const reached = await client.query<{ points: number[]; works: number[] }>(
-    `SELECT COALESCE((SELECT array_agg(el.id) FROM experience_locations el
-                       WHERE ${shownBySql('el', 'ARRAY[$1::int]')} AND ${pointAskedUnreadSql('el')}
-                         AND ${pointAnsweredBySql('el', '$2::int')}
-                         AND ($3::int[] IS NULL OR el.id = ANY($3::int[]))), '{}') AS points,
+  { recordIds, treasureIds, membershipId }: { recordIds?: number[]; treasureIds?: number[]; membershipId: number },
+): Promise<{ recordIds?: number[]; treasureIds?: number[] }> {
+  const reached = await client.query<{ parts: number[]; works: number[] }>(
+    `SELECT COALESCE((SELECT array_agg(id) FROM (${partRecordsReachedSql('$1::int', '$2::int', 'unread')}) parts
+                       WHERE $3::int[] IS NULL OR id = ANY($3::int[])), '{}') AS parts,
             COALESCE((SELECT array_agg(DISTINCT et.treasure_id) FROM experience_treasures et
                        JOIN treasures t ON t.id = et.treasure_id
                        WHERE et.experience_id = $1 AND ${placedLinkSql('et')} AND ${unreadLinkSql('et', 't')}
                          AND ${linkAnsweredBySql('et', '$2::int')}
                          AND ($4::int[] IS NULL OR et.treasure_id = ANY($4::int[]))), '{}') AS works`,
-    [experienceId, membershipId, locationIds ?? null, treasureIds ?? null],
+    [experienceId, membershipId, recordIds ?? null, treasureIds ?? null],
   );
-  const { points, works } = reached.rows[0];
-  const namesPoints = locationIds !== undefined || treasureIds === undefined;
-  const namesWorks = treasureIds !== undefined || locationIds === undefined;
-  return { locationIds: namesPoints ? points : undefined, treasureIds: namesWorks ? works : undefined };
+  const { parts, works } = reached.rows[0];
+  const namesParts = recordIds !== undefined || treasureIds === undefined;
+  const namesWorks = treasureIds !== undefined || recordIds === undefined;
+  return { recordIds: namesParts ? parts : undefined, treasureIds: namesWorks ? works : undefined };
 }
 
 /**
  * Whether a publish naming these ids publishes the venue's pending works: when
- * it names works, or names nothing at all. Naming only points leaves every
+ * it names works, or names nothing at all. Naming only parts leaves every
  * work where it is. `publishContents` decides by it, and a caller that locks
  * the works ahead of it (`publishUnderLock`) asks the same question here
  * rather than restating it.
  */
-export function worksPublished(locationIds?: number[], treasureIds?: number[]): boolean {
-  return treasureIds !== undefined || locationIds === undefined;
+export function worksPublished(recordIds?: number[], treasureIds?: number[]): boolean {
+  return treasureIds !== undefined || recordIds === undefined;
 }
 
 /**
- * Publish the unread points and works — the named ones, or all of them.
+ * Publish the unread parts and works — the named ones, or all of them.
  *
  * Which kinds run is decided from the ids alone, not from whether this is an
  * object or a contents publish — that decision (whether the experience's own
@@ -84,9 +81,8 @@ export function worksPublished(locationIds?: number[], treasureIds?: number[]): 
  * "every pending row of both kinds", differing only in whether the
  * experience's own state comes with it. `anyNamed` true means the caller
  * named at least one kind, and named exactly what was named: `{ treasureIds }`
- * alone must not touch a single location, or a curator answering the
- * `contents` card's treasure count would silently also publish points nobody
- * asked about.
+ * alone must not touch a single part, or a curator answering the `contents`
+ * card's treasure count would silently also publish parts nobody asked about.
  *
  * `curation_state = 'pending'` on every statement keeps the counts honest:
  * `rowCount` then reports what this call changed rather than how many ids the
@@ -97,36 +93,29 @@ export function worksPublished(locationIds?: number[], treasureIds?: number[]): 
 export async function publishContents(
   client: PoolClient,
   lock: LockedExperience,
-  /** The curator the publish is theirs: a released withdrawal is answered in their name. */
-  decidedBy: number,
-  locationIds?: number[],
+  recordIds?: number[],
   treasureIds?: number[],
   membershipId?: number,
 ): Promise<{
   locationsPublished: number;
   treasureLinksPublished: number;
   treasuresPublished: number;
-  withdrawalsReleased: number;
 }> {
-  const anyNamed = locationIds !== undefined || treasureIds !== undefined;
+  const anyNamed = recordIds !== undefined || treasureIds !== undefined;
 
   let locationsPublished = 0;
-  if (locationIds !== undefined || !anyNamed) {
-    // Exactly the points the `contents` card shows (`publishUnreadPoints` says why).
-    locationsPublished = await publishUnreadPoints(client, lock, locationIds, membershipId);
-  }
-
-  // A point that moved is a withdrawal plus an insert, and the location writer
-  // held the withdrawal back until the arrival is answered: this is the moment the
-  // two swap, in this transaction (`releaseDeferredWithdrawals` says why).
-  let withdrawalsReleased = 0;
-  if (locationsPublished > 0) {
-    withdrawalsReleased = await releaseDeferredWithdrawals(client, lock, decidedBy);
+  if (recordIds !== undefined || !anyNamed) {
+    // Exactly the parts the `contents` card shows, the named ones among them.
+    locationsPublished = (await answerPartRecords(client, lock, 'publish', {
+      sql: `SELECT id FROM (${partRecordsReachedSql('$1::int', '$2::int', 'unread')}) r
+             WHERE $3::int[] IS NULL OR id = ANY($3::int[])`,
+      params: [membershipId ?? null, recordIds ?? null],
+    })).length;
   }
 
   let treasureLinksPublished = 0;
   let treasuresPublished = 0;
-  if (worksPublished(locationIds, treasureIds)) {
+  if (worksPublished(recordIds, treasureIds)) {
     // The works this writes, locked ascending in one statement before the
     // UPDATE takes them in scan order (#1095); where the caller already took
     // them, with the held works, the rows are this transaction's already.
@@ -140,22 +129,7 @@ export async function publishContents(
     treasuresPublished = await publishUnreadWorks(client, lock, treasureIds, membershipId);
   }
 
-  return { locationsPublished, treasureLinksPublished, treasuresPublished, withdrawalsReleased };
-}
-
-/**
- * The unread point that is the object's own coordinate moving, or null: the
- * rule `pointMovedToSql` states, asked of the coordinate this transaction has
- * just written. A publish that writes the held `location` publishes this point
- * with it, so the object's coordinate and its pin move together (#1233) —
- * Ephesus after run 146, whose one point moved 158 m.
- */
-export async function pointMovedWithObject(client: PoolClient, lock: LockedExperience): Promise<number | null> {
-  const found = await client.query<{ id: number | null }>(
-    `SELECT ${pointMovedToSql('e.id', 'e.location')} AS id FROM experiences e WHERE e.id = $1`,
-    [lock.id],
-  );
-  return found.rows[0]?.id ?? null;
+  return { locationsPublished, treasureLinksPublished, treasuresPublished };
 }
 
 /**
@@ -166,7 +140,8 @@ export async function pointMovedWithObject(client: PoolClient, lock: LockedExper
  * curator's act that may have moved one of them: a published or accepted
  * coordinate, a place's coordinate corrected (`correctPlace`), a
  * shape chosen, a merge or a separation moving records between two places, a
- * verdict on a point. Placement reads geometry, so it runs after the commit;
+ * verdict on a part's line, a part published, turned down or asked about
+ * again. Placement reads geometry, so it runs after the commit;
  * which of the place's regions a reader finds it in does not wait for it: the
  * trigger on a record's gate refreshes that in the writer's transaction
  * (`refresh_place_regions()`, ADR-0197).
@@ -197,20 +172,13 @@ export async function pointMovedWithObject(client: PoolClient, lock: LockedExper
 export async function placeAfterRelease(
   experienceId: number,
   // What sent it here, in the log's own words. The default line is true of a
-  // publication that released a deferred withdrawal, and of an admission that
-  // published an arrival's contents and released one — which is why
-  // `placeAfterAdmissionRelease` deliberately passes no trigger, having done both.
-  // Every other caller sends its own: a curator's verdict on a point, a curator's
-  // correction to one, accepting the source's coordinate, which puts a corrected
-  // pin back where the source has it, turning down any point, which stops it
-  // counting toward a region and withdraws any pin it was holding (ADR-0053),
-  // asking again about a point that was turned down, which is that one read
-  // backwards (#859), and a merge of two places or its undo, which moves points
-  // between them (ADR-0086). Nothing is published on any of those, so the
-  // hardcoded line would be false in every clause — and a log line naming the
-  // wrong cause is worse than a vague one, because it sends whoever reads it to
-  // the wrong code.
-  trigger = 'Publishing experience %d released a withdrawal',
+  // publication that showed a part, and of an admission that published an
+  // arrival's parts. Every other caller sends its own: a curator's verdict on a
+  // part's line, a correction, accepting the source's coordinate, turning down
+  // a part (ADR-0053), asking again about one (#859), and a merge of two places
+  // or its undo (ADR-0086). Nothing is published on any of those, and a log
+  // line naming the wrong cause sends whoever reads it to the wrong code.
+  trigger = 'Publishing experience %d showed a part',
 ): Promise<Array<{ worldViewId: number | null; worldViewName: string | null }>> {
   const failed: number[] = [];
   let worldViews: number[];

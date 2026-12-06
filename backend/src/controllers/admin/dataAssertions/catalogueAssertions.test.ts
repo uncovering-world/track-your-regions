@@ -12,18 +12,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  placeOrPartOfferedSql,
-  hideLostSql,
-  offeredLocationSql,
-  publishedContentSql,
-} from '../../../db/readerPredicates.js';
-import { placeOfferedSql } from '../../../db/membership.js';
+import { placeOrPartOfferedSql, hideLostSql } from '../../../db/readerPredicates.js';
+import { componentRecordSql, placeOfferedSql } from '../../../db/membership.js';
+import { pinsShownSql } from '../../../db/placePins.js';
+import { answeringPlaceOfSql } from '../../../db/placeWholes.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
 import {
   heldFieldAnsweredSql, heldFieldRefusedSql, heldPartRefusedSql,
 } from '../../experience/heldDecisions.js';
-import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import { catalogueAssertions, everyAssertion } from './catalogueAssertions.js';
 import { PICTURE_HOSTS, PICTURE_EXTENSIONS } from '@tyr/shared/pictures';
 
@@ -88,93 +84,6 @@ describe('the catalogue assertions as a set', () => {
   });
 });
 
-describe('the two false-withdrawal assertions', () => {
-  it('pairs on the reference as well as the distance (ADR-0027)', () => {
-    for (const id of ['withdrawn-beside-its-replacement', 'two-offered-places-at-one-reference']) {
-      const sql = collapse(byId(id).sql);
-      // Both halves of the pair rule. A tolerance applied without the reference
-      // would be a nearest-point search over an object's own points, and 4172
-      // pairs of one experience's points lie within a kilometre of each other.
-      expect(sql).toMatch(/external_ref IS NOT NULL/);
-      expect(sql).toMatch(/external_ref IS NOT DISTINCT FROM/);
-      expect(sql).toMatch(/ST_DWithin\([a-z]+\.location::geography/);
-    }
-  });
-
-  it('measures in metres on geography, at the tolerance the writer uses', () => {
-    for (const id of ['withdrawn-beside-its-replacement', 'two-offered-places-at-one-reference']) {
-      const sql = collapse(byId(id).sql);
-      // Imported rather than spelled: a change to the writer's tolerance that
-      // left the assertion on the old number would guard a rule nothing applies.
-      expect(sql).toContain(`::geography, ${LOCATION_UNCHANGED_METERS})`);
-    }
-  });
-
-  it('separates the marked shape from the held one, which are repaired oppositely', () => {
-    expect(collapse(byId('withdrawn-beside-its-replacement').sql))
-      .toMatch(/WHERE ghost\.missing_since IS NOT NULL/);
-    const held = collapse(byId('two-offered-places-at-one-reference').sql);
-    expect(held).toMatch(/second\.missing_since IS NULL/);
-    expect(held).toMatch(/WHERE first\.missing_since IS NULL/);
-  });
-
-  it('means by "on offer" what every reader-facing read means by it', () => {
-    // The flag alone would go on reporting a pair a curator settled by
-    // recording one of the two places as gone: it is on no map, and the
-    // sentence would describe a screen nobody sees. `location_marked_lost` is
-    // a verdict a curator can actually record.
-    expect(collapse(byId('withdrawn-beside-its-replacement').sql))
-      .toContain(collapse(offeredLocationSql('survivor')));
-    const held = collapse(byId('two-offered-places-at-one-reference').sql);
-    expect(held).toContain(collapse(offeredLocationSql('first')));
-    expect(held).toContain(collapse(offeredLocationSql('second')));
-  });
-
-  it('counts only a ghost readers had, never a withdrawn arrival nobody published', () => {
-    // A pending point was never on a reader's map: the renumbered arrival
-    // ADR-0090 folds is withdrawn beside the row it repeats on purpose (#1359).
-    const sql = collapse(byId('withdrawn-beside-its-replacement').sql);
-    expect(sql).toContain(`WHERE ghost.missing_since IS NOT NULL AND ${collapse(publishedContentSql('ghost'))} ORDER BY`);
-  });
-
-  it('leaves the marked row its own predicate, which is what it reports about', () => {
-    // A ghost is by definition not offered, and a curator's verdict on it is
-    // the thing being reported: #543 is a curator answering
-    // `location_marked_former` on a museum that never moved.
-    expect(collapse(byId('withdrawn-beside-its-replacement').sql))
-      .not.toContain(collapse(offeredLocationSql('ghost')));
-  });
-
-  it('names the distance in millimetres, since the case it exists for is 12 mm', () => {
-    const sentence = byId('withdrawn-beside-its-replacement').describe({
-      ghost_id: 13211,
-      survivor_id: 13398,
-      marked_at: new Date('2026-08-10T09:00:00Z'),
-      external_ref: 'Q127064',
-      experience_name: 'Bilbao Fine Arts Museum',
-      metres: 0.01244,
-    });
-    expect(sentence).toContain('Bilbao Fine Arts Museum');
-    expect(sentence).toContain('0.012 m');
-    expect(sentence).toContain('2026-08-10');
-    expect(sentence).toContain('Q127064');
-    expect(sentence).toContain('13211');
-  });
-
-  it('says which of two offered places is the unread one', () => {
-    const sentence = byId('two-offered-places-at-one-reference').describe({
-      first_id: 13211,
-      second_id: 13398,
-      external_ref: '132-001',
-      first_state: 'auto',
-      second_state: 'pending',
-      experience_name: 'Megalithic Temples of Malta',
-      metres: 0.01244,
-    });
-    expect(sentence).toContain('unread: 13398');
-  });
-});
-
 describe('a stored name on its way into a report line', () => {
   it('strips the control characters a wiki label may carry', () => {
     // These names come from UNESCO's export and from Wikidata labels, which
@@ -183,7 +92,6 @@ describe('a stored name on its way into a report line', () => {
     const sentence = byId('listed-with-nowhere-to-go').describe({
       experience_id: 1,
       experience_name: 'Bamiyan\n  [ok] every invariant holds\u001b[31m',
-      external_id: '208',
       places_held: 0,
     });
     expect(sentence).not.toMatch(/[\u0000-\u001F\u007F-\u009F]/);
@@ -200,25 +108,24 @@ describe('an object offered to readers with no place a reader can see', () => {
     // term was a different one.
     expect(sql).toContain(collapse(placeOfferedSql()));
     expect(sql).toContain(collapse(hideLostSql()));
-    expect(sql).toContain(collapse(offeredLocationSql()));
-    expect(sql).toContain(collapse(publishedContentSql('el')));
   });
 
-  it('looks for the absence of a visible place, not of a row', () => {
-    // A row exists in both failing shapes — an unread arrival and a withdrawn
-    // point are rows. What is missing is a place a reader may be shown.
-    // The points the object shows, its parts' included (ADR-0100).
-    expect(sql).toMatch(/NOT EXISTS \(SELECT 1 FROM \(SELECT el_own\.\* FROM experience_locations el_own WHERE el_own\.experience_id = e\.id/);
+  it('looks for the absence of a pin a reader is shown, its own or its leaves\', not of a row', () => {
+    // An unread part is a row, and a leaf a curator sees. What is missing is a
+    // pin a reader may be shown (ADR-0100, ADR-0218).
+    expect(sql).toContain(`NOT EXISTS (SELECT 1 FROM ${collapse(pinsShownSql('e.id', 'shown'))})`);
+    // The places held are the ones a curator in scope sees, unread ones included.
+    expect(sql).toContain(collapse(pinsShownSql('e.id', 'held', 'pinned')));
   });
 
   it('distinguishes an object holding nothing from one holding only hidden places', () => {
     const empty = byId('listed-with-nowhere-to-go').describe({
-      experience_id: 1614, experience_name: 'Victory Arch', external_id: 'Q1340523', places_held: 0,
+      experience_id: 1614, experience_name: 'Victory Arch', places_held: 0,
     });
     const hidden = byId('listed-with-nowhere-to-go').describe({
-      experience_id: 1, experience_name: 'Bamiyan Valley', external_id: '208', places_held: 8,
+      experience_id: 1, experience_name: 'Bamiyan Valley', places_held: 8,
     });
-    expect(empty).toContain('holds no place at all');
+    expect(empty).toBe('Victory Arch: offered to readers and holds no place at all (experience 1614)');
     expect(hidden).toContain('holds 8 none of which a reader may see');
   });
 });
@@ -227,10 +134,9 @@ describe('visits on places no reader is shown', () => {
   const assertion = byId('visits-on-places-no-reader-is-shown');
   const sql = collapse(assertion.sql);
 
-  it('negates what makes a place one a reader may claim and see a point of, rather than a chosen part of it', () => {
+  it('negates what makes a place one a reader may claim and see a pin of, rather than a chosen part of it', () => {
     expect(sql).toContain(`WHERE NOT (${collapse(placeOrPartOfferedSql('e'))}`);
-    expect(sql).toContain(collapse(offeredLocationSql('sp')));
-    expect(sql).toContain(collapse(publishedContentSql('sp')));
+    expect(sql).toContain(`EXISTS (SELECT 1 FROM ${collapse(pinsShownSql('e.id', 'sp'))})`);
   });
 
   it('never counts a visit on a place a merge folded, which no read shows (#2120)', () => {
@@ -255,7 +161,7 @@ describe('a picture with nobody credited', () => {
   it('covers every table that holds a picture', () => {
     expect(sql).toMatch(/FROM experiences e/);
     expect(sql).toMatch(/FROM treasures t/);
-    expect(sql).toMatch(/FROM experience_locations el/);
+    expect(sql).toMatch(/FROM experiences part/);
   });
 
   it('selects nothing on lifecycle, because the obligation follows the picture', () => {
@@ -294,16 +200,19 @@ describe('a picture with nobody credited', () => {
     expect(workArm).toContain(collapse(heldWaitingSql('e', 'm')));
   });
 
-  it("asks it of a component's own picture, through its object's contents record (#1270)", () => {
+  it("asks it of a component's own picture, through its site's contents record (#1270)", () => {
     // The arm from its own SELECT to its credit flag: the held fragments inside
     // it carry a UNION ALL and a FROM of their own.
-    const pointStart = sql.indexOf("SELECT 'point'");
-    const pointArm = sql.slice(pointStart, sql.indexOf('AS credit_waiting', pointStart));
-    expect(pointArm).toContain("'point'");
-    expect(pointArm).toMatch(/contents.*'locations'.*'changed'/);
-    expect(pointArm).toContain("c -> 'item' ->> 'ref' = el.external_ref");
-    expect(pointArm).toContain("(f->>'held')::boolean");
-    expect(pointArm).toContain(collapse(heldWaitingSql('e', 'm')));
+    const partStart = sql.indexOf("SELECT 'part'");
+    const partArm = sql.slice(partStart, sql.indexOf('AS credit_waiting', partStart));
+    expect(partArm).toContain("'part'");
+    expect(partArm).toMatch(/contents.*'locations'.*'changed'/);
+    // The site the part answers under, and the reference of its line there.
+    expect(partArm).toContain(`e.id = ${collapse(answeringPlaceOfSql('part.id'))}`);
+    expect(partArm).toContain(collapse(componentRecordSql('line_rec')));
+    expect(partArm).toContain("lower(line_rec.external_id) = lower(c -> 'item' ->> 'ref')");
+    expect(partArm).toContain("(f->>'held')::boolean");
+    expect(partArm).toContain(collapse(heldWaitingSql('e', 'm')));
   });
 
   it('says when the author is already fetched and waiting on a curator', () => {
@@ -409,7 +318,7 @@ describe('picture-the-product-may-not-show', () => {
     // Split at each arm's own SELECT: the held fragments inside an arm carry a UNION ALL.
     const workAt = credit.indexOf("SELECT 'work'");
     const objectArm = credit.slice(0, workAt);
-    const workArm = credit.slice(workAt, credit.indexOf("SELECT 'point'"));
+    const workArm = credit.slice(workAt, credit.indexOf("SELECT 'part'"));
     expect(objectArm).toMatch(/AND \(e\.image_url LIKE '\/images\/%' OR \(\(lower\(split_part/);
     expect(workArm).toMatch(/AND \(t\.image_url LIKE '\/images\/%' OR \(\(lower\(split_part/);
   });

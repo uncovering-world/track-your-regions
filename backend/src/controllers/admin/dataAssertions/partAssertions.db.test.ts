@@ -27,25 +27,23 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
 }
 
-/** A parcel at a latitude off Masoala's, its record in the site under `reference` carrying the park's item. */
+/**
+ * A parcel at a latitude off Masoala's, its record in the site under `reference` carrying the park's
+ * item: read unless `pending`, and still given by the list unless `withdrawn`.
+ */
 async function parcel(
-  id: number, reference: string, lat: number, point: { state?: 'auto' | 'pending'; withdrawn?: boolean } = {},
+  id: number, reference: string, lat: number, line: { state?: 'auto' | 'pending'; withdrawn?: boolean } = {},
 ): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(50.0, $4), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
-    [id, `part:${id}`, `Parc National de Masoala (${id})`, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(50.0, $3), 4326))`,
+    [id, `Parc National de Masoala (${id})`, lat],
   );
   await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state, missing_since)
-     VALUES ($1, 'Parc National de Masoala', $2, ST_SetSRID(ST_MakePoint(50.0, $3), 4326), $4, CASE WHEN $5 THEN NOW() END)`,
-    [id, reference, lat, point.state ?? 'auto', point.withdrawn ?? false],
-  );
-  await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items)
-     VALUES ($1, $2, $3, $4, ARRAY[$5])`,
-    [id, SITE, COMPONENTS_SOURCE, reference, PARK],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_name,
+                                 reported_location, curation_state, missing_since)
+     VALUES ($1, $2, $3, $4, ARRAY[$5], 'Parc National de Masoala', ST_SetSRID(ST_MakePoint(50.0, $6), 4326), $7,
+             CASE WHEN $8 THEN NOW() END)`,
+    [id, SITE, COMPONENTS_SOURCE, reference, PARK, lat, line.state ?? 'auto', line.withdrawn ?? false],
   );
 }
 
@@ -57,9 +55,8 @@ async function rowsOf(id: string): Promise<Array<Record<string, unknown>>> {
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, '9680', 'Rainforests of the Atsinanana (parts fixture)', ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Rainforests of the Atsinanana (parts fixture)', ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326))`,
     [SITE],
   );
   await pool.query(
@@ -79,7 +76,7 @@ afterAll(async () => {
 
 describe('one Wikidata item on parts of one site far apart', () => {
   it('lists the item with the parts a reader is shown, and the distance', async () => {
-    // A third parcel whose point nobody has published is not asked about.
+    // A third parcel whose line nobody has read is not asked about.
     await parcel(UNREAD, '9680-003', -15.60, { state: 'pending' });
 
     const rows = await rowsOf('item-on-far-parts');
@@ -106,7 +103,7 @@ describe('one Wikidata item on parts of one site far apart', () => {
 });
 
 describe('two parts of one site under one reference at one spot', () => {
-  it('lists a copy of a line, hidden or not, and stops once its point is turned down', async () => {
+  it('lists a copy of a line, hidden or not, and stops once its line is turned down', async () => {
     expect(await rowsOf('parts-of-one-whole-at-one-spot')).toEqual([]);
 
     // The copy a run left: pending, withdrawn, on the parcel itself.
@@ -117,7 +114,7 @@ describe('two parts of one site under one reference at one spot', () => {
       .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}), 9680-001: `
         + `Parc National de Masoala (${NORTH}) (#${NORTH}) and Parc National de Masoala (${COPY}) (#${COPY}), 0 m apart`);
 
-    await pool.query('UPDATE experience_locations SET refused_at = NOW() WHERE experience_id = $1', [COPY]);
+    await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND whole_id = $2", [COPY, SITE]);
     expect(await rowsOf('parts-of-one-whole-at-one-spot')).toEqual([]);
   });
 });
@@ -156,8 +153,8 @@ describe('a loop of parts, or a chain over four places (#2118)', () => {
     const ring = Array.from({ length: 32 }, (_, i) => 96801 + i);
     try {
       await pool.query(
-        `INSERT INTO experiences (id, source_id, external_id, name, location)
-         SELECT id, 11, 'curator-1-' || id, 'Ring ' || id, ST_SetSRID(ST_MakePoint(50.0, -15.0), 4326)
+        `INSERT INTO experiences (id, name, location)
+         SELECT id, 'Ring ' || id, ST_SetSRID(ST_MakePoint(50.0, -15.0), 4326)
            FROM unnest($1::int[]) AS id`,
         [ring],
       );
@@ -190,7 +187,7 @@ describe('a loop of parts, or a chain over four places (#2118)', () => {
   });
 });
 
-describe("a record's shape by its parts, and a serial site's own point (ADR-0218)", () => {
+describe("a record's shape by its parts (ADR-0218)", () => {
   /** A writer that went around place_ground(): the statement run with the triggers off. */
   const aroundTheTrigger = async (sql: string, params: unknown[]) => {
     const client = await pool.connect();
@@ -225,7 +222,6 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     expect(rows).toMatchObject([{ shape: 'area', expected: 'none' }]);
     expect(partAssertions.find(a => a.id === 'whole-shape-drift')!.describe(rows[0]))
       .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}) is area, and its parts, kinds and outline make it none`);
-
   });
 
   it('names a place made of parts left a point, beside the area its parts make it', async () => {
@@ -254,18 +250,5 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     // it reshapes on its next write, and the check reads it no more.
     await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND kind_id IS NOT NULL", [SITE]);
     expect(await rowsOfSite('whole-shape-drift')).toEqual([]);
-  });
-
-  it("names a standing point of the site's own, and not a withdrawn one", async () => {
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location, missing_since)
-       VALUES ($1, 'Atsinanana', '9680', ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326), NULL),
-              ($1, 'Atsinanana', '9680', ST_SetSRID(ST_MakePoint(49.6, -15.5), 4326), NOW())`,
-      [SITE],
-    );
-    const rows = await rowsOfSite('whole-own-point');
-    expect(rows).toHaveLength(1);
-    expect(partAssertions.find(a => a.id === 'whole-own-point')!.describe(rows[0]))
-      .toMatch(new RegExp(`^Rainforests of the Atsinanana \\(parts fixture\\) \\(#${SITE}\\) holds point \\d+ under 9680$`));
   });
 });

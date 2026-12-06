@@ -60,10 +60,9 @@ beforeEach(async () => {
     [TRAVELLER, OTHER],
   )).rows.map(row => row.id);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Uffizi Gallery (trips fixture)', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326)
-       FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [UFFIZI, `Q${UFFIZI}001`],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Uffizi Gallery (trips fixture)', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))`,
+    [UFFIZI],
   );
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)

@@ -37,6 +37,11 @@ vi.mock('../../services/sync/pairingAfterCommit.js', () => ({
 
 import { pool } from '../../db/index.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
+
+/** The place's membership's own write, as against its parts' records (`answerPartRecords`). */
+const MEMBERSHIP_UPDATE = /^\s*UPDATE\s+source_records\b(?!\s+rec\b)/;
+/** The statement that answers a place's parts' records in its whole (ADR-0213). */
+const PART_RECORDS_ANSWER = /^\s*UPDATE\s+source_records\s+rec\s+SET/;
 import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -94,7 +99,7 @@ function makeClient(state?: Record<string, unknown>) {
             ...row,
           }] };
         }
-        if (sql.includes('array_agg(el.id)')) return { rows: [{ points: [21, 22], works: [31] }] };
+        if (sql.includes(') AS parts,')) return { rows: [{ parts: [21, 22], works: [31] }] };
         // The place's records, one present and one a curator already answered
         // former, and the ones of them the lock's place holds.
         if (sql.includes('SELECT id, source_membership FROM source_records WHERE experience_id')) {
@@ -468,7 +473,7 @@ describe('setExperienceAdmission', () => {
           // The lock, in a statement of its own, then the read (`db/locks.ts`).
           if (sql.includes(OBJECT_LOCK)) return { rows: [{ id: 5 }] };
           // The rows the put-back arrival's section drew (#1290, contentsReached).
-          if (sql.includes('array_agg(el.id)')) return { rows: [{ points: [21, 22], works: [31] }] };
+          if (sql.includes(') AS parts,')) return { rows: [{ parts: [21, 22], works: [31] }] };
           if (sql.includes('m.id AS membership_id')) {
             return { rows: [{
               // The refused membership the click answers (#822); its id is
@@ -486,7 +491,10 @@ describe('setExperienceAdmission', () => {
             }] };
           }
           const counted = Object.entries(rowCounts).find(([fragment]) => sql.includes(fragment));
-          return { rows: [], rowCount: counted ? counted[1] : 0 };
+          const rowCount = counted ? counted[1] : 0;
+          // The parts' records a publish answers come back by id (`answerPartRecords`).
+          if (PART_RECORDS_ANSWER.test(sql)) return { rows: Array.from({ length: rowCount }, (_, i) => ({ id: 21 + i })), rowCount };
+          return { rows: [], rowCount };
         }),
         release: vi.fn(),
       },
@@ -502,7 +510,7 @@ describe('setExperienceAdmission', () => {
     await answerRoute(postAdmission, 
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[1]).toBe('admitted');
     expect(update.params[3]).toContain('admission');
     // This row was already `auto` — visible before the rule caught it — so
@@ -521,7 +529,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: { ...PUT_BACK, remember: false } } as never,
       makeRes() as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[1]).toBe('admitted');
     expect(update.params[3]).not.toContain('admission');
     const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
@@ -584,7 +592,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: { decision: 'confirm', remember: false } } as never,
       makeRes() as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[3]).toContain('admission');
   });
 
@@ -597,7 +605,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: { decision: 'confirm' } } as never,
       makeRes() as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[1]).toBe('refused');
     // Pinned either way: a curator who looked at the thing outranks the rule in
     // both directions, so a later run must not re-admit a confirmed row.
@@ -616,7 +624,7 @@ describe('setExperienceAdmission', () => {
     // The refused set is the list the archaeology kind gets built from, so
     // the rule's objection has to survive being agreed with.
     // The code stays where the answer is not an admission ($3).
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.sql).toContain('admission_code = CASE WHEN $3 THEN NULL ELSE m.admission_code END');
     expect(update.params[2]).toBe(false);
   });
@@ -630,7 +638,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never,
       makeRes() as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[2]).toBe(true);
   });
 
@@ -656,7 +664,7 @@ describe('setExperienceAdmission', () => {
     await answerRoute(postAdmission, 
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.sql).toContain(`curation_state = 'verified'`);
     expect(update.sql).toContain('published_at = COALESCE(published_at, NOW())');
     expect(res.json).toHaveBeenCalledWith(
@@ -668,14 +676,14 @@ describe('setExperienceAdmission', () => {
     expect(vi.mocked(pairAfterCommit)).toHaveBeenCalledTimes(1);
   });
 
-  it('also publishes the arrival\'s pending locations and treasure links, and reports the counts', async () => {
+  it('also publishes the arrival\'s unread parts and treasure links, and reports the counts', async () => {
     // Un-refusing an arrival is a publication (ADR-0025 § 4.5): the object and
     // everything that arrived under it, or the museum comes back with no pin
     // and no works, which is the list-versus-map disagreement this codebase
     // treats as the serious kind.
     poolAnswers();
     const { queries, client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE experience_locations SET curation_state': 2,
+      'UPDATE source_records rec SET curation_state': 2,
       'UPDATE experience_treasures': 12,
       'UPDATE treasures': 12,
     });
@@ -694,39 +702,13 @@ describe('setExperienceAdmission', () => {
     });
   });
 
-  it('releases a withdrawal the arrival\'s publish uncovers, and re-places the object', async () => {
-    // Nothing about a row being refused stops a later sync run deferring a
-    // withdrawal on one of its locations — the same reachable case
-    // `publishController.ts`'s own publish answers, and this override reaches
-    // it through the same shared unit.
-    poolAnswers();
-    const { queries, client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE experience_locations SET curation_state': 1,
-      'SET missing_since = NOW()': 1,
-    });
-    mockedConnect.mockResolvedValue(client);
-    const res = makeRes();
-
-    await answerRoute(postAdmission, 
-      { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
-
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ withdrawalsReleased: 1 }));
-    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
-    expect(JSON.parse(String(log.params[4]))).toMatchObject({ withdrawalsReleased: 1 });
-    // After the COMMIT and off this client — placement opens a transaction of
-    // its own, so mocking it through the fake client would prove nothing about
-    // whether it ran off this one.
-    expect(mockedPlace).toHaveBeenCalledWith([5], 1);
-    expect(mockedPlace).toHaveBeenCalledWith([5], 4);
-  });
-
-  it('does not place the object when nothing was withdrawn', async () => {
+  it('does not place the object when the publish moved nothing', async () => {
     // "Publish places" reads as the obvious symmetry and is wrong: placing
     // every arrival on override would delete and reinsert region rows for no
     // change at all.
     poolAnswers();
     const { client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE experience_locations SET curation_state': 1,
+      'UPDATE source_records rec SET curation_state': 1,
     });
     mockedConnect.mockResolvedValue(client);
 
@@ -736,37 +718,18 @@ describe('setExperienceAdmission', () => {
     expect(mockedPlace).not.toHaveBeenCalled();
   });
 
-  it('reports placementFailed when the re-place after a release does not land', async () => {
-    poolAnswers();
-    const { client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE experience_locations SET curation_state': 1,
-      'SET missing_since = NOW()': 1,
-    });
-    mockedConnect.mockResolvedValue(client);
-    mockedPlace.mockRejectedValueOnce(new Error('world view 1 is busy'));
-    const res = makeRes();
-
-    await answerRoute(postAdmission, 
-      { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
-
-    // The publication itself still landed — a curator whose click did land
-    // must not be told it failed because a follow-up step did.
-    expect(res.status).not.toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ placementFailed: true }));
-  });
-
   it('overriding a refused auto row changes neither curation_state nor published_at, and publishes no content', async () => {
     // It was already visible before the rule refused it — nothing about this
     // verdict says anyone has now read it, so not one of its content rows may
     // move even if some of them happen to be `pending` on their own (ADR-0025:
-    // a container can stay `auto`/`verified` while a specific point or work
+    // a container can stay `auto`/`verified` while a specific part or work
     // under it is still unread).
     poolAnswers();
     const { queries, client } = refusedClient({ curation_state: 'auto' }, {
       // Configured so that, if the gate below were ever removed, this test
       // would still catch it: a non-zero count here means the statement ran
       // and wrote something, not merely that it matched nothing.
-      'UPDATE experience_locations SET curation_state': 1,
+      'UPDATE source_records rec SET curation_state': 1,
       'UPDATE experience_treasures': 1,
       'UPDATE treasures': 1,
     });
@@ -776,13 +739,13 @@ describe('setExperienceAdmission', () => {
     await answerRoute(postAdmission, 
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.sql).not.toContain('curation_state');
     expect(update.sql).not.toContain('published_at');
     // Not just zero counts — no content statement fires at all, so a row with
     // pending content of its own is not swept up by an unrelated admission
     // verdict.
-    expect(queries.some(q => q.sql.includes('UPDATE experience_locations'))).toBe(false);
+    expect(queries.some(q => PART_RECORDS_ANSWER.test(q.sql))).toBe(false);
     expect(queries.some(q => q.sql.includes('UPDATE experience_treasures'))).toBe(false);
     expect(queries.some(q => q.sql.includes('UPDATE treasures'))).toBe(false);
     // An admission verdict changes whether a reader is offered the place, so it is paired again.
@@ -796,12 +759,12 @@ describe('setExperienceAdmission', () => {
       // verdict. That the key is present at all is the schema's to hold
       // (`AdmissionResult`, which `respond()` parses in this lane).
       heldLeftOpen: 0,
-      locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0,
+      locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0,
     });
 
     const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({
-      published: false, locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
+      published: false, locations: 0, treasureLinks: 0, treasures: 0,
     });
   });
 
@@ -810,7 +773,7 @@ describe('setExperienceAdmission', () => {
     // from override, and the one that must never touch curation_state.
     poolAnswers();
     const { queries, client } = refusedClient({ curation_state: 'pending' }, {
-      'UPDATE experience_locations SET curation_state': 1,
+      'UPDATE source_records rec SET curation_state': 1,
     });
     mockedConnect.mockResolvedValue(client);
     const res = makeRes();
@@ -818,13 +781,13 @@ describe('setExperienceAdmission', () => {
     await answerRoute(postAdmission, 
       { params: { id: '5' }, user: ADMIN, body: { decision: 'confirm' } } as never, res as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.sql).not.toContain('curation_state');
     expect(update.sql).not.toContain('published_at');
     // Confirming never publishes the object, and must not publish its
     // contents either — the same gate that protects an `auto` row protects a
     // `pending` one from the other verdict.
-    expect(queries.some(q => q.sql.includes('UPDATE experience_locations'))).toBe(false);
+    expect(queries.some(q => PART_RECORDS_ANSWER.test(q.sql))).toBe(false);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       experienceId: 5, admission: 'refused', published: false,
       locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0,
@@ -876,7 +839,7 @@ describe('setExperienceAdmission', () => {
     await answerRoute(postAdmission, 
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
 
-    const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
+    const update = queries.find(q => MEMBERSHIP_UPDATE.test(q.sql))!;
     expect(update.params[1]).toBe('admitted');
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ experienceId: 5, admission: 'admitted', published: false }));

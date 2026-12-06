@@ -10,7 +10,7 @@ import { mergePlaces, undoMerge } from '../controllers/experience/placeMerge.js'
  * both commit.
  *
  * The fixture is the Ajanta Caves as the World Heritage run leaves them (a site
- * of one point, its one item recorded on its membership) and a place of worship
+ * of no parts, its one item recorded on its membership) and a place of worship
  * a later run creates for the same item, as a run did before the resolver.
  */
 
@@ -31,18 +31,16 @@ let adminId = 0;
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [PLACES]);
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1::int[])', [PLACES]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
 
-async function place(id: number, source: { id: number }, externalId: string, name: string): Promise<void> {
+async function place(id: number, name: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(75.70, 20.55), 4326))`,
-    [id, source.id, externalId, name],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(75.70, 20.55), 4326))`,
+    [id, name],
   );
 }
 
@@ -56,12 +54,14 @@ async function membership(
   )).rows[0].id;
 }
 
-async function point(placeId: number, ref: string): Promise<number> {
-  return (await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, $2, $2, ST_SetSRID(ST_MakePoint(75.70, 20.55), 4326)) RETURNING id`,
-    [placeId, ref],
-  )).rows[0].id;
+/** A part of `site` under the reference `ref` of its list: a place, and its record in the site carrying `items`. */
+async function part(site: number, id: number, ref: string, items: string[] | null = null): Promise<void> {
+  await place(id, `Part ${ref}`);
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_name, reported_location)
+     VALUES ($2, $1, 10, $3, $4, $5, ST_SetSRID(ST_MakePoint(75.70, 20.55), 4326))`,
+    [site, id, ref, items, `Part ${ref}`],
+  );
 }
 
 /** The registry's rows for these values, as `place:identifies`. */
@@ -97,9 +97,8 @@ beforeEach(async () => {
   adminId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN],
   )).rows[0].id;
-  await place(AJANTA, heritage, '9970', 'Ajanta Caves');
+  await place(AJANTA, 'Ajanta Caves');
   await membership(AJANTA, heritage, '9970', [ITEM]);
-  await point(AJANTA, '9970');
 });
 
 afterAll(async () => {
@@ -108,18 +107,20 @@ afterAll(async () => {
 });
 
 describe('the place identifier registry (ADR-0143 decision 2)', () => {
-  it("makes a site of one point its one item, and its own reference the site's", async () => {
+  it("makes a site of no parts its one item, and its own reference the site's", async () => {
     expect(await held([ITEM, '9970'])).toEqual([`${AJANTA}:identifies`, `${AJANTA}:identifies`]);
     expect(await outOfStep()).toBe(0);
   });
 
-  it('holds a site of two points as only referring to its item', async () => {
-    await point(AJANTA, '9970-second');
+  it('holds a site made of parts as only referring to its item', async () => {
+    await part(AJANTA, PART_A, '9970-001');
+    await part(AJANTA, PART_B, '9970-002');
     expect(await held([ITEM])).toEqual([`${AJANTA}:refers`]);
+    expect(await outOfStep()).toBe(0);
   });
 
   it('makes an item two places claim identifying on neither, and gives it back when the copy goes', async () => {
-    await place(COPY, worship, ITEM, 'Ajanta Caves (a copy)');
+    await place(COPY, 'Ajanta Caves (a copy)');
     await membership(COPY, worship, ITEM);
     expect(await held([ITEM])).toEqual([`${AJANTA}:refers`, `${COPY}:refers`]);
     const claimed = await pool.query(
@@ -134,16 +135,10 @@ describe('the place identifier registry (ADR-0143 decision 2)', () => {
   });
 
   it('holds an item two parts carry as their ensemble\'s, and a part\'s own item as the part\'s', async () => {
-    await place(SERIAL, heritage, '9972', 'A serial site');
+    await place(SERIAL, 'A serial site');
     await membership(SERIAL, heritage, '9972', [ENSEMBLE, OTHER_ITEM]);
-    for (const [part, ref] of [[PART_A, '9972-001'], [PART_B, '9972-002']] as const) {
-      await place(part, heritage, ref, `Part ${ref}`);
-      await pool.query(
-        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items)
-         VALUES ($2, $1, 10, $3, ARRAY[$4])`, [SERIAL, part, ref, ENSEMBLE],
-      );
-      await point(part, ref);
-    }
+    await part(SERIAL, PART_A, '9972-001', [ENSEMBLE]);
+    await part(SERIAL, PART_B, '9972-002', [ENSEMBLE]);
     expect(await held([ENSEMBLE])).toEqual([`${SERIAL}:refers`, `${PART_A}:refers`, `${PART_B}:refers`]);
     expect(await held(['9972-001', '9972-002'])).toEqual([`${PART_A}:identifies`, `${PART_B}:identifies`]);
 
@@ -155,7 +150,7 @@ describe('the place identifier registry (ADR-0143 decision 2)', () => {
   });
 
   it('follows a merge to the place that stays, and an undo back', async () => {
-    await place(COPY, worship, ITEM, 'Ajanta Caves (a copy)');
+    await place(COPY, 'Ajanta Caves (a copy)');
     await membership(COPY, worship, ITEM);
     const merged = await mergePlaces({ survivorId: AJANTA, foldedId: COPY, mergedBy: null, reason: 'equal_wikidata_item' });
     expect(merged.refusal).toBeUndefined();
@@ -172,8 +167,8 @@ describe('the place identifier registry (ADR-0143 decision 2)', () => {
     // resolver: the second waits on the item's lock, then reads the first's
     // place and holds both as referring, where without the lock it would be
     // refused by the unique index.
-    await place(COPY, worship, OTHER_ITEM, 'A place of worship');
-    await place(PART_A, heritage, '9973-fixture', 'An archaeological site');
+    await place(COPY, 'A place of worship');
+    await place(PART_A, 'An archaeological site');
     const first = await pool.connect();
     const second = await pool.connect();
     try {

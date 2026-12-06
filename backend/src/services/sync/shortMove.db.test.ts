@@ -1,27 +1,34 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { writeExperienceLocations } from './locationWriter.js';
+import { writeComponentLines } from './componentLineWriter.js';
 
 /**
- * A short move of a place or a point a reader sees passes the gate (#1837,
- * ADR-0140), against PostgreSQL. The fixture is the Choragic Monument of
- * Lysicrates as Archaeology's run held it on 2026-10-22: its point moved 28 m,
- * onto the monument. Two GADM leaves of the fixture's own stand in for the
- * district and its neighbour. Ids are the fixture's own, deleted before and
- * after.
+ * A short move of a place or a component line a reader sees passes the gate
+ * (#1837, ADR-0140), against PostgreSQL. The fixture is the Choragic Monument
+ * of Lysicrates as Archaeology's run held it on 2026-10-22: its coordinate
+ * moved 28 m, onto the monument; and the same move of a component of a serial
+ * World Heritage site of the fixture's own, under that source gated for the
+ * spec. Two GADM leaves of the fixture's own stand in for the district and its
+ * neighbour. Ids are the fixture's own, deleted before and after.
  */
 
 const LYSICRATES = 9837;
 const QID = 'Q9837001';
 const NEIGHBOUR = 9838;
 const NEIGHBOUR_QID = 'Q9838001';
+/** A serial site whose first line is the monument. */
+const SITE = 9836;
 const DISTRICT = 98370001;
 const NEXT_DISTRICT = 98370002;
+const UNESCO = 1;
 
 const STORED = { lon: 23.73, lat: 37.970833 };
 const ONTO_THE_MONUMENT = { lon: 23.729949, lat: 37.971083 };
+const MONUMENT_LINE = { ref: '9836-001', name: 'Choragic Monument of Lysicrates' };
+/** The site's second line, far enough off to be no nearer place. */
+const SECOND_LINE = { ref: '9836-002', name: 'Tower of the Winds', lon: 23.7266, lat: 37.9743 };
 
 let archaeology = 0;
 let kind = 0;
@@ -30,25 +37,27 @@ const box = (west: number, east: number) =>
   `MULTIPOLYGON(((${west} 37.95, ${east} 37.95, ${east} 37.99, ${west} 37.99, ${west} 37.95)))`;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[]) OR external_id = ANY($2::text[])',
-    [[LYSICRATES, NEIGHBOUR], [QID, NEIGHBOUR_QID]]);
+  await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
+  await pool.query(
+    `DELETE FROM experiences WHERE id = ANY($1::int[])
+        OR id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($2::text[]))`,
+    [[LYSICRATES, NEIGHBOUR, SITE], [QID, NEIGHBOUR_QID]],
+  );
   await pool.query('DELETE FROM administrative_divisions WHERE id = ANY($1::int[])', [[DISTRICT, NEXT_DISTRICT]]);
 }
 
-/** A place readers see, with one verified point under its own reference. */
+/** A place readers see, its kind's record read by a curator. */
 async function publishedPlace(id: number, qid: string, at: { lon: number; lat: number }): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [id, archaeology, qid, at.lon, at.lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, qid, at.lon, at.lat],
   );
   await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission)
-     VALUES ($1, $2, $3, $4, 'verified', NOW(), 'admitted')`,
-    [id, kind, archaeology, qid],
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission,
+                                 reported_location)
+     VALUES ($1, $2, $3, $4, 'verified', NOW(), 'admitted', ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
+    [id, kind, archaeology, qid, at.lon, at.lat],
   );
-  await writeExperienceLocations(id, [{ externalRef: qid, name: null, ...at }], { syncLogId: null, sourceId: archaeology });
-  await pool.query("UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1", [id]);
 }
 
 const passes = async (to: { lon: number; lat: number }) => (await pool.query<{ passes: boolean }>(
@@ -56,14 +65,6 @@ const passes = async (to: { lon: number; lat: number }) => (await pool.query<{ p
     'ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326)')} AS passes`,
   [LYSICRATES, STORED.lon, STORED.lat, to.lon, to.lat],
 )).rows[0].passes;
-
-const points = async () => (await pool.query<{
-  lon: number; lat: number; state: string; missing: boolean; moved_to: number | null;
-}>(
-  `SELECT ST_X(location) AS lon, ST_Y(location) AS lat, curation_state AS state,
-          missing_since IS NOT NULL AS missing, moved_to_location_id AS moved_to
-     FROM experience_locations WHERE experience_id = $1 ORDER BY id`, [LYSICRATES],
-)).rows;
 
 beforeEach(async () => {
   await clear();
@@ -79,7 +80,6 @@ beforeEach(async () => {
     // The district's edges lie 88 m west and 88 m east of the stored point.
     [DISTRICT, NEXT_DISTRICT, box(23.729, 23.731), box(23.731, 23.733)],
   );
-  await publishedPlace(LYSICRATES, QID, STORED);
 });
 
 afterAll(async () => {
@@ -88,6 +88,8 @@ afterAll(async () => {
 });
 
 describe('the short-move rule', () => {
+  beforeEach(() => publishedPlace(LYSICRATES, QID, STORED));
+
   it('passes 28 m onto the monument, in the same district', async () => {
     expect(await passes(ONTO_THE_MONUMENT)).toBe(true);
   });
@@ -106,60 +108,80 @@ describe('the short-move rule', () => {
 
   it('passes it all the same where that place is a part of the same place', async () => {
     await publishedPlace(NEIGHBOUR, NEIGHBOUR_QID, { lon: 23.72995, lat: 37.97112 });
-    await pool.query("INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')", [LYSICRATES, NEIGHBOUR]);
+    // A curator's word makes the neighbour a part of the monument.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-9837-1', 'admitted', 'verified', NOW())`,
+      [NEIGHBOUR, LYSICRATES],
+    );
     expect(await passes(ONTO_THE_MONUMENT)).toBe(true);
   });
 });
 
-describe('a point a reader sees, moved a short way', () => {
-  it('takes the new spot: the arrival is published, the old point names it and leaves the map', async () => {
-    const result = await writeExperienceLocations(
-      LYSICRATES, [{ externalRef: QID, name: null, ...ONTO_THE_MONUMENT }], { syncLogId: null, sourceId: archaeology },
-    );
+describe('a component line a reader sees, moved a short way', () => {
+  const run = { syncLogId: null, sourceId: UNESCO };
+  const write = (at: { lon: number; lat: number }) =>
+    writeComponentLines(SITE, [{ ...MONUMENT_LINE, ...at }, SECOND_LINE], run);
+  /** The monument line's record: where the list puts it, and the part it is on. */
+  const line = async () => (await pool.query<{ lon: number; lat: number; part_lon: number }>(
+    `SELECT ST_X(rec.reported_location) AS lon, ST_Y(rec.reported_location) AS lat, ST_X(e.location) AS part_lon
+       FROM source_records rec JOIN experiences e ON e.id = rec.experience_id
+      WHERE rec.source_id = 10 AND rec.whole_id = $1 AND rec.external_id = $2`,
+    [SITE, MONUMENT_LINE.ref],
+  )).rows[0];
 
-    const [old, arrived] = await points();
-    expect(arrived).toMatchObject({ lon: ONTO_THE_MONUMENT.lon, lat: ONTO_THE_MONUMENT.lat, state: 'verified', missing: false });
-    expect(old).toMatchObject({ missing: true, moved_to: expect.any(Number) });
+  let wasGated: boolean;
+  beforeAll(async () => {
+    wasGated = (await pool.query<{ gated: boolean }>(
+      'SELECT requires_curation AS gated FROM experience_sources WHERE id = $1', [UNESCO],
+    )).rows[0].gated;
+    await pool.query('UPDATE experience_sources SET requires_curation = true WHERE id = $1', [UNESCO]);
+  });
+  afterAll(async () => {
+    await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [UNESCO, wasGated]);
+  });
+
+  beforeEach(async () => {
+    // A serial site holds no coordinate of its own (ADR-0210), so it stands nearer nothing.
+    await pool.query(
+      `INSERT INTO experiences (id, name) VALUES ($1, 'Monuments of Athens (short move fixture)')`, [SITE],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, '9836', 'verified', NOW() FROM experience_sources s WHERE s.id = $2`,
+      [SITE, UNESCO],
+    );
+    await write(STORED);
+    // Read by a curator, so a reader sees the parts and the gate holds what the source changes.
+    await pool.query(
+      "UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE source_id = 10 AND whole_id = $1",
+      [SITE],
+    );
+  });
+
+  it('takes the new spot on the record, and the part follows it', async () => {
+    const result = await write(ONTO_THE_MONUMENT);
+
+    expect(await line()).toMatchObject({ lon: ONTO_THE_MONUMENT.lon, lat: ONTO_THE_MONUMENT.lat });
+    expect((await line()).part_lon).toBeCloseTo(ONTO_THE_MONUMENT.lon, 6);
     expect(result.delta.changed).toEqual([expect.objectContaining({
-      fields: [expect.objectContaining({ field: 'location', held: false, passedTheGate: 'short-move' })],
+      fields: [expect.objectContaining({ field: 'location', held: false })],
     })]);
   });
 
-  it('waits for a curator where the point moves 300 m', async () => {
-    await writeExperienceLocations(
-      LYSICRATES, [{ externalRef: QID, name: null, lon: STORED.lon, lat: STORED.lat + 0.0027 }],
-      { syncLogId: null, sourceId: archaeology },
-    );
+  it('holds the record where it was where the line moves 300 m', async () => {
+    const result = await write({ lon: STORED.lon, lat: STORED.lat + 0.0027 });
 
-    const [old, arrived] = await points();
-    expect(old).toMatchObject({ state: 'verified', missing: false, moved_to: null });
-    expect(arrived).toMatchObject({ state: 'pending' });
-  });
-
-  it('waits where no curator verified the old point', async () => {
-    // A point written before the source was gated, which nobody passed.
-    const old = (await pool.query<{ id: number }>('SELECT id FROM experience_locations WHERE experience_id = $1', [LYSICRATES])).rows[0].id;
-    await pool.query('DELETE FROM experience_location_placements WHERE location_id = $1', [old]);
-    await pool.query('DELETE FROM experience_locations WHERE id = $1', [old]);
-    await pool.query(
-      `WITH point AS (
-         INSERT INTO experience_locations (experience_id, external_ref, ordinal, location, curation_state)
-         VALUES ($1, $2, 1, ST_SetSRID(ST_MakePoint($3, $4), 4326), 'auto') RETURNING id)
-       INSERT INTO experience_location_placements (location_id, membership_id)
-       SELECT point.id, m.id FROM point, source_records m WHERE m.experience_id = $1`,
-      [LYSICRATES, QID, STORED.lon, STORED.lat],
-    );
-    await writeExperienceLocations(
-      LYSICRATES, [{ externalRef: QID, name: null, ...ONTO_THE_MONUMENT }], { syncLogId: null, sourceId: archaeology },
-    );
-
-    const [kept, arrived] = await points();
-    expect(kept).toMatchObject({ state: 'auto', missing: false, moved_to: null });
-    expect(arrived).toMatchObject({ state: 'pending' });
+    expect(await line()).toMatchObject({ lon: STORED.lon, lat: STORED.lat });
+    expect(result.delta.changed).toEqual([expect.objectContaining({
+      fields: [expect.objectContaining({ field: 'location', held: true })],
+    })]);
   });
 });
 
 describe('the place\'s own coordinate, moved a short way', () => {
+  beforeEach(() => publishedPlace(LYSICRATES, QID, STORED));
+
   const record = (at: { lon: number; lat: number }): ExperienceUpsertParams => ({
     sourceId: archaeology, externalId: QID, name: QID, nameLocal: {}, subtitle: null, description: null,
     type: null, tags: [], ...at, imageUrl: null, metadata: {},

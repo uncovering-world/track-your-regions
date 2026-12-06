@@ -46,9 +46,9 @@ beforeEach(async () => {
     [sourceId],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Isabella Stewart Gardner Museum (fixture)', ST_SetSRID(ST_MakePoint(-71.0989, 42.3382), 4326))`,
-    [GARDNER, sourceId, QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Isabella Stewart Gardner Museum (fixture)', ST_SetSRID(ST_MakePoint(-71.0989, 42.3382), 4326))`,
+    [GARDNER],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,

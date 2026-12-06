@@ -22,17 +22,20 @@ let experienceId: number;
 let treasureId: number;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE source_id = $1 AND external_id = $2', [SOURCE_ID, EXTERNAL_ID]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE source_id = $1 AND external_id = $2)',
+    [SOURCE_ID, EXTERNAL_ID],
+  );
+  if (experienceId !== undefined) await pool.query('DELETE FROM experiences WHERE id = $1', [experienceId]);
   await pool.query('DELETE FROM treasures WHERE external_id LIKE $1', [`${WORK_EXTERNAL_ID}%`]);
 }
 
 beforeAll(async () => {
   await clear();
   const experience = await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location)
-     VALUES ($1, $2, 'Curation moves fixture', ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326))
+    `INSERT INTO experiences (name, location)
+     VALUES ('Curation moves fixture', ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326))
      RETURNING id`,
-    [SOURCE_ID, EXTERNAL_ID],
   );
   experienceId = experience.rows[0].id;
   const work = await pool.query<{ id: number }>(
@@ -53,18 +56,8 @@ async function rowIn(table: CuratedTable, from: CurationState, n: number): Promi
       await pool.query('DELETE FROM source_records WHERE experience_id = $1', [experienceId]);
       const inserted = await pool.query<{ id: number }>(
         `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
-         VALUES ($1, (SELECT kind_id FROM experience_sources WHERE id = $2), $2, (SELECT external_id FROM experiences WHERE id = $1), $3) RETURNING id`,
-        [experienceId, SOURCE_ID, from],
-      );
-      return { where: 'id = $2', params: [inserted.rows[0].id] };
-    }
-    case 'experience_locations': {
-      // One point at a time, so each case reads the row it wrote.
-      await pool.query('DELETE FROM experience_locations WHERE experience_id = $1', [experienceId]);
-      const inserted = await pool.query<{ id: number }>(
-        `INSERT INTO experience_locations (experience_id, location, curation_state)
-         VALUES ($1, ST_SetSRID(ST_MakePoint(12.5, 41.9), 4326), $2) RETURNING id`,
-        [experienceId, from],
+         VALUES ($1, (SELECT kind_id FROM experience_sources WHERE id = $2), $2, $3, $4) RETURNING id`,
+        [experienceId, SOURCE_ID, EXTERNAL_ID, from],
       );
       return { where: 'id = $2', params: [inserted.rows[0].id] };
     }
@@ -111,9 +104,9 @@ describe('the curation_state moves the database allows', () => {
   });
 
   it('lets a row stay where it is: a write that leaves the state alone is no move', async () => {
-    const row = await rowIn('experience_locations', 'verified', -1);
+    const row = await rowIn('source_records', 'verified', -1);
     await expect(pool.query(
-      `UPDATE experience_locations SET curation_state = $1 WHERE ${row.where}`, ['verified', ...row.params],
+      `UPDATE source_records SET curation_state = $1 WHERE ${row.where}`, ['verified', ...row.params],
     )).resolves.toMatchObject({ rowCount: 1 });
   });
 });

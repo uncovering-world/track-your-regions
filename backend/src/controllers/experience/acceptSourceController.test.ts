@@ -401,8 +401,6 @@ describe('acceptSourceValue', () => {
       res as never,
     );
 
-    // The place holds the coordinate: no stored point is released or moved.
-    expect(queries.some(q => q.sql.includes('experience_locations'))).toBe(false);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ applied: ['location'], released: [] }));
     const placeWrite = queries.find(q => q.sql.includes('UPDATE experiences') && q.sql.includes('location = ST_SetSRID'));
     expect(placeWrite?.params).toEqual(expect.arrayContaining([2, 1]));

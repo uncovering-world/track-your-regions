@@ -1,6 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { pointItemSql } from '../../db/placePoints.js';
 import { newComponentReport, resolveSiteComponents } from './unescoComponents.js';
 import { indexWorldHeritageFacts } from './unescoWikidata.js';
 
@@ -30,37 +29,33 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = $1', [BERLIN]);
 }
 
-/** One estate as the run leaves it: a part of the site, its point placed by the site's membership, its record holding `item`. */
+/** One estate as the run leaves it: a part of the site, its record in the site holding its line, verified, and `item`. */
 async function estate(
-  membershipId: number, ref: string, name: string, item: string,
+  ref: string, name: string, item: string,
   own: { subtitle: string; picture: string; credit: object },
 ): Promise<void> {
   const placed = await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location, subtitle, image_url, metadata)
-     SELECT s.id, $1, $2, ST_SetSRID(ST_MakePoint(13.33, 52.56), 4326), $3, $4, jsonb_build_object('imageCredit', $5::jsonb)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites' RETURNING id`,
-    [`part:${ref}`, name, own.subtitle, own.picture, JSON.stringify(own.credit)],
+    `INSERT INTO experiences (name, location, subtitle, image_url, metadata)
+     VALUES ($1, ST_SetSRID(ST_MakePoint(13.33, 52.56), 4326), $2, $3, jsonb_build_object('imageCredit', $4::jsonb))
+     RETURNING id`,
+    [name, own.subtitle, own.picture, JSON.stringify(own.credit)],
   );
   const partId = placed.rows[0].id;
   await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items)
-     VALUES ($2, $1, 10, $3, ARRAY[$4])`,
-    [BERLIN, partId, ref, item],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, curation_state, published_at,
+                                 reported_name, reported_location)
+     VALUES ($2, $1, 10, $3, ARRAY[$4], 'verified', NOW(), $5, ST_SetSRID(ST_MakePoint(13.33, 52.56), 4326))`,
+    [BERLIN, partId, ref, item, name],
   );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(13.33, 52.56), 4326), 'verified') RETURNING id`,
-    [partId, name, ref],
-  );
-  await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [point.rows[0].id, membershipId]);
 }
 
 const estates = async () => (await pool.query<{
   ref: string; item: string | null; image_url: string | null; credit: unknown; subtitle: string | null;
 }>(
-  `SELECT el.external_ref AS ref, ${pointItemSql('el')} AS item, e.image_url, e.metadata -> 'imageCredit' AS credit, e.subtitle
-     FROM experience_parts p JOIN experiences e ON e.id = p.part_id JOIN experience_locations el ON el.experience_id = e.id
-    WHERE p.whole_id = $1 ORDER BY el.external_ref`, [BERLIN],
+  `SELECT rec.external_id AS ref, rec.wikidata_items[1] AS item, e.image_url, e.metadata -> 'imageCredit' AS credit, e.subtitle
+     FROM experience_parts p JOIN experiences e ON e.id = p.part_id
+     JOIN source_records rec ON rec.experience_id = p.part_id AND rec.whole_id = p.whole_id AND rec.source_id = 10
+    WHERE p.whole_id = $1 ORDER BY rec.external_id`, [BERLIN],
 )).rows;
 
 /** Wikidata's statements, as the run's index holds them. */
@@ -73,21 +68,19 @@ const binding = (whc: string, item: string, image: string | null, description: s
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, '9239', 'Berlin Modernism Housing Estates', ST_SetSRID(ST_MakePoint(13.4, 52.5), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Berlin Modernism Housing Estates', ST_SetSRID(ST_MakePoint(13.4, 52.5), 4326))`,
     [BERLIN],
   );
-  const membership = await pool.query<{ id: number }>(
+  await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      SELECT $1, s.kind_id, s.id, '9239', 'verified', NOW() FROM experience_sources s
-      WHERE s.name = 'UNESCO World Heritage Sites' RETURNING id`,
+      WHERE s.name = 'UNESCO World Heritage Sites'`,
     [BERLIN],
   );
-  const membershipId = membership.rows[0].id;
-  await estate(membershipId, '1239bis-005', 'Weiße Stadt', 'Q251873',
+  await estate('1239bis-005', 'Weiße Stadt', 'Q251873',
     { subtitle: 'neighborhood', picture: WEISSE_STADT, credit: WEISSE_CREDIT });
-  await estate(membershipId, '1239bis-006', 'Großsiedlung Siemensstadt (Ringsiedlung)', 'Q641741',
+  await estate('1239bis-006', 'Großsiedlung Siemensstadt (Ringsiedlung)', 'Q641741',
     { subtitle: 'residential area', picture: SIEMENSSTADT, credit: SIEMENS_CREDIT });
 });
 

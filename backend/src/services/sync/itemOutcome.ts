@@ -117,6 +117,19 @@ function recordCreatedCasts(result: ProcessItemResult, progress: SyncProgress, c
 }
 
 /**
+ * The parts of a serial site an item's write created (#2652): counted in
+ * `created` and in the parts' own tally, which the run's line words. They are
+ * not rows of the changeset: the site's row lists them among its added lines.
+ */
+function recordCreatedParts(result: ProcessItemResult, progress: SyncProgress): void {
+  const parts = result.partsCreated ?? 0;
+  if (parts === 0) return;
+  progress.created += parts;
+  const tally = progress.partsCreated ?? { places: 0, sites: 0 };
+  progress.partsCreated = { places: tally.places + parts, sites: tally.sites + 1 };
+}
+
+/**
  * Fold one processed item into the run's counters and changeset.
  *
  * Unchanged rows are counted but not stored — a UNESCO run would otherwise
@@ -148,6 +161,7 @@ export function recordItemOutcome<T>(
   else if (result.outcome === 'updated') progress.updated++;
   else progress.unchanged++;
   recordCreatedCasts(result, progress, changes);
+  recordCreatedParts(result, progress);
 
   // Counted again, beside its own bucket (#523): `unchanged` where the gate
   // kept every write out, `updated` where something passed beside the hold (a

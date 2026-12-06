@@ -80,10 +80,10 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [USER_UUID],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $7, '9790', 'Białowieża Forest (answers fixture)', ST_SetSRID(ST_MakePoint($2, $3), 4326)),
-            ($4, $7, 'part:9791', 'Białowieża Forest (Poland) (answers fixture)', ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [SITE, STORED.lon, STORED.lat, POLAND, MOVED.lon, MOVED.lat, heritage.id],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Białowieża Forest (answers fixture)', ST_SetSRID(ST_MakePoint($2, $3), 4326)),
+            ($4, 'Białowieża Forest (Poland) (answers fixture)', ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
+    [SITE, STORED.lon, STORED.lat, POLAND, MOVED.lon, MOVED.lat],
   );
   siteMembership = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, published_at)

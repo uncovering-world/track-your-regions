@@ -360,12 +360,6 @@ describe('upsertExperienceRecord', () => {
     const [reopen, params] = callMatching(/UPDATE record_listings/);
     expect(reopen).toContain("l.ending = 'dropped'");
     expect(params).toEqual([[77], 501]);
-    // Existence is deliberately untouched: a listing says nothing about
-    // whether the thing still stands. Asserting the absence of one particular
-    // assignment would pass on any other — reject the column outright.
-    // Split rather than matched: `\s*` beside `\n` is a backtracking hazard
-    // the linter rejects, and the assignment list is one clause per line anyway
-    expect(sql.split('\n').some(line => /^\s*existence =/.test(line))).toBe(false);
   });
 });
 

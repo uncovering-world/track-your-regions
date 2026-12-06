@@ -40,10 +40,9 @@ async function clear(): Promise<void> {
  */
 async function placeAt(longitude: number, source = 'Places of worship', externalId = QID): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Border fixture monastery', ST_SetSRID(ST_MakePoint($3, 40.14), 4326)
-       FROM experience_sources s WHERE s.name = $4`,
-    [PLACE, externalId, longitude, source],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Border fixture monastery', ST_SetSRID(ST_MakePoint($2, 40.14), 4326))`,
+    [PLACE, longitude],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, wikidata_items, curation_state, published_at)

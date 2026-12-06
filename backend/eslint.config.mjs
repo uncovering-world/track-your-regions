@@ -107,9 +107,9 @@ const ROUTE_REGISTRY_RULES = [
  * to the join that already asks it.
  */
 const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / hideLostSql / '
-  + 'offeredLocationSql (src/db/readerPredicates.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
+  + 'partRecordShownSql (src/db/readerPredicates.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
   + '(#791, #2584).';
-const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|existence\\s*<>\\s*'lost'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
+const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
 const RECORD_SHAPE = 'A record\'s shape is composed, not spelled: use shownByPartsSql / hasPinSql (src/db/readerPredicates.ts), '
   + 'never a test of location or pin being NULL or of shape against a word (ADR-0218).';
 const RECORD_SHAPE_TEXT = "/(?<!\\w)(location|pin)\\s+IS\\s+(NOT\\s+)?NULL|(?<!\\w)(?<!\\bSET\\s+)shape\\s*(=|<>|!=|(NOT\\s+)?IN\\s*\\(|IS\\s+(NOT\\s+)?DISTINCT\\s+FROM)\\s*\\(?'/i";
@@ -128,7 +128,9 @@ const READER_PREDICATE_RULES = [
  * place and its membership together; the fields of a serial site's part, its
  * name and coordinate among them (`src/db/partFieldsWriter.ts`, ADR-0156),
  * under the site's token; a cast's place and its record in its work
- * (`src/db/castWriter.ts`, ADR-0232 decision 4), under the work's; missing
+ * (`src/db/castWriter.ts`, ADR-0232 decision 4), under the work's; a World
+ * Heritage site's line writer, which makes a part for a new line
+ * (`src/services/sync/componentLineWriter.ts`), under the site's; missing
  * detection's mark and the picture repair, each a single-purpose module of its
  * own; and the seed. Read in a
  * string's text or a template's literal parts, as the reader-predicate rule is.
@@ -139,25 +141,6 @@ const EXPERIENCE_WRITE_TEXT = '/\\b(INSERT\\s+INTO|UPDATE)\\s+experiences(?!\\w)
 const EXPERIENCE_WRITE_RULES = [
   { selector: `TemplateElement[value.raw=${EXPERIENCE_WRITE_TEXT}]`, message: EXPERIENCE_WRITE },
   { selector: `Literal[value=${EXPERIENCE_WRITE_TEXT}]`, message: EXPERIENCE_WRITE },
-];
-
-/**
- * A write to `experience_locations` — an object's points — outside the modules
- * that write it (ADR-0069, #791): the curator's writes in
- * `src/controllers/experience/experienceLocationWriter.ts`, every one of them
- * under the object's `LockedExperience` token; the run's location writer
- * (`src/services/sync/locationWriter.ts`), which takes the same lock; and the
- * seed.
- */
-const EXPERIENCE_LOCATION_WRITE = 'experience_locations and experience_location_placements are written by their writer '
-  + 'modules only (ADR-0069): add a named write to src/controllers/experience/experienceLocationWriter.ts, taking the '
-  + 'object\'s LockedExperience token.';
-// A placement is deleted when a run stops placing a point (ADR-0084), so a
-// delete is a write to it too.
-const EXPERIENCE_LOCATION_WRITE_TEXT = '/\\b((INSERT\\s+INTO|UPDATE)\\s+experience_locations|(INSERT\\s+INTO|UPDATE|DELETE\\s+FROM)\\s+experience_location_placements)(?!\\w)/i';
-const EXPERIENCE_LOCATION_WRITE_RULES = [
-  { selector: `TemplateElement[value.raw=${EXPERIENCE_LOCATION_WRITE_TEXT}]`, message: EXPERIENCE_LOCATION_WRITE },
-  { selector: `Literal[value=${EXPERIENCE_LOCATION_WRITE_TEXT}]`, message: EXPERIENCE_LOCATION_WRITE },
 ];
 
 /**
@@ -430,7 +413,8 @@ const SYNC_CHANGE_WRITE_RULES = [
  * (`admission.ts`) and its questions about a curator's pin (`pinQuestion.ts`),
  * a serial site's part's item and the site's view of it on its record
  * (`src/db/partFieldsWriter.ts`, ADR-0156), a cast's record in its work
- * (`src/db/castWriter.ts`, ADR-0232 decision 4), the verified pass a new content retires
+ * (`src/db/castWriter.ts`, ADR-0232 decision 4), a World Heritage site's
+ * line records (`src/services/sync/componentLineWriter.ts`), the verified pass a new content retires
  * (`curationDecay.ts`) and the held proposal's pointer
  * (`heldProposalPointer.ts`); and the seed.
  *
@@ -458,8 +442,8 @@ const MEMBERSHIP_WRITE_RULES = [
  * The part-of relation is derived from the records that claim it (ADR-0198
  * decision 5): `parts_follow_records()`, a trigger on `source_records`, is its
  * one writer, so no module writes it. A part is made, moved or taken out by a
- * record in its whole: the World Heritage run's `part_site_components()`, a
- * merge's record moves (`membershipWriter.ts`).
+ * record in its whole: the World Heritage run's `writeComponentLines`
+ * (`componentLineWriter.ts`), a merge's record moves (`membershipWriter.ts`).
  */
 const PART_WRITE = 'experience_parts is written by nothing but the trigger that derives it from the records (parts_follow_records, '
   + 'ADR-0198): write the record in the whole instead, through src/controllers/experience/membershipWriter.ts.';
@@ -594,7 +578,7 @@ const ERROR_TEXT_RULES = ANSWER_CONTEXTS.flatMap(context => [
  */
 const SOURCE_RULE_FAMILIES = [
   TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
-  EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
+  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
@@ -608,7 +592,7 @@ const SOURCE_RULE_FAMILIES = [
 
 /** Every family that closes a table's list of writers, for the seed, which writes them all. */
 const TABLE_WRITE_FAMILIES = [
-  EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
+  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
@@ -645,26 +629,6 @@ const WORKBENCH_TABLE_RULES = [
   { selector: `Literal[value=${WORKBENCH_TABLE_TEXT}]`, message: WORKBENCH_TABLE_MESSAGE },
 ];
 const tiers = { rules: { 'no-workbench-tables': builtinRules.get('no-restricted-syntax') } };
-
-/**
- * No statement compares anything with the source that first brought a place
- * (ADR-0143 decision 6, #1893): `experiences.source_id` is provenance, and a
- * place's kind, its curator's scope and its queue's source chip are read off
- * its memberships (`shownMembershipSql`, `curatorPlaceScopeExists`,
- * `placeSourceIdsSql`). Selecting the column to name where a place came from
- * stays allowed, joined to `experience_sources` by its id; comparing it with
- * a membership's, a request's or a curator's source is what made the first
- * source decide. Matched on the aliases the
- * statements give `experiences`. The catalogue check that the place's pair is
- * still a membership's is the one comparison that is about provenance itself.
- */
-const FIRST_SOURCE_TEXT = '/\\b(e|place|site|venue|pw|sv|exp)\\.source_id\\s*(=|<>)\\s*(\\w+\\.source_id|\\$\\d|ANY\\b)|\\b\\w+\\.source_id\\s*(=|<>)\\s*(e|place|site|venue|pw|sv|exp)\\.source_id\\b|\\b(e|place|site|venue|pw|sv|exp)\\.source_id\\s+IN\\b/i';
-const FIRST_SOURCE_MESSAGE = 'Nothing compares with a place\'s first source (ADR-0143 decision 6): read the kind, the scope or the source chip off its memberships (shownMembershipSql, curatorPlaceScopeExists, placeSourceIdsSql in src/db/membership.ts and src/middleware/auth.ts).';
-const FIRST_SOURCE_RULES = [
-  { selector: `TemplateElement[value.raw=${FIRST_SOURCE_TEXT}]`, message: FIRST_SOURCE_MESSAGE },
-  { selector: `Literal[value=${FIRST_SOURCE_TEXT}]`, message: FIRST_SOURCE_MESSAGE },
-];
-const provenance = { rules: { 'no-first-source-key': builtinRules.get('no-restricted-syntax') } };
 
 /**
  * The backend's text a person reads as it was written (#2433,
@@ -802,23 +766,13 @@ export default [
     },
   },
   // The run's upsert, whose one statement writes the place and its membership
-  // together: both lists name it, and a file matches one block of these.
+  // together, and a World Heritage site's line writer, which writes a line's
+  // record and the part it makes: both lists name them, and a file matches one
+  // block of these.
   {
-    files: ['src/services/sync/experienceUpsert.ts'],
+    files: ['src/services/sync/experienceUpsert.ts', 'src/services/sync/componentLineWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_WRITE_RULES, MEMBERSHIP_WRITE_RULES),
-    },
-  },
-  // The modules that write `experience_locations` (ADR-0069), the same way.
-  {
-    files: [
-      'src/controllers/experience/experienceLocationWriter.ts',
-      'src/services/sync/locationWriter.ts',
-      'src/services/sync/pointContentWriter.ts',
-      'src/services/sync/shortMoveWriter.ts',
-    ],
-    rules: {
-      'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_LOCATION_WRITE_RULES),
     },
   },
   // The modules that write `treasures` and `experience_treasures` (ADR-0069,
@@ -1057,15 +1011,6 @@ export default [
     plugins: { tiers },
     rules: {
       'tiers/no-workbench-tables': ['error', ...WORKBENCH_TABLE_RULES],
-    },
-  },
-  // Nothing compares with a place's first source (FIRST_SOURCE_RULES above).
-  {
-    files: ['src/**/*.ts'],
-    ignores: ['src/**/*.test.ts', 'src/controllers/admin/dataAssertions/objectAssertions.ts'],
-    plugins: { provenance },
-    rules: {
-      'provenance/no-first-source-key': ['error', ...FIRST_SOURCE_RULES],
     },
   },
   // The one file nobody writes: `schema.generated.ts` is the schema's

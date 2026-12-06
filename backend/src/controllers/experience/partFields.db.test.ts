@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { recordComponentItems, writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
-import { writePointContents } from '../../services/sync/pointContentWriter.js';
+import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
+import { writeComponentContents } from '../../services/sync/componentContentWriter.js';
 import { getExperienceLocations } from './experienceLocationController.js';
 import { correctPlace } from './placeCorrectionController.js';
 import { editExperience } from './curationEditController.js';
@@ -10,18 +10,18 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { editExperienceBodySchema, experienceLocationsQuerySchema } from '../../types/index.js';
 
 /**
- * A curator's correction of a serial site's part's point writes the part's own
- * fields (ADR-0156 decision 3), against PostgreSQL: the line under the Luxor
+ * A curator's correction of a serial site's part writes the part's own fields
+ * (ADR-0156 decision 3), against PostgreSQL: the line under the Luxor
  * Temple's name is its part's subtitle, claimed there, so the next run keeps
- * it, and the site's read serves it as the point's description.
+ * it, and the site's read serves it as the part's description.
  */
 
 const THEBES = 9985;
-const KARNAK = { name: 'Temple of Karnak', externalRef: '87-001', lon: 32.6573, lat: 25.7188 };
-const LUXOR = { name: 'Luxor Temple', externalRef: '87-002', lon: 32.6390, lat: 25.6995 };
+const KARNAK = { name: 'Temple of Karnak', ref: '87-001', lon: 32.6573, lat: 25.7188 };
+const LUXOR = { name: 'Luxor Temple', ref: '87-002', lon: 32.6390, lat: 25.6995 };
 const ADMIN = '00000000-0000-4000-8000-000000009970';
 
-let run: LocationWriteRun;
+let run: { sourceId: number; syncLogId: number | null };
 let adminId = 0;
 
 async function clear(): Promise<void> {
@@ -31,11 +31,18 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
 
-const luxor = async () => (await pool.query<{ part_id: number; point_id: number; subtitle: string | null; claims: string[] }>(
-  `SELECT p.part_id, el.id AS point_id, e.subtitle, e.curated_fields AS claims
+const luxor = async () => (await pool.query<{ part_id: number; subtitle: string | null; claims: string[] }>(
+  `SELECT p.part_id, e.subtitle, e.curated_fields AS claims
      FROM experience_parts p JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10 JOIN experiences e ON e.id = p.part_id
-     JOIN experience_locations el ON el.experience_id = p.part_id
-    WHERE p.whole_id = $1 AND pr.external_id = $2`, [THEBES, LUXOR.externalRef],
+    WHERE p.whole_id = $1 AND pr.external_id = $2`, [THEBES, LUXOR.ref],
+)).rows[0];
+
+/** The part's name and coordinate beside its record's view of the list's line. */
+const named = async (partId: number) => (await pool.query<{ part: string; line: string; lon: number; part_lon: number }>(
+  `SELECT e.name AS part, rec.reported_name AS line, ST_X(rec.reported_location) AS lon, ST_X(e.location) AS part_lon
+     FROM experiences e JOIN source_records rec ON rec.experience_id = e.id AND rec.source_id = 10 AND rec.whole_id = $2
+    WHERE e.id = $1`,
+  [partId, THEBES],
 )).rows[0];
 
 beforeEach(async () => {
@@ -48,16 +55,16 @@ beforeEach(async () => {
   )).rows[0];
   run = { syncLogId: null, sourceId: heritage.id };
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9985', 'Ancient Thebes (part fields fixture)', ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326))`,
-    [THEBES, heritage.id],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Ancient Thebes (part fields fixture)', ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326))`,
+    [THEBES],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      VALUES ($1, $2, $3, '9985', 'auto', NOW())`,
     [THEBES, heritage.kind_id, heritage.id],
   );
-  await writeExperienceLocations(THEBES, [KARNAK, LUXOR], run);
+  await writeComponentLines(THEBES, [KARNAK, LUXOR], run);
 });
 
 afterAll(async () => {
@@ -78,8 +85,8 @@ describe("a curator's correction of a part (ADR-0156)", () => {
     expect(after).toMatchObject({ subtitle: 'Temple of Amun, Mut and Khonsu' });
     expect(after.claims).toContain('subtitle');
 
-    const changed = await writePointContents(THEBES, [
-      { ref: LUXOR.externalRef, imageUrl: null, imageCredit: null, subtitle: 'ancient Egyptian temple', articleUrl: null },
+    const changed = await writeComponentContents(THEBES, [
+      { ref: LUXOR.ref, imageUrl: null, imageCredit: null, subtitle: 'ancient Egyptian temple', articleUrl: null },
     ], run);
     expect((await luxor()).subtitle).toBe('Temple of Amun, Mut and Khonsu');
     expect(changed[0].fields).toMatchObject([{ field: 'subtitle', curatedConflict: true, held: false }]);
@@ -93,7 +100,7 @@ describe("a curator's correction of a part (ADR-0156)", () => {
     });
   });
 
-  it("names and places the part, claimed there, the point keeping the list's, and the next run keeps the part's", async () => {
+  it("names and places the part, claimed there, the record keeping the list's, and the next run keeps the part's", async () => {
     const before = await luxor();
     await correctPlace({
       params: { id: before.part_id },
@@ -101,19 +108,15 @@ describe("a curator's correction of a part (ADR-0156)", () => {
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
 
-    const named = async () => (await pool.query<{ part: string; point: string; lon: number; part_lon: number }>(
-      `SELECT e.name AS part, el.name AS point, ST_X(el.location) AS lon, ST_X(e.location) AS part_lon
-         FROM experiences e JOIN experience_locations el ON el.experience_id = e.id WHERE e.id = $1`,
-      [before.part_id],
-    )).rows[0];
-    expect(await named()).toEqual({ part: 'Temple of Luxor', point: LUXOR.name, lon: LUXOR.lon, part_lon: 32.6391 });
+    expect(await named(before.part_id)).toEqual({ part: 'Temple of Luxor', line: LUXOR.name, lon: LUXOR.lon, part_lon: 32.6391 });
     expect((await luxor()).claims).toEqual(expect.arrayContaining(['name', 'location']));
 
-    // The list renames the component and writes its coordinate more precisely
-    // (within the ten metres a kept point moves by): the point takes the
-    // list's name and coordinate, the part keeps the curator's (partFollowsSql).
-    await writeExperienceLocations(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)', lon: 32.63895 }], run);
-    expect(await named()).toEqual({ part: 'Temple of Luxor', point: 'Luxor Temple (Ipet-resyt)', lon: 32.63895, part_lon: 32.6391 });
+    // The list renames the component and writes its coordinate more precisely:
+    // the record takes the list's name and coordinate, the part keeps the
+    // curator's.
+    await writeComponentLines(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)', lon: 32.63895 }], run);
+    expect(await named(before.part_id))
+      .toEqual({ part: 'Temple of Luxor', line: 'Luxor Temple (Ipet-resyt)', lon: 32.63895, part_lon: 32.6391 });
 
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
@@ -125,8 +128,8 @@ describe("a curator's correction of a part (ADR-0156)", () => {
 
   it('names the part whose only kind waits for a curator, where the read looks (#2283)', async () => {
     // Mount Fuji's shape: the part's Places of worship membership is still
-    // unread, so a reader is shown no kind of its own and its point is called
-    // by the part's name. A rename lands there, not on a point the read skips.
+    // unread, so a reader is shown no kind of its own and its pin is called
+    // by the part's name. A rename lands there, not on the record's view.
     const before = await luxor();
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
@@ -139,11 +142,7 @@ describe("a curator's correction of a part (ADR-0156)", () => {
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
 
-    const named = (await pool.query<{ part: string; point: string }>(
-      'SELECT e.name AS part, el.name AS point FROM experiences e JOIN experience_locations el ON el.experience_id = e.id WHERE e.id = $1',
-      [before.part_id],
-    )).rows[0];
-    expect(named).toEqual({ part: 'Temple of Luxor', point: LUXOR.name });
+    expect(await named(before.part_id)).toMatchObject({ part: 'Temple of Luxor', line: LUXOR.name });
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
@@ -152,8 +151,8 @@ describe("a curator's correction of a part (ADR-0156)", () => {
 
   it("renames a part named for its site as soon as a curator renames the site", async () => {
     // A section the list names nothing, as it names two of Via Appia's.
-    const nameless = { name: '', externalRef: '87-005', lon: 32.6125, lat: 25.7208 };
-    await writeExperienceLocations(THEBES, [KARNAK, LUXOR, nameless], run);
+    const nameless = { name: null, ref: '87-005', lon: 32.6125, lat: 25.7208 };
+    await writeComponentLines(THEBES, [KARNAK, LUXOR, nameless], run);
     await editExperience({
       params: { id: THEBES },
       body: editExperienceBodySchema.parse({ name: 'Thebes and its Necropolis (part fields fixture)' }),
@@ -161,14 +160,14 @@ describe("a curator's correction of a part (ADR-0156)", () => {
     });
     const part = await pool.query<{ name: string }>(
       `SELECT e.name FROM experience_parts p JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10 JOIN experiences e ON e.id = p.part_id
-        WHERE p.whole_id = $1 AND pr.external_id = $2`, [THEBES, nameless.externalRef],
+        WHERE p.whole_id = $1 AND pr.external_id = $2`, [THEBES, nameless.ref],
     );
     expect(part.rows[0].name).toBe('Thebes and its Necropolis (part fields fixture) (87-005)');
   });
 
   it('renames a part the curator did not name when the list renames its component', async () => {
     const before = await luxor();
-    await writeExperienceLocations(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)' }], run);
+    await writeComponentLines(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)' }], run);
     const part = await pool.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [before.part_id]);
     expect(part.rows[0].name).toBe('Luxor Temple (Ipet-resyt)');
   });
@@ -230,7 +229,7 @@ describe("a part's item, on its record in World Heritage components (ADR-0156 de
 
   it("is recorded by the run there, and the registry reads it as the part's", async () => {
     const before = await luxor();
-    expect(await recordComponentItems(THEBES, [{ ref: LUXOR.externalRef, item: 'Q9985001' }], run.sourceId)).toBe(1);
+    expect(await writeLineItems(THEBES, [{ ref: LUXOR.ref, item: 'Q9985001' }])).toBe(1);
 
     expect((await record(before.part_id)).items).toEqual(['Q9985001']);
     const registry = await pool.query<{ identifies: boolean; basis: string[] }>(
@@ -255,7 +254,7 @@ describe("a part's item, on its record in World Heritage components (ADR-0156 de
     }
     expect(await record(before.part_id)).toMatchObject({ items: ['Q9985002'], claims: expect.arrayContaining(['wikidata_items']) });
 
-    expect(await recordComponentItems(THEBES, [{ ref: LUXOR.externalRef, item: 'Q9985001' }], run.sourceId)).toBe(0);
+    expect(await writeLineItems(THEBES, [{ ref: LUXOR.ref, item: 'Q9985001' }])).toBe(0);
     expect((await record(before.part_id)).items).toEqual(['Q9985002']);
 
     const again = await pool.connect();

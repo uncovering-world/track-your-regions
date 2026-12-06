@@ -138,9 +138,9 @@ describe('a CHECK constraint is a value list when it is one list on one column',
 
   it('reads the words an array column is held to, the shape a curator\'s claims take', () => {
     expect(parseValueList(check(
-      'experience_locations',
-      "CHECK ((curated_fields <@ (ARRAY['name'::character varying, 'location'::character varying])::character varying[]))",
-    ))).toEqual({ table: 'experience_locations', column: 'curated_fields', values: ['name', 'location'] });
+      'treasures',
+      "CHECK ((curated_fields <@ (ARRAY['name'::character varying, 'artists'::character varying])::character varying[]))",
+    ))).toEqual({ table: 'treasures', column: 'curated_fields', values: ['name', 'artists'] });
   });
 
   it.each([
