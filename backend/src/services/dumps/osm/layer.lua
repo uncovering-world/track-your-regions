@@ -1,8 +1,10 @@
 -- The OpenStreetMap layer's flex style (ADR-0134): which objects of the cut
 -- become rows of the layer, with every tag, and the full geometry of the
 -- objects a kind draws, of the objects that carry an item `drawnItems`
--- lists and of the lines of Squares & streets' candidates, and a point for
--- the rest (ADR-0136, ADR-0157, ADR-0194).
+-- lists, of the areas carrying a serial site's part's item that are no
+-- administrative boundary and of the lines of Squares & streets'
+-- candidates, and a point for the rest (ADR-0136, ADR-0157, ADR-0194,
+-- ADR-0242).
 --
 -- The cut osm2pgsql reads holds the selected objects, the objects the
 -- catalogue names, the highway and place ways near a street item's point,
@@ -11,9 +13,9 @@
 -- become rows. The selection is
 -- the same expression file `osmium tags-filter` cut with (layerSelection.ts),
 -- and the named objects are the file `osmium getid` read, so the rows and the
--- cut cannot disagree. The drawn rule and the drawn items are layerSelection.ts's
--- too, and the street items layerStreets.ts's. layerBuild.ts names the eight
--- through the environment.
+-- cut cannot disagree. The drawn rule, the drawn items, the parts' items and
+-- the administrative tags are layerSelection.ts's too, and the street items
+-- layerStreets.ts's. layerBuild.ts names them all through the environment.
 
 local function required(name)
   local value = os.getenv(name)
@@ -63,6 +65,28 @@ end
 local drawnItems = {}
 for line in io.lines(required('OSM_LAYER_DRAWN_ITEMS')) do
   if line ~= '' then drawnItems[line] = true end
+end
+
+-- 'Q123': the items of serial World Heritage sites' parts, whose areas are
+-- kept whole for a part's outline unless they are an administrative boundary
+-- (ADR-0242 decision 2, partOutlines.ts).
+local partItems = {}
+for line in io.lines(required('OSM_LAYER_PART_ITEMS')) do
+  if line ~= '' then partItems[line] = true end
+end
+
+-- key -> true where any value is carried, or a set of the values: the tags
+-- of an administrative or cadastral boundary (ADMINISTRATIVE_TAGS).
+local administrative = {}
+for line in io.lines(required('OSM_LAYER_ADMINISTRATIVE')) do
+  local key, values = line:match('^([^=]+)=(.+)$')
+  if key then
+    local set = {}
+    for value in values:gmatch('[^,]+') do set[value] = true end
+    administrative[key] = set
+  elseif line ~= '' then
+    administrative[line] = true
+  end
 end
 
 -- 'Q123\tlat\tlon\tname|name': Squares & streets' candidates, whose lines are
@@ -132,6 +156,34 @@ local function draws(tags)
   return false
 end
 
+-- Whether the object carries one of the administrative tags.
+local function isAdministrative(tags)
+  for key, values in pairs(administrative) do
+    local value = tags[key]
+    if value ~= nil and (values == true or values[value]) then return true end
+  end
+  return false
+end
+
+-- Whether the geometry is an area: a closed way's polygon, an area relation's
+-- multipolygon.
+local function isArea(geometry)
+  if geometry == nil or geometry:is_null() then return false end
+  local shape = geometry:geometry_type()
+  return shape == 'POLYGON' or shape == 'MULTIPOLYGON'
+end
+
+-- Whether the object is kept whole: a kind draws it, it carries an item
+-- drawn for a region, a line or a surface, or it is an area carrying a part's
+-- item and no administrative boundary, which is never a part's ground. A
+-- part's route, open way or closed way its mapper says is a line (`area=no`)
+-- stays a point: only an area is a part's outline.
+local function whole(tags, geometry)
+  local item = tags.wikidata
+  return draws(tags) or drawnItems[item]
+    or (partItems[item] and isArea(geometry) and tags.area ~= 'no' and not isAdministrative(tags))
+end
+
 -- Where an object no kind draws is: a point inside its largest area, which
 -- lies on the object, or else the centre of its line or of its members, which
 -- may not. A reader locates the object by it and never places anything by it.
@@ -185,7 +237,7 @@ local function keep(object, kind, geometry, street)
     tags = object.tags,
     wikidata = object.tags.wikidata,
     wikipedia = object.tags.wikipedia,
-    geom = (street or draws(object.tags) or drawnItems[object.tags.wikidata]) and geometry or locator(geometry),
+    geom = (street or whole(object.tags, geometry)) and geometry or locator(geometry),
     street_item = street,
   })
 end

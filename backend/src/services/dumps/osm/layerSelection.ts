@@ -16,6 +16,7 @@ import { pool } from '../../../db/index.js';
 import { linedItems } from '../../../db/pathWriter.js';
 import { OSM_KEEP_WKT } from '../../sync/archaeology/siteClasses.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
+import { ADMINISTRATIVE_TAGS, partItems } from '../../sync/osm/partOutlines.js';
 import { surfacedItems } from '../../sync/osm/siteOutlines.js';
 import { streetLinedItems } from '../../sync/osm/streetLines.js';
 import type { KeepWkt } from '../../sync/osm/types.js';
@@ -75,7 +76,7 @@ export function selectsVenues(selection: readonly string[] | null): boolean {
  * The objects whose full geometry the layer keeps (ADR-0136): those a kind's
  * keep rule draws, which today is Archaeology's alone — a ruin, a dig, or the
  * protected area drawn around one. The objects that carry an item
- * `drawnItems` lists are kept whole too (ADR-0157, ADR-0212). Every
+ * `drawnItems` lists are kept whole too (ADR-0157, ADR-0212, ADR-0242). Every
  * other object keeps a point.
  */
 export const LAYER_DRAWN: KeepWkt = OSM_KEEP_WKT;
@@ -111,6 +112,14 @@ export function layerDraws(drawn: KeepWkt | null, keep: KeepWkt): boolean {
   return within(keep.historic, drawn.historic) && within(keep.manMade, drawn.manMade) && within(keep.boundary, drawn.boundary);
 }
 
+/**
+ * The tags an area a part's item alone would draw keeps its point by, as
+ * the flex style reads them, one entry a line (`ADMINISTRATIVE_TAGS`).
+ */
+export function administrativeFile(): string {
+  return `${ADMINISTRATIVE_TAGS.join('\n')}\n`;
+}
+
 /** A Wikidata item as the store of region shapes keys it, never a Commons map file. */
 const ITEM = /^Q[1-9]\d*$/;
 
@@ -126,6 +135,8 @@ export interface DrawnItems {
   surfaced: string[];
   /** The items of the streets and promenades Squares & streets admits, passed or waiting for a curator, whose ways, relations and pedestrian areas are their line (ADR-0240, `streetLines.ts`). */
   streetLined: string[];
+  /** The items of the parts of the serial World Heritage sites, whose area is a part's outline by its item where no tag names it (ADR-0242 decision 2, `partOutlines.ts`): an area carrying one is kept whole unless it is an administrative boundary (`administrativeFile`); a line, a route or a closed way tagged `area=no` stays a point. */
+  parts: string[];
 }
 
 /**
@@ -146,7 +157,11 @@ export interface DrawnItems {
  * after the swap, wherever they run (ADR-0240): an arrival still waiting for
  * a curator among them, so a waiting square's card shows its surface and a
  * waiting bridge or street holds its line for its placement (ADR-0235).
- * Those are no region's, so the store of region shapes never reads them.
+ * And the items of the parts of serial World Heritage sites, whose areas are
+ * read as a part's outline after the swap (ADR-0242 decision 2), save an
+ * administrative boundary carrying one, which stays a point as no part's
+ * ground, as does a line or a route. Those are no region's, so the store of region shapes never reads
+ * them.
  */
 export async function drawnItems(): Promise<DrawnItems> {
   const result = await pool.query<{ item: string | null; source_url: string | null }>(
@@ -158,7 +173,8 @@ export async function drawnItems(): Promise<DrawnItems> {
   const lined = await linedItems(BRIDGES_SOURCE_ID);
   const surfaced = await surfacedItems();
   const streetLined = await streetLinedItems();
-  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced, streetLined };
+  const parts = await partItems();
+  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced, streetLined, parts };
 }
 
 /**
