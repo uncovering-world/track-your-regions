@@ -28,7 +28,7 @@ import { holdCopiesForReading } from '../dumps/swapGuard.js';
 const UNESCO_SOURCE_ID = 1;
 const LOG_PREFIX = '[Component items]';
 
-/** What the pass's own answers recorded: the points, on how many sites, and the candidates left for the next pass. */
+/** What the pass's own answers recorded: the components, on how many sites, and the candidates left for the next pass. */
 export interface CatalogueAnswers {
   accepted: number;
   sites: number;
@@ -38,10 +38,10 @@ export interface CatalogueAnswers {
 /** The catalogue's own answer to the exact candidates nothing contradicts (ADR-0141), the controller's. */
 export type AcceptExact = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<CatalogueAnswers>;
 
-/** What one search covers: every component, one site's (#1429), or the points named (#1805). */
+/** What one search covers: every component, one site's (#1429), or the component records named (#1805). */
 export interface SearchScope {
   site?: { id: number; name: string };
-  pointIds?: readonly number[];
+  recordIds?: readonly number[];
 }
 
 /** What one search came to: its closing sentence, the candidates it proposed, and what it cost. */
@@ -69,7 +69,7 @@ export async function runComponentItemSearch(
   const { report } = await findComponentItems({
     write: true,
     siteId: scope.site?.id,
-    pointIds: scope.pointIds,
+    recordIds: scope.recordIds,
     hooks: {
       budget,
       isCancelled: () => progress.cancel,

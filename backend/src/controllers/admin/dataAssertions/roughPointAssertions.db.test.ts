@@ -5,8 +5,9 @@ import { writeExperienceLocations } from '../../../services/sync/locationWriter.
 import { roughPointAssertions } from './roughPointAssertions.js';
 
 /**
- * The check that holds a point's stored rough mark to its line's record until
- * the points go (#2123), against PostgreSQL. The fixture is Echmiatsin's
+ * The rough components' checks, by their records, and the check that holds a
+ * point's stored rough mark to its line's record until the points go (#2123),
+ * against PostgreSQL. The fixture is Echmiatsin's
  * components as the World Heritage run writes them. Ids are the fixture's own,
  * deleted before and after.
  */
@@ -19,6 +20,12 @@ async function clear(): Promise<void> {
   // The run makes a place of each component: they go before the site, while the relation still names them.
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
   await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
+}
+
+async function rowsOf(id: string): Promise<string[]> {
+  const rule = roughPointAssertions.find(assertion => assertion.id === id)!;
+  const rows = (await pool.query<Record<string, unknown>>(rule.sql)).rows.filter(row => Number(row.site_id) === SITE);
+  return rows.map(row => rule.describe(row));
 }
 
 async function outOfStep(): Promise<string[]> {
@@ -63,5 +70,29 @@ describe('point-rough-out-of-step', () => {
     expect(await outOfStep()).toEqual([expect.stringMatching(
       /^Echmiatsin check fixture: A component to the whole minute \(1011-007, point \d+\) is whole-minute by its mark and not rough by its record$/,
     )]);
+  });
+});
+
+describe('rough-points-with-no-hint', () => {
+  it('lists the components the list placed roughly, by their records, and not one another source places precisely', async () => {
+    expect(await rowsOf('rough-points-with-no-hint')).toEqual([
+      'Echmiatsin check fixture: Mother Cathedral of Echmiatsin (1011-001), on a coordinate other components share',
+      'Echmiatsin check fixture: Cemetery of Congregation (1011-003), on a coordinate other components share',
+      'Echmiatsin check fixture: A component to the whole minute (1011-007), given to the whole minute',
+    ]);
+    expect(await rowsOf('rough-points-with-a-hint')).toEqual([]);
+
+    // Places of worship holds the cathedral at its own precise coordinate.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, reported_location, curation_state, published_at)
+       SELECT rec.experience_id, s.kind_id, s.id, 'Q98570001', ST_SetSRID(ST_MakePoint(44.2914, 40.1617), 4326), 'auto', NOW()
+         FROM source_records rec, experience_sources s
+        WHERE rec.source_id = $2 AND rec.whole_id = $1 AND rec.external_id = '1011-001' AND s.id = 4`,
+      [SITE, COMPONENT_SOURCE_ID],
+    );
+    expect(await rowsOf('rough-points-with-no-hint')).toEqual([
+      'Echmiatsin check fixture: Cemetery of Congregation (1011-003), on a coordinate other components share',
+      'Echmiatsin check fixture: A component to the whole minute (1011-007), given to the whole minute',
+    ]);
   });
 });

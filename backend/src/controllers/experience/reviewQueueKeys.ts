@@ -56,7 +56,9 @@ import { isReadableInstant } from '../../types/instants.js';
 import type { QueueFacets, QueueOrderEntry } from '../../api/responses/reviewQueue.js';
 import { EMPTY_FACETS, FACETS_JSON_SQL, facetsSql, regionRootsCte } from './reviewQueueFacets.js';
 import { QUEUE_KINDS, WAITING_SUBS, type QueueKind, type WaitingSub } from './reviewQueueVocabulary.js';
-import { MEMBERSHIPS, claimsFacingSql, membershipOfferedSql, placeSourceIdsSql, kindRecordSql } from '../../db/membership.js';
+import {
+  MEMBERSHIPS, claimsFacingSql, membershipOfferedSql, placeSourceIdsSql, kindRecordSql, recordAnswererSql, siteMembershipSql,
+} from '../../db/membership.js';
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists, curatorUnrestrictedScopeExists } from '../../middleware/auth.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
@@ -68,7 +70,8 @@ import {
   conflictChangeOpenSql, heldOpenSql,
   membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairMembershipSql, pinQuestionOpenSql,
   refusedOpenSql,
-  sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
+  sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql,
+  withdrawnSinceSql,
 } from './reviewQueuePredicates.js';
 import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
 import { heldPeriodsKeysSql } from './heldPeriodPredicates.js';
@@ -359,18 +362,24 @@ function waitingKeysSql(membershipScopeFilter: string): string {
 }
 
 /**
- * The points a run stopped offering, one row per container
- * (`reviewQueueContents.ts` § queryWithdrawn). What counts as open for a
- * point is `withdrawnPointOpenSql`'s reasoning (`reviewQueuePredicates.ts`).
+ * The points a run stopped offering and the parts' lines the list withdrew,
+ * one row per place that answers for them (`reviewQueueContents.ts`
+ * § queryWithdrawn). What counts as open is `withdrawnPointOpenSql`'s and
+ * `withdrawnPartRecordOpenSql`'s reasoning (`reviewQueuePredicates.ts`).
  */
 function withdrawnKeysSql(scopeFilter: string): string {
   return `
     SELECT 'withdrawn', ${KIND_RANK.withdrawn}, e.id, e.name, ${placeSourceIdsSql('e')}, NULL,
-           max(${withdrawnSinceSql('el')}), ARRAY[]::text[]
-    FROM experience_locations el
-    JOIN experiences e ON e.id = ${answeringPlaceSql()}
-    WHERE ${withdrawnPointOpenSql('el')}
-      AND ${withdrawnContainerOpenSql('e')}
+           max(w.since), ARRAY[]::text[]
+    FROM (SELECT ${answeringPlaceSql()} AS answerer, ${withdrawnSinceSql('el')} AS since
+            FROM experience_locations el
+           WHERE ${withdrawnPointOpenSql('el')}
+          UNION ALL
+          SELECT ${recordAnswererSql('rec')}, rec.missing_since
+            FROM ${MEMBERSHIPS} rec JOIN experiences part ON part.id = rec.experience_id
+           WHERE ${withdrawnPartRecordOpenSql('rec', 'part')}) w
+    JOIN experiences e ON e.id = w.answerer
+    WHERE ${withdrawnContainerOpenSql('e')}
       AND ${scopeFilter}
     GROUP BY e.id, e.name`;
 }
@@ -450,47 +459,46 @@ function sourcesKeysSql(membershipScopeFilter: string): string {
 }
 
 /**
- * A serial site some component of which has a candidate Wikidata item nobody
- * has answered (#1272, `componentItemsOpenSql`): one row per site, in scope by
- * the source of a membership that places such a point — the World Heritage
- * source — and dated by the newest proposal, since the finder is an admin's
- * pass and not a run; it names no run, so it is never set aside with a batch.
+ * A place answering for a component some candidate Wikidata item of which
+ * nobody has answered (#1272, `componentItemsOpenSql`): one row per place —
+ * the serial site, or a part with a kind of its own (`recordAnswererSql`) —
+ * in scope by the source of the site's World Heritage membership, and dated by
+ * the newest proposal, since the finder is an admin's pass and not a run; it
+ * names no run, so it is never set aside with a batch.
  */
 function componentItemsKeysSql(membershipScopeFilter: string): string {
   return `
     SELECT 'component-items', ${KIND_RANK['component-items']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,
            max(p.proposed_at), ARRAY[]::text[]
     FROM experience_component_item_proposals p
-    JOIN experience_locations el ON el.id = p.location_id
-    -- The site whose card asks about the point, its part's included (ADR-0100).
-    JOIN experiences e ON e.id = ${answeringPlaceSql()}
-    JOIN experience_location_placements pl ON pl.location_id = el.id
-    JOIN ${MEMBERSHIPS} m ON m.id = pl.membership_id
-    WHERE ${openProposalSql('p', 'el')}
+    JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
+    JOIN experiences pl ON pl.id = rec.experience_id
+    JOIN experiences e ON e.id = ${recordAnswererSql('rec')}
+    JOIN ${MEMBERSHIPS} m ON ${siteMembershipSql('m', 'rec')}
+    WHERE ${openProposalSql('p', 'rec', 'pl')}
       AND ${componentItemsOpenSql('e')}
       AND ${membershipScopeFilter}
     GROUP BY e.id, e.name`;
 }
 
 /**
- * A site some component of which the World Heritage list placed only roughly
- * and nobody has placed since (#1853, `approximatePointOpenSql`): one row per
- * site, in scope by the source of a membership that places such a point, as
- * `component-items` is. Undated: the list placed the point, no run proposed
+ * A place answering for a component the World Heritage list placed only
+ * roughly and nobody has placed since (#1853, `roughRecordOpenSql`): one row
+ * per place, in scope by the source of the site's World Heritage membership,
+ * as `component-items` is. Undated: the list placed it, no run proposed
  * anything. `hinted` splits the card that asks (`approximate-points`) from the
- * list of points nothing says anything about (`approximate-unhinted`, #1903).
+ * list of components nothing says anything about (`approximate-unhinted`, #1903).
  */
 function approximatePointsKeysSql(membershipScopeFilter: string, hinted: boolean): string {
   const kind = hinted ? 'approximate-points' : 'approximate-unhinted';
   return `
     SELECT '${kind}', ${KIND_RANK[kind]}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,
            NULL, ARRAY[]::text[]
-    FROM experience_locations el
-    -- The site whose card asks about the point, its part's included (ADR-0100).
-    JOIN experiences e ON e.id = ${answeringPlaceSql()}
-    JOIN experience_location_placements pl ON pl.location_id = el.id
-    JOIN ${MEMBERSHIPS} m ON m.id = pl.membership_id
-    WHERE ${approximatePointAskedSql(hinted, 'el')}
+    FROM ${MEMBERSHIPS} rec
+    JOIN experiences pl ON pl.id = rec.experience_id
+    JOIN experiences e ON e.id = ${recordAnswererSql('rec')}
+    JOIN ${MEMBERSHIPS} m ON ${siteMembershipSql('m', 'rec')}
+    WHERE ${approximatePointAskedSql(hinted, 'rec', 'pl')}
       AND ${approximatePointsOpenSql('e', hinted)}
       AND ${membershipScopeFilter}
     GROUP BY e.id, e.name`;

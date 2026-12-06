@@ -11,7 +11,7 @@ import {
 } from './componentItemMatching.js';
 
 /** Aalto Works' Villa Mairea in Noormarkku (component 1700-007). */
-const MAIREA = { locationId: 1, name: 'Villa Mairea', lat: 61.5947, lon: 21.8728 };
+const MAIREA = { recordId: 1, name: 'Villa Mairea', lat: 61.5947, lon: 21.8728 };
 
 describe('nameSimilarity', () => {
   it('folds case, accents and punctuation', () => {
@@ -48,7 +48,7 @@ describe('bestMatch', () => {
 
   it("takes one of the site's own parts a few hundred metres off, with a similar name", () => {
     // Omaha Beach is a long beach: the item's coordinate lies 1.4 km from UNESCO's point.
-    const omaha = { locationId: 2, name: 'Omaha Beach sector', lat: 49.3691, lon: -0.8735 };
+    const omaha = { recordId: 2, name: 'Omaha Beach sector', lat: 49.3691, lon: -0.8735 };
     const item: CandidateItem = { item: 'Q207979', labels: ['Omaha Beach'], coords: [[49.3683, -0.8541]] };
     expect(bestMatch(omaha, [item], 'part_of')).toMatchObject({ item: 'Q207979', basis: 'part_of', exact: false });
     expect(bestMatch(omaha, [item], 'near')).toBeNull();
@@ -72,7 +72,7 @@ describe('bestMatch', () => {
   it('names a candidate by its English label, whichever label it matched by (#1358)', () => {
     // Bahjí (1220-005) and the Shrine of Bahá'u'lláh, a part of the site standing at the point. No label is
     // much like "Bahjí", so the most name-alike one was a Turkish label picked by trigrams.
-    const bahji = { locationId: 3, name: 'Bahjí', lat: 32.9434, lon: 35.0920 };
+    const bahji = { recordId: 3, name: 'Bahjí', lat: 32.9434, lon: 35.0920 };
     const shrine: CandidateItem = {
       item: 'Q187499', labels: ["Bahaullah'ın Makamı", "Shrine of Bahá'u'lláh"], coords: [[32.9433, 35.0919]],
     };
@@ -86,7 +86,7 @@ describe('bestMatch', () => {
 
 describe("a component's descriptive tail (#1672)", () => {
   // Rusovce's Gerulata (1608ter-091) and its castrum, Castra Gerulata, 63 m from the point.
-  const rusovce = { locationId: 4, name: 'Rusovce – Gerulata, rímsky vojenský tábor (kastel)', lat: 48.0556083333, lon: 17.1493305555 };
+  const rusovce = { recordId: 4, name: 'Rusovce – Gerulata, rímsky vojenský tábor (kastel)', lat: 48.0556083333, lon: 17.1493305555 };
   const gerulata: CandidateItem = {
     item: 'Q1309632', labels: ['Kastell Gerulata', 'Gerulata', 'Castra Gerulata'], coords: [[48.05611111, 17.14972222]],
     englishLabel: 'Castra Gerulata',
@@ -150,18 +150,18 @@ describe('the classes a near candidate may be of', () => {
 describe('what is not searched or not taken', () => {
   it('compares a label without the town in its trailing brackets', () => {
     // A house in Žatec is not the component named after the town.
-    const zatec = { locationId: 5, name: 'Žatec', lat: 50.3271, lon: 13.5458 };
+    const zatec = { recordId: 5, name: 'Žatec', lat: 50.3271, lon: 13.5458 };
     const house: CandidateItem = { item: 'Q1', labels: ['Dům čp. 7 (Žatec)'], coords: [[50.3275, 13.5470]] };
     expect(bestMatch(zatec, [house], 'near')).toBeNull();
   });
 
   it("takes one of the site's parts with an unlike name only at the same spot", () => {
     // Voislova's component is named after its railway halt; its item is the fort of Pons Augusti.
-    const voislova = { locationId: 6, name: 'Voislova - Gara CFR', lat: 45.5275, lon: 22.4544 };
+    const voislova = { recordId: 6, name: 'Voislova - Gara CFR', lat: 45.5275, lon: 22.4544 };
     const fort: CandidateItem = { item: 'Q2', labels: ['Castrul roman Pons Augusti'], coords: [[45.5275, 22.4544]] };
     expect(bestMatch(voislova, [fort], 'part_of')).toMatchObject({ item: 'Q2' });
     // The 1901 exhibition grounds of Mathildenhöhe are not its Wedding Tower, 78 m off.
-    const grounds = { locationId: 7, name: 'Exhibition grounds 1901', lat: 49.8771, lon: 8.6670 };
+    const grounds = { recordId: 7, name: 'Exhibition grounds 1901', lat: 49.8771, lon: 8.6670 };
     const tower: CandidateItem = { item: 'Q3', labels: ['Hochzeitsturm'], coords: [[49.8774, 8.6680]] };
     expect(bestMatch(grounds, [tower], 'part_of')).toBeNull();
   });
@@ -169,7 +169,7 @@ describe('what is not searched or not taken', () => {
 
 describe('a thing at the component, on a site none of whose components resolve (#1349)', () => {
   const at = (name: string, label: string, places: string[]) => standsAtTheComponent(
-    { locationId: 1, name, lat: 0, lon: 0 }, { item: 'Q1', labels: [label], coords: [] }, places);
+    { recordId: 1, name, lat: 0, lon: 0 }, { item: 'Q1', labels: [label], coords: [] }, places);
 
   it('is set aside where it stands in a place named like the component', () => {
     // Moravian Church Settlements: the component is the settlement, the candidates are in it.
@@ -195,17 +195,17 @@ describe('a thing at the component, on a site none of whose components resolve (
 
   it('stays a candidate where it names no place, or the component has no name', () => {
     expect(at('Herrnhut', 'Heimatmuseum Herrnhut', [])).toBe(false);
-    expect(standsAtTheComponent({ locationId: 1, name: null, lat: 0, lon: 0 },
+    expect(standsAtTheComponent({ recordId: 1, name: null, lat: 0, lon: 0 },
       { item: 'Q1', labels: ['Heimatmuseum Herrnhut'], coords: [] }, ['Herrnhut'])).toBe(false);
   });
 });
 
 describe('the place a thing at the component stands in, offered in its stead (#1349)', () => {
-  const herrnhut = { locationId: 8669, name: 'Herrnhut', lat: 51.0155555556, lon: 14.7441666666 };
+  const herrnhut = { recordId: 8669, name: 'Herrnhut', lat: 51.0155555556, lon: 14.7441666666 };
 
   it('is a candidate the near rule then measures like any other', () => {
     // Naval Port of Karlskrona: the islet the gunpowder house stands on, 30 m from the point.
-    const mjolnarholmen = { locationId: 7910, name: 'Mjölnarholmen', lat: 56.1654463692, lon: 15.6039170196 };
+    const mjolnarholmen = { recordId: 7910, name: 'Mjölnarholmen', lat: 56.1654463692, lon: 15.6039170196 };
     const place = { item: 'Q32294768', names: ['Mjölnareholmen'], coords: [[56.1652, 15.6038]] as Array<[number, number]>, referenced: false };
     const whole = placeAsCandidate(mjolnarholmen, place);
     expect(whole).toEqual({ item: 'Q32294768', labels: ['Mjölnareholmen'], coords: place.coords });
@@ -214,7 +214,7 @@ describe('the place a thing at the component stands in, offered in its stead (#1
 
   it('is not offered where it carries a World Heritage reference, or is named otherwise', () => {
     // Christiansfeld carries 1468, the reference of the inscription it was before the extension.
-    const christiansfeld = { locationId: 8672, name: 'Christiansfeld', lat: 55.3555555556, lon: 9.4813888889 };
+    const christiansfeld = { recordId: 8672, name: 'Christiansfeld', lat: 55.3555555556, lon: 9.4813888889 };
     expect(placeAsCandidate(christiansfeld, { item: 'Q3197288', names: ['Christiansfeld'], coords: [[55.356667, 9.483056]], referenced: true })).toBeNull();
     expect(placeAsCandidate(herrnhut, { item: 'Q21101', names: ['Görlitz District'], coords: [], referenced: false })).toBeNull();
   });
@@ -222,13 +222,13 @@ describe('the place a thing at the component stands in, offered in its stead (#1
 
 describe("an item carrying the component's number under another inscription (#1394)", () => {
   // Mozu-Furuichi: the list numbers the kofun 1593bis-006, Wikidata 1593-006.
-  const OSAMEZUKA = { locationId: 11, name: 'Osamezuka Kofun', lat: 34.55886, lon: 135.48808 };
+  const OSAMEZUKA = { recordId: 11, name: 'Osamezuka Kofun', lat: 34.55886, lon: 135.48808 };
   const osamezuka: CandidateItem = { item: 'Q11410610', labels: ['Osamezuka Kofun'], coords: [[34.55878, 135.48806]] };
   // Beech Forests: the list's 1133quinquies-039 is Abruzzo, Wikidata's 1133ter-039 Paklenica, renumbered.
-  const ABRUZZO = { locationId: 12, name: 'Abruzzo', lat: 41.75, lon: 13.88333 };
+  const ABRUZZO = { recordId: 12, name: 'Abruzzo', lat: 41.75, lon: 13.88333 };
   const paklenica: CandidateItem = { item: 'Q732723', labels: ['Paklenica'], coords: [[44.36667, 15.43333]] };
   // Frederiksoord stands 2.1 km from its component's point, past the part rule's 2 km.
-  const COLONY = { locationId: 13, name: 'Frederiksoord-Wilhelminaoord', lat: 52.85729, lon: 6.16717 };
+  const COLONY = { recordId: 13, name: 'Frederiksoord-Wilhelminaoord', lat: 52.85729, lon: 6.16717 };
   const frederiksoord: CandidateItem = { item: 'Q2483434', labels: ['Frederiksoord'], coords: [[52.8431, 6.1872]] };
 
   it('takes the item where the name agrees, as far as the same-name radius', () => {
@@ -258,7 +258,7 @@ describe('a candidate whose coordinate is the approximate point copied (#1853)',
   // Echmiatsin: the cathedral, Saint Gayaneh and the Cemetery of Congregation
   // share the property's point, and Wikidata's item for ancient Zvartnots
   // carries that point too.
-  const cemetery = { locationId: 1, name: 'Cemetery of Congregation', lat: 40.1593055556, lon: 44.2951388889 };
+  const cemetery = { recordId: 1, name: 'Cemetery of Congregation', lat: 40.1593055556, lon: 44.2951388889 };
   const zvartnots = {
     item: 'Q-zvartnots-fixture', labels: ['Cemetery of Congregation'], coords: [[40.1593055556, 44.2951388889]] as Array<[number, number]>,
   };

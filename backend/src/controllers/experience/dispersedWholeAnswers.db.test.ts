@@ -117,7 +117,7 @@ describe("a question about a dispersed whole's point", () => {
   });
 
   it("is answered with the source's value by releasing a claim the whole held from before, writing no point", async () => {
-    // A claim anchorToItsPoint wrote while the site was one place of two points.
+    // A claim a curator's correction of the site wrote while it was one place.
     await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [SITE]);
     const logId = await proposal('conflict');
 

@@ -171,8 +171,8 @@ export const syncLogIdParamSchema = z.object({
  * object's picture. The credit is fetched for the file, never sent. `''` clears
  * the description too.
  */
-export const editLocationBodySchema = z.object({
-  name: storedName(COLUMN_WIDTHS.experience_locations.name).optional(),
+export const correctPlaceBodySchema = z.object({
+  name: storedName(COLUMN_WIDTHS.experiences.name).optional(),
   latitude: z.number().min(-90).max(90).optional(),
   longitude: z.number().min(-180).max(180).optional(),
   imageUrl: safeImageUrlSchema,
@@ -214,10 +214,10 @@ export const findSiteLinkAnswerBodySchema = z.object({
   answer: z.enum(['confirmed', 'refused']),
 });
 
-/** `/api/experiences/:id/point-namesakes/:locationId` — a site and one of its rough points (#2243). */
-export const pointNamesakesParamsSchema = z.object({
+/** A component's record (a part's in its site, or a site's of its own line), under the site a card answered it on. */
+export const componentRecordParamsSchema = z.object({
   id: rowIdSchema,
-  locationId: rowIdSchema,
+  recordId: rowIdSchema,
 });
 
 /**
@@ -500,8 +500,8 @@ export const chooseViewsBodySchema = z.object({
 
 /**
  * The take-back of a confirmed component item (#1317) names the item the
- * history showed, so a history read before another curator changed the point
- * cannot take a different item off it.
+ * history showed, so a history read before another curator changed the
+ * component's record cannot take a different item off it.
  */
 export const takeBackPointItemBodySchema = z.object({
   item: z.string().regex(/^Q\d+$/),
@@ -510,13 +510,15 @@ export const takeBackPointItemBodySchema = z.object({
 /**
  * A curator's answer to the candidate Wikidata items of a site's components
  * (#1272): per candidate, confirmed or turned down. Bounded by what one site
- * can hold open — the largest serial sites have a few hundred points.
+ * can hold open — the largest serial sites have a few hundred components. A
+ * candidate is named by the component's record and the item.
  */
 export const answerComponentItemsBodySchema = z.object({
   answers: z.array(z.object({
-    proposalId: bodyRowIdSchema,
+    recordId: bodyRowIdSchema,
+    item: z.string().regex(/^Q\d+$/),
     answer: z.enum(CHECK_VALUES.experience_component_item_proposals.answer),
-  })).min(1).max(500).refine(answers => new Set(answers.map(one => one.proposalId)).size === answers.length, {
+  })).min(1).max(500).refine(answers => new Set(answers.map(one => `${one.recordId} ${one.item}`)).size === answers.length, {
     message: 'Each candidate is answered once',
   }),
 });

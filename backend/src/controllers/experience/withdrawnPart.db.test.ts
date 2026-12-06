@@ -2,8 +2,9 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { partOfferedSql } from '../../db/readerPredicates.js';
 import { writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
-import { withdrawnPointOpenSql } from './reviewQueuePredicates.js';
-import { answerLocationStateUnderLock } from './locationStateController.js';
+import { withdrawnPartRecordOpenSql, withdrawnPointOpenSql } from './reviewQueuePredicates.js';
+import { answerPartRecordStateUnderLock } from './partRecordStateController.js';
+import { queryWithdrawn } from './reviewQueueContents.js';
 import { partAssertions } from '../admin/dataAssertions/partAssertions.js';
 
 /**
@@ -57,12 +58,13 @@ afterAll(async () => {
 /** The Theban Necropolis's line: its point, and its record in Ancient Thebes. */
 async function necropolis() {
   const { rows } = await pool.query<{
-    part_id: number; point_id: number; point_missing: Date | null; ordinal: number | null;
+    part_id: number; record_id: number; point_id: number; point_missing: Date | null; ordinal: number | null;
     record_missing: Date | null; listing: string; offered: boolean; asked: boolean;
   }>(
-    `SELECT p.part_id, el.id AS point_id, el.missing_since AS point_missing, el.ordinal,
+    `SELECT p.part_id, rec.id AS record_id, el.id AS point_id, el.missing_since AS point_missing, el.ordinal,
             rec.missing_since AS record_missing, rec.source_membership AS listing,
-            ${partOfferedSql('e')} AS offered, ${withdrawnPointOpenSql('el')} AS asked
+            ${partOfferedSql('e')} AS offered, ${withdrawnPartRecordOpenSql('rec', 'e')} AS asked,
+            ${withdrawnPointOpenSql('el')} AS point_asked
        FROM experience_parts p
        JOIN experiences e ON e.id = p.part_id
        JOIN source_records rec ON rec.experience_id = p.part_id AND rec.whole_id = p.whole_id AND rec.source_id = 10
@@ -80,7 +82,7 @@ async function partGone(partId: number): Promise<boolean> {
 }
 
 describe('a component the list stops giving stays shown until a curator answers', () => {
-  /** A curator's verdict on the necropolis's point, as the withdrawn card sends it. */
+  /** A curator's verdict on the necropolis's record, as the withdrawn card sends it. */
   async function answer(
     verdict: { membership?: 'former' | 'present'; existence?: 'lost' | 'extant' },
     expected: { membership: 'former' | 'present'; existence: 'lost' | 'extant'; flagged: boolean }
@@ -90,8 +92,8 @@ describe('a component the list stops giving stays shown until a curator answers'
       `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user')
        ON CONFLICT (uuid) DO UPDATE SET display_name = EXCLUDED.display_name RETURNING id`, [TRAVELLER],
     )).rows[0].id;
-    const { point_id } = await necropolis();
-    return answerLocationStateUnderLock(point_id, THEBES, curator, null, {
+    const { record_id } = await necropolis();
+    return answerPartRecordStateUnderLock(record_id, THEBES, curator, null, {
       ...verdict, expected,
     });
   }
@@ -107,11 +109,35 @@ describe('a component the list stops giving stays shown until a curator answers'
     await writeExperienceLocations(THEBES, [KARNAK, LUXOR], run);
   });
 
-  it('keeps the dropped line standing and shown, writes the withdrawal on its record, and asks it', async () => {
+  it('keeps the dropped line standing and shown, writes the withdrawal on its record, and asks it there', async () => {
     expect(await necropolis()).toMatchObject({
-      point_missing: null, ordinal: null, listing: 'present', offered: true, asked: true,
+      point_missing: null, ordinal: null, listing: 'present', offered: true, asked: true, point_asked: false,
     });
     expect((await necropolis()).record_missing).not.toBeNull();
+  });
+
+  it("asks it on the site's withdrawn card as a line keyed on the record", async () => {
+    const { part_id, record_id } = await necropolis();
+    const card = await queryWithdrawn({ scopeFilter: 'TRUE', sourceFilter: 'AND TRUE', params: [0], ids: [THEBES] });
+    expect(card.rows[0]?.withdrawn_points).toEqual([expect.objectContaining({
+      id: part_id, recordId: record_id, name: NECROPOLIS.name, externalRef: NECROPOLIS.externalRef,
+      replacedMetres: null, replacedRef: null, visited: false,
+    })]);
+  });
+
+  it('refuses a verdict sent under a place the record does not answer under', async () => {
+    const { record_id, part_id } = await necropolis();
+    const outcome = await answerPartRecordStateUnderLock(record_id, part_id, 1, null, {
+      membership: 'former', expected: { membership: 'present', existence: 'extant', flagged: true },
+    });
+    expect(outcome.refusal?.status).toBe(404);
+    expect(await necropolis()).toMatchObject({ listing: 'present', asked: true });
+  });
+
+  it('refuses the same verdict sent twice', async () => {
+    await answer({ membership: 'former' });
+    const again = await answer({ membership: 'former' });
+    expect(again.refusal?.status).toBe(409);
   });
 
   it('clears the withdrawal, and the question, when the list gives the line again', async () => {
@@ -119,6 +145,15 @@ describe('a component the list stops giving stays shown until a curator answers'
 
     expect(await necropolis()).toMatchObject({ point_missing: null, record_missing: null, offered: true, asked: false });
     expect((await necropolis()).ordinal).not.toBeNull();
+  });
+
+  it('refuses former on a line the list still gives, writing nothing', async () => {
+    await writeExperienceLocations(THEBES, [KARNAK, LUXOR, NECROPOLIS], run);
+    const outcome = await answer({ membership: 'former' }, { membership: 'present', existence: 'extant', flagged: false });
+
+    expect(outcome.refusal?.status).toBe(409);
+    expect(await necropolis()).toMatchObject({ listing: 'present', point_missing: null, offered: true });
+    expect(await outOfStep()).toEqual([]);
   });
 
   it('hides the part once a curator answers former, on the record and the point', async () => {

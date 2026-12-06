@@ -12,8 +12,6 @@ import {
   type ExperienceLocation,
   type ExperienceLocationDetail,
   type ExperienceLocationsResponse,
-  type ExperiencePoint,
-  type ExperiencePointsResponse,
   type RegionExperienceLocation,
   type RegionExperienceLocationsResponse,
   type RegionGroundsResponse,
@@ -22,13 +20,8 @@ import { pool } from '../../db/index.js';
 import {
   overPlacePins, pinArticleSql, pinNameSql, pinOfPartSql, pinPictureSql, pinReferenceSql, pinRoughSql, type PlacePinArm,
 } from '../../db/placePins.js';
-import {
-  placePointsSql, pointArticleSql, pointClaimsSql, pointItemSql, pointNameSql, pointOfPartSql, pointPictureSql,
-  pointRoughSql, pointSubtitleSql,
-} from '../../db/placePoints.js';
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
-import type { CheckValue, ExperienceLocationsRow } from '../../db/schema.generated.js';
-import { readableByIdSql, offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { readableByIdSql } from '../../db/readerPredicates.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
@@ -232,11 +225,16 @@ export async function getExperienceLocations(
         WHERE item_rec.experience_id = ${arm.pin}.id AND ${componentRecordSql('item_rec')}
         ORDER BY item_rec.whole_id LIMIT 1) AS wikidata_item,
       ${pinOfPartSql(arm.pin)} AS is_part,
-      NOT (${arm.where}) AS unread
+      NOT (${arm.where}) AS unread,
+      -- A part a curator turned down stays unread (ADR-0053): its record's mark
+      -- tells the two apart (#859).
+      NOT (${arm.where}) AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} refused_rec
+        WHERE refused_rec.experience_id = ${arm.pin}.id AND ${componentRecordSql('refused_rec')}
+          AND refused_rec.refused_at IS NOT NULL) AS refused
     FROM ${arm.from}
     WHERE ${arm.placeId} = $1 AND ${shownTo(arm)}`;
   const result = await pool.query<PinRow & {
-    description: string | null; wikidata_item: string | null; is_part: boolean; unread: boolean;
+    description: string | null; wikidata_item: string | null; is_part: boolean; unread: boolean; refused: boolean;
   }>(
     `${overPlacePins(pinOfPlace)}
     ORDER BY ${PIN_ORDER}`,
@@ -250,6 +248,7 @@ export async function getExperienceLocations(
     wikidata_item: row.wikidata_item,
     is_part: row.is_part,
     unread: row.unread,
+    refused: row.refused,
   }));
 
   // A crowded-out place's card is read here, not in its region's batch, and
@@ -264,110 +263,6 @@ export async function getExperienceLocations(
     regionId,
     ...(ground ? { ground } : {}),
   };
-}
-
-// =============================================================================
-// The curator's point screens
-// =============================================================================
-
-/**
- * A stored point as the curator's read selects it. The claims column is an
- * array of column names by its NOT NULL default and by every writer.
- */
-type PointRow = Pick<ExperienceLocationsRow, 'id' | 'experience_id' | 'name' | 'external_ref' | 'ordinal' | 'created_at'>
-  & Pick<ExperienceLocationsRow, 'refused_at'> & {
-    approximate: ExperiencePoint['approximate'];
-    image_url: string | null;
-    image_credit: ExperiencePoint['image_credit'];
-    wikipedia_url: string | null;
-    longitude: number;
-    latitude: number;
-    own_point: boolean;
-    place_id: number;
-    curated_fields: string[];
-    curation_state: CheckValue<'experience_locations', 'curation_state'>;
-    description: string | null;
-    wikidata_item: string | null;
-    is_part: boolean;
-  };
-
-/**
- * An object's stored points, for the curator's point screens
- * GET /api/experiences/:id/points
- *
- * The place's list of points in the curate dialog (`CurationPlaces`) and the
- * point correction it and a card's place row open (`PointCorrection`) still
- * write a point by its id (#583) until they are keyed to the place and its
- * records (#2652). Behind `requireCurator`: no reader's answer names a point.
- * It answers the unread points too, a gated arrival's being part of what a
- * curator judges, and leaves out a point its source stopped offering.
- */
-export async function getExperiencePoints(
-  { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
-): Promise<ExperiencePointsResponse> {
-  // A curator whose scope reaches the object is shown its unread points, as on
-  // every by-id read (ADR-0025); another curator its published ones only.
-  const maySeeUnread = await maySeeUnreadExperience(caller.id, caller.role, experienceId);
-  const known = await pool.query(
-    `SELECT 1 FROM experiences e WHERE e.id = $1 AND ${readableByIdSql('$2::boolean')}`, [experienceId, maySeeUnread],
-  );
-  if (known.rows.length === 0) throw notFound('Experience not found');
-  const result = await pool.query<PointRow>(`
-    SELECT
-      el.id,
-      -- The place asked about, which shows the point: a site's part's point is
-      -- the site's here, as on the map (ADR-0100).
-      pp.place_id AS experience_id,
-      (el.experience_id = pp.place_id) AS own_point,
-      el.experience_id AS place_id,
-      ${pointNameSql('el')} AS name,
-      el.external_ref,
-      el.ordinal,
-      ${pointRoughSql('el')} AS approximate,
-      ST_X(el.location) as longitude,
-      ST_Y(el.location) as latitude,
-      el.created_at,
-      ${pointClaimsSql('el')} AS curated_fields,
-      el.curation_state,
-      -- A refused point stays pending (ADR-0053): the mark tells the two apart (#859).
-      el.refused_at,
-      ${pointPictureSql('el')},
-      ${pointArticleSql('el')},
-      ${pointSubtitleSql('el')},
-      ${pointItemSql('el')} AS wikidata_item,
-      ${pointOfPartSql('el')} AS is_part
-    FROM ${placePointsSql()} pp
-    JOIN experience_locations el ON el.id = pp.location_id
-    WHERE pp.place_id = $1
-      AND ${offeredLocationSql()}
-      AND ($2::boolean OR ${publishedContentSql('el')})
-    ORDER BY el.ordinal, el.id
-  `, [experienceId, maySeeUnread]);
-
-  const points: ExperiencePoint[] = result.rows.map(row => ({
-    id: row.id,
-    experience_id: row.experience_id,
-    place_id: row.place_id,
-    name: row.name,
-    external_ref: row.external_ref,
-    ordinal: row.ordinal,
-    longitude: row.longitude,
-    latitude: row.latitude,
-    approximate: row.approximate ?? null,
-    created_at: row.created_at?.toISOString() ?? null,
-    curated_fields: row.curated_fields,
-    in_region: true,
-    ...(row.own_point ? { own_point: true as const } : {}),
-    image_url: row.image_url,
-    image_credit: row.image_credit ?? null,
-    wikipedia_url: row.wikipedia_url ?? null,
-    curation_state: row.curation_state,
-    refused_at: row.refused_at?.toISOString() ?? null,
-    description: row.description,
-    wikidata_item: row.wikidata_item,
-    is_part: row.is_part,
-  }));
-  return { experienceId, points };
 }
 
 /**

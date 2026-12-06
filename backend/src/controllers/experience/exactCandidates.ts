@@ -1,12 +1,12 @@
 /**
  * The catalogue's own answer to the component candidates whose answer is
- * already known (#1839, ADR-0141): an exact candidate, the point's own name
- * within `EXACT_DISTANCE_M` of it (`componentItemMatching.ts`), is accepted
- * without a curator when nothing about it could be a different answer:
- * - it is the point's only exact candidate;
- * - its item is proposed for no other point of the site;
+ * already known (#1839, ADR-0141): an exact candidate, the component's own
+ * name within `EXACT_DISTANCE_M` of it (`componentItemMatching.ts`), is
+ * accepted without a curator when nothing about it could be a different answer:
+ * - it is the component's only exact candidate;
+ * - its item is proposed for no other component the same place answers for;
  * - no heritage register disagrees with it;
- * - it is open: no curator has answered it, set the point's item by hand, or
+ * - it is open: no curator has answered it, set the component's item by hand, or
  *   taken it back (`taken_back_at`), since a curator who took it back said
  *   "not yet" or "not it", and only a curator answers it again.
  *
@@ -15,19 +15,20 @@
  * for an item proposed twice, the farthest 48 m off; curators had accepted
  * every exact candidate they answered, and every wrong candidate was a partial
  * name. The acceptance goes through the same writer a curator's does
- * (`answerComponentItemsUnderLock`), so the point takes the item's picture and
+ * (`answerComponentItemsUnderLock`), so a part takes the item's picture and
  * description, and the history can take it back like a curator's.
  */
 
 import { pool } from '../../db/index.js';
-import { answeringPlaceSql } from '../../db/placePoints.js';
+import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget } from '../../services/sync/wikidataUtils.js';
 import {
-  answerComponentItemsUnderLock, candidateItems, readItemContents, type ItemContents,
+  answerComponentItemsUnderLock, readItemContents, type ItemContents,
 } from './componentItemController.js';
+import type { CandidateKey } from './componentItemAnswers.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 
-/** What a pass accepted: the points recorded, on how many sites, and the candidates left for the next pass. */
+/** What a pass accepted: the components recorded, on how many sites, and the candidates left for the next pass. */
 export interface ExactAcceptance {
   accepted: number;
   sites: number;
@@ -46,29 +47,30 @@ export interface AcceptanceRun {
   isCancelled?: () => boolean;
 }
 
-/** The open candidates the rule accepts, by the site that answers for their points. */
-async function acceptable(siteId?: number): Promise<Map<number, { id: number; item: string }[]>> {
-  const result = await pool.query<{ site_id: number; id: number; wikidata_item: string }>(
+/** The open candidates the rule accepts, by the place that answers for their components (`recordAnswererSql`). */
+async function acceptable(siteId?: number): Promise<Map<number, CandidateKey[]>> {
+  const result = await pool.query<{ site_id: number; record_id: number; wikidata_item: string }>(
     `WITH open AS (
-       SELECT ${answeringPlaceSql('el')} AS site_id, p.id, p.location_id, p.wikidata_item,
+       SELECT ${recordAnswererSql('rec')} AS site_id, p.id, p.record_id, p.wikidata_item,
               p.exact, p.register_disagrees, p.taken_back_at
          FROM experience_component_item_proposals p
-         JOIN experience_locations el ON el.id = p.location_id
-        WHERE ${openProposalSql('p', 'el')})
-     SELECT c.site_id, c.id, c.wikidata_item FROM open c
+         JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
+         JOIN experiences pl ON pl.id = rec.experience_id
+        WHERE ${openProposalSql('p', 'rec', 'pl')})
+     SELECT c.site_id, c.record_id, c.wikidata_item FROM open c
       WHERE c.exact AND c.taken_back_at IS NULL AND NOT c.register_disagrees
         AND ($1::int IS NULL OR c.site_id = $1)
         AND NOT EXISTS (SELECT 1 FROM open other
-                         WHERE other.location_id = c.location_id AND other.id <> c.id AND other.exact)
+                         WHERE other.record_id = c.record_id AND other.id <> c.id AND other.exact)
         AND NOT EXISTS (SELECT 1 FROM open other
-                         WHERE other.wikidata_item = c.wikidata_item AND other.location_id <> c.location_id
+                         WHERE other.wikidata_item = c.wikidata_item AND other.record_id <> c.record_id
                            AND other.site_id = c.site_id)
       ORDER BY c.site_id, c.id`,
     [siteId ?? null],
   );
-  const bySite = new Map<number, { id: number; item: string }[]>();
+  const bySite = new Map<number, CandidateKey[]>();
   for (const row of result.rows) {
-    bySite.set(row.site_id, [...(bySite.get(row.site_id) ?? []), { id: row.id, item: row.wikidata_item }]);
+    bySite.set(row.site_id, [...(bySite.get(row.site_id) ?? []), { recordId: row.record_id, item: row.wikidata_item }]);
   }
   return bySite;
 }
@@ -90,7 +92,7 @@ export async function acceptExactCandidates(siteId?: number, run: AcceptanceRun 
     if (run.isCancelled?.()) break;
     let contents: ItemContents;
     try {
-      contents = await read(await candidateItems(site, candidates.map(c => c.id)));
+      contents = await read([...new Set(candidates.map(c => c.item))]);
     } catch (error) {
       console.warn('[Component items] The contents of site %d could not be read; it waits for the next pass:', site, error);
       leftForNextPass += candidates.length;
@@ -104,7 +106,7 @@ export async function acceptExactCandidates(siteId?: number, run: AcceptanceRun 
     // meanwhile writes this site no more than the next.
     if (ready.length === 0 || run.isCancelled?.()) continue;
     const outcome = await answerComponentItemsUnderLock(
-      site, null, null, ready.map(c => ({ proposalId: c.id, answer: 'accepted' as const })), contents,
+      site, null, null, ready.map(c => ({ ...c, answer: 'accepted' as const })), contents,
     );
     if (outcome.result) {
       accepted += outcome.result.accepted;

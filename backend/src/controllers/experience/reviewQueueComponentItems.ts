@@ -1,41 +1,42 @@
 /**
- * The review queue's card for a serial World Heritage site some component of
- * which has a candidate Wikidata item (#1272): one card per site, a row per
- * candidate, grouped by the point it is proposed for — the item by its label
- * and id, how far from the point it stands and where, how alike the names are,
- * whether they are the same name at the same spot (`exact`), the rule that
- * found it (`basis`), and its national register code with whether the code's
- * group disagrees with the site's (#1340), a disagreeing candidate below the
- * ones that agree.
+ * The review queue's card for a place some component of which has a candidate
+ * Wikidata item (#1272): one card per place answering for such components
+ * (`recordAnswererSql`: the serial site, or a part with a kind of its own), a
+ * row per candidate, grouped by the component's record it is proposed for —
+ * the item by its label and id, how far from the component's place it stands
+ * and where, how alike the names are, whether they are the same name at the
+ * same spot (`exact`), the rule that found it (`basis`), and its national
+ * register code with whether the code's group disagrees with the site's
+ * (#1340), a disagreeing candidate below the ones that agree.
  *
  * Which candidates are asked is `openProposalSql` (`reviewQueuePredicates.ts`),
  * the one rule the keys phase and the answer (`componentItemController.ts`)
- * read too. The card names the membership that places the points, so an
- * answer from the batch is scoped by that membership's source as the keys
- * phase scoped the question.
+ * read too. The card names the site's World Heritage membership, so an answer
+ * from the batch is scoped by that membership's source as the keys phase
+ * scoped the question.
  *
  * The card also carries every place the site is made of (#1342), each with its
- * own picture where it has one: whether a cave 11 m from a component's point
- * is that component or its neighbour is read from where the other components
- * stand, so the card draws them all on its map.
+ * own picture where it has one: whether a cave 11 m from a component is that
+ * component or its neighbour is read from where the other components stand,
+ * so the card draws them all on its map.
  */
 
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS, rowKindJoinSql } from '../../db/membership.js';
+import { MEMBERSHIPS, recordsAnsweredUnderSql, rowKindJoinSql, siteMembershipSql } from '../../db/membership.js';
+import { pinNameSql, pinOfPartSql, pinReferenceSql, pinsShownSql } from '../../db/placePins.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
-import { objectContextSelectSql, placeOfObjectSql } from './reviewQueueContext.js';
+import { objectContextSelectSql } from './reviewQueueContext.js';
 import { componentItemsOpenSql, openProposalSql } from './reviewQueuePredicates.js';
-import { pointOfPartSql, pointsShownSql } from '../../db/placePoints.js';
 
-/** Every open candidate of the site's points, as a jsonb array, the points in the source's order. */
+/** Every open candidate of the components the place answers for, as a jsonb array, the components in the list's order. */
 const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
-           'proposalId', p.id,
-           'locationId', el.id,
-           'pointName', el.name,
-           'pointRef', el.external_ref,
-           'latitude', ST_Y(el.location),
-           'longitude', ST_X(el.location),
+           'recordId', rec.id,
+           'placeId', pl.id,
+           'pointName', pl.name,
+           'pointRef', rec.external_id,
+           'latitude', ST_Y(pl.pin),
+           'longitude', ST_X(pl.pin),
            'item', p.wikidata_item,
            'label', p.item_label,
            'distanceM', p.distance_m,
@@ -48,39 +49,43 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
            'registerCode', p.register_code,
            'registerDisagrees', p.register_disagrees,
            'proposedAt', p.proposed_at)
-         ORDER BY el.ordinal NULLS LAST, el.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
-       FROM ${pointsShownSql('e.id', 'el')}
-       JOIN experience_component_item_proposals p ON p.location_id = el.id
-      WHERE ${openProposalSql('p', 'el')})`;
+         ORDER BY rec.listing_ordinal NULLS LAST, rec.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
+       FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+       JOIN experiences pl ON pl.id = rec.experience_id
+       JOIN experience_component_item_proposals p ON p.record_id = rec.id
+      WHERE ${openProposalSql('p', 'rec', 'pl')})`;
 
 /**
- * Every place the site is made of, in the source's order: what its map draws
- * around the candidates, and around a point the list placed only roughly
- * (`reviewQueueApproximatePoints.ts`).
+ * Every place the object is made of, the object's own pin and its leaves' a
+ * curator in scope is shown (`pinsShownSql`), in the list's order: what its
+ * map draws around the candidates, and around a component the list placed
+ * only roughly (`reviewQueueApproximatePoints.ts`).
  */
 export const SITE_POINTS = `(SELECT jsonb_agg(jsonb_build_object(
-           'locationId', sp.id,
-           'name', sp.name,
-           'ref', sp.external_ref,
-           'latitude', ST_Y(sp.location),
-           'longitude', ST_X(sp.location),
-           -- A part's picture is its own row's (ADR-0156 decision 3); a point of
-           -- any other place holds none (#2117).
-           'imageUrl', CASE WHEN ${pointOfPartSql('sp')}
-                            THEN (SELECT sp_part.image_url FROM experiences sp_part WHERE sp_part.id = sp.experience_id) END,
-           'imageCredit', CASE WHEN ${pointOfPartSql('sp')}
-                               THEN (SELECT sp_part.metadata -> 'imageCredit' FROM experiences sp_part WHERE sp_part.id = sp.experience_id) END)
-         ORDER BY sp.ordinal NULLS LAST, sp.id)
-       FROM ${pointsShownSql('e.id', 'sp')}
-      WHERE ${placeOfObjectSql('sp')})`;
+           'placeId', sp.id,
+           'name', ${pinNameSql('sp', 'e')},
+           'ref', ${pinReferenceSql('sp')},
+           'latitude', ST_Y(sp.pin),
+           'longitude', ST_X(sp.pin),
+           -- A part's picture is its own row's (ADR-0156 decision 3); the
+           -- object's own pin shows the object's picture on its card.
+           'imageUrl', CASE WHEN ${pinOfPartSql('sp')} THEN NULLIF(sp.image_url, '') END,
+           'imageCredit', CASE WHEN ${pinOfPartSql('sp')} THEN sp.metadata -> 'imageCredit' END)
+         ORDER BY sp.id = e.id DESC,
+                  (SELECT min(sp_rec.listing_ordinal) FROM ${MEMBERSHIPS} sp_rec
+                    WHERE sp_rec.experience_id = sp.id AND sp_rec.whole_id = e.id) NULLS LAST, sp.id)
+       FROM ${pinsShownSql('e.id', 'sp', 'pinned')})`;
 
-/** The membership that places a point with an open candidate: whose source the answer is scoped by. */
-const PLACING_MEMBERSHIP = `(SELECT pl.membership_id
-       FROM ${pointsShownSql('e.id', 'el')}
-       JOIN experience_component_item_proposals p ON p.location_id = el.id
-       JOIN experience_location_placements pl ON pl.location_id = el.id
-       JOIN ${MEMBERSHIPS} m ON m.id = pl.membership_id
-      WHERE ${openProposalSql('p', 'el')}
+/**
+ * The World Heritage membership of the site a component with an open
+ * candidate is in: whose source the answer is scoped by.
+ */
+const PLACING_MEMBERSHIP = `(SELECT m.id
+       FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+       JOIN experiences pl ON pl.id = rec.experience_id
+       JOIN experience_component_item_proposals p ON p.record_id = rec.id
+       JOIN ${MEMBERSHIPS} m ON ${siteMembershipSql('m', 'rec')}
+      WHERE ${openProposalSql('p', 'rec', 'pl')}
       ORDER BY m.id LIMIT 1)`;
 
 export async function queryComponentItems(ids: number[]): Promise<QueryResult> {

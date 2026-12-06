@@ -11,7 +11,7 @@ import { questionFor } from './pointHintSuggestionController.js';
  * components share, and OpenStreetMap's church carrying its reference 341 m off.
  */
 const GAYANEH = {
-  locationId: 10741, pointName: 'Church Saint Gayaneh and surrounding buildings', pointRef: '1011-002',
+  recordId: 10741, pointName: 'Church Saint Gayaneh and surrounding buildings', pointRef: '1011-002',
   reason: 'shared' as const, lat: 40.15931, lon: 44.29514,
   source: 'osm-ref' as const, ref: 'W194252618', label: 'Saint Gayane Church', metres: 341,
   tags: { name: 'Սուրբ Գայանե', amenity: 'place_of_worship', religion: 'christian', building: 'church', 'ref:whc': '1011-002' },

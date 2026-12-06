@@ -5,7 +5,7 @@ import { mergePlaces, undoMerge, WHOLE_REFUSAL } from './placeMerge.js';
 import { separateMembership, undoSeparation } from './membershipSeparation.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
 import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
-import { editLocation } from './locationEditController.js';
+import { correctPlace } from './placeCorrectionController.js';
 
 /**
  * A part of a serial site merged with another kind's place (ADR-0100 decision
@@ -199,17 +199,17 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
     expect(outcome.refusal).toEqual({ status: 409, error: WHOLE_REFUSAL });
   });
 
-  it('moves the place\'s own anchor with its one point when a curator corrects it', async () => {
+  it('moves the place and claims its coordinate when a curator corrects it', async () => {
     await mergeKarnak();
-    await editLocation({
-      params: { locationId: complexPoint },
+    await correctPlace({
+      params: { id: COMPLEX },
       body: { latitude: 25.7190, longitude: 32.6580 },
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
     const after = await complex();
     expect([after.lon, after.lat]).toEqual([32.658, 25.719]);
     expect(after.curated).toContain('location');
-    // The complex answers for its own point: the correction is in its own history, not the site's.
+    // The complex answers for itself: the correction is in its own history, not the site's.
     const logged = await pool.query<{ experience_id: number }>(
       `SELECT experience_id FROM experience_curation_log WHERE action = 'location_edited' AND experience_id = ANY($1::int[])`,
       [[THEBES, COMPLEX]],
@@ -279,17 +279,19 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
     });
 
     it('joins the part with the place a curator confirms its item is, once the answer is written', async () => {
-      // The complex is the item; the temple's point has no item yet, and the
-      // finder proposes the complex's item for it (#1272).
+      // The complex is the item; the temple's record in the site has no item
+      // yet, and the finder proposes the complex's item for it (#1272).
       await pool.query('UPDATE source_records SET external_id = $2 WHERE experience_id = $1', [COMPLEX, ITEM]);
       const templeId = (await parts()).find(p => p.external_ref === KARNAK.externalRef)!.part_id;
-      const point = (await pool.query<{ id: number }>('SELECT id FROM experience_locations WHERE experience_id = $1', [templeId])).rows[0].id;
-      const proposal = (await pool.query<{ id: number }>(
-        `INSERT INTO experience_component_item_proposals (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
-         VALUES ($1, $2, 'Karnak', 5, 1, true, 'near') RETURNING id`, [point, ITEM],
+      const record = (await pool.query<{ id: number }>(
+        'SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 10 AND whole_id = $2', [templeId, THEBES],
       )).rows[0].id;
+      await pool.query(
+        `INSERT INTO experience_component_item_proposals (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+         VALUES ($1, $2, 'Karnak', 5, 1, true, 'near')`, [record, ITEM],
+      );
 
-      const outcome = await answerComponentItemsUnderLock(THEBES, adminId, null, [{ proposalId: proposal, answer: 'accepted' }], new Map());
+      const outcome = await answerComponentItemsUnderLock(THEBES, adminId, null, [{ recordId: record, item: ITEM, answer: 'accepted' }], new Map());
 
       expect(outcome.result).toMatchObject({ accepted: 1 });
       expect((await parts())[0]).toMatchObject({ external_ref: '87-001', part_id: COMPLEX });

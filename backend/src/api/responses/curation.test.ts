@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  AcceptSourceResult, AdmissionResult, LocationEditResult, LocationStateResult, PublishResult, RefuseContentsResult,
+  AcceptSourceResult, AdmissionResult, PlaceCorrected, LocationStateResult, PublishResult, RefuseContentsResult,
   UnrefuseContentsResult,
 } from './curation.js';
 
@@ -25,7 +25,7 @@ const stale = [{ id: 5, name: 'Administrative' }];
 const pointVerdict = {
   locationId: 13211, experienceId: 6205, sourceMembership: 'present', existence: 'extant', offeredToReaders: true,
 };
-const pointEdit = { success: true, locationId: 13211, anchorMoved: false };
+const placeCorrection = { success: true, placeId: 6205 };
 const acceptSource = {
   experienceId: 6205, applied: ['location'], released: [], releasedPoints: [13211], movedPoints: [13211],
   releasedCredit: false, fromSyncLogId: 53,
@@ -39,7 +39,7 @@ describe.each([
   ['PublishResult', PublishResult, publication],
   ['AdmissionResult', AdmissionResult, admission],
   ['LocationStateResult', LocationStateResult, pointVerdict],
-  ['LocationEditResult', LocationEditResult, pointEdit],
+  ['PlaceCorrected', PlaceCorrected, placeCorrection],
   ['AcceptSourceResult', AcceptSourceResult, acceptSource],
   ['RefuseContentsResult', RefuseContentsResult, refuseContents],
   ['UnrefuseContentsResult', UnrefuseContentsResult, unrefuseContents],

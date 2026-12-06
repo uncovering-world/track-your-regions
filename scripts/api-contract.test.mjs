@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import {
-  argumentsFor, assertTestStack, configFor, CREDENTIAL_VARIABLES, EXCLUDED, operationsFor, OUTSIDE, outsideArgumentsFor,
+  argumentsFor, assertTestStack, configFor, CREDENTIAL_VARIABLES, EXCLUDED, FIXTURE_PLACE_ID, operationsFor, OUTSIDE,
+  outsideArgumentsFor,
   outsideConfig, PARTS, planFor, reportFailure, RUNS, SCHEMATHESIS, shardsOf, SHARED_PART,
 } from './api-contract.mjs';
 import { repoFile } from './repo-root.mjs';
@@ -105,7 +106,7 @@ describe('the API contract lane', () => {
 
     it('fails every run, the outside ones too, on an operation that answered only 401 or 403', () => {
       for (const run of RUNS) expect(configFor(run.caller)).toContain('[warnings]\nfail-on = ["missing_auth"]');
-      expect(configFor('curator', outsideConfig('curator', { point: 42 }))).toContain('fail-on = ["missing_auth"]');
+      expect(configFor('curator', outsideConfig('curator'))).toContain('fail-on = ["missing_auth"]');
       for (const args of [argumentsFor(RUNS[2], 'http://localhost:5301', ['getAuthMe']), outsideArgumentsFor('admin', 'http://localhost:5301')]) {
         expect(args.slice(0, 2)).toEqual(['--config-file', '/config/schemathesis.toml']);
         expect(args.join(' ')).toContain('--report json --report-json-path /report/report.json');
@@ -158,14 +159,14 @@ describe('the API contract lane', () => {
 
     it('are read with every declared parameter fixed, optional ones too, so no generated value reaches the service', () => {
       for (const [id, route] of Object.entries(OUTSIDE)) {
-        const fixed = Object.keys(route.parameters({ point: 1 }));
+        const fixed = Object.keys(route.parameters());
         expect(operations.find((one) => one.id === id).parameters.filter((name) => !fixed.includes(name)), id).toEqual([]);
       }
-      expect(outsideConfig('curator', { point: 42 })).toContain('"path.locationId" = 42');
+      expect(outsideConfig('curator')).toContain(`"path.id" = ${FIXTURE_PLACE_ID}`);
     });
 
     it("read an outside service's failure as the route's answer, and a 500 still as a server error", () => {
-      const config = outsideConfig('curator', { point: 42 });
+      const config = outsideConfig('curator');
       expect(config).toContain('not_a_server_error.expected-statuses = ["2xx", "3xx", "4xx", 502, 503, 504]');
       expect(config).not.toMatch(/\b500\b/);
     });

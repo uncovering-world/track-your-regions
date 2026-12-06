@@ -24,7 +24,7 @@
  * The record's name is the name as it stood when the run wrote it
  * (`keptChanges`), and a held row's stored name leaves it for one reason only:
  * a curator corrected it, which always claims `name` on the row
- * (`locationEditController.ts`). So where no row answers to the record's name
+ * (`placeCorrectionController.ts`). So where no row answers to the record's name
  * any more, a row whose name is claimed is a renamed one — and it is the
  * ordinary case, not a corner, since the held card's own dialog offers the
  * rename (#583, #731). Before this term the tie fell to the lowest id, and a
@@ -97,7 +97,7 @@ export function recordedLocationSql(
 ): string {
   // The claims as a point's read names them, a part's own row's included
   // (ADR-0156 decision 3).
-  return `SELECT el.id, el.name, el.ordinal, ${pointClaimsAsHeldSql('el')} AS curated_fields,
+  return `SELECT el.id, el.experience_id AS place_id, el.name, el.ordinal, ${pointClaimsAsHeldSql('el')} AS curated_fields,
                  ST_Y(el.location) AS latitude, ST_X(el.location) AS longitude,
                  pick.identified
             FROM (SELECT w.id,

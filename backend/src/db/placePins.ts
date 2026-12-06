@@ -27,7 +27,9 @@
  */
 
 import { claimedSql } from './claims.js';
-import { MEMBERSHIPS, componentRecordSql } from './membership.js';
+import {
+  MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, membershipAdmittedSql,
+} from './membership.js';
 import { hasPinSql, hideLostSql, offeredLocationSql, shownByPartsSql } from './readerPredicates.js';
 
 /** One way a place shows a pin: the tables it is read from, the place it is shown by, and the place it is the pin of. */
@@ -200,26 +202,58 @@ export function pinReferenceSql(pin: string): string {
 }
 
 /**
+ * Another source places the place `place` (an id expression) precisely: a
+ * membership of a kind other than World Heritage, not refused, whose view
+ * holds a coordinate no rough reading marks. A rough list line never beats it:
+ * a component that is also a church Places of worship places to the metre
+ * stands where the church does, whatever minute the list wrote.
+ */
+export function placedPreciselyElsewhereSql(place: string): string {
+  return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} precise
+                   WHERE precise.experience_id = ${place} AND ${kindRecordSql('precise')}
+                     AND precise.source_id <> ${WORLD_HERITAGE_SOURCE_ID} AND ${membershipAdmittedSql('precise')}
+                     AND precise.reported_location IS NOT NULL AND precise.reported_location_rough IS NULL)`;
+}
+
+/**
+ * Why the record `rec` places its place `place` only roughly, `whole-minute`
+ * or `shared`, or NULL where it places it well enough (#1853, ADR-0213
+ * decision 5): the record's view is rough (`reported_location_rough`,
+ * resolved by the site's run for the site's area, `partFieldsWriter.ts`), the
+ * place still stands at the record's coordinate, to the sixth decimal as the
+ * list is read, no curator has claimed the place's coordinate (one who placed
+ * it, or kept the list's point, answered where it stands), and no other source
+ * places it precisely (`placedPreciselyElsewhereSql`). The one rule of
+ * "approximate": the ring a visitor's map draws (`pinRoughSql`) and the
+ * *Where is it?* card (`roughRecordOpenSql`) both compose it.
+ */
+export function recordRoughSql(rec: string, place: string): string {
+  const sixth = (axis: 'X' | 'Y', geom: string) => `round(ST_${axis}(${geom})::numeric, 6)`;
+  return `CASE WHEN ${rec}.reported_location_rough IS NULL OR ${claimedSql(place, 'location')} THEN NULL
+               WHEN ${sixth('X', `${place}.location`)} = ${sixth('X', `${rec}.reported_location`)}
+                AND ${sixth('Y', `${place}.location`)} = ${sixth('Y', `${rec}.reported_location`)}
+                AND NOT ${placedPreciselyElsewhereSql(`${place}.id`)}
+               THEN ${rec}.reported_location_rough END`;
+}
+
+/**
  * Why the pin of `pin` stands only roughly where the place is, `whole-minute`
- * or `shared`, or NULL where it stands well enough (#1853, ADR-0213 decision
- * 5): its coordinate is still one a source gave roughly, read off that
- * source's record (`reported_location_rough`), to the sixth decimal as the
- * list is read. A curator who placed it, or kept the source's point, answered
- * where it stands, and a pin on an outline or a line is no source's point.
- * Only a place holding a rough record looks for it, an uncorrelated set
- * hashed once per statement, so a hot read pays next to nothing for every
- * other pin.
+ * or `shared`, or NULL where it stands well enough: the reading of the first
+ * of its records that reads it rough (`recordRoughSql`). A pin on an outline
+ * or a line holds no coordinate a record could have given. Only a place
+ * holding a rough record looks for it, an uncorrelated set hashed once per
+ * statement, so a hot read pays next to nothing for every other pin.
  */
 export function pinRoughSql(pin: string): string {
-  const sixth = (axis: 'X' | 'Y', geom: string) => `round(ST_${axis}(${geom})::numeric, 6)`;
   return `CASE WHEN ${claimedSql(pin, 'location')} THEN NULL
                WHEN ${pin}.id IN (SELECT rough_place.experience_id FROM ${MEMBERSHIPS} rough_place
                                    WHERE rough_place.reported_location_rough IS NOT NULL)
-               THEN (SELECT rough_rec.reported_location_rough FROM ${MEMBERSHIPS} rough_rec
-                      WHERE rough_rec.experience_id = ${pin}.id AND rough_rec.reported_location_rough IS NOT NULL
-                        AND ${sixth('X', `${pin}.location`)} = ${sixth('X', 'rough_rec.reported_location')}
-                        AND ${sixth('Y', `${pin}.location`)} = ${sixth('Y', 'rough_rec.reported_location')}
-                      ORDER BY rough_rec.id LIMIT 1) END`;
+               THEN (SELECT rough_read.reason
+                       FROM (SELECT rough_rec.id, ${recordRoughSql('rough_rec', pin)} AS reason
+                               FROM ${MEMBERSHIPS} rough_rec
+                              WHERE rough_rec.experience_id = ${pin}.id AND rough_rec.reported_location_rough IS NOT NULL) rough_read
+                      WHERE rough_read.reason IS NOT NULL
+                      ORDER BY rough_read.id LIMIT 1) END`;
 }
 
 /**

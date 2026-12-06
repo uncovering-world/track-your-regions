@@ -39,6 +39,7 @@ const BUCIUMI_FORT = 'Q98603';
 let curatorId = 0;
 let membershipId = 0;
 let points: Record<string, number> = {};
+let records: Record<string, number> = {};
 let proposals: Record<string, number> = {};
 
 async function clear(): Promise<void> {
@@ -60,22 +61,35 @@ async function point(ref: string, name: string, lat: number, lon: number): Promi
   return row.rows[0].id;
 }
 
-async function proposal(locationId: number, item: string, label: string, metres: number, similarity: number, exact: boolean): Promise<number> {
+async function proposal(recordId: number, item: string, label: string, metres: number, similarity: number, exact: boolean): Promise<number> {
   const row = await pool.query<{ id: number }>(
     `INSERT INTO experience_component_item_proposals
-            (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
      VALUES ($1, $2, $3, $4, $5, $6, 'near') RETURNING id`,
-    [locationId, item, label, metres, similarity, exact],
+    [recordId, item, label, metres, similarity, exact],
   );
   return row.rows[0].id;
 }
+
+/** The record the run made in the site of a point's part. */
+const recordOf = async (locationId: number) => (await pool.query<{ id: number }>(
+  `SELECT rec.id FROM experience_locations el
+     JOIN source_records rec ON rec.experience_id = el.experience_id AND rec.source_id = 10 AND rec.whole_id = $2
+    WHERE el.id = $1`, [locationId, SITE],
+)).rows[0].id;
+
+/** The name a candidate's question goes by in the ask: its component's record and its item. */
+const q = (name: string, item: string) => `r${records[name]}_${item}`;
+const FORT = () => q('bologa', BOLOGA_FORT);
+const TOWER = () => q('bologa', BOLOGA_TOWER);
+const BUCIUMI = () => q('buciumi', BUCIUMI_FORT);
 
 const ask = () => suggestComponentItems({ params: { id: SITE }, caller: { id: curatorId, role: 'curator' } as Express.User });
 
 const stored = async () => (await pool.query<{ wikidata_item: string; judgement: string | null; input_tokens: number }>(
   `SELECT s.wikidata_item, s.judgement, s.input_tokens FROM experience_component_item_suggestions s
-     JOIN experience_locations el ON el.id = s.location_id
-    WHERE el.experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1) ORDER BY s.id`, [SITE],
+     JOIN source_records rec ON rec.id = s.record_id
+    WHERE rec.whole_id = $1 ORDER BY s.id`, [SITE],
 )).rows;
 
 const jevSays = (answers: Record<string, { choice: string; confidence: number } | { refused: true }>) => ({
@@ -106,15 +120,16 @@ beforeEach(async () => {
   // Each component a part of the site, as the run leaves a site of several
   // points: a confirmed item is its part's record's (ADR-0156, ADR-0200).
   await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
+  records = { bologa: await recordOf(points.bologa), buciumi: await recordOf(points.buciumi) };
   proposals = {
-    fort: await proposal(points.bologa, BOLOGA_FORT, 'Castrul Bologa', 20, 1, true),
-    tower: await proposal(points.bologa, BOLOGA_TOWER, 'Turnul Bologa', 410, 0.52, false),
-    buciumi: await proposal(points.buciumi, BUCIUMI_FORT, 'Castrul Buciumi', 35, 0.61, false),
+    fort: await proposal(records.bologa, BOLOGA_FORT, 'Castrul Bologa', 20, 1, true),
+    tower: await proposal(records.bologa, BOLOGA_TOWER, 'Turnul Bologa', 410, 0.52, false),
+    buciumi: await proposal(records.buciumi, BUCIUMI_FORT, 'Castrul Buciumi', 35, 0.61, false),
   };
   mockedAsk.mockResolvedValue(jevSays({
-    [`p${proposals.fort}`]: { choice: 'same', confidence: 0.93 },
-    [`p${proposals.tower}`]: { choice: 'other', confidence: 0.81 },
-    [`p${proposals.buciumi}`]: { choice: 'same', confidence: 0.88 },
+    [FORT()]: { choice: 'same', confidence: 0.93 },
+    [TOWER()]: { choice: 'other', confidence: 0.81 },
+    [BUCIUMI()]: { choice: 'same', confidence: 0.88 },
   }));
 });
 
@@ -131,16 +146,16 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     const [state, questions] = mockedAsk.mock.calls[0];
     // Placed in no region here, so no country is read (ADR-0232 decision 5).
     expect(state).toEqual({ site: 'Component judgement fixture', countries: [], kind: 'World Heritage Site' });
-    expect(Object.keys(questions)).toEqual([`p${proposals.fort}`, `p${proposals.tower}`, `p${proposals.buciumi}`]);
-    expect(questions[`p${proposals.tower}`].instructions).toContain('"Turnul Bologa" (Q98602)');
-    expect(questions[`p${proposals.tower}`].instructions).toContain('stands 410 m from the point');
-    expect(questions[`p${proposals.tower}`].criteria).toEqual(expect.objectContaining({ same: expect.any(String), other: expect.any(String) }));
+    expect(Object.keys(questions)).toEqual([FORT(), TOWER(), BUCIUMI()]);
+    expect(questions[TOWER()].instructions).toContain('"Turnul Bologa" (Q98602)');
+    expect(questions[TOWER()].instructions).toContain('stands 410 m from the point');
+    expect(questions[TOWER()].criteria).toEqual(expect.objectContaining({ same: expect.any(String), other: expect.any(String) }));
     expect(first).toEqual({
       configured: true,
       suggestions: [
-        { proposalId: proposals.fort, judgement: 'same', confidence: 0.93 },
-        { proposalId: proposals.tower, judgement: 'other', confidence: 0.81 },
-        { proposalId: proposals.buciumi, judgement: 'same', confidence: 0.88 },
+        { recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 },
+        { recordId: records.bologa, item: BOLOGA_TOWER, judgement: 'other', confidence: 0.81 },
+        { recordId: records.buciumi, item: BUCIUMI_FORT, judgement: 'same', confidence: 0.88 },
       ],
     });
     // 1000 tokens over three questions: 334 for the first asked, 333 each for
@@ -155,13 +170,13 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
 
   it('records an answer it refused with no judgement, shows none, and does not ask about that candidate again', async () => {
     mockedAsk.mockResolvedValue(jevSays({
-      [`p${proposals.fort}`]: { choice: 'same', confidence: 0.93 },
-      [`p${proposals.tower}`]: { refused: true },
-      [`p${proposals.buciumi}`]: { choice: 'same', confidence: 0.88 },
+      [FORT()]: { choice: 'same', confidence: 0.93 },
+      [TOWER()]: { refused: true },
+      [BUCIUMI()]: { choice: 'same', confidence: 0.88 },
     }));
 
     const first = await ask();
-    expect(first.suggestions.map(s => s.proposalId)).toEqual([proposals.fort, proposals.buciumi]);
+    expect(first.suggestions.map(s => s.item)).toEqual([BOLOGA_FORT, BUCIUMI_FORT]);
     expect((await stored()).find(row => row.wikidata_item === BOLOGA_TOWER)).toMatchObject({ judgement: null });
 
     await ask();
@@ -172,14 +187,14 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     await ask();
     // The next pass found the tower 30 m closer.
     await pool.query('UPDATE experience_component_item_proposals SET distance_m = 380 WHERE id = $1', [proposals.tower]);
-    mockedAsk.mockResolvedValue(jevSays({ [`p${proposals.tower}`]: { choice: 'other', confidence: 0.85 } }));
+    mockedAsk.mockResolvedValue(jevSays({ [TOWER()]: { choice: 'other', confidence: 0.85 } }));
 
     const again = await ask();
 
     expect(mockedAsk).toHaveBeenCalledTimes(2);
-    expect(Object.keys(mockedAsk.mock.calls[1][1])).toEqual([`p${proposals.tower}`]);
-    expect(again.suggestions).toContainEqual({ proposalId: proposals.tower, judgement: 'other', confidence: 0.85 });
-    expect(again.suggestions).toContainEqual({ proposalId: proposals.fort, judgement: 'same', confidence: 0.93 });
+    expect(Object.keys(mockedAsk.mock.calls[1][1])).toEqual([TOWER()]);
+    expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_TOWER, judgement: 'other', confidence: 0.85 });
+    expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 });
   });
 
   it('leaves the candidates without a judgement when the call fails, and asks again next time', async () => {
@@ -195,8 +210,8 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
   it("counts what it cost and whether the curators' answers took what it suggested", async () => {
     await ask();
     await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.fort, answer: 'accepted' },
-      { proposalId: proposals.buciumi, answer: 'refused' },
+      { recordId: records.bologa, item: BOLOGA_FORT, answer: 'accepted' },
+      { recordId: records.buciumi, item: BUCIUMI_FORT, answer: 'refused' },
     ], new Map());
 
     const usage = await getJevUsage();

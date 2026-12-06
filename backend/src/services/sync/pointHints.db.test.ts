@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { pinRoughSql } from '../../db/placePins.js';
 import { findPointHints } from './pointHints.js';
 
 /**
@@ -7,8 +8,9 @@ import { findPointHints } from './pointHints.js';
  * against PostgreSQL. The fixture is Echmiatsin: the Church of Saint Gayaneh on
  * the point three components share, with OpenStreetMap's church carrying its
  * reference 341 m off, its own Wikidata item a little further, an object named
- * like it, and an item that copies the shared point. Ids are the fixture's own,
- * deleted before and after.
+ * like it, and an item that copies the shared point. The church is a part of
+ * the site, asked about by its record in it: the list's rough coordinate is
+ * the part's own. Ids are the fixture's own, deleted before and after.
  */
 
 const SITE = 9855;
@@ -16,23 +18,29 @@ const OWN_ITEM = 'Q9855-gayane';
 const SHARED = { lon: 44.2951388889, lat: 40.1593055556 };
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
+  await pool.query(`DELETE FROM experiences WHERE id = $1 OR external_id LIKE '9855-%-part'`, [SITE]);
   await pool.query("DELETE FROM osm_objects WHERE osm_type = 'W' AND osm_id BETWEEN 985500 AND 985599");
   await pool.query('DELETE FROM wikidata_claims WHERE subject = $1', [OWN_ITEM]);
 }
 
-/** A point on the site, and its line's record saying the list gave it on a shared coordinate, as a run writes both. */
-async function point(ref: string, name: string, at: { lon: number; lat: number }): Promise<number> {
-  await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_location, reported_location_rough)
-     VALUES ($1, $1, 10, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326), 'shared')`,
-    [SITE, ref, at.lon, at.lat],
-  );
-  return (await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state, approximate)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'verified', 'shared') RETURNING id`,
-    [SITE, name, ref, at.lon, at.lat],
+/**
+ * A part of the site where the list placed it, and the part's record in the
+ * site saying the list gave it on a shared coordinate, as a run writes both.
+ * Answers the record and the part.
+ */
+async function component(ref: string, name: string, at: { lon: number; lat: number }): Promise<{ record: number; part: number }> {
+  const part = (await pool.query<{ id: number }>(
+    `INSERT INTO experiences (source_id, external_id, name, location)
+     VALUES (1, $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)) RETURNING id`,
+    [`${ref}-part`, name, at.lon, at.lat],
   )).rows[0].id;
+  const record = (await pool.query<{ id: number }>(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 reported_location_rough, curation_state, published_at)
+     VALUES ($1, $2, 10, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), 'shared', 'auto', NOW()) RETURNING id`,
+    [part, SITE, ref, name, at.lon, at.lat],
+  )).rows[0].id;
+  return { record, part };
 }
 
 async function osm(id: number, tags: Record<string, string>, at: { lon: number; lat: number }): Promise<void> {
@@ -42,8 +50,8 @@ async function osm(id: number, tags: Record<string, string>, at: { lon: number; 
   );
 }
 
-const hintsOf = async (locationId: number) => (await pool.query<{ source: string; ref: string; label: string | null; metres: number }>(
-  'SELECT source, ref, label, metres FROM experience_point_hints WHERE location_id = $1 ORDER BY source, metres', [locationId],
+const hintsOf = async (recordId: number) => (await pool.query<{ source: string; ref: string; label: string | null; metres: number }>(
+  'SELECT source, ref, label, metres FROM experience_point_hints WHERE record_id = $1 ORDER BY source, metres', [recordId],
 )).rows;
 
 beforeEach(async () => {
@@ -83,13 +91,9 @@ afterAll(async () => {
 
 describe('where a roughly placed component may stand', () => {
   it('keeps the object with its reference, its own item and a nearby namesake, each with its distance', async () => {
-    const gayaneh = await point('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
-    // Its item, on the site's record of the line (ADR-0200).
-    await pool.query(
-      `UPDATE source_records SET wikidata_items = ARRAY[$2]
-        WHERE experience_id = $1 AND whole_id = $1 AND source_id = 10`,
-      [SITE, OWN_ITEM],
-    );
+    const { record: gayaneh } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
+    // Its item, on its record in the site (ADR-0200).
+    await pool.query('UPDATE source_records SET wikidata_items = ARRAY[$2] WHERE id = $1', [gayaneh, OWN_ITEM]);
 
     expect(await findPointHints(SITE)).toEqual({ points: 1, hints: 3 });
     const hints = await hintsOf(gayaneh);
@@ -100,14 +104,41 @@ describe('where a roughly placed component may stand', () => {
     expect(hints.find(h => h.source === 'osm-ref')!.metres).toBeGreaterThan(200);
   });
 
-  it('replaces what an earlier pass kept, and works out nothing for a point a curator placed', async () => {
-    const gayaneh = await point('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
+  it('replaces what an earlier pass kept, and works out nothing for a component a curator placed', async () => {
+    const { record: gayaneh, part } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
     await findPointHints(SITE);
     await findPointHints(SITE);
     expect(await hintsOf(gayaneh)).toHaveLength(2);
 
-    await pool.query(`UPDATE experience_locations SET curated_fields = '{location}' WHERE id = $1`, [gayaneh]);
+    // A curator's claim on the part's coordinate answers the question.
+    await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [part]);
     expect(await findPointHints()).toMatchObject({ points: expect.any(Number) });
     expect(await hintsOf(gayaneh)).toEqual([]);
+  });
+
+  it('asks nothing about a component another source places precisely, and still asks where that source is rough too', async () => {
+    const { record: gayaneh, part } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
+    // The ring a visitor's map draws round the pin reads the same rule as the card.
+    const ring = async () => (await pool.query<{ rough: string | null }>(
+      `SELECT ${pinRoughSql('e')} AS rough FROM experiences e WHERE e.id = $1`, [part],
+    )).rows[0].rough;
+    expect(await ring()).toBe('shared');
+    // Places of worship's record of the church, with its own precise coordinate:
+    // the place stands where that source says, and the list's rough one is no question.
+    const worship = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, reported_location, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, 'Q98550001', ST_SetSRID(ST_MakePoint(44.2925, 40.1587), 4326), 'auto', NOW()
+         FROM experience_sources s WHERE s.id = 4 RETURNING id`, [part],
+    )).rows[0].id;
+    // A part holding a kind of its own answers for its record itself.
+    expect(await findPointHints(part)).toEqual({ points: 0, hints: 0 });
+    expect(await hintsOf(gayaneh)).toEqual([]);
+    expect(await ring()).toBeNull();
+
+    // A coordinate that source gives only roughly places nothing precisely: asked again.
+    await pool.query(`UPDATE source_records SET reported_location_rough = 'whole-minute' WHERE id = $1`, [worship]);
+    expect(await findPointHints(part)).toMatchObject({ points: 1 });
+    expect(await hintsOf(gayaneh)).toHaveLength(2);
+    expect(await ring()).toBe('shared');
   });
 });

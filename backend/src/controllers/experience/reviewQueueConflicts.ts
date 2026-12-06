@@ -85,27 +85,14 @@ export async function queryConflicts(
                        -- entry keyed by the *column* name, which is what the same
                        -- map above translates to.
                        --
-                       -- Two actions can put a key there, not one. A correction
-                       -- to a single-point object's own point claims location on
-                       -- the experience and records location_edited
-                       -- (ADR-0029 decision 6), so matching edited alone left
-                       -- exactly that claim unattributed — and it is the ordinary
-                       -- path, not a corner: one corrected UNESCO site raises a
-                       -- conflict card on every run afterwards. That card would
-                       -- then ask a curator to choose between two coordinates
-                       -- without saying whose the standing one is, which is the
-                       -- state this subquery exists to end.
-                       --
-                       -- But narrowly, because a key in the details is not a
-                       -- claim on the *object*. A point rename writes a name key
-                       -- and claims nothing here — the anchor branch is the only
-                       -- writer of experiences.curated_fields in that endpoint
-                       -- and only ever adds location — so a widening on the
-                       -- action alone let the newest point rename outrank the
-                       -- edit that really claimed the museum's name, and the card
-                       -- would name a curator who never made that claim. The
-                       -- anchorMoved flag is exactly "this act put location into
-                       -- the experience's claim set", which is the question.
+                       -- Two actions can put a key there, not one: the place's
+                       -- edit (edited) and its correction (location_edited,
+                       -- placeCorrectionController.ts), which claims the name
+                       -- and the coordinate on the place it names (placeId). A
+                       -- correction is logged under the place it answers under,
+                       -- a part's under its site, so it attributes a claim only
+                       -- of the place it corrected: a site's part's rename never
+                       -- answers for the site's own name.
                        'claim', (
                          SELECT jsonb_build_object(
                                   'by', COALESCE(NULLIF(regexp_replace(u.display_name, '^[[:space:]]+|[[:space:]]+$', '', 'g'), ''), 'a curator'),
@@ -115,8 +102,7 @@ export async function queryConflicts(
                           WHERE log.experience_id = e.id
                             AND (log.action = 'edited'
                               OR (log.action = 'location_edited'
-                                  AND f->>'field' = 'location'
-                                  AND (log.details->>'anchorMoved')::boolean))
+                                  AND (log.details->>'placeId')::int = e.id))
                             AND log.details ? ${claimKeyFor(`f->>'field'`)}
                             AND ${logScopeFilter}
                           ORDER BY log.created_at DESC, log.id DESC

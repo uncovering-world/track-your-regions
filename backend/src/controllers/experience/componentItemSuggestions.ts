@@ -1,14 +1,15 @@
 /**
  * The writes to `experience_component_item_suggestions` — Jev's judgement of a
  * candidate Wikidata item for a World Heritage component (#1272, ADR-0087) —
- * under the site's lock (ADR-0077 decision 4).
+ * under the lock of the place the component's record answers under (ADR-0077
+ * decision 4, `recordAnswererSql`).
  *
  * The table's writers are a closed list the backend lint names
  * (`COMPONENT_ITEM_SUGGESTION_WRITE_RULES`): this module alone. A judgement is
  * recorded for the candidate as the question was built from it (`askedSql`:
  * the item's label, the distance, the name similarity and the rule that found
  * it), so it is that candidate's and no other: once the finder proposes the
- * item for the point with other measures, the question is asked again. One
+ * item for the component with other measures, the question is asked again. One
  * row per question; the input tokens of the call the questions went in are
  * shared out over them, so the rows added up are what the calls cost.
  */
@@ -16,7 +17,7 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { shownBySql } from '../../db/placePoints.js';
+import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 
 /** What Jev can say of a candidate: the item is the component, or another place. */
 export type Judgement = CheckValue<'experience_component_item_suggestions', 'judgement'>;
@@ -32,9 +33,10 @@ export function askedSql(p = 'p'): string {
                              'similarity', ${p}.name_similarity, 'basis', ${p}.basis)`;
 }
 
-/** What Jev answered for one candidate, by its proposal. */
+/** What Jev answered for one candidate, by the component's record and the item. */
 export interface ComponentItemSuggestion {
-  proposalId: number;
+  recordId: number;
+  item: string;
   /** Jev's judgement, or null for an answer the client refused. */
   judgement: Judgement | null;
   confidence: number;
@@ -45,9 +47,9 @@ export interface ComponentItemSuggestion {
 
 /**
  * Record the judgements of one ask, a row per question, each for its
- * candidate as the proposal states it now, under the site's lock. A proposal
- * that is not one of this site's points' — gone, or another site's — writes
- * nothing. Answers how many rows were written.
+ * candidate as the proposal states it now, under the lock. A candidate of a
+ * component the locked place does not answer for — gone, or another place's —
+ * writes nothing. Answers how many rows were written.
  */
 export async function recordComponentItemSuggestions(
   client: PoolClient,
@@ -58,16 +60,17 @@ export async function recordComponentItemSuggestions(
   if (suggestions.length === 0) return 0;
   const result = await client.query(
     `INSERT INTO experience_component_item_suggestions
-            (location_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
-     SELECT p.location_id, p.wikidata_item, ${askedSql('p')}, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
-       FROM unnest($3::int[], $4::text[], $5::numeric[], $6::text[], $7::int[])
-            AS s(proposal_id, judgement, confidence, probabilities, input_tokens)
-       JOIN experience_component_item_proposals p ON p.id = s.proposal_id
-       JOIN experience_locations el ON el.id = p.location_id
-      WHERE ${shownBySql('el', 'ARRAY[$1::int]')}`,
+            (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
+     SELECT p.record_id, p.wikidata_item, ${askedSql('p')}, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
+       FROM unnest($3::int[], $4::text[], $5::text[], $6::numeric[], $7::text[], $8::int[])
+            AS s(record_id, item, judgement, confidence, probabilities, input_tokens)
+       JOIN experience_component_item_proposals p ON p.record_id = s.record_id AND p.wikidata_item = s.item
+       JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
+      WHERE ${recordAnswererSql('rec')} = $1`,
     [
       lock.id, model,
-      suggestions.map(s => s.proposalId), suggestions.map(s => s.judgement), suggestions.map(s => s.confidence),
+      suggestions.map(s => s.recordId), suggestions.map(s => s.item),
+      suggestions.map(s => s.judgement), suggestions.map(s => s.confidence),
       suggestions.map(s => JSON.stringify(s.probabilities)), suggestions.map(s => s.inputTokens),
     ],
   );

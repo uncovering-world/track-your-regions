@@ -77,8 +77,8 @@ export const FIXTURE_PLACE_ID = 9001;
 /**
  * The GET routes that call a service outside the stack, each with the caller
  * that reads it and the one request it is read with: the Brandenburg Gate
- * (Q82425) at its point for the geography, the fixture's place and point for a
- * place's own reads. `point` is the fixture place's point, read from the stack.
+ * (Q82425) at its point for the geography, the fixture's place for a place's
+ * own reads.
  */
 export const OUTSIDE = {
   getGeocodeSearch: { service: 'OpenStreetMap Nominatim', caller: 'curator', parameters: () => ({ 'query.q': 'Brandenburger Tor', 'query.limit': 1 }) },
@@ -90,9 +90,7 @@ export const OUTSIDE = {
   },
   getExperiencesByIdWebsiteChecks: { service: "the websites a place names", caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getExperiencesByIdPictureClasses: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
-  getExperiencesLocationsByLocationIdNearbyPictures: {
-    service: 'Wikimedia Commons', caller: 'curator', parameters: ({ point }) => ({ 'path.locationId': point }),
-  },
+  getExperiencesByIdNearbyPictures: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getAiStatus: { service: 'OpenAI, where a key is set', caller: 'admin', parameters: () => ({}) },
   getAiModels: { service: 'OpenAI, where a key is set', caller: 'admin', parameters: () => ({}) },
   getAdminImageProxy: {
@@ -180,12 +178,12 @@ function readReport(path) {
 }
 
 /** The Schemathesis configuration that fixes every parameter of the outside routes a caller reads, optional ones included. */
-export function outsideConfig(caller, context) {
+export function outsideConfig(caller) {
   const statuses = ['"2xx"', '"3xx"', '"4xx"', ...OUTSIDE_FAILURES].join(', ');
   return `[checks]\nnot_a_server_error.expected-statuses = [${statuses}]\n\n` + Object.entries(OUTSIDE)
     .filter(([, route]) => route.caller === caller)
     .map(([id, route]) => {
-      const values = Object.entries(route.parameters(context)).map(([name, value]) => `"${name}" = ${tomlValue(value)}`);
+      const values = Object.entries(route.parameters()).map(([name, value]) => `"${name}" = ${tomlValue(value)}`);
       return `[[operations]]\ninclude-operation-id = "${id}"\nparameters = { ${values.join(', ')} }\n`;
     })
     .join('\n');
@@ -346,33 +344,6 @@ export function assertTestStack(url, testPort = TEST_BACKEND_PORT) {
 }
 
 /**
- * A fetch whose network failure says why, undici's own message being only
- * "fetch failed". A pooled connection the backend closed while a
- * Schemathesis run went on ("other side closed") is asked again once, on a
- * fresh connection.
- */
-async function fetchSaying(url, init) {
-  for (let attempt = 1; ; attempt += 1) {
-    try {
-      return await fetch(url, init);
-    } catch (error) {
-      if (attempt === 1 && error.cause?.code === 'UND_ERR_SOCKET') continue;
-      throw new Error(`${init?.method ?? 'GET'} ${url} failed: ${error.cause?.code ?? ''} ${error.cause?.message ?? error.message}`.trim());
-    }
-  }
-}
-
-/** The fixture place's point, as the stack serves it: the point the nearby-pictures route is read at. */
-async function fixturePoint(url) {
-  const response = await fetchSaying(`${url}/api/experiences/${FIXTURE_PLACE_ID}/locations`);
-  if (!response.ok) throw new Error(`Reading the fixture's point answered ${response.status}`);
-  const body = await response.json();
-  const id = (Array.isArray(body) ? body : body.locations)?.[0]?.id;
-  if (typeof id !== 'number') throw new Error("The fixture's first place has no point to read");
-  return id;
-}
-
-/**
  * One Schemathesis run in its container: the document and the run's
  * configuration mounted read-only, the report directory writable, and a
  * signed-in caller's credentials passed by variable name from this process's
@@ -417,14 +388,13 @@ async function runPart(plan, { url, accounts, scratch }) {
   }));
   if (plan.outside) {
     // The routes that call a service outside the stack, read once each with fixed values.
-    const context = { point: await fixturePoint(url) };
     for (const caller of [...new Set(Object.values(OUTSIDE).map((route) => route.caller))]) {
       failed.push(runSchemathesis({
         label: `${caller}: the routes that call a service outside the stack, once each`,
         caller: `${caller} (outside)`,
         account: accounts[caller],
         args: outsideArgumentsFor(caller, url),
-        config: configFor(caller, outsideConfig(caller, context)),
+        config: configFor(caller, outsideConfig(caller)),
         scratch,
       }));
     }

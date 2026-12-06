@@ -6,7 +6,7 @@ import {
 } from '../../db/membership.js';
 import { answeringPlaceSql, pointItemSql } from '../../db/placePoints.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { claimPointItem } from './experienceLocationWriter.js';
+import { claimRecordItem } from './componentItemAnswers.js';
 import { followTheirPoints } from '../../db/partFieldsWriter.js';
 import { listKinds } from './experienceQueryController.js';
 import { getSources } from '../admin/syncController.js';
@@ -424,16 +424,19 @@ describe("a component's reference and its record (ADR-0198)", () => {
     expect(item.rows[0].item).toBe('Q9560029');
   });
 
-  it('refuses to keep an item where nothing the answering place shows would keep it, and writes nothing', async () => {
+  it('refuses to keep an item on a record the locked place does not answer for, and writes nothing', async () => {
     const [, mons] = await partsOf(BELFRIES);
-    // A part is a part by its record, so every part's point has one; what is left
-    // to refuse is a point the locked place does not show: Mons under another site.
+    // Mons's record in its site, named under another site's lock.
     await site(OTHER_SITE, '9558', 'Another serial site (fixture)', 3.9, 50.4);
+    const monsRecordId = (await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE experience_id = $1 AND whole_id = $2 AND source_id = $3',
+      [mons.part_id, BELFRIES, COMPONENTS_SOURCE],
+    )).rows[0].id;
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
       const locked = await lockExperience(client, OTHER_SITE);
-      const outcome = await claimPointItem(client, locked!.lock, mons.location_id, 'Q9560029', {
+      const outcome = await claimRecordItem(client, locked!.lock, monsRecordId, 'Q9560029', {
         imageUrl: null, credit: null, description: 'belfry in Mons', articleUrl: null,
       });
       expect(outcome).toEqual({ recorded: false, pictured: false });

@@ -4,18 +4,20 @@
  * POST /api/experiences/:id/component-items
  *
  * A candidate is a match by place and name, never a fact (ADR-0046): the
- * curator confirms or turns it down. Confirming records the item on the point
- * as the curator's choice (`claimPointItem`) — a claim no run overrides and
- * the finder reads as answered — and gives the point what the item gives it,
- * its picture with its credit and its description, read from Wikidata and
+ * curator confirms or turns it down. A candidate is named by the component's
+ * record (a part's in its site, or a site's of its own line) and the item.
+ * Confirming records the item on the record as the curator's choice
+ * (`claimRecordItem`) — a claim no run overrides and the finder reads as
+ * answered — and gives a part what the item gives it, its picture with its
+ * credit and its description, read from Wikidata and
  * Commons before the lock, since the run's index knows only the items that
  * carry a World Heritage reference. Turning a candidate down keeps it from
  * being proposed again. Both are kept on the proposal row; the answer is one
  * act of the curation log naming every candidate it decided.
  *
  * What is asked is re-asked under the lock: a candidate answered meanwhile,
- * a point that gained its item, an item recorded on another point since, are
- * each refused with nothing written.
+ * a component that gained its item, an item recorded on another component
+ * since, are each refused with nothing written.
  */
 
 import type { PoolClient } from 'pg';
@@ -25,16 +27,18 @@ import { userAgent } from '../../config/userAgent.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
-import { itemHeldSql, pointItemClaimedSql, pointItemSql, pointsShownSql, shownBySql } from '../../db/placePoints.js';
+import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql, siteMembershipSql } from '../../db/membership.js';
+import { claimedSql } from '../../db/claims.js';
+import { itemHeldSql } from '../../db/placePoints.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import { fetchCommonsCredits, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { WaitBudget } from '../../services/sync/wikidataUtils.js';
 import type { answerComponentItemsBodySchema, idParamSchema } from '../../types/index.js';
-import { answerProposals, clearMootProposals, type ProposalAnswer } from './componentItemAnswers.js';
+import {
+  answerProposals, claimRecordItem, clearMootProposals, type CandidateKey, type ClaimedItemContent, type ProposalAnswer,
+} from './componentItemAnswers.js';
 import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
-import { claimPointItem, type ClaimedItemContent } from './experienceLocationWriter.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 
@@ -47,11 +51,13 @@ interface AnswerRefusal {
   error: string;
 }
 
-/** One candidate and the answer the curator gives it. */
-export interface CandidateAnswer {
-  proposalId: number;
+/** One candidate, by the component's record and the item, and the answer the curator gives it. */
+export interface CandidateAnswer extends CandidateKey {
   answer: ProposalAnswer;
 }
+
+/** The one key of a candidate in a map. */
+const keyOf = (key: CandidateKey) => `${key.recordId} ${key.item}`;
 
 /** The contents of the items confirmed, keyed by item, read before the lock. */
 export type ItemContents = ReadonlyMap<string, ClaimedItemContent>;
@@ -62,15 +68,15 @@ const RELOAD = ' — reload to see where it stands';
 export const CATALOGUE_RULE = 'exact';
 
 /**
- * What each confirmed item gives its point, read before the lock: the picture
+ * What each confirmed item gives its part, read before the lock: the picture
  * and the description from Wikidata, the picture's credit from Commons. For a
- * curator's save a read that fails gives nothing — the point still takes its
+ * curator's save a read that fails gives nothing — the component still takes its
  * identity, which is what the curator decided, and the picture waits for a
  * curator's edit — and never fails the save. With `strict`, the catalogue's
  * own pass (ADR-0141), a read Wikidata did not answer throws, and an item
  * whose picture Commons gave no credit for is left out of the answer: nobody
- * decided that point, and one accepted without its content would stay so,
- * since the run's content writer leaves a claimed point alone. `budget` is how long it may wait on the
+ * decided that component, and one accepted without its content would stay so,
+ * since the run's content writer leaves a claimed component alone. `budget` is how long it may wait on the
  * services, none by default, since the person who pressed Save is watching.
  */
 export async function readItemContents(
@@ -86,9 +92,9 @@ export async function readItemContents(
     );
     for (const [item, content] of read) {
       const credit: ImageCredit | null = content.image ? credits.get(content.image) ?? null : null;
-      // A picture nobody is credited for is not written (claimPointItem), and
+      // A picture nobody is credited for is not written (claimRecordItem), and
       // Commons' failures are swallowed upstream; under `strict` an item with a
-      // missing credit is left out, or its point would keep no picture for good.
+      // missing credit is left out, or its part would keep no picture for good.
       if (strict && content.image && !credit) continue;
       contents.set(item, { imageUrl: content.image, credit, description: content.description, articleUrl: content.article });
     }
@@ -101,10 +107,9 @@ export async function readItemContents(
   return contents;
 }
 
-/** The candidates of this site's points the curator named, as they stand under the lock. */
+/** The candidates of the components the locked place answers for that the curator named, as they stand under the lock. */
 interface NamedCandidate {
-  id: number;
-  location_id: number;
+  record_id: number;
   wikidata_item: string;
   item_label: string;
   point_name: string | null;
@@ -113,16 +118,20 @@ interface NamedCandidate {
   taken: boolean;
 }
 
-async function namedCandidates(client: PoolClient, lock: LockedExperience, ids: readonly number[]): Promise<NamedCandidate[]> {
+async function namedCandidates(
+  client: PoolClient, lock: LockedExperience, keys: readonly CandidateKey[],
+): Promise<NamedCandidate[]> {
   const result = await client.query<NamedCandidate>(
-    `SELECT p.id, p.location_id, p.wikidata_item, p.item_label, el.name AS point_name,
-            (${openProposalSql('p', 'el')}) AS open,
-            (${pointItemSql('el')} IS NOT NULL OR ${pointItemClaimedSql('el')}) AS has_item,
+    `SELECT p.record_id, p.wikidata_item, p.item_label, pl.name AS point_name,
+            (${openProposalSql('p', 'rec', 'pl')}) AS open,
+            (rec.wikidata_items[1] IS NOT NULL OR ${claimedSql('rec', 'wikidata_items')}) AS has_item,
             ${itemHeldSql('p.wikidata_item')} AS taken
-       FROM experience_component_item_proposals p
-       JOIN experience_locations el ON el.id = p.location_id
-      WHERE p.id = ANY($2::int[]) AND ${shownBySql('el', 'ARRAY[$1::int]')}`,
-    [lock.id, ids],
+       FROM unnest($2::int[], $3::text[]) AS k(record_id, item)
+       JOIN experience_component_item_proposals p ON p.record_id = k.record_id AND p.wikidata_item = k.item
+       JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
+       JOIN experiences pl ON pl.id = rec.experience_id
+      WHERE ${recordAnswererSql('rec')} = $1`,
+    [lock.id, keys.map(key => key.recordId), keys.map(key => key.item)],
   );
   return result.rows;
 }
@@ -136,32 +145,32 @@ function closedBecause(candidate: NamedCandidate | undefined): string {
 }
 
 /** Why the answers cannot be written as sent, or null where every one can. */
-function refusalFor(answers: readonly CandidateAnswer[], found: ReadonlyMap<number, NamedCandidate>): string | null {
-  const pointsTaken = new Set<number>();
+function refusalFor(answers: readonly CandidateAnswer[], found: ReadonlyMap<string, NamedCandidate>): string | null {
+  const recordsTaken = new Set<number>();
   const itemsTaken = new Set<string>();
-  for (const { proposalId, answer } of answers) {
-    const candidate = found.get(proposalId);
+  for (const one of answers) {
+    const candidate = found.get(keyOf(one));
     if (!candidate?.open) return closedBecause(candidate);
-    if (answer !== 'accepted') continue;
-    if (pointsTaken.has(candidate.location_id)) return 'A component is one item: confirm one candidate for it';
-    if (itemsTaken.has(candidate.wikidata_item)) return 'An item is one component: confirm it for one point';
-    pointsTaken.add(candidate.location_id);
+    if (one.answer !== 'accepted') continue;
+    if (recordsTaken.has(candidate.record_id)) return 'A component is one item: confirm one candidate for it';
+    if (itemsTaken.has(candidate.wikidata_item)) return 'An item is one component: confirm it for one component';
+    recordsTaken.add(candidate.record_id);
     itemsTaken.add(candidate.wikidata_item);
   }
   return null;
 }
 
-/** A log line's record of one candidate: the point by name, the item by label and id. */
+/** A log line's record of one candidate: the component by its record and name, the item by label and id. */
 function logged(candidate: NamedCandidate, pictured?: boolean) {
   return {
-    locationId: candidate.location_id, point: candidate.point_name, item: candidate.wikidata_item,
+    recordId: candidate.record_id, point: candidate.point_name, item: candidate.wikidata_item,
     label: candidate.item_label, ...(pictured === undefined ? {} : { pictured }),
   };
 }
 
 /**
  * Write the answers under the site's lock: every confirmed candidate's item
- * on its point with what the item gives it, every answer on its proposal, the
+ * on its component's record with what the item gives a part, every answer on its proposal, the
  * candidates the confirmations made moot cleared, and one log row. Refuses,
  * changing nothing, a batch any candidate of which cannot be answered as sent.
  *
@@ -194,48 +203,42 @@ export async function answerComponentItemsUnderLock(
     const { lock } = locked;
 
     // The site's lock serialises this site's answers; two sites confirming
-    // one item for a point each would both read it as free, since no
+    // one item for a component each would both read it as free, since no
     // constraint says an item is one component. So the items confirmed are
     // locked for the transaction, after the site and before the candidates are
     // read for the answer, by the keys every writer of an identifier takes
     // (`lock_place_identifiers`, ADR-0143): the second site waits on the first
     // and then reads the item as taken.
-    const ids = answers.map(one => one.proposalId);
-    const named = await namedCandidates(client, lock, ids);
-    const confirmedItems = [...new Set(answers
-      .filter(one => one.answer === 'accepted')
-      .map(one => named.find(c => c.id === one.proposalId)?.wikidata_item)
-      .filter((item): item is string => item !== undefined))].sort();
+    const confirmedItems = [...new Set(answers.filter(one => one.answer === 'accepted').map(one => one.item))].sort();
     if (confirmedItems.length > 0) {
       await client.query(
         `SELECT lock_place_identifiers('wikidata', $1::text[])`,
         [confirmedItems],
       );
     }
-    const found = new Map((await namedCandidates(client, lock, ids)).map(c => [c.id, c]));
+    const found = new Map((await namedCandidates(client, lock, answers)).map(c => [keyOf({ recordId: c.record_id, item: c.wikidata_item }), c]));
     const why = refusalFor(answers, found);
     if (why !== null) return await refuse(409, why);
 
-    const confirmed = answers.filter(one => one.answer === 'accepted').map(one => found.get(one.proposalId)!);
-    const turnedDown = answers.filter(one => one.answer === 'refused').map(one => found.get(one.proposalId)!);
+    const confirmed = answers.filter(one => one.answer === 'accepted').map(one => found.get(keyOf(one))!);
+    const turnedDown = answers.filter(one => one.answer === 'refused').map(one => found.get(keyOf(one))!);
     const nothing: ClaimedItemContent = { imageUrl: null, credit: null, description: null, articleUrl: null };
     const accepted: ReturnType<typeof logged>[] = [];
     let pictured = 0;
     for (const candidate of confirmed) {
-      const written = await claimPointItem(
-        client, lock, candidate.location_id, candidate.wikidata_item, contents.get(candidate.wikidata_item) ?? nothing,
+      const written = await claimRecordItem(
+        client, lock, candidate.record_id, candidate.wikidata_item, contents.get(candidate.wikidata_item) ?? nothing,
       );
-      // A part the World Heritage list gives no reference has no record to
-      // keep its item (ADR-0198): nothing of the answer is written.
-      if (!written.recorded) {
-        return await refuse(409, `${candidate.point_name ?? 'This component'} has no World Heritage reference yet, so its item cannot be confirmed`);
-      }
+      // The record was read open under the lock a moment ago; one not written
+      // is the locked place's no longer, and nothing of the answer is kept.
+      if (!written.recorded) return await refuse(409, `${candidate.point_name ?? 'A component'} changed meanwhile${RELOAD}`);
       if (written.pictured) pictured += 1;
       accepted.push(logged(candidate, written.pictured));
     }
-    await answerProposals(client, lock, userId, confirmed.map(c => c.id), 'accepted');
-    await answerProposals(client, lock, userId, turnedDown.map(c => c.id), 'refused');
-    await clearMootProposals(client, lock, confirmed.map(c => c.location_id), confirmed.map(c => c.wikidata_item));
+    const keysOf = (rows: NamedCandidate[]) => rows.map(c => ({ recordId: c.record_id, item: c.wikidata_item }));
+    await answerProposals(client, lock, userId, keysOf(confirmed), 'accepted');
+    await answerProposals(client, lock, userId, keysOf(turnedDown), 'refused');
+    await clearMootProposals(client, lock, confirmed.map(c => c.record_id), confirmed.map(c => c.wikidata_item));
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'component_items_answered', regionId: logRegionId,
       details: {
@@ -260,51 +263,40 @@ export async function answerComponentItemsUnderLock(
   return answered!;
 }
 
-/** The items the named open candidates of a site propose, for the content read before the lock. */
-export async function candidateItems(experienceId: number, proposalIds: readonly number[]): Promise<string[]> {
-  if (proposalIds.length === 0) return [];
-  const result = await pool.query<{ wikidata_item: string }>(
-    `SELECT DISTINCT p.wikidata_item
-       FROM experience_component_item_proposals p
-       JOIN experience_locations el ON el.id = p.location_id
-      WHERE ${shownBySql('el', 'ARRAY[$1::int]')} AND p.id = ANY($2::int[]) AND p.answer IS NULL`,
-    [experienceId, proposalIds],
-  );
-  return result.rows.map(row => row.wikidata_item);
-}
-
 /**
- * The open candidates of a site, for the batch answer (`reviewAnswerDispatch.ts`):
- * the exact ones — the same name at the same spot — which a batch accept
- * confirms, or all of them, which a batch reject turns down.
+ * The open candidates of the components a place answers for, for the batch
+ * answer (`reviewAnswerDispatch.ts`): the exact ones — the same name at the
+ * same spot — which a batch accept confirms, or all of them, which a batch
+ * reject turns down.
  */
-export async function openCandidates(experienceId: number, only: 'exact' | 'all'): Promise<number[]> {
-  const result = await pool.query<{ id: number }>(
-    `SELECT p.id
-       FROM experience_component_item_proposals p
-       JOIN experience_locations el ON el.id = p.location_id
-      WHERE ${shownBySql('el', 'ARRAY[$1::int]')} AND ${openProposalSql('p', 'el')}
+export async function openCandidates(experienceId: number, only: 'exact' | 'all'): Promise<CandidateKey[]> {
+  const result = await pool.query<{ record_id: number; wikidata_item: string }>(
+    `SELECT p.record_id, p.wikidata_item
+       FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
+       JOIN experiences pl ON pl.id = rec.experience_id
+       JOIN experience_component_item_proposals p ON p.record_id = rec.id
+      WHERE ${openProposalSql('p', 'rec', 'pl')}
         AND ($2::boolean OR (p.exact AND p.taken_back_at IS NULL))
       ORDER BY p.id`,
     [experienceId, only === 'all'],
   );
-  return result.rows.map(row => row.id);
+  return result.rows.map(row => ({ recordId: row.record_id, item: row.wikidata_item }));
 }
 
 /**
- * The sources whose curators answer a site's candidate items: every source of
- * a membership that places a point with an open candidate — what the queue
- * scopes the question by, admitting the site for a curator of any of them —
- * or, where none is left, the site as a whole (`'place'`). Null for no such place.
+ * The sources whose curators answer a place's candidate items: the World
+ * Heritage membership's of the site a component with an open candidate is in
+ * — what the queue scopes the question by — or, where there is none, the
+ * place as a whole (`'place'`). Null for no such place.
  */
 export async function componentItemsSourceIds(experienceId: number): Promise<(number | 'place')[] | null> {
   const result = await pool.query<{ source_ids: number[] | null }>(
     `SELECT (SELECT array_agg(DISTINCT m.source_id)
-               FROM ${pointsShownSql('e.id', 'el')}
-               JOIN experience_component_item_proposals p ON p.location_id = el.id
-               JOIN experience_location_placements pl ON pl.location_id = el.id
-               JOIN ${MEMBERSHIPS} m ON m.id = pl.membership_id
-              WHERE ${openProposalSql('p', 'el')}) AS source_ids
+               FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+               JOIN experiences pl ON pl.id = rec.experience_id
+               JOIN experience_component_item_proposals p ON p.record_id = rec.id
+               JOIN ${MEMBERSHIPS} m ON ${siteMembershipSql('m', 'rec')}
+              WHERE ${openProposalSql('p', 'rec', 'pl')}) AS source_ids
        FROM experiences e WHERE e.id = $1`,
     [experienceId],
   );
@@ -315,8 +307,8 @@ export async function componentItemsSourceIds(experienceId: number): Promise<(nu
 
 /**
  * Whether this caller may answer a site's candidate items, and the region
- * the audit row names: in scope for any of the sources that place such a
- * point, as the queue admits the site (`componentItemsKeysSql`). The card's
+ * the audit row names: in scope for the source of the site such a component
+ * is in, as the queue admits the site (`componentItemsKeysSql`). The card's
  * endpoint and the batch answer (`reviewAnswerController.ts`) both ask this,
  * never the membership a client names. `permitted: false` where there is no
  * such place.
@@ -333,7 +325,7 @@ export async function componentItemsScope(
   return { permitted: false, logRegionId: null, found: true };
 }
 
-/** The card's answer: confirm and turn down candidates, in the scope of a source that placed the points. */
+/** The card's answer: confirm and turn down candidates, in the scope of the site's source. */
 export async function answerComponentItems(
   { params: { id }, body, caller }: {
     params: z.output<typeof idParamSchema>; body: z.output<typeof answerComponentItemsBodySchema>; caller: Express.User;
@@ -342,8 +334,13 @@ export async function answerComponentItems(
   const { permitted, logRegionId, found } = await componentItemsScope(caller.id, caller.role, id);
   if (!found) throw notFound('Experience not found');
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
-  const confirmed = body.answers.filter(one => one.answer === 'accepted').map(one => one.proposalId);
-  const contents = await readItemContents(await candidateItems(id, confirmed));
+  // Only an open candidate of this site is read from Wikidata and Commons: an
+  // item no candidate here proposes is refused under the lock anyway, so
+  // reading it would spend the shared, paced client for nothing.
+  const open = new Set((await openCandidates(id, 'all')).map(key => `${key.recordId} ${key.item}`));
+  const contents = await readItemContents([...new Set(body.answers
+    .filter(one => one.answer === 'accepted' && open.has(`${one.recordId} ${one.item}`))
+    .map(one => one.item))]);
   const outcome = await answerComponentItemsUnderLock(id, caller.id, logRegionId, body.answers, contents);
   if (outcome.refusal) {
     const { status, ...rest } = outcome.refusal;

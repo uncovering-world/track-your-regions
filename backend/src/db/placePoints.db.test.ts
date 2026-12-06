@@ -1,11 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { anchorToItsPoint, lockExperience } from './experienceWriter.js';
+import { correctPlace as writeCorrection, lockExperience } from './experienceWriter.js';
 import { setPointVerdict } from '../controllers/experience/experienceLocationWriter.js';
 import { pointsShownSql } from './placePoints.js';
 import { someoneVisitedPointSql } from './visits.js';
 import { getExperienceLocations, getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
-import { editLocation } from '../controllers/experience/locationEditController.js';
+import { correctPlace } from '../controllers/experience/placeCorrectionController.js';
 import { addPart } from '../controllers/experience/partRecordController.js';
 import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experience/placesVisitController.js';
 import { getVisitedIds, markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
@@ -140,6 +140,10 @@ afterAll(async () => {
 });
 
 const traveller = () => ({ id: userId, role: 'user' }) as Express.User;
+/** The record of World Heritage components that places `part` in the site. */
+const recordInSite = async (part: number) => (await pool.query<{ id: number }>(
+  'SELECT id FROM source_records WHERE experience_id = $1 AND whole_id = $2 AND source_id = 10', [part, SITE],
+)).rows[0].id;
 /** The places the traveller holds a visit to, and the points. */
 const HELD = 'SELECT experience_id FROM user_visited_experiences WHERE user_id = $1 ORDER BY experience_id';
 
@@ -156,23 +160,26 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     expect(shown).toEqual([[KARNAK, SITE]]);
   });
 
-  it("lists the site and not its part in the region's list, and names both points on the curator's card", async () => {
+  it("lists the site and not its part in the region's list, and asks about the part by its record on the curator's card", async () => {
     const list = await getExperiencesByRegion({
       params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
     });
     expect(list.experiences.find(e => e.id === SITE)?.location_count).toBe(1);
     expect(list.experiences.find(e => e.id === KARNAK)).toBeUndefined();
 
+    const karnakRecord = await recordInSite(KARNAK);
     await pool.query(
       `INSERT INTO experience_component_item_proposals
-              (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
        VALUES ($1, '${KARNAK_ITEM}', 'Karnak Temple Complex', 125, 0.62, false, 'near')`,
-      [karnakPoint],
+      [karnakRecord],
     );
     const card = (await queryComponentItems([SITE])).rows[0];
-    expect(card.component_items.map((c: { locationId: number }) => c.locationId)).toEqual([karnakPoint]);
+    expect(card.component_items.map((c: { recordId: number; placeId: number }) => [c.recordId, c.placeId]))
+      .toEqual([[karnakRecord, KARNAK]]);
     expect(card.offered_locations).toBe(2);
-    expect(card.site_points.map((p: { locationId: number }) => p.locationId)).toEqual([karnakPoint, luxorPoint]);
+    // The site's components are its records in it: Luxor's point has no line record here.
+    expect(card.site_points.map((p: { placeId: number }) => p.placeId)).toEqual([KARNAK]);
   });
 
   it("counts a visit to the part in the site's progress, once", async () => {
@@ -308,26 +315,12 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     expect(counted.rows).toEqual([{ count: 2 }]);
   });
 
-  it("keeps the site's anchor where it is when a curator corrects one of the two points it shows (#1430)", async () => {
+  it('gives the site no coordinate when a curator moves it, since it is shown by its parts (ADR-0210)', async () => {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
       const locked = await lockExperience(client, SITE);
-      expect(await anchorToItsPoint(client, locked!.lock, 32.64, 25.70, luxorPoint)).toBe(false);
-    } finally {
-      // Rolled back on every exit, a failed expectation's included; a client whose rollback fails is discarded.
-      await client.query('ROLLBACK').then(() => client.release(), (err: Error) => client.release(err));
-    }
-  });
-
-  it('gives the site no point when a curator corrects the one point it shows, since it is dispersed (ADR-0210)', async () => {
-    const client = await pool.connect();
-    try {
-      await client.query('BEGIN');
-      // Its own point withdrawn: the Temple of Karnak's is the one point the site shows.
-      await client.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [luxorPoint]);
-      const locked = await lockExperience(client, SITE);
-      expect(await anchorToItsPoint(client, locked!.lock, 32.66, 25.72, karnakPoint)).toBe(false);
+      expect(await writeCorrection(client, locked!.lock, { move: { lon: 32.66, lat: 25.72 } })).toBe(false);
       expect((await client.query('SELECT location FROM experiences WHERE id = $1', [SITE])).rows[0].location).toBeNull();
     } finally {
       // Rolled back on every exit, a failed expectation's included; a client whose rollback fails is discarded.
@@ -413,7 +406,7 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
 });
 
 describe("a part's point with no name of its own (#1924)", () => {
-  it("is left unnamed on the curator's card, which reads what the source wrote", async () => {
+  it("is named on the curator's card by its place, whatever its point holds", async () => {
     // Etchmiadzin Cathedral's shape: a place of worship, holding its kind of its
     // own, which became the site's part 1011-001 when the two were found to be
     // one place; its point, which that kind placed, carries no name. A part
@@ -426,25 +419,30 @@ describe("a part's point with no name of its own (#1924)", () => {
     );
     await pool.query('UPDATE experience_locations SET name = NULL WHERE id = $1', [karnakPoint]);
 
-    // The curator's card reads what the source wrote, which it corrects.
+    // The card asks about the component by its record and names it by its
+    // place, which a curator corrects (#2652); the part holds a kind of its
+    // own, so the part answers for it, not the site.
+    const karnakRecord = await recordInSite(KARNAK);
     await pool.query(
       `INSERT INTO experience_component_item_proposals
-              (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
        VALUES ($1, '${KARNAK_ITEM}', 'Karnak Temple Complex', 125, 0.62, false, 'near')`,
-      [karnakPoint],
+      [karnakRecord],
     );
-    const card = (await queryComponentItems([SITE])).rows[0];
-    expect(card.component_items.find((c: { locationId: number }) => c.locationId === karnakPoint)?.pointName).toBeNull();
+    expect((await queryComponentItems([SITE])).rows).toEqual([]);
+    const card = (await queryComponentItems([KARNAK])).rows[0];
+    expect(card.component_items.find((c: { recordId: number }) => c.recordId === karnakRecord)?.pointName)
+      .toBe('Temple of Karnak (parts fixture)');
   });
 
-  it("keeps a curator's name for the point on the point, and the part its own name", async () => {
+  it("renames a part that holds a kind of its own on the part, the point keeping the list's name", async () => {
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        SELECT $1, s.kind_id, s.id, $2, 'verified', NOW() FROM experience_sources s WHERE s.id = 4`,
       [KARNAK, KARNAK_ITEM],
     );
-    await editLocation({
-      params: { locationId: karnakPoint },
+    await correctPlace({
+      params: { id: KARNAK },
       body: { name: 'Great Temple of Amun' },
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
@@ -454,9 +452,9 @@ describe("a part's point with no name of its own (#1924)", () => {
          FROM experience_locations el JOIN experiences e ON e.id = el.experience_id WHERE el.id = $1`,
       [karnakPoint],
     );
-    expect(named.rows[0]).toMatchObject({ point: 'Great Temple of Amun', part: 'Temple of Karnak (parts fixture)' });
-    expect(named.rows[0].claims).toContain('name');
-    expect(named.rows[0].part_claims ?? []).not.toContain('name');
+    expect(named.rows[0]).toMatchObject({ point: 'Temple of Karnak', part: 'Great Temple of Amun' });
+    expect(named.rows[0].claims).not.toContain('name');
+    expect(named.rows[0].part_claims).toContain('name');
   });
 });
 

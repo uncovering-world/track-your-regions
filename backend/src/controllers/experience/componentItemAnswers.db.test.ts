@@ -1,10 +1,11 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
-import { pointItemClaimedSql, pointItemSql } from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
 import { recordComponentItems } from '../../services/sync/locationWriter.js';
 import { writePointContents } from '../../services/sync/pointContentWriter.js';
+import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import {
-  answerComponentItemsUnderLock, componentItemsSourceIds, openCandidates,
+  answerComponentItems, answerComponentItemsUnderLock, componentItemsSourceIds, openCandidates,
 } from './componentItemController.js';
 import { queryComponentItems } from './reviewQueueComponentItems.js';
 
@@ -17,9 +18,17 @@ import { queryComponentItems } from './reviewQueueComponentItems.js';
  * name 20 m off, and a nearby tower with a name half alike — Buciumi with one,
  * and a third point already resolved by its reference, which is asked nothing.
  * Each component is a part of the site, as the run parts a site of several
- * points, so what a confirmed item gives a component lands on its part's row
- * (ADR-0156 decision 3): a point holds no picture or text of its own (#2117).
+ * points, and is asked about by its record in the site (a candidate is that
+ * record and an item), so what a confirmed item gives a component lands on its
+ * part's row (ADR-0156 decision 3) and the item on the record (ADR-0200).
  */
+
+// What an item gives a component is read from Wikidata; here it reads nothing,
+// and the spec asks which items the answer asked for.
+vi.mock('../../services/sync/componentItemQueries.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../services/sync/componentItemQueries.js')>(),
+  contentsOf: vi.fn(async () => new Map()),
+}));
 
 const SITE = 9850;
 const CURATOR = '00000000-0000-4000-8000-000000009850';
@@ -33,6 +42,8 @@ const CREDIT = { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: 
 let curatorId = 0;
 let membershipId = 0;
 let points: Record<string, number> = {};
+let records: Record<string, number> = {};
+let parts: Record<string, number> = {};
 let proposals: Record<string, number> = {};
 
 async function clear(): Promise<void> {
@@ -54,32 +65,45 @@ async function point(ref: string, name: string, lat: number, lon: number): Promi
   return row.rows[0].id;
 }
 
-async function proposal(locationId: number, item: string, label: string, metres: number, similarity: number, exact: boolean,
+async function proposal(recordId: number, item: string, label: string, metres: number, similarity: number, exact: boolean,
   at: [lat: number, lon: number] | null = null): Promise<number> {
   const row = await pool.query<{ id: number }>(
     `INSERT INTO experience_component_item_proposals
-            (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location)
+            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location)
      VALUES ($1, $2, $3, $4, $5, $6, 'near',
              CASE WHEN $7::float8 IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint($7, $8), 4326) END) RETURNING id`,
-    [locationId, item, label, metres, similarity, exact, at?.[1] ?? null, at?.[0] ?? null],
+    [recordId, item, label, metres, similarity, exact, at?.[1] ?? null, at?.[0] ?? null],
   );
   return row.rows[0].id;
 }
 
+/** The part the run made of a point, and its record in the site. */
+async function partOf(locationId: number): Promise<{ part: number; record: number }> {
+  const row = await pool.query<{ part: number; record: number }>(
+    `SELECT el.experience_id AS part, rec.id AS record
+       FROM experience_locations el
+       JOIN source_records rec ON rec.experience_id = el.experience_id AND rec.source_id = 10 AND rec.whole_id = $2
+      WHERE el.id = $1`, [locationId, SITE],
+  );
+  return row.rows[0];
+}
+
 /** What a component holds: its item and the curator's claim on it, off its record, and its part's picture and line. */
-const stored = async (locationId: number) => (await pool.query<{
+const stored = async (recordId: number) => (await pool.query<{
   wikidata_item: string | null; claimed: boolean; image_url: string | null; credit: unknown; description: string | null;
 }>(
-  `SELECT ${pointItemSql('el')} AS wikidata_item, ${pointItemClaimedSql('el')} AS claimed,
+  `SELECT rec.wikidata_items[1] AS wikidata_item, ${claimedSql('rec', 'wikidata_items')} AS claimed,
           part.image_url, part.metadata -> 'imageCredit' AS credit, part.subtitle AS description
-     FROM experience_locations el JOIN experiences part ON part.id = el.experience_id WHERE el.id = $1`, [locationId],
+     FROM source_records rec JOIN experiences part ON part.id = rec.experience_id WHERE rec.id = $1`, [recordId],
 )).rows[0];
 
 const answersOf = async () => (await pool.query<{ id: number; answer: string | null; answered_by: number | null }>(
   `SELECT p.id, p.answer, p.answered_by FROM experience_component_item_proposals p
-     JOIN experience_locations el ON el.id = p.location_id
-    WHERE el.experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1) ORDER BY p.id`, [SITE],
+     JOIN source_records rec ON rec.id = p.record_id
+    WHERE rec.whole_id = $1 ORDER BY p.id`, [SITE],
 )).rows;
+
+const key = (record: string, item: string) => ({ recordId: records[record], item });
 
 const card = async () => (await queryComponentItems([SITE])).rows[0];
 
@@ -111,10 +135,17 @@ beforeEach(async () => {
   // points, and the third resolved by its reference, on its part's record.
   await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
   await recordComponentItems(SITE, [{ ref: '9850-003', item: RESOLVED }], 1);
+  records = {};
+  parts = {};
+  for (const [name, id] of Object.entries(points)) {
+    const { part, record } = await partOf(id);
+    parts[name] = part;
+    records[name] = record;
+  }
   proposals = {
-    fort: await proposal(points.bologa, BOLOGA_FORT, 'Castrul Bologa', 20, 1, true, [46.8855, 22.8753]),
-    tower: await proposal(points.bologa, BOLOGA_TOWER, 'Turnul Bologa', 410, 0.52, false),
-    buciumi: await proposal(points.buciumi, BUCIUMI_FORT, 'Castrul Buciumi', 35, 0.61, false, [47.0385, 23.0583]),
+    fort: await proposal(records.bologa, BOLOGA_FORT, 'Castrul Bologa', 20, 1, true, [46.8855, 22.8753]),
+    tower: await proposal(records.bologa, BOLOGA_TOWER, 'Turnul Bologa', 410, 0.52, false),
+    buciumi: await proposal(records.buciumi, BUCIUMI_FORT, 'Castrul Buciumi', 35, 0.61, false, [47.0385, 23.0583]),
   };
 });
 
@@ -124,13 +155,13 @@ afterAll(async () => {
 });
 
 describe("a site's candidate component items (#1272)", () => {
-  it('draws the card by point, the better candidate first, and names the membership that places the points', async () => {
+  it("draws the card by component, the better candidate first, and names the site's membership", async () => {
     const row = await card();
     expect(row.kind).toBe('component-items');
     expect(row.membership_id).toBe(membershipId);
     expect(row.component_items.map((c: { item: string }) => c.item)).toEqual([BOLOGA_FORT, BOLOGA_TOWER, BUCIUMI_FORT]);
     expect(row.component_items[0]).toMatchObject({
-      proposalId: proposals.fort, locationId: points.bologa, pointName: 'Bologa', pointRef: '9850-001',
+      recordId: records.bologa, placeId: parts.bologa, pointName: 'Bologa', pointRef: '9850-001',
       label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, basis: 'near',
       itemLatitude: 46.8855, itemLongitude: 22.8753,
     });
@@ -138,39 +169,34 @@ describe("a site's candidate component items (#1272)", () => {
     expect(await componentItemsSourceIds(SITE)).toEqual([1]);
   });
 
-  it('carries every place the site is made of, its own picture with it, and no point gone from the world (#1342)', async () => {
+  it('carries every place the site is made of, each with its own picture (#1342)', async () => {
     await pool.query(
-      `UPDATE experiences SET image_url = $2, metadata = jsonb_build_object('imageCredit', $3::jsonb)
-        WHERE id = (SELECT experience_id FROM experience_locations WHERE id = $1)`,
-      [points.buciumi, PICTURE, JSON.stringify(CREDIT)],
+      `UPDATE experiences SET image_url = $2, metadata = jsonb_build_object('imageCredit', $3::jsonb) WHERE id = $1`,
+      [parts.buciumi, PICTURE, JSON.stringify(CREDIT)],
     );
-    const lost = await point('9850-004', 'Washed away', 46.95, 22.95);
-    await pool.query(`UPDATE experience_locations SET existence = 'lost' WHERE id = $1`, [lost]);
 
     const row = await card();
-    expect(row.site_points.map((p: { locationId: number }) => p.locationId))
-      .toEqual([points.bologa, points.buciumi, points.resolved]);
+    expect(row.site_points.map((p: { placeId: number }) => p.placeId))
+      .toEqual([parts.bologa, parts.buciumi, parts.resolved]);
     expect(row.site_points[0]).toEqual({
-      locationId: points.bologa, name: 'Bologa', ref: '9850-001', latitude: 46.8853, longitude: 22.8752,
+      placeId: parts.bologa, name: 'Bologa', ref: '9850-001', latitude: 46.8853, longitude: 22.8752,
       imageUrl: null, imageCredit: null,
     });
     expect(row.site_points[1]).toMatchObject({ imageUrl: PICTURE, imageCredit: CREDIT });
-    // The count the header says is the same set the map draws.
-    expect(row.offered_locations).toBe(row.site_points.length);
   });
 
   it("confirms a candidate as the curator's choice with what the item gives the point, and turns another down", async () => {
     const outcome = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.fort, answer: 'accepted' },
-      { proposalId: proposals.buciumi, answer: 'refused' },
+      { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
+      { ...key('buciumi', BUCIUMI_FORT), answer: 'refused' },
     ], content(PICTURE, CREDIT));
 
     expect(outcome.result).toEqual({ experienceId: SITE, accepted: 1, refused: 1, pictured: 1 });
-    expect(await stored(points.bologa)).toEqual({
+    expect(await stored(records.bologa)).toEqual({
       wikidata_item: BOLOGA_FORT, claimed: true, image_url: PICTURE, credit: CREDIT,
       description: 'Roman fort in Cluj County, Romania',
     });
-    // The fort is the point's item now, so its other candidate is moot and goes;
+    // The fort is the component's item now, so its other candidate is moot and goes;
     // the refusal stays, which is what keeps the candidate from coming back.
     expect(await answersOf()).toEqual([
       { id: proposals.fort, answer: 'accepted', answered_by: curatorId },
@@ -183,51 +209,93 @@ describe("a site's candidate component items (#1272)", () => {
     expect(log.rows).toEqual([{
       action: 'component_items_answered',
       details: {
-        accepted: [{ locationId: points.bologa, point: 'Bologa', item: BOLOGA_FORT, label: 'Castrul Bologa', pictured: true }],
-        refused: [{ locationId: points.buciumi, point: 'Buciumi', item: BUCIUMI_FORT, label: 'Castrul Buciumi' }],
+        accepted: [{ recordId: records.bologa, point: 'Bologa', item: BOLOGA_FORT, label: 'Castrul Bologa', pictured: true }],
+        refused: [{ recordId: records.buciumi, point: 'Buciumi', item: BUCIUMI_FORT, label: 'Castrul Buciumi' }],
       },
     }]);
   });
 
-  it('gives a point its identity and no picture where nobody could credit the photograph', async () => {
+  it('reads from Wikidata only the items an open candidate of this site proposes', async () => {
+    vi.mocked(contentsOf).mockClear();
+    await expect(answerComponentItems({
+      params: { id: SITE },
+      body: { answers: [
+        { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
+        { recordId: records.bologa, item: 'Q42', answer: 'accepted' },
+        { ...key('buciumi', BOLOGA_TOWER), answer: 'accepted' },
+      ] },
+      caller: { id: curatorId, role: 'admin' } as Express.User,
+    })).rejects.toThrow();
+    expect(vi.mocked(contentsOf).mock.calls.map(([items]) => items)).toEqual([[BOLOGA_FORT]]);
+  });
+
+  it('gives a component its identity and no picture where nobody could credit the photograph', async () => {
     const outcome = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.fort, answer: 'accepted' },
+      { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
     ], content(PICTURE, null));
 
     expect(outcome.result).toMatchObject({ accepted: 1, pictured: 0 });
-    expect(await stored(points.bologa)).toMatchObject({ wikidata_item: BOLOGA_FORT, image_url: null, credit: null });
+    expect(await stored(records.bologa)).toMatchObject({ wikidata_item: BOLOGA_FORT, image_url: null, credit: null });
   });
 
   it('writes no picture that is not a Commons file, credited or not (ADR-0043)', async () => {
     const outcome = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.fort, answer: 'accepted' },
+      { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
     ], content('https://example.org/fort.jpg', CREDIT));
 
     expect(outcome.result).toMatchObject({ accepted: 1, pictured: 0 });
-    expect(await stored(points.bologa)).toMatchObject({ wikidata_item: BOLOGA_FORT, image_url: null, credit: null });
+    expect(await stored(records.bologa)).toMatchObject({ wikidata_item: BOLOGA_FORT, image_url: null, credit: null });
   });
 
   it('refuses, writing nothing, a candidate answered meanwhile and an item that became another component\'s', async () => {
-    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ proposalId: proposals.fort, answer: 'accepted' }], content(null, null));
+    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ ...key('bologa', BOLOGA_FORT), answer: 'accepted' }], content(null, null));
     const twice = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.fort, answer: 'accepted' },
+      { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
     ], content(null, null));
     expect(twice.refusal).toMatchObject({ status: 409, error: expect.stringContaining('Bologa already has its item') });
 
     // The fort proposed for Buciumi too, after it became Bologa's: not open, so
     // the card never shows it, and an answer naming it is refused.
-    const stale = await proposal(points.buciumi, BOLOGA_FORT, 'Castrul Bologa', 900, 0.3, false);
-    expect((await card()).component_items.map((c: { proposalId: number }) => c.proposalId)).toEqual([proposals.buciumi]);
+    await proposal(records.buciumi, BOLOGA_FORT, 'Castrul Bologa', 900, 0.3, false);
+    expect((await card()).component_items.map((c: { recordId: number; item: string }) => [c.recordId, c.item]))
+      .toEqual([[records.buciumi, BUCIUMI_FORT]]);
     const taken = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: stale, answer: 'accepted' },
+      { ...key('buciumi', BOLOGA_FORT), answer: 'accepted' },
     ], content(null, null));
     expect(taken.refusal).toMatchObject({ status: 409, error: expect.stringContaining("already another component's item") });
 
     const twoForOne = await answerComponentItemsUnderLock(SITE, curatorId, null, [
-      { proposalId: proposals.buciumi, answer: 'accepted' }, { proposalId: stale, answer: 'accepted' },
+      { ...key('buciumi', BUCIUMI_FORT), answer: 'accepted' }, { ...key('buciumi', BOLOGA_FORT), answer: 'accepted' },
     ], content(null, null));
     expect(twoForOne.refusal).toMatchObject({ status: 409 });
-    expect(await stored(points.buciumi)).toMatchObject({ wikidata_item: null, claimed: false });
+    expect(await stored(records.buciumi)).toMatchObject({ wikidata_item: null, claimed: false });
+  });
+
+  it("refuses a candidate of a component another place answers for, under this site's lock", async () => {
+    // Another site's component with the same item proposed: named under this
+    // site, it is no candidate of this site's, and nothing is written.
+    const other = await pool.query<{ id: number }>(
+      `INSERT INTO experiences (source_id, external_id, name, location)
+       VALUES (1, '9851', 'Another site', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
+    );
+    const otherPart = await pool.query<{ id: number }>(
+      `INSERT INTO experiences (source_id, external_id, name, location)
+       VALUES (1, '9851-001', 'Another fort', ST_SetSRID(ST_MakePoint(23.5, 47.5), 4326)) RETURNING id`,
+    );
+    const otherRecord = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at)
+       VALUES ($1, $2, 10, '9851-001', 'auto', NOW()) RETURNING id`, [otherPart.rows[0].id, other.rows[0].id],
+    )).rows[0].id;
+    try {
+      await proposal(otherRecord, 'Q98510', 'Castrul Altul', 15, 1, true);
+      const outcome = await answerComponentItemsUnderLock(SITE, curatorId, null, [
+        { recordId: otherRecord, item: 'Q98510', answer: 'accepted' },
+      ], content(null, null));
+      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining("not one of this site's") });
+      expect(await stored(otherRecord)).toMatchObject({ wikidata_item: null, claimed: false });
+    } finally {
+      await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[other.rows[0].id, otherPart.rows[0].id]]);
+    }
   });
 
   it('waits on another site confirming the same item, and then reads it as taken', async () => {
@@ -241,33 +309,30 @@ describe("a site's candidate component items (#1272)", () => {
       await other.query(`SELECT lock_place_identifiers('wikidata', ARRAY[$1::text])`, [BOLOGA_FORT]);
       let settled = false;
       const answer = answerComponentItemsUnderLock(SITE, curatorId, null, [
-        { proposalId: proposals.fort, answer: 'accepted' },
+        { ...key('bologa', BOLOGA_FORT), answer: 'accepted' },
       ], content(null, null)).then(outcome => { settled = true; return outcome; });
       await new Promise(resolve => setTimeout(resolve, 300));
       expect(settled).toBe(false);
-      await other.query(
-        `UPDATE source_records SET wikidata_items = ARRAY[$1]
-          WHERE source_id = 10 AND whole_id = $3
-            AND experience_id = (SELECT experience_id FROM experience_locations WHERE id = $2)`,
-        [BOLOGA_FORT, points.buciumi, SITE],
-      );
+      await other.query('UPDATE source_records SET wikidata_items = ARRAY[$1] WHERE id = $2', [BOLOGA_FORT, records.buciumi]);
       await other.query('COMMIT');
 
       const outcome = await answer;
       expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining("already another component's item") });
-      expect(await stored(points.bologa)).toMatchObject({ wikidata_item: null, claimed: false });
+      expect(await stored(records.bologa)).toMatchObject({ wikidata_item: null, claimed: false });
     } finally {
       other.release();
     }
   });
 
   it('offers a batch the exact candidates to confirm and every open one to turn down', async () => {
-    expect(await openCandidates(SITE, 'exact')).toEqual([proposals.fort]);
-    expect(await openCandidates(SITE, 'all')).toEqual([proposals.fort, proposals.tower, proposals.buciumi]);
+    expect(await openCandidates(SITE, 'exact')).toEqual([key('bologa', BOLOGA_FORT)]);
+    expect(await openCandidates(SITE, 'all')).toEqual([
+      key('bologa', BOLOGA_FORT), key('bologa', BOLOGA_TOWER), key('buciumi', BUCIUMI_FORT),
+    ]);
   });
 
-  it("leaves a point whose item a curator chose alone when the run's index knows nothing of it", async () => {
-    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ proposalId: proposals.fort, answer: 'accepted' }],
+  it("leaves a component whose item a curator chose alone when the run's index knows nothing of it", async () => {
+    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ ...key('bologa', BOLOGA_FORT), answer: 'accepted' }],
       content(PICTURE, CREDIT));
     // The run resolves Bologa's reference to no item and offers it nothing.
     const changed = await writePointContents(SITE, [
@@ -275,6 +340,6 @@ describe("a site's candidate component items (#1272)", () => {
     ], { syncLogId: null, sourceId: 1 });
 
     expect(changed).toEqual([]);
-    expect(await stored(points.bologa)).toMatchObject({ image_url: PICTURE, description: 'Roman fort in Cluj County, Romania' });
+    expect(await stored(records.bologa)).toMatchObject({ image_url: PICTURE, description: 'Roman fort in Cluj County, Romania' });
   });
 });

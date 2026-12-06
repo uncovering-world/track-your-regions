@@ -22,15 +22,13 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import type { ImageCredit } from '../../services/sync/imageCredit.js';
-import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
 import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
-import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import { pointAnsweredBySql, unreadPointSql } from './waitingCounts.js';
 import { partRecordAnswerSql, type PartRecordAnswer } from './membershipWriter.js';
-import { pointOfComponentSql, shownBySql } from '../../db/placePoints.js';
+import { shownBySql } from '../../db/placePoints.js';
 import {
-  followTheirPoints, isPartField, writePartFields, writePartItems, type PartField, type PartWrite,
+  followTheirPoints, isPartField, writePartFields, type PartField, type PartWrite,
 } from '../../db/partFieldsWriter.js';
 import { claimedSql, withoutClaimSql } from '../../db/claims.js';
 
@@ -299,7 +297,8 @@ export async function releaseDeferredWithdrawals(
  * `missing_since` only where the verdict answers the flag — the caller decides
  * that, since only it knows both axes as the curator sent them. `flagSince`
  * sets the flag on a point that holds none: a serial site's part's line point,
- * withdrawn on its record (ADR-0216), hidden once a curator judges it former.
+ * kept in step with its record's verdict (`partRecordStateController.ts`,
+ * ADR-0216) until the points go (#2652).
  */
 export async function setPointVerdict(
   client: PoolClient,
@@ -329,195 +328,6 @@ export async function setPointVerdict(
     locationId, verdict.sourceMembership, verdict.existence, verdict.clearFlag,
     verdict.decidedBy, verdict.note, lock.id, verdict.flagSince ?? null,
   ]);
-}
-
-/**
- * A curator's correction to one point (#583): its name, its coordinate, either
- * of them, and the claim set that makes the correction survive the next run.
- * The caller builds the claim set from the one it re-read under the lock. A
- * point holds no picture or text of its own (#2117): a part's are its own
- * row's, which the caller writes there with its name (`writePartFields`), and
- * a point of any other place shows its place's. A part's point moved moves its
- * part (`followTheirPoints`).
- */
-export async function correctPoint(
-  client: PoolClient,
-  lock: LockedExperience,
-  locationId: number,
-  correction: {
-    name: string | null;
-    movesPoint: boolean;
-    longitude: number | null;
-    latitude: number | null;
-    curatedFields: readonly string[];
-  },
-): Promise<void> {
-  await client.query(
-    `UPDATE experience_locations
-        SET name = COALESCE($2, name),
-            location = CASE WHEN $3::boolean
-                            THEN ST_SetSRID(ST_MakePoint($4, $5), 4326)
-                            ELSE location END,
-            -- A point a curator placed is no longer the list's rough one (#1853).
-            approximate = CASE WHEN 'location' = ANY($6::varchar[]) THEN NULL ELSE approximate END,
-            curated_fields = $6::varchar[]
-      WHERE id = $1 AND ${shownBySql('experience_locations', 'ARRAY[$7::int]')}`,
-    [locationId, correction.name, correction.movesPoint, correction.longitude, correction.latitude,
-      [...correction.curatedFields], lock.id],
-  );
-  await followTheirPoints(client, lock, [locationId]);
-}
-
-/** What a confirmed item gives a part: the item's picture with the credit read for it, and its description. */
-export interface ClaimedItemContent {
-  imageUrl: string | null;
-  credit: ImageCredit | null;
-  description: string | null;
-  /** The item's English Wikipedia article (#1963). */
-  articleUrl: string | null;
-}
-
-/** What a part's row holds and claims, read before a confirmed item fills it. */
-interface PartRowHeld {
-  part_claims: string[] | null; kinded: boolean;
-  part_image: string | null; part_subtitle: string | null; part_article: string | null;
-}
-
-/**
- * The fields a confirmed item writes on its part's row (ADR-0156 decision 3):
- * each where the part holds no claim on it, and, on a part that holds a kind of
- * its own, only where the kind brought nothing, as the run fills it.
- */
-function partFieldsOfItem(row: PartRowHeld, content: ClaimedItemContent): PartWrite['fields'] {
-  const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
-  const article = content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null;
-  const claims = new Set(row.part_claims ?? []);
-  const open = (claim: string, held: string | null) => !claims.has(claim) && !(row.kinded && held !== null);
-  const fields: PartWrite['fields'] = {};
-  if (picture && open('image_url', row.part_image)) {
-    fields.image_url = content.imageUrl;
-    fields['metadata.imageCredit'] = content.credit;
-  }
-  if (content.description !== null && open('subtitle', row.part_subtitle)) fields.subtitle = content.description;
-  if (article !== null && open('metadata.wikipediaUrl', row.part_article)) fields['metadata.wikipediaUrl'] = article;
-  return fields;
-}
-
-/**
- * Record the Wikidata item a curator confirmed a component is (#1272), as the
- * curator's choice: the item, a claim on it — which a run respects and the
- * finder reads as answered — and, on a serial site's part, what the item gives
- * the part, written where the part holds no claim on the field. The picture
- * only with its credit, as a curator's own picture edit writes one (ADR-0043):
- * an item whose photograph nobody could credit gives the part its identity and
- * no picture — and only a Commons file, as every writer of a picture refuses
- * anything else. The item's English article goes with it (#1963), only a web
- * address, since the run's content writer leaves a part whose item a curator
- * chose alone. A site's own point takes the item alone, on the site's record
- * of its list line (ADR-0200): it holds no picture or text of its own, which
- * its place holds (#2117). Answers whether the item was recorded and whether
- * the picture was written: a point no list line's record stands for (a part or
- * a point the World Heritage list gives no reference, ADR-0198) has no record
- * to hold the item, and the caller refuses the answer rather than report an
- * item it did not keep.
- */
-export async function claimPointItem(
-  client: PoolClient,
-  lock: LockedExperience,
-  locationId: number,
-  item: string,
-  content: ClaimedItemContent,
-): Promise<{ recorded: boolean; pictured: boolean }> {
-  const point = await client.query<PartRowHeld & { of_component: boolean }>(
-    `SELECT ${pointOfComponentSql('el')} AS of_component, ${placeHoldsKindSql('el.experience_id')} AS kinded,
-            part.curated_fields AS part_claims, NULLIF(part.image_url, '') AS part_image,
-            NULLIF(part.subtitle, '') AS part_subtitle, NULLIF(part.metadata ->> 'wikipediaUrl', '') AS part_article
-       FROM experience_locations el JOIN experiences part ON part.id = el.experience_id
-      WHERE el.id = $1 AND ${shownBySql('el', 'ARRAY[$2::int]')}`,
-    [locationId, lock.id],
-  );
-  const row = point.rows[0];
-  if (!row) return { recorded: false, pictured: false };
-  // The item, and the curator's claim on it, are the record's of the point's
-  // list line (ADR-0156 decision 2, ADR-0200).
-  const recorded = await writePartItems(client, lock, [{ pointId: locationId, item, claim: 'add' }]);
-  if (recorded.length === 0) return { recorded: false, pictured: false };
-  if (!row.of_component) return { recorded: true, pictured: false };
-  // A part's picture, subtitle and article are its own row's (ADR-0156
-  // decision 3).
-  const fields = partFieldsOfItem(row, content);
-  await writePartFields(client, lock, [{ pointId: locationId, fields }]);
-  return { recorded: true, pictured: fields.image_url !== undefined };
-}
-
-/**
- * A field a take-back clears beside the item: what the confirmation wrote with
- * it, named as a point's read names it — a part's subtitle is its point's
- * `description` there (`pointClaimsSql`).
- */
-export type ReleasedField = 'image_url' | 'description' | 'metadata.wikipediaUrl';
-
-/** The take-back's half on a part with no kind of its own: what came off its row, unclaimed. */
-async function releasePartFields(
-  client: PoolClient,
-  lock: LockedExperience,
-  locationId: number,
-): Promise<ReleasedField[]> {
-  const part = await client.query<{ image_url: string | null; subtitle: string | null; article: string | null; claims: string[] | null }>(
-    `SELECT part.image_url, part.subtitle, part.metadata ->> 'wikipediaUrl' AS article, part.curated_fields AS claims
-       FROM experience_locations el JOIN experiences part ON part.id = el.experience_id
-      WHERE el.id = $1`,
-    [locationId],
-  );
-  const row = part.rows[0];
-  const claims = new Set(row?.claims ?? []);
-  const fields: PartWrite['fields'] = {};
-  const cleared: ReleasedField[] = [];
-  if (row?.image_url && !claims.has('image_url')) {
-    fields.image_url = null;
-    cleared.push('image_url');
-  }
-  if (row?.subtitle && !claims.has('subtitle')) {
-    fields.subtitle = null;
-    cleared.push('description');
-  }
-  if (row?.article && !claims.has('metadata.wikipediaUrl')) {
-    fields['metadata.wikipediaUrl'] = null;
-    cleared.push('metadata.wikipediaUrl');
-  }
-  await writePartFields(client, lock, [{ pointId: locationId, fields }]);
-  return cleared;
-}
-
-/**
- * Take the confirmed item off a point (#1317): the item and the claim on it
- * go, and on a serial site's part the picture with its credit, the subtitle
- * and the article (#1963) go where no curator has claimed the field — a part
- * with no item has no run-written picture, subtitle or article, so an
- * unclaimed one is what the confirmation wrote (ADR-0156 decision 3). A part
- * that holds a kind of its own keeps them, since its kind writes them too, and
- * a point of any other place holds none (#2117). Answers which of them came
- * off.
- */
-export async function releasePointItem(
-  client: PoolClient,
-  lock: LockedExperience,
-  locationId: number,
-): Promise<ReleasedField[]> {
-  const point = await client.query<{ of_component: boolean; kinded: boolean }>(
-    `SELECT ${pointOfComponentSql('el')} AS of_component, ${placeHoldsKindSql('el.experience_id')} AS kinded
-       FROM experience_locations el WHERE el.id = $1 AND ${shownBySql('el', 'ARRAY[$2::int]')}`,
-    [locationId, lock.id],
-  );
-  if (!point.rows[0]) return [];
-  // The item and the claim on it go off the record of the point's list line
-  // (ADR-0156 decision 2, ADR-0200).
-  await writePartItems(client, lock, [{ pointId: locationId, item: null, claim: 'drop' }]);
-  // A part that holds a kind of its own keeps every value on its row: its kind
-  // writes them too, so none of them is known to be the confirmation's. A
-  // point of any other place held nothing beside the item (#2117).
-  if (!point.rows[0].of_component || point.rows[0].kinded) return [];
-  return releasePartFields(client, lock, locationId);
 }
 
 /**

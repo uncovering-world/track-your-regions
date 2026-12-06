@@ -13,9 +13,9 @@ import {
 } from './componentItemMatching.js';
 import { withRegisterCodes } from './componentItemRegisters.js';
 
-const GRESIA = { locationId: 9884, name: 'Gresia - La Biserică', lat: 44.1666666667, lon: 24.9166666667 };
-const POTAISSA = { locationId: 10056, name: 'Turda - Potaissa / Dealul Cetății', lat: 46.5666666667, lon: 23.7666666667 };
-const LOZNA = { locationId: 9923, name: 'Lozna - Curmăturița 1', lat: 47.3166666667, lon: 23.4666666667 };
+const GRESIA = { recordId: 9884, name: 'Gresia - La Biserică', lat: 44.1666666667, lon: 24.9166666667 };
+const POTAISSA = { recordId: 10056, name: 'Turda - Potaissa / Dealul Cetății', lat: 46.5666666667, lon: 23.7666666667 };
+const LOZNA = { recordId: 9923, name: 'Lozna - Curmăturița 1', lat: 47.3166666667, lon: 23.4666666667 };
 
 const castra = (item: string, label: string, lat: number, lon: number): CandidateItem => ({ item, labels: [label], coords: [[lat, lon]] });
 const CASTRA_GRESIA = castra('Q2792131', 'Castrul roman de la Gresia', 44.166667, 24.916667);
@@ -53,7 +53,7 @@ describe('the place-name rule', () => {
   });
 
   it('reads a label without its trailing qualifier, as the name rule does', () => {
-    const point = { locationId: 1, name: 'Žatec - Chmelařská čtvrť', lat: 50.3272, lon: 13.5458 };
+    const point = { recordId: 1, name: 'Žatec - Chmelařská čtvrť', lat: 50.3272, lon: 13.5458 };
     const house = castra('Q1', 'Dům čp. 7 (Žatec)', 50.3275, 13.5462);
     expect(bestMatch(point, [house], 'toponym')).toBeNull();
   });
@@ -71,8 +71,8 @@ describe('the place-name rule', () => {
 });
 
 describe('a candidate\'s register code', () => {
-  const match = (locationId: number, item: string): ComponentMatch => ({
-    locationId, item, label: item, distanceM: 0, similarity: 0, exact: false, basis: 'toponym', itemLat: null, itemLon: null,
+  const match = (recordId: number, item: string): ComponentMatch => ({
+    recordId, item, label: item, distanceM: 0, similarity: 0, exact: false, basis: 'toponym', itemLat: null, itemLon: null,
   });
   const codes = new Map([
     ['Q42841496', [{ property: 'P1770', code: 'CJ-I-m-A-06975.01' }]],
@@ -103,8 +103,8 @@ describe('a candidate\'s register code', () => {
 });
 
 describe("a component's own place names past its town (#1689)", () => {
-  const POCHLARN_WEST = { locationId: 6817, name: 'Pöchlarn – Kastell Hufeisenturm West', lat: 48.2121, lon: 15.2076 };
-  const ENNS_LAURENZ = { locationId: 6757, name: 'Enns – St. Laurenz', lat: 48.2087, lon: 14.4734 };
+  const POCHLARN_WEST = { recordId: 6817, name: 'Pöchlarn – Kastell Hufeisenturm West', lat: 48.2121, lon: 15.2076 };
+  const ENNS_LAURENZ = { recordId: 6757, name: 'Enns – St. Laurenz', lat: 48.2087, lon: 14.4734 };
   const item = (label: string): CandidateItem => ({ item: 'Q1', labels: [label], coords: [] });
 
   it('leaves out the town the name leads with', () => {

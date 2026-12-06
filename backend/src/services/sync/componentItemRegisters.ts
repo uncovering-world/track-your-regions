@@ -65,7 +65,7 @@ function dominant(groups: readonly string[]): string | null {
 export function withRegisterCodes(
   matches: readonly ComponentMatch[],
   codesOf: ReadonlyMap<string, readonly ItemCode[]>,
-  siteOf: (locationId: number) => number,
+  siteOf: (recordId: number) => number,
 ): ComponentMatch[] {
   const first = (item: string) => codesOf.get(item)?.[0] ?? null;
   const grouped = (item: string) => {
@@ -75,13 +75,13 @@ export function withRegisterCodes(
   const bySite = new Map<number, string[]>();
   for (const match of matches) {
     const group = grouped(match.item);
-    const site = siteOf(match.locationId);
+    const site = siteOf(match.recordId);
     if (group) bySite.set(site, [...(bySite.get(site) ?? []), group]);
   }
   return matches.map(match => {
     const code = first(match.item);
     const group = grouped(match.item);
-    const usual = dominant(bySite.get(siteOf(match.locationId)) ?? []);
+    const usual = dominant(bySite.get(siteOf(match.recordId)) ?? []);
     return {
       ...match,
       registerCode: code ? shownCode(code) : null,

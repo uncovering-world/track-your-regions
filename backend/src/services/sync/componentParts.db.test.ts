@@ -3,7 +3,7 @@ import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { lockExperience, lockTwoExperiences } from '../../db/experienceWriter.js';
 import { writePartFields } from '../../db/partFieldsWriter.js';
-import { pointNameSql } from '../../db/placePoints.js';
+import { pinNameSql } from '../../db/placePins.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { writeExperienceLocations, type LocationWriteRun } from './locationWriter.js';
 import { upsertExperienceRecord } from './experienceUpsert.js';
@@ -381,9 +381,11 @@ describe('a component the list names nothing is named for what it is (#2065)', (
   const unnamed = { name: 'The ', externalRef: '87-004', lon: 32.6061, lat: 25.7275 };
   const nameless = { name: '', externalRef: '87-005', lon: 32.6125, lat: 25.7208 };
 
-  const readerName = async (location: number) =>
+  /** What a reader calls the part's pin beside its site's other places (`pinNameSql`). */
+  const readerName = async (part: number) =>
     (await pool.query<{ name: string | null }>(
-      `SELECT ${pointNameSql('el')} AS name FROM experience_locations el WHERE el.id = $1`, [location],
+      `SELECT ${pinNameSql('pin', 'site')} AS name FROM experiences pin, experiences site
+        WHERE pin.id = $1 AND site.id = $2`, [part, THEBES],
     )).rows[0].name;
 
   it("names the part by its site and reference, and leaves the reader's point to its reference", async () => {
@@ -395,8 +397,8 @@ describe('a component the list names nothing is named for what it is (#2065)', (
       ['87-004', 'Ancient Thebes (parts fixture) (87-004)'],
       ['87-005', 'Ancient Thebes (parts fixture) (87-005)'],
     ]);
-    // Beside the site's other points the web calls it "87-004"; the site's name would repeat the card's.
-    expect(await readerName(parted[1].location_id)).toBeNull();
+    // Beside the site's other places the web calls it "87-004"; the site's name would repeat the card's.
+    expect(await readerName(parted[1].part_id)).toBeNull();
   });
 
   it("renames a part named by its site at the run after the site's rename, and leaves a named part alone", async () => {
@@ -431,7 +433,7 @@ describe('a component the list names nothing is named for what it is (#2065)', (
     }
 
     expect((await parts(THEBES)).find(p => p.external_ref === '87-004')?.name).toBe('Mortuary Temple of Hatshepsut');
-    expect(await readerName(part.location_id)).toBe('Mortuary Temple of Hatshepsut');
+    expect(await readerName(part.part_id)).toBe('Mortuary Temple of Hatshepsut');
     const point = await pool.query<{ name: string }>('SELECT name FROM experience_locations WHERE id = $1', [part.location_id]);
     expect(point.rows[0].name).toBe('The');
   });

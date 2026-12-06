@@ -28,7 +28,7 @@
  * refusal agrees with the reading it was raised on, a place kept does not.
  * The hints of where a roughly placed component stands (#1913): the rows of
  * `experience_point_hint_suggestions`, one per hint judged, and the agreement
- * compares each point a curator has placed with the newest judgement of each
+ * compares each component a curator has placed with the newest judgement of each
  * of its hints — a placement within `HINT_TAKEN_M` of the hint against *same*,
  * one elsewhere, the list's point kept included, against *other*. The kind
  * an arriving place belongs to (#2342): the rows of
@@ -89,7 +89,7 @@ export async function getJevUsage(): Promise<JevUsage> {
       JOIN LATERAL (
         SELECT s.judgement
           FROM experience_component_item_suggestions s
-         WHERE s.location_id = p.location_id AND s.wikidata_item = p.wikidata_item AND s.asked = ${askedSql('p')}
+         WHERE s.record_id = p.record_id AND s.wikidata_item = p.wikidata_item AND s.asked = ${askedSql('p')}
          ORDER BY s.asked_at DESC, s.id DESC LIMIT 1
       ) g ON true
      -- A curator's answers only: the catalogue's own acceptance (ADR-0141) is no
@@ -151,13 +151,14 @@ export async function getJevUsage(): Promise<JevUsage> {
     SELECT (SELECT count(*) FROM experience_point_hint_suggestions)::int AS calls,
            (SELECT COALESCE(sum(input_tokens), 0) FROM experience_point_hint_suggestions)::float8 AS input_tokens,
            count(*)::int AS compared,
-           count(*) FILTER (WHERE (g.judgement = 'same') = ST_DWithin(g.hint_location::geography, el.location::geography, ${HINT_TAKEN_M}))::int AS agreed
-      FROM (SELECT DISTINCT ON (s.location_id, s.source, s.ref) s.location_id, s.judgement, s.hint_location
+           count(*) FILTER (WHERE (g.judgement = 'same') = ST_DWithin(g.hint_location::geography, pl.location::geography, ${HINT_TAKEN_M}))::int AS agreed
+      FROM (SELECT DISTINCT ON (s.record_id, s.source, s.ref) s.record_id, s.judgement, s.hint_location
               FROM experience_point_hint_suggestions s
-             ORDER BY s.location_id, s.source, s.ref, s.asked_at DESC, s.id DESC) g
-      JOIN experience_locations el ON el.id = g.location_id
-     -- A curator's placement only: until then the question is open.
-     WHERE g.judgement IS NOT NULL AND ${claimedSql('el', 'location')}
+             ORDER BY s.record_id, s.source, s.ref, s.asked_at DESC, s.id DESC) g
+      JOIN ${MEMBERSHIPS} rec ON rec.id = g.record_id
+      JOIN experiences pl ON pl.id = rec.experience_id
+     -- A curator's placement of the component's place only: until then the question is open.
+     WHERE g.judgement IS NOT NULL AND ${claimedSql('pl', 'location')}
   `);
   const kinds = await pool.query<Counted>(`
     SELECT (SELECT count(*) FROM experience_kind_suggestions)::int AS calls,

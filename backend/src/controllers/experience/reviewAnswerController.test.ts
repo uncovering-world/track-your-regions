@@ -33,11 +33,12 @@ vi.mock('./lifecycleController.js', () => ({
   answerAdmissionUnderLock: vi.fn(), answerStateUnderLock: vi.fn(),
 }));
 vi.mock('./locationStateController.js', () => ({ answerLocationStateUnderLock: vi.fn() }));
+vi.mock('./partRecordStateController.js', () => ({ answerPartRecordStateUnderLock: vi.fn(), setPartRecordState: vi.fn() }));
 vi.mock('./standingController.js', () => ({
   answerStandingUnderLock: vi.fn(), getExperienceStanding: vi.fn(), setExperienceStanding: vi.fn(),
 }));
 vi.mock('./componentItemController.js', () => ({
-  answerComponentItems: vi.fn(), answerComponentItemsUnderLock: vi.fn(), candidateItems: vi.fn(),
+  answerComponentItems: vi.fn(), answerComponentItemsUnderLock: vi.fn(),
   componentItemsScope: vi.fn(), openCandidates: vi.fn(), readItemContents: vi.fn(),
 }));
 vi.mock('./mergeProposalController.js', () => ({
@@ -46,7 +47,7 @@ vi.mock('./mergeProposalController.js', () => ({
 
 import { pool } from '../../db/index.js';
 import {
-  answerComponentItemsUnderLock, candidateItems, componentItemsScope, openCandidates, readItemContents,
+  answerComponentItemsUnderLock, componentItemsScope, openCandidates, readItemContents,
 } from './componentItemController.js';
 import { resolveEverySourceScope, resolveExperienceScope } from './experienceScope.js';
 import { chooseViewsUnderLock, keepingChoices } from './viewChoiceController.js';
@@ -57,8 +58,9 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 import { declineSourceUnderLock } from './declineSourceController.js';
 import { answerAdmissionUnderLock, answerStateUnderLock } from './lifecycleController.js';
 import { answerLocationStateUnderLock } from './locationStateController.js';
+import { answerPartRecordStateUnderLock } from './partRecordStateController.js';
 import { answerStandingUnderLock } from './standingController.js';
-import { missingOpenSql, refusedOpenSql, withdrawnPointOpenSql } from './reviewQueuePredicates.js';
+import { missingOpenSql, refusedOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql } from './reviewQueuePredicates.js';
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -81,6 +83,7 @@ const mockedDeclineSource = declineSourceUnderLock as unknown as Mock;
 const mockedAdmission = answerAdmissionUnderLock as unknown as Mock;
 const mockedState = answerStateUnderLock as unknown as Mock;
 const mockedLocationState = answerLocationStateUnderLock as unknown as Mock;
+const mockedRecordState = answerPartRecordStateUnderLock as unknown as Mock;
 const mockedStanding = answerStandingUnderLock as unknown as Mock;
 
 const CURATOR = { id: 7, role: 'curator' as const };
@@ -106,7 +109,7 @@ const PUBLISHED = {
 /**
  * The pool answers the batch's own reads by their shape: the name lookup, a
  * waiting row's sub-kinds, an open refusal, an open missing row, the open
- * withdrawn points. Everything under a lock is a mocked writer.
+ * withdrawn points and parts' lines. Everything under a lock is a mocked writer.
  */
 function poolAnswers({
   names = [{ id: 5, name: 'Chartres Cathedral', source_id: 4 }],
@@ -114,6 +117,7 @@ function poolAnswers({
   refusedOpen = true,
   missing = { source_membership: 'present', gone: false, missing_since: new Date('2026-09-01T00:00:00Z') },
   points = [] as Array<Record<string, unknown>>,
+  lines = [] as Array<Record<string, unknown>>,
 } = {}) {
   mockedQuery.mockImplementation(async (sql: string) => {
     if (sql.includes('FROM experiences WHERE id = ANY')) return { rows: names };
@@ -121,6 +125,7 @@ function poolAnswers({
     if (sql.includes(refusedOpenSql('m'))) return { rows: refusedOpen ? [{ '?column?': 1 }] : [] };
     if (sql.includes(missingOpenSql('e'))) return { rows: missing ? [missing] : [] };
     if (sql.includes(withdrawnPointOpenSql('el'))) return { rows: points };
+    if (sql.includes(withdrawnPartRecordOpenSql('rec', 'part'))) return { rows: lines };
     throw new Error(`unexpected statement: ${sql.slice(0, 80)}`);
   });
 }
@@ -360,6 +365,21 @@ describe('the dispatch table', () => {
     });
   });
 
+  it("answers a part's withdrawn line on its record, beside the row's points (ADR-0216)", async () => {
+    const open = { source_membership: 'present', existence: 'extant', missing_since: new Date() };
+    poolAnswers({ points: [{ id: 31, ...open }], lines: [{ id: 801, ...open }] });
+    mockedLocationState.mockResolvedValueOnce({ result: { locationId: 31 } });
+    mockedRecordState.mockResolvedValueOnce({ result: { recordId: 801 } });
+    const res = makeRes();
+
+    await answerRoute(postReviewAnswer, req([{ kind: 'withdrawn', id: 5 }], 'accept'), res as never);
+
+    const verdict = { membership: 'former', expected: { membership: 'present', existence: 'extant', flagged: true } };
+    expect(mockedLocationState).toHaveBeenCalledWith(31, 5, 7, 12, verdict);
+    expect(mockedRecordState).toHaveBeenCalledWith(801, 5, 7, 12, verdict);
+    expect(res.json.mock.calls[0][0].answered[0].did).toEqual({ points: 2, pointsRefused: 0 });
+  });
+
   it('reports a withdrawn row whose every point refused as refused', async () => {
     const point = { id: 31, source_membership: 'present', existence: 'extant', missing_since: new Date() };
     poolAnswers({ points: [point] });
@@ -483,7 +503,6 @@ describe('a place two sources describe differently', () => {
 describe("a site's candidate component items", () => {
   const mockedAnswerItems = answerComponentItemsUnderLock as unknown as Mock;
   const mockedOpenCandidates = openCandidates as unknown as Mock;
-  const mockedCandidateItems = candidateItems as unknown as Mock;
   const mockedContents = readItemContents as unknown as Mock;
   const mockedItemsScope = componentItemsScope as unknown as Mock;
   const contents = new Map([['Q98501', { imageUrl: null, credit: null, description: null, articleUrl: null }]]);
@@ -492,15 +511,14 @@ describe("a site's candidate component items", () => {
     poolAnswers({ names: [{ id: 9850, name: 'Frontiers of the Roman Empire – Dacia', source_id: 1 }] });
     mockedItemsScope.mockResolvedValue({ permitted: true, logRegionId: 12, found: true });
     mockedAnswerItems.mockResolvedValue({ result: { experienceId: 9850, accepted: 2, refused: 0, pictured: 1 } });
-    mockedCandidateItems.mockResolvedValue(['Q98501']);
     mockedContents.mockResolvedValue(contents);
   });
 
-  it('is scoped by a source that places the points, never by the membership the client names', async () => {
+  it("is scoped by the site's source, never by the membership the client names", async () => {
     // Pompeii's shape: a site that is also an Archaeology member. A curator of
     // Archaeology naming that membership must not reach the UNESCO points' items.
     mockedItemsScope.mockResolvedValue({ permitted: false, logRegionId: null, found: true });
-    mockedOpenCandidates.mockResolvedValue([31]);
+    mockedOpenCandidates.mockResolvedValue([{ recordId: 31, item: 'Q98501' }]);
     const res = makeRes();
 
     await answerRoute(postReviewAnswer, req([{ kind: 'component-items', id: 9850, membershipId: 777 } as never], 'accept'),
@@ -513,15 +531,16 @@ describe("a site's candidate component items", () => {
   });
 
   it('confirms the exact candidates with their contents read, and counts them', async () => {
-    mockedOpenCandidates.mockResolvedValue([31, 32]);
+    mockedOpenCandidates.mockResolvedValue([{ recordId: 31, item: 'Q98501' }, { recordId: 32, item: 'Q98502' }]);
     const res = makeRes();
 
     await answerRoute(postReviewAnswer, req([{ kind: 'component-items', id: 9850 }], 'accept'), res as never);
 
     expect(mockedOpenCandidates).toHaveBeenCalledWith(9850, 'exact');
-    expect(mockedCandidateItems).toHaveBeenCalledWith(9850, [31, 32]);
-    expect(mockedAnswerItems).toHaveBeenCalledWith(9850, 7, 12,
-      [{ proposalId: 31, answer: 'accepted' }, { proposalId: 32, answer: 'accepted' }], contents);
+    expect(mockedContents).toHaveBeenCalledWith(['Q98501', 'Q98502']);
+    expect(mockedAnswerItems).toHaveBeenCalledWith(9850, 7, 12, [
+      { recordId: 31, item: 'Q98501', answer: 'accepted' }, { recordId: 32, item: 'Q98502', answer: 'accepted' },
+    ], contents);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       answered: [expect.objectContaining({ kind: 'component-items', id: 9850, did: { items: 2 } })],
     }));
@@ -540,7 +559,8 @@ describe("a site's candidate component items", () => {
   });
 
   it('turns every open candidate down on a reject, reading no contents', async () => {
-    mockedOpenCandidates.mockResolvedValue([31, 32, 33]);
+    const keys = [31, 32, 33].map(recordId => ({ recordId, item: `Q${recordId}` }));
+    mockedOpenCandidates.mockResolvedValue(keys);
     mockedAnswerItems.mockResolvedValue({ result: { experienceId: 9850, accepted: 0, refused: 3, pictured: 0 } });
     const res = makeRes();
 
@@ -549,7 +569,7 @@ describe("a site's candidate component items", () => {
     expect(mockedOpenCandidates).toHaveBeenCalledWith(9850, 'all');
     expect(mockedContents).not.toHaveBeenCalled();
     expect(mockedAnswerItems).toHaveBeenCalledWith(9850, 7, 12,
-      [31, 32, 33].map(proposalId => ({ proposalId, answer: 'refused' })), new Map());
+      keys.map(key => ({ ...key, answer: 'refused' })), new Map());
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       answered: [expect.objectContaining({ did: { items: 3 } })],
     }));

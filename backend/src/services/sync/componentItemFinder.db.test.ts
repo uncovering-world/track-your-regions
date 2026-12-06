@@ -95,6 +95,8 @@ const otherSiteItem = (site: number) => `Q${site}9`;
 const PLACE_ITEM = 'Q98420';
 
 async function clear(): Promise<void> {
+  // The components' places go before the site, while their records still name them.
+  await pool.query(`DELETE FROM experiences WHERE external_id LIKE '%-part' AND external_id LIKE '%9840%'`);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [[SITE, ...OTHER_SITES]]);
 }
 
@@ -109,17 +111,12 @@ async function lineItem(place: number, ref: string, item: string): Promise<void>
 
 /** Leaves the fixture site with no resolved component, so it falls back on the classes the other sites teach. */
 async function fallBack(): Promise<void> {
-  await pool.query('DELETE FROM source_records WHERE source_id = 10 AND whole_id = $1', [SITE]);
+  await pool.query('UPDATE source_records SET wikidata_items = NULL WHERE id = $1', [points.resolved]);
   for (const site of OTHER_SITES) {
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)
        VALUES ($1, 1, $2, 'Another fixture site', ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
       [site, `${site}`],
-    );
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, 'A resolved castrum', $2, ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
-      [site, `${site}-001`],
     );
     await lineItem(site, `${site}-001`, otherSiteItem(site));
   }
@@ -127,21 +124,32 @@ async function fallBack(): Promise<void> {
     new Map(items.map(item => [item, OTHER_SITES.map(otherSiteItem).includes(item) ? [CASTRUM] : []])));
 }
 
+/**
+ * A component of the site, as the World Heritage run writes it: a part place
+ * where the list put it, and the part's record in the site with the list's
+ * name for it and its item where one is recorded. The finder reads
+ * components by these records. Answers the record.
+ */
 async function point(ref: string, name: string, lat: number, lon: number, item: string | null): Promise<number> {
+  const part = (await pool.query<{ id: number }>(
+    `INSERT INTO experiences (source_id, external_id, name, location)
+     VALUES (1, $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)) RETURNING id`,
+    [`${ref}-part`, name, lon, lat],
+  )).rows[0].id;
   const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)) RETURNING id`,
-    [SITE, name, ref, lon, lat],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 wikidata_items, curation_state, published_at)
+     VALUES ($1, $2, 10, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, 'auto', NOW()) RETURNING id`,
+    [part, SITE, ref, name, lon, lat, item ? [item] : null],
   );
-  if (item) await lineItem(SITE, ref, item);
   return row.rows[0].id;
 }
 
 const proposals = async () => (await pool.query<{
-  location_id: number; wikidata_item: string; basis: string; exact: boolean; answer: string | null;
+  record_id: number; wikidata_item: string; basis: string; exact: boolean; answer: string | null;
 }>(
-  `SELECT location_id, wikidata_item, basis, exact, answer FROM experience_component_item_proposals
-    WHERE location_id = ANY($1) ORDER BY location_id, wikidata_item`,
+  `SELECT record_id, wikidata_item, basis, exact, answer FROM experience_component_item_proposals
+    WHERE record_id = ANY($1) ORDER BY record_id, wikidata_item`,
   [Object.values(points)],
 )).rows;
 
@@ -180,7 +188,7 @@ beforeEach(async () => {
   };
   await pool.query(
     `INSERT INTO experience_component_item_proposals
-            (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, answer, answered_at)
+            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, answer, answered_at)
      VALUES ($1, $2, 'Castra of Buciumi', 30, 0.5, false, 'near', 'refused', NOW()),
             ($3, $4, 'Something stale', 400, 0.3, false, 'near', NULL, NULL)`,
     [points.buciumi, REFUSED_ITEM, points.bologa, STALE_ITEM],
@@ -197,9 +205,9 @@ describe('findComponentItems', () => {
     await run();
 
     expect(await proposals()).toEqual([
-      { location_id: points.mairea, wikidata_item: MAIREA_ITEM, basis: 'part_of', exact: true, answer: null },
-      { location_id: points.bologa, wikidata_item: BOLOGA_ITEM, basis: 'near', exact: false, answer: null },
-      { location_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
+      { record_id: points.mairea, wikidata_item: MAIREA_ITEM, basis: 'part_of', exact: true, answer: null },
+      { record_id: points.bologa, wikidata_item: BOLOGA_ITEM, basis: 'near', exact: false, answer: null },
+      { record_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
     ]);
   });
 
@@ -229,7 +237,7 @@ describe('findComponentItems', () => {
     await run();
 
     const row = (await pool.query(
-      `SELECT basis, register_code, register_disagrees FROM experience_component_item_proposals WHERE location_id = $1`, [gresia],
+      `SELECT basis, register_code, register_disagrees FROM experience_component_item_proposals WHERE record_id = $1`, [gresia],
     )).rows;
     expect(row).toEqual([{ basis: 'toponym', register_code: 'LMI TR-I-s-B-14205', register_disagrees: false }]);
   });
@@ -259,7 +267,7 @@ describe('findComponentItems', () => {
     })));
     const canabae = await point('9840-006', 'Wien – Canabae Südwest', 48.2033, 16.3608, null);
     const offered = async () => (await pool.query(
-      `SELECT wikidata_item, basis FROM experience_component_item_proposals WHERE location_id = $1`, [canabae],
+      `SELECT wikidata_item, basis FROM experience_component_item_proposals WHERE record_id = $1`, [canabae],
     )).rows;
 
     vi.mocked(queries.classesUnder).mockImplementation(underTheRoots(true));
@@ -304,8 +312,8 @@ describe('findComponentItems', () => {
     const centre = await point('9840-007', 'Pöchlarn – Kastell Zentralbereich', 48.2117, 15.2093, null);
     const west = await point('9840-008', 'Pöchlarn – Kastell Hufeisenturm West', 48.2121, 15.2076, null);
     const gresia = await point('9840-009', 'Gresia - La Biserică', 44.1666666667, 24.9166666667, null);
-    const offered = async (locationId: number) => (await pool.query(
-      `SELECT wikidata_item FROM experience_component_item_proposals WHERE location_id = $1`, [locationId],
+    const offered = async (recordId: number) => (await pool.query(
+      `SELECT wikidata_item FROM experience_component_item_proposals WHERE record_id = $1`, [recordId],
     )).rows.map(row => row.wikidata_item);
     const archaeological = (among: readonly string[]) => async (items: readonly string[], ancestors: readonly string[]) =>
       new Set(ancestors.includes(ARCHAEOLOGICAL_SITE) ? items.filter(item => among.includes(item)) : []);
@@ -324,9 +332,9 @@ describe('findComponentItems', () => {
     expect(await offered(centre)).toEqual([PFARRKIRCHE]);
   });
 
-  it("narrowed to one site, asks about and writes that site's points only (#1429)", async () => {
-    // Another site of the source, with a component of its own: a pass narrowed to it
-    // leaves the fixture site's stale proposal and its points alone.
+  it("narrowed to one site, asks about and writes that site's components only (#1429)", async () => {
+    // Another site of the source: a pass narrowed to it leaves the fixture
+    // site's stale proposal and its components alone.
     const other = OTHER_SITES[0];
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)
@@ -373,7 +381,7 @@ describe('findComponentItems', () => {
   it('writes nothing on a dry pass', async () => {
     const { matches } = await findComponentItems({ write: false, hooks: { budget: new WaitBudget(1000) } });
 
-    expect(matches.filter(m => Object.values(points).includes(m.locationId)).map(m => m.item).sort())
+    expect(matches.filter(m => Object.values(points).includes(m.recordId)).map(m => m.item).sort())
       .toEqual([MAIREA_ITEM, BOLOGA_ITEM]);
     expect((await proposals()).map(p => p.wikidata_item)).toEqual([STALE_ITEM, REFUSED_ITEM]);
   });
@@ -381,7 +389,7 @@ describe('findComponentItems', () => {
   it('rewrites a taken-back candidate it finds again, mark kept, and drops one it no longer finds (#1336)', async () => {
     await pool.query(
       `INSERT INTO experience_component_item_proposals
-              (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, taken_back_at)
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, taken_back_at)
        VALUES ($1, $2, 'Castra of Bologa, as first found', 900, 0.1, false, 'near', NOW() - interval '1 day'),
               ($1, 'Q9840999', 'An item the pass no longer finds', 400, 0.3, false, 'near', NOW() - interval '1 day')`,
       [points.bologa, BOLOGA_ITEM],
@@ -391,7 +399,7 @@ describe('findComponentItems', () => {
 
     const rows = (await pool.query<{ wikidata_item: string; item_label: string; distance_m: number; marked: boolean }>(
       `SELECT wikidata_item, item_label, distance_m, taken_back_at IS NOT NULL AS marked
-         FROM experience_component_item_proposals WHERE location_id = $1 ORDER BY wikidata_item`,
+         FROM experience_component_item_proposals WHERE record_id = $1 ORDER BY wikidata_item`,
       [points.bologa],
     )).rows;
     expect(rows).toEqual([{ wikidata_item: BOLOGA_ITEM, item_label: 'Castra of Bologa', distance_m: expect.any(Number), marked: true }]);
@@ -421,16 +429,16 @@ describe('findComponentItems', () => {
 
     const { report, matches } = await findComponentItems({ write: false, hooks: { budget: new WaitBudget(1000) } });
 
-    expect(matches.find(m => m.locationId === points.bologa)?.item).toBe(BOLOGA_ITEM);
+    expect(matches.find(m => m.recordId === points.bologa)?.item).toBe(BOLOGA_ITEM);
     expect(report.settlements).toBe(1);
   });
 
-  it("clears an earlier pass's open proposal for a point that stands for its whole site", async () => {
-    // A site of one standing point: its only component is the site itself.
-    await pool.query(`UPDATE experience_locations SET missing_since = NOW() WHERE id = ANY($1)`,
+  it("clears an earlier pass's open proposal for a component that stands for its whole site", async () => {
+    // A site of one standing component: its only component is the site itself.
+    await pool.query(`UPDATE source_records SET missing_since = NOW() WHERE id = ANY($1)`,
       [[points.bologa, points.buciumi, points.resolved]]);
     await pool.query(
-      `INSERT INTO experience_component_item_proposals (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+      `INSERT INTO experience_component_item_proposals (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
        VALUES ($1, 'Q98407', 'A building inside', 30, 0.5, false, 'near')`,
       [points.mairea],
     );
@@ -438,26 +446,19 @@ describe('findComponentItems', () => {
     const { report } = await run();
 
     expect(report.wholeSites).toBe(1);
-    expect((await proposals()).filter(p => p.location_id === points.mairea && p.answer === null)).toHaveLength(0);
+    expect((await proposals()).filter(p => p.record_id === points.mairea && p.answer === null)).toHaveLength(0);
   });
 
-  it("reads only the points the list gives: another kind's point on the site is no component, nor a second standing point", async () => {
-    // Places of worship's own point on the site, placed by its membership,
-    // nameless and referenced by its item, as a run of that source writes it:
-    // read as a component, it stood beside the castra the near rule offers.
-    const worship = await pool.query<{ id: number }>(
-      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-       SELECT $1, s.kind_id, s.id, 'Q9840001', 'auto', NOW() FROM experience_sources s WHERE s.id = 4 RETURNING id`,
-      [SITE],
-    );
-    points.worship = await point('Q9840001', '', 46.8852, 22.8753, null);
-    await pool.query('UPDATE experience_locations SET name = NULL WHERE id = $1', [points.worship]);
-    await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [points.worship, worship.rows[0].id]);
-    // What an earlier pass, before the rule, proposed for it: cleared, not left open on the card.
+  it("reads only the list's components: another kind's record of the site is no component, nor a second standing one", async () => {
+    // Places of worship's own record of the site, referenced by its item, with
+    // its own precise coordinate, as a run of that source writes it: read as a
+    // component, it stood beside the castra the near rule offers.
     await pool.query(
-      `INSERT INTO experience_component_item_proposals (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
-       VALUES ($1, 'Q98431', 'Pipe organs', 0, 0, false, 'part_of')`,
-      [points.worship],
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at,
+                                   reported_location)
+       SELECT $1, s.kind_id, s.id, 'Q9840001', 'auto', NOW(), ST_SetSRID(ST_MakePoint(22.8753, 46.8852), 4326)
+         FROM experience_sources s WHERE s.id = 4`,
+      [SITE],
     );
 
     // Asked of this site alone: the count is of its components, and another
@@ -466,12 +467,11 @@ describe('findComponentItems', () => {
     const ofThisSite = () => findComponentItems({ write: true, siteId: SITE, hooks: { budget: new WaitBudget(1000) } });
     const { report } = await ofThisSite();
 
-    expect((await proposals()).filter(p => p.location_id === points.worship)).toEqual([]);
-    // Three components no item records, as without the other kind's point.
+    // Three components no item records, as without the other kind's record.
     expect(report.points).toBe(3);
 
-    // And a site of one listed point still stands for itself beside it.
-    await pool.query(`UPDATE experience_locations SET missing_since = NOW() WHERE id = ANY($1)`,
+    // And a site of one listed component still stands for itself beside it.
+    await pool.query(`UPDATE source_records SET missing_since = NOW() WHERE id = ANY($1)`,
       [[points.bologa, points.buciumi, points.resolved]]);
     expect((await ofThisSite()).report.wholeSites).toBe(1);
   });
@@ -490,7 +490,7 @@ describe('findComponentItems', () => {
     const asked = vi.mocked(queries.placesOf).mock.calls.flatMap(([items]) => [...items]);
     expect(asked).toContain(BOLOGA_ITEM);
     expect(asked).not.toContain(STALE_ITEM);
-    expect(matches.find(m => m.locationId === points.bologa)).toBeUndefined();
+    expect(matches.find(m => m.recordId === points.bologa)).toBeUndefined();
     expect(report.atTheComponent).toBe(1);
   });
 
@@ -502,33 +502,33 @@ describe('findComponentItems', () => {
 
     at(false);
     const offered = await findComponentItems({ write: false, hooks: { budget: new WaitBudget(1000) } });
-    expect(offered.matches.find(m => m.locationId === points.bologa)).toMatchObject({ item: PLACE_ITEM, basis: 'near' });
+    expect(offered.matches.find(m => m.recordId === points.bologa)).toMatchObject({ item: PLACE_ITEM, basis: 'near' });
 
     // A place with a reference of its own is the reference reader's to find, never the near rule's.
     at(true);
     const kept = await findComponentItems({ write: false, hooks: { budget: new WaitBudget(1000) } });
-    expect(kept.matches.find(m => m.locationId === points.bologa)).toBeUndefined();
+    expect(kept.matches.find(m => m.recordId === points.bologa)).toBeUndefined();
 
     // Nor a settlement: the village a thing at the component stands in is not the component.
     at(false);
     vi.mocked(queries.settlementsAmong).mockImplementation(async (ids: readonly string[], _hooks, asClasses) =>
       new Set(asClasses ? [] : ids.filter(id => id === PLACE_ITEM)));
     const village = await findComponentItems({ write: false, hooks: { budget: new WaitBudget(1000) } });
-    expect(village.matches.find(m => m.locationId === points.bologa)).toBeUndefined();
+    expect(village.matches.find(m => m.recordId === points.bologa)).toBeUndefined();
     expect(vi.mocked(queries.settlementsAmong).mock.calls.some(([ids]) => ids.includes(PLACE_ITEM))).toBe(true);
     // And the museum question is asked of the place too, as of every candidate the place-name rule could take (#1671).
     expect(vi.mocked(queries.itemsUnder).mock.calls.some(([ids]) => ids.includes(PLACE_ITEM))).toBe(true);
   });
 
-  it("proposes an item carrying the point's number under another inscription beside the other doors' answers (#1394)", async () => {
+  it("proposes an item carrying the component's number under another inscription beside the other doors' answers (#1394)", async () => {
     vi.mocked(queries.componentNumbers).mockImplementation(async () => numbered.map(c => ({ ...c, labels: [] })));
 
     const { report } = await run();
 
     expect(report.numbered).toBe(1);
-    expect((await proposals()).filter(p => p.location_id === points.buciumi)).toEqual([
-      { location_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
-      { location_id: points.buciumi, wikidata_item: NUMBERED_ITEM, basis: 'numbered', exact: false, answer: null },
+    expect((await proposals()).filter(p => p.record_id === points.buciumi)).toEqual([
+      { record_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
+      { record_id: points.buciumi, wikidata_item: NUMBERED_ITEM, basis: 'numbered', exact: false, answer: null },
     ]);
   });
 });

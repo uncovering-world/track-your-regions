@@ -3,7 +3,7 @@ import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import {
-  getExperienceLocations, getExperiencePoints, getRegionExperienceLocations,
+  getExperienceLocations, getRegionExperienceLocations,
 } from '../controllers/experience/experienceLocationController.js';
 import { getExperiencePicture } from '../controllers/experience/experiencePictureController.js';
 import { getExperience, getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
@@ -265,6 +265,16 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     // The curator's card says it waits for review.
     expect(await read(admin)).toEqual([[CATHEDRAL, false], [ALCAZAR, false], [ARCHIVO, true]]);
     expect((await batch())[SEVILLE]?.map(([id]) => id)).toEqual([CATHEDRAL, ALCAZAR]);
+
+    // Turned down by a curator, it stays unread (ADR-0053), and its record's mark says which (#859).
+    await pool.query(
+      `UPDATE ${MEMBERSHIPS} SET refused_at = NOW() WHERE experience_id = $1 AND whole_id = $2 AND source_id = 10`,
+      [ARCHIVO, SEVILLE],
+    );
+    const refused = (await getExperienceLocations({
+      params: { id: SEVILLE }, query: experienceLocationsQuerySchema.parse({}), caller: admin,
+    })).locations.map(l => [l.id, l.unread, l.refused]);
+    expect(refused).toEqual([[CATHEDRAL, false, false], [ALCAZAR, false, false], [ARCHIVO, true, true]]);
   });
 
   it('shows a curator no component its source withdrew, nor frames the site by it', async () => {
@@ -323,21 +333,5 @@ describe('"Mark all" ticks the places, never a point', () => {
       params: { regionId: ROOT }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(list.experiences.find(row => row.id === SEVILLE)).toMatchObject({ leaf_count: 2 });
-  });
-});
-
-describe("the curator's stored points (until the point screens are keyed to the place)", () => {
-  it('answers both of the museum\'s points by their own ids, with their state at the gate', async () => {
-    const stored = await getExperiencePoints({ params: { id: MUSEUM }, caller: admin });
-    expect(stored.points.map(p => [p.id, p.experience_id, p.curation_state])).toEqual(
-      points[MUSEUM].map(id => [id, MUSEUM, 'auto']),
-    );
-  });
-
-  it("names the place each of Seville's points is stored on, which a component's pin carries as its id", async () => {
-    const stored = await getExperiencePoints({ params: { id: SEVILLE }, caller: admin });
-    expect(stored.points.map(p => [p.experience_id, p.place_id])).toEqual(
-      [[SEVILLE, CATHEDRAL], [SEVILLE, ALCAZAR], [SEVILLE, ARCHIVO]],
-    );
   });
 });

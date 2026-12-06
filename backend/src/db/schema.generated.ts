@@ -278,7 +278,7 @@ export interface EnwikiStructureBuildsRow {
 /** The table `experience_component_item_proposals`. */
 export interface ExperienceComponentItemProposalsRow {
   id: number;
-  location_id: number;
+  record_id: number;
   wikidata_item: string;
   item_label: string;
   distance_m: number;
@@ -299,7 +299,7 @@ export interface ExperienceComponentItemProposalsRow {
 /** The table `experience_component_item_suggestions`. */
 export interface ExperienceComponentItemSuggestionsRow {
   id: number;
-  location_id: number;
+  record_id: number;
   wikidata_item: string;
   asked: unknown;
   judgement: string | null;
@@ -534,7 +534,7 @@ export interface ExperiencePlannedKindAnswersRow {
 /** The table `experience_point_hint_suggestions`. */
 export interface ExperiencePointHintSuggestionsRow {
   id: number;
-  location_id: number;
+  record_id: number;
   source: string;
   ref: string;
   asked: unknown;
@@ -550,7 +550,7 @@ export interface ExperiencePointHintSuggestionsRow {
 /** The table `experience_point_hints`. */
 export interface ExperiencePointHintsRow {
   id: number;
-  location_id: number;
+  record_id: number;
   source: string;
   ref: string;
   label: string | null;
@@ -562,7 +562,7 @@ export interface ExperiencePointHintsRow {
 
 /** The table `experience_point_name_asks`. */
 export interface ExperiencePointNameAsksRow {
-  location_id: number;
+  record_id: number;
   asked_name: string;
   asked_location: string;
   asked_at: Date;

@@ -311,6 +311,17 @@ export function partRecordShownSql(rec: string, part: string): string {
 }
 
 /**
+ * A component a curator is asked about by its record: which item it is,
+ * where it stands. One a reader is shown (`partRecordShownSql`), a site's own
+ * line or a part, `place` the record's place; and one whose line the list
+ * still gives, since a withdrawn line asks the withdrawn card's question
+ * first, and an unread or refused part asks nothing about its identity.
+ */
+export function componentRecordAskedSql(rec: string, place: string): string {
+  return `${partRecordShownSql(rec, place)} AND ${rec}.missing_since IS NULL`;
+}
+
+/**
  * Offered in a kind of its own, or as a part of a place that is: a place a
  * reader is shown, a serial site's part through its site (ADR-0100), and the
  * place a reader may record a claim about — a visit — by its id. A visit to the

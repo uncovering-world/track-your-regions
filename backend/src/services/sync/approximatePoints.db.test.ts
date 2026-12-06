@@ -106,7 +106,7 @@ describe('how roughly the list placed a component', () => {
 
   it('leaves the mark of a point a curator placed as the curator left it', async () => {
     await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO, components: true });
-    // As correctPoint leaves it: the coordinate claimed, the mark cleared.
+    // A point whose coordinate is claimed and whose mark is cleared.
     await pool.query(
       `UPDATE experience_locations SET curated_fields = '{location}', approximate = NULL
         WHERE external_ref = '1011-007'

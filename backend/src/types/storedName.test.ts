@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest';
 import {
   createManualExperienceBodySchema,
   editExperienceBodySchema,
-  editLocationBodySchema,
+  correctPlaceBodySchema,
   editWorkBodySchema,
 } from './index.js';
 
@@ -27,8 +27,8 @@ describe('a name a curator sends', () => {
     expect(work.success && work.data.name).toBe('St. John on Patmos');
     const place = editExperienceBodySchema.safeParse({ name: '  Louvre ' });
     expect(place.success && place.data.name).toBe('Louvre');
-    const point = editLocationBodySchema.safeParse({ name: 'Geoagiu  / Drumul Romanilor' });
-    expect(point.success && point.data.name).toBe('Geoagiu / Drumul Romanilor');
+    const part = correctPlaceBodySchema.safeParse({ name: 'Geoagiu  / Drumul Romanilor' });
+    expect(part.success && part.data.name).toBe('Geoagiu / Drumul Romanilor');
     const created = manual('Sagrada  Família');
     expect(created.success && created.data.name).toBe('Sagrada Família');
   });
@@ -49,7 +49,7 @@ describe('a name a curator sends', () => {
     // Tidied before it is judged, so the emptiness rule sees what would be stored.
     expect(editWorkBodySchema.safeParse({ name: '   ' }).success).toBe(false);
     expect(editExperienceBodySchema.safeParse({ name: ' \n ' }).success).toBe(false);
-    expect(editLocationBodySchema.safeParse({ name: ' ' }).success).toBe(false);
+    expect(correctPlaceBodySchema.safeParse({ name: ' ' }).success).toBe(false);
     expect(manual('  ').success).toBe(false);
   });
 

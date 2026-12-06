@@ -41,12 +41,12 @@
 
 import { chooseViewsUnderLock, keepingChoices } from './viewChoiceController.js';
 import {
-  answerComponentItemsUnderLock, candidateItems, openCandidates, readItemContents,
+  answerComponentItemsUnderLock, openCandidates, readItemContents,
 } from './componentItemController.js';
 import { answerMergeProposalsOneByOne, openPairs } from './mergeProposalController.js';
 import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS, membershipToAnswerSql } from '../../db/membership.js';
+import { MEMBERSHIPS, membershipToAnswerSql, recordsAnsweredUnderSql } from '../../db/membership.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
 import { refuseArrivalUnderLock, refuseContentsUnderLock } from './curatorRefusalController.js';
 import { declineSourceUnderLock } from './declineSourceController.js';
@@ -55,10 +55,12 @@ import {
   answerAdmissionUnderLock, answerStateUnderLock, type AnswerRefusal,
 } from './lifecycleController.js';
 import { answerLocationStateUnderLock } from './locationStateController.js';
+import { answerPartRecordStateUnderLock } from './partRecordStateController.js';
 import { answerStandingUnderLock } from './standingController.js';
 import { publishUnderLock } from './publishController.js';
 import {
-  membershipMissingOpenSql, missingOpenSql, refusedOpenSql, withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
+  membershipMissingOpenSql, missingOpenSql, refusedOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql,
+  withdrawnPointOpenSql, withdrawnSinceSql,
 } from './reviewQueuePredicates.js';
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 
@@ -324,16 +326,16 @@ async function answerSources(who: Answerer, answer: Answer): Promise<Outcome> {
  */
 async function answerComponentItems(who: Answerer, answer: Answer): Promise<Outcome> {
   const { experienceId, userId, logRegionId } = who;
-  const ids = await openCandidates(experienceId, answer === 'accept' ? 'exact' : 'all');
-  if (ids.length === 0) {
+  const keys = await openCandidates(experienceId, answer === 'accept' ? 'exact' : 'all');
+  if (keys.length === 0) {
     return answer === 'accept'
       ? refused(409, 'No candidate here is the same name at the same spot — confirm on the site\'s card')
       : refused(409, 'Already answered: this site has no candidate items waiting');
   }
   const verdict = answer === 'accept' ? 'accepted' : 'refused';
-  const answers = ids.map(proposalId => ({ proposalId, answer: verdict } as const));
+  const answers = keys.map(key => ({ ...key, answer: verdict } as const));
   const contents = answer === 'accept'
-    ? await readItemContents(await candidateItems(experienceId, ids))
+    ? await readItemContents(keys.map(key => key.item))
     : new Map();
   const outcome = await answerComponentItemsUnderLock(experienceId, userId, logRegionId, answers, contents);
   if (outcome.refusal) return refusedBy(outcome.refusal);
@@ -505,13 +507,13 @@ async function answerKindMissing(who: Answerer, answer: Answer, membershipId: nu
 }
 
 /**
- * Every open point of the row, each through the point writer — its own lock,
- * its own audit row, its own placement — so the batch's unit of work is the
- * card's, and a point that moved refuses on its own without taking the
- * others with it.
+ * The withdrawn card's open lines of the place `experienceId`: its points the
+ * source stopped offering, answered on the point, and its parts' lines the
+ * list withdrew, answered on the part's record (ADR-0216).
  */
-async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> {
-  const { experienceId, userId, logRegionId } = who;
+async function openWithdrawnLines(
+  experienceId: number,
+): Promise<Array<PointAxes & { id: number; onRecord: boolean }>> {
   const open = await pool.query(
     `SELECT el.id, el.source_membership, el.existence, ${withdrawnSinceSql('el')} AS missing_since
        FROM experience_locations el
@@ -522,7 +524,41 @@ async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> 
       ORDER BY el.id`,
     [experienceId],
   );
-  const points = open.rows as Array<PointAxes & { id: number }>;
+  const lines = await pool.query(
+    `SELECT rec.id, rec.source_membership, CASE WHEN part.gone THEN 'lost' ELSE 'extant' END AS existence,
+            rec.missing_since
+       FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
+       JOIN experiences part ON part.id = rec.experience_id
+       JOIN experiences e ON e.id = $1
+      WHERE ${withdrawnPartRecordOpenSql('rec', 'part')}
+        AND ${withdrawnContainerOpenSql('e')}
+      ORDER BY rec.id`,
+    [experienceId],
+  );
+  return [
+    ...(open.rows as Array<PointAxes & { id: number }>).map(point => ({ ...point, onRecord: false })),
+    ...(lines.rows as Array<PointAxes & { id: number }>).map(line => ({ ...line, onRecord: true })),
+  ];
+}
+
+/** The verdict the answer names on one open line: a line recorded as lost keeps the batch's note, as a place does. */
+function lineVerdictFor(answer: Answer, line: PointAxes, note: string | undefined) {
+  return {
+    ...pointVerdictFor(answer), expected: pointExpectedOf(line),
+    ...(answer === 'lost' && note !== undefined ? { note } : {}),
+  };
+}
+
+/**
+ * Every open point of the row and every part's line the list withdrew, each
+ * through its own writer (the point's, or the record's) — its own lock,
+ * its own audit row, its own placement — so the batch's unit of work is the
+ * card's, and a point that moved refuses on its own without taking the
+ * others with it.
+ */
+async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> {
+  const { experienceId, userId, logRegionId } = who;
+  const points = await openWithdrawnLines(experienceId);
   if (points.length === 0) {
     return refused(409, 'Already answered: this object has no point waiting on a decision');
   }
@@ -530,11 +566,9 @@ async function answerWithdrawn(who: Answerer, answer: Answer): Promise<Outcome> 
   const worldViews: Placement['worldViews'] = [];
   let firstRefusal: AnswerRefusal | null = null;
   for (const point of points) {
-    // A point recorded as lost keeps the batch's note, as a place does.
-    const outcome = await answerLocationStateUnderLock(point.id, experienceId, userId, logRegionId, {
-      ...pointVerdictFor(answer), expected: pointExpectedOf(point),
-      ...(answer === 'lost' && who.note !== undefined ? { note: who.note } : {}),
-    });
+    const verdict = lineVerdictFor(answer, point, who.note);
+    const answerLine = point.onRecord ? answerPartRecordStateUnderLock : answerLocationStateUnderLock;
+    const outcome = await answerLine(point.id, experienceId, userId, logRegionId, verdict);
     if (outcome.refusal) {
       did.pointsRefused! += 1;
       firstRefusal ??= outcome.refusal;

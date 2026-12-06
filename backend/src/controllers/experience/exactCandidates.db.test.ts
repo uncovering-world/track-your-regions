@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { pointItemClaimedSql, pointItemSql } from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
 import { acceptExactCandidates } from './exactCandidates.js';
 
 /**
@@ -40,26 +40,34 @@ async function point(ref: string, name: string, lon: number): Promise<number> {
   return row.rows[0].id;
 }
 
+/** The site's tombs made its parts, as the run leaves them, each with its record in the site. */
+async function parted(): Promise<void> {
+  await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
+}
+
+/** A candidate for the tomb of the point `locationId`, on its record in the site. */
 async function proposal(locationId: number, item: string, label: string, exact: boolean): Promise<number> {
   return (await pool.query<{ id: number }>(
     `INSERT INTO experience_component_item_proposals
-            (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
-     VALUES ($1, $2, $3, 7, $4, $5, 'near') RETURNING id`,
-    [locationId, item, label, exact ? 1 : 0.5, exact],
+            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
+     SELECT rec.id, $2, $3, 7, $4, $5, 'near'
+       FROM experience_locations el
+       JOIN source_records rec ON rec.experience_id = el.experience_id AND rec.source_id = 10 AND rec.whole_id = $6
+      WHERE el.id = $1 RETURNING id`,
+    [locationId, item, label, exact ? 1 : 0.5, exact, SITE],
   )).rows[0].id;
 }
 
 /** A tomb's item and the claim on it, off its record, and its part's picture. */
 const pointOf = async (id: number) => (await pool.query<{ item: string | null; image: string | null; claimed: boolean }>(
-  `SELECT ${pointItemSql('el')} AS item, part.image_url AS image, ${pointItemClaimedSql('el')} AS claimed
-     FROM experience_locations el JOIN experiences part ON part.id = el.experience_id WHERE el.id = $1`, [id],
+  `SELECT rec.wikidata_items[1] AS item, part.image_url AS image, ${claimedSql('rec', 'wikidata_items')} AS claimed
+     FROM experience_locations el JOIN experiences part ON part.id = el.experience_id
+     JOIN source_records rec ON rec.experience_id = part.id AND rec.source_id = 10 AND rec.whole_id = $2
+    WHERE el.id = $1`, [id, SITE],
 )).rows[0];
 
-/** The pass over the site, once its tombs are parts of it, as the run leaves them. */
-async function accept(options: Parameters<typeof acceptExactCandidates>[1]): ReturnType<typeof acceptExactCandidates> {
-  await pool.query('SELECT part_site_components($1, $2)', [SITE, membershipId]);
-  return acceptExactCandidates(SITE, options);
-}
+/** The pass over the site. */
+const accept = (options: Parameters<typeof acceptExactCandidates>[1]) => acceptExactCandidates(SITE, options);
 
 /** No call to Wikidata: the item's picture and description as a read would give them. */
 const readContents = async (items: readonly string[]) => new Map(items.map(item => [
@@ -92,8 +100,9 @@ afterAll(async () => {
 });
 
 describe("the catalogue's own answer to an exact candidate", () => {
-  it('records the item on its point, with what it gives, and names no curator in the history', async () => {
+  it("records the item on its component's record, with what it gives, and names no curator in the history", async () => {
     const nagatsuka = await point('1593-030', 'Nagatsuka Kofun', 135.48);
+    await parted();
     const id = await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
 
     expect(await accept({ readContents })).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
@@ -109,11 +118,12 @@ describe("the catalogue's own answer to an exact candidate", () => {
     expect(log).toEqual([{ curator_id: null, catalogue: 'exact' }]);
   });
 
-  it('leaves a point with two exact candidates, and an item proposed for two points, to a curator', async () => {
+  it('leaves a component with two exact candidates, and an item proposed for two components, to a curator', async () => {
     const twice = await point('1593-031', 'Twin Kofun', 135.481);
+    const shared = await point('1593-032', 'Shared Kofun', 135.482);
+    await parted();
     await proposal(twice, NAGATSUKA, 'Twin Kofun', true);
     await proposal(twice, OTHER, 'Twin Kofun', true);
-    const shared = await point('1593-032', 'Shared Kofun', 135.482);
     await proposal(shared, NAGATSUKA, 'Shared Kofun', true);
 
     expect(await accept({ readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
@@ -121,12 +131,13 @@ describe("the catalogue's own answer to an exact candidate", () => {
 
   it('leaves a candidate a register disagrees with, one taken back, and a partial name', async () => {
     const disagreed = await point('1593-033', 'Register Kofun', 135.483);
+    const takenBack = await point('1593-034', 'Taken Kofun', 135.484);
+    const partial = await point('1593-035', 'Partial Kofun', 135.485);
+    await parted();
     const one = await proposal(disagreed, NAGATSUKA, 'Register Kofun', true);
     await pool.query('UPDATE experience_component_item_proposals SET register_disagrees = true WHERE id = $1', [one]);
-    const takenBack = await point('1593-034', 'Taken Kofun', 135.484);
     const two = await proposal(takenBack, OTHER, 'Taken Kofun', true);
     await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [two]);
-    const partial = await point('1593-035', 'Partial Kofun', 135.485);
     await proposal(partial, 'Q98393', 'Partial Kofun Group', false);
 
     expect(await accept({ readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
@@ -134,6 +145,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
 
   it('leaves a site whose items could not be read for the next pass, rather than accept it without its picture', async () => {
     const nagatsuka = await point('1593-030', 'Nagatsuka Kofun', 135.48);
+    await parted();
     await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
     const failing = async () => { throw new Error('Wikidata answered 429'); };
 
@@ -143,6 +155,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
 
   it('writes no site once the pass is cancelled', async () => {
     const nagatsuka = await point('1593-030', 'Nagatsuka Kofun', 135.48);
+    await parted();
     await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
 
     expect(await accept({ readContents, isCancelled: () => true }))
@@ -152,8 +165,9 @@ describe("the catalogue's own answer to an exact candidate", () => {
 
   it('accepts the rest of a site when one item comes back without its content', async () => {
     const nagatsuka = await point('1593-030', 'Nagatsuka Kofun', 135.48);
-    await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
     const other = await point('1593-036', 'Other Kofun', 135.486);
+    await parted();
+    await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
     await proposal(other, OTHER, 'Other Kofun', true);
     // The other item's picture had no credit, so the read left it out.
     const partial = async (items: readonly string[]) => new Map([...(await readContents(items))].filter(([item]) => item === NAGATSUKA));

@@ -11,8 +11,8 @@
  * what lies near the point — named like the component or for a place in its
  * name — and by the component's number under another inscription
  * (`componentItemNumbered.ts`). A match by place and name is a proposal, never
- * a fact (ADR-0046): each lands in `experience_component_item_proposals`, and
- * only a curator's answer records an item on the point.
+ * a fact (ADR-0046): each lands in `experience_component_item_proposals`, on
+ * the component's record, and only a curator's answer records an item there.
  *
  * Run from the admin panel, like the picture repair: it reads Wikidata for a
  * few minutes and is not part of the source's own run, whose job is to record
@@ -38,9 +38,10 @@ import {
 } from './subset/componentItems.js';
 import { entitiesAreHeld, latestSubset } from '../dumps/wikidata/subsetTables.js';
 import { withRegisterCodes } from './componentItemRegisters.js';
-import {
-  overPlacePoints, placePointsSql, pointItemClaimedSql, pointItemSql, pointRoughSql, pointsShownSql, type PlacePointArm,
-} from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
+import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
+import { recordRoughSql } from '../../db/placePins.js';
+import { componentRecordAskedSql } from '../../db/readerPredicates.js';
 
 const UNESCO_SOURCE_ID = 1;
 /** Points are asked about in cells of this many degrees: one box per cell. */
@@ -89,17 +90,17 @@ export interface ComponentItemReport {
 export interface FinderOptions {
   hooks: QueryHooks;
   /**
-   * One site's components only (#1429): its own areas asked about, its own points
-   * written and cleared. Every rule is the whole pass's; the classes a site is
+   * One site's components only (#1429): the ones in it and the ones it answers
+   * for (`recordAnswererSql`) asked about, written and cleared. Every rule is the whole pass's; the classes a site is
    * judged by are still learned from the whole catalogue's resolved components.
    */
   siteId?: number;
   /**
-   * These points only (#1805): the components a run has just created without an
-   * item, searched as the run's own step. Every rule is the whole pass's, as
-   * for one site.
+   * These component records only (#1805): the components a run has just
+   * created without an item, searched as the run's own step. Every rule is the
+   * whole pass's, as for one site.
    */
-  pointIds?: readonly number[];
+  recordIds?: readonly number[];
   /** When false, nothing is written: the matches are returned, for measuring the rules. */
   write: boolean;
   /** A step of the pass begins (`STEP`): its sentence, and how many items or areas it has to read. */
@@ -120,84 +121,69 @@ const STEP = {
 export const FINDER_STEPS = Object.keys(STEP).length;
 
 /**
- * A point the World Heritage list gives (`$1` is its source): one a World
- * Heritage membership places, or one no membership places, as every point was
- * before the placements (ADR-0084). A point another kind added to the place —
- * Places of worship's own point on Aachen Cathedral — is that source's, not a
- * component: it carries its item as its reference already, and read as a
- * component it was offered the cathedral's pipe organs.
+ * The components no item records and no curator has claimed one for: the
+ * records of World Heritage components (a part's in its site, or a site's of
+ * its own list line, ADR-0200) that carry the list's reference and are asked
+ * about (`componentRecordAskedSql`), each with the site's own World Heritage
+ * membership (`$1` is its source), whose items the site's parts name. A
+ * component is matched by the list's name for it and placed where its place
+ * stands, a site's own line where the list put it. Each says whether it stands
+ * for its whole site (`stands_for_whole_site` in the schema): a site of one
+ * standing component, a component carrying the site's own reference, or one
+ * named like the site, is the site's own item, and anything near it is a
+ * building inside rather than the place.
  */
-const listsPoint = (alias: string) => `(EXISTS (SELECT 1 FROM experience_location_placements pl
-                    JOIN source_records pm ON pm.id = pl.membership_id
-                   WHERE pl.location_id = ${alias}.id AND pm.source_id = $1)
-               OR NOT EXISTS (SELECT 1 FROM experience_location_placements any_placement
-                   WHERE any_placement.location_id = ${alias}.id))`;
+const COMPONENT_RECORDS = `
+  SELECT rec.id, COALESCE(rec.reported_name, pl.name) AS name,
+         ST_Y(at.location) AS lat, ST_X(at.location) AS lon,
+         ${recordRoughSql('rec', 'pl')} IS NOT NULL AS approximate,
+         rec.whole_id AS experience_id, ${recordAnswererSql('rec')} AS answerer_id,
+         rec.external_id AS external_ref, m.wikidata_items,
+         stands_for_whole_site(COALESCE(rec.reported_name, pl.name), rec.external_id, site.name, m.external_id,
+           (SELECT count(*)::int FROM ${MEMBERSHIPS} s
+             WHERE s.whole_id = rec.whole_id AND ${componentRecordSql('s')} AND s.missing_since IS NULL)) AS whole_site
+    FROM ${MEMBERSHIPS} rec
+    JOIN experiences pl ON pl.id = rec.experience_id
+    JOIN experiences site ON site.id = rec.whole_id
+    JOIN ${MEMBERSHIPS} m ON ${siteMembershipSql('m', 'rec')}
+   CROSS JOIN LATERAL (SELECT CASE WHEN rec.whole_id = rec.experience_id
+                                   THEN COALESCE(rec.reported_location, pl.location)
+                                   ELSE COALESCE(pl.location, rec.reported_location) END AS location) at
+   WHERE ${componentRecordSql('rec')} AND ${componentRecordAskedSql('rec', 'pl')}
+     AND rec.external_id IS NOT NULL
+     AND rec.wikidata_items[1] IS NULL AND NOT ${claimedSql('rec', 'wikidata_items')}
+     AND m.source_id = $1`;
 
 /**
- * One arm of the points a World Heritage site shows (ADR-0100): its own, and
- * its parts' — the Temple of Karnak is read as a component of Ancient Thebes,
- * and the site's standing points count it. Only the points the list gives
- * (`listsPoint`) are counted, and each read point says whether it is one
- * (`listed`), so another kind's point neither stands as a component nor makes
- * a one-point site look like two, while a proposal an earlier pass made for
- * it can still be cleared.
+ * The components to search, less the ones that stand for their whole site.
+ * `clearedIds` are the records the pass answers for without searching them,
+ * the whole-site ones, whose open proposals from an earlier pass are cleared.
+ * A site's pass reads the components in it and the ones it answers for.
  */
-function sitePointsArm({ from, placeId }: PlacePointArm): string {
-  return `SELECT el.id, el.name, ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
-            ${pointRoughSql('el')} IS NOT NULL AS approximate,
-            ${placeId} AS experience_id, el.external_ref, m.wikidata_items,
-            ${listsPoint('el')} AS listed,
-            stands_for_whole_site(el.name, el.external_ref, e.name, m.external_id,
-              (SELECT count(*)::int FROM ${pointsShownSql(placeId, 's')}
-                WHERE s.missing_since IS NULL AND s.merged_into_id IS NULL AND ${listsPoint('s')})) AS whole_site
-       FROM ${from}
-       JOIN source_records m ON m.experience_id = ${placeId} AND m.source_id = $1
-      WHERE ${pointItemSql('el')} IS NULL
-        AND el.external_ref IS NOT NULL
-        AND el.missing_since IS NULL
-        AND el.merged_into_id IS NULL
-        AND NOT ${pointItemClaimedSql('el')}`;
-}
-
-/**
- * The components no item records and no curator has claimed one for, less the
- * ones that stand for their whole site (`stands_for_whole_site` in the schema):
- * a site of one point, a point carrying the site's own reference, or a point
- * named like the site, is the site's own item, and anything
- * near it is a building inside rather than the place. `clearedIds` are the
- * points the pass answers for without searching them: those whole-site
- * points, and the points another kind gives the place, whose open proposals
- * from an earlier pass are cleared (the Aachen organ, offered before
- * `listsPoint`).
- */
-async function readPoints(siteId?: number, pointIds?: readonly number[]): Promise<{ points: PointRow[]; wholeSites: number; clearedIds: number[] }> {
+async function readRecords(siteId?: number, recordIds?: readonly number[]): Promise<{ points: PointRow[]; wholeSites: number; clearedIds: number[] }> {
   const result = await pool.query<{
-    id: number; name: string | null; lat: number; lon: number; approximate: boolean; experience_id: number; external_ref: string;
-    wikidata_items: string[] | null; whole_site: boolean; listed: boolean;
-  }>(
-    overPlacePoints(sitePointsArm),
-    [UNESCO_SOURCE_ID],
-  );
-  const only = pointIds === undefined ? null : new Set(pointIds);
-  const rows = result.rows.filter(row => (siteId === undefined || row.experience_id === siteId) && (only === null || only.has(row.id)));
-  const listed = rows.filter(row => row.listed);
-  const points: PointRow[] = listed.filter(row => !row.whole_site).map(row => ({
-    locationId: row.id, name: row.name, lat: row.lat, lon: row.lon, approximate: row.approximate,
+    id: number; name: string | null; lat: number | null; lon: number | null; approximate: boolean; experience_id: number;
+    answerer_id: number; external_ref: string; wikidata_items: string[] | null; whole_site: boolean;
+  }>(COMPONENT_RECORDS, [UNESCO_SOURCE_ID]);
+  const only = recordIds === undefined ? null : new Set(recordIds);
+  const rows = result.rows.filter(row =>
+    (siteId === undefined || row.experience_id === siteId || row.answerer_id === siteId) && (only === null || only.has(row.id)));
+  // A component with no coordinate at all has nowhere to be searched near.
+  const placed = rows.filter((row): row is typeof row & { lat: number; lon: number } => row.lat !== null && row.lon !== null);
+  const points: PointRow[] = placed.filter(row => !row.whole_site).map(row => ({
+    recordId: row.id, name: row.name, lat: row.lat, lon: row.lon, approximate: row.approximate,
     experienceId: row.experience_id, siteItems: row.wikidata_items ?? [], externalRef: row.external_ref,
   }));
-  const wholeSiteIds = listed.filter(row => row.whole_site).map(row => row.id);
-  const othersIds = rows.filter(row => !row.listed).map(row => row.id);
-  return { points, wholeSites: wholeSiteIds.length, clearedIds: [...wholeSiteIds, ...othersIds] };
+  const wholeSiteIds = rows.filter(row => row.whole_site).map(row => row.id);
+  return { points, wholeSites: wholeSiteIds.length, clearedIds: wholeSiteIds };
 }
 
 /** The items components already are, per site: what the site's kind is learned from, and what is never proposed again. */
 async function readResolved(): Promise<Map<number, string[]>> {
   const result = await pool.query<{ experience_id: number; wikidata_item: string }>(
-    // Under every place that shows the point, so a part's item is its site's too (ADR-0100).
-    `SELECT pp.place_id AS experience_id, ${pointItemSql('el')} AS wikidata_item
-       FROM ${placePointsSql()} pp
-       JOIN experience_locations el ON el.id = pp.location_id
-      WHERE ${pointItemSql('el')} IS NOT NULL AND el.merged_into_id IS NULL`,
+    `SELECT rec.whole_id AS experience_id, rec.wikidata_items[1] AS wikidata_item
+       FROM ${MEMBERSHIPS} rec
+      WHERE ${componentRecordSql('rec')} AND rec.wikidata_items[1] IS NOT NULL`,
   );
   const bySite = new Map<number, string[]>();
   for (const row of result.rows) bySite.set(row.experience_id, [...(bySite.get(row.experience_id) ?? []), row.wikidata_item]);
@@ -205,11 +191,11 @@ async function readResolved(): Promise<Map<number, string[]>> {
 }
 
 async function readRefused(): Promise<Map<number, Set<string>>> {
-  const result = await pool.query<{ location_id: number; wikidata_item: string }>(
-    `SELECT location_id, wikidata_item FROM experience_component_item_proposals WHERE answer = 'refused'`,
+  const result = await pool.query<{ record_id: number; wikidata_item: string }>(
+    `SELECT record_id, wikidata_item FROM experience_component_item_proposals WHERE answer = 'refused'`,
   );
   const refused = new Map<number, Set<string>>();
-  for (const row of result.rows) refused.set(row.location_id, (refused.get(row.location_id) ?? new Set()).add(row.wikidata_item));
+  for (const row of result.rows) refused.set(row.record_id, (refused.get(row.record_id) ?? new Set()).add(row.wikidata_item));
   return refused;
 }
 
@@ -249,11 +235,11 @@ function boxOf(points: readonly PointRow[]): Box {
 async function coded(
   proposals: ComponentMatch[], points: readonly PointRow[], hooks: QueryHooks, onStep: OnStep | undefined,
 ): Promise<ComponentMatch[]> {
-  const siteOf = new Map(points.map(p => [p.locationId, p.experienceId]));
+  const siteOf = new Map(points.map(p => [p.recordId, p.experienceId]));
   const items = [...new Set(proposals.map(m => m.item))];
   onStep?.(STEP.codes, `Reading the register codes of ${items.length} candidate items`, items.length);
   const codes = await registerCodesOf(items, hooks);
-  return withRegisterCodes(proposals, codes, locationId => siteOf.get(locationId) ?? 0);
+  return withRegisterCodes(proposals, codes, recordId => siteOf.get(recordId) ?? 0);
 }
 
 /** One proposal per item: an item two components could be is offered for the one it matches better. */
@@ -279,10 +265,10 @@ async function searchNear(
   const nearOf = new Map<number, CandidateItem[]>();
   const cells = cellsOf(unmatched);
   onStep?.(STEP.near, `Looking near ${unmatched.length} points, ${cells.length} areas`, cells.length);
-  const classes = [...new Set(unmatched.flatMap(p => [...admitted.get(p.locationId)!]))];
+  const classes = [...new Set(unmatched.flatMap(p => [...admitted.get(p.recordId)!]))];
   const inBoxes = await itemsInBoxes(cells.map(boxOf), classes, hooks);
   cells.forEach((cell, index) => {
-    for (const point of cell) nearOf.set(point.locationId, keep(point, inBoxes.get(index) ?? []));
+    for (const point of cell) nearOf.set(point.recordId, keep(point, inBoxes.get(index) ?? []));
   });
   return nearOf;
 }
@@ -345,7 +331,7 @@ function chooseNear(
   const chosen: ComponentMatch[] = [];
   let atTheComponent = 0;
   for (const point of points) {
-    const ofKind = ofKindOf.get(point.locationId)!;
+    const ofKind = ofKindOf.get(point.recordId)!;
     const fallingBack = fallsBack(point);
     const { candidates, setAside } = fallingBack ? atThePoint(point, ofKind, places, notOffered) : { candidates: ofKind, setAside: 0 };
     atTheComponent += setAside;
@@ -356,8 +342,8 @@ function chooseNear(
     const byPlaceName = fallingBack
       ? candidates.filter(c => !museums.has(c.item) && (byTownAlone.has(c.item) || namesMoreThanTheTown(point, c)))
       : candidates;
-    const match = bestMatch(point, candidates, 'near', refused.get(point.locationId))
-      ?? bestMatch(point, byPlaceName, 'toponym', refused.get(point.locationId));
+    const match = bestMatch(point, candidates, 'near', refused.get(point.recordId))
+      ?? bestMatch(point, byPlaceName, 'toponym', refused.get(point.recordId));
     if (match) chosen.push(match);
   }
   return { chosen, atTheComponent };
@@ -376,9 +362,9 @@ async function placesNear(
   fallingBack: readonly PointRow[], ofKindOf: Map<number, CandidateItem[]>, refused: Map<number, Set<string>>,
   nearOf: Map<number, CandidateItem[]>, hooks: QueryHooks, onStep: OnStep | undefined,
 ): Promise<{ places: Map<string, StandingPlace[]>; settledPlaces: Set<string>; museumPlaces: Set<string> }> {
-  const contenders = new Map(fallingBack.filter(p => nearOf.has(p.locationId)).map(p => [p.locationId,
-    ofKindOf.get(p.locationId)!.filter(c => (['near', 'toponym'] as const)
-      .some(basis => bestMatch(p, [c], basis, refused.get(p.locationId)) !== null))]));
+  const contenders = new Map(fallingBack.filter(p => nearOf.has(p.recordId)).map(p => [p.recordId,
+    ofKindOf.get(p.recordId)!.filter(c => (['near', 'toponym'] as const)
+      .some(basis => bestMatch(p, [c], basis, refused.get(p.recordId)) !== null))]));
   const items = [...new Set([...contenders.values()].flat().map(c => c.item))];
   if (items.length === 0) return { places: new Map(), settledPlaces: new Set(), museumPlaces: new Set() };
   onStep?.(STEP.places, `Reading where ${items.length} near candidates stand`, items.length);
@@ -388,8 +374,8 @@ async function placesNear(
   // village. Asked of the same class tree as the candidates are, and only of
   // the places that could be offered: those a set-aside contender stands in
   // that are named like its component.
-  const offerable = [...new Set([...contenders].flatMap(([locationId, theirs]) => {
-    const point = fallingBack.find(p => p.locationId === locationId)!;
+  const offerable = [...new Set([...contenders].flatMap(([recordId, theirs]) => {
+    const point = fallingBack.find(p => p.recordId === recordId)!;
     return theirs.flatMap(c => {
       const own = places.get(c.item) ?? [];
       if (!standsAtTheComponent(point, c, own.flatMap(place => place.names))) return [];
@@ -423,26 +409,26 @@ function claimsAnotherSite(candidate: CandidateItem, point: PointRow): boolean {
 }
 
 /**
- * Replaces the open proposals of the points this pass answered for with what it found.
+ * Replaces the open proposals of the components this pass answered for with what it found.
  * An answered proposal is kept: a refusal is what keeps a candidate from coming
- * back, and an acceptance has already recorded its item on the point. A candidate
+ * back, and an acceptance has already recorded its item on the component's record. A candidate
  * a curator took back (#1336) is open and marked: found again, it takes the
  * pass's measures and keeps its mark; not found, it goes the way every open
  * candidate the pass does not find goes.
  */
 async function writeProposals(
-  locationIds: readonly number[], matches: readonly ComponentMatch[],
+  recordIds: readonly number[], matches: readonly ComponentMatch[],
 ): Promise<void> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
     await client.query(
       `DELETE FROM experience_component_item_proposals p
-        WHERE p.answer IS NULL AND p.location_id = ANY($1::int[])
+        WHERE p.answer IS NULL AND p.record_id = ANY($1::int[])
           AND (p.taken_back_at IS NULL
-               OR NOT EXISTS (SELECT 1 FROM unnest($2::int[], $3::text[]) AS f(location_id, item)
-                               WHERE f.location_id = p.location_id AND f.item = p.wikidata_item))`,
-      [locationIds, matches.map(m => m.locationId), matches.map(m => m.item)],
+               OR NOT EXISTS (SELECT 1 FROM unnest($2::int[], $3::text[]) AS f(record_id, item)
+                               WHERE f.record_id = p.record_id AND f.item = p.wikidata_item))`,
+      [recordIds, matches.map(m => m.recordId), matches.map(m => m.item)],
     );
     // With the item's coordinate nearest the point, so the card can show the
     // candidate beside the component; none where the item states no coordinate.
@@ -450,22 +436,22 @@ async function writeProposals(
     // and marked open ones, rewritten with the mark kept.
     await client.query(
       `INSERT INTO experience_component_item_proposals AS p
-              (location_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location,
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location,
                register_code, register_disagrees)
-       SELECT m.location_id, m.item, m.label, m.distance_m, m.similarity, m.exact, m.basis,
+       SELECT m.record_id, m.item, m.label, m.distance_m, m.similarity, m.exact, m.basis,
               CASE WHEN m.lon IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(m.lon, m.lat), 4326) END,
               m.register_code, m.register_disagrees
          FROM unnest($1::int[], $2::text[], $3::text[], $4::int[], $5::real[], $6::bool[], $7::text[],
                      $8::float8[], $9::float8[], $10::text[], $11::bool[])
-              AS m(location_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees)
-       ON CONFLICT (location_id, wikidata_item) DO UPDATE
+              AS m(record_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees)
+       ON CONFLICT (record_id, wikidata_item) DO UPDATE
           SET item_label = EXCLUDED.item_label, distance_m = EXCLUDED.distance_m,
               name_similarity = EXCLUDED.name_similarity, exact = EXCLUDED.exact, basis = EXCLUDED.basis,
               item_location = EXCLUDED.item_location, register_code = EXCLUDED.register_code,
               register_disagrees = EXCLUDED.register_disagrees, proposed_at = NOW()
         WHERE p.answer IS NULL`,
       [
-        matches.map(m => m.locationId), matches.map(m => m.item), matches.map(m => m.label),
+        matches.map(m => m.recordId), matches.map(m => m.item), matches.map(m => m.label),
         matches.map(m => m.distanceM), matches.map(m => m.similarity), matches.map(m => m.exact), matches.map(m => m.basis),
         matches.map(m => m.itemLon), matches.map(m => m.itemLat),
         matches.map(m => m.registerCode ?? null), matches.map(m => m.registerDisagrees ?? false),
@@ -500,7 +486,7 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   let queries = 0;
   const counted: QueryHooks = { ...hooks, onQuery: () => { queries += 1; hooks.onQuery?.(); } };
 
-  const [{ points, wholeSites, clearedIds }, resolved, refused] = await Promise.all([readPoints(options.siteId, options.pointIds), readResolved(), readRefused()]);
+  const [{ points, wholeSites, clearedIds }, resolved, refused] = await Promise.all([readRecords(options.siteId, options.recordIds), readResolved(), readRefused()]);
   const taken = new Set([...resolved.values()].flat());
   const labels = new Map<string, ItemLabels>();
   /** The candidates of one point that are free and close enough to be read. */
@@ -519,13 +505,13 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   onStep?.(STEP.parts, `Reading the parts ${siteItems.length} site items name`, siteItems.length);
   const parts = await partsOfSites(siteItems, counted);
   const partsNear = new Map(points.map(p => [
-    p.locationId, reachable(p, p.siteItems.flatMap(item => parts.get(item) ?? []).filter(c => !claimsAnotherSite(c, p)), SAME_NAME_RADIUS_M),
+    p.recordId, reachable(p, p.siteItems.flatMap(item => parts.get(item) ?? []).filter(c => !claimsAnotherSite(c, p)), SAME_NAME_RADIUS_M),
   ]));
   await readLabels(STEP.partNames, partsNear.values());
   const matches: ComponentMatch[] = [];
   const unmatched: PointRow[] = [];
   for (const point of points) {
-    const match = bestMatch(point, named(partsNear.get(point.locationId)!), 'part_of', refused.get(point.locationId));
+    const match = bestMatch(point, named(partsNear.get(point.recordId)!), 'part_of', refused.get(point.recordId));
     if (match) matches.push(match); else unmatched.push(point);
   }
 
@@ -540,20 +526,20 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   const neverByTheCatalogue = await classesUnder([...catalogue], Object.keys(NEVER_BY_THE_CATALOGUE), counted);
   const fallsBack = (p: PointRow) => (bySite.get(p.experienceId)?.size ?? 0) === 0;
   const admitted = new Map(unmatched.map(p =>
-    [p.locationId, admittedClasses(bySite.get(p.experienceId) ?? new Set(), catalogue, catalogueKinds, neverByTheCatalogue)]));
+    [p.recordId, admittedClasses(bySite.get(p.experienceId) ?? new Set(), catalogue, catalogueKinds, neverByTheCatalogue)]));
   const nearOf = await searchNear(unmatched, admitted, counted, onStep, (point, items) =>
-    reachable(point, items.filter(c => (c.classes ?? []).some(k => admitted.get(point.locationId)!.has(k))), NEAR_SAME_NAME_RADIUS_M));
+    reachable(point, items.filter(c => (c.classes ?? []).some(k => admitted.get(point.recordId)!.has(k))), NEAR_SAME_NAME_RADIUS_M));
   const { settled, settlementKinds, museums, byTownAlone } = await settlementsNear(nearOf, admitted, counted, onStep);
   await readLabels(STEP.nearNames, nearOf.values());
   let settlements = 0;
   const ofKindOf = new Map<number, CandidateItem[]>();
   for (const point of unmatched) {
-    const ownClasses = admitted.get(point.locationId)!;
+    const ownClasses = admitted.get(point.recordId)!;
     const siteAdmits = [...ownClasses].some(c => settlementKinds.has(c));
-    const candidates = named(nearOf.get(point.locationId) ?? []);
+    const candidates = named(nearOf.get(point.recordId) ?? []);
     const ofKind = candidates.filter(c => ofTheSitesKind(c, ownClasses, settled.has(c.item), siteAdmits));
     settlements += candidates.length - ofKind.length;
-    ofKindOf.set(point.locationId, ofKind);
+    ofKindOf.set(point.recordId, ofKind);
   }
   const { places, settledPlaces, museumPlaces } = await placesNear(unmatched.filter(fallsBack), ofKindOf, refused, nearOf, counted, onStep);
   const { chosen, atTheComponent } = chooseNear(
@@ -564,19 +550,19 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   // The third door, beside the others' answers rather than instead of them (#1394).
   onStep?.(STEP.numbered, 'Reading the items that carry a component\'s number under another inscription', 1);
   const byKey = byComponentKey(await componentNumbers(counted));
-  const numberedOf = new Map(points.map(p => [p.locationId, reachable(p, numberedFor(p, byKey), SAME_NAME_RADIUS_M)]));
+  const numberedOf = new Map(points.map(p => [p.recordId, reachable(p, numberedFor(p, byKey), SAME_NAME_RADIUS_M)]));
   await readLabels(STEP.numberedNames, numberedOf.values());
   for (const point of points) {
-    matches.push(...numberedMatches(point, named(numberedOf.get(point.locationId)!), refused.get(point.locationId)));
+    matches.push(...numberedMatches(point, named(numberedOf.get(point.recordId)!), refused.get(point.recordId)));
   }
 
   const proposals = await coded(onePerItem(matches), points, counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
-  // point it read: what an earlier pass proposed and this one does not find
-  // is cleared. A point that stands for its whole site, and a point another
-  // kind gives the place, are answered for too: nothing is proposed for them.
+  // component it read: what an earlier pass proposed and this one does not
+  // find is cleared. A component that stands for its whole site is answered
+  // for too: nothing is proposed for it.
   if (options.write && !hooks.isCancelled?.()) {
-    await writeProposals([...points.map(p => p.locationId), ...clearedIds], proposals);
+    await writeProposals([...points.map(p => p.recordId), ...clearedIds], proposals);
   }
   return {
     matches: proposals,
