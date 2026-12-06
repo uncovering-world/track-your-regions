@@ -135,6 +135,21 @@ export const assignExperienceBodySchema = z.object({
 });
 
 /**
+ * A curator's answer about a hand placement whose region an edit changed
+ * (ADR-0219 decision 7): keep it in the region it moved to, put it in one of
+ * the regions offered, or leave it out of that world view. `regionId` is the
+ * region the placement is on as the card showed it.
+ */
+export const handPlacementAnswerBodySchema = z.object({
+  regionId: bodyRowIdSchema,
+  answer: z.enum(['keep', 'move', 'leave_out']),
+  toRegionId: bodyRowIdSchema.optional().describe('The region offered, for `move` only.'),
+}).refine((body) => (body.answer === 'move') === (body.toRegionId !== undefined), {
+  message: 'A region is named for a move, and only for a move',
+  path: ['toRegionId'],
+});
+
+/**
  * A curator takes a published place out of one of its kinds from the place's
  * card (#2022), with no question asked: the membership named, why, and the
  * region the curator has open.

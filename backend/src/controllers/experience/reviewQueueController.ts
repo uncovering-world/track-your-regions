@@ -34,6 +34,7 @@ import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 import { queryPinQuestions } from './reviewQueuePinQuestions.js';
 import { queryVisitQuestions } from './reviewQueueVisitQuestions.js';
 import { queryHeldPeriods } from './heldPeriods.js';
+import { queryHandPlacements } from './handPlacements.js';
 import { queryTimeProposals } from './timeProposals.js';
 import { queryFindSites } from './reviewQueueFindSites.js';
 import { queryApproximatePoints } from './reviewQueueApproximatePoints.js';
@@ -541,6 +542,10 @@ export async function getReviewQueue(
   const timeProposalsRead = hydrate(timeProposalsIds, () => queryTimeProposals(
     timeProposalsIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
+  // A hand placement an edit of a world view moved (#2652), one card per
+  // placement the curator may answer, scoped per row as the keys phase is.
+  const handPlacementsIds = idsOf('hand-placements');
+  const handPlacementsRead = hydrate(handPlacementsIds, () => queryHandPlacements(handPlacementsIds, { userId, isAdmin }));
 
   // What counts as `arrival`: the reasoning is on `arrivalOpenSql`
   // (`reviewQueuePredicates.ts`).
@@ -665,12 +670,12 @@ export async function getReviewQueue(
   // Every page's cards at once: each kind's statement is its own (#2719).
   const [
     missing, refused, conflicts, sources, componentItems, mergeProposals, pinQuestions, visitQuestions,
-    approximatePoints, approximateUnhinted, findSites, heldPeriods, timeProposals, arrivals, held, contents,
-    withdrawn,
+    approximatePoints, approximateUnhinted, findSites, heldPeriods, timeProposals, handPlacements, arrivals, held,
+    contents, withdrawn,
   ] = await Promise.all([
     missingRead, refusedRead, conflictsRead, sourcesRead, componentItemsRead, mergeProposalsRead,
     pinQuestionsRead, visitQuestionsRead, approximatePointsRead, approximateUnhintedRead, findSitesRead,
-    heldPeriodsRead, timeProposalsRead, arrivalsRead, heldRead, contentsRead, withdrawnRead,
+    heldPeriodsRead, timeProposalsRead, handPlacementsRead, arrivalsRead, heldRead, contentsRead, withdrawnRead,
   ]);
 
   const keptOutPage = paged(keptOut.rows);
@@ -695,6 +700,7 @@ export async function getReviewQueue(
     visitQuestions: cards(visitQuestions),
     heldPeriods: cards(heldPeriods),
     timeProposals: cards(timeProposals),
+    handPlacements: cards(handPlacements),
     approximatePoints: cards(approximatePoints),
     approximateUnhinted: cards(approximateUnhinted),
     findSites: cards(findSites),
@@ -738,7 +744,7 @@ export async function getReviewQueue(
 /** Every list of cards the page answers, each of which carries `crowding`. */
 const QUEUE_CARD_LISTS = [
   'missing', 'refused', 'keptOut', 'conflicts', 'sources', 'componentItems', 'mergeProposals', 'pinQuestions',
-  'visitQuestions', 'heldPeriods', 'timeProposals', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held',
+  'visitQuestions', 'heldPeriods', 'timeProposals', 'handPlacements', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held',
   'contents', 'withdrawn',
   'answeredWithdrawals', 'refusedParts',
 ] as const;

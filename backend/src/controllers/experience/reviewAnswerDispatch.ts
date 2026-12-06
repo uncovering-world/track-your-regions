@@ -26,6 +26,7 @@
  * | find-sites | refused: where a find comes from is read one find at a time | refused, the same | — |
  * | held-periods | refused: a place's dates are read off its card, one list at a time | refused, the same | — |
  * | time-proposals | refused: a closure's end or a season's months is completed on its card | refused, the same | — |
+ * | hand-placements | refused: where a record goes is a region chosen on its card | refused, the same | — |
  * | refused | keep it out (confirm, unpinned) | put it back for now (override, unpinned; publishes an arrival) | — |
  * | missing | former: delisted, still there | the object stays: false alarm | no longer exists |
  * | missing, one kind (#1264) | no longer that kind (former, or out of the kind) | it stays in the kind | — |
@@ -143,6 +144,8 @@ export async function answerRow(
     // A closure's end or a season's months is a curator's completion of what
     // OpenStreetMap says, read on its card (#2649).
     case 'time-proposals': return refused(409, 'A closure or a season is answered on its card, one proposal at a time');
+    // Where a hand-placed record goes is a region a curator picks on its card (#2652).
+    case 'hand-placements': return refused(409, 'Where a record goes is answered on its card, one placement at a time');
     case 'refused': return answerRefused(who, answer);
     case 'missing': return answerMissing(who, answer);
     case 'withdrawn': return answerWithdrawn(who, answer);

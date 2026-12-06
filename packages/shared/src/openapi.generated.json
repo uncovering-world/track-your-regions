@@ -13328,6 +13328,66 @@
         }
       }
     },
+    "/api/experiences/{id}/hand-placements": {
+      "post": {
+        "operationId": "postExperiencesByIdHandPlacements",
+        "summary": "Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandPlacementAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HandPlacementAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/edit": {
       "patch": {
         "operationId": "patchExperiencesByIdEdit",
@@ -31072,6 +31132,307 @@
           "membershipId"
         ]
       },
+      "HandPlacement": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The region the placement is on now, S: what \"Keep it in\" keeps."
+          },
+          "regionName": {
+            "type": "string"
+          },
+          "worldViewName": {
+            "type": "string",
+            "description": "The world view of the region."
+          },
+          "placedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "When a curator placed the record by hand."
+          },
+          "addedByCurator": {
+            "type": "boolean",
+            "description": "The record itself was added by a curator, not brought by a source (`experiences.is_manual`)."
+          },
+          "formerRegionName": {
+            "type": "string",
+            "description": "The region it was placed in: \"Senegal\"."
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "act": {
+                    "type": "string",
+                    "enum": [
+                      "deleted",
+                      "merged",
+                      "flattened",
+                      "pruned",
+                      "split",
+                      "gained_children",
+                      "view_replaced",
+                      "closed"
+                    ]
+                  },
+                  "decidedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                },
+                "required": [
+                  "act",
+                  "decidedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The edit that moved it, by an admin; null where the region stayed and its drawn outline changed."
+          },
+          "formerHolds": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The divisions' names, alphabetical, at most twelve."
+              },
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "description": "Their ids, in the order of `names`: two divisions may share a name."
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "How many divisions it holds in all."
+              }
+            },
+            "required": [
+              "names",
+              "ids",
+              "total"
+            ],
+            "additionalProperties": false,
+            "description": "What the former region held when the edit was made; none for a region drawn by hand."
+          },
+          "nowHolds": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The divisions' names, alphabetical, at most twelve."
+              },
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "description": "Their ids, in the order of `names`: two divisions may share a name."
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "How many divisions it holds in all."
+              },
+              "added": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "description": "The ids of those the former region did not hold."
+              }
+            },
+            "required": [
+              "names",
+              "ids",
+              "total",
+              "added"
+            ],
+            "additionalProperties": false,
+            "description": "What the region it is on holds now."
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "holds": {
+                  "type": "object",
+                  "properties": {
+                    "names": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The divisions' names, alphabetical, at most twelve."
+                    },
+                    "ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "description": "Their ids, in the order of `names`: two divisions may share a name."
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "How many divisions it holds in all."
+                    }
+                  },
+                  "required": [
+                    "names",
+                    "ids",
+                    "total"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Its regions' names and ids where it has any, else its divisions'."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "holds"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The regions offered instead: those under it, then those above it, each one that holds ground now and that the curator may place the record in."
+          },
+          "otherViews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "worldViewName": {
+                  "type": "string"
+                },
+                "regionId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "regionName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "worldViewName",
+                "regionId",
+                "regionName"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Where every other world view lists the record now, the smallest region in each that still holds it, neither removed from nor refused there; kept until the answer, which may change it."
+          }
+        },
+        "required": [
+          "regionId",
+          "regionName",
+          "worldViewName",
+          "placedAt",
+          "addedByCurator",
+          "formerRegionName",
+          "change",
+          "formerHolds",
+          "nowHolds",
+          "offers",
+          "otherViews"
+        ],
+        "additionalProperties": false,
+        "description": "A hand placement whose region an edit changed, asked of a curator (ADR-0219 decisions 6 and 7)."
+      },
+      "HandPlacementAnswerBody": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "move",
+              "leave_out"
+            ]
+          },
+          "toRegionId": {
+            "description": "The region offered, for `move` only.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "regionId",
+          "answer"
+        ]
+      },
+      "HandPlacementAnswered": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where readers find the record in the asked view after the answer: the region kept or moved to; on Leave out, the asked region where its own ground still puts it there, else null."
+          }
+        },
+        "required": [
+          "experienceId",
+          "regionId"
+        ],
+        "additionalProperties": false,
+        "description": "A hand placement answered."
+      },
       "HealthStatus": {
         "type": "object",
         "properties": {
@@ -40631,6 +40992,7 @@
                     "find-sites",
                     "held-periods",
                     "time-proposals",
+                    "hand-placements",
                     "arrival",
                     "held",
                     "contents"
@@ -40847,7 +41209,8 @@
           "approximate-unhinted",
           "find-sites",
           "held-periods",
-          "time-proposals"
+          "time-proposals",
+          "hand-placements"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -43198,7 +43561,8 @@
                     "approximate-unhinted",
                     "find-sites",
                     "held-periods",
-                    "time-proposals"
+                    "time-proposals",
+                    "hand-placements"
                   ]
                 },
                 "id": {
@@ -43598,6 +43962,13 @@
             },
             "description": "Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649)."
           },
+          "handPlacements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Hand placements whose region an edit of a world view changed, asked where they go (#2652)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -43777,6 +44148,7 @@
           "visitQuestions",
           "heldPeriods",
           "timeProposals",
+          "handPlacements",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -43869,7 +44241,8 @@
               "approximate-unhinted",
               "find-sites",
               "held-periods",
-              "time-proposals"
+              "time-proposals",
+              "hand-placements"
             ]
           },
           "membership_id": {
@@ -44561,6 +44934,17 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/TimeProposal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hand_placement": {
+            "description": "`hand-placements` items only (#2652): one card per placement asked about.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HandPlacement"
               },
               {
                 "type": "null"
