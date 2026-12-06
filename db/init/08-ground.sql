@@ -245,53 +245,95 @@ LANGUAGE sql STABLE AS $$
     FROM said, made
 $$;
 
--- Class (b): the OpenStreetMap area that names a part of a serial site by both its component's
--- reference and its own Wikidata item (ADR-0242), read on the part's record in its whole, the first
--- whole's where it is a part of two. Two ids agreeing are the part, wherever the list put it:
--- Thessaloniki's Panagia Chalkeon, 1.5 km from the list's point, is way 50445383. NULL where no such
--- outline is held, or where the one held is a curator's kept outline the layer no longer reads
--- (missing_since): it names the part no longer. PL/pgSQL, so record_geometries, made further down
--- this file, is read at call time.
-CREATE OR REPLACE FUNCTION part_named_outline(place integer) RETURNS geometry
+-- Class (b): the outline a part of a serial site holds of its own (ADR-0242 decision 2), read on its
+-- record in its whole, the objects it was read from, and whether those name the part by both its
+-- component's reference and its own Wikidata item (tier 1, named). A named outline comes first, then
+-- the first whole's, where the part is a part of two. NULL where none is held, or where the one held is
+-- a curator's kept outline the layer no longer reads (missing_since): it names the part no longer.
+-- PL/pgSQL, so record_geometries, made further down this file, is read at call time.
+CREATE OR REPLACE FUNCTION part_own_outline(place integer, OUT outline geometry, OUT named boolean,
+                                            OUT objects text[])
 LANGUAGE plpgsql STABLE AS $$
 BEGIN
-  RETURN (SELECT g.geom
-            FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
-           WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place
-             AND g.tag_read LIKE 'ref:whc=% wikidata=%' AND g.missing_since IS NULL
-           ORDER BY r.whole_id
-           LIMIT 1);
+  SELECT g.geom, coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false), g.object_refs
+    INTO outline, named, objects
+    FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
+   WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND g.missing_since IS NULL
+   ORDER BY coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false) DESC, r.whole_id
+   LIMIT 1;
 END;
 $$;
 
--- Class (b): the point a part of a serial site stands at where an OpenStreetMap area names it by both
--- its component's reference and its own item (part_named_outline()): a point on that outline.
-CREATE OR REPLACE FUNCTION part_named_point(place integer) RETURNS geometry
+-- Class (b): where a part of a serial site stands (ADR-0242 decision 3, ADR-0244), the one rule both
+-- writers of its coordinate read: the follower of the site's list (partFollowsSql) and a kind's run
+-- (partNamedGround.ts). here is the point it stands at otherwise, the list's point or the coordinate the
+-- run writes; seen is the run's own view where it differs, as a kind's record on a church's walls
+-- beside the list's point the place keeps. A part with no outline of its own stands here. One with
+-- an outline stands here where that lies on it, else at seen where that does (within 10 m,
+-- LOCATION_UNCHANGED_METERS of @tyr/shared/moves: a nearer point is no move); else on it, at a point on
+-- the surface of its piece nearest those points (on_outline), where the object names the part by
+-- both ids, at any distance, or where it lies within 500 m of one of those points: Nereditsa's church
+-- stands on its walls, 985 m from the list's point and 17 m from its Places of worship record's. Past
+-- that only one id names the object, and the part stays here: far, a question for a person (the
+-- check part-outline-held), with both points and the distance between them (metres). Binarowa's
+-- church, which OpenStreetMap tags with the site's number and its item, lies 907 m from the list's
+-- point and 592 m from its item's. A curator's coordinate is asked before this, by each writer.
+CREATE OR REPLACE FUNCTION part_stands_at(place integer, here geometry, seen geometry,
+                                          OUT point geometry, OUT stands boolean, OUT far boolean,
+                                          OUT on_outline geometry, OUT metres double precision,
+                                          OUT objects text[])
 LANGUAGE sql STABLE AS $$
-  SELECT ST_PointOnSurface(part_named_outline(place))
+  WITH own AS (
+    SELECT o.outline, o.named, o.objects,
+           least(ST_Distance(o.outline::geography, here::geography),
+                 ST_Distance(o.outline::geography, seen::geography)) AS nearest,
+           ST_DWithin(o.outline::geography, here::geography, 10) AS here_on,
+           ST_DWithin(o.outline::geography, seen::geography, 10) AS seen_on,
+           (SELECT ST_PointOnSurface(piece.geom) FROM ST_Dump(o.outline) piece
+             ORDER BY least(ST_Distance(piece.geom::geography, here::geography),
+                            ST_Distance(piece.geom::geography, seen::geography)), piece.path
+             LIMIT 1) AS on_piece
+      FROM part_own_outline(place) o
+     WHERE o.outline IS NOT NULL),
+  verdict AS (
+    SELECT own.*, CASE WHEN own.here_on THEN 'here' WHEN own.seen_on THEN 'seen'
+                       WHEN own.named OR own.nearest <= 500 THEN 'on' END AS stands_by
+      FROM own)
+  SELECT CASE v.stands_by WHEN 'seen' THEN seen WHEN 'on' THEN v.on_piece ELSE here END,
+         coalesce(v.stands_by IS NOT NULL, false),
+         coalesce(v.stands_by IS NULL AND v.nearest IS NOT NULL, false),
+         v.on_piece, v.nearest, v.objects
+    FROM (SELECT 1) one LEFT JOIN verdict v ON true
 $$;
 
 -- Class (b): the point a place that must hold a coordinate again takes back (ADR-0218 decision 5),
 -- and the point an outline or a line is tested against while it holds none: the coordinate a curator
 -- claimed, where one is kept; else the point its kind records report, an admitted record's before a
 -- refused one's, the kind with the lowest id first. The Canal du Midi's is its World Heritage record's.
--- A part of a serial site that no kind offers has none of those: it takes the point of the object
--- that names it by its component's reference and its item (part_named_point()), else the point the
--- site's list gives its line, on its record in the whole (source 10, ADR-0198, ADR-0242). Weiße
--- Stadt, an area on its own outline, stands at its list point again if OpenStreetMap stops drawing
--- it; Khor Rori, whose list point lies 106 km from its walls, stands on them.
+-- A part of a serial site that no kind offers has none of those: it takes the point the site's list
+-- gives its line, on its record in the whole (source 10, ADR-0198, ADR-0242), where it stands by
+-- part_stands_at(): on the object naming it by its component's reference and its item, or on an
+-- outline of its own within 500 m. Weiße Stadt, an area on its own outline, stands at its list point
+-- again if OpenStreetMap stops drawing it; Khor Rori, whose list point lies 106 km from its walls,
+-- stands on them.
 CREATE OR REPLACE FUNCTION place_reference_point(place integer, claimed geometry) RETURNS geometry
 LANGUAGE sql STABLE AS $$
   SELECT coalesce(claimed, (
     SELECT r.reported_location FROM source_records r
      WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
      ORDER BY r.admission = 'refused', r.kind_id, r.id
-     LIMIT 1), part_named_point(place), (
-    SELECT r.reported_location FROM source_records r
-     WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
-     ORDER BY r.whole_id, r.id
-     LIMIT 1))
+     LIMIT 1), (
+    SELECT stood.point
+      FROM (SELECT r.reported_location FROM source_records r
+             WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
+             ORDER BY r.whole_id, r.id
+             LIMIT 1) listed
+     CROSS JOIN LATERAL part_stands_at(place, listed.reported_location, NULL) stood))
 $$;
+
+-- What part_stands_at() and part_own_outline() replaced (#2816).
+DROP FUNCTION IF EXISTS part_named_point(integer);
+DROP FUNCTION IF EXISTS part_named_outline(integer);
 
 -- Class (b): whether the place's outline or line is its own ground, so its coordinate gives way to it
 -- (ADR-0218 decision 6): an area's outline holding its point or lying within 1 km of it

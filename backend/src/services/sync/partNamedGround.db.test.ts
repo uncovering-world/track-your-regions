@@ -1,11 +1,13 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { PART_POINTS_HELD_SQL } from './osm/partOutlines.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
 import { writeExperienceLocations } from './locationWriter.js';
 
 /**
- * A part of a serial site stands on the object that names it by two ids when a
- * kind's run writes it (`partNamedGround.ts`, #2652), against PostgreSQL.
+ * A part of a serial site stands on the object its own outline was read from
+ * when a kind's run writes it (`partNamedGround.ts`, #2652, #2816), against
+ * PostgreSQL.
  *
  * The fixture is Panagia Chalkeon as the development catalogue held it: a part
  * of the Paleochristian and Byzantine Monuments of Thessaloniki, standing at the
@@ -62,7 +64,7 @@ async function outline(tagRead: string): Promise<void> {
 async function ground(id: number) {
   return (await pool.query<{ from_church: number; on_walls: boolean; reported_from_church: number }>(
     `SELECT ST_Distance(e.pin::geography, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography) AS from_church,
-            ST_DWithin(e.pin::geography, part_named_outline(e.id)::geography, 1) AS on_walls,
+            ST_DWithin(e.pin::geography, (part_own_outline(e.id)).outline::geography, 1) AS on_walls,
             ST_Distance(r.reported_location::geography, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography) AS reported_from_church
        FROM experiences e JOIN source_records r ON r.experience_id = e.id AND r.source_id = $4
       WHERE e.id = $1`,
@@ -111,7 +113,7 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe('a part whose object names it by two ids stands on it (#2652)', () => {
+describe('a part stands on the object its own outline was read from (#2652, #2816)', () => {
   it('stands on the church its Places of worship record and the object agree on, with no curator question', async () => {
     // The church's record arrived and a curator passed it while the layer
     // held no outline: the part stood at the list's point, and readers saw it.
@@ -168,15 +170,46 @@ describe('a part whose object names it by two ids stands on it (#2652)', () => {
     expect(after.reported_from_church).toBeGreaterThan(4_000);
   });
 
-  it('keeps the list point where the object names only the reference, a lone id', async () => {
+  it("stands on the church where an object names it by one id and the run's own view lies on its walls", async () => {
+    // Nereditsa: the list's point 985 m off, the Places of worship record 17 m
+    // from the church the object carrying the part's item outlines. The place
+    // keeps the list's point against the contradicting view, and stands on the
+    // walls by the view that agrees with the object, unasked though a reader
+    // sees it.
     const part = await partId();
+    await upsertExperienceRecord(record(), { syncLogId: null });
+    await pool.query(
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1 AND source_id = $2`,
+      [part, worship],
+    );
+    expect((await ground(part)).from_church).toBeGreaterThan(1_000);
     await outline(`ref:whc=${CHALKEON.externalRef}`);
 
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
     const after = await ground(part);
-    expect(after.from_church).toBeGreaterThan(1_000);
+    expect(after.on_walls).toBe(true);
+    expect(after.from_church).toBeLessThan(1);
+    expect(outcome.changeSet.changedFields.find(field => field.field === 'location'))
+      .toMatchObject({ passedTheGate: 'named-object' });
+    expect((await pool.query(PART_POINTS_HELD_SQL)).rows.filter(row => row.part_id === part)).toEqual([]);
+  });
+
+  it('keeps its point where an object names it by one id over 500 m from every point a source gives, and the check names it by its pin', async () => {
+    // Binarowa: the church lies 907 m from the list's point and 592 m from its item's.
+    const part = await partId();
+    await outline(`ref:whc=${CHALKEON.externalRef}`);
+    const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
+
+    const outcome = await upsertExperienceRecord(record(far), { syncLogId: null });
+
+    expect((await ground(part)).from_church).toBeGreaterThan(1_000);
     expect(outcome.changeSet.changedFields.map(field => field.field)).not.toContain('location');
+    const held = (await pool.query<{ part_id: number; ref: string; why: string; metres: number }>(
+      PART_POINTS_HELD_SQL,
+    )).rows.filter(row => row.part_id === part);
+    expect(held).toEqual([expect.objectContaining({ ref: 'way/50445383', why: 'far' })]);
+    expect(held[0].metres).toBeGreaterThan(1_000);
   });
 
   it('keeps a coordinate a curator claimed on the part', async () => {

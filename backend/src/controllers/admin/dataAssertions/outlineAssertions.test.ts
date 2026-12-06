@@ -91,4 +91,15 @@ describe('a part whose outline is held', () => {
     expect(assertion.describe({ experience_id: 35149, experience_name: 'Cité de Rimbert', site_name: 'Nord-Pas de Calais Mining Basin', object: 'way/169651622', why: 'far' }))
       .toBe('Cité de Rimbert (Nord-Pas de Calais Mining Basin): way/169651622 carries one of its ids and lies over 1 km away (experience 35149)');
   });
+
+  it('says how far a part\'s own outline lies from its pin, with both points, where it is too far to stand on (#2816)', () => {
+    expect(collapse(assertion.sql)).toContain('part_stands_at(part.id, part.location, NULL) stood');
+    expect(assertion.describe({
+      experience_id: 36058, experience_name: 'Church of the Archangel Michael, Binarowa',
+      site_name: 'Wooden Churches of Southern Małopolska', object: 'way/298800497', why: 'far', metres: 907,
+      here: '49.75000, 21.23333', on_outline: '49.75731, 21.22747',
+    })).toBe('Church of the Archangel Michael, Binarowa (Wooden Churches of Southern Małopolska): way/298800497 is its '
+      + 'own outline and lies 907 m from its pin at 49.75000, 21.23333, which stays there. A point on the outline is '
+      + '49.75731, 21.22747 (experience 36058)');
+  });
 });

@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { pool } from '../../../db/index.js';
-import { PART_OUTLINES_HELD_SQL, followPartOutlines, partItems, readPartOutlines } from './partOutlines.js';
+import { PART_OUTLINES_HELD_SQL, PART_POINTS_HELD_SQL, followPartOutlines, partItems, readPartOutlines } from './partOutlines.js';
 import { writeSiteOutlines } from './siteOutlines.js';
 
 /**
@@ -62,9 +62,14 @@ const PUEBLO_ALTO = 96572;
 const NEW_ALTO = 96573;
 const RINCONADA = 96574;
 const KIN_NIZHONI = 96575;
+const SUZHOU = 96580;
+const GARDEN = 96581;
+const FAR_GARDEN = 96582;
+const POND = 96583;
 const PLACES = [BERLIN, WEISSE, BRITZ, SIEMENS, TRIER, CATHEDRAL, LIEBFRAU, THESSALONIKI, CHALKEON, NEIGHBOUR,
   POMPEII_SITE, POMPEII, VILLA, GONDWANA, DORRIGO, FAR_PARK, WERRIKIMBE, WUYI, WUYI_ONE, WUYI_TWO, CHAPEL, TOWER,
-  TIE_SITE, TIE_NEAR, TIE_FAR, CHACO, KIN_BINEOLA, PUEBLO_ALTO, NEW_ALTO, RINCONADA, KIN_NIZHONI];
+  TIE_SITE, TIE_NEAR, TIE_FAR, CHACO, KIN_BINEOLA, PUEBLO_ALTO, NEW_ALTO, RINCONADA, KIN_NIZHONI, SUZHOU, GARDEN,
+  FAR_GARDEN, POND];
 const AT = new Date('2026-12-05T00:00:00Z');
 
 async function clear(): Promise<void> {
@@ -205,9 +210,10 @@ beforeEach(async () => {
   await object('W', 96500052, { 'ref:whc': '96550', building: 'yes' }, square(118.03, 27.7680, 63));
   // The chapel's own 0.1 ha piece, 25 m from the list's point.
   await object('W', 96500053, { 'ref:whc': '96550', building: 'chapel' }, square(117.90, 27.7004, 15));
-  // A tower its object names by both ids, 300 m from the list's point.
+  // A tower its object names by both ids, 700 m from the list's point: past the 500 m a part
+  // stands on an object only one id names.
   await part(TOWER, WUYI, '96550-004', 117.80, 27.80, 'Q96554');
-  await object('W', 96500054, { 'ref:whc': '96550-004', wikidata: 'Q96554', man_made: 'tower' }, square(117.80, 27.8027, 15));
+  await object('W', 96500054, { 'ref:whc': '96550-004', wikidata: 'Q96554', man_made: 'tower' }, square(117.80, 27.8063, 15));
 });
 
 afterAll(async () => {
@@ -369,7 +375,7 @@ describe('a part named by its reference and its item stands on its object (ADR-0
     expect(await standsOn(TOWER, 96500054)).toBe(true);
     await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
     await readPartOutlines(AT);
-    // Still its outline, by its reference within the reach, but no longer the point it stands on.
+    // Still its outline, by its reference within the reach, but too far off to stand on by one id.
     expect((await outlineOf(TOWER))?.tag_read).toBe('ref:whc=96550-004');
     const back = await pool.query<{ there: boolean }>(
       `SELECT ST_Equals(pin, ${at(117.80, 27.80)}) AS there FROM experiences WHERE id = $1`, [TOWER],
@@ -592,5 +598,75 @@ describe('an area no rule can give a part is held for a person (ADR-0242)', () =
     );
     expect(grounds.rows).toEqual([{ id: VILLA, shape: 'area', inside: true }]);
     expect((await held()).map(row => row.part_id)).toEqual([NEIGHBOUR]);
+  });
+});
+
+describe('a small part stands on its own outline within 500 m of its point (ADR-0242 decision 3, #2816)', () => {
+  // The Classical Gardens of Suzhou: the list puts a garden 465 m from the
+  // area its item draws, and another over 500 m from it. A pond's point lies
+  // on its own area already.
+  const SUZHOU_POINT = { lon: 120.62, lat: 31.32 };
+  /** Whether the place stands exactly at the point the list gives it. */
+  const atListPoint = async (id: number) => (await pool.query<{ there: boolean }>(
+    `SELECT ST_Equals(e.location, el.location) AS there
+       FROM experiences e JOIN experience_locations el ON el.experience_id = e.id WHERE e.id = $1`, [id],
+  )).rows[0]?.there;
+
+  const pointsHeld = async () => (await pool.query<{ part_id: number; ref: string; why: string; metres: number }>(
+    `SELECT part_id, ref, why, metres FROM (${PART_POINTS_HELD_SQL}) h WHERE part_id = ANY($1::int[]) ORDER BY part_id`,
+    [PLACES],
+  )).rows;
+
+  beforeEach(async () => {
+    await site(SUZHOU, SUZHOU_POINT.lon, SUZHOU_POINT.lat, 12);
+    await part(GARDEN, SUZHOU, '96580-007', 120.62, 31.32, 'Q96581');
+    await part(FAR_GARDEN, SUZHOU, '96580-008', 120.64, 31.32, 'Q96582');
+    await part(POND, SUZHOU, '96580-009', 120.66, 31.32, 'Q96583');
+    // The garden's own 0.6 ha, its edge 425 m north of the list's point.
+    await object('W', 96500081, { leisure: 'garden', wikidata: 'Q96581' }, square(120.62, 31.32 + 465 / 111_320, 40));
+    // The far garden's, its edge 760 m north: within the reach of tier 4, past the 500 m a point moves.
+    await object('W', 96500082, { leisure: 'garden', wikidata: 'Q96582' }, square(120.64, 31.32 + 800 / 111_320, 40));
+    // The pond's, the list's point 10 m from its middle, inside it.
+    await object('W', 96500083, { water: 'pond', wikidata: 'Q96583' }, square(120.66 + 10 / 95_000, 31.32, 30));
+  });
+
+  it('moves the garden onto its area 425 m off, and leaves the list\'s point where the list put it', async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(GARDEN))?.tag_read).toBe('wikidata=Q96581');
+    expect(await standsOn(GARDEN, 96500081)).toBe(true);
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [GARDEN])).rows).toEqual([{ shape: 'point' }]);
+    const point = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(location, ${at(120.62, 31.32)}) AS there FROM experience_locations WHERE experience_id = $1`, [GARDEN],
+    );
+    expect(point.rows).toEqual([{ there: true }]);
+    expect((await pointsHeld()).map(row => row.part_id)).not.toContain(GARDEN);
+  });
+
+  it('keeps the far garden at the list\'s point, holding it for a person with both points', async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(FAR_GARDEN))?.object_refs).toEqual(['way/96500082']);
+    expect(await atListPoint(FAR_GARDEN)).toBe(true);
+    const held = (await pointsHeld()).filter(row => row.part_id === FAR_GARDEN);
+    expect(held).toEqual([expect.objectContaining({ ref: 'way/96500082', why: 'far' })]);
+    expect(Math.round(held[0].metres)).toBeGreaterThan(740);
+    expect(Math.round(held[0].metres)).toBeLessThan(780);
+
+  });
+
+  it('keeps the pond at the list\'s point, which lies on its area already', async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(POND))?.object_refs).toEqual(['way/96500083']);
+    expect(await atListPoint(POND)).toBe(true);
+  });
+
+  it('keeps a part a curator placed where the curator put it, and asks nothing of it', async () => {
+    await pool.query(
+      `UPDATE experiences SET location = ${at(120.6401, 31.3201)},
+              curated_fields = array_append(curated_fields, 'location')::varchar[] WHERE id = ANY($1::int[])`,
+      [[GARDEN, FAR_GARDEN]],
+    );
+    await readPartOutlines(AT);
+    expect(await standsOn(GARDEN, 96500081)).toBe(false);
+    expect((await pointsHeld()).map(row => row.part_id)).not.toContain(FAR_GARDEN);
   });
 });
