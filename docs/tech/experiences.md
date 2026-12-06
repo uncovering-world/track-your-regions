@@ -9414,6 +9414,45 @@ read from `GET /api/experiences/review/admission-figures/:membershipId` (`admiss
 answered only for a membership whose place the caller may be shown, on an arrival in a kind and
 on a refusal by fame (`below-world-bars` and the surroundings tier's refusals, `BY_FAME` in
 `RefusedCards.tsx`):
+
+`RuleStage` lays out world selection followed by nearby selection. Each step keeps its saved
+outcome visible when its figures are folded, and reopens every strip, mark and source link.
+`decisionWords` names the route from the saved admission reason and tier, rather than choosing a
+route because a displayed measurement happens to cross a line. Nearby selection separates
+mandatory minimums (*ALL must pass*) from alternative comparisons (*any ONE must pass*); a
+passed comparison is labelled *Qualifying route*. The world guide/list route shows both the
+mark and a readership strip at that route's minimum. Retention and keeping a place pending new
+data have their own outcomes.
+
+The figures response includes `decision` and nearby `minimums`. `admissionMinimums` reads the
+saved reason's position in the rule: reaching comparison means both minimums passed, a
+readership refusal means the language minimum passed, and a language refusal leaves readership
+unchecked. Missing historic values and minimums stay null and are labelled *not recorded*; the
+current register is never substituted for them. `surroundingsVerdict` saves `editionsMinimum` and
+`readersMinimum` beside the figures once it reaches readership, for successful and failed checks
+alike: the actual year's readership floor, with the stay share applied for a held place. A language
+refusal already saves its minimum as `floor` and leaves readership unchecked. The next live run
+that judges the membership supplies these figures; older decisions keep their missing values.
+The minimum checks replace `floorTest`'s failed minimum rows in the comparison list and do not
+change admission rules.
+
+The saved `decision.why` and `decision.pinned` keep kind-specific decisions and curator pins
+separate from selection by fame. A museum, a held work, a Wikipedia category and a mapped site
+keep their own explanations (`admissionHelp`); their fame measurements are context.
+`decision.museumRule` reads the recorded museum nature (`record_rule_reads`), so an Archaeology
+museum with an empty reason code is not attributed to fame because its source supplies world bars.
+Fame selection shows alternative world and nearby routes with an explicit OR; nearby requires ALL
+minimums AND at least ONE comparison. `KindConditions` reads the existing kind-rule query for
+the additional type-specific guide or heritage condition and Archaeology's map condition.
+
+`ThresholdOrigin` opens the saved threshold and, for nearby comparisons, its saved median and
+the ratio between them. The world response's `basis` identifies the supplying run and pool and
+whether it is the run that last saw the membership; a later run's fallback is labelled. Current
+parameter documentation (`KindRule.reference`, from `admissionReference` and the register) is
+cached once per kind by the existing kind-rule query, with its derivation, evidence and date.
+It is labelled as the current rule, never presented as proof of the parameters of an old run.
+No rule is rerun to draw the explanation, and no new catalogue write is introduced.
+
 - **Fame in the world** (`world`): the place's Wikipedia languages and readers a year against the
   world bars of the run that last saw the membership (`last_seen_sync_log_id`,
   `experience_sync_bars`), or of the newest live run of its source since, where that run read no
@@ -9446,12 +9485,12 @@ on a refusal by fame (`below-world-bars` and the surroundings tier's refusals, `
   strip runs on to the line and the best is marked where it stands, `best N` on a row under the
   median's (`HeatStrip`), so the end is never read as the best's figure. A reason kept before
   runs recorded the best place says *Best nearby not recorded yet* (`bestUnrecorded`), and its strip
-  runs to the largest of the place's figure, the line and the median; a floor compares with no place
-  around and runs to the larger of the place's figure and the floor. Where the world tier
-  let the place in the heading reads *Fame nearby: not needed, the world line let it in*; where the
+  runs to the largest of the place's figure, the line and the median. Where another route
+  let the place in the heading reads *Fame nearby: not needed for this decision*; where the
   run kept nothing, *not read for this place*; where too few places stood around it, how many did.
-- A card neither tier read shows its claim alone (`hasTests`), and a kind with no tiers (World
-  Heritage Sites, Art Museums) answers no tests.
+- A card neither tier read shows its claim alone, unless its kind's rule saved a reason of its own
+  (a museum's, a class's, a map's): then it shows the decision's heading and that reason's help. A
+  kind with no tiers (World Heritage Sites, Art Museums) answers no tests.
 
 A read
 that fails says so under the answers with *Try again*, and the answers stand. The figures are
