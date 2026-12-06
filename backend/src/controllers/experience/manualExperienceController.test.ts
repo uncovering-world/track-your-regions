@@ -45,7 +45,8 @@ function makeRes() {
 /**
  * Queues what `pool.query` answers. The admin role short-circuits
  * `checkCuratorScope` before it asks the database anything, so the only
- * `pool.query` call `createManualExperience` makes is the kind's source lookup.
+ * `pool.query` calls `createManualExperience` makes are whether the region
+ * holds ground and the kind's source lookup.
  * `client.query` then answers the three RETURNING inserts the rest of the
  * write depends on — the place, its membership and its point — and
  * `{ rows: [] }` for everything else (BEGIN, the two link inserts, the audit
@@ -55,6 +56,8 @@ function queueQueries() {
   mockPoolQuery.mockReset();
   mockClientQuery.mockReset();
   mockPoolConnect.mockClear();
+  // The region holds ground (ADR-0219 decision 7), then the kind's source.
+  mockPoolQuery.mockResolvedValueOnce({ rows: [{ name: 'Thuringia', placeable: true }] });
   mockPoolQuery.mockResolvedValueOnce({ rows: [{ id: SOURCE_ID }] });
   mockClientQuery.mockImplementation(async (sql: string) => {
     if (typeof sql === 'string' && sql.includes('INSERT INTO experiences')) {
@@ -160,6 +163,17 @@ describe('createManualExperience curation state', () => {
     const atNullIsland = { ...BODY, longitude: 0, latitude: 0 };
     await expect(answerRoute(postRoot, { body: atNullIsland, user: ADMIN } as never, res as never))
       .rejects.toThrow(/0°, 0° is open sea/);
+    expect(mockPoolConnect.mock.calls).toHaveLength(connections);
+  });
+
+  it('is refused in a region that holds no division and no outline, and writes nothing (#2652)', async () => {
+    mockPoolQuery.mockReset();
+    mockPoolQuery.mockResolvedValueOnce({ rows: [{ name: 'Casamance', placeable: false }] });
+    const connections = mockPoolConnect.mock.calls.length;
+    const res = makeRes();
+    await answerRoute(postRoot, { body: BODY, user: ADMIN } as never, res as never);
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(JSON.stringify(res.json.mock.calls[0][0])).toContain('Casamance holds no division and no outline yet');
     expect(mockPoolConnect.mock.calls).toHaveLength(connections);
   });
 });

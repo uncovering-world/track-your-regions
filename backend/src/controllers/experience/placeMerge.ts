@@ -85,6 +85,14 @@ export interface MergeRecord {
   rejections: number[];
   /** A curator's assignments of the folded place to a region, moved where the survivor had none there. */
   assignments?: number[];
+  /**
+   * Where other world views listed the folded place for its hand placements
+   * (basis named, ADR-0219 decision 7), and which of those the survivor took
+   * on: a placement still asked about keeps its listings, and the undo puts
+   * back exactly these.
+   */
+  named?: number[];
+  namedAdded?: number[];
   /** A curator's choices between two sources' views of the folded place (#1246). */
   viewChoices?: number[];
   /**
@@ -193,13 +201,13 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   const heldDecisions = await moveHeldDecisions(client, folded, survivor);
   const conflictDecisions = await moveConflictDecisions(client, folded, survivor);
   const rejections = await moveRejections(client, folded.id, survivor.id);
-  const assignments = await moveManualAssignments(client, folded.id, survivor.id);
+  const { assignments, named, namedAdded } = await moveManualAssignments(client, folded.id, survivor.id);
   const viewChoices = await moveViewChoices(client, folded, survivor);
   const wholeRecords = await moveWholeRecords(client, folded, survivor);
   const visits = await reconcileVisits(client, folded.id, survivor.id);
   return {
     memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
-    assignments, viewChoices, wholeRecords, visits,
+    assignments, named, namedAdded, viewChoices, wholeRecords, visits,
   };
 }
 
@@ -222,30 +230,66 @@ async function moveRejections(client: PoolClient, from: number, to: number, only
  * ground repeats, so without the move the folded place's address would lead to
  * a place that region does not list. The curator's word wins over an automatic
  * row the place taking it holds in that region, so that row gives way and the
- * manual row moves with its id, which the undo moves back the same way. The
- * place giving it up is refreshed, to hold the automatic row its own ground
- * gives there.
+ * manual row moves with its id, which the undo (`back`, the merge's record)
+ * moves back the same way. Both places are listed again in every other world
+ * view (ADR-0219 decision 7), which also gives the place that gave it up the
+ * automatic row its own ground gives there. A placement still asked about
+ * keeps its listings until the answer, and a refresh of a place asked about
+ * leaves them as they are: the merge hands the folded place's listings to the
+ * survivor, and the undo takes back from the survivor only those it added and
+ * gives the folded place back its own.
  */
-async function moveManualAssignments(client: PoolClient, from: number, to: number, only?: number[]): Promise<number[]> {
+async function moveManualAssignments(
+  client: PoolClient, from: number, to: number, back?: Pick<MergeRecord, 'assignments' | 'named' | 'namedAdded'>,
+): Promise<Required<Pick<MergeRecord, 'assignments' | 'named' | 'namedAdded'>>> {
+  const only = back ? back.assignments ?? [] : null;
   await client.query(
     `DELETE FROM experience_regions s
       USING experience_regions f
       WHERE s.experience_id = $2 AND s.assignment_type IS DISTINCT FROM 'manual'
         AND f.experience_id = $1 AND f.assignment_type = 'manual' AND f.region_id = s.region_id
         AND ($3::int[] IS NULL OR f.id = ANY($3::int[]))`,
-    [from, to, only ?? null],
+    [from, to, only],
   );
   const result = await client.query<{ id: number }>(
     `UPDATE experience_regions f SET experience_id = $2
       WHERE f.experience_id = $1 AND f.assignment_type = 'manual' AND ($3::int[] IS NULL OR f.id = ANY($3::int[]))
         AND NOT EXISTS (SELECT 1 FROM experience_regions s WHERE s.experience_id = $2 AND s.region_id = f.region_id)
       RETURNING f.id`,
-    [from, to, only ?? null],
+    [from, to, only],
   );
-  if (result.rows.length > 0) {
-    await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [from]);
+  const assignments = result.rows.map(row => row.id);
+  // Undone, the listings the merge copied go back even where a curator has
+  // answered the moved question since and no row moves back.
+  if (assignments.length === 0 && !back) return { assignments, named: [], namedAdded: [] };
+  let named: number[] = [];
+  let namedAdded: number[] = [];
+  if (back) {
+    // Each listing the merge added, unless the survivor's own hand placements
+    // give it now.
+    await client.query(`
+      DELETE FROM experience_shape_regions
+       WHERE experience_id = $1 AND basis = 'named' AND region_id = ANY($2::int[])
+         AND region_id NOT IN (SELECT n.region_id FROM place_named_regions(ARRAY[$1::int]) n)
+    `, [from, back.namedAdded ?? []]);
+    await client.query(`
+      INSERT INTO experience_shape_regions (experience_id, region_id, basis)
+      SELECT $1, r.id, 'named' FROM regions r WHERE r.id = ANY($2::int[])
+      ON CONFLICT DO NOTHING
+    `, [to, back.named ?? []]);
+  } else {
+    named = (await client.query<{ region_id: number }>(
+      "SELECT region_id FROM experience_shape_regions WHERE experience_id = $1 AND basis = 'named' ORDER BY 1", [from],
+    )).rows.map(row => row.region_id);
+    namedAdded = (await client.query<{ region_id: number }>(`
+      INSERT INTO experience_shape_regions (experience_id, region_id, basis)
+      SELECT $1, r, 'named' FROM unnest($2::int[]) AS r
+      ON CONFLICT DO NOTHING
+      RETURNING region_id
+    `, [to, named])).rows.map(row => row.region_id).sort((a, b) => a - b);
   }
-  return result.rows.map(row => row.id);
+  await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int, $2::int])', [from, to]);
+  return { assignments, named, namedAdded };
 }
 
 /**
@@ -456,7 +500,7 @@ async function moveEverythingBack(
   await moveConflictDecisions(client, survivor, folded, record.conflictDecisions);
   await moveRejections(client, survivor.id, folded.id, record.rejections);
   // A merge recorded before assignments moved recorded none, and moves none back.
-  await moveManualAssignments(client, survivor.id, folded.id, record.assignments ?? []);
+  await moveManualAssignments(client, survivor.id, folded.id, record);
   await moveViewChoices(client, survivor, folded, record.viewChoices ?? []);
   await moveWholeRecords(client, survivor, folded, record.wholeRecords ?? []);
   // Whichever of the two is a component part again is named and placed for its

@@ -116,12 +116,14 @@ describe('assignExperiencesToRegions', () => {
 
     const progress = await assignExperiencesToRegions(4250);
 
-    // Where every place's ground lies, then every place's rows from there
-    // (`refresh_place_shape_regions()`, `refresh_place_regions()`, ADR-0197,
-    // ADR-0232 decision 5).
+    // Where every place's ground lies, where every other view lists a hand
+    // placement, then every place's rows from there (`refresh_place_shape_regions()`,
+    // `refresh_place_named_regions()`, `refresh_place_regions()`, ADR-0197,
+    // ADR-0232 decision 5, ADR-0219 decision 7).
     expect(statements.map(s => s.trim().split(/\s+/).slice(0, 3).join(' '))).toEqual([
       'BEGIN',
       'SELECT refresh_place_shape_regions(NULL, $1)',
+      'SELECT refresh_place_named_regions(NULL) AS',
       'SELECT refresh_place_regions(NULL, $1)',
       'UPDATE world_views SET',
       'COMMIT',
@@ -200,7 +202,9 @@ describe('assignExperiencesToRegions', () => {
     expect(progress).toMatchObject({
       status: 'cancelled', statusMessage: 'Cancelled; the assignments from before stand.',
     });
-    expect(statements.map(head)).toEqual(['BEGIN', 'SELECT refresh_place_shape_regions(NULL,', 'ROLLBACK']);
+    expect(statements.map(head)).toEqual([
+      'BEGIN', 'SELECT refresh_place_shape_regions(NULL,', 'SELECT refresh_place_named_regions(NULL)', 'ROLLBACK',
+    ]);
     // The panel says the press was taken while the step in flight ends (#1356).
     expect(progress.operation.progress.cancelling).toBe(true);
     expect(client.release).toHaveBeenCalledTimes(1);

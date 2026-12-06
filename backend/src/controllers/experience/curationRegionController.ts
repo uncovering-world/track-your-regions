@@ -43,6 +43,11 @@ function rejectionReason({ reason, reasonCode }: Pick<RejectBody, 'reason' | 're
   return reasonCode === 'other' ? null : CURATION_REASON_WORDS[reasonCode];
 }
 
+/** Why a place cannot be placed by hand in a region that holds no ground. */
+export function unplaceableRegion(name: string): string {
+  return `${name} holds no division and no outline yet. Choose a region that holds one.`;
+}
+
 /** Where a place stood in one region: how it was assigned there (`auto`, `manual` or none), and whether it was rejected. */
 interface RegionStanding {
   assignment: string | null;
@@ -190,13 +195,17 @@ export async function assignExperienceToRegion(
     throw createError('You do not have curator permissions for this region', 403);
   }
 
-  // Verify region exists
-  const regionResult = await pool.query('SELECT id FROM regions WHERE id = $1', [regionId]);
-  if (regionResult.rows.length === 0) {
-    throw notFound('Region not found');
-  }
-
   await inTransaction(async client => {
+    // The region first, as a region edit takes it before the places' keys
+    // (`retireRegions`): an edit that deletes it waits for this placement and
+    // moves it, or this one finds the region gone. Read once held, it must
+    // hold ground, a division or an outline: a hand placement on a region with
+    // neither would list the place on no ground (ADR-0219 decision 7).
+    const held = await client.query<{ name: string; placeable: boolean }>(
+      'SELECT name, region_placeable(id) AS placeable FROM regions WHERE id = $1 FOR KEY SHARE', [regionId],
+    );
+    if (held.rows.length === 0) throw notFound('Region not found');
+    if (!held.rows[0].placeable) throw createError(unplaceableRegion(held.rows[0].name), 409);
     const before = await standingIn(client, experienceId, regionId);
     // Insert manual assignment (or update to manual if auto already exists).
     // A curator's row is one readers find (ADR-0197), whatever the automatic
@@ -213,6 +222,10 @@ export async function assignExperienceToRegion(
       'DELETE FROM experience_rejections WHERE experience_id = $1 AND region_id = $2',
       [experienceId, regionId],
     );
+
+    // Every other world view lists the place where this region's ground is
+    // (ADR-0219 decision 7).
+    await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
 
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'added_to_region', regionId, reasonCode,
@@ -267,10 +280,11 @@ export async function unassignExperienceFromRegion(
       throw notFound('No manual assignment found for this experience in this region');
     }
 
-    // A curator's row stood where the place's own points may put it too: the
-    // automatic row those points give comes back now, not at the next
-    // placement (ADR-0197).
-    await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [experienceId]);
+    // A curator's row stood where the place's own ground may put it too: the
+    // automatic row that ground gives comes back now, not at the next
+    // placement (ADR-0197), and the other world views no longer list it where
+    // this row did (ADR-0219 decision 7).
+    await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
 
     // Where the place stands after: an automatic row its own points gave back, or none.
     const after = await standingIn(client, experienceId, regionId);
@@ -316,12 +330,24 @@ export async function removeExperienceFromRegion(
   await inTransaction(async client => {
     const before = await standingIn(client, experienceId, regionId);
     // Remove the region assignment (any type: auto or manual)
-    const result = await client.query(
-      'DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 RETURNING id',
+    const result = await client.query<{ assignment_type: string | null }>(
+      'DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 RETURNING assignment_type',
       [experienceId, regionId],
     );
     if (result.rowCount === 0) {
       throw notFound('Experience is not assigned to this region');
+    }
+    // A curator's row taken away no longer lists the place in the other world
+    // views (ADR-0219 decision 7). Only then: a refresh would give an
+    // automatic row back at once.
+    if (result.rows[0].assignment_type === 'manual') {
+      await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
+      // The refresh gives back the automatic row the place's own ground holds
+      // here; a removal from the region keeps it out, as it does an automatic row.
+      await client.query(
+        "DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 AND assignment_type IS DISTINCT FROM 'manual'",
+        [experienceId, regionId],
+      );
     }
 
     // Keep rejection row — it acts as a guard if spatial recompute re-adds the experience.

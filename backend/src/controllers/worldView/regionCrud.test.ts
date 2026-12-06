@@ -140,7 +140,8 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
   });
 
   it('does so from the handler, since a DELETE fires no trigger on geom', async () => {
-    const req = { params: { regionId: String(REGION) }, query: {} } as unknown as Request;
+    // The admin who deleted it: a region change records who decided it (#2652).
+    const req = { params: { regionId: String(REGION) }, query: {}, user: { id: 1, role: 'admin' } } as unknown as Request;
     const res = { status: vi.fn(() => ({ send: vi.fn(), json: vi.fn() })) } as unknown as Response;
 
     await answerRoute(deleteRegionRoute, req, res);
@@ -156,7 +157,8 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('user_visited_regions')) return { rows: [{ visits: 0 }] };
       return { rows: [], rowCount: 0 };
     });
-    const req = { params: { regionId: String(REGION) }, query: {} } as unknown as Request;
+    // The admin who deleted it: a region change records who decided it (#2652).
+    const req = { params: { regionId: String(REGION) }, query: {}, user: { id: 1, role: 'admin' } } as unknown as Request;
     const res = { status: vi.fn(() => ({ send: vi.fn(), json: vi.fn() })) } as unknown as Response;
 
     await answerRoute(deleteRegionRoute, req, res);

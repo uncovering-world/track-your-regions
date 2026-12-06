@@ -124,6 +124,13 @@ async function placeGround(
     sourceId ? [worldViewId, sourceId] : [worldViewId],
   );
   progress.groundRows = result.rows[0]?.written ?? 0;
+  // A placement of every place lists the hand-placed ones again in every other
+  // world view (ADR-0219 decision 7): a member this view gained or lost moves
+  // the region covering theirs.
+  if (!sourceId) {
+    const named = await client.query<{ written: number }>('SELECT refresh_place_named_regions(NULL) AS written');
+    progress.groundRows += named.rows[0]?.written ?? 0;
+  }
   progress.operation.advance(progress.groundRows);
 }
 

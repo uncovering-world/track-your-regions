@@ -17,7 +17,7 @@ import type {
   regionDivisionParamSchema, regionIdParamSchema, worldViewIdParamSchema,
 } from '../../types/index.js';
 import {
-  deleteRegions, inRegionTransaction, insertRegion, invalidateRegionGeometry, lockRegion, lockSubtree, type RegionTx,
+  deleteRegions, inRegionTransaction, insertRegion, invalidateRegionGeometry, lockRegion, lockSubtree, retireRegions, type RegionTx,
 } from '../../db/regionWriter.js';
 import { ensureRegionMember, moveMembersToRegion, syncImportMatchStatus } from './helpers.js';
 
@@ -223,7 +223,9 @@ export async function addChildDivisionsAsSubregions(
  * This converts a hierarchy structure back to flat GADM members
  */
 export async function flattenSubregion(
-  { params: { parentRegionId, subregionId } }: { params: z.output<typeof flattenParamSchema> },
+  { params: { parentRegionId, subregionId }, caller }: {
+    params: z.output<typeof flattenParamSchema>; caller: Express.User;
+  },
 ): Promise<SubregionFlattened> {
   console.log(`[Flatten] Request: parentRegionId=${parentRegionId}, subregionId=${subregionId}`);
 
@@ -243,13 +245,16 @@ export async function flattenSubregion(
     // Every member row of the subregion and of each region under it moves to
     // the parent as the row it is, a cut part with its geometry (#1004).
     const branch = (await lockSubtree(tx, [subregionId], true)).map((row) => row.id);
+    // Read before the members move: a hand placement in the branch moves to
+    // the parent with the change (ADR-0219 decision 7).
+    const retiring = await retireRegions(tx, branch, { act: 'flattened', landHanded: true, decidedBy: caller.id });
     let movedCount = 0;
     for (const id of branch) {
       movedCount += await moveMembersToRegion(tx, id, parentRegionId);
     }
     console.log(`[Flatten] Moved ${movedCount} member rows from subregion ${subregionId} and its descendants`);
 
-    await deleteRegions(tx, branch);
+    await deleteRegions(tx, retiring);
     console.log(`[Flatten] Deleted subregion ${subregionId} and all descendants`);
 
     // Named here although the moved rows cleared the parent already (ADR-0068):

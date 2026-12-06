@@ -17,6 +17,7 @@ import {
 } from '../../types/urlSafety.js';
 import { insertCuratedExperience } from '../../db/experienceWriter.js';
 import { insertManualMembership } from './membershipWriter.js';
+import { unplaceableRegion } from './curationRegionController.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { refusalFor } from './curatedUrlRefusal.js';
@@ -113,6 +114,8 @@ async function insertManualExperience(
     INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by)
     VALUES ($1, $2, 'manual', $3)
   `, [experienceId, body.regionId, userId]);
+  // Every other world view lists the place where this region's ground is (ADR-0219 decision 7).
+  await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
 
   // The kind the place was created in is its membership's, which the writer names.
   await logCurationAct(client, {
@@ -144,6 +147,12 @@ export async function createManualExperience(
   if (!hasScope) {
     throw createError('You do not have curator permissions for this region', 403);
   }
+  // A place is put by hand only in a region that holds ground (ADR-0219 decision 7).
+  const region = await pool.query<{ name: string; placeable: boolean }>(
+    'SELECT name, region_placeable(id) AS placeable FROM regions WHERE id = $1', [body.regionId],
+  );
+  if (region.rows.length === 0) throw badRequest('Invalid regionId');
+  if (!region.rows[0].placeable) throw createError(unplaceableRegion(region.rows[0].name), 409);
 
   // A curator picks the kind; the membership is filed under that kind's own
   // source — the one that fills it, first by display order — because a

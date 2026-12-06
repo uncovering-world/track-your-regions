@@ -234,6 +234,72 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     expect(await holder()).toEqual([SITE]);
   });
 
+  it.each([false, true])("keeps the other world views' listings of a placement still asked about, on the survivor, answered before the undo: %s (#2652)", async (answered) => {
+    const regions = await pool.query<{ id: number }>(
+      `SELECT r.id FROM regions r
+        WHERE NOT EXISTS (SELECT 1 FROM experience_regions er WHERE er.region_id = r.id AND er.experience_id = ANY($1))
+          AND NOT EXISTS (SELECT 1 FROM experience_shape_regions esr WHERE esr.region_id = r.id AND esr.experience_id = ANY($1))
+        ORDER BY r.id LIMIT 1`,
+      [[WORSHIP, SITE]],
+    );
+    expect(regions.rows).toHaveLength(1);
+    const asked = regions.rows[0].id;
+    // Another world view, which lists the places where their placements were.
+    const elsewhereView = 97090;
+    await pool.query(`INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Elsewhere', false)`, [elsewhereView]);
+    const listed = 97099;
+    await pool.query(`INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Elsewhere')`, [listed, elsewhereView]);
+    // The folded place's hand placement went with an edit of its view and waits
+    // for a curator; another view still lists it where it was.
+    await pool.query(
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids)
+       VALUES ($1, $2, 'manual', $3, 'Senegal', '{}')`,
+      [SITE, asked, curatorId],
+    );
+    await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [SITE, listed]);
+    const named = async (id: number) => (await pool.query<{ region_id: number }>(
+      `SELECT region_id FROM experience_shape_regions WHERE experience_id = $1 AND basis = 'named' ORDER BY 1`, [id],
+    )).rows.map(row => row.region_id);
+
+    // The survivor's own placement, asked about too, in the view of the
+    // folded one's, and the listing it keeps in the other view.
+    const [own, ownAsked] = [97098, 97097];
+    await pool.query(`INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Its own')`, [own, elsewhereView]);
+    await pool.query(
+      `INSERT INTO regions (id, world_view_id, name) SELECT $1, world_view_id, 'Its own, asked' FROM regions WHERE id = $2`,
+      [ownAsked, asked],
+    );
+    await pool.query(
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids)
+       VALUES ($1, $2, 'manual', $3, 'Dakar', '{}')`,
+      [WORSHIP, ownAsked, curatorId],
+    );
+    await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [WORSHIP, own]);
+
+    try {
+      const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+      expect(await named(WORSHIP)).toEqual([own, listed].sort((a, b) => a - b));
+      expect(await named(SITE)).toEqual([]);
+      if (answered) {
+        // A curator leaves the moved placement out before the undo: no row
+        // moves back, and the survivor's own question keeps its listings.
+        await pool.query(
+          "DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 AND assignment_type = 'manual'", [WORSHIP, asked],
+        );
+        await pool.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [WORSHIP]);
+        expect(await named(WORSHIP)).toEqual([own, listed].sort((a, b) => a - b));
+      }
+      // Undone, each takes back its own listings and nothing of the other's;
+      // a placement left out lists the folded place nowhere.
+      await undoMerge(merged.result!.mergeId, curatorId);
+      expect(await named(SITE)).toEqual(answered ? [] : [listed]);
+      expect(await named(WORSHIP)).toEqual([own]);
+    } finally {
+      await pool.query('DELETE FROM regions WHERE id = ANY($1::int[])', [[listed, own, ownAsked]]);
+      await pool.query('DELETE FROM world_views WHERE id = $1', [elsewhereView]);
+    }
+  });
+
   describe("a curator's assignment the merge moves", () => {
     // A world view of the fixture's: boxes under one root, not the rione's
     // boundary. Both places stand at the Pantheon, in Piazza della Rotonda,

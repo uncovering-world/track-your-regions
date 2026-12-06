@@ -11,7 +11,7 @@ import { visitedRegionRefusal, visitsUnder } from '../../db/regionVisits.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import {
   deleteRegions, inRegionTransaction, insertDrawnRegion, insertRegion, invalidateRegionGeometry,
-  lockRegion, lockSubtree, moveChildRegions, type RegionTx, updateRegionFields,
+  lockRegion, lockSubtree, moveChildRegions, relistAfterReparent, retireRegions, type RegionTx, updateRegionFields,
 } from '../../db/regionWriter.js';
 import { moveMembersToRegion } from './helpers.js';
 import { REGION_SELECT_SQL, regionOf, regionSearchResultOf, type RegionRow, type RegionSearchRow } from './regionAnswerRows.js';
@@ -167,17 +167,18 @@ type UpdateRegionBody = z.output<typeof updateRegionBodySchema>;
 /**
  * Move the parent's memberships of the division the region is named after
  * (a region created with "Also create as subregion") to the new parent, in two
- * set-based statements on the caller's transaction.
+ * set-based statements on the caller's transaction, and answer the divisions
+ * that left the old parent.
  */
 async function moveDivisionMembershipsForParentChange(
   tx: RegionTx,
   oldParentId: number | null,
   newParentId: number | null,
   regionName: string,
-): Promise<void> {
-  if (oldParentId === null) return;
+): Promise<number[]> {
+  if (oldParentId === null) return [];
 
-  const moved = await tx.query(
+  const moved = await tx.query<{ division_id: number }>(
     `DELETE FROM region_members rm
      USING administrative_divisions ad
      WHERE rm.division_id = ad.id
@@ -194,6 +195,7 @@ async function moveDivisionMembershipsForParentChange(
       [newParentId, moved.rows.map(r => r.division_id)],
     );
   }
+  return moved.rows.map(r => r.division_id);
 }
 
 /**
@@ -230,7 +232,10 @@ export async function updateRegion(
     // it. Same reason deleteRegion names its parent: a DELETE fires no trigger on
     // geom either.
     if (newParentId !== undefined && oldParentId !== newParentId) {
-      await moveDivisionMembershipsForParentChange(tx, oldParentId, newParentId, current.name);
+      const moved = await moveDivisionMembershipsForParentChange(tx, oldParentId, newParentId, current.name);
+      // Once the members have moved too: a hand placement's listing in
+      // another view follows the bricks both parents hold now (ADR-0219 decision 7).
+      await relistAfterReparent(tx, regionId, [oldParentId, newParentId], moved);
       await invalidateRegionGeometry(tx, regionId);
       if (oldParentId) await invalidateRegionGeometry(tx, oldParentId);
       if (newParentId) await invalidateRegionGeometry(tx, newParentId);
@@ -246,7 +251,9 @@ export async function updateRegion(
  * - moveChildrenToParent: if true, move children to this region's parent instead of deleting them
  */
 export async function deleteRegion(
-  { params: { regionId }, query }: { params: RegionParams; query: z.output<typeof deleteRegionQuerySchema> },
+  { params: { regionId }, query, caller }: {
+    params: RegionParams; query: z.output<typeof deleteRegionQuerySchema>; caller: Express.User;
+  },
 ): Promise<typeof NO_CONTENT> {
   const moveChildrenToParent = query.moveChildrenToParent === 'true';
 
@@ -261,6 +268,15 @@ export async function deleteRegion(
     const visits = await visitsUnder(regionId, !moveChildrenToParent, tx);
     if (visits > 0) throw createError(visitedRegionRefusal(visits), 409);
 
+    // Every descendant goes too unless the children move up (ON DELETE SET
+    // NULL would only orphan them), locked first so it is the branch that
+    // goes. Read before anything moves: a hand placement on a region that goes
+    // moves with the change (ADR-0219 decision 7).
+    const branch = moveChildrenToParent ? [] : (await lockSubtree(tx, [regionId], false)).map((row) => row.id);
+    const retiring = await retireRegions(tx, [...branch, regionId], {
+      act: 'deleted', landHanded: moveChildrenToParent && parentRegionId !== null, decidedBy: caller.id,
+    });
+
     if (moveChildrenToParent) {
       // Move all subregions to this region's parent (or to root if no parent)
       await moveChildRegions(tx, regionId, parentRegionId);
@@ -270,14 +286,9 @@ export async function deleteRegion(
       if (parentRegionId) {
         await moveMembersToRegion(tx, regionId, parentRegionId);
       }
-    } else {
-      // Delete every descendant (ON DELETE SET NULL would only orphan them),
-      // locked first so it is the branch that goes
-      const branch = (await lockSubtree(tx, [regionId], false)).map((row) => row.id);
-      if (branch.length > 0) await deleteRegions(tx, branch);
     }
 
-    await deleteRegions(tx, [regionId]);
+    await deleteRegions(tx, retiring);
 
     // Invalidate parent's geometry (and its ancestors)
     if (parentRegionId) {

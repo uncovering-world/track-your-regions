@@ -71,10 +71,15 @@ const removeRegionRoute = routeAt(adminDeclaredRoutes, '/wv-import/matches/:worl
 type Row = Record<string, unknown>;
 type Answer = [RegExp, Row[]];
 
-/** First matching pattern wins, so order the specific ones before the general. */
+/**
+ * First matching pattern wins, so order the specific ones before the general.
+ * The read of the regions an edit deletes (`retireRegions`, #2652) answers that
+ * none holds a hand placement, before any `WITH RECURSIVE` a case names.
+ */
 function answering(answers: Answer[]) {
+  const all: Answer[] = [[/AS successor/, []], ...answers];
   return async (sql: string) => {
-    const hit = answers.find(([pattern]) => pattern.test(sql));
+    const hit = all.find(([pattern]) => pattern.test(sql));
     const rows = hit ? hit[1] : [];
     return { rows, rowCount: rows.length };
   };
@@ -98,8 +103,9 @@ function clearedBeforeCommit(): boolean {
   return commit !== -1 && clears.length > 0 && clears.every(i => i < commit);
 }
 
+/** An admin's request: a region change records who decided it (#2652). */
 function makeReq(body: Row, worldViewId = '31'): AuthenticatedRequest {
-  return { params: { worldViewId }, body } as unknown as AuthenticatedRequest;
+  return { params: { worldViewId }, body, user: { id: 1, role: 'admin' } } as unknown as AuthenticatedRequest;
 }
 
 function makeRes(): Response & { _status?: number; _body?: unknown } {

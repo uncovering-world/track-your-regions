@@ -38,7 +38,12 @@ const BELARUS = 'MULTIPOLYGON(((23 51, 32 51, 32 56, 23 56, 23 51)))';
 
 interface MemberRow { region_id: number; division_id: number; custom_name: string | null; part: string | null }
 
+/** The admin who edits the fixture's view: a region change records who decided it (#2652). */
+const ADMIN_UUID = '00000000-0000-4000-8000-000000009300';
+let admin: Express.User;
+
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN_UUID]);
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW_ID]);
   await pool.query('DELETE FROM administrative_divisions WHERE id = ANY($1::int[])', [[RUSSIA_DIV, BELARUS_DIV]]);
 }
@@ -76,6 +81,10 @@ function answer(): Response & { statusCode?: number; body?: unknown } {
 
 beforeEach(async () => {
   await clear();
+  const user = await pool.query<{ id: number }>(
+    `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN_UUID],
+  );
+  admin = { id: user.rows[0].id, role: 'admin' } as Express.User;
   await pool.query(
     `INSERT INTO administrative_divisions (id, name, geom) VALUES
        ($1, 'Russia', ST_GeomFromText($3, 4326)),
@@ -130,6 +139,7 @@ describe('deleting a region and moving its members to the parent (#384)', () => 
     const req = {
       params: { regionId: String(EASTERN_ID) },
       query: { moveChildrenToParent: 'true' },
+      user: admin,
     } as unknown as Request;
     await answerRoute(deleteRegionRoute, req, answer());
 
@@ -145,6 +155,7 @@ describe('deleting a region and moving its members to the parent (#384)', () => 
     const req = {
       params: { regionId: String(EASTERN_ID) },
       query: { moveChildrenToParent: 'true' },
+      user: admin,
     } as unknown as Request;
     const res = answer();
     await answerRoute(deleteRegionRoute, req, res);
@@ -167,6 +178,7 @@ describe('flattening a subregion back into its parent (#1004)', () => {
     );
     const req = {
       params: { parentRegionId: String(EASTERN_ID), subregionId: String(SIBERIA_ID) },
+      user: admin,
     } as unknown as Request;
     await answerRoute(flattenSubregionRoute, req, answer());
 
@@ -183,6 +195,7 @@ describe('the import review (#384, #1004)', () => {
     const req = {
       params: { worldViewId: String(WORLD_VIEW_ID) },
       body: { regionId: EASTERN_ID, reparentChildren: true, reparentDivisions: true },
+      user: admin,
     } as unknown as AuthenticatedRequest;
     await answerRoute(removeRegionRoute, req, answer());
 
@@ -201,6 +214,7 @@ describe('the import review (#384, #1004)', () => {
     const req = {
       params: { worldViewId: String(WORLD_VIEW_ID) },
       body: { regionId: EUROPE_ID },
+      user: admin,
     } as unknown as AuthenticatedRequest;
     await answerRoute(mergeChildIntoParentRoute, req, answer());
 
