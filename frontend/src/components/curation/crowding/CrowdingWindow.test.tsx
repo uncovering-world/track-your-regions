@@ -23,14 +23,14 @@ vi.mock('../../../api/crowdingAnswers', async importOriginal => ({
 vi.mock('./CrowdingMap', () => ({
   CrowdingMap: ({ view, onHover }: {
     view: { kind: 'region'; places: { membershipId: number }[] } | { kind: 'place' };
-    onHover: (membershipId: number | null, by: 'pointer' | 'focus') => void;
+    onHover: (membershipId: number | null) => void;
   }) => (
     <div data-testid="crowding-map">
       {view.kind === 'region' && view.places.map(place => (
         <span
           key={place.membershipId} data-testid={`dot-${place.membershipId}`} tabIndex={-1}
-          onMouseEnter={() => onHover(place.membershipId, 'pointer')} onMouseLeave={() => onHover(null, 'pointer')}
-          onFocus={() => onHover(place.membershipId, 'focus')} onBlur={() => onHover(null, 'focus')}
+          onMouseEnter={() => onHover(place.membershipId)} onMouseLeave={() => onHover(null)}
+          onFocus={() => onHover(place.membershipId)} onBlur={() => onHover(null)}
         />
       ))}
     </div>
@@ -431,21 +431,27 @@ describe('the window open on a place, as a way in opens it', () => {
     // From a laptop's width the map stands beside the list, held just below the screen's top (#2487).
     expect(CROWDING_LAYOUT.mapPane).toEqual({ p: 2, position: { lg: 'sticky' }, top: { lg: 16 } });
     expect(CROWDING_LAYOUT.mapColumn).toMatchObject({ width: { xs: '100%', lg: 320, xl: 400 } });
-    // Below a laptop's width the list is the box the table's headings stick in.
-    expect(CROWDING_LAYOUT.list).toMatchObject({ overflow: { sm: 'auto', lg: 'visible' }, maxHeight: { sm: '75vh', lg: 'none' } });
+    // From a tablet's width the list is a box of its own at every width: the table's headings stick in it, and
+    // a row brought into view scrolls it alone (#2614).
+    expect(CROWDING_LAYOUT.list).toEqual({ flexGrow: 1, minWidth: 0, overflow: { sm: 'auto' }, maxHeight: { sm: '75vh' } });
   });
 });
 
 describe('a dot finds its row (#2576)', () => {
   const scrollIntoView = vi.fn();
+  /** The scrolls the list's own box takes, each the distance it moved: jsdom keeps every scrollTop at 0. */
+  let scrolls: number[] = [];
 
   beforeEach(() => {
-    // jsdom lays nothing out and has no scrollIntoView: every row stands below the screen.
+    // jsdom lays nothing out and has no scrollIntoView, which would scroll the page, and the map, with the list.
     scrollIntoView.mockReset();
     Element.prototype.scrollIntoView = scrollIntoView;
+    // Every row stands below the screen, and the list's box covers the screen.
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      const below = this.getAttribute('role') === 'row';
-      return { top: below ? 2200 : 0, bottom: below ? 2240 : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
+      let [top, bottom] = [0, 0];
+      if (this.hasAttribute('data-row-box')) [top, bottom] = [0, window.innerHeight];
+      else if (this.getAttribute('role') === 'row') [top, bottom] = [2200, 2240];
+      return { top, bottom, left: 0, right: 0, width: 0, height: bottom - top, x: 0, y: top, toJSON: () => ({}) };
     });
   });
 
@@ -453,6 +459,18 @@ describe('a dot finds its row (#2576)', () => {
     vi.restoreAllMocks();
     delete (Element.prototype as Partial<Element>).scrollIntoView;
   });
+
+  /** The region's list, read, with the scrolls its own box takes watched. */
+  async function inWatchedRegion() {
+    renderWindow();
+    await inRegion();
+    const box = screen.getByTestId(`crowding-place-${LEIPZIGER_PLATZ}`).closest<HTMLElement>('[data-row-box]');
+    expect(box).not.toBeNull();
+    // jsdom applies no media query: the box scrolls as it does from a tablet's width.
+    box!.style.overflowY = 'auto';
+    scrolls = [];
+    Object.defineProperty(box, 'scrollTop', { configurable: true, get: () => 0, set: (top: number) => { scrolls.push(top); } });
+  }
 
   /** A dot on the map, by its place's name. */
   const dot = (name: string) => screen.getByTestId(`dot-${berlinSquares.find(place => place.name === name)!.membershipId}`);
@@ -465,104 +483,43 @@ describe('a dot finds its row (#2576)', () => {
    */
   const foundRow = (row: () => HTMLElement) => waitFor(() => {
     expect(row()).toHaveAttribute('data-found', 'true');
-    expect(scrollIntoView.mock.contexts).toContain(row());
+    expect(scrolls).not.toEqual([]);
   });
 
-  it('brings Leipziger Platz\'s row into view and marks it once the pointer rests on its dot, and leaves the table there', async () => {
-    renderWindow();
-    await inRegion();
+  it("brings Leipziger Platz's row into view and marks it once the pointer rests on its dot, and leaves the table there", async () => {
+    await inWatchedRegion();
 
     fireEvent.mouseEnter(dot('Leipziger Platz'));
     await foundRow(leipziger);
-    expect(scrollIntoView).toHaveBeenCalledTimes(1);
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
-    expect(scrollIntoView.mock.contexts[0]).toBe(leipziger());
+    // Down by what lies below the screen's bottom, so the row stands at it.
+    expect(scrolls).toHaveLength(1);
+    expect(scrolls[0]).toBeGreaterThan(2240 - window.innerHeight - 1);
 
     fireEvent.mouseLeave(dot('Leipziger Platz'));
     expect(leipziger()).not.toHaveAttribute('data-found');
-    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrolls).toHaveLength(1);
   });
 
-  it('keeps the mark when finding the row moved the map from under a pointer that stayed', async () => {
-    renderWindow();
-    await inRegion();
-    // The page scrolled to the row while the map pane was not yet stuck: the pane, and its dots, moved up.
-    let paneTop = 240;
-    const rects = vi.mocked(Element.prototype.getBoundingClientRect);
-    rects.mockImplementation(function (this: Element) {
-      if (this.getAttribute('data-testid') === 'crowding-map-pane') {
-        return { top: paneTop, bottom: paneTop + 420, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-      }
-      const below = this.getAttribute('role') === 'row';
-      return { top: below ? 2200 : 0, bottom: below ? 2240 : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-    });
+  it('scrolls the list alone, never the page or a box around the map, so the dot stays under the pointer (#2614)', async () => {
+    await inWatchedRegion();
+    const box = leipziger().closest('[data-row-box]');
+    // The list's box holds the table, and not the map.
+    expect(box).not.toContainElement(screen.getByTestId('crowding-map-pane'));
 
     fireEvent.mouseEnter(dot('Leipziger Platz'));
     await foundRow(leipziger);
-    paneTop = 16;
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    // A dot entered after the row came to it finds its own row the same way.
     fireEvent.mouseLeave(dot('Leipziger Platz'));
-    expect(leipziger()).toHaveAttribute('data-found', 'true');
-
-    // A dot the map brought under the still pointer finds nothing while the pointer stays.
     const nollendorf = () => screen.getByTestId(`crowding-place-${NOLLENDORFPLATZ}`);
     fireEvent.mouseEnter(dot('Nollendorfplatz'));
-    await rested();
-    expect(nollendorf()).not.toHaveAttribute('data-found');
-    expect(leipziger()).toHaveAttribute('data-found', 'true');
-    expect(scrollIntoView).toHaveBeenCalledTimes(1);
-
-    // The pointer moves within that dot, which sends no second enter: resting there finds its row.
-    fireEvent.pointerMove(window, { clientX: 300, clientY: 200 });
-    await foundRow(nollendorf);
-    expect(leipziger()).not.toHaveAttribute('data-found');
-  });
-
-  it('forgets the dot the map brought under a still pointer once the pointer leaves it', async () => {
-    renderWindow();
-    await inRegion();
-    let paneTop = 240;
-    vi.mocked(Element.prototype.getBoundingClientRect).mockImplementation(function (this: Element) {
-      if (this.getAttribute('data-testid') === 'crowding-map-pane') {
-        return { top: paneTop, bottom: paneTop + 420, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-      }
-      const below = this.getAttribute('role') === 'row';
-      return { top: below ? 2200 : 0, bottom: below ? 2240 : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-    });
-
-    fireEvent.mouseEnter(dot('Leipziger Platz'));
-    await foundRow(leipziger);
-    paneTop = 16;
-    fireEvent.mouseLeave(dot('Leipziger Platz'));
-    fireEvent.mouseEnter(dot('Nollendorfplatz'));
-    fireEvent.mouseLeave(dot('Nollendorfplatz'));
-    fireEvent.pointerMove(window, { clientX: 300, clientY: 200 });
-    await rested();
-    expect(screen.getByTestId(`crowding-place-${NOLLENDORFPLATZ}`)).not.toHaveAttribute('data-found');
-    expect(scrollIntoView).toHaveBeenCalledTimes(1);
-  });
-
-  it('clears the mark on a blur even after the map moved, since a scroll never moves focus', async () => {
-    renderWindow();
-    await inRegion();
-    let paneTop = 240;
-    vi.mocked(Element.prototype.getBoundingClientRect).mockImplementation(function (this: Element) {
-      if (this.getAttribute('data-testid') === 'crowding-map-pane') {
-        return { top: paneTop, bottom: paneTop + 420, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-      }
-      const below = this.getAttribute('role') === 'row';
-      return { top: below ? 2200 : 0, bottom: below ? 2240 : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) };
-    });
-
-    fireEvent.focus(dot('Leipziger Platz'));
-    await foundRow(leipziger);
-    paneTop = 16;
-    fireEvent.blur(dot('Leipziger Platz'));
-    expect(leipziger()).not.toHaveAttribute('data-found');
+    await waitFor(() => expect(nollendorf()).toHaveAttribute('data-found', 'true'));
+    await waitFor(() => expect(scrolls).toHaveLength(2));
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 
   it('finds a row for keyboard focus on a dot too', async () => {
-    renderWindow();
-    await inRegion();
+    await inWatchedRegion();
 
     fireEvent.focus(dot('Leipziger Platz'));
     await foundRow(leipziger);
@@ -571,25 +528,23 @@ describe('a dot finds its row (#2576)', () => {
   });
 
   it('moves nothing while the pointer only crosses dots on its way', async () => {
-    renderWindow();
-    await inRegion();
+    await inWatchedRegion();
 
     fireEvent.mouseEnter(dot('Leipziger Platz'));
     fireEvent.mouseLeave(dot('Leipziger Platz'));
     fireEvent.mouseEnter(dot('Nollendorfplatz'));
     fireEvent.mouseLeave(dot('Nollendorfplatz'));
     await rested();
-    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(scrolls).toEqual([]);
     expect(leipziger()).not.toHaveAttribute('data-found');
   });
 
   it('scrolls nothing on a hover over a row, which only lights its dot', async () => {
-    renderWindow();
-    await inRegion();
+    await inWatchedRegion();
 
     fireEvent.mouseEnter(leipziger());
     await rested();
-    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(scrolls).toEqual([]);
     expect(leipziger()).not.toHaveAttribute('data-found');
   });
 });

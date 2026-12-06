@@ -8103,15 +8103,15 @@ Maggiore, and crowds out 51 more of its churches.
       groups to a bar meanwhile, so the two have the room a dialog had. The map's column is
       320 px on a laptop and 400 px from the widest screens: at 1440 px wide the table beside it
       keeps a name column of about 270 px, where at 400 px it was 208 and a row of New York's
-      squares ran to four lines. On a narrower screen the map stands over the list: from a
-      tablet's width the list scrolls in a box of its own (`CROWDING_LAYOUT.list`, below), and on
-      a phone both scroll with the page. From a medium width an Apply bar is pinned to the foot of
+      squares ran to four lines. On a narrower screen the map stands over the list. From a
+      tablet's width, the laptop's included, the list scrolls in a box of its own, at most three
+      quarters of the screen high (`CROWDING_LAYOUT.list`, marked `ROW_BOX`), so a row brought
+      into view moves that box and never the map (#2614); on a phone both scroll with the page. From a medium width an Apply bar is pinned to the foot of
       the screen.
     - `CrowdingTable` is the window's one table: the region's list and a place's circle are drawn
       by the same row (`CrowdingRow`) under one row of headings that sticks while the rows scroll:
-      from a tablet's width to a laptop's the list scrolls in a box of its own, 75 % of the
-      screen's height, and the headings stick within it; from a laptop's width the page scrolls
-      and they stick at the screen's top. On a phone they scroll with the page.
+      from a tablet's width up, the laptop's included, the list scrolls in a box of its own, 75 % of
+      the screen's height, and the headings stick within it. On a phone they scroll with the page.
       A row is its rank, the place's picture as a 40 px `DenseThumbnail` of its 120 px
       `Special:FilePath` copy, its credit the © badge on it, a press opening it at 960 px with the
       full credit (ADR-0182), the badge and the press drawn only while the thumbnail is on screen
@@ -8183,13 +8183,13 @@ Maggiore, and crowds out 51 more of its churches.
       circle is marked (`found` on `CrowdingRow`: a blue tint and an edge, apart from the hover's grey
       and the open place's amber) and scrolled to its nearest edge where it is out of view
       (`bringIntoView`, `rowInView.ts`, the move a newly opened place's own row takes), clear of the
-      table's sticky headings and the Apply bar (`ROW_SCROLL_MARGINS`). Leaving the dot clears the mark
-      and leaves the table where it is; a row's own hover only lights its dot, so the table never
-      scrolls under the pointer. Bringing the row into view can scroll the page while the map pane is
-      not yet stuck, which moves the map under a pointer that stayed: a pointer's leave after the pane
-      moved keeps the mark, and whatever dot now lies under it is found only once the pointer itself
-      moves and rests there (a move within a dot sends no second enter, so the dot is kept for it) (`DotHover` says whether a dot's hover came from the pointer or from
-      focus; focus is never moved by a scroll, so a blur always clears the mark). `@turf/turf`'s `circle` is not used: imported from the
+      table's sticky headings and the Apply bar (`ROW_SCROLL_MARGINS`). Only the list's own box
+      scrolls, by its `scrollTop`, to where the row stands whole in the part of the box on the
+      screen: `scrollIntoView` scrolled every box around the row, the review page among them, and
+      while the map pane was not yet stuck the map rose about 400 px from under the pointer (#2614,
+      Lazio's churches at 1568 × 826). Where the list has no box of its own, on a phone, the row is
+      marked and not scrolled to. Leaving the dot clears the mark and leaves the table where it is;
+      a row's own hover only lights its dot, so the table never scrolls under the pointer. `@turf/turf`'s `circle` is not used: imported from the
       window's chunk, it put 19 kB into the visitor's entry chunk.
     - `crowdingStaging.ts` is the staging: which answers a place takes by where it stands
       (`answersOffered`: a shown place *Shadow*; a shadowed one *Show anyway* or *Keep shadowed*; a
