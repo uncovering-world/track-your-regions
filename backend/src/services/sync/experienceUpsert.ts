@@ -685,7 +685,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
   const { written, onNamedObject } = await onItsNamedObject(pool, row.id, withKeptOutlineSource(keptForFamilies(
     keptAsStored(params, row, await fieldsKeptAsStored(pool, row.id, params, row)),
     row, await otherFamiliesFields(pool, row.id, params.sourceId),
-  ), row));
+  ), row), params);
   const incoming = snapshotFromParams(
     written, await incomingOutline(pool, params, row),
     !onNamedObject && await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)), onNamedObject,
@@ -967,11 +967,11 @@ async function writeUnderLock(
   // view is still recorded on its membership, from `params`.
   const { written, onNamedObject } = locked === null || stored === null
     ? { written: params, onNamedObject: false }
-    // A part stands on the object that names it by two ids (`partNamedGround.ts`).
+    // A part stands on the object its own outline was read from (`partNamedGround.ts`).
     : await onItsNamedObject(client, locked.id, withKeptOutlineSource(keptForFamilies(
       keptAsStored(params, stored, await fieldsKeptAsStored(client, locked.id, params, stored)),
       stored, await otherFamiliesFields(client, locked.id, params.sourceId),
-    ), stored));
+    ), stored), params);
 
   const shortMove = stored !== null && !onNamedObject
     && await shortMovePasses(client, stored.id as number, stored, written, held);

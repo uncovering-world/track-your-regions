@@ -55,6 +55,15 @@
  * `part-outline-held`). An outline over three times the site's inscribed
  * property is no part's (`outline_over_the_property()`), as it is no site's.
  *
+ * A part whose point lies off its own outline stands on it (`part_stands_at()`,
+ * ADR-0244): at any distance on an object of tier 1, within
+ * 500 m of its point on an object only one of its ids names, so a small part
+ * under the hectare that makes an area is drawn on the building, not at the
+ * list's point. Farther off, the part keeps its point and is held for a person
+ * (`PART_POINTS_HELD_SQL`). The site's follower moves a part no kind offers
+ * (`followTheirPoints`), and a kind's run the part it offers
+ * (`partNamedGround.ts`).
+ *
  * The views are written by `db/recordGeometryWriter.ts`; whether a part then
  * gives up its coordinate for its outline is `place_ground()`'s, and its
  * regions follow from it as every place's do (`placedByOutlines`).
@@ -65,6 +74,7 @@ import { lockExperience } from '../../../db/experienceWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipAdmittedInKindSql, partRecordSql, WORLD_HERITAGE_SOURCE_ID,
 } from '../../../db/membership.js';
+import { claimedSql } from '../../../db/claims.js';
 import { followTheirPoints, partFollowsSql } from '../../../db/partFieldsWriter.js';
 import { hasPinSql } from '../../../db/readerPredicates.js';
 import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
@@ -328,6 +338,26 @@ export const PART_OUTLINES_HELD_SQL = `
     FROM held JOIN parts p ON p.record_id = held.record_id
    WHERE NOT EXISTS (SELECT 1 FROM kept WHERE kept.record_id = held.record_id)
    GROUP BY p.whole_id, p.part_id, held.ref`;
+
+/**
+ * The parts held for a person whose own outline the layer gives lies too far
+ * off to stand them on it (`part_stands_at()`, #2816): an object named by one
+ * of the part's ids over 500 m from the point the part stands at, as rows
+ * `(whole_id, part_id, ref, why, metres, here, on_outline)`, `why` being `far`,
+ * with both points. Binarowa's church, tagged with its site's number and its
+ * item, lies 907 m from the list's point. A part a curator placed is the
+ * curator's, and a part standing on its outline holds no point to ask about.
+ */
+export const PART_POINTS_HELD_SQL = `
+  SELECT DISTINCT ON (r.experience_id) r.whole_id, r.experience_id AS part_id,
+         array_to_string(stood.objects, ', ') AS ref, 'far' AS why, stood.metres, part.location AS here,
+         stood.on_outline
+    FROM ${MEMBERSHIPS} r
+    JOIN experiences part ON part.id = r.experience_id
+   CROSS JOIN LATERAL part_stands_at(part.id, part.location, NULL) stood
+   WHERE ${partRecordSql('r')} AND stood.far AND NOT ${claimedSql('part', 'location')}
+     AND part.merged_into_id IS NULL AND NOT part.gone
+   ORDER BY r.experience_id, r.whole_id`;
 
 /**
  * Write the outline of every part of a serial site the layer in place draws,

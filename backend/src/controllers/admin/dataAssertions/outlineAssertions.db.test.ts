@@ -11,7 +11,9 @@ import { outlineAssertions } from './outlineAssertions.js';
  */
 
 const SITE = 9790;
-const PLACES = [SITE];
+/** A part of the site whose own outline lies 795 m from its point (#2816). */
+const PART = 9791;
+const PLACES = [SITE, PART];
 const WORLD_HERITAGE = 1;
 const ARCHAEOLOGY = 5;
 /** About 54 ha around the point, the inscribed caves. */
@@ -137,5 +139,47 @@ describe('a site OpenStreetMap only groups', () => {
     expect(await rows('outline-only-in-a-site-relation')).toEqual([expect.objectContaining({ relation_id: String(GROUP) })]);
     await outline(site, CAVES);
     expect(await rows('outline-only-in-a-site-relation')).toEqual([]);
+  });
+});
+
+describe('a part whose own outline is too far to stand on (#2816)', () => {
+  it('names the part, the object, how far it lies and both points, and not once a curator placed the part', async () => {
+    await pool.query(
+      `INSERT INTO experiences (id, source_id, external_id, name, location)
+       VALUES ($1, 1, 'part:9791', 'Kebara Cave (fixture)', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+      [PART],
+    );
+    const record = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_location)
+       VALUES ($1, $2, 10, '1393-001', '{Q9791001}', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326)) RETURNING id`,
+      [PART, SITE],
+    )).rows[0].id;
+    // The cave's 0.5 ha by its item alone, its edge 795 m north of the list's point.
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, door, read_at)
+       VALUES ($1, $2, 'outline', ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint(34.9638, 32.6755), 4326)::geography, 40)::geometry),
+               '{way/2}', 'wikidata=Q9791001', 'local', now())`,
+      [record, PART],
+    );
+    const check = byId('part-outline-held');
+    const held = async () => (await pool.query<Record<string, unknown>>(check.sql)).rows
+      .filter(row => Number(row.experience_id) === PART);
+
+    const rowsHeld = await held();
+    expect(rowsHeld).toHaveLength(1);
+    expect(rowsHeld[0]).toMatchObject({ object: 'way/2', why: 'far', here: '32.66800, 34.96380' });
+    expect(Number(rowsHeld[0].metres)).toBeGreaterThan(780);
+    expect(Number(rowsHeld[0].metres)).toBeLessThan(810);
+    expect(rowsHeld[0].on_outline).toMatch(/^32\.675\d{2}, 34\.96\d{3}$/);
+    expect(check.describe(rowsHeld[0])).toBe(
+      `Kebara Cave (fixture) (Sites of Human Evolution at Mount Carmel (fixture)): way/2 is its own outline and `
+      + `lies ${String(rowsHeld[0].metres)} m from its pin at 32.66800, 34.96380, which stays there. A point on the `
+      + `outline is ${String(rowsHeld[0].on_outline)} (experience ${PART})`,
+    );
+
+    await pool.query(
+      `UPDATE experiences SET curated_fields = array_append(curated_fields, 'location')::varchar[] WHERE id = $1`, [PART],
+    );
+    expect(await held()).toEqual([]);
   });
 });

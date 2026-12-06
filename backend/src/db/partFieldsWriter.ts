@@ -191,10 +191,10 @@ export async function writePartPlaceFields(
  * stands where its point does (ADR-0095), unless a curator placed the part
  * (`location` in its claims, `correctPlace`), which keeps the curator's over
  * any point; or none for a part a curator made a dispersed whole, which holds
- * no point (ADR-0210); or the point on the OpenStreetMap object that names it
- * by both its reference and its item (`part_named_point()`, ADR-0242), and
- * none while it stands on its own outline or line, which its coordinate gives
- * way to (`place_ground()`); and its point's reference, for its
+ * no point (ADR-0210); or where it stands on the outline of its own the
+ * OpenStreetMap layer gives it (`part_stands_at()`, ADR-0242 decision 3,
+ * #2816), and none while it stands on its own outline or line, which its
+ * coordinate gives way to (`place_ground()`); and its point's reference, for its
  * record. A part whose component moved holds the point it moved from beside
  * the one it moved to until the old one goes (#2182), and follows the one a
  * reader sees: a standing point before a withdrawn one, a published one
@@ -215,9 +215,9 @@ export function partFollowsSql(pointFilter: string): string {
                                     part.name) END AS name,
                  CASE WHEN ${shownByPartsSql('part')} THEN NULL
                       WHEN ${claimedSql('part', 'location')} THEN part.location
-                      WHEN ${standsOnGroundSql('part')} AND ground_is_own(part.shape, part.boundary, part.path, part.curated_fields, placed.at)
+                      WHEN ${standsOnGroundSql('part')} AND ground_is_own(part.shape, part.boundary, part.path, part.curated_fields, placed.point)
                         THEN NULL
-                      ELSE placed.at END AS location,
+                      ELSE placed.point END AS location,
                  pt.external_ref, pt.id AS point_id
             FROM (SELECT DISTINCT ON (el.experience_id) el.id, el.experience_id, el.name, el.location, el.external_ref
                     FROM experience_locations el
@@ -225,7 +225,7 @@ export function partFollowsSql(pointFilter: string): string {
                    ORDER BY el.experience_id, el.missing_since IS NULL DESC,
                             ${publishedContentSql('el')} DESC, el.id) pt
             JOIN experiences part ON part.id = pt.experience_id
-            CROSS JOIN LATERAL (SELECT COALESCE(part_named_point(part.id), pt.location) AS at) placed
+            CROSS JOIN LATERAL part_stands_at(part.id, pt.location, NULL) placed
             LEFT JOIN LATERAL (SELECT whole.id, whole.name FROM experience_parts wp JOIN experiences whole ON whole.id = wp.whole_id
                                 WHERE wp.part_id = part.id AND wp.reason = 'component'
                                 ORDER BY wp.whole_id LIMIT 1) whole ON true

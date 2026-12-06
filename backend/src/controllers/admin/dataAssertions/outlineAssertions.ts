@@ -7,7 +7,7 @@
  */
 
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
-import { PART_OUTLINES_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
+import { PART_OUTLINES_HELD_SQL, PART_POINTS_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
 import { isAreaSql } from '../../../services/sync/osm/siteOutlines.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -18,6 +18,10 @@ export const OUTLINES_AGREE_AT = 0.5;
 /** A distance the way a curator reads it: metres up close, kilometres past one. */
 const distance = (metres: number) =>
   metres < 1000 ? `${metres} m` : `${Number((metres / 1000).toFixed(1))} km`;
+
+/** A point the way a curator reads it and pastes it into a map: latitude, longitude, to the metre. */
+const latLonSql = (point: string) =>
+  `round(ST_Y(${point})::numeric, 5) || ', ' || round(ST_X(${point})::numeric, 5)`;
 
 /** An area the way a curator reads it, in hectares. */
 const hectares = (row: AssertionRow, column: string) => `${Number(Number(row[column]).toFixed(1))} ha`;
@@ -181,6 +185,15 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
     + `${count(row, 'relation_id')}, a site relation (experience ${count(row, 'experience_id')})`,
 };
 
+/** Why a part's outline is held, as `part-outline-held` says it of the object. */
+function whyHeld(row: AssertionRow): string {
+  if (typeof row.metres === 'number') {
+    return `is its own outline and lies ${distance(count(row, 'metres'))} from its pin at ${text(row, 'here')}, `
+      + `which stays there. A point on the outline is ${text(row, 'on_outline')}`;
+  }
+  return text(row, 'why') === 'several' ? 'holds another part of the site too' : 'carries one of its ids and lies over 1 km away';
+}
+
 /**
  * A part of a serial World Heritage site whose outline the layer holds for a
  * person (ADR-0242, `PART_OUTLINES_HELD_SQL`): an area that holds this part's
@@ -188,7 +201,10 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
  * lies more than a kilometre from it. No rule can tell the two apart: Pompeii's
  * area holds the Villa dei Misteri, a part of its own, and the area carrying
  * one of Cité de Rimbert's ids (way 169651622) lies over a kilometre from it. The part stays a
- * pin until OpenStreetMap is mended or the part's own area arrives. A number
+ * pin until OpenStreetMap is mended or the part's own area arrives. With them,
+ * a part whose own outline, named by one of its ids, lies over 500 m from its
+ * point, too far to stand it there unasked (`PART_POINTS_HELD_SQL`, #2816),
+ * with both points: Binarowa's church, 907 m from the list's point. A number
  * to watch; the card a curator answers it on is the review card's (#2181).
  */
 const partOutlineHeld: CatalogueAssertion = {
@@ -197,21 +213,27 @@ const partOutlineHeld: CatalogueAssertion = {
   title: 'A part of a serial World Heritage site whose outline is held',
   kind: 'watch',
   meaning:
-    'An OpenStreetMap area could be this part\'s outline. But it also holds another of the site\'s parts, or it '
-    + 'carries only one of the part\'s two ids and lies over 1 km away. The part stays a pin until '
-    + 'OpenStreetMap draws it apart or someone decides which place the area is.',
+    'An OpenStreetMap area could be this part\'s outline, but no rule gives it to the part unasked. It holds '
+    + 'another part\'s pin too, or carries one of the part\'s ids over 1 km away, or lies over 500 m from its pin. '
+    + 'The part stays a pin where it is until OpenStreetMap draws it apart or someone decides.',
   sql: `SELECT held.part_id AS experience_id,
                part.name AS experience_name,
                site.name AS site_name,
                held.ref AS object,
-               held.why
-          FROM (${PART_OUTLINES_HELD_SQL}) held
+               held.why,
+               round(held.metres)::int AS metres,
+               ${latLonSql('held.here')} AS here,
+               ${latLonSql('held.on_outline')} AS on_outline
+          FROM (SELECT whole_id, part_id, ref, why, NULL::float8 AS metres, NULL::geometry AS here,
+                       NULL::geometry AS on_outline
+                  FROM (${PART_OUTLINES_HELD_SQL}) layer
+                UNION ALL
+                (${PART_POINTS_HELD_SQL})) held
           JOIN experiences part ON part.id = held.part_id
           JOIN experiences site ON site.id = held.whole_id
          ORDER BY site.name, part.name, held.ref`,
   describe: row => `${text(row, 'experience_name')} (${text(row, 'site_name')}): ${text(row, 'object')} `
-    + (text(row, 'why') === 'several' ? 'holds another part of the site too' : 'carries one of its ids and lies over 1 km away')
-    + ` (experience ${count(row, 'experience_id')})`,
+    + `${whyHeld(row)} (experience ${count(row, 'experience_id')})`,
 };
 
 export const outlineAssertions: CatalogueAssertion[] = [

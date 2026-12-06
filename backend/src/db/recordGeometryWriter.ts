@@ -127,7 +127,7 @@ export async function writeRecordViews(
      refound AS (
        -- A kept view its source reads is not missing, and carries the tags the
        -- source reads it by now: they say what names the place (a part's two
-       -- ids, part_named_point()), and an object that lost one names it no
+       -- ids, part_stands_at()), and an object that lost one names it no
        -- longer. Its geometry stays the claimed one.
        UPDATE record_geometries g SET missing_since = NULL, tag_read = now_read.tag_read, updated_at = now()
          FROM (SELECT DISTINCT ON (record_id) record_id, tag_read FROM read
