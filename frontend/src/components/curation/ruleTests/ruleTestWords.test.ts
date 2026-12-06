@@ -38,7 +38,7 @@ describe("the surroundings group's heading", () => {
     expect(nearbyHeading(nearby({ read: 'notNeeded' }))).toBe('Fame nearby: not needed, the world line let it in');
     expect(nearbyHeading(nearby({ read: 'unread' }))).toBe('Fame nearby: not read for this place');
     expect(nearbyHeading(nearby({ neighbours: 3, tooFew: 5 })))
-      .toBe('Fame nearby: 3 places of its kind within 150 km, fewer than the 5 it compares against');
+      .toBe('Fame nearby: 3 places within 150 km, fewer than the 5 it compares against');
     expect(nearbyHeading(nearby({
       tests: [{ signal: 'editions', value: 1, median: null, line: 3, passed: false, floor: true, best: null, bestUnrecorded: false }],
     }))).toBe('Fame nearby: not compared, it is under the least every place needs');

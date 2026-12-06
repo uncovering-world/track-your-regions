@@ -116,12 +116,12 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   'kept-as-last-read': (e) => ({
     text: `Kept as it was last read, since this run could not read its ${text(e.unread) ?? 'figures'}.`,
   }),
-  'admitted-surroundings': () => ({ text: 'In as one of the best known of its kind around it.' }),
-  'stays-surroundings': () => ({ text: 'Stays as one of the best known of its kind around it.' }),
+  'admitted-surroundings': () => ({ text: 'In as one of the best known places around it.' }),
+  'stays-surroundings': () => ({ text: 'Stays as one of the best known places around it.' }),
   'kept-surroundings-unread': (e) => ({
     text: `Kept, since this run could not read its ${text(e.unread) ?? 'figures'}.`,
   }),
-  'below-surroundings-cut': () => ({ text: 'Not among the best known of its kind around it.' }),
+  'below-surroundings-cut': () => ({ text: 'Not among the best known places around it.' }),
   'under-surroundings-editions': (e) => {
     const editions = count(e.editions);
     return { text: editions === null ? 'Too few Wikipedia editions for its surroundings.' : `${plural(editions, 'Wikipedia edition')}, too few for its surroundings.` };
@@ -132,7 +132,7 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   },
   'too-few-neighbours': (e) => {
     const radius = count(e.radius);
-    return { text: radius === null ? 'Too few places of its kind around it to compare.' : `Too few places of its kind within ${radius} km to compare.` };
+    return { text: radius === null ? 'Too few places around it to compare.' : `Too few places within ${radius} km to compare.` };
   },
   'needs-a-guide': (e) => ({
     text: e.unread === true

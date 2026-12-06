@@ -2,7 +2,7 @@
  * What an arrival in a kind, or a refusal of one, was read as, as a table (#2703, the maintainer's
  * mock of 2026-12-01): Field | Read | Read from. The Statue of Liberty in
  * Seattle reads "Kind | Public art · Sculpture | Wikidata, instance of",
- * "Why it is in | Among the best known of its kind around it · 3 sculptures
+ * "Why it is in | In as one of the best known places around it · 3 sculptures
  * within 10 km | the kind's rule" and "Location | 47.5795, -122.4106 · on the
  * map | Wikidata, coordinates" (the catalogue's, where another kind offers the
  * place too). The answers follow the table, and one line under them says the
