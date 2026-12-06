@@ -13,7 +13,7 @@
  * that does, a church Places of worship places on its walls; else a point on
  * the object. Panagia Chalkeon in Thessaloniki stood at the list's point
  * 1.5 km off while its Places of worship record and way 50445383 agreed on
- * the church; Suyab's item states the list's point, 5 km from the ruins its
+ * the church; Suyab's item states a point 5 km from the ruins its
  * object outlines. An object one id names lying farther off leaves the
  * coordinate as the run writes it, for a person to look at
  * (`part-outline-held`).

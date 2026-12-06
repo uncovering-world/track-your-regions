@@ -308,27 +308,33 @@ $$;
 
 -- Class (b): the point a place that must hold a coordinate again takes back (ADR-0218 decision 5),
 -- and the point an outline or a line is tested against while it holds none: the coordinate a curator
--- claimed, where one is kept; else the point its kind records report, an admitted record's before a
--- refused one's, the kind with the lowest id first. The Canal du Midi's is its World Heritage record's.
--- A part of a serial site that no kind offers has none of those: it takes the point the site's list
--- gives its line, on its record in the whole (source 10, ADR-0198, ADR-0242), where it stands by
--- part_stands_at(): on the object naming it by its component's reference and its item, or on an
--- outline of its own within 500 m. Weiße Stadt, an area on its own outline, stands at its list point
--- again if OpenStreetMap stops drawing it; Khor Rori, whose list point lies 106 km from its walls,
--- stands on them.
+-- claimed, where one is kept; else where part_stands_at() stands the point the place is given, as
+-- each writer of a part's coordinate asks it (ADR-0244 decision 1). The point given is the one its
+-- kind records report, an admitted record's before a refused one's, the kind with the lowest id
+-- first: the Canal du Midi's is its World Heritage record's. A part of a serial site that no kind
+-- offers has none, and is given the point the site's list gives its line, on its record in the whole
+-- (source 10, ADR-0198, ADR-0242). A place with no outline of its own stands at the point given; a
+-- part with one stands on the object naming it by its component's reference and its item, at any
+-- distance, or on an outline of its own within 500 m, a point given on it staying where it is. Suyab,
+-- whose Archaeology record states a point 5 km from the ruins the object naming it by both ids
+-- outlines, stands on them and stays an area; Weiße Stadt stands at its list point again if
+-- OpenStreetMap stops drawing it; Khor Rori, whose list point lies 106 km from its walls, stands on
+-- them.
 CREATE OR REPLACE FUNCTION place_reference_point(place integer, claimed geometry) RETURNS geometry
 LANGUAGE sql STABLE AS $$
   SELECT coalesce(claimed, (
-    SELECT r.reported_location FROM source_records r
-     WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
-     ORDER BY r.admission = 'refused', r.kind_id, r.id
-     LIMIT 1), (
     SELECT stood.point
-      FROM (SELECT r.reported_location FROM source_records r
-             WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
-             ORDER BY r.whole_id, r.id
-             LIMIT 1) listed
-     CROSS JOIN LATERAL part_stands_at(place, listed.reported_location, NULL) stood))
+      FROM (SELECT coalesce((
+              SELECT r.reported_location FROM source_records r
+               WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
+               ORDER BY r.admission = 'refused', r.kind_id, r.id
+               LIMIT 1), (
+              SELECT r.reported_location FROM source_records r
+               WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
+               ORDER BY r.whole_id, r.id
+               LIMIT 1)) AS point) given
+     CROSS JOIN LATERAL part_stands_at(place, given.point, NULL) stood
+     WHERE given.point IS NOT NULL))
 $$;
 
 -- What part_stands_at() and part_own_outline() replaced (#2816).
