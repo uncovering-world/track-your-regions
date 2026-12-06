@@ -38,6 +38,14 @@
  *    The layer keeps whole every area carrying a part's item that is no
  *    such boundary (`partItems`), where it would otherwise keep a point:
  *    Sint-Romboutskathedraal's church, the Big Wild Goose Pagoda.
+ * 5. **A ring of its site's relation** (ADR-0243): a closed member way of the
+ *    `type=site` relation tagged with the site's number, as the layer keeps
+ *    it (the relation's members as lines, its member relations left out),
+ *    that holds the part's pin and no other part's, under the bounds tier 3
+ *    puts on a polygon holding the pin. A ring carries no tag and no role, so
+ *    holding the pin alone is all that makes it the part's: a ring holding no
+ *    pin is no part's, however near. Kin Bineola is its 567 ha unit of Chaco
+ *    Culture's relation 9808426.
  *
  * An area that holds another part's pin is never one part's at any tier, unless
  * that part stands on an outline of its own inside it, which is drawn above it:
@@ -152,9 +160,11 @@ function holdsPinOfSql(geom: string, x: string): string {
 /**
  * The statement's common part, over the layer in place. It yields `parts` (each part's record in its site, with the part's pin),
  * `judged` (each area tagged with a part's reference or carrying its item,
- * with what it holds of the other parts) and `given` (each polygon of the
+ * with what it holds of the other parts), `given` (each polygon of the
  * site's own areas, with the parts whose pins it holds and the parts within
- * the tie's reach by distance, of which only one within the reach may win it).
+ * the tie's reach by distance, of which only one within the reach may win it)
+ * and `ringed` (each ring of the site's relation holding a part's pin, with
+ * the parts whose pins it holds).
  */
 const PART_AREAS_SQL = `
   sites AS MATERIALIZED (
@@ -210,6 +220,23 @@ const PART_AREAS_SQL = `
            array_agg(m.d ORDER BY m.d, m.part_id) AS distances
       FROM measured m
      GROUP BY m.whole_id, m.ref, m.tag, m.geom),
+  rings AS MATERIALIZED (
+    -- The layer keeps a site relation as the collection of its members'
+    -- geometries: a member way as its line, a member relation not at all. A
+    -- closed member way that encloses a valid area is a ring.
+    SELECT s.whole_id, ${objectRefSql('o')} AS ref, 'type=site ref:whc=' || (o.tags->>'ref:whc') AS tag, ring.geom
+      FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
+     CROSS JOIN LATERAL ST_Dump(o.geom) member
+     CROSS JOIN LATERAL (
+       SELECT CASE WHEN ST_GeometryType(member.geom) = 'ST_LineString' AND ST_IsClosed(member.geom)
+                        AND ST_NPoints(member.geom) >= 4
+                   THEN ST_MakePolygon(member.geom) END AS geom) ring
+     WHERE o.osm_type = 'R' AND o.tags->>'type' = 'site' AND ring.geom IS NOT NULL AND ST_IsValid(ring.geom)),
+  ringed AS MATERIALIZED (
+    SELECT g.whole_id, g.ref, g.tag, g.geom, ST_Area(g.geom::geography) AS m2,
+           array_agg(x.part_id ORDER BY x.part_id) FILTER (WHERE ${holdsPinOfSql('g.geom', 'x')}) AS holding
+      FROM rings g JOIN pins x ON x.whole_id = g.whole_id AND ST_Covers(g.geom, x.pin)
+     GROUP BY g.whole_id, g.ref, g.tag, g.geom),
   item_areas AS MATERIALIZED (
     SELECT DISTINCT ON (its.record_id) its.record_id, ST_Area(its.geom::geography) AS m2
       FROM objects its
@@ -245,7 +272,12 @@ const PART_TIERS_SQL = `
                           ELSE g.distances[1] <= greatest(${PART_PIECE_REACH_M}, 2 * sqrt(g.m2 / pi())) END)))
     UNION ALL
     SELECT j.record_id, 4, j.ref, j.tag, j.geom FROM judged j
-     WHERE j.by = 'item' AND j.near AND j.others = 0),
+     WHERE j.by = 'item' AND j.near AND j.others = 0
+    UNION ALL
+    SELECT p.record_id, 5, g.ref, g.tag, g.geom
+      FROM ringed g JOIN parts p ON p.whole_id = g.whole_id LEFT JOIN item_areas i ON i.record_id = p.record_id
+     WHERE cardinality(g.holding) = 1 AND g.holding[1] = p.part_id
+       AND NOT COALESCE(g.m2 > ${PART_OVER_ITS_ITEM} * i.m2, false)),
   tiers AS (
     -- Each tier's areas joined, as the outline would be: the property's bound
     -- holds of the whole outline, never of each piece alone.
@@ -270,7 +302,8 @@ export const PART_OUTLINES_SQL = `
  * The areas held for a person, of the parts the layer gives no outline:
  * `(whole_id, part_id, ref, why)`, `why` being `several` for an area that holds
  * this part's pin, or lies within the reach of it, and holds another part's
- * too (Pompeii's area and the Villa dei Misteri), and `far` for an area that
+ * too (Pompeii's area and the Villa dei Misteri; a ring of the site's relation
+ * around the Colline Saint-Nicaise and the Champagne cellars under it), and `far` for an area that
  * carries only one of the part's ids and lies past the reach (way 169651622,
  * by one of Cité de Rimbert's ids). The check `part-outline-held`
  * lists them.
@@ -288,7 +321,8 @@ export const PART_OUTLINES_HELD_SQL = `
                              WHERE both_ids.record_id = j.record_id AND both_ids.ref = j.ref AND both_ids.tag LIKE '% wikidata=%'))
     UNION
     SELECT p.record_id, g.ref, 'several'
-      FROM given g JOIN parts p ON p.whole_id = g.whole_id
+      FROM (SELECT whole_id, ref, holding FROM given UNION ALL SELECT whole_id, ref, holding FROM ringed) g
+      JOIN parts p ON p.whole_id = g.whole_id
      WHERE cardinality(g.holding) > 1 AND p.part_id = ANY (g.holding))
   SELECT p.whole_id, p.part_id, held.ref, min(held.why) AS why
     FROM held JOIN parts p ON p.record_id = held.record_id

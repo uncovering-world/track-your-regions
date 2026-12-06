@@ -23,8 +23,12 @@ import { writeSiteOutlines } from './siteOutlines.js';
  * national park, as relation 361693 draws Werrikimbe with the parks beside it
  * (100,767 ha against the park's 35,066). Mount Wuyi's second part nearest a
  * 1.6 ha piece of the site 794 m from its point, and a chapel 25 m from its
- * own small piece. Fixture numbers, items and coordinates near the real
- * ones; everything is deleted before and after, the dependants cascade.
+ * own small piece. Chaco Culture's site relation, whose closed member ways
+ * draw Kin Bineola alone, two great houses together, a ring around a house
+ * the site's own area outlines, a ring around a pueblo far larger than the
+ * area its item draws, and a ring 8,940 km away. Fixture numbers, items and
+ * coordinates near the real ones; everything is deleted before and after,
+ * the dependants cascade.
  */
 
 const BERLIN = 96500;
@@ -52,9 +56,15 @@ const TOWER = 96554;
 const TIE_SITE = 96560;
 const TIE_NEAR = 96561;
 const TIE_FAR = 96562;
+const CHACO = 96570;
+const KIN_BINEOLA = 96571;
+const PUEBLO_ALTO = 96572;
+const NEW_ALTO = 96573;
+const RINCONADA = 96574;
+const KIN_NIZHONI = 96575;
 const PLACES = [BERLIN, WEISSE, BRITZ, SIEMENS, TRIER, CATHEDRAL, LIEBFRAU, THESSALONIKI, CHALKEON, NEIGHBOUR,
   POMPEII_SITE, POMPEII, VILLA, GONDWANA, DORRIGO, FAR_PARK, WERRIKIMBE, WUYI, WUYI_ONE, WUYI_TWO, CHAPEL, TOWER,
-  TIE_SITE, TIE_NEAR, TIE_FAR];
+  TIE_SITE, TIE_NEAR, TIE_FAR, CHACO, KIN_BINEOLA, PUEBLO_ALTO, NEW_ALTO, RINCONADA, KIN_NIZHONI];
 const AT = new Date('2026-12-05T00:00:00Z');
 
 async function clear(): Promise<void> {
@@ -114,6 +124,7 @@ function ring(lon: number, lat: number, metres: number): string {
   return `(${lon - dlon} ${lat - dlat}, ${lon + dlon} ${lat - dlat}, ${lon + dlon} ${lat + dlat}, ${lon - dlon} ${lat + dlat}, ${lon - dlon} ${lat - dlat})`;
 }
 const square = (lon: number, lat: number, metres: number) => `POLYGON(${ring(lon, lat, metres)})`;
+const loop = (lon: number, lat: number, metres: number) => `LINESTRING${ring(lon, lat, metres)}`;
 
 /** The outline each fixture place's records hold: the objects it was read from and the tags that made it count. */
 const outlines = async () => (await pool.query<{ experience_id: number; object_refs: string[]; tag_read: string | null }>(
@@ -459,6 +470,102 @@ describe('a part named by its reference and its item stands on its object (ADR-0
     await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
     await pool.query('DELETE FROM record_geometries WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1)', [TOWER]);
     expect(await followPartOutlines([])).toContain(TOWER);
+  });
+});
+
+describe("a part takes the ring of its site's relation that holds its pin alone (ADR-0242 decision 2, #2804)", () => {
+  // The relation as the layer keeps it: its member ways as lines, a member node as its point.
+  const RELATION = 96500071;
+  const relationRef = `relation/${RELATION}`;
+
+  beforeEach(async () => {
+    await site(CHACO, -107.96, 36.06, 14_261);
+    await part(KIN_BINEOLA, CHACO, '96570-001', -108.11, 36.03);
+    await part(PUEBLO_ALTO, CHACO, '96570-002', -107.920, 36.07);
+    await part(NEW_ALTO, CHACO, '96570-003', -107.921, 36.07);
+    await part(RINCONADA, CHACO, '96570-004', -107.96, 36.06);
+    await part(KIN_NIZHONI, CHACO, '96570-005', -107.99, 35.99, 'Q96575');
+    // Casa Rinconada's own area, tagged with the site's number.
+    await object('W', 96500072, { 'ref:whc': '96570', historic: 'archaeological_site' }, square(-107.96, 36.06, 50));
+    // Kin Nizhoni's item draws a 0.09 ha area 5 km off, which sizes it.
+    await object('W', 96500073, { wikidata: 'Q96575', historic: 'archaeological_site' }, square(-107.99, 36.035, 15));
+    await object('R', RELATION, { type: 'site', 'ref:whc': '96570', name: 'Chaco Culture' }, `GEOMETRYCOLLECTION(${[
+      loop(-108.11, 36.03, 600),
+      loop(-107.9205, 36.07, 300),
+      loop(-107.96, 36.06, 400),
+      loop(-107.99, 35.99, 300),
+      loop(13.0, 50.6, 40),
+      'LINESTRING(-108.0 36.0, -108.1 36.1)',
+      'POINT(-107.95 36.05)',
+    ].join(', ')})`);
+  });
+
+  it('outlines Kin Bineola by the ring holding its pin alone, crediting the relation and its tag', async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(KIN_BINEOLA)).toEqual({
+      experience_id: KIN_BINEOLA, object_refs: [relationRef], tag_read: 'type=site ref:whc=96570',
+    });
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [KIN_BINEOLA])).rows).toEqual([{ shape: 'area' }]);
+    // The ring itself, as the area it encloses, and nothing more.
+    const ring = await pool.query<{ same: boolean }>(
+      `SELECT ST_Equals(g.geom, ST_MakePolygon(ST_GeomFromText($2, 4326))) AS same
+         FROM record_geometries g WHERE g.experience_id = $1 AND g.role = 'outline'`,
+      [KIN_BINEOLA, loop(-108.11, 36.03, 600)],
+    );
+    expect(ring.rows).toEqual([{ same: true }]);
+  });
+
+  it('holds a ring holding two parts\' pins for a person, and attaches the ring 8,940 km away to no part', async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(PUEBLO_ALTO)).toBeUndefined();
+    expect(await outlineOf(NEW_ALTO)).toBeUndefined();
+    expect((await held()).filter(row => row.ref === relationRef)).toEqual([
+      { part_id: PUEBLO_ALTO, ref: relationRef, why: 'several' },
+      { part_id: NEW_ALTO, ref: relationRef, why: 'several' },
+    ]);
+    const stray = await pool.query(
+      `SELECT 1 FROM record_geometries g WHERE g.experience_id = ANY($1::int[])
+          AND ST_Intersects(g.geom, ST_MakeEnvelope(12.9, 50.5, 13.1, 50.7, 4326))`, [PLACES],
+    );
+    expect(stray.rows).toEqual([]);
+  });
+
+  it('gives the two parts\' ring to the second once the first stands on its own outline inside it', async () => {
+    await object('W', 96500074, { 'ref:whc': '96570-002', historic: 'archaeological_site' }, square(-107.920, 36.07, 20));
+    await readPartOutlines(AT);
+    expect((await outlineOf(PUEBLO_ALTO))?.object_refs).toEqual(['way/96500074']);
+    expect(await outlineOf(NEW_ALTO)).toEqual({
+      experience_id: NEW_ALTO, object_refs: [relationRef], tag_read: 'type=site ref:whc=96570',
+    });
+    expect((await held()).filter(row => row.ref === relationRef)).toEqual([]);
+  });
+
+  it("keeps a part outlined by an earlier tier on that tier's area, though a ring holds its pin alone", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(RINCONADA)).toEqual({
+      experience_id: RINCONADA, object_refs: ['way/96500072'], tag_read: 'ref:whc=96570',
+    });
+  });
+
+  it("gives a part no ring over twice the area its own item draws, and the ring within it", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(KIN_NIZHONI)).toBeUndefined();
+    // Its item drawn as 25 ha, still 5 km off: the 36 ha ring is within twice it.
+    await pool.query(`UPDATE osm_objects SET geom = ST_GeomFromText($1, 4326) WHERE osm_id = 96500073`,
+      [square(-107.99, 36.035, 250)]);
+    await readPartOutlines(AT);
+    expect(await outlineOf(KIN_NIZHONI)).toEqual({
+      experience_id: KIN_NIZHONI, object_refs: [relationRef], tag_read: 'type=site ref:whc=96570',
+    });
+  });
+
+  it("gives a part no ring over three times its site's inscribed area", async () => {
+    await pool.query(
+      `UPDATE record_heritage_inscriptions SET area_ha = 1
+        WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 1)`, [CHACO],
+    );
+    await readPartOutlines(AT);
+    expect(await outlineOf(KIN_BINEOLA)).toBeUndefined();
   });
 });
 

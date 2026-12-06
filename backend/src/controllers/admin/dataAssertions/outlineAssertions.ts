@@ -144,8 +144,10 @@ const outlinesDisagree: CatalogueAssertion = {
  * relation, and that holds no outline.
  *
  * A site relation groups objects and draws nothing itself; its members that
- * are areas are the site's ground, but the layer keeps them as points, so the
- * site stays a pin (ADR-0233 decision 2, #2742). Bremen's Town Hall and Roland
+ * are areas are the site's ground, but the layer keeps each member object as a
+ * point and the relation as its member ways' lines. A serial site's parts read
+ * the closed ones (ADR-0243); a site's own outline reads only area objects, so
+ * the site stays a pin (ADR-0233 decision 2, #2742). Bremen's Town Hall and Roland
  * is one: relation 16138006 groups the Roland and the Town Hall. 180 sites on
  * the development layer on 2026-12-02. A number to watch until the layer keeps
  * a site relation's members whole.
@@ -157,7 +159,7 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
   kind: 'watch',
   meaning:
     'OpenStreetMap carries this site\'s number only on a site relation, which groups its buildings and draws '
-    + 'no area itself. The layer does not read the relation\'s members yet, so the site shows as a pin.',
+    + 'no area itself. The site\'s outline is not read from the relation\'s members yet, so the site shows as a pin.',
   sql: `SELECT DISTINCT ON (e.id) e.id AS experience_id,
                e.name AS experience_name,
                o.osm_id AS relation_id
