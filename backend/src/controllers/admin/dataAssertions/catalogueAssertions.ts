@@ -79,6 +79,7 @@ import { borderPlacementAssertions } from './borderPlacementAssertions.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
 import { outlineAssertions } from './outlineAssertions.js';
 import { closureAssertions } from './closureAssertions.js';
+import { heldFieldAssertions } from './heldFieldAssertions.js';
 
 export type { AnyAssertion, AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -532,6 +533,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   pictureTheProductMayNotShow,
   pictureWithNobodyCredited,
   heldPartWithNothingToAnswer,
+  ...heldFieldAssertions,
 ];
 
 /**
