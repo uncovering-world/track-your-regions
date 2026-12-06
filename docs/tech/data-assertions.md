@@ -311,8 +311,10 @@ happens once the outlines are refilled decides whether they need one.
 too: the World Heritage sites that hold no outline while OpenStreetMap carries
 their number only on a `type=site` relation, which groups the site's buildings
 and draws no area itself (ADR-0233 decision 2). Its members that are areas are
-the site's ground, but the layer keeps them as points, so the site stays a pin
-until it keeps them whole (#2742): Bremen's Town Hall and Roland, whose relation
+the site's ground, but the layer keeps each member object as a point and the
+relation as its member ways' lines. A serial site's parts read the closed ones
+(ADR-0243), while a site's own outline reads only area objects, so the site
+stays a pin until the layer keeps the members whole (#2742): Bremen's Town Hall and Roland, whose relation
 16138006 groups the Roland and the Town Hall, among 180 sites on the development
 layer on 2026-12-02.
 
@@ -325,7 +327,10 @@ parts, as Pompeii's way 26707240 holds the Villa dei Misteri's; or `far`, an are
 carrying one of the part's two ids over 1 km from it, as way 169651622 carrying
 one of Cité de Rimbert's. A curator's card for answering them belongs to #2181;
 until then the part stays a pin. On the development layer of build 85, 252 parts
-of 58 sites on 2026-12-06: 186 `several`, 68 `far`. A site's polygon refused for
+of 58 sites on 2026-12-06: 186 `several`, 68 `far`; with the site relations'
+rings read (ADR-0243), 241 parts of 59 sites, 181 `several` and 61 `far`, 11 of
+them under a ring holding several parts' pins, as relation 8756343 rings the
+Colline Saint-Nicaise with the Champagne houses' cellars under it. A site's polygon refused for
 its size against the part's own item or the property (ADR-0242 decision 2) is not
 listed: the part takes its item's area by itself where one is near.
 
