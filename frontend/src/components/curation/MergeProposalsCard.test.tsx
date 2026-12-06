@@ -115,6 +115,20 @@ describe('two near places with similar names', () => {
     expect(screen.getByRole('button', { name: 'Save answers' })).toBeDisabled();
   });
 
+  it("wraps a pair's answers under the place where the card is too narrow for both, so nothing leaves it (#2735)", () => {
+    renderCard();
+    const answers = screen.getAllByRole('button', { name: /^One place: / })[0].parentElement!;
+    const row = answers.parentElement!;
+    const place = row.firstElementChild as HTMLElement;
+    // The answers wrap as a group, then among themselves on the narrowest card.
+    expect(getComputedStyle(row).flexWrap).toBe('wrap');
+    expect(getComputedStyle(answers).flexWrap).toBe('wrap');
+    // The place keeps a room of its own before the answers stand beside it.
+    expect(place).toHaveTextContent('Durham Cathedral');
+    expect(getComputedStyle(place).flexBasis).toBe('16rem');
+    expect(getComputedStyle(place).flexShrink).toBe('1');
+  });
+
   it('shows both places of a pair on one map, each pin saying which place it is and what it is (#2202)', () => {
     renderCard(vi.fn(), BISOTUN);
     fireEvent.click(screen.getByRole('button', { name: 'Show both on the map' }));
