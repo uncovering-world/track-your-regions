@@ -7415,6 +7415,82 @@ part's own read names its regions; no list offers a part without a kind of its o
 reader's set composes a record in a kind (ADR-0100 decision 2, ADR-0198). The catalogue check
 `place-regions-out-of-step` compares the rows with what the function makes.
 
+**A hand placement moves with its region** ([ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
+decisions 4, 6 and 7, #2652). A curator's `manual` row names a region of one world view; every
+other view lists the place in that region's **covering region** there, written as basis `named`
+rows by `refresh_place_named_regions()` (`db/init/11-hand-placement.sql`) whenever a manual row is
+written, withdrawn, moved or answered, and by a placement of every place. Whether one region holds
+another is a comparison of their **bricks**, the divisions of the base layer each is assembled
+from (`region_bricks()`: its own members and those of every region under it), weighed by
+`administrative_divisions.geom_area_km2`: a region holds another when it holds each of its bricks
+but for 0.5 % of the brick's area (`brick_allowance()`, ADR-0225 decision 32), whole when it holds
+the brick's division or one above it; where it holds a cut of the brick, all it holds of the brick
+is measured as one union, and a cut of a division it holds whole adds nothing; against a cut
+brick, each division under it and each cut counts its overlap with the cut. `covering_region(region, view)` is the smallest region
+holding all of them, one per branch, or none. Measured on dev: the Wikivoyage Tuscany and the
+Administrative Toscana hold each other at 1.0000, matched to the region or to its provinces, and
+the Administrative Mali holds 0.9998 of the import's Mali, which left Bamako out. A region drawn by
+hand that holds no division is held by none, so a record placed there is listed in its own view
+only. A placement is refused on a region with neither bricks nor an outline
+(`region_placeable()`): Casamance, under a Wikivoyage Senegal that holds the division, holds
+neither, and a record placed there would be on no ground.
+
+A region edit that deletes a region moves the manual rows on it in the same transaction
+(`retireRegions` and `deleteRegions`, `db/regionWriter.ts`), to S, the nearest region above it
+the edit keeps, and records the change in `region_changes` with the divisions the region held
+(`division_ids`). The delete, the flatten, the import's merge, removal, dismissal and pruning, and
+a smart flatten all go through it. The move is plain, the row simply on S, only where the edit
+hands the land to S and the two hold the same bricks (a single child merged into its parent, or an
+import's leaf removed with its divisions moved to its parent, or an import's region that holds no
+division of its own removed while its children move up), and no curator refused the place in
+S. A place placed by hand in two regions that go to one S keeps one row there, the plain move
+taken first, so the result never hangs on the order the regions are read in. Any other move keeps
+the region's name (`former_region_name`) and the regions offered in its place
+(`offered_region_ids`, `region_offers()`: S's direct children that hold ground, then the regions
+above it, read once the regions are deleted, so a region that held ground only through one of them
+is not offered), and the review queue asks a curator where the record goes (`hand-placements`,
+`controllers/experience/handPlacements.ts`): Senegal merged into Senegambia, which also holds The
+Gambia. The card offers those that still hold ground when it is read and that the curator may put
+the place in. It names where every other view lists the record now, the smallest region of each
+that still holds it, neither removed from nor refused there, never one of the card's own view ("In the Administrative view it is still in Senegal.").
+A place folded into another by a merge is not asked about until the merge is undone. A row already asked about stays asked when its region then goes plainly, with the offers
+read again from the new S, so the region it is in is never offered as a move. Until the answer,
+readers find the record in S and every other view keeps listing it where it was; the answer keeps
+it in S while S still holds ground (clearing a refusal of the place there), puts it in a region offered (never the region it is in, and
+clearing a refusal of the place there), or leaves it out of that view. The queue lists a row only to
+a curator who may answer it, by its region or the place's scope, in a world view readers may see,
+names only such views, and refuses the answer of a curator who is not an admin once the view is
+hidden; a move asks for the curator's scope on the region picked too; the batch
+answers refuse the kind. Left out, a place whose own ground, or its leaves' for a whole, lies in the
+region is still found there by that ground where readers find it there, not refused, and the answer
+says so. A curator's placement, a redraw and a merge take the region
+before the place's keys, the order
+an edit takes them in, so an edit deleting it either moves the new row or finds none. A place merge
+that moves a manual row lists both places again, the survivor keeping the folded place's listings
+while a placement it took is asked about, and its undo gives each place back exactly the listings
+it had, even where the question was answered meanwhile, keeping a listing the survivor's own
+placements give (`place_named_regions()`); a removal from the region keeps out the automatic row the refresh would give back.
+The places another view's hand placement listed in a region deleted are listed again in the same
+transaction, so a Wikivoyage Senegal deleted with its land stops listing a record placed in the
+Administrative Senegal; where the land goes with it, so are the places placed by hand in the
+regions above it and the places other views' hand placements put on that land
+(`hand_placed_over()`), since those regions hold less, and the places other views' hand placements
+put on the divisions an import's smart flatten gives the region kept whole, one it matched to a
+region going or one a region going held a cut of (`RegionChange.gainedDivisions`), since those
+regions hold more. A region moved under another parent lists
+again, once the edit has also moved the division it is named after, the places other views' hand
+placements list in its branch and in the regions above it on one side only, before or after (on
+both sides too where divisions moved, since a cut of the old parent arrives whole on the new), the
+places placed by hand in those regions, and the places other views' hand placements put on the
+ground that moved, so a region that comes to hold all of a placement's ground starts listing it.
+An edit that moves members without
+deleting or moving a region is read at the next placement of every place. A redrawn outline of a region that holds no division asks about
+the placements on it the same way (`saveDrawnOutline`), since no brick says whether the new
+outline is the same ground. A placement with nowhere to go, on a root no edit hands its land to,
+refuses the edit with the region named. Undoing an import's removal (`restoreRegions`) brings the
+regions back without the manual rows moved off them, and the deletion of a whole world view is
+not covered yet (#2653).
+
 Measured on the development catalogue on 2026-11-11 (a read of the expected rows against the rows
 held, 0.3 s for every place): 72,083 expected rows, 15,778 of them new, and 194 held rows no
 longer given, all of places a merge folded. Most new rows are the parts'; 824 are of places that
@@ -7437,6 +7513,7 @@ states the rule, one basis per row; a place a merge folded into another is place
 | `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits and the streets and promenades Squares & streets admits, ADR-0212, ADR-0235, ADR-0240) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
 | `nearest` | for a place with a pin that none of its coordinate, outline or line puts in a region of the view, the leaf nearest its coordinate (else its reference point, an area or a line that traded its coordinate) within 25 km, when no other leaf lies within 1.5 times that distance | a coordinate of the Island of Gorée off Dakar, the Golden Gate Bridge in California; not the Øresund Bridge's coordinate, 3.1 km from Copenhagen and 4.5 km from Skåne (its line places it), nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a record of shape none, which has no pin (a serial site whose parts are not read yet, a work cast more than once), the leaves holding the points its kind records report (`reported_location`) | Wudang, once its own point goes |
+| `named` | for a place a curator placed by hand in a region of another world view, the covering region of that region in this view and every region above it (`place_named_regions()`, below) | Thieboudienne, placed in the Wikivoyage Senegal, in the Administrative Senegal and Africa |
 
 `refresh_place_regions()` reads the table and still reads no geometry. The `point`, `area`, `line`
 and `nearest` rows of a place and of its leaves are its rows, listed as their holders are (a whole

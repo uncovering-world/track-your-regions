@@ -68,6 +68,8 @@ The table's writers are a closed list (ADR-0069 applied to regions, #1073), whic
 
 Where a handler decides on what it read of a region, it reads it with `lockRegion` (`SELECT … FOR UPDATE`). A handler that moves or deletes a branch reads it with `lockSubtree`, and then acts on exactly the ids it locked: a branch read in one statement and deleted by walking it again in another can lose a region moved out in between, with its members deleted and the region itself kept. The walk runs before the locks are granted, so `lockSubtree` walks again once they are, until two walks agree; locked, no row can be moved or deleted, and no region moved under one, until the commit. Smart flatten reads its branch before auto-matching, outside the transaction, and refuses with 409 when the branch it locks is no longer that set. `backend/src/db/regionWriter.db.test.ts` holds the lock, the rollback and the restore order against PostgreSQL.
 
+**A delete takes the hand placements with it to the region that takes its place** (ADR-0219 decisions 6 and 7, #2652). Every handler that deletes regions reads them with `retireRegions` before it moves a child or a member, and passes what it returns to `deleteRegions`, which takes nothing else: `retireRegions` finds each region's S, the nearest region above it the edit keeps, writes the `region_changes` row (the act, S, the editor, and the divisions the region held as `division_ids`), compares the region's bricks with S's (`regions_hold_same_bricks()`) and takes the place keys of the records placed in it by hand; `deleteRegions` moves each manual row to S, plainly or asked about, before the delete. A region with a hand placement and no S, a root no edit hands its land to, refuses the edit with 409 before any write. `saveDrawnOutline` asks about the hand placements on a region that holds no division. `experiences.md` § Region assignment has the rule; `backend/src/db/handPlacement.db.test.ts` holds it against PostgreSQL.
+
 What a write changes on a tile is not the writer's to track: the table bumps the world view's tile version (§ Tile cache busting).
 
 ## `regions` table geometry columns
@@ -220,6 +222,7 @@ its children's.
 | `geom_simplified_medium` | MultiPolygon | Simplified in 4326. Used for GeoJSON API responses. |
 | `anchor_point` | Point | The centre of the frame `focus_bbox` describes. Auto-computed by `update_division_focus_data()` from `geometry_focus()` (#674). |
 | `focus_bbox` | double precision[4] | `[west, south, east, north]` for `smartFitBounds()`, never for a raw `fitBounds()` — a `west > east` box, which says antimeridian crossing, is what that call cannot frame (#666). Auto-computed with `anchor_point`; read by the division lists, so a click frames without downloading the geometry. |
+| `geom_area_km2` | double precision | The area of `geom` in km², on the sphere. Auto-computed with the focus data by `update_division_focus_data()`, filled by the base-layer import (`db/init-db.py`) and once by migration 295; the weight of a brick when one region is compared with another (`region_bricks()`, `db/init/11-hand-placement.sql`, #2652). |
 
 ### Derived 3857 geometries (SRID 3857)
 
