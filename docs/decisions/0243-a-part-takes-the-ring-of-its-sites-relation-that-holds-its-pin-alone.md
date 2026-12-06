@@ -3,7 +3,7 @@
 **Date:** 2026-12-06
 **Status:** Accepted
 **Issue:** [#2804](https://github.com/uncovering-world/track-your-regions/issues/2804), queue #2458
-**Built by:** #2804
+**Built by:** #2804, #2812
 **Narrows:** [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md)
 decision 2 (the order of trust by which a part of a serial site takes its outline)
 

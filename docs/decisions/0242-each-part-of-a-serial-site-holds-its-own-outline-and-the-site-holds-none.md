@@ -3,7 +3,7 @@
 **Date:** 2026-12-06
 **Status:** Accepted — decision 2 narrowed by [ADR-0243](0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md): a fifth tier, the ring of the site's relation that holds the part's pin alone
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
-**Built by:** #2652, #2803, #2804, #2805
+**Built by:** #2652, #2803, #2804, #2805, #2811, #2812, #2813, #2816
 **Narrows:** [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md) decision 3 (a
 serial object's outline drawn under its parts' pins), [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md)
 decisions 1 and 2 (which areas are a World Heritage site's outline) and
