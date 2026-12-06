@@ -5847,8 +5847,15 @@ of that tier joined:
    of a disc of its area (`PART_PIECE_REACH_M`): Mount Wuyi's second part takes no 1.6 ha piece
    794 m off. The catalogue holds no inscribed area of a component, so a part no item draws is
    bounded by the property alone (Kerripit Beech Flora Reserve, 36,984 ha of Gondwana);
-4. an area carrying the part's item within 1 km, never an administrative or cadastral boundary:
-   Britz's Hufeisensiedlung is way 256541563 by Q644490.
+4. an area carrying the part's item within 1 km, never an administrative or cadastral boundary
+   (`ADMINISTRATIVE_TAGS`): Britz's Hufeisensiedlung is way 256541563 by Q644490. The layer
+   keeps whole every area carrying a part's item that is no such boundary (`partItems`,
+   `docs/tech/dumps.md` § The OpenStreetMap layer) rather than a point: so
+   Sint-Romboutskathedraal in Mechelen, way 28809723 (0.43 ha), and the Big Wild Goose Pagoda in
+   Xi'an, way 92223044 (0.07 ha), are outlined by their item, each holding its pin. Both stay
+   points, under the hectare that makes a place an area (ADR-0239), as Cologne Cathedral's 0.8 ha
+   does. Pingyao's county boundary, which carries the item the list gives Pingyao, stays a point
+   in the layer.
 
 An area holding another part's pin is no single part's, unless that part stands on an outline of
 its own inside it: Pompeii's area holds the Villa dei Misteri, and is Pompeii's once the Villa holds
@@ -5874,7 +5881,9 @@ layer build reads the parts' outlines again while a read changes one, up to `PAR
 part freed by its neighbour's own outline is outlined in the same build (`readPartOutlines`), and
 places every part that followed. On the development catalogue (layer build 85, 2026-12-06) 1,145
 parts of 280 serial sites hold an outline, 443 by their reference and item, 180 by their
-reference, 250 by the site's areas and 272 by their item; 266 parts stand on the object naming
+reference, 250 by the site's areas and 272 by their item; with the parts' items' areas kept
+whole, an estimate on the same objects gives 1,430, 245 by the site's areas and 562 by their
+item (`docs/tech/dumps.md`, step 9); 266 parts stand on the object naming
 them, 52 of them past the gate's short move (250 m) and 23 over a kilometre from the list's point.
 
 **A street's and a promenade's line** come from the OpenStreetMap layer the same way, read after
