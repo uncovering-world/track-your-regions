@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import {
   getExperienceLocations, getRegionExperienceLocations,
@@ -251,12 +252,11 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
   });
 
   it('shows a curator a component no reader is shown yet, and a reader not', async () => {
-    // The Archivo's point arrives from a gated source, unread.
-    await pool.query('DELETE FROM experience_locations WHERE id = $1', [points[ARCHIVO][0]]);
+    // The Archivo's record in the site arrives from a gated source, unread (#2652).
+    await pool.query(`DELETE FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND whole_id = $2`, [ARCHIVO, SEVILLE]);
     await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-       VALUES ($1, 'fixture point', '383-003', 1, ST_SetSRID(ST_MakePoint(-5.9925, 37.3846), 4326), 'pending')`,
-      [ARCHIVO],
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id, curation_state) VALUES ($1, $2, 10, '383-003', 'pending')`,
+      [ARCHIVO, SEVILLE],
     );
     const read = async (caller: Express.User | undefined) => (await getExperienceLocations({
       params: { id: SEVILLE }, query: experienceLocationsQuerySchema.parse({}), caller,
@@ -279,9 +279,9 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
 
   it('shows a curator no component its source withdrew, nor frames the site by it', async () => {
     // The Archivo stood outside the frame of the other two, and the World
-    // Heritage list stops giving its point.
+    // Heritage list stops giving it.
     await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(-5.95, 37.40), 4326) WHERE id = $1', [ARCHIVO]);
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE experience_id = $1', [ARCHIVO]);
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [ARCHIVO, SEVILLE]), 'former');
     const ids = (await getExperienceLocations({
       params: { id: SEVILLE }, query: experienceLocationsQuerySchema.parse({}), caller: admin,
     })).locations.map(l => l.id);

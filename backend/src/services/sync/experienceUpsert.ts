@@ -235,8 +235,13 @@ export interface UpsertOutcome {
    * called `former`, whose verdict is what cleared the flag.
    */
   returnedFromMissing: boolean;
-  /** The coordinate the run's record reports, chosen among the item's for the place: what its point is written at. */
-  location?: { lon: number; lat: number };
+  /**
+   * Whether the place's ground may have moved: the place is new, its coordinate
+   * changed, or the coordinate the run's record reports did, which places a
+   * record of shape none (ADR-0232 decision 5). The run names such a place for
+   * placement (`onLocationsChanged`); false on a preview, which writes nothing.
+   */
+  groundMoved: boolean;
 }
 
 /**
@@ -356,6 +361,7 @@ function storedPlaceSql(place: string, externalId: string): string {
          ${snapshotSelect('e.')}, ${MEMBERSHIP_TYPE_SELECT},
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
+         ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
@@ -572,6 +578,27 @@ async function shortMovePasses(
   return Boolean(result.rows[0]?.passes);
 }
 
+/**
+ * Whether a write moved what a place is placed by (`UpsertOutcome.groundMoved`):
+ * a new place, or one joined by its identifier, whose run's record held no
+ * coordinate yet; a coordinate the place took; or the coordinate the record
+ * reports, which is all a record of shape none is placed by. Compared exactly:
+ * a region's edge is a line, so no move is too short to cross one.
+ */
+function groundMoved(
+  stored: Record<string, unknown> | null,
+  written: { inserted?: unknown; lon?: unknown; lat?: unknown },
+  params: ExperienceUpsertParams,
+): boolean {
+  if (stored === null || written.inserted === true) return true;
+  const held = (value: unknown) => value !== null && value !== undefined;
+  const same = (lon: unknown, lat: unknown, toLon: unknown, toLat: unknown) => (held(lon) && held(toLon)
+    ? Number(lon) === Number(toLon) && Number(lat) === Number(toLat)
+    : held(lon) === held(toLon));
+  return !same(stored.lon, stored.lat, written.lon, written.lat)
+    || !same(stored.reported_lon, stored.reported_lat, params.lon, params.lat);
+}
+
 /** What a record is named from (#1967). */
 const namedRecord = (params: ExperienceUpsertParams): NamedRecord => ({ sourceId: params.sourceId, label: params.name, description: params.subtitle });
 
@@ -644,7 +671,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
       ), params.makers, { sourceId: params.sourceId, held: false, claimed: [] }),
       nameSnapshot: params.name,
       returnedFromMissing: false,
-      location: { lon: params.lon, lat: params.lat },
+      groundMoved: false,
     };
   }
 
@@ -688,7 +715,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
       ? (row.name as string)
       : written.name,
     returnedFromMissing: row.missing_since !== null || row.source_membership === 'former',
-    location: { lon: params.lon, lat: params.lat },
+    groundMoved: false,
   };
 }
 
@@ -1320,6 +1347,6 @@ async function writeUnderLock(
     // former — which is the only reason it stopped being flagged.
     returnedFromMissing: stored != null
       && (stored.missing_since != null || stored.source_membership === 'former'),
-    location: { lon: params.lon, lat: params.lat },
+    groundMoved: groundMoved(stored, row, params),
   };
 }

@@ -4,11 +4,11 @@ import { writeExperienceLocations } from './locationWriter.js';
 
 /**
  * The pairing of a run's points with the stored ones finds the complete match
- * (#549, ADR-0117), against PostgreSQL. The fixture is the Bronze Horseman as
- * Wikidata gives it: one item, Q672444, with two coordinates under one
- * reference, under the Public art source, ungated for the fixture (a fresh
- * database seeds it gated, #2335) and given its gate back after. The geometry is
- * the issue's: the run's two points stand 15 m apart; the stored first point is
+ * (#549, ADR-0117), against PostgreSQL. Only the World Heritage run writes
+ * points (#2652), so the fixture is a site whose list gives two coordinates
+ * under its own number, under the World Heritage source, ungated for the
+ * fixture and given its gate back after. The geometry is the issue's, the
+ * Bronze Horseman's as Wikidata gave it, one item with two coordinates: the run's two points stand 15 m apart; the stored first point is
  * halfway between them, 7.5 m from each, and the stored second point 9 m from
  * the run's eastern one. The run lists them in the other order from the stored
  * one, as a Wikidata item does when its statements are reordered, so the fast
@@ -19,8 +19,10 @@ import { writeExperienceLocations } from './locationWriter.js';
  */
 
 const HORSEMAN = 9549;
-const QID = 'Q9549001';
-const REF = 'Q672444';
+const QID = '9549';
+// The site's own number, as a site the list gives no component of carries it
+// (775): its points stay the site's, and no part is made of them.
+const REF = QID;
 const LAT = 59.9364;
 const LON = 30.3022;
 // Metres east and north to degrees at Senate Square's latitude, as the
@@ -47,21 +49,21 @@ const RUN = [
   { name: null, externalRef: REF, ...at(0, 0) },
 ];
 
-/** The gate Public art held before the fixture ungated it. */
+/** The gate World Heritage held before the fixture ungated it. */
 let gated: boolean;
 
 beforeAll(async () => {
   // The pairing under test is an ungated run's: its points land `auto`.
   gated = (await pool.query<{ requires_curation: boolean }>(
-    "SELECT requires_curation FROM experience_sources WHERE name = 'Public art'",
+    "SELECT requires_curation FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'",
   )).rows[0].requires_curation;
-  await pool.query("UPDATE experience_sources SET requires_curation = FALSE WHERE name = 'Public art'");
+  await pool.query("UPDATE experience_sources SET requires_curation = FALSE WHERE name = 'UNESCO World Heritage Sites'");
 });
 
 beforeEach(async () => {
   await clear();
   const row = (await pool.query<{ id: number; kind_id: number; requires_curation: boolean }>(
-    "SELECT id, kind_id, requires_curation FROM experience_sources WHERE name = 'Public art'",
+    "SELECT id, kind_id, requires_curation FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'",
   )).rows[0];
   expect(row.requires_curation).toBe(false);
   source = row.id;
@@ -85,7 +87,7 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await clear();
-  await pool.query("UPDATE experience_sources SET requires_curation = $1 WHERE name = 'Public art'", [gated]);
+  await pool.query("UPDATE experience_sources SET requires_curation = $1 WHERE name = 'UNESCO World Heritage Sites'", [gated]);
   await pool.end();
 });
 

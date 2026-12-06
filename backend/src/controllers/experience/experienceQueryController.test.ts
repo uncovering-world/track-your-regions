@@ -29,7 +29,7 @@ import {
   placeShownSql,
 } from '../../db/membership.js';
 import {
-  readableByIdSql,
+  partOfferedSql, readableByIdSql,
 } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
@@ -368,7 +368,10 @@ describe('lifecycle visibility across the read paths', () => {
         // experienceLocationController.test.ts, not because leaving `lost`
         // reachable here is settled — the handler's own comment flags closing
         // it as a separate decision about a different question.
-        expect(all).not.toMatch(/(?:AND|WHERE)\s+k?e\.stands_today/);
+        // A part is a place shown through its whole, and is shown only while
+        // it stands, as it was while its point stood (#2652): that clause is
+        // the part's, not the by-id read's own.
+        expect(all.replaceAll(partOfferedSql('e'), '')).not.toMatch(/(?:AND|WHERE)\s+k?e\.stands_today/);
       }
       // `former` is a claim about the source's catalogue, not about the world.
       // Left unanchored on purpose: a negative is strongest when it names no

@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 import { correctPlace as writeCorrection, lockExperience } from './experienceWriter.js';
 import { setPointVerdict } from '../controllers/experience/experienceLocationWriter.js';
 import { pointsShownSql } from './placePoints.js';
@@ -257,12 +258,8 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
   });
 
   it('keeps a tick on a serial site that stands nowhere yet, and offers no date for it (ADR-0210)', async () => {
-    // Wudang before a curator reads one of its parts: no record point, no point it shows.
-    await pool.query(
-      `UPDATE experience_locations SET missing_since = NOW()
-        WHERE experience_id = $1 OR experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)`,
-      [SITE],
-    );
+    // Wudang before a curator reads one of its parts: no record point, no place it shows.
+    await setListed(await recordIds('r.whole_id = $1 AND r.experience_id <> $1', [SITE]), 'former');
     await pool.query('UPDATE source_records SET reported_location = NULL WHERE experience_id = $1', [SITE]);
 
     expect((await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() })).ticked).toEqual([]);
@@ -284,14 +281,9 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
   });
 
   it('is nothing the catalogue checks report (#1428)', async () => {
-    await pool.query(
-      'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2), ($3, $2)',
-      [luxorPoint, membershipId, karnakPoint],
-    );
     await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
     for (const id of [
-      'place-without-membership', 'point-placed-by-another-places-membership',
-      'visits-on-places-no-reader-is-shown', 'listed-with-nowhere-to-go',
+      'place-without-membership', 'visits-on-places-no-reader-is-shown', 'listed-with-nowhere-to-go',
     ]) {
       const check = catalogueAssertions.find(a => a.id === id);
       expect(check, id).toBeDefined();
@@ -495,9 +487,9 @@ describe("a part a curator's word made (#2531)", () => {
   }
 
   /** The site's pins as its own read lists them, by place: name, picture, credit, article, and whether a part's. */
-  async function siteRead(): Promise<Map<number, unknown>> {
+  async function siteRead(caller?: Express.User): Promise<Map<number, unknown>> {
     const own = await getExperienceLocations({
-      params: { id: SITE }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
+      params: { id: SITE }, query: experienceLocationsQuerySchema.parse({}), caller,
     });
     return new Map(own.locations.map(l => [l.id, {
       name: l.name, image_url: l.image_url, image_credit: l.image_credit, wikipedia_url: l.wikipedia_url, is_part: l.is_part,
@@ -535,7 +527,9 @@ describe("a part a curator's word made (#2531)", () => {
     // With no article to be named for, as most such places are.
     await pool.query("UPDATE experiences SET metadata = metadata - 'wikipediaUrl' WHERE id = $1", [TOWER]);
 
-    expect((await siteRead()).get(TOWER)).toMatchObject({
+    // An arrival nobody has passed waits, whatever a curator's word made it (#2652): the curator is shown it.
+    expect((await siteRead()).get(TOWER)).toBeUndefined();
+    expect((await siteRead({ id: adminId, role: 'admin' } as Express.User)).get(TOWER)).toMatchObject({
       name: 'Tower of the site (parts fixture)', image_url: TOWER_PICTURE, is_part: true,
     });
   });
@@ -638,7 +632,7 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
     await pool.query("UPDATE source_records SET admission = 'refused' WHERE id = $1", [membershipId]);
     await expect(getExperience({ params: { id: KARNAK }, caller: undefined })).rejects.toThrow(/not found/i);
     await pool.query("UPDATE source_records SET admission = 'admitted' WHERE id = $1", [membershipId]);
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [karnakPoint]);
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [KARNAK, SITE]), 'former');
     await expect(getExperience({ params: { id: KARNAK }, caller: undefined })).rejects.toThrow(/not found/i);
     await expect(markVisited({ params: { experienceId: KARNAK }, body: {}, caller: traveller() })).rejects.toThrow(/not found/i);
   });
@@ -708,12 +702,10 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
 });
 
 describe('a whole is framed by its places, and stands at none of them (#2122)', () => {
-  let luxorPartPoint = 0;
-
   beforeEach(async () => {
     // The Luxor Temple as the site's second component, a place of its own.
     await place(LUXOR, 'Luxor Temple (parts fixture)', 32.6390, 25.6995);
-    luxorPartPoint = await point(LUXOR, 'Luxor Temple', '87-002', 32.6390, 25.6995, regionId);
+    await point(LUXOR, 'Luxor Temple', '87-002', 32.6390, 25.6995, regionId);
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($2, $1, 10, '87-002')`,
       [SITE, LUXOR],
@@ -760,10 +752,10 @@ describe('a whole is framed by its places, and stands at none of them (#2122)', 
   });
 
   it('frames the site by the places a reader is shown of it, and by none when it shows none', async () => {
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [karnakPoint]);
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [KARNAK, SITE]), 'former');
     const [row] = await readsOfSite();
     expect(row?.focus?.bbox).toEqual([32.639, 25.6995, 32.639, 25.6995]);
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [luxorPartPoint]);
+    await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [LUXOR, SITE]), 'former');
     const [none] = await readsOfSite();
     expect(none).toMatchObject({ longitude: null, latitude: null });
     expect(none).not.toHaveProperty('focus');

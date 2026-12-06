@@ -18,12 +18,10 @@ import type { acceptSourceBodySchema, idParamSchema } from '../../types/index.js
 import { resolveExperienceScope } from './experienceScope.js';
 import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
-import { tidyLabel } from '@tyr/shared/labels';
 import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js';
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
-import type { ContentItemChange } from '../../services/sync/types.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
@@ -39,7 +37,6 @@ import { isMakersField, writeTakenMakers } from '../../services/sync/makerWrites
 import { subjectLineOf } from '@tyr/shared/commemorates';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
-import { releaseAnchorPointClaim, movePointTo } from './experienceLocationWriter.js';
 import { releaseConflictRefusals } from './conflictDecisions.js';
 
 /**
@@ -110,14 +107,14 @@ export async function acceptSourceUnderLock(
   );
   if (outcome.refusal) return { refusal: outcome.refusal };
   const {
-    applied, released, releasedPoints, movedPoints, releasedCredit, fromSyncLogId, movesPlace,
+    applied, released, releasedCredit, fromSyncLogId, movesPlace,
   } = outcome;
 
-  // A place or a pin put back on the source's coordinate is a region fact,
+  // A place put back on the source's coordinate is a region fact,
   // exactly as a curator moving it is: the `auto` rows were computed from where
   // it used to be. After the commit, like every other placement here — a placement
   // inside the transaction would hold the row lock across a world-view sweep.
-  const placementFailures = movesPlace || movedPoints.length > 0
+  const placementFailures = movesPlace
     ? await placeAfterRelease(experienceId, 'A curator accepted the source coordinate for experience %d')
     : [];
 
@@ -126,12 +123,6 @@ export async function acceptSourceUnderLock(
     applied,
     // A dispersed whole's coordinate, released without a write: it holds none (ADR-0210).
     released,
-    // The points whose own claim on `location` went with the object's, named
-    // rather than counted: a curator who corrected a pin is entitled to know
-    // which pin they just handed back — and which of them went back onto the
-    // source's coordinate on the spot.
-    releasedPoints,
-    movedPoints,
     // The credit that went with the picture. A boolean rather than the value:
     // what a curator needs to know is that the line under their photograph is
     // gone, and the value itself is in the `edited` row that wrote it.
@@ -286,8 +277,6 @@ async function applyProposedFields(
 ): Promise<{
   applied: string[];
   released: string[];
-  releasedPoints: number[];
-  movedPoints: number[];
   /** Whether accepting the picture also dropped the curator's credit for it. */
   releasedCredit: boolean;
   fromSyncLogId: number;
@@ -333,7 +322,7 @@ async function applyProposedFields(
     const refuse = async (error: string, fromSyncLogId?: number, status?: number) => {
       unusable = await rollbackQuietly(client);
       return {
-        applied: [], released: [], releasedPoints: [], movedPoints: [], releasedCredit: false, movesPlace: false,
+        applied: [], released: [], releasedCredit: false, movesPlace: false,
         fromSyncLogId: fromSyncLogId ?? 0, refusal: { status, error, fromSyncLogId },
       };
     };
@@ -392,21 +381,10 @@ async function applyProposedFields(
     const { acceptedImage, releasedCredit } = credit;
     remaining = credit.remaining;
 
-    // **A point's claim on the coordinate goes with the object's**: the point
-    // at the object's coordinate, the one its anchor was taken from. A curator
-    // now corrects the place (`correctPlace`, ADR-0232 decision 3) and no
-    // writer claims a point's coordinate, so on a database built since this
-    // releases nothing; it goes with the points (#2652).
-    const pointRelease = open.some(p => claimKeyFor(p.field) === 'location')
-      ? await releaseAnchorPointClaim(client, locked.lock)
-      : [];
-    const releasedPoints = pointRelease.map(r => r.id);
-
     // **Every accepted value is written now, the coordinate included** (#2222):
     // the run being answered recorded what it offered, and that is what lands,
-    // as `expectedSyncLogId` guarantees. After the point release above, which
-    // finds the anchor's pin by the coordinate this overwrites. A dispersed
-    // whole's coordinate is only released: it holds none (ADR-0210).
+    // as `expectedSyncLogId` guarantees. A dispersed whole's coordinate is
+    // only released: it holds none (ADR-0210).
     const values: unknown[] = [];
     const writes = acceptedWrites(
       // A name-carrying value as the catalogue stores a name (`tidyNameValue`,
@@ -445,71 +423,6 @@ async function applyProposedFields(
     ];
     const movesPlace = writes.written.includes('location');
 
-    // **And each released pin goes onto the source's coordinate for it, here.**
-    //
-    // Releasing alone would hand the pin back by *retiring* it. The pairing that
-    // rewrites a point needs the reference **and** ten metres (ADR-0027), and the
-    // claim is what let a corrected row pair at any distance at all. Take the
-    // claim off a 2 km correction and the row stops being a candidate: the run
-    // withdraws it and inserts the source's point beside it, which raises a
-    // `withdrawn` card for a component nobody delisted — the question the curator
-    // has just answered — and leaves every manual region row on a pin no
-    // reader is shown. That is the cost ADR-0027 accepts
-    // for a source that genuinely moved something, and nobody has accepted it for
-    // an acceptance.
-    //
-    // The value is the source's own, not a guess and not the object's: the run
-    // being answered kept the stored coordinate *because* of the claim and
-    // recorded what it offered instead, per point, in its contents record. So the
-    // coordinate written here is the one that run proposed for this row, which is
-    // the same guarantee `expectedSyncLogId` gives the object's fields, the
-    // object's own coordinate among them (written above).
-    //
-    // Where the run recorded no offer for a row, nothing is written: there is no
-    // source value to write, and a row whose stored coordinate the source already
-    // matches within the tolerance pairs anyway.
-    const offered = (
-      proposal.rows[0].contents as { locations?: { changed?: ContentItemChange[] } } | null
-    )?.locations?.changed ?? [];
-    const movedPoints: number[] = [];
-    for (const row of pointRelease) {
-      // Named, never identified by id — that is what the contents record stores
-      // (see the column comment), so the row is found by the source's own handle
-      // on it, and by name only where there is no handle.
-      //
-      // Both names, on that fallback. The record names an item by what it was
-      // called *before* the run — `keptChanges` stores `old_name`, so the entry
-      // stays legible after the row it names is renamed — while `RETURNING` gives
-      // back the label as it stands, which the same run's keep arm may already
-      // have rewritten. Comparing only one of them misses exactly the row this
-      // whole path exists for: the catalogue's one referenceless point, whose
-      // `samePointSql` branch is exact coordinate equality, so a released row
-      // that got no coordinate here is withdrawn at the next run.
-      //
-      // Both by the store rule (#835): the record holds the name as the run
-      // saw it, which before the writers tidied could carry a run of spaces
-      // migration 047 has since taken out of the row.
-      //
-      // "No rename recorded" is not "renamed to nothing": a row's name can be
-      // NULL, and an entry with no `name` field compared through the same
-      // null would match every referenceless entry of the run — the rename
-      // leg is asked only where the record carries one.
-      const stored = row.name === null ? null : tidyLabel(row.name);
-      const recorded = (name: unknown) => (typeof name === 'string' ? tidyLabel(name) : null);
-      const entry = offered.find((c) => {
-        if (c.item.ref !== null) return c.item.ref === row.external_ref;
-        if (row.external_ref !== null) return false;
-        const renamed = c.fields.find(f => f.field === 'name');
-        return recorded(c.item.name) === stored
-          || (renamed !== undefined && recorded(renamed.new) === stored);
-      });
-      const point = entry?.fields.find(f => f.field === 'location')?.new as
-        { lon: number; lat: number } | undefined;
-      if (!point) continue;
-      await movePointTo(client, locked.lock, row.id, point.lon, point.lat);
-      movedPoints.push(row.id);
-    }
-
     // Any standing refusal of these fields goes with the claim it belonged to.
     await releaseConflictRefusals(client, locked.lock, open.map(p => p.field));
 
@@ -528,8 +441,6 @@ async function applyProposedFields(
         // reads as it did before this rule existed. Both lists, because they are
         // different facts: a released point kept its coordinate, a moved one was
         // put back on the source's, and only the second is a placement event.
-        releasedPoints: releasedPoints.length > 0 ? releasedPoints : undefined,
-        movedPoints: movedPoints.length > 0 ? movedPoints : undefined,
         // The credit deleted with the picture, on the same footing as the pin and
         // for the same reason: the value dropped is always the curator's own —
         // `editExperience` claims `image_url` only when it wrote the picture, and
@@ -543,8 +454,6 @@ async function applyProposedFields(
     return {
       applied: written,
       released: writes.released,
-      releasedPoints,
-      movedPoints,
       releasedCredit,
       fromSyncLogId,
       movesPlace,

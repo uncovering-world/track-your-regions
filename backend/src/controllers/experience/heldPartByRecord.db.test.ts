@@ -46,7 +46,7 @@ beforeEach(async () => {
   const source = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: source.id, components: true };
+  run = { syncLogId: null, sourceId: source.id };
   syncLog = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`, [source.id],
   )).rows[0].id;

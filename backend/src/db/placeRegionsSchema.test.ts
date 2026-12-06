@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { repoFile } from '../testSupport/repoFile.js';
-import { offeredLocationSql, publishedContentSql } from './readerPredicates.js';
-import { membershipAdmittedSql, membershipVisibleSql, kindRecordSql } from './membership.js';
+import { membershipAdmittedSql, membershipVisibleSql, kindRecordSql, partRecordListedSql } from './membership.js';
 
 /**
  * A place's regions are written by the database (ADR-0197, ADR-0232 decision
@@ -25,8 +24,9 @@ const schema = collapse(readFileSync(repoFile('db', 'init', '01-schema.sql'), 'u
 const placement = collapse(readFileSync(repoFile('db', 'init', '09-placement.sql'), 'utf8'));
 const migration = collapse(readFileSync(repoFile('db', 'migrations', '290-a-place-is-placed-by-its-ground.sql'), 'utf8'));
 const leavesMigration = collapse(
-  readFileSync(repoFile('db', 'migrations', '247-a-whole-knows-its-leaves.sql'), 'utf8'),
+  readFileSync(repoFile('db', 'migrations', '293-the-runs-write-the-place.sql'), 'utf8'),
 );
+const time = collapse(readFileSync(repoFile('db', 'init', '05-time.sql'), 'utf8'));
 
 /** The body of one function, from its CREATE to the end of its dollar quote. */
 function functionBody(sql: string, name: string): string {
@@ -189,14 +189,17 @@ describe('the migration', () => {
 });
 
 describe("a whole's leaves (ADR-0206)", () => {
-  const expected = functionBody(schema, 'whole_leaves_expected');
+  const expected = functionBody(placement, 'whole_leaves_expected');
   const refresh = functionBody(schema, 'refresh_whole_leaves');
 
-  it('are offered by the visible point a reader is shown', () => {
+  it('are offered by a standing leaf whose record in its whole a reader is shown (#2652)', () => {
     // A whole counting a place no reader is shown would read "1 of 34" where the list holds 33.
-    expect(expected).toContain(collapse(offeredLocationSql('el')));
-    expect(expected).toContain('el.refused_at IS NULL');
-    expect(expected).toContain(collapse(publishedContentSql('el')));
+    expect(expected).toContain('leaf.stands_today');
+    expect(expected).toContain(collapse(partRecordListedSql('rec')));
+    expect(expected).not.toContain('experience_locations');
+    // ...and only once some source's record of it is read, as a reader's read asks it (partReadSql).
+    expect(expected).toContain("bool_or(read_rec.curation_state <> 'pending')");
+    expect(expected).toContain('read_rec.source_id <> 11');
   });
 
   it('are written by a refresh of their own, which the region refresh never calls', () => {
@@ -211,27 +214,29 @@ describe("a whole's leaves (ADR-0206)", () => {
     expect(refresh.indexOf('pg_advisory_xact_lock')).toBeLessThan(refresh.indexOf('whole_leaves_expected'));
   });
 
-  it('follow a part relation and a point by statement', () => {
-    for (const suffix of ['part_insert', 'part_update', 'part_delete', 'point_insert', 'point_update', 'point_delete']) {
+  it('follow a part relation and a record in a whole by statement, never a point', () => {
+    for (const suffix of ['part_insert', 'part_update', 'part_delete', 'record_insert', 'record_update', 'record_delete']) {
       const at = schema.indexOf(`CREATE TRIGGER trg_place_leaves_${suffix}`);
       expect(at, `trg_place_leaves_${suffix} is declared`).toBeGreaterThanOrEqual(0);
       expect(schema.slice(at, schema.indexOf(';', at))).toContain('FOR EACH STATEMENT');
     }
+    expect(schema).not.toContain('CREATE TRIGGER trg_place_leaves_point_');
   });
 
-  it('follow every column of a point that decides whether its leaf is offered', () => {
-    const body = functionBody(schema, 'whole_leaves_follow_points');
-    for (const column of ['experience_id', 'curation_state', 'refused_at', 'missing_since', 'existence', 'merged_into_id']) {
+  it('follow every column of a record that decides whether its leaf is offered', () => {
+    const body = functionBody(schema, 'whole_leaves_follow_records');
+    for (const column of ['experience_id', 'whole_id', 'admission', 'curation_state', 'source_membership']) {
       expect(body).toContain(`o.${column}`);
       expect(body).toContain(`n.${column}`);
     }
+    // ...and whether the leaf stands, a row of the place itself.
+    const at = time.indexOf('CREATE TRIGGER trg_place_leaves_standing');
+    expect(time.slice(at, time.indexOf(';', at))).toContain('AFTER UPDATE OF stands_today ON experiences');
   });
 
   it('are declared by their migration as the schema declares them, and backfilled once', () => {
-    for (const name of ['place_ancestors', 'whole_leaves_expected', 'refresh_whole_leaves',
-      'whole_leaves_follow_parts', 'whole_leaves_follow_points']) {
-      expect(functionBody(leavesMigration, name)).toBe(functionBody(schema, name));
-    }
+    expect(functionBody(leavesMigration, 'whole_leaves_expected')).toBe(expected);
+    expect(functionBody(leavesMigration, 'whole_leaves_follow_records')).toBe(functionBody(schema, 'whole_leaves_follow_records'));
     expect(leavesMigration).toContain('SELECT refresh_whole_leaves(NULL)');
   });
 });

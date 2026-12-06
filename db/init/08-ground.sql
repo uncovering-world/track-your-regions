@@ -245,23 +245,30 @@ LANGUAGE sql STABLE AS $$
     FROM said, made
 $$;
 
--- Class (b): the point a part of a serial site stands at where an OpenStreetMap area names it by both
--- its component's reference and its own Wikidata item (ADR-0242): a point on that outline, read on
--- the part's record in its whole, the first whole's where it is a part of two. Two ids agreeing are
--- the part, wherever the list put it: Thessaloniki's Panagia Chalkeon, 1.5 km from the list's point,
--- is way 50445383. NULL where no such outline is held, or where the one held is a curator's kept
--- outline the layer no longer reads (missing_since): it names the part no longer. PL/pgSQL, so
--- record_geometries, made further down this file, is read at call time.
-CREATE OR REPLACE FUNCTION part_named_point(place integer) RETURNS geometry
+-- Class (b): the OpenStreetMap area that names a part of a serial site by both its component's
+-- reference and its own Wikidata item (ADR-0242), read on the part's record in its whole, the first
+-- whole's where it is a part of two. Two ids agreeing are the part, wherever the list put it:
+-- Thessaloniki's Panagia Chalkeon, 1.5 km from the list's point, is way 50445383. NULL where no such
+-- outline is held, or where the one held is a curator's kept outline the layer no longer reads
+-- (missing_since): it names the part no longer. PL/pgSQL, so record_geometries, made further down
+-- this file, is read at call time.
+CREATE OR REPLACE FUNCTION part_named_outline(place integer) RETURNS geometry
 LANGUAGE plpgsql STABLE AS $$
 BEGIN
-  RETURN (SELECT ST_PointOnSurface(g.geom)
+  RETURN (SELECT g.geom
             FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
            WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place
              AND g.tag_read LIKE 'ref:whc=% wikidata=%' AND g.missing_since IS NULL
            ORDER BY r.whole_id
            LIMIT 1);
 END;
+$$;
+
+-- Class (b): the point a part of a serial site stands at where an OpenStreetMap area names it by both
+-- its component's reference and its own item (part_named_outline()): a point on that outline.
+CREATE OR REPLACE FUNCTION part_named_point(place integer) RETURNS geometry
+LANGUAGE sql STABLE AS $$
+  SELECT ST_PointOnSurface(part_named_outline(place))
 $$;
 
 -- Class (b): the point a place that must hold a coordinate again takes back (ADR-0218 decision 5),
@@ -430,6 +437,28 @@ CREATE TRIGGER trg_place_ground
     BEFORE INSERT OR UPDATE OF location, boundary, path, shape, shape_pinned_by, curated_fields, pin, extent, shape_min_zoom
     ON experiences
     FOR EACH ROW EXECUTE FUNCTION place_ground();
+
+-- Class (b): the pairing pass's due set follows its inputs, and a place's pin and its standing are
+-- two: the near-places pass measures a pair between the places' pins and pairs only a place a reader
+-- is shown (candidatePairsSql), so a pin moved, gained or lost, or a place that stops or starts
+-- standing, marks the place due, as mark_pairing_due() marks its other inputs. It fires on every
+-- update and asks its WHEN: place_ground() moves the pin of a write that names only the coordinate,
+-- which an UPDATE OF pin would not see.
+CREATE OR REPLACE FUNCTION place_pin_marks_pairing() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO experience_pairing_due (experience_id) VALUES (NEW.id)
+  ON CONFLICT (experience_id) DO UPDATE SET marked_at = now();
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_place_pin_marks_pairing ON experiences;
+CREATE TRIGGER trg_place_pin_marks_pairing
+    AFTER UPDATE ON experiences
+    FOR EACH ROW WHEN ((OLD.pin IS NULL) <> (NEW.pin IS NULL) OR NOT ST_OrderingEquals(OLD.pin, NEW.pin)
+                       OR OLD.stands_today IS DISTINCT FROM NEW.stands_today)
+    EXECUTE FUNCTION place_pin_marks_pairing();
 
 -- Class (b): the shape of the places `places` follows what its default reads from other tables, a
 -- part gained or lost, a kind record's type and a World Heritage record's inscribed area (ADR-0218

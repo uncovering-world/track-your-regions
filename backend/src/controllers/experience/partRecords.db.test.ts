@@ -119,7 +119,7 @@ beforeEach(async () => {
   heritage = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: heritage.id, components: true };
+  run = { syncLogId: null, sourceId: heritage.id };
   await site(BELFRIES, '9560', 'Belfries of Belgium and France (fixture)', 3.5, 50.8);
   await writeExperienceLocations(BELFRIES, [MONS, BRUGES], run);
 });

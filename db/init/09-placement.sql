@@ -447,6 +447,52 @@ END;
 $$;
 COMMENT ON FUNCTION refresh_place_shape_regions(integer[], integer) IS 'Rewrites the experience_shape_regions rows of these places (NULL: every place) in one world view, as place_shape_regions_expected() makes them, under their region keys (ADR-0207). Called by placement before refresh_place_regions().';
 
+-- Class (c): the rows the wholes `wholes` are expected to hold in whole_leaves (ADR-0206); NULL names
+-- every whole. The walk down is place_ancestors()'s mirror, with the same path guard and depth. A leaf
+-- is a place that is no whole itself, so a nested whole's leaves are its parent's too and the nested
+-- whole is not; a place reached twice (a pond named a part of Fujisan and of Oshino Hakkai inside it)
+-- is one row. Both ends are read from experiences, so a place being deleted, whose relations the
+-- cascade has not reached yet, is no row. The planner reads the walk as some forty times its size,
+-- and joined or hashed every test below over the whole catalogue for a refresh of one whole (65 ms
+-- for the Rock Art's 758 leaves); each is a probe per row instead, written as a scalar subquery so no
+-- plan turns it into a join. offered: a reader is shown the leaf: it stands today (hideLostSql), and
+-- where a record places it in a whole, one such record is listed (partRecordListedSql,
+-- backend/src/db/membership.ts): a World Heritage line read and still given, a cast its source still
+-- names, a curator's word. A leaf no record places in a whole, a Wikidata statement's part, is
+-- offered by its standing alone. And some source's record of it is read (partReadSql,
+-- backend/src/db/readerPredicates.ts): an arrival a curator named a part before anyone passed it
+-- waits. Held to these by placeRegionsSchema.test.ts.
+CREATE OR REPLACE FUNCTION whole_leaves_expected(wholes integer[])
+RETURNS TABLE (whole_id integer, leaf_id integer, offered boolean)
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE down (whole_id, place_id, path) AS (
+    SELECT prt.whole_id, prt.part_id, ARRAY[prt.whole_id, prt.part_id]
+      FROM experience_parts prt WHERE wholes IS NULL OR prt.whole_id = ANY(wholes)
+    UNION ALL
+    SELECT down.whole_id, prt.part_id, down.path || prt.part_id
+      FROM down JOIN experience_parts prt ON prt.whole_id = down.place_id
+     WHERE NOT prt.part_id = ANY(down.path) AND cardinality(down.path) <= 8),
+  leaves AS (
+    SELECT DISTINCT down.whole_id, down.place_id FROM down
+     WHERE (SELECT true FROM experience_parts below WHERE below.whole_id = down.place_id LIMIT 1) IS NULL)
+  SELECT leaves.whole_id, leaves.place_id,
+         (SELECT leaf.stands_today FROM experiences leaf WHERE leaf.id = leaves.place_id)
+         AND ((SELECT true FROM source_records rec
+                WHERE rec.experience_id = leaves.place_id AND rec.whole_id <> rec.experience_id
+                LIMIT 1) IS NULL
+              OR (SELECT true FROM source_records rec
+                   WHERE rec.experience_id = leaves.place_id AND rec.whole_id <> rec.experience_id
+                     AND rec.admission <> 'refused' AND rec.curation_state <> 'pending'
+                     AND rec.source_membership = 'present'
+                   LIMIT 1) IS NOT NULL)
+         AND COALESCE((SELECT bool_or(read_rec.curation_state <> 'pending') FROM source_records read_rec
+                        WHERE read_rec.experience_id = leaves.place_id AND read_rec.source_id <> 11), TRUE)
+    FROM leaves
+   WHERE (SELECT true FROM experiences whole WHERE whole.id = leaves.whole_id) IS NOT NULL
+     AND (SELECT true FROM experiences leaf WHERE leaf.id = leaves.place_id) IS NOT NULL
+$$;
+COMMENT ON FUNCTION whole_leaves_expected(integer[]) IS 'The whole_leaves rows these wholes are expected to hold; NULL names every whole (ADR-0206): what refresh_whole_leaves() writes and the catalogue check whole-leaves-out-of-step compares.';
+
 -- Class (b): a whole's leaves decide where it is (ADR-0211), and whether a leaf is shown decides
 -- whether its own rows are offered (place_region_holders()): a part relation made, moved or taken
 -- away, and a leaf turning shown or unshown, change the leaves refresh_whole_leaves() writes, and the

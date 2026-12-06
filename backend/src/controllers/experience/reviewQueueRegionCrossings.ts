@@ -26,7 +26,7 @@
 import { pool } from '../../db/index.js';
 import { placeOfferedSql } from '../../db/membership.js';
 import { madeOfSql, withWholesSql } from '../../db/placePoints.js';
-import { offeredLocationSql, partOfferedSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { hasPinSql, partOfferedSql } from '../../db/readerPredicates.js';
 import { regionsHoldingPoints } from '../../services/sync/regionAssignmentService.js';
 import type { PlaceNear, RegionCrossing, ReviewQueueItem } from '../../api/responses/reviewQueue.js';
 
@@ -92,7 +92,8 @@ function crossingsOf(from: readonly Placed[], to: readonly Placed[]): RegionCros
 /**
  * The nearest place of the catalogue a reader is shown within `NEAR_METRES` of
  * each point, by the point's id, neither the moving place nor a whole or part
- * of it.
+ * of it. A place is found by its pin (ADR-0218 decision 5), as the short-move
+ * rule finds the place a move lands at (`shortMovePassesSql`).
  */
 async function placesNear(points: ReadonlyArray<{ id: number; place: number } & Point>): Promise<Map<number, string>> {
   if (points.length === 0) return new Map();
@@ -101,15 +102,13 @@ async function placesNear(points: ReadonlyArray<{ id: number; place: number } & 
        FROM unnest($1::int[], $2::float8[], $3::float8[], $4::int[]) AS p(id, lon, lat, place)
        CROSS JOIN LATERAL (SELECT ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326) AS at) pt
        CROSS JOIN LATERAL (
-         SELECT other.name FROM experience_locations el
-           JOIN experiences other ON other.id = el.experience_id
-          WHERE el.location && ST_Expand(pt.at, 0.02)
-            AND ST_DWithin(el.location::geography, pt.at::geography, ${NEAR_METRES})
-            AND el.experience_id <> ALL(${madeOfSql(withWholesSql('ARRAY[p.place]::int[]'))})
-            AND ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
+         SELECT other.name FROM experiences other
+          WHERE ${hasPinSql('other')} AND other.pin && ST_Expand(pt.at, 0.02)
+            AND ST_DWithin(other.pin::geography, pt.at::geography, ${NEAR_METRES})
+            AND other.id <> ALL(${madeOfSql(withWholesSql('ARRAY[p.place]::int[]'))})
             AND other.merged_into_id IS NULL
             AND (${placeOfferedSql('other')} OR ${partOfferedSql('other')})
-          ORDER BY ST_Distance(el.location::geography, pt.at::geography), other.id
+          ORDER BY ST_Distance(other.pin::geography, pt.at::geography), other.id
           LIMIT 1) near`,
     [points.map(p => p.id), points.map(p => p.lon), points.map(p => p.lat), points.map(p => p.place)],
   );

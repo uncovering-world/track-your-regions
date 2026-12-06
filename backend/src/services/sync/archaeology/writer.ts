@@ -18,7 +18,7 @@
  * handed over says so rather than guessing (`theFindsLine`).
  */
 
-import { upsertExperienceRecord, upsertSingleLocation } from '../syncUtils.js';
+import { upsertExperienceRecord } from '../syncUtils.js';
 import type { ProcessItemResult, SyncRunContext } from '../syncContract.js';
 import type { SyncProgress, ContentsDelta } from '../types.js';
 import type { LinePair } from '../sourceLine.js';
@@ -224,7 +224,7 @@ async function processMuseum(
     ...creditPatch(item.qid, item.imageUrl),
   };
 
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     externalId: item.qid,
     name: item.label,
@@ -260,24 +260,16 @@ async function processMuseum(
     admittedFor: item.admittedFor ?? null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
-  // Undefined on a preview, which writes no point and so has none to report — as
+  // Undefined on a preview, which writes no find and so has none to report — as
   // against an empty delta, which says the question was asked (ADR-0026).
-  let locations: ContentsDelta | undefined;
   let treasures: ContentsDelta | undefined;
 
   if (!context.dryRun) {
-    // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-    const written = await upsertSingleLocation(
-      experienceId, item.qid, location?.lon ?? item.lon, location?.lat ?? item.lat,
-      { syncLogId: context.syncLogId, sourceId: ARCHAEOLOGY_SOURCE_ID },
-    );
-    // Registered here rather than returned: `upsertVenueTreasures` runs after
+    // The place holds the coordinate and the record its view of it (#1246);
+    // registered here rather than returned: `upsertVenueTreasures` runs after
     // this and can throw, and a returned field would be lost with it while the
-    // point had already moved on disk.
-    if (written.needsAssignment.length > 0 || written.unoffered > 0) {
-      context.onLocationsChanged(experienceId);
-    }
-    locations = written.delta;
+    // place had already moved on disk.
+    if (groundMoved) context.onLocationsChanged(experienceId);
 
     // The floor's verdict goes with the run's id: the writer marks a link only
     // where the collector, up in `fetchArchaeologyItems`, saw enough of the
@@ -307,10 +299,8 @@ async function processMuseum(
     nameSnapshot,
     changeSet,
     returnedFromMissing,
-    // Both kinds a museum holds, from the two writers that touched them. The
-    // recorder drops whichever did nothing, so a museum that only gained a find
-    // carries no points key at all.
-    contents: { locations, treasures },
+    // The finds a museum holds; the recorder drops the key where the writer did nothing.
+    contents: { treasures },
   };
 }
 
@@ -344,7 +334,7 @@ async function processSite(
     ...creditPatch(item.qid, item.imageUrl),
   };
 
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     externalId: item.qid,
     name: item.label,
@@ -377,21 +367,9 @@ async function processSite(
     admittedFor: null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
-  // Undefined on a preview, which writes no point and so has none to report.
-  let locations: ContentsDelta | undefined;
-  if (!context.dryRun) {
-    // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-    const written = await upsertSingleLocation(
-      experienceId, item.qid, location?.lon ?? item.lon, location?.lat ?? item.lat,
-      { syncLogId: context.syncLogId, sourceId: ARCHAEOLOGY_SOURCE_ID },
-    );
-    // A re-traced outline places the site as a moved point does (ADR-0207).
-    const outlineMoved = changeSet.changedFields.some(field => field.field === 'boundary');
-    if (written.needsAssignment.length > 0 || written.unoffered > 0 || outlineMoved) {
-      context.onLocationsChanged(experienceId);
-    }
-    locations = written.delta;
-  }
+  // A re-traced outline places the site as a moved coordinate does (ADR-0207).
+  const outlineMoved = changeSet.changedFields.some(field => field.field === 'boundary');
+  if (!context.dryRun && (groundMoved || outlineMoved)) context.onLocationsChanged(experienceId);
 
   return {
     outcome: changeSet.changeType,
@@ -399,7 +377,6 @@ async function processSite(
     nameSnapshot,
     changeSet,
     returnedFromMissing,
-    contents: { locations },
   };
 }
 

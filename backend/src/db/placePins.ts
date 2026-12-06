@@ -30,7 +30,7 @@ import { claimedSql } from './claims.js';
 import {
   MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, membershipAdmittedSql,
 } from './membership.js';
-import { hasPinSql, hideLostSql, offeredLocationSql, shownByPartsSql } from './readerPredicates.js';
+import { hasPinSql, hideLostSql, shownByPartsSql } from './readerPredicates.js';
 
 /** One way a place shows a pin: the tables it is read from, the place it is shown by, and the place it is the pin of. */
 export interface PlacePinArm {
@@ -57,15 +57,18 @@ export interface PlacePinArm {
 
 /**
  * Whether a curator in scope is shown the leaf `leaf`, unread or not: it has a
- * pin, no curator judged it lost, and its source still gives it. Until a
- * part's standing is its place's, a stored point says whether its source still
- * gives it: a leaf with none left standing is withdrawn. What the curator's
- * list of a whole's places shows and what their frame of it frames.
+ * pin, it stands, and where a record places it in a whole, one such record is
+ * still given and not refused, read or not (`whole_leaves_expected()` asks
+ * the same and the gate besides). What the curator's list of a whole's places
+ * shows and what their frame of it frames.
  */
 function leafPinnedSql(leaf: string): string {
-  const stored = `${leaf}_pt`;
+  const rec = `${leaf}_rec`;
+  const inWhole = `${rec}.experience_id = ${leaf}.id AND ${rec}.whole_id <> ${rec}.experience_id`;
   return `${hasPinSql(leaf)} AND ${hideLostSql(leaf)}
-      AND EXISTS (SELECT 1 FROM experience_locations ${stored} WHERE ${stored}.experience_id = ${leaf}.id AND ${offeredLocationSql(stored)})`;
+      AND (NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${rec} WHERE ${inWhole})
+           OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ${rec}
+                       WHERE ${inWhole} AND ${membershipAdmittedSql(rec)} AND ${rec}.source_membership = 'present'))`;
 }
 
 /**

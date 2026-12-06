@@ -42,7 +42,7 @@ beforeEach(async () => {
   await writeExperienceLocations(SITE, [
     { externalRef: '1011-001', name: 'Mother Cathedral of Echmiatsin', ...SHARED },
     { externalRef: '1011-003', name: 'Cemetery of Congregation', ...SHARED },
-  ], { syncLogId: null, sourceId: UNESCO, components: true });
+  ], { syncLogId: null, sourceId: UNESCO });
 });
 
 afterAll(async () => {

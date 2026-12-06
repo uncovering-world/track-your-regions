@@ -1,6 +1,6 @@
 /**
- * A place a curator creates by hand, with its point, its membership and its
- * first region, in one transaction.
+ * A place a curator creates by hand, at its coordinate, with its membership
+ * and its first region, in one transaction.
  */
 
 import type { PoolClient } from 'pg';
@@ -16,7 +16,6 @@ import {
   isStorableHttpUrl, isDisplayablePictureUrl, STORABLE_HTTP_URL_MESSAGE, DISPLAYABLE_PICTURE_URL_MESSAGE,
 } from '../../types/urlSafety.js';
 import { insertCuratedExperience } from '../../db/experienceWriter.js';
-import { insertCuratedPoint } from './experienceLocationWriter.js';
 import { insertManualMembership } from './membershipWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
@@ -60,12 +59,12 @@ function validateCreateManualInput(body: CreateManualBody): string | null {
  * membership, its one location, its region link (a curator's manual row, which
  * placement leaves), and the audit entry.
  *
- * The experience and its location are stamped `verified` rather than taking the
- * column's `auto` default. `auto` means "published unread" (ADR-0025); a curator
- * who typed this in and placed the point on the map already read it — they wrote
- * it. There is no source here to gate, so both stamps are the literal rather
- * than a `CASE` reading `experience_sources.requires_curation` the way the
- * sync writers do — which is also why neither is the state a sync write would
+ * The experience is stamped `verified` rather than taking the column's `auto`
+ * default. `auto` means "published unread" (ADR-0025); a curator who typed
+ * this in and placed it on the map already read it — they wrote it. There is
+ * no source here to gate, so the stamp is the literal rather than a `CASE`
+ * reading `experience_sources.requires_curation` the way the sync writers
+ * do — which is also why it is not the state a sync write would
  * have produced: that one depends on the source's setting, and this one cannot.
  */
 async function insertManualExperience(
@@ -111,8 +110,6 @@ async function insertManualExperience(
   // judgement does not depend on the source's gate, so nothing here reads it.
   const membership = await insertManualMembership(
     client, created, sourceId, typeof body.type === 'string' && body.type !== '' ? body.type : null);
-
-  await insertCuratedPoint(client, created, body.name, body.longitude, body.latitude);
 
   await client.query(`
     INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by)

@@ -27,7 +27,7 @@ const pointVerdict = {
 };
 const placeCorrection = { success: true, placeId: 6205 };
 const acceptSource = {
-  experienceId: 6205, applied: ['location'], released: [], releasedPoints: [13211], movedPoints: [13211],
+  experienceId: 6205, applied: ['location'], released: [],
   releasedCredit: false, fromSyncLogId: 53,
 };
 const refuseContents = { experienceId: 6205, locationsRefused: 2, treasureLinksRefused: 0 };

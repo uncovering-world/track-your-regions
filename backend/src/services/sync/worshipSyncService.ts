@@ -15,7 +15,7 @@
  * it admits and recomputes the whole membership every pass.
  */
 
-import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
+import { upsertExperienceRecord } from './syncUtils.js';
 import { getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, ContentsDelta, SyncRunOptions } from './types.js';
@@ -370,7 +370,7 @@ async function processPlace(
     ...creditPatch(place.qid, place.imageUrl),
   };
 
-  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
+  const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: WORSHIP_SOURCE_ID,
     externalId: place.qid,
     name: place.label,
@@ -403,24 +403,16 @@ async function processPlace(
     admittedFor: place.admittedFor ?? null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
-  // Undefined on a preview, which writes no point and so has none to report — as
+  // Undefined on a preview, which writes no work and so has none to report — as
   // against an empty delta, which says the question was asked (ADR-0026).
-  let locations: ContentsDelta | undefined;
   let treasures: ContentsDelta | undefined;
 
   if (!context.dryRun) {
-    // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-    const written = await upsertSingleLocation(
-      experienceId, place.qid, location?.lon ?? place.lon, location?.lat ?? place.lat,
-      { syncLogId: context.syncLogId, sourceId: WORSHIP_SOURCE_ID },
-    );
-    // Registered here rather than returned: `upsertVenueTreasures` runs after
+    // The place holds the coordinate and the record its view of it (#1246);
+    // registered here rather than returned: `upsertVenueTreasures` runs after
     // this and can throw, and a returned field would be lost with it while the
-    // point had already moved on disk.
-    if (written.needsAssignment.length > 0 || written.unoffered > 0) {
-      context.onLocationsChanged(experienceId);
-    }
-    locations = written.delta;
+    // place had already moved on disk.
+    if (groundMoved) context.onLocationsChanged(experienceId);
 
     // The floor's verdict goes with the run's id: the writer marks a link only
     // where the collector, up in `fetchWorshipItems`, saw enough of the
@@ -450,10 +442,8 @@ async function processPlace(
     nameSnapshot,
     changeSet,
     returnedFromMissing,
-    // Both kinds a place holds, from the two writers that touched them. The
-    // recorder drops whichever did nothing, so a cathedral that only gained a
-    // relic carries no points key at all.
-    contents: { locations, treasures },
+    // The relics and works a place holds; the recorder drops the key where the writer did nothing.
+    contents: { treasures },
   };
 }
 

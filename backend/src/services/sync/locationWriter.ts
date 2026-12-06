@@ -94,7 +94,6 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { retirePassAfterNewContent } from './curationDecay.js';
 import { proposeHeldParts, type WriteRun } from './heldProposalPointer.js';
 import { tidyLabel } from '@tyr/shared/labels';
-import { settleShortMoves, shortMoveChange, type ShortMove } from './shortMoveWriter.js';
 import { sameTypographySql } from './labelFold.js';
 import type { ContentsDelta } from './types.js';
 // The source's list, before anything is known about the store: how it becomes a
@@ -107,13 +106,14 @@ import {
 // stored row the point the source is offering, and what a kept row's own columns
 // say happened to it.
 import {
-  claimed, claimedPointSql, heldByNameSql, keptChanges, named, renumberedSql, sameReferenceSql, samePointSql, withinUnchangedSql, NO_CHANGE,
+  claimed, claimedPointSql, heldByNameSql, keptChanges, named, renumberedSql, samePointSql, NO_CHANGE,
 } from './locationPairing.js';
 import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { lockExperience, lockPartsAndRegionKeys } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, componentRecordSql, contentArrivesHeldSql } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
-import { foldedPointsSql, pointItemClaimedSql, pointItemSql, shownBySql } from '../../db/placePoints.js';
+import { pointItemClaimedSql, pointItemSql, shownBySql } from '../../db/placePoints.js';
+import { settleShortMoves, shortMoveChange, type ShortMove } from './shortMoveWriter.js';
 import { writePartItems } from '../../db/partFieldsWriter.js';
 import {
   lineWithdrawnOnItsRecordSql, listingRoughness, listingsDrift, partsBehind, writeParts,
@@ -153,20 +153,12 @@ export interface LocationWriteResult {
  */
 export type LocationWriteRun = WriteRun & {
   sourceId: number;
-  /**
-   * The points are a serial site's components (ADR-0100): the World Heritage
-   * run's. The write ends by parting them (`part_site_components`), so a
-   * component that arrived is a part before the site's lock is let go; every
-   * line is a part, the one named like the site too, and only a point carrying
-   * the site's own reference stays the site's (ADR-0210).
-   */
-  components?: boolean;
 };
 
 /**
  * A stored point of the place this write is about (`$1`): one it shows, its
- * parts' included, and never one a merge folded, which is hidden from every
- * reader and is the run's only as `foldedPointsSql` hands it over (#1662).
+ * parts' included, and never one an earlier merge folded, which is hidden
+ * from every reader.
  */
 const ownPointSql = (alias: string) => `(${shownBySql(alias, 'ARRAY[$1::int]')} AND ${alias}.merged_into_id IS NULL)`;
 
@@ -220,48 +212,6 @@ async function approximateDrifts(experienceId: number, incoming: readonly Incomi
   return (drift.rowCount ?? 0) > 0;
 }
 
-/** A point of the place a reader sees: offered and read (ADR-0025). */
-const standingPointSql = (alias: string) => `(${ownPointSql(alias)} AND ${offeredLocationSql(alias)} AND ${publishedContentSql(alias)})`;
-
-/**
- * Whether a run's point may take the point a reader sees `alias` under another
- * reference: within ten metres (ADR-0137), or at any distance where the run
- * offers one point and the place stands on one, which is the one point a merge
- * makes of two places of one point (ADR-0088 decision 3) and a run joining such
- * a place keeps (ADR-0143 decision 3). The Cave of Altamira's Wikidata point and
- * UNESCO's stand 753 m apart: the second source's view of the coordinate is its
- * membership's (`reported_location`), and the sources card asks which stands.
- * Only a point another source places is taken that way: a source's own point
- * moved far is its own move to ask about. Read inside a statement whose
- * `incoming` holds the run's points and whose `i` is one of them; `run` names
- * the run's membership.
- */
-const adoptableSql = (alias: string, run: string) => `(${withinUnchangedSql(alias)}
-  OR ((SELECT count(*) FROM incoming) = 1
-      AND (SELECT count(*) FROM experience_locations one_point WHERE ${standingPointSql('one_point')}) = 1
-      AND ${placedByAnotherSql(alias, run)}))`;
-
-/**
- * A point another membership places as well as, or instead of, the run's
- * (`run` names the run's membership). Only such a point is taken under another
- * reference: a source's own references are its own components, and UNESCO
- * gives one coordinate to seventeen rock shelters of site 874, so its point
- * for a component it dropped is not the point of one it added there.
- */
-const placedByAnotherSql = (alias: string, run: string) => `EXISTS (SELECT 1 FROM experience_location_placements other
-                    WHERE other.location_id = ${alias}.id AND other.membership_id IS DISTINCT FROM ${run})`;
-
-/**
- * Whether the run places a point as its own rather than under the reference it
- * offers now (`adopted_ref`, ADR-0137): a point the run wrote, or one it took
- * under another of its references. Such a point is never taken under another
- * reference, or a component UNESCO dropped would lend its point, name and
- * visits to the one it added at the same coordinate once a second source
- * shared the place.
- */
-const placedAsOwnSql = (alias: string, run: string) => `EXISTS (SELECT 1 FROM experience_location_placements own_placement
-                    WHERE own_placement.location_id = ${alias}.id AND own_placement.membership_id = ${run}
-                      AND own_placement.adopted_ref IS DISTINCT FROM i.external_ref)`;
 
 /**
  * Make `experience_locations` for one experience match `incoming`, keeping the
@@ -305,49 +255,7 @@ export async function writeExperienceLocations(
                OR NOT EXISTS (SELECT 1 FROM experience_location_placements any_placement
                     WHERE any_placement.location_id = ${alias}.id))`;
   /** A line withdrawn on its part's record (`lineWithdrawnOnItsRecordSql`): a component run's only. */
-  const lineWithdrawnOnItsRecord = (alias: string) => (run.components === true ? lineWithdrawnOnItsRecordSql(alias) : 'FALSE');
-  /**
-   * The stored points this run pairs with: the ones the place shows, and the
-   * ones a merge folded into them (#1662). A folded point keeps the reference
-   * its source knows it by, so the source's point pairs with it rather than
-   * being written to the place again as a second pin. A folded point follows
-   * the source quietly (the arm after the returning one) and is never reported, placed or
-   * shown.
-   */
-  // The run's own: the merge that folded a point recorded the membership that
-  // placed it (`FoldedPoints.removed`, `placeMerge.ts`), and that membership
-  // is this run's on the place now. Another source's folded point under the same
-  // reference is that source's to pair, unless the run's membership places the
-  // point it was folded into: a kind split from the source whose point was
-  // folded took that placement with it (Monuments & memorials from Public Art,
-  // #1807), and the folded point under the reference it offers is its own (#1846).
-  const folded = `ARRAY(SELECT fp.id FROM ${foldedPointsSql('ARRAY[$1::int]')} fp
-    WHERE (EXISTS (SELECT 1 FROM experience_merges mg
-                   CROSS JOIN jsonb_array_elements(mg.moved->'foldedPoints'->'removed') placed
-                   WHERE mg.undone_at IS NULL AND (placed->>'location')::int = fp.id
-                     AND (placed->>'membership')::int = ${runMembership})
-      -- A placement an earlier fold copied onto the point is not the run's own
-      -- point: down a chain, the run's point is the one that fold folded.
-      AND NOT EXISTS (SELECT 1 FROM experience_merges mg
-                   CROSS JOIN jsonb_array_elements(mg.moved->'foldedPoints'->'added') gained
-                   WHERE mg.undone_at IS NULL AND (gained->>'location')::int = fp.id
-                     AND (gained->>'membership')::int = ${runMembership}))
-       OR (EXISTS (SELECT 1 FROM experience_locations twin JOIN incoming i ON ${sameReferenceSql('twin')}
-                    WHERE twin.missing_since IS NULL AND twin.id = fp.id)
-           AND EXISTS (SELECT 1 FROM experience_location_placements kept_placement
-                        WHERE kept_placement.location_id = fp.kept_id AND kept_placement.membership_id = ${runMembership})))`;
-  const runsOver = (alias: string) =>
-    `(${ownPointSql(alias)} OR (${alias}.id = ANY(${folded}) AND ${alias}.missing_since IS NULL))`;
-  /**
-   * A shown point the run answers for through its folded twin: the point a
-   * reader sees, which carries the run's placement since the merge, while the
-   * source's own point, folded into it or down a chain of merges, is the one
-   * the run pairs (`paired` names the pairing). The run neither counts it as
-   * its own nor withdraws it.
-   */
-  const standsForFolded = (alias: string, paired: string) => `EXISTS (SELECT 1 FROM ${foldedPointsSql('ARRAY[$1::int]')} tw
-                    JOIN experience_locations twin ON twin.id = tw.id
-                    WHERE ${paired} AND tw.kept_id = ${alias}.id AND twin.id = ANY(${folded}))`;
+  const lineWithdrawnOnItsRecord = (alias: string) => lineWithdrawnOnItsRecordSql(alias);
 
   /**
    * The hold, as one SQL expression over the stored row: a gated source may not
@@ -437,7 +345,7 @@ export async function writeExperienceLocations(
   // A component the list renumbered at its point, by its name (#2182): the
   // World Heritage run's references are component numbers, and no other
   // source's are.
-  const byName = renumberedSql('el', run.components === true);
+  const byName = renumberedSql('el');
   const candidates = `${cte},
      candidate AS (
        SELECT i.ordinal, el.id AS location_id, el.missing_since,
@@ -446,25 +354,18 @@ export async function writeExperienceLocations(
               -- pairing by reference: the two never meet, since a renumbered
               -- reference differs in its bare form.
               ${byName} AS by_name,
-              -- A point a reader sees before a folded one on the same reference.
-              el.merged_into_id IS NOT NULL AS folded,
               ST_Distance(el.location::geography,
                           ST_SetSRID(ST_MakePoint(i.lon, i.lat), 4326)::geography) AS metres
        FROM incoming i
        JOIN experience_locations el
-         ON ${runsOver('el')}
-        AND (${samePointSql('el')} OR ${claimedPointSql('el')}
-             -- A folded point pairs on its reference alone: no reader sees it, so
-             -- the source moving it is no move to ask about, and the ten metres
-             -- would only let the point back in as a second pin.
-             OR (el.id = ANY(${folded}) AND ${sameReferenceSql('el')})
-             OR ${byName})
+         ON ${ownPointSql('el')}
+        AND (${samePointSql('el')} OR ${claimedPointSql('el')} OR ${byName})
      )`;
   // The reference exactly before one read past its variant (ADR-0090 decision 3):
   // where a property's rows carry both numberings, the row the incoming reference
   // names outright is the candidate, not whichever is a centimetre nearer. One
   // statement of the order, read by the greedy pass and by its completion alike.
-  const preference = 'exact_ref DESC, by_name, folded, (missing_since IS NULL) DESC, metres, location_id';
+  const preference = 'exact_ref DESC, by_name, (missing_since IS NULL) DESC, metres, location_id';
   // A row two points chose goes to the one whose reference names it, then to
   // one that does not need its name (#2182), then to the earlier: a component
   // whose number stayed keeps its row before a namesake listed first under a
@@ -494,38 +395,12 @@ export async function writeExperienceLocations(
   // and counting them would put this run on the slow path for ever.
   const same = await pool.query(
     `WITH ${cte}
-     SELECT -- A point that is another reference's point a reader sees, one
-            -- adoptableSql lets the run take, which this run placed under the
-            -- reference it offers (the adopting statement below): it matches,
-            -- since there is nothing to write on it.
-            (SELECT count(*) FROM incoming i
-              -- What the pairing would keep: an own row within the ten metres, or a
-              -- claimed one; a row of the reference that went missing far off is
-              -- no claim on this point (Tel Be'er Sheva's moved Wikidata point).
-              WHERE NOT EXISTS (SELECT 1 FROM experience_locations own
-                                 WHERE ${ownPointSql('own')} AND (${samePointSql('own')} OR ${claimedPointSql('own')})
-                                   AND (own.missing_since IS NULL OR ${publishedContentSql('own')}))
-                AND NOT EXISTS (SELECT 1 FROM experience_locations f
-                                 WHERE f.missing_since IS NULL AND f.id = ANY(${folded}) AND ${sameReferenceSql('f')})
-                AND EXISTS (SELECT 1 FROM experience_locations el
-                             WHERE ${standingPointSql('el')} AND ${adoptableSql('el', runMembership)}
-                               AND EXISTS (SELECT 1 FROM experience_location_placements mine
-                                            WHERE mine.location_id = el.id AND mine.membership_id = ${runMembership}
-                                              AND mine.adopted_ref = i.external_ref))) AS adopted,
-            (SELECT count(*) FROM experience_locations el
-               WHERE ${ownPointSql('el')} AND el.missing_since IS NULL AND ${runsPoint('el')}
-                 AND NOT ${standsForFolded('el', `twin.missing_since IS NULL
-                                                  AND EXISTS (SELECT 1 FROM incoming i WHERE ${sameReferenceSql('twin')})`)})
-            -- A folded point counts where the source still offers its reference:
-            -- another source's folded point is that source's, and one this source
-            -- dropped stays folded and hidden as it was.
-            + (SELECT count(*) FROM experience_locations el
-                WHERE el.missing_since IS NULL AND el.id = ANY(${folded})
-                  AND EXISTS (SELECT 1 FROM incoming i WHERE ${sameReferenceSql('el')})) AS stored,
+     SELECT (SELECT count(*) FROM experience_locations el
+               WHERE ${ownPointSql('el')} AND el.missing_since IS NULL AND ${runsPoint('el')}) AS stored,
             (SELECT count(*) FROM incoming i
                JOIN experience_locations el
                  ON el.missing_since IS NULL
-                AND ${runsOver('el')}
+                AND ${ownPointSql('el')}
                 AND ${runsPoint('el')}
                 AND ${samePointSql('el')}
                 -- The reference exactly, where the pairing reads past the
@@ -536,10 +411,9 @@ export async function writeExperienceLocations(
                 AND el.external_ref IS NOT DISTINCT FROM i.external_ref
                 AND el.ordinal = i.ordinal
                 -- A claimed name against a source that offers none is matched, and
-                -- it is the one claim this comparison forgives. upsertSingleLocation
-                -- synthesises a null name for every museum's and every landmark's
-                -- single point, so a curator who names such a point would fail this
-                -- term on every run for ever — and the slow path it buys can only
+                -- it is the one claim this comparison forgives. A component the list
+                -- names nothing would otherwise fail this term on every run for ever
+                -- once a curator named its point — and the slow path it buys can only
                 -- publish silence, because noNameOffered suppresses the rename the
                 -- run would otherwise report against a name nobody offered. ADR-0029
                 -- decision 5 keeps the path narrow so a claimed field reaches the
@@ -564,13 +438,12 @@ export async function writeExperienceLocations(
                WHERE ${ownPointSql('el')} AND el.missing_since IS NULL AND ${runsPoint('el')}) AS ids`,
     withSource,
   );
-  const { adopted, stored, matched, ids } = same.rows[0] as
-    { adopted?: string; stored: string; matched: string; ids: number[] | null };
+  const { stored, matched, ids } = same.rows[0] as { stored: string; matched: string; ids: number[] | null };
 
-  if (Number(stored) === incoming.length && Number(matched) + Number(adopted ?? 0) === incoming.length
-      && !(run.components && (await approximateDrifts(experienceId, incoming, run.sourceId)
-                              || await listingsDrift(experienceId, incoming)
-                              || await partsBehind(experienceId)))) {
+  if (Number(stored) === incoming.length && Number(matched) === incoming.length
+      && !(await approximateDrifts(experienceId, incoming, run.sourceId)
+           || await listingsDrift(experienceId, incoming)
+           || await partsBehind(experienceId))) {
     return { unchanged: ids ?? [], needsAssignment: [], unoffered: 0, delta: NO_CHANGE };
   }
 
@@ -639,12 +512,9 @@ export async function writeExperienceLocations(
               el.name AS old_name,
               ST_X(el.location::geometry) AS old_lon,
               ST_Y(el.location::geometry) AS old_lat,
-              el.curated_fields AS old_curated_fields,
-              -- Set only by the adopting statement below: another reference's
-              -- point, which the run places and never writes.
-              false AS adopted
+              el.curated_fields AS old_curated_fields
        FROM paired p JOIN experience_locations el ON el.id = p.location_id`,
-      withSource,
+      params,
     );
 
     // ADR-0117: the greedy pairing completed before any arm reads it. The
@@ -657,7 +527,7 @@ export async function writeExperienceLocations(
        WHERE EXISTS (SELECT 1 FROM candidate o
                       WHERE NOT EXISTS (SELECT 1 FROM paired_rows p WHERE p.ordinal = o.ordinal))
        ORDER BY ordinal, ${preference}`,
-      withSource,
+      params,
     );
     if (leftover.rows.length > 0) {
       const greedy = await client.query<{ ordinal: number; location_id: number; metres: number }>(
@@ -679,75 +549,6 @@ export async function writeExperienceLocations(
         );
       }
     }
-
-    // **Two points of a place within ten metres are one point** (ADR-0137, #1846),
-    // whichever source placed the one a reader sees and whatever either calls it.
-    // A source's point the pairing gave nothing a reader sees or saw — none, or
-    // an unread arrival, withdrawn or not — takes the nearest one within
-    // `LOCATION_UNCHANGED_METERS` that no other point of the run holds (or, a
-    // run of one point on a place of one, that point at any distance:
-    // `adoptableSql`),
-    // preferring one the run already places, and under another reference only a
-    // point another source places too. The Genbaku Dome's Wikidata point
-    // sits 5 cm from UNESCO's `775`: written as a new point, it asked a curator
-    // about a 0 m move. The row it had (an unread arrival) loses the pairing and
-    // is withdrawn below, unread. Another reference's point is `adopted`: the run
-    // places it and writes nothing on it, so no source's name or coordinate is
-    // rewritten by another's. One of its own reference is kept as any pair is.
-    //
-    // Repeated while it takes a point: two of the run's points nearest one
-    // point a reader sees leave one of them to the next pass, which finds it the
-    // next nearest, rather than writing it as a second pin beside it.
-    const adoptPass = () => client.query(
-      `WITH ${cte},
-       wanting AS (
-         SELECT i.* FROM incoming i
-          WHERE NOT EXISTS (SELECT 1 FROM paired_rows p JOIN experience_locations el ON el.id = p.location_id
-                             WHERE p.ordinal = i.ordinal
-                               -- Only an unread row is given up: one a reader sees or
-                               -- saw is the run's to keep or bring back with its
-                               -- visits, and the run's folded point already places it
-                               -- on the point a reader sees (#1662).
-                               AND (${publishedContentSql('el')} OR el.id = ANY(${folded})))
-       ),
-       near AS (
-         SELECT DISTINCT ON (i.ordinal) i.ordinal, el.id AS location_id,
-                ST_Distance(el.location::geography, ST_SetSRID(ST_MakePoint(i.lon, i.lat), 4326)::geography) AS metres
-           FROM wanting i
-           JOIN experience_locations el
-             ON NOT EXISTS (SELECT 1 FROM paired_rows p WHERE p.location_id = el.id)
-            -- The run's folded point of this reference first: the fold placed
-            -- the run on the point a reader sees (#1662).
-            AND ((el.id = ANY(${folded}) AND ${sameReferenceSql('el')})
-                 OR (${standingPointSql('el')}
-                     -- Its own reference as the pairing asks it: exact where the
-                     -- point carries none (ADR-0027).
-                     AND (${samePointSql('el')}
-                          -- Another reference's only where the source names its
-                          -- point: the placement records the adoption by that name.
-                          OR (i.external_ref IS NOT NULL AND ${adoptableSql('el', runMembership)}
-                              AND ${placedByAnotherSql('el', runMembership)} AND NOT ${placedAsOwnSql('el', runMembership)}))))
-          ORDER BY i.ordinal, (el.id = ANY(${folded})) DESC,
-                   EXISTS (SELECT 1 FROM experience_location_placements mine
-                            WHERE mine.location_id = el.id AND mine.membership_id = ${runMembership}) DESC,
-                   metres, el.id
-       ),
-       chosen AS (
-         SELECT DISTINCT ON (location_id) ordinal, location_id, metres FROM near ORDER BY location_id, metres, ordinal
-       ),
-       dropped AS (
-         DELETE FROM paired_rows p USING chosen c WHERE p.ordinal = c.ordinal
-       )
-       INSERT INTO paired_rows (ordinal, location_id, metres, old_name, old_lon, old_lat, old_curated_fields, adopted)
-       SELECT c.ordinal, c.location_id, c.metres, el.name,
-              ST_X(el.location::geometry), ST_Y(el.location::geometry), el.curated_fields,
-              NOT ${sameReferenceSql('el')}
-         FROM chosen c
-         JOIN experience_locations el ON el.id = c.location_id
-         JOIN incoming i ON i.ordinal = c.ordinal`,
-      withSource,
-    );
-    for (let pass = 0; pass < incoming.length && ((await adoptPass()).rowCount ?? 0) > 0; pass++) { /* until none is taken */ }
 
     // Survivors keep their id. At most one incoming entry can match, since the
     // incoming list is deduped by identity above.
@@ -801,7 +602,6 @@ export async function writeExperienceLocations(
        WHERE ${ownPointSql('el')}
          AND el.id = p.location_id
          AND el.missing_since IS NULL
-         AND p.adopted IS NOT TRUE
        -- The distance decides whether this row still holds the place it was assigned
        -- to. A traveller cannot be in the wrong place ten metres out, but a region
        -- polygon can: its edge is a line, so a rewrite of a centimetre across it is two
@@ -859,27 +659,6 @@ export async function writeExperienceLocations(
       params,
     );
 
-    // **A folded point follows its source quietly** (#1662). The pairing holds
-    // it where the source still offers the point a merge folded into another
-    // place's: it takes the source's reference, position in the list, name and
-    // coordinate. It stays folded, so no
-    // reader sees it, and nothing here is reported, placed or held. The point
-    // it was folded into is the one a reader sees, and that stays as its own
-    // source writes it.
-    await client.query(
-      `WITH ${cte}
-       UPDATE experience_locations el
-       SET ordinal = i.ordinal, external_ref = i.external_ref,
-           -- A curator's claim on the point stands while it is folded, so an
-           -- undo of the merge brings back what the curator wrote.
-           name = ${claimed('name')} THEN el.name ELSE i.name END,
-           location = ${claimed('location')} THEN el.location
-                      ELSE ST_SetSRID(ST_MakePoint(i.lon, i.lat), 4326) END
-       FROM paired_rows p JOIN incoming i ON i.ordinal = p.ordinal
-       WHERE el.id = p.location_id AND el.id = ANY(${folded})`,
-      withSource,
-    );
-
     // Deliberately no `missing_since` predicate in this NOT EXISTS: it asks
     // whether the row exists at all, and a point that just came back was
     // resurrected two statements ago. Restricting it to offered rows would let
@@ -931,20 +710,15 @@ export async function writeExperienceLocations(
     );
 
     // **The run places every point it paired or inserted** (ADR-0084): its
-    // membership's placement on each, the point another source places beside
-    // it included. The withdrawals below read it, so it is written first.
+    // membership's placement on each. The withdrawals below read it, so it is
+    // written first.
     await client.query(
       `WITH ${cte}
-       INSERT INTO experience_location_placements (location_id, membership_id, adopted_ref)
-       -- An adopted point records the reference the run offers it under, which
-       -- is what lets the next run take it again and the fast path match it.
-       SELECT p.location_id, ${runMembership}, CASE WHEN p.adopted THEN i.external_ref END
+       INSERT INTO experience_location_placements (location_id, membership_id)
+       SELECT p.location_id, ${runMembership}
          FROM paired_rows p JOIN incoming i ON i.ordinal = p.ordinal
         WHERE ${runMembership} IS NOT NULL
-          -- A folded point's placements moved onto the point it was folded into.
-          AND p.location_id <> ALL(${folded})
-       ON CONFLICT (location_id, membership_id) DO UPDATE SET adopted_ref = EXCLUDED.adopted_ref
-        WHERE experience_location_placements.adopted_ref IS DISTINCT FROM EXCLUDED.adopted_ref`,
+       ON CONFLICT (location_id, membership_id) DO NOTHING`,
       withSource,
     );
 
@@ -1064,7 +838,7 @@ export async function writeExperienceLocations(
                   AND el.curation_state = 'pending'
                   AND el.refused_at IS NULL
               ),
-              ${heldByNameSql(run.components === true)}
+              ${heldByNameSql()}
               -- Numbered within the reference and matched by position, because
               -- nine (experience_id, external_ref) pairs are duplicated across
               -- nine objects. Without the numbers both withdrawn rows would pair
@@ -1175,7 +949,6 @@ export async function writeExperienceLocations(
             AND NOT EXISTS (
               SELECT 1 FROM paired_rows p WHERE p.location_id = el.id
             )
-            AND NOT ${standsForFolded('el', 'EXISTS (SELECT 1 FROM paired_rows p WHERE p.location_id = twin.id)')}
             AND NOT EXISTS (
               SELECT 1 FROM experience_locations waiting
               WHERE ${shownBySql('waiting', 'ARRAY[$1::int]')}
@@ -1252,20 +1025,18 @@ export async function writeExperienceLocations(
       client, experienceId, run, [...keptChanges(kept.rows), ...shortMoves.map(shortMoveChange)],
     );
 
-    if (run.components) {
-      // How precisely the list placed each component (#1853, `APPROXIMATE_REASONS`).
-      await client.query(
-        `UPDATE experience_locations el SET approximate = r.reason
-           FROM ${APPROXIMATE_REASONS} AS r
-          WHERE el.id = r.point_id AND ${APPROXIMATE_DRIFTS}`,
-        approximateParams(experienceId, incoming, run.sourceId),
-      );
-      await client.query(
-        `SELECT part_site_components($1, (SELECT id FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = $2))`,
-        [experienceId, run.sourceId],
-      );
-    }
-    if (locked) await writeParts(client, locked.lock, run, cte, params, incoming);
+    // How precisely the list placed each component (#1853, `APPROXIMATE_REASONS`).
+    await client.query(
+      `UPDATE experience_locations el SET approximate = r.reason
+         FROM ${APPROXIMATE_REASONS} AS r
+        WHERE el.id = r.point_id AND ${APPROXIMATE_DRIFTS}`,
+      approximateParams(experienceId, incoming, run.sourceId),
+    );
+    await client.query(
+      `SELECT part_site_components($1, (SELECT id FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = $2))`,
+      [experienceId, run.sourceId],
+    );
+    if (locked) await writeParts(client, locked.lock, cte, params, incoming);
 
     await client.query('COMMIT');
 

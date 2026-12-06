@@ -17,7 +17,7 @@
  * item names before it creates one (ADR-0143), and an item recorded on a place
  * that exists is joined without a question (`equalItemMerges.ts`).
  * The second universal signal is weaker and is a proposal: two places whose
- * nearest points stand within the pair's reach and whose names reach a
+ * pins stand within the pair's reach and whose names reach a
  * trigram similarity of 0.5 on unaccented lower case — the Statue of Liberty
  * as a World Heritage site and as public art, Durham Cathedral beside the
  * site "Durham Castle and Cathedral", the National Gallery of Ireland 160 m
@@ -64,7 +64,7 @@ import { pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
-import { offeredLocationSql, placeOrPartOfferedSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { partOfNameSql } from '../../db/placePoints.js';
 import { BEST } from './subset/entities.js';
 
@@ -185,16 +185,11 @@ export function foldedNamesSql(e = 'e'): string {
            WHERE named.n IS NOT NULL AND btrim(named.n) <> '')`;
 }
 
-/** Whether `e` may be one of a pair: offered to readers, a serial site's part through its site, not folded into another and no whole of parts (ADR-0100). */
+/** Whether `e` may be one of a pair: offered to readers, a serial site's part through its site, standing, not folded into another and no whole of parts (ADR-0100). */
 function pairableSql(e: string): string {
   return `${e}.merged_into_id IS NULL
-     AND ${placeOrPartOfferedSql(e)}
+     AND ${placeOrPartOfferedSql(e)} AND ${hideLostSql(e)}
      AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = ${e}.id)`;
-}
-
-/** Whether the point `el` is one a pair is measured between: offered and published. */
-function pairedPointSql(el: string): string {
-  return `${offeredLocationSql(el)} AND ${publishedContentSql(el)}`;
 }
 
 /**
@@ -203,18 +198,18 @@ function pairedPointSql(el: string): string {
  * in id order: how far apart, how alike, whether exact, under what reach, and
  * whether the two share a kind.
  *
- * Read from the places paired again outward (#2719): their points
- * (`due_points`), the points near each through the points' spatial index
- * (`near_points`), and only then the names, kinds and reach of the places
- * those points hold, so a drain over one place reads its neighbourhood and
- * not the catalogue. The prefilter is in degrees — a degree of longitude
- * shrinks with the cosine of the latitude, near a pole the box is the whole
- * world, and a point's twin across the antimeridian is tested too, as the
- * coverage report draws its reach — and both arms read the near point's own
- * column, so its index answers either. The prefilter is as wide as the widest
- * reach from either point of a pair, so the pairs it reads from one side are
- * the pairs it would read from the other, and the metre test on the geography
- * then keeps the ones within the pair's reach.
+ * Read from the places paired again outward (#2719): their pins
+ * (`due_points`, ADR-0218 decision 5), the pins near each through the pins'
+ * spatial index (`near_points`), and only then the names, kinds and reach of
+ * those places, so a drain over one place reads its neighbourhood and not the
+ * catalogue. The prefilter is in degrees — a degree of longitude shrinks with
+ * the cosine of the latitude, near a pole the box is the whole world, and a
+ * pin's twin across the antimeridian is tested too, as the coverage report
+ * draws its reach — and both arms read the near place's own pin, so its index
+ * answers either. The prefilter is as wide as the widest reach from either pin
+ * of a pair, so the pairs it reads from one side are the pairs it would read
+ * from the other, and the metre test on the geography then keeps the ones
+ * within the pair's reach.
  *
  * A pair is read once: from its lower id where both its places are paired
  * again, else from the one that is.
@@ -222,29 +217,28 @@ function pairedPointSql(el: string): string {
 export function candidatePairsSql(among: string | null = null): string {
   return `
   WITH due_points AS (
-    SELECT e.id AS place_id, el.location,
-           CASE WHEN abs(ST_Y(el.location)) + ${WIDEST_REACH_M} / 111000.0 >= 84 THEN 360
-                ELSE ${WIDEST_REACH_M} / 111000.0 / cos(radians(ST_Y(el.location))) * 1.1 END AS degrees,
-           ST_Translate(el.location, CASE WHEN ST_X(el.location) >= 0 THEN -360 ELSE 360 END, 0) AS twin
+    SELECT e.id AS place_id, e.pin AS location,
+           CASE WHEN abs(ST_Y(e.pin)) + ${WIDEST_REACH_M} / 111000.0 >= 84 THEN 360
+                ELSE ${WIDEST_REACH_M} / 111000.0 / cos(radians(ST_Y(e.pin))) * 1.1 END AS degrees,
+           ST_Translate(e.pin, CASE WHEN ST_X(e.pin) >= 0 THEN -360 ELSE 360 END, 0) AS twin
       FROM experiences e
-      JOIN experience_locations el ON el.experience_id = e.id
-     WHERE ${among === null ? '' : `e.id = ANY(${among}) AND `}${pairableSql('e')} AND ${pairedPointSql('el')}
+     WHERE ${among === null ? '' : `e.id = ANY(${among}) AND `}${pairableSql('e')} AND ${hasPinSql('e')}
   ), near_points AS (
-    SELECT pa.place_id AS due_id, pb.experience_id AS other_id, pa.location AS due_location, pb.location AS other_location
+    SELECT pa.place_id AS due_id, pb.id AS other_id, pa.location AS due_location, pb.pin AS other_location
       FROM due_points pa
-      JOIN experience_locations pb
-        ON (ST_DWithin(pb.location, pa.location, pa.degrees) OR ST_DWithin(pb.location, pa.twin, pa.degrees))
-     WHERE pb.experience_id <> pa.place_id AND ${pairedPointSql('pb')}
-       AND ${among === null ? 'pa.place_id < pb.experience_id' : `(pa.place_id < pb.experience_id OR pb.experience_id <> ALL(${among}))`}
+      JOIN experiences pb
+        ON (ST_DWithin(pb.pin, pa.location, pa.degrees) OR ST_DWithin(pb.pin, pa.twin, pa.degrees))
+     WHERE pb.id <> pa.place_id AND ${hasPinSql('pb')}
+       AND ${among === null ? 'pa.place_id < pb.id' : `(pa.place_id < pb.id OR pb.id <> ALL(${among}))`}
   ), places AS (
-    -- The places the near points hold, and only those, with what the rule reads of each.
+    -- The places the near pins stand for, and only those, with what the rule reads of each.
     SELECT e.id, e.name, ${reachSql('e')} AS reach_m, ${foldedNamesSql('e')} AS names,
            ARRAY(SELECT DISTINCT km.kind_id FROM ${MEMBERSHIPS} km WHERE km.experience_id = e.id) AS kind_ids
       FROM experiences e
      WHERE e.id IN (SELECT n.due_id FROM near_points n UNION SELECT n.other_id FROM near_points n)
        AND ${pairableSql('e')}
   ), near AS (
-    -- Measured between the pair's nearest points.
+    -- Measured between the pair's pins.
     SELECT LEAST(n.due_id, n.other_id) AS place_a, GREATEST(n.due_id, n.other_id) AS place_b,
            min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m,
            GREATEST(pd.reach_m, po.reach_m) AS reach_m
@@ -403,9 +397,10 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[] |
  * name's words standing in the other's (ADR-0120); 3 answers "part of"
  * from Wikidata (ADR-0150); 4 pairs a serial site's part like any place
  * (#1250); 5 records the words a containment stands on (#2194), which pairs
- * nothing new and fills `matched_words` on every open pair.
+ * nothing new and fills `matched_words` on every open pair; 6 measures a pair
+ * between the places' pins rather than their stored points (#2652).
  */
-export const PAIRING_RULE_VERSION = 5;
+export const PAIRING_RULE_VERSION = 6;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran
@@ -422,7 +417,7 @@ export interface PairingDrain {
 /**
  * Pair again every place whose pairing inputs changed since the last drain
  * (#1950): the places `mark_pairing_due()` marked — a renamed place, a moved
- * point, a refusal taken back, a pin that admits a place, a publish, a part
+ * pin, a refusal taken back, a pin that admits a place, a publish, a part
  * added, a merge or its undo, a separation — through the one statement the
  * whole pass uses (`writeProposals`), so the narrowed and the whole pass never
  * measure a pair differently. When the database's rule version differs from

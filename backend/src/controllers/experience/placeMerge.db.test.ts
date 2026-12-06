@@ -13,7 +13,7 @@ import { admissionAnsweredSql } from '../../db/membership.js';
  *
  * The fixture is the Pantheon as the catalogue holds it before a merge: a
  * place of worship and an archaeological site, two rows on one Wikidata item
- * (Q99309), each with its own point on that item and one work both link.
+ * (Q99309), each at its own coordinate and one work both link.
  * One traveller marked both rows, another only the archaeological one. Ids
  * are the fixture's own, deleted before and after.
  */
@@ -41,7 +41,6 @@ async function clear(): Promise<void> {
   const places = [MUSEUM, WORSHIP, SITE];
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [places]);
   await pool.query("DELETE FROM experience_sync_logs WHERE error_details @> '[{\"fixture\": \"merge\"}]'");
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1)', [places]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1)', [places]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1)', [places]);
   await pool.query('DELETE FROM experience_regions WHERE experience_id = ANY($1)', [places]);
@@ -52,29 +51,29 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = ANY($1::text[])', [[TWICE, ONCE, CURATOR]]);
 }
 
-async function place(id: number, source: string): Promise<number> {
+/** A place at its own coordinate, with its record's view of it, as its kind's run writes them (#2652). */
+async function place(id: number, source: string, at: { lon: number; lat: number }): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Pantheon (merge fixture)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
+     SELECT $1, s.id, $2, 'Pantheon (merge fixture)', ST_SetSRID(ST_MakePoint($4, $5), 4326)
        FROM experience_sources s WHERE s.name = $3`,
-    [id, QID, source],
-  );
-  const membership = await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
-    [id, QID, source],
-  );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, 'Pantheon', $2, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)) RETURNING id`,
-    [id, QID],
+    [id, QID, source, at.lon, at.lat],
   );
   await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-    [point.rows[0].id, membership.rows[0].id],
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), ST_SetSRID(ST_MakePoint($4, $5), 4326)
+       FROM experience_sources s WHERE s.name = $3`,
+    [id, QID, source, at.lon, at.lat],
   );
-  return point.rows[0].id;
 }
+
+/** Where each source puts the Pantheon: the church at the rotunda, the archaeological record 12 m off. */
+const AT_THE_ROTUNDA = { lon: 12.4768, lat: 41.8986 };
+const ON_THE_PORTICO = { lon: 12.4768, lat: 41.8987 };
+
+const coordinates = async (ids: number[]) => (await pool.query<{ id: number; lon: number; lat: number }>(
+  'SELECT id, ST_X(location) AS lon, ST_Y(location) AS lat FROM experiences WHERE id = ANY($1) ORDER BY id', [ids],
+)).rows;
 
 beforeEach(async () => {
   await clear();
@@ -84,8 +83,8 @@ beforeEach(async () => {
     [TWICE, ONCE, CURATOR],
   );
   [twiceId, onceId, curatorId] = users.rows.map(row => row.id);
-  await place(WORSHIP, 'Places of worship');
-  await place(SITE, 'Archaeology');
+  await place(WORSHIP, 'Places of worship', AT_THE_ROTUNDA);
+  await place(SITE, 'Archaeology', ON_THE_PORTICO);
   const work = await pool.query<{ id: number }>(
     `INSERT INTO treasures (external_id, name, treasure_type) VALUES ($1, 'Pantheon dome', 'artwork') RETURNING id`,
     [WORK_QID],
@@ -112,7 +111,7 @@ const placesOf = async (ids: number[]) => (await pool.query<{ id: number; merged
 )).rows;
 
 describe('a merge of two rows that are one place (ADR-0086)', () => {
-  it('folds the second into the first: memberships, one point, one work, and the visits reconciled', async () => {
+  it('folds the second into the first: memberships, one work, and the visits reconciled, each keeping its coordinate', async () => {
     const outcome = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
     expect(outcome.refusal).toBeUndefined();
 
@@ -124,16 +123,16 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     );
     expect(kinds.rows.map(row => row.experience_id)).toEqual([WORSHIP, WORSHIP]);
 
-    // One point on the ground stays one point, placed by both kinds.
-    const points = await pool.query<{ experience_id: number; merged_into_id: number | null; placements: number }>(
-      `SELECT el.experience_id, el.merged_into_id,
-              (SELECT count(*)::int FROM experience_location_placements p WHERE p.location_id = el.id) AS placements
-         FROM experience_locations el WHERE el.experience_id = ANY($1) ORDER BY el.id`,
-      [[WORSHIP, SITE]],
+    // One place on the ground, at the survivor's coordinate; the folded row
+    // keeps its own, and each record its view (#2652).
+    expect(await coordinates([WORSHIP, SITE])).toEqual([
+      { id: WORSHIP, ...AT_THE_ROTUNDA }, { id: SITE, ...ON_THE_PORTICO },
+    ]);
+    const views = await pool.query<{ experience_id: number; lat: number }>(
+      'SELECT experience_id, ST_Y(reported_location) AS lat FROM source_records WHERE experience_id = $1 ORDER BY lat', [WORSHIP],
     );
-    expect(points.rows).toEqual([
-      { experience_id: WORSHIP, merged_into_id: null, placements: 2 },
-      { experience_id: SITE, merged_into_id: expect.any(Number), placements: 0 },
+    expect(views.rows).toEqual([
+      { experience_id: WORSHIP, lat: AT_THE_ROTUNDA.lat }, { experience_id: WORSHIP, lat: ON_THE_PORTICO.lat },
     ]);
 
     // The traveller who marked both: the earlier date, both notes, the later visit's rating.
@@ -178,25 +177,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     expect(await answered()).toBe(true);
   });
 
-  it('folds onto the survivor\'s standing point, never onto one its source withdrew at the same reference (#1360)', async () => {
-    // A moved coordinate: the old point is withdrawn and keeps the lower id,
-    // the new one stands beside it under the same reference.
-    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE experience_id = $1', [WORSHIP]);
-    const moved = await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, 'Pantheon', $2, ST_SetSRID(ST_MakePoint(12.4769, 41.8987), 4326)) RETURNING id`,
-      [WORSHIP, QID],
-    );
-
-    await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
-
-    const folded = await pool.query<{ merged_into_id: number }>(
-      'SELECT merged_into_id FROM experience_locations WHERE experience_id = $1', [SITE],
-    );
-    expect(folded.rows).toEqual([{ merged_into_id: moved.rows[0].id }]);
-  });
-
-  it('is undone exactly: both places as they were, with their own points and visits', async () => {
+  it('is undone exactly: both places as they were, at their own coordinates and with their visits', async () => {
     const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
 
     const undone = await undoMerge(merged.result!.mergeId, curatorId);
@@ -210,12 +191,9 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       [[WORSHIP, SITE]],
     );
     expect(kinds.rows.map(row => row.experience_id)).toEqual([WORSHIP, SITE]);
-    const placements = await pool.query<{ experience_id: number; placements: number }>(
-      `SELECT el.experience_id, (SELECT count(*)::int FROM experience_location_placements p WHERE p.location_id = el.id) AS placements
-         FROM experience_locations el WHERE el.experience_id = ANY($1) AND el.merged_into_id IS NULL ORDER BY el.experience_id`,
-      [[WORSHIP, SITE]],
-    );
-    expect(placements.rows).toEqual([{ experience_id: WORSHIP, placements: 1 }, { experience_id: SITE, placements: 1 }]);
+    expect(await coordinates([WORSHIP, SITE])).toEqual([
+      { id: WORSHIP, ...AT_THE_ROTUNDA }, { id: SITE, ...ON_THE_PORTICO },
+    ]);
     const visits = await pool.query(
       `SELECT user_id, experience_id, marked_at::date::text AS day, notes, rating FROM user_visited_experiences
         WHERE experience_id = ANY($1) ORDER BY user_id, experience_id`,

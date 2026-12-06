@@ -448,12 +448,6 @@ export const AcceptSourceResult = placement.extend({
   experienceId: z.number().int(),
   applied: z.array(z.string()).describe("The fields now holding the source's value."),
   released: z.array(z.string()).describe("Fields whose claim was given up without a write: a dispersed whole's coordinate, which it holds none of."),
-  releasedPoints: z.array(z.number().int()).describe(
-    "The points whose own claim on the coordinate went with the object's, because the object's coordinate and its one"
-    + " visible point's are the same fact.",
-  ),
-  movedPoints: z.array(z.number().int())
-    .describe('Those of them also put back on the coordinate the run offered.'),
   releasedCredit: z.boolean()
     .describe("Whether taking the source's picture also dropped the credit the curator's own edit wrote for it."),
   fromSyncLogId: z.number().int().describe('The run whose proposal was taken.'),

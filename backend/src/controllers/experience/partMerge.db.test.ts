@@ -49,8 +49,14 @@ async function clear(): Promise<void> {
   await pool.query(`DELETE FROM experiences WHERE id IN ${PLACES} AND id <> $1`, [COMPLEX]);
   await pool.query(`DELETE FROM experiences WHERE id IN (SELECT experience_id FROM experience_locations
                      WHERE external_ref LIKE '87-00%' AND experience_id <> ALL($1::int[]))`, [[THEBES, COMPLEX]]);
-  await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [[THEBES, COMPLEX]]);
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[THEBES, COMPLEX]]);
+  // A temple a merge folded, whose line point went with its record to the survivor.
+  const foldedIn = (await pool.query<{ id: number }>(
+    'SELECT id FROM experiences WHERE merged_into_id = ANY($1::int[])', [[THEBES, COMPLEX]],
+  )).rows.map(row => row.id);
+  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [foldedIn]);
+  const gone = [THEBES, COMPLEX, ...foldedIn];
+  await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [gone]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [gone]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
 
@@ -76,7 +82,7 @@ beforeEach(async () => {
   const heritage = (await pool.query<{ id: number; kind_id: number }>(
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
-  run = { syncLogId: null, sourceId: heritage.id, components: true };
+  run = { syncLogId: null, sourceId: heritage.id };
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9960', 'Ancient Thebes (part merge fixture)', ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326))`,
@@ -131,11 +137,13 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
     expect(now[0].part_id).toBe(COMPLEX);
     const temple = await pool.query<{ merged_into_id: number }>('SELECT merged_into_id FROM experiences WHERE id = $1', [templeId]);
     expect(temple.rows[0].merged_into_id).toBe(COMPLEX);
-    // The component's point folded into the complex's: one place on the ground, one pin.
-    const folded = await pool.query<{ merged_into_id: number }>(
-      'SELECT merged_into_id FROM experience_locations WHERE experience_id = $1', [templeId],
+    // The component's line point moved with its record, and the complex keeps its coordinate (#2652).
+    const line = await pool.query<{ experience_id: number }>(
+      'SELECT experience_id FROM experience_locations WHERE external_ref = $1 AND experience_id = ANY($2::int[])',
+      [KARNAK.externalRef, [templeId, COMPLEX]],
     );
-    expect(folded.rows).toEqual([{ merged_into_id: complexPoint }]);
+    expect(line.rows).toEqual([{ experience_id: COMPLEX }]);
+    expect([(await complex()).lon, (await complex()).lat]).toEqual([32.6575, 25.7189]);
   });
 
   it('keeps the place its own name and anchor, and the site no new part, when the site\'s run writes again', async () => {
@@ -149,15 +157,16 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
     expect((await parts()).map(p => [p.external_ref, p.part_id === COMPLEX])).toEqual([['87-001', true], ['87-002', false]]);
   });
 
-  it("writes what the site's list says of the component on the record the merge carried, through the folded point", async () => {
+  it("writes what the site's list says of the component on the record the merge carried, through the line point it moved", async () => {
     await mergeKarnak();
-    await writeExperienceLocations(THEBES, [{ ...KARNAK, name: 'Temple of Amun-Ra at Karnak', lon: KARNAK.lon + 0.0001 }, LUXOR], run);
+    // Renamed, and 5 m east: the same component, its point kept (a move past ten metres under a new name is a new one).
+    await writeExperienceLocations(THEBES, [{ ...KARNAK, name: 'Temple of Amun-Ra at Karnak', lon: KARNAK.lon + 0.00005 }, LUXOR], run);
 
     const record = await pool.query<{ name: string; lon: number }>(
       `SELECT reported_name AS name, ST_X(reported_location) AS lon FROM source_records
         WHERE experience_id = $1 AND source_id = 10 AND whole_id IS NOT NULL`, [COMPLEX],
     );
-    expect(record.rows).toEqual([{ name: 'Temple of Amun-Ra at Karnak', lon: KARNAK.lon + 0.0001 }]);
+    expect(record.rows).toEqual([{ name: 'Temple of Amun-Ra at Karnak', lon: KARNAK.lon + 0.00005 }]);
   });
 
   it('keeps the place its own name, anchor and the relation its reference when its own point is written', async () => {
@@ -346,15 +355,15 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
       return { templeId, membership };
     }
 
-    it('takes the part\'s only kind and its point to a place of its own, and the site keeps its part, named and placed for its line', async () => {
+    it('takes the part\'s only kind to a place of its own, and the site keeps its part, named and placed for its line', async () => {
       const { templeId, membership } = await joinedByItem();
 
       const { result, refusal } = await separateMembership({ placeId: templeId, membershipId: membership, separatedBy: adminId });
 
       expect(refusal).toBeUndefined();
       expect((await parts()).map(p => [p.external_ref, p.part_id === templeId])).toEqual([['87-001', true], ['87-002', false]]);
-      expect(await holds(templeId)).toEqual({ name: 'Temple of Karnak', kinds: [], points: [true] });
-      expect(await holds(result!.separatedId)).toEqual({ name: 'Temple of Ptah', kinds: ['Places of worship'], points: [false] });
+      expect(await holds(templeId)).toMatchObject({ name: 'Temple of Karnak', kinds: [] });
+      expect(await holds(result!.separatedId)).toMatchObject({ name: 'Temple of Ptah', kinds: ['Places of worship'] });
       expect(await worship(result!.separatedId)).toBe(membership);
       const at = await pool.query<{ id: number; lon: number }>(
         'SELECT id, ST_X(location) AS lon FROM experiences WHERE id = ANY($1::int[]) ORDER BY id', [[templeId, result!.separatedId]],
@@ -401,50 +410,16 @@ describe('a part merged with another kind\'s place (ADR-0100 decision 4)', () =>
       expect((await parts())[0]).toMatchObject({ external_ref: '87-001', part_id: templeId });
     });
 
-    it('refuses a kind a merge folded onto the point of the part\'s line, whichever of the two stayed, and changes nothing', async () => {
+    it('separates a kind a merge brought onto the part, the part keeping its line and its record (#2652)', async () => {
       await mergeKarnak();
       const membership = await worship(COMPLEX);
 
       const outcome = await separateMembership({ placeId: COMPLEX, membershipId: membership, separatedBy: adminId });
 
-      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining('undo that merge') });
-      expect(await holds(COMPLEX)).toEqual({ name: 'Karnak Temple Complex', kinds: ['Places of worship'], points: [true] });
-    });
-
-    it('refuses it the same where the kind\'s place folded into the part', async () => {
-      const templeId = await temple();
-      await mergePlaces({ survivorId: templeId, foldedId: COMPLEX, mergedBy: null, reason: 'equal_wikidata_item' });
-
-      const outcome = await separateMembership({ placeId: templeId, membershipId: await worship(templeId), separatedBy: adminId });
-
-      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining('undo that merge') });
-      expect((await holds(templeId)).kinds).toEqual(['Places of worship']);
-    });
-
-    it('refuses a kind that places the only point the part stands at, and changes nothing', async () => {
-      const { templeId, membership } = await joinedByItem();
-      // The part as it would stand had its line's point been lost.
-      await pool.query('DELETE FROM experience_locations WHERE experience_id = $1 AND external_ref = $2', [templeId, KARNAK.externalRef]);
-
-      const outcome = await separateMembership({ placeId: templeId, membershipId: membership, separatedBy: adminId });
-
-      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining('only point of this part') });
-      expect(await worship(templeId)).toBe(membership);
-      expect((await holds(templeId)).points).toEqual([false]);
-    });
-
-    it('refuses it the same where the point the part would keep is one no reader is shown', async () => {
-      const { templeId, membership } = await joinedByItem();
-      // The line's point is still a row, and lost: it keeps no part on its site's map.
-      await pool.query(
-        "UPDATE experience_locations SET existence = 'lost' WHERE experience_id = $1 AND external_ref = $2",
-        [templeId, KARNAK.externalRef],
-      );
-
-      const outcome = await separateMembership({ placeId: templeId, membershipId: membership, separatedBy: adminId });
-
-      expect(outcome.refusal).toMatchObject({ status: 409, error: expect.stringContaining('only point of this part') });
-      expect(await worship(templeId)).toBe(membership);
+      expect(outcome.refusal).toBeUndefined();
+      expect((await parts())[0]).toMatchObject({ external_ref: '87-001', part_id: COMPLEX });
+      expect((await holds(COMPLEX)).kinds).toEqual([]);
+      expect(await worship(outcome.result!.separatedId)).toBe(membership);
     });
 
     it('still refuses the only kind of a place that is no component of a site', async () => {

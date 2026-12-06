@@ -188,15 +188,15 @@ describe('the pass over near places with similar names', () => {
     }
   });
 
-  it('keeps an answered pair as it is, and forgets an open pair a moved point takes out of reach', async () => {
+  it('keeps an answered pair as it is, and forgets an open pair a moved pin takes out of reach', async () => {
     await drainPairing();
     await pool.query(
       `UPDATE experience_merge_proposals SET answer = 'two', answered_at = NOW(), distance_m = 1
         WHERE place_a = $1 AND place_b = $2`,
       [P.church, P.site],
     );
-    // The property's twin moves out of reach: the move marks it, and the drain forgets the pair.
-    await pool.query('UPDATE experience_locations SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326) WHERE experience_id = $1', [P.propertyTwin, east(15000), ISLAND.lat]);
+    // The property's twin moves out of reach: its pin's move marks it, and the drain forgets the pair.
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326) WHERE id = $1', [P.propertyTwin, east(15000), ISLAND.lat]);
     expect(await marked([P.propertyTwin])).toEqual([P.propertyTwin]);
     // The church is renamed alike: marked, paired again, and its answered pair stands.
     await pool.query(`UPDATE experiences SET name = 'Church of Saint Fixture' WHERE id = $1`, [P.church]);

@@ -5,7 +5,8 @@ import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplaced
 /**
  * A whole knows its leaves (ADR-0206), against PostgreSQL: the rows
  * `refresh_whole_leaves()` writes into `whole_leaves` from the triggers on a
- * part relation and on a point, at any depth.
+ * part relation, on a record in a whole and on a place's standing, at any
+ * depth.
  *
  * The fixture's wholes are shaped on real sites. A flat arc of 34 stations
  * (921000), as the Struve Geodetic Arc is. A mountain (921100) of 17 places
@@ -58,6 +59,18 @@ async function points(ids: number[], state: 'auto' | 'pending'): Promise<void> {
      SELECT g, 'fixture point', 1, ST_SetSRID(ST_MakePoint(10, 50), 4326), $2
        FROM unnest($1::int[]) AS g`,
     [ids, state],
+  );
+}
+
+/**
+ * A list's record of each place as a component of the whole, read or waiting
+ * for a curator, in one statement; the part relations follow the records.
+ */
+async function records(whole: number, ids: number[], state: 'auto' | 'pending'): Promise<void> {
+  await pool.query(
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state)
+     SELECT g, $1::int, 10, $1::int || '-' || g, 'admitted', $3 FROM unnest($2::int[]) AS g`,
+    [whole, ids, state],
   );
 }
 
@@ -131,20 +144,18 @@ describe("a whole's leaves (ADR-0206)", () => {
 
   it('holds a whole whose parts all wait for a curator with no offered leaf', async () => {
     await places([RANGE, ...TEMPLES]);
-    await points(TEMPLES, 'pending');
-    await parts(RANGE, TEMPLES);
+    await records(RANGE, TEMPLES, 'pending');
 
     expect(await leaves(RANGE)).toEqual({ ids: TEMPLES, offered: 0 });
   });
 
-  it("turns a leaf offered when a curator publishes its point, in the curator's own transaction", async () => {
+  it("turns a leaf offered when a curator publishes its record, in the curator's own transaction (#2652)", async () => {
     await places([RANGE, ...TEMPLES]);
-    await points(TEMPLES, 'pending');
-    await parts(RANGE, TEMPLES);
+    await records(RANGE, TEMPLES, 'pending');
 
     await inTransaction(async client => {
       await client.query(
-        `UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1`, [TEMPLES[0]],
+        `UPDATE source_records SET curation_state = 'verified' WHERE experience_id = $1 AND whole_id = $2`, [TEMPLES[0], RANGE],
       );
       const inside = await client.query<{ offered: boolean }>(
         'SELECT offered FROM whole_leaves WHERE whole_id = $1 AND leaf_id = $2', [RANGE, TEMPLES[0]],
@@ -154,7 +165,9 @@ describe("a whole's leaves (ADR-0206)", () => {
     expect(await leaves(RANGE)).toEqual({ ids: TEMPLES, offered: 1 });
 
     // Turned down by a curator, it is no longer shown.
-    await pool.query('UPDATE experience_locations SET refused_at = NOW() WHERE experience_id = $1', [TEMPLES[0]]);
+    await pool.query(
+      "UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND whole_id = $2", [TEMPLES[0], RANGE],
+    );
     expect(await leaves(RANGE)).toEqual({ ids: TEMPLES, offered: 0 });
   });
 

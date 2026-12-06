@@ -1,6 +1,9 @@
 /**
- * A point a reader sees that its source moved a short way takes the new spot
- * without a curator (#1837, ADR-0140).
+ * A World Heritage component's point a reader sees that the list moved a short
+ * way takes the new spot without a curator (#1837, ADR-0140). The one run that
+ * still writes points is the World Heritage run's, until its components are
+ * paired over their records (#2652); a place's own coordinate passes the same
+ * rule through the upsert's gate (`experienceUpsert.ts`).
  *
  * Under a gated source a moved point is an unread arrival that holds the old
  * point's withdrawal until a curator publishes it (`locationWriter.ts`). Where
@@ -10,18 +13,16 @@
  * verified (`auto`) stays a question, since an arrival may only move from
  * `pending` to `verified` (ADR-0070), and that would claim a pass nobody gave.
  * The writer's withdrawal arm then marks the old point missing as it marks any
- * point the source no longer lists, and keeps it on the map while another
- * source still places it (ADR-0084). The old
- * point names the one it moved to (`moved_to_location_id`), so it raises no
- * question about where it went (`withdrawnPointOpenSql`), and a run that lists
- * the old spot again clears the pointer.
+ * point the source no longer lists. The old point names the one it moved to
+ * (`moved_to_location_id`), so it raises no question about where it went
+ * (`withdrawnPointOpenSql`), and a run that lists the old spot again clears
+ * the pointer.
  *
  * Only an arrival under the reference of the point it holds is a move: an
  * arrival paired by position alone is a renumbering, and stays a question.
- * And only of a point the arriving membership placed as its own: a point it
- * adopted from another source (ADR-0137) is that source's to move. A
- * coordinate a curator claimed is the claim's (ADR-0029), and an arrival a
- * curator turned down stays turned down.
+ * And only of a point the arriving membership placed. A coordinate a curator
+ * claimed is the claim's (ADR-0029), and an arrival a curator turned down
+ * stays turned down.
  */
 
 import type { PoolClient } from 'pg';
@@ -60,14 +61,10 @@ export async function settleShortMoves(
           AND old.curation_state = 'verified'
           AND old.external_ref IS NOT NULL AND old.external_ref = arrived.external_ref
           AND NOT ${claimedSql('old', 'location')}
-          -- The membership that places the arrival placed the old point as
-          -- its own, not adopted from another source under another
-          -- reference (ADR-0137): another source's point is never moved
-          -- by this one's run.
+          -- The membership that places the arrival placed the old point.
           AND EXISTS (SELECT 1 FROM experience_location_placements own
                         JOIN experience_location_placements came ON came.membership_id = own.membership_id
-                       WHERE own.location_id = old.id AND own.adopted_ref IS NULL
-                         AND came.location_id = arrived.id)
+                       WHERE own.location_id = old.id AND came.location_id = arrived.id)
           AND ${shortMovePassesSql('$1::int', 'old.location', 'arrived.location')}
      ), published AS (
        UPDATE experience_locations arrived

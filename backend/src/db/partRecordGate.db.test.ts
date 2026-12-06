@@ -309,27 +309,12 @@ describe('the review queue and a reader ask a part\'s gate of its record (ADR-02
     expect(await partOffered(QUARRY.ref)).toBe(false);
   });
 
-  it('hides a part whose line point a curator judged lost, which its record does not follow', async () => {
+  it('hides a part gone from the world, read off its standing rather than its line point (#2652)', async () => {
     expect(await partOffered(TEMPLES.ref)).toBe(true);
-
+    // A curator's lost on a line point no longer hides the part: the answer on
+    // its record writes its standing (`withdrawnPart.db.test.ts`).
     await setPoint(TEMPLES.ref, "existence = 'lost'");
-
-    expect(await gate(TEMPLES.ref)).toMatchObject({ curation_state: 'auto', admission: 'admitted', missing: false });
-    expect(await partOffered(TEMPLES.ref)).toBe(false);
-  });
-
-  it('hides a part whose every line point a merge folded, which its record does not follow', async () => {
-    await setPoint(QUARRY.ref, "curation_state = 'verified'");
     expect(await partOffered(TEMPLES.ref)).toBe(true);
-
-    // The temples' point folded into the quarry's, as a merge folds a point into the one it keeps.
-    const kept = (await pool.query<{ id: number }>(
-      'SELECT id FROM experience_locations WHERE experience_id = $1', [await partOf(QUARRY.ref)],
-    )).rows[0].id;
-    await setPoint(TEMPLES.ref, `merged_into_id = ${kept}`);
-
-    expect(await gate(TEMPLES.ref)).toMatchObject({ curation_state: 'auto', missing: false });
-    expect(await partOffered(TEMPLES.ref)).toBe(false);
   });
 
   it('shows a part no source records in its whole by a point of its own', async () => {

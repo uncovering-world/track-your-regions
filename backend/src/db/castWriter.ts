@@ -16,8 +16,8 @@
  * curator claimed them, and the record's view of the cast; a cast its source
  * no longer reads keeps its place and its record, whose listing ends
  * (`missing_since`, ADR-0217 decision 4) and with it the cast's part in the
- * work (`trg_cast_part_follows_listing`), and one read again opens both. The
- * cast's point is the run's location writer's, called by the run after this.
+ * work (`trg_cast_part_follows_listing`), and one read again opens both. No
+ * cast holds a stored point: its place is where a reader finds it (#2652).
  */
 
 import type { PoolClient } from 'pg';
@@ -38,10 +38,11 @@ export interface CastWrite {
 /** What the write left: the place of every cast read, and the places of the casts no longer read. */
 export interface CastsWritten {
   /**
-   * The place of each cast the run read, with what it read of it, and whether
-   * this write created that place: the count the run's line reports (#2790).
+   * The place of each cast the run read, with what it read of it, whether
+   * this write created that place (the count the run's line reports, #2790),
+   * and whether it created or moved it, which the run places again.
    */
-  standing: (CastWrite & { placeId: number; created: boolean })[];
+  standing: (CastWrite & { placeId: number; created: boolean; moved: boolean })[];
   /** The places of the casts the source no longer reads, on this write or before, that no other work holds. */
   left: number[];
 }
@@ -100,8 +101,8 @@ export async function writeCasts(
     for (const cast of casts) {
       const held = byKey.get(cast.key);
       const placed = held
-        ? { placeId: await rewriteCast(client, held, cast, run), created: false }
-        : await insertCast(client, workId, cast, run);
+        ? { placeId: held.place_id, created: false, moved: await rewriteCast(client, held, cast, run) }
+        : { ...await insertCast(client, workId, cast, run), moved: true };
       standing.push({ ...cast, ...placed });
     }
     const standingKeys = new Set(casts.map(cast => cast.key));
@@ -122,11 +123,11 @@ export async function writeCasts(
 /**
  * End the listing of the casts `leaving` in the work where it still stands,
  * and answer the places of all of them that no other work holds, ended now or
- * before: the run withdraws their points again, so a withdrawal that failed
- * after the listing ended is made on the next run. A cast the source still
- * states under another work stays a standing part of it, and keeps its point,
- * as a cast of *The Thinker* stated part of *The Gates of Hell* too keeps its
- * pin when only the Thinker stops naming it.
+ * before, so the run places the work again over a write that failed after the
+ * listing ended. A cast the source still states under another work stays a
+ * standing part of it, and keeps its pin, as a cast of *The Thinker* stated
+ * part of *The Gates of Hell* too keeps its pin when only the Thinker stops
+ * naming it.
  */
 async function endListings(client: PoolClient, leaving: readonly StoredCast[]): Promise<number[]> {
   // The outer read sees the records as they were before the update, so the
@@ -187,21 +188,25 @@ async function insertCast(
  * A cast read again: its place takes the name and coordinate the source gives,
  * unless a curator claimed them, and its record the source's view and the run
  * that saw it, listed again where it was missing. The place is written only
- * where something differs; the record every run, which saw it.
+ * where something differs; the record every run, which saw it. Answers
+ * whether the place's coordinate moved.
  */
 async function rewriteCast(
   client: PoolClient, held: StoredCast, cast: CastWrite, run: { syncLogId: number | null },
-): Promise<number> {
+): Promise<boolean> {
   const at = 'ST_SetSRID(ST_MakePoint($3::float8, $4::float8), 4326)';
-  await client.query(
-    `UPDATE experiences e
+  const moves = `NOT ${claimedSql('e', 'location')} AND NOT coalesce(ST_Equals(e.location, ${at}), false)`;
+  const written = await client.query<{ moved: boolean }>(
+    `WITH before AS (SELECT ${moves} AS moved FROM experiences e WHERE e.id = $1)
+     UPDATE experiences e
         SET name = CASE WHEN ${claimedSql('e', 'name')} OR $2::text IS NULL THEN e.name ELSE $2::text END,
             location = CASE WHEN ${claimedSql('e', 'location')} THEN e.location ELSE ${at} END,
             updated_at = NOW()
+       FROM before
       WHERE e.id = $1
         AND ((NOT ${claimedSql('e', 'name')} AND $2::text IS NOT NULL AND e.name IS DISTINCT FROM $2::text)
-             OR (NOT ${claimedSql('e', 'location')}
-                 AND NOT coalesce(ST_Equals(e.location, ${at}), false)))`,
+             OR (${moves}))
+      RETURNING before.moved`,
     [held.place_id, cast.name, cast.lon, cast.lat],
   );
   await client.query(
@@ -211,5 +216,5 @@ async function rewriteCast(
       WHERE rec.id = $1`,
     [held.record_id, cast.name, cast.lon, cast.lat, run.syncLogId],
   );
-  return held.place_id;
+  return written.rows[0]?.moved === true;
 }

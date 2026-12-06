@@ -615,6 +615,24 @@ CREATE TRIGGER trg_stands_today_is_derived
     FOR EACH ROW WHEN ((OLD.stands_today, OLD.gone) IS DISTINCT FROM (NEW.stands_today, NEW.gone))
     EXECUTE FUNCTION stands_today_is_derived();
 
+-- Class (b): a whole's leaves follow their standing (ADR-0206): a leaf that stops standing, or stands
+-- again, stops or starts being offered (whole_leaves_expected()), so its rows are rewritten under
+-- their region keys (refresh_whole_leaves()). Per row, since a statement trigger on experiences would
+-- carry every update's rows; the WHEN keeps it to the rows refresh_standing() moved.
+CREATE OR REPLACE FUNCTION whole_leaves_follow_standing() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM refresh_whole_leaves(ARRAY[NEW.id]);
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_place_leaves_standing ON experiences;
+CREATE TRIGGER trg_place_leaves_standing
+    AFTER UPDATE OF stands_today ON experiences
+    FOR EACH ROW WHEN (OLD.stands_today IS DISTINCT FROM NEW.stands_today)
+    EXECUTE FUNCTION whole_leaves_follow_standing();
+
 -- Class (c): a standing period may begin on a day still ahead (ADR-0217 decision 2: a place opens on
 -- its opening day), so stands_today moves on that day with no write to the periods. Run every hour
 -- by the backend's standing sweep (services/standingSweep.ts): re-derives every place with an open

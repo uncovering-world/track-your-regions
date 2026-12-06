@@ -8,15 +8,16 @@
  * Keyed on the membership, since a run's join leaves no merge record to read:
  * what the membership alone places goes with it, and what other memberships of
  * the place place too is copied, each place keeping what its own memberships
- * place.
+ * place. The new place stands where the membership's record says it does
+ * (`reported_location`), and the original keeps its own coordinate.
  *
  * - the membership itself, with its identifier (`external_id`), so the
  *   registry holds the new place claiming it, and, for a World Heritage
  *   membership, the site's record of its own list line with the line's item
  *   (ADR-0200);
- * - the points and work links it places: those it alone places move, and
- *   those another membership places too are copied to the new place, the
- *   separated membership placing the copy;
+ * - the work links it places: those it alone places move, and those another
+ *   membership places too are copied to the new place, the separated
+ *   membership placing the copy;
  * - the changeset rows of its source's runs, and the answers to held fields
  *   of its kind (`source_id`), which go with the proposals they answer.
  *
@@ -28,18 +29,15 @@
  *
  * A component part of a serial site that holds a kind of its own is separated
  * the same way (ADR-0213 decision 6): its record in its whole is no kind and
- * stays, with the relation and the point of its list line. Its only kind may
- * leave, since the part is a place by its site's list: it is then a part like
- * any other, shown through its whole, named and placed for its line again
+ * stays, with the relation and its list line. Its only kind may leave, since
+ * the part is a place by its site's list: it is then a part like any other,
+ * shown through its whole, named and placed for its line again
  * (`followTheirPoints`). The Archaeology side of a component of Ephesus, say,
- * if its item named another ruin: the site keeps its component. Refused where
- * the kind and the line stand at one point, which a merge folded them into: a
- * copy of it would put the new place where the list places the part, and the
- * undo of that merge gives each its own point back.
+ * if its item named another ruin: the site keeps its component.
  *
  * What keeps the two apart is the curator's word in the identifier registry
  * (ADR-0144 decision 4): where the original still claims the identifier the
- * membership carried — a World Heritage site's item, a point's item — the
+ * membership carried — a World Heritage site's item, a line's item — the
  * separation writes a `refers` verdict on it, so the value identifies the new
  * place alone and the resolver and the join follow it there.
  */
@@ -50,11 +48,9 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import {
   insertSeparatedExperience, lockExperience, lockPartsAndRegionKeys, returnSeparatedUnescoText, type LockedExperience,
 } from '../../db/experienceWriter.js';
-import { KINDS, MEMBERSHIPS, kindRecordSql, partRecordSql } from '../../db/membership.js';
-import { shownPointSql } from '../../db/readerPredicates.js';
+import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { followTheirPoints } from '../../db/partFieldsWriter.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
-import { copyPointsFor, movePoints } from './experienceLocationWriter.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
 import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
@@ -70,8 +66,6 @@ interface Refusal {
 /** What a separation moved and copied, its record (`experience_separations.moved`). */
 export interface SeparationRecord {
   membership: number;
-  points: number[];
-  copiedPoints: Array<{ from: number; to: number }>;
   links: number[];
   copiedLinks: Array<{ from: number; to: number }>;
   changes: number[];
@@ -97,21 +91,13 @@ interface Separable {
   is_part: boolean;
 }
 
-/** The points or links of a place that the membership places, split by whether another membership places them too. */
+/** The work links of a place that the membership places, split by whether another membership places them too. */
 async function placedBy(
   client: PoolClient, sql: string, placeId: number, membershipId: number,
 ): Promise<{ alone: number[]; shared: number[] }> {
   const rows = (await client.query<{ id: number; alone: boolean }>(sql, [placeId, membershipId])).rows;
   return { alone: rows.filter(row => row.alone).map(row => row.id), shared: rows.filter(row => !row.alone).map(row => row.id) };
 }
-
-const POINTS_PLACED = `
-  SELECT p.location_id AS id, bool_and(p.membership_id = $2) AS alone
-    FROM experience_location_placements p
-    JOIN experience_locations l ON l.id = p.location_id
-   WHERE l.experience_id = $1 AND l.merged_into_id IS NULL
-   GROUP BY p.location_id
-  HAVING bool_or(p.membership_id = $2)`;
 
 const LINKS_PLACED = `
   SELECT p.link_id AS id, bool_and(p.membership_id = $2) AS alone
@@ -135,9 +121,6 @@ function identifierOf(found: Separable): Identifier | null {
 async function moveWhatIsItsOwn(
   client: PoolClient, from: LockedExperience, to: LockedExperience, membershipId: number, sourceId: number,
 ): Promise<Omit<SeparationRecord, 'membership' | 'visitQuestions'>> {
-  const points = await placedBy(client, POINTS_PLACED, from.id, membershipId);
-  const copiedPoints = await copyPointsFor(client, from, to, membershipId, points.shared);
-  const moved = await movePoints(client, from, to, points.alone);
   const links = await placedBy(client, LINKS_PLACED, from.id, membershipId);
   const copiedLinks = await copyLinksFor(client, from, to, membershipId, links.shared);
   const movedLinks = await moveLinks(client, from, to, links.alone);
@@ -154,12 +137,12 @@ async function moveWhatIsItsOwn(
     [from.id, sourceId],
   )).rows.map(row => Number(row.id));
   const heldDecisions = await moveHeldDecisions(client, from, to, heldIds);
-  return { points: moved, copiedPoints, links: movedLinks, copiedLinks, changes, heldDecisions };
+  return { links: movedLinks, copiedLinks, changes, heldDecisions };
 }
 
 /**
  * Whether the original still claims the identifier once the membership has
- * left it: a World Heritage site's item, or a standing point's item, say. Read
+ * left it: a World Heritage site's item, or a list line's item, say. Read
  * from the registry, which the move refreshed by trigger.
  */
 async function stillClaimedBy(client: PoolClient, placeId: number, identifier: Identifier): Promise<boolean> {
@@ -171,68 +154,21 @@ async function stillClaimedBy(client: PoolClient, placeId: number, identifier: I
 }
 
 /**
- * Whether the membership places a point that is the part's list line too
- * (`is_part_line_point`): the one point a merge folded the kind's and the
- * line's into, which the line's own point stays folded under.
- */
-async function standsAtItsLine(client: PoolClient, partId: number, membershipId: number): Promise<boolean> {
-  const shared = await client.query(
-    `SELECT 1 FROM experience_location_placements p
-       JOIN experience_locations l ON l.id = p.location_id
-       JOIN ${MEMBERSHIPS} rec ON rec.experience_id = l.experience_id AND ${partRecordSql('rec')}
-      WHERE l.experience_id = $1 AND l.merged_into_id IS NULL AND p.membership_id = $2
-        AND is_part_line_point(l.id, rec.whole_id)
-      LIMIT 1`,
-    [partId, membershipId],
-  );
-  return shared.rows.length > 0;
-}
-
-/**
  * Why the membership cannot leave its place, or null where it can: a place's
- * only kind, unless its site's list makes it a place; on a part, a kind at
- * the point of the part's line. For a part it also takes the keys its row is
- * written under once the points have moved (`leaveThePartStanding`): before
- * the first point write, as a merge takes them (`db/locks.ts`).
+ * only kind, unless its site's list makes it a place. For a part it also takes
+ * the keys its row is written under once the kind has left
+ * (`followTheirPoints`): before the first write, as a merge takes them
+ * (`db/locks.ts`).
  */
 async function claimOriginal(
-  client: PoolClient, original: LockedExperience, found: Separable, membershipId: number,
+  client: PoolClient, original: LockedExperience, found: Separable,
 ): Promise<Refusal | null> {
   if (!found.is_part) {
     return found.memberships < 2
       ? { status: 409, error: 'This is the place\'s only kind: there is nothing to separate it from' }
       : null;
   }
-  if (await standsAtItsLine(client, original.id, membershipId)) {
-    return {
-      status: 409,
-      error: 'This kind and the part\'s line on its site\'s list share one point here. '
-        + 'If a merge joined them, undo that merge in the history below.',
-    };
-  }
   await lockPartsAndRegionKeys(client, [original]);
-  return null;
-}
-
-/**
- * The part once a kind has left it: refused where it holds no point any more,
- * since it stood at the kind's point alone and a reader would lose it from
- * its site. With no kind of its own left it is named and placed for its line
- * again (`followTheirPoints`, which leaves a part that still holds one alone).
- */
-async function leaveThePartStanding(client: PoolClient, part: LockedExperience): Promise<Refusal | null> {
-  const point = await client.query(
-    // A point a reader is shown, as `partOfferedSql` asks it: a lost, missing or unread point keeps no part on the map.
-    `SELECT 1 FROM experience_locations el
-      WHERE el.experience_id = $1 AND ${shownPointSql('el')} LIMIT 1`, [part.id],
-  );
-  if (point.rows.length === 0) {
-    return {
-      status: 409,
-      error: 'This kind places the only point of this part, so separating it would take the part off its site\'s map',
-    };
-  }
-  await followTheirPoints(client, part, null);
   return null;
 }
 
@@ -241,9 +177,7 @@ async function leaveThePartStanding(client: PoolClient, part: LockedExperience):
  * own, as the curator `separatedBy`. Refuses what is no separation, saying why,
  * and changes nothing then: the place's only membership (that is the place
  * itself), unless the place is a component part, which its site's list makes
- * a place; a place merged into another; and, on a part, a kind that stands at
- * the point of the part's list line or that places the only point the part
- * stands at.
+ * a place; and a place merged into another.
  */
 export async function separateMembership(
   { placeId, membershipId, separatedBy, regionId = null }: {
@@ -278,7 +212,7 @@ export async function separateMembership(
     )).rows[0];
     if (!found || found.experience_id !== placeId) return await refuse({ status: 404, error: 'Membership not found on this place' });
     const original = locked.lock;
-    const unfit = await claimOriginal(client, original, found, membershipId);
+    const unfit = await claimOriginal(client, original, found);
     if (unfit) return await refuse(unfit);
     const identifier = identifierOf(found);
     // The value's keys, as every writer of an identifier takes them after the
@@ -291,7 +225,7 @@ export async function separateMembership(
     // the pair's check reads a pair a live membership carries anywhere as in
     // order); the new place takes the membership's, or a name of its own.
     const separated = await insertSeparatedExperience(client, original, membershipId);
-    // A place stands at a point. Where neither the kind's source nor the
+    // A place stands at a coordinate. Where neither the kind's source nor the
     // original gives one (a dispersed whole that shows no place yet), the new
     // place would have none.
     if (!separated) {
@@ -302,8 +236,9 @@ export async function separateMembership(
     }
     separatedId = separated.id;
     const moved = await moveWhatIsItsOwn(client, original, separated, membershipId, found.source_id);
-    const lost = found.is_part ? await leaveThePartStanding(client, original) : null;
-    if (lost) return await refuse(lost);
+    // A part with no kind of its own left is named and placed for its line again;
+    // one that still holds one is left alone (`followTheirPoints`).
+    if (found.is_part) await followTheirPoints(client, original, null);
     // The curator's word that keeps the two apart (ADR-0144 decision 4): the
     // identifier is the new place's, and only refers to the original.
     const verdictWritten = identifier !== null && await stillClaimedBy(client, original.id, identifier);
@@ -346,9 +281,9 @@ export async function separateMembership(
   } finally {
     client.release(unusable);
   }
-  // Both places' points may have changed: each is placed in the regions they lie in.
-  await placeAfterRelease(placeId, 'Separating a membership moved points off experience %d');
-  await placeAfterRelease(separatedId, 'Separating a membership placed points on experience %d');
+  // Both places' records changed, and the new place stands somewhere: each is placed again.
+  await placeAfterRelease(placeId, 'Separating a membership moved a record off experience %d');
+  await placeAfterRelease(separatedId, 'Separating a membership placed experience %d');
   return { result: { separationId, originalId: placeId, separatedId } };
 }
 

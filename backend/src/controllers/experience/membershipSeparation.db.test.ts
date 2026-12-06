@@ -84,8 +84,11 @@ beforeEach(async () => {
   );
   worshipMembership = await membershipOf('Places of worship');
   siteMembership = await membershipOf('Archaeology');
-  await pointPlacedBy('Pantheon', 12.4768, [worshipMembership, siteMembership]);
-  await pointPlacedBy('Portico', 12.4767, [siteMembership]);
+  // Archaeology's view of the place is the portico, 8 m west of the rotunda (#2652).
+  await pool.query(
+    'UPDATE source_records SET reported_location = ST_SetSRID(ST_MakePoint(12.4767, 41.8986), 4326) WHERE id = $1',
+    [siteMembership],
+  );
   const work = await pool.query<{ id: number }>(
     `INSERT INTO treasures (external_id, name, treasure_type) VALUES ($1, 'Pantheon dome', 'artwork') RETURNING id`, [WORK_QID],
   );
@@ -101,7 +104,7 @@ beforeEach(async () => {
   );
 });
 
-/** A place of `source` on the same item, with a point it places. */
+/** A place of `source` on the same item. */
 async function otherPlace(source: string): Promise<number> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
@@ -113,12 +116,6 @@ async function otherPlace(source: string): Promise<number> {
      SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
     [OTHER, QID, source],
   )).rows[0].id;
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, 'Pantheon', $2, ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)) RETURNING id`,
-    [OTHER, QID],
-  );
-  await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [point.rows[0].id, membership]);
   return membership;
 }
 
@@ -147,7 +144,7 @@ const pairOf = async (id: number) => (await pool.query<{ source_id: number; exte
 )).rows[0];
 
 describe('a separation of one kind into a place of its own (ADR-0144)', () => {
-  it('takes the membership, what it alone places, and a copy of what both place; the visit stays and its traveller is asked', async () => {
+  it('takes the membership, what it alone places, and a copy of what both place, standing at its view; the visit stays and its traveller is asked', async () => {
     const outcome = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
     expect(outcome.refusal).toBeUndefined();
     const { separatedId } = outcome.result!;
@@ -157,17 +154,12 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     );
     expect(kinds.rows).toEqual([{ id: worshipMembership, experience_id: PANTHEON }, { id: siteMembership, experience_id: separatedId }]);
 
-    const points = await pool.query<{ experience_id: number; name: string; placed_by: number[] }>(
-      `SELECT l.experience_id, l.name, array_agg(p.membership_id ORDER BY p.membership_id) AS placed_by
-         FROM experience_locations l JOIN experience_location_placements p ON p.location_id = l.id
-        WHERE l.experience_id = ANY($1) GROUP BY l.id ORDER BY l.experience_id = $2 DESC, l.name`,
+    // The new place stands where its record says, and the original keeps its coordinate.
+    const at = await pool.query<{ id: number; lon: number }>(
+      'SELECT id, ST_X(location) AS lon FROM experiences WHERE id = ANY($1::int[]) ORDER BY id = $2 DESC',
       [[PANTHEON, separatedId], PANTHEON],
     );
-    expect(points.rows).toEqual([
-      { experience_id: PANTHEON, name: 'Pantheon', placed_by: [worshipMembership] },
-      { experience_id: separatedId, name: 'Pantheon', placed_by: [siteMembership] },
-      { experience_id: separatedId, name: 'Portico', placed_by: [siteMembership] },
-    ]);
+    expect(at.rows).toEqual([{ id: PANTHEON, lon: 12.4768 }, { id: separatedId, lon: 12.4767 }]);
 
     const links = await pool.query<{ experience_id: number; placed_by: number[] }>(
       `SELECT t.experience_id, array_agg(p.membership_id) AS placed_by
@@ -477,6 +469,8 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
   /** The Pantheon made a dispersed whole of one part, as a serial site is (ADR-0210), its UNESCO record's point at `reported`. */
   const dispersedWhole = async (reported: { lon: number } | null): Promise<void> => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
+    // Archaeology gives the place no coordinate of its own here.
+    await pool.query('UPDATE source_records SET reported_location = NULL WHERE id = $1', [siteMembership]);
     if (reported) {
       await pool.query(
         'UPDATE source_records SET reported_location = ST_SetSRID(ST_MakePoint($2, 41.8986), 4326) WHERE id = $1',
@@ -509,7 +503,8 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
 
   it('refuses to separate a kind from a dispersed whole where nothing gives it a point, and changes nothing', async () => {
     await dispersedWhole(null);
-    await pool.query('DELETE FROM experience_locations WHERE experience_id = $1', [PANTHEON]);
+    // Its one part stands nowhere yet either.
+    await pool.query("UPDATE experiences SET location = NULL WHERE external_id = 'part:9710-001'");
 
     const outcome = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
 

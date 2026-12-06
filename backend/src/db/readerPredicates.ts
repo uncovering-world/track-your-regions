@@ -51,7 +51,7 @@
  */
 
 import {
-  MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
+  CURATOR_SOURCE_ID, MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
 } from './membership.js';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
@@ -266,27 +266,37 @@ export const shownPointSql = (el: string): string => `${offeredLocationSql(el)} 
  * count, search or map offers it as a place of its own until it holds a kind
  * of its own (Google's rule for a sub-destination, ADR-0100 decision 2).
  *
- * A part is shown while a point of its own is one a reader is shown, and a
- * serial site's part only while its record in the site shows it too
- * (`partRecordListedSql`, ADR-0213): read, not turned down and not judged
- * former, since a line the list stopped giving shows its part until a curator
- * answers (ADR-0216). The point stays asked while the record follows the points: a
- * curator's *lost* on a line point, and a merge folding every line point, are
- * written on the point, which the record does not follow. A part no source
- * records in a whole, one a curator's word or a Wikidata statement made, is
- * shown by its point alone.
+ * A part is shown while it has a pin and stands (ADR-0218 decision 5,
+ * `hideLostSql`), and a part a record places in its whole only while that
+ * record shows it too (`partRecordListedSql`, ADR-0213): read, not turned
+ * down and not judged former, since a line the list stopped giving shows its
+ * part until a curator answers (ADR-0216). A part no record places in its
+ * whole, one a Wikidata statement made, is shown by its pin alone. And a part
+ * no source has a read record of is not shown (`partReadSql`): an arrival a
+ * curator named a part before anyone passed it waits, as its point did.
  */
 export function partOfferedSql(alias = 'e'): string {
   return `EXISTS (SELECT 1 FROM experience_parts po
         JOIN experiences pw ON pw.id = po.whole_id
        WHERE po.part_id = ${alias}.id AND ${placeOfferedSql('pw')}
-         AND EXISTS (SELECT 1 FROM experience_locations pel
-                      WHERE pel.experience_id = po.part_id AND ${shownPointSql('pel')})
+         AND ${hasPinSql(alias)} AND ${hideLostSql(alias)} AND ${partReadSql(alias)}
          AND COALESCE(
            (SELECT ${partRecordListedSql('po_rec')} FROM ${MEMBERSHIPS} po_rec
              WHERE po_rec.experience_id = po.part_id AND po_rec.whole_id = po.whole_id AND ${partRecordSql('po_rec')}
              LIMIT 1),
            TRUE))`;
+}
+
+/**
+ * Whether some source's record of the part is read (#2652): one not waiting
+ * for a curator, of any source but the curators', whose word that it is a
+ * part says nothing of whether it was read. A part with records all waiting,
+ * an arrival nobody passed, is not shown; one with none, a part of no source,
+ * is. `whole_leaves_expected()` asks the same, for a whole's leaves.
+ */
+function partReadSql(part: string): string {
+  return `COALESCE((SELECT bool_or(read_rec.curation_state <> 'pending') FROM ${MEMBERSHIPS} read_rec
+     WHERE read_rec.experience_id = ${part}.id AND read_rec.source_id <> ${CURATOR_SOURCE_ID}), TRUE)`;
 }
 
 /**

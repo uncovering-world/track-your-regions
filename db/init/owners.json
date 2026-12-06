@@ -53,6 +53,34 @@
    "kind": "invariant"
   },
   {
+   "trigger": "trg_place_leaves_standing",
+   "table": "experiences",
+   "function": "whole_leaves_follow_standing",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0206"
+  },
+  {
+   "trigger": "trg_place_leaves_record_insert",
+   "table": "source_records",
+   "function": "whole_leaves_follow_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0206"
+  },
+  {
+   "trigger": "trg_place_leaves_record_update",
+   "table": "source_records",
+   "function": "whole_leaves_follow_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0206"
+  },
+  {
+   "trigger": "trg_place_leaves_record_delete",
+   "table": "source_records",
+   "function": "whole_leaves_follow_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0206"
+  },
+  {
    "trigger": "trg_inscription_on_heritage_record",
    "table": "record_heritage_inscriptions",
    "function": "inscription_on_heritage_record",
@@ -218,6 +246,18 @@
    "table": "experiences",
    "function": "place_ground",
    "kind": "local derivation"
+  },
+  {
+   "trigger": "trg_place_pin_marks_pairing",
+   "table": "experiences",
+   "function": "place_pin_marks_pairing",
+   "kind": "mark"
+  },
+  {
+   "trigger": "pairing_due_membership_update",
+   "table": "source_records",
+   "function": "mark_pairing_due",
+   "kind": "mark"
   },
   {
    "trigger": "trg_ground_follows_views",
