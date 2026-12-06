@@ -189,6 +189,7 @@ describe('a refusal a curator kept out', () => {
  */
 describe('a refusal under every bar of the world tier', () => {
   const AQUA: AdmissionFigures = {
+    decision: { admitted: false, tier: 'world', reason: 'below-world-bars' },
     world: {
       tests: [
         { signal: 'editions', value: 24, line: 34, passed: false, best: { value: 159, name: 'Louvre Museum' } },
@@ -197,7 +198,7 @@ describe('a refusal under every bar of the world tier', () => {
       named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: false, readersLine: 24_927, passed: false },
       year: '2025-11 to 2026-10',
     },
-    nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+    nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] },
     languages: [],
   };
   const aqua = () => refusal({
@@ -230,13 +231,13 @@ describe('a refusal under every bar of the world tier', () => {
     expect(within(why).getByText(
       'Readers a year: 45,185, line 147,700. The best known of the kind, Archaeological Site of Troy, has 4,687,201.',
     )).toBeInTheDocument();
-    expect(within(why).getByText('With one of these, 24,927 readers a year would do')).toBeInTheDocument();
+    expect(within(why).getByText('at least 24,927')).toBeInTheDocument();
     expect(within(why).getByText('Fame nearby: not read for this place')).toBeInTheDocument();
   });
 
   it('opens a refusal of the surroundings tier into its tests too', async () => {
     mockedFigures.mockResolvedValue({ ...AQUA, world: null, nearby: {
-      read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+      read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false, minimums: [],
       tests: [{ signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: null, bestUnrecorded: true }],
     } });
     renderCard([{ ...aqua(), admission_why: { code: 'below-surroundings-cut', evidence: { editions: 24 } } }]);

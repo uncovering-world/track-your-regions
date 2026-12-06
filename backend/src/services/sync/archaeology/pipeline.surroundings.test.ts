@@ -161,6 +161,8 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsTop: 13, editionsTopItem: null, editionsTopName: null,
         readersTop: 9398, readersTopItem: null, readersTopName: null,
         guidesTop: 2, guidesTopItem: null, guidesTopName: null,
+        editionsMinimum: 2,
+        readersMinimum: 3000,
       },
     });
     expect(out.surroundingsSkipped).toBeUndefined();
@@ -277,6 +279,8 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsTop: 5, editionsTopItem: null, editionsTopName: null,
         readersTop: 6000, readersTopItem: null, readersTopName: null,
         guidesTop: 1, guidesTopItem: null, guidesTopName: null,
+        editionsMinimum: 2,
+        readersMinimum: 3000,
       },
     });
   });

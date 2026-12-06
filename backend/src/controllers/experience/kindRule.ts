@@ -32,6 +32,7 @@ import { SQUARES_DECLARATION } from '../../services/sync/squares/classes.js';
 import { SQUARES_SOURCE_ID } from '../../services/sync/squares/source.js';
 import { TOWERS_DECLARATION } from '../../services/sync/towers/classes.js';
 import { TOWERS_SOURCE_ID } from '../../services/sync/towers/kind.js';
+import { admissionReference } from './admissionReference.js';
 import type { kindRuleParamSchema } from '../../types/kindRuleSchema.js';
 
 /** The world bars of a kind's last live run that read its pool, and the pool's size and readership year. */
@@ -112,6 +113,7 @@ export async function getKindRule(
   const declaration = sources.map((id) => DECLARED.get(id)).find(Boolean);
   const archaeology = sources.includes(ARCHAEOLOGY_SOURCE_ID);
   return {
+    reference: admissionReference(bars !== null, bars !== null, declaration?.venues !== undefined, { archaeology, bridges: sources.includes(BRIDGES_SOURCE_ID) }),
     keptOut: declaration ? keptOutOf(declaration).map((k) => ({ ...k, unlessTypes: [...k.unlessTypes] })) : null,
     world: bars ? {
       pool: bars.pool,
