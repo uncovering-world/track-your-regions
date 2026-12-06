@@ -105,6 +105,7 @@ import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
 import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
+import { onItsNamedObject } from './partNamedGround.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
@@ -527,10 +528,12 @@ function snapshotFromParams(
   params: ExperienceUpsertParams,
   boundary: BoundarySnapshot | null,
   shortMovePasses = false,
+  onNamedObject = false,
 ): ExperienceSnapshot {
   return {
     boundary,
     shortMovePasses,
+    onNamedObject,
     name: params.name,
     nameLocal: params.nameLocal,
     subtitle: params.subtitle,
@@ -679,13 +682,13 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
   const curatedFields = claimsOnOwnOutline(withTypeClaim(row.curated_fields, row.type_claimed), row);
   // What another source of the place contradicts is no proposal of this run's,
   // asked of the same views the run would ask (`sourceView.ts`).
-  const written = withKeptOutlineSource(keptForFamilies(
+  const { written, onNamedObject } = await onItsNamedObject(pool, row.id, withKeptOutlineSource(keptForFamilies(
     keptAsStored(params, row, await fieldsKeptAsStored(pool, row.id, params, row)),
     row, await otherFamiliesFields(pool, row.id, params.sourceId),
-  ), row);
+  ), row));
   const incoming = snapshotFromParams(
     written, await incomingOutline(pool, params, row),
-    await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)),
+    !onNamedObject && await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)), onNamedObject,
   );
 
   // What the run this preview stands in for would refuse to write, asked of the
@@ -962,14 +965,16 @@ async function writeUnderLock(
   // place contradicts is kept as the place holds it (`sourceView.ts`), and so is
   // a field another family of sources brings (`fieldFamilies.ts`). The run's own
   // view is still recorded on its membership, from `params`.
-  const written = locked === null || stored === null
-    ? params
-    : withKeptOutlineSource(keptForFamilies(
+  const { written, onNamedObject } = locked === null || stored === null
+    ? { written: params, onNamedObject: false }
+    // A part stands on the object that names it by two ids (`partNamedGround.ts`).
+    : await onItsNamedObject(client, locked.id, withKeptOutlineSource(keptForFamilies(
       keptAsStored(params, stored, await fieldsKeptAsStored(client, locked.id, params, stored)),
       stored, await otherFamiliesFields(client, locked.id, params.sourceId),
-    ), stored);
+    ), stored));
 
-  const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
+  const shortMove = stored !== null && !onNamedObject
+    && await shortMovePasses(client, stored.id as number, stored, written, held);
   const passing = passingMetadataOf(written, held ? stored : null);
   const admittedWhy = params.admissionWhy ?? null;
   const goneSince = await entersGone(client, locked, storedPlaceGate(params.sourceId, stored), lifetime);
@@ -1205,7 +1210,7 @@ async function writeUnderLock(
       // the diff below reads too (ADR-0077 decision 2).
       claimedMetadataKeys(stored?.curated_fields ?? [], stored?.metadata ?? null),
       params.typeVocabulary ? [...params.typeVocabulary] : null,
-      held && stored ? passingColumns(snapshotFromRow(stored), snapshotFromParams(written, null, shortMove), stored.curated_fields ?? []) : [],
+      held && stored ? passingColumns(snapshotFromRow(stored), snapshotFromParams(written, null, shortMove, onNamedObject), stored.curated_fields ?? []) : [],
       // The article the run reported, the last field of its view (#1975).
       reportedArticle(params),
       // The label before a twin's suffix, which the next record's twin check
@@ -1224,7 +1229,7 @@ async function writeUnderLock(
   await logEnteredGone(client, row, goneSince, syncLogId);
   await writeOwnOutline(client, row.membership_id as number, params);
   const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
-  const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
+  const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove, onNamedObject);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   const subjects = await writeOwnSubjects(client, locked, row, params, held);
