@@ -29,6 +29,7 @@ import {
 } from '@tyr/shared/curationLog';
 import { AUTH_PROVIDERS, USER_ROLES, type AuthProvider, type UserRole } from '@tyr/shared/auth';
 import { MAPS_APPS, type MapsApp } from '@tyr/shared/preferences';
+import { REGION_CHANGE_ACTS, type RegionChangeAct } from '@tyr/shared/regionChanges';
 import { IDENTIFIER_SCHEMES, IDENTIFIER_VERDICTS, type IdentifierScheme, type IdentifierVerdict } from '@tyr/shared/identifiers';
 import {
   CLOSED_SYNC_STATUSES, IMPORT_RUN_STATUSES, MATCH_STATUSES, SYNC_LOG_STATUSES, SYNC_RUN_MODES,
@@ -121,6 +122,11 @@ describe('the vocabularies both sides import', () => {
   it('name exactly the maps apps a visitor may choose', () => {
     expectTypeOf<MapsApp>().toEqualTypeOf<SchemaMapsApp>();
     expect(MAPS_APPS).toHaveLength(3);
+  });
+
+  it('name exactly the acts a region change may record (ADR-0219 decision 6)', () => {
+    expectTypeOf<RegionChangeAct>().toEqualTypeOf<CheckValue<'region_changes', 'act'>>();
+    expect([...REGION_CHANGE_ACTS]).toEqual([...CHECK_VALUES.region_changes.act]);
   });
 });
 

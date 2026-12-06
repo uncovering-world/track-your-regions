@@ -543,6 +543,7 @@ class GADMProcessor:
         2. geom_3857 (transform to Web Mercator)
         3. geom_simplified_low_3857/medium_3857 and the two cheap rungs,
            geom_overview_3857 and geom_simplified_coarse_3857 (3857 simplification)
+        4. focus_bbox, anchor_point and geom_area_km2 (the focus data and the area)
 
         Much faster than per-row trigger execution during INSERT.
         """
@@ -630,20 +631,21 @@ class GADMProcessor:
         self.pg_conn.commit()
         print(f"done ({time.perf_counter() - step3_start:.1f}s)")
 
-        # Step 4: focus data (same as trigger_division_focus_data). The statement
+        # Step 4: focus data and area (same as trigger_division_focus_data). The statement
         # db/migrations/033-division-focus-data.sql runs on a database that
         # already holds GADM; here the trigger is disabled for the bulk insert,
         # so a fresh load computes it the same way, once, with no per-row cost.
         step4_start = time.perf_counter()
-        print("    Step 4/4: Measuring focus data...", end=" ", flush=True)
+        print("    Step 4/4: Measuring focus data and area...", end=" ", flush=True)
         self.pg_cursor.execute("""
             UPDATE administrative_divisions d
             SET (focus_bbox, anchor_point) = (
               SELECT ARRAY[f.west, f.south, f.east, f.north],
                      ST_SetSRID(ST_MakePoint(f.center_lng, f.center_lat), 4326)
               FROM geometry_focus(d.geom) f
-            )
-            WHERE d.geom IS NOT NULL AND d.focus_bbox IS NULL
+            ),
+            geom_area_km2 = ST_Area(d.geom::geography) / 1000000
+            WHERE d.geom IS NOT NULL AND (d.focus_bbox IS NULL OR d.geom_area_km2 IS NULL)
         """)
         self.pg_conn.commit()
         print(f"done ({time.perf_counter() - step4_start:.1f}s)")

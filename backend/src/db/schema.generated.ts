@@ -1353,6 +1353,7 @@ export interface RegionChangesRow {
   successor_region_id: number | null;
   decided_by: number | null;
   decided_at: Date;
+  division_ids: number[];
 }
 
 /** The table `region_geom_pieces`. */
@@ -2584,7 +2585,7 @@ export const CHECK_VALUES = {
     found_by: ["far_parts", "second_point", "ensemble_class", "part_claims", "curator"],
   },
   experience_shape_regions: {
-    basis: ["point", "area", "line", "nearest", "record"],
+    basis: ["point", "area", "line", "nearest", "record", "named"],
   },
   experience_sources: {
     id_scheme: ["whc-site", "whc-component", "wikidata", "wikidata-statement", "curator"],

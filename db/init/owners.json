@@ -404,6 +404,62 @@
    ]
   },
   {
+   "function": "refresh_place_named_regions",
+   "does": "rewrites the basis named rows of the places given, the regions of every other world view their hand placements list them in, and then their experience_regions rows; a place a curator is asked about keeps its rows until the answer",
+   "called_by": [
+    "backend/src/controllers/experience/curationRegionController.ts (a curator placing a place by hand, withdrawing that placement, or removing it)",
+    "backend/src/controllers/experience/manualExperienceController.ts (a place a curator creates in a region)",
+    "backend/src/controllers/experience/handPlacements.ts (the curator's answer about a moved placement)",
+    "backend/src/db/regionWriter.ts (deleteRegions, after a region edit moved hand placements, and relistAfterReparent, after a region moved under another parent)",
+    "backend/src/services/sync/regionAssignmentService.ts (a placement of every place)"
+   ]
+  },
+  {
+   "function": "hand_placed_over",
+   "does": "answers the places a hand placement in another world view puts on ground sharing a division with those given, and writes nothing",
+   "called_by": [
+    "backend/src/db/regionWriter.ts (retireRegions and relistAfterReparent: the places a region edit may list elsewhere)"
+   ]
+  },
+  {
+   "function": "place_named_regions",
+   "does": "answers the regions of every other world view the places' hand placements list them in, and writes nothing",
+   "called_by": [
+    "backend/src/controllers/experience/placeMerge.ts (an undone merge keeps a listing the survivor's own hand placements give)"
+   ]
+  },
+  {
+   "function": "regions_hold_same_bricks",
+   "does": "answers whether two regions hold the same bricks, and writes nothing",
+   "called_by": [
+    "backend/src/db/regionWriter.ts (retireRegions: whether a hand placement moves plainly)"
+   ]
+  },
+  {
+   "function": "region_offers",
+   "does": "answers the regions a curator is offered for a hand placement moved into a region, and writes nothing",
+   "called_by": [
+    "backend/src/db/regionWriter.ts (deleteRegions and saveDrawnOutline)"
+   ]
+  },
+  {
+   "function": "region_placeable",
+   "does": "answers whether a region holds bricks or an outline, so a record may be placed in it by hand, and writes nothing",
+   "called_by": [
+    "backend/src/controllers/experience/curationRegionController.ts (assignExperienceToRegion)",
+    "backend/src/controllers/experience/manualExperienceController.ts (createManualExperience)",
+    "backend/src/controllers/experience/handPlacements.ts (the curator's answer)"
+   ]
+  },
+  {
+   "function": "region_bricks",
+   "does": "answers the divisions each region given holds, its own members and those of every region under it, and writes nothing",
+   "called_by": [
+    "backend/src/db/regionWriter.ts (retireRegions records them on the change; saveDrawnOutline asks whether a region holds any)",
+    "backend/src/controllers/experience/handPlacements.ts (the card reads what a region holds)"
+   ]
+  },
+  {
    "function": "point_regions",
    "does": "answers which regions of a world view hold each point given, by placement's rule, and writes nothing",
    "called_by": [
@@ -599,13 +655,13 @@
    "table": "experience_regions",
    "writer": "refresh_place_regions",
    "reader": "db/readerPredicates.ts",
-   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts"
+   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place (db/regionWriter.ts), and a curator's answer about it is written by handPlacements.ts"
   },
   {
    "table": "experience_shape_regions",
    "writer": "refresh_place_shape_regions",
    "reader": "refresh_place_regions",
-   "when": "placement, for the places whose ground moved or for every place of a world view"
+   "when": "placement, for the places whose ground moved or for every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
   }
  ],
  "column_writers": [
