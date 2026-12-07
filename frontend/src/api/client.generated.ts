@@ -379,6 +379,8 @@ export interface Region {
   hasSubregions: boolean;
   /** At least one of its subregions is drawn as a hull. */
   hasHullChildren: boolean;
+  /** A traveller may mark it visited: it holds a division, itself or through a region under it, or an outline (ADR-0219 decision 3). */
+  tickable: boolean;
   /**
      * The page the region was imported from, where it was imported.
      * @nullable
@@ -1411,7 +1413,8 @@ export interface VisitedRegion {
      * @maximum 9007199254740991
      */
   region_id: number;
-  visited_at: string | null;
+  /** When the tick was made, not when the traveller was there: that is a trip's. */
+  marked_at: string | null;
   /** @nullable */
   notes: string | null;
 }
@@ -1424,6 +1427,96 @@ export type VisitedRegions = VisitedRegion[];
 export interface VisitedRegionBody {
   /** @maxLength 2000 */
   notes?: string;
+}
+
+/**
+ * A place of the catalogue, a work seen in a museum, or a region of a world view.
+ */
+export type VisitOfOf = typeof VisitOfOf[keyof typeof VisitOfOf];
+
+
+export const VisitOfOf = {
+  place: 'place',
+  work: 'work',
+  region: 'region',
+} as const;
+
+/**
+ * What a visit is on: the Uffizi, the Mona Lisa, Toscana.
+ */
+export interface VisitOf {
+  /** A place of the catalogue, a work seen in a museum, or a region of a world view. */
+  of: VisitOfOf;
+  /**
+     * The place's, the work's or the region's id.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+}
+
+/**
+ * A place, a work or a region a tick gave a visit it did not have.
+ */
+export interface Ticked {
+  visitOf: VisitOf;
+  /** For a work seen, the venue it was seen at, which a trip on it names; null otherwise. */
+  venueId: number | null;
+  name: string;
+  /** Where the tick was: the point ticked, or the place's own point for a tick on the place; for a serial site, which has none, the point its World Heritage record gives; for a work, its venue's; for a region, its anchor. */
+  longitude: number;
+  latitude: number;
+}
+
+/**
+ * A region marked visited, or its visit renewed.
+ */
+export interface RegionVisitMarked {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  region_id: number;
+  /** When the tick was made, not when the traveller was there: that is a trip's. */
+  marked_at: string | null;
+  /** @nullable */
+  notes: string | null;
+  /** The region, when the tick gave it a visit it did not have and it has a point to stand at. */
+  ticked: Ticked[];
+}
+
+export type RemovedVisitTripsItem = {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+  /** On a trip of a work seen, the venue it was seen at; null otherwise. */
+  venueId: number | null;
+};
+
+/**
+ * A visit an untick removed, with its trips, given back whole so its Undo can restore it.
+ */
+export interface RemovedVisit {
+  visitOf: VisitOf;
+  markedAt: string | null;
+  /** @nullable */
+  notes: string | null;
+  rating: number | null;
+  trips: RemovedVisitTripsItem[];
+}
+
+/**
+ * A region no longer marked visited.
+ */
+export interface RegionVisitUnmarked {
+  success: true;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  /** The visit taken away, with its trips, for its Undo; none where the region was not marked. */
+  removed: RemovedVisit[];
 }
 
 export type VisitedExperienceIdsWholeProgressItem = {
@@ -1496,21 +1589,6 @@ export interface MarkVisitedBody {
 }
 
 /**
- * A place a tick gave a visit it did not have.
- */
-export interface TickedPlace {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  name: string;
-  /** Where the tick was: the point ticked, or the place's own point for a tick on the place; for a serial site, which has none, the point its World Heritage record gives. */
-  longitude: number;
-  latitude: number;
-}
-
-/**
  * An object marked visited, or its visit renewed.
  */
 export interface ExperienceVisitMarked {
@@ -1533,29 +1611,7 @@ export interface ExperienceVisitMarked {
   notes: string | null;
   rating: number | null;
   /** The place, when the tick gave it a visit it did not have: none when it only renewed one, or when the place stands nowhere yet (a serial site none of whose places is shown, ADR-0210). */
-  ticked: TickedPlace[];
-}
-
-export type RemovedVisitTripsItem = {
-  year: number | null;
-  month: number | null;
-  day: number | null;
-};
-
-/**
- * A visit an untick removed, with its trips, given back whole so its Undo can restore it.
- */
-export interface RemovedVisit {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  markedAt: string | null;
-  /** @nullable */
-  notes: string | null;
-  rating: number | null;
-  trips: RemovedVisitTripsItem[];
+  ticked: Ticked[];
 }
 
 /**
@@ -1590,7 +1646,7 @@ export interface PlacesMarked {
      */
   placesMarked: number;
   /** The places the marking gave a visit they did not have, each at its pin. */
-  ticked: TickedPlace[];
+  ticked: Ticked[];
 }
 
 /**
@@ -1629,15 +1685,11 @@ export interface Trip {
 }
 
 /**
- * A traveller's trips to one place.
+ * A traveller's trips to one place, one work or one region.
  */
 export interface VisitTrips {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** Whether the traveller holds a visit on the place itself. */
+  visitOf: VisitOf;
+  /** Whether the traveller holds a visit on it: on the place itself, the work or the region. */
   visited: boolean;
   /** Newest first, a trip whose date is not known last. */
   trips: Trip[];
@@ -1654,12 +1706,20 @@ export interface TripDateBody {
  */
 export interface TripSaved {
   success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
+  visitOf: VisitOf;
   trip: Trip;
+}
+
+export interface WorkTripBody {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+  /**
+     * The venue the work was seen at, whose list shows it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  experienceId?: number;
 }
 
 /**
@@ -1667,37 +1727,47 @@ export interface TripSaved {
  */
 export interface TripRemoved {
   success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
+  visitOf: VisitOf;
   /** The trip as it stood, for its Undo, which adds it again. */
   trip: Trip;
 }
+
+export type AddTripsBodyVisitsItemOf = typeof AddTripsBodyVisitsItemOf[keyof typeof AddTripsBodyVisitsItemOf];
+
+
+export const AddTripsBodyVisitsItemOf = {
+  place: 'place',
+  work: 'work',
+  region: 'region',
+} as const;
+
+export type AddTripsBodyVisitsItem = {
+  of: AddTripsBodyVisitsItemOf;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  id: number;
+  /** For a work, the venue it was seen at. */
+  venueId?: number | null;
+};
 
 export interface AddTripsBody {
   /**
      * @minItems 1
      * @maxItems 1000
-     * @items.maximum 2147483647
-     * @items.exclusiveMinimum 0
      */
-  experienceIds: number[];
+  visits: AddTripsBodyVisitsItem[];
   date: TripDateBody;
 }
 
 export type TripsDatedTripsItem = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
+  visitOf: VisitOf;
   trip: Trip;
 };
 
 /**
- * Trips added to several places at once, or several trips given one date: what the offer of a date after a tick writes (#2120).
+ * Trips added under several visits at once, or several trips given one date: what the offer of a date after a tick writes (#2120).
  */
 export interface TripsDated {
   success: true;
@@ -1723,17 +1793,38 @@ export interface ChangeTripsBody {
   trips: ChangeTripsBodyTripsItem[];
 }
 
-export type RestoreVisitsBodyVisitsItem = {
+export type RestoreVisitsBodyVisitsItemVisitOfOf = typeof RestoreVisitsBodyVisitsItemVisitOfOf[keyof typeof RestoreVisitsBodyVisitsItemVisitOfOf];
+
+
+export const RestoreVisitsBodyVisitsItemVisitOfOf = {
+  place: 'place',
+  work: 'work',
+  region: 'region',
+} as const;
+
+export type RestoreVisitsBodyVisitsItemVisitOf = {
+  of: RestoreVisitsBodyVisitsItemVisitOfOf;
   /**
      * @maximum 2147483647
      * @exclusiveMinimum 0
      */
-  experienceId: number;
+  id: number;
+};
+
+export type RestoreVisitsBodyVisitsItemTripsItem = {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+  venueId?: number | null;
+};
+
+export type RestoreVisitsBodyVisitsItem = {
+  visitOf: RestoreVisitsBodyVisitsItemVisitOf;
   markedAt: string | null;
   notes: string | null;
   rating: number | null;
   /** @maxItems 10000 */
-  trips: TripDateBody[];
+  trips: RestoreVisitsBodyVisitsItemTripsItem[];
 };
 
 export interface RestoreVisitsBody {
@@ -1791,10 +1882,12 @@ export interface TreasureViewMarked {
   experienceId: number | null;
   /** @nullable */
   experienceName: string | null;
+  /** The work and its museum, each where the tick gave it a visit it did not have, at the museum's point: none when the call named no museum. */
+  ticked: Ticked[];
 }
 
 /**
- * A work no longer marked seen.
+ * A work no longer marked seen; its museum stays visited.
  */
 export interface TreasureViewUnmarked {
   success: true;
@@ -1803,6 +1896,7 @@ export interface TreasureViewUnmarked {
      * @maximum 9007199254740991
      */
   treasureId: number;
+  removed: RemovedVisit[];
 }
 
 /**
@@ -14398,31 +14492,6 @@ return apiFetch<MyPreferences>(getPutUsersMePreferencesUrl(),
 
 
 
-export const getGetUsersMeVisitedRegionsUrl = () => {
-
-
-
-
-  return `/api/users/me/visited-regions`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary List every region the caller has marked visited, most recent first
- */
-export const getUsersMeVisitedRegions = async ( options?: Parameters<typeof apiFetch>[1]): Promise<VisitedRegions> => {
-
-  return apiFetch<VisitedRegions>(getGetUsersMeVisitedRegionsUrl(),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
 export const getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdUrl = (worldViewId: number,) => {
 
 
@@ -14458,10 +14527,10 @@ export const getPostUsersMeVisitedRegionsByRegionIdUrl = (regionId: number,) => 
 
 /**
  * Requires a signed-in caller.
- * @summary Mark a region visited, or refresh the mark and replace its notes when given
+ * @summary Mark a region visited, or refresh the mark and replace its notes when given; a region not on the map yet is refused
  */
 export const postUsersMeVisitedRegionsByRegionId = async (regionId: number,
-    visitedRegionBody: VisitedRegionBody, options?: Parameters<typeof apiFetch>[1]): Promise<VisitedRegion> => {
+    visitedRegionBody: VisitedRegionBody, options?: Parameters<typeof apiFetch>[1]): Promise<RegionVisitMarked> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -14477,7 +14546,7 @@ export const postUsersMeVisitedRegionsByRegionId = async (regionId: number,
     }
     return headers;
   };
-return apiFetch<VisitedRegion>(getPostUsersMeVisitedRegionsByRegionIdUrl(regionId),
+return apiFetch<RegionVisitMarked>(getPostUsersMeVisitedRegionsByRegionIdUrl(regionId),
   {
     ...options,
     method: 'POST',
@@ -14498,11 +14567,11 @@ export const getDeleteUsersMeVisitedRegionsByRegionIdUrl = (regionId: number,) =
 
 /**
  * Requires a signed-in caller.
- * @summary Remove the visited mark from a region
+ * @summary Remove the visited mark from a region, with its trips, answering what was removed for its Undo
  */
-export const deleteUsersMeVisitedRegionsByRegionId = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+export const deleteUsersMeVisitedRegionsByRegionId = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<RegionVisitUnmarked> => {
 
-  return apiFetch<void>(getDeleteUsersMeVisitedRegionsByRegionIdUrl(regionId),
+  return apiFetch<RegionVisitUnmarked>(getDeleteUsersMeVisitedRegionsByRegionIdUrl(regionId),
   {
     ...options,
     method: 'DELETE'
@@ -14743,6 +14812,136 @@ return apiFetch<TripSaved>(getPostUsersMeVisitedExperiencesByExperienceIdTripsUr
 
 
 
+export const getGetUsersMeViewedTreasuresByTreasureIdTripsUrl = (treasureId: number,) => {
+
+
+
+
+  return `/api/users/me/viewed-treasures/${encodeURIComponent(String(treasureId))}/trips`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary List the caller's trips to see a work, newest first
+ */
+export const getUsersMeViewedTreasuresByTreasureIdTrips = async (treasureId: number, options?: Parameters<typeof apiFetch>[1]): Promise<VisitTrips> => {
+
+  return apiFetch<VisitTrips>(getGetUsersMeViewedTreasuresByTreasureIdTripsUrl(treasureId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostUsersMeViewedTreasuresByTreasureIdTripsUrl = (treasureId: number,) => {
+
+
+
+
+  return `/api/users/me/viewed-treasures/${encodeURIComponent(String(treasureId))}/trips`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Add a trip to a work the caller has seen, naming the venue it was seen at
+ */
+export const postUsersMeViewedTreasuresByTreasureIdTrips = async (treasureId: number,
+    workTripBody: WorkTripBody, options?: Parameters<typeof apiFetch>[1]): Promise<TripSaved> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<TripSaved>(getPostUsersMeViewedTreasuresByTreasureIdTripsUrl(treasureId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(workTripBody)
+  }
+);}
+
+
+
+export const getGetUsersMeVisitedRegionsByRegionIdTripsUrl = (regionId: number,) => {
+
+
+
+
+  return `/api/users/me/visited-regions/${encodeURIComponent(String(regionId))}/trips`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary List the caller's trips in a region they marked visited, newest first
+ */
+export const getUsersMeVisitedRegionsByRegionIdTrips = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<VisitTrips> => {
+
+  return apiFetch<VisitTrips>(getGetUsersMeVisitedRegionsByRegionIdTripsUrl(regionId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostUsersMeVisitedRegionsByRegionIdTripsUrl = (regionId: number,) => {
+
+
+
+
+  return `/api/users/me/visited-regions/${encodeURIComponent(String(regionId))}/trips`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Add a trip to a region the caller has marked visited, with its approximate date
+ */
+export const postUsersMeVisitedRegionsByRegionIdTrips = async (regionId: number,
+    tripDateBody: TripDateBody, options?: Parameters<typeof apiFetch>[1]): Promise<TripSaved> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<TripSaved>(getPostUsersMeVisitedRegionsByRegionIdTripsUrl(regionId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(tripDateBody)
+  }
+);}
+
+
+
 export const getPatchUsersMeTripsByTripIdUrl = (tripId: number,) => {
 
 
@@ -14818,7 +15017,7 @@ export const getPostUsersMeTripsUrl = () => {
 
 /**
  * Requires a signed-in caller.
- * @summary Add one trip with one date to each of several places the caller has visited: the date offered after a tick
+ * @summary Add one trip with one date under each of several of the caller's visits, places, works and regions: the date offered after a tick
  */
 export const postUsersMeTrips = async (addTripsBody: AddTripsBody, options?: Parameters<typeof apiFetch>[1]): Promise<TripsDated> => {
 
@@ -14967,7 +15166,7 @@ export const getPostUsersMeViewedTreasuresByTreasureIdUrl = (treasureId: number,
 
 /**
  * Requires a signed-in caller.
- * @summary Mark a work viewed; naming its venue also marks the venue and its locations visited
+ * @summary Mark a work viewed; naming its venue also marks the venue visited
  */
 export const postUsersMeViewedTreasuresByTreasureId = async (treasureId: number,
     markTreasureViewedBody: MarkTreasureViewedBody, options?: Parameters<typeof apiFetch>[1]): Promise<TreasureViewMarked> => {
@@ -15007,7 +15206,7 @@ export const getDeleteUsersMeViewedTreasuresByTreasureIdUrl = (treasureId: numbe
 
 /**
  * Requires a signed-in caller.
- * @summary Remove the viewed mark from a work; its venue stays visited
+ * @summary Remove the viewed mark from a work, with its trips, answering what was removed for its Undo; its venue stays visited
  */
 export const deleteUsersMeViewedTreasuresByTreasureId = async (treasureId: number, options?: Parameters<typeof apiFetch>[1]): Promise<TreasureViewUnmarked> => {
 

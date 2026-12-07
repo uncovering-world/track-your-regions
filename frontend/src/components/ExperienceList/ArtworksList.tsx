@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Typography, Checkbox, IconButton, Link, Tooltip } from '@mui/material';
 import EditNoteIcon from '@mui/icons-material/EditNote';
+import EventNoteIcon from '@mui/icons-material/EventNote';
 import { useExperienceContext, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { useAuth } from '../../hooks/useAuth';
 import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisitedExperiences';
@@ -19,6 +20,8 @@ import { WorkKindChips, WorkKindDots } from '../shared/WorkKindChips';
 import { ARTWORKS_INITIAL_LIMIT } from './utils';
 import { useReaderEdition } from '../shared/WikipediaArticleLink';
 import { wikipediaWords } from '../../utils/wikidataLinks';
+import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
+import { workRowKey } from '../shared/visitRemovals';
 
 /**
  * One work in the list: its picture, whether this reader has seen it, and whose photograph it is.
@@ -29,8 +32,13 @@ import { wikipediaWords } from '../../utils/wikidataLinks';
  * nothing — and on some sources a picture failing to load is the common case
  * rather than the edge one (#557).
  */
-function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleViewed, toggleDisabled, setArtworkPreview, onCorrect }: {
+function ArtworkRow({
+  content, venueId, placeKinds, isViewed, isAuthenticated, onToggleViewed, toggleDisabled, tripsOpen, onToggleTrips,
+  setArtworkPreview, onCorrect,
+}: {
   content: ExperienceTreasure;
+  /** The venue whose list this is: where the work was seen, which a trip added here names (#2653). */
+  venueId: number;
   /** The place's kinds, where it has several: the work is marked with those that hold it (#1263). */
   placeKinds?: WorkKind[];
   isViewed: boolean;
@@ -38,6 +46,9 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
   onToggleViewed: (e: React.MouseEvent) => void;
   /** A visit write of the traveller is on its way: seeing a work writes its venue's visit, so this waits for it (#2120). */
   toggleDisabled: boolean;
+  /** The traveller's trips to see the work are open under its row. */
+  tripsOpen: boolean;
+  onToggleTrips: () => void;
   setArtworkPreview: (preview: ArtworkPreview | null) => void;
   /** A curator's way into correcting this work; absent for everyone else. */
   onCorrect?: (work: ExperienceTreasure) => void;
@@ -61,14 +72,18 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
   return (
     <Box
       sx={{
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+        '&:last-child': { borderBottom: 0 },
+      }}
+    >
+    <Box
+      sx={{
         display: 'flex',
         alignItems: 'center',
         gap: 1.5,
         px: 1.5,
         py: 1,
-        borderBottom: '1px solid',
-        borderColor: 'divider',
-        '&:last-child': { borderBottom: 0 },
         // The row's own action, shown when the row is: a quiet list of a
         // museum's holdings is what a reader wants, and a curator meets the
         // control by reaching the row they were going to correct anyway.
@@ -165,6 +180,26 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
           </IconButton>
         </Tooltip>
       )}
+      {isAuthenticated && isViewed && (
+        <Tooltip title="Your trips">
+          <IconButton
+            size="small"
+            aria-label={`Your trips to see ${content.name}`}
+            aria-expanded={tripsOpen}
+            onClick={(e) => { e.stopPropagation(); onToggleTrips(); }}
+            sx={{ flexShrink: 0, color: tripsOpen ? 'primary.main' : 'action.active' }}
+          >
+            <EventNoteIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
+      )}
+    </Box>
+    {isAuthenticated && (
+      <Box sx={{ px: 1.5 }}>
+        <LazyVisitDateLine at={workRowKey(content.id)} />
+        {isViewed && tripsOpen && <LazyTripsSection visitOf={{ of: 'work', id: content.id }} venueId={venueId} />}
+      </Box>
+    )}
     </Box>
   );
 }
@@ -201,6 +236,8 @@ export function ArtworksList({
   // once there are more than ten of them — which already overflows it. The box is
   // at its cap before the click and at its cap after.
   const [showAll, setShowAll] = useState(false);
+  // The one work whose trips are open under its row.
+  const [tripsOf, setTripsOf] = useState<number | null>(null);
   // The works of the chosen kinds, each once, for a place in several (#1263).
   // What this box calls what it holds is decided by the same rule Discover
   // reads, so the heading and the control that opens the rest of the list name
@@ -249,11 +286,14 @@ export function ArtworksList({
             <ArtworkRow
               key={content.id}
               content={content}
+              venueId={experienceId}
               placeKinds={severalKinds ? placeKinds : undefined}
               isViewed={viewedIds.has(content.id)}
               isAuthenticated={isAuthenticated}
               onToggleViewed={(e) => handleToggleViewed(content.id, e)}
               toggleDisabled={visitWritePending}
+              tripsOpen={tripsOf === content.id}
+              onToggleTrips={() => setTripsOf(open => (open === content.id ? null : content.id))}
               setArtworkPreview={setArtworkPreview}
               onCorrect={onCorrect}
             />

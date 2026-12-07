@@ -221,9 +221,11 @@ export const queryKeys = {
     experiences: (userId: Caller, kindId: Id) => ['visited-experiences', caller(userId), kindId] as const,
     treasuresAll: ['viewed-treasures'] as const,
     treasures: (userId: Caller, experienceId: Id) => ['viewed-treasures', caller(userId), experienceId] as const,
+    regionsAll: ['visited-regions'] as const,
     regions: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId] as const,
     tripsAll: ['visit-trips'] as const,
-    trips: (userId: Caller, experienceId: Id) => ['visit-trips', caller(userId), experienceId] as const,
+    /** A visit's trips, by its key (`visitKey`): a place's, a work's or a region's. */
+    trips: (userId: Caller, visit: string) => ['visit-trips', caller(userId), visit] as const,
     /** The mutation key every write of a visit carries, so one read says whether any is on its way (#2120). */
     write: ['visit-write'] as const,
   },

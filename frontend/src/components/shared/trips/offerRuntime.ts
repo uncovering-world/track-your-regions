@@ -7,9 +7,11 @@
 import { useSyncExternalStore } from 'react';
 import { MutationObserver, type QueryClient } from '@tanstack/react-query';
 import { queryKeys } from '../../../api/queryKeys';
-import { addTrips, changeTrips, moveTrips, type TickedPlace, type TripDateBody, type TripsDated } from '../../../api/trips';
+import {
+  addTrips, changeTrips, moveTrips, type Ticked, type TripDateBody, type TripsDated, type TripTarget,
+} from '../../../api/trips';
 import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
-import { dateLineAt, isCurrentOrigin, showDateLine, type WriteOrigin } from '../visitRemovals';
+import { dateLineAt, isCurrentOrigin, showDateLine, visitKey, type RowKey, type WriteOrigin } from '../visitRemovals';
 import {
   answerGuesses, answerOffer, dropGuesses, dropHeldGuesses, forgetSession, noteGuesses, offerForTick, readSession,
   silence, writeSession, type Guess, type OfferLine, type OfferSession, type Spot,
@@ -24,15 +26,16 @@ export type GuessesLine =
   | { kind: 'ask'; guesses: Guess[] }
   | { kind: 'moved'; moved: Guess[]; date: TripDateBody; carried: OfferSession['carried']; before: OfferSession['carried'] };
 
-/** The line on screen: under which row, what it says, and the places and trips its answer moves. */
+/** The line on screen: under which row, what it says, and the visits and trips its answer moves. */
 export interface CurrentOffer {
-  at: number;
+  at: RowKey;
   line: OfferLine;
   /** Asked before the line's own question when the tick turned a trip into past travels. */
   guesses: GuessesLine | null;
   /** The place the line was opened for last: its name, and where the next answer counts from. */
   where: Spot & { label: string };
-  places: number[];
+  /** The visits the line's answer dates: places, works with their venue, regions. */
+  visits: TripTarget[];
   trips: number[];
   client: QueryClient;
   /** The traveller whose tick opened it: the only one it is shown to, and whose session it reads. */
@@ -73,42 +76,42 @@ const mine = (offer: CurrentOffer): boolean =>
   current?.at === offer.at && current.origin === offer.origin && isCurrentOrigin(offer.origin);
 
 /**
- * Save `date` on the line's places: a new trip on each place that has none
+ * Save `date` on the line's visits: a new trip under each visit that has none
  * from this line yet, the line's own trips moved otherwise. A write that
  * fails closes the line, which would otherwise name a date nobody saved.
- * Trips saved on the offer's own guess of today (`guessed`, the tick's
- * places) are kept in the session to be asked about, whether or not the
- * line is still open.
+ * Trips saved on the offer's own guess of today (`guessed`, what the tick
+ * gave a visit) are kept in the session to be asked about, whether or not
+ * the line is still open.
  */
-async function saveOn(offer: CurrentOffer, date: TripDateBody, guessed?: TickedPlace[]): Promise<void> {
+async function saveOn(offer: CurrentOffer, date: TripDateBody, guessed?: Ticked[]): Promise<void> {
   let answer: TripsDated;
   try {
     answer = offer.trips.length
       ? await write(offer.client, () => changeTrips(offer.trips, date))
-      : await write(offer.client, () => addTrips(offer.places, date));
+      : await write(offer.client, () => addTrips(offer.visits, date));
   } catch {
     if (mine(offer)) show(null);
     return;
   }
   if (guessed && isCurrentOrigin(offer.origin)) {
     const time = Date.now();
-    const guesses = answer.trips.flatMap(({ experienceId, trip }) => {
-      const place = guessed.find(p => p.experienceId === experienceId);
-      return place
-        ? [{ trip: trip.id, place: experienceId, label: place.name, lat: place.latitude, lon: place.longitude, time, date }]
-        : [];
+    const guesses = answer.trips.flatMap(({ visitOf, trip }) => {
+      const visit = visitKey(visitOf);
+      const met = guessed.find(t => visitKey(t.visitOf) === visit);
+      return met ? [{ trip: trip.id, visit, label: met.name, lat: met.latitude, lon: met.longitude, time, date }] : [];
     });
     writeSession(noteGuesses(readSession(offer.owner), guesses), offer.owner);
   }
   if (!mine(offer) || !current) return;
-  // The batch leaves out a place unticked meanwhile: the line says only what
+  // The batch leaves out a visit removed meanwhile: the line says only what
   // was saved, and closes when nothing was.
   const saved = answer.trips;
   if (!saved.length) return show(null);
+  const savedKeys = new Set(saved.map(s => visitKey(s.visitOf)));
   show({
     ...current,
     trips: saved.map(s => s.trip.id),
-    places: saved.map(s => s.experienceId),
+    visits: current.visits.filter(v => savedKeys.has(visitKey(v))),
     line: current.line.kind === 'saved' ? { ...current.line, count: saved.length } : current.line,
   });
 }
@@ -118,7 +121,7 @@ async function saveOn(offer: CurrentOffer, date: TripDateBody, guessed?: TickedP
  * the row `at`, for the traveller who ticked. Nothing is stored or written for
  * a tick of an earlier sign-in.
  */
-export function offerDate(at: number, ticked: TickedPlace[], client: QueryClient, origin: WriteOrigin): void {
+export function offerDate(at: RowKey, ticked: Ticked[], client: QueryClient, origin: WriteOrigin): void {
   if (!isCurrentOrigin(origin)) return;
   const { owner, createdAt } = origin;
   const place = ticked[0];
@@ -129,12 +132,12 @@ export function offerDate(at: number, ticked: TickedPlace[], client: QueryClient
   const created = createdAt ? Date.parse(createdAt) : null;
   const { session, save, guessed, line, today } = offerForTick(readSession(owner), tick, created, pending?.line ?? null);
   writeSession(session, owner);
-  const places = ticked.map(p => p.experienceId);
+  const visits: TripTarget[] = ticked.map(t => ({ ...t.visitOf, venueId: t.venueId }));
   // The question about the guessed dates, still unanswered, moves down with the line's own.
   const unanswered = pending?.guesses?.kind === 'ask' ? pending.guesses : null;
   const guesses: GuessesLine | null = today ? { kind: 'ask', guesses: today } : unanswered;
   const offer: CurrentOffer = {
-    at, client, owner, origin, places: pending && line ? [...pending.places, ...places] : places, trips: [],
+    at, client, owner, origin, visits: pending && line ? [...pending.visits, ...visits] : visits, trips: [],
     where: { lat: tick.lat, lon: tick.lon, label: tick.label },
     line: line ?? { kind: 'ask', count: 0, first: null },
     guesses,
@@ -146,7 +149,7 @@ export function offerDate(at: number, ticked: TickedPlace[], client: QueryClient
 /** The line on screen while its tick's sign-in is still the current one: a choice on any other stores and writes nothing. */
 const liveOffer = () => (current && isCurrentOrigin(current.origin) ? current : null);
 
-/** The traveller's answer on the line: its date on every place the line covers. */
+/** The traveller's answer on the line: its date on every visit the line covers. */
 export function answerDate(date: TripDateBody): void {
   const live = liveOffer();
   if (!live) return;
@@ -221,9 +224,9 @@ export async function undoGuessedDates(): Promise<void> {
   show({ ...current, line: offeringFirst(current.line, before), guesses: null });
 }
 
-/** Places unticked: the trips guessed on them went with their visits, and are never asked about. */
-export function forgetGuessesOn(places: number[]): void {
-  dropHeldGuesses(g => !places.includes(g.place));
+/** Visits removed (`visitKey`): the trips guessed under them went with them, and are never asked about. */
+export function forgetGuessesOn(visits: string[]): void {
+  dropHeldGuesses(g => !visits.includes(g.visit));
 }
 
 /** The cross: the line goes; a date it showed stays saved, a question it asked saves none. */

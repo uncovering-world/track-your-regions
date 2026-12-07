@@ -1,26 +1,39 @@
 /**
- * A traveller's trips to a place (#2120, ADR-0202): their own data, read and
- * written under /api/users/me. Imported by the trips editor's lazy chunk
- * alone, so a visitor's entry chunk carries none of it.
+ * A traveller's trips (#2120, ADR-0202), under a visit to a place, a work
+ * seen or a region alike (#2653): their own data, read and written under
+ * /api/users/me. Imported by the trips editor's lazy chunk alone, so a
+ * visitor's entry chunk carries none of it.
  */
 import type {
-  RemovedVisit, TripDateBody, TripRemoved, TripSaved, TripsDated, VisitsRestored, VisitTrips,
+  AddTripsBodyVisitsItem, RemovedVisit, TripDateBody, TripRemoved, TripSaved, TripsDated, VisitOf, VisitsRestored,
+  VisitTrips,
 } from './client.generated';
 import {
-  deleteUsersMeTripsByTripId, getUsersMeVisitedExperiencesByExperienceIdTrips, patchUsersMeTripsByTripId,
-  postUsersMeTrips, postUsersMeVisitedExperiencesByExperienceIdTrips, postUsersMeVisitsRestore, putUsersMeTrips,
+  deleteUsersMeTripsByTripId, getUsersMeViewedTreasuresByTreasureIdTrips, getUsersMeVisitedExperiencesByExperienceIdTrips,
+  getUsersMeVisitedRegionsByRegionIdTrips, patchUsersMeTripsByTripId, postUsersMeTrips,
+  postUsersMeViewedTreasuresByTreasureIdTrips, postUsersMeVisitedExperiencesByExperienceIdTrips,
+  postUsersMeVisitedRegionsByRegionIdTrips, postUsersMeVisitsRestore, putUsersMeTrips,
 } from './client.generated';
 
 export type {
-  RemovedVisit, TickedPlace, Trip, TripDateBody, TripRemoved, TripSaved, TripsDated, VisitsRestored, VisitTrips,
+  RemovedVisit, Ticked, Trip, TripDateBody, TripRemoved, TripSaved, TripsDated, VisitOf, VisitsRestored, VisitTrips,
 } from './client.generated';
 
-export async function fetchTrips(experienceId: number): Promise<VisitTrips> {
-  return getUsersMeVisitedExperiencesByExperienceIdTrips(experienceId);
+/** What the offer of a date names a visit by: what it is on, and for a work, the venue it was seen at. */
+export type TripTarget = AddTripsBodyVisitsItem;
+
+/** The traveller's trips under their visit on `visitOf`, newest first. */
+export async function fetchTrips(visitOf: VisitOf): Promise<VisitTrips> {
+  if (visitOf.of === 'work') return getUsersMeViewedTreasuresByTreasureIdTrips(visitOf.id);
+  if (visitOf.of === 'region') return getUsersMeVisitedRegionsByRegionIdTrips(visitOf.id);
+  return getUsersMeVisitedExperiencesByExperienceIdTrips(visitOf.id);
 }
 
-export async function addTrip(experienceId: number, date: TripDateBody): Promise<TripSaved> {
-  return postUsersMeVisitedExperiencesByExperienceIdTrips(experienceId, date);
+/** A trip under the visit on `visitOf`; a work's names the venue it was seen at. */
+export async function addTrip(visitOf: VisitOf, date: TripDateBody, venueId?: number): Promise<TripSaved> {
+  if (visitOf.of === 'work') return postUsersMeViewedTreasuresByTreasureIdTrips(visitOf.id, { ...date, experienceId: venueId });
+  if (visitOf.of === 'region') return postUsersMeVisitedRegionsByRegionIdTrips(visitOf.id, date);
+  return postUsersMeVisitedExperiencesByExperienceIdTrips(visitOf.id, date);
 }
 
 export async function changeTrip(tripId: number, date: TripDateBody): Promise<TripSaved> {
@@ -36,9 +49,9 @@ export async function restoreVisits(visits: RemovedVisit[]): Promise<VisitsResto
   return postUsersMeVisitsRestore({ visits });
 }
 
-/** The offer's answer after a tick (#2120): one trip with one date on each place, in one request. */
-export async function addTrips(experienceIds: number[], date: TripDateBody): Promise<TripsDated> {
-  return postUsersMeTrips({ experienceIds, date });
+/** The offer's answer after a tick (#2120): one trip with one date under each visit, in one request. */
+export async function addTrips(visits: TripTarget[], date: TripDateBody): Promise<TripsDated> {
+  return postUsersMeTrips({ visits, date });
 }
 
 /**

@@ -1,4 +1,4 @@
-import type { RemovedVisit } from '../../../api/trips';
+import type { RemovedVisit, VisitOf } from '../../../api/trips';
 import { TripsSection } from './TripsSection';
 import { VisitDateLine } from './VisitDateLine';
 import { VisitRemovedLine } from './VisitRemovedLine';
@@ -6,7 +6,7 @@ import { VisitRemovedLine } from './VisitRemovedLine';
 export { forgetGuessesOn, forgetOffer, offerDate } from './offerRuntime';
 
 export type VisitTripsPart =
-  | { part: 'trips'; experienceId: number }
+  | { part: 'trips'; visitOf: VisitOf; venueId?: number }
   | { part: 'removed'; visits: RemovedVisit[] }
   | { part: 'offer' };
 
@@ -18,7 +18,7 @@ export type VisitTripsPart =
  * for all three, so the shell holds one loader.
  */
 export default function VisitTrips(props: VisitTripsPart) {
-  if (props.part === 'trips') return <TripsSection experienceId={props.experienceId} />;
+  if (props.part === 'trips') return <TripsSection visitOf={props.visitOf} venueId={props.venueId} />;
   if (props.part === 'removed') return <VisitRemovedLine visits={props.visits} />;
   return <VisitDateLine />;
 }

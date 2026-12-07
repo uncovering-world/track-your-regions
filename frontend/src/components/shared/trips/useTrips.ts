@@ -3,24 +3,25 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../../../hooks/useAuth';
 import { queryKeys } from '../../../api/queryKeys';
 import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
-import { clearRemovedVisits, removedVisitsOf, UNDOES_REMOVAL } from '../visitRemovals';
+import { clearRemovedVisits, removedVisitsOf, UNDOES_REMOVAL, visitKey } from '../visitRemovals';
 import { dropHeldGuesses } from './dateOffer';
 import {
-  addTrip, changeTrip, fetchTrips, removeTrip, restoreVisits, type TripDateBody,
+  addTrip, changeTrip, fetchTrips, removeTrip, restoreVisits, type TripDateBody, type VisitOf,
 } from '../../../api/trips';
 
 /**
- * A place's trips and the writes on them (#2120). Every write carries the
+ * A visit's trips and the writes on them (#2120): of a place, a work seen at
+ * the venue `venueId`, or a region (#2653). Every write carries the
  * visit-write key, so every visit control waits while one is on its way
  * (`useVisitWritePending`), and refreshes the visits, which a trip can make.
  * `failed` says the last of them did not go through.
  */
-export function useTrips(experienceId: number) {
+export function useTrips(visitOf: VisitOf, venueId?: number) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const trips = useQuery({
-    queryKey: queryKeys.visited.trips(user?.id, experienceId),
-    queryFn: () => fetchTrips(experienceId),
+    queryKey: queryKeys.visited.trips(user?.id, visitKey(visitOf)),
+    queryFn: () => fetchTrips(visitOf),
   });
   // Whether the last trip write failed, for the section to say so until the next one starts.
   const [failed, setFailed] = useState(false);
@@ -31,7 +32,7 @@ export function useTrips(experienceId: number) {
   };
   const add = useMutation({
     mutationKey: queryKeys.visited.write,
-    mutationFn: (date: TripDateBody) => addTrip(experienceId, date),
+    mutationFn: (date: TripDateBody) => addTrip(visitOf, date, venueId),
     ...written,
   });
   // A trip dated or removed here is the traveller's own word: the offer never asks about it as a guess.

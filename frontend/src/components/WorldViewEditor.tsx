@@ -246,6 +246,7 @@ export function WorldViewEditor({ open, onClose, worldView }: WorldViewEditorPro
               usesHull: false,
               hasSubregions: false,
               hasHullChildren: false,
+              tickable: true,
             });
             queryClient.invalidateQueries({ queryKey: queryKeys.regions.geometry(newRegion.id) });
           }

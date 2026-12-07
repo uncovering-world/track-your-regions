@@ -44,7 +44,10 @@ const traveller = (id: number) => ({
   accessToken: token(id),
   user: { id, uuid: `u${id}`, email: `t${id}@example.org`, displayName: `Traveller ${id}`, role: 'user' },
 });
-const withTrips = { experienceId: 9461, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null }] };
+const withTrips = {
+  visitOf: { of: 'place' as const, id: 9461 }, markedAt: null, notes: null, rating: null,
+  trips: [{ year: 2015, month: null, day: null, venueId: null }],
+};
 
 let auth: ReturnType<typeof useAuth>;
 function Tab() {

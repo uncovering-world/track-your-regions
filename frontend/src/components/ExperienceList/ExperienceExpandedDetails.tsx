@@ -572,7 +572,7 @@ function ExperienceExpandedDetailsComponent({
       </Box>
 
       {/* The trips of the traveller's own visit, newest first, each with its date (#2120). */}
-      {isAuthenticated && showCheckbox && <LazyTripsSection experienceId={experience.id} />}
+      {isAuthenticated && showCheckbox && <LazyTripsSection visitOf={{ of: 'place', id: experience.id }} />}
     </Box>
   );
 }

@@ -119,12 +119,16 @@ export function invalidateAfterBatchPublication(queryClient: QueryClient) {
 
 /**
  * Invalidate visited status caches after marking/unmarking visits.
- * Used by the place, pin and treasure view mutations.
+ * Used by the place, pin and treasure view mutations, the trips and the Undo.
  */
 export function invalidateVisitedStatus(queryClient: QueryClient) {
   queryClient.invalidateQueries({ queryKey: queryKeys.visited.experiencesAll });
   // A tick or an untick makes or takes a visit, and its trips with it (#2120).
   queryClient.invalidateQueries({ queryKey: queryKeys.visited.tripsAll });
+  // An Undo puts back what an untick removed, a region's tick or a work seen
+  // among them (#2653), so the rows that read those ticks read them again.
+  queryClient.invalidateQueries({ queryKey: queryKeys.visited.regionsAll });
+  queryClient.invalidateQueries({ queryKey: queryKeys.visited.treasuresAll });
 }
 
 /**

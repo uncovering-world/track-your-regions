@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { matchMutation, type QueryClient } from '@tanstack/react-query';
-import type { RemovedVisit, TickedPlace } from '../../api/client.generated';
+import type { RemovedVisit, Ticked, VisitOf } from '../../api/client.generated';
 import { queryKeys } from '../../api/queryKeys';
 import { forgetWholeAsks } from './wholeAsk';
 
@@ -10,9 +10,8 @@ import { forgetWholeAsks } from './wholeAsk';
  *
  * - the visits the last untick removed, while one of them held a trip: what
  *   "Visit removed, with its trips · Undo" offers to put back;
- * - the row the line offering a date after a tick stands under (`line`):
- *   a place's id, or a point's id negated, so the row that made the tick, and
- *   only it, draws the line.
+ * - the row the line offering a date after a tick stands under (`line`, a
+ *   `RowKey`), so the row that made the tick, and only it, draws the line.
  *
  * One of each at a time, since each answers the last click.
  *
@@ -37,7 +36,7 @@ interface Removal { visits: RemovedVisit[]; owner: number; scope: unknown }
 const UNDRAWN = Symbol('undrawn');
 let removal: Removal | null = null;
 let stopWatching: (() => void) | undefined;
-let line: { at: number; owner: number } | null = null;
+let line: { at: RowKey; owner: number } | null = null;
 /** Which sign-in this is: moved on by every change of who is signed in. */
 let signIn = 0;
 const listeners = new Set<() => void>();
@@ -127,7 +126,7 @@ function keepRemoval(next: Removal | null, client?: QueryClient): void {
  */
 export function noteRemovedVisits(removed: RemovedVisit[], client: QueryClient, origin: WriteOrigin | undefined): void {
   if (!isCurrentOrigin(origin)) return;
-  onRemoved?.(removed.map(visit => visit.experienceId));
+  onRemoved?.(removed.map(visit => visitKey(visit.visitOf)));
   const withTrips = removed.some(visit => visit.trips.length > 0);
   keepRemoval(withTrips ? { visits: removed, owner: origin.owner, scope: UNDRAWN } : null, client);
   line = null;
@@ -140,7 +139,7 @@ export function clearRemovedVisits(): void {
 }
 
 let forgetOffer: (() => void) | undefined;
-let onRemoved: ((places: number[]) => void) | undefined;
+let onRemoved: ((visits: string[]) => void) | undefined;
 
 /** Who is signed in changed: nothing the last traveller's visit writes left stays, their questions about a whole's places included. */
 export function forgetTraveller(): void {
@@ -175,6 +174,18 @@ export function drawRemovalIn(scope: unknown): void {
   else if (!Object.is(removal.scope, scope)) clearRemovedVisits();
 }
 
+/** One visit's key, the same for the same thing met: "place:12", "work:5", "region:3". */
+export function visitKey(visitOf: VisitOf): string {
+  return `${visitOf.of}:${visitOf.id}`;
+}
+
+/**
+ * The row the line offering a date stands under: a place's row by the
+ * place's id, a pin's by `pinRowKey`, a region's and a work's by their own
+ * keys, so no two rows of one screen share one.
+ */
+export type RowKey = number | string;
+
 /**
  * The key a pin's row is offered a date under: its place's id, negated, so a
  * part listed as a row of its own and as a pin of its site never shares one.
@@ -183,27 +194,33 @@ export function pinRowKey(placeId: number): number {
   return -placeId;
 }
 
-type TickHandler = (at: number, ticked: TickedPlace[], client: QueryClient, origin: WriteOrigin & { owner: number }) => void;
+/** The key a region's row is offered a date under. */
+export const regionRowKey = (regionId: number): RowKey => `region:${regionId}`;
+
+/** The key a work's row is offered a date under. */
+export const workRowKey = (treasureId: number): RowKey => `work:${treasureId}`;
+
+type TickHandler = (at: RowKey, ticked: Ticked[], client: QueryClient, origin: WriteOrigin & { owner: number }) => void;
 let onTick: TickHandler | undefined;
 
 /** Every tick's answer, for the offer of a date under the row `at` (#2120), unless it is of an earlier sign-in. */
-export function noteTicked(at: number, ticked: TickedPlace[], client: QueryClient, origin: WriteOrigin | undefined): void {
+export function noteTicked(at: RowKey, ticked: Ticked[], client: QueryClient, origin: WriteOrigin | undefined): void {
   if (ticked.length && isCurrentOrigin(origin)) onTick?.(at, ticked, client, origin);
 }
 
 /**
  * The offer's side, set by `lazyVisitTrips.tsx`: what a tick opens, how the
- * offer forgets its traveller, and the places an untick removed, whose
- * guessed dates it no longer asks about.
+ * offer forgets its traveller, and the visits an untick removed (`visitKey`),
+ * whose guessed dates it no longer asks about.
  */
-export function handleTicks(handler: TickHandler, forget: () => void, removed: (places: number[]) => void): void {
+export function handleTicks(handler: TickHandler, forget: () => void, removed: (visits: string[]) => void): void {
   onTick = handler;
   forgetOffer = forget;
   onRemoved = removed;
 }
 
 /** Which row the date line stands under, and whose tick opened it, set by the offer; null closes it. */
-export function showDateLine(at: number | null, owner?: number): void {
+export function showDateLine(at: RowKey | null, owner?: number): void {
   line = at === null || owner === undefined ? null : { at, owner };
   emit();
 }
@@ -211,6 +228,6 @@ export function showDateLine(at: number | null, owner?: number): void {
 export const dateLineAt = () => line?.at ?? null;
 
 /** Whether the date line stands under this row for `owner`: one boolean, so only the rows it leaves or reaches re-render. */
-export function useDateLineAt(at: number, owner: number | undefined): boolean {
+export function useDateLineAt(at: RowKey, owner: number | undefined): boolean {
   return useSyncExternalStore(subscribe, () => line !== null && line.at === at && line.owner === owner);
 }

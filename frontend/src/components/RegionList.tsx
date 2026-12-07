@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   List,
   ListItemButton,
@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import EventNoteIcon from '@mui/icons-material/EventNote';
 import { useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useNavigation } from '../hooks/useNavigation';
@@ -19,6 +20,8 @@ import { useRegionHoverActions, useRegionHoverSelector } from '../hooks/useRegio
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { fetchRootDivisions, fetchSubdivisions, fetchSubregions, fetchRootRegions } from '../api';
 import { LoadingSpinner } from './shared/LoadingSpinner';
+import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
+import { regionRowKey } from './shared/visitRemovals';
 import type { AdministrativeDivision, Region } from '../types';
 import type { WorldView } from '../api/worldViews';
 import { queryKeys } from '../api/queryKeys';
@@ -132,11 +135,16 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
 
 interface RegionRowProps {
   region: Region;
-  placement: RowPlacement;
+  placement: RowPlacement & { index: number };
   visited: boolean;
+  /** The traveller's trips in the region are open under its row. */
+  tripsOpen: boolean;
   onClick: (region: Region) => void;
   onHoverChange: (id: number | null) => void;
   onToggleVisited: (regionId: number) => void;
+  onToggleTrips: (regionId: number) => void;
+  /** The virtualiser's measure: a row grows with the date line and the trips under it. */
+  measure: (element: Element | null) => void;
 }
 
 function regionRowBackground(visited: boolean, isHovered: boolean): string {
@@ -144,56 +152,91 @@ function regionRowBackground(visited: boolean, isHovered: boolean): string {
   return isHovered ? 'action.hover' : 'transparent';
 }
 
-/** One region row; the same subscription shape as `DivisionRow` above. */
-function RegionRow({ region, placement, visited, onClick, onHoverChange, onToggleVisited }: RegionRowProps) {
+/**
+ * One region row; the same subscription shape as `DivisionRow` above. A
+ * region the traveller may tick (`tickable`, ADR-0219 decision 3) offers its
+ * tick, and a ticked one its trips (#2653), opened under the row with the
+ * date line a tick opens, the row growing to hold them.
+ */
+function RegionRow({
+  region, placement, visited, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+}: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
-    <ListItemButton
-      onClick={() => onClick(region)}
-      onMouseEnter={() => onHoverChange(region.id)}
-      onMouseLeave={() => onHoverChange(null)}
-      selected={isHovered}
-      sx={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: `${placement.size}px`,
-        transform: `translateY(${placement.start}px)`,
-        backgroundColor: regionRowBackground(visited, isHovered),
-        borderLeft: `4px solid ${region.color || '#3388ff'}`,
-      }}
+    <Box
+      ref={measure}
+      // The list's own index attribute: `data-index` is the experience list's,
+      // which a page holding both would otherwise read as one list.
+      data-region-index={placement.index}
+      sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${placement.start}px)` }}
     >
-      <ListItemIcon sx={{ minWidth: 28 }}>
-        <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: region.color || '#3388ff' }} />
-      </ListItemIcon>
-      <ListItemText
-        primary={region.name}
-        primaryTypographyProps={{
-          noWrap: true,
-          sx: { fontSize: '0.9rem' },
+      <ListItemButton
+        onClick={() => onClick(region)}
+        onMouseEnter={() => onHoverChange(region.id)}
+        onMouseLeave={() => onHoverChange(null)}
+        selected={isHovered}
+        sx={{
+          height: `${ROW_HEIGHT}px`,
+          backgroundColor: regionRowBackground(visited, isHovered),
+          borderLeft: `4px solid ${region.color || '#3388ff'}`,
         }}
-      />
-      <Tooltip title={visited ? 'Mark as not visited' : 'Mark as visited'}>
-        <IconButton
-          size="small"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleVisited(region.id);
+      >
+        <ListItemIcon sx={{ minWidth: 28 }}>
+          <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: region.color || '#3388ff' }} />
+        </ListItemIcon>
+        <ListItemText
+          primary={region.name}
+          primaryTypographyProps={{
+            noWrap: true,
+            sx: { fontSize: '0.9rem' },
           }}
-          sx={{
-            ml: 1,
-            color: visited ? 'success.main' : 'action.disabled',
-          }}
-        >
-          {visited
-            ? <CheckCircleIcon fontSize="small" />
-            : <CheckCircleOutlineIcon fontSize="small" />}
-        </IconButton>
-      </Tooltip>
-    </ListItemButton>
+        />
+        {visited && (
+          <Tooltip title="Your trips">
+            <IconButton
+              size="small"
+              aria-label={`Your trips in ${region.name}`}
+              aria-expanded={tripsOpen}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleTrips(region.id);
+              }}
+              sx={{ ml: 1, color: tripsOpen ? 'primary.main' : 'action.active' }}
+            >
+              <EventNoteIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        )}
+        {(visited || region.tickable) && (
+          <Tooltip title={visited ? 'Mark as not visited' : 'Mark as visited'}>
+            <IconButton
+              size="small"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleVisited(region.id);
+              }}
+              sx={{
+                ml: 1,
+                color: visited ? 'success.main' : 'action.disabled',
+              }}
+            >
+              {visited
+                ? <CheckCircleIcon fontSize="small" />
+                : <CheckCircleOutlineIcon fontSize="small" />}
+            </IconButton>
+          </Tooltip>
+        )}
+      </ListItemButton>
+      <Box sx={{ px: 2 }}>
+        <LazyVisitDateLine at={regionRowKey(region.id)} />
+        {visited && tripsOpen && <LazyTripsSection visitOf={{ of: 'region', id: region.id }} />}
+      </Box>
+    </Box>
   );
 }
+
+/** A row's height while nothing is open under it. */
+const ROW_HEIGHT = 48;
 
 export function RegionList() {
   const {
@@ -215,6 +258,11 @@ export function RegionList() {
   const { isVisited, toggleVisited } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
+  // The one region whose trips are open under its row.
+  const [tripsOf, setTripsOf] = useState<number | null>(null);
+  const toggleTrips = useCallback((regionId: number) => {
+    setTripsOf(open => (open === regionId ? null : regionId));
+  }, []);
 
   const parentRef = useRef<HTMLDivElement>(null);
 
@@ -267,8 +315,9 @@ export function RegionList() {
   const virtualizer = useVirtualizer({
     count: itemCount,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 48,
+    estimateSize: () => ROW_HEIGHT,
     overscan: 10,
+    indexAttribute: 'data-region-index',
   });
 
   const handleDivisionClick = useCallback((division: AdministrativeDivision) => {
@@ -322,9 +371,12 @@ export function RegionList() {
                 region={region}
                 placement={virtualRow}
                 visited={isVisited(region.id)}
+                tripsOpen={tripsOf === region.id}
                 onClick={handleRegionClick}
                 onHoverChange={setHoveredRegionId}
                 onToggleVisited={toggleVisited}
+                onToggleTrips={toggleTrips}
+                measure={virtualizer.measureElement}
               />
             );
           }

@@ -10,6 +10,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { LazyTripsSection } from '../lazyVisitTrips';
 import { TripsSection } from './TripsSection';
 
+const UFFIZI = { of: 'place' as const, id: 9461 };
 const add = vi.fn();
 const change = vi.fn();
 const remove = vi.fn();
@@ -22,7 +23,7 @@ let trips = [trip(2, 2022, 3), trip(1, 2015), trip(3, null)];
 
 const who = vi.hoisted(() => ({ user: { id: 7 } }));
 vi.mock('./useTrips', () => ({
-  useTrips: (experienceId: number) => ({ trips: { experienceId, visited, trips }, add, change, remove, failed }),
+  useTrips: (visitOf: { of: 'place'; id: number }) => ({ trips: { visitOf, visited, trips }, add, change, remove, failed }),
   useRestoreVisits: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 vi.mock('../../../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => pending }));
@@ -45,7 +46,7 @@ const march2022 = new Date(2022, 2, 1).toLocaleDateString(undefined, { month: 'l
 
 describe("a place's trips on its card", () => {
   it('lists them newest first, an undated trip last, and says only the traveller sees them', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     const section = screen.getByRole('region', { name: 'Your trips' });
     expect(within(section).getAllByText(/2015|Date not remembered|2022/).map(n => n.textContent))
       .toEqual([march2022, '2015', 'Date not remembered']);
@@ -54,26 +55,26 @@ describe("a place's trips on its card", () => {
 
   it('shows nothing while the place itself is not visited', () => {
     visited = false;
-    const { container } = render(<TripsSection experienceId={9461} />);
+    const { container } = render(<TripsSection visitOf={UFFIZI} />);
     expect(container.textContent).toBe('');
   });
 
   it("changes a trip's date in its own line, and saves no date on I don't remember", () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Change the date of 2015' }));
     fireEvent.click(screen.getByRole('button', { name: "I don't remember" }));
     expect(change).toHaveBeenCalledWith({ tripId: 1, date: { year: null, month: null, day: null } }, expect.anything());
   });
 
   it('saves a changed date as the selects hold it', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Change the date of 2015' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(change).toHaveBeenCalledWith({ tripId: 1, date: { year: 2015, month: null, day: null } }, expect.anything());
   });
 
   it('removes a trip with an Undo in its place, which adds it again', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     expect(remove).toHaveBeenCalledWith(2, expect.anything());
     expect(screen.getByRole('status').textContent).toContain(`The ${march2022} trip is removed`);
@@ -83,7 +84,7 @@ describe("a place's trips on its card", () => {
 
   it('offers no Undo for a removal that failed', () => {
     remove.mockImplementation(fails);
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     expect(remove).toHaveBeenCalledWith(2, expect.anything());
     expect(screen.queryByRole('status')).toBeNull();
@@ -91,22 +92,22 @@ describe("a place's trips on its card", () => {
   });
 
   it('forgets a removed trip and an open date once the place is unticked, so a later visit starts afresh', () => {
-    const { rerender } = render(<TripsSection experienceId={9461} />);
+    const { rerender } = render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     expect(screen.getByRole('status')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Change the date of 2015' }));
     expect(screen.queryByRole('button', { name: 'Add a trip' })).toBeNull();
     visited = false; trips = [];
-    rerender(<TripsSection experienceId={9461} />);
+    rerender(<TripsSection visitOf={UFFIZI} />);
     visited = true; trips = [trip(4, 2024)];
-    rerender(<TripsSection experienceId={9461} />);
+    rerender(<TripsSection visitOf={UFFIZI} />);
     expect(screen.getByRole('region', { name: 'Your trips' })).toBeTruthy();
     expect(screen.queryByRole('status')).toBeNull();
     expect(screen.getByRole('button', { name: 'Add a trip' })).toBeTruthy();
   });
 
   it("keeps a removed trip's Undo, and the trip, when adding it back fails", () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     add.mockImplementation(fails);
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
@@ -116,14 +117,14 @@ describe("a place's trips on its card", () => {
   });
 
   it('takes the Undo away once the trip is back', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('keeps a changed date open when saving it fails, and closes it once saved', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Change the date of 2015' }));
     change.mockImplementation(fails);
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -134,42 +135,42 @@ describe("a place's trips on its card", () => {
   });
 
   it('says in words that a trip write failed, and nothing while none has', () => {
-    const { rerender } = render(<TripsSection experienceId={9461} />);
+    const { rerender } = render(<TripsSection visitOf={UFFIZI} />);
     expect(screen.queryByRole('alert')).toBeNull();
     failed = true;
-    rerender(<TripsSection experienceId={9461} />);
+    rerender(<TripsSection visitOf={UFFIZI} />);
     expect(screen.getByRole('alert').textContent).toBe('Your trips were not changed. Try again.');
   });
 
   it('keeps the quick choices open when adding a trip fails', () => {
     add.mockImplementation(fails);
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Add a trip' }));
     fireEvent.click(within(screen.getByRole('group', { name: 'When were you here?' })).getByRole('button', { name: 'Today' }));
     expect(screen.getByRole('group', { name: 'When were you here?' })).toBeTruthy();
   });
 
   it("offers no removed trip's Undo on the next place a card steps to", async () => {
-    const { rerender } = render(<LazyTripsSection experienceId={9461} />);
+    const { rerender } = render(<LazyTripsSection visitOf={UFFIZI} />);
     fireEvent.click(await screen.findByRole('button', { name: `Remove the trip of ${march2022}` }));
     expect(screen.getByRole('status')).toBeTruthy();
-    rerender(<LazyTripsSection experienceId={9462} />);
+    rerender(<LazyTripsSection visitOf={{ of: 'place', id: 9462 }} />);
     expect(await screen.findByRole('region', { name: 'Your trips' })).toBeTruthy();
     expect(screen.queryByRole('status')).toBeNull();
   });
 
   it("offers no removed trip's Undo to another traveller", async () => {
-    const { rerender } = render(<LazyTripsSection experienceId={9461} />);
+    const { rerender } = render(<LazyTripsSection visitOf={UFFIZI} />);
     fireEvent.click(await screen.findByRole('button', { name: `Remove the trip of ${march2022}` }));
     who.user = { id: 8 };
-    rerender(<LazyTripsSection experienceId={9461} />);
+    rerender(<LazyTripsSection visitOf={UFFIZI} />);
     expect(await screen.findByRole('region', { name: 'Your trips' })).toBeTruthy();
     expect(screen.queryByRole('status')).toBeNull();
   });
 
   it("adds a trip from the quick choices: today, or one whose date is not remembered", () => {
     const now = new Date();
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Add a trip' }));
     const choices = screen.getByRole('group', { name: 'When were you here?' });
     fireEvent.click(within(choices).getByRole('button', { name: 'Today' }));
@@ -181,7 +182,7 @@ describe("a place's trips on its card", () => {
   });
 
   it('opens a year alone from "A year…", with no month or day', () => {
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: 'Add a trip' }));
     fireEvent.click(screen.getByRole('button', { name: 'A year…' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -190,7 +191,7 @@ describe("a place's trips on its card", () => {
 
   it('holds every control while a visit write is on its way', () => {
     pending = true;
-    render(<TripsSection experienceId={9461} />);
+    render(<TripsSection visitOf={UFFIZI} />);
     expect(screen.getByRole('button', { name: 'Add a trip' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Change the date of 2015' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Remove the trip of 2015' })).toBeDisabled();

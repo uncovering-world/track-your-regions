@@ -7,14 +7,13 @@
  */
 
 import type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, TreasureViewMarked, TreasureViewUnmarked,
-  ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitUnmarked,
+  TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds, VisitedRegions,
 } from './client.generated';
 import {
   deleteUsersMeViewedTreasuresByTreasureId, deleteUsersMeVisitedExperiencesByExperienceId,
   deleteUsersMeVisitedExperiencesByExperienceIdPlaces, deleteUsersMeVisitedRegionsByRegionId,
-  getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegions,
-  getUsersMeVisitedRegionsByWorldViewByWorldViewId, postUsersMeViewedTreasuresByTreasureId,
+  getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegionsByWorldViewByWorldViewId, postUsersMeViewedTreasuresByTreasureId,
   postUsersMeVisitedExperiencesByExperienceId, postUsersMeVisitedExperiencesByExperienceIdPlaces,
   postUsersMeVisitedRegionsByRegionId,
 } from './client.generated';
@@ -23,32 +22,27 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, TreasureViewMarked, TreasureViewUnmarked,
-  ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitUnmarked,
+  TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
 } from './client.generated';
 
 // =============================================================================
 // Regions
 // =============================================================================
 
-/** Every region the reader has marked visited, newest first. */
-export async function fetchVisitedRegions(): Promise<VisitedRegions> {
-  return getUsersMeVisitedRegions();
-}
-
 /** The reader's visited regions in one world view. */
 export async function fetchVisitedRegionsByWorldView(worldViewId: number): Promise<VisitedRegions> {
   return getUsersMeVisitedRegionsByWorldViewByWorldViewId(worldViewId);
 }
 
-/** Mark a region as visited. */
-export async function markRegionVisited(regionId: number, notes?: string): Promise<VisitedRegion> {
+/** Mark a region as visited: refused, in words, for a region not on the map yet. */
+export async function markRegionVisited(regionId: number, notes?: string): Promise<RegionVisitMarked> {
   return postUsersMeVisitedRegionsByRegionId(regionId, { notes });
 }
 
-/** Unmark a region as visited. The answer is a 204 with no body. */
-export async function unmarkRegionVisited(regionId: number): Promise<void> {
-  await deleteUsersMeVisitedRegionsByRegionId(regionId);
+/** Unmark a region as visited: the answer carries the visit removed, with its trips, for its Undo. */
+export async function unmarkRegionVisited(regionId: number): Promise<RegionVisitUnmarked> {
+  return deleteUsersMeVisitedRegionsByRegionId(regionId);
 }
 
 // =============================================================================

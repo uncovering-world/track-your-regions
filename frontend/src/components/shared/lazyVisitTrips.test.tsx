@@ -24,7 +24,10 @@ vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: true,
 afterEach(() => act(() => { clearRemovedVisits(); showDateLine(null); }));
 
 const client = new QueryClient();
-const withTrips = { experienceId: 9461, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null }] };
+const withTrips = {
+  visitOf: { of: 'place' as const, id: 9461 }, markedAt: null, notes: null, rating: null,
+  trips: [{ year: 2015, month: null, day: null, venueId: null }],
+};
 
 describe('the Undo line through its lazy chunk', () => {
   it('draws nothing while no untick removed a trip, and nothing for one that removed none', () => {
@@ -43,7 +46,7 @@ describe('the Undo line through its lazy chunk', () => {
     render(<LazyVisitRemovedLine scope={6737} />);
     act(() => noteRemovedVisits([withTrips], client, writeOrigin(7)));
     await screen.findByText('chunk: removed');
-    expect(forgetGuessesOn).toHaveBeenLastCalledWith([9461]);
+    expect(forgetGuessesOn).toHaveBeenLastCalledWith(['place:9461']);
 
     // An untick of an earlier sign-in hands over nothing.
     forgetGuessesOn.mockClear();
@@ -90,7 +93,7 @@ describe("a tick's answer", () => {
   it('opens nothing when it arrives after the traveller who ticked was forgotten', () => {
     const opened = vi.fn();
     handleTicks(opened, () => {}, () => {});
-    const place = { experienceId: 9461, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
+    const place = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
     const origin = writeOrigin(7);
     noteTicked(9461, [place], client, origin);
     expect(opened).toHaveBeenCalledTimes(1);

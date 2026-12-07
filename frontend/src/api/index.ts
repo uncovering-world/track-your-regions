@@ -71,7 +71,6 @@ export {
 
 // Visited regions
 export {
-  fetchVisitedRegions,
   fetchVisitedRegionsByWorldView,
   markRegionVisited,
   unmarkRegionVisited,
