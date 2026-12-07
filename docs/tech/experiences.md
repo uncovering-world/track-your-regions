@@ -49,7 +49,7 @@ Every source declares the shape of the ids it knows a place by (`experience_sour
 
 **"Holds treasures" is derived, never stored** (ADR-0052 decision 8). A place says how many things there are to look at inside it from the offered links themselves: `treasure_count` is counted per row beside the region read (`experienceRegionQuery.ts`), by the same predicates the treasures endpoint uses — `offeredLinkSql` for a link the source still places (ADR-0044) and the published state on both the link and the work (ADR-0025) — and `TreasuresInsideChip` draws it as "3 treasures inside" on the map-mode row, the Discover card and both hover cards. No column and no flag a run has to remember to keep in step. The chip is silent for the kinds whose row lists its holdings already — art museums (`kind_id` 2) and Archaeology (5), whose museums hold finds the row lists the same way — where the count is the point of the card rather than a side note; every other kind that links treasures gets it wherever the count is above zero. A church admitted for its own fame counts zero, one admitted for its *Pietà* counts it.
 
-**How two rows become one place** is [ADR-0046](../decisions/0046-a-place-is-ours-to-identify-and-a-merge-is-confirmed-by-a-curator.md). A place has an identity of its own, assigned by us; a source's id — a Wikidata item, a World Heritage id — is a property of a membership, and for a serial World Heritage site identity is decided per location. Three signals are universal: an equal Wikidata item merges without a question, and coordinates within a threshold that grows with the place's extent, plus a name at trigram similarity 0.5 or better or one name's significant words all standing in the other's ([ADR-0120](../decisions/0120-a-near-pair-is-also-asked-when-one-names-words-stand-in-the-others.md)), produce a proposal a curator confirms through the same gate as every other open decision; distance alone proposes nothing, and each kind adds its threshold and any signal of its own. A merge keeps both rows in the history and can be undone. A second relation, **part of** (the Neues Museum on Museum Island, a monument on Red Square), comes from Wikidata's *part of* / *location* chains, from a site's boundary polygons once #714 sources them, or from geometry as a curator's proposal; geometry alone derives a third, **lies within** (the Alexander Column stands on Palace Square), which makes no part and asks no curator (§ What lies within what); a visit to the part marks the whole visited, never the reverse — and across a serial World Heritage site a visit is recorded on the component's part place, which makes the site visited, with a count of how much of it is left (#2120, ADR-0206). **The place and the membership exist since #822, the merge and the equal-item signal since #1247 (§ Review Queue, *Two rows that are one place are merged*), the near-pair signal's proposals since #1249 (§ Review Queue, *Near places with similar names*), and "part of" for a serial site's components alone (ADR-0100)**: `metadata.wikidataQid` is written by the syncs and read only to label or hide it on a curator's card (`fieldMeaning.tsx`), never to match one row with another — the item a merge reads is the membership's (`membershipItemSql`); a run finds its places by the id its membership carries (ADR-0084, #1244), and whether a source still lists a place, the points and works it placed, the type within a kind and its view of the place's name, subtitle, picture, coordinate and Wikipedia article are its membership's (#1251, #1252, #1253, #1256, #1246, #1975); and `user_visited_experiences` records a visit against the place ticked, and a whole is visited once a place below it is, at any depth (#2120, ADR-0206, § User visits). The rows that the signals already match are listed on #780 and #755.
+**How two rows become one place** is [ADR-0046](../decisions/0046-a-place-is-ours-to-identify-and-a-merge-is-confirmed-by-a-curator.md). A place has an identity of its own, assigned by us; a source's id — a Wikidata item, a World Heritage id — is a property of a membership, and for a serial World Heritage site identity is decided per location. Three signals are universal: an equal Wikidata item merges without a question, and coordinates within a threshold that grows with the place's extent, plus a name at trigram similarity 0.5 or better or one name's significant words all standing in the other's ([ADR-0120](../decisions/0120-a-near-pair-is-also-asked-when-one-names-words-stand-in-the-others.md)), produce a proposal a curator confirms through the same gate as every other open decision; distance alone proposes nothing, and each kind adds its threshold and any signal of its own. A merge keeps both rows in the history and can be undone. A second relation, **part of** (the Neues Museum on Museum Island, a monument on Red Square), comes from Wikidata's *part of* / *location* chains, from a site's boundary polygons once #714 sources them, or from geometry as a curator's proposal; geometry alone derives a third, **lies within** (the Alexander Column stands on Palace Square), which makes no part and asks no curator (§ What lies within what); a visit to the part marks the whole visited, never the reverse — and across a serial World Heritage site a visit is recorded on the component's part place, which makes the site visited, with a count of how much of it is left (#2120, ADR-0206). **The place and the membership exist since #822, the merge and the equal-item signal since #1247 (§ Review Queue, *Two rows that are one place are merged*), the near-pair signal's proposals since #1249 (§ Review Queue, *Near places with similar names*), and "part of" for a serial site's components alone (ADR-0100)**: `metadata.wikidataQid` is written by the syncs and read only to label or hide it on a curator's card (`fieldMeaning.tsx`), never to match one row with another — the item a merge reads is the membership's (`membershipItemSql`); a run finds its places by the id its membership carries (ADR-0084, #1244), and whether a source still lists a place, the points and works it placed, the type within a kind and its view of the place's name, subtitle, picture, coordinate and Wikipedia article are its membership's (#1251, #1252, #1253, #1256, #1246, #1975); and `user_visits` records a visit against the place ticked, and a whole is visited once a place below it is, at any depth (#2120, ADR-0206, § User visits). The rows that the signals already match are listed on #780 and #755.
 
 ### The place and its memberships (#822)
 
@@ -113,7 +113,7 @@ The inventory this section held — every reader of `category_id` on both stacks
 - `source_records`: a place's membership in a kind (ADR-0045 decision 4, #822) — the source that brought it, the admission verdict and its reason, the tier, the curator's pins on the admission, and the gate state of the arrival
 - `place_periods` and `record_periods`: a place's time as periods, and each source's view of it (§ A place's periods)
 - `experience_regions`: the regions a place is in, its parts included, one row per region (`assignment_type = auto | manual`; `listing`, whether a reader finds it there, ADR-0197)
-- `user_visited_experiences`: per-user visit state
+- `user_visits`: a traveller's visits, on a place, a work or a region, with their trips in `user_visit_trips` (`db/init/12-visits.sql`, § User visits)
 - `experience_sync_logs`: sync audit log by source (`source_id`)
 
 ### A place's periods (#2578, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md); #1719, [ADR-0214](../decisions/0214-a-place-carries-its-lifetime-and-only-its-own-end-hides-it.md))
@@ -1000,7 +1000,7 @@ subtitle and article from the component's item (`componentContentWriter.ts`, `cl
 `releaseRecordItem`), a held proposal about it (`publishHeldParts.ts`) and the catalogue check of a
 part's uncredited picture.
 
-A visit to a component is recorded on its part, as a place visit in `user_visited_experiences`: a
+A visit to a component is recorded on its part, as a place visit in `user_visits`: a
 merge with another kind's place reconciles it as any two places' visits. Nothing is written for the
 site, which reads its parts' visits (#2120, § User visits): one visited part makes the site
 visited, and its count over its offered leaves says how much of it is left (ADR-0206). A tick on a
@@ -1068,7 +1068,7 @@ review pass found three more sites carrying exactly the pattern this section des
 
 - `markVisited` (`experienceVisitController.ts`) verified an experience existed with no
   `curation_state` predicate at all, so a guessed id for a `pending` row got its name echoed back
-  and a `user_visited_experiences` row written for a row no read had ever shown the caller — a
+  and a visit row written for a row no read had ever shown the caller — a
   thirteenth reader-facing read, reached by manufacturing history instead of by any GET. It now
   carries `placeOfferedSql` — the refusal predicate as well as the gate, which is the
   whole of what `markNewBadgesSeen` does, and what *Mark all* asks of every place it writes. The first attempt carried the gate alone and a later review found it:
@@ -1082,7 +1082,7 @@ review pass found three more sites carrying exactly the pattern this section des
   `pending` row could only be the manufactured kind `markVisited` no longer writes.
 - `markTreasureViewed` had two more ungated lookups above the venue auto-mark this section
   already covers: the treasure lookup itself (gated on its own `curation_state`, so a guessed
-  treasure id 404s before its name could be echoed back or a `user_viewed_treasures` row written for
+  treasure id 404s before its name could be echoed back or a visit row written for
   it) and the link check that decides whether to auto-mark the venue (gated on the container's
   `curation_state` and the link's own, so a caller who could see the treasure but not this
   particular museum, or not this particular link, gets the auto-mark silently skipped rather than a
@@ -1246,7 +1246,7 @@ Treasures are independently trackable things inside venue experiences. Currently
 - `find_site_links`, `experience_hand_overs`: a find's site proposed from its own coordinate
   (§ A find's site from its own coordinate) and a work one kind refused as held by another
   (ADR-0102), in the same domain file
-- `user_viewed_treasures`: per-user treasure tracking
+- `user_visits`: a work seen is a visit on the work (`treasure_id`), beside its venue's (§ User visits)
 
 #### When a work was at a place (#2622, #2651, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decision 4)
 
@@ -8529,7 +8529,7 @@ Every read `frontend/src/api/experiences.ts` and `frontend/src/api/worldPoints.t
 
 Every response `requireAuth` lets through here carries `Cache-Control: private, no-store` and `Vary: Authorization`, set by the middleware itself: the bodies are one traveller's own history, and `no-store` is what keeps them out of the browser's disk cache after sign-out (#710; the reasoning is in `docs/security/SECURITY.md` § Headers). A request that never reaches it is refused by the route's limiter at 429, which runs first and carries nothing of the caller's to keep; a request `requireAuth` lets through is parsed after it, so a malformed one answers 400 under the same `no-store`. Every route on the user router is declared `signed-in` (ADR-0071), which builds `requireAuth` into its chain.
 
-Every call the web makes here lives in `frontend/src/api/visited.ts`, and its answer is a schema in `backend/src/api/responses/visited.ts` (ADR-0066), built key by key, a visit's `marked_at` leaving as an ISO string or null. A visit is on a place: a pin's tick is the tick of its place by its id, and the places route writes or takes back every place an object shows (below).
+Every call the web makes here lives in `frontend/src/api/visited.ts` and `frontend/src/api/trips.ts`, and its answer is a schema in `backend/src/api/responses/visited.ts` (ADR-0066), built key by key, a visit's `marked_at` leaving as an ISO string. A visit is on exactly one of three (`VisitOf`, `{ of, id }`, `VISIT_REFERENTS` in `@tyr/shared/visits`): a place, a work seen, or a region. A pin's tick is the tick of its place by its id, and the places route writes or takes back every place an object shows (below).
 
 | Method | Endpoint |
 |--------|----------|
@@ -8541,14 +8541,35 @@ Every call the web makes here lives in `frontend/src/api/visited.ts`, and its an
 | GET | `/api/users/me/viewed-treasures/ids` |
 | POST | `/api/users/me/viewed-treasures/:treasureId` |
 | DELETE | `/api/users/me/viewed-treasures/:treasureId` |
+| GET | `/api/users/me/visited-regions/by-world-view/:worldViewId` |
+| POST | `/api/users/me/visited-regions/:regionId` |
+| DELETE | `/api/users/me/visited-regions/:regionId` |
+
+**One table holds every visit** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
+decisions 1 to 3). `user_visits` (`db/init/12-visits.sql`) is one row per traveller and thing met,
+with exactly one of `experience_id`, `treasure_id` and `region_id` set (`user_visits_one_referent`)
+and one row per traveller and referent (`user_visits_place`, `user_visits_work`,
+`user_visits_region`); its trips are `user_visit_trips` under a visit of any of the three. Every
+write of the three tables, and of the question a separation asks of a visit, is
+`db/visitWriter.ts`'s, which the backend lint holds (`VISIT_WRITE_RULES`), and every read of a
+place's visits is `db/visits.ts`'s. A tick on a region is the region clicked and nothing more: the
+Toscana tick of a traveller who was "somewhere in Tuscany, around 2015" is one row on Toscana with
+one trip of 2015, and no place or other region reads it. Only a region with ground to read a tick
+from, a division or an outline (`region_placeable()`), takes one (`tickRegion`): another answers
+409, "This region is not on the map yet, so it cannot be marked visited" (`UNMAPPED_REGION`), and
+4,000 of the Wikivoyage view's 4,301 regions are such. Seeing a work writes the work's visit and,
+where the call names the venue it was seen at and the venue's list shows the work
+(`linkSeenOnVisitSql`), the venue's (`tickWork`, ADR-0199 decision 6): the Mona Lisa seen at the
+Louvre is a visit on the Mona Lisa and one on the Louvre, and unticking the work leaves the Louvre
+visited. A region's untick and a work's answer what they removed, with its trips, as a place's
+does (below). A world view's deletion takes the ticks on its regions in the statement that deletes
+it (`viewTicksGoneSql`), as its preview counts them; every other delete of a ticked region is
+refused (#764, `docs/tech/world-views.md`).
 
 **A visit is one row on the place ticked, and a whole is read through its parts** (#2120,
 [ADR-0199](../decisions/0199-a-visit-is-one-row-on-the-place-ticked-and-a-whole-is-read-through-its-parts.md)).
-`user_visited_experiences` is the one table of a traveller's visits (migration 235 folded a traveller's
-ticks on points into it, and removed the rows the old
-cascade had written on a whole beside the traveller's visit on one of its parts that the whole
-reads, unless a note or a rating was written on them or the traveller had ticked a point of the
-whole's own: a row on a whole now means the whole was ticked itself). A tick on a pin is a visit to
+A visit on a place is a row of `user_visits` on the place ticked: a row on a whole means the whole
+was ticked itself. A tick on a pin is a visit to
 the pin's place (ADR-0232 decision 3, #2652): the part for a serial site's component, the cast for a
 work cast more than once, the place itself otherwise (`markVisited` by the pin's place id). A tick on
 *Maman*'s cast in Bilbao is the cast's visit, and the work reads seen through it as any whole does, with no count: every cast is the
@@ -8599,8 +8620,8 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   draws the count from the two with one formatter, `wholeCountLabel`, on the row, the card and the
   list of places (`docs/tech/experience-map-ui.md` § Batch location data);
 - a whole shown visited never marks a region visited (ADR-0206 decision 7): a region's visit is
-  the traveller's own row in `user_visited_regions`, written only by
-  `controllers/user/visitedRegions.ts`, and nothing reads a place's visits into it. A station of
+  the traveller's own row on the region in `user_visits`, written only by `tickRegion`
+  (`db/visitWriter.ts`), and nothing reads a place's visits into it. A station of
   the Arc ticked in Finland leaves Finland and Moldova both unmarked (`visits.db.test.ts`);
 - a visit on a place a merge folded is kept for the undo (ADR-0046 decision 5) and never read.
 
@@ -8640,7 +8661,7 @@ the traveller is on its way: each such write carries one mutation key, and
 
 **A visit holds its trips, each with an approximate date** (#2120, #773,
 [ADR-0202](../decisions/0202-a-visit-holds-its-trips-each-with-an-approximate-date.md)). A trip is a row
-of `user_visit_trips` under one visit: `year`, `month` and `day`, each nullable, so the precision is
+of `user_visit_trips` under one visit, on a place, a work or a region alike: `year`, `month` and `day`, each nullable, so the precision is
 which are set and all three empty is a trip whose date the traveller does not remember; a month only
 within a year, a day only within a month the month has, from 1900 to next year
 (`@tyr/shared/approximateDates`). The table's checks hold the shape and the earliest year, 1900; the
@@ -8650,26 +8671,30 @@ the calendar cannot be a check. Beside its date a trip keeps the days it may be,
 31 March. Every writer of a trip writes them from the date by `tripDaysOf` (`db/visits.ts`, over
 `periodOf`), and the check `user_visit_trips_outer_days` holds them to `date_first()` and
 `date_last()`, so a trip can be compared with a place's periods without reading its date again.
-The visit stays one row per traveller and place, and a visit with no trip has no date: migration 236
-wrote none for the visits made before it, since the visit's own moment, renamed `marked_at` from
-`visited_at`, is when the tick was made. The routes, all under `/api/users/me` and of the caller's own
-visits only: a route naming one trip answers 404 for another traveller's, and a batch leaves another
-traveller's trip, or a place the caller has no visit on, out of its answer:
+A trip of a work seen names the venue it was seen at, by the link of the venue's list it was ticked
+from (`at_link_id`, ADR-0225 decision 43, `seenAtLinkSql`): the Mona Lisa's 2015 trip at the Louvre;
+a link since gone leaves the trip with no venue. The visit stays one row per traveller and referent,
+and a visit with no trip has no date: its own moment, `marked_at`, is when the tick was made. The
+routes, all under `/api/users/me` and of the caller's own visits only: a route naming one trip
+answers 404 for another traveller's, and a batch leaves another traveller's trip, or a referent the
+caller has no visit on, out of its answer:
 
 | Route | What it does |
 |---|---|
 | `GET /visited-experiences/:experienceId/trips` | the place's trips, newest first, an undated one last (`tripOrderSql`), and whether the place itself is visited |
 | `POST /visited-experiences/:experienceId/trips` | adds a trip, ticking the place where it was not; a visit takes at most 365 this way (`TRIPS_PER_VISIT`) |
+| `GET /viewed-treasures/:treasureId/trips`, `GET /visited-regions/:regionId/trips` | a work's or a region's trips, as a place's |
+| `POST /viewed-treasures/:treasureId/trips`, `POST /visited-regions/:regionId/trips` | adds a trip under the caller's visit on the work or the region, 404 where they hold none (it ticks nothing); a work's names the venue (`experienceId`, `workTripBodySchema`) |
 | `PATCH /trips/:tripId`, `DELETE /trips/:tripId` | changes a trip's date; removes a trip, answering it for an Undo that adds it again; the visit stays |
 | `POST /visits/restore` | puts back visits an untick removed, each with its trips, in one transaction; at most 1,000 visits and 10,000 trips (`RESTORE_LIMITS`), any of them on one visit |
-| `POST /trips` | adds one trip with one date to each of several places the caller has a visit on, a place named twice taking one; a place unticked meanwhile, or whose visit holds 365 trips, is left out of the answer and never ticked (`ownVisitsAtWriteSql`) |
+| `POST /trips` | adds one trip with one date under each of several of the caller's visits (`visits`, each a `VisitOf`, a work with its `venueId`), one named twice taking one; a referent unticked meanwhile, or whose visit holds 365 trips, is left out of the answer and never ticked (`ownVisitsAtWriteSql`) |
 | `PUT /trips` | gives several of the caller's trips new dates in one statement, each trip named once or the request answers 400; another traveller's trip, or one removed meanwhile, is left out of the answer (`ownTripAtWriteSql`), and so is a trip named with a `from` that no longer holds that date, compared on the row being written, so a date changed in another tab meanwhile stays |
 
-Each write reads the place or the visit it writes for inside its own statement under a share lock
-(`placeAtWriteSql`, `ownTripAtWriteSql`, `ownVisitsAtWriteSql`). Every untick, of a place, a point or all of a place's places,
+Each write reads the referent or the visit it writes for inside its own statement under a lock
+(`placeAtWriteSql`, `visitTargetSql`, `ownTripAtWriteSql`, `ownVisitsAtWriteSql`). Every untick, of a place, a point, all of a place's places, a work or a region,
 answers the visits it removed with their trips (`removed`, read by `removeVisitsSql` in the statement
 that deletes them), so the untick can be undone in place. A removal never deletes what its Undo would
-refuse or what its answer leaves out (`removeVisitsOn`, in one transaction): one statement locks the
+refuse or what its answer leaves out (`removeVisitsOn` in `db/visitWriter.ts`, in one transaction): one statement locks the
 visits, and the next counts the visits and trips it would take and deletes them. That second statement
 starts once every visit is held, so it sees a trip added and committed on one while the untick waited,
 and no trip is added, moved or removed under a held visit. Where they pass `RESTORE_LIMITS` it deletes
@@ -8678,7 +8703,7 @@ it: the largest whole holds 758 parts, and adding
 stops at 365 trips a visit; a merge or a restore can leave one visit with more, which a removal and its
 Undo still take whole. A merge copies a folded visit's trips onto
 the survivor's visit, two trips on one date staying two, and its undo removes exactly those
-(`reconcileVisits`, `restoreVisits` in `placeMerge.ts`); a copy the undo would take away stays while it
+(`foldVisits`, `unfoldVisits` in `db/visitWriter.ts`, called by `placeMerge.ts`); a copy the undo would take away stays while it
 holds a trip the traveller added since.
 
 On screen the trips are a section of the place's card in both modes, and of a part's own card
@@ -8709,9 +8734,10 @@ again." under it. Every trip write carries
 `queryKeys.visited.write`, so every visit control waits on it, and refreshes the visits and the trips
 (`invalidateVisitedStatus`).
 
-**Every tick answers the places it gave a visit** (#2120), with their names and where the tick was
-(`ticked`, a `TickedPlace` list built by `tickedPlaceJsonSql`): the place at its own point for a tick on
-the place; the point's own place at the point ticked for a tick on a point, since a point of the Struve
+**Every tick answers what it gave a visit** (#2120, #2653), with their names and where the tick was
+(`ticked`, a `Ticked` list built by `tickedJsonSql`, `tickedPlaceJsonSql` for a place): the place at its own point for a tick on
+the place; a work seen at its venue's point, with the venue, and the venue where the tick gave it a
+visit too; a region at its anchor; the point's own place at the point ticked for a tick on a point, since a point of the Struve
 Geodetic Arc stands hundreds of kilometres from the place's own; and for *Mark all* the places newly
 marked, each at the first of its points marked. A tick that only renews a visit, as from a stale tab,
 answers none, as *Mark all* run again does (`xmax = 0` on the upsert). With the account's sign-up time
