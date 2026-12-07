@@ -4,7 +4,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import { useVisitWritePending } from '../../../hooks/useVisitedExperiences';
 import { formatApproximateDate } from '../../../utils/dateFormat';
-import type { Trip, TripDateBody } from '../../../api/trips';
+import type { Trip, TripDateBody, VisitOf } from '../../../api/trips';
 import { TripDateEditor } from './TripDateEditor';
 import { useTrips } from './useTrips';
 
@@ -31,18 +31,19 @@ function removedTripLabel(trip: Trip): string {
 }
 
 /**
- * The trips of the traveller's own visit to a place, on its card (#2120,
- * ADR-0202): newest first, each with its approximate date, changed in its own
+ * The trips of the traveller's own visit, on a place's card, a ticked
+ * region's row or a seen work's (#2120, #2653, ADR-0202): newest first, each with its approximate date, changed in its own
  * line; a trip added from quick choices; a trip removed with an Undo in its
  * place once the removal is written. A date's line or the choices close once
  * the write is done, and the Undo goes once the trip is back, so a write that
  * fails loses nothing typed or removed, and the section says it failed.
- * Removing the last one keeps the place visited, with no date. Shown only
- * while the place itself is visited, and only to its traveller; one section
- * holds one place of one traveller (`LazyTripsSection` keys it).
+ * Removing the last one keeps the visit, with no date. Shown only while the
+ * place, the work or the region itself is visited, and only to its
+ * traveller; one section holds one visit of one traveller
+ * (`LazyTripsSection` keys it).
  */
-export function TripsSection({ experienceId }: { experienceId: number }) {
-  const { trips, add, change, remove, failed } = useTrips(experienceId);
+export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?: number }) {
+  const { trips, add, change, remove, failed } = useTrips(visitOf, venueId);
   const pending = useVisitWritePending();
   const [editing, setEditing] = useState<number | 'adding' | 'year' | 'pick' | null>(null);
   // The last trip removed, offered back once its removal is written, and the

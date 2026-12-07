@@ -29,8 +29,8 @@ vi.mock('../../../api/visited', () => ({
 vi.mock('../../../api/trips', () => ({ restoreVisits: api.restore }));
 
 const visit = (experienceId: number, trips: number) => ({
-  experienceId, markedAt: null, notes: null, rating: null,
-  trips: Array.from({ length: trips }, (_, i) => ({ year: 2015 + i, month: null, day: null })),
+  visitOf: { of: 'place' as const, id: experienceId }, markedAt: null, notes: null, rating: null,
+  trips: Array.from({ length: trips }, (_, i) => ({ year: 2015 + i, month: null, day: null, venueId: null })),
 });
 
 /** A promise the spec settles itself, so a write can be held on its way. */
@@ -152,6 +152,24 @@ describe('the line an untick with trips leaves', () => {
     expect(api.restore).toHaveBeenCalledWith([visit(9461, 2)]);
     await act(async () => restore.resolve({ restored: 1 }));
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+  });
+
+  it("reads a region's tick and a work seen again once its Undo puts them back: Toscana, the Mona Lisa (#2653)", async () => {
+    const toscana = ['visited-regions', 7, 2] as const;
+    const monaLisa = ['viewed-treasures', 7, 3] as const;
+    client.setQueryData(toscana, []);
+    client.setQueryData(monaLisa, { viewedIds: [] });
+    render(wrap(<List scope={6737} />));
+    act(() => noteRemovedVisits([
+      { ...visit(0, 1), visitOf: { of: 'region', id: 12 } },
+      { ...visit(0, 1), visitOf: { of: 'work', id: 40 } },
+    ], client, writeOrigin(7)));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled());
+    api.restore.mockResolvedValue({ restored: 2 });
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+    expect(client.getQueryState(toscana)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(monaLisa)?.isInvalidated).toBe(true);
   });
 
   it('stays, says the visits were not put back, and offers its Undo again when that fails', async () => {

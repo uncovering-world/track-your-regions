@@ -157,7 +157,7 @@ describe('the date offered after a tick (#2120)', () => {
     /** A tick on the sofa as the offer makes it, its today-trip saved as `trip`. */
     function onTheSofa(session: OfferSession, where: ReturnType<typeof place>, time: number, trip: number) {
       const ticked = offerForTick(session, tick(where, time), null, null);
-      const guess: Guess = { ...where, trip, place: trip, time, date: ticked.save! };
+      const guess: Guess = { ...where, trip, visit: `place:${trip}`, time, date: ticked.save! };
       return { ...ticked, session: ticked.guessed ? noteGuesses(ticked.session, [guess]) : ticked.session };
     }
 
@@ -233,7 +233,7 @@ describe('the date offered after a tick (#2120)', () => {
     });
 
     it('names two places and counts the rest, and says when an answer has no date', () => {
-      const guess = (label: string, trip: number): Guess => ({ ...PRADO, label, trip, place: trip, time: at(21, 0), date: day(2026, 11, 12) });
+      const guess = (label: string, trip: number): Guess => ({ ...PRADO, label, trip, visit: `place:${trip}`, time: at(21, 0), date: day(2026, 11, 12) });
       const three = [guess('Museo del Prado', 81), guess('Museo Thyssen-Bornemisza', 82), guess('Museo Reina Sofía', 84)];
       expect(guessesSentence(three, at(21, 10)))
         .toBe('Museo del Prado, Museo Thyssen-Bornemisza and 1 more place were saved as today. When were you there?');
@@ -292,16 +292,16 @@ describe('the session across a reload (#2536)', () => {
 
   it('forgets a guess unticked after a reload, so the question never names that place', async () => {
     const offer = await import('./dateOffer');
-    const guess = (place: number, spot: typeof PRADO) => ({ ...spot, trip: place * 10, place, label: spot.label, time: at(14, 0), date: day(2026, 11, 12) });
+    const guess = (place: number, spot: typeof PRADO) => ({ ...spot, trip: place * 10, visit: `place:${place}`, label: spot.label, time: at(14, 0), date: day(2026, 11, 12) });
     offer.writeSession(offer.noteGuesses(FRESH_SESSION, [guess(1, PRADO), guess(2, REINA_SOFIA)]), 7);
 
     vi.resetModules();
     const reloaded = await import('./dateOffer');
     // Museo del Prado unticked before anything else is ticked in the reloaded tab.
-    reloaded.dropHeldGuesses(g => g.place !== 1);
-    expect(reloaded.readSession(7).guesses.map(g => g.place)).toEqual([2]);
+    reloaded.dropHeldGuesses(g => g.visit !== 'place:1');
+    expect(reloaded.readSession(7).guesses.map(g => g.visit)).toEqual(['place:2']);
 
     vi.resetModules();
-    expect((await import('./dateOffer')).readSession(7).guesses.map(g => g.place)).toEqual([2]);
+    expect((await import('./dateOffer')).readSession(7).guesses.map(g => g.visit)).toEqual(['place:2']);
   });
 });

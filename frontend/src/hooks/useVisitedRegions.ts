@@ -1,6 +1,10 @@
 /**
  * Hook for managing visited regions state
  * Only fetches/updates for authenticated users
+ *
+ * A region's tick and untick are visit writes as a place's are (#2653): they
+ * carry the visit-write key, a tick offers a date under the region's row and
+ * an untick that removed trips offers its Undo (`visitRemovals.ts`).
  */
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -12,6 +16,7 @@ import {
 } from '../api';
 import { useAuth } from './useAuth';
 import { queryKeys } from '../api/queryKeys';
+import { noteRemovedVisits, noteTicked, regionRowKey, writeOrigin } from '../components/shared/visitRemovals';
 
 export function useVisitedRegions(worldViewId: number | undefined) {
   const queryClient = useQueryClient();
@@ -34,18 +39,19 @@ export function useVisitedRegions(worldViewId: number | undefined) {
 
   // Toggle visited mutation
   const toggleMutation = useMutation({
+    mutationKey: queryKeys.visited.write,
     mutationFn: async ({ regionId, visited }: { regionId: number; visited: boolean }) => {
       if (!isAuthenticated) {
         throw new Error('Sign in to track visited regions');
       }
-      if (visited) {
-        return markRegionVisited(regionId);
-      } else {
-        return unmarkRegionVisited(regionId);
-      }
+      return visited
+        ? { marked: await markRegionVisited(regionId), unmarked: undefined }
+        : { marked: undefined, unmarked: await unmarkRegionVisited(regionId) };
     },
     // Optimistic update
     onMutate: async ({ regionId, visited }) => {
+      // Who toggled, taken as the write starts (`writeOrigin`).
+      const origin = visited ? writeOrigin(user?.id, user?.createdAt) : writeOrigin(user?.id);
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({ queryKey });
 
@@ -56,14 +62,18 @@ export function useVisitedRegions(worldViewId: number | undefined) {
       queryClient.setQueryData<VisitedRegion[]>(queryKey, (old = []) => {
         if (visited) {
           // Add to list
-          return [...old, { region_id: regionId, visited_at: new Date().toISOString(), notes: null }];
+          return [...old, { region_id: regionId, marked_at: new Date().toISOString(), notes: null }];
         } else {
           // Remove from list
           return old.filter(vr => vr.region_id !== regionId);
         }
       });
 
-      return { previousVisited };
+      return { previousVisited, origin };
+    },
+    onSuccess: (answer, { regionId }, context) => {
+      if (answer.marked) noteTicked(regionRowKey(regionId), answer.marked.ticked, queryClient, context?.origin);
+      if (answer.unmarked) noteRemovedVisits(answer.unmarked.removed, queryClient, context?.origin);
     },
     // If mutation fails, rollback
     onError: (_err, _vars, context) => {

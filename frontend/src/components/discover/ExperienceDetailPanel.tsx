@@ -359,7 +359,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         )}
 
         {/* The trips of the traveller's own visit, as on Map mode's card (#2120). */}
-        {isAuthenticated && <LazyTripsSection experienceId={experience.id} />}
+        {isAuthenticated && <LazyTripsSection visitOf={{ of: 'place', id: experience.id }} />}
 
         {/* Locations section */}
         {listsPlaces && (

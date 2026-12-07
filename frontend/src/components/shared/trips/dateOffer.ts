@@ -25,7 +25,14 @@ export interface Tick extends Spot { time: number; count: number; label: string 
  * A trip the offer dated today on its own guess, the traveller having said
  * nothing about it: what a wrong guess is asked about (#773, 2026-11-12).
  */
-export interface Guess extends Spot { trip: number; place: number; label: string; time: number; date: TripDateBody }
+export interface Guess extends Spot {
+  trip: number;
+  /** The visit the trip is under, by its key (`visitKey`): "place:12", "region:3". */
+  visit: string;
+  label: string;
+  time: number;
+  date: TripDateBody;
+}
 
 export interface OfferSession {
   /** On a trip now, or filling in past travels: past until the traveller answers "Today". */
@@ -298,7 +305,8 @@ const isSession = (value: unknown): value is OfferSession => {
   return !!s && (s.mode === 'trip' || s.mode === 'past')
     && typeof s.saidToday === 'boolean' && typeof s.askedAboutToday === 'boolean'
     && Array.isArray(s.ticks) && s.ticks.every(t => isStoredSpot(t, 'time'))
-    && Array.isArray(s.guesses) && s.guesses.every(g => isStoredSpot(g, 'trip', 'place', 'time') && isStoredDate(g.date))
+    && Array.isArray(s.guesses)
+    && s.guesses.every(g => isStoredSpot(g, 'trip', 'time') && typeof g.visit === 'string' && isStoredDate(g.date))
     && (s.follow == null || (isStoredSpot(s.follow) && isStoredDate(s.follow.date)))
     && (s.carried == null || isStoredSpot(s.carried, 'year'));
 };

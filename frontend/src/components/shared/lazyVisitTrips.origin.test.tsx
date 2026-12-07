@@ -23,12 +23,12 @@ import './lazyVisitTrips';
 import { forgetTraveller, noteTicked, writeOrigin } from './visitRemovals';
 
 const client = new QueryClient();
-const UFFIZI = { experienceId: 9461, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
+const UFFIZI = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
 const settle = async () => { await import('./trips/visitTrips'); await new Promise(resolve => setTimeout(resolve, 0)); };
 
 describe('the offer of a date once its chunk arrives', () => {
   it('is not made for a traveller forgotten while the chunk was on its way', async () => {
-    noteTicked(UFFIZI.experienceId, [UFFIZI], client, writeOrigin(7));
+    noteTicked(UFFIZI.visitOf.id, [UFFIZI], client, writeOrigin(7));
     forgetTraveller();
     chunk.release();
     await settle();
@@ -37,8 +37,8 @@ describe('the offer of a date once its chunk arrives', () => {
 
   it('is made for the traveller still signed in', async () => {
     const origin = writeOrigin(7);
-    noteTicked(UFFIZI.experienceId, [UFFIZI], client, origin);
+    noteTicked(UFFIZI.visitOf.id, [UFFIZI], client, origin);
     await settle();
-    expect(chunk.offerDate).toHaveBeenCalledWith(UFFIZI.experienceId, [UFFIZI], client, origin);
+    expect(chunk.offerDate).toHaveBeenCalledWith(UFFIZI.visitOf.id, [UFFIZI], client, origin);
   });
 });

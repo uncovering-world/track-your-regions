@@ -71,7 +71,10 @@ export function VisitDateLine() {
   if (!offer) return null;
   const { line, guesses } = offer;
   const asking = guesses?.kind === 'ask' ? guesses : null;
-  const named = !asking && line.count === 1 && offer.at > 0 && offer.places[0] !== offer.at;
+  // An object's row (a place's id) under which another place was ticked.
+  const first = offer.visits[0];
+  const named = !asking && line.count === 1 && typeof offer.at === 'number' && offer.at > 0
+    && !(first?.of === 'place' && first.id === offer.at);
   const shown = open?.for === line ? open : null;
   const now = Date.now();
   const answer = (date: TripDateBody) => {

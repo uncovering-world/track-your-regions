@@ -28,9 +28,9 @@ import { readSession, type OfferSession } from './dateOffer';
 import { formatApproximateDate } from '../../../utils/dateFormat';
 import { dateLineAt, forgetTraveller, handleTicks, OFFER_SESSION_KEY, OFFER_SILENCE_KEY, writeOrigin } from '../visitRemovals';
 
-const PANTHEON = { experienceId: 9001, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769 };
+const PANTHEON = { visitOf: { of: 'place' as const, id: 9001 }, venueId: null, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769 };
 const savedTrip = (id: number, year: number | null, month: number | null, day: number | null) =>
-  ({ experienceId: PANTHEON.experienceId, trip: { id, year, month, day, createdAt: null } });
+  ({ visitOf: PANTHEON.visitOf, trip: { id, year, month, day, createdAt: null } });
 
 beforeEach(() => {
   sessionStorage.clear();
@@ -43,7 +43,7 @@ beforeEach(() => {
 afterEach(() => act(() => closeOffer()));
 
 function tickPantheon(createdAt?: string, owner = 7) {
-  act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(owner, createdAt)));
+  act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(owner, createdAt)));
   render(<VisitDateLine />);
 }
 
@@ -52,10 +52,10 @@ describe('the line under the newest tick', () => {
     tickPantheon();
     const now = new Date();
     await waitFor(() => expect(addTrips).toHaveBeenCalledWith(
-      [PANTHEON.experienceId], { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() },
+      [{ ...PANTHEON.visitOf, venueId: null }], { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() },
     ));
     expect(screen.getByRole('status').textContent).toMatch(/^Visited today, /);
-    expect(dateLineAt()).toBe(PANTHEON.experienceId);
+    expect(dateLineAt()).toBe(PANTHEON.visitOf.id);
   });
 
   it('opens the quick choices in the line, closes them on Escape, and moves the saved trip on a choice', async () => {
@@ -77,9 +77,9 @@ describe('the line under the newest tick', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(dateLineAt()).toBeNull();
 
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     fireEvent.click(screen.getByRole('button', { name: "Don't ask in this session" }));
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     expect(dateLineAt()).toBeNull();
     // On a trip today is still saved for each tick, the silenced one too.
     await waitFor(() => expect(addTrips).toHaveBeenCalledTimes(3));
@@ -93,7 +93,7 @@ describe('the line under the newest tick', () => {
     expect(screen.getByRole('button', { name: String(thisYear - 3) })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Earlier…' })).toBeTruthy();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
-    expect(addTrips).toHaveBeenCalledWith([PANTHEON.experienceId], { year: thisYear - 1, month: null, day: null });
+    expect(addTrips).toHaveBeenCalledWith([{ ...PANTHEON.visitOf, venueId: null }], { year: thisYear - 1, month: null, day: null });
     expect(screen.getByRole('status').textContent).toBe(`Visited in ${thisYear - 1}. Using ${thisYear - 1} for the next places`);
   });
 
@@ -110,7 +110,7 @@ describe('the line under the newest tick', () => {
     expect(addTrips).not.toHaveBeenCalled();
     act(() => closeOffer());
     // Another account on the same tab, made long ago: on a trip, today saved.
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(8, '2020-01-01T00:00:00Z')));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(8, '2020-01-01T00:00:00Z')));
     await waitFor(() => expect(addTrips).toHaveBeenCalled());
   });
 
@@ -144,7 +144,7 @@ describe('the line under the newest tick', () => {
     // A tick answered after its traveller was forgotten.
     const origin = writeOrigin(7, new Date().toISOString());
     act(() => forgetTraveller());
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), origin));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), origin));
     expect(dateLineAt()).toBeNull();
     expect(sessionStorage).toHaveLength(0);
 
@@ -160,26 +160,26 @@ describe('the line under the newest tick', () => {
 
   it('says only what was saved, and closes when nothing was', async () => {
     // Three places marked at once; another tab unticked one before the dates were written.
-    const places = [PANTHEON, { ...PANTHEON, experienceId: 9002, name: 'Trevi Fountain' }, { ...PANTHEON, experienceId: 9003, name: 'Colosseum' }];
+    const places = [PANTHEON, { ...PANTHEON, visitOf: { of: 'place' as const, id: 9002 }, name: 'Trevi Fountain' }, { ...PANTHEON, visitOf: { of: 'place' as const, id: 9003 }, name: 'Colosseum' }];
     addTrips.mockImplementationOnce(async (_ids: number[], d: { year: number; month: number; day: number }) => ({
-      success: true, trips: [savedTrip(71, d.year, d.month, d.day), { experienceId: 9002, trip: { id: 72, year: d.year, month: d.month, day: d.day, createdAt: null } }],
+      success: true, trips: [savedTrip(71, d.year, d.month, d.day), { visitOf: { of: 'place' as const, id: 9002 }, trip: { id: 72, year: d.year, month: d.month, day: d.day, createdAt: null } }],
     }));
-    await act(async () => offerDate(PANTHEON.experienceId, places, new QueryClient(), writeOrigin(7)));
+    await act(async () => offerDate(PANTHEON.visitOf.id, places, new QueryClient(), writeOrigin(7)));
     render(<VisitDateLine />);
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/^2 places visited today, /));
 
     // None saved: the line would name a date nobody has, so it closes.
     addTrips.mockImplementationOnce(async () => ({ success: true, trips: [] }));
-    await act(async () => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    await act(async () => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     await waitFor(() => expect(dateLineAt()).toBeNull());
   });
 
   it('puts a write\'s answer only on the line it was made for', async () => {
     let answerFirst: (trips: unknown) => void = () => {};
     addTrips.mockImplementationOnce(() => new Promise(resolve => { answerFirst = trips => resolve({ success: true, trips }); }));
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     // A second tick of the same row, unticked and ticked again, opens its own line; its write answers at once.
-    await act(async () => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    await act(async () => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     render(<VisitDateLine />);
     await waitFor(() => expect(addTrips).toHaveBeenCalledTimes(2));
 
@@ -193,16 +193,16 @@ describe('the line under the newest tick', () => {
   it('does not let an earlier write\'s failure close a later line', async () => {
     let failFirst: () => void = () => {};
     addTrips.mockImplementationOnce(() => new Promise((_resolve, reject) => { failFirst = () => reject(new Error('offline')); }));
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
-    await act(async () => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    await act(async () => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     await act(async () => failFirst());
-    expect(dateLineAt()).toBe(PANTHEON.experienceId);
+    expect(dateLineAt()).toBe(PANTHEON.visitOf.id);
   });
 
   it('drops the offer on screen when its traveller is forgotten', () => {
     let seen: unknown = 'unread';
     function Probe() { seen = useCurrentOffer(); return null; }
-    act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), writeOrigin(7)));
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7)));
     render(<Probe />);
     expect(seen).not.toBeNull();
     act(() => forgetOffer());
@@ -211,18 +211,18 @@ describe('the line under the newest tick', () => {
 });
 
 describe('a wrong guess of today, asked about once', () => {
-  const PRADO = { experienceId: 9101, name: 'Museo del Prado', latitude: 40.4138, longitude: -3.6921 };
-  const THYSSEN = { experienceId: 9102, name: 'Museo Thyssen-Bornemisza', latitude: 40.4160, longitude: -3.6949 };
-  const KINKAKUJI = { experienceId: 9103, name: 'Kinkaku-ji', latitude: 35.0394, longitude: 135.7292 };
+  const PRADO = { visitOf: { of: 'place' as const, id: 9101 }, venueId: null, name: 'Museo del Prado', latitude: 40.4138, longitude: -3.6921 };
+  const THYSSEN = { visitOf: { of: 'place' as const, id: 9102 }, venueId: null, name: 'Museo Thyssen-Bornemisza', latitude: 40.4160, longitude: -3.6949 };
+  const KINKAKUJI = { visitOf: { of: 'place' as const, id: 9103 }, venueId: null, name: 'Kinkaku-ji', latitude: 35.0394, longitude: 135.7292 };
   const START = new Date(2026, 10, 14, 21, 0).getTime();
   const TODAY = { year: 2026, month: 11, day: 14 };
   const Y2019 = { year: 2019, month: null, day: null };
   const tripOf = (experienceId: number) => experienceId + 1000;
   const dated = (ids: number[], d: unknown) =>
-    ({ success: true, trips: ids.map(id => ({ experienceId: id - 1000, trip: { id, ...(d as object), createdAt: null } })) });
+    ({ success: true, trips: ids.map(id => ({ visitOf: { of: 'place' as const, id: id - 1000 }, trip: { id, ...(d as object), createdAt: null } })) });
 
   beforeEach(() => {
-    addTrips.mockImplementation(async (ids: number[], d: unknown) => dated(ids.map(tripOf), d));
+    addTrips.mockImplementation(async (visits: { id: number }[], d: unknown) => dated(visits.map(v => tripOf(v.id)), d));
     moveTrips.mockReset().mockImplementation(async (moves: { id: number; date: unknown }[]) =>
       dated(moves.map(m => m.id), moves[0].date));
   });
@@ -234,7 +234,7 @@ describe('a wrong guess of today, asked about once', () => {
   /** A tick `minutes` after nine in the evening, its today-trip written. */
   async function tickAt(place: typeof PRADO, minutes: number) {
     vi.spyOn(Date, 'now').mockReturnValue(START + minutes * 60_000);
-    await act(async () => offerDate(place.experienceId, [place], new QueryClient(), writeOrigin(7)));
+    await act(async () => offerDate(place.visitOf.id, [place], new QueryClient(), writeOrigin(7)));
   }
   /** The Prado and the Thyssen ticked on the sofa, each saved as today. */
   async function sofa() {
@@ -352,7 +352,7 @@ describe('a wrong guess of today, asked about once', () => {
 
   it('drops the guesses on places an untick removed', async () => {
     await sofa();
-    forgetGuessesOn([THYSSEN.experienceId]);
+    forgetGuessesOn([`place:${THYSSEN.visitOf.id}`]);
     await tickAt(KINKAKUJI, 12);
     expect(status()).toEqual(['Museo del Prado was saved as today. When were you there?']);
   });

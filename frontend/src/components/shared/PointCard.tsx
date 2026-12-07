@@ -297,7 +297,7 @@ export function PointCard({
         {/* The trips are the part's own place's, where the traveller was: Sanahin
             Monastery's, not the site's (#2120). */}
         {visited && !unread && <LazyVisitDateLine at={pinRowKey(pointId)} />}
-        {visited && !unread && <LazyTripsSection experienceId={point.id} />}
+        {visited && !unread && <LazyTripsSection visitOf={{ of: 'place', id: point.id }} />}
       </Box>
     </Box>
   );

@@ -19,7 +19,7 @@ vi.mock('../../api/experienceCardQueries', () => ({
 }));
 
 vi.mock('./lazyVisitTrips', () => ({
-  LazyTripsSection: ({ experienceId }: { experienceId: number }) => <div>Trips of place {experienceId}</div>,
+  LazyTripsSection: ({ visitOf }: { visitOf: { id: number } }) => <div>Trips of place {visitOf.id}</div>,
   LazyVisitDateLine: () => null,
 }));
 

@@ -11,7 +11,7 @@ import {
   unmarkExperienceVisited, unmarkPlacesVisited, unmarkTreasureViewed,
 } from '../api/visited';
 import { queryKeys } from '../api/queryKeys';
-import { noteRemovedVisits, noteTicked, pinRowKey, writeOrigin } from '../components/shared/visitRemovals';
+import { noteRemovedVisits, noteTicked, pinRowKey, workRowKey, writeOrigin } from '../components/shared/visitRemovals';
 import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
 /**
@@ -198,20 +198,29 @@ export function useViewedTreasures(experienceId?: number) {
     return new Set(data?.viewedTreasureIds || []);
   }, [data?.viewedTreasureIds]);
 
+  // A work seen is a visit as a place's is (#2653): its tick offers a date
+  // under the work's row, the venue's visit with it where the tick gave one,
+  // and its untick, which leaves the venue visited, offers its Undo.
   const markViewedMutation = useMutation({
     mutationKey: queryKeys.visited.write,
     mutationFn: ({ treasureId, experienceId }: { treasureId: number; experienceId?: number }) =>
       markTreasureViewed(treasureId, experienceId),
-    onSuccess: () => {
+    onMutate: () => writeOrigin(user?.id, user?.createdAt),
+    onSuccess: (answer, { treasureId }, origin) => {
+      noteTicked(workRowKey(treasureId), answer.ticked, queryClient, origin);
       queryClient.invalidateQueries({ queryKey: queryKeys.visited.treasuresAll });
       invalidateVisitedStatus(queryClient);
     },
   });
 
   const unmarkViewedMutation = useMutation({
+    mutationKey: queryKeys.visited.write,
     mutationFn: unmarkTreasureViewed,
-    onSuccess: () => {
+    onMutate: () => writeOrigin(user?.id),
+    onSuccess: (answer, _treasureId, origin) => {
+      noteRemovedVisits(answer.removed, queryClient, origin);
       queryClient.invalidateQueries({ queryKey: queryKeys.visited.treasuresAll });
+      invalidateVisitedStatus(queryClient);
     },
   });
 
