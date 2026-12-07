@@ -44334,7 +44334,7 @@
             "type": "boolean"
           },
           "region_names": {
-            "description": "The regions the object counts in, every world view together.",
+            "description": "The regions the object counts in: in the world views readers may see for a curator who is not an admin, in every world view for an admin (#2830).",
             "anyOf": [
               {
                 "type": "array",

@@ -68,9 +68,13 @@ export interface QueueRow {
   /** Whose text that line is, where it is the description (ADR-0149). */
   object_description_source?: TextSource | null;
   object_description_adapted?: boolean;
+  /** The regions the object counts in, in the world views a reader may see (#2830). */
   region_names?: string[] | null;
   /** The broadest of those regions: a world view's roots and their children (#2195). */
   top_region_names?: string[] | null;
+  /** The same two in every world view, hidden ones included: what an admin is shown (#2830). */
+  every_region_names?: string[] | null;
+  every_top_region_names?: string[] | null;
   /** The serial site the object is a component of (#2158). */
   part_of?: PartOf | null;
   admission_whys?: Array<{ kindId: number; why: AdmissionWhy }> | null;
@@ -194,7 +198,12 @@ function iso(value: Date | null | undefined): string | null | undefined {
   return value == null ? value : value.toISOString();
 }
 
-export function queueItemOf(row: QueueRow): ReviewQueueItem {
+/**
+ * A queue row as the card the caller is shown. A curator who is not an admin
+ * reads the regions of the world views readers may see, and an admin every
+ * view's (#2830): a view being prepared for publication is an admin's.
+ */
+export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean } = {}): ReviewQueueItem {
   return {
     id: row.id,
     external_id: row.external_id,
@@ -218,8 +227,8 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     object_description: row.object_description,
     object_description_source: row.object_description_source,
     object_description_adapted: row.object_description_adapted,
-    region_names: row.region_names,
-    top_region_names: row.top_region_names,
+    region_names: admin ? row.every_region_names : row.region_names,
+    top_region_names: admin ? row.every_top_region_names : row.top_region_names,
     part_of: row.part_of,
     admission_whys: row.admission_whys,
     seen_in: row.seen_in,

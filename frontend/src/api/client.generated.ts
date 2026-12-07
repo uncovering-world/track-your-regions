@@ -6515,7 +6515,7 @@ export interface ReviewQueueItem {
   object_description?: string | null;
   object_description_source?: DescriptionSource | null;
   object_description_adapted?: boolean;
-  /** The regions the object counts in, every world view together. */
+  /** The regions the object counts in: in the world views readers may see for a curator who is not an admin, in every world view for an admin (#2830). */
   region_names?: string[] | null;
   /** The broadest of those regions, a world view's roots and their children, roots first: what the card shows of a list that runs to dozens before it is unfolded (#2195). */
   top_region_names?: string[] | null;

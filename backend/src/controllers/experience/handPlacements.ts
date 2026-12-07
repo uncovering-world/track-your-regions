@@ -24,7 +24,7 @@ import { CURATOR_SCOPED_REGIONS_CTE, checkCuratorScope, curatorPlaceScopeExists 
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { handPlacementAnswerBodySchema, idParamSchema } from '../../types/index.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
-import { objectContextSelectSql } from './reviewQueueContext.js';
+import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
 
 /** A curator's row (`er`, an `experience_regions` row) a region edit left asked about. */
 export function handPlacementAskedSql(er = 'er'): string {
@@ -68,11 +68,6 @@ export function handPlacementScopeSql(isAdmin: boolean, er = 'er'): string {
  */
 function curatesSql(region: string): string {
   return `(${curatorPlaceScopeExists('e.id')} OR ${region} IN (SELECT id FROM curator_scoped_regions))`;
-}
-
-/** Whether the world view `view` (an id expression) is one a reader who is not an admin may see (`worldViewVisibility.ts`). */
-function visibleViewSql(view: string): string {
-  return `EXISTS (SELECT 1 FROM world_views vw WHERE vw.id = ${view} AND vw.is_public AND vw.is_active)`;
 }
 
 /**

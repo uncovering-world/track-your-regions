@@ -110,3 +110,46 @@ describe("where a review card says a place stands", () => {
     expect(shown.pin_from).toBe('line');
   });
 });
+
+describe('which regions a review card names (#2830)', () => {
+  // Place Bellecour counts in a region of a world view readers see and in one
+  // of a view being prepared for publication, which only an admin may see.
+  const SHOWN_VIEW = 98860;
+  const HIDDEN_VIEW = 98861;
+
+  async function regionLists(): Promise<Record<string, string[] | null>> {
+    const result = await pool.query<Record<string, string[] | null>>(
+      `SELECT x.region_names, x.top_region_names, x.every_region_names, x.every_top_region_names
+         FROM (SELECT ${objectContextSelectSql('e')} FROM experiences e WHERE e.id = $1) x`,
+      [SQUARE],
+    );
+    return result.rows[0];
+  }
+
+  it('names a curator the regions of the views readers see, and an admin every view\'s', async () => {
+    await pool.query(
+      `INSERT INTO world_views (id, name, is_default, is_public)
+       VALUES ($1, 'France by region (card fixture)', false, true), ($2, 'France, being prepared (card fixture)', false, false)`,
+      [SHOWN_VIEW, HIDDEN_VIEW],
+    );
+    try {
+      await pool.query(
+        `INSERT INTO regions (id, world_view_id, name, parent_region_id, is_leaf)
+         VALUES ($1, $2, 'Auvergne-Rhône-Alpes', NULL, true), ($3, $4, 'Lyonnais', NULL, true)`,
+        [SHOWN_VIEW, SHOWN_VIEW, HIDDEN_VIEW, HIDDEN_VIEW],
+      );
+      await pool.query(
+        "INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto'), ($1, $3, 'auto')",
+        [SQUARE, SHOWN_VIEW, HIDDEN_VIEW],
+      );
+      expect(await regionLists()).toEqual({
+        region_names: ['Auvergne-Rhône-Alpes'],
+        top_region_names: ['Auvergne-Rhône-Alpes'],
+        every_region_names: ['Auvergne-Rhône-Alpes', 'Lyonnais'],
+        every_top_region_names: ['Auvergne-Rhône-Alpes', 'Lyonnais'],
+      });
+    } finally {
+      await pool.query('DELETE FROM world_views WHERE id = ANY($1::int[])', [[SHOWN_VIEW, HIDDEN_VIEW]]);
+    }
+  });
+});
