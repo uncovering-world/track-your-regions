@@ -7573,6 +7573,11 @@ view's tree alone before it locks a region of it (`lockRegion`, `lockSubtree`, `
 `retireRegions`), and every writer of a hand placement, the placement run included, shares every view's
 tree before any lock of its own (`shareViewTrees`). A placement committed first is read by the edit, and one made while the edit is
 open waits and lists by the tree the edit commits; neither waits for the other in a cycle.
+An import's undo of a dismissal, a prune or a smart flatten lists those places again in its own
+transaction, from the regions and members it gives back (`relistAfterRestore`, #2836), so a record
+placed in the Administrative Toscana is listed again where the Wikivoyage regions back put it. The
+undo holds its view's tree first, as every edit does, so a placement made while it is open lists by
+the tree the undo commits.
 The places another view's hand placement listed in a region deleted are listed again in the same
 transaction, so a Wikivoyage Senegal deleted with its land stops listing a record placed in the
 Administrative Senegal; where the land goes with it, so are the places placed by hand in the
