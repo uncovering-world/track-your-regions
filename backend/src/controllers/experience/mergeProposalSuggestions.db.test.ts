@@ -264,7 +264,7 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
     await ask();
     // The cathedral recorded as the part, as Jev said; the plaque kept as two
     // places against Jev's word.
-    await answerMergeProposalsOneByOne(SITE, curatorId, null, [
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
       { proposalId: PAIRS.plaque, answer: 'two' },
     ], [1, 3, 4]);
@@ -282,7 +282,7 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
     // folded place's claim on its item reads false, and the key the pair was asked
     // under is no longer the key its places give now.
     await ask();
-    await answerMergeProposalsOneByOne(SITE, curatorId, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], [1, 3, 4]);
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], [1, 3, 4]);
 
     const pairs = (await getJevUsage()).byQuestion.find(q => q.question === 'mergeProposals')!;
     expect(pairs).toMatchObject({ compared: 1, agreed: 1 });

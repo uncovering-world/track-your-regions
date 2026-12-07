@@ -2,18 +2,21 @@
  * A place's parts on the curator's card (#2118), mounted at /api/experiences
  * with the curation routes (ADR-0071): what a place's *Parts* and *Part of*
  * sections read, the places a curator may add, a curator's word that a place
- * is a part of a whole or is taken out of it, and a list line moved to the
- * place it names (#2527). In a module of its own because the curation routes'
+ * is a part of a whole or is taken out of it, a list line moved to the
+ * place it names (#2527), and a curator's no to a place lying within another
+ * (#2125). In a module of its own because the curation routes'
  * file is at the size the development guide allows.
  */
 
 import { defineRoute } from '../api/route.js';
 import { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
+import { LiesWithinRefused } from '../api/responses/curation.js';
+import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
 import {
   addPart, findPartCandidates, listPlaceParts, replacePartPlace, takeOutPart,
 } from '../controllers/experience/index.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
-import { idParamSchema } from '../types/index.js';
+import { idParamSchema, liesWithinParamsSchema } from '../types/index.js';
 import {
   partCandidatesQuerySchema, partWordBodySchema, replacePartBodySchema, takeOutPartBodySchema,
 } from '../types/partSchemas.js';
@@ -66,5 +69,15 @@ export const experiencePartRoutes = [
     body: replacePartBodySchema,
     response: PartLineMoved,
     handler: replacePartPlace,
+  }),
+  // A curator's no to a place lying within another (#2125): the pair is two
+  // places on that question, taken back from the history as any two places is.
+  defineRoute({
+    method: 'post', path: '/:id/lies-within/:outerId/refuse', access: 'curator', cache: 'no-store',
+    limiter: authenticatedLimiter,
+    summary: 'Say a place does not lie within another, which keeps the pair from being derived again',
+    params: liesWithinParamsSchema,
+    response: LiesWithinRefused,
+    handler: refuseLiesWithinAnswer,
   }),
 ];

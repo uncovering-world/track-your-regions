@@ -100,7 +100,7 @@ describe("a curator's answers to pairs of near places", () => {
   });
 
   it('keeps a pair as two places and records which is the part, each with its log row, and never asks again', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, curatorId, null, [
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
       { proposalId: PAIRS.plaque, answer: 'two' },
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
     ], ALL_SOURCES);
@@ -120,7 +120,7 @@ describe("a curator's answers to pairs of near places", () => {
   });
 
   it('makes one place of a pair through the merge, records the merge on the answer, and refuses a pair the merge refuses', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, curatorId, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
     expect(outcome.merged).toHaveLength(1);
     expect(outcome.refused).toEqual([]);
     const { mergeId } = outcome.merged[0];
@@ -134,15 +134,15 @@ describe("a curator's answers to pairs of near places", () => {
     // The merge's own row first, then the answer that ran it.
     expect((await logged(SITE)).map(row => row.action)).toEqual(['merged', 'merge_proposal_answered']);
 
-    const chapels = await answerMergeProposalsOneByOne(CHAPEL_A, curatorId, null, [{ proposalId: PAIRS.chapels, answer: 'one' }], ALL_SOURCES);
+    const chapels = await answerMergeProposalsOneByOne(CHAPEL_A, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.chapels, answer: 'one' }], ALL_SOURCES);
     expect(chapels.merged).toEqual([]);
     expect(chapels.refused).toEqual([{ proposalId: PAIRS.chapels, error: 'Both places belong to the same kind, which one place cannot hold twice' }]);
     expect(await proposal(PAIRS.chapels)).toEqual({ answer: null, part_id: null, merge_id: null });
   });
 
   it("refuses a pair that is not this place's, one answered meanwhile, and a part that is neither place", async () => {
-    await answerMergeProposalsOneByOne(SITE, curatorId, null, [{ proposalId: PAIRS.plaque, answer: 'two' }], ALL_SOURCES);
-    const outcome = await answerMergeProposalsOneByOne(SITE, curatorId, null, [
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'two' }], ALL_SOURCES);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [
       { proposalId: PAIRS.plaque, answer: 'one' },
       { proposalId: PAIRS.chapels, answer: 'two' },
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: PLAQUE },
@@ -158,7 +158,7 @@ describe("a curator's answers to pairs of near places", () => {
     // A curator of Places of worship alone reaches the card through the
     // cathedral and may answer that pair; the plaque's pair, a World Heritage
     // site and a public-art row, is outside their sources and is refused.
-    const outcome = await answerMergeProposalsOneByOne(SITE, curatorId, null, [
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [
       { proposalId: PAIRS.cathedral, answer: 'two' },
       { proposalId: PAIRS.plaque, answer: 'one' },
     ], [4]);
@@ -171,7 +171,7 @@ describe("a curator's answers to pairs of near places", () => {
   });
 
   it('opens the pair again when the merge it ran is undone, so the two are a question once more', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, curatorId, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
     const { mergeId } = outcome.merged[0];
     expect(await openPairs(SITE, 'all')).toEqual([PAIRS.cathedral]);
     const undone = await undoMerge(mergeId, curatorId, null);

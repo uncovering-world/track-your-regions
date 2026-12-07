@@ -415,8 +415,9 @@ const SYNC_CHANGE_WRITE_RULES = [
  * (`src/db/partFieldsWriter.ts`, ADR-0156), a cast's record in its work
  * (`src/db/castWriter.ts`, ADR-0232 decision 4), a World Heritage site's
  * line records (`src/services/sync/componentLineWriter.ts`), the verified pass a new content retires
- * (`curationDecay.ts`) and the held proposal's pointer
- * (`heldProposalPointer.ts`); and the seed.
+ * (`curationDecay.ts`), the held proposal's pointer (`heldProposalPointer.ts`)
+ * and the records of Wikidata part-of statements (`statementPartWriter.ts`,
+ * #2125); and the seed.
  *
  * The table is named through `MEMBERSHIPS` (`src/db/membership.ts`) far more
  * often than it is spelled, so the verb is read at the end of the literal part
@@ -962,6 +963,7 @@ export default [
       'src/services/sync/heldProposalPointer.ts',
       'src/services/sync/missingDetection.ts',
       'src/services/sync/pinQuestion.ts',
+      'src/services/sync/statementPartWriter.ts',
     ],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(MEMBERSHIP_WRITE_RULES),

@@ -415,7 +415,10 @@ export const MergePair = z.strictObject({
   nameSimilarity: z.number().describe('The best trigram similarity between any two of their folded names, 0 to 1.'),
   exact: z.boolean().describe('One and the same folded name within fifty metres: what a batch accept makes one place.'),
   reachM: z.number().int().describe('The distance the pass found the pair under: 300 m, or a property\'s area radius up to 3 km.'),
-  foundBy: z.enum(['similar', 'words']).describe('Which rule found the pair: names alike by trigrams, or one name\'s words all standing in the other\'s (#1652).'),
+  foundBy: z.enum(['similar', 'words', 'outline']).describe(
+    'Which rule found the pair: names alike by trigrams, one name\'s words all standing in the other\'s (#1652), or two'
+    + ' places drawn with one outline, whatever their names (#2125).',
+  ),
   matchedWords: z.array(z.string()).nullable().describe(
     'For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town\'s name both carry'
     + ' ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded.',

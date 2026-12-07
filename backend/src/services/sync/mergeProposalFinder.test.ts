@@ -67,11 +67,11 @@ describe('the pairs the rule finds', () => {
     expect(sql).toContain('LIMIT 1) END AS matched_words');
   });
 
-  it('never proposes two places a curator separated (ADR-0144)', () => {
-    expect(sql).toContain('AND NOT EXISTS (SELECT 1 FROM experience_separations sep');
+  it('never proposes two places a curator separated (ADR-0144), whichever rule found them', () => {
+    expect(sql).toContain('WHERE NOT EXISTS (SELECT 1 FROM experience_separations sep');
     expect(sql).toContain('WHERE sep.undone_at IS NULL');
-    expect(sql).toContain('(sep.original_id = m.place_a AND sep.separated_id = m.place_b)');
-    expect(sql).toContain('(sep.original_id = m.place_b AND sep.separated_id = m.place_a)');
+    expect(sql).toContain('(sep.original_id = f.place_a AND sep.separated_id = f.place_b)');
+    expect(sql).toContain('(sep.original_id = f.place_b AND sep.separated_id = f.place_a)');
   });
 
   it('finds a pair too where every word of one name stands in the other, its generic words left out (#1652)', () => {

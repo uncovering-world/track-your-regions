@@ -195,7 +195,9 @@ async function underLocks(
  * parts name one: an unread place outside the caller's scope is null, so a
  * refusal counts it and never names it (#2522).
  */
-export async function readPair(client: PoolClient, wholeId: number, partId: number, caller: Express.User): Promise<PairState> {
+export async function readPair(
+  client: PoolClient, wholeId: number, partId: number, caller: Pick<Express.User, 'id' | 'role'>,
+): Promise<PairState> {
   // $3 says whether the caller is an admin, $4 is the caller.
   const asked: CallerParams = { user: '$4', admin: '$3::boolean' };
   const read = await client.query<PairState>(

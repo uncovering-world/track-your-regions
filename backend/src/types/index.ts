@@ -188,6 +188,12 @@ export const mergeProposalParamsSchema = z.object({
   proposalId: rowIdSchema,
 });
 
+/** A place and a place it lies within (#2125): the Alexander Column and Palace Square. */
+export const liesWithinParamsSchema = z.object({
+  id: rowIdSchema,
+  outerId: rowIdSchema,
+});
+
 /** One work of one experience: the museum a curator is acting from, and the work in it. */
 export const workEditParamsSchema = z.object({
   id: rowIdSchema,

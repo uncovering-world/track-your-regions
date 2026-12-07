@@ -8,10 +8,13 @@
  * *part of* from Wikidata (`services/sync/mergeProposalFinder.ts`), and this
  * module. An answer is kept, never deleted: *two places* is what keeps a pair
  * from being proposed again, *one place* records the merge the curator ran,
- * and *part of* records which place is the part, for #823, without merging. A
- * *part of* or *two places* is taken back from the history, which opens the
- * pair again (#1991). Every write names both places, so a token for one pair
- * cannot be spent on another.
+ * and *part of* records which place is the part, whose record makes it one
+ * (#2125). A curator's no to a place lying within another is the pair
+ * answered *two places* on a question of lying within (`found_by` within,
+ * ADR-0225 decision 22), which `refresh_lies_within()` reads. A *part of* or
+ * *two places* is taken back from the history, which opens the pair again
+ * (#1991). Every write names both places, so a token for one pair cannot be
+ * spent on another.
  */
 
 import type { PoolClient } from 'pg';
@@ -86,39 +89,133 @@ export interface TakenBackPair extends AnsweredPair {
   answer: TakeableAnswer;
   partId: number | null;
   catalogue: boolean;
+  /** The question the answer was given to; `within` for a curator's no to lying within (#2125). */
+  foundBy: string;
+  /** For a no to lying within, the place said not to lie within the other, and the other; null otherwise. */
+  innerId: number | null;
+  outerId: number | null;
 }
 
 /**
  * Take a pair's *part of* or *two places* back (#1991), the pass's answer from
  * Wikidata or a curator's, under both places' locks: the pair is open again,
  * on the review queue, and marked, so the pass never answers it from Wikidata
- * again. A pair of other places, an open one, or one answered *one place* is
- * left as it is. Answers what was taken back, or null.
+ * again. A curator's no to lying within (#2125) was never a question on the
+ * queue: taking it back gives back the *two places* on the names it replaced,
+ * as the history row of the no recorded it, or deletes the pair where there
+ * was none. `expected` is the answer and the question the caller's scope was
+ * read for, so an answer another curator changed since is left. A pair of other places, an
+ * open one, or one answered *one place* is left as it is. Answers what was
+ * taken back, or null.
  */
 export async function takeBackMergeProposal(
   client: PoolClient,
   locks: { a: LockedExperience; b: LockedExperience },
   proposalId: number,
+  expected: { answer: string | null; foundBy: string },
 ): Promise<TakenBackPair | null> {
+  // Which of the two lies within the other, and the answer the no replaced,
+  // are the history row's to name: the controller that refused it logged them
+  // (liesWithinController.ts).
+  const within = expected.foundBy === 'within' ? await refusedPairSides(client, proposalId) : null;
+  const before = within?.replaced ?? null;
   const result = await client.query<{
-    id: number; place_a: number; place_b: number; answer: TakeableAnswer; part_id: number | null; catalogue: boolean;
+    id: number; answer: TakeableAnswer; part_id: number | null; catalogue: boolean; found_by: string;
   }>(
     `WITH was AS (
-       SELECT p.id, p.answer, p.part_id, p.answered_by_catalogue AS catalogue
+       SELECT p.id, p.answer, p.part_id, p.answered_by_catalogue AS catalogue, p.found_by
          FROM experience_merge_proposals p
-        WHERE p.id = $1 AND p.place_a = $2 AND p.place_b = $3 AND p.answer = ANY($4::text[])
+        WHERE p.id = $1 AND p.place_a = $2 AND p.place_b = $3 AND p.answer = ANY($4::text[]) AND p.found_by = $5
+          AND p.answer = $9
         FOR UPDATE
+     ), gone AS (
+       DELETE FROM experience_merge_proposals p USING was
+        WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NULL
+     ), given_back AS (
+       UPDATE experience_merge_proposals p SET found_by = $6, answered_by = $7, answered_at = $8::timestamptz
+         FROM was
+        WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NOT NULL
+     ), opened AS (
+       UPDATE experience_merge_proposals p
+          SET answer = NULL, part_id = NULL, answered_by = NULL, answered_at = NULL,
+              answered_by_catalogue = false, answer_statement = NULL, taken_back_at = NOW()
+         FROM was
+        WHERE p.id = was.id AND was.found_by <> 'within'
      )
-     UPDATE experience_merge_proposals p
-        SET answer = NULL, part_id = NULL, answered_by = NULL, answered_at = NULL,
-            answered_by_catalogue = false, answer_statement = NULL, taken_back_at = NOW()
-       FROM was
-      WHERE p.id = was.id
-      RETURNING p.id, p.place_a, p.place_b, was.answer, was.part_id, was.catalogue`,
-    [proposalId, locks.a.id, locks.b.id, TAKEABLE_ANSWERS],
+     SELECT id, answer, part_id, catalogue, found_by FROM was`,
+    [proposalId, locks.a.id, locks.b.id, TAKEABLE_ANSWERS, expected.foundBy,
+      before?.foundBy ?? null, before?.answeredBy ?? null, before?.answeredAt ?? null, expected.answer],
   );
   const row = result.rows[0];
-  return row ? {
-    id: row.id, placeA: row.place_a, placeB: row.place_b, answer: row.answer, partId: row.part_id, catalogue: row.catalogue,
-  } : null;
+  if (!row) return null;
+  return {
+    id: row.id, placeA: locks.a.id, placeB: locks.b.id, answer: row.answer, partId: row.part_id, catalogue: row.catalogue,
+    foundBy: row.found_by, innerId: within?.innerId ?? null, outerId: within?.outerId ?? null,
+  };
+}
+
+/** A *two places* on the pair's names, as a no to lying within replaced it. */
+export interface ReplacedAnswer {
+  foundBy: string;
+  answeredBy: number | null;
+  answeredAt: string;
+}
+
+/**
+ * The sides a no to lying within named, and the answer it replaced, from the
+ * history row that recorded it (#2125).
+ */
+async function refusedPairSides(
+  client: PoolClient, proposalId: number,
+): Promise<{ innerId: number; outerId: number; replaced: ReplacedAnswer | null } | null> {
+  const logged = await client.query<{ inner_id: number; outer_id: number; replaced: ReplacedAnswer | null }>(
+    `SELECT (details->>'innerId')::int AS inner_id, (details->>'outerId')::int AS outer_id, details->'replaced' AS replaced
+       FROM experience_curation_log
+      WHERE action = 'merge_proposal_answered' AND (details->>'proposalId')::int = $1 AND details ? 'innerId'
+      ORDER BY id DESC LIMIT 1`,
+    [proposalId],
+  );
+  const row = logged.rows[0];
+  return row ? { innerId: row.inner_id, outerId: row.outer_id, replaced: row.replaced } : null;
+}
+
+/**
+ * Record a curator's no to one place lying within another (#2125): the pair
+ * answered *two places*, found by the question of lying within, under both
+ * places' locks. A pair a curator answered two places because their names
+ * are alike becomes this answer, since the curator has now said no to the
+ * other question too, and the answer it replaced is answered, for the history
+ * row, so a take-back gives it back; a pair the pass holds open, merged or
+ * answered part of is never within, and is left as it is. Measured as the
+ * pass measures a pair: between the places' pins, with the similarity of
+ * their names. Answers the pair's id, or null where it was left.
+ */
+export async function refuseLiesWithin(
+  client: PoolClient,
+  locks: { inner: LockedExperience; outer: LockedExperience },
+  userId: number,
+): Promise<{ id: number; replaced: ReplacedAnswer | null } | null> {
+  const prior = await client.query<ReplacedAnswer>(
+    `SELECT found_by AS "foundBy", answered_by AS "answeredBy", to_json(answered_at)#>>'{}' AS "answeredAt"
+       FROM experience_merge_proposals
+      WHERE place_a = LEAST($1::int, $2::int) AND place_b = GREATEST($1::int, $2::int)
+        AND answer = 'two' AND found_by <> 'within'`,
+    [locks.inner.id, locks.outer.id],
+  );
+  const result = await client.query<{ id: number }>(
+    `INSERT INTO experience_merge_proposals AS p
+       (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, answer, answered_by, answered_at)
+     SELECT LEAST(i.id, o.id), GREATEST(i.id, o.id),
+            COALESCE(round(ST_Distance(i.pin::geography, o.pin::geography)), 0)::int,
+            similarity(unaccent(lower(i.name)), unaccent(lower(o.name))), false, 0, 'within', 'two', $3, NOW()
+       FROM experiences i, experiences o
+      WHERE i.id = $1 AND o.id = $2
+     ON CONFLICT (place_a, place_b) DO UPDATE
+        SET found_by = 'within', answered_by = EXCLUDED.answered_by, answered_at = EXCLUDED.answered_at
+      WHERE p.answer = 'two' AND p.found_by <> 'within'
+     RETURNING p.id`,
+    [locks.inner.id, locks.outer.id, userId],
+  );
+  const id = result.rows[0]?.id;
+  return id === undefined ? null : { id, replaced: prior.rows[0] ?? null };
 }

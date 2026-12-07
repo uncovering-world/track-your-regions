@@ -610,6 +610,16 @@ export const MergeProposalTakenBack = z.strictObject({
 }).describe("A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it from Wikidata again.");
 export type MergeProposalTakenBack = z.infer<typeof MergeProposalTakenBack>;
 
+export const LiesWithinRefused = z.strictObject({
+  proposalId: z.number().int().describe('The pair the no is recorded on, answered two places, which the history takes back.'),
+  innerId: z.number().int(),
+  outerId: z.number().int(),
+}).describe(
+  'A curator\'s no to a place lying within another (#2125): the pair is two places on that question, and the place no'
+  + ' longer lies within the other until the answer is taken back.',
+);
+export type LiesWithinRefused = z.infer<typeof LiesWithinRefused>;
+
 export const ViewSuggestions = z.strictObject({
   configured: z.boolean().describe('Whether this deployment asks Jev at all. False: no suggestion, nothing else changes.'),
   suggestions: z.array(z.strictObject({

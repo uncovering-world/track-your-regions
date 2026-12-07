@@ -2,7 +2,7 @@
  * Two places near each other with similar names are proposed as one place,
  * and a person answers (#1249, ADR-0046 decisions 2 to 4, ADR-0120).
  *
- * Two rules find a pair (`found_by`). Names alike by trigrams, below; and one
+ * Three rules find a pair (`found_by`). Names alike by trigrams, below; one
  * name's significant words all standing in the other's (#1652), since a short
  * name drowns in a long World Heritage title: Geghard and "Monastery of
  * Geghard and the Upper Azat Valley", 7 m apart, are 0.17 alike. On the
@@ -12,6 +12,15 @@
  * (Tikal, Machu Picchu) and a few two places that share a town's name (the
  * Bremen Roland and Bremen Cathedral), which a curator answers. ADR-0120
  * makes it the third universal signal and records why no guard narrows it.
+ * And two places drawn with one outline, whatever their names (`outline`,
+ * #2125): Castel Sant'Angelo and its national museum, whose outlines hold
+ * each other, are one place, two, or one part of the other, and neither lies
+ * within the other until a curator says which.
+ *
+ * The drain also writes the part records of the *part of* answers it read off
+ * Wikidata (`writeCatalogueParts`, ADR-0225 decision 20) and derives what lies
+ * within what for the places it drained (`refresh_lies_within()`), whose
+ * inputs leave the same marks.
  *
  * An equal Wikidata item never reaches a proposal: a run finds the place its
  * item names before it creates one (ADR-0143), and an item recorded on a place
@@ -66,6 +75,7 @@ import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { partOfNameSql } from '../../db/placeWholes.js';
+import { writeStatementPartRecords } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
 
 /** The reach every place has. */
@@ -257,17 +267,45 @@ export function candidatePairsSql(among: string | null = null): string {
       FROM near n
       JOIN places a ON a.id = n.place_a
       JOIN places b ON b.id = n.place_b
+  ), outlined AS (
+    -- Two places whose own outlines hold each other (lies_within_candidates(), mutual), whatever
+    -- their names: the Roman Forum and the Historic Centre of Rome's component drawn with one polygon.
+    SELECT DISTINCT LEAST(c.inner_id, c.outer_id) AS place_a, GREATEST(c.inner_id, c.outer_id) AS place_b
+      FROM lies_within_candidates(${among === null ? 'NULL::int[]' : among}) c
+      JOIN experiences ea ON ea.id = c.inner_id AND ${pairableSql('ea')} AND ${hasPinSql('ea')}
+      JOIN experiences eb ON eb.id = c.outer_id AND ${pairableSql('eb')} AND ${hasPinSql('eb')}
+     WHERE c.basis = 'mutual'
+  ), outline_pairs AS (
+    SELECT o.place_a, o.place_b,
+           round(ST_Distance(oa.pin::geography, ob.pin::geography))::int AS distance_m,
+           GREATEST(${reachSql('oa')}, ${reachSql('ob')}) AS reach_m,
+           (SELECT max(similarity(an, bn)) FROM unnest(${foldedNamesSql('oa')}) AS an, unnest(${foldedNamesSql('ob')}) AS bn)::real
+             AS name_similarity,
+           EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ka JOIN ${MEMBERSHIPS} kb ON kb.kind_id = ka.kind_id
+                    WHERE ka.experience_id = o.place_a AND kb.experience_id = o.place_b) AS shared_kind
+      FROM outlined o
+      JOIN experiences oa ON oa.id = o.place_a
+      JOIN experiences ob ON ob.id = o.place_b
+  ), asked AS (
+    SELECT m.place_a, m.place_b, m.distance_m, m.reach_m, m.name_similarity, m.exact, m.shared_kind,
+           CASE WHEN m.name_similarity >= ${MIN_SIMILARITY} THEN 'similar' ELSE 'words' END AS found_by,
+           CASE WHEN m.name_similarity >= ${MIN_SIMILARITY} THEN NULL ELSE ${matchedWordsSql('m.a_names', 'm.b_names')} END AS matched_words
+      FROM measured m
+     WHERE (m.name_similarity >= ${MIN_SIMILARITY} OR ${nameWithinSql('m.a_names', 'm.b_names')})
+    UNION ALL
+    -- A pair the names find is asked as the names found it.
+    SELECT o.place_a, o.place_b, o.distance_m, o.reach_m, o.name_similarity, false, o.shared_kind, 'outline', NULL
+      FROM outline_pairs o
+     WHERE NOT EXISTS (SELECT 1 FROM measured m
+                        WHERE m.place_a = o.place_a AND m.place_b = o.place_b
+                          AND (m.name_similarity >= ${MIN_SIMILARITY} OR ${nameWithinSql('m.a_names', 'm.b_names')}))
   )
-  SELECT m.place_a, m.place_b, m.distance_m, m.reach_m, m.name_similarity, m.exact, m.shared_kind,
-         CASE WHEN m.name_similarity >= ${MIN_SIMILARITY} THEN 'similar' ELSE 'words' END AS found_by,
-         CASE WHEN m.name_similarity >= ${MIN_SIMILARITY} THEN NULL ELSE ${matchedWordsSql('m.a_names', 'm.b_names')} END AS matched_words
-    FROM measured m
-   WHERE (m.name_similarity >= ${MIN_SIMILARITY} OR ${nameWithinSql('m.a_names', 'm.b_names')})
-     -- Two places a curator separated are two places (ADR-0144): never proposed as one.
-     AND NOT EXISTS (SELECT 1 FROM experience_separations sep
+  SELECT f.* FROM asked f
+   -- Two places a curator separated are two places (ADR-0144): never proposed as one.
+   WHERE NOT EXISTS (SELECT 1 FROM experience_separations sep
                       WHERE sep.undone_at IS NULL
-                        AND ((sep.original_id = m.place_a AND sep.separated_id = m.place_b)
-                          OR (sep.original_id = m.place_b AND sep.separated_id = m.place_a)))`;
+                        AND ((sep.original_id = f.place_a AND sep.separated_id = f.place_b)
+                          OR (sep.original_id = f.place_b AND sep.separated_id = f.place_a)))`;
 }
 
 /** A proposal as the check lists it, with both places named; the drain writes these rows (`writeProposals`). */
@@ -325,23 +363,26 @@ async function writeProposals(client: PoolClient, among: readonly number[] | nul
  * The open pairs Wikidata answers, with the part it names and the statement
  * that names it (#1991, ADR-0150): one place's item states P361 "part of"
  * toward the other's, or the other's states P527 "has part" toward it, read
- * on each place's items that claim its identity (`place_identifiers`) and on
- * the local subset's best statements. A pair whose statements name both places
- * as the part is asked, as is one with only P276 "location", one with none,
- * one a curator took back, and every pair where the subset is absent. P361 is
- * the statement recorded where both state the one relation.
+ * on the part's items that claim its identity (`place_identifiers`), on every
+ * item the whole carries, since a place made of parts claims none (ADR-0203)
+ * and the Town Hall and Roland on the Marketplace of Bremen, once the Roland
+ * is its part, still names the Town Hall by its P527, and on the local
+ * subset's best statements. A pair whose statements name both places as the
+ * part is asked, as is one with only P276 "location", one with none, one a
+ * curator took back, and every pair where the subset is absent. P361 is the
+ * statement recorded where both state the one relation.
  */
 function wikidataPartsSql(scope: string): string {
   return `
   WITH items AS (
-    SELECT pi.experience_id AS place, pi.value AS item
+    SELECT pi.experience_id AS place, pi.value AS item, pi.claims_identity
       FROM place_identifiers pi
-     WHERE pi.scheme = 'wikidata' AND pi.claims_identity
+     WHERE pi.scheme = 'wikidata'
   ), statements AS (
     SELECT p.id, part.place AS part_id,
            jsonb_build_object('property', c.property, 'subject', c.subject, 'value', c.value_item) AS statement
       FROM experience_merge_proposals p
-      JOIN items part ON part.place IN (p.place_a, p.place_b)
+      JOIN items part ON part.place IN (p.place_a, p.place_b) AND part.claims_identity
       JOIN items whole ON whole.place IN (p.place_a, p.place_b) AND whole.place <> part.place
       JOIN wikidata_claims c
         ON (c.property = 'P361' AND c.subject = part.item AND c.value_item = whole.item)
@@ -389,6 +430,34 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[] |
 }
 
 /**
+ * Write the part each answer of the catalogue names (#2125, ADR-0225 decision
+ * 20): for every pair the pass answered part of from Wikidata among `among`
+ * (null: every pair), the record of the statement it rests on, read again from
+ * the subset by its subject, property and value for the statement's id, in
+ * the whole (`writeStatementPartRecords`), which makes the part. A pair that
+ * holds its record already, one whose statement the subset no longer holds,
+ * and one the curator rules keep apart get none. Answers how many it wrote.
+ */
+async function writeCatalogueParts(client: PoolClient, among: readonly number[] | null): Promise<number> {
+  const scope = among === null ? 'true' : '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
+  const said = await client.query<{ whole_id: number; part_id: number; statement_id: string }>(
+    `SELECT DISTINCT ON (p.id)
+            CASE WHEN p.part_id = p.place_a THEN p.place_b ELSE p.place_a END AS whole_id, p.part_id,
+            regexp_replace(c.statement_id, '^q', 'Q') AS statement_id
+       FROM experience_merge_proposals p
+       JOIN wikidata_claims c
+         ON c.subject = p.answer_statement->>'subject' AND c.property = p.answer_statement->>'property'
+        AND c.value_item = p.answer_statement->>'value'
+      WHERE p.answer = 'part_of' AND p.answered_by_catalogue AND ${scope}
+      ORDER BY p.id, c.rank DESC, c.statement_id`,
+    among === null ? [] : [among],
+  );
+  return writeStatementPartRecords(client, said.rows.map(row => ({
+    wholeId: row.whole_id, partId: row.part_id, statementId: row.statement_id,
+  })));
+}
+
+/**
  * The version of the rule above. Raise it with any change to what pairs two
  * places — a reach, a threshold, a word list, a name the rule reads — and the
  * next drain pairs the whole catalogue under the new rule by itself: the
@@ -398,9 +467,11 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[] |
  * from Wikidata (ADR-0150); 4 pairs a serial site's part like any place
  * (#1250); 5 records the words a containment stands on (#2194), which pairs
  * nothing new and fills `matched_words` on every open pair; 6 measures a pair
- * between the places' pins rather than their stored points (#2652).
+ * between the places' pins rather than their stored points (#2652); 7 asks two
+ * places whose outlines hold each other, writes the part each answer from
+ * Wikidata names, and derives what lies within what (#2125).
  */
-export const PAIRING_RULE_VERSION = 6;
+export const PAIRING_RULE_VERSION = 7;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran
@@ -458,6 +529,10 @@ export async function drainPairing(): Promise<PairingDrain | null> {
     }
     await writeProposals(client, wholeCatalogue ? null : places);
     const fromWikidata = await answerFromWikidata(client, wholeCatalogue ? null : places);
+    await writeCatalogueParts(client, wholeCatalogue ? null : places);
+    // What lies within what, over the same places, once the pairs and parts it
+    // leaves out are written (ADR-0232 decision 6).
+    await client.query('SELECT refresh_lies_within($1::int[])', [wholeCatalogue ? null : places]);
     if (wholeCatalogue) {
       await client.query('UPDATE experience_pairing_rule SET rule_version = $1', [PAIRING_RULE_VERSION]);
     }
