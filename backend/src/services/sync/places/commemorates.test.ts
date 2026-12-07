@@ -77,6 +77,7 @@ const PLAGUE = 'Q133780';
 const WENCESLAS = 'Q196527';
 const REPUBLIC_FOUNDERS = ['Q5152', 'Q2636506', 'Q186185', 'Q328331', 'Q183297'];
 const TREPTOW_MEMORIAL = 'Q48441';
+const WW1 = 'Q361';
 const WW2 = 'Q362';
 const BATTLE_OF_BERLIN = 'Q154182';
 const HIROSHIMA_PEACE_MEMORIAL = 'Q231140';
@@ -348,9 +349,11 @@ describe('the categories that name a subject', () => {
 
   it('reads X off the categories of what a memorial concerns, a class among them that the reading then takes for nobody', () => {
     const filed = ['Monuments and memorials related to Napoleonic Wars', 'Warsaw Uprising monuments and memorials',
-      'World War I memorials in New Zealand', 'Military monuments and memorials', 'Monuments and memorials in Warsaw'];
+      'World War I memorials in New Zealand', 'Military monuments and memorials', 'Monuments and memorials in Warsaw',
+      // Pobednik, with no place after the event (#2707).
+      'Balkan Wars memorials', 'Monuments and memorials'];
     expect([...new Set(CONCERNING_CATEGORIES.flatMap((pattern) => categoryTitles(filed, pattern)))])
-      .toEqual(['Napoleonic Wars', 'Warsaw Uprising', 'Military', 'World War I']);
+      .toEqual(['Napoleonic Wars', 'Warsaw Uprising', 'Military', 'World War I', 'Balkan Wars']);
   });
 
   it('takes a category of what a memorial concerns only where it names a person or an event', () => {
@@ -359,6 +362,35 @@ describe('the categories that name a subject', () => {
     expect(subjectsOfPlace(claims(), filedAs({ concerning: [military] }), kinds, ARTICLES)).toBeNull();
     expect(subjectsOfPlace(claims(), filedAs({ concerning: [military, TRAFALGAR] }), kinds, ARTICLES)?.subjects.map((s) => s.item))
       .toEqual([TRAFALGAR]);
+  });
+
+  describe('a war a category names that began after the place did (#2707)', () => {
+    const kinds = new Map([...KINDS, [WW1, { ...event('World War I'), war: true, span: { from: 19140728, to: 19181111 } }]]);
+    const read = (began: number | undefined, concerning: string[], over: Partial<SubjectClaims> = {}) =>
+      subjectsOfPlace(claims({ ...(began === undefined ? {} : { began }), ...over }), filedAs({ concerning }), kinds, ARTICLES)
+        ?.subjects.map((s) => s.item) ?? null;
+
+    it('is no dedication where it is all the category names, and the later steps answer', () => {
+      // The Neue Wache, a guardhouse of 1816, and the Congress Column of 1850, under World War I memorials.
+      expect(read(1816, [WW1])).toBeNull();
+      expect(read(1850, [WW1])).toBeNull();
+      expect(read(1850, [WW1], { namedAfter: [NELSON] })).toEqual([NELSON]);
+    });
+
+    it('extends the war the place was raised for, which keeps both', () => {
+      // The Shrine of Remembrance, begun in 1918, and the National War Memorial in Wellington, 1932, were rededicated to World War II.
+      expect(read(1918, [WW1, WW2])).toEqual([WW1, WW2]);
+      expect(read(1932, [WW1, WW2])).toEqual([WW1, WW2]);
+    });
+
+    it('stands where the place began after the war, in its year, or where Wikidata does not say when it began', () => {
+      // The Air Forces Memorial at Runnymede, 1953; the Australian War Memorial, 1941, reads World War I alone as before.
+      expect(read(1953, [WW2])).toEqual([WW2]);
+      expect(read(1941, [WW1])).toEqual([WW1]);
+      expect(read(1939, [WW2])).toEqual([WW2]);
+      // The Möltenort U-Boat Memorial states no inception.
+      expect(read(undefined, [WW1, WW2])).toEqual([WW1, WW2]);
+    });
   });
 
   it('reads no class of people English Wikipedia writes with a small letter', () => {
@@ -604,13 +636,16 @@ describe('the live twins', () => {
   beforeEach(() => { vi.clearAllMocks(); });
   const entity = (qid: string) => ({ value: `http://www.wikidata.org/entity/${qid}` });
 
-  it('read the five statements of each place, by item where the answer has no statement order', async () => {
+  it('read the five statements and the inception of each place, by item where the answer has no statement order', async () => {
     const sparql = vi.fn<SparqlFn>(async () => [
       { e: entity(NELSONS_COLUMN), depicts: entity(TRAFALGAR) },
       { e: entity(NELSONS_COLUMN), depicts: entity(NELSON) },
       { e: entity(LINCOLN_MEMORIAL), commemorates: entity(LINCOLN), st: { value: 'http://www.wikidata.org/entity/statement/Q213559-0A1B2C3D-0000-4000-8000-000000000001' } },
       { e: entity(LINCOLN_MEMORIAL), commemorates: entity(LINCOLN), st: { value: 'http://www.wikidata.org/entity/statement/Q213559-0A1B2C3D-0000-4000-8000-00000000000F' } },
       { e: entity(ALEXANDER_COLUMN), namesake: entity(ALEXANDER_I) },
+      // Two inceptions: the place began in the earlier year (#2707).
+      { e: entity(ALEXANDER_COLUMN), inception: { value: '1834-08-30T00:00:00Z' } },
+      { e: entity(ALEXANDER_COLUMN), inception: { value: '1830-01-01T00:00:00Z' } },
       { e: entity(HERMANNSDENKMAL), subject: entity(ARMINIUS) },
       { e: entity(HIROSHIMA_PEACE_MEMORIAL), happened: entity(BOMBING_OF_HIROSHIMA) },
     ]);
@@ -620,6 +655,8 @@ describe('the live twins', () => {
     expect(answer.get(LINCOLN_MEMORIAL)?.commemorates).toEqual([LINCOLN]);
     expect(answer.get(LINCOLN_MEMORIAL)?.statements).toEqual({ P547: { [LINCOLN]: LINCOLN_STATEMENT } });
     expect(answer.get(ALEXANDER_COLUMN)?.namedAfter).toEqual([ALEXANDER_I]);
+    expect(answer.get(ALEXANDER_COLUMN)?.began).toBe(1830);
+    expect(answer.get(NELSONS_COLUMN)?.began).toBeUndefined();
     expect(answer.get(HERMANNSDENKMAL)?.mainSubjects).toEqual([ARMINIUS]);
     expect(answer.get(HIROSHIMA_PEACE_MEMORIAL)?.significantEvents).toEqual([BOMBING_OF_HIROSHIMA]);
     expect(answer.get(NELSONS_COLUMN)?.roles).toBeUndefined();

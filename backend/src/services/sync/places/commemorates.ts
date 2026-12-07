@@ -23,8 +23,8 @@
  * 6. `P180` *depicts*, a person only: Nelson's Column → Horatio Nelson, and
  *    not the lions or the battles on its plinth.
  * 7. The lead of the place's English Wikipedia article, where two language
- *    models name the same linked article as whom or what the place was raised
- *    for, a person, an occurrence or a group (`leadDedication.ts`, #2472):
+ *    models name the same linked article as whom or what the place
+ *    commemorates today, a person, an occurrence or a group (`leadDedication.ts`, #2472):
  *    the Shaheed Minar in Dhaka → the Bengali language movement; where that
  *    names none or there is none, the lead of its article in its country's
  *    language (`ownLanguage.ts`, #2491): the Democracy Monument → the Siamese
@@ -32,11 +32,14 @@
  *    has both models' keys.
  *
  * Step 2 also reads English Wikipedia's *Monuments and memorials related to X*
- * or *concerning X*, *X monuments and memorials* and *X memorials in Y*, X a
- * person or an event there, since those titles also name classes (*Military
- * monuments and memorials*): the National Monument of Scotland → the
- * Napoleonic Wars, Mamayev Kurgan (*World War II memorials in Russia*) →
- * World War II, which its lead then narrows to the Battle of Stalingrad.
+ * or *concerning X*, *X monuments and memorials*, *X memorials in Y* and
+ * *X memorials*, X a person or an event there, since those titles also name
+ * classes (*Military monuments and memorials*): the National Monument of
+ * Scotland → the Napoleonic Wars, Mamayev Kurgan (*World War II memorials in
+ * Russia*) → World War II, which its lead then narrows to the Battle of
+ * Stalingrad. A war a category names that began after the place did stands
+ * only beside one the place began after (#2707, ADR-0245 decision 3,
+ * `readingOfPlace`).
  * A category names only the people English Wikipedia has one for, so where
  * step 3 or 4 names everyone step 2 named and more, that statement answers
  * instead (`widenedCategory`, #2456): the Marx-Engels-Forum is filed under
@@ -100,6 +103,7 @@ import {
 } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import { CLASSICAL_MYTHOLOGY_CLASSES } from '../publicArt/classes.js';
+import { yearOfLiteral } from '../publicArt/queries.js';
 import { CLAIM_PROPERTIES, withStatement, type SubjectProperty } from './subjectStatements.js';
 import { DEITY, FIGURE_CLASSES, GROUP_CLASSES, OCCURRENCE, spanOf, subsetSubjectClaims, subsetSubjectKinds, WAR } from '../subset/commemorates.js';
 import { articleUrl } from '../subset/values.js';
@@ -140,10 +144,16 @@ export interface SubjectClaims {
    * item (`Q…$…`): where a subject was read, kept on its row (#2650).
    */
   statements?: Partial<Record<SubjectProperty, Record<string, string>>>;
+  /**
+   * The year the place began, its earliest `P571` *inception*, where Wikidata
+   * says: a war or an event a category names that began after it is no
+   * dedication the place was raised with (#2707).
+   */
+  began?: number;
 }
 
 /** The claims that list items, each read from a column of the live answer. */
-export type ClaimList = Exclude<keyof SubjectClaims, 'roles' | 'statements'>;
+export type ClaimList = Exclude<keyof SubjectClaims, 'roles' | 'statements' | 'began'>;
 
 
 /** What a value is: its label, whether it is a person or an event, and whether it is a holy figure. */
@@ -253,7 +263,7 @@ export const MEMORIALS_CATEGORY = /^(?:Monuments and memorials|Memorials|Monumen
 /**
  * Categories that name what a memorial concerns, X captured: *Monuments and
  * memorials related to the Napoleonic Wars*, *Warsaw Uprising monuments and
- * memorials*, *World War I memorials in New Zealand*. They name classes too
+ * memorials*, *World War I memorials in New Zealand*, *Balkan Wars memorials*. They name classes too
  * (*Military monuments and memorials*), so X counts only where it is a person
  * or an event.
  */
@@ -262,6 +272,8 @@ export const CONCERNING_CATEGORIES: readonly RegExp[] = [
   /^(?:The )?(\p{Lu}.*?) monuments and memorials$/u,
   // Not *Monuments and memorials in Warsaw*, which says where and not what.
   /^(?:The )?(?!Monuments and memorials )(\p{Lu}.*?) (?:monuments and memorials|memorials) in \p{Lu}.*$/u,
+  // *Balkan Wars memorials*, with no place after it (#2707).
+  /^(?:The )?(?!Monuments and )(\p{Lu}.*?)(?<! monuments and) memorials$/u,
 ];
 
 /**
@@ -327,6 +339,23 @@ function subjectsOfStep(
   return { dedicated, holy };
 }
 
+/** The year a war or an event began, where Wikidata says; a span's ends are days, YYYYMMDD, negative before the common era. */
+function yearBegun(kind: SubjectKind | undefined): number | null {
+  return kind?.span && (kind.event || kind.occurrence) ? Math.trunc(kind.span.from / 10000) : null;
+}
+
+/** Whether a war or an event began in a year after `began`, the place's own; false where either is not known. */
+function laterThan(kind: SubjectKind, began: number | undefined): boolean {
+  const year = yearBegun(kind);
+  return began !== undefined && year !== null && year > began;
+}
+
+/** Whether a war or an event began in the place's year `began` or before it; false where either is not known. */
+function earlierThan(kind: SubjectKind | undefined, began: number | undefined): boolean {
+  const year = yearBegun(kind);
+  return began !== undefined && year !== null && year <= began;
+}
+
 /** The statement steps that may widen a category's reading (#2456). */
 const WIDENING_STEPS: ReadonlySet<CommemorationStep> = new Set<CommemorationStep>(['main-subject', 'named-after']);
 
@@ -365,9 +394,19 @@ export function readingOfPlace(
   articles: ReadonlyMap<string, string>,
   placeName?: string,
 ): PlaceReading {
+  // A war or an event a category names that began after the place did is a
+  // later dedication, which may not stand today (#2707): the Congress Column,
+  // raised in 1850 for the National Congress, is filed under World War I
+  // memorials for the tomb at its foot. Where the category also names one the
+  // place began after, the place was raised for that one and the later one
+  // extends it: the Shrine of Remembrance, begun in 1918, commemorates World
+  // War I and World War II. Where a later one is all it names, the later steps
+  // and the lead answer.
+  const raisedFor = [...filed.memorials, ...filed.concerning].some((item) => earlierThan(kinds.get(item), claims.began));
+  const before = (accepts: Accepts): Accepts => (kind) => accepts(kind) && (raisedFor || !laterThan(kind, claims.began));
   const steps: readonly Step[] = [
     ['commemorates', [[claims.commemorates, anyone]], asFound],
-    ['memorials-category', [[filed.memorials, anyone], [filed.concerning, humanOrEvent]], asFound],
+    ['memorials-category', [[filed.memorials, before(anyone)], [filed.concerning, before(humanOrEvent)]], asFound],
     ['main-subject', [[claims.mainSubjects, humanEventOrHoly]], asFound],
     ['named-after', [[claims.namedAfter, humanOrEvent]], asFound],
     ['statues-category', [[filed.statues, anyone]], (found) => (filed.statueCategories > 1 ? { dedicated: [], holy: [] } : found)],
@@ -444,13 +483,14 @@ export async function fetchSubjectClaims(sparql: SparqlFn, qids: string[]): Prom
   const out = new Map<string, SubjectClaims>();
   for (const batch of chunk(qids, BATCH)) {
     const rows = await sparql(`
-      SELECT ?e ?st ?commemorates ?subject ?namesake ?depicts ?happened ?shown ?role ?roleLabel WHERE {
+      SELECT ?e ?st ?commemorates ?subject ?namesake ?depicts ?happened ?inception ?shown ?role ?roleLabel WHERE {
         VALUES ?e { ${values(batch)} }
         { ?e p:P547 ?st . ?st a wikibase:BestRank ; ps:P547 ?commemorates }
         UNION { ?e p:P921 ?st . ?st a wikibase:BestRank ; ps:P921 ?subject }
         UNION { ?e p:P138 ?st . ?st a wikibase:BestRank ; ps:P138 ?namesake }
         UNION { ?e p:P180 ?st . ?st a wikibase:BestRank ; ps:P180 ?depicts }
         UNION { ?e p:P793 ?st . ?st a wikibase:BestRank ; ps:P793 ?happened }
+        UNION { ?e p:P571 ?st . ?st a wikibase:BestRank ; ps:P571 ?inception }
         UNION {
           ?e p:P180 ?statement . ?statement a wikibase:BestRank ; ps:P180 ?shown ; pq:P3831 ?role .
           ?role rdfs:label ?roleLabel . FILTER(LANG(?roleLabel) = "en")
@@ -461,6 +501,8 @@ export async function fetchSubjectClaims(sparql: SparqlFn, qids: string[]): Prom
       if (!isQid(qid)) continue;
       const claims = out.get(qid) ?? { commemorates: [], mainSubjects: [], namedAfter: [], depicts: [], significantEvents: [] };
       addClaim(claims, row);
+      const began = yearOfLiteral(row.inception?.value);
+      if (began !== null && (claims.began === undefined || began < claims.began)) claims.began = began;
       out.set(qid, claims);
     }
   }
