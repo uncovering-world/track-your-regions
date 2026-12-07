@@ -187,7 +187,7 @@ describe('the question a model is asked', () => {
     const named = (link: string) => ({ ask: vi.fn(async () => ({ stated: true, link, subject_text: '', year: '', evidence: '' })), logUsage: vi.fn(async () => undefined) });
     const store = memoryStore();
     const { readings } = await read({ models: [{ model: 'a', ...named(offered[1]) }, { model: 'b', ...named(offered[1]) }], store }, new Map(), leads);
-    expect(store.rows.get('Shaheed Minar, Dhaka|a')).toEqual({ revid: 9, link: 'Fundación "la Caixa"' });
+    expect(store.rows.get('Shaheed Minar, Dhaka|a today')).toEqual({ revid: 9, link: 'Fundación "la Caixa"' });
     // The foundation is no item of `ITEMS`, so it names nobody; the answer itself was read and kept.
     expect(readings.size).toBe(0);
   });
@@ -246,7 +246,7 @@ describe('reading the dedications of a run', () => {
     });
     expect(readings.get(ARCH_OF_TRAJAN)?.commemorates).toMatchObject({ via: 'lead', subjects: [{ item: TRAJAN }] });
     // Each answer is kept with the revision it read, and the pass logs each model's usage once.
-    expect(reader.store.keep).toHaveBeenCalledWith('enwiki', 'Shaheed Minar, Dhaka', 'gpt-5-mini', { revid: 1356230814, link: 'Bengali language movement' });
+    expect(reader.store.keep).toHaveBeenCalledWith('enwiki', 'Shaheed Minar, Dhaka', 'gpt-5-mini today', { revid: 1356230814, link: 'Bengali language movement' });
     for (const m of reader.models) expect(m.logUsage).toHaveBeenCalledTimes(1);
   });
 
@@ -286,10 +286,10 @@ describe('reading the dedications of a run', () => {
   it('asks no model again about a lead whose revision it has answered, and asks again once the lead changed', async () => {
     const store = memoryStore({
       'Shaheed Minar, Dhaka': {
-        'claude-haiku-5-5': { revid: 1356230814, link: 'Bengali language movement' },
-        'gpt-5-mini': { revid: 1356230814, link: 'Bengali language movement' },
+        'claude-haiku-5-5 today': { revid: 1356230814, link: 'Bengali language movement' },
+        'gpt-5-mini today': { revid: 1356230814, link: 'Bengali language movement' },
       },
-      'Arch of Trajan (Benevento)': { 'claude-haiku-5-5': { revid: 1200000000, link: null }, 'gpt-5-mini': { revid: 1300000000, link: 'Trajan' } },
+      'Arch of Trajan (Benevento)': { 'claude-haiku-5-5 today': { revid: 1200000000, link: null }, 'gpt-5-mini today': { revid: 1300000000, link: 'Trajan' } },
     });
     const reader = { models: agreeing(), store };
     const { readings } = await read(reader);
@@ -299,7 +299,7 @@ describe('reading the dedications of a run', () => {
     expect(reader.models[0].ask).toHaveBeenCalledTimes(1);
     expect(vi.mocked(reader.models[0].ask).mock.calls[0][0].user).toContain('Place: <<<Arch of Trajan>>>');
     expect(reader.models[1].ask).not.toHaveBeenCalled();
-    expect(store.rows.get('Arch of Trajan (Benevento)|claude-haiku-5-5')).toEqual({ revid: 1300000000, link: 'Trajan' });
+    expect(store.rows.get('Arch of Trajan (Benevento)|claude-haiku-5-5 today')).toEqual({ revid: 1300000000, link: 'Trajan' });
   });
 
   it('keeps no answer it could not read, so the next pass asks again', async () => {
@@ -308,8 +308,8 @@ describe('reading the dedications of a run', () => {
     const store = memoryStore();
     const { readings } = await read({ models: [claude, openai], store });
     expect(readings.size).toBe(0);
-    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini')).toBe(false);
-    expect(store.rows.get('Shaheed Minar, Dhaka|claude-haiku-5-5')).toEqual({ revid: 1356230814, link: 'Bengali language movement' });
+    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini today')).toBe(false);
+    expect(store.rows.get('Shaheed Minar, Dhaka|claude-haiku-5-5 today')).toEqual({ revid: 1356230814, link: 'Bengali language movement' });
   });
 
   it('keeps no answer naming a link the lead does not have, so the next pass asks again', async () => {
@@ -318,7 +318,7 @@ describe('reading the dedications of a run', () => {
     const store = memoryStore();
     const { readings } = await read({ models: [claude, openai], store });
     expect(readings.size).toBe(0);
-    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini')).toBe(false);
+    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini today')).toBe(false);
   });
 
   it('names nothing where the link both name is the place itself', async () => {
@@ -363,7 +363,7 @@ describe('reading the dedications of a run', () => {
     expect(readings.has(SHAHEED_MINAR)).toBe(false);
     // Unread, not read as naming nobody: the run leaves the place's line as it is.
     expect([...unread]).toEqual([SHAHEED_MINAR]);
-    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini')).toBe(false);
+    expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini today')).toBe(false);
     expect(readings.get(ARCH_OF_TRAJAN)?.commemorates?.subjects[0].item).toBe(TRAJAN);
     // The Shaheed Minar's English lead is asked again next pass before any other edition is (#2491).
     expect(data.ownArticles).not.toHaveBeenCalled();
@@ -380,16 +380,16 @@ describe('a model that cannot be asked about a lead', () => {
   const gpt = () => model('gpt-5-mini', { 'Shaheed Minar': 'Bengali language movement', 'Arch of Trajan': 'Benevento' });
 
   it('stands by its answer about the lead\'s last revision where the other model names the same link, and keeps nothing new', async () => {
-    const store = memoryStore({ 'Shaheed Minar, Dhaka': { 'claude-haiku-5-5': { revid: 1300000000, link: 'Bengali language movement' } } });
+    const store = memoryStore({ 'Shaheed Minar, Dhaka': { 'claude-haiku-5-5 today': { revid: 1300000000, link: 'Bengali language movement' } } });
     const { readings, unread } = await read({ models: [refused(), gpt()], store }, new Map(), { 'Shaheed Minar, Dhaka': LEADS['Shaheed Minar, Dhaka'] });
     expect(readings.get(SHAHEED_MINAR)?.commemorates).toMatchObject({ via: 'lead', subjects: [{ item: LANGUAGE_MOVEMENT }] });
     expect(unread.size).toBe(0);
     // Its last answer is not filed under the revision it never read: the next pass asks it again.
-    expect(store.rows.get('Shaheed Minar, Dhaka|claude-haiku-5-5')).toEqual({ revid: 1300000000, link: 'Bengali language movement' });
+    expect(store.rows.get('Shaheed Minar, Dhaka|claude-haiku-5-5 today')).toEqual({ revid: 1300000000, link: 'Bengali language movement' });
   });
 
   it('leaves the lead unread where its last answer and the other model differ, or where it has none', async () => {
-    const store = memoryStore({ 'Arch of Trajan (Benevento)': { 'claude-haiku-5-5': { revid: 1200000000, link: 'Trajan' } } });
+    const store = memoryStore({ 'Arch of Trajan (Benevento)': { 'claude-haiku-5-5 today': { revid: 1200000000, link: 'Trajan' } } });
     const { readings, unread } = await read({ models: [refused(), gpt()], store });
     expect(readings.size).toBe(0);
     expect([...unread].sort()).toEqual([ARCH_OF_TRAJAN, SHAHEED_MINAR].sort());
@@ -407,8 +407,8 @@ describe('a lead the two models read differently (#2692)', () => {
   const open: SubjectGate = { ...gated, held: false };
   const agreedEarlier = () => memoryStore({
     'Shaheed Minar, Dhaka': {
-      'claude-haiku-5-5': { revid: 1300000000, link: 'Bengali language movement' },
-      'gpt-5-mini': { revid: 1300000000, link: 'Bengali language movement' },
+      'claude-haiku-5-5 today': { revid: 1300000000, link: 'Bengali language movement' },
+      'gpt-5-mini today': { revid: 1300000000, link: 'Bengali language movement' },
     },
   });
   // Its lead now stands at a later revision (`LEADS`).
@@ -487,7 +487,7 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
       expect(vi.mocked(m.ask).mock.calls.find(([q]) => q.user.includes('Monument to Peter the Great'))?.[0].user)
         .toContain('Language of the lead: <<<Russian (ru)>>>');
     }
-    expect(reader.store.keep).toHaveBeenCalledWith('ruwiki', PETER_OWN.title, 'gpt-5-mini', { revid: 21, link: 'Пётр I' });
+    expect(reader.store.keep).toHaveBeenCalledWith('ruwiki', PETER_OWN.title, 'gpt-5-mini today', { revid: 21, link: 'Пётр I' });
     expect(reader.store.kept).toHaveBeenCalledWith('ruwiki', [PETER_OWN.title]);
   });
 
@@ -499,7 +499,7 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
       via: 'lead', subjects: [{ item: SIAMESE_REVOLUTION, label: 'Siamese revolution of 1932', articleUrl: null }],
     });
     // The English lead was asked about first, and its "none" kept under English Wikipedia.
-    expect(reader.store.keep).toHaveBeenCalledWith('enwiki', 'Democracy Monument', 'gpt-5-mini', { revid: 11, link: null });
+    expect(reader.store.keep).toHaveBeenCalledWith('enwiki', 'Democracy Monument', 'gpt-5-mini today', { revid: 11, link: null });
   });
 
   it('reads the Thai lead where the models read the English one differently, and leaves the place unread where the Thai lead names nobody (#2692)', async () => {
@@ -558,11 +558,11 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
 
   it('keeps the answers of each edition apart: an English answer about a title does not stand for another edition\'s', async () => {
     // Kept for the English article of the same title at the same revision, it is not the Russian lead's answer.
-    const store = memoryStore({ [PETER_OWN.title]: { 'claude-haiku-5-5': { revid: 21, link: null }, 'gpt-5-mini': { revid: 21, link: null } } });
+    const store = memoryStore({ [PETER_OWN.title]: { 'claude-haiku-5-5 today': { revid: 21, link: null }, 'gpt-5-mini today': { revid: 21, link: null } } });
     const reader = { models: agreeing(), store };
     const { readings } = await readOwn(reader, { [PETER_MONUMENT]: PETER_OWN });
     expect(readings.get(PETER_MONUMENT)?.commemorates?.subjects[0].item).toBe(PETER);
-    expect(store.rows.get(`ruwiki:${PETER_OWN.title}|claude-haiku-5-5`)).toEqual({ revid: 21, link: 'Пётр I' });
+    expect(store.rows.get(`ruwiki:${PETER_OWN.title}|claude-haiku-5-5 today`)).toEqual({ revid: 21, link: 'Пётр I' });
   });
 
   it('names nothing where both name a link that is no person, occurrence or group', async () => {
