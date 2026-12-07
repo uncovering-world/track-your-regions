@@ -5,8 +5,9 @@
  * and a drawing can be wrong on the ground: a statue pinned inside a temple
  * complex's outline that stands outside its walls. The no keeps the pair from
  * being derived again until it is taken back from the place's history.
- * Loaded only for a curator (`LiesWithinLines`), so a visitor's card carries
- * none of it.
+ * Loaded only where the read says the caller may give the no, a curator
+ * whose scope reaches both places (`LiesWithinLines`), so a visitor's card
+ * and a curator's outside that scope carry none of it.
  */
 
 import { Alert, Box, Button, Typography } from '@mui/material';

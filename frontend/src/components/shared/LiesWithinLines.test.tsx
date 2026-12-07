@@ -1,19 +1,24 @@
 /**
  * What lies within what, on a place's card (#2125): the Alexander Column
  * stands on Palace Square, the square lists the column, Museum Island lists
- * what stands within it, and a place in nothing says nothing.
+ * what stands within it, and a place in nothing says nothing. A curator's no
+ * to the line shows only where the read says the caller may give it (#2842).
  */
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isCurator: false }) }));
+vi.mock('./NotWithinButton', () => ({
+  default: ({ outer }: { outer: { name: string } }) => <button type="button">Not within {outer.name}</button>,
+}));
 vi.mock('./PlaceLink', () => ({ PlaceLink: ({ place }: { place: { name: string } }) => <a href="#place">{place.name}</a> }));
 
 import { CountedFromCaption, LiesWithinLines } from './LiesWithinLines';
 
-const SQUARE = { id: 41138, name: 'Palace Square', square: true, basis: 'point' as const, kind_id: 9, regions: [] };
-const CENTRE = { id: 40241, name: 'Historic Centre of Saint Petersburg', square: false, basis: 'point' as const, kind_id: 1, regions: [] };
+const SQUARE = { id: 41138, name: 'Palace Square', square: true, basis: 'point' as const, kind_id: 9, regions: [], may_refuse: false };
+const CENTRE = {
+  id: 40241, name: 'Historic Centre of Saint Petersburg', square: false, basis: 'point' as const, kind_id: 1, regions: [], may_refuse: false,
+};
 
 describe('the lines about what lies within what', () => {
   it('says the column stands on the square, naming the smallest place it is in', () => {
@@ -35,6 +40,13 @@ describe('the lines about what lies within what', () => {
     rerender(<LiesWithinLines details={{ id: 1, lies_within: [], holds_within: [gallery, column], square: false }} />);
     expect(container).toHaveTextContent(/^Within it: James-Simon-Galerie, Alexander Column$/);
     expect(screen.getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('offers the no only where the caller may give it: a curator outside one of the two places sees none', async () => {
+    const { rerender } = render(<LiesWithinLines details={{ id: 1, lies_within: [SQUARE], holds_within: [], square: false }} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    rerender(<LiesWithinLines details={{ id: 1, lies_within: [{ ...SQUARE, may_refuse: true }], holds_within: [], square: false }} />);
+    expect(await screen.findByRole('button', { name: 'Not within Palace Square' })).toBeInTheDocument();
   });
 
   it("draws nothing for a place in nothing, as the Children's Peace Monument", () => {

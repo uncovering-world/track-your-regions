@@ -13,7 +13,7 @@ vi.mock('../../api/curation', () => ({ refuseLiesWithin: vi.fn().mockResolvedVal
 import { refuseLiesWithin } from '../../api/curation';
 import NotWithinButton from './NotWithinButton';
 
-const SQUARE = { id: 41138, name: 'Palace Square', square: true, basis: 'point' as const, kind_id: 9, regions: [] };
+const SQUARE = { id: 41138, name: 'Palace Square', square: true, basis: 'point' as const, kind_id: 9, regions: [], may_refuse: true };
 
 describe("a curator's no to lying within", () => {
   it('says how the place lies in the other, and records the no for that pair', async () => {

@@ -7,24 +7,24 @@
  * names the smallest, which is the one a traveller would say: the column
  * stands on the square, which is in the Historic Centre of Saint Petersburg.
  * A place within another is no part of it and counts in no "k of N".
+ * The curator's no to the line shows only where the read says the caller may
+ * give it, a scope over both places (`may_refuse`, #2842).
  */
 
 import { Typography } from '@mui/material';
 import { Fragment } from 'react';
 import type { ExperienceDetail } from '../../api/experiences';
-import { useAuth } from '../../hooks/useAuth';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from './ChunkBoundary';
 import { PlaceLink } from './PlaceLink';
 
-// A curator's no to the line, loaded only for a curator (#2125), behind the boundary that offers a
-// reload when a deployment has replaced its file.
+// A curator's no to the line, loaded only where the caller may give it (#2125, #2842), behind the
+// boundary that offers a reload when a deployment has replaced its file.
 const NotWithinButton = lazyChunk(() => import('./NotWithinButton'));
 
 type Details = Pick<ExperienceDetail, 'id' | 'lies_within' | 'holds_within' | 'square'>;
 
 export function LiesWithinLines({ details, mb = 1.5 }: { details: Details | undefined; mb?: number }) {
-  const { isCurator } = useAuth();
   if (!details) return null;
   const outer = details.lies_within[0];
   const inner = details.holds_within;
@@ -35,7 +35,7 @@ export function LiesWithinLines({ details, mb = 1.5 }: { details: Details | unde
           {outer.square ? 'Stands on' : 'Within'} <PlaceLink place={outer} />
         </Typography>
       )}
-      {outer && isCurator && (
+      {outer?.may_refuse && (
         <ChunkBoundary>
           <NotWithinButton placeId={details.id} outer={outer} />
         </ChunkBoundary>
