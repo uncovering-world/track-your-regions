@@ -51,6 +51,17 @@ export type DateSpan = (typeof DATE_SPANS)[number];
  * in Seoul closed as a museum on 31 August 2016.
  */
 export const PLACE_ENDINGS = ['destroyed', 'demolished', 'removed', 'collapsed', 'closed'] as const;
+
+/**
+ * How a place's listing ended (`record_listings.ending`). On a list kept
+ * outside the catalogue: the list struck it off (`delisted`, Liverpool, 2021),
+ * or it stopped giving the place under its own entry, which another took in
+ * (`dropped`, Château de Chambord, inside the Loire Valley since 2000, #2838).
+ * On any other kind every ended listing is `dropped`, the record's removal,
+ * with no other entry behind it.
+ */
+export const LISTING_ENDINGS = ['delisted', 'dropped'] as const;
+export type ListingEnding = (typeof LISTING_ENDINGS)[number];
 export type PlaceEnding = (typeof PLACE_ENDINGS)[number];
 
 /** The ending a membership's own standing period ends with: what ended is the museum, not the building. */

@@ -2198,7 +2198,7 @@ export const ExperienceSearchResultNoLongerCause = {
 } as const;
 
 /**
- * How it stopped standing, where its source says; null on a delisting.
+ * How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it.
  */
 export type ExperienceSearchResultNoLongerEnding = typeof ExperienceSearchResultNoLongerEnding[keyof typeof ExperienceSearchResultNoLongerEnding] | null;
 
@@ -2209,6 +2209,8 @@ export const ExperienceSearchResultNoLongerEnding = {
   removed: 'removed',
   collapsed: 'collapsed',
   closed: 'closed',
+  delisted: 'delisted',
+  dropped: 'dropped',
 } as const;
 
 /**
@@ -2264,7 +2266,7 @@ export type ExperienceSearchResultNoLongerUntil = {
 export type ExperienceSearchResultNoLonger = {
   /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
   cause: ExperienceSearchResultNoLongerCause;
-  /** How it stopped standing, where its source says; null on a delisting. */
+  /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
   ending: ExperienceSearchResultNoLongerEnding;
   /** When it ended, to its precision; null where that is not known. */
   until: ExperienceSearchResultNoLongerUntil;
@@ -2691,7 +2693,7 @@ export const NoLongerMarkCause = {
 } as const;
 
 /**
- * How it stopped standing, where its source says; null on a delisting.
+ * How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it.
  */
 export type NoLongerMarkEnding = typeof NoLongerMarkEnding[keyof typeof NoLongerMarkEnding] | null;
 
@@ -2702,6 +2704,8 @@ export const NoLongerMarkEnding = {
   removed: 'removed',
   collapsed: 'collapsed',
   closed: 'closed',
+  delisted: 'delisted',
+  dropped: 'dropped',
 } as const;
 
 /**
@@ -2739,7 +2743,7 @@ export type NoLongerMarkUntil = {
 export interface NoLongerMark {
   /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
   cause: NoLongerMarkCause;
-  /** How it stopped standing, where its source says; null on a delisting. */
+  /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
   ending: NoLongerMarkEnding;
   /** When it ended, to its precision; null where that is not known. */
   until: NoLongerMarkUntil;

@@ -12,7 +12,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
-import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { MAKER_ROLES } from '@tyr/shared/makers';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
@@ -418,7 +418,12 @@ export const NoLongerMark = z.strictObject({
     + ' stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on'
     + ' the World Heritage List). The place\'s end wins over the kind\'s, and either over a delisting.',
   ),
-  ending: z.enum(PLACE_ENDINGS).nullable().describe('How it stopped standing, where its source says; null on a delisting.'),
+  ending: z.enum([...PLACE_ENDINGS, ...LISTING_ENDINGS]).nullable().describe(
+    'How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue'
+    + ' (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`:'
+    + ' Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`,'
+    + ' the record\'s removal, with no other entry behind it.',
+  ),
   until: EndDay.nullable().describe('When it ended, to its precision; null where that is not known.'),
   tickable: z.boolean().describe(
     'Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter\'s'
