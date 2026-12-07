@@ -9,13 +9,15 @@
  * handler and passes no limiter.
  */
 
-import { defineRoute, NO_BODY } from '../api/route.js';
+import { defineRoute } from '../api/route.js';
 import { MyAccount, MyPreferences } from '../api/responses/auth.js';
 import {
   ExperienceVisitMarked,
   ExperienceVisitUnmarked,
   PlacesMarked,
   PlacesUnmarked,
+  RegionVisitMarked,
+  RegionVisitUnmarked,
   TreasureViewMarked,
   TreasureViewUnmarked,
   TripRemoved,
@@ -23,7 +25,6 @@ import {
   TripsDated,
   ViewedTreasureIds,
   VisitedExperienceIds,
-  VisitedRegion,
   VisitedRegions,
   VisitsRestored,
   VisitTrips,
@@ -45,7 +46,6 @@ import {
 import { getMyAccount } from '../controllers/user/myAccount.js';
 import { getMyPreferences, setMyPreferences } from '../controllers/user/myPreferences.js';
 import {
-  getVisitedRegions,
   getVisitedRegionsInWorldView,
   markRegionVisited,
   unmarkRegionVisited,
@@ -61,10 +61,12 @@ import {
   unmarkTreasureViewed,
 } from '../controllers/experience/index.js';
 import {
-  addTrip, addTrips, changeTrip, changeTrips, getTrips, removeTrip, restoreVisits,
+  addRegionTrip, addTrip, addTrips, addWorkTrip, changeTrip, changeTrips, getRegionTrips, getTrips, getWorkTrips,
+  removeTrip, restoreVisits,
 } from '../controllers/experience/tripController.js';
 import {
   addTripsBodySchema, changeTripsBodySchema, restoreVisitsBodySchema, tripDateBodySchema, tripIdParamSchema,
+  workTripBodySchema,
 } from '../types/trips.js';
 
 /** The fields every route here shares: the caller's own data. */
@@ -99,12 +101,6 @@ export const userRoutes = [
   // =============================================================================
 
   defineRoute({
-    ...OWN, method: 'get', path: '/me/visited-regions',
-    summary: 'List every region the caller has marked visited, most recent first',
-    response: VisitedRegions,
-    handler: getVisitedRegions,
-  }),
-  defineRoute({
     ...OWN, method: 'get', path: '/me/visited-regions/by-world-view/:worldViewId',
     summary: 'List the regions the caller has marked visited in one world view',
     params: worldViewIdParamSchema,
@@ -113,18 +109,17 @@ export const userRoutes = [
   }),
   defineRoute({
     ...OWN, method: 'post', path: '/me/visited-regions/:regionId',
-    summary: 'Mark a region visited, or refresh the mark and replace its notes when given',
+    summary: 'Mark a region visited, or refresh the mark and replace its notes when given; a region not on the map yet is refused',
     params: regionIdParamSchema,
     body: visitedRegionBodySchema,
-    response: VisitedRegion,
+    response: RegionVisitMarked,
     handler: markRegionVisited,
   }),
   defineRoute({
     ...OWN, method: 'delete', path: '/me/visited-regions/:regionId',
-    summary: 'Remove the visited mark from a region',
+    summary: 'Remove the visited mark from a region, with its trips, answering what was removed for its Undo',
     params: regionIdParamSchema,
-    response: NO_BODY,
-    noContent: true,
+    response: RegionVisitUnmarked,
     handler: unmarkRegionVisited,
   }),
 
@@ -195,6 +190,36 @@ export const userRoutes = [
     handler: addTrip,
   }),
   defineRoute({
+    ...OWN, method: 'get', path: '/me/viewed-treasures/:treasureId/trips',
+    summary: 'List the caller\'s trips to see a work, newest first',
+    params: treasureIdParamSchema,
+    response: VisitTrips,
+    handler: getWorkTrips,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/viewed-treasures/:treasureId/trips',
+    summary: 'Add a trip to a work the caller has seen, naming the venue it was seen at',
+    params: treasureIdParamSchema,
+    body: workTripBodySchema,
+    response: TripSaved,
+    handler: addWorkTrip,
+  }),
+  defineRoute({
+    ...OWN, method: 'get', path: '/me/visited-regions/:regionId/trips',
+    summary: 'List the caller\'s trips in a region they marked visited, newest first',
+    params: regionIdParamSchema,
+    response: VisitTrips,
+    handler: getRegionTrips,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/visited-regions/:regionId/trips',
+    summary: 'Add a trip to a region the caller has marked visited, with its approximate date',
+    params: regionIdParamSchema,
+    body: tripDateBodySchema,
+    response: TripSaved,
+    handler: addRegionTrip,
+  }),
+  defineRoute({
     ...OWN, method: 'patch', path: '/me/trips/:tripId',
     summary: 'Change the date of one of the caller\'s trips',
     params: tripIdParamSchema,
@@ -211,7 +236,7 @@ export const userRoutes = [
   }),
   defineRoute({
     ...OWN, method: 'post', path: '/me/trips',
-    summary: 'Add one trip with one date to each of several places the caller has visited: the date offered after a tick',
+    summary: 'Add one trip with one date under each of several of the caller\'s visits, places, works and regions: the date offered after a tick',
     body: addTripsBodySchema,
     response: TripsDated,
     handler: addTrips,
@@ -245,7 +270,7 @@ export const userRoutes = [
   // Mark a treasure viewed (auto-marks the venue it was seen in as visited)
   defineRoute({
     ...OWN, method: 'post', path: '/me/viewed-treasures/:treasureId',
-    summary: 'Mark a work viewed; naming its venue also marks the venue and its locations visited',
+    summary: 'Mark a work viewed; naming its venue also marks the venue visited',
     params: treasureIdParamSchema,
     body: markTreasureViewedBodySchema,
     response: TreasureViewMarked,
@@ -254,7 +279,7 @@ export const userRoutes = [
   // Unmark a treasure viewed (does NOT unvisit the venue)
   defineRoute({
     ...OWN, method: 'delete', path: '/me/viewed-treasures/:treasureId',
-    summary: 'Remove the viewed mark from a work; its venue stays visited',
+    summary: 'Remove the viewed mark from a work, with its trips, answering what was removed for its Undo; its venue stays visited',
     params: treasureIdParamSchema,
     response: TreasureViewUnmarked,
     handler: unmarkTreasureViewed,

@@ -85,7 +85,7 @@ describe('markVisited — #520', () => {
     mockedQuery
       .mockResolvedValueOnce({ rows: [{
         id: 281, name: 'Published Site',
-        ticked: { experienceId: 281, name: 'Published Site', longitude: 12.4768, latitude: 41.8986 },
+        ticked: { visitOf: { of: 'place', id: 281 }, venueId: null, name: 'Published Site', longitude: 12.4768, latitude: 41.8986 },
       }] })
       .mockResolvedValueOnce({ rows: [{ id: 9, marked_at: new Date('2026-01-01T00:00:00.000Z'), notes: null, rating: null, inserted: true }] });
     const res = makeRes();
@@ -99,7 +99,7 @@ describe('markVisited — #520', () => {
     // read in the insert under a share lock, as every visit write reads its place.
     expect(mockedQuery).toHaveBeenCalledTimes(2);
     const insert = String(mockedQuery.mock.calls[1][0]);
-    expect(insert).toContain('INSERT INTO user_visited_experiences');
+    expect(insert).toContain('INSERT INTO user_visits (user_id, experience_id');
     expect(insert).toMatch(/e\.merged_into_id IS NULL[\s\S]*FOR SHARE OF e/);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       success: true, experienceId: 281, experienceName: 'Published Site',
@@ -117,7 +117,10 @@ describe('unmarkVisited', () => {
       .mockResolvedValueOnce({ rows: [] })           // BEGIN
       .mockResolvedValueOnce({ rows: [{ id: 3 }] })  // the visit, locked
       .mockResolvedValueOnce({
-        rows: [{ taken_visits: 1, taken_trips: 0, experience_id: 281, marked_at: null, notes: null, rating: null, trips: [] }],
+        rows: [{
+          taken_visits: 1, taken_trips: 0, experience_id: 281, treasure_id: null, region_id: null,
+          marked_at: null, notes: null, rating: null, trips: [],
+        }],
       })
       .mockResolvedValueOnce({ rows: [] });          // COMMIT
 
@@ -135,7 +138,7 @@ describe('unmarkVisited', () => {
     expect(lock).not.toMatch(/DELETE FROM/);
     expect(lock).toContain(placeClaimableSql());
     expect(params).toEqual([5, 281]);
-    expect(remove).toMatch(/DELETE FROM user_visited_experiences/);
+    expect(remove).toMatch(/DELETE FROM user_visits/);
     expect(ids).toEqual([[3]]);
     expect(release).toHaveBeenCalledTimes(1);
   });

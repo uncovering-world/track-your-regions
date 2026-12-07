@@ -161,7 +161,7 @@ const visitsOnPlacesNoReaderIsShown: CatalogueAssertion = {
   sql: `SELECT v.experience_id,
                e.name AS experience_name,
                count(*) AS ticks
-          FROM user_visited_experiences v
+          FROM user_visits v
           JOIN experiences e ON e.id = v.experience_id AND e.merged_into_id IS NULL
          WHERE NOT (${placeOrPartOfferedSql('e')}
                     AND EXISTS (SELECT 1 FROM ${pinsShownSql('e.id', 'sp')}))

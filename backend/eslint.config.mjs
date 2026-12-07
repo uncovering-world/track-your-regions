@@ -366,6 +366,19 @@ const VISIT_QUESTION_WRITE = 'experience_visit_questions is written by its write
   + 'src/controllers/experience/visitQuestionController.ts, the curator who answers it.';
 const VISIT_QUESTION_WRITE_RULES = spelledWriteRules('experience_visit_questions', VISIT_QUESTION_WRITE);
 
+/**
+ * A traveller's visits, their trips and the question a separation asks of a
+ * visit (#2653, ADR-0219 decisions 1 and 2): `src/db/visitWriter.ts`, which
+ * reads what it writes for under a lock, inside its own statement.
+ */
+const VISIT_WRITE = 'user_visits, user_visit_trips and separated_visit_questions are written by their writer module only '
+  + '(ADR-0069): add a named write to src/db/visitWriter.ts.';
+const VISIT_WRITE_RULES = [
+  ...spelledWriteRules('user_visits', VISIT_WRITE),
+  ...spelledWriteRules('user_visit_trips', VISIT_WRITE),
+  ...spelledWriteRules('separated_visit_questions', VISIT_WRITE),
+];
+
 /** A curator's answer to one row of a held proposal: `recordHeldAnswers` in `heldDecisions.ts`. */
 const HELD_DECISION_WRITE = 'experience_held_decisions is written by its writer module only (ADR-0077): record an answer '
   + 'through recordHeldAnswers in src/controllers/experience/heldDecisions.ts.';
@@ -587,7 +600,7 @@ const SOURCE_RULE_FAMILIES = [
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
   VISIT_SUGGESTION_WRITE_RULES, VISIT_QUESTION_WRITE_RULES, FIND_SITE_LINK_WRITE_RULES,
-  KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES,
+  KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES, VISIT_WRITE_RULES,
   ROUTE_REGISTRY_RULES,
 ];
 
@@ -601,7 +614,7 @@ const TABLE_WRITE_FAMILIES = [
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
   VISIT_SUGGESTION_WRITE_RULES, VISIT_QUESTION_WRITE_RULES, FIND_SITE_LINK_WRITE_RULES,
-  KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES,
+  KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES, VISIT_WRITE_RULES,
 ];
 
 /**
@@ -935,6 +948,12 @@ export default [
     files: ['src/services/sync/visit/visitQuestions.ts', 'src/controllers/experience/visitQuestionController.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(VISIT_QUESTION_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/visitWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(VISIT_WRITE_RULES),
     },
   },
   {

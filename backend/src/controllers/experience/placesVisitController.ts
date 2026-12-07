@@ -11,11 +11,12 @@
  */
 
 import type { z } from 'zod/v4';
-import type { PlacesMarked, PlacesUnmarked, TickedPlace } from '../../api/responses/visited.js';
+import type { PlacesMarked, PlacesUnmarked, Ticked } from '../../api/responses/visited.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { placePinsSql } from '../../db/placePins.js';
 import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { placeAtWriteSql, removedVisitsOf, removeVisitsOn, tickedPlaceJsonSql } from '../../db/visits.js';
+import { placeAtWriteSql, tickedPlaceJsonSql } from '../../db/visits.js';
+import { removedVisitsOf, removeVisitsOn, tickPlaces } from '../../db/visitWriter.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import type { experienceIdParamSchema, markAllPlacesQuerySchema } from '../../types/index.js';
 
@@ -61,20 +62,8 @@ export async function markPlacesVisited(
   // visit is written, under a share lock: a merge folding it commits first and
   // the place it folded is skipped (#2120). `ticked` is the places the marking
   // gave a visit, each at its pin.
-  const written = await pool.query<{ marked: number; ticked: TickedPlace[] }>(`
-    WITH places AS (SELECT e.id FROM experiences e
-                     WHERE e.id = ANY($2::int[]) AND e.merged_into_id IS NULL FOR SHARE OF e),
-    visits AS (
-      INSERT INTO user_visited_experiences (user_id, experience_id, marked_at)
-      SELECT $1, places.id, NOW() FROM places
-      ON CONFLICT (user_id, experience_id) DO NOTHING
-      RETURNING experience_id
-    )
-    SELECT (SELECT count(*)::int FROM places) AS marked,
-           COALESCE((SELECT json_agg(${tickedPlaceJsonSql('e')} ORDER BY e.id)
-                       FROM visits JOIN experiences e ON e.id = visits.experience_id), '[]'::json) AS ticked
-  `, [caller.id, claimable.rows.map(row => row.id)]);
-  const placesMarked = written.rows[0]?.marked ?? 0;
+  const written = await tickPlaces<Ticked | null>(caller.id, claimable.rows.map(row => row.id), tickedPlaceJsonSql);
+  const placesMarked = written.marked;
   if (placesMarked === 0) throw notFound('Experience not found or has no places in this region');
 
   return {
@@ -83,7 +72,7 @@ export async function markPlacesVisited(
     regionId,
     placesMarked,
     // A place that stands nowhere offers no date (`tickedPlaceJsonSql`).
-    ticked: written.rows[0].ticked.filter(Boolean),
+    ticked: written.ticked.filter((ticked): ticked is Ticked => ticked !== null),
   };
 }
 
@@ -126,7 +115,7 @@ export async function unmarkPlacesVisited(
     // Nothing is deleted where the Undo could not put it all back (#2120).
     const cleared = await removeVisitsOn(client, `
       WITH shown AS (${shown})${regionId ? '' : `, place AS (${place})`}
-      SELECT v.id FROM user_visited_experiences v
+      SELECT v.id FROM user_visits v
        WHERE v.user_id = $1 AND v.experience_id IN (${places}) FOR UPDATE OF v
     `, regionId ? [caller.id, experienceId, regionId] : [caller.id, experienceId]);
     removed = cleared[0].taken_visits === 0 ? [] : removedVisitsOf(cleared);

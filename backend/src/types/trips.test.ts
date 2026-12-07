@@ -17,17 +17,24 @@ describe("a trip's date as a request carries it (#2120)", () => {
     ]) expect(tripDateBodySchema.safeParse(date).success).toBe(false);
   });
 
-  it('gives an Undo back what an untick removed, each visit a place id', () => {
+  it('gives an Undo back what an untick removed, each visit by what it was on', () => {
     expect(restoreVisitsBodySchema.safeParse({ visits: [] }).success).toBe(false);
-    expect(restoreVisitsBodySchema.safeParse({ visits: [{
-      experienceId: 9461, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null }],
-    }] }).success).toBe(true);
+    expect(restoreVisitsBodySchema.safeParse({ visits: [
+      { visitOf: { of: 'place', id: 9461 }, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null }] },
+      // The Mona Lisa's trip names the Louvre it was seen at; Toscana's, nothing.
+      { visitOf: { of: 'work', id: 12 }, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null, venueId: 3 }] },
+      { visitOf: { of: 'region', id: 7 }, markedAt: null, notes: null, rating: null, trips: [{ year: 2015, month: null, day: null }] },
+    ] }).success).toBe(true);
+    expect(restoreVisitsBodySchema.safeParse({ visits: [
+      { visitOf: { of: 'event', id: 1 }, markedAt: null, notes: null, rating: null, trips: [] },
+    ] }).success).toBe(false);
   });
 
   it('refuses an Undo over its limits, in words a person reads', () => {
     const trip = { year: 2015, month: null, day: null };
     const visit = (trips: number) => ({
-      experienceId: 9461, markedAt: null, notes: null, rating: null, trips: Array.from({ length: trips }, () => trip),
+      visitOf: { of: 'place' as const, id: 9461 }, markedAt: null, notes: null, rating: null,
+      trips: Array.from({ length: trips }, () => trip),
     });
     const parse = (visits: ReturnType<typeof visit>[]) => restoreVisitsBodySchema.safeParse({ visits });
 

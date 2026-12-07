@@ -38,6 +38,7 @@ const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
+const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
 describe('the catalogue lint rules', () => {
   // The first lint in a worker loads the whole config and its plugins; pay it
@@ -96,7 +97,7 @@ describe('the catalogue lint rules', () => {
   });
 
   it.each([
-    ['another table whose name ends the same', 'export const q = `INSERT INTO user_viewed_treasures (user_id) VALUES ($1)`;\n', 'src/controllers/lint-fixture.ts'],
+    ['another table whose name ends the same', 'export const q = `INSERT INTO saved_treasures (user_id) VALUES ($1)`;\n', 'src/controllers/lint-fixture.ts'],
     ['a read', 'export const q = `SELECT id FROM treasures WHERE id = $1`;\n', 'src/controllers/lint-fixture.ts'],
     ['the curator writer', 'export const q = `UPDATE treasures SET name = $2 WHERE id = $1`;\n', 'src/controllers/experience/workWriter.ts'],
     ['the run\'s treasure writer', 'export const q = `INSERT INTO treasures (name) VALUES ($1)`;\n', 'src/services/sync/museum/treasureWriter.ts'],
@@ -237,5 +238,22 @@ describe('the catalogue lint rules', () => {
     ['the view writer', 'export const q = `DELETE FROM record_geometries g WHERE g.id = $1`;\n', 'src/db/recordGeometryWriter.ts'],
   ])('lets a source\'s outline or line be written where it belongs, or read anywhere: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => VIEW_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a tick written in a controller', 'export const q = `INSERT INTO user_visits (user_id, region_id) VALUES ($1, $2)`;\n', 'src/controllers/user/lint-fixture.ts'],
+    ['a visit removed in a world view controller', "export const q = 'DELETE FROM user_visits v USING regions r WHERE r.id = v.region_id';\n", 'src/controllers/worldView/lint-fixture.ts'],
+    ['a trip moved in a merge', 'export const q = `UPDATE user_visit_trips SET visit_id = $2 WHERE id = $1`;\n', 'src/controllers/experience/placeMerge.ts'],
+    ['a separation\'s question raised beside it', 'export const q = `INSERT INTO separated_visit_questions (separation_id) VALUES ($1)`;\n', 'src/controllers/experience/membershipSeparation.ts'],
+  ])('refuses a write to a traveller\'s visits outside their writer (#2653): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => VISIT_WRITE.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT region_id FROM user_visits WHERE user_id = $1`;\n', 'src/controllers/user/lint-fixture.ts'],
+    ['the visit writer', 'export const q = `DELETE FROM user_visit_trips t WHERE t.id = $1`;\n', 'src/db/visitWriter.ts'],
+    ['the seed', 'export const q = `INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)`;\n', 'src/db/seed/lint-fixture.ts'],
+  ])('lets a traveller\'s visits be written by their writer, or read anywhere: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => VISIT_WRITE.test(m))).toBe(false);
   });
 });

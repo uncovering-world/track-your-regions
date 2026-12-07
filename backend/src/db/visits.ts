@@ -3,9 +3,10 @@
  * row state, Discover's list and button, a place's progress and a curator's
  * question whether anyone had been there.
  *
- * A visit is one row of `user_visited_experiences` on the place the traveller
- * ticked: a part, a cast of a work, a place of one point, or a whole ticked
- * as a whole. Nothing is written for a whole when one of its parts is ticked:
+ * A visit is one row of `user_visits` (#2653, ADR-0219 decision 1): on a
+ * place, a work or a region, written by `db/visitWriter.ts` alone. A visit on
+ * a place is on the place the traveller ticked: a part, a cast of a work, a
+ * place of one point, or a whole ticked as a whole. Nothing is written for a whole when one of its parts is ticked:
  * the whole is visited once a place below it is, at any depth, and its count
  * is read from its offered leaves (`whole_leaves`, ADR-0206). A place a ticked
  * place lies within is visited too, read and never stored (#2125, ADR-0219
@@ -14,13 +15,10 @@
  * is kept for the merge's undo and never read.
  */
 
-import type { PoolClient } from 'pg';
 import { periodOf } from '@tyr/shared/lifetime';
-import { pool, rollbackQuietly } from './index.js';
-import { hasPinSql } from './readerPredicates.js';
+import type { VisitReferent } from '@tyr/shared/visits';
+import { hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
-import { badRequest, notFound } from '../middleware/errorHandler.js';
-import { RESTORE_LIMITS, TOO_MUCH_TO_UNDO } from '../types/trips.js';
 
 /** A trip's date as the traveller gave it: a year, a month within it and a day within that, each optional. */
 export interface TripDate {
@@ -131,7 +129,7 @@ export function showsOwnPinSql(place: string): string {
  * parameter.
  */
 export function liveVisitsSql(user: string): string {
-  return `(SELECT lv.* FROM user_visited_experiences lv
+  return `(SELECT lv.* FROM user_visits lv
              JOIN experiences lv_place ON lv_place.id = lv.experience_id
             WHERE lv.user_id = ${user} AND lv_place.merged_into_id IS NULL)`;
 }
@@ -206,7 +204,7 @@ export function visitStatesSql(user: string): string {
  * either answer (ADR-0022).
  */
 export function someoneVisitedPointSql(point = 'el'): string {
-  return `EXISTS (SELECT 1 FROM user_visited_experiences sv
+  return `EXISTS (SELECT 1 FROM user_visits sv
                    JOIN experiences sv_place ON sv_place.id = sv.experience_id
                   WHERE sv.experience_id = ${point}.experience_id AND sv_place.merged_into_id IS NULL)`;
 }
@@ -217,7 +215,7 @@ export function someoneVisitedPointSql(point = 'el'): string {
  * merge folding it commits first and the place it folded is left out, and
  * only where `where` holds of it as well (`e` is the place). What a tick on a
  * place, its untick and the venue a seen work marks write from, inside their
- * statement (#2120).
+ * statement (#2120, `db/visitWriter.ts`).
  */
 export function placeAtWriteSql(place: string, columns: string, where = 'TRUE'): string {
   return `SELECT ${columns} FROM experiences e
@@ -235,148 +233,122 @@ export function tripOrderSql(trip = 'tr'): string {
           ${trip}.created_at DESC, ${trip}.id DESC`;
 }
 
+/** The column of `user_visits` a visit on each of the three names its referent by. */
+export const VISIT_COLUMNS: Record<VisitReferent, 'experience_id' | 'treasure_id' | 'region_id'> = {
+  place: 'experience_id',
+  work: 'treasure_id',
+  region: 'region_id',
+};
+
+/** What a visit is on, as an answer names it: `{ of: 'work', id: 42 }` for a work seen (#2653). */
+export interface VisitOf { of: VisitReferent; id: number }
+
+/** A visit row's referent, read off its three columns, exactly one of which is set. */
+export function visitOfRow(row: { experience_id: number | null; treasure_id: number | null; region_id: number | null }): VisitOf {
+  if (row.experience_id !== null) return { of: 'place', id: row.experience_id };
+  if (row.treasure_id !== null) return { of: 'work', id: row.treasure_id };
+  return { of: 'region', id: row.region_id as number };
+}
+
+/**
+ * Whether the visit `v` is one that counts: on a work or a region, or on a
+ * place no merge folded, which `vp` (a LEFT JOIN of `experiences` on the
+ * visit's place) says. A visit on a folded place is kept for the merge's
+ * undo and never read or written (#2120).
+ */
+function liveVisitSql(v: string, vp: string): string {
+  return `(${v}.experience_id IS NULL OR ${vp}.merged_into_id IS NULL)`;
+}
+
 /**
  * The trip `trip` (an int expression) of the traveller `user`, with `columns`
  * of it (`ot`) and of its visit (`ov`), read as it is changed or removed:
  * under a share lock on the visit, so an untick or a merge of that visit
- * commits first, and only on a place no merge folded. Another traveller's
- * trip, or none, is no row: the caller answers 404 and says nothing more
- * (#2120).
+ * commits first, and only on a visit that counts (`liveVisitSql`). Another
+ * traveller's trip, or none, is no row: the caller answers 404 and says
+ * nothing more (#2120).
  */
 export function ownTripAtWriteSql(user: string, trip: string, columns: string): string {
   return `SELECT ${columns} FROM user_visit_trips ot
-     JOIN user_visited_experiences ov ON ov.id = ot.visit_id
-     JOIN experiences ov_place ON ov_place.id = ov.experience_id
-    WHERE ot.id = ${trip} AND ov.user_id = ${user} AND ov_place.merged_into_id IS NULL
+     JOIN user_visits ov ON ov.id = ot.visit_id
+     LEFT JOIN experiences ov_place ON ov_place.id = ov.experience_id
+    WHERE ot.id = ${trip} AND ov.user_id = ${user} AND ${liveVisitSql('ov', 'ov_place')}
     FOR SHARE OF ov`;
 }
 
 /**
- * The rows `columns` of the traveller `user`'s own visits on the places
- * `places` (an int[] expression), read as a trip is written on them: under a
- * share lock on the visit, so an untick committing meanwhile is waited for
- * and its visit left out, and only on a place no merge folded (#2120).
+ * The rows `columns` of the traveller `user`'s own visits on the referents
+ * the derived table `wanted` names (`wanted.referent`, `wanted.id`), read as a trip
+ * is written on them: under a share lock on the visit, so an untick
+ * committing meanwhile is waited for and its visit left out, and only on a
+ * visit that counts (#2120, #2653).
  */
-export function ownVisitsAtWriteSql(user: string, places: string, columns: string): string {
-  return `SELECT ${columns} FROM user_visited_experiences ov
-     JOIN experiences ov_place ON ov_place.id = ov.experience_id
-    WHERE ov.user_id = ${user} AND ov.experience_id = ANY(${places}) AND ov_place.merged_into_id IS NULL
+export function ownVisitsAtWriteSql(user: string, wanted: string, columns: string): string {
+  const on = (Object.entries(VISIT_COLUMNS) as [VisitReferent, string][])
+    .map(([of, column]) => `(wanted.referent = '${of}' AND ov.${column} = wanted.id)`).join(' OR ');
+  return `SELECT ${columns} FROM user_visits ov
+     JOIN ${wanted} ON ${on}
+     LEFT JOIN experiences ov_place ON ov_place.id = ov.experience_id
+    WHERE ov.user_id = ${user} AND ${liveVisitSql('ov', 'ov_place')}
     FOR SHARE OF ov`;
 }
 
 /**
- * The place `e` a tick gave a visit, as the answer's `TickedPlace` (#2120):
- * what the offer of a date after a tick reads. `at` is where the tick was, a
- * point geometry: the point ticked, or the place's own for a tick on the
- * place (`placeStandsAtSql`), since a point of a place such as the Struve
- * Geodetic Arc can stand hundreds of kilometres from the place's own. NULL
- * where the place stands nowhere, a dispersed whole none of whose places is
- * shown yet and whose record gives no point (ADR-0210): the visit is kept,
- * and no date is offered for a tick with no place to read a trip from.
+ * The referent a traveller names by `of` and the id `id` (an int expression),
+ * as `id`, read as a visit on it is written: only one they may claim to have
+ * met, under a lock that keeps it from going before the visit is written
+ * (#2653). A place a reader may be shown, under the share lock every visit
+ * write takes on it (`placeAtWriteSql`, `placeClaimableSql`); a work a read
+ * could have shown (`publishedContentSql`); a region with ground to read a
+ * tick from, a division or an outline (`region_placeable()`, ADR-0219
+ * decision 3), of which 4,000 of the Wikivoyage view's 4,301 have neither.
  */
-export function tickedPlaceJsonSql(e: string, at = placeStandsAtSql(e)): string {
+export function visitTargetSql(of: VisitReferent, id: string): string {
+  if (of === 'place') return placeAtWriteSql(id, 'e.id', placeClaimableSql());
+  if (of === 'work') {
+    return `SELECT t.id FROM treasures t WHERE t.id = ${id} AND ${publishedContentSql('t')} FOR KEY SHARE OF t`;
+  }
+  return `SELECT r.id FROM regions r WHERE r.id = ${id} AND region_placeable(r.id) FOR KEY SHARE OF r`;
+}
+
+/**
+ * The link of the venue `venue` (an int expression, or NULL) that holds the
+ * work `work`, as a trip of the work seen there names it (`at_link_id`,
+ * ADR-0225 decision 43): only a link a reader is shown on the venue's list,
+ * where a visit could have seen it (`linkSeenOnVisitSql`). NULL for any
+ * other trip, or a venue that holds no such link.
+ */
+export function seenAtLinkSql(work: string, venue: string): string {
+  return `(SELECT sl.id FROM experience_treasures sl JOIN experiences sl_place ON sl_place.id = sl.experience_id
+            WHERE sl.treasure_id = ${work} AND sl.experience_id = ${venue}
+              AND ${linkSeenOnVisitSql('sl_place', 'sl')})`;
+}
+
+/**
+ * What a tick gave a visit it did not have, as the answer's `Ticked`
+ * (#2120, #2653): what the offer of a date after a tick reads. `visitOf` is
+ * the referent (`of`, and `id`, an int expression), `name` its name and `at`
+ * where the tick was, a point geometry; `venue` (an int expression) the
+ * venue a work was seen at, whose list a trip on it names. NULL where the
+ * tick stands nowhere: the visit is kept, and no date is offered for a tick
+ * with no place to read a trip from.
+ */
+export function tickedJsonSql(visitOf: { of: VisitReferent; id: string }, name: string, at: string, venue = 'NULL'): string {
   return `(SELECT CASE WHEN ticked_at.at IS NOT NULL
-                       THEN json_build_object('experienceId', ${e}.id, 'name', ${e}.name,
+                       THEN json_build_object('visitOf', json_build_object('of', '${visitOf.of}', 'id', ${visitOf.id}),
+                                              'venueId', ${venue}, 'name', ${name},
                                               'longitude', ST_X(ticked_at.at), 'latitude', ST_Y(ticked_at.at)) END
              FROM (SELECT ${at} AS at) ticked_at)`;
 }
 
 /**
- * The removal of the traveller's visits `visits` (an int[] expression of
- * their `id`s, locked by an earlier statement of the same transaction), as the
- * tail of a `WITH`: it deletes them only while what it takes fits what its
- * Undo puts back (`RESTORE_LIMITS`), so a removal never deletes a visit its
- * Undo would refuse (#2120). One statement answers a row per removed visit,
- * with its trips as a JSON list of their dates, read in the statement that
- * deletes their visit, which still sees them (their cascade runs after it);
- * and on every row, or on one row when nothing was removed, how many visits
- * and trips the removal would take (`taken_visits`, `taken_trips`). Run by
- * `removeVisitsOn`, never on its own.
+ * The place `e` a tick gave a visit (`tickedJsonSql`). Where the tick was is
+ * the point ticked, or the place's own for a tick on the place
+ * (`placeStandsAtSql`), since a point of a place such as the Struve Geodetic
+ * Arc can stand hundreds of kilometres from the place's own; nowhere for a
+ * dispersed whole none of whose places is shown yet and whose record gives
+ * no point (ADR-0210).
  */
-export function removeVisitsSql(visits: string): string {
-  return `target AS (SELECT unnest(${visits}) AS id),
-    size AS (
-      SELECT (SELECT count(*)::int FROM target) AS taken_visits,
-             (SELECT count(*)::int FROM user_visit_trips tt WHERE tt.visit_id IN (SELECT id FROM target)) AS taken_trips),
-    gone AS (
-      DELETE FROM user_visited_experiences v USING target, size
-       WHERE v.id = target.id
-         AND size.taken_visits <= ${RESTORE_LIMITS.visits} AND size.taken_trips <= ${RESTORE_LIMITS.trips}
-       RETURNING v.id, v.experience_id, v.marked_at, v.notes, v.rating)
-    SELECT size.taken_visits, size.taken_trips, removed.*
-      FROM size LEFT JOIN (
-        SELECT gone.experience_id, gone.marked_at, gone.notes, gone.rating,
-               COALESCE((SELECT json_agg(json_build_object('year', rt.year, 'month', rt.month, 'day', rt.day)
-                                         ORDER BY ${tripOrderSql('rt')})
-                           FROM user_visit_trips rt WHERE rt.visit_id = gone.id), '[]'::json) AS trips
-          FROM gone) removed ON true`;
-}
-
-/**
- * Remove the traveller's visits that `target` selects (a query of their
- * `id`s with `params`, ending `FOR UPDATE OF v`), on `client` inside its open
- * transaction, answering `removeVisitsSql`'s rows (#2120). Two statements:
- * the first takes the locks, the second counts what it takes and deletes it.
- * Not one: a statement reads the snapshot it started with, and a lock it
- * waits for is granted after that, so a trip an `addTrip` committed on the
- * visit while the untick waited would be missing from the count and from
- * `removed` and still go with its visit by the cascade, beyond its Undo. The
- * second statement starts once every visit is held, so it sees every trip
- * committed before, and no trip can be added or changed under a held visit.
- */
-export async function removeVisitsOn(
-  client: PoolClient, target: string, params: unknown[],
-): Promise<RemovedVisitRow[]> {
-  const held = await client.query<{ id: number }>(target, params);
-  const result = await client.query<RemovedVisitRow>(
-    `WITH ${removeVisitsSql('$1::int[]')}`, [held.rows.map(row => row.id)],
-  );
-  return result.rows;
-}
-
-/** `removeVisitsOn` in a transaction of its own: the untick of one place or one point. */
-export async function removeVisits(target: string, params: unknown[]): Promise<RemovedVisitRow[]> {
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    const rows = await removeVisitsOn(client, target, params);
-    await client.query('COMMIT');
-    return rows;
-  } catch (error) {
-    // A client whose ROLLBACK also failed is destroyed, not pooled.
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
-}
-
-/** A row of `removeVisitsSql`: a removed visit, or none, with what the removal would take. */
-export interface RemovedVisitRow {
-  taken_visits: number;
-  taken_trips: number;
-  experience_id: number | null;
-  marked_at: Date | null;
-  notes: string | null;
-  rating: number | null;
-  trips: { year: number | null; month: number | null; day: number | null }[] | null;
-}
-
-/**
- * The visits a removal took, in the answer's shape (`RemovedVisit`), or its
- * refusal: 404 where there was nothing to remove, and 400 in words where it
- * would take more than an Undo puts back, having deleted nothing.
- */
-export function removedVisitsOf(rows: RemovedVisitRow[]) {
-  const { taken_visits: visits, taken_trips: trips } = rows[0];
-  if (visits === 0) throw notFound('Visit record not found');
-  if (visits > RESTORE_LIMITS.visits || trips > RESTORE_LIMITS.trips) throw badRequest(TOO_MUCH_TO_UNDO);
-  return rows.map(row => ({
-    experienceId: row.experience_id as number,
-    markedAt: row.marked_at?.toISOString() ?? null,
-    notes: row.notes,
-    rating: row.rating,
-    trips: row.trips ?? [],
-  }));
+export function tickedPlaceJsonSql(e: string, at = placeStandsAtSql(e)): string {
+  return tickedJsonSql({ of: 'place', id: `${e}.id` }, `${e}.name`, at);
 }

@@ -57,6 +57,7 @@ import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdenti
 import { mergePlaces } from './placeMerge.js';
 import { placeAfterRelease } from './publishContents.js';
 import { copyLinksFor, moveLinks } from './workWriter.js';
+import { askSeparatedVisits, dropSeparatedVisitQuestions } from '../../db/visitWriter.js';
 
 interface Refusal {
   status: number;
@@ -254,12 +255,8 @@ export async function separateMembership(
       [original.id, separated.id, membershipId, identifier?.scheme ?? null, identifier?.value ?? null, verdictWritten, separatedBy],
     );
     separationId = inserted.rows[0].id;
-    const asked = await client.query(
-      `INSERT INTO separated_visit_questions (separation_id, visit_id, user_id)
-       SELECT $1, v.id, v.user_id FROM user_visited_experiences v WHERE v.experience_id = $2`,
-      [separationId, original.id],
-    );
-    const record: SeparationRecord = { membership: membershipId, ...moved, visitQuestions: asked.rowCount ?? 0 };
+    const asked = await askSeparatedVisits(client, separationId, original.id);
+    const record: SeparationRecord = { membership: membershipId, ...moved, visitQuestions: asked };
     await client.query('UPDATE experience_separations SET moved = $2 WHERE id = $1', [separationId, JSON.stringify(record)]);
     const names = (await client.query<{ id: number; name: string }>(
       'SELECT id, name FROM experiences WHERE id = ANY($1::int[])', [[original.id, separatedId]],
@@ -322,7 +319,7 @@ export async function undoSeparation(
         'UPDATE experience_separations SET undone_at = NOW(), undone_by = $2, merge_id = $3 WHERE id = $1 AND undone_at IS NULL',
         [separationId, userId, mergeId],
       );
-      await client.query('DELETE FROM separated_visit_questions WHERE separation_id = $1 AND answer IS NULL', [separationId]);
+      await dropSeparatedVisitQuestions(client, separationId);
     },
   });
   if (merged.refusal) return { refusal: merged.refusal };

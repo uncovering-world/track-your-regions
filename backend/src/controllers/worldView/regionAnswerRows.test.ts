@@ -7,7 +7,7 @@ const ZURICH: RegionRow = {
   id: 7349, world_view_id: 5, name: 'Zürich', description: null, parent_region_id: 7323, color: null,
   is_custom_boundary: false, uses_hull: false,
   focus_bbox: [8.358933449, 47.163570405, 8.986018181, 47.698986054], anchor_point: [8.672475815, 47.431278229],
-  has_subregions: false, has_hull_children: false, source_url: null, region_map_url: null,
+  has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null,
 };
 
 describe('regionOf', () => {

@@ -846,18 +846,16 @@ cmd_status() {
 
         echo ""
         echo -e "${BLUE}Users & activity:${NC}"
-        local user_count visited_regions_count visited_exp_count viewed_content_count curator_assignment_count
+        local user_count visit_count trip_count curator_assignment_count
         user_count=$(table_count "$active" "users")
-        visited_regions_count=$(table_count "$active" "user_visited_regions")
-        visited_exp_count=$(table_count "$active" "user_visited_experiences")
-        viewed_content_count=$(table_count "$active" "user_viewed_treasures")
+        visit_count=$(table_count "$active" "user_visits")
+        trip_count=$(table_count "$active" "user_visit_trips")
         curator_assignment_count=$(table_count "$active" "curator_assignments")
 
         echo "  users:                    $user_count"
         echo "  curator_assignments:      $curator_assignment_count"
-        echo "  user_visited_regions:     $visited_regions_count"
-        echo "  user_visited_experiences: $visited_exp_count"
-        echo "  user_viewed_treasures:    $viewed_content_count"
+        echo "  user_visits:              $visit_count"
+        echo "  user_visit_trips:         $trip_count"
 
         if table_exists "$active" "users"; then
             local role_breakdown

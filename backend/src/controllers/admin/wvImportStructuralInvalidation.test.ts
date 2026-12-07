@@ -351,7 +351,7 @@ describe('pruneToLeaves', () => {
 describe('smartFlatten', () => {
   it('clears the region that absorbed the divisions of the descendants it deleted', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visited_regions/, [{ visits: 0 }]],
+      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }, { id: 202, name: 'B' }]],
       [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }, { region_id: 202 }]],
@@ -369,7 +369,7 @@ describe('smartFlatten', () => {
     // Read before auto-matching, outside the transaction: a region moved into
     // the branch since would be deleted without its members moving up.
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visited_regions/, [{ visits: 0 }]],
+      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
       [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }]],
@@ -387,7 +387,7 @@ describe('smartFlatten', () => {
 
   it('clears nothing when the flatten is refused for an unmatched child', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visited_regions/, [{ visits: 0 }]],
+      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
       [/SELECT DISTINCT region_id FROM region_members/, []],
@@ -404,13 +404,13 @@ describe('smartFlatten', () => {
 
   it('hands a visited descendant to the error handler rather than answering 500 (#764)', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visited_regions/, [{ visits: 0 }]],
+      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
       [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }]],
     ]));
-    const refusal = Object.assign(new Error('violates foreign key constraint "user_visited_regions_region_id_fkey"'), {
-      code: '23503', constraint: 'user_visited_regions_region_id_fkey',
+    const refusal = Object.assign(new Error('violates foreign key constraint "user_visits_region_id_fkey"'), {
+      code: '23503', constraint: 'user_visits_region_id_fkey',
     });
     const answer = answering([[/FOR UPDATE OF r|SELECT id, root FROM subtree/, [{ id: 201, root: 100 }]]]);
     mockClientQuery.mockImplementation(async (sql: string) => {
@@ -428,7 +428,7 @@ describe('smartFlatten', () => {
 
   it('refuses a visited descendant before auto-matching writes anything (#764)', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visited_regions/, [{ visits: 3 }]],
+      [/FROM user_visits/, [{ visits: 3 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
     ]));

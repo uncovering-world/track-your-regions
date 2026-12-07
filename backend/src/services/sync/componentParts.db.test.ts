@@ -220,7 +220,7 @@ describe("a serial site's lines become its parts (ADR-0100, ADR-0198)", () => {
       `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
     )).rows[0].id;
     await pool.query(
-      `INSERT INTO user_visited_experiences (user_id, experience_id, notes) VALUES ($1, $2, 'the hypostyle hall at dawn')`,
+      `INSERT INTO user_visits (user_id, experience_id, notes) VALUES ($1, $2, 'the hypostyle hall at dawn')`,
       [userId, THEBES],
     );
 
@@ -231,7 +231,7 @@ describe("a serial site's lines become its parts (ADR-0100, ADR-0198)", () => {
     expect(karnak.record_id).toBe(own.id);
     expect(await ownLine(THEBES)).toEqual([]);
     const visits = await pool.query(
-      'SELECT experience_id, notes FROM user_visited_experiences WHERE user_id = $1', [userId],
+      'SELECT experience_id, notes FROM user_visits WHERE user_id = $1', [userId],
     );
     expect(visits.rows).toEqual([{ experience_id: THEBES, notes: 'the hypostyle hall at dawn' }]);
   });

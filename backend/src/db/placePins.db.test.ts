@@ -287,19 +287,19 @@ describe('"Mark all" ticks the places, never a point', () => {
     const inSouth = await markPlacesVisited({ params: { experienceId: SEVILLE }, query: { regionId: SOUTH }, caller: traveller() });
     expect(inSouth).toMatchObject({ regionId: SOUTH, placesMarked: 1 });
     const held = async () => (await pool.query<{ experience_id: number }>(
-      'SELECT experience_id FROM user_visited_experiences WHERE user_id = $1 ORDER BY 1', [userId],
+      'SELECT experience_id FROM user_visits WHERE user_id = $1 ORDER BY 1', [userId],
     )).rows.map(row => row.experience_id);
     expect(await held()).toEqual([ALCAZAR]);
 
     const all = await markPlacesVisited({ params: { experienceId: SEVILLE }, query: {}, caller: traveller() });
     expect(all.placesMarked).toBe(3);
-    expect(all.ticked.map(t => t.experienceId)).toEqual([CATHEDRAL, ARCHIVO]);
+    expect(all.ticked.map(t => t.visitOf.id)).toEqual([CATHEDRAL, ARCHIVO]);
     expect(await held()).toEqual([CATHEDRAL, ALCAZAR, ARCHIVO]);
   });
 
   it('marks a place two sources placed once', async () => {
     const marked = await markPlacesVisited({ params: { experienceId: MUSEUM }, query: {}, caller: traveller() });
-    expect(marked).toMatchObject({ placesMarked: 1, ticked: [expect.objectContaining({ experienceId: MUSEUM })] });
+    expect(marked).toMatchObject({ placesMarked: 1, ticked: [expect.objectContaining({ visitOf: { of: 'place', id: MUSEUM } })] });
   });
 
   it('counts the places it can mark: a component a curator made shape none is no place of the "k of N"', async () => {

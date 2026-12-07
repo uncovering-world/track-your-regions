@@ -350,7 +350,7 @@ describe('"mark all": a tick on every place an object shows', () => {
     await answerRoute(postPlaces, { params: { experienceId: '42' }, query: {}, user: traveller } as never, res as never);
     const [write, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
     expect(write).toMatch(/merged_into_id IS NULL FOR SHARE OF e/);
-    expect(write).toMatch(/ON CONFLICT \(user_id, experience_id\) DO NOTHING/);
+    expect(write).toMatch(/ON CONFLICT \(user_id, experience_id\) WHERE experience_id IS NOT NULL DO NOTHING/);
     expect(params).toEqual([5, [43, 44]]);
     expect(res.json.mock.calls[0][0]).toMatchObject({ experienceId: 42, regionId: null, placesMarked: 2, ticked: [] });
   });
@@ -366,7 +366,7 @@ describe('"mark all": a tick on every place an object shows', () => {
 
   it('takes the visits back on one pinned client, locking them before the delete, BEGIN through COMMIT', async () => {
     const client = pinClient();
-    mockedQuery.mockImplementation(async (sql: string) => (/DELETE FROM user_visited_experiences/.test(sql)
+    mockedQuery.mockImplementation(async (sql: string) => (/DELETE FROM user_visits/.test(sql)
       ? { rows: [{ taken_visits: 0, taken_trips: 0, experience_id: null }] }
       : { rows: [] }));
     const res = makeRes();
@@ -375,7 +375,7 @@ describe('"mark all": a tick on every place an object shows', () => {
     expect(sent[0]).toBe('BEGIN');
     expect(sent.at(-1)).toBe('COMMIT');
     const lock = sent.findIndex(sql => /FOR UPDATE OF v/.test(sql));
-    const remove = sent.findIndex(sql => /DELETE FROM user_visited_experiences/.test(sql));
+    const remove = sent.findIndex(sql => /DELETE FROM user_visits/.test(sql));
     expect(lock).toBeGreaterThan(0);
     expect(remove).toBeGreaterThan(lock);
     // The places a reader may claim, in the region asked and only there.

@@ -52,7 +52,7 @@ function regionRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 42, world_view_id: 5, name: 'Chile', description: null, parent_region_id: 9, color: '#3388ff',
     is_custom_boundary: false, uses_hull: false, focus_bbox: [-109.5, -56, -66.4, -17.5], anchor_point: [-71.5, -35.7],
-    has_subregions: false, has_hull_children: false, source_url: null, region_map_url: null, ...overrides,
+    has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null, ...overrides,
   };
 }
 
@@ -136,7 +136,7 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('SELECT parent_region_id FROM regions')) {
         return { rows: [{ parent_region_id: PARENT }] };
       }
-      if (String(sql).includes('user_visited_regions')) return { rows: [{ visits: 0 }] };
+      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 0 }] };
       return { rows: [], rowCount: 0 };
     });
   });
@@ -156,7 +156,7 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('SELECT parent_region_id FROM regions')) {
         return { rows: [{ parent_region_id: null }] };
       }
-      if (String(sql).includes('user_visited_regions')) return { rows: [{ visits: 0 }] };
+      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 0 }] };
       return { rows: [], rowCount: 0 };
     });
     // The admin who deleted it: a region change records who decided it (#2652).
@@ -173,7 +173,7 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('SELECT parent_region_id FROM regions')) {
         return { rows: [{ parent_region_id: PARENT }] };
       }
-      if (String(sql).includes('user_visited_regions')) return { rows: [{ visits: 2 }] };
+      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 2 }] };
       return { rows: [], rowCount: 0 };
     });
     const req = { params: { regionId: String(REGION) }, query: {} } as unknown as Request;

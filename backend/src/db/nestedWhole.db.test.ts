@@ -201,7 +201,7 @@ describe("a traveller's tick on a pond the mountain's card lists", () => {
     // The spring group holds no kind, so the pond is offered only through the mountain.
     expect((await markVisited({ params: { experienceId: POND_A }, body: {}, caller: traveller })).experienceId).toBe(POND_A);
     const { removed } = await unmarkVisited({ params: { experienceId: POND_A }, caller: traveller });
-    expect(removed.map(visit => visit.experienceId)).toEqual([POND_A]);
+    expect(removed.map(visit => visit.visitOf)).toEqual([{ of: 'place', id: POND_A }]);
 
     // A pond a curator made shape none keeps its coordinate and no pin: the card
     // draws no row for it, so no tick by its id reaches it either.

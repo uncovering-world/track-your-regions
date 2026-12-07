@@ -1,7 +1,7 @@
 /**
  * A hierarchy edit never deletes a traveller's visit (#764).
  *
- * `user_visited_regions.region_id` references `regions` with `ON DELETE NO
+ * `user_visits.region_id` references `regions` with `ON DELETE NO
  * ACTION`, so the database refuses any delete of a visited region, whichever
  * writer asks — region CRUD, flatten, the import review's tree operations and
  * smart flatten. That is the guarantee. This module is how the refusal
@@ -24,7 +24,7 @@ import type { PoolClient } from 'pg';
 import { pool } from './index.js';
 
 /** The foreign key a visited region's delete violates; its name is the schema's. */
-export const VISITED_REGION_FK = 'user_visited_regions_region_id_fkey';
+export const VISITED_REGION_FK = 'user_visits_region_id_fkey';
 
 export const VISITED_REGION_REFUSAL =
   'Travellers have recorded visits on a region this change would delete. '
@@ -53,9 +53,9 @@ export async function visitsUnder(
            UNION ALL
            SELECT r.id FROM regions r JOIN subtree s ON r.parent_region_id = s.id
          )
-         SELECT count(*)::int AS visits FROM user_visited_regions
+         SELECT count(*)::int AS visits FROM user_visits
          WHERE region_id IN (SELECT id FROM subtree)`
-      : 'SELECT count(*)::int AS visits FROM user_visited_regions WHERE region_id = $1',
+      : 'SELECT count(*)::int AS visits FROM user_visits WHERE region_id = $1',
     [regionId],
   );
   return result.rows[0].visits;
@@ -64,7 +64,7 @@ export async function visitsUnder(
 /** The visits recorded on exactly these regions — a writer that already listed what it will delete. */
 export async function visitsOn(regionIds: number[]): Promise<number> {
   const result = await pool.query<{ visits: number }>(
-    'SELECT count(*)::int AS visits FROM user_visited_regions WHERE region_id = ANY($1::int[])',
+    'SELECT count(*)::int AS visits FROM user_visits WHERE region_id = ANY($1::int[])',
     [regionIds],
   );
   return result.rows[0].visits;

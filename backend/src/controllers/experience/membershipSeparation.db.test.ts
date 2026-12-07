@@ -86,7 +86,7 @@ beforeEach(async () => {
     await pool.query("INSERT INTO experience_treasure_placements (link_id, membership_id, evidence) VALUES ($1, $2, 'statement')", [link.rows[0].id, membership]);
   }
   await pool.query(
-    `INSERT INTO user_visited_experiences (user_id, experience_id, marked_at, notes) VALUES ($1, $2, '2019-08-10', 'The oculus at noon')`,
+    `INSERT INTO user_visits (user_id, experience_id, marked_at, notes) VALUES ($1, $2, '2019-08-10', 'The oculus at noon')`,
     [travellerId, PANTHEON],
   );
 });
@@ -159,7 +159,7 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
       { experience_id: separatedId, placed_by: [siteMembership] },
     ]);
 
-    const visits = await pool.query('SELECT experience_id FROM user_visited_experiences WHERE user_id = $1', [travellerId]);
+    const visits = await pool.query('SELECT experience_id FROM user_visits WHERE user_id = $1', [travellerId]);
     expect(visits.rows).toEqual([{ experience_id: PANTHEON }]);
     const asked = await pool.query('SELECT user_id, answer FROM separated_visit_questions WHERE separation_id = $1', [outcome.result!.separationId]);
     expect(asked.rows).toEqual([{ user_id: travellerId, answer: null }]);

@@ -1658,15 +1658,6 @@ export interface UserNewBadgeViewsRow {
   first_shown_at: Date;
 }
 
-/** The table `user_viewed_treasures`. */
-export interface UserViewedTreasuresRow {
-  id: number;
-  user_id: number;
-  treasure_id: number;
-  viewed_at: Date | null;
-  notes: string | null;
-}
-
 /** The table `user_visit_trips`. */
 export interface UserVisitTripsRow {
   id: number;
@@ -1676,28 +1667,20 @@ export interface UserVisitTripsRow {
   day: number | null;
   first_day: number | null;
   last_day: number | null;
-  created_at: Date;
   at_link_id: number | null;
-  updated_at: Date;
+  created_at: Date;
 }
 
-/** The table `user_visited_experiences`. */
-export interface UserVisitedExperiencesRow {
+/** The table `user_visits`. */
+export interface UserVisitsRow {
   id: number;
   user_id: number;
-  experience_id: number;
-  marked_at: Date | null;
+  experience_id: number | null;
+  treasure_id: number | null;
+  region_id: number | null;
+  marked_at: Date;
   notes: string | null;
   rating: number | null;
-}
-
-/** The table `user_visited_regions`. */
-export interface UserVisitedRegionsRow {
-  id: number;
-  user_id: number;
-  region_id: number;
-  visited_at: Date | null;
-  notes: string | null;
 }
 
 /** The table `users`. */
@@ -2026,10 +2009,8 @@ export const RELATION_SCHEMAS = {
   treasures: "public",
   user_auth_providers: "public",
   user_new_badge_views: "public",
-  user_viewed_treasures: "public",
   user_visit_trips: "public",
-  user_visited_experiences: "public",
-  user_visited_regions: "public",
+  user_visits: "public",
   users: "public",
   whole_leaves: "public",
   wikidata_cache_policy: "workbench",
