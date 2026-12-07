@@ -3602,6 +3602,28 @@ VALUES (
 ON CONFLICT (name) DO NOTHING;
 SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
 
+-- Wikidata part-of statements: a Wikidata statement that one place is a part
+-- of another, P361 "part of" on the part's item or P527 "has part" on the
+-- whole's, as a record in the whole keyed by the statement's id (ADR-0225
+-- decision 20, #2125): the Roland a part of the Town Hall and Roland on the
+-- Marketplace of Bremen. Written by nothing but the near-places pass, when it
+-- answers a pair part of from Wikidata (writeStatementPartRecords,
+-- membershipWriter.ts), and taken away with that answer. It fills no kind.
+INSERT INTO experience_sources (id, name, description, api_endpoint, api_config, display_priority, requires_curation, kind_id, id_scheme)
+VALUES (
+    12,
+    'Wikidata part-of statements',
+    'A Wikidata statement that one place is a part of another, read by the near-places pass',
+    NULL,
+    '{}'::jsonb,
+    12,
+    false,
+    NULL,
+    'wikidata-statement'
+)
+ON CONFLICT (name) DO NOTHING;
+SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
+
 -- Every source names the kind it fills (ADR-0045 decision 3). Filled by name
 -- for a database whose rows predate the column -- the museum source under
 -- either of its names. A source whose records place a part in a whole fills
@@ -4306,12 +4328,14 @@ CREATE INDEX IF NOT EXISTS idx_experience_merge_proposals_open
   ON experience_merge_proposals(place_a) WHERE answer IS NULL;
 CREATE INDEX IF NOT EXISTS idx_experience_merge_proposals_place_b ON experience_merge_proposals(place_b);
 COMMENT ON TABLE experience_merge_proposals IS 'Two places near each other with similar names, or with one name standing within the other, proposed as one place (ADR-0046 decision 2, ADR-0120, #1249): the pair in id order, its distance, similarity and reach, and the curator''s answer -- one place, two places, or one part of the other. An answered pair is kept and never proposed again.';
-ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_by VARCHAR(10) NOT NULL DEFAULT 'similar'
-    CHECK (found_by IN ('similar', 'words'));
-COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley".';
+ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_by VARCHAR(10) NOT NULL DEFAULT 'similar';
+ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_found_by_check;
+ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_check
+    CHECK (found_by IN ('similar', 'words', 'outline', 'within'));
+COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652, #2125): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley"; outline, the two places'' own outlines hold each other (the Roman Forum and the Historic Centre of Rome''s component drawn with one polygon); within, a curator''s answer that a place does not lie within another (refresh_lies_within), always answered two.';
 COMMENT ON COLUMN experience_merge_proposals.exact IS 'The two places carry one and the same folded name within fifty metres: the pairs a batch confirms.';
 COMMENT ON COLUMN experience_merge_proposals.reach_m IS 'The distance the pair was found under: 300 m, or the radius of a World Heritage property''s area up to 3 km.';
-COMMENT ON COLUMN experience_merge_proposals.part_id IS 'Which of the two is the part, when the answer is part_of; recorded here for #823, never written to experience_parts by this answer.';
+COMMENT ON COLUMN experience_merge_proposals.part_id IS 'Which of the two is the part, when the answer is part_of. The answer stands on a record in the whole, which makes the part (parts_follow_records): the pass''s answer from Wikidata on the statement''s record, a curator''s on a record of the Curators source (#2125).';
 -- A pair the pass answered part of from Wikidata, the statement it rests on,
 -- and a curator's take-back (#1991, ADR-0150). See db/migrations/173.
 ALTER TABLE experience_merge_proposals
@@ -6753,24 +6777,6 @@ CREATE TABLE IF NOT EXISTS experience_websites (
     CONSTRAINT experience_websites_not_whc CHECK (url !~* '^https?://([a-z0-9-]+\.)*whc\.unesco\.org')
         -- never the Centre's page as "official"; that is unesco_url
 );
-
--- #2125: derived from geometry, unlike "part of". A visit to the
--- inner record reads the outer as visited, and the outer is not counted in "k of N".
--- Writer: refresh_lies_within() alone, with its slice of #2458.
-CREATE TABLE IF NOT EXISTS experience_lies_within (
-    -- The place inside: the Alexander Column; the Altes Museum; Old Faithful.
-    inner_id integer NOT NULL CONSTRAINT experience_lies_within_inner_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    -- The area it stands in, by an outline of its own (shape area, its coordinate emptied by the shape writer):
-    -- Palace Square; Museum Island; Yellowstone once its outline is held.
-    outer_id integer NOT NULL CONSTRAINT experience_lies_within_outer_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    -- point: the inner's pin lies in the outer's outline; outline: the inner's own outline lies in it
-    -- (at least 99.5 % of its area). A part or a whole is never inner by its point
-    -- alone: Neues Museum, a part of Museum Island, is a part, not a lies-within row.
-    basis    varchar(8) NOT NULL CONSTRAINT experience_lies_within_basis_check CHECK (basis IN ('point', 'outline')),
-    CONSTRAINT experience_lies_within_pkey PRIMARY KEY (inner_id, outer_id),
-    CONSTRAINT experience_lies_within_inner_id_outer_id_check CHECK (inner_id <> outer_id)
-);
-CREATE INDEX IF NOT EXISTS idx_experience_lies_within_outer ON experience_lies_within (outer_id);
 
 -- Every relation between two records that is not "part of" (experience_parts), not "same" (a merge)
 -- and not "lies within" (derived). Written by one writer module alone (ADR-0069, #2126): the proposing passes and

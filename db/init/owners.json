@@ -377,6 +377,18 @@
    "function": "place_regions_follow_old_leaves",
    "kind": "adr-held derivation",
    "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_lies_within_type_marks",
+   "table": "source_records",
+   "function": "lies_within_type_mark",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_lies_within_answer_marks",
+   "table": "experience_merge_proposals",
+   "function": "lies_within_answer_mark",
+   "kind": "mark"
   }
  ],
  "entry_points": [
@@ -471,6 +483,14 @@
    "does": "answers the countries a place is in, read from its placement in the base-layer world view, and writes nothing",
    "called_by": [
     "the backend readers that send a place's countries (backend/src/controllers/experience/kindSuggestions.ts and the other suggestion readers)"
+   ]
+  },
+  {
+   "function": "refresh_lies_within",
+   "does": "derives what lies within what for the places a drain pairs again (every place under a new pairing rule): a pin, an outline or a line inside another place's own outline, less the pairs a part relation links, the near-places pass holds or a curator answered two places on",
+   "called_by": [
+    "backend/src/services/sync/mergeProposalFinder.ts (drainPairing, after the proposals it writes)",
+    "backend/src/controllers/experience/liesWithinController.ts (a curator's no to a place lying within another, at once)"
    ]
   }
  ],
@@ -662,6 +682,11 @@
    "writer": "refresh_place_shape_regions",
    "reader": "refresh_place_regions",
    "when": "placement, for the places whose ground moved or for every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
+  },
+  {
+   "table": "experience_lies_within",
+   "writer": "refresh_lies_within()",
+   "when": "the near-places drain, over the places it pairs again"
   }
  ],
  "column_writers": [

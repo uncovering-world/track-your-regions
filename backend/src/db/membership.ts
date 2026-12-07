@@ -68,6 +68,13 @@ export const WORLD_HERITAGE_SOURCE_ID = 1;
  */
 export const CURATOR_SOURCE_ID = 11;
 
+/**
+ * The source of Wikidata part-of statements (#2125, ADR-0225 decision 20): a
+ * record in a whole keyed by the statement that names the part, written as
+ * the near-places pass answers a pair part of from Wikidata. It fills no kind.
+ */
+export const STATEMENT_SOURCE_ID = 12;
+
 const INNER = 'km';
 
 /**
