@@ -604,6 +604,14 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
       .toBe('Sassi di Matera (#15334): two places — taken back, asked again');
   });
 
+  it("reads a curator's no to lying within on either place's history, and its take-back (#2125)", () => {
+    const no = { proposalId: 61, otherId: 41138, otherName: 'Palace Square', answer: 'two', foundBy: 'within', innerId: 11642, outerId: 41138 };
+    expect(formatLogDetails(entry('merge_proposal_answered', no))).toBe('Palace Square (#41138): this place is not within it');
+    const fromSquare = { ...no, otherId: 11642, otherName: 'Alexander Column' };
+    expect(formatLogDetails(entry('merge_proposal_answered', fromSquare))).toBe('Alexander Column (#11642): not within this place');
+    expect(formatLogDetails(entry('merge_proposal_taken_back', no))).toBe('Palace Square (#41138): this place is not within it — taken back');
+  });
+
   it('offers a part of or two places back until a later row for the pair, never one place', () => {
     expect(takeablePair(fromWikidata, [fromWikidata])).toBe(51);
     expect(takeablePair(fromWikidata, [takenBack, fromWikidata])).toBeNull();

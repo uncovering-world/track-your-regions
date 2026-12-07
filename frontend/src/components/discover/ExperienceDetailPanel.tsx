@@ -57,6 +57,7 @@ import { DatesLine } from '../shared/DatesLine';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
+import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
 import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { standsInWorldHeritage } from '../../utils/placeKinds';
 import { ContentsSection } from './ContentsSection';
@@ -67,6 +68,7 @@ import { CastGroupLine } from '../shared/CastGroupNote';
 import { WholeVisitButton } from '../shared/WholeVisitButton';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
+import type { VisitedStatus } from '@tyr/shared/visits';
 
 interface ExperienceDetailPanelProps {
   experience: Experience;
@@ -118,7 +120,10 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   });
 
   // Visited state
-  const { visitedStatusOf, isWholeTicked, progressOf, markVisited, unmarkVisited } = useVisitedExperiences();
+  const { visitedStatusOf, isWholeTicked, progressOf, countedFromOf, markVisited, unmarkVisited } = useVisitedExperiences();
+  // Visited only through a place within it (#2125): its own tick is still to give.
+  const countedFrom = countedFromOf(experience.id);
+  const ownTick: VisitedStatus = countedFrom ? 'not_visited' : visitedStatusOf(experience.id);
   // Any visit write of this traveller on its way: every control here that
   // writes one waits on it (#2120).
   const visitWritePending = useVisitWritePending();
@@ -301,6 +306,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} mb={2} />
         {/* The whole it is a part of, and how many places that is (#2118). */}
         <PartOfLine partOf={details?.part_of} />
+      {/* What it stands in, and what stands in it (#2125). */}
+      <LiesWithinLines details={details} />
 
         {/* Date inscribed */}
         {details?.date_inscribed != null && (
@@ -400,18 +407,19 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           <Box sx={{ mb: 2 }}>
             {/* The place's own tick, as Map mode's card writes it (#2120). */}
             <Button
-              variant={visitedStatusOf(experience.id) === 'not_visited' ? 'contained' : 'outlined'}
+              variant={ownTick === 'not_visited' ? 'contained' : 'outlined'}
               size="small"
               disabled={visitWritePending}
               onClick={() => {
-                if (visitedStatusOf(experience.id) === 'not_visited') markVisited(experience.id);
+                if (ownTick === 'not_visited') markVisited(experience.id);
                 else unmarkVisited(experience.id);
               }}
-              startIcon={visitedStatusOf(experience.id) === 'visited' ? <CheckCircleIcon /> : undefined}
-              color={visitedStatusOf(experience.id) === 'visited' ? 'success' : 'primary'}
+              startIcon={ownTick === 'visited' ? <CheckCircleIcon /> : undefined}
+              color={ownTick === 'visited' ? 'success' : 'primary'}
             >
-              {VISIT_BUTTON_LABEL[visitedStatusOf(experience.id)]}
+              {VISIT_BUTTON_LABEL[ownTick]}
             </Button>
+            {countedFrom && <CountedFromCaption name={countedFrom} />}
           </Box>
         )}
 

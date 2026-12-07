@@ -737,6 +737,10 @@ function pairAnswerLine(d: Record<string, unknown>): string | null {
   if (typeof d.answer !== 'string') return null;
   const other = mergedPlace(d.otherName, d.otherId);
   if (d.answer === 'one') return `${other}: one place, merged into this one`;
+  // A curator's no to one place lying within the other (#2125), on either place's history.
+  if (d.answer === 'two' && d.foundBy === 'within') {
+    return d.outerId === d.otherId ? `${other}: this place is not within it` : `${other}: not within this place`;
+  }
   if (d.answer === 'two') return `${other}: two places`;
   return d.partId === d.otherId ? `${other}: part of this place` : `${other}: this place is part of it`;
 }
@@ -764,6 +768,8 @@ function wikidataStatementLine(d: Record<string, unknown>): string | null {
 function formatMergeProposalTakenBack(d: Record<string, unknown>): string | null {
   const answer = pairAnswerLine(d);
   if (answer === null) return null;
+  // A no to lying within, taken back, asks nothing: the place lies within the other again (#2125).
+  if (d.foundBy === 'within') return `${answer} — taken back`;
   return `${answer} — taken back${d.catalogue === 'wikidata' ? ' from Wikidata' : ''}, asked again`;
 }
 

@@ -12,7 +12,7 @@ import type {
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
   DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
-  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
+  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
@@ -42,7 +42,7 @@ import {
   getExperiencesByIdWebsiteChecks, getExperiencesCommemoratesSearch,
   postExperiencesByIdPointNamesakesByRecordId,
   getExperiencesByIdPictureClasses,
-  postExperiencesByIdMergeProposalsByProposalIdTakeBack,
+  postExperiencesByIdMergeProposalsByProposalIdTakeBack, postExperiencesByIdLiesWithinByOuterIdRefuse,
   type CreateManualExperienceBody, type DeclineHeldBody, type EditExperienceBody, type CorrectPlaceBody,
   type EditWorkBody, type ExperienceAdmissionBody, type LifecycleStateBody, type PlaceStateBody, type RefuseArrivalBody,
   type RefuseContentsBody, type RejectExperienceBody, type AssignExperienceBody,
@@ -59,7 +59,7 @@ export type {
   ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
-  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PointItemTakenBack, MergeProposalTakenBack, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
+  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PointItemTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
   RefuseContentsResult,
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
@@ -550,6 +550,15 @@ export async function takeBackPointItem(experienceId: number, recordId: number, 
  */
 export async function takeBackMergeProposal(experienceId: number, proposalId: number): Promise<MergeProposalTakenBack> {
   return postExperiencesByIdMergeProposalsByProposalIdTakeBack(experienceId, proposalId);
+}
+
+/**
+ * A curator's no to the place `innerId` lying within `outerId` (#2125): the
+ * pair is two places on that question, and the place no longer lies within
+ * the other until the answer is taken back from the history.
+ */
+export async function refuseLiesWithin(innerId: number, outerId: number): Promise<LiesWithinRefused> {
+  return postExperiencesByIdLiesWithinByOuterIdRefuse(innerId, outerId);
 }
 
 /**
