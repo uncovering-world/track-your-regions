@@ -1,6 +1,9 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { deleteRegions, inRegionTransaction, retireRegions, saveDrawnOutline } from './regionWriter.js';
+import {
+  deleteRegions, inRegionTransaction, lockRegion, retireRegions, saveDrawnOutline, setRegionParent, shareViewTrees,
+  type RegionTx,
+} from './regionWriter.js';
 import { assignExperienceToRegion } from '../controllers/experience/curationRegionController.js';
 import { answerHandPlacement, queryHandPlacements } from '../controllers/experience/handPlacements.js';
 import { flattenSubregion } from '../controllers/worldView/regionMemberOperations.js';
@@ -805,3 +808,100 @@ describe('what the question shows and who may answer it (#2652, review round 8)'
     expect(await regionIds(KORA, VOYAGE)).toEqual([V.ITALY, 8250]);
   });
 });
+
+describe('a hand placement and a region edit of another view, at once (#2833)', () => {
+  /** Whether `work` settles within `ms`: a writer waiting for a lock does not. */
+  async function settlesWithin(work: Promise<unknown>, ms: number): Promise<boolean> {
+    return Promise.race([work.then(() => true, () => true), new Promise<boolean>((done) => setTimeout(() => done(false), ms))]);
+  }
+
+  /** The editor's move of Senegambia from West Africa to Africa, locked and then moved with its relist, in `tx`. */
+  async function moveSenegambia(tx: RegionTx): Promise<void> {
+    await lockRegion(tx, V.SENEGAMBIA, 'id');
+    await setRegionParent(tx, V.SENEGAMBIA, V.AFRICA);
+  }
+
+  it('lists a placement made while the edit is open by the tree the edit commits', async () => {
+    let placing: Promise<unknown> = Promise.resolve();
+    try {
+      await inRegionTransaction(async (tx) => {
+        await moveSenegambia(tx);
+        placing = place(THIEBOUDIENNE, A.SENEGAL);
+        // The placement waits for the edit's tree.
+        expect(await settlesWithin(placing, 300)).toBe(false);
+      });
+    } finally {
+      // Settled whatever the edit did, so no write lands in a later spec.
+      await placing.catch(() => undefined);
+    }
+    await placing;
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA, V.SENEGAL]);
+  });
+
+  it('lists again a placement committed while the edit waits to read the places', async () => {
+    const placing = await pool.connect();
+    let committed = false;
+    let editing: Promise<unknown> = Promise.resolve();
+    try {
+      // A placement open on its own connection, as assignExperienceToRegion writes it.
+      await placing.query('BEGIN');
+      await shareViewTrees(placing);
+      await placing.query(
+        "INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, listing) VALUES ($1, $2, 'manual', $3, 'offered')",
+        [THIEBOUDIENNE, A.SENEGAL, caller.id],
+      );
+      await placing.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [THIEBOUDIENNE]);
+      editing = inRegionTransaction(moveSenegambia);
+      // The edit waits for the placement before it locks the region and reads the places to list again.
+      expect(await settlesWithin(editing, 300)).toBe(false);
+      await placing.query('COMMIT');
+      committed = true;
+      await editing;
+    } finally {
+      // A failed expectation leaves the placement open, its keys held: roll it back so the edit and the next specs go on.
+      if (!committed) {
+        await placing.query('ROLLBACK');
+        await editing.catch(() => undefined);
+      }
+      placing.release();
+    }
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA, V.SENEGAL]);
+  });
+
+  it('orders a placement begun after the edit locked its region, with no deadlock', async () => {
+    // The edit holds Senegambia before it moves it; the placement in the Administrative view writes rows
+    // naming Senegambia, which wait for that lock, so the edit must not then wait for the placement.
+    let placing: Promise<unknown> = Promise.resolve();
+    try {
+      await inRegionTransaction(async (tx) => {
+        await lockRegion(tx, V.SENEGAMBIA, 'id');
+        placing = place(THIEBOUDIENNE, A.SENEGAL);
+        expect(await settlesWithin(placing, 300)).toBe(false);
+        await setRegionParent(tx, V.SENEGAMBIA, V.AFRICA);
+      });
+    } finally {
+      await placing.catch(() => undefined);
+    }
+    await placing;
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA, V.SENEGAL]);
+  });
+
+  it('lists a placement made while a branch goes with its land by the tree the delete commits', async () => {
+    let placing: Promise<unknown> = Promise.resolve();
+    try {
+      await inRegionTransaction(async (tx) => {
+        await deleteRegions(tx, await retireRegions(tx, [V.SENEGAL, V.CASAMANCE], {
+          act: 'deleted', landHanded: false, decidedBy: caller.id,
+        }));
+        placing = place(THIEBOUDIENNE, A.SENEGAL);
+        expect(await settlesWithin(placing, 300)).toBe(false);
+      });
+    } finally {
+      await placing.catch(() => undefined);
+    }
+    await placing;
+    // No Wikivoyage region holds the Administrative Senegal any more.
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([]);
+  });
+});
+

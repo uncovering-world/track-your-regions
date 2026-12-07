@@ -42,6 +42,7 @@ import { reopenSeparationsUndoneBy } from './separationReopening.js';
 import { placeAfterRelease } from './publishContents.js';
 import { moveViewChoices } from './viewChoices.js';
 import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWriter.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
 
 export type MergeReason = 'equal_wikidata_item' | 'curator';
 
@@ -139,6 +140,8 @@ export async function mergePlaces(
       return { refusal };
     };
 
+    // Every view's tree before the places: their hand placements are listed again (db/locks.ts, #2833).
+    await shareViewTrees(client);
     const locked = await lockTwoExperiences(client, survivorId, foldedId);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
     const survivor = locked.get(survivorId)!;
@@ -414,6 +417,7 @@ export async function undoMerge(
       unusable = await rollbackQuietly(client);
       return { refusal };
     };
+    await shareViewTrees(client);
     const locked = await lockTwoExperiences(client, merge.survivor_id, merge.folded_id);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
     const survivor = locked.get(merge.survivor_id)!;

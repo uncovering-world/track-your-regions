@@ -154,7 +154,8 @@ describe('lockSubtree', () => {
       [{ id: 11, root: 10 }, { id: 12, root: 10 }],
       [{ id: 11, root: 10 }, { id: 12, root: 10 }],
     ];
-    query.mockImplementation(async () => ({ rows: walks.shift() ?? [] }));
+    // The view's tree is held before the walk (#2833); it answers no rows.
+    query.mockImplementation(async (sql: unknown) => ({ rows: /pg_advisory/.test(String(sql)) ? [] : walks.shift() ?? [] }));
 
     const branch = await lockSubtree(tx, [10], false);
 

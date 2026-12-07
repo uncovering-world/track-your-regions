@@ -107,7 +107,9 @@ describe('updateRegion invalidates both sides of a reparent (#680)', () => {
     await reparent();
     const statements = sent();
     expect(statements[0]).toBe('BEGIN');
-    expect(statements[1]).toMatch(/^SELECT name, parent_region_id FROM regions WHERE id = \$1 FOR UPDATE$/);
+    // The view's tree before the row, as every edit takes them (db/locks.ts, #2833).
+    expect(statements[1]).toMatch(/^SELECT count\(pg_advisory_xact_lock\(2833, /);
+    expect(statements[2]).toMatch(/^SELECT name, parent_region_id FROM regions WHERE id = \$1 FOR UPDATE$/);
     // The last invalidation is inside the transaction, before its COMMIT.
     const lastInvalidation = statements.map((sql) => /(?<!\w)geom\s*=\s*NULL/.test(sql)).lastIndexOf(true);
     expect(statements.indexOf('COMMIT')).toBeGreaterThan(lastInvalidation);

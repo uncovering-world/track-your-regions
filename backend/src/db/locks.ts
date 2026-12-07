@@ -73,7 +73,8 @@
  *   keys a run's placement (`refresh_place_regions()`), so the standing a row
  *   records as `before` is the one its write replaces (#863).
  * - `assignRegionsForExperiences` — placement — takes no object lock and
- *   reaches no point row: it takes the places' keys first
+ *   reaches no point row: it shares every view's tree first
+ *   (`VIEW_TREE_LOCK` below), then takes the places' keys
  *   (`refresh_place_shape_regions()` calls `lock_place_regions()`), then
  *   writes where their ground lies (`experience_shape_regions`, which only
  *   placement writes, ADR-0207) and their `experience_regions` rows
@@ -81,7 +82,8 @@
  *   compatible with the mode below. Placement is always post-commit on the
  *   curator routes.
  * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
- *   runs the same two statements over every place in one transaction (#1152),
+ *   shares the trees and runs the same two statements over every place in one
+ *   transaction (#1152),
  *   under every place's keys until it commits, seconds on the largest world
  *   view. So it and a run's placement of the same objects wait for each other
  *   in one direction only.
@@ -224,3 +226,29 @@ export function placeLockOrderSql(id: string): string {
  * before the region keys: the order above, § A curator's word on a part.
  */
 export const PART_WORDS_LOCK = 2118;
+
+/**
+ * The transaction-level advisory key of a world view's tree (#2833), as
+ * `pg_advisory_xact_lock(VIEW_TREE_LOCK, <view id>)`. A hand placement lists
+ * its record in every other view by that view's tree (ADR-0219 decision 7),
+ * and a region edit lists again the places whose covering region it changes,
+ * so the two are ordered on it:
+ * - **an edit holds its own view's key alone** (`holdViewTree`,
+ *   `db/regionWriter.ts`) before it locks a region row of the view:
+ *   `lockRegion`, `lockSubtree`, `setRegionParent`, `retireRegions`, and
+ *   `holdWorldViewTree` where a handler locks rows itself;
+ * - **a writer of a hand placement shares every view's key**, in id order
+ *   (`shareViewTrees`), before any lock of its own: its regions, its places
+ *   and a place's region keys. So does the placement run
+ *   (`regionAssignmentService.ts`), which writes the same rows for every place.
+ *
+ * The key is the outermost lock on both sides. A placement writes rows that
+ * name another view's regions, which takes a key share of each, so an edit
+ * that locked a region row first and then waited for the key would wait in a
+ * cycle with a placement that held the key and waited for the row. A placement
+ * committed first is read by the edit; one waiting for an edit reads the tree
+ * it committed. Shared keys never wait for each other, so placements still run
+ * side by side; a placement waits only while a region edit, a rare admin act,
+ * is open, and an edit only for the placements open when it starts.
+ */
+export const VIEW_TREE_LOCK = 2833;
