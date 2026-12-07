@@ -2543,14 +2543,14 @@ export const CHECK_VALUES = {
     tick_verb: ["tried", "attended", "saw", "walked", "cycled", "read", "watched"],
   },
   experience_lies_within: {
-    basis: ["point", "outline"],
+    basis: ["point", "outline", "line"],
   },
   experience_makers: {
     role: ["creator", "architect", "engineer", "cast_by"],
   },
   experience_merge_proposals: {
     answer: ["one", "two", "part_of"],
-    found_by: ["similar", "words"],
+    found_by: ["similar", "words", "outline", "within"],
   },
   experience_merge_suggestions: {
     judgement: ["one", "two", "part_of"],

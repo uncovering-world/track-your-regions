@@ -123,7 +123,7 @@ const splitMigration = collapse(renamedSince(splitMigrationRaw));
  * which no run of its own writes, and a curator's word on a part (#2118),
  * read already. Every other seeded source is gated.
  */
-const UNGATED_SOURCES = ['UNESCO World Heritage Sites', 'World Heritage components', 'Curators'];
+const UNGATED_SOURCES = ['UNESCO World Heritage Sites', 'World Heritage components', 'Curators', 'Wikidata part-of statements'];
 
 /**
  * Where 018 constrained the state column: the object and its works and links.
@@ -268,6 +268,7 @@ describe('the curation gate exists in both schema homes', () => {
       const name = /VALUES \( (?:\d+, )?'([^']+)'/.exec(seed)![1];
       const schemes: Record<string, string> = {
         'UNESCO World Heritage Sites': 'whc-site', 'World Heritage components': 'whc-component', Curators: 'curator',
+        'Wikidata part-of statements': 'wikidata-statement',
       };
       const scheme = schemes[name] ?? 'wikidata';
       expect(seed, `${name} declares no id scheme`).toContain('kind_id, id_scheme)');
@@ -714,7 +715,7 @@ describe('a kind and a membership exist in both schema homes', () => {
     // holds a source to one or the other.
     for (const seed of sourceSeeds) {
       expect(seed).toContain('kind_id');
-      expect(seed).toMatch(/\(SELECT id FROM experience_kinds WHERE name = '[^']+'\)|, NULL, '(whc-component|curator)' \)/);
+      expect(seed).toMatch(/\(SELECT id FROM experience_kinds WHERE name = '[^']+'\)|, NULL, '(whc-component|curator|wikidata-statement)' \)/);
     }
     expect(splitMigration).toContain('ALTER TABLE experience_sources ALTER COLUMN kind_id SET NOT NULL');
     expect(schema).toContain(

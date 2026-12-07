@@ -26,8 +26,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-/** A whole made a whole by one statement, its parts standing from the centre in this order. */
-async function shapeOf(parts: Placed[]): Promise<string | null> {
+/**
+ * A whole made a whole by one statement, its parts standing from the centre in
+ * this order: a curator's parts, or the World Heritage list's components.
+ */
+async function shapeOf(parts: Placed[], reason: 'curator' | 'component' = 'curator'): Promise<string | null> {
   const ids = parts.map((_, i) => WHOLE + 1 + i);
   await pool.query(
     `INSERT INTO experiences (id, name, location)
@@ -37,8 +40,8 @@ async function shapeOf(parts: Placed[]): Promise<string | null> {
     [[WHOLE, ...ids], [0, ...parts.map(([metres]) => metres)], [0, ...parts.map(([, bearing]) => bearing)], CENTRE.lon, CENTRE.lat],
   );
   await pool.query(
-    `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, g, 'curator' FROM unnest($2::int[]) AS g`,
-    [WHOLE, ids],
+    `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, g, $3 FROM unnest($2::int[]) AS g`,
+    [WHOLE, ids, reason],
   );
   const shape = await pool.query<{ shape: string }>('SELECT shape FROM experiences WHERE id = $1', [WHOLE]);
   return shape.rows[0].shape;
@@ -159,9 +162,15 @@ describe("a record's default shape at the 1 km rule (ADR-0218)", () => {
 
   it('is none, with no coordinate and no pin, once a World Heritage record joins a whole its parts made an area', async () => {
     // Würzburg's two components lie 159 m apart; the list makes the site its parts.
-    expect(await shapeOf([[0, 0], [159, 0]])).toBe('area');
+    expect(await shapeOf([[0, 0], [159, 0]], 'component')).toBe('area');
     await onTheList(WHOLE);
     expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
+  });
+
+  it('stays an area on the list when no part is a component, as the Bremen marketplace holding its Roland (#2125)', async () => {
+    expect(await shapeOf([[0, 0], [40, 90]])).toBe('area');
+    await onTheList(WHOLE);
+    expect((await groundOf(WHOLE)).shape).toBe('area');
   });
 });
 
@@ -259,7 +268,7 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
 
   it("lets a curator's shape stand, but never over a serial World Heritage site, which has no pin", async () => {
     // entities-064 and entities-015: the Struve Geodetic Arc is its stations and has no dot of its own.
-    expect(await shapeOf([[0, 0], [300, 0]])).toBe('area');
+    expect(await shapeOf([[0, 0], [300, 0]], 'component')).toBe('area');
     const by = await curator();
     await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [WHOLE, by]);
     expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null });

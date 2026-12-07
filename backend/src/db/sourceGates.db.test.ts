@@ -12,12 +12,12 @@ import { pool } from './index.js';
 afterAll(async () => { await pool.end(); });
 
 describe('the seeded curation gates', () => {
-  it('gate every place source but the World Heritage list, its components and a curator\'s word on a part', async () => {
+  it('gate every place source but the World Heritage list, its components and the words on a part, a curator\'s or a statement\'s', async () => {
     const result = await pool.query<{ name: string; requires_curation: boolean }>(
       'SELECT name, requires_curation FROM experience_sources ORDER BY id',
     );
     const ungated = result.rows.filter((row) => !row.requires_curation).map((row) => row.name);
-    expect(ungated).toEqual(['UNESCO World Heritage Sites', 'World Heritage components', 'Curators']);
+    expect(ungated).toEqual(['UNESCO World Heritage Sites', 'World Heritage components', 'Curators', 'Wikidata part-of statements']);
     expect(result.rows.find((row) => row.name === 'Art Museums')?.requires_curation).toBe(true);
     expect(result.rows.find((row) => row.name === 'Public art')?.requires_curation).toBe(true);
   });

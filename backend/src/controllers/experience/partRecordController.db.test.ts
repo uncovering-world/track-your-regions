@@ -518,13 +518,14 @@ describe('what the sections read', () => {
   });
 
   it('offers a whole a dispersed whole as a part by its places near it, as a serial site nests under another', async () => {
-    // A group of ponds by the cathedral, dispersed by its World Heritage record, holds no point of its own.
+    // A group of ponds by the cathedral, dispersed by its World Heritage record and its listed
+    // component, holds no point of its own: a curator's part alone would leave it its point (ADR-0246).
     const [group, pond] = CHAIN;
     await place(group, 'A group of ponds (fixture)', 1, 1);
     await place(pond, 'A pond (fixture)', 5, 5, -5.9925, 37.3846);
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
-       VALUES ($1, $2, 11, $3, 'admitted', 'verified', NOW())`, [pond, group, `curator-1-${group}${pond}`],
+       VALUES ($1, $2, 10, $3, 'admitted', 'auto', NOW())`, [pond, group, `${group}-001`],
     );
     const at = await pool.query<{ location: unknown }>('SELECT location FROM experiences WHERE id = $1', [group]);
     expect(at.rows[0].location).toBeNull();
@@ -545,7 +546,7 @@ describe('what the sections read', () => {
     for (const [w, p] of [[serial, itsPart], [container, serial]]) {
       await pool.query(
         `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
-         VALUES ($1, $2, 11, $3, 'admitted', 'verified', NOW())`, [p, w, `curator-1-${w}${p}`],
+         VALUES ($1, $2, 10, $3, 'admitted', 'auto', NOW())`, [p, w, `${w}-001`],
       );
     }
     const shapes = await pool.query<{ id: number; shape: string }>(
@@ -577,7 +578,7 @@ describe('what the sections read', () => {
     for (const [w, p] of [[inner, innermost], [outer, inner]]) {
       await pool.query(
         `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
-         VALUES ($1, $2, 11, $3, 'admitted', 'verified', NOW())`, [p, w, `curator-1-${w}${p}`],
+         VALUES ($1, $2, 10, $3, 'admitted', 'auto', NOW())`, [p, w, `${w}-001`],
       );
     }
     const at = await pool.query<{ location: unknown }>('SELECT location FROM experiences WHERE id = $1', [outer]);
