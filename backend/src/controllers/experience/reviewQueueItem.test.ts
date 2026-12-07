@@ -39,6 +39,19 @@ describe('queueItemOf', () => {
     expect(ReviewQueueItem.parse(card).object_description).toBe('museum in Saint Petersburg, Russia');
   });
 
+  it('names a curator the regions of the views readers see, and an admin every view\'s (#2830)', () => {
+    const row = conflictRow({
+      region_names: ['Bamyan Province'], top_region_names: ['Afghanistan'],
+      every_region_names: ['Bamyan Province', 'Bamiyan Valley (draft)'], every_top_region_names: ['Afghanistan', 'Hazarajat (draft)'],
+    });
+    expect(queueItemOf(row)).toMatchObject({ region_names: ['Bamyan Province'], top_region_names: ['Afghanistan'] });
+    const admin = queueItemOf(row, { admin: true });
+    expect(admin).toMatchObject({
+      region_names: ['Bamyan Province', 'Bamiyan Valley (draft)'], top_region_names: ['Afghanistan', 'Hazarajat (draft)'],
+    });
+    expect(JSON.parse(JSON.stringify(admin))).not.toHaveProperty('every_region_names');
+  });
+
   it('does not serve a column the schema does not name', () => {
     const card = queueItemOf(conflictRow({ source_id: 1 }));
     expect(JSON.parse(JSON.stringify(card))).not.toHaveProperty('source_id');

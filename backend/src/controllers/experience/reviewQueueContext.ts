@@ -43,6 +43,29 @@ export const QUEUE_PAGE_SIZE = 25;
  * a list because an object crosses them, and their names are what a curator recognises —
  * the ids on the object are not.
  */
+/** Whether the world view `view` (an id expression) is one a reader who is not an admin may see (`worldViewVisibility.ts`). */
+export function visibleViewSql(view: string): string {
+  return `EXISTS (SELECT 1 FROM world_views vw WHERE vw.id = ${view} AND vw.is_public AND vw.is_active)`;
+}
+
+/**
+ * The regions the object counts in, by name, and the broadest of them (a
+ * world view's roots and their children, roots first), in the world views
+ * `visible` admits: every view, or the views a reader may see (#2830).
+ */
+function regionListsSql(alias: string, visible: (view: string) => string, prefix: string): string {
+  return `(SELECT jsonb_agg(r.name ORDER BY r.name)
+             FROM experience_regions er
+             JOIN regions r ON r.id = er.region_id
+            WHERE er.experience_id = ${alias}.id AND ${visible('r.world_view_id')}) AS ${prefix}region_names,
+          (SELECT jsonb_agg(r.name ORDER BY r.parent_region_id IS NOT NULL, r.name)
+             FROM experience_regions er
+             JOIN regions r ON r.id = er.region_id
+             LEFT JOIN regions p ON p.id = r.parent_region_id
+            WHERE er.experience_id = ${alias}.id AND ${visible('r.world_view_id')}
+              AND (r.parent_region_id IS NULL OR p.parent_region_id IS NULL)) AS ${prefix}top_region_names`;
+}
+
 export function objectContextSelectSql(alias = 'e'): string {
   return `${alias}.image_url,
           -- Whether a stay on the Danger List is open, and since when, through
@@ -98,20 +121,13 @@ export function objectContextSelectSql(alias = 'e'): string {
              FROM ${MEMBERSHIPS} note_m
             WHERE note_m.experience_id = ${alias}.id AND ${viewStandsSql('note_m')}
               AND note_m.admission = 'admitted' AND note_m.admission_code IS NOT NULL) AS admission_whys,
-          (SELECT jsonb_agg(r.name ORDER BY r.name)
-             FROM experience_regions er
-             JOIN regions r ON r.id = er.region_id
-            WHERE er.experience_id = ${alias}.id) AS region_names,
-          -- The broadest of them, a world view's roots and their children (Europe
-          -- and its 18 countries for the Beech Forests, which count in 68 regions):
-          -- what the card shows of a long list before it is unfolded (#2195).
-          -- Roots first, then by name.
-          (SELECT jsonb_agg(r.name ORDER BY r.parent_region_id IS NOT NULL, r.name)
-             FROM experience_regions er
-             JOIN regions r ON r.id = er.region_id
-             LEFT JOIN regions p ON p.id = r.parent_region_id
-            WHERE er.experience_id = ${alias}.id
-              AND (r.parent_region_id IS NULL OR p.parent_region_id IS NULL)) AS top_region_names,
+          -- The regions it counts in, and the broadest of them (Europe and its 18
+          -- countries for the Beech Forests, which count in 68 regions): what the
+          -- card shows of a long list before it is unfolded (#2195). Twice: in the
+          -- world views a reader may see, which a curator who is not an admin is
+          -- shown, and in every view, which an admin is (#2830, queueItemOf).
+          ${regionListsSql(alias, visibleViewSql, '')},
+          ${regionListsSql(alias, () => 'TRUE', 'every_')},
           -- The serial site the object is a component of, where it is one: a
           -- component's own name ("Zona nucleo 02") does not say it is one
           -- part of a property, and the property's page is where UNESCO maps

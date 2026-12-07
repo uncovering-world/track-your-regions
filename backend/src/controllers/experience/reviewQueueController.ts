@@ -689,27 +689,27 @@ export async function getReviewQueue(
   // the union under the filter; and `paging` is the one cursor the open kinds share,
   // beside the three offsets that are not part of it.
   const response = {
-    missing: cards(missing),
-    refused: cards(refused),
-    keptOut: cards(keptOutPage.items),
-    conflicts: cards(conflicts),
-    sources: cards(sources),
-    componentItems: cards(componentItems),
-    mergeProposals: cards(mergeProposals),
-    pinQuestions: cards(pinQuestions),
-    visitQuestions: cards(visitQuestions),
-    heldPeriods: cards(heldPeriods),
-    timeProposals: cards(timeProposals),
-    handPlacements: cards(handPlacements),
-    approximatePoints: cards(approximatePoints),
-    approximateUnhinted: cards(approximateUnhinted),
-    findSites: cards(findSites),
-    arrivals: cards(arrivals),
-    held: cards(held),
-    contents: cards(contents),
-    withdrawn: cards(withdrawn),
-    answeredWithdrawals: cards(answeredPage.items),
-    refusedParts: cards(refusedPartsPage.items),
+    missing: cards(missing, isAdmin),
+    refused: cards(refused, isAdmin),
+    keptOut: cards(keptOutPage.items, isAdmin),
+    conflicts: cards(conflicts, isAdmin),
+    sources: cards(sources, isAdmin),
+    componentItems: cards(componentItems, isAdmin),
+    mergeProposals: cards(mergeProposals, isAdmin),
+    pinQuestions: cards(pinQuestions, isAdmin),
+    visitQuestions: cards(visitQuestions, isAdmin),
+    heldPeriods: cards(heldPeriods, isAdmin),
+    timeProposals: cards(timeProposals, isAdmin),
+    handPlacements: cards(handPlacements, isAdmin),
+    approximatePoints: cards(approximatePoints, isAdmin),
+    approximateUnhinted: cards(approximateUnhinted, isAdmin),
+    findSites: cards(findSites, isAdmin),
+    arrivals: cards(arrivals, isAdmin),
+    held: cards(held, isAdmin),
+    contents: cards(contents, isAdmin),
+    withdrawn: cards(withdrawn, isAdmin),
+    answeredWithdrawals: cards(answeredPage.items, isAdmin),
+    refusedParts: cards(refusedPartsPage.items, isAdmin),
     limit,
     order: keys.map(k => ({
       kind: k.kind, id: k.id, askedAt: k.askedAt, runId: k.runId, subs: k.subs,
@@ -753,6 +753,6 @@ const QUEUE_CARD_LISTS = [
  * A query's rows as cards. The one place the queue's rows, which the driver
  * hands over untyped, are read as the columns its queries select (`QueueRow`).
  */
-function cards(rows: readonly unknown[]): ReviewQueueItem[] {
-  return rows.map(row => queueItemOf(row as QueueRow));
+function cards(rows: readonly unknown[], admin: boolean): ReviewQueueItem[] {
+  return rows.map(row => queueItemOf(row as QueueRow, { admin }));
 }
