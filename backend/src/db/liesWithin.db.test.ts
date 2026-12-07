@@ -53,6 +53,7 @@ const PENDING = 926070;
 const PENDING_INNER = 926071;
 const BREMEN = 926080;
 const ROLAND = 926081;
+const MARKETPLACE = 926082;
 const PERGAMON = 926090;
 const ALTAR = 926091;
 const TRAVELLER = '00000000-0000-4000-8000-000000926999';
@@ -493,6 +494,28 @@ describe('a part a Wikidata statement claims', () => {
       back.release();
     }
     expect((await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1', [BREMEN])).rows).toEqual([]);
+  });
+
+  it('writes none of a batch\'s records that would close a loop the records before it made (#2842)', async () => {
+    // Three statements that hold each other round: the hall holds the Roland,
+    // the Roland the marketplace, the marketplace the hall. Each passes against
+    // the graph before the batch; the third closes the loop once the first two stand.
+    await place(MARKETPLACE, 'Bremen Marketplace', 'Squares & streets', { location: point(8.8072, 53.0757) });
+    const client = await pool.connect();
+    try {
+      expect(await writeStatementPartRecords(client, [
+        { wholeId: BREMEN, partId: ROLAND, statementId: 'Q19665$00000000-0000-0000-0000-000000000001' },
+        { wholeId: ROLAND, partId: MARKETPLACE, statementId: 'Q19665$00000000-0000-0000-0000-000000000002' },
+        { wholeId: MARKETPLACE, partId: BREMEN, statementId: 'Q19665$00000000-0000-0000-0000-000000000003' },
+      ])).toBe(2);
+    } finally {
+      client.release();
+    }
+    const parts = await pool.query<{ pair: string }>(
+      `SELECT whole_id || '>' || part_id AS pair FROM experience_parts WHERE whole_id = ANY($1::int[]) ORDER BY whole_id`,
+      [[BREMEN, ROLAND, MARKETPLACE]],
+    );
+    expect(parts.rows.map(row => row.pair)).toEqual([`${BREMEN}>${ROLAND}`, `${ROLAND}>${MARKETPLACE}`]);
   });
 
   it('writes no record that would make a loop, nor one onto a place another was merged into', async () => {
