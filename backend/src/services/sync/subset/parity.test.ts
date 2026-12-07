@@ -7,8 +7,12 @@ vi.mock('./kit.js', () => ({
   subsetSubclasses: vi.fn(async () => []),
   subsetWikipediaEditions: vi.fn(async () => new Map()),
 }));
+vi.mock('./streetArt.js', () => ({
+  subsetRootsOfClasses: vi.fn(async () => new Map([['Q5003624', ['Q811979']]])),
+}));
 
 import { compareCached, SHAPES } from './parity.js';
+import { subsetRootsOfClasses } from './streetArt.js';
 
 /** The parity harness recognises the cached questions it can ask the subset again (#1458), on query texts the runs cached. */
 
@@ -23,6 +27,22 @@ describe('the questions the parity harness reads back (#1458)', () => {
     expect(shape('subclasses').asked('SELECT DISTINCT ?c WHERE { VALUES ?p { wd:Q113044206 wd:Q860861 } ?c wdt:P279 ?p }'))
       .toEqual(['Q113044206', 'Q860861']);
     expect(shape('subclasses').asked('SELECT ?c WHERE { ?c wdt:P279* wd:Q33506 }')).toBeNull();
+  });
+
+  it('reads the roots and the classes of a roots-of-classes question, which no class tree claims (#2850)', async () => {
+    const roots = `SELECT DISTINCT ?c ?root WHERE {
+      VALUES ?c { wd:Q1967454 wd:Q5003624 }
+      VALUES ?root { wd:Q811979 }
+      ?c wdt:P279* ?root
+    }`;
+    const asked = shape('roots of classes').asked(roots)!;
+    expect(asked).toEqual(['Q811979', '|', 'Q1967454', 'Q5003624']);
+    expect(shape('class tree').asked(roots)).toBeNull();
+    expect(shape('roots of classes').asked('SELECT ?c WHERE { ?c wdt:P279* wd:Q33506 }')).toBeNull();
+    const uri = (qid: string) => ({ value: `http://www.wikidata.org/entity/${qid}` });
+    expect([...shape('roots of classes').live([{ c: uri('Q5003624'), root: uri('Q811979') }])]).toEqual(['Q5003624<Q811979']);
+    expect([...await shape('roots of classes').subset(asked)]).toEqual(['Q5003624<Q811979']);
+    expect(subsetRootsOfClasses).toHaveBeenCalledWith(['Q1967454', 'Q5003624'], ['Q811979']);
   });
 
   it('reads the items of a Wikipedia editions count, and not of another question over the same items', () => {
