@@ -19,7 +19,7 @@ import { VIEW_FIELDS } from '../../db/sourceViews.js';
 import { GATE_PASSES } from '../../services/sync/changeSet.js';
 import { EVIDENCE_DOORS } from '../../services/sync/fieldEvidence.js';
 import { z } from 'zod/v4';
-import { PERIOD_SAYS } from '@tyr/shared/lifetime';
+import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -533,7 +533,7 @@ const HeritagePeriod = z.strictObject({
 export const HeritageFacts = z.strictObject({
   criteria: z.array(z.string()).nullable().describe('The criteria the site was inscribed under, in the List\'s order: ["(ii)", "(iii)", "(iv)"].'),
   area_ha: z.number().nullable().describe('The inscribed property\'s area in hectares, the core zone only; null where not given.'),
-  listings: z.array(HeritagePeriod.extend({ ending: z.enum(['delisted', 'dropped']).nullable() })),
+  listings: z.array(HeritagePeriod.extend({ ending: z.enum(LISTING_ENDINGS).nullable() })),
   stays: z.array(HeritagePeriod).describe('The stays on the List of World Heritage in Danger.'),
 }).describe('What the List says of a World Heritage Site, as its run wrote it (#2648).');
 export type HeritageFacts = z.infer<typeof HeritageFacts>;

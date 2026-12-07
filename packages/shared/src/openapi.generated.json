@@ -29641,14 +29641,16 @@
                           "demolished",
                           "removed",
                           "collapsed",
-                          "closed"
+                          "closed",
+                          "delisted",
+                          "dropped"
                         ]
                       },
                       {
                         "type": "null"
                       }
                     ],
-                    "description": "How it stopped standing, where its source says; null on a delisting."
+                    "description": "How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it."
                   },
                   "until": {
                     "anyOf": [
@@ -36686,14 +36688,16 @@
                   "demolished",
                   "removed",
                   "collapsed",
-                  "closed"
+                  "closed",
+                  "delisted",
+                  "dropped"
                 ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "How it stopped standing, where its source says; null on a delisting."
+            "description": "How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it."
           },
           "until": {
             "anyOf": [

@@ -26,9 +26,8 @@ import type { LockedExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { dateColumns, dateOf } from './periodRows.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
+import type { ListingEnding } from '@tyr/shared/lifetime';
 
-/** How a listing ended: the list struck the place off, or its source stopped listing the record. */
-export type ListingEnding = 'delisted' | 'dropped';
 
 /** One period on a list, as a source or a curator states it. */
 export interface ListingPeriod {

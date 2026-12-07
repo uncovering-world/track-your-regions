@@ -47,7 +47,7 @@ export function noLongerMarkSql(membership = 'm', place = 'e'): string {
               WHERE kp.experience_id = ${place}.id AND kp.kind_id = ${membership}.kind_id AND ${stoodPeriodSql('kp')} AND kp.ended
                 AND ${membership}.gone
              UNION ALL
-             SELECT 'delisted', 3, rl.ordinal, NULL, ${end('rl')}
+             SELECT 'delisted', 3, rl.ordinal, rl.ending, ${end('rl')}
                FROM record_listings rl
               WHERE rl.record_id = ${membership}.id AND rl.ended AND ${membership}.source_membership = 'former'
            ) mark

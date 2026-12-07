@@ -8,6 +8,7 @@ import { placeTimeOf, placeTimeSql } from './placeTime.js';
 import { writeLifetime, type LifetimeGate } from '../../services/sync/lifetimeWrites.js';
 import { flagMissingExperiences } from '../../services/sync/missingDetection.js';
 import { answerStandingUnderLock } from './standingController.js';
+import { setListed } from '../../testSupport/listings.js';
 
 /**
  * A place's state is its standing periods (ADR-0217 decision 5, ADR-0225
@@ -225,6 +226,19 @@ describe('a place its run reads as gone (#2584)', () => {
       } },
       { id: JEDDAH, shown: false, in_section: false, mark: null },
     ]);
+  });
+
+  it('says how its listing ended: dropped where another entry took it in, delisted where its list struck it off (#2838)', async () => {
+    // The fixture's place stands in for Château de Chambord (dropped, inside the Loire Valley) and for Liverpool (delisted).
+    const { rows: [record] } = await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL', [JEDDAH]);
+    for (const ending of ['dropped', 'delisted'] as const) {
+      await setListed([record.id], 'former', ending);
+      const { rows } = await pool.query<{ mark: unknown }>(
+        `SELECT (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.id = $2) AS mark
+           FROM experiences e WHERE e.id = $1`, [JEDDAH, record.id]);
+      expect(rows[0].mark).toMatchObject({ cause: 'delisted', ending });
+    }
   });
 
   it('takes no tick where it ended before 1900: Old St. Peter\'s stood until 1505 (ADR-0225 d44)', async () => {
