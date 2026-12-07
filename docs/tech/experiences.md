@@ -7457,7 +7457,9 @@ import's leaf removed with its divisions moved to its parent, or an import's reg
 division of its own removed while its children move up), and no curator refused the place in
 S. A place placed by hand in two regions that go to one S keeps one row there, the plain move
 taken first, so the result never hangs on the order the regions are read in. Any other move keeps
-the region's name (`former_region_name`) and the regions offered in its place
+the region's name (`former_region_name`), the change that moved it (`former_change_id`, whose act,
+date and divisions the card shows: two regions of one name each read their own, whatever became of
+their successors since, #2832) and the regions offered in its place
 (`offered_region_ids`, `region_offers()`: S's direct children that hold ground, then the regions
 above it, read once the regions are deleted, so a region that held ground only through one of them
 is not offered), and the review queue asks a curator where the record goes (`hand-placements`,
