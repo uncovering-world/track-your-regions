@@ -3,7 +3,8 @@
  * place the card is about and, beside it, each place the pass found within
  * reach under a name alike — the Statue of Liberty as a World Heritage site
  * and as public art, Durham Cathedral beside the site "Durham Castle and
- * Cathedral" — and the curator says of each pair what the two are.
+ * Cathedral" — or drawn with the same outline (#2125) — and the curator says
+ * of each pair what the two are.
  *
  * *One place* folds the other into this one, the lower id: one pin, both
  * kinds, visits kept, undone from the history like any merge. *Two places*
@@ -73,6 +74,8 @@ function judgementWords(judgement: Judgement): string {
  * says the rule's name.
  */
 function similarityWords(pair: Pair): string {
+  // Asked for the outline the two share, whatever their names (#2125).
+  if (pair.foundBy === 'outline') return 'drawn with the same outline';
   if (pair.nameSimilarity >= 1) return 'the same name';
   if (pair.foundBy === 'words') {
     const words = pair.matchedWords;
@@ -388,7 +391,7 @@ export function MergeProposalsCard({ item, onDone }: {
         <ItemHeader item={item} />
         <Typography variant="body2" sx={{ my: 2 }}>
           {plural(pairs.length, 'place')} within reach of this one {pairs.length === 1 ? 'carries' : 'carry'} a name
-          alike. For each, say whether the two are one place, two places, or one part of the other. One place keeps
+          alike{pairs.some(pair => pair.foundBy === 'outline') ? ' or the same outline' : ''}. For each, say whether the two are one place, two places, or one part of the other. One place keeps
           this entry, the older, and folds the other into it.
         </Typography>
 

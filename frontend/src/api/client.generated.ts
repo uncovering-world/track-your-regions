@@ -1442,12 +1442,22 @@ export type VisitedExperienceIdsWholeProgressItem = {
   total: number;
 };
 
+export type VisitedExperienceIdsCountedFromItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** A place the reader ticked that lies within it, the first by name. */
+  fromName: string;
+};
+
 /**
  * The objects the reader has visited, and how far through each whole of them.
  */
 export interface VisitedExperienceIds {
   /**
-     * The objects the reader has visited: those they ticked and every whole above one, at any depth (ADR-0206). The Struve Geodetic Arc after one station is visited.
+     * The objects the reader has visited: those they ticked, every place one of them lies within (#2125), and every whole above one, at any depth (ADR-0206). The Struve Geodetic Arc after one station is visited, and Palace Square after the Alexander Column.
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
@@ -1464,8 +1474,10 @@ export interface VisitedExperienceIds {
      * @items.maximum 9007199254740991
      */
   pinTickedIds: number[];
-  /** Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole "? of 34". A whole with no offered leaf is not listed. */
+  /** Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole "? of 34". A whole with no offered leaf is not listed, nor one whose places no source lists in full: a whole of parts a Wikidata statement or a curator claims, and a work cast more than once (#2125). */
   wholeProgress: VisitedExperienceIdsWholeProgressItem[];
+  /** The places visited only because a place the reader ticked lies within them (#2125): Palace Square, counted from a visit to the Alexander Column. */
+  countedFrom: VisitedExperienceIdsCountedFromItem[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -2624,7 +2636,7 @@ export interface Experience {
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -2808,7 +2820,7 @@ export interface NoLongerExperience {
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -3108,11 +3120,55 @@ export type ExperienceDetailPartOf = {
   name: string;
   /** How many of the whole's places a reader is shown, while a reader may be sent to the whole; null where none may be (#2118). */
   places: number | null;
+  /** Whether a source lists the whole's places in full, as the World Heritage list does a serial site's, so the line counts them (#2125). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen with its Roland, is named without a count. */
+  listed: boolean;
   /** The kind the whole is shown under, which a link to it in Discover needs. */
   kind_id: number | null;
   /** The regions a link to the whole is built from (ADR-0042). */
   regions: ExperienceRegionRef[];
 } | null;
+
+/**
+ * How the place lies in it: its pin, its own outline or its own line inside the other's outline.
+ */
+export type ExperienceDetailLiesWithinItemBasis = typeof ExperienceDetailLiesWithinItemBasis[keyof typeof ExperienceDetailLiesWithinItemBasis];
+
+
+export const ExperienceDetailLiesWithinItemBasis = {
+  point: 'point',
+  outline: 'outline',
+  line: 'line',
+} as const;
+
+export type ExperienceDetailLiesWithinItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** Whether it is a square, which a traveller stands on rather than is within. */
+  square: boolean;
+  /** How the place lies in it: its pin, its own outline or its own line inside the other's outline. */
+  basis: ExperienceDetailLiesWithinItemBasis;
+  /** The kind it is shown under, which a link to it in Discover needs. */
+  kind_id: number | null;
+  /** The regions a link to it is built from (ADR-0042). */
+  regions: ExperienceRegionRef[];
+};
+
+export type ExperienceDetailHoldsWithinItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** The kind it is shown under, which a link to it in Discover needs. */
+  kind_id: number | null;
+  /** The regions a link to it is built from (ADR-0042). */
+  regions: ExperienceRegionRef[];
+};
 
 /**
  * One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).
@@ -3543,10 +3599,16 @@ export interface ExperienceDetail {
   part_of: ExperienceDetailPartOf;
   /** Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the whole itself, as on an area its parts made, so its card offers no separate "visited, not sure which part" (#2120). A serial site shown by its parts has none. */
   has_own_pin: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
+  /** The places this one lies within, derived from geometry, the smallest first (#2125): the Alexander Column stands on Palace Square, in the Historic Centre of Saint Petersburg. Only places a reader is shown. */
+  lies_within: ExperienceDetailLiesWithinItem[];
+  /** The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is counted in a "k of N". Only places a reader is shown. */
+  holds_within: ExperienceDetailHoldsWithinItem[];
+  /** Whether the place is a square by one of its kinds, so what lies within it stands on it. */
+  square: boolean;
   time: PlaceTime;
   /** The closure in force today for every kind the place is in, or null. */
   closure: ClosureMark | null;
@@ -5856,7 +5918,7 @@ export interface ApproximatePoint {
 }
 
 /**
- * Which rule found the pair: names alike by trigrams, or one name's words all standing in the other's (#1652).
+ * Which rule found the pair: names alike by trigrams, one name's words all standing in the other's (#1652), or two places drawn with one outline, whatever their names (#2125).
  */
 export type MergePairFoundBy = typeof MergePairFoundBy[keyof typeof MergePairFoundBy];
 
@@ -5864,6 +5926,7 @@ export type MergePairFoundBy = typeof MergePairFoundBy[keyof typeof MergePairFou
 export const MergePairFoundBy = {
   similar: 'similar',
   words: 'words',
+  outline: 'outline',
 } as const;
 
 /**
@@ -5954,7 +6017,7 @@ export interface MergePair {
      * @maximum 9007199254740991
      */
   reachM: number;
-  /** Which rule found the pair: names alike by trigrams, or one name's words all standing in the other's (#1652). */
+  /** Which rule found the pair: names alike by trigrams, one name's words all standing in the other's (#1652), or two places drawn with one outline, whatever their names (#2125). */
   foundBy: MergePairFoundBy;
   /** For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town's name both carry ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded. */
   matchedWords: string[] | null;
@@ -10006,6 +10069,28 @@ export interface PartLineMoved {
      * @maximum 9007199254740991
      */
   logId: number;
+}
+
+/**
+ * A curator's no to a place lying within another (#2125): the pair is two places on that question, and the place no longer lies within the other until the answer is taken back.
+ */
+export interface LiesWithinRefused {
+  /**
+     * The pair the no is recorded on, answered two places, which the history takes back.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  proposalId: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  innerId: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  outerId: number;
 }
 
 export type ViewSuggestionsSuggestionsItemField = typeof ViewSuggestionsSuggestionsItemField[keyof typeof ViewSuggestionsSuggestionsItemField];
@@ -17921,6 +18006,33 @@ return apiFetch<PartLineMoved>(getPostExperiencesByIdPartsReplaceUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(replacePartBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdLiesWithinByOuterIdRefuseUrl = (id: number,
+    outerId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/lies-within/${encodeURIComponent(String(outerId))}/refuse`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Say a place does not lie within another, which keeps the pair from being derived again
+ */
+export const postExperiencesByIdLiesWithinByOuterIdRefuse = async (id: number,
+    outerId: number, options?: Parameters<typeof apiFetch>[1]): Promise<LiesWithinRefused> => {
+
+  return apiFetch<LiesWithinRefused>(getPostExperiencesByIdLiesWithinByOuterIdRefuseUrl(id,outerId),
+  {
+    ...options,
+    method: 'POST'
+
+
   }
 );}
 

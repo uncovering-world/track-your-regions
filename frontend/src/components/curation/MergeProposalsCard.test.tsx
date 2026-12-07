@@ -296,6 +296,24 @@ describe('a pair found because one name stands within the other (#1652)', () => 
     expect(screen.queryByText(/17 % alike/)).toBeNull();
   });
 
+  it("asks a pair drawn with one outline for its outline, whatever the names: Castel Sant'Angelo and its museum (#2125)", () => {
+    const castle = {
+      ...DURHAM, id: 3127, name: "Castel Sant'Angelo",
+      merge_pairs: [{
+        ...(DURHAM.merge_pairs ?? [])[0], proposalId: 52, otherId: 51207, otherName: 'National Museum of Castel Sant\'Angelo',
+        distanceM: 0, nameSimilarity: 0.55, exact: false, foundBy: 'outline', matchedWords: null,
+      }],
+    } as unknown as ReviewQueueItem;
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MergeProposalsCard item={castle} onDone={vi.fn()} />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText(/carries a name alike or the same outline\./)).toBeTruthy();
+    expect(screen.getByText(/0 m apart · drawn with the same outline/)).toBeTruthy();
+    expect(screen.queryByText(/55 % alike/)).toBeNull();
+  });
+
   it("says the words a containment stood on: a town's name alone as one word in common (#2194)", () => {
     // Tallinn's Old Town beside Freedom Square, 431 m: the one word the two names share is the town's,
     // and "one name within the other" read as a name match that was not there.

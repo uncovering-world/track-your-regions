@@ -54,6 +54,15 @@ export function useVisitedExperiences(kindId?: number) {
   const progressOf = useCallback(
     (experienceId: number): WholeProgress | undefined => progressById.get(experienceId), [progressById],
   );
+  // A place visited only because a place within it was ticked (#2125): the
+  // name its card's caption says it was counted from.
+  const countedFromById = useMemo(
+    () => new Map((data?.countedFrom ?? []).map(entry => [entry.experienceId, entry.fromName])),
+    [data?.countedFrom],
+  );
+  const countedFromOf = useCallback(
+    (experienceId: number): string | undefined => countedFromById.get(experienceId), [countedFromById],
+  );
 
   // Mark as visited mutation
   const markVisitedMutation = useMutation({
@@ -84,6 +93,7 @@ export function useVisitedExperiences(kindId?: number) {
     visitedStatusOf,
     isWholeTicked,
     progressOf,
+    countedFromOf,
     visitedCount: data?.total || 0,
     isLoading,
     refetch,

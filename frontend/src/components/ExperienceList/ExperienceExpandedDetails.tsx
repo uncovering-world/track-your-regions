@@ -45,6 +45,7 @@ import { DatesLine } from '../shared/DatesLine';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
+import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
 import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { PlaceLinks } from '../shared/PlaceLinks';
 import { descriptionBeyondSubtitle } from '../shared/PlaceSubtitle';
@@ -206,8 +207,11 @@ function ExperienceExpandedDetailsComponent({
 
   // The place's own state, the one read its row and Discover draw from (#2120).
   const visitedLocations = locationsWithRegionInfo.filter(l => l.isVisited).length;
-  const { visitedStatusOf, isWholeTicked, progressOf } = useVisitedExperiences();
+  const { visitedStatusOf, isWholeTicked, progressOf, countedFromOf } = useVisitedExperiences();
   const visitedStatus: VisitedStatus = visitedStatusOf(experience.id);
+  // Visited only through a place within it (#2125): its own tick is still to give.
+  const countedFrom = countedFromOf(experience.id);
+  const ownTick: VisitedStatus = countedFrom ? 'not_visited' : visitedStatus;
   // The count its row shows, a whole's over its leaves (ADR-0206).
   const visitCount = cardVisitCount(
     experience, progressOf(experience.id), { visited: visitedLocations, total: totalLocations },
@@ -384,6 +388,8 @@ function ExperienceExpandedDetailsComponent({
       <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} />
       {/* The whole it is a part of, and how many places that is (#2118). */}
       <PartOfLine partOf={details?.part_of} />
+      {/* What it stands in, and what stands in it (#2125). */}
+      <LiesWithinLines details={details} />
 
       {/* Date inscribed */}
       {details?.date_inscribed != null && (
@@ -479,19 +485,20 @@ function ExperienceExpandedDetailsComponent({
         {/* The place's own tick, the row checkbox's (#2120). */}
         {isAuthenticated && showCheckbox && !listsPlaces && (
           <Button
-            variant={visitedStatus === 'not_visited' ? 'contained' : 'outlined'}
+            variant={ownTick === 'not_visited' ? 'contained' : 'outlined'}
             size="small"
             disabled={visitWritePending}
             onClick={(e) => {
               e.stopPropagation();
-              onTogglePlace(experience.id, visitedStatus === 'not_visited');
+              onTogglePlace(experience.id, ownTick === 'not_visited');
             }}
-            startIcon={visitedStatus === 'visited' ? <CheckCircleIcon /> : null}
-            color={visitedStatus === 'visited' ? 'success' : 'primary'}
+            startIcon={ownTick === 'visited' ? <CheckCircleIcon /> : null}
+            color={ownTick === 'visited' ? 'success' : 'primary'}
           >
-            {VISIT_BUTTON_LABEL[visitedStatus]}
+            {VISIT_BUTTON_LABEL[ownTick]}
           </Button>
         )}
+        {isAuthenticated && countedFrom && <CountedFromCaption name={countedFrom} />}
         {/* Only once the batch has settled: a place shown at more than one
             point is counted over them, and a zero read before them is a guess. */}
         {isAuthenticated && showCheckbox && listsPlaces && locationsResolved && (

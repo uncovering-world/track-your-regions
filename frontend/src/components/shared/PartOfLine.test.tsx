@@ -12,7 +12,7 @@ vi.mock('./PlaceLink', () => ({ PlaceLink: ({ place }: { place: { name: string }
 import { PartOfLine } from './PartOfLine';
 
 const SITE = {
-  id: 1175, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', places: 3, kind_id: 1, regions: [],
+  id: 1175, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', places: 3, listed: true, kind_id: 1, regions: [],
 };
 
 describe("a part's line about its whole", () => {
@@ -20,6 +20,15 @@ describe("a part's line about its whole", () => {
     render(<PartOfLine partOf={SITE} />);
     expect(screen.getByRole('link', { name: SITE.name })).toBeInTheDocument();
     expect(screen.getByText(/· 3 places$/)).toBeInTheDocument();
+  });
+
+  it('names a whole no source lists in full without a count: the Roland in the marketplace of Bremen (#2125)', () => {
+    const bremen = {
+      id: 969, name: 'Town Hall and Roland on the Marketplace of Bremen', places: 1, listed: false, kind_id: 1, regions: [],
+    };
+    const { container } = render(<PartOfLine partOf={bremen} />);
+    expect(screen.getByRole('link', { name: bremen.name })).toBeInTheDocument();
+    expect(container).toHaveTextContent(/^Part of Town Hall and Roland on the Marketplace of Bremen$/);
   });
 
   it('is not drawn where no reader may be sent to the whole, nor on a place that is no part', () => {
