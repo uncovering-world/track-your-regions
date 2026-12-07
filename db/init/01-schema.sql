@@ -9,7 +9,7 @@
 -- - world_views: Custom hierarchies for organizing regions
 -- - regions: User-defined groupings within a WorldView
 -- - region_members: Links regions to administrative divisions
--- - users / user_visited_regions: User tracking
+-- - users: accounts (a traveller's visits are 12-visits.sql's)
 -- =============================================================================
 
 -- =============================================================================
@@ -599,30 +599,6 @@ END;
 $$ LANGUAGE plpgsql;
 
 COMMENT ON FUNCTION cleanup_verification_tokens IS 'Call periodically to remove expired email verification tokens';
-
--- =============================================================================
--- User Visited Regions
--- =============================================================================
--- Tracks which regions users have visited.
---
--- A visit is the traveller's record, and a hierarchy edit is a curator's
--- (#764): deleting a region that carries a visit is refused, whichever of the
--- region writers asks. NO ACTION rather than RESTRICT, because NO ACTION is
--- checked at the end of the statement: deleting a world view, whose visits
--- the admin has seen counted and confirmed, removes them in the same
--- statement as the regions they stand on.
-
-CREATE TABLE IF NOT EXISTS user_visited_regions (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE NO ACTION,
-    visited_at TIMESTAMPTZ DEFAULT NOW(),
-    notes TEXT,
-    UNIQUE(user_id, region_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_user_visited_regions_user ON user_visited_regions(user_id);
-CREATE INDEX IF NOT EXISTS idx_user_visited_regions_region ON user_visited_regions(region_id);
 
 -- =============================================================================
 -- Functions: Geometry Simplification
@@ -2847,63 +2823,6 @@ CREATE INDEX IF NOT EXISTS idx_experiences_name_trgm ON experiences USING GIN(na
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path GEOMETRY(MultiLineString, 4326);
 COMMENT ON COLUMN experiences.path IS 'The place''s line (a bridge, a tunnel, a dam): a copy of the line view it shows (path_view_id), written by place_ground_views() alone (ADR-0232 decision 2). It places the place in the regions it crosses (ADR-0207). NULL where no source drew one.';
 
--- A traveller's visits: one row on each place they ticked (#2120). A whole
--- is read as visited through its parts' rows, never written.
-CREATE TABLE IF NOT EXISTS user_visited_experiences (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    marked_at TIMESTAMPTZ DEFAULT NOW(),
-    notes TEXT,
-    rating INTEGER CHECK (rating >= 1 AND rating <= 5),
-    UNIQUE(user_id, experience_id)
-);
--- When the tick was made, never when the traveller was there: that is a
--- trip's (#2120). A database made before the trips holds it as visited_at.
-DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_name = 'user_visited_experiences' AND column_name = 'visited_at') THEN
-    ALTER TABLE user_visited_experiences RENAME COLUMN visited_at TO marked_at;
-  END IF;
-END $$;
-
-COMMENT ON TABLE user_visited_experiences IS 'A traveller''s visits, one row on each place they ticked: a part, a place, or a whole ticked as a whole. A whole is read as visited through its direct parts'' rows, never written; a row on a place a merge folded is kept for the undo and never read (#2120).';
-COMMENT ON COLUMN user_visited_experiences.rating IS 'Optional user rating from 1-5 stars';
-
-CREATE INDEX IF NOT EXISTS idx_user_visited_experiences_user ON user_visited_experiences(user_id);
-CREATE INDEX IF NOT EXISTS idx_user_visited_experiences_experience ON user_visited_experiences(experience_id);
-
--- A visit's trips (#2120, ADR-0202): each a time the traveller was there,
--- with a date known to a day, a month, a year or not at all. Which of the
--- three are set is the precision; all three empty is "I don't remember". A
--- visit with no trip is a visit with no date. The traveller's own data: read
--- and written only under /api/users/me.
-CREATE TABLE IF NOT EXISTS user_visit_trips (
-    id SERIAL PRIMARY KEY,
-    visit_id INTEGER NOT NULL REFERENCES user_visited_experiences(id) ON DELETE CASCADE,
-    year SMALLINT CHECK (year >= 1900),
-    month SMALLINT CHECK (month BETWEEN 1 AND 12),
-    day SMALLINT CHECK (day BETWEEN 1 AND 31),
-    -- The outer days of the date, by periodOf (@tyr/shared/lifetime): March 2022
-    -- is 1 to 31 March, 2022 the whole year, no date none. Written by the trip
-    -- writers beside the date, and held to it below.
-    first_day INTEGER,
-    last_day INTEGER,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT user_visit_trips_month_in_year CHECK (month IS NULL OR year IS NOT NULL),
-    CONSTRAINT user_visit_trips_day_in_month CHECK (day IS NULL OR month IS NOT NULL),
-    -- A day the month has: make_date refuses 29 February 2023.
-    CONSTRAINT user_visit_trips_real_day CHECK (day IS NULL OR make_date(year, month, day) IS NOT NULL),
-    CONSTRAINT user_visit_trips_outer_days CHECK (
-        first_day IS NOT DISTINCT FROM date_first(year::integer, month, day, NULL)
-        AND last_day IS NOT DISTINCT FROM date_last(year::integer, month, day, NULL))
-);
-CREATE INDEX IF NOT EXISTS idx_user_visit_trips_visit ON user_visit_trips(visit_id);
-COMMENT ON TABLE user_visit_trips IS 'A traveller''s trips to a place they visited, each with an approximate date: year, month and day each optional, a month only within a year and a day only within a month; all three empty is a trip they do not remember the date of (#2120, ADR-0202). Owner-only.';
-COMMENT ON COLUMN user_visit_trips.first_day IS 'The first day the trip''s date may be, in the count periodOf (@tyr/shared/lifetime) orders days by; NULL on a trip with no date. Held to date_first() by user_visit_trips_outer_days.';
-COMMENT ON COLUMN user_visit_trips.last_day IS 'The last day the trip''s date may be, counted as first_day; NULL on a trip with no date. Held to date_last() by user_visit_trips_outer_days.';
-
 -- Sync audit log for tracking sync operations
 CREATE TABLE IF NOT EXISTS experience_sync_logs (
     id SERIAL PRIMARY KEY,
@@ -3694,26 +3613,6 @@ CREATE TRIGGER guard_curation_state_move
   EXECUTE FUNCTION guard_curation_state_move();
 
 -- =============================================================================
--- User Viewed Treasures (artwork "seen" tracking)
--- =============================================================================
--- Tracks which treasures a user has seen.
--- Marking a treasure as viewed auto-marks the parent experience as visited.
--- Its key to treasures is added by db/init/06-works.sql, which creates the works
--- after this file (#2651).
-
-CREATE TABLE IF NOT EXISTS user_viewed_treasures (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    treasure_id INTEGER NOT NULL,
-    viewed_at TIMESTAMPTZ DEFAULT NOW(),
-    notes TEXT,
-    UNIQUE(user_id, treasure_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_user_viewed_treasures_user ON user_viewed_treasures(user_id);
-CREATE INDEX IF NOT EXISTS idx_user_viewed_treasures_treasure ON user_viewed_treasures(treasure_id);
-
--- =============================================================================
 -- Curator System
 -- =============================================================================
 -- Allows trusted users (curators) to manually fix, extend, and filter
@@ -3840,20 +3739,6 @@ CREATE TABLE IF NOT EXISTS experience_separations (
 CREATE INDEX IF NOT EXISTS idx_experience_separations_original ON experience_separations(original_id);
 CREATE INDEX IF NOT EXISTS idx_experience_separations_separated ON experience_separations(separated_id);
 COMMENT ON TABLE experience_separations IS 'A curator''s separation of one kind''s membership of a place into a place of its own (ADR-0144): what moved, the identifier the two were set apart on and whether the curator''s word was written on it; undone by merging the two again, which merge_id names.';
-
-CREATE TABLE IF NOT EXISTS separated_visit_questions (
-    id SERIAL PRIMARY KEY,
-    separation_id INTEGER NOT NULL REFERENCES experience_separations(id) ON DELETE CASCADE,
-    visit_id INTEGER NOT NULL REFERENCES user_visited_experiences(id) ON DELETE CASCADE,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    asked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    answer VARCHAR(10) CHECK (answer IN ('original', 'separated', 'both')),
-    answered_at TIMESTAMPTZ,
-    CHECK ((answer IS NULL) = (answered_at IS NULL)),
-    UNIQUE (separation_id, visit_id)
-);
-CREATE INDEX IF NOT EXISTS idx_separated_visit_questions_user ON separated_visit_questions(user_id) WHERE answer IS NULL;
-COMMENT ON TABLE separated_visit_questions IS 'A traveller''s question which of two places they visited, raised when a curator separated the place they marked (ADR-0144, #1887): the visit stays on the original place until they answer.';
 
 -- A place that is part of another (ADR-0100), derived from the records that
 -- claim it (ADR-0198 decision 5): parts_follow_records() is its one writer.
@@ -6537,9 +6422,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_decided_by int
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_signal character varying(13);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_source_id integer;
 
-ALTER TABLE user_visit_trips ADD COLUMN IF NOT EXISTS at_link_id integer;
-ALTER TABLE user_visit_trips ADD COLUMN IF NOT EXISTS updated_at timestamp with time zone DEFAULT now() NOT NULL;
-
 ALTER TABLE users ADD COLUMN IF NOT EXISTS deletion_requested_at timestamp with time zone;
 
 ALTER TABLE world_views ADD COLUMN IF NOT EXISTS finalized_at timestamp with time zone;
@@ -6678,9 +6560,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_merge_proposals_found_by_shared_item_check' AND conrelid = 'experience_merge_proposals'::regclass) THEN
     ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_shared_item_check CHECK ((((found_by)::text = 'shared_item'::text) = (shared_item IS NOT NULL)));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_visit_trips_id_visit_id_key' AND conrelid = 'user_visit_trips'::regclass) THEN
-    ALTER TABLE user_visit_trips ADD CONSTRAINT user_visit_trips_id_visit_id_key UNIQUE (id, visit_id);
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_visitor_finds_source_id_fkey' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_visitor_finds_source_id_fkey FOREIGN KEY (visitor_finds_source_id) REFERENCES experience_sources(id);
   END IF;
@@ -6724,7 +6603,6 @@ CREATE INDEX IF NOT EXISTS idx_source_records_finds_decided_by ON source_records
 CREATE INDEX IF NOT EXISTS idx_source_records_finds ON source_records USING btree (whole_id) WHERE ((visitor_finds)::text <> 'unknown'::text);
 CREATE INDEX IF NOT EXISTS idx_source_records_refused_by ON source_records USING btree (refused_by) WHERE (refused_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_source_records_region ON source_records USING gin (reported_region_items) WHERE (reported_region_items IS NOT NULL);
-CREATE INDEX IF NOT EXISTS user_visit_trips_at_link ON user_visit_trips USING btree (at_link_id) WHERE (at_link_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS users_deletion_due ON users USING btree (deletion_requested_at) WHERE (deletion_requested_at IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_world_views_ground_missing ON world_views USING btree (id) WHERE (ground_missing_count > 0);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_world_views_one_canon ON world_views USING btree (is_canon) WHERE is_canon;
@@ -6857,9 +6735,9 @@ CREATE INDEX IF NOT EXISTS idx_experience_relations_asked ON experience_relation
 
 -- When a held_at relation held: Maslenitsa at its first village until it moves; a biennale at
 -- its venue. Written only from a P276 statement's P580/P582 qualifiers, which most statements lack: the
--- Gion Matsuri's held_at Yasaka Shrine has no row here, and a relation with no period holds for every date
--- (held_at_on()). A period narrows when the relation held; an event whose dated periods do
--- not cover a trip's date asks where it was.
+-- Gion Matsuri's held_at Yasaka Shrine has no row here, and a relation with no period holds for every date.
+-- A period narrows when the relation held; an event whose dated periods do not cover a trip's date asks
+-- where it was, once an event's tick has a reader (#1676).
 -- The period block, whole and under its names and CHECKs.
 CREATE TABLE IF NOT EXISTS experience_relation_periods (
     relation_id     integer NOT NULL CONSTRAINT experience_relation_periods_relation_id_fkey REFERENCES experience_relations(id) ON DELETE CASCADE,
@@ -6966,26 +6844,6 @@ BEGIN
   END IF;
   RETURN NULL;
 END;
-$$;
-
--- Where an event was held on a trip's days: each standing held_at relation with a
--- target that has no period (a relation with no period holds for every date: the Gion Matsuri at Yasaka
--- Shrine, dates unknown, answers any trip, undated too), and each one with a period that meets the days
--- (any period when the trip is undated). One row answers the trip; none or several, and the product asks
--- where it was (ADR-0224 d2): a festival held at two places asks undated, and one whose only period is
--- 1990 -> 2009 asks for a trip of 2019. The reader of the event's tick, which lands with the visits.
-CREATE OR REPLACE FUNCTION held_at_on(event_id integer, first_day integer, last_day integer)
-RETURNS TABLE (place_id integer, region_id integer)
-LANGUAGE sql STABLE AS $$
-    SELECT DISTINCT r.to_id, r.to_region_id
-      FROM experience_relations r
-     WHERE r.from_id = event_id AND r.relation = 'held_at' AND r.state = 'standing'
-       AND (r.to_id IS NOT NULL OR r.to_region_id IS NOT NULL)
-       AND (first_day IS NULL
-            OR NOT EXISTS (SELECT 1 FROM experience_relation_periods p WHERE p.relation_id = r.id)
-            OR EXISTS (SELECT 1 FROM experience_relation_periods p
-                        WHERE p.relation_id = r.id
-                          AND period_meets(p.from_first, p.ended, p.until_last, first_day, COALESCE(last_day, first_day))));
 $$;
 
 -- The other half of the held_at-only rule: a relation that holds periods stays held_at. Turning the Gion
