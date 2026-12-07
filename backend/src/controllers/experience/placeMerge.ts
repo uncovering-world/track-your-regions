@@ -43,6 +43,7 @@ import { placeAfterRelease } from './publishContents.js';
 import { moveViewChoices } from './viewChoices.js';
 import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWriter.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
+import { foldVisits, unfoldVisits, type ReconciledVisits } from '../../db/visitWriter.js';
 
 export type MergeReason = 'equal_wikidata_item' | 'curator';
 
@@ -50,30 +51,6 @@ export type MergeReason = 'equal_wikidata_item' | 'curator';
 export const WHOLE_REFUSAL = 'A place made of parts is never merged. Merge the part that is the same place instead.';
 /** What a curator reads when both places are parts of one place made of parts. */
 export const ONE_WHOLE_REFUSAL = 'Both places are parts of one place made of parts. Its parts are never merged.';
-
-/** A traveller's visit to the survivor as it stood before the merge reconciled it. */
-interface VisitSnapshot {
-  id: number;
-  /**
-   * `marked_at` as text, to the microsecond the column holds, so the undo can
-   * tell an untouched visit. Named as merge records written before the column
-   * was renamed (#2120) hold it.
-   */
-  visited_at: string | null;
-  notes: string | null;
-  rating?: number | null;
-}
-
-/** Visits a merge wrote: the copies, and the reconciled visits as they were and as the merge left them. */
-interface ReconciledVisits {
-  inserted: VisitSnapshot[];
-  updated: { before: VisitSnapshot; after: VisitSnapshot }[];
-  /**
-   * The trips the merge copied from a folded visit onto the survivor's (#2120):
-   * the undo removes exactly these. A merge recorded before trips copied none.
-   */
-  trips?: number[];
-}
 
 /** What a merge moved, which its undo moves back (ADR-0086 decision 1). */
 export interface MergeRecord {
@@ -207,7 +184,7 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   const { assignments, named, namedAdded } = await moveManualAssignments(client, folded.id, survivor.id);
   const viewChoices = await moveViewChoices(client, folded, survivor);
   const wholeRecords = await moveWholeRecords(client, folded, survivor);
-  const visits = await reconcileVisits(client, folded.id, survivor.id);
+  const visits = await foldVisits(client, folded.id, survivor.id);
   return {
     memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
     assignments, named, namedAdded, viewChoices, wholeRecords, visits,
@@ -293,71 +270,6 @@ async function moveManualAssignments(
   }
   await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int, $2::int])', [from, to]);
   return { assignments, named, namedAdded };
-}
-
-/**
- * A traveller who marked both places ends with one visit (ADR-0046 decision 5):
- * the earlier date, both notes, and where both carry a rating and they differ,
- * the one recorded with the later visit date. One who marked only the folded
- * place gets that visit on the survivor. The folded visits stay on the folded
- * place for the undo.
- */
-async function reconcileVisits(client: PoolClient, folded: number, survivor: number): Promise<ReconciledVisits> {
-  const before = await client.query<VisitSnapshot>(
-    `SELECT s.id, s.marked_at::text AS visited_at, s.notes, s.rating
-       FROM user_visited_experiences s
-       JOIN user_visited_experiences f ON f.user_id = s.user_id AND f.experience_id = $1
-      WHERE s.experience_id = $2`,
-    [folded, survivor],
-  );
-  const after = await client.query<VisitSnapshot>(
-    `UPDATE user_visited_experiences s
-        SET marked_at = LEAST(s.marked_at, f.marked_at),
-            notes = ${joinedNotesSql('s', 'f')},
-            rating = CASE WHEN s.rating IS NULL THEN f.rating
-                          WHEN f.rating IS NULL OR f.rating = s.rating THEN s.rating
-                          WHEN f.marked_at > s.marked_at THEN f.rating
-                          ELSE s.rating END
-       FROM user_visited_experiences f
-      WHERE f.user_id = s.user_id AND f.experience_id = $1 AND s.experience_id = $2
-      RETURNING s.id, s.marked_at::text AS visited_at, s.notes, s.rating`,
-    [folded, survivor],
-  );
-  const inserted = await client.query<VisitSnapshot>(
-    `INSERT INTO user_visited_experiences (user_id, experience_id, marked_at, notes, rating)
-     SELECT f.user_id, $2, f.marked_at, f.notes, f.rating
-       FROM user_visited_experiences f
-      WHERE f.experience_id = $1
-        AND NOT EXISTS (SELECT 1 FROM user_visited_experiences s WHERE s.experience_id = $2 AND s.user_id = f.user_id)
-     RETURNING id, marked_at::text AS visited_at, notes, rating`,
-    [folded, survivor],
-  );
-  // Every trip of a folded visit, onto the survivor's visit the statements
-  // above left the traveller with: two trips on one date stay two, since a
-  // trip is a time they were there, not a date (#2120, ADR-0202).
-  const trips = await client.query<{ id: number }>(
-    `INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, created_at)
-     SELECT s.id, ft.year, ft.month, ft.day, ft.first_day, ft.last_day, ft.created_at
-       FROM user_visited_experiences f
-       JOIN user_visit_trips ft ON ft.visit_id = f.id
-       JOIN user_visited_experiences s ON s.user_id = f.user_id AND s.experience_id = $2
-      WHERE f.experience_id = $1
-     RETURNING id`,
-    [folded, survivor],
-  );
-  return { inserted: inserted.rows, updated: pairUp(before.rows, after.rows), trips: trips.rows.map(row => row.id) };
-}
-
-function pairUp(before: VisitSnapshot[], after: VisitSnapshot[]): ReconciledVisits['updated'] {
-  const left = new Map(before.map(visit => [visit.id, visit]));
-  return after.map(visit => ({ before: left.get(visit.id)!, after: visit }));
-}
-
-/** Both notes, the survivor's first, each once. */
-function joinedNotesSql(survivor: string, folded: string): string {
-  return `CASE WHEN COALESCE(${folded}.notes, '') = '' OR ${folded}.notes = ${survivor}.notes THEN ${survivor}.notes
-               WHEN COALESCE(${survivor}.notes, '') = '' THEN ${folded}.notes
-               ELSE ${survivor}.notes || E'\\n\\n' || ${folded}.notes END`;
 }
 
 /** The merge, or its undo, in each place's history. */
@@ -495,7 +407,7 @@ async function moveEverythingBack(
   client: PoolClient, record: MergeRecord, folded: LockedExperience, survivor: LockedExperience,
 ): Promise<void> {
   await lockPartsAndRegionKeys(client, [folded, survivor]);
-  await restoreVisits(client, record);
+  await unfoldVisits(client, record.visits);
   await unfoldLinks(client, record.foldedLinks);
   await moveLinks(client, survivor, folded, record.links);
   await moveMemberships(client, survivor, folded, record.memberships);
@@ -512,31 +424,4 @@ async function moveEverythingBack(
   // and a place no relation named did not follow.
   await followTheirRecords(client, folded, null);
   await followTheirRecords(client, survivor, null);
-}
-
-/**
- * The survivor's visits as they stood: the copies taken away and the reconciled
- * ones put back — each only where nobody has written to it since the merge, so
- * a note or a rating a traveller added afterwards stays with the place.
- */
-async function restoreVisits(client: PoolClient, record: MergeRecord): Promise<void> {
-  const unchanged = 'marked_at IS NOT DISTINCT FROM $2::timestamptz AND notes IS NOT DISTINCT FROM $3 '
-    + 'AND rating IS NOT DISTINCT FROM $4::int';
-  const values = (visit: VisitSnapshot) => [visit.visited_at, visit.notes, visit.rating ?? null];
-  // The trips the merge copied go first; a copy then goes only while it holds
-  // no trip the traveller added since, which stays with it (#2120).
-  await client.query('DELETE FROM user_visit_trips WHERE id = ANY($1::int[])', [record.visits.trips ?? []]);
-  for (const copy of record.visits.inserted) {
-    await client.query(
-      `DELETE FROM user_visited_experiences v WHERE v.id = $1 AND ${unchanged}
-         AND NOT EXISTS (SELECT 1 FROM user_visit_trips t WHERE t.visit_id = v.id)`,
-      [copy.id, ...values(copy)],
-    );
-  }
-  for (const { before, after } of record.visits.updated) {
-    await client.query(
-      `UPDATE user_visited_experiences SET marked_at = $5, notes = $6, rating = $7 WHERE id = $1 AND ${unchanged}`,
-      [before.id, ...values(after), ...values(before)],
-    );
-  }
 }

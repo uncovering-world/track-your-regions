@@ -27,6 +27,9 @@ export const Region = z.strictObject({
   anchorPoint: AnchorPoint.nullable(),
   hasSubregions: z.boolean(),
   hasHullChildren: z.boolean().describe('At least one of its subregions is drawn as a hull.'),
+  tickable: z.boolean().describe(
+    'A traveller may mark it visited: it holds a division, itself or through a region under it, or an outline (ADR-0219 decision 3).',
+  ),
   sourceUrl: z.string().nullable().describe('The page the region was imported from, where it was imported.'),
   regionMapUrl: z.string().nullable().describe('The map image that import read, where it read one.'),
 }).describe('A region of a world view: a named grouping of divisions, or of other regions.');

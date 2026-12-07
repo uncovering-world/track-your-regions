@@ -37,3 +37,12 @@ export function wholeProgress(visited: number, total: number, touched: boolean):
   if (visited > 0) return { visited, total };
   return { visited: touched ? null : 0, total };
 }
+
+/**
+ * What a visit is on (ADR-0219 decision 1, #2653): a place of the catalogue
+ * (the Uffizi; a station of the Struve Geodetic Arc), a work seen in a museum
+ * (the Mona Lisa), or a region of a world view (Toscana), exactly one. A trip
+ * hangs under a visit of any of the three the same way (ADR-0219 decision 2).
+ */
+export const VISIT_REFERENTS = ['place', 'work', 'region'] as const;
+export type VisitReferent = typeof VISIT_REFERENTS[number];

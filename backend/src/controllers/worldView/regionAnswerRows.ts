@@ -33,6 +33,7 @@ export const REGION_SELECT_SQL = `
     ${FOCUS_SQL},
     EXISTS (SELECT 1 FROM regions c WHERE c.parent_region_id = cg.id) AS has_subregions,
     EXISTS (SELECT 1 FROM regions c WHERE c.parent_region_id = cg.id AND c.uses_hull) AS has_hull_children,
+    region_placeable(cg.id) AS tickable,
     ris.source_url, ris.region_map_url
   FROM regions cg
   LEFT JOIN region_import_state ris ON ris.region_id = cg.id`;
@@ -45,6 +46,7 @@ export type RegionRow = Pick<
   anchor_point: AnchorPoint | null;
   has_subregions: boolean;
   has_hull_children: boolean;
+  tickable: boolean;
 };
 
 export function regionOf(row: RegionRow): Region {
@@ -62,6 +64,7 @@ export function regionOf(row: RegionRow): Region {
     anchorPoint: row.anchor_point,
     hasSubregions: row.has_subregions,
     hasHullChildren: row.has_hull_children,
+    tickable: row.tickable,
     sourceUrl: row.source_url,
     regionMapUrl: row.region_map_url,
   };

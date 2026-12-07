@@ -3327,45 +3327,6 @@
         }
       }
     },
-    "/api/users/me/visited-regions": {
-      "get": {
-        "operationId": "getUsersMeVisitedRegions",
-        "summary": "List every region the caller has marked visited, most recent first",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VisitedRegions"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/users/me/visited-regions/by-world-view/{worldViewId}": {
       "get": {
         "operationId": "getUsersMeVisitedRegionsByWorldViewByWorldViewId",
@@ -3419,7 +3380,7 @@
     "/api/users/me/visited-regions/{regionId}": {
       "post": {
         "operationId": "postUsersMeVisitedRegionsByRegionId",
-        "summary": "Mark a region visited, or refresh the mark and replace its notes when given",
+        "summary": "Mark a region visited, or refresh the mark and replace its notes when given; a region not on the map yet is refused",
         "tags": [
           "users"
         ],
@@ -3458,7 +3419,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VisitedRegion"
+                  "$ref": "#/components/schemas/RegionVisitMarked"
                 }
               }
             }
@@ -3477,7 +3438,7 @@
       },
       "delete": {
         "operationId": "deleteUsersMeVisitedRegionsByRegionId",
-        "summary": "Remove the visited mark from a region",
+        "summary": "Remove the visited mark from a region, with its trips, answering what was removed for its Undo",
         "tags": [
           "users"
         ],
@@ -3501,8 +3462,15 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "Done; there is no body."
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionVisitUnmarked"
+                }
+              }
+            }
           },
           "default": {
             "description": "A failure.",
@@ -3898,6 +3866,222 @@
         }
       }
     },
+    "/api/users/me/viewed-treasures/{treasureId}/trips": {
+      "get": {
+        "operationId": "getUsersMeViewedTreasuresByTreasureIdTrips",
+        "summary": "List the caller's trips to see a work, newest first",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "treasureId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitTrips"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postUsersMeViewedTreasuresByTreasureIdTrips",
+        "summary": "Add a trip to a work the caller has seen, naming the venue it was seen at",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "treasureId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkTripBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripSaved"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me/visited-regions/{regionId}/trips": {
+      "get": {
+        "operationId": "getUsersMeVisitedRegionsByRegionIdTrips",
+        "summary": "List the caller's trips in a region they marked visited, newest first",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitTrips"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postUsersMeVisitedRegionsByRegionIdTrips",
+        "summary": "Add a trip to a region the caller has marked visited, with its approximate date",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripDateBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripSaved"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users/me/trips/{tripId}": {
       "patch": {
         "operationId": "patchUsersMeTripsByTripId",
@@ -4009,7 +4193,7 @@
     "/api/users/me/trips": {
       "post": {
         "operationId": "postUsersMeTrips",
-        "summary": "Add one trip with one date to each of several places the caller has visited: the date offered after a tick",
+        "summary": "Add one trip with one date under each of several of the caller's visits, places, works and regions: the date offered after a tick",
         "tags": [
           "users"
         ],
@@ -4203,7 +4387,7 @@
     "/api/users/me/viewed-treasures/{treasureId}": {
       "post": {
         "operationId": "postUsersMeViewedTreasuresByTreasureId",
-        "summary": "Mark a work viewed; naming its venue also marks the venue and its locations visited",
+        "summary": "Mark a work viewed; naming its venue also marks the venue visited",
         "tags": [
           "users"
         ],
@@ -4261,7 +4445,7 @@
       },
       "delete": {
         "operationId": "deleteUsersMeViewedTreasuresByTreasureId",
-        "summary": "Remove the viewed mark from a work; its venue stays visited",
+        "summary": "Remove the viewed mark from a work, with its trips, answering what was removed for its Undo; its venue stays visited",
         "tags": [
           "users"
         ],
@@ -19141,14 +19325,44 @@
       "AddTripsBody": {
         "type": "object",
         "properties": {
-          "experienceIds": {
+          "visits": {
             "minItems": 1,
             "maxItems": 1000,
             "type": "array",
             "items": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
+              "type": "object",
+              "properties": {
+                "of": {
+                  "type": "string",
+                  "enum": [
+                    "place",
+                    "work",
+                    "region"
+                  ]
+                },
+                "id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "venueId": {
+                  "description": "For a work, the venue it was seen at.",
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 2147483647
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "of",
+                "id"
+              ]
             }
           },
           "date": {
@@ -19156,7 +19370,7 @@
           }
         },
         "required": [
-          "experienceIds",
+          "visits",
           "date"
         ]
       },
@@ -30299,7 +30513,7 @@
           "ticked": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TickedPlace"
+              "$ref": "#/components/schemas/Ticked"
             },
             "description": "The place, when the tick gave it a visit it did not have: none when it only renewed one, or when the place stands nowhere yet (a serial site none of whose places is shown, ADR-0210)."
           }
@@ -40587,7 +40801,7 @@
           "ticked": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TickedPlace"
+              "$ref": "#/components/schemas/Ticked"
             },
             "description": "The places the marking gave a visit they did not have, each at its pin."
           }
@@ -42304,6 +42518,10 @@
             "type": "boolean",
             "description": "At least one of its subregions is drawn as a hull."
           },
+          "tickable": {
+            "type": "boolean",
+            "description": "A traveller may mark it visited: it holds a division, itself or through a region under it, or an outline (ADR-0219 decision 3)."
+          },
           "sourceUrl": {
             "description": "The page the region was imported from, where it was imported.",
             "type": [
@@ -42332,6 +42550,7 @@
           "anchorPoint",
           "hasSubregions",
           "hasHullChildren",
+          "tickable",
           "sourceUrl",
           "regionMapUrl"
         ],
@@ -43536,6 +43755,78 @@
         "additionalProperties": false,
         "description": "A page of the places a crowded city crowds out of a region's list (ADR-0172), the best known first within each kind, across its types, each row under the kind it is crowded out of."
       },
+      "RegionVisitMarked": {
+        "type": "object",
+        "properties": {
+          "region_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "marked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the tick was made, not when the traveller was there: that is a trip's."
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ticked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticked"
+            },
+            "description": "The region, when the tick gave it a visit it did not have and it has a point to stand at."
+          }
+        },
+        "required": [
+          "region_id",
+          "marked_at",
+          "notes",
+          "ticked"
+        ],
+        "additionalProperties": false,
+        "description": "A region marked visited, or its visit renewed."
+      },
+      "RegionVisitUnmarked": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "regionId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RemovedVisit"
+            },
+            "description": "The visit taken away, with its trips, for its Undo; none where the region was not marked."
+          }
+        },
+        "required": [
+          "success",
+          "regionId",
+          "removed"
+        ],
+        "additionalProperties": false,
+        "description": "A region no longer marked visited."
+      },
       "Regions": {
         "type": "array",
         "items": {
@@ -43720,10 +44011,8 @@
       "RemovedVisit": {
         "type": "object",
         "properties": {
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "visitOf": {
+            "$ref": "#/components/schemas/VisitOf"
           },
           "markedAt": {
             "anyOf": [
@@ -43795,19 +44084,33 @@
                       "type": "null"
                     }
                   ]
+                },
+                "venueId": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "On a trip of a work seen, the venue it was seen at; null otherwise."
                 }
               },
               "required": [
                 "year",
                 "month",
-                "day"
+                "day",
+                "venueId"
               ],
               "additionalProperties": false
             }
           }
         },
         "required": [
-          "experienceId",
+          "visitOf",
           "markedAt",
           "notes",
           "rating",
@@ -43894,10 +44197,27 @@
             "items": {
               "type": "object",
               "properties": {
-                "experienceId": {
-                  "type": "integer",
-                  "exclusiveMinimum": 0,
-                  "maximum": 2147483647
+                "visitOf": {
+                  "type": "object",
+                  "properties": {
+                    "of": {
+                      "type": "string",
+                      "enum": [
+                        "place",
+                        "work",
+                        "region"
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "of",
+                    "id"
+                  ]
                 },
                 "markedAt": {
                   "anyOf": [
@@ -43944,12 +44264,67 @@
                   "maxItems": 10000,
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/TripDateBody"
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "venueId": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 2147483647
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
                   }
                 }
               },
               "required": [
-                "experienceId",
+                "visitOf",
                 "markedAt",
                 "notes",
                 "rating",
@@ -48267,33 +48642,45 @@
           "partId"
         ]
       },
-      "TickedPlace": {
+      "Ticked": {
         "type": "object",
         "properties": {
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "visitOf": {
+            "$ref": "#/components/schemas/VisitOf"
+          },
+          "venueId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a work seen, the venue it was seen at, which a trip on it names; null otherwise."
           },
           "name": {
             "type": "string"
           },
           "longitude": {
             "type": "number",
-            "description": "Where the tick was: the point ticked, or the place's own point for a tick on the place; for a serial site, which has none, the point its World Heritage record gives."
+            "description": "Where the tick was: the point ticked, or the place's own point for a tick on the place; for a serial site, which has none, the point its World Heritage record gives; for a work, its venue's; for a region, its anchor."
           },
           "latitude": {
             "type": "number"
           }
         },
         "required": [
-          "experienceId",
+          "visitOf",
+          "venueId",
           "name",
           "longitude",
           "latitude"
         ],
         "additionalProperties": false,
-        "description": "A place a tick gave a visit it did not have."
+        "description": "A place, a work or a region a tick gave a visit it did not have."
       },
       "TimeProposal": {
         "type": "object",
@@ -48805,6 +49192,13 @@
               "string",
               "null"
             ]
+          },
+          "ticked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticked"
+            },
+            "description": "The work and its museum, each where the tick gave it a visit it did not have, at the museum's point: none when the call named no museum."
           }
         },
         "required": [
@@ -48812,7 +49206,8 @@
           "treasureId",
           "treasureName",
           "experienceId",
-          "experienceName"
+          "experienceName",
+          "ticked"
         ],
         "additionalProperties": false,
         "description": "A work marked seen."
@@ -48828,14 +49223,21 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RemovedVisit"
+            }
           }
         },
         "required": [
           "success",
-          "treasureId"
+          "treasureId",
+          "removed"
         ],
         "additionalProperties": false,
-        "description": "A work no longer marked seen."
+        "description": "A work no longer marked seen; its museum stays visited."
       },
       "Trip": {
         "type": "object",
@@ -48957,10 +49359,8 @@
             "type": "boolean",
             "const": true
           },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "visitOf": {
+            "$ref": "#/components/schemas/VisitOf"
           },
           "trip": {
             "description": "The trip as it stood, for its Undo, which adds it again.",
@@ -48969,7 +49369,7 @@
         },
         "required": [
           "success",
-          "experienceId",
+          "visitOf",
           "trip"
         ],
         "additionalProperties": false,
@@ -48982,10 +49382,8 @@
             "type": "boolean",
             "const": true
           },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "visitOf": {
+            "$ref": "#/components/schemas/VisitOf"
           },
           "trip": {
             "$ref": "#/components/schemas/Trip"
@@ -48993,7 +49391,7 @@
         },
         "required": [
           "success",
-          "experienceId",
+          "visitOf",
           "trip"
         ],
         "additionalProperties": false,
@@ -49011,17 +49409,15 @@
             "items": {
               "type": "object",
               "properties": {
-                "experienceId": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
+                "visitOf": {
+                  "$ref": "#/components/schemas/VisitOf"
                 },
                 "trip": {
                   "$ref": "#/components/schemas/Trip"
                 }
               },
               "required": [
-                "experienceId",
+                "visitOf",
                 "trip"
               ],
               "additionalProperties": false
@@ -49033,7 +49429,7 @@
           "trips"
         ],
         "additionalProperties": false,
-        "description": "Trips added to several places at once, or several trips given one date: what the offer of a date after a tick writes (#2120)."
+        "description": "Trips added under several visits at once, or several trips given one date: what the offer of a date after a tick writes (#2120)."
       },
       "UndoOperation": {
         "type": "string",
@@ -49447,6 +49843,32 @@
         "additionalProperties": false,
         "description": "A model's reading of which candidate divisions a region's map covers."
       },
+      "VisitOf": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "enum": [
+              "place",
+              "work",
+              "region"
+            ],
+            "description": "A place of the catalogue, a work seen in a museum, or a region of a world view."
+          },
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place's, the work's or the region's id."
+          }
+        },
+        "required": [
+          "of",
+          "id"
+        ],
+        "additionalProperties": false,
+        "description": "What a visit is on: the Uffizi, the Mona Lisa, Toscana."
+      },
       "VisitQuestion": {
         "type": "object",
         "properties": {
@@ -49607,14 +50029,12 @@
       "VisitTrips": {
         "type": "object",
         "properties": {
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "visitOf": {
+            "$ref": "#/components/schemas/VisitOf"
           },
           "visited": {
             "type": "boolean",
-            "description": "Whether the traveller holds a visit on the place itself."
+            "description": "Whether the traveller holds a visit on it: on the place itself, the work or the region."
           },
           "trips": {
             "type": "array",
@@ -49625,12 +50045,12 @@
           }
         },
         "required": [
-          "experienceId",
+          "visitOf",
           "visited",
           "trips"
         ],
         "additionalProperties": false,
-        "description": "A traveller's trips to one place."
+        "description": "A traveller's trips to one place, one work or one region."
       },
       "VisitedExperienceIds": {
         "type": "object",
@@ -49749,7 +50169,7 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "visited_at": {
+          "marked_at": {
             "anyOf": [
               {
                 "type": "string",
@@ -49759,7 +50179,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When the tick was made, not when the traveller was there: that is a trip's."
           },
           "notes": {
             "type": [
@@ -49770,7 +50191,7 @@
         },
         "required": [
           "region_id",
-          "visited_at",
+          "marked_at",
           "notes"
         ],
         "additionalProperties": false,
@@ -50602,6 +51023,58 @@
         ],
         "additionalProperties": false,
         "description": "When and how a work left the place (#2622)."
+      },
+      "WorkTripBody": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "experienceId": {
+            "description": "The venue the work was seen at, whose list shows it.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day"
+        ]
       },
       "WorkVenue": {
         "type": "object",

@@ -11,6 +11,7 @@ import type { PoolClient } from 'pg';
 import { releaseUnescoText, type LockedExperience } from '../../db/experienceWriter.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import { writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
+import { askSeparatedVisits } from '../../db/visitWriter.js';
 
 export async function reopenSeparationsUndoneBy(
   client: PoolClient,
@@ -41,11 +42,6 @@ export async function reopenSeparationsUndoneBy(
         note: `Separated into a place of its own (#${separated.id})`,
       });
     }
-    await client.query(
-      `INSERT INTO separated_visit_questions (separation_id, visit_id, user_id)
-       SELECT $1, v.id, v.user_id FROM user_visited_experiences v WHERE v.experience_id = $2
-       ON CONFLICT (separation_id, visit_id) DO NOTHING`,
-      [separation.id, separation.original_id],
-    );
+    await askSeparatedVisits(client, separation.id, separation.original_id);
   }
 }

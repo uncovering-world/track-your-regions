@@ -134,7 +134,7 @@ const recordInSite = async (part: number) => (await pool.query<{ id: number }>(
   'SELECT id FROM source_records WHERE experience_id = $1 AND whole_id = $2 AND source_id = 10', [part, SITE],
 )).rows[0].id;
 /** The places the traveller holds a visit to. */
-const HELD = 'SELECT experience_id FROM user_visited_experiences WHERE user_id = $1 ORDER BY experience_id';
+const HELD = 'SELECT experience_id FROM user_visits WHERE user_id = $1 ORDER BY experience_id';
 
 describe('a whole is read through its parts (ADR-0100)', () => {
   it('draws the part on the map under the site, and the part alone nowhere', async () => {
@@ -172,7 +172,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
 
   it("counts a visit to the part in the site's progress, once", async () => {
     // Recorded on the part, as a place visit (ADR-0100 decision 5).
-    await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
 
     const visited = await getVisitedIds({ query: {}, caller: traveller() });
     expect(visited.wholeProgress.filter(row => row.experienceId === SITE)).toEqual([{ experienceId: SITE, visited: 1, total: 1 }]);
@@ -236,12 +236,12 @@ describe('a whole is read through its parts (ADR-0100)', () => {
       [SITE],
     );
     expect((await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() })).ticked)
-      .toEqual([expect.objectContaining({ experienceId: SITE, longitude: 32.6396, latitude: 25.7188 })]);
+      .toEqual([expect.objectContaining({ visitOf: { of: 'place', id: SITE }, longitude: 32.6396, latitude: 25.7188 })]);
     // A tick again, as from a stale tab, renews the visit and gives the place no visit it did not have.
     expect((await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() })).ticked).toEqual([]);
     await unmarkVisited({ params: { experienceId: SITE }, caller: traveller() });
     expect((await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() })).ticked)
-      .toEqual([expect.objectContaining({ experienceId: SITE, longitude: 32.6396, latitude: 25.7188 })]);
+      .toEqual([expect.objectContaining({ visitOf: { of: 'place', id: SITE }, longitude: 32.6396, latitude: 25.7188 })]);
   });
 
   it('keeps a tick on a serial site that stands nowhere yet, and offers no date for it (ADR-0210)', async () => {
@@ -254,7 +254,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
   });
 
   it('is nothing the catalogue checks report (#1428)', async () => {
-    await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
     for (const id of [
       'place-without-membership', 'visits-on-places-no-reader-is-shown', 'listed-with-nowhere-to-go',
     ]) {
@@ -564,7 +564,10 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
     expect(marked.placesMarked).toBe(1);
     // The part at its pin.
     expect(marked.ticked).toEqual([
-      { experienceId: KARNAK, name: 'Temple of Karnak (parts fixture)', longitude: 32.6573, latitude: 25.7188 },
+      {
+        visitOf: { of: 'place', id: KARNAK }, venueId: null, name: 'Temple of Karnak (parts fixture)',
+        longitude: 32.6573, latitude: 25.7188,
+      },
     ]);
     expect((await pool.query(HELD, [userId])).rows).toEqual([{ experience_id: SITE }, { experience_id: KARNAK }]);
     // Marking them again gives no place a visit it did not have: no date to offer.
@@ -576,7 +579,7 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
   });
 
   it("watches a part's visit once the list no longer gives it", async () => {
-    await pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [userId, KARNAK]);
     await setListed(await recordIds('r.experience_id = $1 AND r.whole_id = $2', [KARNAK, SITE]), 'former');
     const check = catalogueAssertions.find(a => a.id === 'visits-on-places-no-reader-is-shown');
     const rows = (await pool.query(check!.sql)).rows.filter(row => row.experience_id === KARNAK);

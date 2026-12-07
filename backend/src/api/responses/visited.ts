@@ -1,8 +1,9 @@
 /**
  * What the visits client's calls answer (ADR-0066): the success bodies of the
- * endpoints `frontend/src/api/visited.ts` calls, declared once. That is a
- * reader's visited regions, objects and places, the works they have seen, and
- * how far through an object they are.
+ * endpoints `frontend/src/api/visited.ts` and `frontend/src/api/trips.ts`
+ * call, declared once. That is a reader's visited regions, objects and places,
+ * the works they have seen, how far through an object they are, and the trips
+ * under a visit of any of them (#2653, ADR-0219 decisions 1 and 2).
  *
  * Each exported schema is the type of the same name in the web's generated client, and
  * the handler sends its body through `respond()`, which holds it to the schema.
@@ -10,14 +11,22 @@
  * which also says why.
  */
 
+import { VISIT_REFERENTS } from '@tyr/shared/visits';
 import { z } from 'zod/v4';
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true }).nullable();
 
+/** What a visit is on, exactly one of three (ADR-0219 decision 1). */
+export const VisitOf = z.strictObject({
+  of: z.enum(VISIT_REFERENTS).describe('A place of the catalogue, a work seen in a museum, or a region of a world view.'),
+  id: z.number().int().describe('The place\'s, the work\'s or the region\'s id.'),
+}).describe('What a visit is on: the Uffizi, the Mona Lisa, Toscana.');
+export type VisitOf = z.infer<typeof VisitOf>;
+
 export const VisitedRegion = z.strictObject({
   region_id: z.number().int(),
-  visited_at: timestamp,
+  marked_at: timestamp.describe('When the tick was made, not when the traveller was there: that is a trip\'s.'),
   notes: z.string().nullable(),
 }).describe('A region the reader has marked visited.');
 export type VisitedRegion = z.infer<typeof VisitedRegion>;
@@ -62,20 +71,21 @@ export const VisitedExperienceIds = z.strictObject({
 export type VisitedExperienceIds = z.infer<typeof VisitedExperienceIds>;
 
 /**
- * A place a tick gave a visit it did not have (#2120): its id and name, and
- * where the traveller ticked it, which is what the offer of a date after a
- * tick reads to tell a trip from a backfill.
+ * What a tick gave a visit it did not have (#2120, #2653): a place, a work
+ * seen or a region, its name, and where the traveller ticked it, which is
+ * what the offer of a date after a tick reads to tell a trip from a backfill.
  */
-export const TickedPlace = z.strictObject({
-  experienceId: z.number().int(),
+export const Ticked = z.strictObject({
+  visitOf: VisitOf,
+  venueId: z.number().int().nullable().describe('For a work seen, the venue it was seen at, which a trip on it names; null otherwise.'),
   name: z.string(),
   longitude: z.number().describe(
     'Where the tick was: the point ticked, or the place\'s own point for a tick on the place; for a serial site,'
-    + ' which has none, the point its World Heritage record gives.',
+    + ' which has none, the point its World Heritage record gives; for a work, its venue\'s; for a region, its anchor.',
   ),
   latitude: z.number(),
-}).describe('A place a tick gave a visit it did not have.');
-export type TickedPlace = z.infer<typeof TickedPlace>;
+}).describe('A place, a work or a region a tick gave a visit it did not have.');
+export type Ticked = z.infer<typeof Ticked>;
 
 export const ExperienceVisitMarked = z.strictObject({
   success: z.literal(true),
@@ -85,7 +95,7 @@ export const ExperienceVisitMarked = z.strictObject({
   marked_at: timestamp.describe('When the tick was made, not when the traveller was there: that is a trip\'s (#2120).'),
   notes: z.string().nullable(),
   rating: z.number().int().nullable(),
-  ticked: z.array(TickedPlace).describe('The place, when the tick gave it a visit it did not have: none when it only renewed one, or when the place stands nowhere yet (a serial site none of whose places is shown, ADR-0210).'),
+  ticked: z.array(Ticked).describe('The place, when the tick gave it a visit it did not have: none when it only renewed one, or when the place stands nowhere yet (a serial site none of whose places is shown, ADR-0210).'),
 }).describe('An object marked visited, or its visit renewed.');
 export type ExperienceVisitMarked = z.infer<typeof ExperienceVisitMarked>;
 
@@ -104,38 +114,41 @@ export const Trip = z.strictObject({
 export type Trip = z.infer<typeof Trip>;
 
 export const VisitTrips = z.strictObject({
-  experienceId: z.number().int(),
-  visited: z.boolean().describe('Whether the traveller holds a visit on the place itself.'),
+  visitOf: VisitOf,
+  visited: z.boolean().describe('Whether the traveller holds a visit on it: on the place itself, the work or the region.'),
   trips: z.array(Trip).describe('Newest first, a trip whose date is not known last.'),
-}).describe('A traveller\'s trips to one place.');
+}).describe('A traveller\'s trips to one place, one work or one region.');
 export type VisitTrips = z.infer<typeof VisitTrips>;
 
 export const TripSaved = z.strictObject({
   success: z.literal(true),
-  experienceId: z.number().int(),
+  visitOf: VisitOf,
   trip: Trip,
 }).describe('A trip added, or its date changed.');
 export type TripSaved = z.infer<typeof TripSaved>;
 
 export const TripsDated = z.strictObject({
   success: z.literal(true),
-  trips: z.array(z.strictObject({ experienceId: z.number().int(), trip: Trip })),
-}).describe('Trips added to several places at once, or several trips given one date: what the offer of a date after a tick writes (#2120).');
+  trips: z.array(z.strictObject({ visitOf: VisitOf, trip: Trip })),
+}).describe('Trips added under several visits at once, or several trips given one date: what the offer of a date after a tick writes (#2120).');
 export type TripsDated = z.infer<typeof TripsDated>;
 
 export const TripRemoved = z.strictObject({
   success: z.literal(true),
-  experienceId: z.number().int(),
+  visitOf: VisitOf,
   trip: Trip.describe('The trip as it stood, for its Undo, which adds it again.'),
 }).describe('A trip removed; the visit stays, with no date if it was the last.');
 export type TripRemoved = z.infer<typeof TripRemoved>;
 
 export const RemovedVisit = z.strictObject({
-  experienceId: z.number().int(),
+  visitOf: VisitOf,
   markedAt: timestamp,
   notes: z.string().nullable(),
   rating: z.number().int().nullable(),
-  trips: z.array(z.strictObject(tripDateFields)),
+  trips: z.array(z.strictObject({
+    ...tripDateFields,
+    venueId: z.number().int().nullable().describe('On a trip of a work seen, the venue it was seen at; null otherwise.'),
+  })),
 }).describe('A visit an untick removed, with its trips, given back whole so its Undo can restore it.');
 export type RemovedVisit = z.infer<typeof RemovedVisit>;
 
@@ -151,7 +164,7 @@ export const PlacesMarked = z.strictObject({
   experienceId: z.number().int(),
   regionId: z.number().int().nullable().describe('The region the marking was limited to, or null for the whole object.'),
   placesMarked: z.number().int().describe('How many of its places the marking reached, those already visited included.'),
-  ticked: z.array(TickedPlace).describe('The places the marking gave a visit they did not have, each at its pin.'),
+  ticked: z.array(Ticked).describe('The places the marking gave a visit they did not have, each at its pin.'),
 }).describe('Every place of an object, or of it within a region, marked visited.');
 export type PlacesMarked = z.infer<typeof PlacesMarked>;
 
@@ -181,11 +194,26 @@ export const TreasureViewMarked = z.strictObject({
   treasureName: z.string(),
   experienceId: z.number().int().nullable().describe('The museum marked visited with it, where the call named one.'),
   experienceName: z.string().nullable(),
+  ticked: z.array(Ticked).describe('The work and its museum, each where the tick gave it a visit it did not have, at the museum\'s point: none when the call named no museum.'),
 }).describe('A work marked seen.');
 export type TreasureViewMarked = z.infer<typeof TreasureViewMarked>;
 
 export const TreasureViewUnmarked = z.strictObject({
   success: z.literal(true),
   treasureId: z.number().int(),
-}).describe('A work no longer marked seen.');
+  removed: z.array(RemovedVisit),
+}).describe('A work no longer marked seen; its museum stays visited.');
 export type TreasureViewUnmarked = z.infer<typeof TreasureViewUnmarked>;
+
+export const RegionVisitMarked = z.strictObject({
+  ...VisitedRegion.shape,
+  ticked: z.array(Ticked).describe('The region, when the tick gave it a visit it did not have and it has a point to stand at.'),
+}).describe('A region marked visited, or its visit renewed.');
+export type RegionVisitMarked = z.infer<typeof RegionVisitMarked>;
+
+export const RegionVisitUnmarked = z.strictObject({
+  success: z.literal(true),
+  regionId: z.number().int(),
+  removed: z.array(RemovedVisit).describe('The visit taken away, with its trips, for its Undo; none where the region was not marked.'),
+}).describe('A region no longer marked visited.');
+export type RegionVisitUnmarked = z.infer<typeof RegionVisitUnmarked>;

@@ -304,11 +304,10 @@ describe('a viewed claim can only be added for a link that was showable', () => 
   it('asks exactly what showable means of the link', async () => {
     // The lookup that resolves the work comes first and stops the handler, so
     // the link check is reached only once the work itself is showable.
-    // Three calls before the one under test: the work's own lookup, the
-    // `user_viewed_treasures` insert that follows it, then the link check.
+    // The work's own lookup, then the link check, then the write.
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 9, name: 'Mona Lisa' }] });
     mockedQuery.mockResolvedValueOnce({ rows: [] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    mockedQuery.mockResolvedValueOnce({ rows: [{ work_ticked: true, venue_ticked: false }] });
 
     await answerRoute(postViewedTreasure,
       { params: { treasureId: '9' }, body: { experienceId: 42 }, user: { id: 5 } } as never,
@@ -347,7 +346,7 @@ describe('markTreasureViewed auto-mark — #520', () => {
 
     expect(res.status).toHaveBeenCalledWith(404);
     // One query: the lookup has to fail before the INSERT that would write
-    // `user_viewed_treasures`, or a write-then-check order would create the
+    // the work's visit, or a write-then-check order would create the
     // manufactured record this gate exists to prevent.
     expect(mockedQuery).toHaveBeenCalledTimes(1);
   });
@@ -355,15 +354,15 @@ describe('markTreasureViewed auto-mark — #520', () => {
   it('gates the link check on the container and the link, not the treasure again', async () => {
     mockedQuery
       .mockResolvedValueOnce({ rows: [{ id: 3, name: 'Auto Painting' }] }) // treasure lookup
-      .mockResolvedValueOnce({ rows: [] }) // INSERT INTO user_viewed_treasures
-      .mockResolvedValueOnce({ rows: [] }); // linkResult — gated out below
+      .mockResolvedValueOnce({ rows: [] }) // the link check, gated out below
+      .mockResolvedValueOnce({ rows: [{ work_ticked: true, venue_ticked: false }] }); // the work's visit
 
     await answerRoute(postViewedTreasure,
       { params: { treasureId: '3' }, body: { experienceId: 2 }, user: { id: 5 } } as never,
       makeRes() as never,
     );
 
-    const [linkSql] = mockedQuery.mock.calls[2] as [string, unknown[]];
+    const [linkSql] = mockedQuery.mock.calls[1] as [string, unknown[]];
     expect(linkSql).toContain(placeOfferedSql('e'));
     expect(linkSql).toMatch(/et\.curation_state <> 'pending'/);
     // The treasure was already checked at the lookup above; re-checking it
@@ -377,8 +376,8 @@ describe('markTreasureViewed auto-mark — #520', () => {
   it('skips the auto-mark when the link check is gated out, without erroring', async () => {
     mockedQuery
       .mockResolvedValueOnce({ rows: [{ id: 3, name: 'Auto Painting' }] })
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] }); // linkResult empty — pending container or link
+      .mockResolvedValueOnce({ rows: [] }) // the link check empty — pending container or link
+      .mockResolvedValueOnce({ rows: [{ work_ticked: true, venue_ticked: false }] });
     const res = makeRes();
 
     await answerRoute(postViewedTreasure,
@@ -392,26 +391,33 @@ describe('markTreasureViewed auto-mark — #520', () => {
     // experienceId that named no real link at all.
     expect(res.status).not.toHaveBeenCalled();
     expect(mockedQuery).toHaveBeenCalledTimes(3);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ experienceName: null }));
+    expect(mockedQuery.mock.calls[2][1]).toEqual([5, 3, null]);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ experienceId: null, experienceName: null, ticked: [] }));
   });
 
-  it('marks the venue visited and nothing else: no point of it, no part, no whole (#2120)', async () => {
+  it('writes the work\'s visit and the venue\'s and nothing else: the Mona Lisa at the Louvre (#2120, #2653)', async () => {
+    const work = { visitOf: { of: 'work', id: 3 }, venueId: 2, name: 'Mona Lisa', longitude: 2.3376, latitude: 48.8606 };
+    const venue = { visitOf: { of: 'place', id: 2 }, venueId: null, name: 'Louvre', longitude: 2.3376, latitude: 48.8606 };
     mockedQuery
-      .mockResolvedValueOnce({ rows: [{ id: 3, name: 'A painting' }] }) // treasure lookup
-      .mockResolvedValueOnce({ rows: [] }) // INSERT INTO user_viewed_treasures
-      .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] }) // linkResult: the treasure is linked
-      .mockResolvedValueOnce({ rows: [] }) // INSERT INTO user_visited_experiences, the venue
-      .mockResolvedValueOnce({ rows: [{ name: 'Museum' }] }); // SELECT name FROM experiences
+      .mockResolvedValueOnce({ rows: [{ id: 3, name: 'Mona Lisa' }] }) // treasure lookup
+      .mockResolvedValueOnce({ rows: [{ name: 'Louvre', work, place: venue }] }) // the link: the Louvre shows it
+      .mockResolvedValueOnce({ rows: [{ work_ticked: true, venue_ticked: true }] }); // both visits
+    const res = makeRes();
 
     await answerRoute(postViewedTreasure,
       { params: { treasureId: '3' }, body: { experienceId: 2 }, user: { id: 5 } } as never,
-      makeRes() as never,
+      res as never,
     );
 
-    const visits = mockedQuery.mock.calls.filter(c => /INSERT INTO user_visited_experiences/.test(String(c[0])));
+    const visits = mockedQuery.mock.calls.filter(c => /INSERT INTO user_visits/.test(String(c[0])));
     expect(visits).toHaveLength(1);
-    expect(visits[0][1]).toEqual([5, 2]);
-    // The venue read under a share lock, as every visit write reads its place.
-    expect(String(visits[0][0])).toMatch(/e\.merged_into_id IS NULL[\s\S]*FOR SHARE OF e/);
+    expect(visits[0][1]).toEqual([5, 3, 2]);
+    // One statement: the work's row, and the venue's, read under a share lock
+    // as every visit write reads its place; no point, no part, no whole.
+    expect(String(visits[0][0])).toMatch(/INSERT INTO user_visits \(user_id, treasure_id/);
+    expect(String(visits[0][0])).toMatch(/INSERT INTO user_visits \(user_id, experience_id[\s\S]*e\.merged_into_id IS NULL[\s\S]*FOR SHARE OF e/);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+      experienceId: 2, experienceName: 'Louvre', ticked: [work, venue],
+    }));
   });
 });

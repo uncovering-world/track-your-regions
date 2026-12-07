@@ -126,7 +126,7 @@ async function pairs(): Promise<string[]> {
 
 const traveller = () => ({ id: userId, role: 'user' }) as Express.User;
 const visit = (placeId: number) =>
-  pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, placeId]);
+  pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [userId, placeId]);
 
 /** What the traveller has visited among the fixture's places, and what each was counted from. */
 async function visited(): Promise<{ ids: number[]; from: Record<number, string>; counts: Record<number, string> }> {
@@ -399,7 +399,7 @@ describe('a visit to a place within another', () => {
     await refresh(null);
     await visit(COLUMN);
     expect(await visited()).toEqual({ ids: [SQUARE, COLUMN].sort(), from: { [SQUARE]: 'Alexander Column' }, counts: {} });
-    await pool.query('DELETE FROM user_visited_experiences WHERE user_id = $1', [userId]);
+    await pool.query('DELETE FROM user_visits WHERE user_id = $1', [userId]);
     await visit(SQUARE);
     expect(await visited()).toEqual({ ids: [SQUARE], from: {}, counts: {} });
   });

@@ -1,24 +1,53 @@
 /**
  * What the trip routes accept (#2120, ADR-0202): a trip's date, a trip's id,
- * and the visits an untick removed, given back for its Undo.
+ * and the visits an untick removed, given back for its Undo. A trip hangs
+ * under a visit on a place, a work or a region alike (#2653, ADR-0219
+ * decision 2).
  */
 
 import { z } from 'zod/v4';
 import { isValidTripDate } from '@tyr/shared/approximateDates';
+import { VISIT_REFERENTS } from '@tyr/shared/visits';
 import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { instantSchema } from './instants.js';
+
+/** A trip's date's fields: a year, a month within it, a day within that, each optional. */
+const DATE_FIELDS = {
+  year: z.number().int().nullable(),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+};
+
+type TripDateFields = { year: number | null; month: number | null; day: number | null };
+
+/** A trip's date held to `isValidTripDate` (`@tyr/shared/approximateDates`), from 1900 to next year. */
+function dated<T extends z.ZodRawShape>(shape: T) {
+  return z.object({ ...DATE_FIELDS, ...shape }).refine(
+    date => isValidTripDate(date as unknown as TripDateFields, new Date().getUTCFullYear() + 1), {
+      message: 'A month needs a year, a day needs a month, and the date has to exist, from 1900 to next year',
+    },
+  );
+}
 
 /**
  * A trip's date as the traveller gives it (#2120): a year, a month within
  * it, a day within that, each optional, and all three empty for a trip they
- * do not remember the date of. Held to `isValidTripDate` (`@tyr/shared/approximateDates`).
+ * do not remember the date of.
  */
-export const tripDateBodySchema = z.object({
-  year: z.number().int().nullable(),
-  month: z.number().int().nullable(),
-  day: z.number().int().nullable(),
-}).refine(date => isValidTripDate(date, new Date().getUTCFullYear() + 1), {
-  message: 'A month needs a year, a day needs a month, and the date has to exist, from 1900 to next year',
+export const tripDateBodySchema = dated({});
+
+/**
+ * A trip on a work seen, with the venue it was seen at: the museum whose list
+ * of works the traveller's trips section stands in (ADR-0225 decision 43).
+ */
+export const workTripBodySchema = dated({
+  experienceId: bodyRowIdSchema.optional().describe('The venue the work was seen at, whose list shows it.'),
+});
+
+/** What a visit is on, as a body names it (`VisitOf`). */
+const visitOfBodySchema = z.object({
+  of: z.enum(VISIT_REFERENTS),
+  id: bodyRowIdSchema,
 });
 
 export const tripIdParamSchema = z.object({
@@ -34,7 +63,7 @@ export const tripIdParamSchema = z.object({
 export const TRIPS_PER_VISIT = 365;
 
 /** A trip added to a visit that already holds `TRIPS_PER_VISIT`, in words. */
-export const TOO_MANY_TRIPS = 'A place holds at most 365 trips: remove one to add another';
+export const TOO_MANY_TRIPS = 'A visit holds at most 365 trips: remove one to add another';
 
 /**
  * The most one removal takes and one Undo puts back (#2120), the same
@@ -56,23 +85,26 @@ export const TOO_MUCH_TO_UNDO = 'This would remove more than 1,000 visits or 10,
 /** Visits an untick removed, given back whole for its Undo (#2120). */
 export const restoreVisitsBodySchema = z.object({
   visits: z.array(z.object({
-    experienceId: bodyRowIdSchema,
+    visitOf: visitOfBodySchema,
     markedAt: instantSchema.nullable(),
     notes: z.string().max(2000).nullable(),
     rating: z.number().int().min(1).max(5).nullable(),
-    trips: z.array(tripDateBodySchema).max(RESTORE_LIMITS.trips, RESTORE_TOO_MUCH),
+    trips: z.array(dated({ venueId: bodyRowIdSchema.nullable().optional() })).max(RESTORE_LIMITS.trips, RESTORE_TOO_MUCH),
   })).min(1).max(RESTORE_LIMITS.visits, RESTORE_TOO_MUCH),
 }).refine(body => body.visits.reduce((sum, visit) => sum + visit.trips.length, 0) <= RESTORE_LIMITS.trips, {
   message: RESTORE_TOO_MUCH,
 });
 
 /**
- * One date for several places the traveller has just ticked: the offer's
- * answer (#2120). The places are a set: each takes one trip, so a place
- * named twice still takes one, the route adding one trip per place.
+ * One date for several things the traveller has just ticked, places, works
+ * and regions: the offer's answer (#2120, #2653). They are a set: each takes
+ * one trip, so one named twice still takes one. A work names the venue it
+ * was seen at, which its trip names in turn.
  */
 export const addTripsBodySchema = z.object({
-  experienceIds: z.array(bodyRowIdSchema).min(1).max(RESTORE_LIMITS.visits),
+  visits: z.array(visitOfBodySchema.extend({
+    venueId: bodyRowIdSchema.nullable().optional().describe('For a work, the venue it was seen at.'),
+  })).min(1).max(RESTORE_LIMITS.visits),
   date: tripDateBodySchema,
 });
 

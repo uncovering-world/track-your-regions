@@ -14,6 +14,7 @@ import type {
 import {
   deleteImpactOf, WORLD_VIEW_COLUMNS_SQL, worldViewOf, type DeleteImpactRow, type WorldViewRow,
 } from './worldViewAnswerRows.js';
+import { viewTicksGoneSql } from '../../db/visitWriter.js';
 
 type WorldViewParams = z.output<typeof worldViewIdParamSchema>;
 
@@ -113,7 +114,7 @@ export async function getDeleteImpact(
       (SELECT COUNT(*) FROM experience_regions er
        JOIN regions r ON r.id = er.region_id
        WHERE r.world_view_id = $1)::int AS experience_assignment_count,
-      (SELECT COUNT(*) FROM user_visited_regions uvr
+      (SELECT COUNT(*) FROM user_visits uvr
        JOIN regions r ON r.id = uvr.region_id
        WHERE r.world_view_id = $1)::int AS user_visit_count
   `, [worldViewId]);
@@ -141,15 +142,9 @@ export async function deleteWorldView(
     throw badRequest('Cannot delete the default GADM World View');
   }
 
-  // The one delete that takes visits with it: getDeleteImpact counted them
-  // and the admin confirmed. Every other region delete is refused by the
-  // visits' foreign key, which is checked at the end of the statement, so the
-  // visits go in the same statement as the regions they stand on (#764).
+  // The one delete that takes visits with it (`viewTicksGoneSql`).
   await pool.query(`
-    WITH visits_gone AS (
-      DELETE FROM user_visited_regions uvr USING regions r
-      WHERE r.id = uvr.region_id AND r.world_view_id = $1
-    )
+    WITH visits_gone AS (${viewTicksGoneSql('$1')})
     DELETE FROM world_views WHERE id = $1
   `, [worldViewId]);
 

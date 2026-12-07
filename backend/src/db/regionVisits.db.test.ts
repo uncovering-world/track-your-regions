@@ -27,7 +27,7 @@ let userId = 0;
 
 async function clear(): Promise<void> {
   await pool.query(
-    'DELETE FROM user_visited_regions WHERE user_id IN (SELECT id FROM users WHERE uuid = $1)',
+    'DELETE FROM user_visits WHERE user_id IN (SELECT id FROM users WHERE uuid = $1)',
     [USER_UUID],
   );
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW_ID]);
@@ -36,7 +36,7 @@ async function clear(): Promise<void> {
 
 async function visitsOnMalta(): Promise<number> {
   const result = await pool.query<{ n: number }>(
-    'SELECT count(*)::int AS n FROM user_visited_regions WHERE region_id = $1',
+    'SELECT count(*)::int AS n FROM user_visits WHERE region_id = $1',
     [MALTA_ID],
   );
   return result.rows[0].n;
@@ -69,7 +69,7 @@ beforeEach(async () => {
     [EUROPE_ID, MALTA_ID, WORLD_VIEW_ID],
   );
   await pool.query(
-    'INSERT INTO user_visited_regions (user_id, region_id) VALUES ($1, $2)',
+    'INSERT INTO user_visits (user_id, region_id) VALUES ($1, $2)',
     [userId, MALTA_ID],
   );
 });
@@ -80,7 +80,7 @@ afterAll(() => pool.end());
 describe('a visited region', () => {
   it('is not deleted by a plain delete, whichever writer sends it', async () => {
     await expect(pool.query('DELETE FROM regions WHERE id = $1', [MALTA_ID]))
-      .rejects.toMatchObject({ code: '23503', constraint: 'user_visited_regions_region_id_fkey' });
+      .rejects.toMatchObject({ code: '23503', constraint: 'user_visits_region_id_fkey' });
     expect(await visitsOnMalta()).toBe(1);
   });
 

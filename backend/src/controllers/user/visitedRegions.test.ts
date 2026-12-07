@@ -3,18 +3,29 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn() },
 }));
+vi.mock('../../db/visitWriter.js', () => ({
+  tickRegion: vi.fn(),
+  removeVisits: vi.fn(),
+  removedVisitsOf: vi.fn(),
+}));
 
 import { pool } from '../../db/index.js';
+import { removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
 import { answer, routeAt } from '../../api/routeTesting.js';
 import { userRoutes } from '../../routes/userRoutes.js';
+import { UNMAPPED_REGION } from './visitedRegions.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
+const mockedTick = vi.mocked(tickRegion);
+const mockedRemove = vi.mocked(removeVisits);
+const mockedRemoved = vi.mocked(removedVisitsOf);
 
 /** The user routes these specs answer through (ADR-0071). */
 const postVisitedRegion = routeAt(userRoutes, '/me/visited-regions/:regionId', 'post');
 const deleteVisitedRegion = routeAt(userRoutes, '/me/visited-regions/:regionId', 'delete');
 
 const READER = { id: 5, role: 'user' } as Express.User;
+const AT = new Date('2026-09-01T10:00:00Z');
 
 function makeRes() {
   const res = { json: vi.fn(), status: vi.fn(), send: vi.fn() };
@@ -23,37 +34,55 @@ function makeRes() {
 }
 
 beforeEach(() => {
-  mockedQuery.mockReset();
+  vi.resetAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
 describe('marking a region visited', () => {
-  it('answers the visit it wrote', async () => {
-    mockedQuery
-      .mockResolvedValueOnce({ rows: [{ id: 12 }] })
-      .mockResolvedValueOnce({ rows: [{ region_id: 12, visited_at: new Date('2026-09-01T10:00:00Z'), notes: 'Kazan' }] });
+  it('answers the visit it renewed, offering no date for a visit the traveller already had', async () => {
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, marked_at: AT, notes: 'Kazan', inserted: false });
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '12' }, body: { notes: 'Kazan' }, user: READER }, res);
 
-    expect(res.json).toHaveBeenCalledWith({ region_id: 12, visited_at: '2026-09-01T10:00:00.000Z', notes: 'Kazan' });
-    const [, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
-    expect(params).toEqual([5, 12, 'Kazan']);
+    expect(res.json).toHaveBeenCalledWith({ region_id: 12, marked_at: '2026-09-01T10:00:00.000Z', notes: 'Kazan', ticked: [] });
+    expect(mockedTick).toHaveBeenCalledWith(5, 12, 'Kazan');
+    expect(mockedQuery).not.toHaveBeenCalled();
+  });
+
+  it('answers a new tick with the region at its anchor, for the offer of a date: Toscana', async () => {
+    const toscana = { visitOf: { of: 'region', id: 12 }, venueId: null, name: 'Toscana', longitude: 11.1, latitude: 43.4 };
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, marked_at: AT, notes: null, inserted: true });
+    mockedQuery.mockResolvedValueOnce({ rows: [{ ticked: toscana }] });
+    const res = makeRes();
+
+    await answer(postVisitedRegion, { params: { regionId: '12' }, body: {}, user: READER }, res);
+
+    expect(res.json).toHaveBeenCalledWith({ region_id: 12, marked_at: '2026-09-01T10:00:00.000Z', notes: null, ticked: [toscana] });
   });
 
   it('answers 404 for a region that is not there, not the failure sentence', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    mockedTick.mockResolvedValueOnce({ found: false, placeable: false, marked_at: null, notes: null, inserted: null });
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '999' }, body: {}, user: READER }, res);
 
     expect(res.status).toHaveBeenCalledWith(404);
     expect(res.json).toHaveBeenCalledWith({ error: 'Region not found' });
-    expect(mockedQuery).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses, in words, a region with neither a division nor an outline (ADR-0219 decision 3)', async () => {
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: false, marked_at: null, notes: null, inserted: null });
+    const res = makeRes();
+
+    await answer(postVisitedRegion, { params: { regionId: '40' }, body: {}, user: READER }, res);
+
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(res.json).toHaveBeenCalledWith({ error: UNMAPPED_REGION });
   });
 
   it('answers its own sentence when the database fails, never the driver text', async () => {
-    mockedQuery.mockRejectedValueOnce(new Error('relation "user_visited_regions" does not exist'));
+    mockedTick.mockRejectedValueOnce(new Error('relation "user_visits" does not exist'));
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '12' }, body: {}, user: READER }, res);
@@ -64,13 +93,30 @@ describe('marking a region visited', () => {
 });
 
 describe('taking a region visited mark away', () => {
-  it('answers 204', async () => {
-    mockedQuery.mockResolvedValueOnce({ rowCount: 1 });
+  it('answers the visit it removed, with its trips, for its Undo', async () => {
+    const removed = [{
+      visitOf: { of: 'region' as const, id: 12 }, markedAt: null, notes: null, rating: null,
+      trips: [{ year: 2015, month: null, day: null, venueId: null }],
+    }];
+    mockedRemove.mockResolvedValueOnce([{ taken_visits: 1 } as never]);
+    mockedRemoved.mockReturnValueOnce(removed);
     const res = makeRes();
 
     await answer(deleteVisitedRegion, { params: { regionId: '12' }, user: READER }, res);
 
-    expect(res.status).toHaveBeenCalledWith(204);
-    expect(res.json).not.toHaveBeenCalled();
+    expect(res.json).toHaveBeenCalledWith({ success: true, regionId: 12, removed });
+    const [target, params] = mockedRemove.mock.calls[0];
+    expect(target).toMatch(/v\.user_id = \$1 AND v\.region_id = \$2/);
+    expect(params).toEqual([5, 12]);
+  });
+
+  it('answers no visit removed for a region that was not marked', async () => {
+    mockedRemove.mockResolvedValueOnce([{ taken_visits: 0 } as never]);
+    const res = makeRes();
+
+    await answer(deleteVisitedRegion, { params: { regionId: '12' }, user: READER }, res);
+
+    expect(res.json).toHaveBeenCalledWith({ success: true, regionId: 12, removed: [] });
+    expect(mockedRemoved).not.toHaveBeenCalled();
   });
 });

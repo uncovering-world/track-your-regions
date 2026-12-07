@@ -61,7 +61,7 @@ function answering(answers: Array<[RegExp, Row[]]>) {
 }
 
 const POOL: Array<[RegExp, Row[]]> = [
-  [/FROM user_visited_regions/, [{ visits: 0 }]],
+  [/FROM user_visits/, [{ visits: 0 }]],
   [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: GERMANY, name: 'Germany' }]],
   [/WITH RECURSIVE desc_regions/, [{ id: BAVARIA, name: 'Bavaria' }]],
   [/SELECT DISTINCT region_id FROM region_members/, []],

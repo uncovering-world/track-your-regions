@@ -493,15 +493,31 @@
     },
     {
       "id": "visit-tables",
-      "what": "three visit tables; one visit table with its trips (visits, visit_trips in the reference model)",
+      "what": "three visit tables, each with its own row type and its own writes; one visit table on a place, a work or a region, user_visits, with trips under any of them, user_visit_trips, written by db/visitWriter.ts alone (visits, visit_trips in the reference model)",
       "names": [
         "user_visited_experiences",
         "user_visited_regions",
-        "user_viewed_treasures"
+        "user_viewed_treasures",
+        "UserVisitedExperiencesRow",
+        "UserVisitedRegionsRow",
+        "UserViewedTreasuresRow",
+        "getVisitedRegions",
+        "fetchVisitedRegions",
+        "TickedPlace"
       ],
       "slice": "S6",
       "issue": 2653,
-      "state": "pending"
+      "state": "retired"
+    },
+    {
+      "id": "held-at-on",
+      "what": "held_at_on(), a reader of which place held a work on a day, which nothing read; it returns with the tick on an event (#1676)",
+      "names": [
+        "held_at_on"
+      ],
+      "slice": "S6",
+      "issue": 2653,
+      "state": "retired"
     },
     {
       "id": "curator-point-corrections",

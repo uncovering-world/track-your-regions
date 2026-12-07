@@ -6,9 +6,9 @@
 
 import type { z } from 'zod/v4';
 import type { ExperienceTreasuresResponse } from '../../api/responses/experiences.js';
-import type { TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds } from '../../api/responses/visited.js';
+import type { Ticked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
-import type { TreasuresRow, UserViewedTreasuresRow } from '../../db/schema.generated.js';
+import type { TreasuresRow, UserVisitsRow } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } from '../../db/membership.js';
 import {
   hideLostSql,
@@ -26,7 +26,9 @@ import { notFound } from '../../middleware/errorHandler.js';
 import type {
   idParamSchema, markTreasureViewedBodySchema, treasureIdParamSchema, viewedTreasureIdsQuerySchema,
 } from '../../types/index.js';
-import { placeAtWriteSql } from '../../db/visits.js';
+import { placeStandsAtSql } from '../../db/placePins.js';
+import { tickedJsonSql, tickedPlaceJsonSql } from '../../db/visits.js';
+import { removedVisitsOf, removeVisits, tickWork } from '../../db/visitWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
@@ -193,7 +195,7 @@ export async function getViewedTreasureIds(
 
   let query = `
     SELECT uvt.treasure_id
-    FROM user_viewed_treasures uvt
+    FROM user_visits uvt
   `;
 
   const params: number[] = [userId];
@@ -210,10 +212,10 @@ export async function getViewedTreasureIds(
     `;
     params.push(experienceId);
   } else {
-    query += ' WHERE uvt.user_id = $1';
+    query += ' WHERE uvt.user_id = $1 AND uvt.treasure_id IS NOT NULL';
   }
 
-  const result = await pool.query<Pick<UserViewedTreasuresRow, 'treasure_id'>>(query, params);
+  const result = await pool.query<{ treasure_id: NonNullable<UserVisitsRow['treasure_id']> }>(query, params);
 
   return {
     viewedTreasureIds: result.rows.map(r => r.treasure_id),
@@ -223,8 +225,8 @@ export async function getViewedTreasureIds(
 /**
  * Mark a treasure as viewed
  * POST /api/users/me/viewed-treasures/:treasureId
- * Body: { experienceId } — needed to auto-mark the venue as visited (treasure can be in multiple venues).
- * Also auto-marks the parent experience as visited.
+ * Body: { experienceId } — the venue it was seen at (a work can be in several),
+ * whose visit seeing it writes too (ADR-0199 decision 6, ADR-0219 decision 2).
  */
 export async function markTreasureViewed(
   { params: { treasureId }, body, caller }: {
@@ -233,94 +235,72 @@ export async function markTreasureViewed(
     caller: Express.User;
   },
 ): Promise<TreasureViewMarked> {
-  const userId = caller.id;
-
-  // Verify the treasure exists *and* is one a read could have shown this
-  // caller. Gated on its own curation_state (ADR-0025): without this, any
+  // The treasure must exist *and* be one a read could have shown this caller,
+  // gated on its own curation_state (ADR-0025): without this, any
   // authenticated caller could POST a guessed id for a `pending` work, get its
-  // name echoed back below, and have written a `user_viewed_treasures` row for
-  // something no read ever offered them (#520's reasoning, unchanged from
-  // location to treasure).
+  // name echoed back below, and have a visit written on something no read
+  // ever offered them (#520's reasoning, unchanged from a place to a work).
   const treasureResult = await pool.query<Pick<TreasuresRow, 'id' | 'name'>>(
     `SELECT t.id, t.name FROM treasures t WHERE t.id = $1 AND ${publishedContentSql('t')}`,
     [treasureId],
   );
-
   if (treasureResult.rows.length === 0) throw notFound('Treasure not found');
-
   const treasure = treasureResult.rows[0];
 
-  // Insert viewed record
-  await pool.query(`
-    INSERT INTO user_viewed_treasures (user_id, treasure_id, viewed_at)
-    VALUES ($1, $2, NOW())
-    ON CONFLICT (user_id, treasure_id) DO NOTHING
-  `, [userId, treasureId]);
+  // The venue, where named, only where the work is linked to it and neither
+  // the venue nor the link is unread: without that, a caller who could see
+  // this work (checked above) but not this museum, or not this link, would
+  // have the venue's visit written and its name echoed back. Read with what
+  // the answer's `ticked` says of the two, at the venue's point.
+  const named = body.experienceId ?? null;
+  const venue = named === null ? undefined : (await pool.query<{ name: string; work: Ticked | null; place: Ticked | null }>(
+    `SELECT e.name,
+            ${tickedJsonSql({ of: 'work', id: 'et.treasure_id' }, '$3::text', placeStandsAtSql('e'), 'e.id')} AS work,
+            ${tickedPlaceJsonSql('e')} AS place
+       FROM experience_treasures et
+       JOIN experiences e ON e.id = et.experience_id
+      WHERE et.experience_id = $1 AND et.treasure_id = $2
+        AND ${linkSeenOnVisitSql()}`,
+    [named, treasureId, treasure.name],
+  )).rows[0];
 
-  // If experienceId provided, auto-mark that venue as visited
-  const experienceId = body.experienceId ?? null;
-  let experienceName: string | null = null;
+  // The work's visit, and the venue's on the venue as it stands when the row
+  // is written, under the share lock every visit write takes: a venue a merge
+  // folds meanwhile takes no visit. The venue's visit and nothing else
+  // (#2120): its own points read visited through it, and a whole it is a part
+  // of reads it through its part. Seeing a work in Antwerp Cathedral marks the
+  // cathedral, which the Belfries of Belgium and France read as one of their
+  // belfries, and marks no other belfry.
+  const written = await tickWork(caller.id, treasureId, venue ? named : null);
 
-  if (experienceId) {
-    // Verify the treasure is linked to this experience, and that neither the
-    // container nor the link itself is unread: without them, a
-    // caller who could see this treasure (checked above) but not this
-    // particular museum, or not this particular link, would auto-mark a
-    // `pending` experience visited through the auto-mark's `INSERT INTO
-    // user_visited_experiences` below and have its name echoed back by the
-    // `experienceName` lookup after it, which this join never scoped to what
-    // the caller may see.
-    const linkResult = await pool.query(
-      `SELECT 1 FROM experience_treasures et
-         JOIN experiences e ON e.id = et.experience_id
-        WHERE et.experience_id = $1 AND et.treasure_id = $2
-          AND ${linkSeenOnVisitSql()}`,
-      [experienceId, treasureId],
-    );
-    if (linkResult.rows.length > 0) {
-      // On the venue as it stands when the row is written, under the share
-      // lock every visit write takes: a venue a merge folds meanwhile takes no
-      // visit.
-      await pool.query(`
-        INSERT INTO user_visited_experiences (user_id, experience_id, marked_at)
-        ${placeAtWriteSql('$2', '$1, e.id, NOW()')}
-        ON CONFLICT (user_id, experience_id) DO NOTHING
-      `, [userId, experienceId]);
-
-      // The venue's visit and nothing else (#2120): its own points read
-      // visited through it, and a whole it is a part of reads it through its
-      // part. Seeing a work in Antwerp Cathedral marks the cathedral, which
-      // the Belfries of Belgium and France read as one of their belfries,
-      // and marks no other belfry.
-
-      const expResult = await pool.query('SELECT name FROM experiences WHERE id = $1', [experienceId]);
-      experienceName = expResult.rows[0]?.name || null;
-    }
-  }
-
+  // What the offer of a date after the tick covers: the work, and the venue
+  // where the tick gave it a visit, each at the venue's point. With no venue
+  // there is nowhere to read a trip from, and no date is offered.
+  const ticked: Ticked[] = [];
+  if (venue?.work && written.work_ticked) ticked.push(venue.work);
+  if (venue?.place && written.venue_ticked) ticked.push(venue.place);
   return {
     success: true,
     treasureId,
     treasureName: treasure.name,
-    experienceId,
-    experienceName,
+    experienceId: venue ? named : null,
+    experienceName: venue?.name ?? null,
+    ticked,
   };
 }
 
 /**
  * Unmark a treasure as viewed
  * DELETE /api/users/me/viewed-treasures/:treasureId
- * Does NOT unvisit the parent experience.
+ * The work's visit goes with its trips, which the answer carries for its
+ * Undo (#2120). Does NOT unvisit the venue.
  */
 export async function unmarkTreasureViewed(
   { params: { treasureId }, caller }: { params: z.output<typeof treasureIdParamSchema>; caller: Express.User },
 ): Promise<TreasureViewUnmarked> {
-  const result = await pool.query(
-    'DELETE FROM user_viewed_treasures WHERE user_id = $1 AND treasure_id = $2 RETURNING id',
-    [caller.id, treasureId]
+  const rows = await removeVisits(
+    'SELECT v.id FROM user_visits v WHERE v.user_id = $1 AND v.treasure_id = $2 FOR UPDATE OF v',
+    [caller.id, treasureId],
   );
-
-  if (result.rowCount === 0) throw notFound('Viewed record not found');
-
-  return { success: true, treasureId };
+  return { success: true, treasureId, removed: removedVisitsOf(rows) };
 }

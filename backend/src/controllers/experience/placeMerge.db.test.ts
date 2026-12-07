@@ -91,7 +91,7 @@ beforeEach(async () => {
     await pool.query('INSERT INTO experience_treasures (experience_id, treasure_id) VALUES ($1, $2)', [id, work.rows[0].id]);
   }
   await pool.query(
-    `INSERT INTO user_visited_experiences (user_id, experience_id, marked_at, notes, rating) VALUES
+    `INSERT INTO user_visits (user_id, experience_id, marked_at, notes, rating) VALUES
        ($1, $3, '2024-05-01', 'Mass on Sunday', 4),
        ($1, $4, '2019-08-10', 'The oculus at noon', 5),
        ($2, $4, '2022-03-03', NULL, NULL)`,
@@ -135,12 +135,12 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
     // The traveller who marked both: the earlier date, both notes, the later visit's rating.
     const twice = await pool.query(
-      'SELECT marked_at::date::text AS day, notes, rating FROM user_visited_experiences WHERE user_id = $1 AND experience_id = $2',
+      'SELECT marked_at::date::text AS day, notes, rating FROM user_visits WHERE user_id = $1 AND experience_id = $2',
       [twiceId, WORSHIP],
     );
     expect(twice.rows[0]).toEqual({ day: '2019-08-10', notes: 'Mass on Sunday\n\nThe oculus at noon', rating: 4 });
     // The one who marked only the folded row is marked on the place.
-    const once = await pool.query('SELECT 1 FROM user_visited_experiences WHERE user_id = $1 AND experience_id = $2', [onceId, WORSHIP]);
+    const once = await pool.query('SELECT 1 FROM user_visits WHERE user_id = $1 AND experience_id = $2', [onceId, WORSHIP]);
     expect(once.rowCount).toBe(1);
 
     const log = await pool.query<{ curator_id: number | null; action: string }>(
@@ -193,7 +193,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       { id: WORSHIP, ...AT_THE_ROTUNDA }, { id: SITE, ...ON_THE_PORTICO },
     ]);
     const visits = await pool.query(
-      `SELECT user_id, experience_id, marked_at::date::text AS day, notes, rating FROM user_visited_experiences
+      `SELECT user_id, experience_id, marked_at::date::text AS day, notes, rating FROM user_visits
         WHERE experience_id = ANY($1) ORDER BY user_id, experience_id`,
       [[WORSHIP, SITE]],
     );
@@ -374,11 +374,11 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     const trip = (user: number, place: number, year: number, month: number | null = null) => pool.query(
       `INSERT INTO user_visit_trips (visit_id, year, month, first_day, last_day)
        SELECT id, $3::int, $4::int, date_first($3::int, $4::smallint, NULL, NULL), date_last($3::int, $4::smallint, NULL, NULL)
-         FROM user_visited_experiences WHERE user_id = $1 AND experience_id = $2`,
+         FROM user_visits WHERE user_id = $1 AND experience_id = $2`,
       [user, place, year, month],
     );
     const tripsOf = async (user: number, place: number) => (await pool.query<{ year: number; month: number | null }>(
-      `SELECT t.year, t.month FROM user_visit_trips t JOIN user_visited_experiences v ON v.id = t.visit_id
+      `SELECT t.year, t.month FROM user_visit_trips t JOIN user_visits v ON v.id = t.visit_id
         WHERE v.user_id = $1 AND v.experience_id = $2 ORDER BY t.year, t.month`,
       [user, place],
     )).rows.map(row => [row.year, row.month]);
@@ -437,13 +437,13 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
   it('keeps a visit a traveller wrote to after the merge when it is undone', async () => {
     const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
     await pool.query(
-      `UPDATE user_visited_experiences SET notes = 'Went back for the dome at dusk' WHERE user_id = $1 AND experience_id = $2`,
+      `UPDATE user_visits SET notes = 'Went back for the dome at dusk' WHERE user_id = $1 AND experience_id = $2`,
       [onceId, WORSHIP],
     );
 
     await undoMerge(merged.result!.mergeId, curatorId);
 
-    const kept = await pool.query('SELECT notes FROM user_visited_experiences WHERE user_id = $1 AND experience_id = $2', [onceId, WORSHIP]);
+    const kept = await pool.query('SELECT notes FROM user_visits WHERE user_id = $1 AND experience_id = $2', [onceId, WORSHIP]);
     expect(kept.rows).toEqual([{ notes: 'Went back for the dome at dusk' }]);
   });
 

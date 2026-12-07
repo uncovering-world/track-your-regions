@@ -155,15 +155,15 @@ describe('errorHandler', () => {
     // As the driver raises it: code, the constraint's name, and a message that
     // names the tables — which the answer must not repeat (#764).
     const err = Object.assign(
-      new Error('update or delete on table "regions" violates foreign key constraint "user_visited_regions_region_id_fkey" on table "user_visited_regions"'),
-      { code: '23503', constraint: 'user_visited_regions_region_id_fkey' },
+      new Error('update or delete on table "regions" violates foreign key constraint "user_visits_region_id_fkey" on table "user_visits"'),
+      { code: '23503', constraint: 'user_visits_region_id_fkey' },
     );
 
     const sent = handle(err);
 
     expect(sent.status).toBe(409);
     expect(sent.body?.error).toContain('does not delete a visit');
-    expect(sent.body?.error).not.toContain('user_visited_regions');
+    expect(sent.body?.error).not.toContain('user_visits');
   });
 
   it('leaves another foreign key on the ordinary path', () => {

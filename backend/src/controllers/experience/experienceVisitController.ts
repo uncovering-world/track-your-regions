@@ -6,15 +6,16 @@
 
 import type { z } from 'zod/v4';
 import type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, TickedPlace, VisitedExperienceIds,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, Ticked, VisitedExperienceIds,
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
-import type { ExperiencesRow, UserVisitedExperiencesRow } from '../../db/schema.generated.js';
+import type { ExperiencesRow } from '../../db/schema.generated.js';
 import { placeClaimableSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
 import {
-  castGroupSql, placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql,
+  castGroupSql, placeAtWriteSql, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql,
 } from '../../db/visits.js';
+import { removedVisitsOf, removeVisits, tickPlace } from '../../db/visitWriter.js';
 import { wholeProgress } from '@tyr/shared/visits';
 import { notFound } from '../../middleware/errorHandler.js';
 import type { experienceIdParamSchema, markVisitedBodySchema, visitedIdsQuerySchema } from '../../types/index.js';
@@ -54,7 +55,7 @@ export async function markVisited(
   // 5): offered where its whole is. The whole reads it from the part (#2120).
   // So is a leaf a card the reader is shown lists, two levels down too: an
   // Oshino Hakkai pond ticked on Fujisan's card (`placeClaimableSql`).
-  const expResult = await pool.query<Pick<ExperiencesRow, 'name'> & { ticked: TickedPlace | null }>(
+  const expResult = await pool.query<Pick<ExperiencesRow, 'name'> & { ticked: Ticked | null }>(
     `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${placeClaimableSql()}`,
     [experienceId],
   );
@@ -65,24 +66,14 @@ export async function markVisited(
   // folded place takes no visit (#2120). Only a visit the tick made answers
   // the place in `ticked`, as for "Mark all": a tick that renews one, as from
   // a stale tab, offers no date for a visit the traveller already had.
-  const result = await pool.query<Pick<UserVisitedExperiencesRow, 'id' | 'marked_at' | 'notes' | 'rating'> & { inserted: boolean }>(`
-    INSERT INTO user_visited_experiences (user_id, experience_id, notes, rating, marked_at)
-    ${placeAtWriteSql('$2', '$1, e.id, $3, $4, NOW()')}
-    ON CONFLICT (user_id, experience_id) DO UPDATE SET
-      notes = COALESCE($3, user_visited_experiences.notes),
-      rating = COALESCE($4, user_visited_experiences.rating),
-      marked_at = NOW()
-    RETURNING id, marked_at, notes, rating, (xmax = 0) AS inserted
-  `, [userId, experienceId, notes, rating]);
-
-  if (result.rows.length === 0) throw notFound('Experience not found');
-  const visit = result.rows[0];
+  const visit = await tickPlace(userId, experienceId, notes, rating);
+  if (!visit) throw notFound('Experience not found');
   return {
     success: true,
     experienceId,
     experienceName: expResult.rows[0].name,
     id: visit.id,
-    marked_at: visit.marked_at?.toISOString() ?? null,
+    marked_at: visit.marked_at.toISOString(),
     notes: visit.notes,
     rating: visit.rating,
     // A place that stands nowhere offers no date (`tickedPlaceJsonSql`).
@@ -108,7 +99,7 @@ export async function unmarkVisited(
   // folded place's visit, which the merge copied onto the survivor, stays
   // (#2120). The visit goes with its trips, which the answer carries so the
   // untick can be undone in place (#2120).
-  const visit = `SELECT v.id FROM user_visited_experiences v
+  const visit = `SELECT v.id FROM user_visits v
       JOIN (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}) pl ON v.experience_id = pl.id
      WHERE v.user_id = $1 FOR UPDATE OF v`;
   const rows = await removeVisits(visit, [caller.id, experienceId]);

@@ -19,6 +19,7 @@ import {
 } from '../types/trips.js';
 
 const UFFIZI = 9461;
+const PLACE = { of: 'place' as const, id: UFFIZI };
 const TRAVELLER = '00000000-0000-4000-8000-000000009461';
 const OTHER = '00000000-0000-4000-8000-000000009462';
 
@@ -110,18 +111,18 @@ describe("a visit's trips (#2120)", () => {
   });
 
   it('dates several places at once, only those the traveller has a visit on, and moves several trips at once', async () => {
-    const ignored = await addTrips({ body: { experienceIds: [UFFIZI], date: date(2015) }, caller: caller(travellerId) });
+    const ignored = await addTrips({ body: { visits: [PLACE], date: date(2015) }, caller: caller(travellerId) });
     expect(ignored.trips).toEqual([]);
 
     await add(travellerId, date(null));
     // The places are a set: the Uffizi named twice still takes one trip.
-    const added = await addTrips({ body: { experienceIds: [UFFIZI, UFFIZI], date: date(2015) }, caller: caller(travellerId) });
-    expect(added.trips).toEqual([{ experienceId: UFFIZI, trip: expect.objectContaining({ year: 2015, month: null }) }]);
+    const added = await addTrips({ body: { visits: [PLACE, PLACE], date: date(2015) }, caller: caller(travellerId) });
+    expect(added.trips).toEqual([{ visitOf: PLACE, trip: expect.objectContaining({ year: 2015, month: null }) }]);
 
     const moves = [{ id: added.trips[0].trip.id, date: date(2016, 5) }];
     expect((await changeTrips({ body: { trips: moves }, caller: caller(otherId) })).trips).toEqual([]);
     const moved = await changeTrips({ body: { trips: moves }, caller: caller(travellerId) });
-    expect(moved.trips).toEqual([{ experienceId: UFFIZI, trip: expect.objectContaining({ year: 2016, month: 5, day: null }) }]);
+    expect(moved.trips).toEqual([{ visitOf: PLACE, trip: expect.objectContaining({ year: 2016, month: 5, day: null }) }]);
     expect(await dates(travellerId)).toEqual([[2016, 5, null], [null, null, null]]);
   });
 
@@ -170,7 +171,7 @@ describe("a visit's trips (#2120)", () => {
     const days = async () => (await pool.query<{ year: number | null; month: number | null; day: number | null; first: number | null; last: number | null }>(
       `SELECT t.year, t.month, t.day, t.first_day - day_index(t.year, COALESCE(t.month, 1), COALESCE(t.day, 1)) AS first,
               t.last_day - day_index(t.year, COALESCE(t.month, 12), COALESCE(t.day, 31)) AS last
-         FROM user_visit_trips t JOIN user_visited_experiences v ON v.id = t.visit_id
+         FROM user_visit_trips t JOIN user_visits v ON v.id = t.visit_id
         WHERE v.experience_id = $1 ORDER BY t.id`, [UFFIZI],
     )).rows;
     // March 2022 is 1 to 31 March, 2015 the whole year, 14 November 2026 that day; a trip with no date has none.
@@ -199,7 +200,7 @@ describe("a visit's trips (#2120)", () => {
 
     const answer = await unmarkVisited({ params: { experienceId: UFFIZI }, caller: caller(travellerId) });
     expect(answer.removed).toEqual([expect.objectContaining({
-      experienceId: UFFIZI, trips: [date(2022, 3), date(2015)],
+      visitOf: PLACE, trips: [{ ...date(2022, 3), venueId: null }, { ...date(2015), venueId: null }],
     })]);
     expect((await getTrips({ params: { experienceId: UFFIZI }, caller: caller(travellerId) })).visited).toBe(false);
 
@@ -226,7 +227,7 @@ describe("a visit's trips (#2120)", () => {
       const answer = await unticking;
 
       expect(answer.removed).toEqual([expect.objectContaining({
-        experienceId: UFFIZI, trips: [date(2022, 3), date(2015)],
+        visitOf: PLACE, trips: [{ ...date(2022, 3), venueId: null }, { ...date(2015), venueId: null }],
       })]);
       expect((await getTrips({ params: { experienceId: UFFIZI }, caller: caller(travellerId) })).visited).toBe(false);
       await restoreVisits({ body: { visits: answer.removed }, caller: caller(travellerId) });

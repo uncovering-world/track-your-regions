@@ -7,7 +7,7 @@ import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experienc
 import { markTreasureViewed } from '../controllers/experience/experienceTreasureController.js';
 import { getExperience } from '../controllers/experience/experienceQueryController.js';
 import { showsPartsSql } from './visits.js';
-import { getVisitedRegions, getVisitedRegionsInWorldView } from '../controllers/user/visitedRegions.js';
+import { getVisitedRegionsInWorldView } from '../controllers/user/visitedRegions.js';
 
 /**
  * A traveller's visit is one row on the place they ticked, and a whole is read
@@ -79,11 +79,11 @@ const unlisted = async (ids: number[]) =>
 
 const traveller = () => ({ id: userId, role: 'user' }) as Express.User;
 const visit = (placeId: number) =>
-  pool.query('INSERT INTO user_visited_experiences (user_id, experience_id) VALUES ($1, $2)', [userId, placeId]);
+  pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [userId, placeId]);
 /** The places the traveller holds a visit row on, among the fixture's. */
 async function held(): Promise<number[]> {
   const rows = await pool.query<{ experience_id: number }>(
-    'SELECT experience_id FROM user_visited_experiences WHERE user_id = $1 AND experience_id = ANY($2::int[]) ORDER BY 1',
+    'SELECT experience_id FROM user_visits WHERE user_id = $1 AND experience_id = ANY($2::int[]) ORDER BY 1',
     [userId, PLACES],
   );
   return rows.rows.map(row => row.experience_id);
@@ -193,7 +193,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     // the places themselves; the site reads them through its parts.
     const marked = await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
     expect(marked).toMatchObject({ experienceId: SITE, regionId: null, placesMarked: 3 });
-    expect(marked.ticked.map(place => place.experienceId)).toEqual([PART_A, PART_B, PART_C]);
+    expect(marked.ticked.map(place => place.visitOf.id)).toEqual([PART_A, PART_B, PART_C]);
     expect(await held()).toEqual([PART_A, PART_B, PART_C]);
     expect(await counts()).toEqual({ [SITE]: { visited: 3, total: 3 } });
 
@@ -368,7 +368,6 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
 
     expect(await states()).toContain(SITE);
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
-    expect(await getVisitedRegions({ caller: traveller() })).toEqual([]);
     expect(await getVisitedRegionsInWorldView({ params: { worldViewId: worldView }, caller: traveller() })).toEqual([]);
   });
 
