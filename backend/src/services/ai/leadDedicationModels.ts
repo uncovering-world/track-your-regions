@@ -46,12 +46,20 @@ export const CLAUDE_USD_PER_MILLION_TOKENS = { input: 0.1, output: 0.5 } as cons
  */
 const MAX_OUTPUT_TOKENS = 8000;
 
-/** What the models are told, as #2472 measured it (the question is asked by `places/leadDedication.ts`). */
+/**
+ * What the models are told, as #2472 measured it, with the question asking
+ * what the place commemorates today (#2707, ADR-0245): on the measured leads
+ * the two models agreed on 30 of 66 against 27 for "raised to commemorate",
+ * and the Neue Wache no longer reads the German campaign of 1813 (the question
+ * is asked by `places/leadDedication.ts`).
+ */
 const MEASURED_INSTRUCTIONS = `You read the lead of a Wikipedia article about a monument, memorial or work of public art.
 Links in the text are written ⟦anchor→Linked article title⟧.
 
-Question: does the lead state, in words, whom or what the place was raised to commemorate, to honour,
-to mark or to be dedicated to? If it does, which linked article is that subject?
+Question: does the lead state, in words, whom or what the place commemorates, honours, marks or is
+dedicated to today, as a visitor is told it now? Unless the text says the place was rededicated or given
+another purpose, what it was raised to commemorate is what it commemorates today. A place rededicated
+since is dedicated to what it was rededicated to. If it does, which linked article is that subject?
 
 Rules:
 - Only a dedication the text states counts ("to commemorate", "in memory of", "dedicated to",

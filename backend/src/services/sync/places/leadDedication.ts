@@ -19,8 +19,9 @@
  * Read for a place of Public art or Monuments & memorials that none of the six
  * earlier steps names a dedication for. Two language models, one from each
  * provider (`leadDedicationModels.ts`), are asked alone which of the lead's
- * own links names whom or what the place was raised to commemorate, honour,
- * mark or be dedicated to, the answer constrained to those links' titles or
+ * own links names whom or what the place commemorates, honours, marks or is
+ * dedicated to today, which is what it was raised for unless the lead says it
+ * was rededicated (ADR-0245), the answer constrained to those links' titles or
  * "none" (`dedicationSchema`). A dedication is written only where
  *
  * 1. both name the same linked article (`agreedLink`),
@@ -35,7 +36,8 @@
  * the line still wins.
  *
  * Two runs of one model differ on about a tenth of the places, so each answer
- * is kept per edition and article revision (`workbench.lead_dedication_readings`): a model
+ * is kept per edition, article revision and question (`workbench.lead_dedication_readings`, its
+ * model column naming the question beside the model, `keptAs`): a model
  * is asked about a lead only where no answer of its own holds the lead's
  * current revision, and a lead that did not change keeps its reading from one
  * pass to the next. A failed call keeps nothing, and the place is asked again
@@ -71,6 +73,16 @@ import { markedLead } from './warNarrowing.js';
 
 /** The link of an answer that names none. */
 const NONE = 'none';
+
+/**
+ * The question an answer was given to, beside its model in the key it is kept
+ * under: an answer to "raised to commemorate" says nothing of what a place
+ * commemorates today (#2707), so it is not found, and the lead is asked again.
+ */
+const QUESTION = 'today';
+
+/** The key a model's answers are kept under: the model and the question. */
+const keptAs = (model: DedicationModel): string => `${model.model} ${QUESTION}`;
 
 /**
  * The most of a lead a model reads, in characters: the measured leads took
@@ -319,7 +331,7 @@ async function linkOf(asked: Asked, model: DedicationModel, kept: KeptAnswer | u
   if (answer === null || !withinShape(answer, asked.offered)) return lastAnswer(asked, model, kept, 'no readable answer');
   const offered = linkNamed(answer, asked.offered);
   const link = offered === null ? null : asked.titles[asked.offered.indexOf(offered)];
-  await reader.store.keep(asked.wiki, asked.title, model.model, { revid: asked.revid, link });
+  await reader.store.keep(asked.wiki, asked.title, keptAs(model), { revid: asked.revid, link });
   return { link, read: true };
 }
 
@@ -343,7 +355,7 @@ async function agreedOf(
 ): Promise<LeadOutcome> {
   try {
     // Both calls settle before a failure is passed on, so neither is left uncounted.
-    const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(model.model), reader)));
+    const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(keptAs(model)), reader)));
     const answers = settled.map((result) => {
       if (result.status === 'rejected') throw result.reason;
       return result.value;
