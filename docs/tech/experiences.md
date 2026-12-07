@@ -11379,7 +11379,10 @@ contributors" in place of Wikidata's coordinates (`PlaceFacts`). An arrival is i
 so without it the card names an object and offers nothing to judge it by (#1780). A list of regions
 past what is read at a glance (`REGIONS_READ_WHOLE`) folds to the broadest of them — a world view's
 roots and their children, `top_region_names`: Europe and its 18 countries for the Beech Forests, which
-count in 68 — with the rest behind *+N regions* (#2195).
+count in 68 — with the rest behind *+N regions* (#2195). Both lists are of the world views readers
+may see for a curator who is not an admin, and of every view for an admin: a view being prepared for
+publication is an admin's (`objectContextSelectSql` reads both, `queueItemOf` picks by the caller,
+#2830).
 
 ### Publishing (ADR-0025 § 4.4)
 
