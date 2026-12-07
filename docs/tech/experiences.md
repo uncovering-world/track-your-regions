@@ -6865,10 +6865,26 @@ be saved back with one name removed:
    is written with a small letter in a category title (*Statues of military personnel*) and names
    nobody. The same step reads the categories that say what a memorial concerns
    (`CONCERNING_CATEGORIES`): *Monuments and memorials related to X* or *concerning X*, *X
-   monuments and memorials* and *X memorials in Y*, X taken only where it is a person or an event,
-   since those titles name classes too (*Military monuments and memorials*). The National
-   Monument of Scotland → the Napoleonic Wars, Mamayev Kurgan (*World War II memorials in
-   Russia*) → World War II. *Monuments and memorials in Warsaw* says where, and names nothing.
+   monuments and memorials*, *X memorials in Y* and *X memorials*, X taken only where it is a
+   person or an event, since those titles name classes too (*Military monuments and memorials*).
+   The National Monument of Scotland → the Napoleonic Wars, Mamayev Kurgan (*World War II
+   memorials in Russia*) → World War II, Pobednik (*Balkan Wars memorials*) → the Balkan Wars.
+   *Monuments and memorials in Warsaw* says where, and names nothing.
+   A war or an event a category names that began in a year after the place's own earliest
+   `P571` *inception* is a later dedication, which may not stand today (#2707, decision 3 of
+   [ADR-0245](../decisions/0245-a-monuments-line-says-what-it-commemorates-today.md)). Where
+   the categories also name a war or an event that began in the place's year or before it, the
+   place was raised for that one and the later one extends it, so both stand: the Shrine of
+   Remembrance, begun in 1918, and the National War Memorial in Wellington, 1932, commemorate World
+   War I and World War II. Where a later one is all the categories name, it is no dedication and
+   the later steps answer, the lead among them: the Congress Column, raised in 1850 for the
+   National Congress, is filed under *World War I memorials* for the tomb at its foot, and the
+   Neue Wache, a guardhouse of 1816, under the same. A place that states no inception keeps what
+   its categories name (`began` on `SubjectClaims`, `laterThan` and `earlierThan`). Read on dev on
+   2026-12-07, this drops four of the 96 subjects the categories had read: the Congress Column's
+   World War I and Lindley's Second Boer War go, and so do both wars of the Auckland War Memorial
+   Museum, whose inception is the museum's of 1852 and not its memorial building's, a line a
+   curator restores.
    A category names only the people English Wikipedia has one for, so a place raised to several
    can be filed under some of them: where a later statement, `P921` or `P138` read as steps 3
    and 4 read them, names everyone the categories named and more, the reading takes that
@@ -6884,8 +6900,8 @@ be saved back with one name removed:
    battles on its plinth. Its *Monuments and memorials to Horatio Nelson* names a title that is a
    redirect English Wikipedia's redirect table does not hold, so the copy finds no page for it.
 7. The lead of the place's English Wikipedia article, where two language models name the same
-   linked article as the dedication and it is a person, an occurrence or a group (`via: 'lead'`,
-   below): the Shaheed Minar in Dhaka → the Bengali language movement. Where that names none or
+   linked article as what the place commemorates today and it is a person, an occurrence or a
+   group (`via: 'lead'`, below): the Shaheed Minar in Dhaka → the Bengali language movement. Where that names none or
    there is none, the lead of the place's article in its country's language, read the same way:
    the Democracy Monument → the Siamese revolution of 1932.
 
@@ -6995,8 +7011,11 @@ The lead's prose is written with each link marked `⟦words→Article title⟧` 
 category link dropped, another namespaced link kept as its words) and sent, with the place's name,
 to two models, each on its own (`services/ai/leadDedicationModels.ts`): Claude Haiku 5.5 and the
 OpenAI model AI Settings names for `lead_dedication`, gpt-5-mini by default. Both are told the same
-instructions (`leadInstructions`, #2472's measured prompt, with the repository's untrusted-data
-rule) and answer in one JSON shape (structured outputs) whose link is one of the lead's own titles
+instructions (`leadInstructions`, #2472's measured prompt with #2707's question, with the
+repository's untrusted-data rule). The question asks whom or what the place commemorates today, as
+a visitor is told it now, which is what it was raised for unless the lead says it was rededicated
+(ADR-0245): on the measured leads the two models agreed on 30 of 66 against 27 for "raised to
+commemorate", and the Neue Wache no longer reads the German campaign of 1813 and answer in one JSON shape (structured outputs) whose link is one of the lead's own titles
 or "none" (`dedicationSchema`); an answer naming any other title is refused on our side
 (`linkNamed`). A strict structured output refuses a double quote inside an enum's string, so a
 title holding one is offered with a typographic quote, in the lead's mark and the shape alike, and
@@ -7097,7 +7116,9 @@ host, `resolveWikipediaArticles` on `ru:Пётр I`, following a redirect), type
 is, and the subject's article is the item's English article (`fetchEnglishArticles`), or none. Measured on #2435's places on the English wikitext the step reads, the pair typed this way named
 14 right, one arguable and one wrong (ADR-0201 has both measurements). Each answer is kept per model with the edition and the revision of the lead it read
 (`workbench.lead_dedication_readings`, migration 240, keyed by `wiki`, title and model: `enwiki`
-or the own-language edition, `ruwiki`): a model is asked only where no answer of its
+or the own-language edition, `ruwiki`; the model column names the question beside the model,
+`claude-haiku-5-5 today`, `keptAs`, so an answer to an earlier question is not found and the lead
+is asked again once): a model is asked only where no answer of its
 own holds the lead's current revision on that edition, so a lead that did not change keeps its reading from one
 pass to the next and costs nothing. A failed call keeps no answer, and the place is asked again on
 the next pass; until then the place's line stands (§ A lead the pass could not read says nothing
