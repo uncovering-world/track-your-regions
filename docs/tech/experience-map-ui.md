@@ -130,10 +130,12 @@ A place of no parts is ticked and unticked by its checkbox, as in Discover. A wh
 A tick by a signed-in traveller opens one line under the row that made it, never a dialog, and the tick
 never waits for it (#2120; the rules are `docs/tech/experiences.md` § User visits). In Map mode the row is
 the place's own: the list row (`ExperienceListItem`), a part's row in the open card (`LocationRow`) and a
-part's own card (`PointCard`). In Discover it is the list row, also for a part ticked in the panel or on
+part's own card (`PointCard`); a region's tick opens it under the region's row (`RegionList`), and a work
+seen under the work's row in the works list (`ArtworksList`, #2653). In Discover it is the list row, also for a part ticked in the panel or on
 its own card (`usePinVisits`' `lineAt`), and there the line names the part. The shell's store
-holds which row it stands under (`lineAt` in `visitRemovals.ts`: a place's id, a pin's place id negated
-by `pinRowKey`, so a part listed as a row of its own and as a pin of its site never shares one),
+holds which row it stands under (`lineAt` in `visitRemovals.ts`, a `RowKey`: a place's id, or one of
+`pinRowKey`, `regionRowKey` and `workRowKey`, so a part listed as a row of its own and as a pin of its
+site never shares one, and a region's row and a work's row hold their own line),
 each row subscribed to its own boolean (`LazyVisitDateLine`); the line itself is `VisitDateLine` in the
 trips chunk, fetched on the first tick.
 
