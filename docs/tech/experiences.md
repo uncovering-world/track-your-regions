@@ -338,6 +338,28 @@ refusals or in the facts any verdict reads.
 
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
   reopening of 7 December 2024 never reads as its beginning (1163).
+- An item that is a designation of ground has no beginning (#2850): its inception, opening or
+  start time is the day the ground was declared, not the day it began to stand. Such an item has
+  a class under *protected area*, *group of protected areas*, *natural heritage*, *cultural
+  landscape* or *World Heritage Site* (`DESIGNATION_ROOTS` in `places/lifetime.ts`), and no class
+  of its own outside those trees under *built structure* (`BUILT_ROOT`, asked of its classes by
+  `fetchRootsOfClasses`, never by walking that tree). The Historic Sanctuary of Machu Picchu
+  (1981), Grand Canyon National Park (1919), Gros Morne National Park (2005) and the Upper Middle
+  Rhine Valley (a start time of 2002) report no standing period; an end or a gap is read as on any
+  place. A building keeps its beginning, a building listed as a site of its own among them: the
+  Sydney Opera House (1973), the Centennial Hall in Wrocław (1911), and the Church of the Ascension
+  in Kolomenskoye (1528), whose item names *World Heritage Site* as a class beside *architectural
+  landmark*. The Lincoln Memorial, a *National Memorial of the United States* and a *memorial*,
+  keeps 1922; the Jefferson Memorial, whose item names only the first, reports no beginning, so no
+  trip to it is refused for its date. The classes leave two cases as they were: an item that names
+  no designation, as the English Lake District's 1951 (a mountain range, a region) and the Danube
+  Delta's 1991 (a river delta); and a United States national monument, whose item names *national
+  monument* (Q893745), a designated structure, beside its designation, so Devils Tower still
+  begins in 1906. A designation's later dates are still read as the place's, as #2850 asks: a
+  dissolution (`P576`) or a re-designation after it would make a gap or an end. None of the items
+  the rule reaches states one on 2026-12-07. A beginning a run wrote before the rule is taken
+  off by the gate below, as any period the source no longer reports: written under a trusted
+  source or on a place no reader sees, and asked on a place a reader sees under a gated one.
 - A gap is an end the place outlived and the first start wholly after it (`gapsOf`): the
   Cathedral of Christ the Saviour in Moscow, opened in 1883 and blown up on 5 December 1931,
   states an inception of 19 August 2000, and reads as two standing periods, 1883 → 5 December
