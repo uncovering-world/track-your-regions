@@ -6,7 +6,7 @@ import type { AdmissionFigures } from '../../../api/admissionFigures';
 vi.mock('../../../api/guideArticles', () => ({ fetchGuideArticles: vi.fn() }));
 
 import { fetchGuideArticles } from '../../../api/guideArticles';
-import { RuleTests } from './RuleTests';
+import { FIRST_LOOK, RuleTests, admissionClaim } from './RuleTests';
 
 /**
  * The kind's rule as tests (#2179), on the three cards of the maintainer's
@@ -235,5 +235,32 @@ describe("a kind's rule as tests", () => {
     unmount();
     renderTests({ world: null, nearby: null, languages: [] }, 'Aqua Claudia');
     expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
+  });
+});
+
+describe('why an arrival is asked, in its table\'s cell (#2184)', () => {
+  it('says the rule\'s own words where its run recorded them', () => {
+    expect(admissionClaim('In as one of the best known places around it.', CATHEDRAL_SQUARE))
+      .toBe('In as one of the best known places around it.');
+  });
+
+  it('else names the world test it passed, with no figure', () => {
+    // Cathedral Square: 15 Wikipedia languages on the line of 15.
+    expect(admissionClaim(undefined, CATHEDRAL_SQUARE)).toBe('Known worldwide: written about in enough Wikipedia languages.');
+  });
+
+  it('else says a museum is in for the famous works it holds', () => {
+    // The Frick Collection, in Art Museums, which reads no world tests: 9 famous works.
+    expect(admissionClaim(undefined, { world: null, nearby: null, languages: [] }, { works: 9 })).toBe('In for the famous works it holds.');
+  });
+
+  it('else says it waits for a first look, as every arrival does, and never a reason a refused place\'s figures would give', () => {
+    expect(admissionClaim(undefined, undefined)).toBe(FIRST_LOOK);
+    expect(admissionClaim(undefined, AQUA_CLAUDIA)).toBe(FIRST_LOOK);
+    expect(admissionClaim(undefined, undefined, { works: 0 })).toBe(FIRST_LOOK);
+  });
+
+  it('says nothing while the figures that may say it are read, so the cell does not change its mind', () => {
+    expect(admissionClaim(undefined, undefined, { reading: true })).toBeNull();
   });
 });

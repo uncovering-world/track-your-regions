@@ -105,12 +105,12 @@ describe("an arrival's card is a table of what it was read as, its answers under
     expect(mockedLead).toHaveBeenCalledWith(DORMITION.id);
   });
 
-  it('says the rule let Turin Cathedral in over the bars, and opens the claim into its tests', async () => {
+  it('says the rule let Turin Cathedral in on its Wikipedia languages, with no figure, and opens the claim into its tests', async () => {
     mockedLead.mockResolvedValue(null);
     mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
 
-    expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
+    expect(await screen.findByText('Known worldwide: written about in enough Wikipedia languages')).toBeInTheDocument();
     const why = factRow('Why it is in');
     expect(within(why).getByText('the kind’s rule')).toBeInTheDocument();
     expect(mockedFigures).toHaveBeenCalledWith(88);
@@ -150,7 +150,29 @@ describe("an arrival's card is a table of what it was read as, its answers under
       admission_whys: [{ kindId: 6, why: { code: 'admitted-by-a-mark', evidence: { editions: 9, readers: 12_000, guide: true, atlas: false, heritage: false } } }],
     }));
 
-    expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
+    expect(await screen.findByText('Known worldwide: written about in enough Wikipedia languages')).toBeInTheDocument();
+  });
+
+  it('says a museum is in for its famous works, and an arrival nothing let in waits for a first look (#2184)', async () => {
+    mockedLead.mockResolvedValue(null);
+    mockedFigures.mockResolvedValue({ world: null, nearby: null, languages: [] });
+    const { unmount } = renderCard(arrival({ name: 'The Frick Collection', kind_id: 2, kind_name: 'Art Museums', kind_type: null, counted_works_total: 9 }));
+    const works = await screen.findByText('In for the famous works it holds');
+    expect(works.closest('tr')).toHaveTextContent(/^Why it is in/);
+    unmount();
+
+    // A church holds works too, but its kind's rule never weighs them.
+    renderCard(arrival({ name: 'Church of Tenaún', kind_id: 4, kind_name: 'Places of worship', kind_type: null, counted_works_total: 2 }));
+    expect(await screen.findByText('Held for a first look, as every new place of this kind is')).toBeInTheDocument();
+    expect(screen.queryByText('In for the famous works it holds')).not.toBeInTheDocument();
+  });
+
+  it('says no reason while the figures failed to come, since their retry may say a world test let it in (#2184)', async () => {
+    mockedLead.mockResolvedValue(null);
+    mockedFigures.mockRejectedValue(new Error('503'));
+    renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
+    expect(await screen.findByText('The figures the rule read could not be loaded.')).toBeInTheDocument();
+    expect(screen.queryByText('Held for a first look, as every new place of this kind is')).not.toBeInTheDocument();
   });
 
   it('says a figures read failed and asks again, the answers standing', async () => {
@@ -323,7 +345,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
     mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival());
 
-    const why = await screen.findByText('Over the world tier’s bars');
+    const why = await screen.findByText('Known worldwide: written about in enough Wikipedia languages');
     const row = why.closest('tr') as HTMLElement;
     expect(await within(row).findByRole('button', { name: 'how Towers decides' })).toBeInTheDocument();
     expect(mockedRule).toHaveBeenCalledWith(7);

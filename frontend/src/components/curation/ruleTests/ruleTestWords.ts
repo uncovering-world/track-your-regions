@@ -79,13 +79,27 @@ export function nearbyHeading(nearby: Nearby): string {
     : `Fame nearby, against the ${testFigure(nearby.best)} best places within ${radius} km`;
 }
 
+/** What a world test that passed says of the place, with no figure: the figure is on its strip below. */
+const WORLD_CLAIMS: Partial<Record<TestSignal, string>> = {
+  editions: 'Known worldwide: written about in enough Wikipedia languages.',
+  readers: 'Known worldwide: enough people read about it.',
+};
+
 /**
- * Whether the place passes the world tier: its editions or its readers over
- * their bars, or a guide's or a list's mark with the readers it opens.
+ * Why the world's tests let a place in, in a curator's words (#2184): the
+ * first test it passed, one line and no figure, since the strips under it
+ * carry the figures. Its Wikipedia languages decide before its readers, and a
+ * guide's or a list's mark, with the readers it opens, after both. Null where
+ * it passed none, or no run read the world's tests.
  */
-export function overTheWorldLine(figures: AdmissionFigures): boolean {
+export function worldClaim(figures: AdmissionFigures): string | null {
   const { world } = figures;
-  return world !== null && (world.tests.some((test) => test.passed) || world.named.passed);
+  if (world === null) return null;
+  for (const test of world.tests) {
+    const words = test.passed ? WORLD_CLAIMS[test.signal] : undefined;
+    if (words) return words;
+  }
+  return world.named.passed ? 'Known worldwide: a travel guide or a list names it.' : null;
 }
 
 /**
