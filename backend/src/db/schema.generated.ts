@@ -547,6 +547,7 @@ export interface ExperienceRegionsRow {
   created_at: Date | null;
   listing: string;
   former_region_name: string | null;
+  former_change_id: number | null;
   offered_region_ids: number[] | null;
 }
 

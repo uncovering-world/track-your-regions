@@ -33,18 +33,12 @@ export function handPlacementAskedSql(er = 'er'): string {
 
 /**
  * The edit that took the region the row was placed in, where one did: the
- * last change in its view of a region of that name since the placement, one
- * that handed it to the region the row is on first, so two regions of one name
- * under different parents each read their own. A row moved twice before the
- * answer (Senegal into Senegambia, then Senegambia into West Africa) still
- * reads the first, which holds what Senegal held.
+ * change the row keeps (#2832). A row moved twice before the answer (Senegal
+ * into Senegambia, then Senegambia into West Africa) keeps the first, which
+ * holds what Senegal held.
  */
 function changeJoinSql(er: string, rc: string): string {
-  return `LEFT JOIN LATERAL (
-      SELECT c.act, c.decided_at, c.division_ids FROM region_changes c
-       WHERE c.world_view_id = (SELECT v.world_view_id FROM regions v WHERE v.id = ${er}.region_id)
-         AND c.region_name = ${er}.former_region_name AND c.decided_at >= ${er}.created_at
-       ORDER BY (c.successor_region_id = ${er}.region_id) IS TRUE DESC, c.decided_at DESC, c.id DESC LIMIT 1) ${rc} ON true`;
+  return `LEFT JOIN region_changes ${rc} ON ${rc}.id = ${er}.former_change_id`;
 }
 
 /**
@@ -252,7 +246,7 @@ export async function answerHandPlacement(
     if (body.answer === 'keep') {
       await refuseUnplaceable(client, body.regionId);
       await client.query(
-        'UPDATE experience_regions SET former_region_name = NULL, offered_region_ids = NULL, assigned_by = $2 WHERE id = $1',
+        'UPDATE experience_regions SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL, assigned_by = $2 WHERE id = $1',
         [row.id, caller.id],
       );
       // A curator's word that it is there, as a move clears a refusal of the
@@ -338,7 +332,7 @@ async function moveTo(
   );
   await client.query(`
     UPDATE experience_regions
-       SET region_id = $2, former_region_name = NULL, offered_region_ids = NULL, assigned_by = $3, created_at = now()
+       SET region_id = $2, former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL, assigned_by = $3, created_at = now()
      WHERE id = $1
   `, [row.id, toRegionId, curatorId]);
   return toRegionId;

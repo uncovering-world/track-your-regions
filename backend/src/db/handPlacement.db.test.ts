@@ -288,6 +288,11 @@ describe('a region edit moves the hand placement on the region it deletes (ADR-0
     expect(await rowsIn(THIEBOUDIENNE, VOYAGE)).toContainEqual([V.WEST, 'manual', null, null]);
     expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([A.AFRICA]);
     expect((await queryHandPlacements([THIEBOUDIENNE], everyRow)).rows).toEqual([]);
+    // A move empties the change the question kept (#2832).
+    const moved = await pool.query(
+      'SELECT former_change_id FROM experience_regions WHERE experience_id = $1 AND region_id = $2', [THIEBOUDIENNE, V.WEST],
+    );
+    expect(moved.rows).toEqual([{ former_change_id: null }]);
   });
 
   it('keeps it in Senegambia, or leaves it out, as the curator answers, and refuses a region not offered', async () => {
@@ -526,9 +531,18 @@ describe('a region edit moves the hand placement on the region it deletes (ADR-0
     await mergeChildIntoParent({ params: { worldViewId: VOYAGE }, body: { regionId: V.MALI }, caller });
     expect(await rowsIn(KORA, VOYAGE)).toContainEqual([V.MALI, 'manual', "Mali's regions", [V.AFRICA]]);
 
+    const asked = await pool.query(
+      'SELECT former_change_id FROM experience_regions WHERE experience_id = $1 AND region_id = $2', [KORA, V.MALI],
+    );
+    expect(asked.rows[0].former_change_id).not.toBeNull();
     await answerHandPlacement({ params: { id: KORA }, body: { regionId: V.MALI, answer: 'keep' }, caller });
     expect(await rowsIn(KORA, VOYAGE)).toContainEqual([V.MALI, 'manual', null, null]);
     expect((await pool.query('SELECT 1 FROM experience_rejections WHERE experience_id = $1', [KORA])).rowCount).toBe(0);
+    // Keep empties the change the question kept (#2832).
+    const kept = await pool.query(
+      'SELECT former_change_id FROM experience_regions WHERE experience_id = $1 AND region_id = $2', [KORA, V.MALI],
+    );
+    expect(kept.rows).toEqual([{ former_change_id: null }]);
   });
 
   it('says where its own ground keeps a record left out, and not where a curator refused it', async () => {
@@ -755,6 +769,27 @@ describe('what the question shows and who may answer it (#2652, review round 8)'
     });
     const [card] = (await queryHandPlacements([THIEBOUDIENNE], everyRow)).rows;
     expect(card.hand_placement.change).toMatchObject({ act: 'deleted' });
+  });
+
+  it('reads the change that moved each placement, after the successor of one is deleted too (#2832)', async () => {
+    // Two regions of one name under different parents, both deleted while neither placement is answered.
+    await pool.query("UPDATE regions SET name = 'Upper Region' WHERE id = ANY($1::int[])", [[V.SENEGAL, V.MALI_REGIONS]]);
+    await place(THIEBOUDIENNE, V.SENEGAL);
+    await place(KORA, V.MALI_REGIONS);
+    const remove = (id: number) => inRegionTransaction(async (tx) => {
+      await deleteRegions(tx, await retireRegions(tx, [id], { act: 'deleted', landHanded: false, decidedBy: caller.id }));
+    });
+    await remove(V.SENEGAL);
+    await remove(V.MALI_REGIONS);
+    // The first one's successor goes too: its change's successor becomes NULL, and the row moves on.
+    await remove(V.SENEGAMBIA);
+
+    const [senegal] = (await queryHandPlacements([THIEBOUDIENNE], everyRow)).rows;
+    expect(senegal.hand_placement).toMatchObject({
+      regionId: V.WEST, formerRegionName: 'Upper Region', change: { act: 'deleted' }, formerHolds: { ids: [D.SENEGAL] },
+    });
+    const [mali] = (await queryHandPlacements([KORA], everyRow)).rows;
+    expect(mali.hand_placement).toMatchObject({ regionId: V.MALI, formerHolds: { ids: [D.MALI_REST] } });
   });
 
   it("lists a record placed in another view in a region a smart flatten gives a descendant's cut whole", async () => {

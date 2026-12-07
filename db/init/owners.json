@@ -655,7 +655,7 @@
    "table": "experience_regions",
    "writer": "refresh_place_regions",
    "reader": "db/readerPredicates.ts",
-   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place (db/regionWriter.ts), and a curator's answer about it is written by handPlacements.ts"
+   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place, keeping the name of the region it was made on and the change that moved it (db/regionWriter.ts), and a curator's answer about it, which empties both, is written by handPlacements.ts"
   },
   {
    "table": "experience_shape_regions",
