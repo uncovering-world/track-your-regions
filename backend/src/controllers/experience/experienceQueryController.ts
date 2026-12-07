@@ -48,6 +48,7 @@ import type {
 } from '../../types/index.js';
 import { castGroupSql, leafCountSql, listedWholeSql } from '../../db/visits.js';
 import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
+import { notWithinScope } from './liesWithinController.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
 /**
@@ -272,7 +273,21 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
   // A closure in force and a season, its subject lines and its makers, read by the place's id beside its card (#2649, #2650, #2651).
   return experienceDetailOf(
     result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
+    await notWithinAnswerable(caller, id, result.rows[0].lies_within.map(outer => outer.id)),
   );
+}
+
+/**
+ * The places among `outerIds` the caller may say the place `id` is not within
+ * (`notWithinScope`, the endpoint's own rule): none for a reader, so the card
+ * offers the no only where it would be taken (#2842).
+ */
+async function notWithinAnswerable(
+  caller: Express.User | undefined, id: number, outerIds: readonly number[],
+): Promise<ReadonlySet<number>> {
+  if (caller === undefined || (caller.role !== 'curator' && caller.role !== 'admin')) return new Set();
+  const scopes = await Promise.all(outerIds.map(outerId => notWithinScope(caller, id, outerId)));
+  return new Set(outerIds.filter((_, index) => scopes[index].permitted));
 }
 
 /**

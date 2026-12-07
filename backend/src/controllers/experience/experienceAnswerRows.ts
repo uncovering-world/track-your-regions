@@ -234,7 +234,7 @@ export interface ExperienceDetailRow extends PlacePosition {
   has_own_pin: boolean;
   leaf_count: number | null;
   cast_group: boolean;
-  lies_within: ExperienceDetail['lies_within'];
+  lies_within: Omit<ExperienceDetail['lies_within'][number], 'may_refuse'>[];
   holds_within: ExperienceDetail['holds_within'];
   square: boolean;
   time: PlaceTime | null;
@@ -242,7 +242,7 @@ export interface ExperienceDetailRow extends PlacePosition {
 
 export function experienceDetailOf(
   row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = { closure: null, season: null },
-  lines: HeldLines = {}, makers: readonly Maker[] = [],
+  lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
 ): ExperienceDetail {
   return {
     id: row.id,
@@ -295,7 +295,8 @@ export function experienceDetailOf(
     has_own_pin: row.has_own_pin,
     leaf_count: row.leaf_count,
     cast_group: row.cast_group,
-    lies_within: row.lies_within,
+    // Whether the caller may say it is not within each, which the read asked of their scope (#2842).
+    lies_within: row.lies_within.map(outer => ({ ...outer, may_refuse: notWithin.has(outer.id) })),
     holds_within: row.holds_within,
     square: row.square,
     time: placeTimeOf(row.time),

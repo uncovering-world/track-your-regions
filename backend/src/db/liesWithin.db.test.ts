@@ -7,6 +7,7 @@ import { takeBackMergeProposal } from '../controllers/experience/mergeProposalAn
 import { withdrawStatementPartRecord, writeStatementPartRecords } from '../services/sync/statementPartWriter.js';
 import { candidatePairsSql } from '../services/sync/mergeProposalFinder.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
+import { getExperience } from '../controllers/experience/experienceQueryController.js';
 import { leafCountSql } from './visits.js';
 
 /**
@@ -73,6 +74,9 @@ const point = (lon: number, lat: number) => `ST_SetSRID(ST_MakePoint(${lon}, ${l
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merge_proposals WHERE place_a BETWEEN $1 AND $2 OR place_b BETWEEN $1 AND $2', [BASE, BASE + 999]);
   await pool.query('DELETE FROM experiences WHERE id BETWEEN $1 AND $2', [BASE, BASE + 999]);
+  await pool.query(
+    'DELETE FROM curator_assignments WHERE user_id IN (SELECT id FROM users WHERE uuid::text = ANY($1::text[]))', [[TRAVELLER, CURATOR]],
+  );
   await pool.query('DELETE FROM users WHERE uuid::text = ANY($1::text[])', [[TRAVELLER, CURATOR]]);
 }
 
@@ -392,6 +396,27 @@ describe("a curator's no, through the endpoint", () => {
       details: expect.objectContaining({ otherId: COLUMN, answer: 'two', foundBy: 'within', innerId: COLUMN, outerId: SQUARE }),
     }]);
     await expect(no('admin')).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('is offered on the column\'s card only to a caller the endpoint takes it from (#2842)', async () => {
+    await refresh(null);
+    const offered = async (caller: Express.User | undefined) =>
+      (await getExperience({ params: { id: COLUMN }, caller })).lies_within.map(outer => [outer.id, outer.may_refuse]);
+    const scope = (source: string) => pool.query(
+      `INSERT INTO curator_assignments (user_id, scope_type, source_id, assigned_by)
+       SELECT $1, 'source', s.id, $1 FROM experience_sources s WHERE s.name = $2`,
+      [curatorId, source],
+    );
+    expect(await offered(undefined)).toEqual([[SQUARE, false]]);
+    expect(await offered(traveller())).toEqual([[SQUARE, false]]);
+    expect(await offered({ id: curatorId, role: 'admin' } as Express.User)).toEqual([[SQUARE, true]]);
+    // A curator of the column's kind curates the column and not the square: no button, as the endpoint answers 403.
+    const curator = { id: curatorId, role: 'curator' } as Express.User;
+    await scope('Monuments & memorials');
+    expect(await offered(curator)).toEqual([[SQUARE, false]]);
+    await expect(no('curator')).rejects.toMatchObject({ statusCode: 403 });
+    await scope('Squares & streets');
+    expect(await offered(curator)).toEqual([[SQUARE, true]]);
   });
 });
 

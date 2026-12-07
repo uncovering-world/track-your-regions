@@ -635,6 +635,10 @@ export const ExperienceDetail = z.strictObject({
     ),
     kind_id: z.number().int().nullable().describe('The kind it is shown under, which a link to it in Discover needs.'),
     regions: z.array(ExperienceRegionRef).describe('The regions a link to it is built from (ADR-0042).'),
+    may_refuse: z.boolean().describe(
+      'Whether the caller may say the place is not within it (POST /api/experiences/{id}/lies-within/{outerId}/refuse):'
+      + ' a curator whose scope reaches both places, or an admin (#2842). False for everyone else.',
+    ),
   })).describe(
     'The places this one lies within, derived from geometry, the smallest first (#2125): the Alexander Column stands'
     + ' on Palace Square, in the Historic Centre of Saint Petersburg. Only places a reader is shown.',
