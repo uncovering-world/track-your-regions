@@ -221,7 +221,11 @@ export function GatedSection({ group, heading, onDone }: {
           each with where it was read. */}
       {asksKind && arrival && (
         <Box sx={{ mb: 2 }}>
-          <ArrivalFacts item={arrival} claimed={admissionClaim(claimed, figures)} figures={figures} />
+          <ArrivalFacts
+            item={arrival}
+            claimed={admissionClaim(claimed, figures, arrivalEvidence(arrival, figuresRead.isSuccess))}
+            figures={figures}
+          />
           {figuresRead.isError && <FiguresUnread onRetry={figuresRead.refetch} />}
         </Box>
       )}
@@ -639,6 +643,22 @@ function keptOutOutcomeFor(
   // list is collapsed at the foot of this page and nothing else shows them.
   return `${parts || 'Nothing'} under ${name} turned down. They stay hidden and are no longer `
     + `asked about. They come back from the turned-down list at the foot of this page.${stale}`;
+}
+
+/** The kind whose rule admits a museum by the famous works it holds (ADR-0023); no other kind weighs them. */
+const ART_MUSEUMS_KIND_ID = 2;
+
+/**
+ * What the arrival's line may rest on besides its rule's reason (#2184): its
+ * works only where its kind admits by them, since every kind's card counts
+ * the works a place holds, and whether the figures are still to come. A failed
+ * read is still to come: its retry may say a world test let it in.
+ */
+function arrivalEvidence(arrival: ReviewQueueItem, figuresRead: boolean): { works: number | null; reading: boolean } {
+  return {
+    works: arrival.kind_id === ART_MUSEUMS_KIND_ID ? arrival.counted_works_total ?? null : null,
+    reading: arrival.membership_id != null && !figuresRead,
+  };
 }
 
 /**

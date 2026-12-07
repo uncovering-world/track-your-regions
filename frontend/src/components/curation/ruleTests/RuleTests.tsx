@@ -33,7 +33,7 @@ import { GuideArticlesButton } from '../../shared/GuideArticlesButton';
 import { HelpHint } from '../HelpHint';
 import { HeatStrip } from './HeatStrip';
 import { LanguagesButton } from './LanguagesButton';
-import { NARROW, TEST_NAMES, VENUES_ALONG, hasTests, nearbyHeading, overTheWorldLine, testFigure } from './ruleTestWords';
+import { NARROW, TEST_NAMES, VENUES_ALONG, hasTests, nearbyHeading, testFigure, worldClaim } from './ruleTestWords';
 
 /** Read again after ten minutes, or at once after an answer, which invalidates `reviewQueueAll`. */
 const FIGURES_STALE_MS = 10 * 60_000;
@@ -76,14 +76,25 @@ export function FiguresUnread({ onRetry }: { onRetry: () => unknown }) {
   );
 }
 
+/** Why an arrival is asked where nothing let it in on its own: every new place of a kind waits for a curator. */
+export const FIRST_LOOK = 'Held for a first look, as every new place of this kind is.';
+
 /**
- * Why an arrival is in, as its table's cell says it: the door's own words where
- * one let it in, else "Over the world tier's bars" where the figures pass one
- * of its tests; null where neither says.
+ * Why an arrival is in, as its table's cell says it (#2184): the rule's own
+ * words where its run recorded them; else the world test it passed
+ * (`worldClaim`); else, for a museum its kind admits by its works, the famous
+ * works it holds; else that it waits for a first look, as every arrival does.
+ * Null until the figures that may say it are read, a failed read included, so
+ * the cell never says one thing and then another.
  */
-export function admissionClaim(asked: string | undefined, figures: AdmissionFigures | undefined): string | null {
+export function admissionClaim(
+  asked: string | undefined, figures: AdmissionFigures | undefined, { works, reading }: { works?: number | null; reading?: boolean } = {},
+): string | null {
   if (asked) return asked;
-  return figures && overTheWorldLine(figures) ? 'Over the world tier’s bars' : null;
+  const world = figures ? worldClaim(figures) : null;
+  if (world) return world;
+  if (reading) return null;
+  return (works ?? 0) > 0 ? 'In for the famous works it holds.' : FIRST_LOOK;
 }
 
 /** A test's name with its mark: ✓ where it passed, a dash where it did not. */

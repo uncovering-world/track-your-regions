@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AdmissionFigures } from '../../../api/admissionFigures';
-import { hasTests, nearbyHeading, overTheWorldLine, stripPosition, stripTop, testFigure } from './ruleTestWords';
+import { hasTests, nearbyHeading, stripPosition, stripTop, testFigure, worldClaim } from './ruleTestWords';
 
 type Nearby = NonNullable<AdmissionFigures['nearby']>;
 
@@ -45,7 +45,7 @@ describe("the surroundings group's heading", () => {
   });
 });
 
-describe('whether a place is over the world line', () => {
+describe('why the world\'s tests let a place in (#2184)', () => {
   const world = (passed: boolean[], named: boolean): AdmissionFigures => ({
     world: {
       tests: passed.map((p, i) => ({ signal: i === 0 ? 'editions' : 'readers', value: 1, line: 1, passed: p, best: null })),
@@ -56,11 +56,16 @@ describe('whether a place is over the world line', () => {
     languages: [],
   });
 
-  it('passes by either number test or by a mark with the readers it opens, never with no world read', () => {
-    expect(overTheWorldLine(world([true, false], false))).toBe(true);
-    expect(overTheWorldLine(world([false, false], true))).toBe(true);
-    expect(overTheWorldLine(world([false, false], false))).toBe(false);
-    expect(overTheWorldLine({ world: null, nearby: null, languages: [] })).toBe(false);
+  it('names the first test it passed, its languages before its readers and its mark after both, with no figure', () => {
+    // The Sanctuary of Asklepios in Places of worship: 12 languages under the line of 16, 52,853 readers over 46,815.
+    expect(worldClaim(world([false, true], true))).toBe('Known worldwide: enough people read about it.');
+    expect(worldClaim(world([true, true], true))).toBe('Known worldwide: written about in enough Wikipedia languages.');
+    expect(worldClaim(world([false, false], true))).toBe('Known worldwide: a travel guide or a list names it.');
+  });
+
+  it('says nothing where it passed no test, or no run read them', () => {
+    expect(worldClaim(world([false, false], false))).toBeNull();
+    expect(worldClaim({ world: null, nearby: null, languages: [] })).toBeNull();
   });
 });
 
