@@ -6,9 +6,9 @@
 -- tables are created empty and filled by the Art Museums, Archaeology and Places of worship runs
 -- (docs/tech/model-transition.md rule 3).
 --
--- The tables of other areas that name a work or a link (user_viewed_treasures, user_visit_trips,
--- experience_held_decisions) are created before this file; their keys into these tables are added at
--- its end, so a database built from db/init alone and one the migrations brought here hold the same.
+-- A table of another area that names a work and is created before this file (experience_held_decisions)
+-- has its key into these tables added at its end, so a database built from db/init alone and one the
+-- migrations brought here hold the same; the visits' keys are added by 12-visits.sql.
 
 -- A work, global by its Wikidata item (external_id), passed by a curator once for every place that
 -- holds it (curation_state, ADR-0025 decision 2). When it was made is a date as precisely as its
@@ -398,17 +398,9 @@ CREATE CONSTRAINT TRIGGER crowding_follows_work_change
   WHEN ((OLD.curation_state = 'pending') IS DISTINCT FROM (NEW.curation_state = 'pending'))
   EXECUTE FUNCTION crowding_follows_work();
 
--- The keys of other areas' tables into these, added here since those tables are created first: a
--- traveller's seen work (user_viewed_treasures), a trip's link (user_visit_trips.at_link_id, which
--- nothing writes yet) and a curator's answer to a held field of a work (experience_held_decisions).
--- Dropped and added again on every load, so a database whose works tables were dropped and created
--- again holds them.
-ALTER TABLE user_viewed_treasures DROP CONSTRAINT IF EXISTS user_viewed_treasures_treasure_id_fkey;
-ALTER TABLE user_viewed_treasures ADD CONSTRAINT user_viewed_treasures_treasure_id_fkey
-    FOREIGN KEY (treasure_id) REFERENCES treasures(id) ON DELETE CASCADE;
-ALTER TABLE user_visit_trips DROP CONSTRAINT IF EXISTS user_visit_trips_at_link_id_fkey;
-ALTER TABLE user_visit_trips ADD CONSTRAINT user_visit_trips_at_link_id_fkey
-    FOREIGN KEY (at_link_id) REFERENCES experience_treasures(id);
+-- The key of another area's table into these, added here since that table is created first: a
+-- curator's answer to a held field of a work (experience_held_decisions). Dropped and added again on
+-- every load, so a database whose works tables were dropped and created again holds it.
 ALTER TABLE experience_held_decisions DROP CONSTRAINT IF EXISTS experience_held_decisions_treasure_id_fkey;
 ALTER TABLE experience_held_decisions ADD CONSTRAINT experience_held_decisions_treasure_id_fkey
     FOREIGN KEY (treasure_id) REFERENCES treasures(id) ON DELETE CASCADE;

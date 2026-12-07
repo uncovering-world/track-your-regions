@@ -687,6 +687,23 @@
    "table": "experience_lies_within",
    "writer": "refresh_lies_within()",
    "when": "the near-places drain, over the places it pairs again"
+  },
+  {
+   "table": "user_visits",
+   "writer": "db/visitWriter.ts",
+   "reader": "db/visits.ts",
+   "when": "a traveller's tick and untick on a place, a work or a region, under /api/users/me; a merge's fold of two places' visits and its undo; a world view's deletion of the ticks on its regions"
+  },
+  {
+   "table": "user_visit_trips",
+   "writer": "db/visitWriter.ts",
+   "reader": "controllers/experience/tripController.ts",
+   "when": "a traveller's trip added, dated, removed or restored under a visit of their own; a merge's copy of the folded visit's trips and its undo"
+  },
+  {
+   "table": "separated_visit_questions",
+   "writer": "db/visitWriter.ts",
+   "when": "a curator's separation of a place a traveller ticked, its reopening and its undo"
   }
  ],
  "column_writers": [

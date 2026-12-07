@@ -178,13 +178,21 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION regions_hold_same_bricks(integer, integer) IS 'Whether two regions hold the same bricks, each all of the other''s but for brick_allowance() (ADR-0219 decisions 4 and 7).';
 
--- Class (c): whether a person may place a record in the region (ADR-0219 decisions 3 and 7): it holds
--- bricks, or an outline. Most of the Wikivoyage view's regions hold neither yet (Casamance under the
--- Senegal that holds the division), and a placement there would list the record on no ground.
+-- Class (c): whether a person may place a record in the region, or tick it (ADR-0219 decisions 3 and
+-- 7): it holds bricks, or an outline. Most of the Wikivoyage view's regions hold neither yet (Casamance
+-- under the Senegal that holds the division), and a placement there would list the record on no
+-- ground. A region holds bricks when a member of it or of a region under it is found: every member
+-- names a division, so the first one answers, without measuring what region_bricks() measures, and
+-- the region list asks it of every row it shows.
 CREATE OR REPLACE FUNCTION region_placeable(region integer) RETURNS boolean
 LANGUAGE sql STABLE AS $$
   SELECT EXISTS (SELECT 1 FROM regions r WHERE r.id = region AND r.geom IS NOT NULL)
-      OR EXISTS (SELECT 1 FROM region_bricks(ARRAY[region]))
+      OR EXISTS (
+        WITH RECURSIVE branch (id) AS (
+          SELECT region
+          UNION
+          SELECT c.id FROM branch JOIN regions c ON c.parent_region_id = branch.id)
+        SELECT 1 FROM branch JOIN region_members m ON m.region_id = branch.id)
 $$;
 COMMENT ON FUNCTION region_placeable(integer) IS 'Whether a record may be placed in the region by hand: it holds bricks or an outline (ADR-0219 decision 7).';
 
