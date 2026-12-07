@@ -21,6 +21,7 @@ import { unplaceableRegion } from './curationRegionController.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { refusalFor } from './curatedUrlRefusal.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
 
 interface CreateManualBody {
   name?: unknown;
@@ -182,6 +183,8 @@ export async function createManualExperience(
   let created: { experienceId: number; externalId: string };
   try {
     await client.query('BEGIN');
+    // Every view's tree before the new place's key and its hand placement (db/locks.ts, #2833).
+    await shareViewTrees(client);
     created = await insertManualExperience(client, body, userId, sourceId, imageCredit);
     await client.query('COMMIT');
   } catch (error) {

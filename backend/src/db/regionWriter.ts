@@ -28,6 +28,7 @@ import type { PoolClient } from 'pg';
 import type { RegionChangeAct } from '@tyr/shared/regionChanges';
 import { createError } from '../middleware/errorHandler.js';
 import { pool, rollbackQuietly } from './index.js';
+import { VIEW_TREE_LOCK } from './locks.js';
 
 declare const regionTransaction: unique symbol;
 
@@ -66,6 +67,37 @@ export async function inRegionTransaction<T>(work: (tx: RegionTx) => Promise<T>)
 }
 
 /**
+ * Hold the trees of the views `views` names (a query of `world_view_id`),
+ * alone, for the transaction (`VIEW_TREE_LOCK`, `db/locks.ts`), before the
+ * edit locks a region row of them: a hand placement in another view committed
+ * before this answers in the edit's next read, and one still open waits for
+ * the edit and reads the tree it commits.
+ */
+async function holdViewTree(tx: RegionTx, views: string, params: unknown[]): Promise<void> {
+  await tx.query(
+    `SELECT count(pg_advisory_xact_lock(${VIEW_TREE_LOCK}, v.world_view_id)) FROM (${views} ORDER BY 1) v`, params,
+  );
+}
+
+/**
+ * Share every world view's tree for the transaction, in id order, as every
+ * writer of a hand placement does before any lock of its own: its regions,
+ * its places, a place's region keys (`VIEW_TREE_LOCK`, `db/locks.ts`). It
+ * lists the place in every other view by that view's tree, which a region edit
+ * holds from before its first region lock to its commit (#2833).
+ */
+export async function shareViewTrees(client: Pick<PoolClient, 'query'>): Promise<void> {
+  await client.query(
+    `SELECT count(pg_advisory_xact_lock_shared(${VIEW_TREE_LOCK}, v.id)) FROM (SELECT id FROM world_views ORDER BY id) v`,
+  );
+}
+
+/** Hold the tree of world view `worldViewId` alone, before a region row of it is locked (`holdViewTree`). */
+export async function holdWorldViewTree(tx: RegionTx, worldViewId: number): Promise<void> {
+  await holdViewTree(tx, 'SELECT $1::int AS world_view_id', [worldViewId]);
+}
+
+/**
  * Lock a region for the rest of the transaction and read `columns` of it, so
  * what the handler decides on is what it will write over. Null where the row
  * is gone. `columns` is the caller's constant select list, never input.
@@ -75,6 +107,7 @@ export async function lockRegion<Row extends Record<string, unknown>>(
   regionId: number,
   columns: string,
 ): Promise<Row | null> {
+  await holdViewTree(tx, 'SELECT world_view_id FROM regions WHERE id = $1', [regionId]);
   const result = await tx.query(`SELECT ${columns} FROM regions WHERE id = $1 FOR UPDATE`, [regionId]);
   return (result.rows[0] as Row | undefined) ?? null;
 }
@@ -108,6 +141,7 @@ export async function lockSubtree(tx: RegionTx, rootIds: readonly number[], with
       UNION ALL
       SELECT r.id, s.root FROM regions r JOIN subtree s ON r.parent_region_id = s.id
     )`;
+  await holdViewTree(tx, 'SELECT DISTINCT world_view_id FROM regions WHERE id = ANY($1)', [rootIds]);
   for (let attempt = 0; attempt < BRANCH_WALKS; attempt++) {
     const locked = await tx.query<BranchRow>(`${walk}
       SELECT r.id, s.root FROM regions r JOIN subtree s ON s.id = r.id
@@ -279,6 +313,7 @@ export async function setRegionName(tx: RegionTx, regionId: number, name: string
  * move of it waits and lists the places again from the parent this one wrote.
  */
 export async function setRegionParent(tx: RegionTx, regionId: number, parentRegionId: number | null): Promise<void> {
+  await holdViewTree(tx, 'SELECT world_view_id FROM regions WHERE id = $1', [regionId]);
   const before = await tx.query<{ parent_region_id: number | null }>(
     'SELECT parent_region_id FROM regions WHERE id = $1 FOR UPDATE', [regionId],
   );
@@ -302,6 +337,8 @@ export async function relistAfterReparent(
   tx: RegionTx, regionId: number, parents: Array<number | null>, movedDivisions: readonly number[] = [],
 ): Promise<void> {
   if (parents[0] === parents[1]) return;
+  // Held already where the edit locked the region; taken here for an edit that moved it unlocked.
+  await holdViewTree(tx, 'SELECT world_view_id FROM regions WHERE id = $1', [regionId]);
   const listed = await tx.query<{ places: number[] }>(`
     WITH RECURSIVE chain (side, id) AS (
       SELECT s.side, s.id FROM unnest($1::int[]) WITH ORDINALITY AS s(id, side) WHERE s.id IS NOT NULL
@@ -415,9 +452,11 @@ export async function retireRegions(
   change: RegionChange,
 ): Promise<RetiringRegions> {
   const ids = [...new Set(regionIds)];
-  // The regions before the places' keys, the order a curator's hand placement
-  // takes them in (`assignExperienceToRegion`): one that made a row manual
-  // after this read would be taken by the cascade, unmoved.
+  // The views' trees, then the regions, then the places' keys: the order a
+  // curator's hand placement takes them in (`assignExperienceToRegion`), so
+  // one that made a row manual after this read would be taken by the cascade,
+  // unmoved, and neither waits for the other in a cycle (db/locks.ts).
+  await holdViewTree(tx, 'SELECT DISTINCT world_view_id FROM regions WHERE id = ANY($1)', [ids]);
   await tx.query('SELECT id FROM regions WHERE id = ANY($1) ORDER BY id FOR UPDATE', [ids]);
   // The walk up ends at a bound, as `region_offers()` does: a parent link that
   // loops among the regions going (one stored as its own parent) leaves them

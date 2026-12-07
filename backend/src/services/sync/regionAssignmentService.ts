@@ -21,6 +21,7 @@ import type { AssignmentStatus, PlacementCounts } from '../../api/responses/admi
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
 import { madeOfSql } from '../../db/placeWholes.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
 
 /**
  * A rebuild narrowed to one source ($2) is narrowed to the places that source
@@ -168,6 +169,11 @@ async function rebuild(
   sourceId: number | undefined,
   progress: AssignmentProgress,
 ): Promise<boolean> {
+  // Every view's tree before the places' keys, as a hand placement takes them:
+  // the run writes rows naming regions of this view and, placing every place,
+  // of every other, so a region edit waits for it before it locks a region
+  // rather than in a cycle with it, and reads what it committed (db/locks.ts, #2833).
+  await shareViewTrees(client);
   await placeGround(client, worldViewId, sourceId, progress);
   if (checkCancelled(progress)) return false;
 
@@ -336,6 +342,8 @@ export async function assignRegionsForExperiences(
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    // Every view's tree first, as the full run takes it (`rebuild`, #2833).
+    await shareViewTrees(client);
     const params = [worldViewId, experienceIds];
     await client.query(`SELECT refresh_place_shape_regions(${THESE_PLACED}, $1)`, params);
     const refreshed = await client.query<{ written: number }>(

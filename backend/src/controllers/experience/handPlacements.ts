@@ -25,6 +25,7 @@ import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { handPlacementAnswerBodySchema, idParamSchema } from '../../types/index.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
 
 /** A curator's row (`er`, an `experience_regions` row) a region edit left asked about. */
 export function handPlacementAskedSql(er = 'er'): string {
@@ -219,6 +220,8 @@ export async function answerHandPlacement(
     throw createError('You do not have curator permissions for the region picked. Choose another, or keep it.', 403);
   }
   const regionId = await inTransaction(async (client) => {
+    // Every view's tree before any lock of this one's (db/locks.ts, #2833).
+    await shareViewTrees(client);
     // The regions before the place, the order a region edit takes them in
     // (`retireRegions`); one an edit deleted meanwhile answers below as gone.
     await client.query(

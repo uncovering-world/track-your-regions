@@ -16,7 +16,7 @@ import {
   undoEntries,
 } from './wvImportUtils.js';
 import {
-  beginRegionTransaction, deleteRegions, invalidateRegionGeometry, lockSubtree, moveChildRegions, retireRegions, type RegionTx,
+  beginRegionTransaction, deleteRegions, holdWorldViewTree, invalidateRegionGeometry, lockSubtree, moveChildRegions, retireRegions, type RegionTx,
 } from '../../db/regionWriter.js';
 import { moveMembersToRegion, syncImportMatchStatus } from '../worldView/helpers.js';
 import { runSimplifyHierarchy } from './wvImportSimplifyShared.js';
@@ -163,6 +163,8 @@ export async function mergeChildIntoParent(
     // Verify exactly 1 child
     // Under the child's lock, so a reparent of it cannot land between this
     // read and the merge: its members and its placements go to one parent.
+    // The view's tree first, as every row lock of an edit (db/locks.ts, #2833).
+    await holdWorldViewTree(tx, worldViewId);
     const children = await client.query(
       'SELECT id, name FROM regions WHERE parent_region_id = $1 AND world_view_id = $2 FOR UPDATE',
       [regionId, worldViewId],
@@ -225,6 +227,8 @@ export async function removeRegionFromImport(
 
     // Verify region belongs to this world view
     // Locked, so the parent its members, children and placements go to is the one read here.
+    // The view's tree first, as every row lock of an edit (db/locks.ts, #2833).
+    await holdWorldViewTree(tx, worldViewId);
     const region = await client.query(
       'SELECT id, name, parent_region_id FROM regions WHERE id = $1 AND world_view_id = $2 FOR UPDATE',
       [regionId, worldViewId],

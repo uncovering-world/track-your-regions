@@ -27,6 +27,7 @@ import type {
   removeFromRegionQuerySchema, unassignQuerySchema, unrejectExperienceBodySchema,
 } from '../../types/index.js';
 import { checkCuratorScope } from '../../middleware/auth.js';
+import { shareViewTrees } from '../../db/regionWriter.js';
 
 type IdParams = z.output<typeof idParamSchema>;
 type IdAndRegionParams = z.output<typeof idAndRegionIdParamSchema>;
@@ -196,7 +197,11 @@ export async function assignExperienceToRegion(
   }
 
   await inTransaction(async client => {
-    // The region first, as a region edit takes it before the places' keys
+    // Every view's tree before any lock of this one's: an edit open in another
+    // view lists the place again once this commits, or this reads what it
+    // committed, and an edit takes its tree before its regions too (#2833).
+    await shareViewTrees(client);
+    // Then the region, as a region edit takes it before the places' keys
     // (`retireRegions`): an edit that deletes it waits for this placement and
     // moves it, or this one finds the region gone. Read once held, it must
     // hold ground, a division or an outline: a hand placement on a region with
@@ -264,8 +269,9 @@ export async function unassignExperienceFromRegion(
   // together: a refresh that failed after a committed delete would leave the
   // curator's row gone and its removal unlogged.
   await inTransaction(async client => {
-    // `standingIn` takes the object, then the region keys the refresh below
-    // needs, before this delete holds the row (db/locks.ts).
+    // Every view's tree, then `standingIn` takes the object and the region
+    // keys the refresh below needs, before this delete holds the row (db/locks.ts).
+    await shareViewTrees(client);
     const before = await standingIn(client, experienceId, regionId);
 
     // Only remove manual assignments (never remove auto-computed spatial assignments)
@@ -328,6 +334,8 @@ export async function removeExperienceFromRegion(
 
   // The removal and its log row stand or fall together (#2465).
   await inTransaction(async client => {
+    // Every view's tree before the place's keys (db/locks.ts, #2833).
+    await shareViewTrees(client);
     const before = await standingIn(client, experienceId, regionId);
     // Remove the region assignment (any type: auto or manual)
     const result = await client.query<{ assignment_type: string | null }>(
