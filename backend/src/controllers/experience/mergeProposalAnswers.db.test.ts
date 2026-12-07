@@ -119,6 +119,35 @@ describe("a curator's answers to pairs of near places", () => {
     expect(merged.rows).toEqual([]);
   });
 
+  it('makes the part it answers, when a curator kept it out and a cast record its source no longer lists names it (#2842)', async () => {
+    // The curator's refusal keeps the cathedral out of the site; beside it, a
+    // cast record of Public art whose source stopped listing it, which makes
+    // no part (part_claim_reason()). Withdrawing the refusal would leave
+    // nothing claiming the pair, so the answer writes an admission instead.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-' || $3::int || '-1', 'refused', ARRAY['admission'], 'verified', NOW())`,
+      [CATHEDRAL, SITE, curatorId],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, part_role, missing_since)
+       VALUES ($1, $2, 3, 'Q9741002', 'copy', NOW())`,
+      [CATHEDRAL, SITE],
+    );
+    const standing = async () =>
+      (await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [SITE, CATHEDRAL])).rowCount;
+    expect(await standing()).toBe(0);
+
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
+      { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
+    ], ALL_SOURCES);
+    expect(outcome).toMatchObject({ partOf: 1, refused: [] });
+    expect(await proposal(PAIRS.cathedral)).toEqual({ answer: 'part_of', part_id: CATHEDRAL, merge_id: null });
+    expect(await standing()).toBe(1);
+    const word = await pool.query('SELECT admission FROM source_records WHERE source_id = 11 AND whole_id = $1 AND experience_id = $2', [SITE, CATHEDRAL]);
+    expect(word.rows).toEqual([{ admission: 'admitted' }]);
+  });
+
   it('makes one place of a pair through the merge, records the merge on the answer, and refuses a pair the merge refuses', async () => {
     const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
     expect(outcome.merged).toHaveLength(1);
