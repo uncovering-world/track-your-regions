@@ -31,6 +31,30 @@ describe('noLongerWords', () => {
     });
   });
 
+  it('reads Château de Chambord, taken into the Loire Valley, as merged and never as delisted (#2838)', () => {
+    const words = noLongerWords(mark({ cause: 'delisted', ending: 'dropped', until: on(2000), kept_outside: true }), 1, 'World Heritage Sites');
+    expect(words).toEqual({ label: 'Merged in 2000', title: 'UNESCO has listed it as part of another site since 2000.' });
+    expect(`${words.label} ${words.title}`).not.toMatch(/delisted/i);
+  });
+
+  it('says around in the tooltip where the chip of a merge says around', () => {
+    const words = noLongerWords(mark({ cause: 'delisted', ending: 'dropped', until: on(2000, { circa: true }), kept_outside: true }), 1, 'World Heritage Sites');
+    expect(words).toEqual({ label: 'Merged around 2000', title: 'UNESCO has listed it as part of another site since around 2000.' });
+  });
+
+  it('reads a listing dropped on a kind whose list the catalogue keeps as struck off, never as merged', () => {
+    // A curator's removal on such a kind ends the listing dropped (closeListing), with no other entry behind it.
+    const words = noLongerWords(mark({ cause: 'delisted', ending: 'dropped', until: on(2023), kept_outside: false }), 2, 'Art Museums');
+    expect(words).toEqual({ label: 'Delisted in 2023', title: 'Its list struck it off in 2023.' });
+  });
+
+  it('reads Liverpool, whose listing ended delisted, as UNESCO delisting it (#2838)', () => {
+    const words = noLongerWords(
+      mark({ cause: 'delisted', ending: 'delisted', until: on(2021, { month: 7, day: 21 }), kept_outside: true }), 1, 'World Heritage Sites',
+    );
+    expect(words.label).toBe('Delisted in 2021');
+  });
+
   it('reads Frick Madison as closed as an art museum', () => {
     const words = noLongerWords(mark({ cause: 'kind', ending: 'closed', until: on(2024, { month: 3, day: 3 }) }), 2, 'Art Museums');
     expect(words).toEqual({
@@ -58,7 +82,7 @@ describe('noLongerWords', () => {
 describe('noLongerSectionWords', () => {
   it('heads a list kept outside the catalogue "No longer listed", any other "No longer there"', () => {
     expect(noLongerSectionWords(true, 1)).toEqual({
-      heading: 'No longer listed', info: 'Sites UNESCO delisted. Opening this shows them on the map.',
+      heading: 'No longer listed', info: 'Sites UNESCO delisted, or listed under another site. Opening this shows them on the map.',
     });
     expect(noLongerSectionWords(false, 6)).toEqual({
       heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.',
