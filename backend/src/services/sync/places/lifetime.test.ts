@@ -700,7 +700,7 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
     const destruction = node('Q188528-9c39edd7-4700-2bdd-b181-5c66539235c5');
     const rebuilding = node('Q188528-eabd5cdc-4fa2-abcf-a537-254cbf2bcb8a');
-    const sparql = vi.fn(async (_query: string) => [
+    const sparql = vi.fn(async (_query: string, _options?: { kind?: string }) => [
       { e: e('Q188528'), known: lit('120') },
       { e: e('Q188528'), datedProperty: lit('P571'), datedStatement: node('Q188528-ab2eae0b-4351-f207-8f0d-27cd0c7b6495'), dated: lit('1566-01-01T00:00:00Z'), datedPrecision: lit('9') },
       { e: e('Q188528'), datedProperty: lit('P1619'), datedStatement: node('Q188528-DE8ACCDD-07AC-4FE4-AF36-652669766F4D'), dated: lit('1567-01-01T00:00:00Z'), datedPrecision: lit('9') },
@@ -717,10 +717,11 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     const subset = await subsetStandingFacts(['Q188528']);
     expect(live).toEqual(lifetimeOf(subset.get('Q188528') as NonNullable<ReturnType<typeof subset.get>>, null));
     expect(live?.place.stood).toHaveLength(2);
-    // One query, as before: the events are two more branches of it, each from the item to its own event
-    // statements by fixed predicates.
-    expect(sparql).toHaveBeenCalledTimes(1);
-    const query = sparql.mock.calls[0][0].replace(/\s+/g, ' ');
+    // One query of the item, as before: the events are two more branches of it, each from the item to its own
+    // event statements by fixed predicates. The others ask for the designations' class trees (#2850).
+    const ofItems = sparql.mock.calls.filter(([, options]) => options?.kind === 'entities');
+    expect(ofItems).toHaveLength(1);
+    const query = ofItems[0][0].replace(/\s+/g, ' ');
     for (const qualifier of ['P585', 'P582']) {
       expect(query).toContain(`UNION { ?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ; pqv:${qualifier} [`);
     }

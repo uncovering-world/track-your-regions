@@ -13,6 +13,7 @@
 import { pool } from '../../../db/index.js';
 import { extractQid } from '../wikidataUtils.js';
 import { subsetClassTree, subsetSubclasses, subsetWikipediaEditions } from './kit.js';
+import { subsetRootsOfClasses } from './streetArt.js';
 
 /** One question's answer as a set of keys: item ids, or `id=count` for a count. */
 type Answer = Set<string>;
@@ -31,6 +32,9 @@ const itemsIn = (text: string) => [...text.matchAll(ITEMS)].map(match => match[1
 const column = (rows: Array<Record<string, { value: string }>>, name: string) =>
   new Set(rows.map(row => extractQid(row[name]?.value ?? '')).filter(Boolean));
 
+/** Where a roots-of-classes question's roots end and its classes begin, in what `asked` returns. */
+const ROOTS_END = '|';
+
 export const SHAPES: Shape[] = [
   {
     name: 'class tree',
@@ -40,6 +44,21 @@ export const SHAPES: Shape[] = [
     },
     live: rows => column(rows, 'c'),
     subset: async ([root]) => subsetClassTree(root),
+  },
+  {
+    // `fetchRootsOfClasses`: asked as the roots, the separator, then the classes walked up from;
+    // answered as one `class<root` key per class and root it is a kind of.
+    name: 'roots of classes',
+    asked: query => {
+      const match = /VALUES \?c \{([^}]*)\}\s*VALUES \?root \{([^}]*)\}\s*\?c wdt:P279\* \?root/.exec(query);
+      return match ? [...itemsIn(match[2]), ROOTS_END, ...itemsIn(match[1])] : null;
+    },
+    live: rows => new Set(rows.map(row => `${extractQid(row.c?.value ?? '')}<${extractQid(row.root?.value ?? '')}`)),
+    subset: async asked => {
+      const end = asked.indexOf(ROOTS_END);
+      const found = await subsetRootsOfClasses(asked.slice(end + 1), asked.slice(0, end));
+      return new Set([...found].flatMap(([cls, roots]) => roots.map(root => `${cls}<${root}`)));
+    },
   },
   {
     name: 'subclasses',

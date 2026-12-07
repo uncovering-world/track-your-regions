@@ -9,6 +9,22 @@
  *   (`P1619`). The earliest, because an opening is as often a reopening:
  *   Notre-Dame de Paris was begun in 1163 and states an opening of
  *   7 December 2024.
+ * - **A designation's item has no beginning** (#2850): where the item is a
+ *   protected area, a national park, a nature reserve, a cultural landscape
+ *   or a World Heritage Site (`DESIGNATION_ROOTS`), its inception, opening or
+ *   start time is the day the ground was declared one, not the day it began to
+ *   stand. The Historic Sanctuary of Machu Picchu states 1981, Grand Canyon
+ *   National Park 1919 and the Upper Middle Rhine Valley a start time of 2002:
+ *   each reports no beginning, so no standing period unless an end or a gap
+ *   gives one, and its ends and gaps are read as for any place. A building
+ *   keeps its beginning, a building listed as a site of its own among them:
+ *   the Sydney Opera House stands from 1973 and the Centennial Hall in
+ *   Wrocław from 1911, whose items name the listing as a heritage designation
+ *   (`P1435`), and the Church of the Ascension in Kolomenskoye from 1528,
+ *   whose item names it as a class beside an architectural landmark. An item
+ *   is a designation's only where no class of its own outside those trees is
+ *   a built structure (`BUILT_ROOT`): the Lincoln Memorial, a National
+ *   Memorial of the United States and a memorial, stands from 1922.
  * - **A gap**: an end the place outlived, one after the beginning that a
  *   start follows, and the first start wholly after it (`gapsOf`). The place
  *   stood in one period more than its gaps: the Cathedral of Christ the
@@ -101,6 +117,7 @@ import {
   type DatedEvent, type DatedStatement, type LifetimeProperty, type StandingFacts,
 } from '../subset/standing.js';
 import { fetchClassTree, type SparqlFn } from '../wikidataQueries.js';
+import { fetchRootsOfClasses } from '../publicArt/streetArtQueries.js';
 import type { LifetimeView } from '../lifetimeWrites.js';
 import { LOST_CLASSES } from '../publicArt/classes.js';
 import { LOST_WORK_ROOT } from '../museum/worksGather.js';
@@ -297,6 +314,8 @@ function reported(lists: Record<'stood' | 'used', SourcedPeriod[]>, today: Calen
 interface ItemDates {
   /** The earliest start whose day has come, or null. */
   began: Read | null;
+  /** The beginning the place is reported from: `began`, and none on a designation's item, whose start is the designation's. */
+  from: Read | null;
   /** Every start, a rebuilding event among them. */
   starts: Read[];
   /** The end statements since the beginning. */
@@ -305,11 +324,11 @@ interface ItemDates {
   ends: Read[];
   /** Where no end has come, one dated still ahead says the place stands until then, whatever its rule reads. */
   onlyEndAhead: boolean;
-  /** The earliest official opening dated ahead, where nothing has begun. */
+  /** The earliest official opening dated ahead, where nothing has begun and the item is no designation's. */
   opensAhead: Read | null;
 }
 
-function datesOf(facts: StandingFacts, today: CalendarDay): ItemDates {
+function datesOf(facts: StandingFacts, today: CalendarDay, designation = false): ItemDates {
   const { reads, ahead } = readDated(facts, today);
   // Start and end times stand in only for an item that states no inception,
   // opening, end or closure, whether or not its date could be read.
@@ -325,9 +344,9 @@ function datesOf(facts: StandingFacts, today: CalendarDay): ItemDates {
   const statedEnds = reads.filter((read) => endProperties.includes(read.property)).filter(sinceItBegan);
   const ends = [...statedEnds, ...readEvents(facts, ENDING_EVENTS, ['P585', 'P582'], today).filter(sinceItBegan)];
   return {
-    began, starts, statedEnds, ends,
+    began, from: designation ? null : began, starts, statedEnds, ends,
     onlyEndAhead: ends.length === 0 && ahead.some((read) => endProperties.includes(read.property)),
-    opensAhead: began || ends.length > 0 ? null : earliest(ahead.filter((read) => read.property === 'P1619')),
+    opensAhead: designation || began || ends.length > 0 ? null : earliest(ahead.filter((read) => read.property === 'P1619')),
   };
 }
 
@@ -374,7 +393,7 @@ function listsOf(dates: ItemDates, end: EndReading | null, today: CalendarDay): 
   const last = gone
     ? { ended: true, until: finalEnd?.date ?? null, ending: end.ending, what: null }
     : { ended: false, until: null, ending: null, what: null };
-  const stood = standingOf(began, gaps, last, gone);
+  const stood = standingOf(dates.from, gaps, last, gone);
   if (!gone && stood.length === 0 && dates.opensAhead) {
     stood.push({ from: dates.opensAhead.date, ended: false, until: null, ending: null, what: null });
   }
@@ -401,7 +420,7 @@ const CONSECRATION = 'Q125375';
 function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): SourcedPeriod[] {
   const closed = house ? latest(dates.statedEnds) : null;
   if (!closed || dates.starts.some((start) => compare(start, closed) > 0)) return [];
-  const list = [{ from: dates.began?.date ?? null, ended: true, until: closed.date, ending: MEMBERSHIP_ENDING, what: null }];
+  const list = [{ from: dates.from?.date ?? null, ended: true, until: closed.date, ending: MEMBERSHIP_ENDING, what: null }];
   return periodsFault('stood', list, today) === null ? list : [];
 }
 
@@ -410,15 +429,17 @@ function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): Sou
  * its end (`EndRule`, null for a place it reads as standing), and the
  * membership's own standing where the kind reads one (`membership`, Art
  * Museums: `house` where the item is itself the museum). An end that a start follows wholly after it, or one whose day
- * has not come, is no end of the place. Writes nothing.
+ * has not come, is no end of the place. A designation's item (`designation`, `designationsOf`) reports no
+ * beginning. Writes nothing.
  */
 export function lifetimeOf(
   facts: StandingFacts,
   end: EndReading | null,
   today: CalendarDay = latestDayOnEarth(new Date()),
   membership: 'house' | 'venue' | null = null,
+  designation = false,
 ): LifetimeView {
-  const dates = datesOf(facts, today);
+  const dates = datesOf(facts, today, designation);
   const finalEnd = latest(dates.ends);
   const outlived = finalEnd !== null && dates.starts.some((start) => compare(start, finalEnd) > 0);
   const live = end && !dates.onlyEndAhead && !outlived ? end : null;
@@ -488,6 +509,55 @@ function membershipReading(houses: ReadonlySet<string> | null, house: boolean): 
 }
 
 /**
+ * The roots of the classes that say an item is a designation of ground, not
+ * the ground or what stands on it (#2850), each read with its tree. Read from
+ * the subset of 2026-11-23: *national park* (Q46169), *nature reserve*
+ * (Q179049), *biosphere reserve* (Q158454), *National Park of the United
+ * States* (Q34918903) and *National Memorial of the United States* (Q1967454)
+ * are under *protected area*; *World Heritage Site* (Q9259) is under *natural
+ * heritage* and listed with its tree all the same. *Group of protected areas*
+ * (the Canadian Rocky Mountain Parks) and *cultural landscape* (the Cultural
+ * Landscape of Sintra) are under neither. Each tree is the size
+ * `fetchClassTree` is for, walked best-rank on that subset: 1157 classes
+ * under *protected area*, 758 under *natural heritage*, and 22, 11 and 2 under
+ * the other three.
+ */
+const DESIGNATION_ROOTS: Readonly<Record<string, string>> = {
+  Q473972: 'protected area',
+  Q28777651: 'group of protected areas',
+  Q386426: 'natural heritage',
+  Q1129474: 'cultural landscape',
+  Q9259: 'World Heritage Site',
+};
+
+/**
+ * Wikidata's *built structure*: a class of an item's own under it says the
+ * item is what was built, and keeps its beginning, unless the class is a
+ * designation's too, as *National Memorial of the United States* is.
+ */
+const BUILT_ROOT = 'Q811979';
+
+/**
+ * The items among `facts` that are a designation's (`DESIGNATION_ROOTS`): a
+ * class says so, and no class outside those trees is a built structure. Grand
+ * Canyon National Park is one; the Lincoln Memorial, also a *memorial*, and
+ * the Church of the Ascension in Kolomenskoye, also an *architectural
+ * landmark*, are not. Whether a class is a built structure is asked of the
+ * few classes the designations carry (`fetchRootsOfClasses`), never of the
+ * whole tree, which holds 19 226 classes in the subset of 2026-11-23.
+ */
+async function designationsOf(sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>): Promise<ReadonlySet<string>> {
+  const designated = new Set<string>();
+  for (const [root, label] of Object.entries(DESIGNATION_ROOTS)) {
+    for (const cls of await fetchClassTree(sparql, root, `${label} classes`)) designated.add(cls);
+  }
+  const named = [...facts].filter(([, known]) => known.classes.some((cls) => designated.has(cls)));
+  const others = named.flatMap(([, known]) => known.classes.filter((cls) => !designated.has(cls)));
+  const built = new Set((await fetchRootsOfClasses(sparql, others, [BUILT_ROOT])).keys());
+  return new Set(named.filter(([, known]) => !known.classes.some((cls) => built.has(cls))).map(([qid]) => qid));
+}
+
+/**
  * Each run item's place's lifetime as its source sees it, read in one pass
  * before the run writes (#1719): `items` names, for each item, the key the run
  * knows it by and the Wikidata item its dates are read from, and `reading` is
@@ -503,6 +573,7 @@ export async function readLifetimes(
   const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
   const classes = reading.end ? await goneClassesOf(sparql) : null;
   const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
+  const designations = await designationsOf(sparql, facts);
   const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);
@@ -516,7 +587,8 @@ export async function readLifetimes(
       lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
       house,
     };
-    out.set(key, lifetimeOf(known, reading.end ? reading.end(endFacts) : null, undefined, membershipReading(houses, house)));
+    const end = reading.end ? reading.end(endFacts) : null;
+    out.set(key, lifetimeOf(known, end, undefined, membershipReading(houses, house), designations.has(qid)));
   }
   return out;
 }
