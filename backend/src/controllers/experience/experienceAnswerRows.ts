@@ -228,11 +228,15 @@ export interface ExperienceDetailRow extends PlacePosition {
   part_of_id: number | null;
   part_of_name: string | null;
   part_of_places: number | null;
+  part_of_listed: boolean | null;
   part_of_kind_id: number | null;
   part_of_regions: ExperienceRegionRef[] | null;
   has_own_pin: boolean;
   leaf_count: number | null;
   cast_group: boolean;
+  lies_within: ExperienceDetail['lies_within'];
+  holds_within: ExperienceDetail['holds_within'];
+  square: boolean;
   time: PlaceTime | null;
 }
 
@@ -285,12 +289,15 @@ export function experienceDetailOf(
     part_of: row.part_of_id === null || row.part_of_name === null
       ? null
       : {
-        id: row.part_of_id, name: row.part_of_name, places: row.part_of_places,
+        id: row.part_of_id, name: row.part_of_name, places: row.part_of_places, listed: row.part_of_listed === true,
         kind_id: row.part_of_kind_id, regions: row.part_of_regions ?? [],
       },
     has_own_pin: row.has_own_pin,
     leaf_count: row.leaf_count,
     cast_group: row.cast_group,
+    lies_within: row.lies_within,
+    holds_within: row.holds_within,
+    square: row.square,
     time: placeTimeOf(row.time),
     closure: marks.closure,
     season: marks.season,

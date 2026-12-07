@@ -131,16 +131,18 @@ export async function unmarkVisited(
  * pin's checkbox shows: the City of Graz visited through one house is
  * visited, and its own pin unticked. A
  * work cast more than once has none: *Maman* seen in Bilbao is *Maman* seen,
- * never 1 of 4 (`castGroupSql`).
+ * never 1 of 4 (`castGroupSql`); nor has a whole of claimed parts
+ * (`listedWholeSql`). A place a ticked place lies within is visited, and
+ * `countedFrom` names the place it was counted from (#2125).
  */
 export async function getVisitedIds(
   { query: { kindId }, caller }: { query: z.output<typeof visitedIdsQuerySchema>; caller: Express.User },
 ): Promise<VisitedExperienceIds> {
   const result = await pool.query<{
     place_id: number; ticked: boolean; leaves: number; leaves_visited: number; has_parts: boolean; has_own_pin: boolean;
-    cast_group: boolean;
+    cast_group: boolean; listed: boolean; counted_from: string | null;
   }>(`
-    SELECT s.place_id, s.ticked, s.leaves, s.leaves_visited, s.has_parts,
+    SELECT s.place_id, s.ticked, s.leaves, s.leaves_visited, s.has_parts, s.listed, s.counted_from,
            ${showsOwnPinSql('s.place_id')} AS has_own_pin,
            ${castGroupSql('s.place_id')} AS cast_group
       FROM ${visitStatesSql('$1')} s
@@ -155,16 +157,20 @@ export async function getVisitedIds(
   const wholeTickedIds: number[] = [];
   const pinTickedIds: number[] = [];
   const progress: VisitedExperienceIds['wholeProgress'] = [];
+  const countedFrom: VisitedExperienceIds['countedFrom'] = [];
   for (const row of result.rows) {
-    // Every row is a place the reader ticked or a whole above one: visited.
+    // Every row is a place the reader ticked, one it lies within or a whole above one: visited.
     visitedIds.push(row.place_id);
-    // A work cast more than once has no count: every cast is the work (ADR-0232 decision 4).
-    const count = row.cast_group ? null : wholeProgress(row.leaves_visited, row.leaves, true);
+    // Counted only over a list a source publishes in full: a work cast more than
+    // once has none, every cast being the work (ADR-0232 decision 4), and nor
+    // has a whole of claimed parts (#2125).
+    const count = row.cast_group || !row.listed ? null : wholeProgress(row.leaves_visited, row.leaves, true);
     if (count) progress.push({ experienceId: row.place_id, ...count });
+    if (row.counted_from) countedFrom.push({ experienceId: row.place_id, fromName: row.counted_from });
     // Not a whole with a pin of its own: there the tick is that pin's.
     if (row.ticked && row.has_parts && !row.has_own_pin) wholeTickedIds.push(row.place_id);
     if (row.ticked && row.has_own_pin) pinTickedIds.push(row.place_id);
   }
 
-  return { visitedIds, wholeTickedIds, pinTickedIds, wholeProgress: progress, total: visitedIds.length };
+  return { visitedIds, wholeTickedIds, pinTickedIds, wholeProgress: progress, countedFrom, total: visitedIds.length };
 }

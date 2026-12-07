@@ -65,9 +65,10 @@ async function offeredMembership(id: number): Promise<void> {
   );
 }
 
-const parts = (whole: number, ids: number[]) => pool.query(
-  `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, part, 'curator' FROM unnest($2::int[]) AS part`,
-  [whole, ids],
+/** Parts of a whole: a curator's, or a list's components, which a "k of N" counts (ADR-0246). */
+const parts = (whole: number, ids: number[], reason: 'curator' | 'component' = 'curator') => pool.query(
+  `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, part, $3 FROM unnest($2::int[]) AS part`,
+  [whole, ids, reason],
 );
 
 /** A place's rows in the fixture's world view, as region and listing, in region order. */
@@ -109,7 +110,8 @@ beforeEach(async () => {
   await place(SPRINGS, 'A spring group (nested whole fixture)', null);
   await place(POND_A, 'A pond in A (nested whole fixture)', 10.497);
   await place(POND_B, 'A pond in B (nested whole fixture)', 10.503);
-  await parts(SPRINGS, [POND_A, POND_B]);
+  // The spring group's ponds are its list's components, as Oshino Hakkai's are Fujisan's.
+  await parts(SPRINGS, [POND_A, POND_B], 'component');
   await parts(MOUNTAIN, [SPRINGS]);
 
   // Placing the mountain places its leaves, two levels down, by their coordinates.

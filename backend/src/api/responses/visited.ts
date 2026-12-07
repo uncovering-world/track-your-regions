@@ -27,8 +27,9 @@ export type VisitedRegions = z.infer<typeof VisitedRegions>;
 
 export const VisitedExperienceIds = z.strictObject({
   visitedIds: z.array(z.number().int()).describe(
-    'The objects the reader has visited: those they ticked and every whole above one, at any depth (ADR-0206).'
-    + ' The Struve Geodetic Arc after one station is visited.',
+    'The objects the reader has visited: those they ticked, every place one of them lies within (#2125), and every'
+    + ' whole above one, at any depth (ADR-0206). The Struve Geodetic Arc after one station is visited, and Palace'
+    + ' Square after the Alexander Column.',
   ),
   wholeTickedIds: z.array(z.number().int()).describe(
     'The wholes the reader ticked as a whole, without naming a part: "I was there, I don\'t remember which part".'
@@ -46,7 +47,15 @@ export const VisitedExperienceIds = z.strictObject({
   })).describe(
     'Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the'
     + ' Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole'
-    + ' "? of 34". A whole with no offered leaf is not listed.',
+    + ' "? of 34". A whole with no offered leaf is not listed, nor one whose places no source lists in full: a'
+    + ' whole of parts a Wikidata statement or a curator claims, and a work cast more than once (#2125).',
+  ),
+  countedFrom: z.array(z.strictObject({
+    experienceId: z.number().int(),
+    fromName: z.string().describe('A place the reader ticked that lies within it, the first by name.'),
+  })).describe(
+    'The places visited only because a place the reader ticked lies within them (#2125): Palace Square, counted'
+    + ' from a visit to the Alexander Column.',
   ),
   total: z.number().int(),
 }).describe('The objects the reader has visited, and how far through each whole of them.');

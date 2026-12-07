@@ -80,11 +80,15 @@ const EXPERIENCE_ROW = {
   part_of_id: null,
   part_of_name: null,
   part_of_places: null,
+  part_of_listed: null,
   part_of_kind_id: null,
   part_of_regions: null,
   has_own_pin: true,
   leaf_count: null,
   cast_group: false,
+  lies_within: [],
+  holds_within: [],
+  square: false,
   time: null,
 };
 
