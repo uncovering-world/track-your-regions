@@ -66,7 +66,11 @@ const ENTITIES: Record<string, { label: string; claims: Record<string, unknown[]
   [LA_GITANILLA]: { label: 'La gitanilla', claims: { P31: [{ id: `${LA_GITANILLA}$1`, value: WRITTEN_WORK }] } },
   [GODIVA_STATUE]: {
     label: 'Lady Godiva equestrian statue',
-    claims: { P180: [{ id: `${GODIVA_STATUE}$1`, value: GODIVA, qualifiers: { P3831: [EQUESTRIAN] } }] },
+    claims: {
+      P180: [{ id: `${GODIVA_STATUE}$1`, value: GODIVA, qualifiers: { P3831: [EQUESTRIAN] } }],
+      // Unveiled in 1949; a deprecated year is not its beginning (#2707).
+      P571: [{ id: `${GODIVA_STATUE}$2`, value: time('+1949-10-22T00:00:00Z') }, { id: `${GODIVA_STATUE}$3`, rank: 'deprecated', value: time('+1800-01-01T00:00:00Z') }],
+    },
   },
   [GODIVA]: { label: 'Lady Godiva', claims: { P31: [{ id: `${GODIVA}$1`, value: HUMAN }] } },
   [EQUESTRIAN]: { label: 'equestrian', claims: {} },
@@ -178,5 +182,8 @@ describe('the form a work shows a figure in, read from the subset (#2485)', () =
     expect(claims.get(GODIVA_STATUE)).toMatchObject({ depicts: [GODIVA], roles: { [GODIVA]: 'equestrian' } });
     // A place whose statements name no role carries none.
     expect(claims.get(SANCHO)?.roles).toBeUndefined();
+    // The year the place began, where it states one (#2707).
+    expect(claims.get(GODIVA_STATUE)?.began).toBe(1949);
+    expect(claims.get(SANCHO)?.began).toBeUndefined();
   });
 });

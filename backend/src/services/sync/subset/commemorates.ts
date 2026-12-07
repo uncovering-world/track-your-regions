@@ -22,7 +22,7 @@
  */
 
 import { entitiesOf, termsOf } from './entities.js';
-import { bestStatements, itemOf, itemsOf } from './values.js';
+import { bestStatements, itemOf, itemsOf, yearOf } from './values.js';
 import { subsetClassTree } from './kit.js';
 import { CLASSICAL_MYTHOLOGY_CLASSES } from '../publicArt/classes.js';
 import { pool } from '../../../db/index.js';
@@ -77,6 +77,12 @@ function roleItemsOf(statements: CompactStatement[] | undefined): Map<string, st
   return out;
 }
 
+/** The earliest year of a time statement's best values, where it has one: when a place began (#2707). */
+function earliestYear(statements: CompactStatement[] | undefined): number | undefined {
+  const years = bestStatements(statements).map((statement) => yearOf(statement.value)).filter((year): year is number => year !== null);
+  return years.length ? Math.min(...years) : undefined;
+}
+
 /**
  * The best-rank items each place names as whom it commemorates, its main
  * subject, its namesake, what it depicts and its significant events, and the
@@ -94,6 +100,7 @@ export async function subsetSubjectClaims(ids: string[]): Promise<Map<string, Su
       namedAfter: itemsOf(bestStatements(claims.P138)),
       depicts: itemsOf(bestStatements(claims.P180)),
       significantEvents: itemsOf(bestStatements(claims.P793)),
+      began: earliestYear(claims.P571),
     };
     // The statement each item was read from, which its subject's row keeps (#2650).
     for (const property of Object.values(CLAIM_PROPERTIES)) {
