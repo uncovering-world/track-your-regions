@@ -46,7 +46,8 @@ import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
-import { castGroupSql, leafCountSql } from '../../db/visits.js';
+import { castGroupSql, leafCountSql, listedWholeSql } from '../../db/visits.js';
+import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
 /**
@@ -185,6 +186,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- The site a part belongs to, whose card opens it as its part (ADR-0100).
       pw.id AS part_of_id,
       pw.name AS part_of_name,
+      -- Whether a source lists the whole's places in full, so the line counts them (#2125).
+      ${listedWholeSql('pw.id')} AS part_of_listed,
       -- How many of the whole's places a reader is shown, while a reader may
       -- be sent to the whole: the part's own card says "Part of … · 3 places"
       -- (#2118), and counts no part a curator has not passed.
@@ -203,6 +206,10 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${leafCountSql('e.id')} AS leaf_count,
       -- A work cast more than once, "stands in N places" and seen at any one (ADR-0232 decision 4).
       ${castGroupSql('e.id')} AS cast_group,
+      -- What lies within what (#2125): the places it stands in, and those standing in it.
+      ${liesWithinJsonSql('e')} AS lies_within,
+      ${holdsWithinJsonSql('e')} AS holds_within,
+      ${squareSql('e.id')} AS square,
       -- Its dates, as the card's dates line writes them (#2649).
       ${placeTimeSql('e')} AS time,
       -- Every kind the place is offered in, none the primary one (#1245).

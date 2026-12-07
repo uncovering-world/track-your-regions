@@ -283,7 +283,8 @@ const placeKinds = z.array(PlaceKind)
 const LeafCount = z.number().int().nullable().describe(
   'How many offered leaves the place has, the N of a whole\'s "k of N" (ADR-0206): places below it at any depth with'
   + ' no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34.'
-  + ' Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its'
+  + ' Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage'
+  + ' component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its'
   + ' casts here, which no screen shows as "k of N" (`cast_group`).',
 );
 
@@ -604,6 +605,11 @@ export const ExperienceDetail = z.strictObject({
     places: z.number().int().nullable().describe(
       'How many of the whole\'s places a reader is shown, while a reader may be sent to the whole; null where none may be (#2118).',
     ),
+    listed: z.boolean().describe(
+      'Whether a source lists the whole\'s places in full, as the World Heritage list does a serial site\'s, so the line'
+      + ' counts them (#2125). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen with its'
+      + ' Roland, is named without a count.',
+    ),
     kind_id: z.number().int().nullable().describe('The kind the whole is shown under, which a link to it in Discover needs.'),
     regions: z.array(ExperienceRegionRef).describe('The regions a link to the whole is built from (ADR-0042).'),
   }).nullable()
@@ -615,6 +621,29 @@ export const ExperienceDetail = z.strictObject({
   ),
   leaf_count: LeafCount,
   cast_group: CastGroup,
+  lies_within: z.array(z.strictObject({
+    id: z.number().int(),
+    name: z.string(),
+    square: z.boolean().describe('Whether it is a square, which a traveller stands on rather than is within.'),
+    basis: z.enum(['point', 'outline', 'line']).describe(
+      'How the place lies in it: its pin, its own outline or its own line inside the other\'s outline.',
+    ),
+    kind_id: z.number().int().nullable().describe('The kind it is shown under, which a link to it in Discover needs.'),
+    regions: z.array(ExperienceRegionRef).describe('The regions a link to it is built from (ADR-0042).'),
+  })).describe(
+    'The places this one lies within, derived from geometry, the smallest first (#2125): the Alexander Column stands'
+    + ' on Palace Square, in the Historic Centre of Saint Petersburg. Only places a reader is shown.',
+  ),
+  holds_within: z.array(z.strictObject({
+    id: z.number().int(),
+    name: z.string(),
+    kind_id: z.number().int().nullable().describe('The kind it is shown under, which a link to it in Discover needs.'),
+    regions: z.array(ExperienceRegionRef).describe('The regions a link to it is built from (ADR-0042).'),
+  })).describe(
+    'The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is'
+    + ' counted in a "k of N". Only places a reader is shown.',
+  ),
+  square: z.boolean().describe('Whether the place is a square by one of its kinds, so what lies within it stands on it.'),
   time: PlaceTime,
   closure: ClosureMark.nullable().describe('The closure in force today for every kind the place is in, or null.'),
   season: SeasonMark.nullable().describe('Its season, or null where it is open all year or no curator confirmed one.'),

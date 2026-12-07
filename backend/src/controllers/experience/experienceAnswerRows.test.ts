@@ -21,10 +21,13 @@ const ACROPOLIS: ExperienceDetailRow = {
   boundary_geojson: { type: 'MultiPolygon', coordinates: [[[[23.72, 37.97], [23.73, 37.97], [23.73, 37.98], [23.72, 37.97]]]] },
   area_km2: 0.03, kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, source_name: 'Archaeology',
   source_description: null, kinds: [ACROPOLIS_IN_ARCHAEOLOGY],
-  part_of_id: null, part_of_name: null, part_of_places: null, part_of_kind_id: null, part_of_regions: null,
+  part_of_id: null, part_of_name: null, part_of_places: null, part_of_listed: null, part_of_kind_id: null, part_of_regions: null,
   has_own_pin: true,
   leaf_count: null,
   cast_group: false,
+  lies_within: [],
+  holds_within: [],
+  square: false,
   time: null,
 };
 
@@ -53,12 +56,29 @@ describe('experienceDetailOf', () => {
     expect(experienceDetailOf(ACROPOLIS, []).part_of).toBeNull();
     const karnak = experienceDetailOf({
       ...ACROPOLIS, part_of_id: 153, part_of_name: 'Ancient Thebes with its Necropolis', part_of_places: 2,
-      part_of_kind_id: 1, part_of_regions: [],
+      part_of_listed: true, part_of_kind_id: 1, part_of_regions: [],
     }, []);
     expect(karnak.part_of).toEqual({
-      id: 153, name: 'Ancient Thebes with its Necropolis', places: 2, kind_id: 1, regions: [],
+      id: 153, name: 'Ancient Thebes with its Necropolis', places: 2, listed: true, kind_id: 1, regions: [],
     });
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(karnak))).success).toBe(true);
+  });
+
+  it('says what a place stands on and what stands on it, as the column and the square read them (#2125)', () => {
+    const column = experienceDetailOf({
+      ...ACROPOLIS,
+      lies_within: [
+        { id: 41138, name: 'Palace Square', square: true, basis: 'point', kind_id: 9, regions: [] },
+        { id: 40241, name: 'Historic Centre of Saint Petersburg', square: false, basis: 'point', kind_id: null, regions: [] },
+      ],
+    }, []);
+    expect(column.lies_within.map(outer => outer.name)).toEqual(['Palace Square', 'Historic Centre of Saint Petersburg']);
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(column))).success).toBe(true);
+    const square = experienceDetailOf({
+      ...ACROPOLIS, square: true, holds_within: [{ id: 11642, name: 'Alexander Column', kind_id: 6, regions: [] }],
+    }, []);
+    expect(square).toMatchObject({ square: true, holds_within: [{ id: 11642, name: 'Alexander Column' }] });
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(square))).success).toBe(true);
   });
 
   it('serves whom the place commemorates off its line, and none where it holds none (#2144, #2650)', () => {
