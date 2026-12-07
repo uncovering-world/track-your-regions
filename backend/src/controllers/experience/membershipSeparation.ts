@@ -46,7 +46,8 @@ import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import {
-  insertSeparatedExperience, lockExperience, lockPartsAndRegionKeys, returnSeparatedUnescoText, type LockedExperience,
+  holdPairingShared, insertSeparatedExperience, lockExperience, lockPartsAndRegionKeys, returnSeparatedUnescoText,
+  type LockedExperience,
 } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
@@ -191,6 +192,8 @@ export async function separateMembership(
   let separatedId: number;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const refuse = async (refusal: Refusal): Promise<{ refusal: Refusal }> => {
       unusable = await rollbackQuietly(client);
       return { refusal };

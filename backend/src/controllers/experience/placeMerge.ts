@@ -28,7 +28,9 @@
 
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockPartsAndRegionKeys, lockTwoExperiences, markFolded, type LockedExperience } from '../../db/experienceWriter.js';
+import {
+  holdPairingShared, lockPartsAndRegionKeys, lockTwoExperiences, markFolded, type LockedExperience,
+} from '../../db/experienceWriter.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
@@ -119,6 +121,8 @@ export async function mergePlaces(
 
     // Every view's tree before the places: their hand placements are listed again (db/locks.ts, #2833).
     await shareViewTrees(client);
+    // Then the pairing key, shared, after the trees: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const locked = await lockTwoExperiences(client, survivorId, foldedId);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
     const survivor = locked.get(survivorId)!;
@@ -330,6 +334,8 @@ export async function undoMerge(
       return { refusal };
     };
     await shareViewTrees(client);
+    // Then the pairing key, shared, after the trees: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const locked = await lockTwoExperiences(client, merge.survivor_id, merge.folded_id);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
     const survivor = locked.get(merge.survivor_id)!;

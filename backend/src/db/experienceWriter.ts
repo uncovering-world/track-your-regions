@@ -21,7 +21,7 @@
  */
 
 import type { PoolClient } from 'pg';
-import { OBJECT_LOCK, placeLockOrderSql } from './locks.js';
+import { OBJECT_LOCK, PAIRING_LOCK, placeLockOrderSql } from './locks.js';
 import { claimedSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
 import { shownByPartsSql } from './readerPredicates.js';
@@ -138,6 +138,17 @@ export async function lockPartsAndRegionKeys(client: PoolClient, wholes: readonl
      SELECT lock_place_regions(ARRAY(SELECT unnest(places) FROM made UNION SELECT place_ancestors(places) FROM made))`,
     [ids],
   );
+}
+
+/**
+ * The near-places pairing's key, shared, for the transaction on `client`: the
+ * first lock of a writer that could close a cycle with a drain's batch, after
+ * only the view trees where the writer shares them, before its object locks,
+ * region keys and any mark (`PAIRING_LOCK`, `db/locks.ts`). Writers hold it together; a batch waits for them and they
+ * wait for a batch.
+ */
+export async function holdPairingShared(client: PoolClient): Promise<void> {
+  await client.query('SELECT pg_advisory_xact_lock_shared($1, 0)', [PAIRING_LOCK]);
 }
 
 /**

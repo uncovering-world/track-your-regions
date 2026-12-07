@@ -5,6 +5,7 @@ import { why } from '@tyr/shared/admission';
 import { markNotAdmitted } from './admission.js';
 import { countSeenAmongActive, flagMissingExperiences } from './missingDetection.js';
 import { lockSourcedExperience } from '../../db/experienceWriter.js';
+import { PAIRING_LOCK } from '../../db/locks.js';
 
 /**
  * A run finds its place through its own membership (#1244, ADR-0084), executed
@@ -97,6 +98,33 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
     expect(membership.rows).toEqual([{
       experience_id: outcome.experienceId, source_id: archaeology, external_id: NEW_SITE_QID,
     }]);
+  });
+
+  it('waits for a pairing batch that holds the pairing key, so the run never deadlocks with it (#2842)', async () => {
+    // A drain's batch holds the key exclusive (PAIRING_LOCK); the run's upsert
+    // takes it shared before the place's lock, so it waits for the batch to
+    // commit rather than meeting it in a cycle over marks and region keys.
+    const batch = await pool.connect();
+    let upsert: ReturnType<typeof upsertExperienceRecord> | undefined;
+    let unusable: Error | undefined;
+    try {
+      await batch.query('BEGIN');
+      await batch.query('SELECT pg_advisory_xact_lock($1, 0)', [PAIRING_LOCK]);
+
+      let settled = false;
+      upsert = upsertExperienceRecord(params(artMuseums, LOUVRE_QID, 'Louvre Museum'));
+      void upsert.finally(() => { settled = true; }).catch(() => undefined);
+      await new Promise(resolve => setTimeout(resolve, 300));
+      expect(settled).toBe(false);
+
+      await batch.query('COMMIT');
+      expect((await upsert).experienceId).toBe(LOUVRE);
+    } finally {
+      // A failed expectation leaves the key held: let it go, so the upsert and the next specs go on.
+      unusable = await batch.query('ROLLBACK').then(() => undefined, (error: Error) => error);
+      batch.release(unusable);
+      await upsert?.catch(() => undefined);
+    }
   });
 
   it('makes a second writer of the same new object wait for the first, then find its place', async () => {

@@ -75,6 +75,7 @@ import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { partOfNameSql } from '../../db/placeWholes.js';
+import { PAIRING_LOCK } from '../../db/locks.js';
 import { writeStatementPartRecords } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
 
@@ -222,7 +223,8 @@ function pairableSql(e: string): string {
  * within the pair's reach.
  *
  * A pair is read once: from its lower id where both its places are paired
- * again, else from the one that is.
+ * again, else from the one that is. With `among` null it reads every place at
+ * once: no drain asks it, and the specs hold the drain's statement to it.
  */
 export function candidatePairsSql(among: string | null = null): string {
   return `
@@ -324,27 +326,24 @@ function kindNamesSql(e: string): string {
 }
 
 /**
- * Find the pairs and write them, inside the caller's transaction: forget the
- * open proposals the rule no longer finds, propose the new ones and refresh the
- * measures of the open ones; an answered pair is left as it is, which is what
- * keeps a refused pair from coming back. `among` keeps the pass to the pairs
- * holding one of those places, and every other pair stands as it was. Leaves
- * what it found in the temporary table `found`, until the commit.
+ * Find the pairs holding one of the places `among` and write them, inside the
+ * caller's transaction: forget the open proposals the rule no longer finds,
+ * propose the new ones and refresh the measures of the open ones; an answered
+ * pair is left as it is, which is what keeps a refused pair from coming back.
+ * Every pair holding none of those places stands as it was. Leaves what it
+ * found in the temporary table `found`, until the commit.
  */
-async function writeProposals(client: PoolClient, among: readonly number[] | null): Promise<void> {
-  const params = among === null ? [] : [among];
+async function writeProposals(client: PoolClient, among: readonly number[]): Promise<void> {
   const holdsOne = (row: string) => `(${row}.place_a = ANY($1::int[]) OR ${row}.place_b = ANY($1::int[]))`;
   // The pairs holding one of those places, read from them outward (#2719); the
-  // whole pass is the same statement over every place, so the two cannot
-  // measure a pair differently.
-  await client.query(
-    `CREATE TEMP TABLE found ON COMMIT DROP AS ${candidatePairsSql(among === null ? null : '$1::int[]')}`, params,
-  );
+  // whole pass is the same statement over every place in batches, so the two
+  // cannot measure a pair differently.
+  await client.query(`CREATE TEMP TABLE found ON COMMIT DROP AS ${candidatePairsSql('$1::int[]')}`, [among]);
   await client.query(
     `DELETE FROM experience_merge_proposals p
-      WHERE p.answer IS NULL ${among === null ? '' : `AND ${holdsOne('p')}`}
+      WHERE p.answer IS NULL AND ${holdsOne('p')}
         AND NOT EXISTS (SELECT 1 FROM found f WHERE f.place_a = p.place_a AND f.place_b = p.place_b AND NOT f.shared_kind)`,
-    params,
+    [among],
   );
   await client.query(
     `INSERT INTO experience_merge_proposals AS p (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words)
@@ -397,6 +396,9 @@ function wikidataPartsSql(scope: string): string {
   HAVING count(DISTINCT s.part_id) = 1`;
 }
 
+/** A pair `p` holding one of the batch's places, `$1`. */
+const HOLDS_ONE = '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
+
 /**
  * Answer "part of" every open pair Wikidata answers (`wikidataPartsSql`),
  * inside the drain's transaction, each with its row in the curation history
@@ -404,20 +406,19 @@ function wikidataPartsSql(scope: string): string {
  * advisory lock (`answerOnePair`) and is left for the curator. Answers how
  * many pairs it answered.
  */
-async function answerFromWikidata(client: PoolClient, among: readonly number[] | null): Promise<number> {
-  const scope = among === null ? 'true' : '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
+async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<number> {
   const answered = await client.query<{
     id: number; place_a: number; place_b: number; other_name: string; part_id: number; answer_statement: unknown;
   }>(
     `UPDATE experience_merge_proposals p
         SET answer = 'part_of', part_id = d.part_id, answered_by = NULL, answered_at = NOW(),
             answered_by_catalogue = true, answer_statement = d.statement
-       FROM (${wikidataPartsSql(scope)}) d
+       FROM (${wikidataPartsSql(HOLDS_ONE)}) d
       WHERE p.id = d.id AND p.answer IS NULL
         AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))
       RETURNING p.id, p.place_a, p.place_b, (SELECT b.name FROM experiences b WHERE b.id = p.place_b) AS other_name,
                 p.part_id, p.answer_statement`,
-    among === null ? [] : [among],
+    [among],
   );
   await logCurationActs(client, answered.rows.map(pair => ({
     experienceId: pair.place_a, curatorId: null, action: 'merge_proposal_answered' as const,
@@ -431,15 +432,17 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[] |
 
 /**
  * Write the part each answer of the catalogue names (#2125, ADR-0225 decision
- * 20): for every pair the pass answered part of from Wikidata among `among`
- * (null: every pair), the record of the statement it rests on, read again from
- * the subset by its subject, property and value for the statement's id, in
- * the whole (`writeStatementPartRecords`), which makes the part. A pair that
- * holds its record already, one whose statement the subset no longer holds,
- * and one the curator rules keep apart get none. Answers how many it wrote.
+ * 20): for every pair the pass answered part of from Wikidata among `among`,
+ * the record of the statement it rests on, read again from the subset by its
+ * subject, property and value for the statement's id, in the whole
+ * (`writeStatementPartRecords`), which makes the part. A pair that holds its
+ * record already, one whose statement the subset no longer holds, and one the
+ * curator rules keep apart get none. Read under the batch's key
+ * (`PAIRING_LOCK`), which a take-back holds shared: a take-back that commits
+ * before the batch is read here as taken back, and one that starts during the
+ * batch waits for it and withdraws what it wrote. Answers how many it wrote.
  */
-async function writeCatalogueParts(client: PoolClient, among: readonly number[] | null): Promise<number> {
-  const scope = among === null ? 'true' : '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
+async function writeCatalogueParts(client: PoolClient, among: readonly number[]): Promise<number> {
   const said = await client.query<{ whole_id: number; part_id: number; statement_id: string }>(
     `SELECT DISTINCT ON (p.id)
             CASE WHEN p.part_id = p.place_a THEN p.place_b ELSE p.place_a END AS whole_id, p.part_id,
@@ -448,9 +451,9 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[] 
        JOIN wikidata_claims c
          ON c.subject = p.answer_statement->>'subject' AND c.property = p.answer_statement->>'property'
         AND c.value_item = p.answer_statement->>'value'
-      WHERE p.answer = 'part_of' AND p.answered_by_catalogue AND ${scope}
+      WHERE p.answer = 'part_of' AND p.answered_by_catalogue AND ${HOLDS_ONE}
       ORDER BY p.id, c.rank DESC, c.statement_id`,
-    among === null ? [] : [among],
+    [among],
   );
   return writeStatementPartRecords(client, said.rows.map(row => ({
     wholeId: row.whole_id, partId: row.part_id, statementId: row.statement_id,
@@ -486,72 +489,159 @@ export interface PairingDrain {
 }
 
 /**
+ * The most places one batch of the drain works on in one transaction: what
+ * bounds how long a batch holds the pairing key (`PAIRING_LOCK`), and so how
+ * long a curator's answer waits for one.
+ */
+export const PAIRING_BATCH = 200;
+
+/**
+ * What one round of the drain pairs: its places, and the marks it found on
+ * them, each as it stood (`marked_at`), so the round clears only a mark no
+ * writer has set again since.
+ */
+interface Round {
+  places: number[];
+  marks: Map<number, string>;
+}
+
+/**
  * Pair again every place whose pairing inputs changed since the last drain
  * (#1950): the places `mark_pairing_due()` marked — a renamed place, a moved
  * pin, a refusal taken back, a pin that admits a place, a publish, a part
  * added, a merge or its undo, a separation — through the one statement the
  * whole pass uses (`writeProposals`), so the narrowed and the whole pass never
  * measure a pair differently. When the database's rule version differs from
- * `PAIRING_RULE_VERSION` it is the whole pass, and the version is recorded.
+ * `PAIRING_RULE_VERSION` it pairs the whole catalogue first and records the
+ * version once that round has committed; a pass that stops before it is done
+ * is begun again by the next drain.
  *
- * One drain at a time: the rule's row is held for the drain's transaction. A
- * mark a writer still holds uncommitted is skipped and stays for the next
- * drain, which pairs the place as that writer left it. A failure rolls the
- * marks back and is logged, never undoing what the caller wrote; it returns
- * null.
+ * A round works in batches of `batch` places, each its own transaction under
+ * the pairing key (`PAIRING_LOCK`, #2842), so a curator's answer waits for
+ * one batch at most, never for the drain. It takes each step over every batch
+ * before the next (`pairRound`), so every pair of the round is found before
+ * any part is written: a part takes its whole out of the pairs a batch looks
+ * for. Marks the round's own writes leave are paired by the next round,
+ * until a round finds none. One drain at a time: a drain holds its own session
+ * key across its rounds, and a second waits for it. A mark a writer still
+ * holds uncommitted is skipped and stays for the next drain, which pairs the
+ * place as that writer left it. A failed batch rolls back and is logged,
+ * never undoing what the caller or an earlier batch wrote, and the marks it
+ * had not cleared stay for the next drain; the drain then returns null.
  */
-export async function drainPairing(): Promise<PairingDrain | null> {
+export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain | null> {
   let client: PoolClient | undefined;
+  let draining = false;
   try {
     client = await pool.connect();
-    await client.query('BEGIN');
-    const rule = await client.query<{ rule_version: number }>(
-      'SELECT rule_version FROM experience_pairing_rule FOR UPDATE',
-    );
+    await client.query('SELECT pg_advisory_lock($1, 1)', [PAIRING_LOCK]);
+    draining = true;
+    const rule = await client.query<{ rule_version: number }>('SELECT rule_version FROM experience_pairing_rule');
     const wholeCatalogue = rule.rows[0]?.rule_version !== PAIRING_RULE_VERSION;
-    const marked = await client.query<{ experience_id: number }>(
-      `DELETE FROM experience_pairing_due d
-        WHERE d.experience_id IN (SELECT experience_id FROM experience_pairing_due FOR UPDATE SKIP LOCKED)
-       RETURNING d.experience_id`,
-    );
-    // A part is paired while its whole is offered (`placeOrPartOfferedSql`, any
-    // relation), so a whole marked for a change of its own state is paired with
-    // its parts: published, refused or taken back, the whole itself is in no
-    // pair (#1250).
-    const parts = await client.query<{ part_id: number }>(
-      `SELECT DISTINCT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])`,
-      [marked.rows.map(row => row.experience_id)],
-    );
-    const places = [...new Set([...marked.rows.map(row => row.experience_id), ...parts.rows.map(row => row.part_id)])];
-    if (!wholeCatalogue && places.length === 0) {
-      await client.query('COMMIT');
-      return { places: 0, wholeCatalogue, open: 0, fromWikidata: 0 };
-    }
-    await writeProposals(client, wholeCatalogue ? null : places);
-    const fromWikidata = await answerFromWikidata(client, wholeCatalogue ? null : places);
-    await writeCatalogueParts(client, wholeCatalogue ? null : places);
-    // What lies within what, over the same places, once the pairs and parts it
-    // leaves out are written (ADR-0232 decision 6).
-    await client.query('SELECT refresh_lies_within($1::int[])', [wholeCatalogue ? null : places]);
+    const paired = new Set<number>();
+    let fromWikidata = 0;
+    const pair = async (round: Round) => {
+      fromWikidata += await pairRound(client!, round, batch);
+      for (const place of round.places) paired.add(place);
+    };
     if (wholeCatalogue) {
+      await pair(await roundOf(client, true));
       await client.query('UPDATE experience_pairing_rule SET rule_version = $1', [PAIRING_RULE_VERSION]);
     }
-    // Counted inside the transaction, so a failure here rolls the drain back
-    // rather than reporting a committed drain as failed.
+    for (let round = await roundOf(client, false); round.places.length > 0; round = await roundOf(client, false)) {
+      await pair(round);
+    }
     const open = await client.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM experience_merge_proposals p
-        WHERE p.answer IS NULL AND ($1::boolean OR p.place_a = ANY($2::int[]) OR p.place_b = ANY($2::int[]))`,
-      [wholeCatalogue, places],
+        WHERE p.answer IS NULL AND (p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))`,
+      [[...paired]],
     );
-    await client.query('COMMIT');
-    return { places: places.length, wholeCatalogue, open: open.rows[0].n, fromWikidata };
+    return { places: paired.size, wholeCatalogue, open: open.rows[0].n, fromWikidata };
   } catch (error) {
     await client?.query('ROLLBACK').catch(() => undefined);
     console.error('[merge] pairing the changed places with near places failed:', error);
     return null;
   } finally {
-    client?.release();
+    // A connection that could not give the drain's key back is closed, not
+    // pooled: it would hold the key and keep every later drain waiting.
+    const kept = draining
+      ? await client!.query('SELECT pg_advisory_unlock($1, 1)', [PAIRING_LOCK]).then(() => undefined, (error: Error) => error)
+      : undefined;
+    client?.release(kept);
   }
+}
+
+/**
+ * The next round: every place, for the whole pass, or the marked places and
+ * the parts of the wholes among them. A part is paired while its whole is
+ * offered (`placeOrPartOfferedSql`, any relation), so a whole marked for a
+ * change of its own state is paired with its parts: published, refused or
+ * taken back, the whole itself is in no pair (#1250). A mark a writer holds is
+ * skipped (`SKIP LOCKED`), and stays for a later round.
+ */
+async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Round> {
+  const marked = await client.query<{ experience_id: number; marked_at: string }>(
+    'SELECT experience_id, marked_at::text AS marked_at FROM experience_pairing_due ORDER BY experience_id FOR UPDATE SKIP LOCKED',
+  );
+  const marks = new Map(marked.rows.map(row => [row.experience_id, row.marked_at]));
+  const places = wholeCatalogue
+    ? await client.query<{ id: number }>('SELECT id FROM experiences ORDER BY id')
+    : await client.query<{ id: number }>(
+      `SELECT u.id FROM unnest($1::int[]) AS u(id)
+        UNION SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[]) ORDER BY 1`,
+      [[...marks.keys()]],
+    );
+  return { places: places.rows.map(row => row.id), marks };
+}
+
+/**
+ * Pair a round's places, one step at a time over all of them, in batches of
+ * `batch` places, each batch its own transaction under the pairing key taken
+ * first (`PAIRING_LOCK`): their pairs; the answers Wikidata gives; the parts
+ * those answers name; then what lies within what (ADR-0232 decision 6) and
+ * the round's marks on them cleared. Every pair is found before any part is
+ * written, as the parts would take their wholes out of pairing. Answers how
+ * many pairs Wikidata answered.
+ */
+async function pairRound(client: PoolClient, round: Round, batch: number): Promise<number> {
+  let fromWikidata = 0;
+  const steps: ((places: number[]) => Promise<unknown>)[] = [
+    places => writeProposals(client, places),
+    async places => { fromWikidata += await answerFromWikidata(client, places); },
+    places => writeCatalogueParts(client, places),
+    async places => {
+      await client.query('SELECT refresh_lies_within($1::int[])', [places]);
+      await clearMarks(client, places, round.marks);
+    },
+  ];
+  for (const step of steps) {
+    for (let at = 0; at < round.places.length; at += batch) {
+      await client.query('BEGIN');
+      await client.query('SELECT pg_advisory_xact_lock($1, 0)', [PAIRING_LOCK]);
+      await step(round.places.slice(at, at + batch));
+      await client.query('COMMIT');
+    }
+  }
+  return fromWikidata;
+}
+
+/**
+ * Clear the marks the round found on `places`, each only as the round found
+ * it: a mark a writer set again since (a later `marked_at`) stays, and so
+ * does one a writer holds, for the next round.
+ */
+async function clearMarks(client: PoolClient, places: readonly number[], marks: ReadonlyMap<number, string>): Promise<void> {
+  const found = places.filter(place => marks.has(place));
+  if (found.length === 0) return;
+  await client.query(
+    `DELETE FROM experience_pairing_due d
+      WHERE d.experience_id IN (
+        SELECT m.experience_id FROM experience_pairing_due m
+          JOIN unnest($1::int[], $2::timestamptz[]) AS s(id, marked_at)
+            ON s.id = m.experience_id AND s.marked_at = m.marked_at
+           FOR UPDATE OF m SKIP LOCKED)`,
+    [found, found.map(place => marks.get(place))],
+  );
 }
 
 /** A drain in words, for a run's closing line and the server log. */

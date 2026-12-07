@@ -252,3 +252,58 @@ export const PART_WORDS_LOCK = 2118;
  * is open, and an edit only for the placements open when it starts.
  */
 export const VIEW_TREE_LOCK = 2833;
+
+/**
+ * The near-places pairing's key (#2842): `pg_advisory_xact_lock(PAIRING_LOCK, 0)`.
+ *
+ * The drain (`drainPairing`, `mergeProposalFinder.ts`) takes it exclusive as
+ * the first statement of each batch transaction, and every writer that could
+ * close a cycle with a batch takes it shared as the first statement of its
+ * own (`holdPairingShared`, `db/experienceWriter.ts`). A batch writes the
+ * pairs of its places, the parts Wikidata's statements name or what lies
+ * within what, whose triggers take the places' region keys and mark places,
+ * or clears the marks of the places it paired (`experience_pairing_due`),
+ * holding each row to its commit. A writer that holds a pair's row, a mark or
+ * the places' keys and then wants another waits on the batch while the batch
+ * waits on the writer:
+ * a curator's answer or take-back holding the pair's row when its answer
+ * trigger marks both places (`lies_within_answer_mark()`), and any writer that
+ * takes region keys before it writes a record in a whole or a place's name or
+ * pin. Under the key the two never overlap, so neither waits on the other.
+ *
+ * Who takes it shared: the writers of a pair's answer (a curator's answer,
+ * its take-back, a no to lying within), the writers that take region keys
+ * before they write a record in a whole (a curator's word on a part, a list
+ * line moved, a merge and its undo, a separation, the World Heritage line
+ * writer, the cast writer). A pair's own advisory key (`merge_proposal:<id>`)
+ * comes before it where a writer takes one: the drain never waits on that
+ * key (`pg_try_advisory_xact_lock`), and an answer holds it as a session lock
+ * across two transactions, so a take-back that held the shared key while it
+ * waited on the pair could stall behind a drain that waits on the take-back.
+ *
+ * A run's upsert takes it too, one item's transaction at a time: its triggers
+ * mark the place and take its region keys, and a run that lost an item to a
+ * deadlock would leave the place as it was until its next run, a month on.
+ *
+ * Who does not: a curator's edit and a publish, whose region keys come only
+ * from the triggers of the statement that marks, which marks first and holds
+ * no key across statements before it; placement and the region acts, which
+ * mark no place; and the single-statement writers above. Such a writer and a
+ * batch that writes a statement's part on one of its places can still meet
+ * in a cycle; Postgres ends it by aborting one: the drain's batch rolls back
+ * with its marks kept and is redone by the next drain, and a curator's write
+ * answers an error the curator can give again.
+ *
+ * After the view trees: a writer that shares every view's tree
+ * (`VIEW_TREE_LOCK`, above) — a merge and its undo — shares the trees first
+ * and this key after them, so the trees stay the outermost lock on every path.
+ * The drain never takes a tree's key and a region edit never takes this one,
+ * so a writer holding one and waiting on the other could meet another writer
+ * that took them the other way round only through a waiting drain and a
+ * waiting edit; one order on every path rules that out.
+ *
+ * A batch holds it for one batch only (`PAIRING_BATCH`), never across the
+ * drain, so a curator's answer waits at most one batch. One drain at a time
+ * is the drain's own session key, `(PAIRING_LOCK, 1)`, which nothing else takes.
+ */
+export const PAIRING_LOCK = 2842;

@@ -39,7 +39,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { PartLineMoved } from '../../api/responses/parts.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockPlaces, type LockedExperience } from '../../db/experienceWriter.js';
+import { holdPairingShared, lockPlaces, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
@@ -98,6 +98,8 @@ async function underLocks(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const refuse = async (refusal: AnswerRefusal): Promise<{ refusal: AnswerRefusal }> => {
       unusable = await rollbackQuietly(client);
       return { refusal };
