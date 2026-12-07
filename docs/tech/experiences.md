@@ -7567,6 +7567,12 @@ that moves a manual row lists both places again, the survivor keeping the folded
 while a placement it took is asked about, and its undo gives each place back exactly the listings
 it had, even where the question was answered meanwhile, keeping a listing the survivor's own
 placements give (`place_named_regions()`); a removal from the region keeps out the automatic row the refresh would give back.
+An edit that lists places again and a hand placement in another view are ordered on the view's tree
+(`VIEW_TREE_LOCK`, `db/locks.ts`, #2833), the outermost lock on both sides: an edit holds its own
+view's tree alone before it locks a region of it (`lockRegion`, `lockSubtree`, `setRegionParent`,
+`retireRegions`), and every writer of a hand placement, the placement run included, shares every view's
+tree before any lock of its own (`shareViewTrees`). A placement committed first is read by the edit, and one made while the edit is
+open waits and lists by the tree the edit commits; neither waits for the other in a cycle.
 The places another view's hand placement listed in a region deleted are listed again in the same
 transaction, so a Wikivoyage Senegal deleted with its land stops listing a record placed in the
 Administrative Senegal; where the land goes with it, so are the places placed by hand in the
