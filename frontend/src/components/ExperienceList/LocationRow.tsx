@@ -124,6 +124,19 @@ function openHandlers(open: (() => void) | null) {
   };
 }
 
+/**
+ * The row's actions take their own width in its line, so a long name wraps
+ * beside them instead of running under them (#2840). `secondaryAction` puts
+ * them out of the flow and keeps 48 px for them, the width of one button; the
+ * row holds an article link and three or four buttons, which a name such as
+ * "Großsiedlung Siemensstadt (Ringsiedlung)" reaches at desktop width. Hidden
+ * buttons keep their width, so a row does not reflow under the pointer.
+ */
+const INLINE_ACTIONS = {
+  pr: 2,
+  '& .MuiListItemSecondaryAction-root': { position: 'static', transform: 'none', flexShrink: 0, ml: 1 },
+} as const;
+
 /** A dimmed row is pointed at only where it opens. */
 function dimmedCursor(opener: ReturnType<typeof openHandlers>): 'pointer' | 'default' {
   return 'onClick' in opener.row ? 'pointer' : 'default';
@@ -154,6 +167,7 @@ function LocationRowComponent({
           dense
           {...opener.row}
           sx={{
+            ...INLINE_ACTIONS,
             py: 0.5, opacity: 0.4, bgcolor: 'background.shade100', cursor: dimmedCursor(opener),
             '& .place-fix, & .place-copy, & .place-maps': { opacity: 0, transition: 'opacity 0.15s ease' },
             '&:hover .place-fix, &:focus-within .place-fix, &:hover .place-copy, &:focus-within .place-copy, &:hover .place-maps, &:focus-within .place-maps, & .place-maps[aria-expanded="true"], & .place-maps:has([aria-expanded="true"])': { opacity: 1 },
@@ -202,6 +216,7 @@ function LocationRowComponent({
         component="div"
         dense
         sx={{
+          ...INLINE_ACTIONS,
           py: 0.5,
           // `action.hover`, not `primary.100`: this theme defines
           // `palette.primary.main` alone, so `primary.100` resolved to nothing

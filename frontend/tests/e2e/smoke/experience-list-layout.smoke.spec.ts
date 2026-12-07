@@ -106,3 +106,47 @@ test.describe('Experience list layout @smoke', () => {
     ).toBeLessThanOrEqual(1);
   });
 });
+
+/**
+ * A place's row in a site's card holds its name beside its actions: an article
+ * link and up to four buttons, some shown only under the pointer but always
+ * holding their width. A long name wraps beside them and never runs under them
+ * (#2840): "Großsiedlung Siemensstadt (Ringsiedlung)" of the Berlin Modernism
+ * Housing Estates ran under its Wikipedia link at 1440 px.
+ *
+ * The fixture's gates have short names, so the spec gives the North Gate's row
+ * that name in the page, which the layout then answers for as it would for the
+ * name itself.
+ */
+const LONG_NAME = 'Großsiedlung Siemensstadt (Ringsiedlung)';
+const FIXTURE_SITE_ID = 9006;
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`A place's row at ${viewport.width} px @smoke`, () => {
+    test.use({ viewport });
+
+    test('a long name wraps beside the row\'s actions and never runs under them', async ({ page }) => {
+      await page.goto(`/wv/${FIXTURE_WORLD_VIEW}/r/${FIXTURE_REGION_ID}/e/${FIXTURE_SITE_ID}`);
+      const name = page.getByRole('button', { name: /North Gate/ }).first();
+      await expect(name).toBeVisible();
+      await name.scrollIntoViewIfNeeded();
+
+      const boxes = await name.evaluate((element, long) => {
+        element.textContent = long;
+        const row = element.closest('.MuiListItem-root');
+        const actions = row?.querySelector('.MuiListItemSecondaryAction-root');
+        const box = (e: Element | null | undefined) => {
+          const r = e?.getBoundingClientRect();
+          return r ? { left: r.left, right: r.right, top: r.top, bottom: r.bottom } : null;
+        };
+        return { name: box(element), actions: box(actions), row: box(row) };
+      }, LONG_NAME);
+
+      expect(boxes.name && boxes.actions && boxes.row, 'the row, its name and its actions are drawn').toBeTruthy();
+      const { name: n, actions: a, row: r } = boxes as { [k in 'name' | 'actions' | 'row']: NonNullable<typeof boxes.name> };
+      expect(n.right, 'the name ends before the actions begin').toBeLessThanOrEqual(a.left + 1);
+      expect(a.right, 'the actions end inside the row').toBeLessThanOrEqual(r.right + 1);
+      expect(n.bottom, 'the name stays inside its row').toBeLessThanOrEqual(r.bottom + 1);
+    });
+  });
+}
