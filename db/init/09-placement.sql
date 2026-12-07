@@ -31,10 +31,15 @@ CREATE TABLE IF NOT EXISTS experience_regions (
     listing varchar(8) NOT NULL DEFAULT 'offered'
         CONSTRAINT experience_regions_listing_check CHECK (listing IN ('offered', 'fallback', 'scope')),
     -- What a hand placement keeps when its region goes and no plain move exists (ADR-0219 decisions 6
-    -- and 7): the name of the region it was made on and the regions offered in its place, while a
-    -- curator is asked where it goes. Written by db/regionWriter.ts when an edit moves the row, emptied
-    -- by the curator's answer (controllers/experience/handPlacements.ts).
+    -- and 7): the name of the region it was made on, the change that moved it from there (its act,
+    -- date and the divisions the region held, which the curator's card shows), and the regions offered
+    -- in its place, while a curator is asked where it goes. Written by db/regionWriter.ts when an edit
+    -- moves the row, the first ones kept through a later move, emptied by the curator's answer
+    -- (controllers/experience/handPlacements.ts). A region an outline redrawn asks about keeps its
+    -- name and records no change.
     former_region_name varchar(255),
+    former_change_id integer
+        CONSTRAINT experience_regions_former_change_id_fkey REFERENCES region_changes(id) ON DELETE SET NULL,
     offered_region_ids integer[],
     CONSTRAINT experience_regions_experience_id_region_id_key UNIQUE (experience_id, region_id),
     CONSTRAINT experience_regions_manual_offered_check

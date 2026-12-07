@@ -356,6 +356,8 @@ declare const retiringRegions: unique symbol;
 interface PlacementMove {
   regionId: number;
   regionName: string;
+  /** The change recorded for the region, which an asked placement keeps (#2832). */
+  changeId: number;
   successorId: number;
   /** S holds the same bricks as the region, so the placement still says what it said. */
   plain: boolean;
@@ -448,14 +450,16 @@ export async function retireRegions(
 
   // Dated by the clock, not by the transaction's start: a placement committed
   // after this edit began and before its lock is moved by it, and its card
-  // reads the change dated after the placement (`changeJoinSql`).
-  await tx.query(`
+  // dates the change after the placement.
+  const recorded = await tx.query<{ id: number; region_id: number }>(`
     INSERT INTO region_changes (world_view_id, region_id, region_name, kind, act, successor_region_id, decided_by, decided_at, division_ids)
     SELECT r.world_view_id, r.id, r.name, 'redrawn', $3, s.successor, $4, clock_timestamp(),
            ARRAY(SELECT DISTINCT b.division_id FROM region_bricks(ARRAY[r.id]) b ORDER BY 1)
       FROM unnest($1::int[], $2::int[]) AS s(id, successor)
       JOIN regions r ON r.id = s.id
+    RETURNING id, region_id
   `, [gone.rows.map((row) => row.id), gone.rows.map((row) => row.successor), change.act, change.decidedBy]);
+  const changeOf = new Map(recorded.rows.map((row) => [row.region_id, row.id]));
 
   const moves: PlacementMove[] = [];
   for (const row of gone.rows) {
@@ -463,7 +467,7 @@ export async function retireRegions(
     const same = change.landHanded
       ? (await tx.query<{ same: boolean }>('SELECT regions_hold_same_bricks($1, $2) AS same', [row.id, row.successor])).rows[0].same
       : false;
-    moves.push({ regionId: row.id, regionName: row.name, successorId: row.successor, plain: same });
+    moves.push({ regionId: row.id, regionName: row.name, changeId: changeOf.get(row.id)!, successorId: row.successor, plain: same });
   }
   // A place placed by hand in two regions that go to one S keeps one row
   // there, the first moved: the plain move first, so whether it is asked
@@ -499,7 +503,8 @@ export async function retireRegions(
  * Delete the regions `retireRegions` read. Each hand placement on them moves
  * to its S first, in this transaction, so the cascade never takes it: a
  * place already placed by hand in S keeps that one row, and a row that is not
- * a plain move keeps the name of the region it was made on and the regions
+ * a plain move keeps the name of the region it was made on, the change that
+ * moved it, and the regions
  * now offered in its place (`region_offers()`), read once the regions are
  * deleted, so a region above that held ground only through them is not
  * offered. A row already asked about stays asked on a plain move too, with
@@ -536,11 +541,12 @@ export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Pr
       UPDATE experience_regions er
          SET region_id = $2,
              former_region_name = CASE WHEN m.plain THEN er.former_region_name ELSE COALESCE(er.former_region_name, $4) END,
+             former_change_id = CASE WHEN m.plain THEN er.former_change_id ELSE COALESCE(er.former_change_id, $5) END,
              offered_region_ids = CASE WHEN m.plain AND er.offered_region_ids IS NULL THEN NULL ELSE '{}'::int[] END
         FROM moving m
        WHERE er.id = m.id
       RETURNING er.id, er.offered_region_ids IS NOT NULL AS asked
-    `, [move.regionId, move.successorId, move.plain, move.regionName]);
+    `, [move.regionId, move.successorId, move.plain, move.regionName, move.changeId]);
     asked.push(...moved.rows.filter((row) => row.asked).map((row) => row.id));
   }
   await tx.query('DELETE FROM regions WHERE id = ANY($1)', [ids]);
