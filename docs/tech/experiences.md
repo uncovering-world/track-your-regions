@@ -9076,8 +9076,11 @@ Kelpies. Every count and the answer that checks a card is open compose the same 
 article as one clipped line (`CardHead`'s `lead`), or the source's description where no sentence was
 read; the article is the *Wikipedia* entry of the links row) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
 `ReadFold` unfolded): *Kind*, the kind and type, read from the Wikidata item's *instance of*; *Why it
-is in*, the door's reason in words, or "Over the world tier's bars" where it passes a world test
-(`admissionClaim`), with how many places of its type stand around it once a run has measured it, linked to the crowded-city
+is in*, the door's reason in words, else the first world test it passed with no figure ("Known
+worldwide: written about in enough Wikipedia languages", `worldClaim`), else, in Art Museums, whose
+rule admits a museum by its works, "In for the famous works it holds", else "Held for a first look,
+as every new place of this kind is" (`admissionClaim`, `arrivalEvidence`, #2184; empty until the
+figures are read, and while a failed read waits for its retry), with how many places of its type stand around it once a run has measured it, linked to the crowded-city
 window that lists them (`crowdedPlaceUrl`, #2282), read from *the kind's rule*, and opened into the
 rule's tests (`RuleTests`, § The admission cards are fact checks); and *Location*, its
 point to four decimals with *on the map*, read from the item's *coordinates*, or from *the catalogue*
@@ -9387,8 +9390,8 @@ the world tier | the kind's rule", with its ⓘ, over *Keep out* and *Put back �
 refusal under the bars. A refusal of another code says its code in words (`RefusalLine`), read from
 the kind's rule, a curator, or the source's own last run for `not-in-run` (`outBy`), and a
 refusal a curator confirmed, on the kept-out list, reads *a curator* in its source cell. An arrival
-says what the door that let it in asks, or, where none did, "Over the world tier's bars" where it
-passes one of the world tests (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
+says what the door that let it in asks, or, where none did, the world test it passed, the works it
+holds or the first look it waits for (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
 A pick only chooses and the split button records (#2673). A World Heritage arrival keeps its own
 table first.
 The *Why* cell keeps its claim on top and opens, open by default, into the kind's rule as tests
