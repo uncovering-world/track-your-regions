@@ -5,11 +5,9 @@
  *
  * The table's writers are a closed list the backend lint names
  * (`MERGE_SUGGESTION_WRITE_RULES`): this module alone. A judgement is
- * recorded for the pair as the question was built from it (`askedPairSql`:
- * both names, the distance, the similarity, whether the pair is exact, the
- * words it matched on and whether each place claims its item), so it is that
- * pair's and no other: once the pass refreshes the measures or the words, a
- * place is renamed or an item's claim moves, the question is asked again. One
+ * recorded for the pair as the question was built from it, every fact the
+ * question reads as `askedPairSql` builds it, so it is that pair's and no
+ * other: once one of those facts changes, the question is asked again. One
  * row per question; the
  * input tokens of the call the questions went in are shared out over them,
  * so the rows added up are what the calls cost.
@@ -28,8 +26,10 @@ export type PairJudgement = CheckValue<'experience_merge_suggestions', 'judgemen
  * places `a` and `b`: what a judgement is recorded for, and what the card
  * compares a judgement with. Built in SQL on both sides, so the two never
  * differ in how a number is spelled. Every fact the question's sentences read
- * is in the key (#2194): the words the pair matched on and whether each place
- * claims its item, so a pass that fills the words or a claim that moves asks
+ * is in the key (#2194): the words the pair matched on, the rule that found it
+ * and the reach it was asked within (#2125: an outline pair claims no reach),
+ * and whether each place claims its item, so a pass that fills the words or a
+ * claim that moves asks
  * the question again rather than serving the judgement of a question that
  * said something else. The usage count (`jevUsageController.ts`) does not
  * match on it: an answered pair's places have moved on — a *one place* answer
@@ -39,7 +39,7 @@ export type PairJudgement = CheckValue<'experience_merge_suggestions', 'judgemen
 export function askedPairSql(p = 'p', a = 'a', b = 'b'): string {
   return `jsonb_build_object('aName', ${a}.name, 'bName', ${b}.name, 'distanceM', ${p}.distance_m,
                              'similarity', ${p}.name_similarity, 'exact', ${p}.exact,
-                             'matchedWords', ${p}.matched_words,
+                             'matchedWords', ${p}.matched_words, 'foundBy', ${p}.found_by, 'reachM', ${p}.reach_m,
                              'aItemClaimed', ${itemClaimedSql(a)}, 'bItemClaimed', ${itemClaimedSql(b)})`;
 }
 

@@ -47,7 +47,7 @@ interface PairRow {
   distanceM: number;
   similarity: number;
   exact: boolean;
-  foundBy: 'similar' | 'words';
+  foundBy: 'similar' | 'words' | 'outline';
   /** The words a containment stood on, for the words rule (#2194); null before they were recorded. */
   matchedWords: string[] | null;
   reachM: number;
@@ -135,12 +135,17 @@ export function questionFor(anchor: Anchor, pair: PairRow): JevChoiceAsked {
   const sameName = pair.exact ? 'They carry one and the same name and stand within fifty metres. ' : '';
   // A short name inside a long title reads as unlike by trigrams: say why the pair was asked (#1652).
   const within = pair.foundBy === 'words' ? withinWords(pair.matchedWords) : '';
+  // Two places drawn with one outline are asked whatever their names (#2125): say so.
+  const outline = pair.foundBy === 'outline' ? 'The two are drawn with one and the same outline. ' : '';
+  // An outline pair is asked however far apart its pins stand, so no reach is claimed for it.
+  const near = pair.foundBy === 'outline' ? 'Near it' : `Within ${pair.reachM} m of it`;
   return {
     instructions: `The place "${anchor.name}" ${whatItIs(anchor.kinds, anchor.partOf)} and has ${itemWords(anchor.item)}. `
-      + `Within ${pair.reachM} m of it, the place "${pair.otherName}" ${whatItIs(pair.otherKinds, pair.otherPartOf)}, in `
+      + `${near}, the place "${pair.otherName}" `
+      + `${whatItIs(pair.otherKinds, pair.otherPartOf)}, in `
       + `${words(pair.otherCountries, 'no named country')}, and has ${itemWords(pair.otherItem)}; the two stand `
       + `${pair.distanceM} m apart and their names are `
-      + `${Math.round(pair.similarity * 100)} % alike. ${sameName}${within}${items}Each kind lists what it covers under its own `
+      + `${Math.round(pair.similarity * 100)} % alike. ${sameName}${within}${outline}${items}Each kind lists what it covers under its own `
       + 'name, so one building can be a place of worship to one list and an archaeological site or a World Heritage '
       + 'site to another. Are the two one place, two places, or is one part of the other?',
     criteria: CRITERIA,

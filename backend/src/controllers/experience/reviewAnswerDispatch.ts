@@ -357,7 +357,8 @@ async function answerMergeProposals(who: Answerer, answer: Answer): Promise<Outc
   // The sources the row's scope admitted the curator for (`mergeProposalsScope`,
   // through `scopeOfRow`): each pair is held to them on its own.
   const outcome = await answerMergeProposalsOneByOne(
-    experienceId, userId, logRegionId, ids.map(proposalId => ({ proposalId, answer: verdict })), who.scopedSourceIds ?? [],
+    experienceId, { id: userId, role: null }, logRegionId, ids.map(proposalId => ({ proposalId, answer: verdict })),
+    who.scopedSourceIds ?? [],
   );
   const answered = outcome.merged.length + outcome.two + outcome.partOf;
   if (answered === 0) return refused(409, outcome.refused[0]?.error ?? 'No pair could be answered');

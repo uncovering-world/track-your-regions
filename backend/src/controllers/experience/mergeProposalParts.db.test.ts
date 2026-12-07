@@ -115,7 +115,7 @@ describe("a serial site's part proposed as one place with another kind's row (#1
   });
 
   it('makes one place of the two, the part relation moving onto the row that stays', async () => {
-    const outcome = await answerMergeProposalsOneByOne(CATHEDRAL, curatorId, null, [{ proposalId, answer: 'one' }], [4]);
+    const outcome = await answerMergeProposalsOneByOne(CATHEDRAL, { id: curatorId, role: 'curator' }, null, [{ proposalId, answer: 'one' }], [4]);
     expect(outcome.refused).toEqual([]);
     expect(outcome.merged).toHaveLength(1);
     const relation = await pool.query<{ part_id: number }>('SELECT part_id FROM experience_parts WHERE whole_id = $1', [SITE]);

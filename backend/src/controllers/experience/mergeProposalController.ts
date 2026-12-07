@@ -7,10 +7,13 @@
  * catalogue's join runs for a shared item (`mergePlaces`, ADR-0086), the
  * other place folded into this one, the lower id; the merge is undone from the
  * history like any other. *Two places* keeps the pair apart and never
- * proposed again (decision 4). *Part of* records which place is the part on
- * the proposal, for #823, and merges nothing (decision 6). Each answer is one
- * act of the curation log on the place that stays, beside the merged row the
- * merge itself writes.
+ * proposed again (decision 4). *Part of* makes the place named a part of the
+ * other and merges nothing (decision 6, #2125): the curator's word is a record
+ * of the Curators source in the whole, as the card's own *Add a part* writes
+ * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`) and to
+ * the caller's scope over both places, since it changes both. Each answer is
+ * one act of the curation log on the place that stays, beside the merged row
+ * the merge itself writes.
  *
  * Each pair is its own act, behind an advisory lock on the pair: the merge
  * owns its transaction (ADR-0086) and a pair it refuses — both places in one
@@ -25,7 +28,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { MergeProposalsAnswered } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockTwoExperiences } from '../../db/experienceWriter.js';
+import { lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -33,6 +36,8 @@ import type { answerMergeProposalsBodySchema, idParamSchema } from '../../types/
 import { resolveExperienceScope } from './experienceScope.js';
 import { answerMergeProposal, type MergeProposalAnswer } from './mergeProposalAnswers.js';
 import { mergePlaces } from './placeMerge.js';
+import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
+import { addRefusal, holdPartWords, readPair } from './partRecordController.js';
 import { mergeProposalOpenSql, pairMembershipSql } from './reviewQueuePredicates.js';
 
 /** One pair and the answer the curator gives it; `partId` names the part for `part_of`. */
@@ -73,14 +78,28 @@ async function openPair(client: PoolClient, anchorId: number, proposalId: number
   return result.rows[0] ?? null;
 }
 
+/** The part of a pair answered *part of*, `partId`, made one of the other: `makePart` with the pair's locks. */
+function makePairPart(
+  client: PoolClient, pair: OpenPair, locks: { a: LockedExperience; b: LockedExperience }, partId: number, caller: Answerer,
+): ReturnType<typeof makePart> {
+  const part = partId === pair.place_a ? locks.a : locks.b;
+  const whole = partId === pair.place_a ? locks.b : locks.a;
+  return makePart(client, whole, part, caller);
+}
+
 /**
  * Record one answer under both places' locks, with its log row: the pair is
  * read again under the lock, so one answered meanwhile is refused with
  * nothing written. `mergeId` is the merge *one place* ran before this.
  */
 async function recordAnswer(
-  pair: OpenPair, userId: number, logRegionId: number | null, answer: PairAnswer, mergeId: number | null,
+  pair: OpenPair, caller: Answerer, logRegionId: number | null, answer: PairAnswer, mergeId: number | null,
 ): Promise<Refused | null> {
+  const partId = answer.answer === 'part_of' ? answer.partId ?? null : null;
+  if (partId !== null) {
+    const refused = await partScopeRefusal(pair, caller, partId);
+    if (refused) return refused;
+  }
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -91,17 +110,27 @@ async function recordAnswer(
       return { proposalId: pair.id, error: `One of the two places is gone${RELOAD}` };
     }
     const locks = { a: locked.get(pair.place_a)!.lock, b: locked.get(pair.place_b)!.lock };
-    const partId = answer.answer === 'part_of' ? answer.partId ?? null : null;
-    const written = await answerMergeProposal(client, locks, userId, pair.id, answer.answer, partId, mergeId);
+    if (partId !== null && [...locked.values()].some(place => place.mergedInto !== null)) {
+      unusable = await rollbackQuietly(client);
+      return { proposalId: pair.id, error: `One of the two places was merged meanwhile${RELOAD}` };
+    }
+    const made = partId === null ? { recordId: null } : await makePairPart(client, pair, locks, partId, caller);
+    if ('error' in made) {
+      unusable = await rollbackQuietly(client);
+      return { proposalId: pair.id, error: made.error };
+    }
+    const { recordId } = made;
+    const written = await answerMergeProposal(client, locks, caller.id, pair.id, answer.answer, partId, mergeId);
     if (!written) {
       unusable = await rollbackQuietly(client);
       return { proposalId: pair.id, error: `This pair was answered already${RELOAD}` };
     }
     await logCurationAct(client, {
-      experienceId: pair.place_a, curatorId: userId, action: 'merge_proposal_answered', regionId: logRegionId,
+      experienceId: pair.place_a, curatorId: caller.id, action: 'merge_proposal_answered', regionId: logRegionId,
       details: {
         proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: answer.answer,
         ...(partId === null ? {} : { partId }), ...(mergeId === null ? {} : { mergeId }),
+        ...(recordId === null ? {} : { recordId }),
       },
     });
     await client.query('COMMIT');
@@ -115,6 +144,57 @@ async function recordAnswer(
 }
 
 /**
+ * Who answers: the curator, and their role where the answer may be *part of*,
+ * which is held to the caller's scope over both places. The review queue's
+ * batch answers one place or two, never part of, and names no role.
+ */
+interface Answerer {
+  id: number;
+  role: Express.User['role'] | null;
+}
+
+/**
+ * Why the caller may not make one place of the pair a part of the other, or
+ * null: *part of* changes both places, so the caller's scope reaches each as
+ * a place, as the card's *Add a part* asks (`partRecordController.ts`).
+ */
+async function partScopeRefusal(pair: OpenPair, caller: Answerer, partId: number): Promise<Refused | null> {
+  if (caller.role === null) return { proposalId: pair.id, error: 'Answer part of on the place\'s card' };
+  const wholeId = partId === pair.place_a ? pair.place_b : pair.place_a;
+  const [whole, part] = await Promise.all([
+    resolveExperienceScope(caller.id, caller.role, wholeId, 'place'),
+    resolveExperienceScope(caller.id, caller.role, partId, 'place'),
+  ]);
+  if (whole.permitted && part.permitted) return null;
+  return { proposalId: pair.id, error: 'Part of changes both places, and you do not curate both' };
+}
+
+/**
+ * Make `part` a part of `whole` on the curator's word, inside the answer's
+ * transaction and under both places' locks: the key curators' words take in
+ * turn and the region keys the relation's refresh reaches, then the pair read
+ * and held to the rules the card's *Add a part* holds it to (`addRefusal`),
+ * the place's first part made knowingly, since the curator answered *part of*.
+ * A pair standing already writes nothing; a part the curator kept out of the
+ * whole is put back. Answers the record written, or why not.
+ */
+async function makePart(
+  client: PoolClient, whole: LockedExperience, part: LockedExperience, caller: Answerer,
+): Promise<{ recordId: number | null } | { error: string }> {
+  await holdPartWords(client);
+  await client.query('SELECT lock_place_regions(ARRAY[$1::int, $2::int])', [whole.id, part.id]);
+  const state = await readPair(client, whole.id, part.id, { id: caller.id, role: caller.role! });
+  if (state.standing) return { recordId: null };
+  const refusal = addRefusal(state, true);
+  if (refusal) return { error: refusal.error };
+  if (state.curator === 'refused' && state.other_claims > 0) {
+    await withdrawCuratorPartRecord(client, whole, part);
+    return { recordId: null };
+  }
+  return { recordId: await setCuratorPartRecord(client, whole, part, 'admitted', caller.id) };
+}
+
+/**
  * Answer the named pairs of the anchor place, each on its own: *one place*
  * merges first (the merge's own transaction and locks, ADR-0086 decision 6)
  * and records the answer with the merge's id once it stands; the other two
@@ -122,12 +202,12 @@ async function recordAnswer(
  * meanwhile, is reported and the rest go on.
  */
 export async function answerMergeProposalsOneByOne(
-  anchorId: number, userId: number, logRegionId: number | null, answers: readonly PairAnswer[],
+  anchorId: number, caller: Answerer, logRegionId: number | null, answers: readonly PairAnswer[],
   permittedSources: readonly number[],
 ): Promise<MergeProposalsAnswered> {
   const outcome: MergeProposalsAnswered = { experienceId: anchorId, merged: [], two: 0, partOf: 0, refused: [] };
   for (const answer of answers) {
-    const done = await answerOnePair(anchorId, userId, logRegionId, answer, permittedSources);
+    const done = await answerOnePair(anchorId, caller, logRegionId, answer, permittedSources);
     if ('refused' in done) {
       outcome.refused.push(done.refused);
       continue;
@@ -156,14 +236,14 @@ type PairOutcome = { refused: Refused } | { mergeId: number | null; unrecorded?:
  * its own, since the merge and the record are two transactions.
  */
 async function answerOnePair(
-  anchorId: number, userId: number, logRegionId: number | null, answer: PairAnswer, permittedSources: readonly number[],
+  anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer, permittedSources: readonly number[],
 ): Promise<PairOutcome> {
   const client = await pool.connect();
   const key = `merge_proposal:${answer.proposalId}`;
   try {
     await client.query('SELECT pg_advisory_lock(hashtext($1))', [key]);
     try {
-      return await answerLockedPair(client, anchorId, userId, logRegionId, answer, permittedSources);
+      return await answerLockedPair(client, anchorId, caller, logRegionId, answer, permittedSources);
     } finally {
       await client.query('SELECT pg_advisory_unlock(hashtext($1))', [key]).catch(() => undefined);
     }
@@ -174,7 +254,7 @@ async function answerOnePair(
 
 /** The act itself, behind the pair's lock: the scope of this pair, the merge where the answer is *one place*, then the record. */
 async function answerLockedPair(
-  client: PoolClient, anchorId: number, userId: number, logRegionId: number | null, answer: PairAnswer,
+  client: PoolClient, anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer,
   permittedSources: readonly number[],
 ): Promise<PairOutcome> {
   const pair = await openPair(client, anchorId, answer.proposalId);
@@ -192,7 +272,7 @@ async function answerLockedPair(
   let mergeId: number | null = null;
   if (answer.answer === 'one') {
     const merged = await mergePlaces({
-      survivorId: pair.place_a, foldedId: pair.place_b, mergedBy: userId, reason: 'curator', detail: { proposalId: pair.id },
+      survivorId: pair.place_a, foldedId: pair.place_b, mergedBy: caller.id, reason: 'curator', detail: { proposalId: pair.id },
     });
     if (merged.refusal) return { refused: { proposalId: pair.id, error: merged.refusal.error } };
     mergeId = merged.result!.mergeId;
@@ -203,7 +283,7 @@ async function answerLockedPair(
   // failure in the write — travels beside it as a note rather than turning a
   // merge that happened into a refusal that says nothing did.
   try {
-    const refused = await recordAnswer(pair, userId, logRegionId, answer, mergeId);
+    const refused = await recordAnswer(pair, caller, logRegionId, answer, mergeId);
     if (!refused) return { mergeId };
     if (mergeId === null) return { refused };
     console.warn('[Merge proposals] Pair %d merged as merge %d, but the answer was not recorded: %s', pair.id, mergeId, refused.error);
@@ -293,7 +373,9 @@ export async function answerMergeProposals(
   const { permitted, logRegionId, found, sourceIds } = await mergeProposalsScope(caller.id, caller.role, id);
   if (!found) throw notFound('Experience not found');
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
-  const outcome = await answerMergeProposalsOneByOne(id, caller.id, logRegionId, body.answers, sourceIds);
+  const outcome = await answerMergeProposalsOneByOne(
+    id, { id: caller.id, role: caller.role }, logRegionId, body.answers, sourceIds,
+  );
   // Every pair refused and none written is the request refused, with the first reason.
   if (outcome.merged.length === 0 && outcome.two === 0 && outcome.partOf === 0 && outcome.refused.length > 0) {
     throw new Refusal(409, { error: outcome.refused[0].error, refused: outcome.refused });
