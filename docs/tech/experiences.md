@@ -8452,7 +8452,9 @@ The by-region read answers the sections beside the list, as `noLonger`, from a s
 their own (`noLongerQuery`, `controllers/experience/noLongerSection.ts`): one row per membership,
 in the list's row shape, under the section's kind, with its mark (`noLongerMarkSql`). The mark
 says what ended — the place itself, its standing in the kind, or its listing, in that order — the
-end of the last such period to its precision, how it ended where a standing period says, whether
+end of the last such period to its precision, how it ended where a standing period says (and, on a
+listing, whether the list struck it off or another entry took it in, `LISTING_ENDINGS` in
+`@tyr/shared/lifetime`: Château de Chambord reads "Merged in 2000", never "Delisted", #2838), whether
 the kind's list is kept outside the catalogue (the section's heading), and `tickable`: a place gone
 before 1900 takes no visit (`FIRST_VISIT_YEAR` in `@tyr/shared/visits`, which the web's words
 read too; ADR-0225 decision 44; Old St. Peter's Basilica, which stood until 1505). `total` counts the list alone. The location batch holds the sections' points too, so opening
