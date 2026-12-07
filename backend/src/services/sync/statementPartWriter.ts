@@ -28,25 +28,31 @@ export interface StatementPart {
  * of Wikidata part-of statements in the whole, keyed by the statement, which
  * makes the part (`parts_follow_records()`): the Roland's P361 makes it a part
  * of the Town Hall and Roland on the Marketplace of Bremen. Inside the drain's
- * transaction, as a run writes its records, holding no place's lock. A pair
- * the curator rules keep apart gets no record, as the card refuses the same
- * word (`addRefusal`): a loop, where the whole is already below the part, and
- * a whole another place was merged into, since a place made of parts is never
- * merged (ADR-0203). Answers how many records it wrote.
+ * batch transaction, as a run writes its records, holding no place's lock. A
+ * pair the curator rules keep apart gets no record, as the card refuses the
+ * same word (`addRefusal`): a loop, where the whole is already below the part,
+ * and a whole another place was merged into, since a place made of parts is
+ * never merged (ADR-0203). One statement per pair, in the order given, so a
+ * pair is held to the parts the pairs before it made: a part follows its
+ * record when the statement that wrote it ends, and three statements that
+ * close a loop between them (A holds B, B holds C, C holds A) write the first
+ * two and not the third (#2842). Answers how many records it wrote.
  */
 export async function writeStatementPartRecords(client: PoolClient, pairs: readonly StatementPart[]): Promise<number> {
-  if (pairs.length === 0) return 0;
-  const written = await client.query(
-    `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
-     SELECT said.part_id, said.whole_id, ${STATEMENT_SOURCE_ID}, said.statement_id
-       FROM unnest($1::int[], $2::int[], $3::text[]) AS said(whole_id, part_id, statement_id)
-      WHERE source_id_fits_scheme('wikidata-statement', said.statement_id)
-        AND NOT said.part_id IN (SELECT up.place_id FROM place_ancestors(ARRAY[said.whole_id]) AS up(place_id))
-        AND NOT EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = said.whole_id AND m.undone_at IS NULL)
-     ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING`,
-    [pairs.map(pair => pair.wholeId), pairs.map(pair => pair.partId), pairs.map(pair => pair.statementId)],
-  );
-  return written.rowCount ?? 0;
+  let written = 0;
+  for (const pair of pairs) {
+    const one = await client.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
+       SELECT $2::int, $1::int, ${STATEMENT_SOURCE_ID}, $3::text
+        WHERE source_id_fits_scheme('wikidata-statement', $3::text)
+          AND NOT $2::int IN (SELECT up.place_id FROM place_ancestors(ARRAY[$1::int]) AS up(place_id))
+          AND NOT EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1::int AND m.undone_at IS NULL)
+       ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING`,
+      [pair.wholeId, pair.partId, pair.statementId],
+    );
+    written += one.rowCount ?? 0;
+  }
+  return written;
 }
 
 /**
