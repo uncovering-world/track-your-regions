@@ -23,7 +23,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from './index.js';
 import { claimedSql } from './claims.js';
-import { lockExperience, lockPartsAndRegionKeys } from './experienceWriter.js';
+import { holdPairingShared, lockExperience, lockPartsAndRegionKeys } from './experienceWriter.js';
 import { reopenDropped } from './listingWriter.js';
 import { MEMBERSHIPS } from './membership.js';
 
@@ -83,6 +83,8 @@ export async function writeCasts(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const work = await lockExperience(client, workId);
     if (!work) {
       await client.query('ROLLBACK');

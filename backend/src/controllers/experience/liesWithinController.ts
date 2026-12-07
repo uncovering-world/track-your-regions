@@ -20,7 +20,7 @@
 import type { z } from 'zod/v4';
 import type { LiesWithinRefused } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockTwoExperiences } from '../../db/experienceWriter.js';
+import { holdPairingShared, lockTwoExperiences } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { liesWithinParamsSchema } from '../../types/index.js';
@@ -49,6 +49,8 @@ export async function refuseLiesWithinAnswer(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const refuse = async (status: number, error: string): Promise<never> => {
       unusable = await rollbackQuietly(client);
       throw new Refusal(status, { error });

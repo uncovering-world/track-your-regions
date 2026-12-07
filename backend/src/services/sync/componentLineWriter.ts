@@ -54,7 +54,7 @@ import { approximateReasons, type ApproximateReason } from '@tyr/shared/precisio
 import { tidyLabel } from '@tyr/shared/labels';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
-import { lockExperience, lockPartsAndRegionKeys, type LockedExperience } from '../../db/experienceWriter.js';
+import { holdPairingShared, lockExperience, lockPartsAndRegionKeys, type LockedExperience } from '../../db/experienceWriter.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import {
@@ -391,6 +391,8 @@ export async function writeComponentLines(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     // The site, then its parts and the region keys their triggers take: the
     // order every writer of a whole follows (ADR-0206 decision 8).
     const site = await lockExperience(client, siteId);

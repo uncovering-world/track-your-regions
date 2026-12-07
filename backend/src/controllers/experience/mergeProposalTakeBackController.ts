@@ -24,7 +24,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { MergeProposalTakenBack } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
+import { holdPairingShared, lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -76,6 +76,11 @@ export async function takeBackMergeProposalAnswer(
     // The pair's own lock first, as an answer takes it: a take-back and an
     // answer of one pair serialise rather than one overwriting the other.
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`merge_proposal:${pair.id}`]);
+    // Then the pairing key, shared, before the objects and any mark: a drain's
+    // batch and the take-back never overlap (`PAIRING_LOCK`). After the pair's
+    // key, which an answer holds across two transactions and the drain never
+    // waits on, so a take-back never holds the pairing key while it waits.
+    await holdPairingShared(client);
     const locked = await lockTwoExperiences(client, pair.place_a, pair.place_b);
     if (!locked) return await refuse(404, `One of the two places is gone${RELOAD}`);
     const locks = { a: locked.get(pair.place_a)!.lock, b: locked.get(pair.place_b)!.lock };

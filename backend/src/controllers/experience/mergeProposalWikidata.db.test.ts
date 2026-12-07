@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { STATEMENT_SOURCE_ID } from '../../db/membership.js';
 
 /**
  * The pass answering a near pair "part of" off Wikidata (#1991, ADR-0150),
@@ -20,11 +21,13 @@ import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 const ISLAND = { lat: -2.0, lon: -171.0 };
 const P = {
   site: 9750, district: 9751, square: 9752, squareTwin: 9753, abbey: 9754, abbeyTwin: 9755, fort: 9756, fortTwin: 9757,
+  lighthouse: 928431, harbour: 928432, crane: 928433,
 } as const;
 const ALL = Object.values(P);
 const ITEM: Record<number, string> = {
   [P.site]: 'Q9750003', [P.district]: 'Q9751003', [P.square]: 'Q9752003', [P.squareTwin]: 'Q9753003',
   [P.abbey]: 'Q9754003', [P.abbeyTwin]: 'Q9755003', [P.fort]: 'Q9756003', [P.fortTwin]: 'Q9757003',
+  [P.lighthouse]: 'Q928431003', [P.harbour]: 'Q928432003', [P.crane]: 'Q928433003',
 };
 const ITEMS = Object.values(ITEM);
 const ADMIN = '00000000-0000-4000-8000-000000009750';
@@ -140,6 +143,42 @@ describe('a near pair Wikidata answers part of (#1991)', () => {
     await pool.query('INSERT INTO experience_pairing_due (experience_id) VALUES ($1) ON CONFLICT DO NOTHING', [P.abbey]);
     await drainPairing();
     expect(await pairOf(P.abbey)).toMatchObject({ answer: 'two', answered_by: adminId, answered_by_catalogue: false });
+  });
+});
+
+describe('a whole whose parts fall in different batches of the drain (#2842)', () => {
+  it('gets each part Wikidata names, as one transaction over every place gave it', async () => {
+    // The harbour holds the lighthouse and the crane, each item stating P361 "part of" the harbour's.
+    // One place a batch, the lighthouse's batch comes first: had it written the harbour's part before the
+    // crane's batch looked for its pairs, the harbour would have been out of pairing, and the crane no part.
+    await place(P.lighthouse, 'Fixture Harbour Lighthouse', 'Places of worship', east(40000));
+    await place(P.harbour, 'Fixture Harbour', 'Archaeology', east(40100));
+    await place(P.crane, 'Fixture Harbour Crane', 'Places of worship', east(40200));
+    // Statement ids of Wikidata's shape, which a part's record is keyed by (`source_id_fits_scheme`).
+    for (const [part, n] of [[P.lighthouse, 1], [P.crane, 2]] as const) {
+      await pool.query(
+        `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item)
+         VALUES ($1, 'P361', $1 || '$c0ffee00-0000-4000-8000-00000092843' || $3::int, 0, $2)`,
+        [ITEM[part], ITEM[P.harbour], n],
+      );
+    }
+
+    expect(await drainPairing(1)).not.toBeNull();
+
+    // Both pairs answered part of, and each statement's record written in the harbour.
+    const answers = await pool.query<{ place_a: number; place_b: number; answer: string | null }>(
+      'SELECT place_a, place_b, answer FROM experience_merge_proposals WHERE place_b = $1 OR place_a = $1 ORDER BY place_a',
+      [P.harbour],
+    );
+    expect(answers.rows).toEqual([
+      { place_a: P.lighthouse, place_b: P.harbour, answer: 'part_of' },
+      { place_a: P.harbour, place_b: P.crane, answer: 'part_of' },
+    ]);
+    const records = await pool.query<{ experience_id: number }>(
+      `SELECT experience_id FROM source_records WHERE source_id = $1 AND whole_id = $2 ORDER BY experience_id`,
+      [STATEMENT_SOURCE_ID, P.harbour],
+    );
+    expect(records.rows.map(row => row.experience_id)).toEqual([P.lighthouse, P.crane]);
   });
 });
 

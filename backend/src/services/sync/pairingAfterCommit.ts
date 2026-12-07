@@ -6,9 +6,9 @@
  *
  * One drain at a time from here, and never one left behind: an answer that
  * arrives while a drain runs asks for one more, which starts when that one
- * ends and pairs whatever was marked meanwhile. The drain itself still holds
- * the pairing rule's row for its transaction (`drainPairing`), so this one, a
- * run's and the periodic one never pair at the same time.
+ * ends and pairs whatever was marked meanwhile. The drain itself holds its own
+ * session key across its batches (`drainPairing`), so this one, a run's and
+ * the periodic one never pair at the same time.
  *
  * A reader of what the drain writes — the review queue's near pairs — waits
  * for it first (`pairingSettled`), so a place an answer marked is paired

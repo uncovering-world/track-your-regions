@@ -93,7 +93,9 @@ import {
 import { tidiedParams } from './upsertParamsTidy.js';
 import { distanceMeters, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { shortMovePassesSql } from '../../db/shortMove.js';
-import { lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience } from '../../db/experienceWriter.js';
+import {
+  holdPairingShared, lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience,
+} from '../../db/experienceWriter.js';
 import { heldPeriodsOf } from '../../db/placePeriodsWriter.js';
 import {
   decideLifetime, newPlaceGate, storedPlaceGate, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeView,
@@ -936,7 +938,12 @@ async function writeUnderLock(
   lifetime: LifetimeView | undefined,
 ): Promise<UpsertOutcome> {
   const syncLogId = options.syncLogId ?? null;
-  // The lock first, in a statement of its own — the mode every curator write
+  // The pairing key, shared, before the place's lock: the write marks the place
+  // for pairing and its triggers take region keys, which a drain's batch holds
+  // the other way round, and a deadlock would cost the run this item until its
+  // next pass (`PAIRING_LOCK`).
+  await holdPairingShared(client);
+  // The place's lock next, in a statement of its own — the mode every curator write
   // takes on the same row. A place the run has not created yet locks nothing
   // and holds nothing: the insert writes every column.
   const locked = await lockSourcedExperience(client, sent.sourceId, sent.externalId)

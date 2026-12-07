@@ -28,7 +28,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { MergeProposalsAnswered } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
+import { holdPairingShared, lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -104,6 +104,8 @@ async function recordAnswer(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
+    // The pairing key first, shared: a drain's batch and this write never overlap (`PAIRING_LOCK`).
+    await holdPairingShared(client);
     const locked = await lockTwoExperiences(client, pair.place_a, pair.place_b);
     if (!locked) {
       unusable = await rollbackQuietly(client);
