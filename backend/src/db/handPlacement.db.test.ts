@@ -8,8 +8,9 @@ import { assignExperienceToRegion } from '../controllers/experience/curationRegi
 import { answerHandPlacement, queryHandPlacements } from '../controllers/experience/handPlacements.js';
 import { flattenSubregion } from '../controllers/worldView/regionMemberOperations.js';
 import { deleteRegion, updateRegion } from '../controllers/worldView/regionCrud.js';
-import { mergeChildIntoParent, removeRegionFromImport } from '../controllers/admin/wvImportTreeOpsController.js';
+import { dismissChildren, mergeChildIntoParent, removeRegionFromImport } from '../controllers/admin/wvImportTreeOpsController.js';
 import { smartFlatten } from '../controllers/admin/wvImportFlattenController.js';
+import { undoLastOperation } from '../controllers/admin/wvImportHierarchyController.js';
 
 /**
  * A placement made by a person moves with its region (#2652, ADR-0219
@@ -809,12 +810,12 @@ describe('what the question shows and who may answer it (#2652, review round 8)'
   });
 });
 
-describe('a hand placement and a region edit of another view, at once (#2833)', () => {
-  /** Whether `work` settles within `ms`: a writer waiting for a lock does not. */
-  async function settlesWithin(work: Promise<unknown>, ms: number): Promise<boolean> {
-    return Promise.race([work.then(() => true, () => true), new Promise<boolean>((done) => setTimeout(() => done(false), ms))]);
-  }
+/** Whether `work` settles within `ms`: a writer waiting for a lock does not. */
+async function settlesWithin(work: Promise<unknown>, ms: number): Promise<boolean> {
+  return Promise.race([work.then(() => true, () => true), new Promise<boolean>((done) => setTimeout(() => done(false), ms))]);
+}
 
+describe('a hand placement and a region edit of another view, at once (#2833)', () => {
   /** The editor's move of Senegambia from West Africa to Africa, locked and then moved with its relist, in `tx`. */
   async function moveSenegambia(tx: RegionTx): Promise<void> {
     await lockRegion(tx, V.SENEGAMBIA, 'id');
@@ -902,6 +903,70 @@ describe('a hand placement and a region edit of another view, at once (#2833)', 
     await placing;
     // No Wikivoyage region holds the Administrative Senegal any more.
     expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([]);
+  });
+});
+
+describe("an import's undo lists a hand-placed record again where the regions back put it (#2836)", () => {
+  /** Where the admin panel's full placement lists the record in the Wikivoyage view, the regions as they stand. */
+  async function afterFullPlacement(id: number): Promise<number[]> {
+    await pool.query('SELECT refresh_place_named_regions(NULL)');
+    return regionIds(id, VOYAGE);
+  }
+
+  it('lists a record placed in the Administrative Toscana as before a smart flatten undone', async () => {
+    // Central Italy's one child holds the northern half of Toscana; the flatten gives it all of Toscana.
+    await pool.query('DELETE FROM region_members WHERE region_id = $1', [V.TUSCANY]);
+    await regions(VOYAGE, [[8250, 'Central Italy', V.ITALY, []], [8251, 'Toscana north', 8250, []]]);
+    await pool.query(
+      `INSERT INTO region_members (region_id, division_id, custom_geom) VALUES ($1, $2, ${box(10, 43.5, 12, 44)})`, [8251, D.TOSCANA],
+    );
+    await place(KORA, A.TOSCANA);
+    await smartFlatten({ params: { worldViewId: VOYAGE }, body: { regionId: 8250 }, caller });
+    expect(await regionIds(KORA, VOYAGE)).toEqual([V.ITALY, 8250]);
+
+    await undoLastOperation({ params: { worldViewId: VOYAGE } });
+    expect(await regionIds(KORA, VOYAGE)).toEqual(await afterFullPlacement(KORA));
+    expect(await regionIds(KORA, VOYAGE)).not.toEqual([V.ITALY, 8250]);
+  });
+
+  it('lists a record placed in the Administrative Senegal in the Wikivoyage Senegal again once its dismissal is undone', async () => {
+    await place(THIEBOUDIENNE, A.SENEGAL);
+    const before = await regionIds(THIEBOUDIENNE, VOYAGE);
+    expect(before).toContain(V.SENEGAL);
+    await dismissChildren({ params: { worldViewId: VOYAGE }, body: { regionId: V.SENEGAMBIA }, caller });
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).not.toContain(V.SENEGAL);
+
+    await undoLastOperation({ params: { worldViewId: VOYAGE } });
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual(before);
+    expect(await afterFullPlacement(THIEBOUDIENNE)).toEqual(before);
+  });
+
+  it('waits for a placement open in another view before it lists again, so the placement counts the regions back', async () => {
+    await dismissChildren({ params: { worldViewId: VOYAGE }, body: { regionId: V.SENEGAMBIA }, caller });
+    const placing = await pool.connect();
+    let committed = false;
+    let undoing: Promise<unknown> = Promise.resolve();
+    try {
+      // A placement in the Administrative Senegal, open on its own connection, as assignExperienceToRegion writes it.
+      await placing.query('BEGIN');
+      await shareViewTrees(placing);
+      await placing.query(
+        "INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, listing) VALUES ($1, $2, 'manual', $3, 'offered')",
+        [THIEBOUDIENNE, A.SENEGAL, caller.id],
+      );
+      await placing.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [THIEBOUDIENNE]);
+      undoing = undoLastOperation({ params: { worldViewId: VOYAGE } });
+      // The undo holds its view's tree before anything else, so it waits for the placement.
+      expect(await settlesWithin(undoing, 300)).toBe(false);
+      await placing.query('COMMIT');
+      committed = true;
+      await undoing;
+    } finally {
+      if (!committed) await placing.query('ROLLBACK').then(() => undoing.catch(() => undefined));
+      placing.release();
+    }
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toContain(V.SENEGAL);
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual(await afterFullPlacement(THIEBOUDIENNE));
   });
 });
 

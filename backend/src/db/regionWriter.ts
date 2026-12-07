@@ -244,6 +244,42 @@ export async function restoreRegions(
 }
 
 /**
+ * List again, once an undo has given `regionId` back its regions or its
+ * members, the places whose listing in another view it changes (ADR-0219
+ * decision 7, #2836): those placed by hand in it, in a region under it or one
+ * above it, those another view's hand placement lists there, and those another
+ * view's hand placement puts on its bricks or on `divisions` (the members it
+ * held before the undo). A place a curator is asked about keeps its listings
+ * until the answer, as after the edit (`refresh_place_named_regions()`).
+ */
+export async function relistAfterRestore(tx: RegionTx, regionId: number, divisions: readonly number[] = []): Promise<void> {
+  const listed = await tx.query<{ places: number[] }>(`
+    WITH RECURSIVE around (id) AS (
+      SELECT $1::int
+      UNION
+      SELECT r.parent_region_id FROM regions r JOIN around a ON r.id = a.id WHERE r.parent_region_id IS NOT NULL),
+    branch (id) AS (
+      SELECT $1::int
+      UNION
+      SELECT r.id FROM regions r JOIN branch b ON r.parent_region_id = b.id),
+    touched (id) AS (SELECT id FROM around UNION SELECT id FROM branch)
+    SELECT ARRAY(
+      SELECT er.experience_id FROM experience_regions er
+       WHERE er.assignment_type = 'manual' AND er.region_id IN (SELECT id FROM touched)
+      UNION
+      SELECT esr.experience_id FROM experience_shape_regions esr
+       WHERE esr.basis = 'named' AND esr.region_id IN (SELECT id FROM touched)
+      UNION
+      SELECT unnest(hand_placed_over(
+        ARRAY(SELECT b.division_id FROM region_bricks(ARRAY[$1::int]) b) || $2::int[],
+        (SELECT r.world_view_id FROM regions r WHERE r.id = $1)))
+      ORDER BY 1) AS places
+  `, [regionId, divisions]);
+  const places = listed.rows[0]?.places ?? [];
+  if (places.length > 0) await tx.query('SELECT refresh_place_named_regions($1::int[])', [places]);
+}
+
+/**
  * The rows in an order where each one's parent, when it is among them, comes
  * first. A parent outside the set is taken to exist already.
  */
