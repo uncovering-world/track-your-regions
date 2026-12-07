@@ -13,8 +13,10 @@
  * it.
  *
  * Scoped to both places: the no changes the inner place's card and the outer
- * one's list, so the caller's scope reaches each as a place. The act is one
- * row of the lower id's history, where the history's take-back finds the pair.
+ * one's list, so the caller's scope reaches each as a place (`notWithinScope`,
+ * which the card's read asks too, so it offers the no only where it would be
+ * taken, #2842). The act is one row of the lower id's history, where the
+ * history's take-back finds the pair.
  */
 
 import type { z } from 'zod/v4';
@@ -29,6 +31,22 @@ import { refuseLiesWithin } from './mergeProposalAnswers.js';
 
 const RELOAD = ' Reload the card to see where it stands.';
 
+/** The caller's scope over a place, as `resolveExperienceScope` answers it. */
+type Scope = Awaited<ReturnType<typeof resolveExperienceScope>>;
+
+/**
+ * Whether the caller may say the place `innerId` is not within `outerId`, and
+ * the scope over each: the no changes both places, so the caller's scope
+ * reaches each as a place.
+ */
+export async function notWithinScope(
+  caller: Pick<Express.User, 'id' | 'role'>, innerId: number, outerId: number,
+): Promise<{ permitted: boolean; inner: Scope; outer: Scope }> {
+  const [inner, outer] = await Promise.all([innerId, outerId].map(place =>
+    resolveExperienceScope(caller.id, caller.role, place, 'place')));
+  return { permitted: inner.permitted && outer.permitted, inner, outer };
+}
+
 export async function refuseLiesWithinAnswer(
   { params: { id: innerId, outerId }, caller }: { params: z.output<typeof liesWithinParamsSchema>; caller: Express.User },
 ): Promise<LiesWithinRefused> {
@@ -37,13 +55,12 @@ export async function refuseLiesWithinAnswer(
     'SELECT id, name FROM experiences WHERE id = ANY($1::int[])', [[innerId, outerId]],
   );
   if (found.rows.length < 2) throw notFound('Place not found');
-  const scopes = await Promise.all([innerId, outerId].map(place =>
-    resolveExperienceScope(caller.id, caller.role, place, 'place')));
-  if (!scopes.every(scope => scope.permitted)) {
+  const scope = await notWithinScope(caller, innerId, outerId);
+  if (!scope.permitted) {
     throw createError('Saying a place is not within another changes both places, and you do not curate both', 403);
   }
   const placeA = Math.min(innerId, outerId);
-  const logRegionId = scopes[innerId === placeA ? 0 : 1].logRegionId;
+  const logRegionId = (innerId === placeA ? scope.inner : scope.outer).logRegionId;
 
   const client = await pool.connect();
   let unusable: Error | undefined;

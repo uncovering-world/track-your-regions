@@ -3253,6 +3253,8 @@ export type ExperienceDetailLiesWithinItem = {
   kind_id: number | null;
   /** The regions a link to it is built from (ADR-0042). */
   regions: ExperienceRegionRef[];
+  /** Whether the caller may say the place is not within it (POST /api/experiences/{id}/lies-within/{outerId}/refuse): a curator whose scope reaches both places, or an admin (#2842). False for everyone else. */
+  may_refuse: boolean;
 };
 
 export type ExperienceDetailHoldsWithinItem = {

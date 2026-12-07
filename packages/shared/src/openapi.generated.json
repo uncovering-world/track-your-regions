@@ -29163,6 +29163,10 @@
                     "$ref": "#/components/schemas/ExperienceRegionRef"
                   },
                   "description": "The regions a link to it is built from (ADR-0042)."
+                },
+                "may_refuse": {
+                  "type": "boolean",
+                  "description": "Whether the caller may say the place is not within it (POST /api/experiences/{id}/lies-within/{outerId}/refuse): a curator whose scope reaches both places, or an admin (#2842). False for everyone else."
                 }
               },
               "required": [
@@ -29171,7 +29175,8 @@
                 "square",
                 "basis",
                 "kind_id",
-                "regions"
+                "regions",
+                "may_refuse"
               ],
               "additionalProperties": false
             },
