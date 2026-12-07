@@ -1172,7 +1172,9 @@ the question of geometry leave (`experience_pairing_due`), and at once by a cura
 
 **A curator says no to a pair on the inner place's card** (`POST
 /api/experiences/:id/lies-within/:outerId/refuse`, `liesWithinController.ts`): *Not on it* under
-"Stands on Palace Square", *Not within it* under any other. The no is the pair's answer *two
+"Stands on Palace Square", *Not within it* under any other, shown only where the caller's scope
+reaches both places (`notWithinScope`, which the endpoint and the card's read both ask; each
+`lies_within` entry carries it as `may_refuse`, #2842). The no is the pair's answer *two
 places*, found by `within` (`refuseLiesWithin`, `mergeProposalAnswers.ts`), written under both
 places' locks in the scope of both, logged on the lower id's history ("Palace Square: this place
 is not within it"), and the pair is derived again in the same transaction. Taken back from the
@@ -1199,7 +1201,9 @@ Roland's item states that it is part of (`P361`) the Town Hall and Roland on the
 Bremen, whose item says it has (`P527`) the Town Hall and the Roland, so the Roland is a part of
 the marketplace. A curator's *part of* writes a Curators record the same way. No record is written
 that would close a loop or names a whole another place was merged into, since a place made of parts
-is never merged (ADR-0203). Such a part makes "Part of X" on its card, and a visit to it visits the
+is never merged (ADR-0203). The records of a batch are written one statement each, so each is held
+to the parts the ones before it made: three statements that hold each other round (A holds B, B
+holds C, C holds A) write the first two and not the third (#2842). Such a part makes "Part of X" on its card, and a visit to it visits the
 whole. The whole reads no count, since no list names its parts in full (`listedWholeSql`,
 `part_of.listed`), and a claim alone never takes its point the way a listed component does: it
 loses its point only as any whole does, where its parts lie more than a kilometre apart and no
@@ -10471,8 +10475,8 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   on the development catalogue on 2026-12-02, where filtering the whole pass read 87,000 near
   pairs to keep a handful). The prefilter box is as wide as the widest reach from either point,
   so a pair read from one place is the pair read from the other, and the whole pass is the same
-  statement over every place, reading each pair from its lower id; `mergeProposalFinder.db.test.ts`
-  holds the two to the same pairs on a fixture of near twins. It runs as the last of a real
+  statement over every place in batches by id; `mergeProposalFinder.db.test.ts` holds it to the
+  statement over every place at once on a fixture of near twins. It runs as the last of a real
   run's after-steps (`afterRun.ts`, #1805), once for the pass; after a curator's publish
   (`publishExperience`), an override (`overrideAdmission`), a batch publish, a crowding answer and
   the review queue's batch answer, once after the loop, off the request (`pairAfterCommit`,
@@ -10482,14 +10486,40 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   the list (`getReviewQueue`) and the map (`getReviewQueueMap`), wait for that drain first
   (`pairingSettled`), so a place an answer marked is paired before the queue is read again. And at the backend's startup and every five minutes (`index.ts`), which
   reaches what no run or publish drained — a curator's edit, a merge or its undo, a separation, a
-  drain a restart cut short. One drain at a time: it holds `experience_pairing_rule`'s row. A mark a writer still holds uncommitted is
-  skipped (`SKIP LOCKED`) and stays for the next drain, which pairs the place as the writer left
-  it; a writer marking an existing mark locks it (`ON CONFLICT DO UPDATE`), so a drain never
-  deletes a mark whose change it cannot yet see. A failure rolls the marks back and is logged,
-  never undoing the run or the publish.
+  drain a restart cut short. It drains in rounds: the marked places, the parts of the wholes among
+  them added, until a round finds no mark, since a round's own writes mark places, which the next
+  one pairs. A round takes each step over all its places before the next, so every pair of the
+  round is found before any part is written, since a part takes its whole out of the pairs a batch looks for:
+  their pairs, Wikidata's answers, the parts those name, then what lies within what and the marks
+  cleared, each step in batches of up to `PAIRING_BATCH` places, each its own transaction. A mark
+  is cleared only as the round found it, so one a writer set again since stays. Each batch takes the
+  pairing key (`PAIRING_LOCK`, `db/locks.ts`, #2842) as its first statement, and every writer
+  that could close a cycle with one takes it shared as the first of its own
+  (`holdPairingShared`): a curator's answer to a pair, its take-back and a no to lying within, and
+  the writers that take region keys before they write a record in a whole (a word on a part, a
+  list line moved, a merge and its undo, a separation, the World Heritage line writer, the cast
+  writer), and a run's upsert, one item at a time, so a run never loses an item to a deadlock
+  with a batch; a merge shares every view's tree before it (`VIEW_TREE_LOCK`, #2833), which stays the
+  outermost lock on every path. A take-back takes the pair's own key (`merge_proposal:<id>`) before
+  the shared one, since an answer holds that key across two transactions and the drain only tries it
+  (`pg_try_advisory_xact_lock`), never waiting on it. A curator's edit and a publish do not take the
+  key: their region keys come only from the triggers of the statement that marks, and where one
+  still meets a batch in a cycle Postgres aborts one side, the batch to be redone by the next drain
+  or the curator's write to be given again. A batch holds the pairs, marks and region keys it writes to its commit while a take-back holds
+  the pair's row and marks both places, so without the key each waited on the other; under it
+  they take turns, and a take-back that starts during a batch waits for it and withdraws the part
+  it wrote. The key is held one batch at a time, never across the drain, so a curator's answer
+  waits for one batch at most, and a whole pass after a change of the rule never holds it for
+  the hours the pass takes. One drain at a time: a drain holds its own session key across its
+  batches (`(PAIRING_LOCK, 1)`), and a second waits for it. A mark a writer still holds
+  uncommitted is skipped (`SKIP LOCKED`) and stays for the next drain, which pairs the place as
+  the writer left it. A failed batch rolls back and is logged, never undoing the run, the publish
+  or an earlier batch, and the marks the round had not cleared stay for the next drain.
 - **The rule's version.** `PAIRING_RULE_VERSION` names the rule, and `experience_pairing_rule`
   records the version the stored proposals were found under. The first drain that finds them
-  different runs the pass over the whole catalogue and records the new one; migration 169 stores
+  different runs the pass over the whole catalogue as one round, each step in batches of places
+  by id, and records the new one once the round has committed, so a pass cut short is begun again by the next
+  drain; migration 169 stores
   0, so every database gets the current rule's pairs — ADR-0120's included — once. A change to
   the reach, a threshold, the word list or a name the rule reads raises the constant.
 
