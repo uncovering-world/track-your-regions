@@ -9,6 +9,7 @@
  * `ENDING_WORDS` (`@tyr/shared/lifetime`), the one list both sides read.
  */
 
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import { kindNoun } from '../../utils/experienceTypes';
@@ -46,6 +47,34 @@ const yearOf = (date: EndDate): EndDate => (date.span ? date : { ...date, month:
 /** What one place of the kind is called: "an art museum", or the kind's name where it has no noun. */
 const asWhat = (kindId: number, kindName: string): string => kindNoun(kindId) ?? kindName;
 
+/** How a standing ended, where the mark is one: a listing's ending is no standing's (#2838). */
+function standingEnding(ending: NoLongerMark['ending']): PlaceEnding | null {
+  return ending === null || ending === 'delisted' || ending === 'dropped' ? null : ending;
+}
+
+/**
+ * The mark of a listing that ended: struck off its list (Liverpool, "Delisted
+ * in 2021"), or taken into another entry (#2838): Château de Chambord has been
+ * listed as part of the Loire Valley since 2000, "Merged in 2000". Only a list
+ * kept outside the catalogue ends a listing *dropped* for that reason; on any
+ * other kind a curator's removal ends it *dropped* too (`closeListing`), which
+ * says nothing of another entry, so it keeps the struck-off words.
+ */
+function listingWords(mark: NoLongerMark, kindId: number): { label: string; title: string } {
+  const { until } = mark;
+  const heritage = kindId === WORLD_HERITAGE_KIND_ID;
+  if (mark.ending === 'dropped' && mark.kept_outside) {
+    const who = heritage ? 'UNESCO has listed it as part of another site' : 'Its list has named it under another entry';
+    return until
+      ? { label: `Merged ${whenWords(yearOf(until))}`, title: `${who} since ${until.circa ? 'around ' : ''}${dateWords(until)}.` }
+      : { label: 'Merged', title: `${who}. The date is not known.` };
+  }
+  const who = heritage ? 'UNESCO delisted it' : 'Its list struck it off';
+  return until
+    ? { label: `Delisted ${whenWords(yearOf(until))}`, title: `${who} ${whenWords(until)}.` }
+    : { label: 'Delisted', title: `${who}. The date is not known.` };
+}
+
 /**
  * The mark of a place in its kind's section, as its chip reads it (to the
  * year) and as its tooltip says it (to its precision).
@@ -54,21 +83,17 @@ export function noLongerWords(
   mark: NoLongerMark, kindId: number, kindName: string,
 ): { label: string; title: string } {
   const { until } = mark;
-  if (mark.cause === 'delisted') {
-    const who = kindId === WORLD_HERITAGE_KIND_ID ? 'UNESCO delisted it' : 'Its list struck it off';
-    return until
-      ? { label: `Delisted ${whenWords(yearOf(until))}`, title: `${who} ${whenWords(until)}.` }
-      : { label: 'Delisted', title: `${who}. The date is not known.` };
-  }
+  if (mark.cause === 'delisted') return listingWords(mark, kindId);
+  const ending = standingEnding(mark.ending);
   if (mark.cause === 'kind') {
-    const word = endingWord(mark.ending ?? 'closed');
+    const word = endingWord(ending ?? 'closed');
     const as = asWhat(kindId, kindName);
     return until
       ? { label: `${word} ${whenWords(yearOf(until))}`, title: `${word} as ${as} ${whenWords(until)}.` }
       : { label: word, title: `${word} as ${as}. The date is not known.` };
   }
-  if (mark.ending) {
-    const word = endingWord(mark.ending);
+  if (ending) {
+    const word = endingWord(ending);
     return until
       ? { label: `${word} ${whenWords(yearOf(until))}`, title: `${word} ${whenWords(until)}.` }
       : { label: word, title: `${word}. The date is not known.` };
@@ -83,7 +108,9 @@ export function noLongerSectionWords(keptOutside: boolean, kindId: number): { he
   if (!keptOutside) {
     return { heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.' };
   }
-  const what = kindId === WORLD_HERITAGE_KIND_ID ? 'Sites UNESCO delisted.' : 'Places their list struck off.';
+  const what = kindId === WORLD_HERITAGE_KIND_ID
+    ? 'Sites UNESCO delisted, or listed under another site.'
+    : 'Places their list struck off, or named under another entry.';
   return { heading: 'No longer listed', info: `${what} Opening this shows them on the map.` };
 }
 
