@@ -424,6 +424,11 @@ export const markAllPlacesQuerySchema = z.object({
   regionId: rowIdSchema.optional(),
 });
 
+/** A traveller's answer to a tick a region edit moved: the regions they were in, none to leave it where it is. */
+export const movedRegionVisitAnswerBodySchema = z.object({
+  regionIds: z.array(bodyRowIdSchema).max(500).describe('The offered regions chosen; empty leaves the tick where it is.'),
+});
+
 export const visitedRegionBodySchema = z.object({
   notes: z.string().max(2000).optional(),
 });

@@ -139,16 +139,17 @@ describe('a tick on a region (ADR-0219 decision 3)', () => {
     expect(await visitsOf(travellerId)).toEqual([{ referent: 'region', id: toscana, trips: '2015' }]);
   });
 
-  it("refuses the delete of a ticked region, and a world view's deletion takes its ticks with it", async () => {
+  it("refuses the delete of a ticked region, and a world view's deletion that would leave its tick nowhere", async () => {
     await markRegionVisited({ params: { regionId: toscana }, body: {}, caller: caller(travellerId) });
     await addRegionTrip({ params: { regionId: toscana }, body: year(2015), caller: caller(travellerId) });
 
     await expect(pool.query('DELETE FROM regions WHERE id = $1', [toscana]))
       .rejects.toMatchObject({ code: '23503', constraint: 'user_visits_region_id_fkey' });
 
-    await deleteWorldView({ params: { worldViewId: view } });
-    expect(await visitsOf(travellerId)).toEqual([]);
-    expect((await pool.query('SELECT 1 FROM world_views WHERE id = $1', [view])).rowCount).toBe(0);
+    // Toscana here is an outline with no division, so no other view holds its ground (ADR-0219 decision 6).
+    await expect(deleteWorldView({ params: { worldViewId: view } })).rejects.toMatchObject({ statusCode: 409 });
+    expect(await visitsOf(travellerId)).toEqual([{ referent: 'region', id: toscana, trips: '2015' }]);
+    expect((await pool.query('SELECT 1 FROM world_views WHERE id = $1', [view])).rowCount).toBe(1);
   });
 });
 

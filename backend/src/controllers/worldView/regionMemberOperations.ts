@@ -10,8 +10,7 @@ import type {
 } from '../../api/responses/regions.js';
 import { pool } from '../../db/index.js';
 import type { RegionsRow } from '../../db/schema.generated.js';
-import { visitedRegionRefusal, visitsUnder } from '../../db/regionVisits.js';
-import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
+import { badRequest, notFound } from '../../middleware/errorHandler.js';
 import type {
   addChildDivisionsBodySchema, divisionUsageBodySchema, expandToSubregionsBodySchema, flattenParamSchema,
   regionDivisionParamSchema, regionIdParamSchema, worldViewIdParamSchema,
@@ -229,18 +228,15 @@ export async function flattenSubregion(
 ): Promise<SubregionFlattened> {
   console.log(`[Flatten] Request: parentRegionId=${parentRegionId}, subregionId=${subregionId}`);
 
-  // One transaction, the branch locked first (#689): the visit count, the
-  // member moves and the delete stand or fall together, and what is deleted
-  // is exactly the branch whose members moved.
+  // One transaction, the branch locked first (#689): the member moves, the
+  // tick moves and the delete stand or fall together, and what is deleted is
+  // exactly the branch whose members moved.
   return inRegionTransaction(async (tx) => {
     const subregion = await lockRegion<Pick<RegionsRow, 'parent_region_id'>>(tx, subregionId, 'parent_region_id');
     if (!subregion) throw notFound('Subregion not found');
     if (subregion.parent_region_id !== parentRegionId) {
       throw badRequest('Subregion does not belong to the specified parent region');
     }
-
-    const visits = await visitsUnder(subregionId, true, tx);
-    if (visits > 0) throw createError(visitedRegionRefusal(visits), 409);
 
     // Every member row of the subregion and of each region under it moves to
     // the parent as the row it is, a cut part with its geometry (#1004).

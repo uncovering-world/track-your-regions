@@ -14,6 +14,8 @@ import { MyAccount, MyPreferences } from '../api/responses/auth.js';
 import {
   ExperienceVisitMarked,
   ExperienceVisitUnmarked,
+  MovedRegionVisitAnswered,
+  MovedRegionVisits,
   PlacesMarked,
   PlacesUnmarked,
   RegionVisitMarked,
@@ -32,6 +34,7 @@ import {
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import {
   regionIdParamSchema,
+  movedRegionVisitAnswerBodySchema,
   worldViewIdParamSchema,
   experienceIdParamSchema,
   treasureIdParamSchema,
@@ -46,6 +49,8 @@ import {
 import { getMyAccount } from '../controllers/user/myAccount.js';
 import { getMyPreferences, setMyPreferences } from '../controllers/user/myPreferences.js';
 import {
+  answerMovedRegionVisit,
+  getMovedRegionVisits,
   getRegionVisitStates,
   markRegionVisited,
   unmarkRegionVisited,
@@ -108,6 +113,20 @@ export const userRoutes = [
     scope: ({ params }) => ({ worldViewId: params.worldViewId }),
     response: RegionVisitStates,
     handler: getRegionVisitStates,
+  }),
+  defineRoute({
+    ...OWN, method: 'get', path: '/me/visited-regions/moved',
+    summary: 'List the caller\'s region ticks that an edit of a world view moved and asks about, with the regions offered',
+    response: MovedRegionVisits,
+    handler: getMovedRegionVisits,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/visited-regions/:regionId/moved-answer',
+    summary: 'Answer a moved region tick: give the offered regions chosen a visit with its note and trips, or leave it where it is',
+    params: regionIdParamSchema,
+    body: movedRegionVisitAnswerBodySchema,
+    response: MovedRegionVisitAnswered,
+    handler: answerMovedRegionVisit,
   }),
   defineRoute({
     ...OWN, method: 'post', path: '/me/visited-regions/:regionId',

@@ -7,8 +7,7 @@ import { NO_CONTENT } from '../../api/route.js';
 import type { Region, Regions, RegionSearchResults } from '../../api/responses/regions.js';
 import { pool } from '../../db/index.js';
 import type { RegionsRow } from '../../db/schema.generated.js';
-import { visitedRegionRefusal, visitsUnder } from '../../db/regionVisits.js';
-import { createError, notFound } from '../../middleware/errorHandler.js';
+import { notFound } from '../../middleware/errorHandler.js';
 import {
   deleteRegions, inRegionTransaction, insertDrawnRegion, insertRegion, invalidateRegionGeometry,
   lockRegion, lockSubtree, moveChildRegions, relistAfterReparent, retireRegions, type RegionTx, updateRegionFields,
@@ -257,21 +256,19 @@ export async function deleteRegion(
 ): Promise<typeof NO_CONTENT> {
   const moveChildrenToParent = query.moveChildrenToParent === 'true';
 
-  // One transaction, the region locked first (#689): the visit count, the
-  // moves and the delete stand or fall together, so a refusal or a failure
-  // at the delete leaves no child or member moved.
+  // One transaction, the region locked first (#689): the moves and the
+  // delete stand or fall together, so a refusal or a failure at the delete
+  // leaves no child, member or tick moved.
   await inRegionTransaction(async (tx) => {
     const region = await lockRegion<Pick<RegionsRow, 'parent_region_id'>>(tx, regionId, 'parent_region_id');
     if (!region) throw notFound('Region not found');
     const parentRegionId = region.parent_region_id;
 
-    const visits = await visitsUnder(regionId, !moveChildrenToParent, tx);
-    if (visits > 0) throw createError(visitedRegionRefusal(visits), 409);
-
     // Every descendant goes too unless the children move up (ON DELETE SET
     // NULL would only orphan them), locked first so it is the branch that
-    // goes. Read before anything moves: a hand placement on a region that goes
-    // moves with the change (ADR-0219 decision 7).
+    // goes. Read before anything moves: a hand placement and a traveller's
+    // tick on a region that goes move with the change (ADR-0219 decisions 6
+    // and 7).
     const branch = moveChildrenToParent ? [] : (await lockSubtree(tx, [regionId], false)).map((row) => row.id);
     const retiring = await retireRegions(tx, [...branch, regionId], {
       act: 'deleted', landHanded: moveChildrenToParent && parentRegionId !== null, decidedBy: caller.id,

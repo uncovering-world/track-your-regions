@@ -30,7 +30,9 @@ export type WorldViews = z.infer<typeof WorldViews>;
 export const DeleteImpact = z.strictObject({
   regionCount: z.number().int(),
   experienceAssignmentCount: z.number().int().describe('Object-to-region assignments that go with the regions.'),
-  userVisitCount: z.number().int().describe('Readers\' visits to its regions that go with them.'),
+  userVisitCount: z.number().int().describe('Readers\' visits to its regions, which move to the regions of another world view that hold the same ground.'),
+  visitsWithNowhereToGo: z.array(z.string())
+    .describe('The names of its regions readers marked visited that no other world view holds; while any is named, the delete is refused.'),
   isDefault: z.boolean().describe('True means the delete will be refused.'),
-}).describe('What deleting a world view would destroy, for the admin to read before confirming.');
+}).describe('What deleting a world view would destroy or move, for the admin to read before confirming.');
 export type DeleteImpact = z.infer<typeof DeleteImpact>;

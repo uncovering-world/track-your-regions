@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod/v4';
-import { isVisitedRegionDelete, VISITED_REGION_REFUSAL } from '../db/regionVisits.js';
 import { ReaderFacingError } from '../api/readerFacingError.js';
 
 export interface ApiError extends Error {
@@ -122,14 +121,6 @@ export function errorHandler(
   }
   if ('code' in err && err.code === '22021') {
     res.status(400).json({ error: 'A submitted value holds a character that cannot be stored, such as a NUL byte.' });
-    return;
-  }
-
-  // A delete that would take a traveller's visit with it (#764). The foreign
-  // key refuses it for every region writer; a writer that ran in one
-  // transaction has rolled back, so the answer can say the edit was not made.
-  if (isVisitedRegionDelete(err)) {
-    res.status(409).json({ error: VISITED_REGION_REFUSAL });
     return;
   }
 

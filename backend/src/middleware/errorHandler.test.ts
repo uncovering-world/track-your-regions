@@ -151,22 +151,7 @@ describe('errorHandler', () => {
     expect(sent.body?.error).toContain('NUL');
   });
 
-  it('answers a delete that would take a traveller\'s visit with 409 and no driver text', () => {
-    // As the driver raises it: code, the constraint's name, and a message that
-    // names the tables — which the answer must not repeat (#764).
-    const err = Object.assign(
-      new Error('update or delete on table "regions" violates foreign key constraint "user_visits_region_id_fkey" on table "user_visits"'),
-      { code: '23503', constraint: 'user_visits_region_id_fkey' },
-    );
-
-    const sent = handle(err);
-
-    expect(sent.status).toBe(409);
-    expect(sent.body?.error).toContain('does not delete a visit');
-    expect(sent.body?.error).not.toContain('user_visits');
-  });
-
-  it('leaves another foreign key on the ordinary path', () => {
+  it('leaves a foreign key on the ordinary path', () => {
     const err = Object.assign(new Error('violates foreign key constraint "region_members_region_id_fkey"'), {
       code: '23503', constraint: 'region_members_region_id_fkey',
     });

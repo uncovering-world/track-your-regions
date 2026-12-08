@@ -10,15 +10,18 @@
 
 import type { z } from 'zod/v4';
 import type {
-  RegionVisitMarked, RegionVisitStates, RegionVisitUnmarked, Ticked, VisitedRegion,
+  MovedRegionVisitAnswered, MovedRegionVisits, RegionVisitMarked, RegionVisitStates, RegionVisitUnmarked, Ticked,
+  VisitedRegion,
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
-import { regionVisitStates } from '../../db/regionVisits.js';
+import { movedTicks, regionVisitStates } from '../../db/regionVisits.js';
 import type { UserVisitsRow } from '../../db/schema.generated.js';
 import { tickedJsonSql } from '../../db/visits.js';
-import { removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
-import { failure, notFound } from '../../middleware/errorHandler.js';
-import type { regionIdParamSchema, visitedRegionBodySchema, worldViewIdParamSchema } from '../../types/index.js';
+import { answerMovedTick, removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
+import { badRequest, failure, notFound } from '../../middleware/errorHandler.js';
+import type {
+  movedRegionVisitAnswerBodySchema, regionIdParamSchema, visitedRegionBodySchema, worldViewIdParamSchema,
+} from '../../types/index.js';
 
 /**
  * Why a region with neither a division nor an outline takes no tick
@@ -108,4 +111,48 @@ export async function unmarkRegionVisited(
     [caller.id, regionId],
   );
   return { success: true, regionId, removed: rows[0].taken_visits === 0 ? [] : removedVisitsOf(rows) };
+}
+
+/** Why a moved tick's answer is refused: a region chosen that the tick was not offered. */
+export const NOT_OFFERED = 'One of the regions chosen is not one this visit was offered. Pick from the regions shown.';
+
+/**
+ * The caller's ticks that an edit of a world view moved and turned lighter,
+ * still asked about (ADR-0219 decision 6): "Tuscany was divided in three.
+ * Which were you in?". Read for the caller alone (`movedTicks`).
+ */
+export async function getMovedRegionVisits({ caller }: { caller: Express.User }): Promise<MovedRegionVisits> {
+  const rows = await movedTicks(caller.id, caller.role === 'admin');
+  return rows.map(row => ({
+    regionId: row.region_id,
+    regionName: row.region_name,
+    worldViewId: row.world_view_id,
+    worldViewName: row.world_view_name,
+    formerRegionName: row.former_region_name,
+    change: row.act && row.decided_at ? { act: row.act, decidedAt: row.decided_at.toISOString() } : null,
+    offers: row.offers,
+    markedAt: row.marked_at.toISOString(),
+    notes: row.notes,
+    trips: row.trips,
+  }));
+}
+
+/**
+ * The caller's answer to the tick an edit moved onto the region `regionId`:
+ * the offered regions they were in, each given a visit with the tick's note
+ * and trips, or none, which leaves the tick where it is. The tick is asked no
+ * more either way. 404 where the caller holds no such tick; 400 where a region
+ * chosen was not offered, having written nothing.
+ */
+export async function answerMovedRegionVisit(
+  { params: { regionId }, body, caller }: {
+    params: z.output<typeof regionIdParamSchema>;
+    body: z.output<typeof movedRegionVisitAnswerBodySchema>;
+    caller: Express.User;
+  },
+): Promise<MovedRegionVisitAnswered> {
+  const answered = await answerMovedTick(caller.id, regionId, body.regionIds);
+  if (!answered.found) throw notFound('No moved visit on this region');
+  if (answered.refused) throw badRequest(NOT_OFFERED);
+  return { ticked: answered.ticked };
 }
