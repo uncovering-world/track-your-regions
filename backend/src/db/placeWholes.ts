@@ -8,7 +8,7 @@
  * - `madeOfSql` is the places a place is made of, itself among them, and
  *   `withWholesSql` the places given and every whole above them;
  * - `wholeOfSql`, `partOfNameSql` and `partOfFactsSql` name the whole a part
- *   is in, as a card reads it;
+ *   is in, as a card reads it, and `partOfReasonSql` how it belongs to it;
  * - `answeringPlaceOfSql` is the place a curator's write about a place is
  *   judged and locked under;
  * - `itemHeldSql` asks whether a list line already is an item.
@@ -63,6 +63,18 @@ export function wholeOfSql(place: string): string {
  */
 export function partOfNameSql(place: string): string {
   return `(SELECT whole_name.name FROM experiences whole_name WHERE whole_name.id = ${wholeOfSql(place)})`;
+}
+
+/**
+ * How the place `place` belongs to the whole `partOfNameSql` names, or NULL:
+ * the reason of that pair (`experience_parts.reason`), `component` for a World
+ * Heritage site's component and `copy` for a work's cast, otherwise a part a
+ * Wikidata statement or a curator claims (#2861). The Roland in Bremen is a
+ * part of its marketplace, not a component of a World Heritage site.
+ */
+export function partOfReasonSql(place: string): string {
+  return `(SELECT whole_reason.reason FROM experience_parts whole_reason
+            WHERE whole_reason.part_id = ${place} AND whole_reason.whole_id = ${wholeOfSql(place)})`;
 }
 
 /**

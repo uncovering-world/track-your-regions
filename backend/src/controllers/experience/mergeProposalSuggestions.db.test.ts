@@ -260,8 +260,9 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
     expect(mockedAsk.mock.calls[0][1][`p${pair}`].instructions).not.toContain('is a component of');
 
     // The cathedral recorded as a part of the site: the question about the
-    // cathedral and the plaque now names the site it is a part of. An admin's
-    // word: a part of changes both places, and the fixture grants no scope.
+    // cathedral and the plaque now names the site it is a part of, as a part a
+    // curator named, since the site's list holds no record of it (#2861). An
+    // admin's word: a part of changes both places, and the fixture grants no scope.
     expect(await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
     ], [1, 3, 4])).toMatchObject({ partOf: 1, refused: [] });
@@ -270,7 +271,7 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
 
     expect(mockedAsk).toHaveBeenCalledTimes(2);
     expect(mockedAsk.mock.calls[1][1][`p${pair}`].instructions)
-      .toContain('is a component of the World Heritage site "Durham Castle and Cathedral"');
+      .toContain('is a part of "Durham Castle and Cathedral"');
     expect(again.suggestions).toEqual([{ proposalId: pair, judgement: 'two', confidence: 0.9 }]);
   });
 
