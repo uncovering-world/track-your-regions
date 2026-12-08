@@ -670,6 +670,7 @@ const SCREEN_TEXT_MODULES = [
   'src/controllers/admin/catalogueCoverage/report.ts',
   'src/middleware/errorHandler.ts',
   'src/auth/strategies/oauthRefusals.ts',
+  'src/controllers/experience/tripMisfit.ts',
 ];
 const SCREEN_ANSWER_MODULES = [
   'src/controllers/**/*.ts',

@@ -426,8 +426,8 @@ export const NoLongerMark = z.strictObject({
   ),
   until: EndDay.nullable().describe('When it ended, to its precision; null where that is not known.'),
   tickable: z.boolean().describe(
-    'Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter\'s'
-    + ' Basilica did in 1505.',
+    'Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St.'
+    + ' Peter\'s Basilica, demolished in 1505, did not. A membership\'s own end stops none (ADR-0225 decision 42).',
   ),
   kept_outside: z.boolean().describe(
     'Whether the kind\'s list is kept outside the catalogue (World Heritage): its section is headed "No longer listed",'

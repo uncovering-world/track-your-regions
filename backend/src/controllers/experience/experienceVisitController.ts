@@ -12,12 +12,11 @@ import { pool } from '../../db/index.js';
 import type { ExperiencesRow } from '../../db/schema.generated.js';
 import { placeClaimableSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
-import {
-  castGroupSql, placeAtWriteSql, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql,
-} from '../../db/visits.js';
+import { castGroupSql, placeAtWriteSql, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql } from '../../db/visits.js';
 import { removedVisitsOf, removeVisits, tickPlace } from '../../db/visitWriter.js';
 import { wholeProgress } from '@tyr/shared/visits';
 import { notFound } from '../../middleware/errorHandler.js';
+import { refusedTick } from './tripMisfit.js';
 import type { experienceIdParamSchema, markVisitedBodySchema, visitedIdsQuerySchema } from '../../types/index.js';
 
 type ExperienceParams = z.output<typeof experienceIdParamSchema>;
@@ -55,8 +54,14 @@ export async function markVisited(
   // 5): offered where its whole is. The whole reads it from the part (#2120).
   // So is a leaf a card the reader is shown lists, two levels down too: an
   // Oshino Hakkai pond ticked on Fujisan's card (`placeClaimableSql`).
+  //
+  // A place that did not stand on a day since 1900 takes no tick (ADR-0225
+  // decision 44): Old St. Peter's Basilica, demolished in 1505, and the
+  // Jeddah Tower, which has not opened. The write asks it of the place as it
+  // stands then, and the refusal says why (`refusedTick`).
   const expResult = await pool.query<Pick<ExperiencesRow, 'name'> & { ticked: Ticked | null }>(
-    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${placeClaimableSql()}`,
+    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked
+       FROM experiences e WHERE e.id = $1 AND ${placeClaimableSql()}`,
     [experienceId],
   );
   if (expResult.rows.length === 0) throw notFound('Experience not found');
@@ -68,6 +73,7 @@ export async function markVisited(
   // a stale tab, offers no date for a visit the traveller already had.
   const visit = await tickPlace(userId, experienceId, notes, rating);
   if (!visit) throw notFound('Experience not found');
+  if ('refused' in visit) throw refusedTick(visit.refused);
   return {
     success: true,
     experienceId,

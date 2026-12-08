@@ -12,6 +12,7 @@
     "./catalogue": "./src/catalogue.ts",
     "./commemorates": "./src/commemorates.ts",
     "./curationLog": "./src/curationLog.ts",
+    "./dateWords": "./src/dateWords.ts",
     "./durations": "./src/durations.ts",
     "./equality": "./src/equality.ts",
     "./geometry": "./src/geometry.ts",

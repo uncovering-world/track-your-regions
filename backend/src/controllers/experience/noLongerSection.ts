@@ -13,10 +13,10 @@
  * small: almost no region holds one.
  */
 
-import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import { KINDS, MEMBERSHIPS, listKeptOutsideSql, noLongerSql } from '../../db/membership.js';
 import { readerRegionMembershipSql, stoodPeriodSql } from '../../db/readerPredicates.js';
+import { tickableSql } from '../../db/visits.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
 /**
@@ -24,18 +24,20 @@ import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
  * standing first, then the membership's in its kind, then its listing
  * (place end > own closure > delisting), each with the end of its last period,
  * how it ended where a standing period says, and whether a visit can be
- * recorded (`tickable`: no end before `FIRST_VISIT_YEAR`; an end with no
- * date stays tickable, ADR-0217 decision 6). `membership` and `place` are the
- * `source_records` and `experiences` aliases.
+ * recorded (`tickable`: the place stood on a day since 1900, as the tick is
+ * held to, `tickableSql`; an end with no date stays tickable, ADR-0217
+ * decision 6, and a membership's own end never stops one, ADR-0225 decision
+ * 42). `membership` and `place` are the `source_records` and `experiences`
+ * aliases.
  */
 export function noLongerMarkSql(membership = 'm', place = 'e'): string {
   const end = (alias: string) => `${alias}.until_year AS year, ${alias}.until_month AS month, ${alias}.until_day AS day,
-               ${alias}.until_span AS span, ${alias}.until_circa AS circa, ${alias}.until_last AS last`;
+               ${alias}.until_span AS span, ${alias}.until_circa AS circa`;
   return `(SELECT json_build_object(
              'cause', mark.cause, 'ending', mark.ending,
              'until', CASE WHEN mark.year IS NULL THEN NULL ELSE json_build_object(
                'year', mark.year, 'month', mark.month, 'day', mark.day, 'span', mark.span, 'circa', mark.circa) END,
-             'tickable', mark.last IS NULL OR mark.last >= date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL),
+             'tickable', ${tickableSql(`${place}.id`)},
              'kept_outside', ${listKeptOutsideSql(membership)})
            FROM (
              SELECT 'place' AS cause, 1 AS rank, pp.ordinal, pp.ending, ${end('pp')}

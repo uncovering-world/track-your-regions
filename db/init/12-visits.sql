@@ -100,3 +100,109 @@ CREATE TABLE IF NOT EXISTS separated_visit_questions (
 );
 COMMENT ON TABLE separated_visit_questions IS 'A traveller''s question which of two places they visited, raised when a curator separated the place they ticked (ADR-0144, #1887): the visit stays on the original place until they answer. Written by db/visitWriter.ts alone.';
 CREATE INDEX IF NOT EXISTS separated_visit_questions_user ON separated_visit_questions (user_id) WHERE answer IS NULL;
+
+-- A trip is held to what stood (#2653, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44): a
+-- dated trip on a place is taken only where the place may have stood on one of its days, a dated
+-- sighting of a work only where the work may have been at its venue then, the venue standing and not
+-- surely closed. Each date is compared by its outer days, so a date that does not settle the
+-- question is taken (ADR-0217 decision 6): Nelson's Pillar, destroyed on 8 March 1966, takes a trip of
+-- 1966 and refuses one of 1970. A trip with no date is never compared. Asked by db/visitWriter.ts
+-- inside the statement that writes a traveller's date, and by the trips read, which marks a trip whose
+-- place's dates changed after it was written; a merge's copy and an untick's Undo carry a trip as it
+-- was, and are never refused by it.
+
+-- Class (a): the rule a traveller's dated trip is held to, asked inside the writing statement. Whether
+-- the place may have stood on a day from day_from to day_until, by the outer days of its stood periods
+-- that name no kind; a place with none stood at every date. A membership's own end is not read: Frick
+-- Madison closed as a museum in 2024 while its building stands (ADR-0225 decision 42). The Cathedral of
+-- Christ the Saviour in Moscow, destroyed in 1931 and rebuilt in 2000: false for 1980.
+CREATE OR REPLACE FUNCTION place_stood_within(place integer, day_from integer, day_until integer) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT NOT EXISTS (SELECT 1 FROM place_periods p
+                      WHERE p.experience_id = place AND p.kind_id IS NULL AND p.says = 'stood')
+      OR EXISTS (SELECT 1 FROM place_periods p
+                  WHERE p.experience_id = place AND p.kind_id IS NULL AND p.says = 'stood'
+                    AND period_meets(p.from_first, p.ended, p.until_last, day_from, day_until))
+$$;
+COMMENT ON FUNCTION place_stood_within(integer, integer, integer) IS 'Whether the place may have stood on a day of the range, by its stood periods that name no kind (#2653, ADR-0225 decision 41).';
+
+-- Class (a): the rule a traveller's dated sighting is held to, asked inside the writing statement.
+-- Whether the work may have been at the venue of its link on a day from day_from to day_until, by the
+-- outer days of the link's periods; a link with none held the work at every date. The Isabella
+-- Stewart Gardner Museum held The Concert until 18 March 1990: false for 2005.
+CREATE OR REPLACE FUNCTION link_held_within(link integer, day_from integer, day_until integer) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT NOT EXISTS (SELECT 1 FROM experience_treasure_periods p WHERE p.link_id = link)
+      OR EXISTS (SELECT 1 FROM experience_treasure_periods p
+                  WHERE p.link_id = link AND period_meets(p.from_first, p.ended, p.until_last, day_from, day_until))
+$$;
+COMMENT ON FUNCTION link_held_within(integer, integer, integer) IS 'Whether the link may have held its work on a day of the range, by its periods (#2653, ADR-0225 decision 43).';
+
+-- Class (a): the rule a traveller's dated sighting is held to, asked inside the writing statement.
+-- Whether the venue was surely closed on the day: a closure whose start's last day is on or before it,
+-- with no end or an end whose first day is on or after it. A closure whose start is not known closes
+-- no day surely. The Pergamon Museum, closed from 23 October 2023 until 2027: true all through 2025.
+CREATE OR REPLACE FUNCTION venue_closed_on(venue integer, day integer) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (SELECT 1 FROM place_periods c
+                  WHERE c.experience_id = venue AND c.says = 'closed' AND c.from_year IS NOT NULL
+                    AND date_last(c.from_year, c.from_month, c.from_day, c.from_span) <= day
+                    AND (NOT c.ended
+                         OR (c.until_year IS NOT NULL
+                             AND date_first(c.until_year, c.until_month, c.until_day, c.until_span) >= day)))
+$$;
+COMMENT ON FUNCTION venue_closed_on(integer, integer) IS 'Whether the venue was surely closed on the day (#2653, ADR-0225 decision 43).';
+
+-- Class (a): the rule a traveller's dated sighting is held to, asked inside the writing statement.
+-- Whether one day from day_from to day_until may have had the venue standing and the work at it, and,
+-- where closures counts, the venue not surely closed. Each of those changes only on a day a period
+-- begins or a closure ends, so the first day of the range and those days are the only ones asked.
+CREATE OR REPLACE FUNCTION work_seen_within(link integer, venue integer, day_from integer, day_until integer,
+                                            closures boolean) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM (SELECT day_from AS d
+                   UNION SELECT p.from_first FROM experience_treasure_periods p WHERE p.link_id = link
+                   UNION SELECT s.from_first FROM place_periods s
+                          WHERE s.experience_id = venue AND s.kind_id IS NULL AND s.says = 'stood'
+                   UNION SELECT date_first(c.until_year, c.until_month, c.until_day, c.until_span) + 1
+                           FROM place_periods c
+                          WHERE c.experience_id = venue AND c.says = 'closed' AND c.ended AND c.until_year IS NOT NULL) asked
+     WHERE asked.d BETWEEN day_from AND day_until
+       AND place_stood_within(venue, asked.d, asked.d) AND link_held_within(link, asked.d, asked.d)
+       AND NOT (closures AND venue_closed_on(venue, asked.d)))
+$$;
+COMMENT ON FUNCTION work_seen_within(integer, integer, integer, integer, boolean) IS 'Whether one day of the range may have had the venue standing, the work at it and, where asked, the venue open (#2653, ADR-0225 decision 43).';
+
+-- Class (a): the rule a traveller's dated trip is held to, asked inside the writing statement and by
+-- the trips read. Why a trip from day_from to day_until does not fit, or NULL where it does or has no
+-- date: place where the place, or the venue of the link, did not stand on any of its days (the Sydney
+-- Opera House, built in 1973, for a trip of 1965); link where the work was not at the venue while it
+-- stood (The Concert at the Gardner in 2005); closed where the venue was surely closed whenever the
+-- work was there (the Pergamon Altar in 2025). A trip on a work names its venue by its link; one that
+-- names none, and a trip on a region, is never refused.
+CREATE OR REPLACE FUNCTION trip_misfit(place integer, link integer, day_from integer, day_until integer) RETURNS text
+LANGUAGE plpgsql STABLE AS $$
+DECLARE
+  venue integer;
+BEGIN
+  IF day_from IS NULL THEN
+    RETURN NULL;
+  END IF;
+  IF link IS NULL THEN
+    RETURN CASE WHEN place IS NULL OR place_stood_within(place, day_from, day_until) THEN NULL ELSE 'place' END;
+  END IF;
+  SELECT l.experience_id INTO venue FROM experience_treasures l WHERE l.id = link;
+  IF NOT place_stood_within(venue, day_from, day_until) THEN
+    RETURN 'place';
+  END IF;
+  IF NOT work_seen_within(link, venue, day_from, day_until, false) THEN
+    RETURN 'link';
+  END IF;
+  IF NOT work_seen_within(link, venue, day_from, day_until, true) THEN
+    RETURN 'closed';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+COMMENT ON FUNCTION trip_misfit(integer, integer, integer, integer) IS 'Why a trip on the place, or on a work at the venue of the link, does not fit what stood on its days: place, link or closed; NULL where it fits (#2653, ADR-0225 decisions 41 and 43).';

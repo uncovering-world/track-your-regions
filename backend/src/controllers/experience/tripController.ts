@@ -14,10 +14,13 @@
 
 import type { z } from 'zod/v4';
 import { pool } from '../../db/index.js';
-import { VISIT_COLUMNS, liveVisitsSql, tripOrderSql, visitOfRow, type VisitOf } from '../../db/visits.js';
+import {
+  VISIT_COLUMNS, liveVisitsSql, misfitFactsSql, tripOrderSql, visitOfRow, type MisfitFacts, type VisitOf,
+} from '../../db/visits.js';
 import * as visitWriter from '../../db/visitWriter.js';
-import type { TripRow } from '../../db/visitWriter.js';
+import type { DatedTrips, Refused, TripRow } from '../../db/visitWriter.js';
 import { notFound } from '../../middleware/errorHandler.js';
+import { noLongerFitsWords, refusalOf } from './tripMisfit.js';
 import type { experienceIdParamSchema, regionIdParamSchema, treasureIdParamSchema } from '../../types/index.js';
 import type {
   addTripsBodySchema, changeTripsBodySchema, restoreVisitsBodySchema, tripDateBodySchema, tripIdParamSchema,
@@ -25,8 +28,24 @@ import type {
 } from '../../types/trips.js';
 import type { Trip, TripRemoved, TripSaved, TripsDated, VisitsRestored, VisitTrips } from '../../api/responses/visited.js';
 
-function tripOf(row: TripRow): Trip {
-  return { id: row.id, year: row.year, month: row.month, day: row.day, createdAt: row.created_at?.toISOString() ?? null };
+/** A trip as an answer gives it; one whose place's dates changed after it was written says so (`doesNotFit`). */
+function tripOf(row: TripRow, misfit: MisfitFacts | null = null): Trip {
+  return {
+    id: row.id, year: row.year, month: row.month, day: row.day, createdAt: row.created_at?.toISOString() ?? null,
+    doesNotFit: misfit && noLongerFitsWords(misfit),
+  };
+}
+
+/** What a write answered, or its refusal thrown as a 409 in words (`refusalOf`). */
+function written<T extends object>(answer: T | Refused): T {
+  if ('refused' in answer) throw refusalOf(answer);
+  return answer;
+}
+
+/** The trips a batch dated, each with its referent, or its refusal thrown. */
+function datedOf(answer: DatedTrips): TripsDated {
+  const { trips } = written(answer);
+  return { success: true, trips: trips.map(row => ({ visitOf: visitOfRow(row), trip: tripOf(row) })) };
 }
 
 /**
@@ -39,21 +58,31 @@ function ownVisitSql(of: VisitOf['of']): string {
   return `user_visits lv WHERE lv.user_id = $1 AND lv.${VISIT_COLUMNS[of]} = $2`;
 }
 
-/** The caller's trips under their visit on `visitOf`, newest first. */
+/**
+ * The caller's trips under their visit on `visitOf`, newest first, each that
+ * no longer fits what stood on its days with why (ADR-0225 decision 41): a
+ * trip written before its place's dates changed is flagged and never deleted.
+ */
 async function tripsOn(caller: Express.User, visitOf: VisitOf): Promise<VisitTrips> {
-  const result = await pool.query<{ visited: boolean; trips: (Omit<TripRow, 'created_at'> & { created_at: string | null })[] }>(`
+  const result = await pool.query<{
+    visited: boolean;
+    trips: (Omit<TripRow, 'created_at'> & { created_at: string | null; misfit: MisfitFacts | null })[];
+  }>(`
     SELECT EXISTS (SELECT 1 FROM ${ownVisitSql(visitOf.of)}) AS visited,
            COALESCE((SELECT json_agg(json_build_object('id', tr.id, 'year', tr.year, 'month', tr.month,
-                                                       'day', tr.day, 'created_at', tr.created_at)
+                                                       'day', tr.day, 'created_at', tr.created_at,
+                                                       'misfit', ${misfitFactsSql('tv.experience_id', 'tr.at_link_id', 'tr.first_day', 'tr.last_day')})
                                      ORDER BY ${tripOrderSql('tr')})
-                       FROM user_visit_trips tr
+                       FROM user_visit_trips tr JOIN user_visits tv ON tv.id = tr.visit_id
                       WHERE tr.visit_id IN (SELECT lv.id FROM ${ownVisitSql(visitOf.of)})), '[]'::json) AS trips
   `, [caller.id, visitOf.id]);
   const row = result.rows[0];
   return {
     visitOf,
     visited: row.visited,
-    trips: row.trips.map(trip => tripOf({ ...trip, created_at: trip.created_at ? new Date(trip.created_at) : null })),
+    trips: row.trips.map(({ misfit, ...trip }) => tripOf(
+      { ...trip, created_at: trip.created_at ? new Date(trip.created_at) : null }, misfit,
+    )),
   };
 }
 
@@ -99,7 +128,7 @@ export async function addTrip(
   },
 ): Promise<TripSaved> {
   const visitOf: VisitOf = { of: 'place', id: experienceId };
-  const trip = await visitWriter.addTrip(caller.id, visitOf, body, null);
+  const { trip } = written(await visitWriter.addTrip(caller.id, visitOf, body, null));
   return { success: true, visitOf, trip: tripOf(trip) };
 }
 
@@ -115,7 +144,7 @@ export async function addWorkTrip(
   },
 ): Promise<TripSaved> {
   const visitOf: VisitOf = { of: 'work', id: treasureId };
-  const trip = await visitWriter.addTrip(caller.id, visitOf, date, experienceId ?? null);
+  const { trip } = written(await visitWriter.addTrip(caller.id, visitOf, date, experienceId ?? null));
   return { success: true, visitOf, trip: tripOf(trip) };
 }
 
@@ -131,7 +160,7 @@ export async function addRegionTrip(
   },
 ): Promise<TripSaved> {
   const visitOf: VisitOf = { of: 'region', id: regionId };
-  const trip = await visitWriter.addTrip(caller.id, visitOf, body, null);
+  const { trip } = written(await visitWriter.addTrip(caller.id, visitOf, body, null));
   return { success: true, visitOf, trip: tripOf(trip) };
 }
 
@@ -146,8 +175,7 @@ export async function addRegionTrip(
 export async function addTrips(
   { body, caller }: { body: z.output<typeof addTripsBodySchema>; caller: Express.User },
 ): Promise<TripsDated> {
-  const rows = await visitWriter.addTrips(caller.id, body.visits, body.date);
-  return { success: true, trips: rows.map(row => ({ visitOf: visitOfRow(row), trip: tripOf(row) })) };
+  return datedOf(await visitWriter.addTrips(caller.id, body.visits, body.date));
 }
 
 /**
@@ -159,8 +187,7 @@ export async function addTrips(
 export async function changeTrips(
   { body, caller }: { body: z.output<typeof changeTripsBodySchema>; caller: Express.User },
 ): Promise<TripsDated> {
-  const rows = await visitWriter.changeTrips(caller.id, body.trips);
-  return { success: true, trips: rows.map(row => ({ visitOf: visitOfRow(row), trip: tripOf(row) })) };
+  return datedOf(await visitWriter.changeTrips(caller.id, body.trips));
 }
 
 /**
@@ -174,9 +201,10 @@ export async function changeTrip(
     caller: Express.User;
   },
 ): Promise<TripSaved> {
-  const row = await visitWriter.changeTrip(caller.id, tripId, body);
-  if (!row) throw notFound('Trip not found');
-  return { success: true, visitOf: visitOfRow(row), trip: tripOf(row) };
+  const answer = await visitWriter.changeTrip(caller.id, tripId, body);
+  if (!answer) throw notFound('Trip not found');
+  const { trip } = written(answer);
+  return { success: true, visitOf: visitOfRow(trip), trip: tripOf(trip) };
 }
 
 /**
