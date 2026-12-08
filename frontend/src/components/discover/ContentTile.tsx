@@ -185,7 +185,9 @@ export function ContentTile({ content, placeKinds, isViewed, isAuthenticated, on
           action. */}
       <Box sx={{ position: 'relative' }}>
       <Tooltip title={tip} describeChild>
-      {isAuthenticated ? (
+      {/* A work a curator's view shows before it is published takes no tick
+          (#2856): its tile is a plain one, unless it was ticked before. */}
+      {isAuthenticated && (isViewed || content.tickable) ? (
         <ButtonBase
           component="div"
           aria-label={isViewed

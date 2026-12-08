@@ -90,7 +90,11 @@ function ArtworkRow({
         '&:hover .work-correct, &:focus-within .work-correct': { opacity: 1 },
       }}
     >
-      {isAuthenticated && (
+      {/* A work the reader may not mark seen, one a curator's list shows
+          before it is published (#2856), offers no box, as an untickable
+          region offers none; a box ticked before stays to untick. */}
+      {isAuthenticated && !(isViewed || content.tickable) && <Box sx={{ width: 24, flexShrink: 0 }} />}
+      {isAuthenticated && (isViewed || content.tickable) && (
         <Checkbox
           size="small"
           checked={isViewed}

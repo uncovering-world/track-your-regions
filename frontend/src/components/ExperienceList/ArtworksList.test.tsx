@@ -81,7 +81,7 @@ function work(overrides: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     venue_count: 1,
     venues: null,
     found_at: null,
-    found_at_site: null, from_site: null, wikipedia_url: null,
+    found_at_site: null, from_site: null, wikipedia_url: null, tickable: true,
     ...overrides,
   };
 }
@@ -380,6 +380,22 @@ describe('the tick box beside a work', () => {
     expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as not seen/ }))
       .toBeInTheDocument();
   });
+
+  it('offers no box on a work a curator\'s list shows before it is published (#2856)', () => {
+    // The Louvre as a curator reads it: the Mona Lisa waits for a curator, and
+    // the tick's own gate would refuse it.
+    render(<ArtworksList contents={[work({ id: 436, name: 'Mona Lisa', tickable: false })]} total={1} experienceId={6184} />);
+
+    expect(screen.getByText('Mona Lisa')).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
+  it('keeps the box of a work ticked before, so it can be unticked', () => {
+    viewed.add(436);
+    render(<ArtworksList contents={[work({ id: 436, name: 'Mona Lisa', tickable: false })]} total={1} experienceId={6184} />);
+
+    expect(screen.getByRole('checkbox', { name: /Mona Lisa — mark as not seen/ })).toBeInTheDocument();
+  });
 });
 
 /**
@@ -585,6 +601,22 @@ describe('the works that left (#2622)', () => {
       expect(screen.queryByRole('checkbox', { name: /Mark The Concert/ })).not.toBeInTheDocument();
     } finally {
       signedIn = false;
+    }
+  });
+
+  it('shows the tick of a work seen elsewhere that left before 1900, to be taken back', () => {
+    // Ticked at the venue it went to: this list shows the tick, not the floor.
+    signedIn = true;
+    viewed.add(11);
+    try {
+      const old = [{ ...gone[0], left: { ending: 'moved' as const, until: { year: 1897, month: null, day: null, span: null, circa: false }, tickable: false } }];
+      render(<ArtworksList contents={[work()]} total={1} noLonger={old} experienceId={7} />);
+      fireEvent.click(screen.getByRole('button', { name: /No longer here \(1\)/ }));
+      expect(screen.getByRole('checkbox', { name: 'Mark The Concert as not seen' })).toBeChecked();
+      expect(screen.queryByRole('img', { name: 'No visit can be recorded before 1900.' })).not.toBeInTheDocument();
+    } finally {
+      signedIn = false;
+      viewed.clear();
     }
   });
 
