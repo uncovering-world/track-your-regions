@@ -120,8 +120,16 @@ const DUMP = [
     { property: 276, value: item(LOUVRE), rank: 'preferred' },
   ], { sitelinks: { enwiki: 'Mona Lisa' }, descriptions: { de: 'Gemälde von Leonardo da Vinci' } }),
   dumpLine(`Q${PAINTING}`, 'painting', [{ property: 279, value: item(WORK_OF_ART) }]),
-  dumpLine(`Q${WORK_OF_ART}`, 'work of art', [{ property: 279, value: item(2342494) }]),
-  dumpLine(`Q${MUSEUM}`, 'museum', [{ property: 279, value: item(1030034) }]),
+  // A preferred unknown parent beside a normal one: wdt:P279* reads neither, since
+  // the unknown one outranks the normal one and has no value to follow.
+  dumpLine(`Q${WORK_OF_ART}`, 'work of art', [
+    { property: 279, value: unknown, rank: 'preferred' }, { property: 279, value: item(2342494) },
+  ]),
+  // A preferred parent beside a normal one, as cultural center (Q1329623) has
+  // cultural facility and building: wdt:P279* follows the preferred one alone.
+  dumpLine(`Q${MUSEUM}`, 'museum', [
+    { property: 279, value: item(1030034), rank: 'preferred' }, { property: 279, value: item(41176) },
+  ]),
 ];
 
 const file: DumpFile = {
@@ -220,7 +228,10 @@ describe('a build of the local Wikidata subset (#1434)', () => {
     const { rows: links } = await pool.query(`SELECT site, title FROM wikidata_sitelinks WHERE id = 'Q${LOUVRE}' ORDER BY site`);
     expect(links).toEqual([{ site: 'enwiki', title: 'Louvre' }, { site: 'frwiki', title: 'Musée du Louvre' }]);
     const { rows: above } = await pool.query(`SELECT ancestor FROM wikidata_class_closure WHERE class = 'Q${PAINTING}' ORDER BY ancestor`);
-    expect(above.map(r => r.ancestor)).toEqual([`Q${PAINTING}`, 'Q2342494', `Q${WORK_OF_ART}`].sort());
+    expect(above.map(r => r.ancestor)).toEqual([`Q${PAINTING}`, `Q${WORK_OF_ART}`].sort());
+    // Through a class's best subclass statements alone, as wdt:P279* (#2854).
+    const { rows: museum } = await pool.query(`SELECT ancestor FROM wikidata_class_closure WHERE class = 'Q${MUSEUM}' ORDER BY ancestor`);
+    expect(museum.map(r => r.ancestor)).toEqual(['Q1030034', `Q${MUSEUM}`]);
   });
 
   it('records the build in place, and replaces the subset whole on the next one', async () => {
