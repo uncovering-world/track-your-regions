@@ -1,0 +1,16 @@
+# Version updates for anthropics/claude-code-action, which both review
+# workflows pin by commit (#1060): a pinned action moves only through a
+# reviewed pull request, and the tag a workflow names in its comment moves
+# with it. The other actions stay on their tags and are not listed; the
+# Dependabot reviewer's prompt is written for npm bumps. The npm and pip trees
+# are not listed either: their security updates come from the repository's
+# Dependabot security settings, and version updates for them are not asked
+# for here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: anthropics/claude-code-action
