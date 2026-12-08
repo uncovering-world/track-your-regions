@@ -4129,6 +4129,8 @@ export interface ExperienceTreasure {
      */
   kind_ids: number[];
   wikipedia_url: WorkArticle | null;
+  /** Whether the caller may mark it seen: not a work a curator's list shows before it is published, nor one that left before 1900 (ADR-0225 decision 44). The Mona Lisa waiting for a curator offers no tick. */
+  tickable: boolean;
 }
 
 /**
@@ -4242,6 +4244,8 @@ export interface NoLongerWork {
      */
   kind_ids: number[];
   wikipedia_url: WorkArticle | null;
+  /** Whether the caller may mark it seen: not a work a curator's list shows before it is published, nor one that left before 1900 (ADR-0225 decision 44). The Mona Lisa waiting for a curator offers no tick. */
+  tickable: boolean;
   left: WorkLeft;
 }
 

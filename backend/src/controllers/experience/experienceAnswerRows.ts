@@ -391,6 +391,8 @@ export interface TreasureRow {
   here_today: boolean;
   /** Where it is not: when and how it left, as `workLeftSql` builds it. */
   left_at: WorkLeft | null;
+  /** Whether the caller may mark it seen: published, and held since a visit can be recorded (#2856). */
+  tickable: boolean;
 }
 
 export function treasureOf(row: TreasureRow): ExperienceTreasure {
@@ -414,6 +416,7 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     sitelinks_count: row.sitelinks_count,
     kind_ids: row.kind_ids,
     wikipedia_url: row.wikipedia_url,
+    tickable: row.tickable,
   };
 }
 

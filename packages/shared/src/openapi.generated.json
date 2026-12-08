@@ -30526,6 +30526,10 @@
           },
           "wikipedia_url": {
             "$ref": "#/components/schemas/WorkArticle"
+          },
+          "tickable": {
+            "type": "boolean",
+            "description": "Whether the caller may mark it seen: not a work a curator's list shows before it is published, nor one that left before 1900 (ADR-0225 decision 44). The Mona Lisa waiting for a curator offers no tick."
           }
         },
         "required": [
@@ -30547,7 +30551,8 @@
           "from_site",
           "sitelinks_count",
           "kind_ids",
-          "wikipedia_url"
+          "wikipedia_url",
+          "tickable"
         ],
         "additionalProperties": false,
         "description": "A work inside an object: an artwork, an artifact."
@@ -37489,6 +37494,10 @@
           "wikipedia_url": {
             "$ref": "#/components/schemas/WorkArticle"
           },
+          "tickable": {
+            "type": "boolean",
+            "description": "Whether the caller may mark it seen: not a work a curator's list shows before it is published, nor one that left before 1900 (ADR-0225 decision 44). The Mona Lisa waiting for a curator offers no tick."
+          },
           "left": {
             "$ref": "#/components/schemas/WorkLeft"
           }
@@ -37513,6 +37522,7 @@
           "sitelinks_count",
           "kind_ids",
           "wikipedia_url",
+          "tickable",
           "left"
         ],
         "additionalProperties": false,
