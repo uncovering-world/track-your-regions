@@ -791,4 +791,9 @@ describe('nothingProposed (#2391)', () => {
     expect(asked.significance).not.toBeNull();
     expect(nothingProposed(asked)).toMatchObject({ changeType: 'unchanged', significance: null });
   });
+
+  it('drops the lists of the place\'s periods the gate held back, which its own membership would ask (#2865)', () => {
+    const asked = { ...computeChangeSet(snapshot(), snapshot(), [], HELD), periodsAsked: 1 };
+    expect(nothingProposed(asked).periodsAsked).toBeUndefined();
+  });
 });

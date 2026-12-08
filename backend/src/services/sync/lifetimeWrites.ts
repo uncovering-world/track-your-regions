@@ -332,12 +332,17 @@ export async function writeLifetime(
 
 /**
  * The run's change set with what it wrote of the place's periods: an object
- * whose only write is a period is updated, as for any other field.
+ * whose only write is a period is updated, as for any other field. One whose
+ * list the gate held back is held, as for a held field (#2865); the list
+ * itself is asked on the held-period card, from its record, so it is not
+ * filed among the held fields, whose card is another.
  */
 export function withLifetimeChanges(changeSet: ChangeSetResult, decision: LifetimeDecision): ChangeSetResult {
-  if (decision.changes.length === 0) return changeSet;
+  const asked = decision.asked.length > 0 ? { periodsAsked: (changeSet.periodsAsked ?? 0) + decision.asked.length } : {};
+  if (decision.changes.length === 0) return { ...changeSet, ...asked };
   return {
     ...changeSet,
+    ...asked,
     changedFields: [...changeSet.changedFields, ...decision.changes],
     changeType: changeSet.changeType === 'created' ? 'created' : 'updated',
     significance: changeSet.significance ?? 'minor',
