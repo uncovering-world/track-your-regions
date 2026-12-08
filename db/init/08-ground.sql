@@ -973,17 +973,22 @@ $$;
 -- Class (b): whether a place's outline may hold others: an area by its own outline (shape area, so
 -- never a buffer zone, outline_makes_an_area(); and standing on it, so it gave its coordinate up,
 -- place_ground(): the Pergamon Altar keeps its point in Berlin under an outline of Pergamon),
--- folded into no other place, and offered to a reader by a kind or as a leaf of a whole a reader
--- is shown.
+-- folded into no other place, and offered to a reader by a kind (place_offered()) or as a leaf of
+-- a whole a reader is shown: shown by that whole (whole_leaves.offered), and the whole offered by a
+-- kind, as leafOfferedSql (backend/src/db/readerPredicates.ts) asks it. A leaf's row names every
+-- whole above it, so a pond of an Oshino Hakkai no kind holds is shown by Fujisan; a component of a
+-- site every kind record of which was refused is shown by none, and holds nothing. PL/pgSQL, so
+-- place_offered(), made in 09-placement.sql after this file, is read at call time.
 CREATE OR REPLACE FUNCTION lies_within_outer(place integer) RETURNS boolean
-LANGUAGE sql STABLE AS $$
-  SELECT EXISTS (SELECT 1 FROM experiences o
+LANGUAGE plpgsql STABLE AS $$
+BEGIN
+  RETURN EXISTS (SELECT 1 FROM experiences o
                   WHERE o.id = place AND o.boundary IS NOT NULL AND o.shape = 'area' AND o.location IS NULL
                     AND o.merged_into_id IS NULL)
-     AND (EXISTS (SELECT 1 FROM source_records m
-                   WHERE m.experience_id = place AND m.kind_id IS NOT NULL
-                     AND m.admission <> 'refused' AND m.curation_state <> 'pending')
-          OR EXISTS (SELECT 1 FROM whole_leaves wl WHERE wl.leaf_id = place AND wl.offered))
+     AND (place_offered(place)
+          OR EXISTS (SELECT 1 FROM whole_leaves wl
+                      WHERE wl.leaf_id = place AND wl.offered AND place_offered(wl.whole_id)));
+END;
 $$;
 
 -- Class (b): the pairs of the places `places` (NULL for every place) as geometry gives them, from
