@@ -3,7 +3,8 @@ import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { regionVisitStates } from './regionVisits.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
-import { markVisited } from '../controllers/experience/experienceVisitController.js';
+import { getVisitedIds, markVisited } from '../controllers/experience/experienceVisitController.js';
+import { addRegionTrip, addTrip } from '../controllers/experience/tripController.js';
 import { getRegionVisitStates, markRegionVisited } from '../controllers/user/visitedRegions.js';
 
 /**
@@ -286,6 +287,32 @@ describe("a region's visited state, read (ADR-0219 decision 9)", () => {
     await tickRegion(W.BELT);
 
     expect(await states(ADMIN)).toEqual({ Denmark: 'somewhere', Europe: 'somewhere' });
+  });
+
+  it('reads no visit\'s date: the same regions count with trips of 1975, 2015 and 2024 as with none (R15)', async () => {
+    await tickPlace(AAVASAKSA);
+    await tickPlace(UFFIZI);
+    await tickRegion(A.FRANCE);
+    const undated = { admin: await states(ADMIN), other: await states(OTHER) };
+    const visited = async () => {
+      const { visitedIds, wholeProgress, total } = await getVisitedIds({ query: {}, caller: traveller });
+      return { visitedIds: [...visitedIds].sort(), wholeProgress, total };
+    };
+    const undatedPlaces = await visited();
+
+    for (const [i, year] of [1975, 2015, 2024].entries()) {
+      const date = { year, month: null, day: null };
+      await addTrip({ params: { experienceId: [AAVASAKSA, UFFIZI, AAVASAKSA][i] }, body: date, caller: traveller });
+      await addRegionTrip({ params: { regionId: A.FRANCE }, body: date, caller: traveller });
+    }
+    const trips = await pool.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM user_visit_trips t JOIN user_visits v ON v.id = t.visit_id WHERE v.user_id = $1`,
+      [traveller.id],
+    );
+    expect(trips.rows[0].n).toBe(6);
+
+    expect({ admin: await states(ADMIN), other: await states(OTHER) }).toEqual(undated);
+    expect(await visited()).toEqual(undatedPlaces);
   });
 
   it("reads the caller's own visits alone, and answers each region once with the caller's own tick", async () => {
