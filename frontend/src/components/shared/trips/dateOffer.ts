@@ -19,8 +19,14 @@ const HOUR = 3_600_000;
 /** Where a tick or an answer was: the place's point. */
 export interface Spot { lat: number; lon: number }
 
-/** One tick as the offer reads it: when, where, how many places, and the place's name. */
-export interface Tick extends Spot { time: number; count: number; label: string }
+/**
+ * A work seen, which the offer names rather than counting it as a place
+ * (#2856): the work, and the venue where the tick gave it a visit too.
+ */
+export interface Seen { work: string; at: string | null }
+
+/** One tick as the offer reads it: when, where, how many places, the place's name, and the work seen where it was one. */
+export interface Tick extends Spot { time: number; count: number; label: string; seen?: Seen }
 
 /**
  * A trip the offer dated today on its own guess, the traveller having said
@@ -64,8 +70,8 @@ export const FRESH_SESSION: OfferSession = {
 
 /** What the line under the newest tick says: a date it saved, or a question. */
 export type OfferLine =
-  | { kind: 'saved'; date: TripDateBody; count: number; carried: number | null }
-  | { kind: 'ask'; count: number; first: { year: number; label: string } | null; why?: string };
+  | { kind: 'saved'; date: TripDateBody; count: number; carried: number | null; seen?: Seen }
+  | { kind: 'ask'; count: number; first: { year: number; label: string } | null; why?: string; seen?: Seen };
 
 /**
  * Why the server refused a date, in its words, or null for any other failure
@@ -148,12 +154,12 @@ export function offerForTick(
   };
   const base = { session: next, save: null, guessed: false, today };
   if (pending?.kind === 'ask' && !silenced) {
-    return { ...base, line: { ...pending, count: pending.count + tick.count, why: undefined } };
+    return { ...base, line: { ...pending, count: pending.count + tick.count, why: undefined, seen: undefined } };
   }
   if (!past) {
     const follow = session.follow && distanceKm(session.follow, tick) <= OFFER.NEARBY_KM ? session.follow.date : null;
     const date = follow ?? dayOf(tick.time);
-    const line: OfferLine | null = silenced ? null : { kind: 'saved', date, count: tick.count, carried: null };
+    const line: OfferLine | null = silenced ? null : { kind: 'saved', date, count: tick.count, carried: null, seen: tick.seen };
     return { ...base, save: date, guessed: !follow, line };
   }
   // In past travels a date nobody saw is a guess: a silenced line saves none.
@@ -161,9 +167,9 @@ export function offerForTick(
   const carried = session.carried;
   if (carried && distanceKm(carried, tick) <= OFFER.CARRIED_YEAR_KM) {
     const date = { year: carried.year, month: null, day: null };
-    return { ...base, save: date, line: { kind: 'saved', date, count: tick.count, carried: carried.year } };
+    return { ...base, save: date, line: { kind: 'saved', date, count: tick.count, carried: carried.year, seen: tick.seen } };
   }
-  return { ...base, line: { kind: 'ask', count: tick.count, first: carried && { year: carried.year, label: carried.label } } };
+  return { ...base, line: { kind: 'ask', count: tick.count, first: carried && { year: carried.year, label: carried.label }, seen: tick.seen } };
 }
 
 /** The trips the offer has just saved on its own guess of today, kept to be asked about if past travels show. */
@@ -211,7 +217,7 @@ export function answerOffer(
     next = { ...session, follow };
   }
   const carried = !trip && date.year !== null ? date.year : null;
-  return { session: next, line: { kind: 'saved', date, count: line.count, carried } };
+  return { session: next, line: { kind: 'saved', date, count: line.count, carried, seen: line.seen } };
 }
 
 /** "Don't ask in this session": no line until the tab closes or SILENCE_HOURS pass. */
@@ -221,8 +227,9 @@ export function silence(session: OfferSession, now: number): OfferSession {
 
 /** What a saved line says: "Visited today, 12 Nov", "3 places visited in 2015. Using 2015 for the next places". */
 export function savedSentence(line: Extract<OfferLine, { kind: 'saved' }>, now: number): string {
-  const { date, count, carried } = line;
-  const visited = count > 1 ? `${plural(count, 'place')} visited` : 'Visited';
+  const { date, count, carried, seen } = line;
+  let visited = count > 1 ? `${plural(count, 'place')} visited` : 'Visited';
+  if (seen && count === 1) visited = 'Seen';
   let when: string;
   if (date.year === null) when = ', date not remembered';
   else if (sameDate(date, dayOf(now))) when = ` today, ${formatApproximateDate(date)}`;
@@ -271,10 +278,15 @@ export function movedSentence(guesses: Guess[], date: TripDateBody): string {
 
 /**
  * What an asking line says: "When were you here?", or for a batch "When were
- * you at these 3 places?"; after a refused date, the refusal (`refusedDate`).
+ * you at these 3 places?"; for a work seen, the work and its venue, "When did
+ * you see Venus de Milo at Louvre Museum?" (#2856); after a refused date, the
+ * refusal (`refusedDate`).
  */
 export function askSentence(line: Extract<OfferLine, { kind: 'ask' }>): string {
   if (line.why) return line.why;
+  if (line.seen && line.count === 1) {
+    return line.seen.at ? `When did you see ${line.seen.work} at ${line.seen.at}?` : `When did you see ${line.seen.work}?`;
+  }
   return line.count > 1 ? `When were you at these ${line.count} places?` : 'When were you here?';
 }
 

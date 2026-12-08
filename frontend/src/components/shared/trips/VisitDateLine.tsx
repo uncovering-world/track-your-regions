@@ -94,7 +94,7 @@ export function VisitDateLine() {
     else answer(date);
   };
   // "Change" asks the question in the line's own place, as an unanswered line does.
-  const own = line.kind === 'ask' ? line : { kind: 'ask' as const, count: line.count, first: null };
+  const own = line.kind === 'ask' ? line : { kind: 'ask' as const, count: line.count, first: null, seen: line.seen };
   let choices: Choice[] = [];
   if (shown?.what === 'choices') {
     choices = quickDates(new Date(now)).map(({ label, date }) => ({ label, act: () => pick(date) }));
