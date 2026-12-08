@@ -1,5 +1,7 @@
 /**
- * Hook for managing user's visited experiences and their pins
+ * Hook for managing user's visited experiences and their pins. Every visit
+ * write a server refuses says why on the screen (`visitRefusals.ts`, #2856):
+ * none is optimistic, so nothing is left to roll back.
  */
 
 import { useMemo, useCallback } from 'react';
@@ -12,6 +14,7 @@ import {
 } from '../api/visited';
 import { queryKeys } from '../api/queryKeys';
 import { noteRemovedVisits, noteTicked, pinRowKey, workRowKey, writeOrigin } from '../components/shared/visitRemovals';
+import { refusedVisit } from '../components/shared/visitRefusals';
 import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
 /**
@@ -69,6 +72,7 @@ export function useVisitedExperiences(kindId?: number) {
     mutationKey: queryKeys.visited.write,
     mutationFn: markExperienceVisited,
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
+    onError: refusedVisit('place'),
     onSuccess: (answer, experienceId, origin) => {
       noteTicked(experienceId, answer.ticked, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -82,6 +86,7 @@ export function useVisitedExperiences(kindId?: number) {
     mutationKey: queryKeys.visited.write,
     mutationFn: unmarkExperienceVisited,
     onMutate: () => writeOrigin(user?.id),
+    onError: refusedVisit('place'),
     onSuccess: (answer, _variables, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -130,6 +135,7 @@ export function usePinVisits(lineAt?: number) {
     mutationKey: queryKeys.visited.write,
     mutationFn: markExperienceVisited,
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
+    onError: refusedVisit('place'),
     onSuccess: (answer, placeId, origin) => {
       noteTicked(lineAt ?? pinRowKey(placeId), answer.ticked, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -140,6 +146,7 @@ export function usePinVisits(lineAt?: number) {
     mutationKey: queryKeys.visited.write,
     mutationFn: unmarkExperienceVisited,
     onMutate: () => writeOrigin(user?.id),
+    onError: refusedVisit('place'),
     onSuccess: (answer, _variables, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -152,6 +159,7 @@ export function usePinVisits(lineAt?: number) {
     mutationFn: ({ experienceId, regionId }: { experienceId: number; regionId?: number }) =>
       markPlacesVisited(experienceId, regionId),
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
+    onError: refusedVisit('place'),
     onSuccess: (answer, { experienceId }, origin) => {
       noteTicked(experienceId, answer.ticked, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -163,6 +171,7 @@ export function usePinVisits(lineAt?: number) {
     mutationFn: ({ experienceId, regionId }: { experienceId: number; regionId?: number }) =>
       unmarkPlacesVisited(experienceId, regionId),
     onMutate: () => writeOrigin(user?.id),
+    onError: refusedVisit('place'),
     onSuccess: (answer, _variables, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
       invalidateVisitedStatus(queryClient);
@@ -206,6 +215,7 @@ export function useViewedTreasures(experienceId?: number) {
     mutationFn: ({ treasureId, experienceId }: { treasureId: number; experienceId?: number }) =>
       markTreasureViewed(treasureId, experienceId),
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
+    onError: refusedVisit('work'),
     onSuccess: (answer, { treasureId }, origin) => {
       noteTicked(workRowKey(treasureId), answer.ticked, queryClient, origin);
       queryClient.invalidateQueries({ queryKey: queryKeys.visited.treasuresAll });
@@ -217,6 +227,7 @@ export function useViewedTreasures(experienceId?: number) {
     mutationKey: queryKeys.visited.write,
     mutationFn: unmarkTreasureViewed,
     onMutate: () => writeOrigin(user?.id),
+    onError: refusedVisit('work'),
     onSuccess: (answer, _treasureId, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
       queryClient.invalidateQueries({ queryKey: queryKeys.visited.treasuresAll });
