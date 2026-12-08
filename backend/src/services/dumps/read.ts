@@ -17,20 +17,22 @@
  *
  * A binary file that a tool reads whole (the planet's PBF, ADR-0134) is never
  * read by lines: `holdVerifiedCopy` brings its local copy to full size and
- * verifies it from disk, and the build hands the tool the path.
+ * verifies it from disk, and the build hands the tool the path. So is a file
+ * a reader outside the worker takes whole (GADM's GeoPackage, UNESCO's export,
+ * `heldCopies.ts`).
  */
 
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { rm } from 'node:fs/promises';
+import { rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { PassThrough, Transform, type Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip } from 'node:zlib';
 import { dumpNamed, safeFileName, type DumpFile } from './catalog.js';
-import { downloadTo, networkFailure, openStream, type NetworkFailure } from './fetch.js';
+import { downloadTo, downloadWhole, networkFailure, openStream, type NetworkFailure } from './fetch.js';
 import { freeBytes, olderCopies, removeCopies } from './localCopies.js';
 import { bytesHeld } from './rangedDownload.js';
 import type { RunsWait } from './swapGuard.js';
@@ -214,10 +216,11 @@ async function openSource(file: DumpFile, path: string | null, options: ReadOpti
   return createReadStream(path);
 }
 
-/** The published checksum, or the host's size where none is published; throws on a mismatch. */
+/** The published checksum, or the one its first fetch recorded, or the host's size where there is neither; throws on a mismatch. */
 function verify(file: DumpFile, bytes: number, checksumActual: string | null): void {
   if (file.checksum && checksumActual !== file.checksum.value) {
-    throw new DamagedFile(`${file.fileName}: ${file.checksum.kind} ${checksumActual} is not the published ${file.checksum.value}`);
+    const whose = dumpNamed(file.key)?.checksumRecorded ? 'the one its first download recorded,' : 'the published';
+    throw new DamagedFile(`${file.fileName}: ${file.checksum.kind} ${checksumActual} is not ${whose} ${file.checksum.value}`);
   }
   if (file.expectedBytes !== null && bytes !== file.expectedBytes) {
     throw new DamagedFile(`${file.fileName}: read ${bytes} bytes of the host's ${file.expectedBytes}`);
@@ -282,22 +285,25 @@ const HASH_REPORT_EVERY = 256;
  * brought to full size, then read from disk through the checksum and verified
  * against the host's checksum and size, as `readDump` verifies a stream.
  * Answers the copy's path. A copy that is not the host's file is deleted.
+ * Where the host publishes no checksum (`checksumRecorded`, #2075), the
+ * sha256 is taken and answered for the ledger to record, and a copy already
+ * held to a recorded one is read in place, never fetched.
  */
 export async function holdVerifiedCopy(file: DumpFile, options: ReadOptions): Promise<ReadResult & { path: string }> {
   const { signal } = options;
   if (file.compression !== 'none') throw new Error(`${file.fileName} is read by lines, through readDump`);
   const path = localPath(file, options);
   if (!path) throw new Error(`${file.fileName} is read whole by a tool, so it needs a local copy (DUMPS_DIR is not set)`);
+  const descriptor = dumpNamed(file.key);
   let downloaded = 0;
   try {
-    if (!options.held) {
-      await makeRoom(file, options.dumpsDir!, path, options);
-      await downloadTo(file.url, path, signal, n => {
-        downloaded += n;
-        options.onProgress?.({ downloaded, read: 0, lines: 0 });
-      });
-    }
-    const hash = file.checksum ? createHash(file.checksum.kind) : null;
+    const fetched = !options.held && await bringCopy(file, path, options, n => {
+      downloaded += n;
+      options.onProgress?.({ downloaded, read: 0, lines: 0 });
+    });
+    // A dump whose host publishes no checksum has its sha256 taken here, which its first verified fetch records.
+    const kind = file.checksum?.kind ?? (descriptor?.checksumRecorded ? 'sha256' : null);
+    const hash = kind ? createHash(kind) : null;
     let bytes = 0;
     let chunks = 0;
     for await (const chunk of createReadStream(path, { signal })) {
@@ -308,11 +314,42 @@ export async function holdVerifiedCopy(file: DumpFile, options: ReadOptions): Pr
     }
     const checksumActual = hash ? hash.digest('hex') : null;
     verify(file, bytes, checksumActual);
+    if (fetched && !file.checksum) await refuseWrongCopy(file, path);
     if (!options.held) await retireOlderCopies(file, options.dumpsDir!, options);
     return { bytes, lines: 0, checksumActual, path };
   } catch (error) {
     throw await asCut(await withDamagedCopyDeleted(error, path, options), file, path, downloaded, options);
   }
+}
+
+/**
+ * Bring a held file's local copy to full size: resumed by range, or, for a
+ * file the host makes afresh on each request, taken whole (`resumes: false`).
+ * A copy held to a recorded sha256 is left as it is. Answers whether the host
+ * was asked for it.
+ */
+async function bringCopy(file: DumpFile, path: string, options: ReadOptions, onBytes: (n: number) => void): Promise<boolean> {
+  if (await hasRecordedCopy(file, path)) return false;
+  await makeRoom(file, options.dumpsDir!, path, options);
+  const download = dumpNamed(file.key)?.resumes === false ? downloadWhole : downloadTo;
+  await download(file.url, path, options.signal, onBytes);
+  return true;
+}
+
+/** Refuse a first download that is not the file, before its sha256 is recorded (`wrongWith`). */
+async function refuseWrongCopy(file: DumpFile, path: string): Promise<void> {
+  const wrong = await dumpNamed(file.key)?.wrongWith?.(path);
+  if (wrong) throw new DamagedFile(`${file.fileName} is not the file: ${wrong}`);
+}
+
+/**
+ * Whether the local copy is one whose sha256 its first verified fetch recorded
+ * (`checksumRecorded`, #2075): such a copy is read in place and held to that
+ * sha256, and never fetched again, so a copy in place asks its host nothing.
+ */
+async function hasRecordedCopy(file: DumpFile, path: string): Promise<boolean> {
+  if (!dumpNamed(file.key)?.checksumRecorded || !file.checksum) return false;
+  return stat(path).then(s => s.isFile(), () => false);
 }
 
 /**

@@ -15,6 +15,8 @@ vi.mock('../../db/index.js', async (importOriginal) => ({
 }));
 const keeper = vi.hoisted(() => ({ latest: vi.fn() }));
 vi.mock('./keepers.js', () => ({ keeperOf: () => keeper }));
+const recorded = vi.hoisted(() => ({ newest: vi.fn() }));
+vi.mock('./recordedChecksums.js', () => ({ newestRecordedCopies: recorded.newest }));
 
 const { openRunLog } = await import('./runInputs.js');
 
@@ -25,7 +27,14 @@ beforeEach(() => {
   client.query.mockReset().mockResolvedValue({ rows: [] });
   client.release.mockReset();
   keeper.latest.mockReset().mockResolvedValue({ dumpDate: '2026-11-01' });
+  recorded.newest.mockReset().mockResolvedValue({});
 });
+
+/** The copies the run's row was written with. */
+const copiesWritten = (): Record<string, string> => {
+  const update = client.query.mock.calls.find(([sql]) => String(sql).startsWith('UPDATE'))!;
+  return JSON.parse(String((update[1] as unknown[])[1])) as Record<string, string>;
+};
 
 describe("a run's row and the copies it reads (#2415)", () => {
   it('writes both in one transaction and hands the client back', async () => {
@@ -58,5 +67,17 @@ describe("a run's row and the copies it reads (#2415)", () => {
     await openRunLog(async () => 859);
     const update = client.query.mock.calls.find(([sql]) => String(sql).startsWith('UPDATE'))!;
     expect(Object.values(JSON.parse(String((update[1] as unknown[])[1])))).toContain('2026-10-01#59@2026-10-01×8,64@2026-11-01×4');
+  });
+
+  it("names GADM's version and the day UNESCO's list was taken beside the kept copies, from their newest verified copy (#2075)", async () => {
+    recorded.newest.mockResolvedValue({ 'gadm': '2022-07-16', 'unesco-whc001': '2026-12-08' });
+    await openRunLog(async () => 859);
+    expect(copiesWritten()).toMatchObject({ 'gadm': '2022-07-16', 'unesco-whc001': '2026-12-08', 'wikidata-entities': '2026-11-01' });
+  });
+
+  it('leaves out a file a reader takes whole while no verified copy of it is recorded, never a kept copy\'s date for it', async () => {
+    await openRunLog(async () => 859);
+    expect(copiesWritten()).not.toHaveProperty('gadm');
+    expect(copiesWritten()).not.toHaveProperty('unesco-whc001');
   });
 });

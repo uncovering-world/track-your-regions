@@ -16,12 +16,12 @@ if (process.env.NODE_ENV !== 'production') {
 
 // Now import everything else
 import type { RawEnv } from './config/validateEnv.js';
+import { IMAGES_DIR } from './config/servedImages.js';
 import 'express-async-errors';
 import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import passport from 'passport';
-import { join } from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { responseCompression } from './middleware/compression.js';
 import { apiCors } from './middleware/cors.js';
@@ -67,7 +67,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true })); // Needed for Apple OAuth callback
 
 // Serve cached experience images with long cache headers
-const imagesDir = join(process.cwd(), 'data', 'images');
+const imagesDir = IMAGES_DIR;
 if (!existsSync(imagesDir)) {
   mkdirSync(imagesDir, { recursive: true });
 }

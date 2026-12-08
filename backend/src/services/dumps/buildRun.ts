@@ -19,15 +19,23 @@ import { dumpsDir } from './localCopies.js';
 import { keeperOf, type Keeper } from './keepers.js';
 import { PassClock } from './passClock.js';
 import { countLines, CutDownload, holdVerifiedCopy, isDamagedRead, readDump, sizeWords, type ReadOptions } from './read.js';
+import { withRecordedChecksum } from './recordedChecksums.js';
 import { cutSample, SAMPLE_JSON_BYTES, sampleFile, sampleIn } from './samples.js';
 import { StepTimes } from './stepTimes.js';
 import { waitWords, type RunsWait } from './swapGuard.js';
 
 function verifiedMessage(file: DumpFile, lines: number, checksumActual: string | null): string {
-  const how = checksumActual ? `${file.checksum?.kind} matches the host's` : 'size and stream end match the host\'s';
+  const how = checksumWords(file, checksumActual);
   // A binary file is held whole, never read by lines.
   if (file.compression === 'none') return `${file.fileName} verified and kept: ${how}`;
   return `${file.fileName} verified: ${lines.toLocaleString('en')} lines, ${how}`;
+}
+
+/** How the file was verified: the host's checksum, the one its first download recorded or records now (#2075), or its size. */
+function checksumWords(file: DumpFile, checksumActual: string | null): string {
+  if (!checksumActual) return 'size and stream end match the host\'s';
+  if (!dumpNamed(file.key)?.checksumRecorded) return `${file.checksum?.kind} matches the host's`;
+  return file.checksum ? 'sha256 matches the one recorded on its first download' : 'sha256 recorded, as the host publishes none';
 }
 
 /** The file a build reads: the newest the host lists, the local copy's own (`only`), or the last month of a year asked for by its end (#2230). */
@@ -35,7 +43,7 @@ async function resolveFile(descriptor: DumpDescriptor, signal: AbortSignal, only
   const file = await descriptor.resolve(
     url => fetchText(url, signal), url => sizeOf(url, signal), only ? name => name === only : undefined,
   );
-  if (file) return file;
+  if (file) return withRecordedChecksum(file);
   if (windowEnd) throw new Error(`The host does not list ${only}, the last month of the year ending ${windowEnd}`);
   throw new Error(only
     ? `The host no longer lists ${only} with its checksum, so the local copy cannot be verified`

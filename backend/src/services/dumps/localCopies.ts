@@ -20,11 +20,20 @@
 
 import { readdir, rm, stat, statfs } from 'node:fs/promises';
 import { join } from 'node:path';
+import { liesUnderServedImages } from '../../config/servedImages.js';
 
-/** Where a local copy is kept, if the deployment names one; absent, a build streams. */
+/**
+ * Where a local copy is kept, if the deployment names one; absent, a build
+ * streams. Never inside the directory the backend serves at `/images`, which
+ * would hand GADM's file to anyone who asks (#2075).
+ */
 export function dumpsDir(): string | undefined {
   const dir = process.env.DUMPS_DIR?.trim();
-  return dir ? dir : undefined;
+  if (!dir) return undefined;
+  if (liesUnderServedImages(dir)) {
+    throw new Error(`DUMPS_DIR (${dir}) lies inside the directory served at /images: set it elsewhere under the data directory`);
+  }
+  return dir;
 }
 
 const LEFTOVER = /(?:\.part(?:\.json(?:\.tmp)?)?|\.terms\.gz|\.scope(?:\.tmp)?)$/;

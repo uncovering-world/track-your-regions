@@ -160,7 +160,7 @@ describe('the picture a site is shown with', () => {
     // The World Heritage Centre's terms: its photographs "may not be copied or
     // retransmitted by any means without explicit authorisation", and a site
     // may "only link to, not replicate" its content (ADR-0043, #557).
-    // The three fields are not even asked for (`EXPORT_FIELDS`), so a
+    // The three fields are not even asked for (`UNESCO_EXPORT_FIELDS`), so a
     // record carrying them is one the type does not admit — pinned all the
     // same, so a portal that sends them unasked, or an export list that grows
     // them back, still changes nothing.

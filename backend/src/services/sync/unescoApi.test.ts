@@ -1,40 +1,103 @@
 /**
- * Tests for the UNESCO portal client.
+ * Tests for reading the World Heritage list (#2075).
  *
- * Two things are being pinned. The first is that the whole list is one request
- * against `/exports` asking for named fields — the paginated shape it replaced
- * spent thirteen of a 10 000-a-day allowance and could loop forever on a page
- * that came back empty. The second is that the portal is allowed to have a bad
- * day: before this, one 502 from their front end ended the run outright.
+ * Three things are pinned. The list is UNESCO's `whc001` export, kept as a
+ * local copy in `DUMPS_DIR`: a copy in place is read from disk, held to the
+ * sha256 recorded when it was fetched, and the portal is asked nothing; one
+ * missing or a week old is fetched whole, its sha256 recorded, and the run's
+ * row names the list it read. The whole list is one request against
+ * `/exports` asking for named fields: the paginated shape it replaced spent
+ * thirteen of a 10 000-a-day allowance. And the portal is allowed to have a
+ * bad day: one 502 from its front end waits rather than ends the run.
  */
 
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchUnescoRecords } from './unescoApi.js';
 import { userAgent } from '../../config/userAgent.js';
 import { WaitBudget } from './sourceRetry.js';
 import type { SyncProgress } from './types.js';
 
+/** The ledger's rows of the export, as the first fetch of each file records them. */
+const ledger = vi.hoisted(() => ({
+  recorded: new Map<string, string>(),
+  closed: [] as Array<{ status: string; checksumActual: string | null; error?: string | null; outcome?: string }>,
+  copiesRead: [] as Array<[number, string, string]>,
+  /** What happens while the fetch's row is opened: another fetch finishing first, in one spec. */
+  onOpen: null as (() => void) | null,
+}));
+/**
+ * Whether a read's request timeout runs on the faked clock. Off where a spec
+ * reads real files: `runWithTimers` moves the clock while a file read is
+ * under way, and a loaded runner's disk is slow enough for the two minutes to
+ * pass before the read ends, which aborted the attempt as a timeout on CI.
+ */
+const clock = vi.hoisted(() => ({ requestTimeout: true }));
+vi.mock('./sourceRetry.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./sourceRetry.js')>();
+  return { ...actual, abortOn: (timeoutMs: number | null, isCancelled?: () => boolean) => actual.abortOn(clock.requestTimeout ? timeoutMs : null, isCancelled) };
+});
+/** A hook on the run's read of its copy: a build retiring the copy between its verification and its read, in one spec. */
+const disk = vi.hoisted(() => ({ onRead: null as ((path: string) => void) | null }));
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs/promises')>();
+  const readFile = ((path: string, ...rest: unknown[]) => {
+    disk.onRead?.(String(path));
+    return (actual.readFile as (...args: unknown[]) => Promise<unknown>)(path, ...rest);
+  }) as typeof actual.readFile;
+  return { ...actual, default: { ...actual, readFile }, readFile };
+});
+vi.mock('../dumps/recordedChecksums.js', () => ({
+  withRecordedChecksum: async (file: { fileName: string; checksum: unknown }) => {
+    const value = ledger.recorded.get(file.fileName);
+    return value ? { ...file, checksum: { kind: 'sha256', value } } : file;
+  },
+}));
+vi.mock('../dumps/ledger.js', () => ({
+  BEAT_EVERY_MS: 5000,
+  openFetch: async () => { ledger.onOpen?.(); return 41; },
+  recordFile: async () => undefined,
+  beat: async () => ({ cancelRequested: false }),
+  closeBuild: async (_id: number, end: (typeof ledger.closed)[number]) => { ledger.closed.push(end); },
+}));
+vi.mock('../dumps/runInputs.js', () => ({
+  recordCopyRead: async (logId: number, dump: string, date: string) => { ledger.copiesRead.push([logId, dump, date]); },
+}));
+
+const { readUnescoRecords } = await import('./unescoApi.js');
+
 const RECORDS = JSON.stringify([
   { id_no: '208', name_en: 'Bamiyan Valley', criteria_txt: '(i)(ii)(iii)(iv)' },
 ]);
+const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
+const day = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '');
+const today = () => day(new Date());
+const daysAgo = (days: number) => day(new Date(Date.now() - days * 24 * 60 * 60 * 1000));
+/** A `yyyymmdd` as the run's row names it. */
+const iso = (date: string) => `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6)}`;
 
-function ok(body: string, headers: Record<string, string> = {}): Response {
-  return {
-    ok: true, status: 200, text: async () => body, headers: new Headers(headers),
-  } as unknown as Response;
-}
-
-function httpError(status: number, headers: Record<string, string> = {}): Response {
-  return {
-    ok: false, status, text: async () => 'portal said no', headers: new Headers(headers),
-  } as unknown as Response;
-}
+const ok = (body: string) => new Response(body, { status: 200, headers: { 'Content-Type': 'application/json' } });
+const httpError = (status: number, headers: Record<string, string> = {}) => new Response('portal said no', { status, headers });
+/** A 200 whose body the network cuts, as undici reports a socket closed mid-body. */
+const cutBody = () => new Response(new ReadableStream({
+  start(controller) {
+    controller.error(Object.assign(new TypeError('terminated'), { cause: Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' }) }));
+  },
+}), { status: 200 });
+/** A request that answers nothing until its signal aborts it, as a portal that never answers. */
+const hangs = (_url: string, init: RequestInit) => new Promise<Response>((_resolve, reject) => {
+  const signal = init.signal!;
+  if (signal.aborted) reject(signal.reason);
+  signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+});
 
 function makeProgress(): SyncProgress {
   return {
     cancel: false, kind: 'sync', status: 'fetching', statusMessage: '', progress: 0, total: 0,
     created: 0, updated: 0, unchanged: 0, missing: 0, curatedConflicts: 0, held: 0,
-    filtered: 0, errors: 0, currentItem: '', logId: null, dryRun: false,
+    filtered: 0, errors: 0, currentItem: '', logId: 77, dryRun: false,
   };
 }
 
@@ -43,31 +106,191 @@ let fetchMock: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
-  vi.useFakeTimers();
+  ledger.recorded.clear();
+  ledger.closed = [];
+  ledger.copiesRead = [];
+  ledger.onOpen = null;
+  disk.onRead = null;
+  clock.requestTimeout = true;
 });
 
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
-/** Runs the fetch with every pending backoff released as it is scheduled. */
+/**
+ * Runs the read with the clock moved a second at a time until it settles, so a
+ * backoff is waited out. The clock moves on while a real file read is under
+ * way, as many seconds as the disk takes, so it is bounded by the spec's own
+ * timeout rather than by a count of seconds, and a spec that reads real files
+ * runs with the request's timeout off (`clock`).
+ */
 async function runWithTimers<T>(promise: Promise<T>): Promise<T> {
+  let done = false;
   const settled = promise.then(
     (value) => ({ value, error: undefined }),
     (error: unknown) => ({ value: undefined, error }),
-  );
-  await vi.runAllTimersAsync();
+  ).finally(() => { done = true; });
+  while (!done) await vi.advanceTimersByTimeAsync(1000);
   const outcome = await settled;
   if (outcome.error !== undefined) throw outcome.error;
   return outcome.value as T;
 }
 
-describe('fetchUnescoRecords', () => {
+describe('the World Heritage list read from its local copy (#2075)', () => {
+  let dir: string;
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'whc001-'));
+    vi.stubEnv('DUMPS_DIR', dir);
+    clock.requestTimeout = false;
+  });
+  afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('reads the copy in place from DUMPS_DIR, asking the portal nothing, and names it on the run\'s row', async () => {
+    const name = `unesco-${daysAgo(2)}-whc001.json`;
+    writeFileSync(join(dir, name), RECORDS);
+    ledger.recorded.set(name, sha256(RECORDS));
+
+    const records = await readUnescoRecords(makeProgress());
+
+    expect(records.map(r => r.name_en)).toEqual(['Bamiyan Valley']);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(ledger.closed).toEqual([]);
+    expect(ledger.copiesRead).toEqual([[77, 'unesco-whc001', iso(daysAgo(2))]]);
+  });
+
+  it('takes today\'s list where this database recorded no sha256 of the copy in place, never fetching one under an older day', async () => {
+    // A new database (`db:create`) holds no ledger row of a copy the dumps directory still has.
+    writeFileSync(join(dir, `unesco-${daysAgo(2)}-whc001.json`), RECORDS);
+    fetchMock.mockResolvedValue(ok(RECORDS));
+
+    await readUnescoRecords(makeProgress());
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(readdirSync(dir)).toEqual([`unesco-${today()}-whc001.json`]);
+    expect(ledger.copiesRead).toEqual([[77, 'unesco-whc001', iso(today())]]);
+  });
+
+  it('reads in place a copy another fetch verified while this one waited for its row, downloading nothing over it', async () => {
+    const name = `unesco-${today()}-whc001.json`;
+    ledger.onOpen = () => {
+      writeFileSync(join(dir, name), RECORDS);
+      ledger.recorded.set(name, sha256(RECORDS));
+    };
+
+    const records = await readUnescoRecords(makeProgress());
+
+    expect(records.map(r => r.name_en)).toEqual(['Bamiyan Valley']);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(ledger.closed).toEqual([expect.objectContaining({ status: 'success', outcome: expect.stringContaining('found in place by sync:unesco') })]);
+  });
+
+  it('reads the newer copy where a build retired the verified one before the run read it', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    const older = `unesco-${daysAgo(2)}-whc001.json`;
+    const newer = `unesco-${today()}-whc001.json`;
+    writeFileSync(join(dir, older), '[]');
+    ledger.recorded.set(older, sha256('[]'));
+    disk.onRead = (path) => {
+      if (path !== join(dir, older)) return;
+      writeFileSync(join(dir, newer), RECORDS);
+      ledger.recorded.set(newer, sha256(RECORDS));
+      rmSync(join(dir, older));
+    };
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records.map(r => r.name_en)).toEqual(['Bamiyan Valley']);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(ledger.copiesRead).toEqual([[77, 'unesco-whc001', iso(today())]]);
+  });
+
+  it('fetches the copy when there is none, records its sha256 and keeps it under the day it was taken', async () => {
+    fetchMock.mockResolvedValue(ok(RECORDS));
+
+    const records = await readUnescoRecords(makeProgress());
+
+    expect(records).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(readdirSync(dir)).toEqual([`unesco-${today()}-whc001.json`]);
+    expect(ledger.closed).toEqual([expect.objectContaining({ status: 'success', checksumActual: sha256(RECORDS) })]);
+  });
+
+  it('takes a new copy once the one in place is a week old, and removes the older one', async () => {
+    const old = `unesco-${daysAgo(8)}-whc001.json`;
+    writeFileSync(join(dir, old), '[]');
+    ledger.recorded.set(old, sha256('[]'));
+    fetchMock.mockResolvedValue(ok(RECORDS));
+
+    const records = await readUnescoRecords(makeProgress());
+
+    expect(records).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(readdirSync(dir)).toEqual([`unesco-${today()}-whc001.json`]);
+  });
+
+  it('refuses a copy whose bytes are not the sha256 recorded when it was fetched, and takes it again', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    const name = `unesco-${today()}-whc001.json`;
+    writeFileSync(join(dir, name), '[{"id_no":"1","name_en":"edited on disk"}]');
+    ledger.recorded.set(name, sha256(RECORDS));
+    fetchMock.mockImplementation(async () => ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records.map(r => r.name_en)).toEqual(['Bamiyan Valley']);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('never records an error the portal answered with a 200 as the copy', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    fetchMock.mockResolvedValueOnce(ok('{"error_code":"ODSQLError"}')).mockResolvedValueOnce(ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records).toHaveLength(1);
+    expect(ledger.closed.map(end => end.status)).toEqual(['failed', 'success']);
+    expect(ledger.closed[0].checksumActual).toBeNull();
+    expect(ledger.closed[0].error).toMatch(/is not the file: it holds object, not the list's array of records/);
+    expect(existsSync(join(dir, `unesco-${today()}-whc001.json`))).toBe(true);
+  });
+
+  it('closes a fetch whose request timed out as failed, since nobody cancelled it', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    clock.requestTimeout = true;
+    fetchMock
+      .mockImplementationOnce((url: string, init: RequestInit) => { clock.requestTimeout = false; return hangs(url, init); })
+      .mockResolvedValueOnce(ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records).toHaveLength(1);
+    expect(ledger.closed.map(end => end.status)).toEqual(['failed', 'success']);
+  });
+
+  it('takes the export again where the network cut its body, rather than ending the run', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    fetchMock.mockResolvedValueOnce(cutBody()).mockResolvedValueOnce(ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('the World Heritage list read from the portal where no copy is kept', () => {
+  beforeEach(() => {
+    vi.stubEnv('DUMPS_DIR', '');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+  });
+
   it('takes the whole list in one request, naming the fields it reads', async () => {
     fetchMock.mockResolvedValue(ok(RECORDS));
 
-    const records = await runWithTimers(fetchUnescoRecords(makeProgress()));
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
 
     expect(records).toHaveLength(1);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -90,21 +313,56 @@ describe('fetchUnescoRecords', () => {
   it('hands every reader the names as plain text, the feed\'s markup read once (#1610)', async () => {
     fetchMock.mockResolvedValue(ok(JSON.stringify([{ id_no: 52, name_en: 'S<U>G</U>ang Gwaay', name_fr: 'S<U>G</U>ang Gwaay' }, { id_no: 1045, name_en: 'Via Appia. <em>Regina Viarum</em>' }])));
 
-    const records = await runWithTimers(fetchUnescoRecords(makeProgress()));
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
 
-    expect(records.map(r => r.name_en)).toEqual(['SG\u0331ang Gwaay', 'Via Appia. Regina Viarum']);
-    expect(records[0].name_fr).toBe('SG\u0331ang Gwaay');
+    expect(records.map(r => r.name_en)).toEqual(['SG̱ang Gwaay', 'Via Appia. Regina Viarum']);
+    expect(records[0].name_fr).toBe('SG̱ang Gwaay');
   });
 
   it('says who is calling', async () => {
     fetchMock.mockResolvedValue(ok(RECORDS));
 
-    await runWithTimers(fetchUnescoRecords(makeProgress()));
+    await runWithTimers(readUnescoRecords(makeProgress()));
 
     const init = fetchMock.mock.calls[0][1] as { headers: Record<string, string> };
-    // The header the one place builds, with the bot marker an unattended run
-    // owes Wikimedia and UNESCO alike (#864) — not a literal spelled here.
-    expect(init.headers['User-Agent']).toBe(userAgent({ bot: true }));
+    // The header the one place builds, with the bot marker an unattended
+    // request owes the portal (#864), as every dump host gets it.
+    expect(init.headers['User-Agent']).toBe(userAgent({ bot: true, purpose: 'public dump builds' }));
+  });
+
+  it('names today\'s export on the run\'s row as the list it read', async () => {
+    fetchMock.mockResolvedValue(ok(RECORDS));
+
+    await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(ledger.copiesRead).toEqual([[77, 'unesco-whc001', iso(today())]]);
+  });
+
+  it('waits out a 500 as it waits out a 502: both are the portal\'s trouble', async () => {
+    fetchMock.mockResolvedValueOnce(httpError(500)).mockResolvedValueOnce(ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('waits as long as a 429\'s Retry-After asks', async () => {
+    fetchMock.mockResolvedValueOnce(httpError(429, { 'Retry-After': '300' })).mockResolvedValueOnce(ok(RECORDS));
+    const budget = new WaitBudget(900000);
+
+    await runWithTimers(readUnescoRecords(makeProgress(), budget));
+
+    expect(budget.remainingMs).toBe(600000);
+  });
+
+  it('reads the list again where the network cut its body, rather than ending the run', async () => {
+    fetchMock.mockResolvedValueOnce(cutBody()).mockResolvedValueOnce(ok(RECORDS));
+
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
+
+    expect(records).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('waits out a 502 instead of ending the run', async () => {
@@ -112,23 +370,20 @@ describe('fetchUnescoRecords', () => {
       .mockResolvedValueOnce(httpError(502))
       .mockResolvedValueOnce(ok(RECORDS));
 
-    const records = await runWithTimers(fetchUnescoRecords(makeProgress()));
+    const records = await runWithTimers(readUnescoRecords(makeProgress()));
 
     expect(records).toHaveLength(1);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('tells the screen it is waiting, in the portal it is waiting on', async () => {
+  it('waits out a 429, and says what it read once done', async () => {
     fetchMock
-      .mockResolvedValueOnce(httpError(429, { 'retry-after': '2' }))
+      .mockResolvedValueOnce(httpError(429))
       .mockResolvedValueOnce(ok(RECORDS));
     const progress = makeProgress();
 
-    await runWithTimers(fetchUnescoRecords(progress));
+    await runWithTimers(readUnescoRecords(progress));
 
-    // The message during the wait is the whole point of the reporter; by the
-    // end it has been overwritten by the count, so the assertion is on what the
-    // run finished saying plus the fact that it did retry.
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(progress.statusMessage).toContain('1 records');
   });
@@ -136,7 +391,7 @@ describe('fetchUnescoRecords', () => {
   it('does not retry a 400, which no amount of waiting will fix', async () => {
     fetchMock.mockResolvedValue(httpError(400));
 
-    await expect(runWithTimers(fetchUnescoRecords(makeProgress())))
+    await expect(runWithTimers(readUnescoRecords(makeProgress())))
       .rejects.toThrow(/400/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -146,15 +401,15 @@ describe('fetchUnescoRecords', () => {
     const progress = makeProgress();
     progress.cancel = true;
 
-    await expect(runWithTimers(fetchUnescoRecords(progress))).rejects.toThrow(/cancelled/i);
+    await expect(runWithTimers(readUnescoRecords(progress))).rejects.toThrow(/cancelled/i);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('spends the run patience, so the portal and Wikidata share one', async () => {
-    fetchMock.mockResolvedValue(httpError(503));
+    fetchMock.mockImplementation(async () => httpError(503));
     const budget = new WaitBudget(20000);
 
-    await expect(runWithTimers(fetchUnescoRecords(makeProgress(), budget)))
+    await expect(runWithTimers(readUnescoRecords(makeProgress(), budget)))
       .rejects.toThrow(/min of waiting is spent/);
     expect(budget.remainingMs).toBeLessThan(20000);
   });

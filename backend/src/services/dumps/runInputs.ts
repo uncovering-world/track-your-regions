@@ -13,17 +13,26 @@ import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { DUMPS, dumpNamed } from './catalog.js';
 import { keeperOf } from './keepers.js';
+import { newestRecordedCopies } from './recordedChecksums.js';
 import { underReadLock } from './swapGuard.js';
 
 /**
  * Each kept copy a run reads, by its dump date, and after a `#` its revision
  * where its dump date alone does not tell two states of it apart (readership's
  * folds, `Kept.revision`); a copy not built yet is left out, and so is one no
- * run reads (`readByRuns: false`), whose swap waits for nothing.
+ * run reads (`readByRuns: false`), whose swap waits for nothing. Beside them,
+ * the newest verified copy of each file a reader takes whole: GADM's, by its
+ * version's day, and UNESCO's list, by the day it was taken.
  */
 export async function copiesInPlace(): Promise<Record<string, string>> {
   const copies: Record<string, string> = {};
+  const recorded = await newestRecordedCopies();
   for (const dump of DUMPS) {
+    // GADM's version day and the day UNESCO's list was taken, from their newest verified copy (#2075).
+    if (dump.checksumRecorded) {
+      if (recorded[dump.key]) copies[dump.key] = recorded[dump.key];
+      continue;
+    }
     const keeper = keeperOf(dump.key);
     if (keeper?.readByRuns === false) continue;
     const kept = await keeper?.latest();
@@ -69,4 +78,17 @@ export function openRunLog(insert: (client: PoolClient) => Promise<number>): Pro
       throw error;
     }
   });
+}
+
+/**
+ * Name on the run's row the copy of `dump` it read where it took one itself
+ * after the row was written (#2075): the World Heritage run, which takes a new
+ * copy of UNESCO's list once the one in place is a week old, so its row says
+ * the list it read rather than the one in place when it started.
+ */
+export async function recordCopyRead(logId: number, dump: string, dumpDate: string): Promise<void> {
+  await pool.query(
+    `UPDATE experience_sync_logs SET copies_read = COALESCE(copies_read, '{}'::jsonb) || jsonb_build_object($2::text, $3::text) WHERE id = $1`,
+    [logId, dump, dumpDate],
+  );
 }

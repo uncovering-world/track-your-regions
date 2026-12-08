@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +10,7 @@ import type { DumpFile } from './catalog.js';
 import { openStream } from './fetch.js';
 import { countLines, CutDownload, holdVerifiedCopy, readDump, sizeWords, type DumpConsumer } from './read.js';
 import { ScopeReader } from './wikidata/scopeReader.js';
+import { storedZip } from './zipEntries.fixtures.js';
 
 /**
  * The pipeline's reading and verifying (ADR-0101 decision 4), against a local
@@ -28,6 +29,11 @@ const sha1 = (bytes: Buffer) => createHash('sha1').update(bytes).digest('hex');
 const md5 = (bytes: Buffer) => createHash('md5').update(bytes).digest('hex');
 /** A binary file a tool reads whole, with no line in it: the planet's PBF, in miniature. */
 const PBF = Buffer.from(Array.from({ length: 5000 }, (_, i) => (i * 7) % 256));
+/** GADM's GeoPackage zip, in miniature: a zip that lists a GeoPackage. */
+const GADM_ZIP = storedZip([['gadm_410.gpkg', PBF]]);
+/** UNESCO's export of the list, in miniature. */
+const WHC001 = JSON.stringify([{ id_no: '208', name_en: 'Bamiyan Valley' }]);
+const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
 
 const files = new Map<string, Buffer>([
   ['/whole.json.gz', GZ],
@@ -37,7 +43,13 @@ const files = new Map<string, Buffer>([
   ['/unsized.json.gz', GZ],
   ['/planet-261012.osm.pbf', PBF],
   ['/dewiki-20261101-page.sql.gz', GZ],
+  ['/gadm-20220716-gadm_410-gpkg.zip', GADM_ZIP],
+  ['/gadm-20220717-gadm_410-gpkg.zip', Buffer.from('<html><body>Service temporarily unavailable</body></html>')],
+  ['/unesco-20261208-whc001.json', Buffer.from(WHC001)],
+  ['/unesco-20261209-whc001.json', Buffer.from('{"error_code":"ODSQLError"}')],
 ]);
+/** Every request the host was sent, with the range it asked for. */
+const asked: string[] = [];
 /** How many more requests of a file the host cuts halfway through (#2419), as dumps.wikimedia.org closed long downloads on 2026-11-10. */
 const severing = new Map<string, number>();
 /** Files whose size the host does not answer, as a HEAD with no Content-Length. */
@@ -49,6 +61,7 @@ const ranges: string[] = [];
 
 beforeAll(async () => {
   server = createServer((req, res) => {
+    asked.push([req.method, req.url, req.headers.range].filter(Boolean).join(' '));
     const body = files.get(req.url ?? '');
     if (!body) { res.statusCode = 404; res.end(); return; }
     const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? '');
@@ -443,6 +456,82 @@ describe('holding a binary file a tool reads whole (ADR-0134)', () => {
     await expect(readDump(planet(), consumer, { signal: signal() })).rejects.toThrow(/read whole by a tool, not by lines/);
     expect(consumer.outcome).not.toBe('committed');
     await expect(holdVerifiedCopy(file('/whole.json.gz'), { signal: signal() })).rejects.toThrow(/read by lines, through readDump/);
+  });
+});
+
+describe('a file whose host publishes no checksum, held to the sha256 its first download recorded (#2075)', () => {
+  const gadm = (over: Partial<DumpFile> = {}) => file('/gadm-20220716-gadm_410-gpkg.zip', { key: 'gadm', date: '2022-07-16', compression: 'none', ...over });
+  const whc001 = (path = '/unesco-20261208-whc001.json', over: Partial<DumpFile> = {}) =>
+    file(path, { key: 'unesco-whc001', date: '2026-12-08', compression: 'none', ...over });
+  let dir: string;
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'dumps-'));
+    asked.length = 0;
+  });
+  afterEach(() => {
+    severing.clear();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('answers the sha256 of a first download, which the ledger records', async () => {
+    const held = await holdVerifiedCopy(gadm(), { signal: signal(), dumpsDir: dir });
+    expect(held.checksumActual).toBe(sha256(GADM_ZIP));
+    expect(readFileSync(held.path).equals(GADM_ZIP)).toBe(true);
+  });
+
+  it('refuses a download whose bytes are not the recorded sha256, and deletes it', async () => {
+    await expect(holdVerifiedCopy(gadm({ checksum: { kind: 'sha256', value: 'f'.repeat(64) } }), { signal: signal(), dumpsDir: dir }))
+      .rejects.toThrow(/sha256 [0-9a-f]{64} is not the one its first download recorded, f{64}; the local copy was deleted/);
+    expect(existsSync(join(dir, 'gadm-20220716-gadm_410-gpkg.zip'))).toBe(false);
+  });
+
+  it('reads a copy that has a recorded sha256 in place, asking the host nothing', async () => {
+    writeFileSync(join(dir, 'gadm-20220716-gadm_410-gpkg.zip'), GADM_ZIP);
+    const held = await holdVerifiedCopy(gadm({ checksum: { kind: 'sha256', value: sha256(GADM_ZIP) } }), { signal: signal(), dumpsDir: dir });
+    expect(held.checksumActual).toBe(sha256(GADM_ZIP));
+    expect(asked).toEqual([]);
+  });
+
+  it('refuses a copy in place that changed on disk since its sha256 was recorded', async () => {
+    writeFileSync(join(dir, 'gadm-20220716-gadm_410-gpkg.zip'), GADM_ZIP.subarray(1));
+    await expect(holdVerifiedCopy(gadm({ checksum: { kind: 'sha256', value: sha256(GADM_ZIP) } }), { signal: signal(), dumpsDir: dir }))
+      .rejects.toThrow(/is not the one its first download recorded/);
+    expect(asked).toEqual([]);
+    expect(existsSync(join(dir, 'gadm-20220716-gadm_410-gpkg.zip'))).toBe(false);
+  });
+
+  it("resumes GADM's file where the host cut it, and records the sha256 of the whole", async () => {
+    severing.set('/gadm-20220716-gadm_410-gpkg.zip', 1);
+    const cut = await holdVerifiedCopy(gadm(), { signal: signal(), dumpsDir: dir }).catch((error: unknown) => error);
+    expect(cut).toBeInstanceOf(CutDownload);
+    const half = Math.floor(GADM_ZIP.length / 2);
+    const held = await holdVerifiedCopy(gadm(), { signal: signal(), dumpsDir: dir });
+    expect(asked.filter(line => line.startsWith('GET'))).toEqual([
+      `GET /gadm-20220716-gadm_410-gpkg.zip bytes=0-${GADM_ZIP.length - 1}`,
+      `GET /gadm-20220716-gadm_410-gpkg.zip bytes=${half}-${GADM_ZIP.length - 1}`,
+    ]);
+    expect(held.checksumActual).toBe(sha256(GADM_ZIP));
+  });
+
+  it("never takes an error page GADM's host answered with a 200 for its zip", async () => {
+    await expect(holdVerifiedCopy(gadm({ url: `${base}/gadm-20220717-gadm_410-gpkg.zip` }), { signal: signal(), dumpsDir: dir }))
+      .rejects.toThrow(/is not the file: it does not start as a zip does; the local copy was deleted/);
+    expect(existsSync(join(dir, 'gadm-20220716-gadm_410-gpkg.zip'))).toBe(false);
+  });
+
+  it("takes UNESCO's export whole from its first byte, asking for no size and resuming no range", async () => {
+    writeFileSync(join(dir, 'unesco-20261208-whc001.json.part'), 'half of an earlier answer');
+    const held = await holdVerifiedCopy(whc001(), { signal: signal(), dumpsDir: dir });
+    expect(asked).toEqual(['GET /unesco-20261208-whc001.json']);
+    expect(held.checksumActual).toBe(sha256(WHC001));
+    expect(readFileSync(held.path, 'utf8')).toBe(WHC001);
+    expect(existsSync(join(dir, 'unesco-20261208-whc001.json.part'))).toBe(false);
+  });
+
+  it('never takes an error the portal answered with a 200 for the export', async () => {
+    await expect(holdVerifiedCopy(whc001('/unesco-20261209-whc001.json', { date: '2026-12-09' }), { signal: signal(), dumpsDir: dir }))
+      .rejects.toThrow(/is not the file: it holds object, not the list's array of records; the local copy was deleted/);
+    expect(existsSync(join(dir, 'unesco-20261209-whc001.json'))).toBe(false);
   });
 });
 

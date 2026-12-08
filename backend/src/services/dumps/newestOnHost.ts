@@ -11,6 +11,8 @@
  * downloads and its checks share that one counter, and the backend opens none.
  * A host that does not answer leaves the date it gave before, and is asked
  * again a day later. The URL is the catalog's, as for a build (`catalog.ts`).
+ * A dump whose sha256 is recorded on its first fetch (GADM, UNESCO's export)
+ * has no newer file to look for, and its host is never asked.
  */
 
 import { pool } from '../../db/index.js';
@@ -91,8 +93,10 @@ async function ask(key: DumpKey, last: Newest, stop: AbortSignal, now: Date): Pr
 export async function askDueDumps(stop: AbortSignal, clock: () => number = Date.now): Promise<void> {
   const known = await newestDumps();
   const now = clock();
-  for (const { key } of DUMPS) {
+  for (const { key, checksumRecorded } of DUMPS) {
     if (stop.aborted) return;
+    // GADM's one version and UNESCO's export have no newer file to look for (#2075).
+    if (checksumRecorded) continue;
     const last = known.get(key) ?? NOT_ASKED;
     if (last.askedAt && now - last.askedAt.getTime() < ASK_EVERY_MS) continue;
     await ask(key, last, stop, new Date(clock()));
