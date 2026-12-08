@@ -64,7 +64,7 @@ The table's writers are a closed list (ADR-0069 applied to regions, #1073), whic
 
 - a reparent never lands without the invalidation of both parents;
 - a delete, a flatten or an expand never leaves the children or members it moved moved;
-- the visit count that refuses a delete (#764) is taken inside the transaction, under the region's lock.
+- the ticks on a deleted region move in the same transaction, read under the region's lock (`tickedRegions`, #2653).
 
 Where a handler decides on what it read of a region, it reads it with `lockRegion` (`SELECT … FOR UPDATE`). A handler that moves or deletes a branch reads it with `lockSubtree`, and then acts on exactly the ids it locked: a branch read in one statement and deleted by walking it again in another can lose a region moved out in between, with its members deleted and the region itself kept. The walk runs before the locks are granted, so `lockSubtree` walks again once they are, until two walks agree; locked, no row can be moved or deleted, and no region moved under one, until the commit. Smart flatten reads its branch before auto-matching, outside the transaction, and refuses with 409 when the branch it locks is no longer that set. `backend/src/db/regionWriter.db.test.ts` holds the lock, the rollback and the restore order against PostgreSQL.
 

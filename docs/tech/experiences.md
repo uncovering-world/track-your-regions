@@ -8606,6 +8606,8 @@ Every call the web makes here lives in `frontend/src/api/visited.ts` and `fronte
 | GET | `/api/users/me/visited-regions/by-world-view/:worldViewId` |
 | POST | `/api/users/me/visited-regions/:regionId` |
 | DELETE | `/api/users/me/visited-regions/:regionId` |
+| GET | `/api/users/me/visited-regions/moved` |
+| POST | `/api/users/me/visited-regions/:regionId/moved-answer` |
 
 **One table holds every visit** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 1 to 3). `user_visits` (`db/init/12-visits.sql`) is one row per traveller and thing met,
@@ -8624,9 +8626,17 @@ where the call names the venue it was seen at and the venue's list shows the wor
 (`linkSeenOnVisitSql`), the venue's (`tickWork`, ADR-0199 decision 6): the Mona Lisa seen at the
 Louvre is a visit on the Mona Lisa and one on the Louvre, and unticking the work leaves the Louvre
 visited. A region's untick and a work's answer what they removed, with its trips, as a place's
-does (below). A world view's deletion takes the ticks on its regions in the statement that deletes
-it (`viewTicksGoneSql`), as its preview counts them; every other delete of a ticked region is
-refused (#764, `docs/tech/world-views.md`).
+does (below). A region an edit deletes, and a world view deleted, move the ticks on it in the same
+transaction (`moveTicks`, ADR-0219 decision 6, [ADR-0247](../decisions/0247-a-world-views-deletion-moves-its-region-ticks-and-is-refused-only-where-one-has-nowhere-to-go.md)):
+plainly where it still counts, otherwise as a lighter tick that asks. Such a tick carries the
+region's name (`former_region_name`), the change (`former_change_id`) and the regions now on its
+ground (`offered_region_ids`), and the traveller answers it from a card above the list of the region
+it moved to (`MovedVisitCards`): `GET /api/users/me/visited-regions/moved` reads their own, and
+`POST /api/users/me/visited-regions/:regionId/moved-answer` gives each region picked a visit with
+the note and the trips (`answerMovedTick`), refusing one not offered with 400; an empty answer
+leaves the tick where it is. Ticking an offered region answers it too (`tickRegion`). The one
+refusal is a tick no region would be left to hold. `docs/tech/world-views.md` § A hierarchy edit
+keeps every visit has the cases.
 
 **How a region reads visited** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 3 to 5 and 9, [ADR-0224](../decisions/0224-the-open-rules-of-adr-0217-to-adr-0219-are-the-maintainers-and-a-tick-paints-only-the-ground-the-traveller-was-on.md)
