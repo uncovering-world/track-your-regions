@@ -14,6 +14,7 @@ import { HoverProvider } from '../../hooks/useHoverContext';
 import type { Experience, RegionExperienceLocation } from '../../api/experiences';
 import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
+import type { SectionMark } from '../shared/sectionMarks';
 import { ExperienceListItem } from './ExperienceListItem';
 import { askWhichPlaces, forgetWholeAsks } from '../shared/wholeAsk';
 
@@ -61,6 +62,8 @@ interface RowOptions {
   /** Maman, a work cast more than once: a whole of its casts in Bilbao and Ottawa. */
   castGroup?: boolean;
   visited?: number[];
+  /** Liverpool – Maritime Mercantile City, under its kind's *No longer listed*. */
+  delisted?: boolean;
   onTogglePlace?: (id: number, tick: boolean) => void;
   onClick?: () => void;
 }
@@ -73,6 +76,15 @@ function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
   if (whole) {
     experience = { ...row, id: 1093, name: 'Struve Geodetic Arc', kind_id: 1, type: 'cultural', cast_group: false, has_parts: true, leaf_count: leafCount } as unknown as Experience;
     locations = arc;
+  }
+  let mark: SectionMark | undefined;
+  if (options.delisted) {
+    experience = { ...row, location_count: 1, id: 1043, name: 'Liverpool – Maritime Mercantile City', kind_id: 1, kind_name: 'UNESCO World Heritage Sites', type: 'cultural', cast_group: false, has_parts: false, leaf_count: null } as unknown as Experience;
+    locations = [];
+    mark = {
+      cause: 'delisted', ending: 'delisted', tickable: true, kept_outside: true,
+      until: { year: 2021, month: 7, day: 21, span: null, circa: false },
+    };
   }
   if (castGroup) {
     experience = { ...row, id: 1581, name: 'Maman', kind_id: 3, type: 'sculpture', cast_group: true, has_parts: true, leaf_count: 2 } as unknown as Experience;
@@ -100,6 +112,7 @@ function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
           onToggleAllLocations={() => {}}
           onTogglePlace={options.onTogglePlace ?? (() => {})}
           onLocationHover={() => {}}
+          mark={mark}
         />
       </HoverProvider>
     </QueryClientProvider>,
@@ -124,6 +137,19 @@ describe("the row of a place of no parts", () => {
     renderRow('visited', { onTogglePlace: toggle });
     fireEvent.click(screen.getByRole('checkbox'));
     expect(toggle).toHaveBeenCalledWith(1490, false);
+  });
+});
+
+describe('the row of a place that left its list (R16)', () => {
+  it('ticks Liverpool under No longer listed as any place, and asks no question of when it was there', () => {
+    const toggle = vi.fn();
+    renderRow('not_visited', { delisted: true, visited: [], onTogglePlace: toggle });
+
+    fireEvent.click(screen.getByRole('checkbox'));
+
+    // The ordinary tick, whose answer offers the ordinary date line under the row, and nothing a count waits on.
+    expect(toggle).toHaveBeenCalledWith(1043, true);
+    expect(screen.queryByText(/when|before|after/i)).toBeNull();
   });
 });
 
