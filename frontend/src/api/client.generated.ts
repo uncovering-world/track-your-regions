@@ -13295,7 +13295,7 @@ export const getPutWorldViewsByWorldViewIdUrl = (worldViewId: number,) => {
 
 /**
  * Requires an admin.
- * @summary Update the name, description, source or visibility of a world view
+ * @summary Update the name, description, source or visibility of a world view, made visible only once every region has divisions or an outline
  */
 export const putWorldViewsByWorldViewId = async (worldViewId: number,
     updateWorldViewBody: UpdateWorldViewBody, options?: Parameters<typeof apiFetch>[1]): Promise<WorldView> => {

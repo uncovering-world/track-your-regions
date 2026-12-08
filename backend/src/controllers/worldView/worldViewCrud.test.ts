@@ -94,6 +94,8 @@ describe('updateWorldView visibility', () => {
   // The client selects the world view it gets back, and takes its tile version
   // from it: an answer without one would point every tile URL at version 0.
   it('answers with the tile version, which the client keys its tile URLs on', async () => {
+    // Publishing asks first whether a region has nothing on the map: none here.
+    mockedQuery.mockResolvedValueOnce({ rows: [] });
     const res = makeRes();
     await answerRoute(updateWorldViewRoute, 
       { params: { worldViewId: '5' }, body: { isPublic: true } } as never,
@@ -101,6 +103,17 @@ describe('updateWorldView visibility', () => {
     );
 
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 5, tileVersion: 7 }));
+  });
+
+  // What the refusal answers is publishNeedsGeometry.db.test.ts's, against
+  // PostgreSQL; here, only that nothing but a publish asks it (#2631).
+  it('asks whether every region has something on the map only of a publish', async () => {
+    for (const body of [{ isPublic: false }, { name: 'Renamed' }]) {
+      mockedQuery.mockClear();
+      await answerRoute(updateWorldViewRoute, { params: { worldViewId: '5' }, body } as never, makeRes() as never);
+      expect(mockedQuery).toHaveBeenCalledTimes(1);
+      expect(mockedQuery.mock.calls[0][0]).toMatch(/^\s*UPDATE world_views/);
+    }
   });
 
   it('passes isPublic: false through instead of collapsing it to null', async () => {
