@@ -464,6 +464,16 @@
    ]
   },
   {
+   "function": "trip_misfit",
+   "does": "answers why a traveller's dated trip on a place, or on a work at a venue, does not fit what stood on its days, or NULL where it fits, and writes nothing",
+   "called_by": [
+    "backend/src/db/visitWriter.ts (a tick, a trip added or dated, in the statement that writes it)",
+    "backend/src/controllers/experience/tripController.ts (the trips read, which flags a trip that no longer fits)",
+    "backend/src/controllers/experience/experienceVisitController.ts (markVisited, which refuses a tick in words)",
+    "backend/src/controllers/experience/noLongerSection.ts (tickable)"
+   ]
+  },
+  {
    "function": "region_bricks",
    "does": "answers the divisions each region given holds, its own members and those of every region under it, and writes nothing",
    "called_by": [

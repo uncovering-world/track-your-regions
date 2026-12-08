@@ -15,9 +15,11 @@
  * is kept for the merge's undo and never read.
  */
 
-import { periodOf } from '@tyr/shared/lifetime';
-import type { VisitReferent } from '@tyr/shared/visits';
-import { hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql } from './readerPredicates.js';
+import { periodOf, type LinkEnding, type PlaceEnding } from '@tyr/shared/lifetime';
+import { FIRST_VISIT_YEAR, type VisitReferent } from '@tyr/shared/visits';
+import {
+  hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql, stoodPeriodSql,
+} from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
 
 /** A trip's date as the traveller gave it: a year, a month within it and a day within that, each optional. */
@@ -351,4 +353,122 @@ export function tickedJsonSql(visitOf: { of: VisitReferent; id: string }, name: 
  */
 export function tickedPlaceJsonSql(e: string, at = placeStandsAtSql(e)): string {
   return tickedJsonSql({ of: 'place', id: `${e}.id` }, `${e}.name`, at);
+}
+
+/**
+ * Why a trip from the day `firstDay` to the day `lastDay` (int expressions,
+ * the trip's outer days, `tripDaysOf`) does not fit what stood then
+ * (#2653, ADR-0224 decision 6, ADR-0225 decisions 41 and 43), as a text
+ * expression: `place` where the place `place`, or the venue of the link
+ * `link`, did not stand on any of its days, `link` where the work was not at
+ * the venue while it stood, `closed` where the venue was surely closed
+ * whenever the work was there; NULL where it fits, or the trip has no date.
+ * The rule is `trip_misfit()`'s (`db/init/12-visits.sql`), and read nowhere
+ * else.
+ */
+export function tripMisfitSql(place: string, link: string, firstDay: string, lastDay: string): string {
+  return `trip_misfit(${place}, ${link}, ${firstDay}, ${lastDay})`;
+}
+
+/** The days a tick is held to: from 1 January `FIRST_VISIT_YEAR` to today. */
+const TICK_DAYS = { first: `date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL)`, last: 'current_day_index()' } as const;
+
+/**
+ * Whether the place `place` (an int expression) takes a tick (ADR-0225
+ * decision 44): it stood on a day from 1 January 1900 to today, as a trip
+ * over those days would fit. Old St. Peter's Basilica, demolished in 1505,
+ * takes none, and nor does the Jeddah Tower, which has not opened.
+ */
+export function tickableSql(place: string): string {
+  return `${tripMisfitSql(place, 'NULL', TICK_DAYS.first, TICK_DAYS.last)} IS NULL`;
+}
+
+/** One end of a period as JSON, from the columns of `alias` whose names start with `end` (`from` or `until`). */
+function periodEndJsonSql(alias: string, end: 'from' | 'until'): string {
+  return `json_build_object('year', ${alias}.${end}_year, 'month', ${alias}.${end}_month, 'day', ${alias}.${end}_day,
+                            'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa)`;
+}
+
+/**
+ * What a trip that does not fit is told by (`tripMisfitSql`), as JSON, or
+ * NULL where it fits: `cause`; the name of the place, or of the venue, as
+ * `place`, and of the work as `work`; the place's standing that `ended`
+ * before the trip and the one that `begins` after it, and whether that one
+ * begins after today (`ahead`); the work's time at the venue that it `left`
+ * before the trip and the one it `came` for after it; and the venue's
+ * `closure` over the trip, with whether it lasts past today (`ongoing`).
+ * Each is the nearest to the trip, and absent where there is none. Read
+ * where a trip is refused and where one no longer fits (`TripsSection`),
+ * which word it (`controllers/experience/tripMisfit.ts`).
+ */
+export function misfitFactsSql(place: string, link: string, firstDay: string, lastDay: string): string {
+  return `(SELECT json_build_object(
+      'cause', mf.cause,
+      'place', (SELECT mf_at.name FROM experiences mf_at WHERE mf_at.id = mf.at),
+      'work', (SELECT mf_work.name FROM experience_treasures mf_l JOIN treasures mf_work ON mf_work.id = mf_l.treasure_id
+                WHERE mf_l.id = ${link}),
+      'ended', (SELECT json_build_object('until', ${periodEndJsonSql('pe', 'until')}, 'ending', pe.ending)
+                  FROM place_periods pe
+                 WHERE pe.experience_id = mf.at AND pe.kind_id IS NULL AND ${stoodPeriodSql('pe')}
+                   AND pe.ended AND pe.until_last < ${firstDay}
+                 ORDER BY pe.until_last DESC LIMIT 1),
+      'begins', (SELECT json_build_object('from', ${periodEndJsonSql('pb', 'from')},
+                                          'ahead', pb.from_first > current_day_index())
+                   FROM place_periods pb
+                  WHERE pb.experience_id = mf.at AND pb.kind_id IS NULL AND ${stoodPeriodSql('pb')}
+                    AND pb.from_first > ${lastDay}
+                  ORDER BY pb.from_first LIMIT 1),
+      'left', (SELECT json_build_object('until', ${periodEndJsonSql('lp', 'until')}, 'ending', lp.ending)
+                 FROM experience_treasure_periods lp
+                WHERE lp.link_id = ${link} AND lp.ended AND lp.until_last < ${firstDay}
+                ORDER BY lp.until_last DESC LIMIT 1),
+      'came', (SELECT json_build_object('from', ${periodEndJsonSql('lc', 'from')})
+                 FROM experience_treasure_periods lc
+                WHERE lc.link_id = ${link} AND lc.from_first > ${lastDay}
+                ORDER BY lc.from_first LIMIT 1),
+      'closure', (SELECT json_build_object('from', ${periodEndJsonSql('pc', 'from')}, 'until', ${periodEndJsonSql('pc', 'until')},
+                                           'ongoing', NOT pc.ended OR pc.until_last >= current_day_index(),
+                                           'ahead', pc.from_first > current_day_index())
+                    FROM place_periods pc
+                   WHERE pc.experience_id = mf.at AND pc.says = 'closed' AND pc.from_year IS NOT NULL
+                     AND period_meets(pc.from_first, pc.ended, pc.until_last, ${firstDay}, ${lastDay})
+                     -- Named only where it is the one closure in the trip's days: of two, either may be the one that refused it.
+                     AND NOT EXISTS (SELECT 1 FROM place_periods po
+                                      WHERE po.experience_id = pc.experience_id AND po.says = 'closed' AND po.id <> pc.id
+                                        AND po.from_year IS NOT NULL
+                                        AND period_meets(po.from_first, po.ended, po.until_last, ${firstDay}, ${lastDay}))))
+    FROM (SELECT ${tripMisfitSql(place, link, firstDay, lastDay)} AS cause,
+                 COALESCE(${place}, (SELECT mf_link.experience_id FROM experience_treasures mf_link WHERE mf_link.id = ${link})) AS at
+         ) mf
+   WHERE mf.cause IS NOT NULL)`;
+}
+
+/**
+ * One end of a period, as the facts carry it. Every end they name is known,
+ * since a trip is refused only by a date that settles it; only a closure's
+ * end may have none.
+ */
+export interface EndDate {
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: 'decade' | 'century' | 'millennium' | null;
+  circa: boolean;
+}
+
+/** What a trip that does not fit is told by, as `misfitFactsSql` reads it. */
+export interface MisfitFacts {
+  cause: 'place' | 'link' | 'closed';
+  place: string;
+  work: string | null;
+  ended: { until: EndDate; ending: PlaceEnding | null } | null;
+  begins: { from: EndDate; ahead: boolean } | null;
+  left: { until: EndDate; ending: LinkEnding | null } | null;
+  came: { from: EndDate } | null;
+  closure: { from: EndDate; until: EndDate | { year: null }; ongoing: boolean; ahead: boolean } | null;
+}
+
+/** `misfitFactsSql` over the days a tick is held to (`tickableSql`): why the place takes no tick. */
+export function tickMisfitFactsSql(place: string): string {
+  return misfitFactsSql(place, 'NULL', TICK_DAYS.first, TICK_DAYS.last);
 }

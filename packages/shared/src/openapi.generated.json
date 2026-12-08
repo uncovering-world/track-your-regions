@@ -29943,7 +29943,7 @@
                   },
                   "tickable": {
                     "type": "boolean",
-                    "description": "Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505."
+                    "description": "Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42)."
                   },
                   "kept_outside": {
                     "type": "boolean",
@@ -36990,7 +36990,7 @@
           },
           "tickable": {
             "type": "boolean",
-            "description": "Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505."
+            "description": "Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42)."
           },
           "kept_outside": {
             "type": "boolean",
@@ -49368,6 +49368,13 @@
                 "type": "null"
               }
             ]
+          },
+          "doesNotFit": {
+            "description": "Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: \"Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip.\" Null where nothing says it does not fit: a trip with no date is never compared, a trip just written fits or was refused, and the answer of a removal does not compare the trips it took away. Such a trip is kept, never deleted (ADR-0225 decision 41).",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -49375,7 +49382,8 @@
           "year",
           "month",
           "day",
-          "createdAt"
+          "createdAt",
+          "doesNotFit"
         ],
         "additionalProperties": false,
         "description": "One trip to a place, with its approximate date: all three parts null is a trip whose date the traveller does not remember (#2120). Only its traveller reads it."

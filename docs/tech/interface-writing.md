@@ -406,7 +406,8 @@ An interpolated value counts as a figure when its expression formats a number or
 screen text, so the lint reads two lists in `backend/eslint.config.mjs`:
 
 - `SCREEN_TEXT_MODULES`: the dump builds, the source runs, the Catalogue Checks, the error
-  handler and the sign-in refusals, where every string that reads as prose is measured;
+  handler, the sign-in refusals and the words of a trip that does not fit what stood
+  (`tripMisfit.ts`), where every string that reads as prose is measured;
 - `SCREEN_ANSWER_MODULES`: the controllers and the world-view import, where only answers and text
   properties are.
 

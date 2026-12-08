@@ -131,6 +131,13 @@ export const Trip = z.strictObject({
   id: z.number().int(),
   ...tripDateFields,
   createdAt: timestamp,
+  doesNotFit: z.string().nullable().describe(
+    'Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed'
+    + ' after it was written, as its traveller reads it: "Nelson\'s Pillar was destroyed on 8 March 1966. Change the'
+    + ' date or remove this trip." Null where nothing says it does not fit: a trip with no date is never compared, a trip'
+    + ' just written fits or was refused, and the answer of a removal does not compare the trips it took away.'
+    + ' Such a trip is kept, never deleted (ADR-0225 decision 41).',
+  ),
 }).describe('One trip to a place, with its approximate date: all three parts null is a trip whose date the traveller does not remember (#2120). Only its traveller reads it.');
 export type Trip = z.infer<typeof Trip>;
 

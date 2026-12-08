@@ -1703,6 +1703,11 @@ export interface Trip {
   month: number | null;
   day: number | null;
   createdAt: string | null;
+  /**
+     * Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip." Null where nothing says it does not fit: a trip with no date is never compared, a trip just written fits or was refused, and the answer of a removal does not compare the trips it took away. Such a trip is kept, never deleted (ADR-0225 decision 41).
+     * @nullable
+     */
+  doesNotFit: string | null;
 }
 
 /**
@@ -2385,7 +2390,7 @@ export type ExperienceSearchResultNoLonger = {
   ending: ExperienceSearchResultNoLongerEnding;
   /** When it ended, to its precision; null where that is not known. */
   until: ExperienceSearchResultNoLongerUntil;
-  /** Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505. */
+  /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
   tickable: boolean;
   /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
   kept_outside: boolean;
@@ -2862,7 +2867,7 @@ export interface NoLongerMark {
   ending: NoLongerMarkEnding;
   /** When it ended, to its precision; null where that is not known. */
   until: NoLongerMarkUntil;
-  /** Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505. */
+  /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
   tickable: boolean;
   /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
   kept_outside: boolean;

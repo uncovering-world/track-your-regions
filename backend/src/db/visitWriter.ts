@@ -21,8 +21,9 @@ import { pool, rollbackQuietly } from './index.js';
 import { badRequest, notFound } from '../middleware/errorHandler.js';
 import { RESTORE_LIMITS, TOO_MANY_TRIPS, TOO_MUCH_TO_UNDO, TRIPS_PER_VISIT } from '../types/trips.js';
 import {
-  VISIT_COLUMNS, ownTripAtWriteSql, ownVisitsAtWriteSql, placeAtWriteSql, seenAtLinkSql, tripDaysOf, tripOrderSql,
-  visitOfRow, visitTargetSql, type TripDate, type VisitOf,
+  VISIT_COLUMNS, misfitFactsSql, ownTripAtWriteSql, ownVisitsAtWriteSql, placeAtWriteSql, seenAtLinkSql, tickableSql,
+  tickMisfitFactsSql, tripDaysOf, tripOrderSql, visitOfRow, visitTargetSql, type MisfitFacts, type TripDate,
+  type VisitOf,
 } from './visits.js';
 
 /** The three referent columns of a visit, as a statement returns them. */
@@ -37,6 +38,14 @@ export interface TripRow {
   created_at: Date | null;
 }
 
+/**
+ * A date the writer refused, written nowhere (#2653, ADR-0224 decision 6):
+ * what does not fit, for the caller to word (`misfitFactsSql`), and whether
+ * it was the tick itself, on a place that did not stand since 1900
+ * (`tickableSql`), rather than its trip's date.
+ */
+export interface Refused { refused: MisfitFacts; tick: boolean }
+
 /** The conflict target of the one visit per traveller and referent (`user_visits_place` and its siblings). */
 function oneVisitSql(of: VisitReferent): string {
   const column = VISIT_COLUMNS[of];
@@ -47,41 +56,54 @@ function oneVisitSql(of: VisitReferent): string {
 // Ticks
 // =============================================================================
 
+/** A place's visit as a tick writes it: `inserted` says the tick made the visit rather than renewed it. */
+interface TickedVisit { id: number; marked_at: Date; notes: string | null; rating: number | null; inserted: boolean }
+
 /**
  * A tick on the place `place`, or its visit renewed with `notes` and `rating`
  * where given, on the place as it stands when the row is written: a share
  * lock on it waits for a merge folding it to commit, and a folded place takes
- * no visit (#2120). Undefined where no place took it; `inserted` says the
- * tick made the visit rather than renewed it.
+ * no visit (#2120). One that did not stand since 1900 takes none either
+ * (ADR-0225 decision 44), and is answered `refused` with why, read in the
+ * same statement as the write it refused. Undefined where there is no such
+ * place.
  */
 export async function tickPlace(
   user: number, place: number, notes: string | null, rating: number | null,
-): Promise<{ id: number; marked_at: Date; notes: string | null; rating: number | null; inserted: boolean } | undefined> {
-  const result = await pool.query<{ id: number; marked_at: Date; notes: string | null; rating: number | null; inserted: boolean }>(`
-    INSERT INTO user_visits (user_id, experience_id, notes, rating, marked_at)
-    ${placeAtWriteSql('$2', '$1, e.id, $3, $4, NOW()')}
-    ON CONFLICT ${oneVisitSql('place')} DO UPDATE SET
-      notes = COALESCE($3, user_visits.notes),
-      rating = COALESCE($4, user_visits.rating),
-      marked_at = NOW()
-    RETURNING id, marked_at, notes, rating, (xmax = 0) AS inserted
+): Promise<TickedVisit | { refused: MisfitFacts } | undefined> {
+  const result = await pool.query<TickedVisit & { untickable: MisfitFacts | null }>(`
+    WITH place AS (${placeAtWriteSql('$2', `e.id, ${tickMisfitFactsSql('e.id')} AS untickable`)}),
+    visit AS (
+      INSERT INTO user_visits (user_id, experience_id, notes, rating, marked_at)
+      SELECT $1, place.id, $3, $4, NOW() FROM place WHERE place.untickable IS NULL
+      ON CONFLICT ${oneVisitSql('place')} DO UPDATE SET
+        notes = COALESCE($3, user_visits.notes),
+        rating = COALESCE($4, user_visits.rating),
+        marked_at = NOW()
+      RETURNING id, marked_at, notes, rating, (xmax = 0) AS inserted)
+    SELECT visit.*, place.untickable FROM place LEFT JOIN visit ON TRUE
   `, [user, place, notes, rating]);
-  return result.rows[0];
+  const row = result.rows[0];
+  if (!row) return undefined;
+  const { untickable, ...visit } = row;
+  return untickable ? { refused: untickable } : visit;
 }
 
 /**
  * *Mark all*: a visit on each of the places `places`, in one statement, each
  * read again under a share lock as it is written, so a place a merge folds
- * meanwhile is skipped (#2120). `marked` is how many places the statement
- * read; `ticked` the places it gave a visit, each as `tickedJson` (a
- * function of the place alias `e`) answers it.
+ * meanwhile is skipped (#2120), as is one that takes no tick
+ * (`tickableSql`). `marked` is how many places the statement read; `ticked`
+ * the places it gave a visit, each as `tickedJson` (a function of the place
+ * alias `e`) answers it.
  */
 export async function tickPlaces<T>(
   user: number, places: number[], tickedJson: (e: string) => string,
 ): Promise<{ marked: number; ticked: T[] }> {
   const result = await pool.query<{ marked: number; ticked: T[] }>(`
     WITH places AS (SELECT e.id FROM experiences e
-                     WHERE e.id = ANY($2::int[]) AND e.merged_into_id IS NULL FOR SHARE OF e),
+                     WHERE e.id = ANY($2::int[]) AND e.merged_into_id IS NULL AND ${tickableSql('e.id')}
+                     FOR SHARE OF e),
     visits AS (
       INSERT INTO user_visits (user_id, experience_id, marked_at)
       SELECT $1, places.id, NOW() FROM places
@@ -112,7 +134,7 @@ export async function tickWork(
       RETURNING id),
     venue AS (
       INSERT INTO user_visits (user_id, experience_id, marked_at)
-      ${placeAtWriteSql('$3::int', '$1, e.id, NOW()')}
+      ${placeAtWriteSql('$3::int', '$1, e.id, NOW()', tickableSql('e.id'))}
       ON CONFLICT ${oneVisitSql('place')} DO NOTHING
       RETURNING id)
     SELECT EXISTS (SELECT 1 FROM work) AS work_ticked, EXISTS (SELECT 1 FROM venue) AS venue_ticked
@@ -327,71 +349,113 @@ export async function restoreVisits(user: number, visits: VisitToRestore[]): Pro
 /**
  * Add a trip with the date `date` to the traveller's visit on `visitOf`
  * (#2120, ADR-0219 decision 2). A place is ticked where it was not, read as
- * every tick reads it; a work or a region takes a trip only under a visit
- * the traveller holds, which their row's trips section is shown for. A
- * work's trip names the venue `venue` it was seen at, where the venue's list
- * shows it (`seenAtLinkSql`). A visit already holding TRIPS_PER_VISIT takes
- * no more: 400 in words. 404 where there is nothing to add it to.
+ * every tick reads it, and only where it takes a tick (`tickableSql`); a
+ * work or a region takes a trip only under a visit the traveller holds,
+ * which their row's trips section is shown for. A work's trip names the venue
+ * `venue` it was seen at, where the venue's list shows it (`seenAtLinkSql`).
+ * A dated trip is held to what stood on its days (`misfitFactsSql`, #2653):
+ * one that does not fit is written nowhere, and neither is the tick it would
+ * have made, and answered `Refused`. A visit already holding TRIPS_PER_VISIT
+ * takes no more: 400 in words. 404 where there is nothing to add it to.
  */
-export async function addTrip(user: number, visitOf: VisitOf, date: TripDate, venue: number | null): Promise<TripRow> {
+export async function addTrip(
+  user: number, visitOf: VisitOf, date: TripDate, venue: number | null,
+): Promise<{ trip: TripRow } | Refused> {
   const days = tripDaysOf(date);
+  const link = visitOf.of === 'work' ? seenAtLinkSql('$2', '$9::int') : 'NULL';
   const visit = visitOf.of === 'place'
     ? `pl AS (${visitTargetSql('place', '$2')}),
+    fit AS (
+      SELECT pl.id, ${misfitFactsSql('pl.id', 'NULL', '$7', '$8')} AS misfit,
+             CASE WHEN NOT EXISTS (SELECT 1 FROM user_visits had WHERE had.user_id = $1 AND had.experience_id = pl.id)
+                   AND NOT (${tickableSql('pl.id')}) THEN ${tickMisfitFactsSql('pl.id')} END AS untickable
+        FROM pl),
     visit AS (
       INSERT INTO user_visits (user_id, experience_id, marked_at)
-      SELECT $1, pl.id, NOW() FROM pl
+      SELECT $1, fit.id, NOW() FROM fit WHERE fit.misfit IS NULL AND fit.untickable IS NULL
       ON CONFLICT ${oneVisitSql('place')} DO UPDATE SET user_id = EXCLUDED.user_id
       RETURNING id)`
     : `wanted AS (SELECT '${visitOf.of}'::text AS referent, $2::int AS id),
-    visit AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id')})`;
-  const result = await pool.query<Omit<TripRow, 'id'> & { found: boolean; id: number | null }>(`
+    held AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id')}),
+    fit AS (SELECT held.id, ${misfitFactsSql('NULL', link, '$7', '$8')} AS misfit, NULL::json AS untickable FROM held),
+    visit AS (SELECT fit.id FROM fit WHERE fit.misfit IS NULL)`;
+  const result = await pool.query<Omit<TripRow, 'id'> & {
+    found: boolean; id: number | null; misfit: MisfitFacts | null; untickable: MisfitFacts | null;
+  }>(`
     WITH ${visit},
     trip AS (
       INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, at_link_id)
-      SELECT visit.id, $3, $4, $5, $7, $8, ${visitOf.of === 'work' ? seenAtLinkSql('$2', '$9::int') : 'NULL'}
+      SELECT visit.id, $3, $4, $5, $7, $8, ${link}
         FROM visit
-       WHERE (SELECT count(*) FROM user_visit_trips held WHERE held.visit_id = visit.id) < $6
+       WHERE (SELECT count(*) FROM user_visit_trips held_trip WHERE held_trip.visit_id = visit.id) < $6
       RETURNING id, year, month, day, created_at)
-    SELECT EXISTS (SELECT 1 FROM visit) AS found, trip.* FROM (SELECT 1) one LEFT JOIN trip ON true
+    SELECT EXISTS (SELECT 1 FROM fit) AS found, (SELECT fit.misfit FROM fit) AS misfit,
+           (SELECT fit.untickable FROM fit) AS untickable, trip.*
+      FROM (SELECT 1) one LEFT JOIN trip ON true
   `, [user, visitOf.id, date.year, date.month, date.day, TRIPS_PER_VISIT, days.first_day, days.last_day,
      ...(visitOf.of === 'work' ? [venue] : [])]);
-  const row = result.rows[0];
-  if (!row.found) throw notFound(visitOf.of === 'place' ? 'Experience not found' : 'Visit record not found');
+  const { found, misfit, untickable, ...row } = result.rows[0];
+  if (!found) throw notFound(visitOf.of === 'place' ? 'Experience not found' : 'Visit record not found');
+  if (untickable) return { refused: untickable, tick: true };
+  if (misfit) return { refused: misfit, tick: false };
   if (row.id === null) throw badRequest(TOO_MANY_TRIPS);
-  return { ...row, id: row.id };
+  return { trip: { ...row, id: row.id } };
 }
 
 /** A referent the offer of a date names: what it is on, and for a work, the venue it was seen at. */
 export interface TripTarget extends VisitOf { venueId?: number | null }
 
+/** The trips one write dated, each with its visit's referent; or what it refused, having written none. */
+export type DatedTrips = { trips: (TripRow & ReferentRow)[] } | Refused;
+
+/** The rows of a batch's statement: the trips it wrote, or on the one row where it wrote none, what it refused. */
+type BatchRow = TripRow & ReferentRow & { refused: MisfitFacts | null };
+
+/** A batch's rows as `DatedTrips`: refused where its first row carries a refusal, which it then wrote alone. */
+function datedOf(rows: BatchRow[]): DatedTrips {
+  const refused = rows[0]?.refused;
+  if (refused) return { refused, tick: false };
+  return { trips: rows.map(({ refused: _none, ...row }) => row) };
+}
+
 /**
  * Add one trip with one date to each of the traveller's visits on `targets`:
  * the offer's answer after a tick, one request for a batch (#2120). A visit
  * gone meanwhile, or holding TRIPS_PER_VISIT already, is left out, never
- * ticked here; a referent named twice takes one trip.
+ * ticked here; a referent named twice takes one trip. A date that does not
+ * fit what stood on one of them (#2653) is written on none, and answered
+ * `Refused` for the first.
  */
-export async function addTrips(
-  user: number, targets: TripTarget[], date: TripDate,
-): Promise<(TripRow & ReferentRow)[]> {
+export async function addTrips(user: number, targets: TripTarget[], date: TripDate): Promise<DatedTrips> {
   const days = tripDaysOf(date);
-  const result = await pool.query<TripRow & ReferentRow>(`
+  const result = await pool.query<BatchRow>(`
     WITH wanted AS (
       SELECT DISTINCT ON (w.referent, w.id) w.referent, w.id, w.venue_id
         FROM jsonb_to_recordset($2::jsonb) AS w(referent text, id int, venue_id int)
        ORDER BY w.referent, w.id, w.venue_id NULLS LAST),
     v AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id, ov.experience_id, ov.treasure_id, ov.region_id, wanted.venue_id')}),
+    fit AS (
+      SELECT vl.*, ${misfitFactsSql('vl.experience_id', 'vl.link', '$7', '$8')} AS misfit
+        FROM (SELECT v.*, CASE WHEN v.treasure_id IS NOT NULL THEN ${seenAtLinkSql('v.treasure_id', 'v.venue_id')} END AS link
+                FROM v
+               -- A visit that holds its last trip takes none, so it refuses none of the others either.
+               WHERE (SELECT count(*) FROM user_visit_trips held WHERE held.visit_id = v.id) < $6) vl),
+    refused AS (SELECT fit.misfit FROM fit WHERE fit.misfit IS NOT NULL ORDER BY fit.id LIMIT 1),
     added AS (
       INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, at_link_id)
-      SELECT v.id, $3, $4, $5, $7, $8, CASE WHEN v.treasure_id IS NOT NULL THEN ${seenAtLinkSql('v.treasure_id', 'v.venue_id')} END
-        FROM v
-       WHERE (SELECT count(*) FROM user_visit_trips held WHERE held.visit_id = v.id) < $6
+      SELECT fit.id, $3, $4, $5, $7, $8, fit.link
+        FROM fit
+       WHERE NOT EXISTS (SELECT 1 FROM refused)
       RETURNING id, visit_id, year, month, day, created_at)
-    SELECT v.experience_id, v.treasure_id, v.region_id, added.id, added.year, added.month, added.day, added.created_at
-      FROM added JOIN v ON v.id = added.visit_id
-     ORDER BY v.experience_id NULLS LAST, v.treasure_id NULLS LAST, v.region_id
+    SELECT fit.experience_id, fit.treasure_id, fit.region_id, added.id, added.year, added.month, added.day,
+           added.created_at, NULL::json AS refused
+      FROM added JOIN fit ON fit.id = added.visit_id
+    UNION ALL
+    SELECT NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, refused.misfit FROM refused
+     ORDER BY experience_id NULLS LAST, treasure_id NULLS LAST, region_id
   `, [user, JSON.stringify(targets.map(t => ({ referent: t.of, id: t.id, venue_id: t.venueId ?? null }))),
      date.year, date.month, date.day, TRIPS_PER_VISIT, days.first_day, days.last_day]);
-  return result.rows;
+  return datedOf(result.rows);
 }
 
 /** One trip's new date, moved only while it still holds `from` where that is given. */
@@ -403,35 +467,68 @@ export interface TripMove { id: number; date: TripDate; from?: TripDate }
  * dates it guessed with that question's Undo (#2120). Another traveller's
  * trip, one gone meanwhile, or one that no longer holds the date its `from`
  * names is left out and keeps its date. The date is compared on the row
- * being written, so a change committed meanwhile is the one compared.
+ * being written, so a change committed meanwhile is the one compared. A new
+ * date that does not fit what stood on one of them (#2653) moves none, and
+ * is answered `Refused` for the first.
  */
-export async function changeTrips(user: number, moves: TripMove[]): Promise<(TripRow & ReferentRow)[]> {
+export async function changeTrips(user: number, moves: TripMove[]): Promise<DatedTrips> {
   const dates = moves.map(({ id, date, from }) => ({
     id, ...date, ...tripDaysOf(date), guarded: from !== undefined, from_year: from?.year, from_month: from?.month, from_day: from?.day,
   }));
-  const result = await pool.query<TripRow & ReferentRow>(`
-    UPDATE user_visit_trips t SET year = d.year, month = d.month, day = d.day, first_day = d.first_day, last_day = d.last_day
-      FROM jsonb_to_recordset($3::jsonb)
-             AS d(id int, year int, month int, day int, first_day int, last_day int,
-                  guarded boolean, from_year int, from_month int, from_day int),
-           (${ownTripAtWriteSql('$1', 'ANY($2::int[])', 'ot.id, ov.experience_id, ov.treasure_id, ov.region_id')}) own
-     WHERE t.id = d.id AND own.id = d.id
-       AND (NOT d.guarded OR (t.year, t.month, t.day) IS NOT DISTINCT FROM (d.from_year, d.from_month, d.from_day))
-     RETURNING own.experience_id, own.treasure_id, own.region_id, t.id, t.year, t.month, t.day, t.created_at
+  const result = await pool.query<BatchRow>(`
+    WITH own AS (${ownTripAtWriteSql('$1', 'ANY($2::int[])',
+      'ot.id, ot.at_link_id, ot.year, ot.month, ot.day, ov.experience_id, ov.treasure_id, ov.region_id')}),
+    moving AS (
+      SELECT own.*, d.year AS to_year, d.month AS to_month, d.day AS to_day, d.first_day, d.last_day,
+             d.guarded, d.from_year, d.from_month, d.from_day,
+             ${misfitFactsSql('own.experience_id', 'own.at_link_id', 'd.first_day', 'd.last_day')} AS misfit
+        FROM own
+        JOIN jsonb_to_recordset($3::jsonb)
+               AS d(id int, year int, month int, day int, first_day int, last_day int,
+                    guarded boolean, from_year int, from_month int, from_day int) ON d.id = own.id
+       WHERE NOT d.guarded OR (own.year, own.month, own.day) IS NOT DISTINCT FROM (d.from_year, d.from_month, d.from_day)),
+    refused AS (SELECT moving.misfit FROM moving WHERE moving.misfit IS NOT NULL ORDER BY moving.id LIMIT 1),
+    moved AS (
+      UPDATE user_visit_trips t
+         SET year = moving.to_year, month = moving.to_month, day = moving.to_day,
+             first_day = moving.first_day, last_day = moving.last_day
+        FROM moving
+       WHERE t.id = moving.id AND NOT EXISTS (SELECT 1 FROM refused)
+         AND (NOT moving.guarded
+              OR (t.year, t.month, t.day) IS NOT DISTINCT FROM (moving.from_year, moving.from_month, moving.from_day))
+      RETURNING moving.experience_id, moving.treasure_id, moving.region_id, t.id, t.year, t.month, t.day, t.created_at)
+    SELECT moved.*, NULL::json AS refused FROM moved
+    UNION ALL
+    SELECT NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, refused.misfit FROM refused
   `, [user, dates.map(date => date.id), JSON.stringify(dates)]);
-  return result.rows;
+  return datedOf(result.rows);
 }
 
-/** Change one trip's date: undefined where the traveller holds no such trip. */
-export async function changeTrip(user: number, trip: number, date: TripDate): Promise<(TripRow & ReferentRow) | undefined> {
+/**
+ * Change one trip's date: undefined where the traveller holds no such trip,
+ * and `Refused`, the date kept, where the new one does not fit what stood on
+ * its days (#2653).
+ */
+export async function changeTrip(
+  user: number, trip: number, date: TripDate,
+): Promise<{ trip: TripRow & ReferentRow } | Refused | undefined> {
   const days = tripDaysOf(date);
-  const result = await pool.query<TripRow & ReferentRow>(`
-    UPDATE user_visit_trips t SET year = $3, month = $4, day = $5, first_day = $6, last_day = $7
-      FROM (${ownTripAtWriteSql('$1', '$2', 'ot.id, ov.experience_id, ov.treasure_id, ov.region_id')}) own
-     WHERE t.id = own.id
-     RETURNING t.id, t.year, t.month, t.day, t.created_at, own.experience_id, own.treasure_id, own.region_id
+  const result = await pool.query<Partial<TripRow & ReferentRow> & { misfit: MisfitFacts | null }>(`
+    WITH own AS (${ownTripAtWriteSql('$1', '$2', 'ot.id, ot.at_link_id, ov.experience_id, ov.treasure_id, ov.region_id')}),
+    fit AS (SELECT own.*, ${misfitFactsSql('own.experience_id', 'own.at_link_id', '$6', '$7')} AS misfit FROM own),
+    changed AS (
+      UPDATE user_visit_trips t SET year = $3, month = $4, day = $5, first_day = $6, last_day = $7
+        FROM fit
+       WHERE t.id = fit.id AND fit.misfit IS NULL
+      RETURNING t.id, t.year, t.month, t.day, t.created_at, fit.experience_id, fit.treasure_id, fit.region_id)
+    SELECT changed.*, fit.misfit FROM fit LEFT JOIN changed ON true
   `, [user, trip, date.year, date.month, date.day, days.first_day, days.last_day]);
-  return result.rows[0];
+  const row = result.rows[0];
+  if (!row) return undefined;
+  const { misfit, ...changed } = row;
+  if (misfit) return { refused: misfit, tick: false };
+  // A trip removed while the change waited for its visit changed nothing.
+  return changed.id ? { trip: changed as TripRow & ReferentRow } : undefined;
 }
 
 /** Remove one trip; the visit stays. Undefined where the traveller holds no such trip. */

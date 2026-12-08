@@ -33,6 +33,7 @@ import type { DrawnGround, PlaceGround } from '../../api/responses/experiences.j
 import { ExperienceLocationDetail, RegionExperienceLocation } from '../../api/responses/experiences.js';
 import { placeShownSql } from '../../db/membership.js';
 import { pinRoughSql } from '../../db/placePins.js';
+import { tickableSql } from '../../db/visits.js';
 import { hideLostSql, placeOrPartOfferedSql, readableByIdSql } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes, experienceReadRoutes } from '../../routes/experienceRoutes.js';
@@ -349,7 +350,9 @@ describe('"mark all": a tick on every place an object shows', () => {
     const res = makeRes();
     await answerRoute(postPlaces, { params: { experienceId: '42' }, query: {}, user: traveller } as never, res as never);
     const [write, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
-    expect(write).toMatch(/merged_into_id IS NULL FOR SHARE OF e/);
+    // A place a merge folded meanwhile, or one that did not stand since 1900, takes no tick (#2653).
+    expect(write).toContain(`e.merged_into_id IS NULL AND ${tickableSql('e.id')}`);
+    expect(write).toMatch(/FOR SHARE OF e/);
     expect(write).toMatch(/ON CONFLICT \(user_id, experience_id\) WHERE experience_id IS NOT NULL DO NOTHING/);
     expect(params).toEqual([5, [43, 44]]);
     expect(res.json.mock.calls[0][0]).toMatchObject({ experienceId: 42, regionId: null, placesMarked: 2, ticked: [] });
