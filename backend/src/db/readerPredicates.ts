@@ -506,16 +506,33 @@ export function linkedForReaderSql(experienceAlias = 'e', linkAlias = 'et'): str
 }
 
 /**
+ * The first day a visit can be recorded on, as a day index: 1 January
+ * `FIRST_VISIT_YEAR` (ADR-0225 decision 44). The floor a place's tick and a
+ * work's are both held to.
+ */
+export const FIRST_VISIT_DAY_SQL = `date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL)`;
+
+/**
+ * Whether the link `linkAlias` held its work on a day a visit can be recorded
+ * on: here today, or in a period that had not ended before 1900. A traveller
+ * who saw *The Concert* at the Gardner in 1985 ticks it there; nobody ticks a
+ * work that left the National Gallery in 1897. The one statement of a work's
+ * floor, read by the tick's gate and by the works list's `tickable`.
+ */
+export function linkHeldSinceFirstVisitDaySql(linkAlias = 'et'): string {
+  return `(${linkAlias}.here_today OR EXISTS (
+             SELECT 1 FROM experience_treasure_periods held
+              WHERE held.link_id = ${linkAlias}.id
+                AND (held.until_last IS NULL OR held.until_last >= ${FIRST_VISIT_DAY_SQL})))`;
+}
+
+/**
  * Whether a reader may record having seen the work at the place: what
  * `linkedForReaderSql` asks, or, for a work in the place's "No longer here"
- * (#2622), that it was there on a day since 1900 (`FIRST_VISIT_YEAR`, ADR-0225
- * decision 44). A traveller who saw *The Concert* at the Gardner in 1985 ticks
- * it there; nobody ticks a work that left the National Gallery in 1897.
+ * (#2622), that it was there on a day a visit can be recorded on
+ * (`linkHeldSinceFirstVisitDaySql`).
  */
 export function linkSeenOnVisitSql(experienceAlias = 'e', linkAlias = 'et'): string {
   return `${placeOfferedSql(experienceAlias)} AND ${publishedContentSql(linkAlias)} AND ${placedLinkSql(linkAlias)}
-          AND (${linkAlias}.here_today OR EXISTS (
-                 SELECT 1 FROM experience_treasure_periods lp
-                  WHERE lp.link_id = ${linkAlias}.id
-                    AND (lp.until_last IS NULL OR lp.until_last >= date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL))))`;
+          AND ${linkHeldSinceFirstVisitDaySql(linkAlias)}`;
 }
