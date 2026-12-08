@@ -396,8 +396,10 @@ round trip. The test is what stops a parameter being added in one direction only
   string rather than the path. A deep link with no viewport lands on the
   object's own `focus_bbox`/`anchor_point`, exactly as a click does.
 - **GADM administrative divisions**, per ADR-0034.
-- **Anything personal** — visited state, user ids. URLs travel through referers,
-  logs and chat. The one exception is `q` on the review page: it is the sole
+- **Anything personal** — visited state, user ids, the year the lists are read
+  as of (#2653: a trip's date, held in the tab's memory by `pastYear.ts`, so a
+  link to Peru opened from a traveller's trip to 1980 opens today's Peru).
+  URLs travel through referers, logs and chat. The one exception is `q` on the review page: it is the sole
   free-text parameter the app writes to an address, but it is a curator's
   search over the catalogue's object names, on a curator-only page, capped at
   100 characters and trimmed — view state by this rule, not personal data, since
