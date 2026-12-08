@@ -1249,7 +1249,7 @@ Treasures are independently trackable things inside venue experiences. Currently
 - `treasures`: globally unique treasures (artworks, artifacts), keyed by `external_id`, in the works
   domain file `db/init/06-works.sql` with the four tables below (#2651, ADR-0227). The works runs
   store the Wikipedia article a work links (`wikipedia_url`, #1608, #2717): English where it has
-  one, else in its museum's language or the one read most, its edition the address's host; every
+  one, else the one read most, its edition the address's host; every
   screen links the stored article and none where there is none (`docs/tech/experience-map-ui.md`
   § A work names its Wikipedia article). **When it was made** is a date as precisely as its best-rank inception (`P571`) states
   it, the shape of a period's end (`made_year` to `made_circa`, `@tyr/shared/lifetime`): the Mona
@@ -3616,15 +3616,15 @@ for every Wikipedia article of the contents of every admitted place — the work
 show, the objects the venue-side read brought (#890) included, and nothing else in the pool —
 reading the subset's `wikidata_sitelinks` (`subsetWikipediaArticles`), or `schema:about` live, and
 sets each content's `wikipediaUrl` to the one it keeps (`chosenEdition`): the English article;
-else the article in a language of the country of the place that holds it, country by country and
-language by language (`fetchCountryLanguages`, `places/ownLanguage.ts`, the rule a place's
-own-language lead reads, ADR-0208); else the article read most over the readership year
-(`editionViews`, `workReadership.ts`), and among articles read alike the one in the edition
-with the most readers that year, then by site; with no year built, the site decides. Only a work with articles and
-no English one asks its place's language and its readers. Bruegel's *Head of an Old Peasant Woman*
-in the Alte Pinakothek (Q3985190) has eight editions and no English one; read most in Italian
-(1,828 views a year against 624 in German), it links the German article, the museum's language.
-A work with no article gets `null`. A work two places hold is read in the language of the first.
+else the article read most over the readership year (`editionViews`, `workReadership.ts`), and
+among articles read alike the one in the edition with the most readers that year, then by site;
+with no year built, the site decides. Only a work with articles and no English one asks its
+readers. Bruegel's *Head of an Old Peasant Woman* in the Alte Pinakothek (Q3985190) has eight
+editions and no English one; read most in Italian (1,828 views a year against 624 in German), it
+links the Italian article. The country of the place that holds a work is not read (#2736): the
+language a place's public reads is its region's (#1905), not one fact of a country, which would
+pick Spanish in Barcelona, Italian in Bolzano and Russian in Kazan; the region's reader languages
+come between the two steps once #809 gives them. A work with no article gets `null`.
 The address is built as the live service names it (`articleUrl`, `subset/values.ts`), so its host
 is its edition and the language a screen labels it with; nothing else is stored. The four works
 pipelines call it on the items they write (`museum/pipeline.ts`, `worship/pipeline.ts`,
