@@ -271,6 +271,20 @@ describe('the line under the newest tick', () => {
     expect(sessionStorage).toHaveLength(0);
   });
 
+  it('offers Liverpool, ticked under No longer listed, the ordinary line and no question of its own (R16)', async () => {
+    // As the tick on the section's row answers it: the place, as any place's tick does (`pastLists.db.test.ts`).
+    const liverpool = { visitOf: { of: 'place' as const, id: 1043 }, venueId: null, name: 'Liverpool – Maritime Mercantile City', latitude: 53.4058, longitude: -2.9969 };
+    addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) =>
+      ({ success: true, trips: [{ visitOf: liverpool.visitOf, trip: { id: 72, year: d.year, month: d.month, day: d.day, createdAt: null } }] }));
+    await act(async () => offerDate(liverpool.visitOf.id, [liverpool], new QueryClient(), writeOrigin(7)));
+    render(<VisitDateLine />);
+
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/^Visited today, /));
+    expect(screen.queryByRole('group')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect(screen.getAllByRole('group').map(group => group.getAttribute('aria-label'))).toEqual(['When were you here?']);
+  });
+
   it('names a work seen and its venue, never "these 2 places" (#2856)', async () => {
     // The Venus de Milo ticked at the Louvre: the tick gave the work its visit and the Louvre its own.
     const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
