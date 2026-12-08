@@ -7526,8 +7526,13 @@ regions its own ground and its leaves' ground lie in (`place_region_holders()`, 
 its two monasteries and its bridge, and Maman in Bizkaia's, Ontario's, England's and Tokyo's leaves
 by its casts, each cast in its own city's alone. Whether a holder is one a reader is shown is the
 place's own kind records' word (`place_offered()`: one admitted and passed, `placeOfferedSql` in
-`db/membership.ts`) and, for a part, its whole's (`whole_leaves.offered`, which still reads whether
-a point of the part is shown until the point tables go). Each row carries `listing`:
+`db/membership.ts`) and, for a part, its whole's: shown by a whole (`whole_leaves.offered`, which
+still reads whether a point of the part is shown until the point tables go) that a kind offers
+(`place_offered()` of the whole), as `leafOfferedSql` asks it on the reader's side (#2862). A cast
+of The Burghers of Calais with no passed record of its own is listed for curators only while the
+work waits for one, and publishing the work lists it for readers in the same statement: a kind
+record's trigger refreshes the place's leaves with the place (`with_leaves()`). Each row carries
+`listing`:
 
 | `listing` | When | Who finds the place there |
 |---|---|---|
