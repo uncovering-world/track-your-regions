@@ -407,7 +407,9 @@ The Python service has a smaller surface than the Node backend but introduces ne
   so it does not close it. That set is discovered, not
   enumerated: it currently resolves to the six `tile_*` functions in `martin/README.md` § Function
   Sources, and a newly added compatible function would be published the same way, with no edit to
-  `martin/config.yaml`. A Martin-level `postgres.functions` allowlist could pin those six
+  `martin/config.yaml` and no restart: Martin re-runs its discovery every ten minutes
+  (`postgres.reload_interval`, left at its default), so a function created in the database is
+  served within that window. A Martin-level `postgres.functions` allowlist could pin those six
   explicitly, but building one now would be work the fix below throws away: once Martin sits
   behind an authorizing proxy, the proxy decides access per request and a function-name allowlist
   is redundant. The fix is the pattern already used for cv-python below: drop the `ports:` mapping
@@ -415,6 +417,15 @@ The Python service has a smaller surface than the Node backend but introduces ne
   proxy in the backend (e.g.
   `/api/tiles/:source/:z/:x/:y` against a per-source allowlist) that MapLibre reaches via
   `transformRequest`. Deferred to the tile-boundary follow-up branch, which will carry its own ADR.
+
+  The same public port answers more than tiles, and the fix above closes these with it. Martin
+  serves its Prometheus metrics at `/_/metrics` — request counts and durations by endpoint and
+  status — with no setting that turns the endpoint off; it says how the tile server is used,
+  never which world view or region a request named. A composite request (`/{a},{b}/{z}/{x}/{y}`)
+  is refused past 128 source ids, which bounds the amplification GHSA-5x5g-6p4c-jqfh describes,
+  but the ids are not deduplicated, so 128 repeats of one source still fan one request out over
+  the pool of 20 database connections. The web UI and the cache purge endpoint are off, both by
+  Martin's defaults.
 
   The `auto_publish: { tables: false }` change above is not live merely because it is committed.
   `docker-compose.yml` bind-mounts `martin/config.yaml` read-only and starts Martin with
@@ -432,11 +443,13 @@ The Python service has a smaller surface than the Node backend but introduces ne
   function definition lives in the database, not in the image, so it reaches an existing instance
   only when `db/init/01-schema.sql` is re-applied there (the signatures do not change, so
   `CREATE OR REPLACE` carries it and no migration file is involved). And a running Martin holds an
-  in-process tile cache — `cache_size_mb` is unset in `martin/config.yaml`, so its default is in
-  effect — which is keyed on the request URL: measured on the development stack, an unscoped tile
+  in-process tile cache — 512 MB for tiles, stated in `martin/config.yaml` (`cache`), with no
+  expiry — which is keyed on the request URL: measured on the development stack, an unscoped tile
   already served kept answering `HTTP 200` with the old bytes after the functions were replaced,
-  while an unscoped tile not yet in the cache answered `HTTP 204`. Restart Martin after applying,
-  and verify on a tile the cache cannot already hold:
+  while an unscoped tile not yet in the cache answered `HTTP 204`. Martin's periodic discovery does
+  not empty it either: measured on Martin 1.16.1, a tile already served kept its old bytes after its
+  function was replaced and the discovery had run again. Restart Martin after applying, and verify
+  on a tile the cache cannot already hold:
 
   ```bash
   curl -s -o /dev/null -w '%{http_code}\n' \

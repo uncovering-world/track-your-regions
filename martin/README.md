@@ -2,6 +2,13 @@
 
 This directory contains the configuration for [Martin](https://maplibre.org/martin/), a PostGIS-based vector tile server that serves MVT (Mapbox Vector Tiles) directly from the database.
 
+The stack runs **Martin 1.16.1**, the newest release of the 1.x line: `docker-compose.yml`
+pins the image by tag and digest (`ghcr.io/maplibre/martin:1.16.1@sha256:…`), and
+`run-martin.sh` names the same version for a standalone install. Moving it is a
+migration rather than a bump: Martin's config keys and defaults change between
+versions, so a move reads the changelog against `config.yaml` and compares the tiles
+the functions answer before and after.
+
 ## Why Vector Tiles?
 
 Vector tiles dramatically improve map loading performance compared to fetching GeoJSON:
@@ -55,14 +62,14 @@ Martin will be available at `http://localhost:3000`.
 First, install Martin:
 
 ```bash
-# macOS
+# macOS (the tap installs its latest release: check `martin --version`)
 brew install maplibre/martin/martin
 
-# Linux / Cargo
-cargo install martin
+# Linux / Cargo, at the version docker-compose.yml pins
+cargo install martin --locked --version 1.16.1
 
-# Or download binary from GitHub releases
-# https://github.com/maplibre/martin/releases
+# Or download that release's binary
+# https://github.com/maplibre/martin/releases/tag/martin-v1.16.1
 ```
 
 Then run with npm script or directly:
@@ -114,7 +121,9 @@ Check what Martin actually serves against the running server rather than trust
 this doc — `functions: true` auto-discovers every compatible function in the
 database, so the catalog isn't a fixed list. It currently holds the six
 function sources below; a new compatible function added to the schema is
-published the same way, with no edit to `config.yaml`:
+published the same way, with no edit to `config.yaml` and no restart: Martin
+re-runs its discovery every ten minutes (`postgres.reload_interval`, left at its
+default), publishing a new function and dropping one that is gone:
 
 ```bash
 curl -s localhost:3000/catalog | jq '.tiles | keys'
@@ -211,17 +220,23 @@ curl http://localhost:3000/tile_world_view_root_regions
 
 ### View tiles in browser
 
-Open `http://localhost:3000/` for Martin's built-in tile viewer.
+Martin's web UI is off (`web_ui` defaults to `disable`), so `http://localhost:3000/`
+answers a line of text pointing at `/catalog`. Look at a tile in the app's own map, or
+decode it with `@mapbox/vector-tile`.
 
 ## Performance Tuning
 
 ### Caching
 
-Martin supports tile caching. For production, consider:
+Martin holds an in-memory tile cache keyed on the request URL, 512 MB for tiles
+(`cache` in `config.yaml`), with no expiry: a tile leaves it only under size
+pressure or with a restart. Each tile answer with a body carries an `ETag`, a hash
+of its bytes, and a client that asks again with that `ETag` in `If-None-Match` gets
+a `304`; an empty tile answers `204` with none. For production,
+consider in front of it:
 
 1. **Nginx caching**: Add a reverse proxy with cache
 2. **CDN**: CloudFlare, Fastly, etc.
-3. **Redis cache**: Configure in Martin config
 
 ### Cache Invalidation
 
@@ -237,6 +252,11 @@ tiles the edit changed; it steps the version locally only when the list cannot
 be read.
 
 #### 2. Restart Martin (nuclear option)
+
+Replacing a tile function (`CREATE OR REPLACE`, when `db/init/01-schema.sql` is
+re-applied) does not empty the cache: measured on Martin 1.16.1, a tile already served
+kept its old bytes after its function was replaced and the discovery had run again,
+while a tile not yet served came from the new definition. A restart empties it.
 
 ```bash
 # Via npm script
