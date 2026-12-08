@@ -8592,6 +8592,42 @@ does (below). A world view's deletion takes the ticks on its regions in the stat
 it (`viewTicksGoneSql`), as its preview counts them; every other delete of a ticked region is
 refused (#764, `docs/tech/world-views.md`).
 
+**How a region reads visited** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
+decisions 3 to 5 and 9, [ADR-0224](../decisions/0224-the-open-rules-of-adr-0217-to-adr-0219-are-the-maintainers-and-a-tick-paints-only-the-ground-the-traveller-was-on.md)
+decisions 1 and 5). `GET /api/users/me/visited-regions/by-world-view/:worldViewId` answers, for every view,
+each region the traveller's visits paint there, and how (`REGION_VISIT_HOWS`, `@tyr/shared/visits`):
+`counted` or `somewhere`, with the traveller's own tick on it where there is one. It is read in one
+statement and never stored (`regionVisitStates`, `db/regionVisits.ts`). A view counts on its
+**counting layer**, its leaves until a canon marks its own (`countedRegionSql`,
+`db/readerPredicates.ts`, the one body that changes when it does):
+
+- a tick on a region of the view paints it and every region above it: counted when the region is on
+  the layer, `somewhere` when it is above it (France ticked reads "somewhere in France", lighter).
+  A tick on a region of another view paints its covering region here (`covering_regions()`, the
+  set form of `covering_region()`, all of the traveller's ticks asked at once), and nothing where no
+  region here holds it: a whole Turkey of the Wikivoyage view paints nothing in the Administrative
+  view, which splits Turkey between Europe and Asia (ADR-0224 decision 5);
+- a place ticked paints the region its own ground puts it in, its coordinate, outline, line or a
+  curator's hand placement (`experience_shape_regions`, never its kind records' points, and the
+  manual rows of `experience_regions`), and every region above it, counted. A place on the ground of
+  two or more counted regions counts none: it paints the smallest region holding all of them
+  `somewhere`, and neither side (the Øresund Bridge, in Hovedstaden and Skåne, reads "somewhere in
+  Europe" in the Administrative view). Two grounds that hold the same bricks are one ground the
+  view lists on two branches, and each is painted as one: a museum in Yerevan counts both of the
+  Wikivoyage view's Armenias, under Europe and under Asia (ADR-0219 decision 4). Only a place with
+  a pin paints (`hasPinSql`): a whole ticked itself, the Struve Geodetic Arc, paints nothing
+  (ADR-0225 decision 46);
+- a region counted by anything is counted, so a tick above the layer stays and stops reading
+  lighter once a counted region below it is visited; a region visited only through its parts' or
+  container's visits is not listed, and nothing is partly visited.
+
+The read is the traveller's own: the route takes the caller's id and no other, and a hidden world
+view answers 404 to anyone but an admin, since the state names regions of the view the traveller
+never ticked (the route's `scope`, ADR-0071). Measured on dev for
+a traveller of 500 places and 50 region ticks over three views, the `user_visits` rows supplied in the
+statement since dev holds none: 27 ms at p50 on the Wikivoyage view, 92 ms on the Administrative
+view, whose covers of the 25 ticks of the other views take most of it.
+
 **A visit is one row on the place ticked, and a whole is read through its parts** (#2120,
 [ADR-0199](../decisions/0199-a-visit-is-one-row-on-the-place-ticked-and-a-whole-is-read-through-its-parts.md)).
 A visit on a place is a row of `user_visits` on the place ticked: a row on a whole means the whole
@@ -8645,10 +8681,10 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   (`leafCountSql`), null on a place with none, for a whole the traveller has not been to. The web
   draws the count from the two with one formatter, `wholeCountLabel`, on the row, the card and the
   list of places (`docs/tech/experience-map-ui.md` § Batch location data);
-- a whole shown visited never marks a region visited (ADR-0206 decision 7): a region's visit is
-  the traveller's own row on the region in `user_visits`, written only by `tickRegion`
-  (`db/visitWriter.ts`), and nothing reads a place's visits into it. A station of
-  the Arc ticked in Finland leaves Finland and Moldova both unmarked (`visits.db.test.ts`);
+- a whole shown visited never marks a region visited (ADR-0206 decision 7): a region reads a
+  place by the place's own ground, never by its wholes (§ How a region reads visited). A station
+  of the Arc ticked in Finland counts Finland by the station and leaves Moldova unvisited, and the
+  Arc ticked as a whole paints nothing (`visits.db.test.ts`, `regionVisitStates.db.test.ts`);
 - a visit on a place a merge folded is kept for the undo (ADR-0046 decision 5) and never read.
 
 A click never clears a visit the traveller cannot see (ADR-0199 decision 5). A place of no parts

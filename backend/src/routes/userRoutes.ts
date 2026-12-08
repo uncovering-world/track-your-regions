@@ -17,6 +17,7 @@ import {
   PlacesMarked,
   PlacesUnmarked,
   RegionVisitMarked,
+  RegionVisitStates,
   RegionVisitUnmarked,
   TreasureViewMarked,
   TreasureViewUnmarked,
@@ -25,7 +26,6 @@ import {
   TripsDated,
   ViewedTreasureIds,
   VisitedExperienceIds,
-  VisitedRegions,
   VisitsRestored,
   VisitTrips,
 } from '../api/responses/visited.js';
@@ -46,7 +46,7 @@ import {
 import { getMyAccount } from '../controllers/user/myAccount.js';
 import { getMyPreferences, setMyPreferences } from '../controllers/user/myPreferences.js';
 import {
-  getVisitedRegionsInWorldView,
+  getRegionVisitStates,
   markRegionVisited,
   unmarkRegionVisited,
 } from '../controllers/user/visitedRegions.js';
@@ -102,10 +102,12 @@ export const userRoutes = [
 
   defineRoute({
     ...OWN, method: 'get', path: '/me/visited-regions/by-world-view/:worldViewId',
-    summary: 'List the regions the caller has marked visited in one world view',
+    summary: 'List how each region of one world view reads visited for the caller, counted or somewhere in, with their own tick on it',
     params: worldViewIdParamSchema,
-    response: VisitedRegions,
-    handler: getVisitedRegionsInWorldView,
+    // The state reads ticks made in other views into this one: a hidden view's regions are named to an admin only.
+    scope: ({ params }) => ({ worldViewId: params.worldViewId }),
+    response: RegionVisitStates,
+    handler: getRegionVisitStates,
   }),
   defineRoute({
     ...OWN, method: 'post', path: '/me/visited-regions/:regionId',

@@ -23,6 +23,7 @@ const mockedRemoved = vi.mocked(removedVisitsOf);
 /** The user routes these specs answer through (ADR-0071). */
 const postVisitedRegion = routeAt(userRoutes, '/me/visited-regions/:regionId', 'post');
 const deleteVisitedRegion = routeAt(userRoutes, '/me/visited-regions/:regionId', 'delete');
+const readVisitStates = routeAt(userRoutes, '/me/visited-regions/by-world-view/:worldViewId', 'get');
 
 const READER = { id: 5, role: 'user' } as Express.User;
 const AT = new Date('2026-09-01T10:00:00Z');
@@ -36,6 +37,34 @@ function makeRes() {
 beforeEach(() => {
   vi.resetAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+describe("reading how a view's regions read visited", () => {
+  it("asks the caller's own visits, and answers a tick only on a region the caller ticked", async () => {
+    mockedQuery.mockResolvedValueOnce({ rows: [
+      { region_id: 1, how: 'counted', marked_at: null, notes: null, ticked: false },
+      { region_id: 2, how: 'somewhere', marked_at: AT, notes: 'around 2015', ticked: true },
+    ] });
+    const res = makeRes();
+
+    await answer(readVisitStates, { params: { worldViewId: '5' }, user: READER }, res);
+
+    expect(mockedQuery.mock.calls[0][1]).toEqual([READER.id, 5]);
+    expect(res.json).toHaveBeenCalledWith([
+      { region_id: 1, how: 'counted', tick: null },
+      { region_id: 2, how: 'somewhere', tick: { marked_at: AT.toISOString(), notes: 'around 2015' } },
+    ]);
+  });
+
+  it('answers its own sentence when the database fails, never the driver text', async () => {
+    mockedQuery.mockRejectedValueOnce(new Error('function covering_regions(integer[], integer) does not exist'));
+    const res = makeRes();
+
+    await answer(readVisitStates, { params: { worldViewId: '5' }, user: READER }, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Failed to get visited regions' });
+  });
 });
 
 describe('marking a region visited', () => {

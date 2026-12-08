@@ -7,7 +7,7 @@ import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experienc
 import { markTreasureViewed } from '../controllers/experience/experienceTreasureController.js';
 import { getExperience } from '../controllers/experience/experienceQueryController.js';
 import { showsPartsSql } from './visits.js';
-import { getVisitedRegionsInWorldView } from '../controllers/user/visitedRegions.js';
+import { getRegionVisitStates } from '../controllers/user/visitedRegions.js';
 
 /**
  * A traveller's visit is one row on the place they ticked, and a whole is read
@@ -347,10 +347,10 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect((await getExperience({ params: { id: GRAND }, caller: undefined })).leaf_count).toBe(3);
   });
 
-  it('marks no region visited when a whole listed in two of them reads visited (ADR-0206 decision 7)', async () => {
+  it('counts the region of the station ticked, and none for the whole listed in two of them (ADR-0206 decision 7)', async () => {
     // The Struve Geodetic Arc is listed in Finland and in Moldova; a station
-    // ticked in Finland makes the Arc visited in both lists, and neither
-    // region visited.
+    // ticked in Finland makes the Arc visited in both lists, counts Finland by
+    // the station's own placement, and leaves Moldova unvisited.
     const worldView = (await pool.query<{ id: number }>(
       'INSERT INTO world_views (name) VALUES ($1) RETURNING id', [WORLD_VIEW],
     )).rows[0].id;
@@ -368,7 +368,8 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
 
     expect(await states()).toContain(SITE);
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
-    expect(await getVisitedRegionsInWorldView({ params: { worldViewId: worldView }, caller: traveller() })).toEqual([]);
+    expect(await getRegionVisitStates({ params: { worldViewId: worldView }, caller: traveller() }))
+      .toEqual([{ region_id: regions[0], how: 'counted', tick: null }]);
   });
 
   it('reads a work seen from a tick on one cast, on that cast alone, which its untick takes back (ADR-0232 decision 4)', async () => {
