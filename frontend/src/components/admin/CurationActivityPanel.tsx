@@ -147,7 +147,7 @@ export function CurationActivityPanel() {
       )}
       {data && data.activity.length > 0 && (
         <Paper variant="outlined">
-          <CurationActivityTable activity={data.activity} showCurator />
+          <CurationActivityTable activity={data.activity} showCurator narrowedBy={filters} />
           <TablePagination
             component="div"
             count={data.total}

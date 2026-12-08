@@ -3,11 +3,11 @@
  * check the curator's calls against the rule, to find what happened to one
  * place, and to see how much got done. So it opens on the last 30 days, with
  * the period's counts above the table (the calls against the rule first), a
- * search by place, and the trail itself: one act a row, a batch publish as one,
+ * search by place, and the trail itself: one act a row, a batch as one,
  * paged, so every row the counts announce can be reached.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, TablePagination, TextField,
   ToggleButton, ToggleButtonGroup, Typography,
@@ -45,9 +45,11 @@ export function CuratorActivityDialog({ userId, name, onClose }: {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const q = search.trim().length >= 2 ? search.trim() : undefined;
+  // Fixed per period, so a batch opened under the trail is read under the same start.
+  const since = useMemo(() => sinceOf(period), [period]);
   const { data, isLoading, isError, isPlaceholderData } = useQuery({
     queryKey: queryKeys.admin.curatorActivity(userId, { period, q, page }),
-    queryFn: () => getCuratorActivity(userId!, { since: sinceOf(period), q, limit: PAGE_SIZE, offset: page * PAGE_SIZE }),
+    queryFn: () => getCuratorActivity(userId!, { since, q, limit: PAGE_SIZE, offset: page * PAGE_SIZE }),
     enabled: !!userId,
     // The last answer stays while the next page or period loads, but never another
     // curator's: opening B right after A must not show A's trail under B.
@@ -89,7 +91,7 @@ export function CuratorActivityDialog({ userId, name, onClose }: {
             {q ? 'No act on a place of that name in this period.' : 'No curation activity in this period.'}
           </Typography>
         )}
-        {data?.activity.length ? <CurationActivityTable activity={data.activity} /> : null}
+        {data?.activity.length ? <CurationActivityTable activity={data.activity} narrowedBy={{ curatorId: userId ?? undefined, since, q }} /> : null}
         {/* Drawn whenever the period holds entries, so a page left past the end has its way back. */}
         {data && data.total > 0 && (
           <TablePagination

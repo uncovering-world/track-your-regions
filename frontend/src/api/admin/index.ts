@@ -363,7 +363,7 @@ export async function revokeCuratorAssignment(
 export type CuratorActivityFilters = GetAdminCuratorsByUserIdActivityParams;
 
 /**
- * One curator's acts, newest first, a batch publish as one entry, with the
+ * One curator's acts, newest first, a batch as one entry, with the
  * period's counts (#956).
  */
 export async function getCuratorActivity(

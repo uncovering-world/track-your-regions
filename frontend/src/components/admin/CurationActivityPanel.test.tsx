@@ -118,6 +118,26 @@ describe('the curation activity feed (#611)', () => {
     }));
   });
 
+  it("opens a batch's row to its own action's places, under the trail's filters (#957)", async () => {
+    const BATCH = '0f9b6a52-9711-4d2e-8a3c-000000000002';
+    mockedFeed.mockResolvedValue({
+      total: 1, limit: 50, offset: 0,
+      counts: { againstTheRule: 0, arrivalsTurnedAway: 0, keptOutAsTheRuleSaid: 0, editedByHand: 0, published: 2 },
+      curators: [{ id: 7, name: 'A curator' }],
+      activity: [entry(4, {
+        action: 'published', experience_id: 9711, experience_name: 'Kinkaku-ji', curator_id: 7, curator_name: 'A curator',
+        batch: { id: BATCH, count: 2, names: ['Kinkaku-ji', 'Itsukushima Shrine'] },
+      })],
+    });
+    renderPanel();
+    await screen.findByText(/on 2 places at once/);
+    await pick('Curator', 'A curator');
+    await waitFor(() => expect(lastAsked()).toMatchObject({ curatorId: 7 }));
+    const row = (await screen.findByText(/on 2 places at once/)).closest('tr')!;
+    fireEvent.click(within(row).getByRole('button', { name: 'Show places' }));
+    await waitFor(() => expect(lastAsked()).toMatchObject({ batchId: BATCH, action: 'published', curatorId: 7, offset: 0 }));
+  });
+
   it('says when the filters match nothing', async () => {
     mockedFeed.mockResolvedValue({
       total: 0, limit: 50, offset: 0, activity: [], curators: [],
