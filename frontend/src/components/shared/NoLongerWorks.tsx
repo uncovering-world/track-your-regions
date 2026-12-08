@@ -7,7 +7,9 @@
  * Discover's panel.
  *
  * A traveller who saw one of them here may tick it, unless it left before 1900
- * (`left.tickable`), the year visits are recorded back to.
+ * (`left.tickable`), the year visits are recorded back to, or waits for a
+ * curator (`tickable`). A work they ticked already, at the venue it went to,
+ * shows its tick, to be taken back from here too.
  */
 
 import { useLayoutEffect, useState } from 'react';
@@ -39,10 +41,20 @@ function LeftWork({ work, isAuthenticated, isViewed, onToggle, toggleDisabled }:
   toggleDisabled: boolean;
 }) {
   const { label, title } = workLeftWords(work.left);
+  // The box: none signed out; a tick where the reader has seen it, wherever
+  // they ticked it, so it can be taken back; the reason where it left before
+  // 1900; a tick where they may mark it seen; else only its room, for a work a
+  // curator's list shows before it is published (#2856).
+  let box: 'tick' | 'floor' | 'none' | null = null;
+  if (isAuthenticated) {
+    if (isViewed) box = 'tick';
+    else if (!work.left.tickable) box = 'floor';
+    else box = work.tickable ? 'tick' : 'none';
+  }
   const line = [creatorsBrief(work.artists, work.artists_curated), madeWords(work.made), work.treasure_type].filter(Boolean).join(' · ');
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 0.75, borderTop: '1px solid', borderColor: 'divider' }}>
-      {isAuthenticated && (work.left.tickable ? (
+      {box === 'tick' && (
         <Checkbox
           size="small"
           checked={isViewed}
@@ -51,14 +63,16 @@ function LeftWork({ work, isAuthenticated, isViewed, onToggle, toggleDisabled }:
           disabled={toggleDisabled}
           sx={{ p: 0.25, flexShrink: 0, '&.Mui-checked': { color: 'success.main' } }}
         />
-      ) : (
+      )}
+      {box === 'floor' && (
         // A box that cannot be ticked, its reason on hover and on keyboard focus.
         <Tooltip title={NO_TICK_BEFORE_1900}>
           <Box component="span" tabIndex={0} role="img" aria-label={NO_TICK_BEFORE_1900} sx={{ display: 'inline-flex', flexShrink: 0 }}>
             <Checkbox size="small" disabled tabIndex={-1} inputProps={{ 'aria-hidden': true }} sx={{ p: 0.25 }} />
           </Box>
         </Tooltip>
-      ))}
+      )}
+      {box === 'none' && <Box sx={{ width: 24, flexShrink: 0 }} />}
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Typography variant="body2" noWrap sx={{ lineHeight: 1.3, color: 'text.secondary' }}>{work.name}</Typography>
         {line && <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>{line}</Typography>}

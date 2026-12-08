@@ -32,7 +32,7 @@ function work(id: number, name: string, artists: string[] = []): ExperienceTreas
   return {
     id, external_id: `Q${id}`, name, treasure_type: 'painting', artists, artists_curated: false,
     made: null, image_url: null, sitelinks_count: 0, is_iconic: false, curated_fields: [], venue_count: 1, venues: null,
-    image_credit: null, found_at: null, found_at_site: null, from_site: null, wikipedia_url: null, kind_ids: [2],
+    image_credit: null, found_at: null, found_at_site: null, from_site: null, wikipedia_url: null, kind_ids: [2], tickable: true,
   };
 }
 
