@@ -468,6 +468,33 @@ export const ExperiencesByRegionResponse = z.strictObject({
 }).describe("A page of a region's objects.");
 export type ExperiencesByRegionResponse = z.infer<typeof ExperiencesByRegionResponse>;
 
+export const NotYetExperience = Experience.extend({
+  not_yet: z.strictObject({
+    from: EndDay.describe('When the list first named it after the year read, to its precision: Machu Picchu, 1983.'),
+  }),
+}).describe(
+  "One place in a kind's section of what a list kept outside the catalogue had not listed yet in the year read"
+  + ' (ADR-0217 decision 7): it stood then, and was listed later.',
+);
+export type NotYetExperience = z.infer<typeof NotYetExperience>;
+
+export const PastRegionListResponse = ExperiencesByRegionResponse.extend({
+  experiences: z.array(Experience).describe('The places that stood and were listed in the year read (ADR-0217 decision 6).'),
+  total: z.number().int().describe('How many places the list holds in the year read, never a section\'s.'),
+  noLonger: z.array(NoLongerExperience).describe(
+    "Each kind's section as of the year read: what had stopped standing before it (the Cathedral of Christ the"
+    + ' Saviour as of 1980), and what a list kept outside the catalogue had struck off by then (Liverpool as of 2023).',
+  ),
+  notYet: z.array(NotYetExperience).describe(
+    "Each kind's section of what a list kept outside the catalogue listed only after the year read, by kind and then"
+    + ' name: Machu Picchu under Peru\'s World Heritage Sites as of 1980.',
+  ),
+  crowdedOut: ExperiencesByRegionResponse.shape.crowdedOut.describe(
+    'How many places each kind and type crowds out of this list today (ADR-0172): the tail is read as of today.',
+  ),
+}).describe("A page of a region's objects as they stood and were listed in a past year, read by the traveller alone.");
+export type PastRegionListResponse = z.infer<typeof PastRegionListResponse>;
+
 export const RegionTailResponse = z.strictObject({
   experiences: z.array(Experience),
   total: z.number().int(),

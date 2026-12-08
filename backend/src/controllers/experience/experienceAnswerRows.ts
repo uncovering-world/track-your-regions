@@ -12,7 +12,7 @@
 
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import type {
-  CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
   LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
@@ -184,6 +184,20 @@ export function noLongerOf(row: NoLongerRow): NoLongerExperience {
       cause, ending, tickable, kept_outside: keptOutside,
       until: until ? { year: until.year, month: until.month, day: until.day, span: until.span, circa: until.circa } : null,
     },
+  };
+}
+
+/** A row of a kind's section of what was not yet listed: a list's row, and the mark `notYetMarkSql` builds. */
+export interface NotYetRow extends ExperienceListRow {
+  not_yet: NotYetExperience['not_yet'];
+}
+
+/** A not-yet row, its mark key by key, as `noLongerOf` reads one. */
+export function notYetOf(row: NotYetRow): NotYetExperience {
+  const { from } = row.not_yet;
+  return {
+    ...experienceOf(row),
+    not_yet: { from: { year: from.year, month: from.month, day: from.day, span: from.span, circa: from.circa } },
   };
 }
 

@@ -48,7 +48,8 @@
  */
 
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
+  CURATOR_SOURCE_ID, MEMBERSHIPS, listKeptOutsideSql, membershipCrowdedSql, membershipListedSql, membershipOfferedSql,
+  partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
 } from './membership.js';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
@@ -407,6 +408,195 @@ export function linkStoodOnSql(alias: string, day: string): string {
                OR EXISTS (SELECT 1 FROM experience_treasure_periods lp
                            WHERE lp.link_id = ${alias}.id
                              AND period_meets(lp.from_first, lp.ended, lp.until_last, ${day}, ${day}))))`;
+}
+
+/**
+ * The days a read as of a past date asks about (ADR-0217 decision 6, #2653):
+ * two int expressions, the first and the last day the date may be, in the
+ * count `date_first` and `date_last` order days by. A traveller's year is
+ * every day of it (`yearDaysSql`). Today is no `ReadDays`: a read of today
+ * passes none and asks the derived columns (`membershipShownSql`).
+ */
+export interface ReadDays {
+  first: string;
+  last: string;
+}
+
+/**
+ * Every day of the year bound as `param`, a placeholder such as `$5`: 1
+ * January to 31 December. A trip's year is the traveller's own data, so it is
+ * always a bound parameter and never text of a statement.
+ */
+export function yearDaysSql(param: string): ReadDays {
+  return { first: `day_index(${param}::int, 1, 1)`, last: `day_index(${param}::int, 12, 31)` };
+}
+
+/**
+ * The stood periods of membership `alias`'s place at one level, as the FROM
+ * item `p` (`sp` unless named): those that name no kind (`place`), or those of the membership's
+ * own kind (`kind`), as the Rodin Gallery's as an art museum, which ended on
+ * 31 August 2016.
+ */
+function stoodAtSql(alias: string, level: 'place' | 'kind', p = 'sp'): string {
+  const ofLevel = level === 'place' ? `${p}.kind_id IS NULL` : `${p}.kind_id = ${alias}.kind_id`;
+  return `place_periods ${p} WHERE ${p}.experience_id = ${alias}.experience_id AND ${ofLevel} AND ${stoodPeriodSql(p)}`;
+}
+
+/**
+ * No stood period of membership `alias`'s place at `level`, or one that may
+ * meet the days by its outer days: its place, or its standing in its kind,
+ * may have stood on one of them.
+ */
+export const stoodAtLevelOnDaysSql = (alias: string, level: 'place' | 'kind', days: ReadDays) =>
+  `(NOT EXISTS (SELECT 1 FROM ${stoodAtSql(alias, level)})
+    OR EXISTS (SELECT 1 FROM ${stoodAtSql(alias, level)}
+                 AND period_meets(sp.from_first, sp.ended, sp.until_last, ${days.first}, ${days.last})))`;
+
+/**
+ * The place of membership `alias` may have stood on one of the days, and stood
+ * in the membership's kind: the twin of the membership's `stands_today` for a
+ * past date. Each level is its stood periods, compared by their outer days, so
+ * a date that does not settle the question offers the place (ADR-0217
+ * decision 6), and a level with no stood period stood at every date. The
+ * place's level is the rule a dated trip is held to, `place_stood_within()`
+ * (`db/init/12-visits.sql`), spelled here as two `EXISTS` rather than called:
+ * a function whose body holds a subquery is never inlined, and called, it was
+ * asked of every place in the catalogue (the United Kingdom's list as of 2015
+ * took 245 ms, against 54 ms spelled out). `pastLists.db.test.ts` holds the
+ * two to one answer.
+ */
+export function standsOnDaysSql(alias: string, days: ReadDays): string {
+  return `(${stoodAtLevelOnDaysSql(alias, 'place', days)} AND ${stoodAtLevelOnDaysSql(alias, 'kind', days)})`;
+}
+
+/** A stood period of membership `alias`'s place at `level` ended before the days. */
+function endedAtLevelBeforeSql(alias: string, level: 'place' | 'kind', days: ReadDays): string {
+  return `EXISTS (SELECT 1 FROM ${stoodAtSql(alias, level, 'gp')} AND gp.ended AND gp.until_last < ${days.first})`;
+}
+
+/**
+ * No stood period of membership `alias`'s place at `level`, or one that may
+ * have begun by the last of the days: a start not known counts as begun.
+ */
+function begunAtLevelSql(alias: string, level: 'place' | 'kind', days: ReadDays): string {
+  return `(NOT EXISTS (SELECT 1 FROM ${stoodAtSql(alias, level, 'bp')})
+           OR EXISTS (SELECT 1 FROM ${stoodAtSql(alias, level, 'bp')}
+                        AND (bp.from_first IS NULL OR bp.from_first <= ${days.last})))`;
+}
+
+/**
+ * The place of membership `alias`, or its standing in the kind, had ended
+ * before the days and did not stand on them, each level by its own periods,
+ * while both levels had begun: the Cathedral of Christ the Saviour read as of
+ * 1980, destroyed in 1931 and rebuilt in 2000. What puts a membership in the
+ * section of what is no longer there, as of a past date, and the same levels
+ * its mark reads (`noLongerMarkSql`). A level whose every standing begins
+ * after the days was not there yet, so the membership is on no screen: the
+ * Sydney Opera House as of 1960, and the Royal Castle in Warsaw as an art
+ * museum, which it is from 1984, both as of 1950, after the castle was
+ * destroyed in 1944, and as of 1980, once it was rebuilt. No art museum was
+ * lost in 1944.
+ */
+function goneBeforeDaysSql(alias: string, days: ReadDays): string {
+  return `(${begunAtLevelSql(alias, 'place', days)} AND ${begunAtLevelSql(alias, 'kind', days)}
+          AND ((NOT ${stoodAtLevelOnDaysSql(alias, 'place', days)} AND ${endedAtLevelBeforeSql(alias, 'place', days)})
+               OR (NOT ${stoodAtLevelOnDaysSql(alias, 'kind', days)} AND ${endedAtLevelBeforeSql(alias, 'kind', days)})))`;
+}
+
+/** The listing periods of record `alias`, as the FROM item `rl`. */
+const listingsOfSql = (alias: string) => `record_listings rl WHERE rl.record_id = ${alias}.id`;
+
+/**
+ * Membership `alias` was listed on the days (ADR-0217 decision 6). On a list
+ * kept outside the catalogue (World Heritage) that is its listing periods by
+ * their outer days, a record with none listed at every date: Liverpool –
+ * Maritime Mercantile City is listed in 2015 and in 2021 and not in 2022. On a
+ * kind the catalogue fills by its own rule it is today's listing, since the
+ * catalogue's own curation is not history (ADR-0224 decision 1): an art museum
+ * a run no longer finds was not on a list in 1980 either.
+ */
+export function listedOnDaysSql(alias: string, days: ReadDays): string {
+  return `((${listKeptOutsideSql(alias)}
+           AND (NOT EXISTS (SELECT 1 FROM ${listingsOfSql(alias)})
+                OR EXISTS (SELECT 1 FROM ${listingsOfSql(alias)}
+                             AND period_meets(rl.from_first, rl.ended, rl.until_last, ${days.first}, ${days.last}))))
+          OR (NOT ${listKeptOutsideSql(alias)} AND ${membershipListedSql(alias)}))`;
+}
+
+/** A listing of record `alias` had ended before the days: Liverpool's, read as of 2023. */
+function delistedBeforeDaysSql(alias: string, days: ReadDays): string {
+  return `EXISTS (SELECT 1 FROM ${listingsOfSql(alias)} AND rl.ended AND rl.until_last < ${days.first})`;
+}
+
+/**
+ * Membership `alias` is offered on the days (ADR-0217 decision 6): admitted,
+ * passed and a record in a kind, its place standing then in the kind, and
+ * listed then. **The one body a past date's list, its counts and its kinds'
+ * sections read**, as today's read `membershipShownSql` and `noLongerSql`;
+ * admission and the gate are not dated, since the catalogue's own curation is
+ * not history. Machu Picchu is not offered in World Heritage Sites as of 1980
+ * (inscribed in 1983), Liverpool is as of 2015, and Nelson's Pillar is in
+ * Dublin's Monuments & memorials as of 1960.
+ */
+export function offeredOnDaySql(alias: string, days: ReadDays): string {
+  return `${membershipOfferedSql(alias)} AND ${standsOnDaysSql(alias, days)} AND ${listedOnDaysSql(alias, days)}`;
+}
+
+/**
+ * Offered on the days and not crowded out of a crowded city: what a past
+ * date's list, map and counts hold, the twin of `membershipShownSql`. The
+ * crowding is today's (ADR-0172): it says how a screen is drawn, not what
+ * stood, and the tail it puts a place in is read as today's.
+ */
+export function shownOnDaySql(alias: string, days: ReadDays): string {
+  return `${offeredOnDaySql(alias, days)} AND NOT ${membershipCrowdedSql(alias)}`;
+}
+
+/**
+ * Some membership of the place `e` is shown on the days (`shownOnDaySql`):
+ * the place is in a past date's list, the twin of `placeShownSql`. The
+ * place's own standing is asked inside, of each membership: a place has no
+ * column that says it stood on a past day, as `stands_today` says today.
+ */
+export function placeShownOnDaySql(e: string, days: ReadDays): string {
+  return `(EXISTS (SELECT 1 FROM ${MEMBERSHIPS} dm WHERE dm.experience_id = ${e}.id AND ${shownOnDaySql('dm', days)}))`;
+}
+
+/**
+ * Membership `alias` is in its kind's section of what is no longer there or
+ * no longer listed as of the days (ADR-0217 decision 7, relative to the date):
+ * offered, and either gone before them in the kind, on a list kept outside
+ * the catalogue or on one that listed it then (the twin of `noLongerSql`), or
+ * standing and struck off a list kept outside before them. Nelson's Pillar is
+ * in Dublin's section as of 2015 and in its list as of 1960; Liverpool is in
+ * the United Kingdom's section as of 2023 and in its list as of 2015. Not
+ * crowded out of a crowded city today, as the list is not (`shownOnDaySql`):
+ * the tail a crowded place is in is read as today's, and the region's pins
+ * hold no crowded place.
+ */
+export function noLongerOnDaySql(alias: string, days: ReadDays): string {
+  return `${membershipOfferedSql(alias)} AND NOT ${membershipCrowdedSql(alias)}
+      AND ((${goneBeforeDaysSql(alias, days)} AND (${listKeptOutsideSql(alias)} OR ${listedOnDaysSql(alias, days)}))
+           OR (${listKeptOutsideSql(alias)} AND ${standsOnDaysSql(alias, days)}
+               AND NOT ${listedOnDaysSql(alias, days)} AND ${delistedBeforeDaysSql(alias, days)}))`;
+}
+
+/**
+ * Membership `alias` is in its kind's section of what is not yet listed as of
+ * the days (ADR-0217 decision 7, the maintainer's ruling on #2578): offered,
+ * on a list kept outside the catalogue, standing then, and listed only after
+ * them. Machu Picchu, inscribed in 1983, read as of 1980; the Sydney Opera
+ * House, opened in 1973 and inscribed in 2007, read as of 1980 and not as of
+ * 1960, when it did not stand. A place struck off before the days is in the
+ * section of what is no longer listed instead. Today has no such section: what
+ * a list will name after today is not known. Not crowded out today, as the
+ * list and the other section are not.
+ */
+export function notYetListedSql(alias: string, days: ReadDays): string {
+  return `${membershipOfferedSql(alias)} AND NOT ${membershipCrowdedSql(alias)} AND ${listKeptOutsideSql(alias)}
+      AND ${standsOnDaysSql(alias, days)} AND NOT ${listedOnDaysSql(alias, days)}
+      AND NOT ${delistedBeforeDaysSql(alias, days)}
+      AND EXISTS (SELECT 1 FROM ${listingsOfSql(alias)} AND rl.from_first > ${days.last})`;
 }
 
 /**

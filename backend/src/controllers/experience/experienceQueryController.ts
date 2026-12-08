@@ -6,7 +6,7 @@
 
 import type { z } from 'zod/v4';
 import type {
-  ExperienceDetail, ExperienceKinds, ExperienceSearch, ExperiencesByRegionResponse, RegionExperienceCounts,
+  ExperienceDetail, ExperienceKinds, ExperienceSearch, ExperiencesByRegionResponse, NotYetExperience, RegionExperienceCounts,
   ExperienceRegionRef,
 } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
@@ -19,6 +19,7 @@ import {
   placeOrPartOfferedSql,
   lifecycleSelectSql,
   readerRegionMembershipSql,
+  yearDaysSql,
 } from '../../db/readerPredicates.js';
 import { readerPositionSql } from '../../db/placePins.js';
 import {
@@ -37,8 +38,8 @@ import { maySeeUnreadExperience } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { withDangerFields } from './experienceDanger.js';
 import {
-  experienceDetailOf, experienceOf, noLongerOf, searchResultOf,
-  type ExperienceDetailRow, type ExperienceListRow, type NoLongerRow, type SearchRow,
+  experienceDetailOf, experienceOf, noLongerOf, notYetOf, searchResultOf,
+  type ExperienceDetailRow, type ExperienceListRow, type NoLongerRow, type NotYetRow, type SearchRow,
 } from './experienceAnswerRows.js';
 import { checkCuratorScope } from '../../middleware/auth.js';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -304,11 +305,33 @@ export async function getExperiencesByRegion(
     caller: Express.User | undefined;
   },
 ): Promise<ExperiencesByRegionResponse> {
-  const includeChildren = q.includeChildren !== 'false';
   // The number the client asks for, up to the whole region
   // (`WHOLE_REGION_LIMIT`, the schema's ceiling): a region is read whole or
   // truncated mid-alphabet, never paged. The default is 100.
   const { limit, offset } = q;
+  // Today's read has no section of what is not yet listed: what a list will
+  // name after today is not known.
+  const { list } = await readRegionList({
+    regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller,
+  });
+  return list;
+}
+
+/**
+ * A region's list, its count, its tail's counts and its sections, today's or
+ * as of a past `year` (ADR-0217 decisions 6 and 7): the one read behind the
+ * region list and the traveller's own read of it as of a year
+ * (`pastListController.ts`). Today's has no section of what is not yet
+ * listed, and answers it empty.
+ */
+export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year }: {
+  regionId: number;
+  includeChildren: boolean;
+  limit: number;
+  offset: number;
+  caller: Express.User | undefined;
+  year?: number;
+}): Promise<{ list: ExperiencesByRegionResponse; notYet: NotYetExperience[] }> {
 
   // Determine if the user is a curator with scope for this region
   const userRole = caller?.role;
@@ -318,10 +341,13 @@ export async function getExperiencesByRegion(
     : false;
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
-  const { query, countQuery, params } = buildRegionQueries({
-    regionId, includeChildren, showRejected, limit, offset, userId, curateAs,
+  const { query, countQuery, params, countParams } = buildRegionQueries({
+    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year,
   });
-  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs });
+  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'no-longer', year } });
+  const notYetSection = year === undefined
+    ? undefined
+    : noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'not-yet', year } });
 
   const result = await pool.query(query, params);
   // Counted rather than measured: `result.rows.length` is the size of the
@@ -341,11 +367,14 @@ export async function getExperiencesByRegion(
   // decision 7), which neither the list nor its count holds; and the marks of
   // the page's closures and seasons, by its ids, so the list's own plan does
   // not move (#2649).
-  const [countResult, tailCounts, noLonger, marks] = await Promise.all([
-    pool.query(countQuery, [regionId]),
+  // As of a past year, the section of what a list kept outside the
+  // catalogue named only later; the tail stays today's (ADR-0172).
+  const [countResult, tailCounts, noLonger, marks, notYet] = await Promise.all([
+    pool.query(countQuery, countParams),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
     pool.query(section.query, section.params),
     marksOf(result.rows.map((row: { id: number }) => row.id)),
+    notYetSection ? pool.query(notYetSection.query, notYetSection.params) : undefined,
   ]);
 
   // Get region info
@@ -359,7 +388,7 @@ export async function getExperiencesByRegion(
   if (regionResult.rows.length === 0) throw notFound('Region not found');
 
   const region = regionResult.rows[0];
-  return {
+  const list: ExperiencesByRegionResponse = {
     region: { id: region.id, name: region.name, world_view_name: region.world_view_name },
     // The driver's rows, read as the columns `buildRegionQueries` selects.
     experiences: withMarks(result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)), marks),
@@ -370,6 +399,7 @@ export async function getExperiencesByRegion(
     offset,
     ...(curateAs ? { curatesRegion: Boolean(showRejected) } : {}),
   };
+  return { list, notYet: (notYet?.rows ?? []).map(row => notYetOf(withDangerFields(row) as NotYetRow)) };
 }
 
 /**
@@ -531,6 +561,20 @@ export async function searchExperiences(
 export async function getExperienceRegionCounts(
   { query: { worldViewId, parentRegionId } }: { query: z.output<typeof experienceRegionCountsQuerySchema> },
 ): Promise<RegionExperienceCounts> {
+  return readRegionCounts(worldViewId, parentRegionId);
+}
+
+/**
+ * The per-kind counts of one level of a world view's tree, today's or as of a
+ * past `year` (ADR-0217 decision 8: a count runs over the list of the date
+ * shown): the read behind the tree's counts and the traveller's own read of
+ * them as of a year (`pastListController.ts`). The year binds last.
+ */
+export async function readRegionCounts(
+  worldViewId: number, parentRegionId: number | undefined, year?: number,
+): Promise<RegionExperienceCounts> {
+  const params: number[] = parentRegionId ? [worldViewId, parentRegionId] : [worldViewId];
+  const days = year === undefined ? undefined : yearDaysSql(`$${params.length + 1}`);
   // Get counts broken down by kind for regions at the requested level.
   // Rejected and lost are both excluded: these counts say how much there is to
   // go and see in a region, and neither is. A `lost` object someone already
@@ -557,7 +601,7 @@ export async function getExperienceRegionCounts(
     WHERE r.world_view_id = $1
       AND ${parentRegionId ? 'r.parent_region_id = $2' : 'r.parent_region_id IS NULL'}
       AND rej.id IS NULL
-      AND ${countedMembershipSql('m')}
+      AND ${countedMembershipSql('m', days)}
       -- Counted the way the region's own list counts them (#521): a number on
       -- the tree that includes an object placed here by a point nobody may see
       -- sends a reader into a region to find one fewer thing than the tree
@@ -565,7 +609,7 @@ export async function getExperienceRegionCounts(
       AND ${readerRegionMembershipSql()}
     GROUP BY r.id, r.name, r.color, m.kind_id
     ORDER BY r.name
-  `, parentRegionId ? [worldViewId, parentRegionId] : [worldViewId]);
+  `, year === undefined ? params : params.concat(year));
 
   // Also get regions with zero experiences at this level (for complete tree)
   const allRegionsResult = await pool.query<{
@@ -580,7 +624,7 @@ export async function getExperienceRegionCounts(
     WHERE r.world_view_id = $1
       AND ${parentRegionId ? 'r.parent_region_id = $2' : 'r.parent_region_id IS NULL'}
     ORDER BY r.name
-  `, parentRegionId ? [worldViewId, parentRegionId] : [worldViewId]);
+  `, params);
 
   // Aggregate into { regionId -> { kindId -> count } }
   const countMap = new Map<number, Record<number, number>>();

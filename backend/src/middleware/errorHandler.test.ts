@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { NextFunction, Request, Response } from 'express';
+import { Readable } from 'node:stream';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { createError, notFound, badRequest, errorHandler, failure, Refusal } from './errorHandler.js';
 
 describe('createError', () => {
@@ -157,6 +158,22 @@ describe('errorHandler', () => {
     });
 
     expect(handle(err).status).toBe(500);
+  });
+
+  it('neither logs nor answers a body that is not JSON, which the parser\'s error holds and quotes', async () => {
+    // The parser's own error, from a past list's body with a trailing comma (#2653).
+    const parsed = await new Promise<Error>((resolve) => {
+      const req = Object.assign(Readable.from([Buffer.from('{"year":1987,}')]), {
+        headers: { 'content-type': 'application/json', 'content-length': '14' },
+      });
+      express.json()(req as unknown as Request, {} as Response, (err?: unknown) => resolve(err as Error));
+    });
+    const sent = handle(parsed);
+
+    expect(sent.status).toBe(400);
+    expect(JSON.stringify(sent.body)).not.toContain('1987');
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('1987');
+    expect(console.error).toHaveBeenCalledTimes(1);
   });
 
   it('leaves an ordinary error on 500', () => {
