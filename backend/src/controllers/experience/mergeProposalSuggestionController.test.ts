@@ -11,12 +11,12 @@ import { questionFor } from './mergeProposalSuggestionController.js';
  * name 62 m off, which is in no kind of its own.
  */
 const ANCHOR = {
-  name: 'Svetitskhoveli Cathedral', kinds: ['Places of worship'], partOf: null, item: 'Q42587240', itemClaimed: true,
+  name: 'Svetitskhoveli Cathedral', kinds: ['Places of worship'], partOf: null, partOfReason: null, item: 'Q42587240', itemClaimed: true,
   countries: ['Georgia'], pairs: [],
 };
 const PAIR = {
   proposalId: 51, otherId: 37310, otherName: 'Svetitskhoveli Cathedral', otherKinds: [],
-  otherPartOf: 'Historical Monuments of Mtskheta', otherItem: 'Q1152972', otherItemClaimed: true, otherCountries: ['Georgia'],
+  otherPartOf: 'Historical Monuments of Mtskheta', otherPartOfReason: 'component' as const, otherItem: 'Q1152972', otherItemClaimed: true, otherCountries: ['Georgia'],
   distanceM: 62, similarity: 1, exact: false, foundBy: 'similar' as const, matchedWords: null, reachM: 300, asked: {}, stored: null,
 };
 
@@ -31,6 +31,21 @@ describe('the question about a pair of near places', () => {
   it('names both what a part with a kind of its own is in and the site it is a component of', () => {
     const { instructions } = questionFor(ANCHOR, { ...PAIR, otherKinds: ['Archaeology'] });
     expect(instructions).toContain('is a component of the World Heritage site "Historical Monuments of Mtskheta" and is in Archaeology');
+  });
+
+  it('calls a whole a World Heritage site only where the part is its component, and a cast a cast (#2861)', () => {
+    // The Roland, which a curator made a part of Bremen's marketplace: the
+    // marketplace is no World Heritage site, and the question must not say so.
+    const roland = questionFor(ANCHOR, {
+      ...PAIR, otherName: 'Roland (Bremen)', otherPartOf: 'Marketplace of Bremen', otherPartOfReason: 'curator',
+    });
+    expect(roland.instructions).toContain('"Roland (Bremen)" is a part of "Marketplace of Bremen", in Georgia');
+    expect(roland.instructions).not.toContain('World Heritage site "Marketplace of Bremen"');
+    const statement = questionFor(ANCHOR, { ...PAIR, otherPartOfReason: 'wikidata_part_of' });
+    expect(statement.instructions).toContain('is a part of "Historical Monuments of Mtskheta"');
+    // One of Maman's casts, which is the work wherever it stands.
+    const cast = questionFor(ANCHOR, { ...PAIR, otherName: 'Maman (Bilbao)', otherPartOf: 'Maman', otherPartOfReason: 'copy' });
+    expect(cast.instructions).toContain('"Maman (Bilbao)" is a cast of the work "Maman"');
   });
 
   it("says the words a containment stood on, a town's name alone as such (#2194)", () => {
