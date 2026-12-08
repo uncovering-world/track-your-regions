@@ -3330,7 +3330,7 @@
     "/api/users/me/visited-regions/by-world-view/{worldViewId}": {
       "get": {
         "operationId": "getUsersMeVisitedRegionsByWorldViewByWorldViewId",
-        "summary": "List the regions the caller has marked visited in one world view",
+        "summary": "List how each region of one world view reads visited for the caller, counted or somewhere in, with their own tick on it",
         "tags": [
           "users"
         ],
@@ -3359,7 +3359,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VisitedRegions"
+                  "$ref": "#/components/schemas/RegionVisitStates"
                 }
               }
             }
@@ -43804,6 +43804,75 @@
         "additionalProperties": false,
         "description": "A region marked visited, or its visit renewed."
       },
+      "RegionVisitState": {
+        "type": "object",
+        "properties": {
+          "region_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "how": {
+            "type": "string",
+            "enum": [
+              "counted",
+              "somewhere"
+            ],
+            "description": "counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them)."
+          },
+          "tick": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "marked_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "When the tick was made, not when the traveller was there: that is a trip's."
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "marked_at",
+                  "notes"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reader's own tick on this region, or null where it is painted by other visits alone."
+          }
+        },
+        "required": [
+          "region_id",
+          "how",
+          "tick"
+        ],
+        "additionalProperties": false,
+        "description": "A region of the view the reader has visited, and how (ADR-0219 decisions 3 to 5 and 9)."
+      },
+      "RegionVisitStates": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/RegionVisitState"
+        },
+        "description": "Every region of one world view the reader has visited, read from their ticks on its regions, their ticks in other views through the region here that holds all of the ticked region's divisions, and the places they ticked, by where each place's own ground lies. Nothing is stored for it. A whole ticked as a whole paints nothing, nor does a whole or a container visited through a place inside it."
+      },
       "RegionVisitUnmarked": {
         "type": "object",
         "properties": {
@@ -50166,42 +50235,6 @@
         "additionalProperties": false,
         "description": "The objects the reader has visited, and how far through each whole of them."
       },
-      "VisitedRegion": {
-        "type": "object",
-        "properties": {
-          "region_id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "marked_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the tick was made, not when the traveller was there: that is a trip's."
-          },
-          "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "region_id",
-          "marked_at",
-          "notes"
-        ],
-        "additionalProperties": false,
-        "description": "A region the reader has marked visited."
-      },
       "VisitedRegionBody": {
         "type": "object",
         "properties": {
@@ -50210,13 +50243,6 @@
             "maxLength": 2000
           }
         }
-      },
-      "VisitedRegions": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/VisitedRegion"
-        },
-        "description": "The reader's visited regions, newest first."
       },
       "VisitsRestored": {
         "type": "object",

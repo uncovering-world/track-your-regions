@@ -11,7 +11,7 @@
  * which also says why.
  */
 
-import { VISIT_REFERENTS } from '@tyr/shared/visits';
+import { REGION_VISIT_HOWS, VISIT_REFERENTS } from '@tyr/shared/visits';
 import { z } from 'zod/v4';
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
@@ -31,8 +31,29 @@ export const VisitedRegion = z.strictObject({
 }).describe('A region the reader has marked visited.');
 export type VisitedRegion = z.infer<typeof VisitedRegion>;
 
-export const VisitedRegions = z.array(VisitedRegion).describe('The reader\'s visited regions, newest first.');
-export type VisitedRegions = z.infer<typeof VisitedRegions>;
+export const RegionVisitState = z.strictObject({
+  region_id: z.number().int(),
+  how: z.enum(REGION_VISIT_HOWS).describe(
+    'counted: a visit counts in the region, by a tick on a region of the view\'s counting layer (its leaves) or a'
+    + ' place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere:'
+    + ' the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in'
+    + ' another view that this view holds only above the layer, or a place in two counted regions whose side is'
+    + ' not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them).',
+  ),
+  tick: z.strictObject({
+    marked_at: timestamp.describe('When the tick was made, not when the traveller was there: that is a trip\'s.'),
+    notes: z.string().nullable(),
+  }).nullable().describe('The reader\'s own tick on this region, or null where it is painted by other visits alone.'),
+}).describe('A region of the view the reader has visited, and how (ADR-0219 decisions 3 to 5 and 9).');
+export type RegionVisitState = z.infer<typeof RegionVisitState>;
+
+export const RegionVisitStates = z.array(RegionVisitState).describe(
+  'Every region of one world view the reader has visited, read from their ticks on its regions, their ticks in'
+  + ' other views through the region here that holds all of the ticked region\'s divisions, and the places they'
+  + ' ticked, by where each place\'s own ground lies. Nothing is stored for it. A whole ticked as a whole paints'
+  + ' nothing, nor does a whole or a container visited through a place inside it.',
+);
+export type RegionVisitStates = z.infer<typeof RegionVisitStates>;
 
 export const VisitedExperienceIds = z.strictObject({
   visitedIds: z.array(z.number().int()).describe(

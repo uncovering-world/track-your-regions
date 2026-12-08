@@ -1,5 +1,6 @@
 /**
- * The regions a reader has marked visited: /api/users/me/visited-regions.
+ * The regions a reader has visited: /api/users/me/visited-regions, their ticks
+ * and how each region of a view reads visited.
  *
  * A tick on a region is a visit on that region (`user_visits.region_id`,
  * ADR-0219 decisions 1 and 3), with trips under it as under a place's
@@ -9,9 +10,10 @@
 
 import type { z } from 'zod/v4';
 import type {
-  RegionVisitMarked, RegionVisitUnmarked, Ticked, VisitedRegion, VisitedRegions,
+  RegionVisitMarked, RegionVisitStates, RegionVisitUnmarked, Ticked, VisitedRegion,
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
+import { regionVisitStates } from '../../db/regionVisits.js';
 import type { UserVisitsRow } from '../../db/schema.generated.js';
 import { tickedJsonSql } from '../../db/visits.js';
 import { removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
@@ -33,26 +35,27 @@ function visitedRegionOf(row: VisitedRegionRow): VisitedRegion {
   return { region_id: row.region_id, marked_at: row.marked_at.toISOString(), notes: row.notes };
 }
 
-/** The caller's visited regions in one world view. */
-export async function getVisitedRegionsInWorldView(
+/**
+ * How each region of one world view reads visited for the caller (ADR-0219
+ * decision 9): every view, the default and the Administrative included, and
+ * their own tick where they made one, for the row's checkbox. Read for the
+ * caller alone (`regionVisitStates`).
+ */
+export async function getRegionVisitStates(
   { params: { worldViewId }, caller }: { params: z.output<typeof worldViewIdParamSchema>; caller: Express.User },
-): Promise<VisitedRegions> {
-  let rows: VisitedRegionRow[];
+): Promise<RegionVisitStates> {
+  let rows: Awaited<ReturnType<typeof regionVisitStates>>;
   try {
-    const result = await pool.query<VisitedRegionRow>(
-      `SELECT v.region_id, v.marked_at, v.notes
-       FROM user_visits v
-       JOIN regions r ON r.id = v.region_id
-       WHERE v.user_id = $1 AND r.world_view_id = $2
-       ORDER BY v.marked_at DESC`,
-      [caller.id, worldViewId],
-    );
-    rows = result.rows;
+    rows = await regionVisitStates(caller.id, worldViewId);
   } catch (error) {
-    console.error('Error getting visited regions:', error);
+    console.error('Error reading visited regions:', error);
     throw failure('Failed to get visited regions', 500);
   }
-  return rows.map(visitedRegionOf);
+  return rows.map(row => ({
+    region_id: row.region_id,
+    how: row.how,
+    tick: row.ticked ? { marked_at: row.marked_at?.toISOString() ?? null, notes: row.notes } : null,
+  }));
 }
 
 /**

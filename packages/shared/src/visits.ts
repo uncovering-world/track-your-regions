@@ -46,3 +46,15 @@ export function wholeProgress(visited: number, total: number, touched: boolean):
  */
 export const VISIT_REFERENTS = ['place', 'work', 'region'] as const;
 export type VisitReferent = typeof VISIT_REFERENTS[number];
+
+/**
+ * How a region of the view on screen reads visited (ADR-0219 decisions 3 to 5
+ * and 9, #2653), read and never stored. `counted`: a visit counts there, a
+ * tick on a region of the counting layer or a place in it, and every region
+ * above holds it (Toscana, Italy, Europe). `somewhere`: the traveller was in
+ * it and has not said where on the layer, a tick above the layer (France) or a
+ * place in two counted regions whose side is not said (the Øresund Bridge,
+ * painting the region that holds both), drawn lighter and counting no region.
+ */
+export const REGION_VISIT_HOWS = ['counted', 'somewhere'] as const;
+export type RegionVisitHow = typeof REGION_VISIT_HOWS[number];
