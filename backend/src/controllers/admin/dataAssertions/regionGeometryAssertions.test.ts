@@ -18,7 +18,7 @@ const byId = (id: string) => {
 };
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
-describe('the five geometry assertions', () => {
+describe('the geometry assertions', () => {
   it('all live in the regions area, with a title and a meaning', () => {
     for (const a of regionGeometryAssertions) {
       expect(a.area).toBe('regions');
@@ -134,6 +134,33 @@ describe('region-without-geometry', () => {
       .toBe('Canada (Administrative): no geometry at all, under North America (region 7456)');
     expect(rule.describe({ region_id: 5201, region_name: 'Antarctica', world_view_name: 'Administrative', parent_name: null }))
       .toBe('Antarctica (Administrative): no geometry at all (region 5201)');
+  });
+});
+
+describe('public-view-region-without-geometry', () => {
+  const rule = byId('public-view-region-without-geometry');
+  const sql = collapse(rule.sql);
+
+  it('asks the publish\'s own question, and only of a world view visible to everyone', () => {
+    // The refusal's predicate, composed: bricks or an outline (ADR-0219
+    // decision 7). Reading geom or the members here would be a second copy
+    // that could report clear while publishing refused.
+    expect(sql).toContain('WHERE w.is_public AND NOT region_placeable(r.id)');
+    expect(sql).not.toContain('r.geom');
+    expect(sql).not.toContain('region_members');
+  });
+
+  it('reports one row per view, counting its regions and naming the first five by name', () => {
+    expect(sql).toContain('GROUP BY w.id, w.name');
+    expect(sql).toContain('count(*)::int AS region_count');
+    expect(sql).toContain('(array_agg(r.id ORDER BY r.name, r.id))[1:5]');
+  });
+
+  it('says the row with the count and the regions to open', () => {
+    expect(rule.describe({ world_view_id: 2, world_view_name: 'Wikivoyage Regions', region_count: 4000, sample_ids: '9012, 9013, 9100' }))
+      .toBe('Wikivoyage Regions: 4,000 regions have nothing on the map, among them regions 9012, 9013, 9100');
+    expect(rule.describe({ world_view_id: 30, world_view_name: 'Senegambia', region_count: 1, sample_ids: '812' }))
+      .toBe('Senegambia: 1 region has nothing on the map, among them region 812');
   });
 });
 

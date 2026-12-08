@@ -129,7 +129,7 @@ export const worldViewRoutes = [
   }),
   defineRoute({
     method: 'put', path: '/:worldViewId', access: 'admin', cache: 'no-store',
-    summary: 'Update the name, description, source or visibility of a world view',
+    summary: 'Update the name, description, source or visibility of a world view, made visible only once every region has divisions or an outline',
     params: worldViewIdParamSchema,
     body: updateWorldViewBodySchema,
     response: WorldView,

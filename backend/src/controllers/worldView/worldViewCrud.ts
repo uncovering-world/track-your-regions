@@ -15,6 +15,7 @@ import {
   deleteImpactOf, WORLD_VIEW_COLUMNS_SQL, worldViewOf, type DeleteImpactRow, type WorldViewRow,
 } from './worldViewAnswerRows.js';
 import { inRegionTransaction, moveViewTicks, viewTickHavens } from '../../db/regionWriter.js';
+import { refuseHollowPublish } from './publishNeedsGeometry.js';
 
 type WorldViewParams = z.output<typeof worldViewIdParamSchema>;
 
@@ -68,6 +69,9 @@ export async function updateWorldView(
     body: z.output<typeof updateWorldViewBodySchema>;
   },
 ): Promise<WorldView> {
+  // Made visible only once every region has something on the map (#2631).
+  if (isPublic === true) await refuseHollowPublish(worldViewId);
+
   // A description or source that is absent is left alone; one sent empty is
   // cleared to NULL, the way the create path stores an empty one (#1133).
   // COALESCE cannot say the second: it reads an empty value as "keep".

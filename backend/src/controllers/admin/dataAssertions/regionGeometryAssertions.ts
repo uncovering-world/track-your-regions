@@ -11,8 +11,9 @@
  * (#667). A third arrived the same way: the rung the map serves drew 66 holes
  * over north-eastern Thailand where the data has 8, because the simplification
  * that made it was not topology-preserving (#685). Every run had reported
- * success. These five rules are the resting-state check the other lanes cannot
- * be: they read the rows.
+ * success. These rules, and the one about a world view visible to
+ * everyone, are the resting-state check the other lanes cannot be: they read
+ * the rows.
  *
  * The first is the one that must not be a second copy of the trigger's own
  * arithmetic, or it would agree with the trigger on every row the trigger got
@@ -27,6 +28,9 @@ import { count, text } from './assertion.js';
 /** A degree band the sweep works in: 36 of them round the circle. */
 const BAND_DEGREES = 10;
 const BANDS = 360 / BAND_DEGREES;
+
+/** How many of a world view's regions with nothing on the map a row names. */
+const SAMPLE_REGIONS = 5;
 
 /**
  * How much of a world view has to be computed before a region without geometry
@@ -286,6 +290,51 @@ const regionWithoutGeometry: CatalogueAssertion = {
 };
 
 /**
+ * A world view visible to everyone that holds a region with nothing on the map.
+ *
+ * A world view is made visible only once every region in it holds bricks or an
+ * outline (`region_placeable()`, ADR-0219 decision 7): publishing refuses it
+ * otherwise (`controllers/worldView/publishNeedsGeometry.ts`). What happens to
+ * a view after that is not the publish's to see: an import adds regions, an
+ * edit takes a region's divisions away, a recompute clears an outline. This is
+ * the rule that sees it, one row per view with its count and the first regions
+ * by name, so the admin decides per view between giving the regions their
+ * ground and hiding the view.
+ *
+ * It composes the publish's own predicate rather than reading `geom` and the
+ * members itself: the question is the one the refusal asked, and a second copy
+ * of it would report clear while the refusal said otherwise. Measured on the
+ * development catalogue: Wikivoyage Regions, public, holds 4,000 such regions
+ * of 4,301, and a second public view 2,757 of 3,234.
+ */
+const publicViewRegionWithoutGeometry: CatalogueAssertion = {
+  id: 'public-view-region-without-geometry',
+  area: 'regions',
+  title: 'A world view visible to everyone holds a region with neither divisions nor an outline',
+  kind: 'invariant',
+  meaning:
+    'Travellers find the region in the list and nothing on the map, and cannot tick it. '
+    + 'Give each region divisions or an outline in the editor, or hide the world view until they have them.',
+  sql: `SELECT w.id AS world_view_id,
+               w.name AS world_view_name,
+               count(*)::int AS region_count,
+               array_to_string((array_agg(r.id ORDER BY r.name, r.id))[1:${SAMPLE_REGIONS}], ', ') AS sample_ids
+          FROM world_views w
+          JOIN regions r ON r.world_view_id = w.id
+         WHERE w.is_public
+           AND NOT region_placeable(r.id)
+         GROUP BY w.id, w.name
+         ORDER BY region_count DESC, w.name`,
+  describe: row => {
+    const regions = count(row, 'region_count');
+    const sample = text(row, 'sample_ids');
+    return `${text(row, 'world_view_name')}: ${regions.toLocaleString('en')} `
+      + `${regions === 1 ? 'region has' : 'regions have'} nothing on the map, `
+      + `among them ${sample.includes(',') ? 'regions' : 'region'} ${sample}`;
+  },
+};
+
+/**
  * A display rung that is not the shape it was made from, only coarser.
  *
  * The fifth rule, and the one a person found by looking at the map rather than
@@ -432,5 +481,6 @@ export const regionGeometryAssertions: CatalogueAssertion[] = [
   anchorFarFromItsRegion,
   parentShortOfItsChildren,
   regionWithoutGeometry,
+  publicViewRegionWithoutGeometry,
   rungUnlikeItsSource,
 ];

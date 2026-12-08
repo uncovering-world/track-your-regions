@@ -1045,7 +1045,7 @@
     "/api/world-views/{worldViewId}": {
       "put": {
         "operationId": "putWorldViewsByWorldViewId",
-        "summary": "Update the name, description, source or visibility of a world view",
+        "summary": "Update the name, description, source or visibility of a world view, made visible only once every region has divisions or an outline",
         "tags": [
           "world-views"
         ],
