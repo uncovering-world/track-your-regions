@@ -12,7 +12,8 @@
 # as `npm run db:use` - it reads from .active-db file and .env.
 #
 # Requirements:
-#   - Martin installed: cargo install martin (or download binary from GitHub)
+#   - Martin at the version docker-compose.yml pins (MARTIN_VERSION below):
+#     cargo install martin --locked --version 1.16.1, or that release's binary
 #   - PostgreSQL with PostGIS running
 #
 # =============================================================================
@@ -25,6 +26,11 @@ CONFIG_FILE="$SCRIPT_DIR/config.yaml"
 ACTIVE_DB_FILE="$PROJECT_ROOT/.active-db"
 ENV_FILE="$PROJECT_ROOT/.env"
 ENV_EXAMPLE="$PROJECT_ROOT/.env.example"
+# The version docker-compose.yml pins; the install lines below name it, since
+# GitHub's "latest" release is a later major than the one config.yaml is
+# written for.
+MARTIN_VERSION="1.16.1"
+RELEASE_URL="https://github.com/maplibre/martin/releases/download/martin-v${MARTIN_VERSION}"
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -82,7 +88,7 @@ DB_USER="${DB_USER:-postgres}"
 DB_PASSWORD="${DB_PASSWORD:-postgres}"
 
 # Build connection string
-export DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
+export TILES_DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
 
 echo -e "${BLUE}🗺️  Starting Martin Tile Server${NC}"
 echo -e "   Database: ${GREEN}${DB_NAME}${NC} @ ${DB_HOST}:${DB_PORT}"
@@ -103,31 +109,31 @@ if ! command -v martin &> /dev/null; then
         echo -e "  ${GREEN}brew install maplibre/martin/martin${NC}"
         echo ""
         echo "Alternative:"
-        echo "  cargo install martin"
+        echo "  cargo install martin --locked --version ${MARTIN_VERSION}"
     elif [[ -f /etc/debian_version ]] || [[ -f /etc/ubuntu_version ]] || command -v apt &> /dev/null; then
         # Debian/Ubuntu
         echo "Detected: Debian/Ubuntu Linux"
         echo ""
         echo "Recommended installation:"
         echo -e "  ${GREEN}# Download latest release${NC}"
-        echo -e "  ${GREEN}curl -LO https://github.com/maplibre/martin/releases/latest/download/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
+        echo -e "  ${GREEN}curl -LO ${RELEASE_URL}/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "  ${GREEN}tar -xzf martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "  ${GREEN}sudo mv martin /usr/local/bin/${NC}"
         echo ""
         echo "Alternative (requires Rust):"
-        echo "  cargo install martin"
+        echo "  cargo install martin --locked --version ${MARTIN_VERSION}"
     elif [[ -f /etc/fedora-release ]] || [[ -f /etc/redhat-release ]]; then
         # Fedora/RHEL
         echo "Detected: Fedora/RHEL Linux"
         echo ""
         echo "Recommended installation:"
         echo -e "  ${GREEN}# Download latest release${NC}"
-        echo -e "  ${GREEN}curl -LO https://github.com/maplibre/martin/releases/latest/download/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
+        echo -e "  ${GREEN}curl -LO ${RELEASE_URL}/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "  ${GREEN}tar -xzf martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "  ${GREEN}sudo mv martin /usr/local/bin/${NC}"
         echo ""
         echo "Alternative (requires Rust):"
-        echo "  cargo install martin"
+        echo "  cargo install martin --locked --version ${MARTIN_VERSION}"
     elif [[ -f /etc/arch-release ]]; then
         # Arch Linux
         echo "Detected: Arch Linux"
@@ -136,7 +142,7 @@ if ! command -v martin &> /dev/null; then
         echo -e "  ${GREEN}yay -S martin${NC}  # or paru -S martin"
         echo ""
         echo "Alternative:"
-        echo "  cargo install martin"
+        echo "  cargo install martin --locked --version ${MARTIN_VERSION}"
     else
         # Generic Linux or unknown
         echo "Detected: Linux"
@@ -144,18 +150,25 @@ if ! command -v martin &> /dev/null; then
         echo "Installation options:"
         echo ""
         echo "1. Download binary (recommended):"
-        echo -e "   ${GREEN}curl -LO https://github.com/maplibre/martin/releases/latest/download/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
+        echo -e "   ${GREEN}curl -LO ${RELEASE_URL}/martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "   ${GREEN}tar -xzf martin-x86_64-unknown-linux-gnu.tar.gz${NC}"
         echo -e "   ${GREEN}sudo mv martin /usr/local/bin/${NC}"
         echo ""
         echo "2. Using Cargo (requires Rust):"
-        echo "   cargo install martin"
+        echo "   cargo install martin --locked --version ${MARTIN_VERSION}"
     fi
 
     echo ""
-    echo "Releases: https://github.com/maplibre/martin/releases"
+    echo "Release: https://github.com/maplibre/martin/releases/tag/martin-v${MARTIN_VERSION}"
     echo ""
     exit 1
+fi
+
+# A different version may read config.yaml differently: say so, and go on
+INSTALLED_VERSION="$(martin --version 2>/dev/null | awk '{print $2}')"
+if [[ "$INSTALLED_VERSION" != "$MARTIN_VERSION" ]]; then
+    echo -e "${YELLOW}Warning: martin ${INSTALLED_VERSION:-(unknown version)} is installed; docker-compose.yml runs ${MARTIN_VERSION}${NC}"
+    echo ""
 fi
 
 # Check if config file exists

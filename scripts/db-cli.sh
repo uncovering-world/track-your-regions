@@ -301,12 +301,15 @@ cmd_use() {
         echo -e "${YELLOW}Note: This is the golden (protected) database.${NC}"
     fi
 
-    # Restart Martin container if it's running (so it picks up the new DB)
+    # Recreate Martin if it's running, so it reads the new DB: a restart keeps
+    # the environment the container was created with, DB_NAME included. The
+    # name is passed explicitly: load_env exported the old one, and Compose
+    # takes the shell's value over .env's.
     if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "tyr-ng-martin"; then
-        echo -e "${BLUE}Restarting Martin tile server...${NC}"
+        echo -e "${BLUE}Recreating Martin tile server...${NC}"
         cd "$PROJECT_ROOT"
-        docker compose restart martin > /dev/null 2>&1
-        echo -e "${GREEN}Martin restarted with new database.${NC}"
+        DB_NAME="$db_name" docker compose up -d --no-deps martin > /dev/null 2>&1
+        echo -e "${GREEN}Martin recreated with new database.${NC}"
     fi
 }
 
