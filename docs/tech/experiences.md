@@ -10630,7 +10630,9 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   (`pairingSettled`), so a place an answer marked is paired before the queue is read again. And at the backend's startup and every five minutes (`index.ts`), which
   reaches what no run or publish drained — a curator's edit, a merge or its undo, a separation, a
   drain a restart cut short. It drains in rounds: the marked places, the parts of the wholes among
-  them added, until a round finds no mark, since a round's own writes mark places, which the next
+  them and their leaves at any depth added (a leaf holds what lies within it only while a whole
+  above it is offered, so a pond a curator nests in Oshino Hakkai is paired again when Fujisan is
+  refused, #2863), until a round finds no mark, since a round's own writes mark places, which the next
   one pairs. A round takes each step over all its places before the next, so every pair of the
   round is found before any part is written, since a part takes its whole out of the pairs a batch looks for:
   their pairs, Wikidata's answers, the parts those name, then what lies within what and the marks
