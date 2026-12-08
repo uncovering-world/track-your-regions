@@ -8723,10 +8723,12 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   take the state from it (`useVisitedExperiences().visitedStatusOf`), so the state is the place's
   own in every region's list, and a pin's box from its `pinTickedIds` (`usePinVisits`);
 - a whole's count is "k of N" over its offered leaves (ADR-0206), only for a whole one of whose
-  leaves is a listed World Heritage component (`listedWholeSql`, ADR-0246 decision 3): a whole
-  a Wikidata statement or a curator makes, the Town Hall and Roland on the Marketplace of Bremen
-  holding the Roland, is visited with its part and reads no count, and nor does a place that only
-  holds places lying within it. N is its rows of `whole_leaves`
+  leaves is a listed World Heritage component (`listedWholeSql`, ADR-0246 decision 3) of a site in
+  its own line: the whole itself, a site under it, or a site above it, as Fujisan is above Oshino
+  Hakkai (#2860). A whole a Wikidata statement or a curator makes, the Town Hall and Roland on the
+  Marketplace of Bremen holding the Roland, is visited with its part and reads no count, nor does
+  the Old Town of Regensburg holding the Danube Limes' fortress there, a component of another site,
+  and nor does a place that only holds places lying within it. N is its rows of `whole_leaves`
   a reader is shown, k those whose place the traveller visited, and `wholeProgress`
   (`@tyr/shared/visits`) turns the two into the count, with k shown as "?" (null) when the whole is
   visited and none of its offered leaves is: a tick on the whole, a tick on a whole nested in it, or
