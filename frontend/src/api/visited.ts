@@ -7,8 +7,8 @@
  */
 
 import type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitUnmarked,
-  TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds, VisitedRegions,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitStates,
+  RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 import {
   deleteUsersMeViewedTreasuresByTreasureId, deleteUsersMeVisitedExperiencesByExperienceId,
@@ -22,16 +22,20 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitUnmarked,
-  TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitState,
+  RegionVisitStates, RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 
 // =============================================================================
 // Regions
 // =============================================================================
 
-/** The reader's visited regions in one world view. */
-export async function fetchVisitedRegionsByWorldView(worldViewId: number): Promise<VisitedRegions> {
+/**
+ * How each region of one world view reads visited for the reader, counted or
+ * somewhere in, with the reader's own tick where one is on it (ADR-0219
+ * decision 9).
+ */
+export async function fetchVisitedRegionsByWorldView(worldViewId: number): Promise<RegionVisitStates> {
   return getUsersMeVisitedRegionsByWorldViewByWorldViewId(worldViewId);
 }
 

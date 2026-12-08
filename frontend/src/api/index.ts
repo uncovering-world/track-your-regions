@@ -74,7 +74,7 @@ export {
   fetchVisitedRegionsByWorldView,
   markRegionVisited,
   unmarkRegionVisited,
-  type VisitedRegion,
+  type RegionVisitState,
 } from './visited.js';
 
 // URL exports

@@ -5,6 +5,10 @@
  * A region's tick and untick are visit writes as a place's are (#2653): they
  * carry the visit-write key, a tick offers a date under the region's row and
  * an untick that removed trips offers its Undo (`visitRemovals.ts`).
+ *
+ * The read answers every region the reader's visits paint, counted or
+ * somewhere in (ADR-0219 decision 9); a region is ticked where the reader's
+ * own tick is on it, and only a tick is toggled here.
  */
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -12,7 +16,7 @@ import {
   fetchVisitedRegionsByWorldView,
   markRegionVisited,
   unmarkRegionVisited,
-  type VisitedRegion,
+  type RegionVisitState,
 } from '../api';
 import { useAuth } from './useAuth';
 import { queryKeys } from '../api/queryKeys';
@@ -31,8 +35,8 @@ export function useVisitedRegions(worldViewId: number | undefined) {
     staleTime: 30000, // 30 seconds
   });
 
-  // Create a Set for quick lookup
-  const visitedRegionIds = new Set(visitedRegions.map(vr => vr.region_id));
+  // The regions the reader ticked themselves, for quick lookup
+  const visitedRegionIds = new Set(visitedRegions.filter(vr => vr.tick !== null).map(vr => vr.region_id));
 
   // Check if a region is visited
   const isVisited = (regionId: number) => visitedRegionIds.has(regionId);
@@ -56,17 +60,15 @@ export function useVisitedRegions(worldViewId: number | undefined) {
       await queryClient.cancelQueries({ queryKey });
 
       // Snapshot the previous value
-      const previousVisited = queryClient.getQueryData<VisitedRegion[]>(queryKey);
+      const previousVisited = queryClient.getQueryData<RegionVisitState[]>(queryKey);
 
       // Optimistically update
-      queryClient.setQueryData<VisitedRegion[]>(queryKey, (old = []) => {
-        if (visited) {
-          // Add to list
-          return [...old, { region_id: regionId, marked_at: new Date().toISOString(), notes: null }];
-        } else {
-          // Remove from list
-          return old.filter(vr => vr.region_id !== regionId);
-        }
+      // The tick alone: how the region reads comes back with the refetch.
+      queryClient.setQueryData<RegionVisitState[]>(queryKey, (old = []) => {
+        const others = old.filter(vr => vr.region_id !== regionId);
+        if (!visited) return others;
+        const how = old.find(vr => vr.region_id === regionId)?.how ?? 'somewhere';
+        return [...others, { region_id: regionId, how, tick: { marked_at: new Date().toISOString(), notes: null } }];
       });
 
       return { previousVisited, origin };

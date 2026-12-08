@@ -1405,24 +1405,45 @@ export interface MyPreferencesBody {
 }
 
 /**
- * A region the reader has marked visited.
+ * counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them).
  */
-export interface VisitedRegion {
+export type RegionVisitStateHow = typeof RegionVisitStateHow[keyof typeof RegionVisitStateHow];
+
+
+export const RegionVisitStateHow = {
+  counted: 'counted',
+  somewhere: 'somewhere',
+} as const;
+
+/**
+ * The reader's own tick on this region, or null where it is painted by other visits alone.
+ */
+export type RegionVisitStateTick = {
+  /** When the tick was made, not when the traveller was there: that is a trip's. */
+  marked_at: string | null;
+  /** @nullable */
+  notes: string | null;
+} | null;
+
+/**
+ * A region of the view the reader has visited, and how (ADR-0219 decisions 3 to 5 and 9).
+ */
+export interface RegionVisitState {
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   region_id: number;
-  /** When the tick was made, not when the traveller was there: that is a trip's. */
-  marked_at: string | null;
-  /** @nullable */
-  notes: string | null;
+  /** counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them). */
+  how: RegionVisitStateHow;
+  /** The reader's own tick on this region, or null where it is painted by other visits alone. */
+  tick: RegionVisitStateTick;
 }
 
 /**
- * The reader's visited regions, newest first.
+ * Every region of one world view the reader has visited, read from their ticks on its regions, their ticks in other views through the region here that holds all of the ticked region's divisions, and the places they ticked, by where each place's own ground lies. Nothing is stored for it. A whole ticked as a whole paints nothing, nor does a whole or a container visited through a place inside it.
  */
-export type VisitedRegions = VisitedRegion[];
+export type RegionVisitStates = RegionVisitState[];
 
 export interface VisitedRegionBody {
   /** @maxLength 2000 */
@@ -14504,11 +14525,11 @@ export const getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdUrl = (worldView
 
 /**
  * Requires a signed-in caller.
- * @summary List the regions the caller has marked visited in one world view
+ * @summary List how each region of one world view reads visited for the caller, counted or somewhere in, with their own tick on it
  */
-export const getUsersMeVisitedRegionsByWorldViewByWorldViewId = async (worldViewId: number, options?: Parameters<typeof apiFetch>[1]): Promise<VisitedRegions> => {
+export const getUsersMeVisitedRegionsByWorldViewByWorldViewId = async (worldViewId: number, options?: Parameters<typeof apiFetch>[1]): Promise<RegionVisitStates> => {
 
-  return apiFetch<VisitedRegions>(getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdUrl(worldViewId),
+  return apiFetch<RegionVisitStates>(getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdUrl(worldViewId),
   {
     ...options,
     method: 'GET'
