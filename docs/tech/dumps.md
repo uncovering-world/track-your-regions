@@ -782,8 +782,35 @@ and the build starts afresh.
 | `wikidata_claims` | A row per statement of `CLAIM_PROPERTIES`: rank (1, 0, −1), `value_item` for an item value (told by the property's datatype), `value` otherwise, qualifiers. A World Heritage Site's time on the lists is read here at the start of the UNESCO run (`heritageStatements.ts`, #2648): its stays on the Danger List from the significant events (`P793` = `Q222384`) and the end of its designation (`P1435` = `Q9259`), on the items that name its reference (`P757`). `P793` joined the list with `DERIVE_VERSION` 4, so a re-derive is enough for a copy made before it |
 | `wikidata_labels` | Labels and descriptions in `SUBSET_LANGUAGES`, of the kept entities (derived from their compact form) and of the ring (from the spool) |
 | `wikidata_sitelinks` | Every sitelink of a kept entity |
-| `wikidata_class_closure` | Each class a kept item is an instance of, with itself and every class above it through non-deprecated P279 |
+| `wikidata_class_closure` | Each class a kept item is an instance of, with itself and every class above it through each class's best P279 statements, as `wdt:P279*` (§ The class closure follows the best statements) |
 | `wikidata_subset_builds` | The builds swapped in: the `dump_builds` row, the dump date, the counts |
+
+### The class closure follows the best statements
+
+A class's place in the tree is read through its best subclass statements, as
+the live service's `wdt:P279*` reads it: its preferred ones where it has any,
+its normal ones otherwise, never a deprecated one, an unknown or no value
+ranked with the rest, so a class whose preferred parent is unknown climbs no
+further (`deriveClassClosure`, #2854). Every reader of the closure answers as a live twin does
+(`subsetRootsOfClasses`, `subsetItemsOfClasses`, the class-tree reads of
+`componentItems.ts` and `commemorates.ts`), and `subsetClassTree` walks the
+same statements down, so one rule serves all of them, rather than each reader
+re-reading the ranks it needs. The rule is part of `DERIVE_VERSION`, so a copy
+derived before it reads as owing a *Recompute*.
+
+The measurement that decided it, read-only on the development database's
+subset of 2026-11-23 (`wikidata_class_closure` against a best-rank walk from
+the same classes, one statement, 88 s): the closure through every standing
+statement held 6,230,729 rows, and a best-rank walk 6,136,977; the 93,752 extra
+pairs put 15,441 classes under ancestors `wdt:P279*` does not reach, and none
+was missing. 269 of those classes, carried by an item's best `P31`, reached a
+root the code names: 95 under *built structure* (*cultural center*, under it
+through a normal-rank *building* beside a preferred *cultural facility*), 61
+under *group of humans*, 45 under *archaeological artefact*, 43 under
+*memorial*, 18 under *war*, 11 under *work of art*, and fewer under the rest.
+Under the settlement rule of the component items only *Kotapraja* changes,
+which is no longer filed under *human settlement* through a normal-rank
+*township*.
 
 The five derived tables are `UNLOGGED`: rebuilt from the dump, they skip the
 write-ahead log, and a crash of the database empties them until the next

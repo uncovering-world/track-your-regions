@@ -3133,8 +3133,8 @@ path needs.
     resolved components are of the class admits it through its own classes. A settlement is a candidate only
     for a site whose own components include settlements: a fort named after a village is not the
     village. Which items and classes are settlements is the class tree's answer
-    (`settlementsAmong`, read from the subset's class closure, which follows every subclass
-    statement that is not deprecated, where `wdt:P279*` followed the best ones): an item with a class under *human settlement* that is not itself under
+    (`settlementsAmong`, read from the subset's class closure, which follows each class's best
+    subclass statements, as `wdt:P279*` does, `docs/tech/dumps.md`): an item with a class under *human settlement* that is not itself under
     *fortification* or *archaeological site*, judged class by class — a castrum is filed under all
     three and is no settlement, while Tarentum is a *city* beside being a *polis*, which is a dig,
     and a city is what the rule sets aside. A list of classes could not keep up: Passau's old town
