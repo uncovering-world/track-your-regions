@@ -10758,13 +10758,18 @@ the pass, its point moved out of reach, loses the mark with the row.
 card asks `POST /api/experiences/:id/merge-proposal-suggestions`
 (`mergeProposalSuggestionController.ts`) when it opens: for each open pair, the newest stored
 judgement made for the pair as it stands — both names, the distance, the similarity, whether
-the pair is exact, the words it matched on, whether each place claims its item (#2194) and the
-serial site each is a part of (#2847), as
+the pair is exact, the words it matched on, whether each place claims its item (#2194), the
+whole each is a part of (#2847) and, where it is not that whole's World Heritage component, how it
+belongs to it (#2861), as
 `askedPairSql` (`mergeProposalSuggestions.ts`) states them, built in SQL on the recording and the
 reading side alike, so a pair the pass measures anew, a place renamed, the words a pass fills in,
 a claim that moves or a part a curator's *part of* on another pair makes is asked about again — or
 a new one: Durham Cathedral answered a part of Durham Castle and Cathedral, its pair with a plaque of
-the site's name is asked again, naming the site the cathedral is a part of. The admin panel's Jev usage count
+the site's name is asked again, naming the site the cathedral is a part of. The question names a
+whole by how the part belongs to it (`partOfReasonSql`, `placeWholes.ts`): "a component of the
+World Heritage site" only for a component the site's list holds, "a cast of the work" for a cast,
+and "a part of" for a part a Wikidata statement or a curator claims, as the Roland is a part of
+Bremen's marketplace, which no list names. The admin panel's Jev usage count
 (`jevUsageController.ts`) matches an answered pair not on that key but on time, the newest judgement
 asked before the answer: a *one place* answer folds one of the places, whose claim then reads false,
 and a *part of* answer makes one a part of the other. The pairs not yet judged go to Jev together (`callsFor`), a `choice`
