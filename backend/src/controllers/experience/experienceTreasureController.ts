@@ -13,6 +13,7 @@ import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKi
 import {
   hideLostSql,
   readableByIdSql,
+  linkHeldSinceFirstVisitDaySql,
   linkSeenOnVisitSql,
   placedLinkSql,
   publishedContentSql,
@@ -31,7 +32,6 @@ import { tickedJsonSql, tickedPlaceJsonSql } from '../../db/visits.js';
 import { removedVisitsOf, removeVisits, tickWork } from '../../db/visitWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
-import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
 /**
  * Get contents (treasures) for an experience
@@ -76,6 +76,10 @@ export async function getExperienceTreasures(
       -- Whether the work is here today, and where it is not, when and how it
       -- left (#2622): the last period of the link, which has ended.
       et.here_today, ${workLeftSql('et')} AS left_at,
+      -- Whether this caller may mark it seen (#2856): a work a curator's list
+      -- shows before it is published takes no tick, since the tick's own gate
+      -- refuses it, and nor does one that left before a visit can be recorded.
+      ${publishedContentSql('t')} AND ${linkHeldSinceFirstVisitDaySql('et')} AS tickable,
       -- Beside the picture, as it is on the object itself: these files are
       -- served from Wikimedia Commons and a share of them are CC BY or CC BY-SA,
       -- which of a screen that shows a picture ask one thing -- that whoever
@@ -166,8 +170,8 @@ export async function getExperienceTreasures(
 
 /**
  * When and how a work left the place, as `json`: the end of the link's last
- * period, how it ended, and whether seeing it here can be recorded (no end
- * before `FIRST_VISIT_YEAR`, as a place's section reads it). Null on a link
+ * period, how it ended, and whether seeing it here can be recorded (held on a
+ * day a visit can be recorded on, `linkHeldSinceFirstVisitDaySql`). Null on a link
  * with no ended period. `link` is the `experience_treasures` alias.
  */
 function workLeftSql(link: string): string {
@@ -176,7 +180,7 @@ function workLeftSql(link: string): string {
              'until', CASE WHEN lp.until_year IS NULL THEN NULL ELSE json_build_object(
                'year', lp.until_year, 'month', lp.until_month, 'day', lp.until_day,
                'span', lp.until_span, 'circa', lp.until_circa) END,
-             'tickable', lp.until_last IS NULL OR lp.until_last >= date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL))
+             'tickable', ${linkHeldSinceFirstVisitDaySql(link)})
            FROM experience_treasure_periods lp
           WHERE lp.link_id = ${link}.id AND lp.ended
           ORDER BY lp.ordinal DESC

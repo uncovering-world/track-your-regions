@@ -23,7 +23,9 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import {
   hideLostSql,
+  linkHeldSinceFirstVisitDaySql,
   linkSeenOnVisitSql,
+  publishedContentSql,
   readableByIdSql,
   venuesSql,
 } from '../../db/readerPredicates.js';
@@ -51,7 +53,7 @@ function workRow(over: Record<string, unknown>): Record<string, unknown> {
   return {
     treasure_type: 'painting', artists: [], artists_curated: false, made: null, curated_fields: [], venue_count: 1,
     venues: null, image_url: null, sitelinks_count: 0, is_iconic: false, image_credit: null, found_at: null, found_at_site: null, from_site: null,
-    kind_ids: [], wikipedia_url: null, here_today: true, left_at: null,
+    kind_ids: [], wikipedia_url: null, here_today: true, left_at: null, tickable: true,
     ...over,
   };
 }
@@ -119,6 +121,23 @@ describe('getExperienceTreasures gate', () => {
     expect(body.treasures.map((work: { name: string }) => work.name)).toEqual(['El Jaleo']);
     expect(body.total).toBe(1);
     expect(body.noLonger).toEqual([expect.objectContaining({ name: 'The Concert', left: { ending: 'lost', until: theft, tickable: true } })]);
+  });
+
+  it('answers whether the caller may mark each work seen: a work waiting for a curator may not (#2856)', async () => {
+    // The Louvre as a curator reads it: the Mona Lisa waits for a curator, so
+    // the tick's own gate would refuse it, and the list offers none.
+    mockedQuery.mockResolvedValueOnce({ rows: [
+      workRow({ id: 436, external_id: 'Q12418', name: 'Mona Lisa', tickable: false }),
+      workRow({ id: 437, external_id: 'Q151952', name: 'Venus de Milo' }),
+    ] });
+    const res = makeRes();
+
+    await answerRoute(routeAt(experienceReadRoutes, '/:id/treasures'), { params: { id: '6184' } } as never, res as never);
+
+    const sql = String(mockedQuery.mock.calls[0][0]);
+    expect(sql).toContain(`${publishedContentSql('t')} AND ${linkHeldSinceFirstVisitDaySql('et')} AS tickable`);
+    expect(res.json.mock.calls[0][0].treasures.map((work: { name: string; tickable: boolean }) => [work.name, work.tickable]))
+      .toEqual([['Mona Lisa', false], ['Venus de Milo', true]]);
   });
 
   it('marks each work with the kinds that hold it here, once per work (#1263)', async () => {

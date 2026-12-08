@@ -763,6 +763,10 @@ export const ExperienceTreasure = z.strictObject({
     .describe('The kinds that hold the work here, by the memberships that place it, in display order (#1263).'
       + ' Empty where no offered membership places it: the work is the place\'s, whichever kind is chosen.'),
   wikipedia_url: WorkArticle,
+  tickable: z.boolean().describe(
+    'Whether the caller may mark it seen: not a work a curator\'s list shows before it is published, nor one that'
+    + ' left before 1900 (ADR-0225 decision 44). The Mona Lisa waiting for a curator offers no tick.',
+  ),
 }).describe('A work inside an object: an artwork, an artifact.');
 export type ExperienceTreasure = z.infer<typeof ExperienceTreasure>;
 
