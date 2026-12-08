@@ -23,13 +23,16 @@ import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { useMemo, useCallback, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
-  fetchExperienceRegionCounts,
   fetchExperienceKinds,
-  fetchExperiencesByRegion,
   fetchExperienceLocations,
+  fetchExperienceRegionCounts,
+  fetchExperiencesByRegion,
+  fetchPastRegionCounts,
+  fetchPastRegionList,
   type Experience,
-  type NoLongerExperience,
 } from '../api/experiences';
+import { sectionRows, type SectionExperience } from '../components/shared/sectionMarks';
+import { usePastYear } from '../components/shared/pastYear';
 import type { Region } from '../types';
 import { useNavigation } from './useNavigation';
 import type { WorldView } from '../api/worldViews';
@@ -79,8 +82,8 @@ function useDiscoverTail(opts: {
   crowdedOut: readonly CrowdedOutCount[] | undefined;
   listAnswered: boolean;
   experiences: Experience[];
-  /** The open kind's section, as the list answered it. */
-  noLongerRows: readonly NoLongerExperience[] | undefined;
+  /** The open kind's sections, as the list answered them (`sectionRows`). */
+  noLongerRows: readonly SectionExperience[] | undefined;
   selectedExperienceId: number | null;
 }) {
   const { activeView, crowdedOut, listAnswered, experiences, noLongerRows, selectedExperienceId } = opts;
@@ -107,6 +110,15 @@ function useDiscoverTail(opts: {
   /** The list lacks the open card and neither its section nor a tail holds it, once the tail has said all it can. */
   const listLacksSelected = !listHoldsSelected && !inSection && tail.settled && tail.card === null;
   return { tail, noLonger, findExperience, listLacksSelected };
+}
+
+/**
+ * A region's whole list, with its subregions: today's, or as of the year the
+ * traveller set (#2653). One function for the two reads that share its key.
+ */
+function readRegion(regionId: number, year: number | null) {
+  const options = { includeChildren: true, limit: WHOLE_REGION_LIMIT };
+  return year === null ? fetchExperiencesByRegion(regionId, options) : fetchPastRegionList(regionId, options, year);
 }
 
 export function useDiscoverExperiences() {
@@ -152,10 +164,17 @@ export function useDiscoverExperiences() {
     staleTime: 300000,
   });
 
+  // The year the lists are read as of, null for today (#2653): the tree's
+  // counts and the kind's list follow it, each a count of the list of the
+  // date shown (ADR-0217 decision 8).
+  const listYear = usePastYear();
+
   // Fetch region counts for current tree level
   const { data: regionCounts = [], isLoading: countsLoading } = useQuery({
-    queryKey: queryKeys.discover.regionCounts(selectedWorldViewId, currentParentId),
-    queryFn: () => fetchExperienceRegionCounts(selectedWorldViewId!, currentParentId ?? undefined),
+    queryKey: queryKeys.discover.regionCounts(selectedWorldViewId, currentParentId, listYear),
+    queryFn: () => (listYear === null
+      ? fetchExperienceRegionCounts(selectedWorldViewId!, currentParentId ?? undefined)
+      : fetchPastRegionCounts(selectedWorldViewId!, currentParentId ?? undefined, listYear)),
     enabled: !!selectedWorldViewId,
     staleTime: 120000,
   });
@@ -216,19 +235,17 @@ export function useDiscoverExperiences() {
     // Read for an open list, and also for a card the address names without a
     // kind — the header writes that on the way from the map — so that the
     // kind can be read off the object below.
-    queryKey: queryKeys.discover.experiences(selectedRegion?.id),
+    queryKey: queryKeys.discover.experiences(selectedRegion?.id, listYear),
     // The kind filter runs in `select` below, on what came back — so a
     // truncated response is filtered, not a filtered response truncated. At 500
     // that lost the smaller kinds first: on 2026-08-19 Europe held 69 museums
     // among 661 experiences, and `Museo del Prado` sorted past the cut.
-    queryFn: () => fetchExperiencesByRegion(selectedRegion!.id, {
-      includeChildren: true,
-      limit: WHOLE_REGION_LIMIT,
-    }),
+    queryFn: () => readRegion(selectedRegion!.id, listYear),
     enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
     staleTime: 120000,
     select: (data) => {
-      if (!activeView) return data;
+      const sections = sectionRows(data);
+      if (!activeView) return { ...data, sections };
       // The places offered in the selected kind, by any of their memberships,
       // each shown as that kind sees it (ADR-0084, #1245).
       // The best known first, by the fame Map mode orders a kind's group by
@@ -241,7 +258,7 @@ export function useDiscoverExperiences() {
           const shown = shownInKind(e, activeView.kindId);
           return shown ? [shown] : [];
         }).sort(byFame),
-        noLonger: data.noLonger.filter(row => row.kind_id === activeView.kindId),
+        sections: sections.filter(row => row.kind_id === activeView.kindId),
       };
     },
   });
@@ -261,11 +278,8 @@ export function useDiscoverExperiences() {
   // and its verdict is the place's (#1289). Same key, so the same cache entry
   // and no second request; no `select`, so the rows are the answer's own.
   const { data: placesData } = useQuery({
-    queryKey: queryKeys.discover.experiences(selectedRegion?.id),
-    queryFn: () => fetchExperiencesByRegion(selectedRegion!.id, {
-      includeChildren: true,
-      limit: WHOLE_REGION_LIMIT,
-    }),
+    queryKey: queryKeys.discover.experiences(selectedRegion?.id, listYear),
+    queryFn: () => readRegion(selectedRegion!.id, listYear),
     enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
     staleTime: 120000,
   });
@@ -292,9 +306,12 @@ export function useDiscoverExperiences() {
   // surviving place's card instead of being dropped, and the next pass finds
   // that place in the list.
   const selectedExperienceId = activeView ? addressedExperienceId : null;
+  // A card a section holds opens in that section's kind: Nelson's Pillar in
+  // Monuments & memorials, or as of 1980 Liverpool in World Heritage Sites.
   const addressedObject = addressedExperienceId === null
     ? undefined
-    : experiencesData?.experiences.find(e => e.id === addressedExperienceId);
+    : experiencesData?.experiences.find(e => e.id === addressedExperienceId)
+      ?? experiencesData?.sections.find(row => row.id === addressedExperienceId);
   const lookup = kindlessLookup({ address, addressedExperienceId, kindId, selectedExperienceId });
   const { tail, noLonger, findExperience, listLacksSelected } = useDiscoverTail({
     activeView,
@@ -302,7 +319,7 @@ export function useDiscoverExperiences() {
     crowdedOut: experiencesData?.crowdedOut,
     listAnswered: experiencesData !== undefined,
     experiences,
-    noLongerRows: activeView ? experiencesData?.noLonger : undefined,
+    noLongerRows: activeView ? experiencesData?.sections : undefined,
     selectedExperienceId: lookup.cardId,
   });
   const kindless = kindlessOutcome({

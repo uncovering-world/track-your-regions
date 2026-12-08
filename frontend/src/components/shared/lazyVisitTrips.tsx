@@ -3,12 +3,32 @@ import { useAuth } from '../../hooks/useAuth';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from './ChunkBoundary';
 import type { VisitOf } from '../../api/client.generated';
-import { drawRemovalIn, handleTicks, isCurrentOrigin, useDateLineAt, useRemovedVisits, visitKey, type RowKey } from './visitRemovals';
+import { PastYearOffer } from './PastYearOffer';
+import { noteLineOffer } from './pastYear';
+import {
+  dateLineAt, drawRemovalIn, handleTicks, isCurrentOrigin, useDateLine, useDateLineAt, useRemovedVisits, visitKey, type RowKey,
+} from './visitRemovals';
 
 /** The chunk once it has arrived, so forgetting a traveller reaches its offer without fetching it. */
 let arrived: typeof import('./trips/visitTrips') | undefined;
 const loadVisitTrips = () => import('./trips/visitTrips').then(chunk => { arrived = chunk; return chunk; });
 const VisitTripsChunk = lazyChunk(loadVisitTrips);
+
+/**
+ * Tells the lists the year the date line saved (`noteLineOffer`, #2653), off
+ * the offer the line shows (`useDateLine`): read here, in the list's chunk,
+ * so the trips editor's carries nothing of it. A closed line unmounts this
+ * before it reads the empty offer, so the year is forgotten on the way out,
+ * and the next line's offer never opens on the last one's year. Only once the
+ * line is gone: a place in two kinds draws it under its echo row as well, and
+ * one copy folded away leaves the other's offer standing.
+ */
+function LineYear() {
+  const offer = useDateLine();
+  useEffect(() => { noteLineOffer(offer); }, [offer]);
+  useEffect(() => () => { if (dateLineAt() === null) noteLineOffer(null); }, []);
+  return null;
+}
 
 /**
  * The trips of a visit (#2120, #2653): on a place's card, a ticked region's
@@ -42,11 +62,18 @@ export function LazyVisitRemovedLine({ scope }: { scope: unknown }) {
 
 /**
  * The line offering a date after a tick (#2120), under the row that made it
- * (`RowKey`).
+ * (`RowKey`), and under it the offer to show the lists as of the year it saved
+ * (#2653), which the list's chunk holds rather than the trips editor's.
  */
 export function LazyVisitDateLine({ at }: { at: RowKey }) {
   const { user } = useAuth();
-  return useDateLineAt(at, user?.id) && <ChunkBoundary><VisitTripsChunk part="offer" /></ChunkBoundary>;
+  return useDateLineAt(at, user?.id) && (
+    <>
+      <ChunkBoundary><VisitTripsChunk part="offer" /></ChunkBoundary>
+      <LineYear />
+      <PastYearOffer />
+    </>
+  );
 }
 
 // Every tick's answer: the places it gave a visit, handed to the offer of a

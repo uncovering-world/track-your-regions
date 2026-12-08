@@ -2022,282 +2022,50 @@ export interface TreasureViewUnmarked {
   removed: RemovedVisit[];
 }
 
-/**
- * A chat model the configured API key can use.
- */
-export interface AIModel {
-  /** The provider's model id, which is what a model is chosen by. */
-  id: string;
-  /** The name to list it under, which is its id. */
-  name: string;
-  /** The date the provider published it, as the server's locale writes it. */
-  description: string;
-}
-
-/**
- * Whether the AI features are on, and the models they use.
- */
-export interface AIStatus {
-  /** Whether an API key is configured, so the AI features can answer. */
-  available: boolean;
-  /** The sentence to show beside the AI controls. */
-  message: string;
-  /** The model id the AI features use. */
-  currentModel: string;
-  /** The model id a request with web search uses. */
-  webSearchModel: string;
-  availableModels: AIModel[];
-  /** The models that can search the web. */
-  webSearchModels: AIModel[];
-}
-
-/**
- * The models in use and the ones that can be chosen.
- */
-export interface AIModels {
-  /** The model id the AI features use. */
-  currentModel: string;
-  /** The model id a request with web search uses. */
-  webSearchModel: string;
-  availableModels: AIModel[];
-  /** The models that can search the web. */
-  webSearchModels: AIModel[];
-}
-
-export interface SetModelBody {
+export interface PastRegionListBody {
   /**
-     * @minLength 1
-     * @maxLength 255
+     * The year the catalogue is read as of, from 1900 to this year.
+     * @minimum 1900
+     * @maximum 9007199254740991
      */
-  modelId: string;
+  year: number;
+  includeChildren?: boolean;
+  /**
+     * @minimum 1
+     * @maximum 5000
+     */
+  limit?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  offset?: number;
 }
 
-/**
- * The model the AI features use, chosen.
- */
-export interface ModelSet {
-  success: true;
-  /** The model id now in use. */
-  currentModel: string;
-}
-
-/**
- * The model a request with web search uses, chosen.
- */
-export interface WebSearchModelSet {
-  success: true;
-  /** The model id a request with web search now uses. */
-  webSearchModel: string;
-}
-
-export type SuggestGroupBodyGroupDescriptions = {[key: string]: string};
-
-export type SuggestGroupBodyEscalationLevel = typeof SuggestGroupBodyEscalationLevel[keyof typeof SuggestGroupBodyEscalationLevel];
-
-
-export const SuggestGroupBodyEscalationLevel = {
-  fast: 'fast',
-  reasoning: 'reasoning',
-  reasoning_search: 'reasoning_search',
-} as const;
-
-export interface SuggestGroupBody {
-  /** @maxLength 1000 */
-  regionPath: string;
-  /** @maxLength 500 */
-  regionName: string;
-  /** @items.maxLength 500 */
-  availableGroups: string[];
-  /** @maxLength 500 */
-  parentRegion: string;
-  groupDescriptions?: SuggestGroupBodyGroupDescriptions;
-  useWebSearch?: boolean;
-  /** @maxLength 1000 */
-  worldViewSource?: string;
-  escalationLevel?: SuggestGroupBodyEscalationLevel;
-}
-
-/**
- * How sure the model is: `high` is assigned without asking, `low` is a guess.
- */
-export type Confidence = typeof Confidence[keyof typeof Confidence];
-
-
-export const Confidence = {
-  high: 'high',
-  medium: 'medium',
-  low: 'low',
-} as const;
-
-/**
- * In US dollars, from the model's price per token.
- */
-export type TokenUsageCost = {
-  inputCost: number;
-  outputCost: number;
-  webSearchCost: number;
-  totalCost: number;
+export type PastRegionListResponseRegion = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  world_view_name: string;
 };
 
-/**
- * The tokens a request spent and what they cost.
- */
-export interface TokenUsage {
+export type PastRegionListResponseCrowdedOutItem = {
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  promptTokens: number;
+  kindId: number;
+  /** @nullable */
+  type: string | null;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  completionTokens: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  totalTokens: number;
-  /** In US dollars, from the model's price per token. */
-  cost: TokenUsageCost;
-  /** The model id the request was sent to. */
-  model: string;
-}
-
-/**
- * How hard a suggestion was asked for: a cheap model, a reasoning one, or reasoning with web search.
- */
-export type EscalationLevel = typeof EscalationLevel[keyof typeof EscalationLevel];
-
-
-export const EscalationLevel = {
-  fast: 'fast',
-  reasoning: 'reasoning',
-  reasoning_search: 'reasoning_search',
-} as const;
-
-/**
- * Which group one region belongs to, as the model suggests it, and what asking cost.
- */
-export interface GroupSuggestion {
-  /**
-     * One of the groups the request offered, or null when none fits or the region should be split.
-     * @nullable
-     */
-  suggestedGroup: string | null;
-  confidence: Confidence;
-  /** The region spans more than one group. */
-  shouldSplit: boolean;
-  /** When the region should be split: the offered groups it spans. Names the request did not offer are dropped. */
-  splitGroups?: string[];
-  reasoning: string;
-  /** Geographic or cultural context the model added. */
-  context?: string;
-  /** The pages a web search read. */
-  sources?: string[];
-  usage: TokenUsage;
-  escalationLevel: EscalationLevel;
-  /** The model advises asking again one level up, since it was not sure at this one. */
-  needsEscalation: boolean;
-}
-
-export type SuggestGroupsBatchBodyRegionsItem = {
-  /** @maxLength 1000 */
-  path: string;
-  /** @maxLength 500 */
-  name: string;
+  count: number;
 };
-
-export type SuggestGroupsBatchBodyGroupDescriptions = {[key: string]: string};
-
-export interface SuggestGroupsBatchBody {
-  /**
-     * @minItems 1
-     * @maxItems 100
-     */
-  regions: SuggestGroupsBatchBodyRegionsItem[];
-  /** @items.maxLength 500 */
-  availableGroups: string[];
-  /** @maxLength 500 */
-  parentRegion: string;
-  /** @maxLength 2000 */
-  worldViewDescription?: string;
-  /** @maxLength 1000 */
-  worldViewSource?: string;
-  useWebSearch?: boolean;
-  groupDescriptions?: SuggestGroupsBatchBodyGroupDescriptions;
-}
-
-/**
- * Which group one region of a batch belongs to, as the model suggests it.
- */
-export interface BatchGroupSuggestion {
-  /**
-     * One of the groups the request offered, or null when none fits or the region should be split.
-     * @nullable
-     */
-  suggestedGroup: string | null;
-  confidence: Confidence;
-  /** The region spans more than one group. */
-  shouldSplit: boolean;
-  /** When the region should be split: the offered groups it spans. Names the request did not offer are dropped. */
-  splitGroups?: string[];
-  reasoning: string;
-  /** Geographic or cultural context the model added. */
-  context?: string;
-  /** The pages a web search read. */
-  sources?: string[];
-}
-
-/**
- * By region name. A region the model did not answer for has no entry.
- */
-export type BatchSuggestionsSuggestions = {[key: string]: BatchGroupSuggestion};
-
-/**
- * Group suggestions for a batch of regions, and what they cost, summed over every request the batch made.
- */
-export interface BatchSuggestions {
-  /** By region name. A region the model did not answer for has no entry. */
-  suggestions: BatchSuggestionsSuggestions;
-  usage: TokenUsage;
-  /**
-     * The requests the model answered, twenty regions to a request. An answer that could not be read is counted and costed but suggests nothing; a request that failed before any answer is neither.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  apiRequestsCount: number;
-}
-
-export interface GenerateDescriptionsBody {
-  /**
-     * @minItems 1
-     * @maxItems 100
-     * @items.maxLength 500
-     */
-  groups: string[];
-  /** @maxLength 500 */
-  parentRegion: string;
-  /** @maxLength 2000 */
-  worldViewDescription?: string;
-  /** @maxLength 1000 */
-  worldViewSource?: string;
-  useWebSearch?: boolean;
-}
-
-/**
- * A short description per group name, to offer the model beside the names.
- */
-export type GroupDescriptionsDescriptions = {[key: string]: string};
-
-/**
- * Short descriptions of the groups, and what writing them cost.
- */
-export interface GroupDescriptions {
-  /** A short description per group name, to offer the model beside the names. */
-  descriptions: GroupDescriptionsDescriptions;
-  usage: TokenUsage;
-}
 
 /**
  * Whose text the description is, such as `unesco` for the World Heritage Centre's paragraph (CC BY-SA 4.0), which a reader is shown with its credit (ADR-0149). Null for a curator's own text, or where there is no description.
@@ -2308,6 +2076,42 @@ export type DescriptionSource = typeof DescriptionSource[keyof typeof Descriptio
 export const DescriptionSource = {
   unesco: 'unesco',
 } as const;
+
+/**
+ * Who a picture is credited to, as `ImageCreditLine` draws it (ADR-0043, ADR-0182).
+ */
+export interface ImageCredit {
+  /**
+     * The photographer or uploader, as plain text.
+     * @nullable
+     */
+  author: string | null;
+  /**
+     * The licence in the words its own name uses: "CC BY-SA 3.0", "Public domain".
+     * @nullable
+     */
+  license: string | null;
+  /** @nullable */
+  licenseUrl: string | null;
+  /**
+     * The file page or the site's own page for the object: where the full terms are.
+     * @nullable
+     */
+  detailsUrl: string | null;
+  /**
+     * Whether the licence asks for the author to be named (Commons' `AttributionRequired`): false for public domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons did not say; the licence's name decides then.
+     * @nullable
+     */
+  attributionRequired?: boolean | null;
+}
+
+/**
+ * Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.
+ */
+export interface PlaceFocus {
+  bbox: FocusBbox;
+  anchorPoint: AnchorPoint;
+}
 
 /**
  * Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind.
@@ -2357,368 +2161,6 @@ export interface PlaceKind {
      */
   fame?: number | null;
 }
-
-/**
- * Who a picture is credited to, as `ImageCreditLine` draws it (ADR-0043, ADR-0182).
- */
-export interface ImageCredit {
-  /**
-     * The photographer or uploader, as plain text.
-     * @nullable
-     */
-  author: string | null;
-  /**
-     * The licence in the words its own name uses: "CC BY-SA 3.0", "Public domain".
-     * @nullable
-     */
-  license: string | null;
-  /** @nullable */
-  licenseUrl: string | null;
-  /**
-     * The file page or the site's own page for the object: where the full terms are.
-     * @nullable
-     */
-  detailsUrl: string | null;
-  /**
-     * Whether the licence asks for the author to be named (Commons' `AttributionRequired`): false for public domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons did not say; the licence's name decides then.
-     * @nullable
-     */
-  attributionRequired?: boolean | null;
-}
-
-export type ExperienceSearchResultSourceMembership = typeof ExperienceSearchResultSourceMembership[keyof typeof ExperienceSearchResultSourceMembership];
-
-
-export const ExperienceSearchResultSourceMembership = {
-  present: 'present',
-  former: 'former',
-} as const;
-
-/**
- * Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.
- */
-export interface PlaceFocus {
-  bbox: FocusBbox;
-  anchorPoint: AnchorPoint;
-}
-
-/**
- * What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting.
- */
-export type ExperienceSearchResultNoLongerCause = typeof ExperienceSearchResultNoLongerCause[keyof typeof ExperienceSearchResultNoLongerCause];
-
-
-export const ExperienceSearchResultNoLongerCause = {
-  place: 'place',
-  kind: 'kind',
-  delisted: 'delisted',
-} as const;
-
-/**
- * How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it.
- */
-export type ExperienceSearchResultNoLongerEnding = typeof ExperienceSearchResultNoLongerEnding[keyof typeof ExperienceSearchResultNoLongerEnding] | null;
-
-
-export const ExperienceSearchResultNoLongerEnding = {
-  destroyed: 'destroyed',
-  demolished: 'demolished',
-  removed: 'removed',
-  collapsed: 'collapsed',
-  closed: 'closed',
-  delisted: 'delisted',
-  dropped: 'dropped',
-} as const;
-
-/**
- * A decade, century or millennium stated by one of its years.
- */
-export type ExperienceSearchResultNoLongerUntilSpan = typeof ExperienceSearchResultNoLongerUntilSpan[keyof typeof ExperienceSearchResultNoLongerUntilSpan] | null;
-
-
-export const ExperienceSearchResultNoLongerUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * A region an object can be opened at, in a world view the caller may see.
- */
-export interface ExperienceRegionRef {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  world_view_id: number;
-  world_view_name: string;
-}
-
-/**
- * When it ended, to its precision; null where that is not known.
- */
-export type ExperienceSearchResultNoLongerUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: ExperienceSearchResultNoLongerUntilSpan;
-  circa: boolean;
-} | null;
-
-/**
- * Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold.
- */
-export type ExperienceSearchResultNoLonger = {
-  /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
-  cause: ExperienceSearchResultNoLongerCause;
-  /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
-  ending: ExperienceSearchResultNoLongerEnding;
-  /** When it ended, to its precision; null where that is not known. */
-  until: ExperienceSearchResultNoLongerUntil;
-  /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
-  tickable: boolean;
-  /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
-  kept_outside: boolean;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kind_id: number;
-  kind_name: string;
-} | null;
-
-/**
- * One answer of the catalogue search.
- */
-export interface ExperienceSearchResult {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** @nullable */
-  description: string | null;
-  description_source: DescriptionSource | null;
-  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
-  description_adapted: boolean;
-  /** @nullable */
-  type: string | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kind_id: number;
-  kind_name: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kind_priority: number;
-  /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
-  kinds: PlaceKind[];
-  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
-  leaf_region_names: string[] | null;
-  /** @nullable */
-  image_url: string | null;
-  image_credit: ImageCredit | null;
-  source_membership: ExperienceSearchResultSourceMembership;
-  /** Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not. */
-  gone: boolean;
-  missing_since: string | null;
-  /**
-     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
-     * @nullable
-     */
-  longitude: number | null;
-  /** @nullable */
-  latitude: number | null;
-  /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
-  focus?: PlaceFocus;
-  relevance: number;
-  /** Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself. */
-  in_tail: boolean;
-  /** Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold. */
-  no_longer: ExperienceSearchResultNoLonger;
-  /** The regions whose own lists hold the object, most specific first. Empty where nothing published places it, and then the answer is not a link. */
-  regions: ExperienceRegionRef[];
-}
-
-/**
- * What the catalogue search found for a name.
- */
-export interface ExperienceSearch {
-  query: string;
-  results: ExperienceSearchResult[];
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  total: number;
-}
-
-/**
- * A kind of place a traveller browses by (ADR-0045).
- */
-export interface ExperienceKind {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  display_priority: number;
-  /** How many places the kind offers. A string: PostgreSQL counts in bigint. */
-  experience_count: string;
-}
-
-/**
- * The kinds a source fills today, in display order.
- */
-export type ExperienceKinds = ExperienceKind[];
-
-/**
- * An English article's edition in a reader's language (#2209).
- */
-export interface WikipediaEdition {
-  /** The English article asked about, as the catalogue links it. */
-  article: string;
-  /** The same item's article in the first of the reader's languages its item has. */
-  url: string;
-  /** That article's language, as the reader named it: `ru`, `de`, `zh-classical`. */
-  language: string;
-}
-
-/**
- * Which edition each English article opens in for a reader's languages, first choice first (#2209).
- */
-export interface WikipediaEditions {
-  /** One entry per English article asked about whose item has an article in one of the reader's languages ahead of English; an article without one is left out, and its English link stands. */
-  editions: WikipediaEdition[];
-}
-
-export type WorldPointsResponseKindsItem = ({
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kindId: number;
-  /** @nullable */
-  type: string | null;
-})[] | null;
-
-/**
- * The tier asked for: `overview` is the heatmap's read, `markers` the pins'.
- */
-export type PointsDetail = typeof PointsDetail[keyof typeof PointsDetail];
-
-
-export const PointsDetail = {
-  overview: 'overview',
-  markers: 'markers',
-} as const;
-
-/**
- * The map's pins, one per place, one array per field, all of them the same length.
- */
-export interface WorldPointsResponse {
-  detail: PointsDetail;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  count: number;
-  /** Present only when the read hit its cap. A density picture built from a subset is wrong rather than incomplete, so this is never silent. */
-  truncated?: true;
-  lng: number[];
-  lat: number[];
-  /**
-     * Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  placeId?: number[];
-  /**
-     * Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  experienceId?: number[];
-  name?: (string | null)[];
-  experienceName?: string[];
-  /** Markers only: what the pin is coloured by (`kindColors.ts` owns the palette). */
-  kindId?: (number | null)[];
-  type?: (string | null)[];
-  /** Markers only: every kind a place in more than one is offered in, in the kinds' display order; null for a place in one kind, which `kindId` names. */
-  kinds?: WorldPointsResponseKindsItem[];
-  /** Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring. */
-  approximate?: boolean[];
-}
-
-/**
- * How many places each kind counts here, keyed by kind id.
- */
-export type RegionExperienceCountKindCounts = {[key: string]: number};
-
-/**
- * A region's counts per kind, for Discover's tree.
- */
-export interface RegionExperienceCount {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  region_id: number;
-  region_name: string;
-  /** @nullable */
-  region_color: string | null;
-  has_subregions: boolean;
-  /** How many places each kind counts here, keyed by kind id. */
-  kind_counts: RegionExperienceCountKindCounts;
-}
-
-export type RegionExperienceCounts = RegionExperienceCount[];
-
-export type ExperiencesByRegionResponseRegion = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  world_view_name: string;
-};
-
-export type ExperiencesByRegionResponseCrowdedOutItem = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kindId: number;
-  /** @nullable */
-  type: string | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  count: number;
-};
 
 export type ExperienceSourceMembership = typeof ExperienceSourceMembership[keyof typeof ExperienceSourceMembership];
 
@@ -3075,6 +2517,809 @@ export interface NoLongerExperience {
   season?: SeasonMark;
   no_longer: NoLongerMark;
 }
+
+export type NotYetExperienceSourceMembership = typeof NotYetExperienceSourceMembership[keyof typeof NotYetExperienceSourceMembership];
+
+
+export const NotYetExperienceSourceMembership = {
+  present: 'present',
+  former: 'former',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type NotYetExperienceNotYetFromSpan = typeof NotYetExperienceNotYetFromSpan[keyof typeof NotYetExperienceNotYetFromSpan] | null;
+
+
+export const NotYetExperienceNotYetFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * When the list first named it after the year read, to its precision: Machu Picchu, 1983.
+ */
+export type NotYetExperienceNotYetFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: NotYetExperienceNotYetFromSpan;
+  circa: boolean;
+};
+
+export type NotYetExperienceNotYet = {
+  /** When the list first named it after the year read, to its precision: Machu Picchu, 1983. */
+  from: NotYetExperienceNotYetFrom;
+};
+
+/**
+ * One place in a kind's section of what a list kept outside the catalogue had not listed yet in the year read (ADR-0217 decision 7): it stood then, and was listed later.
+ */
+export interface NotYetExperience {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  external_id: string;
+  name: string;
+  /**
+     * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
+     * @nullable
+     */
+  subtitle: string | null;
+  /**
+     * The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).
+     * @nullable
+     */
+  description: string | null;
+  description_source: DescriptionSource | null;
+  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
+  description_adapted: boolean;
+  /**
+     * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
+     * @nullable
+     */
+  type: string | null;
+  /**
+     * The kind, off the row's membership (#819): what a colour and a group are decided by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
+  /** @nullable */
+  image_url: string | null;
+  /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
+  image_credit: ImageCredit | null;
+  in_danger: boolean;
+  /** The year the site was listed in danger. Null where the listing carries no year. */
+  danger_since: number | null;
+  /**
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
+     * @nullable
+     */
+  longitude: number | null;
+  /** @nullable */
+  latitude: number | null;
+  /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
+  focus?: PlaceFocus;
+  kind_name: string;
+  /**
+     * The kind's display order, which the list orders by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_priority: number;
+  /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
+  kinds: PlaceKind[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  location_count: number;
+  /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
+  cast_group: boolean;
+  /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
+  has_parts: boolean;
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  leaf_count: number | null;
+  /**
+     * Offered and published links to works.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  treasure_count: number;
+  /**
+     * Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  finds_count: number;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  created_at?: string;
+  /** Only for a curator whose scope reaches the region. */
+  is_rejected?: boolean;
+  /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
+  can_curate?: boolean;
+  /** @nullable */
+  rejection_reason?: string | null;
+  source_membership: NotYetExperienceSourceMembership;
+  /** Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not. */
+  gone: boolean;
+  missing_since: string | null;
+  /** Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529). */
+  is_new: boolean;
+  /** Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649). */
+  closure?: ClosureMark;
+  /** Only on a place open in some months of the year (#2649). */
+  season?: SeasonMark;
+  not_yet: NotYetExperienceNotYet;
+}
+
+/**
+ * A page of a region's objects as they stood and were listed in a past year, read by the traveller alone.
+ */
+export interface PastRegionListResponse {
+  region: PastRegionListResponseRegion;
+  /** The places that stood and were listed in the year read (ADR-0217 decision 6). */
+  experiences: Experience[];
+  /**
+     * How many places the list holds in the year read, never a section's.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /** Each kind's section as of the year read: what had stopped standing before it (the Cathedral of Christ the Saviour as of 1980), and what a list kept outside the catalogue had struck off by then (Liverpool as of 2023). */
+  noLonger: NoLongerExperience[];
+  /** How many places each kind and type crowds out of this list today (ADR-0172): the tail is read as of today. */
+  crowdedOut: PastRegionListResponseCrowdedOutItem[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  limit: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  offset: number;
+  /** Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613). */
+  curatesRegion?: boolean;
+  /** Each kind's section of what a list kept outside the catalogue listed only after the year read, by kind and then name: Machu Picchu under Peru's World Heritage Sites as of 1980. */
+  notYet: NotYetExperience[];
+}
+
+export interface PastRegionCountsBody {
+  /**
+     * The year the catalogue is read as of, from 1900 to this year.
+     * @minimum 1900
+     * @maximum 9007199254740991
+     */
+  year: number;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  worldViewId: number;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  parentRegionId?: number;
+}
+
+/**
+ * How many places each kind counts here, keyed by kind id.
+ */
+export type RegionExperienceCountKindCounts = {[key: string]: number};
+
+/**
+ * A region's counts per kind, for Discover's tree.
+ */
+export interface RegionExperienceCount {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  region_id: number;
+  region_name: string;
+  /** @nullable */
+  region_color: string | null;
+  has_subregions: boolean;
+  /** How many places each kind counts here, keyed by kind id. */
+  kind_counts: RegionExperienceCountKindCounts;
+}
+
+export type RegionExperienceCounts = RegionExperienceCount[];
+
+/**
+ * A chat model the configured API key can use.
+ */
+export interface AIModel {
+  /** The provider's model id, which is what a model is chosen by. */
+  id: string;
+  /** The name to list it under, which is its id. */
+  name: string;
+  /** The date the provider published it, as the server's locale writes it. */
+  description: string;
+}
+
+/**
+ * Whether the AI features are on, and the models they use.
+ */
+export interface AIStatus {
+  /** Whether an API key is configured, so the AI features can answer. */
+  available: boolean;
+  /** The sentence to show beside the AI controls. */
+  message: string;
+  /** The model id the AI features use. */
+  currentModel: string;
+  /** The model id a request with web search uses. */
+  webSearchModel: string;
+  availableModels: AIModel[];
+  /** The models that can search the web. */
+  webSearchModels: AIModel[];
+}
+
+/**
+ * The models in use and the ones that can be chosen.
+ */
+export interface AIModels {
+  /** The model id the AI features use. */
+  currentModel: string;
+  /** The model id a request with web search uses. */
+  webSearchModel: string;
+  availableModels: AIModel[];
+  /** The models that can search the web. */
+  webSearchModels: AIModel[];
+}
+
+export interface SetModelBody {
+  /**
+     * @minLength 1
+     * @maxLength 255
+     */
+  modelId: string;
+}
+
+/**
+ * The model the AI features use, chosen.
+ */
+export interface ModelSet {
+  success: true;
+  /** The model id now in use. */
+  currentModel: string;
+}
+
+/**
+ * The model a request with web search uses, chosen.
+ */
+export interface WebSearchModelSet {
+  success: true;
+  /** The model id a request with web search now uses. */
+  webSearchModel: string;
+}
+
+export type SuggestGroupBodyGroupDescriptions = {[key: string]: string};
+
+export type SuggestGroupBodyEscalationLevel = typeof SuggestGroupBodyEscalationLevel[keyof typeof SuggestGroupBodyEscalationLevel];
+
+
+export const SuggestGroupBodyEscalationLevel = {
+  fast: 'fast',
+  reasoning: 'reasoning',
+  reasoning_search: 'reasoning_search',
+} as const;
+
+export interface SuggestGroupBody {
+  /** @maxLength 1000 */
+  regionPath: string;
+  /** @maxLength 500 */
+  regionName: string;
+  /** @items.maxLength 500 */
+  availableGroups: string[];
+  /** @maxLength 500 */
+  parentRegion: string;
+  groupDescriptions?: SuggestGroupBodyGroupDescriptions;
+  useWebSearch?: boolean;
+  /** @maxLength 1000 */
+  worldViewSource?: string;
+  escalationLevel?: SuggestGroupBodyEscalationLevel;
+}
+
+/**
+ * How sure the model is: `high` is assigned without asking, `low` is a guess.
+ */
+export type Confidence = typeof Confidence[keyof typeof Confidence];
+
+
+export const Confidence = {
+  high: 'high',
+  medium: 'medium',
+  low: 'low',
+} as const;
+
+/**
+ * In US dollars, from the model's price per token.
+ */
+export type TokenUsageCost = {
+  inputCost: number;
+  outputCost: number;
+  webSearchCost: number;
+  totalCost: number;
+};
+
+/**
+ * The tokens a request spent and what they cost.
+ */
+export interface TokenUsage {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  promptTokens: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  completionTokens: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  totalTokens: number;
+  /** In US dollars, from the model's price per token. */
+  cost: TokenUsageCost;
+  /** The model id the request was sent to. */
+  model: string;
+}
+
+/**
+ * How hard a suggestion was asked for: a cheap model, a reasoning one, or reasoning with web search.
+ */
+export type EscalationLevel = typeof EscalationLevel[keyof typeof EscalationLevel];
+
+
+export const EscalationLevel = {
+  fast: 'fast',
+  reasoning: 'reasoning',
+  reasoning_search: 'reasoning_search',
+} as const;
+
+/**
+ * Which group one region belongs to, as the model suggests it, and what asking cost.
+ */
+export interface GroupSuggestion {
+  /**
+     * One of the groups the request offered, or null when none fits or the region should be split.
+     * @nullable
+     */
+  suggestedGroup: string | null;
+  confidence: Confidence;
+  /** The region spans more than one group. */
+  shouldSplit: boolean;
+  /** When the region should be split: the offered groups it spans. Names the request did not offer are dropped. */
+  splitGroups?: string[];
+  reasoning: string;
+  /** Geographic or cultural context the model added. */
+  context?: string;
+  /** The pages a web search read. */
+  sources?: string[];
+  usage: TokenUsage;
+  escalationLevel: EscalationLevel;
+  /** The model advises asking again one level up, since it was not sure at this one. */
+  needsEscalation: boolean;
+}
+
+export type SuggestGroupsBatchBodyRegionsItem = {
+  /** @maxLength 1000 */
+  path: string;
+  /** @maxLength 500 */
+  name: string;
+};
+
+export type SuggestGroupsBatchBodyGroupDescriptions = {[key: string]: string};
+
+export interface SuggestGroupsBatchBody {
+  /**
+     * @minItems 1
+     * @maxItems 100
+     */
+  regions: SuggestGroupsBatchBodyRegionsItem[];
+  /** @items.maxLength 500 */
+  availableGroups: string[];
+  /** @maxLength 500 */
+  parentRegion: string;
+  /** @maxLength 2000 */
+  worldViewDescription?: string;
+  /** @maxLength 1000 */
+  worldViewSource?: string;
+  useWebSearch?: boolean;
+  groupDescriptions?: SuggestGroupsBatchBodyGroupDescriptions;
+}
+
+/**
+ * Which group one region of a batch belongs to, as the model suggests it.
+ */
+export interface BatchGroupSuggestion {
+  /**
+     * One of the groups the request offered, or null when none fits or the region should be split.
+     * @nullable
+     */
+  suggestedGroup: string | null;
+  confidence: Confidence;
+  /** The region spans more than one group. */
+  shouldSplit: boolean;
+  /** When the region should be split: the offered groups it spans. Names the request did not offer are dropped. */
+  splitGroups?: string[];
+  reasoning: string;
+  /** Geographic or cultural context the model added. */
+  context?: string;
+  /** The pages a web search read. */
+  sources?: string[];
+}
+
+/**
+ * By region name. A region the model did not answer for has no entry.
+ */
+export type BatchSuggestionsSuggestions = {[key: string]: BatchGroupSuggestion};
+
+/**
+ * Group suggestions for a batch of regions, and what they cost, summed over every request the batch made.
+ */
+export interface BatchSuggestions {
+  /** By region name. A region the model did not answer for has no entry. */
+  suggestions: BatchSuggestionsSuggestions;
+  usage: TokenUsage;
+  /**
+     * The requests the model answered, twenty regions to a request. An answer that could not be read is counted and costed but suggests nothing; a request that failed before any answer is neither.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  apiRequestsCount: number;
+}
+
+export interface GenerateDescriptionsBody {
+  /**
+     * @minItems 1
+     * @maxItems 100
+     * @items.maxLength 500
+     */
+  groups: string[];
+  /** @maxLength 500 */
+  parentRegion: string;
+  /** @maxLength 2000 */
+  worldViewDescription?: string;
+  /** @maxLength 1000 */
+  worldViewSource?: string;
+  useWebSearch?: boolean;
+}
+
+/**
+ * A short description per group name, to offer the model beside the names.
+ */
+export type GroupDescriptionsDescriptions = {[key: string]: string};
+
+/**
+ * Short descriptions of the groups, and what writing them cost.
+ */
+export interface GroupDescriptions {
+  /** A short description per group name, to offer the model beside the names. */
+  descriptions: GroupDescriptionsDescriptions;
+  usage: TokenUsage;
+}
+
+export type ExperienceSearchResultSourceMembership = typeof ExperienceSearchResultSourceMembership[keyof typeof ExperienceSearchResultSourceMembership];
+
+
+export const ExperienceSearchResultSourceMembership = {
+  present: 'present',
+  former: 'former',
+} as const;
+
+/**
+ * What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting.
+ */
+export type ExperienceSearchResultNoLongerCause = typeof ExperienceSearchResultNoLongerCause[keyof typeof ExperienceSearchResultNoLongerCause];
+
+
+export const ExperienceSearchResultNoLongerCause = {
+  place: 'place',
+  kind: 'kind',
+  delisted: 'delisted',
+} as const;
+
+/**
+ * How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it.
+ */
+export type ExperienceSearchResultNoLongerEnding = typeof ExperienceSearchResultNoLongerEnding[keyof typeof ExperienceSearchResultNoLongerEnding] | null;
+
+
+export const ExperienceSearchResultNoLongerEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+  delisted: 'delisted',
+  dropped: 'dropped',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type ExperienceSearchResultNoLongerUntilSpan = typeof ExperienceSearchResultNoLongerUntilSpan[keyof typeof ExperienceSearchResultNoLongerUntilSpan] | null;
+
+
+export const ExperienceSearchResultNoLongerUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A region an object can be opened at, in a world view the caller may see.
+ */
+export interface ExperienceRegionRef {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  world_view_id: number;
+  world_view_name: string;
+}
+
+/**
+ * When it ended, to its precision; null where that is not known.
+ */
+export type ExperienceSearchResultNoLongerUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: ExperienceSearchResultNoLongerUntilSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold.
+ */
+export type ExperienceSearchResultNoLonger = {
+  /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
+  cause: ExperienceSearchResultNoLongerCause;
+  /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
+  ending: ExperienceSearchResultNoLongerEnding;
+  /** When it ended, to its precision; null where that is not known. */
+  until: ExperienceSearchResultNoLongerUntil;
+  /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
+  tickable: boolean;
+  /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
+  kept_outside: boolean;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  kind_name: string;
+} | null;
+
+/**
+ * One answer of the catalogue search.
+ */
+export interface ExperienceSearchResult {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** @nullable */
+  description: string | null;
+  description_source: DescriptionSource | null;
+  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
+  description_adapted: boolean;
+  /** @nullable */
+  type: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  kind_name: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_priority: number;
+  /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
+  kinds: PlaceKind[];
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
+  /** @nullable */
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+  source_membership: ExperienceSearchResultSourceMembership;
+  /** Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not. */
+  gone: boolean;
+  missing_since: string | null;
+  /**
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
+     * @nullable
+     */
+  longitude: number | null;
+  /** @nullable */
+  latitude: number | null;
+  /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
+  focus?: PlaceFocus;
+  relevance: number;
+  /** Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself. */
+  in_tail: boolean;
+  /** Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold. */
+  no_longer: ExperienceSearchResultNoLonger;
+  /** The regions whose own lists hold the object, most specific first. Empty where nothing published places it, and then the answer is not a link. */
+  regions: ExperienceRegionRef[];
+}
+
+/**
+ * What the catalogue search found for a name.
+ */
+export interface ExperienceSearch {
+  query: string;
+  results: ExperienceSearchResult[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+}
+
+/**
+ * A kind of place a traveller browses by (ADR-0045).
+ */
+export interface ExperienceKind {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  display_priority: number;
+  /** How many places the kind offers. A string: PostgreSQL counts in bigint. */
+  experience_count: string;
+}
+
+/**
+ * The kinds a source fills today, in display order.
+ */
+export type ExperienceKinds = ExperienceKind[];
+
+/**
+ * An English article's edition in a reader's language (#2209).
+ */
+export interface WikipediaEdition {
+  /** The English article asked about, as the catalogue links it. */
+  article: string;
+  /** The same item's article in the first of the reader's languages its item has. */
+  url: string;
+  /** That article's language, as the reader named it: `ru`, `de`, `zh-classical`. */
+  language: string;
+}
+
+/**
+ * Which edition each English article opens in for a reader's languages, first choice first (#2209).
+ */
+export interface WikipediaEditions {
+  /** One entry per English article asked about whose item has an article in one of the reader's languages ahead of English; an article without one is left out, and its English link stands. */
+  editions: WikipediaEdition[];
+}
+
+export type WorldPointsResponseKindsItem = ({
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  /** @nullable */
+  type: string | null;
+})[] | null;
+
+/**
+ * The tier asked for: `overview` is the heatmap's read, `markers` the pins'.
+ */
+export type PointsDetail = typeof PointsDetail[keyof typeof PointsDetail];
+
+
+export const PointsDetail = {
+  overview: 'overview',
+  markers: 'markers',
+} as const;
+
+/**
+ * The map's pins, one per place, one array per field, all of them the same length.
+ */
+export interface WorldPointsResponse {
+  detail: PointsDetail;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+  /** Present only when the read hit its cap. A density picture built from a subset is wrong rather than incomplete, so this is never silent. */
+  truncated?: true;
+  lng: number[];
+  lat: number[];
+  /**
+     * Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  placeId?: number[];
+  /**
+     * Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  experienceId?: number[];
+  name?: (string | null)[];
+  experienceName?: string[];
+  /** Markers only: what the pin is coloured by (`kindColors.ts` owns the palette). */
+  kindId?: (number | null)[];
+  type?: (string | null)[];
+  /** Markers only: every kind a place in more than one is offered in, in the kinds' display order; null for a place in one kind, which `kindId` names. */
+  kinds?: WorldPointsResponseKindsItem[];
+  /** Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring. */
+  approximate?: boolean[];
+}
+
+export type ExperiencesByRegionResponseRegion = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  world_view_name: string;
+};
+
+export type ExperiencesByRegionResponseCrowdedOutItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  /** @nullable */
+  type: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
 
 /**
  * A page of a region's objects.
@@ -15410,6 +15655,85 @@ export const deleteUsersMeViewedTreasuresByTreasureId = async (treasureId: numbe
     method: 'DELETE'
 
 
+  }
+);}
+
+
+
+export const getPostUsersMePastListsRegionsByRegionIdUrl = (regionId: number,) => {
+
+
+
+
+  return `/api/users/me/past-lists/regions/${encodeURIComponent(String(regionId))}`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Read a region's list, its count and its kinds' sections as of a past year
+ */
+export const postUsersMePastListsRegionsByRegionId = async (regionId: number,
+    pastRegionListBody: PastRegionListBody, options?: Parameters<typeof apiFetch>[1]): Promise<PastRegionListResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PastRegionListResponse>(getPostUsersMePastListsRegionsByRegionIdUrl(regionId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pastRegionListBody)
+  }
+);}
+
+
+
+export const getPostUsersMePastListsRegionCountsUrl = () => {
+
+
+
+
+  return `/api/users/me/past-lists/region-counts`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Read one level of a world view's tree counts as of a past year
+ */
+export const postUsersMePastListsRegionCounts = async (pastRegionCountsBody: PastRegionCountsBody, options?: Parameters<typeof apiFetch>[1]): Promise<RegionExperienceCounts> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<RegionExperienceCounts>(getPostUsersMePastListsRegionCountsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pastRegionCountsBody)
   }
 );}
 

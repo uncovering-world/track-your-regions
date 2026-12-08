@@ -1,6 +1,7 @@
 /** The main list and its extra sections answer the same map view and share its way back. */
 import { useMemo } from 'react';
-import type { Experience, ExperienceLocation, NoLongerExperience, PlaceGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround } from '../../api/experiences';
+import type { SectionExperience } from '../shared/sectionMarks';
 import type { RegionTail } from '../../hooks/useRegionTail';
 import { tailPins } from '../../hooks/useRegionTail';
 import type { MapView } from '../../utils/viewBounds';
@@ -11,7 +12,7 @@ import { useTailCountsInView } from './useTailCountsInView';
 export function useListInView(opts: {
   experiences: Experience[];
   tail: RegionTail;
-  noLonger: readonly NoLongerExperience[];
+  noLonger: readonly SectionExperience[];
   locations: Record<number, ExperienceLocation[]>;
   grounds: Readonly<Record<number, PlaceGround>>;
   viewBounds: MapView | null;

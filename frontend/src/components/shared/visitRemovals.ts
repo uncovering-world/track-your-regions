@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import { matchMutation, type QueryClient } from '@tanstack/react-query';
 import type { RemovedVisit, Ticked, VisitOf } from '../../api/client.generated';
+import type { CurrentOffer } from './trips/offerRuntime';
 import { queryKeys } from '../../api/queryKeys';
 import { forgetWholeAsks } from './wholeAsk';
+import { forgetPastYear } from './pastYear';
 
 /**
  * What the traveller's last visit write leaves on screen (#2120, ADR-0202),
@@ -36,7 +38,7 @@ interface Removal { visits: RemovedVisit[]; owner: number; scope: unknown }
 const UNDRAWN = Symbol('undrawn');
 let removal: Removal | null = null;
 let stopWatching: (() => void) | undefined;
-let line: { at: RowKey; owner: number } | null = null;
+let line: CurrentOffer | null = null;
 /** Which sign-in this is: moved on by every change of who is signed in. */
 let signIn = 0;
 const listeners = new Set<() => void>();
@@ -148,6 +150,7 @@ export function forgetTraveller(): void {
   line = null;
   forgetOffer?.();
   forgetWholeAsks();
+  forgetPastYear();
   try {
     sessionStorage.removeItem(OFFER_SILENCE_KEY);
     sessionStorage.removeItem(OFFER_SESSION_KEY);
@@ -219,10 +222,19 @@ export function handleTicks(handler: TickHandler, forget: () => void, removed: (
   onRemoved = removed;
 }
 
-/** Which row the date line stands under, and whose tick opened it, set by the offer; null closes it. */
-export function showDateLine(at: RowKey | null, owner?: number): void {
-  line = at === null || owner === undefined ? null : { at, owner };
+/**
+ * The offer the date line shows, set by the offer itself: the row it stands
+ * under and whose tick opened it, and what it saved, which the lists read the
+ * year of (`useDateLine`, #2653); null closes it.
+ */
+export function showDateLine(offer: CurrentOffer | null): void {
+  line = offer;
   emit();
+}
+
+/** The offer the date line shows, or null: read outside the trips chunk, so that chunk exports nothing for it. */
+export function useDateLine(): CurrentOffer | null {
+  return useSyncExternalStore(subscribe, () => line);
 }
 
 export const dateLineAt = () => line?.at ?? null;

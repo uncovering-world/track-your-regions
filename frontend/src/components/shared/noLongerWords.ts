@@ -12,6 +12,7 @@
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
+import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
 import { kindNoun } from '../../utils/experienceTypes';
 import { dateCoreWords, endingWord } from './periodWords';
 
@@ -76,12 +77,24 @@ function listingWords(mark: NoLongerMark, kindId: number): { label: string; titl
 }
 
 /**
+ * The mark of a place not yet listed in the year read (#2653): Machu Picchu
+ * as of 1980, "Inscribed in 1983", "UNESCO inscribed it in 1983.".
+ */
+function notYetWords(mark: NotYetMark, kindId: number): { label: string; title: string } {
+  const heritage = kindId === WORLD_HERITAGE_KIND_ID;
+  const word = heritage ? 'Inscribed' : 'Listed';
+  const who = heritage ? 'UNESCO inscribed it' : 'Its list named it';
+  return { label: `${word} ${whenWords(yearOf(mark.from))}`, title: `${who} ${whenWords(mark.from)}.` };
+}
+
+/**
  * The mark of a place in its kind's section, as its chip reads it (to the
  * year) and as its tooltip says it (to its precision).
  */
 export function noLongerWords(
-  mark: NoLongerMark, kindId: number, kindName: string,
+  mark: SectionMark, kindId: number, kindName: string,
 ): { label: string; title: string } {
+  if (mark.cause === 'not-yet') return notYetWords(mark, kindId);
   const { until } = mark;
   if (mark.cause === 'delisted') return listingWords(mark, kindId);
   const ending = standingEnding(mark.ending);
@@ -103,8 +116,17 @@ export function noLongerWords(
     : { label: 'No longer there', title: 'No longer stands. The date is not known.' };
 }
 
-/** A kind's section: its heading, and the line that says what it holds. */
-export function noLongerSectionWords(keptOutside: boolean, kindId: number): { heading: string; info: string } {
+/**
+ * A kind's section: its heading, and the line that says what it holds. The
+ * section of what was not yet listed is a list read as of a past `year`'s.
+ */
+export function noLongerSectionWords(
+  keptOutside: boolean, kindId: number, section: SectionKind = 'no-longer', year: number | null = null,
+): { heading: string; info: string } {
+  if (section === 'not-yet') {
+    const what = kindId === WORLD_HERITAGE_KIND_ID ? 'Sites UNESCO listed' : 'Places their list named';
+    return { heading: 'Not yet listed', info: `${what} after ${year ?? 'that year'}. Opening this shows them on the map.` };
+  }
   if (!keptOutside) {
     return { heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.' };
   }

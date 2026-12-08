@@ -4,7 +4,8 @@
  * own. The object is the region list's place or, where a crowded city left it
  * out of that list (ADR-0172), a place found in a kind's tail: Santa Sabina,
  * shadowed among Lazio's places of worship, opens in its kind's tail rather
- * than being dropped.
+ * than being dropped. A place a kind's section holds opens in that kind
+ * (ADR-0217 decision 7): Nelson's Pillar in Monuments & memorials.
  */
 
 import { useEffect } from 'react';
@@ -73,8 +74,9 @@ export function useKindlessCard(opts: {
       if (missing && foldedInto !== undefined) moveOrDrop(address, foldedInto);
       return;
     }
-    // A kind that offers the card, read off `kinds` as the list filter is (#1245).
-    const openIn = kindToOpenIn(object);
+    // A kind that offers the card, read off `kinds` as the list filter is
+    // (#1245), or the kind whose section holds it, which may offer it no more.
+    const openIn = 'no_longer' in object ? object.kind_id : kindToOpenIn(object);
     const kind = openIn === null ? undefined : kinds.find(c => c.id === openIn);
     go(
       kind ? { ...address, kindId: kind.id } : { ...address, experienceId: null },

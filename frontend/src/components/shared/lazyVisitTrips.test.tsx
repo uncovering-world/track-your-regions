@@ -7,8 +7,10 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './lazyVisitTrips';
+import { forgetPastYear, useLineYear } from './pastYear';
+import type { CurrentOffer } from './trips/offerRuntime';
 import {
   clearRemovedVisits, forgetTraveller, handleTicks, noteRemovedVisits, noteTicked, removedVisitsOf, showDateLine, writeOrigin,
 } from './visitRemovals';
@@ -21,9 +23,12 @@ vi.mock('./trips/visitTrips', () => ({
 }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: { id: 7 } }) }));
 
-afterEach(() => act(() => { clearRemovedVisits(); showDateLine(null); }));
+afterEach(() => act(() => { clearRemovedVisits(); showDateLine(null); forgetPastYear(); }));
 
 const client = new QueryClient();
+/** The offer a date line shows under the row `at` for `owner`, with what it saved. */
+const lineAt = (at: number, owner: number, line: unknown = { kind: 'ask' }) =>
+  ({ at, owner, line, guesses: null, where: { label: 'Pantheon' } }) as unknown as CurrentOffer;
 const withTrips = {
   visitOf: { of: 'place' as const, id: 9461 }, markedAt: null, notes: null, rating: null,
   trips: [{ year: 2015, month: null, day: null, venueId: null }],
@@ -74,17 +79,56 @@ describe('the date line through its lazy chunk', () => {
   it("draws the chunk under the row the tick was made on, a place's or a point's, and nowhere else", async () => {
     render(<><LazyVisitDateLine at={9461} /><LazyVisitDateLine at={9462} /><LazyVisitDateLine at={-8192} /></>);
     expect(screen.queryByText('chunk: offer')).toBeNull();
-    act(() => showDateLine(9461, 7));
+    act(() => showDateLine(lineAt(9461, 7)));
     expect(await screen.findAllByText('chunk: offer')).toHaveLength(1);
-    act(() => showDateLine(-8192, 7));
+    act(() => showDateLine(lineAt(-8192, 7)));
     expect(await screen.findAllByText('chunk: offer')).toHaveLength(1);
     act(() => noteRemovedVisits([], client, writeOrigin(7)));
     expect(screen.queryByText('chunk: offer')).toBeNull();
   });
 
+  it('tells the lists the year the line saved, once the chunk is there (#2653)', async () => {
+    function ListsYear() { return <span data-testid="line">{useLineYear() ?? 'none'}</span>; }
+    render(
+      <QueryClientProvider client={client}><LazyVisitDateLine at={9461} /><ListsYear /></QueryClientProvider>,
+    );
+    expect(screen.getByTestId('line').textContent).toBe('none');
+    act(() => showDateLine(lineAt(9461, 7, { kind: 'saved', date: { year: 2015, month: null, day: null } })));
+    expect(await screen.findByText('2015')).toBeTruthy();
+  });
+
+  it('forgets the year the line saved once the line closes, so the next line offers none (#2653)', async () => {
+    function ListsYear() { return <span data-testid="line">{useLineYear() ?? 'none'}</span>; }
+    render(
+      <QueryClientProvider client={client}><LazyVisitDateLine at={9461} /><ListsYear /></QueryClientProvider>,
+    );
+    act(() => showDateLine(lineAt(9461, 7, { kind: 'saved', date: { year: 2015, month: null, day: null } })));
+    expect(await screen.findByText('Show places as they were in 2015?')).toBeTruthy();
+    act(() => showDateLine(null));
+    expect(screen.getByTestId('line').textContent).toBe('none');
+    act(() => showDateLine(lineAt(9461, 7)));
+    expect(await screen.findByText('chunk: offer')).toBeTruthy();
+    expect(screen.queryByText(/Show places as they were/)).toBeNull();
+  });
+
+  it("keeps the year while the line stands under another copy of the row, a place's echo in a second kind (#2653)", async () => {
+    function Rows({ echo }: { echo: boolean }) {
+      return (
+        <QueryClientProvider client={client}>
+          <LazyVisitDateLine at={9461} />{echo && <LazyVisitDateLine at={9461} />}
+        </QueryClientProvider>
+      );
+    }
+    const { rerender } = render(<Rows echo />);
+    act(() => showDateLine(lineAt(9461, 7, { kind: 'saved', date: { year: 2015, month: null, day: null } })));
+    expect(await screen.findAllByText('Show places as they were in 2015?')).toHaveLength(2);
+    rerender(<Rows echo={false} />);
+    expect(screen.getAllByText('Show places as they were in 2015?')).toHaveLength(1);
+  });
+
   it("draws nothing of another traveller's tick", () => {
     const { container } = render(<LazyVisitDateLine at={9461} />);
-    act(() => showDateLine(9461, 8));
+    act(() => showDateLine(lineAt(9461, 8)));
     expect(container.textContent).toBe('');
   });
 });

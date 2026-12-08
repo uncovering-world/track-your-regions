@@ -13,6 +13,22 @@ const noTime: PlaceTime = { stood: [], used: [], kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
 describe('noLongerWords', () => {
+  it('reads Machu Picchu as of 1980 as inscribed in 1983, and a list of another kind as naming it (#2653)', () => {
+    const notYet = { cause: 'not-yet' as const, from: on(1983, { month: 12, day: 9 }), tickable: true as const, kept_outside: true as const };
+    expect(noLongerWords(notYet, 1, 'World Heritage Sites')).toEqual({
+      label: 'Inscribed in 1983', title: `UNESCO inscribed it on ${formatApproximateDate({ year: 1983, month: 12, day: 9 })}.`,
+    });
+    expect(noLongerWords({ ...notYet, from: on(1983) }, 2, 'Art Museums')).toEqual({
+      label: 'Listed in 1983', title: 'Its list named it in 1983.',
+    });
+  });
+
+  it("heads what was not yet listed with the year read, after what is no longer (#2653)", () => {
+    expect(noLongerSectionWords(true, 1, 'not-yet', 1980)).toEqual({
+      heading: 'Not yet listed', info: 'Sites UNESCO listed after 1980. Opening this shows them on the map.',
+    });
+  });
+
   it("reads Nelson's Pillar: destroyed in 1966 on the chip, on 8 March 1966 in the tooltip", () => {
     const words = noLongerWords(mark({ ending: 'destroyed', until: on(1966, { month: 3, day: 8 }) }), 6, 'Monuments & memorials');
     expect(words).toEqual({

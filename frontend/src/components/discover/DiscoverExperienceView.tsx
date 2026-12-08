@@ -50,6 +50,7 @@ import type { RegionNoLonger } from '../../hooks/useNoLonger';
 import { tailLabel } from '../shared/tailNotice';
 import type { TailSection } from '../ExperienceList/tailRows';
 import { noLongerSections } from '../ExperienceList/noLongerRows';
+import { usePastYear } from '../shared/pastYear';
 
 /**
  * A set of places as one shape to frame. `LngLatBounds.extend` was the
@@ -352,11 +353,13 @@ export function DiscoverExperienceView({
     return { kindId, label, open: tail.open.has(kindId), places: tail.open.has(kindId) ? places : [], failed: tail.failed.has(kindId) };
   }, [activeView, tail.counts, tail.places, tail.open, tail.failed, activeType, search]);
 
-  // The kind's section, the last row of its list (ADR-0217 decision 7): the
-  // rows arrive narrowed to the open kind.
-  const noLongerSection = useMemo(
-    () => [...noLongerSections(noLonger.rows, noLonger.open).values()][0] ?? null,
-    [noLonger.rows, noLonger.open],
+  // The kind's sections, the last rows of its list (ADR-0217 decision 7): the
+  // rows arrive narrowed to the open kind. As of a past year, what was not
+  // yet listed follows what was no longer (#2653).
+  const listYear = usePastYear();
+  const kindSections = useMemo(
+    () => [...noLongerSections(noLonger.rows, noLonger.open, listYear).values()][0] ?? [],
+    [noLonger.rows, noLonger.open, listYear],
   );
 
   // New-badge impressions moved into `DiscoverExperienceList` with the window:
@@ -683,8 +686,9 @@ export function DiscoverExperienceView({
           tailPlaces={tail.places.get(activeView.kindId)}
           onTailToggle={tail.toggle}
           isLoading={isLoading}
-          noLonger={noLongerSection}
+          sections={kindSections}
           onNoLongerToggle={noLonger.toggle}
+          listYear={listYear}
           search={search}
           setSearch={setSearch}
           types={types}

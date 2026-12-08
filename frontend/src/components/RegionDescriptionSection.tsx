@@ -3,6 +3,7 @@
  *
  * Displays:
  * - Experiences header with count and close button
+ * - The year the lists are read as of, for a signed-in traveller (#2653)
  * - List of experiences grouped by source (UNESCO, Museums, Parks, etc.)
  */
 
@@ -13,6 +14,8 @@ import ExploreIcon from '@mui/icons-material/Explore';
 import { useNavigation } from '../hooks/useNavigation';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { ExperienceList } from './ExperienceList';
+import { PastYearControl } from './shared/PastYearControl';
+import { useAuth } from '../hooks/useAuth';
 
 interface RegionDescriptionSectionProps {
   onClose: () => void;
@@ -21,6 +24,7 @@ interface RegionDescriptionSectionProps {
 export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionProps) {
   const { selectedRegion } = useNavigation();
   const { totalExperiences, selectedExperienceId } = useExperienceContext();
+  const { isAuthenticated } = useAuth();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -61,6 +65,8 @@ export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionPr
           </Tooltip>
         </Box>
       </Box>
+
+      {isAuthenticated && <PastYearControl />}
 
       {/* Experience list grouped by source - scrollable. Positioned, so that it
           is the offset parent the list measures its scroll margin against. */}

@@ -125,8 +125,14 @@ export const queryKeys = {
     all: ['experiences'] as const,
     /** A region's list, its sections and its tails. */
     inRegion: (regionId: Id) => ['experiences', 'by-region', regionId] as const,
-    /** A region's list with each kind's section (ADR-0217 decision 7). */
-    byRegion: (regionId: Id) => ['experiences', 'by-region', regionId, 'list'] as const,
+    /**
+     * A region's list with each kind's section (ADR-0217 decision 7), today's
+     * or as of a past year (#2653): the year, the traveller's own, is held in
+     * the query cache's memory with the answer and in no address.
+     */
+    byRegion: (regionId: Id, year: number | null = null) =>
+      (year === null ? ['experiences', 'by-region', regionId, 'list'] as const
+        : ['experiences', 'by-region', regionId, 'list', year] as const),
     /** What a crowded city leaves out of a region's list, one kind's or every kind's (`null`), under the list's prefix so a write that refetches the list refetches it (#2201). */
     tail: (regionId: Id, kindId: Id, includeChildren = false) =>
       ['experiences', 'by-region', regionId, 'tail', kindId, includeChildren ? 'with-children' : 'alone'] as const,
@@ -160,9 +166,14 @@ export const queryKeys = {
 
   discover: {
     experiencesAll: ['discover-experiences'] as const,
-    experiences: (regionId: Id) => ['discover-experiences', regionId] as const,
+    /** A region's whole list, today's or as of a past year (#2653), under the region's prefix. */
+    experiences: (regionId: Id, year: number | null = null) =>
+      (year === null ? ['discover-experiences', regionId] as const : ['discover-experiences', regionId, year] as const),
     regionCountsAll: ['discover-region-counts'] as const,
-    regionCounts: (worldViewId: Id, parentId: Id) => ['discover-region-counts', worldViewId, parentId] as const,
+    /** One level of the tree's counts, today's or as of a past year. */
+    regionCounts: (worldViewId: Id, parentId: Id, year: number | null = null) =>
+      (year === null ? ['discover-region-counts', worldViewId, parentId] as const
+        : ['discover-region-counts', worldViewId, parentId, year] as const),
   },
 
   curation: {

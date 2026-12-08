@@ -20,8 +20,10 @@ import { createContext, useContext, useState, useMemo, useCallback, useEffect, u
 import { useQuery } from '@tanstack/react-query';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, type Experience, type DrawnGround, type ImageCredit, type RegionExperienceLocation,
+  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type RegionExperienceLocation,
 } from '../api/experiences';
+import { sectionRows } from '../components/shared/sectionMarks';
+import { usePastYear } from '../components/shared/pastYear';
 import { useAppAddress } from './useAppAddress';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
@@ -190,15 +192,19 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     [regionId],
   );
 
-  // Fetch experiences for the selected region, with each kind's section
+  // Fetch experiences for the selected region, with each kind's section:
+  // today's, or as of the year the traveller set (#2653), whose sections add
+  // what was not yet listed.
+  const listYear = usePastYear();
   const { data, isLoading } = useQuery({
-    queryKey: queryKeys.experiences.byRegion(regionId),
-    queryFn: () => fetchExperiencesByRegion(regionId!, {
-      includeChildren: false, limit: WHOLE_REGION_LIMIT,
-    }),
+    queryKey: queryKeys.experiences.byRegion(regionId, listYear),
+    queryFn: () => (listYear === null
+      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT })
+      : fetchPastRegionList(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT }, listYear)),
     enabled: !!regionId,
     staleTime: 300000, // 5 minutes
   });
+  const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
   const experiences = useMemo(() => data?.experiences || [], [data?.experiences]);
   // What each kind offers to narrow by, off the region's whole list, and the choices
@@ -233,7 +239,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const tail = useRegionTail({
     regionId, counts: data?.crowdedOut, selectedExperienceId, listHoldsSelected,
   });
-  const noLonger = useNoLonger({ regionId, rows: data?.noLonger, selectedExperienceId, listHoldsSelected });
+  const noLonger = useNoLonger({ regionId, rows: sections, selectedExperienceId, listHoldsSelected });
   const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
   const { points: tailPoints, grounds: tailGrounds } = useTailLocations(regionId, tail.card?.id ?? null);
   const cardMissing = address !== null && onAddressedRegion && data !== undefined

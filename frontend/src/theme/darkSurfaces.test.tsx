@@ -23,6 +23,7 @@ import { createAppTheme, type ThemeMode } from './theme';
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => ({ selectedRegion: { id: 1, name: 'Scotland' } }) }));
 vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({ totalExperiences: 29, selectedExperienceId: null }) }));
 vi.mock('../components/ExperienceList', () => ({ ExperienceList: () => null }));
+vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 
 import { GroupHeader } from '../components/ExperienceList/GroupHeader';
 import { RegionDescriptionSection } from '../components/RegionDescriptionSection';
