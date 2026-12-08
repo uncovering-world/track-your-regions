@@ -1552,7 +1552,7 @@ lifecycle verdict, a field edit other than the type, a merge), about a point or 
 about a part of a whole (a record in a whole has no kind, ADR-0198) names no membership.
 
 The reasons, each in the curator's words (`CURATION_REASON_WORDS`), as a line of the
-chooser offers it (`ReasonMenu`), and the surfaces that offer them. An endpoint takes a
+list of reasons offers it (`useReasonList`, `reasonList.tsx`), and the surfaces that offer them. An endpoint takes a
 `reasonCode` from its surface's list, and a code outside that list is a 400:
 
 | Code | Words | Offered on |
@@ -3485,7 +3485,7 @@ its question and names its source as the page that was read, linked.
   arrives with (`heritage` on the queue item, `heritageFactsSql`) beside the page it was read from
   (`heritagePage`: the Wikidata item a statement names, or UNESCO's page about the site). Its
   answers are *Publish as delisted* and *Keep out*, whose menu asks why in this card's words
-  (`HERITAGE_KEEP_OUT_WORDS` over the shared reason codes, through `ReasonMenu`'s `words`).
+  (`HERITAGE_KEEP_OUT_WORDS` over the shared reason codes, through the reason list's `words`).
 - *A site the list stopped naming* (`HeritageMissing.tsx`, in `MissingCard` and in
   `KindMissingCard`'s section of a kept-outside kind): "Was it removed from the List?", with the
   day the run first read UNESCO's list without it, and a *Removed on* menu: Wikidata's day where the
@@ -3513,10 +3513,10 @@ ticks with their labels and meanings, the cultural six apart from the natural fo
 hectares, "The listed site, without its buffer zone."; the stays as rows of from and until, an
 empty until being the stay the site is on today unless *Ended, day not known* is ticked (sent as
 ended with no until), with *+ Add a stay*, a month offered only beside a year and cleared with it; an empty record reads "None recorded", since UNESCO's
-data states no stay of Cologne's either. *Save ▾* asks why it differs
-from UNESCO's data (`HERITAGE_CORRECTION_REASON_CODES`: *UNESCO's own page says otherwise*,
-`source-page`; *UNESCO's data can't be used as written*, `source-text`; *Other…*), and only the
-facts the curator changed are sent. While the save is in flight the form is locked and the dialog
+data states no stay of Cologne's either. The form asks why it differs from UNESCO's data as a
+`ReasonPick` field (`HERITAGE_CORRECTION_REASON_CODES`: *UNESCO's own page says otherwise*,
+`source-page`; *UNESCO's data can't be used as written*, `source-text`; *Other…*), *Save* stays
+disabled until one is picked, and only the facts the curator changed are sent. While the save is in flight the form is locked and the dialog
 cannot be dismissed, so its answer never closes a dialog reopened meanwhile.
 
 `PUT /api/experiences/:id/heritage` (`heritageCorrectionController.ts`) writes them through
