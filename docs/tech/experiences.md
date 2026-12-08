@@ -146,7 +146,10 @@ calendar, Julian for most dates before 1582, and `julianToGregorian` turns such 
 Gregorian day it is (29 February 1500 Julian is 10 March 1500), or answers null for a day the
 Julian calendar does not have (30 February, 31 April). Each end names the Wikidata property and
 statement it was read from. A date reads in one set of words wherever it is shown, a place's or a
-work's (`dateCoreWords`, `frontend/src/components/shared/periodWords.ts`): a span as itself
+work's, on screen or in the backend's sentence for a trip that does not fit (`spanWords` in
+`@tyr/shared/dateWords`, read by `dateCoreWords` in `frontend/src/components/shared/periodWords.ts`
+and by `tripMisfit.ts`; a month or a day is each side's, the reader's locale on screen and English
+in the sentence): a span as itself
 ("1880s", "12th century"), a span the year does not fit as about the year (`readsAbout`: the Mona
 Lisa's 1503 stated to the decade reads "about 1503", the Discobolus's decade "about 450 BC", the
 Clacton Spear's 400,000 BC "about 400,000 BC"), and a year under 1000 with its era ("AD 200",
@@ -8801,6 +8804,54 @@ the survivor's visit, two trips on one date staying two, and its undo removes ex
 (`foldVisits`, `unfoldVisits` in `db/visitWriter.ts`, called by `placeMerge.ts`); a copy the undo would take away stays while it
 holds a trip the traveller added since.
 
+**A trip is held to what stood** (#2653, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44). A
+dated trip on a place fits where the place stood on one of the trip's days, compared at the trip's
+precision by outer days: the place's standing periods with no kind (`place_periods`, `says =
+'stood'`), and a place with none read fits every day. A membership's own end never refuses one
+(ADR-0225 decision 42). A trip with no date is never compared. A work's dated trip fits where, on
+one of its days, the venue stood, the venue's link held the work (`experience_treasure_periods`;
+a link with no period holds it every day) and the venue was not closed: a closure counts from the
+last day its known start may be to the first day its end may be, or to every day ahead where its end
+is not known. So under a closure stated as 2023 to 2027, a trip dated 2023 or 2027 fits wherever the
+work was there on a day of that year the closure leaves open, and is refused only where the work's own
+days in that year all fall inside it. A closure whose start is
+not known closes no day: the Pergamon Museum's, held with only its end, 2027, refuses nothing until a
+curator gives it its start, 23 October 2023, as the table below has it. The rule is one function,
+`trip_misfit()` (`db/init/12-visits.sql`, `tripMisfitSql` in `db/visits.ts`), which answers why a
+trip does not fit (`place`, `link`, `closed`) or NULL. Every trip a traveller adds or dates is held to
+it in the statement that writes it, under the visit's lock (`addTrip`, `addTrips`, `changeTrip`,
+`changeTrips` in `db/visitWriter.ts`). A trip refused writes nothing, the tick it would have made
+included, and a batch with one trip refused writes none; a visit that already holds its 365th trip
+takes none and refuses none. A work's trip that names no venue, or a venue whose list does not show
+the work (`seenAtLinkSql`), is written with no link and compared with nothing, as a trip on a place
+with no standing periods is. The answer is 409 with a sentence that
+says why and asks again (`controllers/experience/tripMisfit.ts`, over the facts `misfitFactsSql`
+reads), and never holds the traveller's date:
+
+| Trip | Answer |
+|------|--------|
+| Nelson's Pillar, 1966 | written: it stood until 8 March 1966 |
+| Nelson's Pillar, 1970 | "Nelson's Pillar was destroyed on 8 March 1966. When were you there?" |
+| Cathedral of Christ the Saviour, 1980 | "… was destroyed on 5 December 1931 and rebuilt in 2000. When were you there?" |
+| Sydney Opera House, 1965 | "Sydney Opera House was built in 1973. When were you there?" |
+| *The Concert* at the Gardner, 2005 | "The Concert has been missing from Isabella Stewart Gardner Museum since 18 March 1990. When did you see it?" |
+| Pergamon Altar, 2025 | "Pergamon Museum has been closed since 23 October 2023 and reopens in 2027. When did you see it?" |
+| Pergamon Museum, 2025 | written: a closure refuses only what was seen inside |
+
+The same function holds the tick: a place takes one only where it stood on a day from 1 January 1900
+to today (`tickableSql`). The Jeddah Tower, whose opening is ahead, answers "Jeddah Tower has not
+opened yet. It opens in 2030.", and Old St. Peter's Basilica "Old St. Peter's Basilica was
+demolished in 1505. No visit can be recorded before 1900." (`markVisited`, `refusedTick`). *Mark
+all* leaves such a place out (`tickPlaces`), a work seen there ticks the work and not its venue
+(`tickWork`), and a "No longer here" row reads its `tickable` from
+the same rule (`noLongerSection.ts`). The rule is not a trigger: a merge's copy of a folded visit's
+trips (`foldVisits`) and an untick's Undo (`restoreVisits`) carry the trips as they were, so a
+curator's act or a traveller's Undo never fails on a date written earlier. A trip whose place's
+dates changed after it was written is kept, and the trips read flags it (`doesNotFit`, the same
+facts worded by `noLongerFitsWords`): a 1970 trip to Nelson's Pillar written before its end was
+read says "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip." A
+trip on a region is never compared: a region holds no periods.
+
 On screen the trips are a section of the place's card in both modes, and of a part's own card
 (`PointCard`), which lists the part's place's trips, where the traveller was (`TripsSection`, in the lazy
 chunk `components/shared/trips/visitTrips.tsx`, `LazyTripsSection`, keyed on the traveller and the place
@@ -8811,7 +8862,7 @@ not remembered"); a date changed in its own line (`TripDateEditor`: a year, then
 quick choices (Today, Yesterday, This month, A year…, Pick a date, I don't remember); a removed trip
 answered, once the removal is written, by "The March 2022 trip is removed · Undo", which adds it again,
 and forgotten, with any date being changed, when the place is unticked. A date's line and the choices close once their write is done,
-and a removed trip's Undo goes once the trip is back, so a write that fails loses neither, and the section says "Your trips were not changed. Try again." until the next write starts (`failed` from `useTrips`). An untick
+and a removed trip's Undo goes once the trip is back, so a write that fails loses neither, and the section says "Your trips were not changed. Try again." until the next write starts (`failed` from `useTrips`), or, for a date refused because the place did not stand then, the server's sentence as it stands (`refusedDate` in `dateOffer.ts`, which re-derives nothing). A trip the read flags carries its `doesNotFit` sentence under its date. The line under a tick asks again with the refusal's sentence in place of its question, and takes back the year it carried and the date it followed, each where nothing since replaced it, so the refused year is carried to no later place while a tick made meanwhile keeps what it made (`failedOn` in `offerRuntime.ts`). A year refused for the dates it guessed as today asks about them again with the refusal's sentence (`answerGuessedDates`). An untick
 whose answer removed a trip leaves "Visit removed, with its 2 trips · Undo" at the top of the list it
 was made from (`visitRemovals.ts` holds the last one, `LazyVisitRemovedLine` draws it; a batch reads "3
 visits removed, with their 5 trips"), until the next visit write or another region. The next visit write
