@@ -22,8 +22,11 @@ const FILE = {
 vi.mock('./catalog.js', () => ({
   dumpNamed: (key: string) => ({
     key, datedBy: key === 'pageviews-user' ? 'month' : 'day', resolve: async () => FILE, ...(key === 'osm-planet' ? { retriesACut: false } : {}),
+    ...(key === 'gadm' ? { checksumRecorded: true } : {}),
   }),
 }));
+const recorded = vi.hoisted(() => ({ withRecordedChecksum: vi.fn(async (file: unknown) => file) }));
+vi.mock('./recordedChecksums.js', () => recorded);
 const keepers = vi.hoisted(() => ({
   rederive: vi.fn(async (_options: { buildId: number; onNote?: (note: string) => void; onPhase: (m: string) => void }) => undefined),
   build: vi.fn(),
@@ -74,6 +77,19 @@ describe('a build in the dump worker (ADR-0106)', () => {
     expect(ledger.beat).toHaveBeenCalledWith(9, expect.objectContaining({ stepStartedAt: expect.any(String) }));
     expect(ledger.recordFile).toHaveBeenCalledWith(9, FILE);
     expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({ status: 'success', lines: 3 }));
+  });
+
+  it('holds a file whose host publishes no checksum to the sha256 its first download recorded (#2075)', async () => {
+    const held = { ...FILE, key: 'gadm', checksum: { kind: 'sha256', value: 'b'.repeat(64) } };
+    recorded.withRecordedChecksum.mockResolvedValueOnce(held);
+    read.readDump.mockResolvedValue({ bytes: 1, lines: 3, checksumActual: 'b'.repeat(64) });
+    await runBuild({ id: 9, dump: 'gadm', request: { kind: 'verify' } }, new AbortController().signal);
+    expect(recorded.withRecordedChecksum).toHaveBeenCalledWith(FILE);
+    expect(ledger.recordFile).toHaveBeenCalledWith(9, held);
+    expect(read.readDump).toHaveBeenCalledWith(held, expect.anything(), expect.anything());
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
+      status: 'success', outcome: expect.stringMatching(/sha256 matches the one recorded on its first download/),
+    }));
   });
 
   it('brings a kept copy forward without finding, recording or verifying a file of the host\'s (#1437)', async () => {

@@ -13,21 +13,33 @@
  * files have none, so their size and a clean end of the compressed stream are
  * what verifies them (`read.ts`).
  *
- * OpenStreetMap's planet is the one dump on another host (ADR-0134). Its
- * server's `robots.txt` keeps every agent but `wget` off its listings, so the
- * planet is found without one: its weekly files are named by the Monday they
- * start (`planet-261012.osm.pbf`), and the newest is the most recent Monday
- * whose `.md5` the host serves.
+ * OpenStreetMap's planet is on a host of its own (ADR-0134). Its server's
+ * `robots.txt` keeps every agent but `wget` off its listings, so the planet is
+ * found without one: its weekly files are named by the Monday they start
+ * (`planet-261012.osm.pbf`), and the newest is the most recent Monday whose
+ * `.md5` the host serves.
+ *
+ * GADM's GeoPackage and UNESCO's `whc001` export are each one file with no
+ * listing and no published checksum (#2075): GADM's is the one version the
+ * loader reads, UNESCO's is made afresh on each request and dated by the day
+ * it was taken. Neither is asked of its host to resolve: a sha256 is recorded
+ * on the first verified fetch of the file instead (`checksumRecorded`).
  */
+
+import { readFile } from 'node:fs/promises';
+import { UNESCO_EXPORT_FIELDS } from '../sync/unescoFields.js';
+import { zipEntryNames } from './zipEntries.js';
 
 export const WIKIMEDIA_DUMPS = 'https://dumps.wikimedia.org';
 export const OSM_PLANET = 'https://planet.openstreetmap.org';
+export const GADM_HOST = 'https://geodata.ucdavis.edu';
+export const UNESCO_DATA = 'https://data.unesco.org';
 
 /** Every dump the catalog knows, by key: what a route accepts and a build is named by. */
 export const DUMP_KEYS = [
   'wikidata-entities', 'enwiki-page', 'enwiki-page-props', 'enwiki-linktarget', 'enwiki-categorylinks',
   'pageviews-user', 'wikipedia-redirects', 'wikidata-redirects', 'wikivoyage-usage', 'wikivoyage-pages',
-  'osm-planet',
+  'osm-planet', 'gadm', 'unesco-whc001',
 ] as const;
 export type DumpKey = typeof DUMP_KEYS[number];
 
@@ -94,6 +106,27 @@ export interface DumpDescriptor {
    * ADR-0136 decision 3). Every other dump's build is (#2419).
    */
   retriesACut?: false;
+  /**
+   * A dump whose host publishes no checksum and no newer file to look for
+   * (#2075): GADM's one version and UNESCO's export. A sha256 is recorded on
+   * the first verified fetch of a file, on its ledger row, and every later
+   * read of the file is held to it (`recordedChecksums.ts`). A copy that has
+   * one is read in place and never fetched again (`holdVerifiedCopy`), and the
+   * worker never asks the host for a newer file (`newestOnHost.ts`).
+   */
+  checksumRecorded?: true;
+  /**
+   * False for a file the host makes afresh on each request and names no size
+   * of (UNESCO's export): it is fetched whole from its first byte
+   * (`downloadWhole`), since a range of a second answer is no part of the first.
+   */
+  resumes?: false;
+  /**
+   * What is wrong with a fetched copy whose bytes no checksum vouches for yet,
+   * or null: read before its sha256 is recorded, so an error the host answered
+   * with a 200 is never recorded as the file (`holdVerifiedCopy`).
+   */
+  wrongWith?: (path: string) => Promise<string | null>;
   /**
    * The newest complete file the host lists, or, with `only`, the newest of
    * those whose name it accepts: a build from the local copy resolves the
@@ -434,6 +467,94 @@ const planet: DumpSource = {
   },
 };
 
+/** The GADM version the loader reads, and the day it was released (gadm.org; Wikipedia's GADM article). */
+export const GADM_VERSION = '4.1';
+const GADM_RELEASED = '2022-07-16';
+/**
+ * The copy's name: GADM's own file name after the version's day, so a copy's
+ * date reads off its name as every other copy's does (`localCopies.ts`).
+ */
+export const GADM_FILE = `gadm-${GADM_RELEASED.replaceAll('-', '')}-gadm_410-gpkg.zip`;
+
+/**
+ * What a first download of GADM's file holds where it is the file: a zip that
+ * lists a GeoPackage. An error page the host answered 200 with, or a body cut
+ * short where no size was named, would otherwise have its sha256 recorded for
+ * good, and every true download after it refused.
+ */
+async function notGadmsZip(path: string): Promise<string | null> {
+  const names = await zipEntryNames(path);
+  if (typeof names === 'string') return names;
+  return names.some(name => name.endsWith('.gpkg')) ? null : `its zip lists no GeoPackage (${names.slice(0, 5).join(', ') || 'no entry'})`;
+}
+
+/**
+ * GADM's world GeoPackage, zipped (#2075): the one file `npm run db:load-gadm`
+ * reads. GADM's terms forbid passing it on, so it is kept in the dumps
+ * directory, read by the loader there and never served or copied out.
+ */
+const gadm: DumpSource = {
+  key: 'gadm',
+  source: 'GADM',
+  title: `World boundaries, GADM ${GADM_VERSION}`,
+  datedBy: 'day',
+  checksumRecorded: true,
+  wrongWith: notGadmsZip,
+  isFileName: name => name === GADM_FILE,
+  async resolve(_read, _size, only) {
+    if (only && !only(GADM_FILE)) return null;
+    return {
+      key: 'gadm', fileName: GADM_FILE, url: `${GADM_HOST}/gadm/gadm4.1/gadm_410-gpkg.zip`, date: GADM_RELEASED,
+      checksum: null, expectedBytes: null, compression: 'none',
+    };
+  },
+};
+
+/** UNESCO's export of the World Heritage List, the fields the run reads (`unescoFields.ts`). */
+export const WHC001_EXPORT = `${UNESCO_DATA}/api/explore/v2.1/catalog/datasets/whc001/exports/json`;
+/** How many days back a copy asked for by name is looked for: the run takes a new one after a week (`unescoApi.ts`). */
+const WHC001_DAYS_BACK = 366;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** What a copy of the export holds where it is the list: an array of records, not an error the portal answered 200 with. */
+async function notTheList(path: string): Promise<string | null> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await readFile(path, 'utf8'));
+  } catch (error) {
+    return `it is not JSON (${(error as Error).message})`;
+  }
+  return Array.isArray(parsed) ? null : `it holds ${typeof parsed}, not the list's array of records`;
+}
+
+/**
+ * UNESCO's `whc001` export (#2075), the list the World Heritage run reads: one
+ * file a day it is taken, `unesco-<yyyymmdd>-whc001.json`. The portal makes it
+ * afresh on each request and names neither its size nor a checksum, so it is
+ * fetched whole, and resolving it asks the portal nothing: each request counts
+ * against its daily allowance.
+ */
+const whc001: DumpSource = {
+  key: 'unesco-whc001',
+  source: 'UNESCO',
+  title: 'World Heritage List',
+  datedBy: 'day',
+  checksumRecorded: true,
+  resumes: false,
+  wrongWith: notTheList,
+  isFileName: datedName('unesco-', 8, '-whc001.json'),
+  async resolve(_read, _size, only) {
+    for (let days = 0; days <= (only ? WHC001_DAYS_BACK : 0); days += 1) {
+      const date = new Date(Date.now() - days * DAY_MS).toISOString().slice(0, 10);
+      const fileName = safeFileName(`unesco-${date.replaceAll('-', '')}-whc001.json`);
+      if (only && !only(fileName)) continue;
+      const url = `${WHC001_EXPORT}?select=${encodeURIComponent(UNESCO_EXPORT_FIELDS.join(','))}`;
+      return { key: 'unesco-whc001', fileName, url, date, checksum: null, expectedBytes: null, compression: 'none' };
+    }
+    return null;
+  },
+};
+
 /**
  * What the panel says of each dump (#2415, `docs/tech/interface-writing.md`):
  * what it holds in plain words, and how a file of it is read and verified,
@@ -488,6 +609,14 @@ const DUMP_WORDS: Record<DumpKey, Pick<DumpDescriptor, 'about' | 'how' | 'inputO
     about: 'The whole OpenStreetMap map, released weekly. The OpenStreetMap layer is cut from it.',
     how: 'One file read whole by the layer\'s tools, verified by its md5 and kept on disk, then brought forward with the daily diffs.',
   },
+  'gadm': {
+    about: 'The world\'s administrative boundaries, from countries down to districts. The map\'s divisions are loaded from it.',
+    how: 'One file, kept on this server and never passed on, as GADM\'s terms ask. GADM publishes no checksum: its sha256 is recorded on the first download, and every later read must match it.',
+  },
+  'unesco-whc001': {
+    about: 'Every World Heritage site as UNESCO lists it: its names, place, criteria, danger listing and components. The World Heritage sync reads it.',
+    how: 'UNESCO\'s export of the list, taken whole and dated by the day it was taken. No checksum is published: its sha256 is recorded on download, and every later read must match it. The sync takes a new copy once this one is a week old.',
+  },
 };
 
 const DESCRIPTORS: readonly DumpSource[] = [
@@ -504,6 +633,8 @@ const DESCRIPTORS: readonly DumpSource[] = [
   wikivoyageUsage,
   wikivoyagePages,
   planet,
+  gadm,
+  whc001,
 ];
 
 export const DUMPS: readonly DumpDescriptor[] = DESCRIPTORS.map(dump => ({ ...dump, ...DUMP_WORDS[dump.key] }));

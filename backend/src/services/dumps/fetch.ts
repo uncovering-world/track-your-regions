@@ -2,7 +2,10 @@
  * The pipeline's door to a dump host (ADR-0101 decision 4), within the host's
  * rules: `dumps.wikimedia.org` rate-limits, caps a client at 3 connections and
  * enforces the Wikimedia User-Agent policy; `planet.openstreetmap.org` asks for
- * HTTPS and keeps agents off its listings (ADR-0134). Every request carries the project's
+ * HTTPS and keeps agents off its listings (ADR-0134); GADM's
+ * `geodata.ucdavis.edu` states no allowance and is held to one connection, and
+ * UNESCO's `data.unesco.org` counts every request against a daily allowance
+ * (#2075). Every request carries the project's
  * bot `userAgent()`, and at most `HOST_CONNECTIONS` are open to one host from
  * this process at a time (eight to the planet's, `CONNECTIONS_OF`); a read opens one, and a download into the local copy
  * up to all of them (`rangedDownload.ts`). A request is never retried here: a
@@ -14,7 +17,7 @@
  */
 
 import { createWriteStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { rename, stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
@@ -23,9 +26,13 @@ import { NotOnHost } from './catalog.js';
 import { downloadRanges, RangeEndedEarly } from './rangedDownload.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 
-/** A host answered a request with an error status: `status` tells a refusal (4xx) from a host in trouble (5xx). */
+/**
+ * A host answered a request with an error status: `status` tells a refusal
+ * (4xx) from a host in trouble (5xx), and `retryAfter` is the wait it asked
+ * for, its `Retry-After` header as sent, where it sent one.
+ */
 export class HostAnswered extends Error {
-  constructor(readonly url: string, readonly status: number, detail = '') {
+  constructor(readonly url: string, readonly status: number, detail = '', readonly retryAfter: string | null = null) {
     super(`${url} answered ${status}${detail}`);
   }
 }
@@ -91,6 +98,17 @@ export class RequestFailed extends Error {
   }
 }
 
+/**
+ * The error a body's read ends with where the network cut it (undici's
+ * `TypeError: terminated`, with the socket's code as its cause): a
+ * `RequestFailed`, which a caller tells from its own errors by `hostFailure`.
+ * A read the caller aborted, and any other error, are answered as they are.
+ */
+export function bodyFailure(url: string, error: unknown, signal?: AbortSignal): unknown {
+  const failure = signal?.aborted ? null : networkFailure(error);
+  return failure ? new RequestFailed(url, failure, error) : error;
+}
+
 /** The connections a host is held to: Wikimedia's three, unless the host says otherwise. */
 const HOST_CONNECTIONS = 3;
 /**
@@ -98,7 +116,11 @@ const HOST_CONNECTIONS = 3;
  * Foundation's S3 bucket, whose bandwidth the OSM wiki calls unlimited; three
  * connections fetched the first planet at about 14 MB/s (2026-10-22).
  */
-const CONNECTIONS_OF: Readonly<Record<string, number>> = { 'planet.openstreetmap.org': 8 };
+const CONNECTIONS_OF: Readonly<Record<string, number>> = {
+  'planet.openstreetmap.org': 8,
+  // A university's server that states no allowance: one connection, which still resumes a cut download (#2075).
+  'geodata.ucdavis.edu': 1,
+};
 const connectionsOf = (host: string) => CONNECTIONS_OF[host] ?? HOST_CONNECTIONS;
 const USER_AGENT = userAgent({ bot: true, purpose: 'public dump builds' });
 const open = new Map<string, number>();
@@ -169,10 +191,7 @@ export async function fetchText(url: string, signal?: AbortSignal, timeoutMs?: n
   try {
     if (response.status === 404) throw new NotOnHost(`${url} answered 404`);
     if (!response.ok) throw new HostAnswered(url, response.status);
-    return await response.text().catch((error: unknown) => {
-      const failure = signal?.aborted ? null : networkFailure(error);
-      throw failure ? new RequestFailed(url, failure, error) : error;
-    });
+    return await response.text().catch((error: unknown) => { throw bodyFailure(url, error, signal); });
   } finally {
     release();
   }
@@ -209,7 +228,7 @@ export async function openStream(url: string, signal: AbortSignal, from = 0, to?
   }
   if (!(response.ok || response.status === 206) || !response.body) {
     release();
-    throw new HostAnswered(url, response.status);
+    throw new HostAnswered(url, response.status, '', response.headers.get('retry-after'));
   }
   if ((from > 0 || to !== undefined) && response.status !== 206) {
     release();
@@ -241,5 +260,22 @@ export async function downloadTo(url: string, path: string, signal: AbortSignal,
   const source = await openStream(url, signal, have);
   source.on('data', (chunk: Buffer) => onBytes(chunk.length));
   await pipeline(source, createWriteStream(path, { flags: have > 0 ? 'a' : 'w' }), { signal });
+  return (await stat(path)).size;
+}
+
+/**
+ * A file the host makes afresh on each request and names no size of (UNESCO's
+ * export, #2075): fetched from its first byte over one connection into
+ * `<file>.part`, which takes the file's own name only once the stream ended
+ * cleanly. A cut fetch starts again instead of resuming, since a range of a
+ * second answer is no part of the first; a copy at the file's name is
+ * therefore always one whole answer. Answers the copy's size.
+ */
+export async function downloadWhole(url: string, path: string, signal: AbortSignal, onBytes: (n: number) => void): Promise<number> {
+  const part = `${path}.part`;
+  const source = await openStream(url, signal);
+  source.on('data', (chunk: Buffer) => onBytes(chunk.length));
+  await pipeline(source, createWriteStream(part), { signal });
+  await rename(part, path);
   return (await stat(path)).size;
 }

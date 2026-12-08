@@ -2,7 +2,7 @@
  * The World Heritage List as a coverage survey reads it (#1981): the
  * properties and their components the catalogue's UNESCO run holds, read off
  * the catalogue's own rows. The run reads UNESCO's open dataset (`whc001` on
- * data.unesco.org, CC BY-SA 4.0, `unescoApi.ts`) as a program under its
+ * data.unesco.org, CC BY-SA 4.0, kept as a local copy, `unescoApi.ts`) as a program under its
  * operator's rules (ADR-0148). A survey's agent, reading pages, may not read
  * whc.unesco.org, whose pages answer 403 to its fetch tool, nor fetch the
  * dataset's `/api/` paths, which its robots.txt closes to every agent but

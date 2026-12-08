@@ -104,6 +104,22 @@ export async function enqueueBuild(
   return result.rows[0].id;
 }
 
+/**
+ * Open a running verify build of `dump` for `runner`, a reader outside the
+ * worker that fetches a copy itself (`heldCopies.ts`, #2075): the loader, or
+ * the World Heritage run. It beats and closes as a worker's build does, so the
+ * panel follows it, and it holds the one active build a dump may have, so the
+ * worker and the reader never download the same copy at once.
+ */
+export async function openFetch(dump: string, runner: string): Promise<number> {
+  const result = await pool.query<Pick<DumpBuildsRow, 'id'>>(
+    `INSERT INTO dump_builds (dump, mode, status, request, runner, heartbeat_at, started_at)
+     VALUES ($1, 'local', 'running', $2, $3, NOW(), NOW()) RETURNING id`,
+    [dump, JSON.stringify({ kind: 'verify' } satisfies BuildRequestRecord), runner],
+  ).catch(refuseSecond(dump));
+  return result.rows[0].id;
+}
+
 export interface ClaimedBuild {
   id: number;
   dump: string;

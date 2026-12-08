@@ -5460,7 +5460,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5531,7 +5533,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5602,7 +5606,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5663,7 +5669,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5724,7 +5732,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5785,7 +5795,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -5856,7 +5868,9 @@
                 "wikidata-redirects",
                 "wikivoyage-usage",
                 "wikivoyage-pages",
-                "osm-planet"
+                "osm-planet",
+                "gadm",
+                "unesco-whc001"
               ]
             },
             "required": true
@@ -27620,7 +27634,9 @@
               "wikidata-redirects",
               "wikivoyage-usage",
               "wikivoyage-pages",
-              "osm-planet"
+              "osm-planet",
+              "gadm",
+              "unesco-whc001"
             ]
           },
           "kind": {
@@ -27916,7 +27932,9 @@
                     "wikidata-redirects",
                     "wikivoyage-usage",
                     "wikivoyage-pages",
-                    "osm-planet"
+                    "osm-planet",
+                    "gadm",
+                    "unesco-whc001"
                   ]
                 },
                 "source": {
@@ -27957,7 +27975,9 @@
                         "wikidata-redirects",
                         "wikivoyage-usage",
                         "wikivoyage-pages",
-                        "osm-planet"
+                        "osm-planet",
+                        "gadm",
+                        "unesco-whc001"
                       ]
                     },
                     {

@@ -1,7 +1,8 @@
 /**
  * UNESCO World Heritage Sites Sync Service
  *
- * Fetches data from UNESCO's official API and syncs to local database.
+ * Reads UNESCO's World Heritage List from the local copy of its whc001 export
+ * (`unescoApi.ts`, #2075) and syncs it to the local database.
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
@@ -15,7 +16,7 @@ import {
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { ProcessItemResult, SyncRunContext } from './syncContract.js';
 import { readFixtureRecords } from './fixtureSource.js';
-import { fetchUnescoRecords, namesAsText } from './unescoApi.js';
+import { readUnescoRecords, namesAsText } from './unescoApi.js';
 import {
   creditToWrite,
   fetchCommonsCredits,
@@ -523,7 +524,7 @@ export function transformRecord(
     // The portal's field is `category`, its own word and not this catalogue's:
     // on our side it is the type within the World Heritage kind — cultural,
     // natural or mixed (ADR-0045, #814). The name is the portal's to choose,
-    // and `EXPORT_FIELDS` asks for it by that name (`unescoApi.ts`).
+    // and `UNESCO_EXPORT_FIELDS` asks for it by that name (`unescoFields.ts`).
     type: normalizeCategory(record.category),
     tags: [],
     lat: point.lat,
@@ -734,7 +735,7 @@ export function syncUnescoSites(
       // the same fifteen minutes as far as the person watching is concerned.
       const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
       storedCredits = await readStoredCredits(UNESCO_SOURCE_ID);
-      const records = await fetchUnescoRecords(progress, budget);
+      const records = await readUnescoRecords(progress, budget);
 
       // The article and the picture, from the one join that answers both. A
       // site Wikidata states nothing for is a site with neither, not a failed

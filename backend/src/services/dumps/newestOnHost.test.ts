@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const resolve = vi.hoisted(() => vi.fn());
 const rows = vi.hoisted(() => new Map<string, { dump: string; newest_date: string | null; asked_at: Date; answered: boolean }>());
 vi.mock('./catalog.js', () => ({
-  DUMPS: [{ key: 'wikidata-entities' }, { key: 'enwiki-page' }],
+  DUMPS: [{ key: 'wikidata-entities' }, { key: 'enwiki-page' }, { key: 'gadm', checksumRecorded: true }],
   dumpNamed: (key: string) => ({ key, resolve }),
 }));
 vi.mock('./fetch.js', () => ({ fetchText: vi.fn(), sizeOf: vi.fn() }));
@@ -51,6 +51,13 @@ describe('the newest dump the host lists', () => {
     await askDueDumps(stop(), () => DAY);
     expect(resolve).toHaveBeenCalledTimes(4);
     expect((await newestDumps()).get('enwiki-page')).toMatchObject({ date: '2026-11-02', askedAt: new Date(DAY) });
+  });
+
+  it("never asks for a newer file of a dump whose sha256 is recorded on its first fetch: GADM's one version, UNESCO's export (#2075)", async () => {
+    resolve.mockResolvedValue({ date: '2026-10-19' });
+    await askDueDumps(stop(), () => 0);
+    expect(resolve).toHaveBeenCalledTimes(2);
+    expect(await newestDump('gadm')).toEqual({ date: null, askedAt: null, answered: false });
   });
 
   it('keeps the date it knew when the host does not answer, and waits a day before asking again', async () => {

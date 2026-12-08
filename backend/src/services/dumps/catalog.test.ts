@@ -241,5 +241,40 @@ describe('the dump catalog', () => {
     expect(dumpNamed('osm-planet')!.isFileName('planet-261012.osm.pbf')).toBe(true);
     expect(dumpNamed('osm-planet')!.isFileName('planet-latest.osm.pbf')).toBe(false);
     expect(dumpNamed('osm-planet')!.isFileName('planet-261012.osm.pbf.md5')).toBe(false);
+    expect(dumpNamed('gadm')!.isFileName('gadm-20220716-gadm_410-gpkg.zip')).toBe(true);
+    expect(dumpNamed('gadm')!.isFileName('gadm_410.gpkg')).toBe(false);
+    expect(dumpNamed('unesco-whc001')!.isFileName('unesco-20261208-whc001.json')).toBe(true);
+    expect(dumpNamed('unesco-whc001')!.isFileName('unesco-20261208-whc001.json.part')).toBe(false);
+  });
+
+  describe("GADM's GeoPackage and UNESCO's export, which publish no checksum (#2075)", () => {
+    afterEach(() => vi.useRealTimers());
+    /** A host that must not be asked: resolving either reads nothing of it. */
+    const asked = vi.fn(async (url: string): Promise<string> => { throw new Error(`asked ${url}`); });
+    const sized = vi.fn(async () => 1);
+
+    it("resolves GADM's one version without a request, its sha256 to be recorded on its first fetch", async () => {
+      const gadm = dumpNamed('gadm')!;
+      expect(gadm.checksumRecorded).toBe(true);
+      expect(await gadm.resolve(asked, sized)).toEqual({
+        key: 'gadm', fileName: 'gadm-20220716-gadm_410-gpkg.zip', url: 'https://geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-gpkg.zip',
+        date: '2022-07-16', checksum: null, expectedBytes: null, compression: 'none',
+      });
+      expect(await gadm.resolve(asked, sized, name => name === 'gadm-20220101-gadm_410-gpkg.zip')).toBeNull();
+      expect(asked).not.toHaveBeenCalled();
+      expect(sized).not.toHaveBeenCalled();
+    });
+
+    it("dates UNESCO's export by the day it is taken, and finds a copy by its own name, asking the portal nothing", async () => {
+      vi.useFakeTimers({ now: new Date('2026-12-08T10:00:00Z') });
+      const whc001 = dumpNamed('unesco-whc001')!;
+      expect(whc001).toMatchObject({ checksumRecorded: true, resumes: false });
+      const today = await whc001.resolve(asked, sized);
+      expect(today).toMatchObject({ fileName: 'unesco-20261208-whc001.json', date: '2026-12-08', checksum: null, expectedBytes: null });
+      expect(decodeURIComponent(today!.url)).toMatch(/^https:\/\/data\.unesco\.org\/api\/explore\/v2\.1\/catalog\/datasets\/whc001\/exports\/json\?select=id_no,.*criteria_txt/);
+      expect(await whc001.resolve(asked, sized, name => name === 'unesco-20261130-whc001.json')).toMatchObject({ date: '2026-11-30' });
+      expect(asked).not.toHaveBeenCalled();
+      expect(sized).not.toHaveBeenCalled();
+    });
   });
 });
