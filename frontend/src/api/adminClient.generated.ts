@@ -2309,11 +2309,16 @@ export interface ImageCredit {
 export type CuratorActivityEntryDetails = {[key: string]: unknown} | null;
 
 /**
- * A batch publish this entry stands for (#956): one curator's run of publications, each under a minute after the one before, five or more; null for a single act.
+ * A batch this entry stands for (#957): the acts one click made over many places, of one action; null for an act on one place.
  */
 export type CuratorActivityEntryBatch = {
   /**
-     * How many places the batch published.
+     * The batch's id: `batchId` reads its own acts.
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  id: string;
+  /**
+     * How many places the act was taken on in the one click.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -2355,7 +2360,7 @@ export interface CuratorActivityEntry {
      * @nullable
      */
   kind_name: string | null;
-  /** A batch publish this entry stands for (#956): one curator's run of publications, each under a minute after the one before, five or more; null for a single act. */
+  /** A batch this entry stands for (#957): the acts one click made over many places, of one action; null for an act on one place. */
   batch: CuratorActivityEntryBatch;
   region_id: number | null;
   /** @nullable */
@@ -2370,7 +2375,7 @@ export interface CuratorActivityEntry {
  * A page of the curation log: what one curator did, or what every curator did.
  */
 export interface CuratorActivity {
-  /** Newest first, a batch publish as one entry. */
+  /** Newest first, a batch as one entry. */
   activity: CuratorActivityEntry[];
   /**
      * How many entries the filters keep, a batch counting once.
@@ -2443,7 +2448,7 @@ export interface CurationActivityActor {
  * A page of what every curator did, and who can be narrowed to.
  */
 export interface CurationActivity {
-  /** Newest first, a batch publish as one entry. */
+  /** Newest first, a batch as one entry. */
   activity: CuratorActivityEntry[];
   /**
      * How many entries the filters keep, a batch counting once.
@@ -6326,6 +6331,8 @@ export type GetAdminCuratorsByUserIdActivityParams = {
    * @pattern ^[^\u0000]*$
    */
   q?: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  batchId?: string;
 };
 
 export type GetAdminCuratorsByUserIdActivityAction = typeof GetAdminCuratorsByUserIdActivityAction[keyof typeof GetAdminCuratorsByUserIdActivityAction];
@@ -6410,6 +6417,8 @@ export type GetAdminCurationActivityParams = {
    * @pattern ^[^\u0000]*$
    */
   q?: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  batchId?: string;
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0

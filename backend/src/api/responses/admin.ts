@@ -480,10 +480,11 @@ export const CuratorActivityEntry = z.strictObject({
   kind_id: z.number().int().nullable().describe('The kind the act was about; null where it names none.'),
   kind_name: z.string().nullable().describe('The kind the act was about, by name; null where it names none.'),
   batch: z.strictObject({
-    count: z.number().int().describe('How many places the batch published.'),
+    id: z.uuid().describe("The batch's id: `batchId` reads its own acts."),
+    count: z.number().int().describe('How many places the act was taken on in the one click.'),
     names: z.array(z.string()).describe('The names of the first of them, newest first.'),
   }).nullable().describe(
-    "A batch publish this entry stands for (#956): one curator's run of publications, each under a minute after the one before, five or more; null for a single act.",
+    'A batch this entry stands for (#957): the acts one click made over many places, of one action; null for an act on one place.',
   ),
   region_id: z.number().int().nullable(),
   region_name: z.string().nullable(),
@@ -494,7 +495,7 @@ export const CuratorActivityEntry = z.strictObject({
 export type CuratorActivityEntry = z.infer<typeof CuratorActivityEntry>;
 
 export const CuratorActivity = z.strictObject({
-  activity: z.array(CuratorActivityEntry).describe('Newest first, a batch publish as one entry.'),
+  activity: z.array(CuratorActivityEntry).describe('Newest first, a batch as one entry.'),
   total: z.number().int().describe('How many entries the filters keep, a batch counting once.'),
   counts: z.strictObject({
     againstTheRule: z.number().int().describe('Acts against what the rule decided: a place the rule kept out put back, a place it holds taken out of a kind.'),

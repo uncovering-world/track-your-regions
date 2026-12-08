@@ -119,7 +119,15 @@ export async function getCurationLog(
       p.folded_id,
       f.name as folded_name,
       cl.kind_id,
-      ${actKindNameSql('cl')} AS kind_name
+      ${actKindNameSql('cl')} AS kind_name,
+      cl.batch_id,
+      -- How many places the click took the act on (#957), counted whatever the caller's scope.
+      -- The places of the act's click, not its acts: one place refused in two kinds
+      -- is put back by two acts (#1264). A click on this place alone says nothing.
+      CASE WHEN cl.batch_id IS NOT NULL THEN NULLIF((
+        SELECT count(DISTINCT b.experience_id) FROM experience_curation_log b
+         WHERE b.batch_id = cl.batch_id AND b.action = cl.action
+      ), 1) END AS batch_size
     FROM log_places p
     JOIN experience_curation_log cl ON cl.experience_id = p.id
     LEFT JOIN experiences f ON f.id = p.folded_id
@@ -151,11 +159,13 @@ export async function getCurationLog(
     folded_name: row.folded_name,
     kind_id: row.kind_id,
     kind_name: row.kind_name,
+    batch: row.batch_id && row.batch_size ? { id: row.batch_id, count: Number(row.batch_size) } : null,
   }));
 }
 
 /** One row of the log read, as the driver hands it over. */
-type CurationLogRow = Pick<ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at' | 'kind_id'> & {
+type CurationLogRow = Pick<ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at' | 'kind_id' | 'batch_id'> & {
+  batch_size: string | null;
   region_name: RegionsRow['name'] | null;
   curator_name: UsersRow['display_name'];
   folded_id: ExperiencesRow['id'] | null;

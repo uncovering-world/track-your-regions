@@ -7097,6 +7097,15 @@
               "maxLength": 100,
               "pattern": "^[^\\u0000]*$"
             }
+          },
+          {
+            "in": "query",
+            "name": "batchId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
           }
         ],
         "responses": {
@@ -7265,6 +7274,15 @@
               "minLength": 2,
               "maxLength": 100,
               "pattern": "^[^\\u0000]*$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "batchId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             }
           },
           {
@@ -25567,7 +25585,7 @@
             "items": {
               "$ref": "#/components/schemas/CuratorActivityEntry"
             },
-            "description": "Newest first, a batch publish as one entry."
+            "description": "Newest first, a batch as one entry."
           },
           "total": {
             "type": "integer",
@@ -25865,6 +25883,35 @@
               "string",
               "null"
             ]
+          },
+          "batch": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "How many places the one click took this act on, this one included."
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The batch the act was one of (#957): one click over many places; null for an act on this place alone."
           }
         },
         "required": [
@@ -25878,7 +25925,8 @@
           "folded_id",
           "folded_name",
           "kind_id",
-          "kind_name"
+          "kind_name",
+          "batch"
         ],
         "additionalProperties": false,
         "description": "One act of the object's curation log."
@@ -25891,7 +25939,7 @@
             "items": {
               "$ref": "#/components/schemas/CuratorActivityEntry"
             },
-            "description": "Newest first, a batch publish as one entry."
+            "description": "Newest first, a batch as one entry."
           },
           "total": {
             "type": "integer",
@@ -26104,11 +26152,17 @@
               {
                 "type": "object",
                 "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "The batch's id: `batchId` reads its own acts."
+                  },
                   "count": {
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991,
-                    "description": "How many places the batch published."
+                    "description": "How many places the act was taken on in the one click."
                   },
                   "names": {
                     "type": "array",
@@ -26119,6 +26173,7 @@
                   }
                 },
                 "required": [
+                  "id",
                   "count",
                   "names"
                 ],
@@ -26128,7 +26183,7 @@
                 "type": "null"
               }
             ],
-            "description": "A batch publish this entry stands for (#956): one curator's run of publications, each under a minute after the one before, five or more; null for a single act."
+            "description": "A batch this entry stands for (#957): the acts one click made over many places, of one action; null for an act on one place."
           },
           "region_id": {
             "anyOf": [
