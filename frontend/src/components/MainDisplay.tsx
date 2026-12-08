@@ -9,6 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useAppAddress } from '../hooks/useAppAddress';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ExperienceProvider, useExperienceContext } from '../hooks/useExperienceContext';
+import { RegionCreditLine } from './shared/ViewCreditLine';
 
 // Notify App.tsx about exploration mode changes
 let onExplorationModeChange: ((exploring: boolean) => void) | null = null;
@@ -26,7 +27,7 @@ function MapPageTitle() {
 }
 
 export function MainDisplay() {
-  const { selectedRegion, worldViews, isLoading } = useNavigation();
+  const { selectedRegion, selectedWorldView, worldViews, isLoading } = useNavigation();
   const { isAuthenticated } = useAuth();
   const { address, go } = useAppAddress();
   const [exploring, setExploring] = useState(false);
@@ -122,6 +123,8 @@ export function MainDisplay() {
                 : 'This is a leaf region with no further subdivisions.'}
             </Typography>
           )}
+          {/* Whose work the region is, its own article where it has one (#2086, ADR-0248). */}
+          {selectedRegion && <RegionCreditLine credit={selectedWorldView?.credit} sourceUrl={selectedRegion.sourceUrl} />}
           {/* Held while the addressed region loads, so its line arriving does not push the map down (#1639). */}
           {!selectedRegion && address?.regionId != null && (
             <Typography variant="body2" aria-hidden>{'\u00a0'}</Typography>

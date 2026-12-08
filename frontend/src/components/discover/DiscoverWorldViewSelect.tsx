@@ -13,6 +13,7 @@
 
 import { Box, MenuItem, Select } from '@mui/material';
 import type { WorldView } from '../../api/worldViews';
+import { ViewCreditLine } from '../shared/ViewCreditLine';
 
 interface DiscoverWorldViewSelectProps {
   /** The world views this page can show (`worldViewsHere`). */
@@ -47,6 +48,8 @@ export function DiscoverWorldViewSelect({ worldViews, selected, loading, onChang
           </MenuItem>
         ))}
       </Select>
+      {/* Whose work the view is, under the picker that offers it (#2086, ADR-0248). */}
+      <ViewCreditLine credit={selected?.credit} />
     </Box>
   );
 }

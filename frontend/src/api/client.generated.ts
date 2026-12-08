@@ -269,6 +269,18 @@ export interface DivisionGeometry {
 }
 
 /**
+ * The credit the view is shown with wherever it is offered or read (ADR-0248); null for a view of our own.
+ */
+export type WorldViewCredit = {
+  /** Whose work the view is taken from, as the licence asks it to be named: "Wikivoyage contributors". */
+  credit: string;
+  /** The licence the work and the view are offered under: "CC BY-SA 4.0". */
+  licence: string;
+  /** The view adapts the work: regrouped, renamed or redrawn in review, its ground assembled from divisions. */
+  adapted: boolean;
+} | null;
+
+/**
  * A way of dividing the world into regions: GADM itself, or a hierarchy built over it.
  */
 export interface WorldView {
@@ -292,6 +304,8 @@ export interface WorldView {
      * @maximum 9007199254740991
      */
   tileVersion: number;
+  /** The credit the view is shown with wherever it is offered or read (ADR-0248); null for a view of our own. */
+  credit: WorldViewCredit;
 }
 
 /**
