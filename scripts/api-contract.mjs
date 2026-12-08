@@ -88,6 +88,7 @@ export const OUTSIDE = {
     service: 'Wikidata', caller: 'curator',
     parameters: () => ({ 'query.wikidataId': 'Q82425', 'query.name': 'Brandenburg Gate', 'query.lat': 52.516272, 'query.lng': 13.377722 }),
   },
+  getExperiencesCommemoratesSearch: { service: 'Wikidata', caller: 'curator', parameters: () => ({ 'query.q': 'Napoleon' }) },
   getExperiencesByIdWebsiteChecks: { service: "the websites a place names", caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getExperiencesByIdPictureClasses: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getExperiencesByIdNearbyPictures: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
