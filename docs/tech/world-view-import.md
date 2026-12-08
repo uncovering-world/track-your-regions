@@ -365,6 +365,7 @@ backend/src/services/wikivoyageExtract/
 ├── sections.ts           — An article's sections, read from its wikitext
 ├── fetcher.ts            — WikivoyageFetcher: one region's live page, for the AI review of its children
 ├── parser.ts             — Pure wikitext parsing (Regionlist, map images, bullet links)
+├── htmlEntities.ts       — A region name as a traveller reads it: references decoded, direction marks dropped
 ├── treeBuilder.ts        — Recursive tree builder over the copy + parser
 ├── wikidataEnricher.ts   — Wikidata IDs from the copy onto the tree
 └── index.ts              — Service entry: start/status/cancel + full pipeline
@@ -386,7 +387,7 @@ All parsing logic is in `parser.ts` as pure functions:
 | Function | Purpose |
 |----------|---------|
 | `findRegionsSection(sections)` | Find "Regions" section index from section list |
-| `extractAllWikilinks(text)` | Extract all `[[Target]]` links, skip namespace links |
+| `extractAllWikilinks(text)` | Extract all `[[Target]]` links, skip namespace links; a section link `[[#Greater Newcastle]]` names its section's title |
 | `parseRegionlist(wikitext)` | Parse `{{Regionlist}}` → mapImage + regions + extraLinks |
 | `extractFileMapImage(wikitext)` | Three-pass map image detection (strong → weak → SVG fallback) |
 | `extractImageCandidates(wikitext)` | Collect up to 15 plausible map candidates |
@@ -441,7 +442,10 @@ Wikivoyage `{{Regionlist}}` templates sometimes list sub-regions that don't have
    - **Conjunctions** (`[[France]] and [[Monaco]]`, `[[A]], [[B]]`, `[[A]] / [[B]]`) — grouping nodes whose children are the linked pages
    - **Possessive** (`[[Russia]]'s [[North Caucasus]]`) — single link to the last page (qualifier is context only)
    - **Parenthetical** (`[[Falster]] ([[Gedser]], ...)`, `[[Apulia]] ([[Italian]]: Puglia)`) — single link to the first page (parenthetical links are context/cities, not sub-regions)
-3. **Red links** (`[[wikilink]]` to a non-existent page) — the editor intended to create an article but hasn't yet. These are **individually skipped** at build time when `build_tree()` returns `"missing"`.
+3. **Section links** (`[[#Greater Newcastle]]` on Hunter) — a region described on its parent's own page. The name is the section's title, without the `#`, and the region is a leaf of its parent with no page of its own, so no source (`RegionEntry.section`): its title is never followed, since it may name another article, as Kef's disambiguation would under Saharan Tunisia; no reader of a region's source (the point matcher, the review markers, the children review) takes the parent's page for its own; and it takes no Wikidata item, since the title's redirect leads to the parent's. A section link among several names, piped or not, reads without its `#` too; in a bullet list, which carries no flag, the title is followed as a link.
+4. **Red links** (`[[wikilink]]` to a non-existent page) — the editor intended to create an article but hasn't yet. These are **individually skipped** at build time when `build_tree()` returns `"missing"`.
+
+A name is stored as a traveller reads it (`readableName`, `htmlEntities.ts`): its HTML character references are decoded, so `Abitibi-T&eacute;miscamingue` is Abitibi-Témiscamingue, linked, plain or a map shape's title, and its direction marks go, as the U+200E after Rheingau in Hesse's list; a reference it cannot read stays as written.
 
 The script handles each type independently: grouping nodes are always processed (their children are the linked items), and red links are individually dropped without affecting valid siblings. This means a Regionlist with 10 entries where 2 are red links will produce 8 children, not 0.
 
@@ -621,6 +625,7 @@ backend/src/services/wikivoyageExtract/
 ├── sections.ts           — An article's sections, read from its wikitext
 ├── fetcher.ts            — WikivoyageFetcher: one region's live page, for the AI review of its children
 ├── parser.ts             — Pure wikitext parsing (Regionlist, map images, bullet links)
+├── htmlEntities.ts       — A region name as a traveller reads it: references decoded, direction marks dropped
 ├── treeBuilder.ts        — Recursive tree builder over the copy + parser
 ├── wikidataEnricher.ts   — Wikidata IDs from the copy onto the tree
 └── index.ts              — Service entry: start/status/cancel + full pipeline
