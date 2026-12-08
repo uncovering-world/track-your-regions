@@ -4,7 +4,7 @@
  * A curator answers the place's standing here, through its own endpoint
  * (`setExperienceStanding`): a gone place still stands, its end is another
  * day or word, or a standing place no longer stands. Each act asks its reason
- * from a pop-up list (#863), and the curator's dates are kept: a later run
+ * from a pop-up list (#863) and is recorded by a button that says so (#2676), and the curator's dates are kept: a later run
  * that reads other dates asks first, on the review page.
  */
 
@@ -20,12 +20,15 @@ import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
-import { ReasonMenu } from './ReasonMenu';
+import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from './DayChoice';
 import { standingRows } from './periodWords';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
+/** A reason the end form offers: a correction's where the place is gone already, else a *gone*'s. */
+type EndReason = (typeof PERIOD_CORRECTION_REASON_CODES)[number] | (typeof GONE_REASON_CODES)[number];
+
 export const PLACE_ENDING_CHOICES = PLACE_ENDINGS.filter((ending): ending is PlaceEndingChoice => ending !== MEMBERSHIP_ENDING);
 
 /** The "How it ended" pop-up list: the place's endings, and none known (''). */
@@ -60,6 +63,7 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
   const [pick, setPick] = useState<DayPick>('other');
   const [typed, setTyped] = useState(NOTHING_TYPED);
   const [ending, setEnding] = useState<PlaceEndingChoice | ''>('');
+  const [why, setWhy] = useState<PickedReason<EndReason> | null>(null);
 
   const answer = useMutation({
     mutationFn: (body: Parameters<typeof setExperienceStanding>[1]) => setExperienceStanding(experienceId, body),
@@ -84,6 +88,7 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
     setPick(offer ? 'source' : 'other');
     setTyped(NOTHING_TYPED);
     setEnding(data.gone && last?.ending && last.ending !== MEMBERSHIP_ENDING ? last.ending as PlaceEndingChoice : '');
+    setWhy(null);
     setEditing(true);
   };
 
@@ -121,10 +126,10 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
       <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
         {data.gone ? (
           <>
-            <ReasonMenu
+            <ReasonedButton
               label="It still stands" heading="Why?" reasons={STANDS_REASON_CODES} size="small"
               disabled={answer.isPending}
-              onChoose={(reasonCode, note) => answer.mutate({ ...base, answer: 'stands', reasonCode, ...(note ? { note } : {}) })}
+              onRecord={(reasonCode, note) => answer.mutate({ ...base, answer: 'stands', reasonCode, ...(note ? { note } : {}) })}
             />
             <Button size="small" variant="text" onClick={openEnd}>Change the end…</Button>
           </>
@@ -143,6 +148,11 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
               pick={pick} onPick={setPick} typed={typed} onType={setTyped} withEra
             />
             <EndingChoice value={ending} onChange={setEnding} />
+            <ReasonPick
+              label={data.gone ? 'Why does it differ from the source?' : 'Why?'}
+              reasons={data.gone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES}
+              value={why} onChange={setWhy} disabled={answer.isPending}
+            />
             <Typography variant="caption" color="text.secondary">
               Your date stays. A later run that reads otherwise asks you first.
             </Typography>
@@ -151,16 +161,15 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setEditing(false)}>Cancel</Button>
-          <ReasonMenu
-            label="Save" variant="contained"
-            heading={data.gone ? 'Why does it differ from the source?' : 'Why?'}
-            reasons={data.gone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES}
-            disabled={answer.isPending || until === undefined}
-            onChoose={(reasonCode, note) => answer.mutate({
-              ...base, answer: 'gone', reasonCode, ...(note ? { note } : {}),
+          <Button
+            variant="contained" disabled={answer.isPending || until === undefined || !why}
+            onClick={() => why && answer.mutate({
+              ...base, answer: 'gone', reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}),
               until: until ?? null, ending: ending === '' ? null : ending,
             })}
-          />
+          >
+            Save
+          </Button>
         </DialogActions>
       </Dialog>
     </>

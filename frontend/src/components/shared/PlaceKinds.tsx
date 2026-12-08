@@ -33,7 +33,7 @@ import { displayNameOf } from '../../utils/displayName';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PlaceKindAdd } from './PlaceKindAdd';
-import { ReasonMenu } from './ReasonMenu';
+import { ReasonedButton } from './ReasonPick';
 import { ADDITION_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { aroundLabel } from '../curation/crowding/crowdingWords';
 import { crowdedPlaceUrl } from '../../utils/appUrl';
@@ -161,24 +161,24 @@ function KindRow({ experienceId, kind, onlyOffered, regionId, unsavedEdits }: {
           </Button>
         )}
         {kind.canAnswer && kind.state === 'offered' && (
-          <ReasonMenu
+          <ReasonedButton
             label="Take out"
             reasons={REFUSAL_REASON_CODES}
             size="small"
             color="error"
             heading={takeOutLoses(kind, onlyOffered)}
             disabled={takeOut.isPending}
-            onChoose={(reasonCode, note) => takeOut.mutate({ reasonCode, note })}
+            onRecord={(reasonCode, note) => takeOut.mutate({ reasonCode, note })}
           />
         )}
         {kind.canAnswer && keptOut && (
-          <ReasonMenu
+          <ReasonedButton
             label="Put back"
             reasons={ADDITION_REASON_CODES}
             size="small"
             color="primary"
             disabled={putBack.isPending}
-            onChoose={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
+            onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
           />
         )}
       </Stack>

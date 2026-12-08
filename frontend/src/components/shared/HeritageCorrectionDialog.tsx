@@ -23,7 +23,7 @@ import { HERITAGE_CRITERIA } from '@tyr/shared/heritage';
 import { correctPlaceHeritage, type HeritageCorrected, type HeritageRecord } from '../../api/heritage';
 import { monthNames } from '../../utils/dateFormat';
 import { unescoCriterion } from '../../utils/unescoCriteria';
-import { ReasonMenu } from './ReasonMenu';
+import { ReasonPick, type PickedReason } from './ReasonPick';
 import { correctionOf, emptyStay, formOf, type HeritageForm, type StayRow, type TypedDay } from './heritageForm';
 
 /** The reasons, in this dialog's words: the codes a query groups by stay the shared ones. */
@@ -140,6 +140,7 @@ export function HeritageCorrectionDialog({ experienceId, record, regionId, onClo
   // The record as the dialog opened on it: a refetch while it is open must not turn an untouched fact into a change.
   const [opened] = useState(record);
   const [form, setForm] = useState<HeritageForm>(() => formOf(opened));
+  const [why, setWhy] = useState<PickedReason<(typeof HERITAGE_CORRECTION_REASON_CODES)[number]> | null>(null);
   const { changes, errors } = correctionOf(form, opened);
   const blocked = errors.area !== undefined || errors.criteria !== undefined || Object.keys(errors.stays).length > 0;
   const nothing = Object.keys(changes).length === 0;
@@ -176,19 +177,22 @@ export function HeritageCorrectionDialog({ experienceId, record, regionId, onClo
           onChange={(e) => setForm({ ...form, area: e.target.value })}
         />
         <StayRows rows={form.stays} errors={errors.stays} disabled={saving} onChange={(stays) => setForm({ ...form, stays })} />
+        <Box sx={{ mt: 2 }}>
+          <ReasonPick
+            label="Why does it differ from UNESCO’s data?" reasons={HERITAGE_CORRECTION_REASON_CODES}
+            words={HERITAGE_CORRECTION_WORDS} value={why} onChange={setWhy} disabled={saving}
+          />
+        </Box>
         {save.error && <Alert severity="error" sx={{ mt: 1 }}>{save.error.message}</Alert>}
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} disabled={saving}>Cancel</Button>
-        <ReasonMenu
-          label="Save"
-          heading="Why does it differ from UNESCO’s data?"
-          reasons={HERITAGE_CORRECTION_REASON_CODES}
-          words={HERITAGE_CORRECTION_WORDS}
-          color="primary"
-          disabled={blocked || nothing || save.isPending}
-          onChoose={(reasonCode, note) => save.mutate({ reasonCode, note })}
-        />
+        <Button
+          variant="contained" disabled={blocked || nothing || !why || save.isPending}
+          onClick={() => why && save.mutate({ reasonCode: why.reasonCode, note: why.note })}
+        >
+          Save
+        </Button>
       </DialogActions>
     </Dialog>
   );

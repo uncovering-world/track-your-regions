@@ -5,7 +5,8 @@
  * [Remove]. A closure or a season enters on the review page, from a proposal
  * a curator confirmed (ADR-0217 decision 13), so the section shows nothing
  * where the place holds neither. Each act asks its reason from a pop-up list
- * (#863).
+ * (#863), and a button that says what it records records it (#2676): a
+ * correction's reason is a field of its form, saved with one *Save*.
  */
 
 import { useState } from 'react';
@@ -23,7 +24,7 @@ import {
 } from '../../api/closures';
 import { queryKeys } from '../../api/queryKeys';
 import { formatDay } from '../../utils/dateFormat';
-import { ReasonMenu } from './ReasonMenu';
+import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from './ClosureFields';
 import { closureAheadLabel, closureLabel, seasonLabel } from './closureWords';
 
@@ -119,8 +120,8 @@ export function ClosuresSection({ experienceId, regionId, onAnswered }: Props) {
             >
               Correct…
             </Button>
-            <ReasonMenu label="Remove" heading="Why?" reasons={SEASON_REMOVE_REASON_CODES} size="small" variant="text" disabled={busy}
-              onChoose={(reasonCode, note) => {
+            <ReasonedButton label="Remove" heading="Why?" reasons={SEASON_REMOVE_REASON_CODES} size="small" variant="text" disabled={busy}
+              onRecord={(reasonCode, note) => {
                 fresh();
                 seasonAct.mutate({ act: 'remove', seasonId: row.id, reasonCode, ...region, ...(note ? { note } : {}) });
               }} />
@@ -141,6 +142,11 @@ export function ClosuresSection({ experienceId, regionId, onAnswered }: Props) {
 }
 
 type EndReason = (typeof CLOSURE_END_REASON_CODES)[number];
+type ClosureConfirm = (typeof CLOSURE_CONFIRM_REASON_CODES)[number];
+type SeasonConfirm = (typeof SEASON_CONFIRM_REASON_CODES)[number];
+
+/** What a correction's reason answers. */
+const KNOW = 'How do you know?';
 
 /**
  * One closure: in force, with its end and correction; not begun yet ("Closed
@@ -166,9 +172,9 @@ function ClosureLine({ row, busy, onEnd, onCorrect }: {
               Take it off
             </Button>
           ) : (
-            <ReasonMenu<EndReason>
+            <ReasonedButton<EndReason>
               label="End this closure" heading="Why?" size="small" disabled={busy}
-              reasons={CLOSURE_END_REASON_CODES} onChoose={onEnd}
+              reasons={CLOSURE_END_REASON_CODES} onRecord={onEnd}
             />
           )}
           <Button size="small" variant="text" disabled={busy} onClick={onCorrect}>Correct…</Button>
@@ -193,6 +199,7 @@ function ClosureCorrection({ row, busy, error, onClose, onSave }: {
 }) {
   const [why, setWhy] = useState<ClosureReason | ''>(row.why ?? '');
   const [end, setEnd] = useState<PickedEnd>({ year: row.until?.year ?? '', month: row.until?.month ?? '' });
+  const [known, setKnown] = useState<PickedReason<ClosureConfirm> | null>(null);
   return (
     <Dialog open onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Correct the closure</DialogTitle>
@@ -201,16 +208,19 @@ function ClosureCorrection({ row, busy, error, onClose, onSave }: {
           <ClosureReasonField value={why} onChange={setWhy} />
           <ClosureEndFields value={end} onChange={setEnd} />
           <Typography variant="caption" color="text.secondary">Leave the year empty where no end is known.</Typography>
+          <ReasonPick label={KNOW} reasons={CLOSURE_CONFIRM_REASON_CODES} value={known} onChange={setKnown} disabled={busy} />
           {error && <Alert severity="error">Could not change it: {error.message}</Alert>}
         </Stack>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <ReasonMenu label="Save" variant="contained" heading="How do you know?" reasons={CLOSURE_CONFIRM_REASON_CODES} disabled={busy}
-          onChoose={(reasonCode, note) => onSave({
-            act: 'correct', closureId: row.id, why: why === '' ? null : why, until: correctedEnd(row, end), reasonCode,
-            ...(note ? { note } : {}),
-          })} />
+        <Button variant="contained" disabled={busy || !known}
+          onClick={() => known && onSave({
+            act: 'correct', closureId: row.id, why: why === '' ? null : why, until: correctedEnd(row, end),
+            reasonCode: known.reasonCode, ...(known.note ? { note: known.note } : {}),
+          })}>
+          Save
+        </Button>
       </DialogActions>
     </Dialog>
   );
@@ -221,6 +231,7 @@ function SeasonCorrection({ row, busy, error, onClose, onSave }: {
 }) {
   const [months, setMonths] = useState({ from: row.fromMonth, until: row.untilMonth });
   const [shifts, setShifts] = useState(row.shifts);
+  const [known, setKnown] = useState<PickedReason<SeasonConfirm> | null>(null);
   return (
     <Dialog open onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Correct the season</DialogTitle>
@@ -231,17 +242,19 @@ function SeasonCorrection({ row, busy, error, onClose, onSave }: {
             control={<Checkbox size="small" checked={shifts} onChange={(e) => setShifts(e.target.checked)} />}
             label="The months shift from year to year"
           />
+          <ReasonPick label={KNOW} reasons={SEASON_CONFIRM_REASON_CODES} value={known} onChange={setKnown} disabled={busy} />
           {error && <Alert severity="error">Could not change it: {error.message}</Alert>}
         </Stack>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <ReasonMenu label="Save" variant="contained" heading="How do you know?" reasons={SEASON_CONFIRM_REASON_CODES}
-          disabled={busy || !isSeason(months.from, months.until)}
-          onChoose={(reasonCode, note) => onSave({
-            act: 'correct', seasonId: row.id, fromMonth: months.from, untilMonth: months.until, shifts, reasonCode,
-            ...(note ? { note } : {}),
-          })} />
+        <Button variant="contained" disabled={busy || !known || !isSeason(months.from, months.until)}
+          onClick={() => known && onSave({
+            act: 'correct', seasonId: row.id, fromMonth: months.from, untilMonth: months.until, shifts,
+            reasonCode: known.reasonCode, ...(known.note ? { note: known.note } : {}),
+          })}>
+          Save
+        </Button>
       </DialogActions>
     </Dialog>
   );

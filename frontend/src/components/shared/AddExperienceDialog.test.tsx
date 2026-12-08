@@ -66,10 +66,11 @@ function fillMinaret() {
   pickCreate();
 }
 
-/** Create, saying why from the list the button opens (#863): the rule missed it. */
+/** Create, saying why from the list the button opens (#863): the rule missed it, then the button that says so (#2676). */
 function pickCreate() {
   fireEvent.click(screen.getByRole('button', { name: 'Create Experience' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Create Experience: the rule missed it' }));
 }
 
 /** The same, once the button is there to find. */
@@ -113,7 +114,10 @@ describe('AddExperienceDialog create', () => {
     expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['The rule missed it', 'Other…']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     fireEvent.change(screen.getByLabelText('A few words'), { target: { value: 'a minaret no rule reads' } });
-    fireEvent.click(within(screen.getByRole('dialog', { name: 'Create Experience' })).getByRole('button', { name: 'Create Experience' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Create Experience' })).getByRole('button', { name: 'Done' }));
+    // A pick only chooses (#2676): the button that names the act records it.
+    expect(mockedCreate).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Create Experience: another reason' }));
 
     await waitFor(() => expect(mockedCreate).toHaveBeenCalledTimes(1));
     expect(mockedCreate.mock.calls[0][0]).toMatchObject({ reasonCode: 'other', note: 'a minaret no rule reads', regionId: 5 });
@@ -640,6 +644,8 @@ describe('adding an existing place to the region', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
     expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['The rule missed it', 'Other…']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    expect(mockedAssign).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Add: the rule missed it' }));
 
     await waitFor(() => expect(mockedAssign).toHaveBeenCalledWith(3218, { regionId: 5, reasonCode: 'missing-from-rule' }));
   });

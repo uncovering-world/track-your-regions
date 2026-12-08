@@ -191,8 +191,9 @@ export type CurationReasonCode = (typeof CURATION_REASON_CODES)[number];
 
 /**
  * Each reason in a curator's words, as a line of the chooser offers it
- * (`ReasonMenu` in the web app): a few words read at a glance, since one click
- * on the line is the whole act.
+ * (`useReasonList` in the web app's `reasonList.tsx`): a few words read at a
+ * glance, since they also end the label of the button that records the act
+ * (*Reject: wrong place*).
  */
 export const CURATION_REASON_WORDS = {
   'not-this-kind': 'Not this kind of place',

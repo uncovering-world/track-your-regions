@@ -8,7 +8,7 @@
  * card's other buttons: "Keep it out ▾" opens the list, and once a reason is
  * picked it reads [Keep it out: gone or not built][▾], its main part the one
  * that records and the ▾ the way to pick again. The list and its "Other…"
- * words are `ReasonMenu`'s (`useReasonList`).
+ * words are `useReasonList`'s (`reasonList.tsx`).
  */
 
 import { useState, type ReactNode } from 'react';
@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CURATION_REASON_WORDS, type CurationReasonCode } from '@tyr/shared/curationLog';
-import { reasonWords, useReasonList } from './ReasonMenu';
+import { reasonWords, useReasonList } from './reasonList';
 import { AnswerSpinner, usePressedAnswer } from './AnswerButton';
 
 /** A reason as picked: the code, and the curator's words where "Other…" was picked. */

@@ -103,6 +103,9 @@ describe("a place's kinds on its curation dialog", () => {
       'Other…',
     ]);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Nothing to see' }));
+    // A pick only chooses (#2676): the button that names the act records it.
+    expect(mockedKeepOut).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Take out: nothing to see' }));
 
     // The region the curator has open goes with the act, for its log entry.
     await waitFor(() => expect(mockedKeepOut).toHaveBeenCalledWith(13761, {
@@ -118,7 +121,9 @@ describe("a place's kinds on its curation dialog", () => {
     fireEvent.click((await screen.findAllByRole('button', { name: 'Take out' }))[0]);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     fireEvent.change(screen.getByLabelText('A few words'), { target: { value: 'Not a must: only the podium is left' } });
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Take out' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Done' }));
+    expect(mockedKeepOut).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Take out: another reason' }));
 
     await waitFor(() => expect(mockedKeepOut).toHaveBeenCalledWith(13761, {
       membershipId: 5039, reasonCode: 'other', note: 'Not a must: only the podium is left', regionId: 5,
@@ -145,6 +150,7 @@ describe("a place's kinds on its curation dialog", () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Take out' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Gone or not built' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Take out: gone or not built' }));
 
     await waitFor(() => expect(mockedKeepOut).toHaveBeenCalled());
     expect(mockedKeepOut.mock.calls[0][1].regionId).toBeUndefined();
@@ -162,6 +168,8 @@ describe("a place's kinds on its curation dialog", () => {
     expect(screen.getByText('“Not a must: only the podium is left”')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    expect(mockedPutBack).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Put back: the rule missed it' }));
     await waitFor(() => expect(mockedPutBack).toHaveBeenCalledWith(13761, {
       decision: 'override', membershipId: 5039, reasonCode: 'missing-from-rule', regionId: 5,
     }));
@@ -212,6 +220,8 @@ describe("a place's kinds on its curation dialog", () => {
       fireEvent.click(screen.getByRole('button', { name: 'Add to Public art' }));
       expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['The rule missed it', 'Other…']);
       fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+      expect(mockedAdd).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Add to Public art: the rule missed it' }));
 
       await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(6285, {
         kindId: 3, type: 'street-art', reasonCode: 'missing-from-rule', regionId: 5,
@@ -227,7 +237,9 @@ describe("a place's kinds on its curation dialog", () => {
       fireEvent.click(screen.getByRole('button', { name: 'Add to Public art' }));
       fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
       fireEvent.change(screen.getByLabelText('A few words'), { target: { value: 'A mile of murals on the Berlin Wall' } });
-      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Add to Public art' }));
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Done' }));
+      expect(mockedAdd).not.toHaveBeenCalled();
+      fireEvent.click(await screen.findByRole('button', { name: 'Add to Public art: another reason' }));
 
       await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(6285, {
         kindId: 3, type: 'street-art', reasonCode: 'other', note: 'A mile of murals on the Berlin Wall', regionId: 5,

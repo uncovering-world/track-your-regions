@@ -8,7 +8,7 @@
  * region under it now reads visited, and the question moves to Provence's
  * row. The tick on France stays, with its trips.
  *
- * A menu button as MUI's `Menu` draws it, as `ReasonMenu` is: the arrow keys
+ * A menu button as MUI's `Menu` draws it, as a reason list is: the arrow keys
  * move between the regions, Enter ticks one and Escape closes the list. Only
  * a region the traveller may tick is offered. The line waits for the regions
  * under France before it asks, so it never asks and then goes.

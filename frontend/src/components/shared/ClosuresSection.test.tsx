@@ -15,7 +15,7 @@ vi.mock('../../api/closures', () => ({
   fetchPlaceClosures: vi.fn(), changePlaceClosure: vi.fn(), changePlaceSeason: vi.fn(),
 }));
 
-import { changePlaceClosure, fetchPlaceClosures } from '../../api/closures';
+import { changePlaceClosure, changePlaceSeason, fetchPlaceClosures } from '../../api/closures';
 import { monthNames } from '../../utils/dateFormat';
 import { ClosuresSection } from './ClosuresSection';
 
@@ -45,6 +45,14 @@ async function show(closures: PlaceClosure[], seasons: PlaceSeason[] = []) {
   await screen.findByText('Closures and seasons');
 }
 
+/** Ends the closure with the first reason its list offers: a pick only chooses, and the button that says so records it (#2676). */
+function endWithFirstReason() {
+  fireEvent.click(screen.getByRole('button', { name: 'End this closure' }));
+  fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
+  expect(mockedChange).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: /^End this closure: / }));
+}
+
 describe('ClosuresSection', () => {
   beforeEach(() => {
     mockedChange.mockReset();
@@ -54,8 +62,7 @@ describe('ClosuresSection', () => {
   it('reads a closure in force with where it was read and who confirmed it, and ends it with a reason', async () => {
     await show([closure({})]);
     expect(screen.getByText(/^Closed until 2027 \(renovation, OpenStreetMap, confirmed by you on /)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'End this closure' }));
-    fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
+    endWithFirstReason();
     await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, { act: 'end', closureId: 31, reasonCode: 'reopened' }));
   });
 
@@ -75,8 +82,12 @@ describe('ClosuresSection', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.mouseDown(within(dialog).getByLabelText('Reason'));
     fireEvent.click(screen.getByRole('option', { name: 'Renovation' }));
+    // The reason is a field of the form, and Save waits for it (#2676).
+    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled();
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'How do you know?' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getAllByRole('option')[0]);
+    expect(mockedChange).not.toHaveBeenCalled();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
-    fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
     await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, expect.objectContaining({
       act: 'correct', closureId: 31, why: 'renovation', until: { year: 2028, month: 12, day: 2 },
     })));
@@ -89,8 +100,7 @@ describe('ClosuresSection', () => {
     } as PlaceSeason;
     await show([closure({})], [verla]);
     mockedChange.mockRejectedValue(new Error('That closure is no longer there. Reload to see it'));
-    fireEvent.click(screen.getByRole('button', { name: 'End this closure' }));
-    fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
+    endWithFirstReason();
     await screen.findByText(/Could not change it: That closure is no longer there/);
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Correct…' })[1]);
@@ -104,12 +114,40 @@ describe('ClosuresSection', () => {
     } as PlaceSeason;
     await show([closure({})], [verla]);
     mockedChange.mockReturnValue(new Promise(() => {}));
-    fireEvent.click(screen.getByRole('button', { name: 'End this closure' }));
-    fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
+    endWithFirstReason();
     await waitFor(() => expect(mockedChange).toHaveBeenCalled());
     await waitFor(() => {
       for (const button of screen.getAllByRole('button', { name: 'Correct…' })) expect((button as HTMLButtonElement).disabled).toBe(true);
     });
+  });
+
+  it("removes Verla's season and corrects its months only from the button that says so (#2676)", async () => {
+    const changeSeason = changePlaceSeason as unknown as ReturnType<typeof vi.fn>;
+    changeSeason.mockReset();
+    changeSeason.mockResolvedValue({ experienceId: 14539 });
+    const verla = {
+      id: 7, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
+      decidedBy: 'A curator', decidedByYou: false, decidedAt: null,
+    } as PlaceSeason;
+    await show([], [verla]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]);
+    expect(changeSeason).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /^Remove: / }));
+    await waitFor(() => expect(changeSeason).toHaveBeenCalledWith(14539, expect.objectContaining({ act: 'remove', seasonId: 7 })));
+
+    changeSeason.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Correct…' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled();
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'How do you know?' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getAllByRole('option')[0]);
+    expect(changeSeason).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(changeSeason).toHaveBeenCalledWith(14539, expect.objectContaining({
+      act: 'correct', seasonId: 7, fromMonth: 5, untilMonth: 9, reasonCode: 'own-website',
+    })));
   });
 
   it('says when the closures could not be read, rather than showing none', async () => {
