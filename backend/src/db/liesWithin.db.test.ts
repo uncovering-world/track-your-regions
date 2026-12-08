@@ -469,6 +469,25 @@ describe('a visit to a place within another', () => {
     expect(seen.counts).toEqual({ [WADDEN]: '1 of 3' });
   });
 
+  it('holds nothing in a component of a site no reader is shown, nor counts it (#2847)', async () => {
+    await place(WADDEN, 'Wadden Sea', 'UNESCO World Heritage Sites', {});
+    await place(DANISH, 'Danish Wadden Sea', '', {});
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+       VALUES ($1::int, $2::int, 10, $2::int || '-001', 'admitted', 'auto', NOW())`,
+      [DANISH, WADDEN],
+    );
+    await view(DANISH, 'outline', box(8.6, 55.3, 0.3));
+    await place(MANDO, 'Mandø By', 'Monuments & memorials', { location: point(8.565, 55.28) });
+    // The kind's rule refuses the site: its component's own line is still
+    // listed, and the site that shows it is shown to nobody.
+    await pool.query(`UPDATE ${MEMBERSHIPS} SET admission = 'refused' WHERE experience_id = $1 AND kind_id IS NOT NULL`, [WADDEN]);
+    await refresh(null);
+    expect((await pairs()).filter(pair => pair.startsWith(`${MANDO}:`))).toEqual([]);
+    await visit(MANDO);
+    expect((await visited()).ids).toEqual([MANDO]);
+  });
+
   it("is never derived from nearness alone: the Children's Peace Monument is in nothing", async () => {
     await place(DOME, 'Hiroshima Peace Memorial (Genbaku Dome)', 'UNESCO World Heritage Sites', {
       location: point(132.4536, 34.3955), boundary: box(132.4536, 34.3955, 0.0001),
