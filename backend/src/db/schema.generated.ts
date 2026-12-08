@@ -1688,6 +1688,9 @@ export interface UserVisitsRow {
   marked_at: Date;
   notes: string | null;
   rating: number | null;
+  former_region_name: string | null;
+  former_change_id: number | null;
+  offered_region_ids: number[] | null;
 }
 
 /** The table `users`. */
@@ -2468,6 +2471,9 @@ export const COLUMN_WIDTHS = {
   user_auth_providers: {
     provider_id: 255,
     provider_email: 255,
+  },
+  user_visits: {
+    former_region_name: 255,
   },
   users: {
     uuid: 36,

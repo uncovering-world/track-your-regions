@@ -441,6 +441,20 @@
    ]
   },
   {
+   "function": "tick_havens",
+   "does": "answers the region of another public world view a tick on each region given moves to when it goes, and writes nothing",
+   "called_by": [
+    "backend/src/db/visitWriter.ts (tickHavens: a region edit and a world view's deletion)"
+   ]
+  },
+  {
+   "function": "tick_offers",
+   "does": "answers the regions a tick moved onto a region is offered, and writes nothing",
+   "called_by": [
+    "backend/src/db/visitWriter.ts (moveTicks)"
+   ]
+  },
+  {
    "function": "regions_hold_same_bricks",
    "does": "answers whether two regions hold the same bricks, and writes nothing",
    "called_by": [
@@ -477,7 +491,7 @@
    "function": "region_bricks",
    "does": "answers the divisions each region given holds, its own members and those of every region under it, and writes nothing",
    "called_by": [
-    "backend/src/db/regionWriter.ts (retireRegions records them on the change; saveDrawnOutline asks whether a region holds any)",
+    "backend/src/db/regionWriter.ts (retireRegions records them on the change; saveDrawnOutline asks whether a region holds any; moveViewTicks reads what a deleted view's ticked regions held)",
     "backend/src/controllers/experience/handPlacements.ts (the card reads what a region holds)"
    ]
   },
@@ -708,13 +722,13 @@
    "table": "user_visits",
    "writer": "db/visitWriter.ts",
    "reader": "db/visits.ts",
-   "when": "a traveller's tick and untick on a place, a work or a region, under /api/users/me; a merge's fold of two places' visits and its undo; a world view's deletion of the ticks on its regions"
+   "when": "a traveller's tick and untick on a place, a work or a region, and their answer to a tick a region edit moved, under /api/users/me; a merge's fold of two places' visits and its undo; a region edit's and a world view's deletion, which move the ticks on the regions they delete"
   },
   {
    "table": "user_visit_trips",
    "writer": "db/visitWriter.ts",
    "reader": "controllers/experience/tripController.ts",
-   "when": "a traveller's trip added, dated, removed or restored under a visit of their own; a merge's copy of the folded visit's trips and its undo"
+   "when": "a traveller's trip added, dated, removed or restored under a visit of their own; a merge's copy of the folded visit's trips and its undo; a region edit's fold of two ticks moved onto one region, and a traveller's answer that copies a moved tick's trips"
   },
   {
    "table": "separated_visit_questions",

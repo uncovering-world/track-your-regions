@@ -9,9 +9,13 @@
 -- visited through its parts' rows (ADR-0199), a place a ticked place lies within through the relation
 -- (ADR-0246). Seeing a work writes the work's row and its venue's (ADR-0199 decision 6). A row on a
 -- region is the region that was clicked, nothing more (ADR-0219 decision 3); a region with neither a
--- division nor an outline takes no tick (region_placeable()), which the writer refuses. Deleting a
--- region that carries a tick is refused by the key, whichever region writer asks (#764); a world
--- view's deletion takes its ticks with it, in the statement that deletes it.
+-- division nor an outline takes no tick (region_placeable()), which the writer refuses. A tick is never
+-- lost when its region goes (ADR-0219 decision 6): the region writer moves it, in the edit's
+-- transaction, to the region that takes the old one's place, plainly where it still counts, and
+-- otherwise as a lighter tick that keeps the name of the region it was on, the change that moved it
+-- and the regions now on that ground, for the traveller to answer ("Tuscany was divided in three.
+-- Which were you in?"). A world view's deletion moves its ticks to another view's region of the same
+-- ground. The key refuses the one delete that would leave a tick nowhere to go.
 -- Writer: db/visitWriter.ts. Reader: db/visits.ts.
 CREATE TABLE IF NOT EXISTS user_visits (
     id            SERIAL CONSTRAINT user_visits_pkey PRIMARY KEY,
@@ -23,10 +27,20 @@ CREATE TABLE IF NOT EXISTS user_visits (
     marked_at     timestamptz NOT NULL DEFAULT now(),
     notes         text,
     rating        integer CONSTRAINT user_visits_rating_check CHECK (rating BETWEEN 1 AND 5),
+    -- A tick a region edit moved and turned lighter: the region it was on ("Tuscany"), the change that
+    -- moved it, and the regions now on that ground, empty where there are none ("Tuscany is no longer
+    -- on this map"). All three empty on every other row, and emptied once the traveller answers.
+    former_region_name varchar(255),
+    former_change_id   integer
+        CONSTRAINT user_visits_former_change_id_fkey REFERENCES region_changes(id) ON DELETE SET NULL,
+    offered_region_ids integer[],
+    CONSTRAINT user_visits_asked_on_a_region CHECK (offered_region_ids IS NULL OR region_id IS NOT NULL),
+    CONSTRAINT user_visits_asked_names_its_region CHECK ((offered_region_ids IS NULL) = (former_region_name IS NULL)),
     CONSTRAINT user_visits_one_referent CHECK (num_nonnulls(experience_id, treasure_id, region_id) = 1)
 );
 COMMENT ON TABLE user_visits IS 'A traveller''s visits, one row per thing met: a place, a work or a region, exactly one (#2653, ADR-0219 decision 1). A whole is read visited through its parts'' rows, never written; a row on a place a merge folded is kept for the undo and never read. Written by db/visitWriter.ts alone; read by db/visits.ts.';
-COMMENT ON COLUMN user_visits.region_id IS 'The region ticked. ON DELETE NO ACTION: a hierarchy edit that would delete a ticked region is refused (#764), and a world view''s deletion removes its ticks in the same statement.';
+COMMENT ON COLUMN user_visits.region_id IS 'The region ticked, or the one a region edit moved the tick to (ADR-0219 decision 6). ON DELETE NO ACTION: the region writer moves every tick before it deletes, so the key refuses only a delete that leaves a tick nowhere to go.';
+COMMENT ON COLUMN user_visits.offered_region_ids IS 'On a tick a region edit moved and turned lighter, the regions now on the ground of the region it was on, which the traveller is asked to choose from; empty where there are none, NULL on every other row.';
 
 -- The key into a work, added here and again on every load, so a database whose works tables were
 -- dropped and created again holds it.
@@ -43,6 +57,8 @@ CREATE INDEX IF NOT EXISTS user_visits_user ON user_visits (user_id);
 CREATE INDEX IF NOT EXISTS user_visits_on_place ON user_visits (experience_id) WHERE experience_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS user_visits_on_work ON user_visits (treasure_id) WHERE treasure_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS user_visits_on_region ON user_visits (region_id) WHERE region_id IS NOT NULL;
+-- The moved ticks a traveller is asked about.
+CREATE INDEX IF NOT EXISTS user_visits_asked ON user_visits (user_id) WHERE offered_region_ids IS NOT NULL;
 
 -- A visit's trips (ADR-0202, ADR-0219 decision 2): each a time the traveller was there, with a date
 -- known to a day, a month, a year or not at all. Which of the three are set is the precision; all
@@ -206,3 +222,79 @@ BEGIN
 END;
 $$;
 COMMENT ON FUNCTION trip_misfit(integer, integer, integer, integer) IS 'Why a trip on the place, or on a work at the venue of the link, does not fit what stood on its days: place, link or closed; NULL where it fits (#2653, ADR-0225 decisions 41 and 43).';
+
+-- Where a tick goes when its region does (ADR-0219 decisions 4 and 6, #2653). The region writer moves
+-- every tick on a region an edit deletes to S, the region that takes its place in the view; where S
+-- no longer says what the tick said, or the edit leaves no S, to a region of another world view that
+-- holds the same ground; and where nothing holds it, the edit is refused. A tick turned lighter is
+-- offered the regions now on its old ground. Asked by db/visitWriter.ts inside the edit's transaction,
+-- before the regions go.
+
+-- Class (c): for each of `regions`, the one region of another public world view, never `leaving_view`,
+-- that a tick on it moves to: of the covering regions of each view (covering_regions()), one holding
+-- the same bricks first, then the one of least ground, so the tick keeps as much of what it said as
+-- any view can, then a leaf, then the earliest view. `same` says the two hold the same bricks and
+-- `counted` that the haven is a leaf of its view. The Wikivoyage Tuscany goes to the Administrative
+-- Toscana, same; a Greater London drawn over the division London to the Administrative London, a
+-- leaf; a Tuscany no view holds but in a Central Italy and an Italy to the Central Italy; a
+-- Wikivoyage Oceania whose Australia the Administrative view holds apart from its Oceania nowhere.
+CREATE OR REPLACE FUNCTION tick_havens(regions integer[], leaving_view integer)
+RETURNS TABLE (region_id integer, haven integer, same boolean, counted boolean)
+LANGUAGE sql STABLE AS $$
+  WITH covers AS MATERIALIZED (
+    SELECT c.region_id, c.cover, w.id AS view_id, h.is_leaf
+      FROM world_views w
+     CROSS JOIN LATERAL covering_regions(regions, w.id) c
+      JOIN regions h ON h.id = c.cover
+     WHERE w.id <> leaving_view AND w.is_public),
+  ground AS MATERIALIZED (
+    SELECT b.region_id AS cover, sum(b.km2) AS km2
+      FROM region_bricks(ARRAY(SELECT DISTINCT c.cover FROM covers c)) b GROUP BY b.region_id),
+  judged AS MATERIALIZED (
+    SELECT c.*, regions_hold_same_bricks(c.region_id, c.cover) AS same, g.km2
+      FROM covers c JOIN ground g ON g.cover = c.cover)
+  SELECT DISTINCT ON (j.region_id) j.region_id, j.cover, j.same, j.is_leaf
+    FROM judged j
+   ORDER BY j.region_id, j.same DESC, j.km2, j.is_leaf DESC, j.view_id, j.cover
+$$;
+COMMENT ON FUNCTION tick_havens(integer[], integer) IS 'For each region given, the region of another public world view a tick on it moves to when it goes: same bricks first, then the least ground, then a leaf, then the earliest view (ADR-0219 decisions 4 and 6).';
+
+-- Class (c): the regions a tick moved onto `region` is offered, its old ground being the divisions
+-- `divisions` (the bricks of the region it was on): the highest regions under `region` all of whose
+-- bricks lie on that ground, each a division of it or one under one, in name order. Tuscany split
+-- into Metropolitan Florence, Siena and Maremma under Central Italy offers the three, and Umbria
+-- beside them none; a Tuscany whose land went with it offers nothing ("Tuscany is no longer on this
+-- map"). A region it was on that held no division offers every region under `region` a tick may be
+-- made on, as they stand. None of `leaving`, the regions the same edit deletes.
+CREATE OR REPLACE FUNCTION tick_offers(region integer, divisions integer[], leaving integer[])
+RETURNS integer[]
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE below (id, depth) AS (
+    SELECT c.id, 1 FROM regions c WHERE c.parent_region_id = region AND NOT c.id = ANY(leaving)
+    UNION ALL
+    SELECT c.id, below.depth + 1 FROM below JOIN regions c ON c.parent_region_id = below.id
+     WHERE NOT c.id = ANY(leaving) AND below.depth < 32),
+  bricks AS MATERIALIZED (
+    SELECT b.region_id, b.division_id FROM region_bricks(ARRAY(SELECT below.id FROM below)) b),
+  brick_up (region_id, division_id, ancestor, depth) AS (
+    SELECT b.region_id, b.division_id, b.division_id, 0 FROM bricks b
+    UNION ALL
+    SELECT u.region_id, u.division_id, d.parent_id, u.depth + 1
+      FROM brick_up u JOIN administrative_divisions d ON d.id = u.ancestor
+     WHERE d.parent_id IS NOT NULL AND u.depth < 16),
+  on_ground AS MATERIALIZED (
+    SELECT b.region_id FROM bricks b
+     GROUP BY b.region_id
+    HAVING bool_and(EXISTS (SELECT 1 FROM brick_up u
+                             WHERE u.region_id = b.region_id AND u.division_id = b.division_id
+                               AND u.ancestor = ANY(divisions)))),
+  offered AS (
+    SELECT g.region_id AS id FROM on_ground g JOIN regions r ON r.id = g.region_id
+     WHERE r.parent_region_id NOT IN (SELECT o.region_id FROM on_ground o)
+    UNION
+    SELECT c.id FROM regions c
+     WHERE cardinality(divisions) = 0 AND c.parent_region_id = region AND NOT c.id = ANY(leaving)
+       AND region_placeable(c.id))
+  SELECT ARRAY(SELECT o.id FROM offered o JOIN regions r ON r.id = o.id ORDER BY r.name, r.id)
+$$;
+COMMENT ON FUNCTION tick_offers(integer, integer[], integer[]) IS 'The regions a tick moved onto the region given is offered: the highest ones under it lying on its old ground, or, where that ground held no division, every region under it that takes a tick (ADR-0219 decision 6).';
