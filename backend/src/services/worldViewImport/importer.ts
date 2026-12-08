@@ -88,6 +88,12 @@ export interface ImportTreeOptions {
   source?: string;       // default: 'File upload'
   description?: string;  // default: auto-generated from region count
   sourceDumpDate?: string;  // YYYY-MM-DD of the English Wikivoyage copy the tree was read from (#2089)
+  /**
+   * Whose work the tree is and its licence, where the licence asks for a
+   * credit (`@tyr/shared/viewCredits`, ADR-0248). The view it makes is an
+   * adaptation of it: reviewed, regrouped and drawn from divisions.
+   */
+  credit?: { credit: string; licence: string };
 }
 
 /**
@@ -127,9 +133,10 @@ export async function importTree(
     const description = options.description ??
       `Imported region hierarchy (${progress.totalRegions} regions)`;
     const wvResult = await client.query(
-      `INSERT INTO world_views (name, source, source_type, description)
-       VALUES ($1, $2, $3, $4) RETURNING id`,
-      [worldViewName, source, sourceType, description],
+      `INSERT INTO world_views (name, source, source_type, description, source_credit, source_licence, source_adapted)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+      [worldViewName, source, sourceType, description,
+        options.credit?.credit ?? null, options.credit?.licence ?? null, options.credit !== undefined],
     );
     const worldViewId = wvResult.rows[0].id as number;
     progress.worldViewId = worldViewId;

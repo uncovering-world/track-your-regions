@@ -6461,6 +6461,10 @@ ALTER TABLE world_views ADD COLUMN IF NOT EXISTS ground_missing_since timestamp 
 ALTER TABLE world_views ADD COLUMN IF NOT EXISTS is_canon boolean DEFAULT false NOT NULL;
 ALTER TABLE world_views ADD COLUMN IF NOT EXISTS source_credit character varying(255);
 ALTER TABLE world_views ADD COLUMN IF NOT EXISTS source_licence character varying(40);
+-- Whether the view adapts the source it credits (#2086, ADR-0248): a Wikivoyage hierarchy
+-- regrouped, renamed or redrawn in review, its ground assembled from divisions. Only a credited
+-- view is an adaptation (world_views_adapted_credited).
+ALTER TABLE world_views ADD COLUMN IF NOT EXISTS source_adapted boolean DEFAULT false NOT NULL;
 
 -- ---------------------------------------------------------------------------
 -- Constraints on the new columns
@@ -6473,6 +6477,9 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'world_views_credit_pair' AND conrelid = 'world_views'::regclass) THEN
     ALTER TABLE world_views ADD CONSTRAINT world_views_credit_pair CHECK (((source_credit IS NULL) = (source_licence IS NULL)));
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'world_views_adapted_credited' AND conrelid = 'world_views'::regclass) THEN
+    ALTER TABLE world_views ADD CONSTRAINT world_views_adapted_credited CHECK ((NOT source_adapted OR source_credit IS NOT NULL));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'world_views_ground_missing_ok' AND conrelid = 'world_views'::regclass) THEN
     ALTER TABLE world_views ADD CONSTRAINT world_views_ground_missing_ok CHECK (((ground_missing_count >= 0) AND ((ground_missing_count = 0) = (ground_missing_since IS NULL))));

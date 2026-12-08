@@ -19,7 +19,8 @@ const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 function worldViewRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 5, name: 'Travel regions', description: null, source: null,
-    is_default: false, is_public: false, tile_version: 7, ...overrides,
+    is_default: false, is_public: false, tile_version: 7,
+    source_credit: null, source_licence: null, source_adapted: false, ...overrides,
   };
 }
 
@@ -63,6 +64,7 @@ describe('getWorldViews visibility', () => {
 
     expect(res.json).toHaveBeenCalledWith([{
       id: 5, name: 'Travel regions', description: null, source: null, isDefault: true, isPublic: true, tileVersion: 0,
+      credit: null,
     }]);
   });
 });
