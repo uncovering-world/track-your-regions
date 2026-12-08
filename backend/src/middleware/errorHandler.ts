@@ -67,6 +67,16 @@ export function errorHandler(
     return;
   }
 
+  // A body that is not JSON (`express.json()`'s `entity.parse.failed`): the
+  // error holds the raw body and the parser's message quotes it, so neither is
+  // logged nor answered. A body is the caller's own: a password, or the year
+  // of a trip (`docs/security/SECURITY.md` § Personal data).
+  if ('type' in err && err.type === 'entity.parse.failed') {
+    console.error('Error: a request body that is not valid JSON');
+    res.status(400).json({ error: 'The request body is not valid JSON.' });
+    return;
+  }
+
   console.error('Error:', err);
 
   if (err instanceof z.ZodError) {

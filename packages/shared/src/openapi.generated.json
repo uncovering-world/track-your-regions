@@ -4591,6 +4591,115 @@
         }
       }
     },
+    "/api/users/me/past-lists/regions/{regionId}": {
+      "post": {
+        "operationId": "postUsersMePastListsRegionsByRegionId",
+        "summary": "Read a region's list, its count and its kinds' sections as of a past year",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PastRegionListBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PastRegionListResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me/past-lists/region-counts": {
+      "post": {
+        "operationId": "postUsersMePastListsRegionCounts",
+        "summary": "Read one level of a world view's tree counts as of a past year",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PastRegionCountsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionExperienceCounts"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/ai/status": {
       "get": {
         "operationId": "getAiStatus",
@@ -37528,6 +37637,334 @@
         "additionalProperties": false,
         "description": "A work that was at the place and left on a stated day (#2622)."
       },
+      "NotYetExperience": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description_source": {
+            "$ref": "#/components/schemas/DescriptionSource"
+          },
+          "description_adapted": {
+            "type": "boolean",
+            "description": "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149)."
+          },
+          "type": {
+            "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
+          },
+          "leaf_region_names": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043)."
+          },
+          "in_danger": {
+            "type": "boolean"
+          },
+          "danger_since": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The year the site was listed in danger. Null where the listing carries no year."
+          },
+          "longitude": {
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "focus": {
+            "description": "Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them.",
+            "$ref": "#/components/schemas/PlaceFocus"
+          },
+          "kind_name": {
+            "type": "string"
+          },
+          "kind_priority": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The kind's display order, which the list orders by."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceKind"
+            },
+            "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
+          },
+          "location_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "cast_group": {
+            "type": "boolean",
+            "description": "A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown."
+          },
+          "has_parts": {
+            "type": "boolean",
+            "description": "A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120)."
+          },
+          "leaf_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many offered leaves the place has, the N of a whole's \"k of N\" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as \"k of N\" (`cast_group`)."
+          },
+          "treasure_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Offered and published links to works."
+          },
+          "finds_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "is_rejected": {
+            "description": "Only for a curator whose scope reaches the region.",
+            "type": "boolean"
+          },
+          "can_curate": {
+            "description": "Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).",
+            "type": "boolean"
+          },
+          "rejection_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_membership": {
+            "type": "string",
+            "enum": [
+              "present",
+              "former"
+            ]
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not."
+          },
+          "missing_since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_new": {
+            "type": "boolean",
+            "description": "Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529)."
+          },
+          "closure": {
+            "description": "Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649).",
+            "$ref": "#/components/schemas/ClosureMark"
+          },
+          "season": {
+            "description": "Only on a place open in some months of the year (#2649).",
+            "$ref": "#/components/schemas/SeasonMark"
+          },
+          "not_yet": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "A year before the common era is negative."
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "span": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "decade",
+                          "century",
+                          "millennium"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A decade, century or millennium stated by one of its years."
+                  },
+                  "circa": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "span",
+                  "circa"
+                ],
+                "additionalProperties": false,
+                "description": "When the list first named it after the year read, to its precision: Machu Picchu, 1983."
+              }
+            },
+            "required": [
+              "from"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "external_id",
+          "name",
+          "subtitle",
+          "description",
+          "description_source",
+          "description_adapted",
+          "type",
+          "kind_id",
+          "leaf_region_names",
+          "image_url",
+          "image_credit",
+          "in_danger",
+          "danger_since",
+          "longitude",
+          "latitude",
+          "kind_name",
+          "kind_priority",
+          "kinds",
+          "location_count",
+          "cast_group",
+          "has_parts",
+          "leaf_count",
+          "treasure_count",
+          "finds_count",
+          "source_membership",
+          "gone",
+          "missing_since",
+          "is_new",
+          "not_yet"
+        ],
+        "additionalProperties": false,
+        "description": "One place in a kind's section of what a list kept outside the catalogue had not listed yet in the year read (ADR-0217 decision 7): it stood then, and was listed later."
+      },
       "OperationProgressAnswer": {
         "type": "object",
         "properties": {
@@ -38224,6 +38661,172 @@
         ],
         "additionalProperties": false,
         "description": "A password changed: every refresh token revoked, and a new session for this device."
+      },
+      "PastRegionCountsBody": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 9007199254740991,
+            "description": "The year the catalogue is read as of, from 1900 to this year."
+          },
+          "worldViewId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "parentRegionId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "year",
+          "worldViewId"
+        ]
+      },
+      "PastRegionListBody": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 9007199254740991,
+            "description": "The year the catalogue is read as of, from 1900 to this year."
+          },
+          "includeChildren": {
+            "default": true,
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 100,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "year"
+        ]
+      },
+      "PastRegionListResponse": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string"
+              },
+              "world_view_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "world_view_name"
+            ],
+            "additionalProperties": false
+          },
+          "experiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Experience"
+            },
+            "description": "The places that stood and were listed in the year read (ADR-0217 decision 6)."
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many places the list holds in the year read, never a section's."
+          },
+          "noLonger": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoLongerExperience"
+            },
+            "description": "Each kind's section as of the year read: what had stopped standing before it (the Cathedral of Christ the Saviour as of 1980), and what a list kept outside the catalogue had struck off by then (Liverpool as of 2023)."
+          },
+          "crowdedOut": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kindId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "kindId",
+                "type",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "description": "How many places each kind and type crowds out of this list today (ADR-0172): the tail is read as of today."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "curatesRegion": {
+            "description": "Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613).",
+            "type": "boolean"
+          },
+          "notYet": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotYetExperience"
+            },
+            "description": "Each kind's section of what a list kept outside the catalogue listed only after the year read, by kind and then name: Machu Picchu under Peru's World Heritage Sites as of 1980."
+          }
+        },
+        "required": [
+          "region",
+          "experiences",
+          "total",
+          "noLonger",
+          "crowdedOut",
+          "limit",
+          "offset",
+          "notYet"
+        ],
+        "additionalProperties": false,
+        "description": "A page of a region's objects as they stood and were listed in a past year, read by the traveller alone."
       },
       "PendingPoint": {
         "type": "object",

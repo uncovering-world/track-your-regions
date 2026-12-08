@@ -11,6 +11,7 @@
 
 import { defineRoute } from '../api/route.js';
 import { MyAccount, MyPreferences } from '../api/responses/auth.js';
+import { PastRegionListResponse, RegionExperienceCounts } from '../api/responses/experiences.js';
 import {
   ExperienceVisitMarked,
   ExperienceVisitUnmarked,
@@ -73,6 +74,8 @@ import {
   addTripsBodySchema, changeTripsBodySchema, restoreVisitsBodySchema, tripDateBodySchema, tripIdParamSchema,
   workTripBodySchema,
 } from '../types/trips.js';
+import { pastRegionCountsBodySchema, pastRegionListBodySchema } from '../types/pastLists.js';
+import { getPastRegionCounts, getPastRegionList } from '../controllers/experience/pastListController.js';
 
 /** The fields every route here shares: the caller's own data. */
 const OWN = { access: 'signed-in', cache: 'no-store', limiter: authenticatedLimiter } as const;
@@ -304,6 +307,26 @@ export const userRoutes = [
     params: treasureIdParamSchema,
     response: TreasureViewUnmarked,
     handler: unmarkTreasureViewed,
+  }),
+  // The catalogue as of a past year (#2653, ADR-0217 decision 6): a read, sent
+  // as a POST so the year, the traveller's own, travels in the body and never
+  // in an address or a shared cache.
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/past-lists/regions/:regionId',
+    summary: "Read a region's list, its count and its kinds' sections as of a past year",
+    params: regionIdParamSchema,
+    body: pastRegionListBodySchema,
+    scope: ({ params }) => ({ regionId: params.regionId }),
+    response: PastRegionListResponse,
+    handler: getPastRegionList,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/past-lists/region-counts',
+    summary: "Read one level of a world view's tree counts as of a past year",
+    body: pastRegionCountsBodySchema,
+    scope: ({ body }) => ({ worldViewId: body.worldViewId }),
+    response: RegionExperienceCounts,
+    handler: getPastRegionCounts,
   }),
 ];
 

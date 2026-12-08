@@ -12,6 +12,22 @@
  */
 export const FIRST_VISIT_YEAR = 1900;
 
+/**
+ * This year as the server counts it, in UTC: the last year the lists can be
+ * read as of (#2653), so the web never offers one the read refuses. `now`
+ * stands in for the clock in a spec.
+ */
+export const thisListYear = (now = Date.now()): number => new Date(now).getUTCFullYear();
+
+/**
+ * Whether the lists can be read as of `year` (#2653, ADR-0217 decision 6): an
+ * integer from the first year a visit can be recorded in to this year, the
+ * rule the past-list reads hold their body to and the year field takes.
+ */
+export function isListYear(year: number, now = Date.now()): boolean {
+  return Number.isInteger(year) && year >= FIRST_VISIT_YEAR && year <= thisListYear(now);
+}
+
 export const VISITED_STATUSES = ['not_visited', 'visited'] as const;
 export type VisitedStatus = typeof VISITED_STATUSES[number];
 

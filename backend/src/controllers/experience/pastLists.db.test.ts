@@ -1,0 +1,226 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { inTransaction, pool } from '../../db/index.js';
+import { lockExperience } from '../../db/experienceWriter.js';
+import { writeListings, type StoredListing } from '../../db/listingWriter.js';
+import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { stoodAtLevelOnDaysSql, yearDaysSql } from '../../db/readerPredicates.js';
+import { readRegionCounts, readRegionList } from './experienceQueryController.js';
+
+/**
+ * A region's lists as of a past year (#2653, ADR-0217 decisions 6 to 8),
+ * against PostgreSQL, since what stood and was listed on a day is read off
+ * the periods' outer days, which only the database derives. Six places of
+ * the catalogue, placed in one region by hand, each as its source holds it:
+ *
+ * - Liverpool – Maritime Mercantile City, inscribed in 2004 and delisted on
+ *   21 July 2021;
+ * - the Historic Sanctuary of Machu Picchu, inscribed in 1983;
+ * - the Sydney Opera House, which stands from 1973 and was inscribed in 2007;
+ * - Nelson's Pillar in Dublin, which stood from 1809 until it was blown up in
+ *   1966;
+ * - the Cathedral of Christ the Saviour in Moscow, built in 1883, demolished
+ *   in 1931 and rebuilt in 2000;
+ * - the Arch of Reunification in Pyongyang, from 2001 until its demolition in
+ *   2024;
+ * - the Royal Castle in Warsaw, standing until 1944, rebuilt from 1971 and an
+ *   art museum from 1984: as of 1950 and of 1980 it was no art museum yet,
+ *   lost or standing.
+ *
+ * Ids and record ids are the fixture's own. The register's time-008, -009 and
+ * -011 are Liverpool's: listed in 2015 and in 2021, the year of its delisting,
+ * and not in 2022 or today.
+ */
+
+const LIVERPOOL = 9861;
+const MACHU_PICCHU = 9862;
+const OPERA_HOUSE = 9863;
+const NELSON = 9864;
+const SAVIOUR = 9865;
+const ARCH = 9866;
+const CASTLE = 9867;
+const PLACES = [LIVERPOOL, MACHU_PICCHU, OPERA_HOUSE, NELSON, SAVIOUR, ARCH, CASTLE];
+const NAMES: Record<number, string> = {
+  [LIVERPOOL]: 'Liverpool – Maritime Mercantile City (past fixture)',
+  [MACHU_PICCHU]: 'Historic Sanctuary of Machu Picchu (past fixture)',
+  [OPERA_HOUSE]: 'Sydney Opera House (past fixture)',
+  [NELSON]: "Nelson's Pillar (past fixture)",
+  [SAVIOUR]: 'Cathedral of Christ the Saviour (past fixture)',
+  [ARCH]: 'Arch of Reunification (past fixture)',
+  [CASTLE]: 'Royal Castle in Warsaw (past fixture)',
+};
+
+let region = { id: 0, worldViewId: 0, parentId: null as number | null };
+
+const on = (year: number, month: number | null = null, day: number | null = null): SourcedDate =>
+  ({ year, month, day, span: null, circa: false, property: 'P571', statement: null });
+const stood = (from: SourcedDate, until: SourcedDate | null = null): SourcedPeriod =>
+  ({ from, ended: until !== null, until, ending: until ? 'demolished' : null, what: null });
+const listed = (sourceId: number, from: SourcedDate, until: SourcedDate | null = null): StoredListing =>
+  ({ from, ended: until !== null, until, ending: until ? 'delisted' : null, sourceId, decidedBy: null });
+
+/** A source as the fixture needs it: its kind and the shape of the ids it knows a place by. */
+interface Source { id: number; kindId: number; scheme: string }
+
+async function sourceOf(name: string): Promise<Source> {
+  const { rows } = await pool.query<Source>(
+    'SELECT id, kind_id AS "kindId", id_scheme AS scheme FROM experience_sources WHERE name = $1', [name]);
+  return rows[0];
+}
+
+async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+}
+
+/** A place in one kind, published, placed in the region, with its standing, its listings and its standing in the kind. */
+async function seed(
+  id: number, source: Source, periods: SourcedPeriod[], listings: StoredListing[] = [],
+  inKind: SourcedPeriod[] = [],
+) {
+  await pool.query(
+    'INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(10, 50), 4326))', [id, NAMES[id]]);
+  const record = (await pool.query<{ id: number }>(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     VALUES ($1, $2, $3, $4, 'auto', NOW()) RETURNING id`,
+    [id, source.kindId, source.id, source.scheme === 'wikidata' ? `Q${id}001` : `${id}`],
+  )).rows[0].id;
+  await pool.query(
+    `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`, [id, region.id]);
+  await inTransaction(async (client) => {
+    const locked = await lockExperience(client, id);
+    await writePlacePeriods(client, locked!.lock, 'stood', periods, { sourceId: source.id, decidedBy: null });
+    await writePlacePeriods(client, locked!.lock, 'stood', inKind, { sourceId: source.id, decidedBy: null }, source.kindId);
+    await writeListings(client, locked!.lock, record, listings);
+  });
+}
+
+interface Read {
+  list: string[];
+  noLonger: string[];
+  notYet: string[];
+  total: number;
+}
+
+/** The region's list and its sections as of `year`, or today's, narrowed to the fixture's places. */
+async function read(year?: number): Promise<Read> {
+  const { list, notYet } = await readRegionList({
+    regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+  });
+  const ours = (rows: Array<{ id: number }>) => rows.filter(row => PLACES.includes(row.id)).map(row => NAMES[row.id]).sort();
+  return { list: ours(list.experiences), noLonger: ours(list.noLonger), notYet: ours(notYet), total: list.total };
+}
+
+beforeAll(async () => {
+  const { rows } = await pool.query<{ id: number; worldViewId: number; parentId: number | null }>(
+    `SELECT id, world_view_id AS "worldViewId", parent_region_id AS "parentId" FROM regions ORDER BY id LIMIT 1`);
+  region = rows[0];
+});
+
+beforeEach(async () => {
+  await clear();
+  const heritage = await sourceOf('UNESCO World Heritage Sites');
+  const monuments = await sourceOf('Monuments & memorials');
+  const worship = await sourceOf('Places of worship');
+  await seed(LIVERPOOL, heritage, [], [listed(heritage.id, on(2004, 7, 2), on(2021, 7, 21))]);
+  await seed(MACHU_PICCHU, heritage, [], [listed(heritage.id, on(1983, 12, 9))]);
+  await seed(OPERA_HOUSE, heritage, [stood(on(1973, 10, 20))], [listed(heritage.id, on(2007, 6, 28))]);
+  await seed(NELSON, monuments, [stood(on(1809), on(1966, 3, 8))]);
+  await seed(SAVIOUR, worship, [stood(on(1883), on(1931, 12, 5)), stood(on(2000))]);
+  await seed(ARCH, monuments, [stood(on(2001), on(2024))]);
+  await seed(CASTLE, await sourceOf('Art Museums'), [stood(on(1598), on(1944)), stood(on(1971))], [], [stood(on(1984))]);
+});
+
+afterAll(async () => {
+  await clear();
+  await pool.end();
+});
+
+describe("a region's list as of a past year", () => {
+  it('lists Liverpool in 2015 and in 2021, the year it was delisted, and under No longer listed in 2022 and today', async () => {
+    for (const year of [2015, 2021]) {
+      expect((await read(year)).list).toContain(NAMES[LIVERPOOL]);
+    }
+    for (const year of [2022, undefined]) {
+      const answer = await read(year);
+      expect(answer.list).not.toContain(NAMES[LIVERPOOL]);
+      expect(answer.noLonger).toContain(NAMES[LIVERPOOL]);
+    }
+  });
+
+  it('holds Machu Picchu under Not yet listed in 1980, and lists it from 1983', async () => {
+    const in1980 = await read(1980);
+    expect(in1980.notYet).toContain(NAMES[MACHU_PICCHU]);
+    expect(in1980.list).not.toContain(NAMES[MACHU_PICCHU]);
+    expect((await read(1983)).list).toContain(NAMES[MACHU_PICCHU]);
+  });
+
+  it('shows the Sydney Opera House nowhere in 1960, before it stood, and under Not yet listed in 1980', async () => {
+    const in1960 = await read(1960);
+    expect([...in1960.list, ...in1960.noLonger, ...in1960.notYet]).not.toContain(NAMES[OPERA_HOUSE]);
+    expect((await read(1980)).notYet).toContain(NAMES[OPERA_HOUSE]);
+  });
+
+  it("lists Nelson's Pillar in 1960, and holds it under No longer there from 1967", async () => {
+    expect((await read(1960)).list).toContain(NAMES[NELSON]);
+    const in1967 = await read(1967);
+    expect(in1967.list).not.toContain(NAMES[NELSON]);
+    expect(in1967.noLonger).toContain(NAMES[NELSON]);
+  });
+
+  it('holds the Cathedral of Christ the Saviour under No longer there in 1980, and lists it again in 2000', async () => {
+    const in1980 = await read(1980);
+    expect(in1980.list).not.toContain(NAMES[SAVIOUR]);
+    expect(in1980.noLonger).toContain(NAMES[SAVIOUR]);
+    expect((await read(2000)).list).toContain(NAMES[SAVIOUR]);
+  });
+
+  it('lists the Arch of Reunification in 2019, and holds it under No longer there in 2025', async () => {
+    expect((await read(2019)).list).toContain(NAMES[ARCH]);
+    expect((await read(2025)).noLonger).toContain(NAMES[ARCH]);
+  });
+
+  it('shows the Royal Castle in Warsaw nowhere in 1950 or 1980, before it was an art museum, and lists it in 1990', async () => {
+    for (const year of [1950, 1980]) {
+      const answer = await read(year);
+      expect([...answer.list, ...answer.noLonger, ...answer.notYet]).not.toContain(NAMES[CASTLE]);
+    }
+    expect((await read(1990)).list).toContain(NAMES[CASTLE]);
+  });
+
+  it('reads 1980 as the year it is: every place the list names then, each section beside it', async () => {
+    expect(await read(1980)).toMatchObject({
+      list: [],
+      noLonger: [NAMES[NELSON], NAMES[SAVIOUR]].sort(),
+      notYet: [NAMES[MACHU_PICCHU], NAMES[LIVERPOOL], NAMES[OPERA_HOUSE]].sort(),
+    });
+  });
+
+  it("counts on the tree what the region's list holds, kind by kind, in every year read", async () => {
+    for (const year of [1960, 1980, 2015, 2022, undefined]) {
+      const { list } = await readRegionList({
+        regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+      });
+      const listedByKind: Record<number, number> = {};
+      for (const row of list.experiences) listedByKind[row.kind_id] = (listedByKind[row.kind_id] ?? 0) + 1;
+      const counts = await readRegionCounts(region.worldViewId, region.parentId ?? undefined, year);
+      expect([year, counts.find(entry => entry.region_id === region.id)?.kind_counts]).toEqual([year, listedByKind]);
+    }
+  });
+});
+
+describe('the standing of a place on a past day', () => {
+  it('answers at the place\'s level as the rule a dated trip is held to, place_stood_within(), for every year and place', async () => {
+    const days = yearDaysSql('y.year');
+    const { rows } = await pool.query<{ id: number; year: number; spelled: boolean; called: boolean }>(
+      `SELECT m.experience_id AS id, y.year,
+              ${stoodAtLevelOnDaysSql('m', 'place', days)} AS spelled,
+              place_stood_within(m.experience_id, ${days.first}, ${days.last}) AS called
+         FROM source_records m
+        CROSS JOIN (VALUES (1808), (1809), (1931), (1932), (1966), (1967), (1972), (1973), (1999), (2000), (2024), (2025)) AS y(year)
+        WHERE m.experience_id = ANY($1::int[]) AND m.kind_id IS NOT NULL`,
+      [PLACES],
+    );
+    expect(rows).toHaveLength(PLACES.length * 12);
+    expect(rows.filter(row => row.spelled !== row.called)).toEqual([]);
+  });
+});

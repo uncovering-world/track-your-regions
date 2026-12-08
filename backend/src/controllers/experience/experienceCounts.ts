@@ -29,15 +29,18 @@
  */
 
 import { MEMBERSHIPS, membershipShownSql } from '../../db/membership.js';
+import { shownOnDaySql, type ReadDays } from '../../db/readerPredicates.js';
 
 /**
  * The memberships a kind's count counts, over a membership alias: shown by
  * the kind, standing in it and listed today (ADR-0217 decision 6). A kind's
  * section is never counted: the United Kingdom's World Heritage count leaves
- * Liverpool out.
+ * Liverpool out. As of past `days`, the same of those days (`shownOnDaySql`),
+ * the list of the date shown: the United Kingdom's count as of 2015 holds
+ * Liverpool.
  */
-export function countedMembershipSql(membership = 'm'): string {
-  return membershipShownSql(membership);
+export function countedMembershipSql(membership = 'm', days?: ReadDays): string {
+  return days ? shownOnDaySql(membership, days) : membershipShownSql(membership);
 }
 
 /** A kind's count: the memberships under `membership`, each once. */

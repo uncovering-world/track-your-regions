@@ -661,8 +661,21 @@ export function shownMembershipSql(experienceExpr: string): string {
             LIMIT 1)`;
 }
 
-/** The order `shownMembershipSql` takes a place's memberships in, over `shown` and its kind `shown_kind`. */
-const SHOWN_ORDER = `(${membershipShownSql('shown')}) DESC, (${membershipOfferedSql('shown')}) DESC, shown_kind.display_priority, shown.kind_id`;
+/**
+ * A membership predicate over an alias: which memberships a read shows, today's
+ * (`membershipShownSql`) unless a read as of a past date names its own
+ * (`shownOnDaySql`, `db/readerPredicates.ts`).
+ */
+export type ShownSql = (alias: string) => string;
+
+/**
+ * The order `shownMembershipSql` takes a place's memberships in, over `shown`
+ * and its kind `shown_kind`: a shown one first, by `shownSql`.
+ */
+function shownOrderSql(shownSql: ShownSql = membershipShownSql): string {
+  return `(${shownSql('shown')}) DESC, (${membershipOfferedSql('shown')}) DESC, shown_kind.display_priority, shown.kind_id`;
+}
+const SHOWN_ORDER = shownOrderSql();
 
 /**
  * The sources of a place's memberships, as an `int[]` in id order: who a
@@ -694,13 +707,13 @@ export function placeSourceIdsSql(experience = 'e'): string {
  * `experience` is the `experiences` alias; `membership` and `kind` the
  * aliases the two joined tables take, so a query that already joins the
  * membership as `m` can name another and a CTE called `m` can stay called
- * `m`.
+ * `m`. `shownSql` is what a read as of a past date shows (`ShownSql`).
  */
-export function rowKindJoinSql(experience = 'e', membership = 'm', kind = 'k'): string {
+export function rowKindJoinSql(experience = 'e', membership = 'm', kind = 'k', shownSql?: ShownSql): string {
   return `LEFT JOIN LATERAL (SELECT shown.* FROM ${MEMBERSHIPS} shown
              JOIN ${KINDS} shown_kind ON shown_kind.id = shown.kind_id
             WHERE shown.experience_id = ${experience}.id
-            ORDER BY ${SHOWN_ORDER}
+            ORDER BY ${shownSql ? shownOrderSql(shownSql) : SHOWN_ORDER}
             LIMIT 1) ${membership} ON true
       LEFT JOIN ${KINDS} ${kind} ON ${kind}.id = ${membership}.kind_id`;
 }
@@ -755,7 +768,8 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * (`membershipShownSql`, ADR-0172), for a list or a map that groups by kind:
  * the church crowded out of Rome's places of worship and offered as a tower
  * is in the towers' group alone. The card and search name every kind, and so
- * does a row of a kind's section, whose place may be shown in no kind.
+ * does a row of a kind's section, whose place may be shown in no kind. A read
+ * as of a past date names what it shows (`shownSql`, `ShownSql`).
  *
  * `withFame` adds each kind's `fame`, the membership's blended fame
  * (`membership_fame.score`, ADR-0172), null where the kind measures none or the
@@ -766,11 +780,11 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * `json` rather than `jsonb`: nothing compares or indexes the array, and on the
  * region list of Europe (661 places) building it as `jsonb` cost 9 ms more.
  */
-export function placeKindsSql(experience = 'e', shownOnly = false, withFame = false): string {
+export function placeKindsSql(experience = 'e', shownOnly = false, withFame = false, shownSql: ShownSql = membershipShownSql): string {
   return `(SELECT COALESCE(${kindsAggregateSql(withFame)}, '[]'::json)
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id = ${experience}.id
-          AND ${shownOnly ? membershipShownSql('pk') : membershipOfferedSql('pk')})`;
+          AND ${shownOnly ? shownSql('pk') : membershipOfferedSql('pk')})`;
 }
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
