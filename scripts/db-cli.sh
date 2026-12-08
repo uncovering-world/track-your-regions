@@ -33,10 +33,6 @@ source "$SCRIPT_DIR/lib/db-env.sh"
 
 GOLDEN_DB_FILE="$PROJECT_ROOT/.golden-db"
 
-# GADM 4.1 world GeoPackage (zipped). Landing page:
-# https://gadm.org/download_world.html . Update here if GADM moves the file.
-GADM_DOWNLOAD_URL="https://geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-gpkg.zip"
-
 # Get golden database name (if set)
 get_golden_db() {
     if [[ -f "$GOLDEN_DB_FILE" ]]; then
@@ -393,31 +389,42 @@ cmd_unmark_golden() {
     echo -e "${GREEN}Removed golden protection from '$golden'.${NC}"
 }
 
-# Download + unzip a GADM gpkg into deployment/. Echoes the resulting path on
-# stdout; all progress goes to stderr so the captured path stays clean.
-download_gadm() {
-    local url="$1"
-    local dest_dir="$PROJECT_ROOT/deployment"
-    local zip="$dest_dir/gadm_410-gpkg.zip"
-    mkdir -p "$dest_dir"
-    echo -e "${BLUE}Downloading GADM from: $url${NC}" >&2
-    if ! curl -fSL --retry 2 -o "$zip" "$url"; then
-        echo -e "${RED}Download failed from: $url${NC}" >&2
+# The dumps directory as the containers see it: DUMPS_DIR from .env, or the
+# directory .env.example suggests where it is empty. It must lie under
+# /app/data, the data directory every container of the stack mounts. Written
+# as node's path.join writes the copy's path, with no doubled or trailing
+# separator, so the path the backend prints is found under it; a . or ..
+# segment is refused, since it could lead out of /app/data. So is the
+# directory the backend serves at /images, where GADM's file would be handed
+# to anyone (the backend refuses it too, links followed: dumpsDir()).
+gadm_dumps_dir() {
+    local dir="${DUMPS_DIR:-/app/data/dumps}"
+    dir=$(printf '%s' "$dir" | tr -s /)
+    dir="${dir%/}"
+    if [[ "$dir" != /app/data/* || "$dir/" == */./* || "$dir/" == */../* || "$dir/" == /app/data/images/* ]]; then
+        echo -e "${RED}DUMPS_DIR is $dir: set it to a directory under /app/data, outside /app/data/images, with no . or .. in it (.env.example).${NC}" >&2
         return 1
     fi
-    echo -e "${BLUE}Unzipping...${NC}" >&2
-    if ! unzip -o "$zip" -d "$dest_dir" >&2; then
-        echo -e "${RED}Unzip failed (not a valid zip?).${NC}" >&2
-        return 1
-    fi
-    rm -f "$zip"
-    local gpkg
-    gpkg="$(find "$dest_dir" -maxdepth 1 -name 'gadm_410*.gpkg' | head -1)"
-    if [[ -z "$gpkg" || ! -s "$gpkg" ]]; then
-        echo -e "${RED}No non-empty gadm_410*.gpkg found after unzip.${NC}" >&2
-        return 1
-    fi
-    echo "$gpkg"
+    echo "$dir"
+}
+
+# The data directory on this machine, mounted at /app/data: DATA_DIR from
+# .env, resolved against the repository as compose resolves it.
+host_data_dir() {
+    local dir="${DATA_DIR:-./data}"
+    [[ "$dir" == /* ]] || dir="$PROJECT_ROOT/${dir#./}"
+    echo "$dir"
+}
+
+# The verified copy of GADM's GeoPackage zip in the dumps directory, fetched
+# first by the dump pipeline's own code where none is there, with or without
+# a terminal (backend/src/scripts/holdGadmCopy.ts, #2075). Echoes its path as
+# the containers see it; progress goes to stderr.
+hold_gadm_copy() {
+    local dumps="$1" active="$2"
+    docker compose run --rm -T --no-deps \
+        -e DB_NAME="$active" -e DUMPS_DIR="$dumps" \
+        backend npx tsx src/scripts/holdGadmCopy.ts | tail -n 1
 }
 
 cmd_load_gadm() {
@@ -461,43 +468,47 @@ cmd_load_gadm() {
 
     echo -e "${BLUE}Loading GADM data into: $active${NC}"
 
-    # Find GADM file
-    local gadm_file=""
-    for path in "$PROJECT_ROOT/deployment/gadm_410.gpkg" "$HOME/gadm_410.gpkg"; do
-        if [[ -f "$path" ]]; then
-            gadm_file="$path"
-            break
-        fi
-    done
-
-    if [[ -z "$gadm_file" ]]; then
-        # Interactive: offer the known URL, then prompt for a custom one.
-        if [[ -t 0 ]]; then
-            echo -e "${YELLOW}GADM file not found in ./deployment/ or ~/.${NC}"
-            echo "GADM's terms (https://gadm.org/license.html): free for non-commercial use;"
-            echo "redistribution, including serving it on a public host, needs GADM's permission."
-            read -r -p "Download it now from the known location? [Y/n]: " ans
-            if [[ ! "$ans" =~ ^[Nn] ]]; then
-                gadm_file="$(download_gadm "$GADM_DOWNLOAD_URL" || true)"
-            fi
-            if [[ -z "$gadm_file" ]]; then
-                read -r -p "Enter a GADM .zip URL (blank to abort): " custom_url
-                if [[ -n "$custom_url" ]]; then
-                    gadm_file="$(download_gadm "$custom_url" || true)"
-                fi
-            fi
-        fi
-        if [[ -z "$gadm_file" ]]; then
-            echo -e "${RED}Error: GADM file not found.${NC}"
-            echo "Download gadm_410.gpkg (see https://gadm.org/download_world.html)"
-            echo "into ./deployment/ or ~/, or set GADM_DOWNLOAD_URL, then re-run:"
-            echo "  npm run db:load-gadm"
-            exit 1
-        fi
+    # The copy in the dumps directory, which never leaves it: GADM's terms
+    # (https://gadm.org/license.html) forbid redistributing the file, so it is
+    # read where it is kept and extracted beside it for the load alone.
+    local dumps zip
+    dumps=$(gadm_dumps_dir) || exit 1
+    mkdir -p "$(host_data_dir)/${dumps#/app/data/}"
+    echo -e "${BLUE}Holding the GADM copy in $dumps (downloaded first if missing)...${NC}"
+    zip=$(set -o pipefail; hold_gadm_copy "$dumps" "$active") || {
+        echo -e "${RED}Error: the GADM copy could not be held; the message above says why.${NC}"
+        exit 1
+    }
+    if [[ "$zip" != "$dumps"/* ]]; then
+        echo -e "${RED}Error: the copy's path ($zip) is not in $dumps.${NC}"
+        exit 1
     fi
+    echo -e "${BLUE}Using GADM copy: $zip${NC}"
 
-    echo -e "${BLUE}Using GADM file: $gadm_file${NC}"
-    local loader_args=(-s /data/gadm_410.gpkg -g --skip-schema)
+    cd "$PROJECT_ROOT"
+    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
+    docker compose build db-loader
+
+    # Extracted into a directory of its own beside the zip, on the same disk
+    # and inside the dumps directory, and removed when the load ends.
+    local work="$dumps/.gadm-load-$$" data_mount gpkg
+    data_mount="$(host_data_dir):/app/data:z"
+    # Expanded now, since the trap runs after this function's locals are gone,
+    # and quoted by printf %q, so a path with a quote in it still parses.
+    local cleanup
+    printf -v cleanup 'docker compose run --rm -T --no-deps -v %q db-loader rm -rf %q >/dev/null 2>&1 || true' \
+        "$data_mount" "$work"
+    # shellcheck disable=SC2064
+    trap "$cleanup" EXIT
+    echo -e "${BLUE}Extracting the GeoPackage...${NC}"
+    gpkg=$(set -o pipefail; docker compose run --rm -T --no-deps -v "$data_mount" db-loader python3 -c \
+        'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [g] = [n for n in z.namelist() if n.endswith(".gpkg")]; print(z.extract(g, sys.argv[2]))' \
+        "$zip" "$work" | tail -n 1) || {
+        echo -e "${RED}Error: the GeoPackage could not be extracted from $zip.${NC}"
+        exit 1
+    }
+
+    local loader_args=(-s "$gpkg" -g --skip-schema)
     if [[ -n "$continent" ]]; then
         echo -e "${YELLOW}Sample load: $continent only - not a full load, and db:status will say so.${NC}"
         loader_args+=(--continent "$continent")
@@ -507,17 +518,15 @@ cmd_load_gadm() {
     echo ""
 
     # The loaders run inside the db-loader container (GDAL + psycopg2 +
-    # shapely), so the host needs no Python or GDAL. The gpkg is mounted in, and
-    # DB_HOST=db reaches the Postgres service over the compose network.
-    cd "$PROJECT_ROOT"
-    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
-    docker compose build db-loader
+    # shapely), so the host needs no Python or GDAL. The data directory is
+    # mounted in, and DB_HOST=db reaches the Postgres service over the compose
+    # network.
 
     # Step 1: Load leaf division geometries from GADM
     echo -e "${BLUE}Step 1/2: Loading leaf division geometries from GADM...${NC}"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
-        -v "$gadm_file:/data/gadm_410.gpkg:ro,z" \
+        -v "$data_mount" \
         db-loader python3 /app/db/init-db.py "${loader_args[@]}"
 
     # Step 2: Compute parent geometries (countries, continents, etc.)
