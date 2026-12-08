@@ -501,8 +501,8 @@ describe("a work's article", () => {
     expect(screen.getByText('Mesha Stele').closest('a')).toBeNull();
   });
 
-  it('links a work with only a German article to it, and says it is in German', () => {
-    // Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek has no English article.
+  it('links a work whose stored article is German to it, and says it is in German', () => {
+    // Bruegel's Head of an Old Peasant Woman has no English article; the article stored is what is drawn.
     renderList([work({
       name: 'Head of an Old Peasant Woman', external_id: 'Q3985190',
       wikipedia_url: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin',

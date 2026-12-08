@@ -132,7 +132,7 @@ export function streetArtContents(sourceId: number, logPrefix: string): PlaceCon
         : null;
       const shown = new Map(kept.map((d) => [d.work.qid, readContent(d.work, door)]));
       byPlace = worksByPlace(holdings, shown);
-      await withArticles(run, [...byPlace].map(([place, works]) => ({ place, works })));
+      await withArticles(run, [...byPlace.values()].flat());
 
       const labelOf = new Map(items.map((item) => [item.qid, item.label]));
       console.log(`${logPrefix} What the street-art places hold: ${[...byPlace]

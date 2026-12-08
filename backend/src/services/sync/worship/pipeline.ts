@@ -434,7 +434,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
     );
     if (item) items.push(item);
   }
-  await withArticles(run, items.map((item) => ({ place: item.qid, works: item.artworks })));
+  await withArticles(run, items.flatMap((item) => item.artworks));
 
   items.sort((a, b) => b.sitelinks - a.sitelinks);
 

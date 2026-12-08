@@ -560,7 +560,7 @@ export async function collectArchaeology(
   // would have said, and is reported once by the address below.
   const folded = foldedAway(works);
   const items = verdict.items.filter((item) => !folded.has(item.qid));
-  await withArticles(run, items.map((item) => ({ place: item.qid, works: item.treasures })));
+  await withArticles(run, items.flatMap((item) => item.treasures));
   const refused = verdict.refused;
 
   // The kind's other door, run after the museums and over its own pool
