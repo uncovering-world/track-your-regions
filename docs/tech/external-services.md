@@ -42,7 +42,7 @@ the policy page is the authority.
 | fonts.openmaptiles.org | browser | no terms published | — |
 | tiles.maps.eox.at (EOxCloudless) | browser, on a curator's switch | yes (non-commercial, credited) | — |
 | planet.openstreetmap.org | dump | yes | — |
-| data.unesco.org (`whc001`) | live, one export a run | yes | — |
+| data.unesco.org (`whc001`) | dump: one export a week, kept as a local copy | yes | — |
 | Jev (TypeSafe) | live, keyed | yes | — |
 | OpenAI | live, keyed, admin and the monuments' run | unverified: the usage policies are unread | a person reads them |
 | Anthropic (Claude) | live, keyed, the monuments' run | unverified: the usage policy is unread | a person reads it |
@@ -51,7 +51,7 @@ the policy page is the authority.
 | Google and Apple sign-in | OAuth | owed before deploy | #1177 |
 | SMTP provider | per deployment | not chosen | — |
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
-| GADM (geodata.ucdavis.edu) | one download, by hand | owed before deploy | #1175 |
+| GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
 
 ## Wikimedia
 
@@ -310,10 +310,22 @@ diffs, `dumps/osm/planetCurrent.ts`).
 
 ## Other services
 
-**data.unesco.org** (the World Heritage dataset `whc001`, `services/sync/unescoApi.ts`).
-- *Code:* one export per run (`/api/explore/v2.1/catalog/datasets/whc001/exports/json`, only the
-  fields the run reads, `REQUESTED` in `unescoApi.ts`), bot UA, `Retry-After`, the robots check. No picture is fetched and
-  whc.unesco.org is only linked.
+**data.unesco.org** (the World Heritage dataset `whc001`, `dumps/catalog.ts` `WHC001_EXPORT`, read
+by `services/sync/unescoApi.ts`, #2075).
+- *Code:* the export (`/api/explore/v2.1/catalog/datasets/whc001/exports/json`, only the fields
+  the run reads, `unescoFields.ts`) is a dump of the catalog, kept as a local copy in `DUMPS_DIR`
+  dated by the day it was taken. The run reads the copy in place and asks the portal nothing
+  until the seventh UTC midnight after the day its name carries (`UNESCO_FRESH_DAYS`, counted
+  from that day, not from the hour it was fetched); an older copy, or none, is fetched once,
+  whole, over one connection, with no `HEAD`
+  first, since every request counts against the daily allowance and the export names no size
+  (read on 2026-12-08: a `HEAD` answers 200 with no `Content-Length`, no `Last-Modified` and no
+  `Accept-Ranges`). The pipeline's door sends the dumps' bot UA
+  (`userAgent({ bot: true, purpose: 'public dump builds' })`) and asks the robots check; the run
+  waits out a 5xx or a cut connection with a growing pause, and a 429 for as long as its
+  `Retry-After` asks, the growing pause where it names none. No picture is
+  fetched and whc.unesco.org is only linked. A deployment without `DUMPS_DIR` reads the export
+  from the portal on each run, as before.
 - *Rules:*
   - the Explore v2 export is documented for programs, anonymous, about 10,000 calls a day;
   - the [terms of use](https://www.unesco.org/en/terms-use), updated 2026-09-15, bar automated
@@ -403,10 +415,20 @@ development server prints the verification link instead.
 **LiteLLM's price list** (`raw.githubusercontent.com`, `services/ai/pricingService.ts`, an admin's
 *Update pricing*). One file, `userAgent({ purpose: 'model pricing update' })`, a 30 s timeout.
 
-**GADM** (`geodata.ucdavis.edu`, `scripts/db-cli.sh` `download_gadm`, run once by hand with curl's
-own User-Agent). The [licence](https://gadm.org/license.html) allows non-commercial use and bars
-redistribution without permission. Serving its boundaries from a public host needs that permission,
-owed before deployment (#1175, #769).
+**GADM** (`geodata.ucdavis.edu`, `dumps/catalog.ts` `GADM_HOST`, the 4.1 GeoPackage zip, fetched by
+`npm run db:load-gadm` through `scripts/holdGadmCopy.ts`, #2075).
+- *Code:* one download into `DUMPS_DIR`, kept there, by the pipeline's door: the dumps' bot UA, the
+  robots check, one connection (`CONNECTIONS_OF` in `dumps/fetch.ts`: the host states no allowance),
+  a cut download resumed by range. GADM publishes no checksum, so the sha256 of the first verified
+  download is recorded on its ledger row, and a copy that has one is never downloaded again: no
+  request is sent while it is in place. From this machine on 2026-12-08 the host did not answer a
+  `HEAD` within 90 s, so its size and `Last-Modified` are not recorded here; a first download's
+  row records the size.
+- *Rules:* the [licence](https://gadm.org/license.html) allows non-commercial use and bars
+  redistribution without permission. The file stays in `DUMPS_DIR`: it is never served, never
+  copied out and never part of a public dump; the loader extracts it beside the zip for the load
+  and removes the extraction after. Serving its boundaries from a public host needs that
+  permission, owed before deployment (#1175, #769).
 
 **Links only.** Google Maps and Apple Maps (`frontend/src/utils/mapsLink.ts`) and whc.unesco.org
 pages are linked, never fetched. `cv-python` calls nothing outside; the frontend loads no font CDN

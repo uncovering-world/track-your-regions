@@ -17,7 +17,9 @@ the newest complete file of each is found), `fetch.ts` (the door to the host),
 `rangedDownload.ts` (a local copy over several connections), `read.ts`
 (reading and verifying), `buildQueue.ts` (the panel's side of a build),
 `dumpWorker.ts` and `buildRun.ts` (the worker's), `keepers.ts` (what a build
-keeps), `ledger.ts` (the `dump_builds` table).
+keeps), `ledger.ts` (the `dump_builds` table), `heldCopies.ts` and
+`recordedChecksums.ts` (the files a reader outside the worker takes whole,
+§ GADM and UNESCO's list).
 
 Every table a build keeps, and the ledger, lives in the `workbench` schema
 ([ADR-0124](../decisions/0124-the-dump-built-tables-live-in-a-workbench-schema-and-every-table-declares-its-tier.md)),
@@ -43,6 +45,8 @@ indexes onto its copy.
 | `wikivoyage-usage` | `enwikivoyage/<date>/enwikivoyage-<date>-wbc_entity_usage.sql.gz`, and its build reads `<wiki>/<date>/<wiki>-<date>-{wbc_entity_usage,page}.sql.gz` of every Wikivoyage edition, English Wikivoyage's page table included | the sha1 and size each edition's `dumpstatus.json` gives its `wbcentityusagetable` job (`wikiRunFile`) |
 | `wikivoyage-pages` | `other/mediawiki_content_current/enwikivoyage/<YYYY-MM-DD>/xml/bzip2/enwikivoyage-<YYYY-MM-DD>-p<first>p<last>.xml.bz2`, the month's MediaWiki Content File Export in one part (#2355), and its build reads `enwikivoyage/<YYYYMMDD>/enwikivoyage-<YYYYMMDD>-page_props.sql.gz` of the wiki's run of the same date | the sha256 the export's `SHA256SUMS` gives, which is written only once the whole export is, and the host's `Content-Length`; the page properties by the sha1 and size the run's `dumpstatus.json` gives its `pagepropstable` job (`wikiRunFile`) |
 | `osm-planet` | `planet.openstreetmap.org/pbf/planet-<yymmdd>.osm.pbf`, the weekly planet named by its Monday | the md5 in `planet-<yymmdd>.osm.pbf.md5` beside it, and the host's `Content-Length` |
+| `gadm` | `geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-gpkg.zip`, GADM 4.1's world GeoPackage, kept as `gadm-20220716-gadm_410-gpkg.zip` (the version's release day, then GADM's own name) | no checksum is published: the sha256 recorded on its first verified download, and the host's `Content-Length` while it downloads (§ GADM and UNESCO's list) |
+| `unesco-whc001` | `data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?select=…`, UNESCO's export of the World Heritage List with the fields the run reads, kept as `unesco-<yyyymmdd>-whc001.json` by the day it was taken | no checksum and no size are published: the sha256 recorded when it is downloaded, after a check that it holds the list's array of records (§ GADM and UNESCO's list) |
 
 Each descriptor's `resolve()` reads the host's own listing (for the planet,
 the dated `.md5` files instead) and answers the newest dated file that is
@@ -62,7 +66,12 @@ for its checksum, and is passed over; any other failure (a 429, a 5xx, a
 dropped connection, a checksum file that names no md5 for the file) ends the
 resolve rather than take an older planet.
 
-Every URL is built here from a fixed host (`WIKIMEDIA_DUMPS`, `OSM_PLANET`)
+GADM's file and UNESCO's export are resolved without a request: the catalog
+builds GADM's one file, and UNESCO's of the day, from a constant and the date
+(`resolve` reads nothing of the host, § GADM and UNESCO's list).
+
+Every URL is built here from a fixed host (`WIKIMEDIA_DUMPS`, `OSM_PLANET`,
+`GADM_HOST`, `UNESCO_DATA`)
 and a name the listing gave or the catalog built from a date, and every such name passes `safeFileName` — one plain path
 segment — before it becomes part of a URL or a path. A request names a dump by
 key and nothing else.
@@ -199,7 +208,10 @@ process (eight to `planet.openstreetmap.org`, whose S3 bucket the OSM wiki
 calls unlimited, `CONNECTIONS_OF`). The dump worker is the one process that
 asks a dump host anything: its builds and its daily check of the newest
 dumps (`newestOnHost.ts`) share that one count, and the backend opens no
-connection to a dump host at all (#2353). `fetch.ts` sends the bot `userAgent()` with the purpose `public dump builds` on
+connection to a Wikimedia or OpenStreetMap dump host at all (#2353). The two
+files a reader outside the worker takes whole are the exception, on hosts of
+their own: the loader fetches GADM's and the World Heritage run UNESCO's
+(§ GADM and UNESCO's list). `fetch.ts` sends the bot `userAgent()` with the purpose `public dump builds` on
 every request, follows redirects, and never retries a request: a failed one
 fails the read, and the build tries again only as § A build the network cut
 says. A read opens one connection and a
@@ -218,7 +230,121 @@ against the host the URL names.
 What the files may be used for is the dump's own licence, and a table built
 from one carries it (ADR-0101): Wikidata's entities and the pageview counts
 are CC0; a table derived from the Wikipedia dumps is CC BY-SA and attributed;
-the planet and anything cut from it are ODbL (ADR-0059, ADR-0134 decision 7).
+the planet and anything cut from it are ODbL (ADR-0059, ADR-0134 decision 7);
+UNESCO's list is CC BY-SA 4.0, its descriptions credited (ADR-0149); GADM's
+file is free for non-commercial use and may not be redistributed, so it never
+leaves `DUMPS_DIR` (§ GADM and UNESCO's list).
+
+`geodata.ucdavis.edu` (GADM) states no allowance, and `fetch.ts` holds it to
+one connection; a cut download still resumes by range. `data.unesco.org`
+counts every request against a daily allowance of 10 000, so its export is
+never asked for its size first. `docs/tech/external-services.md` has both
+hosts' terms.
+
+## GADM and UNESCO's list
+
+Two inputs of a build from scratch are one file each, with no listing and no
+published checksum (#2075): GADM 4.1's world GeoPackage, which
+`npm run db:load-gadm` loads into `administrative_divisions`, and UNESCO's
+`whc001` export, the World Heritage List the World Heritage run reads. Both
+are entries of the catalog (`gadm`, `unesco-whc001`) marked
+`checksumRecorded`, and both are kept in `DUMPS_DIR` like every other copy.
+
+**A sha256 recorded on the first fetch.** Neither host publishes a checksum,
+so the first verified download of a file has the sha256 of its bytes taken
+(`holdVerifiedCopy`) and recorded on its ledger row (`checksum_actual` of a
+`success` row of `dump_builds`); the ledger is the record, and no table of its
+own holds them. Every later read of the same file is held to the first sha256
+recorded for its name (`withRecordedChecksum`, `recordedChecksums.ts`): a copy
+that changed on disk, or a second download whose bytes differ, is refused as a
+damaged file and deleted, as any copy that fails verification is. A copy that
+has a recorded sha256 is read in place and **never fetched again**: neither its
+size nor anything else is asked of the host while it is there
+(`hasRecordedCopy` in `read.ts`). The record is in the ledger of the database
+the reader writes to, so a new database holds none for a copy the directory
+still has. GADM's copy is then recorded again on its first read, which a
+download from a host that names the size does not repeat (`downloadTo` stops
+at a copy already at full size, and the row says it was found in place).
+UNESCO's is not taken again under its own day: `holdCopy` fetches today's
+file instead, so no row names a day the list was not taken on, and the older
+copy goes once the new one is verified.
+
+**GADM's file** is GADM's own `gadm_410-gpkg.zip`, kept under
+`gadm-20220716-gadm_410-gpkg.zip`, the day of version 4.1 (16 July 2022) before
+GADM's name, so its date reads off its name as every copy's does. It is one
+version, so it never goes stale and the worker never asks for a newer one
+(`newestOnHost.ts` passes over a `checksumRecorded` dump). It is downloaded
+by ranges over the host's one connection where the host names its size, and
+in order with a `Range` from what is on disk where it names none; either way a
+cut download resumes. **The file is never redistributed**: GADM's terms bar it,
+so it stays in `DUMPS_DIR`, is never served (nothing serves that directory),
+never copied out and never part of a public dump. `npm run db:load-gadm`
+(`cmd_load_gadm` in `scripts/db-cli.sh`) runs `backend/src/scripts/holdGadmCopy.ts`
+in a one-off backend container, with or without a terminal: it takes the copy
+in place, or fetches it through the pipeline's code where it is missing
+(`holdCopy`, below), and prints its path. The loader's container mounts the
+data directory, extracts the GeoPackage into a directory of its own inside
+`DUMPS_DIR`, loads it, and removes the extraction when the load ends. With
+`DUMPS_DIR` empty the loader uses `/app/data/dumps`, the directory
+`.env.example` suggests; a `DUMPS_DIR` outside `/app/data`, or with a `.` or
+`..` segment, is refused, since the loader's container sees only that mount,
+and a trailing or doubled `/` is dropped, as the backend's `path.join` drops
+it from the path it prints (`gadm_dumps_dir`). The directory must be writable
+by the backend's user (`node`, uid 1000 on Linux), as it already is for the
+dump worker, which runs as the same user and writes the same directory. The GeoPackage the loader once
+looked for in `deployment/` or `~/` is no longer read.
+
+**UNESCO's export** is one file a day it is taken,
+`unesco-<yyyymmdd>-whc001.json`. The portal makes it afresh on each request
+and answers a `HEAD` with no size, no date and no range support (read
+2026-12-08), so it is fetched whole from its first byte into `<file>.part`,
+which takes the file's name once the stream ended (`downloadWhole` in
+`fetch.ts`, `resumes: false`): a range of a second answer is no part of the
+first, and a cut fetch starts again. Before its sha256 is recorded, the copy
+is checked to hold the list's array of records (`wrongWith`), so an error the
+portal answered with a 200 is never recorded as the list. GADM's first
+download is checked the same way to be a zip that lists a GeoPackage, read
+from the zip's directory at its end (`zipEntries.ts`): a sha256 recorded of an
+error page would refuse every true download after it, for good. A copy stands for a
+week (`UNESCO_FRESH_DAYS` in `services/sync/unescoApi.ts`, the other copies'
+weekly interval): the run reads one younger in place, held to its recorded
+sha256, and takes a new one when it is older or missing, which removes the
+older copy once verified (`olderCopies`). The run's records and writes are
+the ones it made from the portal's answer before: the copy holds the same
+export. A deployment with no `DUMPS_DIR` reads the export from the portal on
+each run, keeping nothing, as every dump is read there (`readFromHost`).
+
+**Fetched by the reader.** `holdCopy` in `heldCopies.ts` is what both readers
+call: it finds the newest local copy (by the catalog's `isFileName`), takes
+it where it stands (`freshForDays`) and has a recorded sha256, and otherwise
+fetches the file under a ledger row of its own (`openFetch`): a running
+`verify` row with the reader as its runner (`script:load-gadm`,
+`sync:unesco`), which beats every five seconds, follows a cancel from the
+panel, and closes with the sha256 and what was done. The row holds the one
+active build a dump may have, so the reader and a worker's build never
+download the same copy at once; the second is refused. Once the row is held,
+the recorded sha256 is asked again: a build that verified the same file while
+the reader waited has recorded it, and its copy is read in place rather than
+downloaded over. A fetch that a request's timeout stopped closes `failed`;
+only a cancel from the panel or of the reader's run closes it `cancelled`. The reader fetches
+rather than queue a build, since the worker runs one build at a time and that
+one may be the Wikidata subset's day. The World Heritage run waits out a
+failed fetch (a 5xx, a cut, a damaged copy) with a growing pause, and a 429
+for as long as its `Retry-After` asks, as it waited on the portal before; so
+it does a copy a newer one retired between its verification and its read. The
+pipeline itself still retries nothing.
+
+**On a run's row.** `copiesInPlace` names beside the kept copies the newest
+verified copy of each (`newestRecordedCopies`): GADM by its version's day,
+UNESCO's list by the day it was taken, in the same `key: date` form. The World
+Heritage run then names the list it actually read (`recordCopyRead`), which is
+the copy it took itself where the one in place had gone stale. A copy no
+verified fetch has recorded is left out.
+
+**On the panel.** Neither has a card, since nothing is built from either: both
+are rows of the developers' table under their source (GADM, UNESCO), with
+their builds and *Verify newest*, which fetches the copy where it is missing
+and records its sha256, or checks the copy in place against the one recorded.
 
 ## A build
 

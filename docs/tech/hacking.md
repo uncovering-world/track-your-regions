@@ -47,7 +47,9 @@ Which database is active depends on who is asking:
 `npm run db:mark-golden` protects the active database: `db:drop` refuses it until
 `db:unmark-golden`.
 
-`npm run db:load-gadm` offers to download the GADM file when none is found, then runs
+`npm run db:load-gadm` takes GADM's file from the dumps directory (`DUMPS_DIR`, or
+`/app/data/dumps` where it is empty), downloading it there first when it is missing, with or
+without a terminal (`docs/tech/dumps.md` § GADM and UNESCO's list), then runs
 the importer in the `db-loader` container (built from `db/Dockerfile`, `tools` profile),
 so the host needs Docker and no Python or GDAL.
 

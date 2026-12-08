@@ -49,8 +49,8 @@ created in `setup`.
 The map is empty on first run. Load world boundaries once with:
 
 ```bash
-npm run db:load-gadm   # offers to download the data if missing, then
-                       # loads it in Docker (no local Python/GDAL needed)
+npm run db:load-gadm   # downloads the data into the dumps directory if
+                       # missing, then loads it in Docker (no local Python/GDAL needed)
 ```
 
 This is a one-time step and is slow — expect tens of minutes to a
@@ -77,7 +77,7 @@ logs each integration's status at startup.
 
 | Integration | Variables | How to get them | Behavior when unset |
 |-------------|-----------|-----------------|---------------------|
-| **Map data (GADM)** | — | `npm run db:load-gadm` (offers to download) | Map is empty |
+| **Map data (GADM)** | — | `npm run db:load-gadm` (downloads it if missing) | Map is empty |
 | **Google login** | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Google Cloud Console](https://console.cloud.google.com/apis/credentials) — redirect URI `http://localhost:3001/api/auth/google/callback` | Google button disabled |
 | **AI features** | `OPENAI_API_KEY` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | AI-assisted grouping/descriptions disabled |
 | **Review suggestions** | `JEV_API_KEY` | [typesafe.ai](https://typesafe.ai) | No Jev suggestion on the review card for two disagreeing sources |

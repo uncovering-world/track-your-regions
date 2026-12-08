@@ -25,7 +25,7 @@ Open http://localhost:5173 and log in with the admin you just created.
 World-boundary data is empty until you run:
 
 ```shell
-npm run db:load-gadm   # ~30 min; offers to download the file
+npm run db:load-gadm   # ~30 min; downloads the file if missing
 ```
 
 For a quick look at a real-shaped map, one continent loads in a fraction of that:

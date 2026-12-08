@@ -54,8 +54,9 @@ looked_at: 2026-10-25
 The World Heritage List as UNESCO publishes it for programs: one row per property with its
 number, names in six languages, category, criteria, States Parties, danger listing, area and
 components, each component with its reference and coordinate. The UNESCO run (`experience_sources`
-id 1, World Heritage Sites) reads it whole in one call to the exports endpoint
-(`backend/src/services/sync/unescoApi.ts`).
+id 1, World Heritage Sites) reads it whole in one call to the exports endpoint, kept as a local
+copy that is taken again once it is a week old (`backend/src/services/sync/unescoApi.ts`,
+`docs/tech/dumps.md` § GADM and UNESCO's list).
 
 **The access.** The portal runs Opendatasoft's Explore API v2.1. Its `robots.txt`, read on
 2026-10-25, is the platform's default file:
@@ -81,8 +82,10 @@ decision 1), for three reasons, all read on 2026-10-25:
   please use the /exports endpoint." A public portal needs no key: "you don't need an account or
   an API key".
 
-The run identifies itself (`UNESCO_USER_AGENT`, `userAgent({ bot: true })`), asks only for the
-fields it reads, waits on a `429` or a `502` and retries within its budget, and follows no links.
+The run identifies itself with the dumps' bot User-Agent, which the pipeline's door to a host
+sends (`userAgent({ bot: true, purpose: 'public dump builds' })` in
+`backend/src/services/dumps/fetch.ts`, #2075), asks only for the fields it reads, waits on a `429`
+(as long as its `Retry-After` asks) or a `5xx` and retries within its budget, and follows no links.
 No group names `TrackYourRegionsBot`, and the file carries no usage signal. A change to either
 changes this verdict (ADR-0148 decision 5). The run asks the file before its call
 (`assertRobotsAllow`), as every bot client does.
