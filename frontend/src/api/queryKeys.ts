@@ -223,6 +223,11 @@ export const queryKeys = {
     treasures: (userId: Caller, experienceId: Id) => ['viewed-treasures', caller(userId), experienceId] as const,
     regionsAll: ['visited-regions'] as const,
     regions: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId] as const,
+    /**
+     * The reader's ticks an edit moved and asks about, under the view's key, so
+     * a tick on a region that answers one reads them again (ADR-0219 decision 6).
+     */
+    movedRegions: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId, 'moved'] as const,
     tripsAll: ['visit-trips'] as const,
     /** A visit's trips, by its key (`visitKey`): a place's, a work's or a region's. */
     trips: (userId: Caller, visit: string) => ['visit-trips', caller(userId), visit] as const,

@@ -7,13 +7,14 @@
  */
 
 import type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitStates,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisitAnswered, MovedRegionVisits, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitStates,
   RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 import {
   deleteUsersMeViewedTreasuresByTreasureId, deleteUsersMeVisitedExperiencesByExperienceId,
   deleteUsersMeVisitedExperiencesByExperienceIdPlaces, deleteUsersMeVisitedRegionsByRegionId,
-  getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegionsByWorldViewByWorldViewId, postUsersMeViewedTreasuresByTreasureId,
+  getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegionsByWorldViewByWorldViewId,
+  getUsersMeVisitedRegionsMoved, postUsersMeViewedTreasuresByTreasureId, postUsersMeVisitedRegionsByRegionIdMovedAnswer,
   postUsersMeVisitedExperiencesByExperienceId, postUsersMeVisitedExperiencesByExperienceIdPlaces,
   postUsersMeVisitedRegionsByRegionId,
 } from './client.generated';
@@ -22,7 +23,7 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitState,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisit, MovedRegionVisitAnswered, MovedRegionVisits, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitState,
   RegionVisitStates, RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 
@@ -47,6 +48,22 @@ export async function markRegionVisited(regionId: number, notes?: string): Promi
 /** Unmark a region as visited: the answer carries the visit removed, with its trips, for its Undo. */
 export async function unmarkRegionVisited(regionId: number): Promise<RegionVisitUnmarked> {
   return deleteUsersMeVisitedRegionsByRegionId(regionId);
+}
+
+/**
+ * The reader's ticks an edit of a world view moved and asks about: "Tuscany
+ * was divided in three. Which were you in?" (ADR-0219 decision 6).
+ */
+export async function fetchMovedRegionVisits(): Promise<MovedRegionVisits> {
+  return getUsersMeVisitedRegionsMoved();
+}
+
+/**
+ * Answer a moved tick, now on `regionId`: the offered regions the reader was
+ * in each get a visit with its note and trips; none leaves it where it is.
+ */
+export async function answerMovedRegionVisit(regionId: number, regionIds: number[]): Promise<MovedRegionVisitAnswered> {
+  return postUsersMeVisitedRegionsByRegionIdMovedAnswer(regionId, { regionIds });
 }
 
 // =============================================================================

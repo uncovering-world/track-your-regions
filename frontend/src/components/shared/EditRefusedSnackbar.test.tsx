@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { EditRefusedSnackbar } from './EditRefusedSnackbar';
 
-const REFUSAL = 'Travellers have recorded 2 visits on this region or a region this change would delete. '
-  + 'A hierarchy edit does not delete a visit, so this edit was not made.';
+const REFUSAL = 'Travellers marked Caucasus visited, and this change would leave no region to hold their visits. '
+  + 'No other world view holds the same ground, so the change was not made.';
 
 describe('EditRefusedSnackbar', () => {
   it('says why the edit was refused, in the server\'s words', () => {
