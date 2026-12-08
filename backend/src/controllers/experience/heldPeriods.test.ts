@@ -91,7 +91,7 @@ describe('answerHeldPeriodUnderLock', () => {
     const write = queries.find(q => q.sql.includes('INSERT INTO place_periods'));
     // The membership's own list (kind 2), the source's (2), with who decided.
     expect(write?.params.slice(0, 5)).toEqual([5, expect.any(String), 2, CURATOR, 2]);
-    expect(queries.some(q => q.sql.includes('SET asked_at = CASE'))).toBe(true);
+    expect(queries.some(q => q.sql.includes('DELETE FROM record_period_questions'))).toBe(true);
     const log = queries.find(q => q.sql.includes('experience_curation_log'));
     expect(log?.params[2]).toBe('held_period_answered');
   });

@@ -37,8 +37,8 @@
  * is kept as it is given.
  *
  * The schema states what a period says, the spans and the endings too, as
- * CHECK lists on `place_periods` and `record_periods`; the backend holds the
- * two to each other by a type (`curationLogActions.test.ts`).
+ * CHECK lists on the tables that hold periods and the questions about them;
+ * the backend holds each to this module by a type (`curationLogActions.test.ts`).
  */
 
 /** How coarsely a year is known, where coarser than a year. */

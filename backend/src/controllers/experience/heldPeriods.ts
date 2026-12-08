@@ -5,8 +5,9 @@
  * closing as its kind's (Frick Madison, 3 March 2024), a gap of more than a
  * century (the Odeon of Herodes Atticus, 267 to 1953), an end the kind's rule
  * cannot settle (St. Nicholas Church, Hamburg, 1943) and any other difference a gated source
- * reports. The run marks the list asked on its record
- * (`services/sync/lifetimeWrites.ts`); this asks it and writes the answer.
+ * reports, a list it no longer reports at all among them (the Historic Sanctuary of Machu
+ * Picchu, held as standing since 1981, a designation's year, #2865). The run marks the list
+ * asked on its record (`services/sync/lifetimeWrites.ts`); this asks it and writes the answer.
  *
  * Two answers. Yes writes the source's list onto the place, as the source's
  * and decided by the curator, or, where the curator gives another day or says
@@ -76,11 +77,13 @@ export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): 
     JOIN ${KINDS} kd ON kd.id = m.kind_id
     JOIN experience_sources src ON src.id = m.source_id
     JOIN LATERAL (
-      SELECT rp.record_id, rp.of_membership, rp.says, max(rp.asked_at) AS asked_at,
-             jsonb_agg(${periodJsonSql('rp')} ORDER BY rp.ordinal) AS proposed
-        FROM record_periods rp
-       WHERE rp.record_id = m.id AND ${heldPeriodOpenSql('rp', 'm')}
-       GROUP BY rp.record_id, rp.of_membership, rp.says
+      -- A list the source no longer reports at all is asked too, against no period (#2865).
+      SELECT q.record_id, q.of_membership, q.says, q.asked_at,
+             COALESCE((SELECT jsonb_agg(${periodJsonSql('rp')} ORDER BY rp.ordinal)
+                 FROM record_periods rp
+                WHERE rp.record_id = q.record_id AND rp.of_membership = q.of_membership AND rp.says = q.says), '[]'::jsonb) AS proposed
+        FROM record_period_questions q
+       WHERE q.record_id = m.id AND ${heldPeriodOpenSql('q', 'm')}
     ) l ON true
     WHERE e.id = ANY($${ctx.params.length + 1}::int[])
       ${ctx.membershipSourceFilter}
@@ -158,10 +161,10 @@ export async function answerHeldPeriodUnderLock(
     const open = await client.query<{ kind_id: number; source_id: number }>(
       `SELECT m.kind_id, m.source_id FROM ${MEMBERSHIPS} m
         WHERE m.id = $1 AND m.experience_id = $2
-          AND EXISTS (SELECT 1 FROM record_periods rp
-                       WHERE rp.record_id = m.id AND rp.of_membership = $3 AND rp.says = $4
-                         AND ${heldPeriodOpenSql('rp', 'm')}
-                         AND date_trunc('milliseconds', rp.asked_at) = date_trunc('milliseconds', $5::timestamptz))`,
+          AND EXISTS (SELECT 1 FROM record_period_questions q
+                       WHERE q.record_id = m.id AND q.of_membership = $3 AND q.says = $4
+                         AND ${heldPeriodOpenSql('q', 'm')}
+                         AND date_trunc('milliseconds', q.asked_at) = date_trunc('milliseconds', $5::timestamptz))`,
       [list.recordId, experienceId, list.ofMembership, list.says, answer.expected.askedAt],
     );
     const record = open.rows[0];

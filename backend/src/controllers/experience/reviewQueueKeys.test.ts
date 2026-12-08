@@ -204,7 +204,7 @@ describe('queryQueueKeys', () => {
   it('files the places whose dates a run held back after the finds, under no run (#2649)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
-    expect(sql).toContain(`'held-periods', ${KIND_RANK['held-periods']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(rp.asked_at)`);
+    expect(sql).toContain(`'held-periods', ${KIND_RANK['held-periods']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(q.asked_at)`);
     expect(KIND_RANK['held-periods']).toBe(KIND_RANK['time-proposals'] - 1);
   });
 

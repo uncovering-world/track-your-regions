@@ -1,9 +1,10 @@
 /**
  * The writes to a place's periods (#2578, ADR-0217): what the place holds in
- * `place_periods`, and each source's view of it on its record in
- * `record_periods` (ADR-0084).
+ * `place_periods`, each source's view of it on its record in
+ * `record_periods` (ADR-0084), and the questions a run raised about a view
+ * (`record_period_questions`, #2865).
  *
- * The two tables' writers are a closed list the backend lint names
+ * The tables' writers are a closed list the backend lint names
  * (`PLACE_PERIOD_WRITE_RULES`, ADR-0069): this module, and the seed. Every
  * write is made under the place's lock and requires its `LockedExperience`, so
  * a run writing its view and a curator correcting a period never interleave on
@@ -256,11 +257,7 @@ export async function writeRecordPeriods(
     [recordId, JSON.stringify(rows), ofMembership],
   );
   if ((dropped.rowCount ?? 0) + (written?.rowCount ?? 0) === 0) return;
-  await client.query(
-    `UPDATE record_periods SET asked_at = NULL, refused_at = NULL, refused_by = NULL
-      WHERE record_id = $1 AND of_membership = $2 AND (asked_at IS NOT NULL OR refused_at IS NOT NULL)`,
-    [recordId, ofMembership],
-  );
+  await client.query('DELETE FROM record_period_questions WHERE record_id = $1 AND of_membership = $2', [recordId, ofMembership]);
 }
 
 /** Where a record's view of one list is: the record, whose standing it reports, and what it says. */
@@ -274,17 +271,34 @@ export interface RecordList {
 /**
  * Mark a record's view of one list as held back for a curator, or as no longer
  * held back (`asked`): the held-period card asks the marked ones on a place
- * readers see. A mark already set keeps the day it was first asked.
+ * readers see. The mark is a row of its own (`record_period_questions`), never
+ * one on the list's periods, so a list the source no longer reports at all is
+ * asked too (#2865). A mark already set keeps the day it was first asked; one
+ * taken off keeps a curator's no beside it.
  */
 export async function setRecordAsked(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, list: RecordList, asked: boolean,
 ): Promise<void> {
+  if (asked) {
+    await client.query(
+      `INSERT INTO record_period_questions (record_id, of_membership, says, asked_at)
+       SELECT s.id, $2, $3, clock_timestamp() FROM source_records s WHERE s.id = $1 AND s.experience_id = $4
+       ON CONFLICT (record_id, of_membership, says) DO UPDATE SET asked_at = clock_timestamp()
+        WHERE record_period_questions.asked_at IS NULL`,
+      [list.recordId, list.ofMembership, list.says, lock.id],
+    );
+    return;
+  }
   await client.query(
-    `UPDATE record_periods r SET asked_at = CASE WHEN $4 THEN clock_timestamp() END
-       FROM source_records s
-      WHERE s.id = r.record_id AND s.experience_id = $5
-        AND r.record_id = $1 AND r.of_membership = $2 AND r.says = $3 AND (r.asked_at IS NULL) = $4`,
-    [list.recordId, list.ofMembership, list.says, asked, lock.id],
+    `WITH own AS (SELECT s.id FROM source_records s WHERE s.id = $1 AND s.experience_id = $4),
+     gone AS (
+       DELETE FROM record_period_questions q USING own
+        WHERE q.record_id = own.id AND q.of_membership = $2 AND q.says = $3 AND q.refused_at IS NULL
+     )
+     UPDATE record_period_questions q SET asked_at = NULL FROM own
+      WHERE q.record_id = own.id AND q.of_membership = $2 AND q.says = $3
+        AND q.refused_at IS NOT NULL AND q.asked_at IS NOT NULL`,
+    [list.recordId, list.ofMembership, list.says, lock.id],
   );
 }
 
@@ -296,10 +310,10 @@ export async function refuseRecordPeriods(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, list: RecordList, decidedBy: number,
 ): Promise<void> {
   await client.query(
-    `UPDATE record_periods r SET refused_at = clock_timestamp(), refused_by = $4
+    `UPDATE record_period_questions q SET refused_at = clock_timestamp(), refused_by = $4
        FROM source_records s
-      WHERE s.id = r.record_id AND s.experience_id = $5
-        AND r.record_id = $1 AND r.of_membership = $2 AND r.says = $3`,
+      WHERE s.id = q.record_id AND s.experience_id = $5
+        AND q.record_id = $1 AND q.of_membership = $2 AND q.says = $3`,
     [list.recordId, list.ofMembership, list.says, decidedBy, lock.id],
   );
 }
@@ -314,10 +328,10 @@ export async function refuseAskedStanding(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number,
 ): Promise<void> {
   await client.query(
-    `UPDATE record_periods r SET refused_at = clock_timestamp(), refused_by = $2
+    `UPDATE record_period_questions q SET refused_at = clock_timestamp(), refused_by = $2
        FROM source_records s
-      WHERE s.id = r.record_id AND s.experience_id = $1
-        AND NOT r.of_membership AND r.says = $3 AND r.asked_at IS NOT NULL AND r.refused_at IS NULL`,
+      WHERE s.id = q.record_id AND s.experience_id = $1
+        AND NOT q.of_membership AND q.says = $3 AND q.asked_at IS NOT NULL AND q.refused_at IS NULL`,
     [lock.id, decidedBy, PLACE_STOOD],
   );
 }

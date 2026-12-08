@@ -81,7 +81,7 @@ describe('setExperienceStanding', () => {
       says: 'stood', ended: true, until_year: 2023, until_month: 6, until_day: 6, ending: 'destroyed',
     })]);
     // The source's held views of its standing are answered by this one, so none stays asked.
-    expect(queries.findIndex(q => q.sql.includes('UPDATE record_periods r SET refused_at'))).toBeGreaterThan(write);
+    expect(queries.findIndex(q => q.sql.includes('UPDATE record_period_questions q SET refused_at'))).toBeGreaterThan(write);
     expect(logOf(queries)?.params[2]).toBe('marked_lost');
     expect(logOf(queries)?.params[8]).toBe('missing-from-rule');
     expect(JSON.parse(logOf(queries)?.params[4] as string)).toMatchObject({
