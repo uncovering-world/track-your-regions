@@ -102,7 +102,7 @@ export function VisitDateLine() {
     choices = askChoices(own, now, answer, () => choose('editor', yearOnly(thisYear - 4)), asking && keepChoice(asking, now));
   }
 
-  const question = asking ? guessesSentence(asking.guesses, now) : askSentence(own);
+  const question = asking ? asking.why ?? guessesSentence(asking.guesses, now) : askSentence(own);
   const sentence = line.kind === 'saved' && !shown ? savedSentence(line, now) : question;
 
   return (

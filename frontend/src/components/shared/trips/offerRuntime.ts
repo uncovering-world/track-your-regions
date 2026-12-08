@@ -14,7 +14,7 @@ import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
 import { dateLineAt, isCurrentOrigin, showDateLine, visitKey, type RowKey, type WriteOrigin } from '../visitRemovals';
 import {
   answerGuesses, answerOffer, dropGuesses, dropHeldGuesses, forgetSession, noteGuesses, offerForTick, readSession,
-  silence, writeSession, type Guess, type OfferLine, type OfferSession, type Spot,
+  refusedDate, silence, writeSession, type Guess, type OfferLine, type OfferSession, type Spot,
 } from './dateOffer';
 
 /**
@@ -23,7 +23,7 @@ import {
  * with the year it carried and the one carried before, for its Undo.
  */
 export type GuessesLine =
-  | { kind: 'ask'; guesses: Guess[] }
+  | { kind: 'ask'; guesses: Guess[]; why?: string }
   | { kind: 'moved'; moved: Guess[]; date: TripDateBody; carried: OfferSession['carried']; before: OfferSession['carried'] };
 
 /** The line on screen: under which row, what it says, and the visits and trips its answer moves. */
@@ -75,22 +75,50 @@ function write(client: QueryClient, run: () => Promise<TripsDated>): Promise<Tri
 const mine = (offer: CurrentOffer): boolean =>
   current?.at === offer.at && current.origin === offer.origin && isCurrentOrigin(offer.origin);
 
+/** Whether two parts of a session hold the same, as the tab's storage gives them back. */
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * A write of the line's date that failed: refused because the place did not
+ * stand then, it asks again saying why, and each part of the session the
+ * answer changed (the year carried, the date followed, a past session turned
+ * into a trip by "today") goes back to what it was `before` the answer, only
+ * while it still holds what the answer set (`answered`), so a tick or an
+ * answer since keeps its own; any other failure closes the line.
+ */
+function failedOn(offer: CurrentOffer, error: unknown, before?: OfferSession, answered?: OfferSession): void {
+  const why = refusedDate(error);
+  if (why && before && answered && isCurrentOrigin(offer.origin)) {
+    const now = readSession(offer.owner);
+    const back = Object.fromEntries((Object.keys(answered) as (keyof OfferSession)[])
+      .filter(part => !same(before[part], answered[part]) && same(now[part], answered[part]))
+      .map(part => [part, before[part]]));
+    writeSession({ ...now, ...back }, offer.owner);
+  }
+  if (mine(offer)) show(why && current ? { ...current, line: { kind: 'ask', count: current.line.count, first: null, why } } : null);
+}
+
 /**
  * Save `date` on the line's visits: a new trip under each visit that has none
- * from this line yet, the line's own trips moved otherwise. A write that
- * fails closes the line, which would otherwise name a date nobody saved.
+ * from this line yet, the line's own trips moved otherwise. A date refused
+ * because the place did not stand then asks again, saying why, and takes back
+ * what the answer changed in the session (`failedOn`), so the refused year is
+ * carried to no other place (#2653); any other failure closes the line, which would
+ * otherwise name a date nobody saved.
  * Trips saved on the offer's own guess of today (`guessed`, what the tick
  * gave a visit) are kept in the session to be asked about, whether or not
  * the line is still open.
  */
-async function saveOn(offer: CurrentOffer, date: TripDateBody, guessed?: Ticked[]): Promise<void> {
+async function saveOn(
+  offer: CurrentOffer, date: TripDateBody, guessed?: Ticked[], before?: OfferSession, answered?: OfferSession,
+): Promise<void> {
   let answer: TripsDated;
   try {
     answer = offer.trips.length
       ? await write(offer.client, () => changeTrips(offer.trips, date))
       : await write(offer.client, () => addTrips(offer.visits, date));
-  } catch {
-    if (mine(offer)) show(null);
+  } catch (error) {
+    failedOn(offer, error, before, answered);
     return;
   }
   if (guessed && isCurrentOrigin(offer.origin)) {
@@ -126,8 +154,10 @@ export function offerDate(at: RowKey, ticked: Ticked[], client: QueryClient, ori
   const { owner, createdAt } = origin;
   const place = ticked[0];
   const tick = { time: Date.now(), lat: place.latitude, lon: place.longitude, count: ticked.length, label: place.name };
-  // A question still on screen moves down to this tick; one closed is gone.
-  const pending = current && dateLineAt() !== null && current.line.kind === 'ask' ? current : null;
+  // A question still on screen moves down to this tick; one closed is gone,
+  // and so is one asked again about trips already saved, which a new trip
+  // would not move (#2653).
+  const pending = current && dateLineAt() !== null && current.line.kind === 'ask' && !current.trips.length ? current : null;
   // An account with no recorded sign-up time is read as not new.
   const created = createdAt ? Date.parse(createdAt) : null;
   const { session, save, guessed, line, today } = offerForTick(readSession(owner), tick, created, pending?.line ?? null);
@@ -153,12 +183,15 @@ const liveOffer = () => (current && isCurrentOrigin(current.origin) ? current : 
 export function answerDate(date: TripDateBody): void {
   const live = liveOffer();
   if (!live) return;
-  const { session, line } = answerOffer(readSession(live.owner), live.line, date, live.where, Date.now());
-  // The traveller has said when for the line's own trips: they are no longer a guess.
-  writeSession(dropGuesses(session, g => !live.trips.includes(g.trip)), live.owner);
+  const before = readSession(live.owner);
+  const { session, line } = answerOffer(before, live.line, date, live.where, Date.now());
+  // The traveller has said when for the line's own trips: they are no longer
+  // a guess, unless the date is refused, which takes the guess back too.
+  const answered = dropGuesses(session, g => !live.trips.includes(g.trip));
+  writeSession(answered, live.owner);
   const offer = { ...live, line };
   show(offer);
-  void saveOn(offer, date);
+  void saveOn(offer, date, undefined, before, answered);
 }
 
 /** The tick's own question, offering first the year carried now, as a tick far from the place that set it is. */
@@ -171,7 +204,8 @@ const offeringFirst = (line: OfferLine, carried: OfferSession['carried']): Offer
  * traveller set meanwhile, here or in another tab, stays. The line then says
  * what moved, with an Undo, above the tick's own question, which offers
  * the year first; nothing moved, or a write that fails, leaves the tick's
- * own question alone.
+ * own question alone, and a year refused because a place did not stand then
+ * asks about the guesses again, saying why (#2653).
  */
 export async function answerGuessedDates(date: TripDateBody): Promise<void> {
   const live = liveOffer();
@@ -180,8 +214,10 @@ export async function answerGuessedDates(date: TripDateBody): Promise<void> {
   let answer: TripsDated;
   try {
     answer = await write(live.client, () => moveTrips(guesses.map(g => ({ id: g.trip, date, from: g.date }))));
-  } catch {
-    if (mine(live) && current) show({ ...current, guesses: null });
+  } catch (error) {
+    // A year refused for one of the places asks again, saying why; any other failure drops the question.
+    const why = refusedDate(error);
+    if (mine(live) && current) show({ ...current, guesses: why ? { kind: 'ask', guesses, why } : null });
     return;
   }
   if (!mine(live) || !current) return;

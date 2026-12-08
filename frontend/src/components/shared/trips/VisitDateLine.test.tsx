@@ -25,7 +25,8 @@ vi.mock('../../../hooks/useVisitedExperiences', () => ({ useVisitWritePending: (
 import { VisitDateLine } from './VisitDateLine';
 import { closeOffer, forgetGuessesOn, forgetOffer, offerDate, useCurrentOffer } from './offerRuntime';
 import { readSession, type OfferSession } from './dateOffer';
-import { formatApproximateDate } from '../../../utils/dateFormat';
+import { formatApproximateDate, monthNames } from '../../../utils/dateFormat';
+import { ApiError } from '../../../api/fetchUtils';
 import { dateLineAt, forgetTraveller, handleTicks, OFFER_SESSION_KEY, OFFER_SILENCE_KEY, writeOrigin } from '../visitRemovals';
 
 const PANTHEON = { visitOf: { of: 'place' as const, id: 9001 }, venueId: null, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769 };
@@ -95,6 +96,77 @@ describe('the line under the newest tick', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
     expect(addTrips).toHaveBeenCalledWith([{ ...PANTHEON.visitOf, venueId: null }], { year: thisYear - 1, month: null, day: null });
     expect(screen.getByRole('status').textContent).toBe(`Visited in ${thisYear - 1}. Using ${thisYear - 1} for the next places`);
+  });
+
+  it('asks again, saying why, when the server refuses the year, and carries it to no other place (#2653)', async () => {
+    const why = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
+    addTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    tickPantheon(new Date().toISOString());
+    const thisYear = new Date().getFullYear();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    expect(readSession(7)).toEqual(expect.objectContaining({ carried: null }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 2) })); });
+    expect(screen.getByRole('status').textContent).toBe(`Visited in ${thisYear - 2}. Using ${thisYear - 2} for the next places`);
+  });
+
+  it('keeps what a tick made while a refused year was on its way, and takes back only the year (#2653)', async () => {
+    const why = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
+    let refuse: () => void = () => {};
+    addTrips.mockImplementationOnce(() => new Promise((_resolve, reject) => {
+      refuse = () => reject(new ApiError(why, 409, why, undefined));
+    }));
+    tickPantheon(new Date().toISOString());
+    const thisYear = new Date().getFullYear();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(7, new Date().toISOString())));
+    const ticks = readSession(7).ticks.length;
+    await act(async () => refuse());
+    expect(readSession(7)).toEqual(expect.objectContaining({ carried: null }));
+    expect(readSession(7).ticks).toHaveLength(ticks);
+  });
+
+  it('keeps a past session past when "today" is refused, so the next tick is not saved as today (#2653)', async () => {
+    const why = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
+    addTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    tickPantheon(new Date().toISOString());
+    expect(readSession(7).mode).toBe('past');
+    const now = new Date();
+    fireEvent.click(screen.getByRole('button', { name: 'Earlier…' }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Year' }));
+    fireEvent.click(screen.getByRole('option', { name: String(now.getFullYear()) }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Month' }));
+    fireEvent.click(screen.getByRole('option', { name: monthNames()[now.getMonth()] }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Day' }));
+    fireEvent.click(screen.getByRole('option', { name: String(now.getDate()) }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save' })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    expect(readSession(7)).toEqual(expect.objectContaining({ mode: 'past', follow: null }));
+    expect(readSession(7).saidToday).toBeFalsy();
+  });
+
+  it('keeps today a guess when a change of it is refused, so the guessed dates are still asked about (#2653)', async () => {
+    const why = 'Pantheon was built in AD 125. When were you there?';
+    tickPantheon();
+    await waitFor(() => expect(readSession(7).guesses.map(g => g.trip)).toEqual([71]));
+    changeTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Yesterday' })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    expect(readSession(7).guesses.map(g => g.trip)).toEqual([71]);
+  });
+
+  it('lets the next tick start its own line after a refused change of a saved trip, never a new trip on the old place (#2653)', async () => {
+    const why = 'Pantheon was built in AD 125. When were you there?';
+    tickPantheon();
+    await waitFor(() => expect(addTrips).toHaveBeenCalled());
+    changeTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Yesterday' })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    const TREVI = { ...PANTHEON, visitOf: { of: 'place' as const, id: 9002 }, name: 'Trevi Fountain' };
+    await act(async () => offerDate(TREVI.visitOf.id, [TREVI], new QueryClient(), writeOrigin(7)));
+    await waitFor(() => expect(addTrips).toHaveBeenLastCalledWith([{ ...TREVI.visitOf, venueId: null }], expect.anything()));
   });
 
   it('holds every control while a visit write is on its way', () => {
@@ -274,6 +346,16 @@ describe('a wrong guess of today, asked about once', () => {
     ]);
     await waitFor(() => expect(status()).toEqual(['When were you here?']));
     expect(screen.queryByRole('button', { name: '2019, like Museo del Prado' })).toBeNull();
+  });
+
+  it('asks about the guesses again, saying why, when the server refuses the year for one of them (#2653)', async () => {
+    const why = 'Museo del Prado was built in 2020. When were you there?';
+    await sofa();
+    await tickAt(KINKAKUJI, 12);
+    moveTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    await answer2019();
+    expect(status()).toEqual([why]);
+    expect(screen.getByRole('button', { name: 'Earlier…' })).toBeTruthy();
   });
 
   it('keeps today on "Today is right", asks the tick\'s own question, and never asks about today again', async () => {

@@ -37,7 +37,9 @@ function removedTripLabel(trip: Trip): string {
  * place once the removal is written. A date's line or the choices close once
  * the write is done, and the Undo goes once the trip is back, so a write that
  * fails loses nothing typed or removed, and the section says it failed.
- * Removing the last one keeps the visit, with no date. Shown only while the
+ * Removing the last one keeps the visit, with no date. A date refused, or a
+ * trip that no longer fits what stood on its days, shows the server's words
+ * for it (#2653). Shown only while the
  * place, the work or the region itself is visited, and only to its
  * traveller; one section holds one visit of one traveller
  * (`LazyTripsSection` keys it).
@@ -61,7 +63,9 @@ export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?:
   return (
     <Box component="section" aria-label="Your trips" sx={{ mb: 1.5 }} onClick={e => e.stopPropagation()}>
       <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Your trips</Typography>
-      {failed && <Alert severity="error" sx={{ py: 0, mb: 0.5 }}>Your trips were not changed. Try again.</Alert>}
+      {failed && (
+        <Alert severity="error" sx={{ py: 0, mb: 0.5 }}>{failed === true ? 'Your trips were not changed. Try again.' : failed}</Alert>
+      )}
       {removed && (
         <Box role="status" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Typography variant="body2" color="text.secondary">{removedTripLabel(removed)}</Typography>
@@ -76,7 +80,7 @@ export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?:
           />
         )
         : (
-          <Box key={trip.id} sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <Box key={trip.id} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.5 }}>
             <Typography variant="body2" sx={{ flex: 1 }}>{formatApproximateDate(trip)}</Typography>
             <Tooltip title="Change the date">
               <IconButton size="small" aria-label={`Change the date of ${formatApproximateDate(trip)}`}
@@ -90,6 +94,9 @@ export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?:
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Tooltip>
+            {trip.doesNotFit && (
+              <Typography variant="caption" color="warning.main" sx={{ flexBasis: '100%' }}>{trip.doesNotFit}</Typography>
+            )}
           </Box>
         )))}
       {editing === 'year' || editing === 'pick'
