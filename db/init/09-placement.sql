@@ -313,16 +313,19 @@ $$;
 COMMENT ON FUNCTION place_offered(integer) IS 'Whether some kind record of the place is admitted and passed, as placeOfferedSql has it (ADR-0232 decision 5): whether its own ground offers it to readers.';
 
 -- Class (b): the holders of the places' rows, each with whether a reader is shown it: the place
--- itself, shown where a kind offers it (place_offered()) or a whole shows it as one of its leaves
--- (the Temple of Karnak, which no kind lists, on Ancient Thebes' map), and its leaves at any depth
--- (whole_leaves, ADR-0211), each as its whole shows it (whole_leaves.offered). Fujisan is held by its
--- 25 places, the Oshino Hakkai ponds among them once a curator nests them. A place folded into
--- another by a merge holds nothing.
+-- itself, shown where a kind offers it (place_offered()) or a whole a kind offers shows it as one of
+-- its leaves (the Temple of Karnak, which no kind lists, on Ancient Thebes' map), as leafOfferedSql
+-- (backend/src/db/readerPredicates.ts) and lies_within_outer() ask it: a cast of The Burghers of
+-- Calais that holds no passed record of its own is shown by nobody while the work waits for a
+-- curator, and its rows are a curator's. Its leaves at any depth (whole_leaves, ADR-0211), each as
+-- its whole shows it (whole_leaves.offered). Fujisan is held by its 25 places, the Oshino Hakkai
+-- ponds among them once a curator nests them. A place folded into another by a merge holds nothing.
 CREATE OR REPLACE FUNCTION place_region_holders(places integer[])
 RETURNS TABLE (place_id integer, member_id integer, visible boolean)
 LANGUAGE sql STABLE AS $$
   SELECT e.id, e.id, place_offered(e.id)
-                     OR EXISTS (SELECT 1 FROM whole_leaves shown WHERE shown.leaf_id = e.id AND shown.offered)
+                     OR EXISTS (SELECT 1 FROM whole_leaves shown
+                                 WHERE shown.leaf_id = e.id AND shown.offered AND place_offered(shown.whole_id))
     FROM experiences e WHERE e.id = ANY(places) AND e.merged_into_id IS NULL
   UNION ALL
   SELECT wl.whole_id, wl.leaf_id, wl.offered
@@ -564,18 +567,28 @@ CREATE TRIGGER trg_place_regions_leaf_delete
   REFERENCING OLD TABLE AS old_leaves
   FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_old_leaves();
 
+-- Class (b): the places and the leaves of those that are wholes (whole_leaves), the places a change
+-- of whether a whole is offered rewrites the rows of.
+CREATE OR REPLACE FUNCTION with_leaves(places integer[]) RETURNS integer[]
+LANGUAGE sql STABLE AS $$
+  SELECT ARRAY(SELECT unnest(places) UNION SELECT wl.leaf_id FROM whole_leaves wl WHERE wl.whole_id = ANY(places))
+$$;
+COMMENT ON FUNCTION with_leaves(integer[]) IS 'These places and the leaves of those that are wholes: what a change of whether a whole is offered rewrites the rows of (place_region_holders()).';
+
 -- Class (b): a kind record's gate decides whether its place is offered where its ground lies
--- (place_offered()): a curator publishing a membership, a kind's rule refusing or admitting it, a
--- record moved to another place by a merge, a record arriving or deleted. Where the ground lies does
--- not change here, so these need no placement: the rows are refreshed from where the ground was
--- placed. One refresh per statement, over the places whose state may have changed.
+-- (place_offered()), and whether its leaves are (place_region_holders()): a curator publishing a
+-- membership, a kind's rule refusing or admitting it, a record moved to another place by a merge, a
+-- record arriving or deleted. Where the ground lies does not change here, so these need no
+-- placement: the rows are refreshed from where the ground was placed. One refresh per statement,
+-- over the places whose state may have changed and their leaves (with_leaves()): publishing The
+-- Burghers of Calais lists its casts in their cities in the same statement.
 CREATE OR REPLACE FUNCTION place_regions_follow_new_records() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   places integer[] := ARRAY(SELECT DISTINCT n.experience_id FROM new_records n WHERE n.kind_id IS NOT NULL);
 BEGIN
   IF cardinality(places) > 0 THEN
-    PERFORM refresh_place_regions(places);
+    PERFORM refresh_place_regions(with_leaves(places));
   END IF;
   RETURN NULL;
 END;
@@ -588,7 +601,7 @@ DECLARE
   places integer[] := ARRAY(SELECT DISTINCT o.experience_id FROM old_records o WHERE o.kind_id IS NOT NULL);
 BEGIN
   IF cardinality(places) > 0 THEN
-    PERFORM refresh_place_regions(places);
+    PERFORM refresh_place_regions(with_leaves(places));
   END IF;
   RETURN NULL;
 END;
@@ -607,7 +620,7 @@ DECLARE
              IS DISTINCT FROM (n.experience_id, n.kind_id, n.curation_state, n.admission));
 BEGIN
   IF cardinality(places) > 0 THEN
-    PERFORM refresh_place_regions(places);
+    PERFORM refresh_place_regions(with_leaves(places));
   END IF;
   RETURN NULL;
 END;

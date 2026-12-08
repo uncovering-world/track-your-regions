@@ -27,6 +27,10 @@ const leavesMigration = collapse(
   readFileSync(repoFile('db', 'migrations', '293-the-runs-write-the-place.sql'), 'utf8'),
 );
 const time = collapse(readFileSync(repoFile('db', 'init', '05-time.sql'), 'utf8'));
+/** The newest migration that declares the leaf trigger, which the schema's copy is held to. */
+const keyOrderMigration = collapse(
+  readFileSync(repoFile('db', 'migrations', '303-a-leaf-is-shown-by-a-whole-a-kind-offers.sql'), 'utf8'),
+);
 
 /** The body of one function, from its CREATE to the end of its dollar quote. */
 function functionBody(sql: string, name: string): string {
@@ -88,7 +92,7 @@ describe('whether a reader is shown a place', () => {
 
   it('is its whole\'s word for a leaf, and a part a whole shows is shown (ADR-0211)', () => {
     const holders = functionBody(placement, 'place_region_holders');
-    expect(holders).toContain('place_offered(e.id) OR EXISTS (SELECT 1 FROM whole_leaves shown WHERE shown.leaf_id = e.id AND shown.offered)');
+    expect(holders).toContain('place_offered(e.id) OR EXISTS (SELECT 1 FROM whole_leaves shown WHERE shown.leaf_id = e.id AND shown.offered AND place_offered(shown.whole_id))');
     expect(holders).toContain('SELECT wl.whole_id, wl.leaf_id, wl.offered FROM whole_leaves wl');
   });
 });
@@ -102,6 +106,23 @@ describe('the refresh', () => {
     const reach = functionBody(placement, 'place_regions_reach');
     expect(reach).toContain('UNION SELECT place_ancestors(places)) END');
     expect(functionBody(schema, 'refresh_whole_leaves')).toContain('UNION SELECT place_ancestors(places)');
+  });
+
+  it("refreshes a gated place's leaves with it, the leaf trigger first taking every key in one order (#2862)", () => {
+    // A kind record's gate decides its whole's leaves' rows, so the region
+    // refresh reaches down; the leaf refresh, which fires first and reaches
+    // only up, takes those keys before its own, so none is taken out of order.
+    for (const trigger of ['place_regions_follow_new_records', 'place_regions_follow_old_records',
+      'place_regions_follow_changed_records']) {
+      expect(functionBody(placement, trigger)).toContain('PERFORM refresh_place_regions(with_leaves(places))');
+    }
+    const leaves = functionBody(schema, 'whole_leaves_follow_records');
+    const locked = leaves.indexOf('PERFORM lock_place_regions(with_leaves(gated) || places)');
+    expect(locked).toBeGreaterThan(0);
+    expect(locked).toBeLessThan(leaves.indexOf('PERFORM refresh_whole_leaves(places)'));
+    // A gated place that is no part takes them too, so its region refresh reads
+    // its leaves after a concurrent writer of one under it commits.
+    expect(leaves).toMatch(/IF cardinality\(gated\) > 0 THEN\s+PERFORM lock_place_regions\(with_leaves\(gated\) \|\| places\)/);
   });
 
   it('never writes over a curator\'s manual row', () => {
@@ -224,7 +245,9 @@ describe("a whole's leaves (ADR-0206)", () => {
 
   it('are declared by their migration as the schema declares them, and backfilled once', () => {
     expect(functionBody(leavesMigration, 'whole_leaves_expected')).toBe(expected);
-    expect(functionBody(leavesMigration, 'whole_leaves_follow_records')).toBe(functionBody(schema, 'whole_leaves_follow_records'));
+    expect(functionBody(keyOrderMigration, 'whole_leaves_follow_records')).toBe(functionBody(schema, 'whole_leaves_follow_records'));
+    expect(functionBody(keyOrderMigration, 'place_region_holders')).toBe(functionBody(placement, 'place_region_holders'));
+    expect(functionBody(keyOrderMigration, 'with_leaves')).toBe(functionBody(placement, 'with_leaves'));
     expect(leavesMigration).toContain('SELECT refresh_whole_leaves(NULL)');
   });
 });

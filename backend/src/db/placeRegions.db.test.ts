@@ -89,6 +89,21 @@ async function offeredMembership(id: number, heritage = false): Promise<void> {
 }
 
 /**
+ * The site's World Heritage record taken away and written again as an arrival
+ * waiting for a curator, as a run writes a site the list adds while the
+ * kind's gate holds it: no reader is shown the site until it is published.
+ */
+async function siteWaits(): Promise<void> {
+  await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL', [SITE]);
+  await pool.query(
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state)
+     SELECT $1, s.kind_id, s.id, $2, 'pending' FROM experience_sources s
+      WHERE s.name = 'UNESCO World Heritage Sites'`,
+    [SITE, String(SITE)],
+  );
+}
+
+/**
  * The list's records of the site's parts as its components, each read or
  * waiting for a curator, in one statement as the run writes them, so the site
  * is shaped by both at once; the relations follow them.
@@ -232,6 +247,36 @@ describe("a place's regions (ADR-0197)", () => {
        VALUES ($1, 'stood', 1, true, (SELECT id FROM experience_sources WHERE name = 'Curators'), NOW())`, [PART_A],
     );
     expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
+  });
+
+  it("lists a read part for curators only while its site waits for a curator, as The Burghers of Calais' casts, and for everyone once it is published (#2862)", async () => {
+    // A part a reader is shown only through its site: no reader is shown the
+    // site's parts while the site's own record waits, as leafOfferedSql asks it.
+    const siteRecord = (assignment: string) => pool.query(
+      `UPDATE source_records SET ${assignment} WHERE experience_id = $1 AND kind_id IS NOT NULL`, [SITE],
+    );
+    await siteWaits();
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
+
+    // Publishing the site lists its part in the same statement, through the record's trigger alone.
+    await siteRecord("curation_state = 'verified', published_at = NOW()");
+    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
+
+    // A kind's rule refusing the site takes the part out of every reader's list again.
+    await siteRecord("admission = 'refused'");
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
+
+    // So does the site's record going away.
+    await siteRecord("admission = 'admitted'");
+    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
+    await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL', [SITE]);
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
+  });
+
+  it('keeps a part a kind offers of its own listed while its site waits for a curator (#2862)', async () => {
+    await offeredMembership(PART_A);
+    await siteWaits();
+    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
   });
 
   it("places a whole by its own and its leaves' points, as its region list and map show it (ADR-0211)", async () => {

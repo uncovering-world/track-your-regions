@@ -116,8 +116,11 @@
  *   holds still, before it computes and writes its rows. So the order is the
  *   region refresh's, objects, then keys, then `whole_leaves` rows, and only
  *   it writes those rows. Its triggers fire before the region triggers on
- *   the same statement, and its keys are a superset of theirs, so the region
- *   refresh after it takes none out of order. It follows a record in a whole
+ *   the same statement. A kind record's gate refreshes its place's leaves'
+ *   rows as well, a reach that goes down (`with_leaves()`, #2862), so the
+ *   record's leaf trigger first takes every key that refresh will take, in
+ *   one ordered pass (`lock_place_regions()`), and then its own, which go only
+ *   up: the region refresh after it takes none out of order. It follows a record in a whole
  *   (`trg_place_leaves_record_insert`), so every such record written takes
  *   its place's keys, and its wholes', inside the writer's transaction. `createManualExperience` takes only its
  *   new place's key, which another place's refresh may hold; it can wait for

@@ -4792,13 +4792,27 @@ CREATE TRIGGER trg_place_leaves_part_delete
 -- moved to another place, a record added or deleted; any record of a part by
 -- whether it is read (partReadSql). One refresh per statement, never per row,
 -- and only for a place that is a part.
+--
+-- It fires before the region triggers on the same statement, which refresh a
+-- place whose kind record's gate changed together with its leaves
+-- (place_regions_follow_*_records(), db/init/09-placement.sql, #2862). So it
+-- first takes, in one ordered pass, every key that refresh will take
+-- (lock_place_regions() over with_leaves()), and its own refresh, which reaches
+-- only up, takes none out of order after it: a part that is itself a whole,
+-- Oshino Hakkai under Fujisan, would otherwise have its ponds' keys taken after
+-- Fujisan's. It takes them for a gated place that is no part as well: the region
+-- refresh reads its leaves in a later statement, after this wait, so a leaf a
+-- concurrent writer adds under it is read committed and refreshed with it. Both
+-- functions are 09-placement.sql's, read at call time.
 CREATE OR REPLACE FUNCTION whole_leaves_follow_records() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   places INTEGER[];
+  gated INTEGER[] := '{}';
 BEGIN
   IF TG_OP = 'INSERT' THEN
     places := ARRAY(SELECT DISTINCT n.experience_id FROM new_records n);
+    gated := ARRAY(SELECT DISTINCT n.experience_id FROM new_records n WHERE n.kind_id IS NOT NULL);
   END IF;
   IF TG_OP = 'UPDATE' THEN
     places := ARRAY(
@@ -4806,11 +4820,21 @@ BEGIN
        CROSS JOIN LATERAL (VALUES (o.experience_id), (n.experience_id)) AS x(place)
        WHERE (o.experience_id, o.whole_id, o.admission, o.curation_state, o.source_membership)
              IS DISTINCT FROM (n.experience_id, n.whole_id, n.admission, n.curation_state, n.source_membership));
+    gated := ARRAY(
+      SELECT x.place FROM old_records o JOIN new_records n ON n.id = o.id
+       CROSS JOIN LATERAL (VALUES (o.experience_id), (n.experience_id)) AS x(place)
+       WHERE (o.kind_id IS NOT NULL OR n.kind_id IS NOT NULL)
+         AND (o.experience_id, o.kind_id, o.curation_state, o.admission)
+             IS DISTINCT FROM (n.experience_id, n.kind_id, n.curation_state, n.admission));
   END IF;
   IF TG_OP = 'DELETE' THEN
     places := ARRAY(SELECT DISTINCT o.experience_id FROM old_records o);
+    gated := ARRAY(SELECT DISTINCT o.experience_id FROM old_records o WHERE o.kind_id IS NOT NULL);
   END IF;
   places := ARRAY(SELECT DISTINCT p.part_id FROM experience_parts p WHERE p.part_id = ANY(places));
+  IF cardinality(gated) > 0 THEN
+    PERFORM lock_place_regions(with_leaves(gated) || places);
+  END IF;
   IF cardinality(places) > 0 THEN
     PERFORM refresh_whole_leaves(places);
   END IF;
