@@ -117,6 +117,7 @@ function actEntryOf(entry: CurationLogEntry): ActEntry {
     // catalogue's own acts are nobody's (ADR-0086, ADR-0141).
     who: catalogueActor(entry) ?? displayNameOf(entry.curator_name) ?? 'A curator',
     about: entry.folded_id === null ? undefined : `${entry.folded_name ?? 'an entry'} (#${entry.folded_id}), since merged into this place`,
+    batchOf: entry.batch?.count,
   };
 }
 

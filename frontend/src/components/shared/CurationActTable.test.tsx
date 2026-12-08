@@ -85,13 +85,44 @@ describe("a curator's trail as an audit table (#956)", () => {
   it('reads a batch publish as one row of its places, named on demand', () => {
     renderTable([{
       ...NEUE_WACHE, id: 6, action: 'published', details: { fields: [] }, place: undefined,
-      batch: { count: 198, names: ['Falkirk Wheel', 'Strépy-Thieu boat lift', 'Soo Locks'] },
+      batch: { id: '5c0f3a7e-2b1d-4f6a-9e8c-1a2b3c4d5e6f', count: 198, names: ['Falkirk Wheel', 'Strépy-Thieu boat lift', 'Soo Locks'] },
     }]);
     const row = rowOf('198 places');
     expect(within(row).getByText('Waiting')).toBeInTheDocument();
     expect(within(row).getByText('Shown to readers')).toBeInTheDocument();
     fireEvent.click(within(row).getByRole('button', { name: 'Show places' }));
     expect(screen.getByText('Falkirk Wheel, Strépy-Thieu boat lift, Soo Locks and 195 more')).toBeInTheDocument();
+  });
+
+  it('reads a batch answer as one act, said to be taken on its places at once, and opens to their own acts (#957)', () => {
+    const batch = { id: '9d8e7f6a-5b4c-4d3e-8f2a-1b0c9d8e7f6a', count: 121, names: ['Roman Catholic church in Rybinsk, Russia'] };
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CurationActTable
+          entries={[{ ...RYBINSK, place: undefined, batch }, LENA]}
+          variant="trail"
+          batchActs={(opened) => <span>the acts of batch {opened.id}</span>}
+        />
+      </QueryClientProvider>,
+    );
+    const row = rowOf('121 places');
+    expect(within(row).getByText('on 121 places at once')).toBeInTheDocument();
+    expect(within(rowOf('Lena Bridge')).queryByText(/at once/)).toBeNull();
+    fireEvent.click(within(row).getByRole('button', { name: 'Show places' }));
+    expect(screen.getByText(`the acts of batch ${batch.id}`)).toBeInTheDocument();
+  });
+
+  it('names the kind of a batch publish whose places were all in one (#957)', () => {
+    renderTable([{
+      ...LENA, id: 9, action: 'published', details: { fields: [] }, place: undefined,
+      batch: { id: '1e2d3c4b-5a69-4788-9a0b-1c2d3e4f5a6b', count: 2, names: ['Testland Minster', 'Testland Chapel'] },
+    }]);
+    expect(within(rowOf('2 places')).getByText('Bridges & engineering marvels')).toBeInTheDocument();
+  });
+
+  it("says in a History that an act was one of a batch's, and nothing of an act on the place alone (#957)", () => {
+    renderTable([{ ...RYBINSK, place: undefined, batchOf: 121 }, { ...LENA, place: undefined }], 'history');
+    expect(screen.getAllByText('on 121 places at once')).toHaveLength(1);
   });
 
   it('names who acted in a History, with no place column', () => {

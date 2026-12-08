@@ -9,6 +9,10 @@
  * - **a place's History** in the Curate dialog (`variant="history"`): the
  *   date and time, and who acted, the place being the dialog's own.
  *
+ * An act one click took on many places (#957) reads as one: in the trail one
+ * row for the batch, its places under it; in a History the act, said to have
+ * been taken on many places at once. A considered act carries neither.
+ *
  * An act against what the rule decided — a place put back, an arrival turned
  * away, a place taken out of a kind — is marked on its row, since that is what
  * an auditor checks first. Why the rule decided, the curator's own words and the
@@ -35,12 +39,17 @@ export interface ActEntry extends Act {
   /** In a History, the entry a merge folded into this place that the act was about. */
   about?: string;
   /**
-   * A batch publish this entry stands for in the trail (#956): one row for one
-   * curator's run of publications, as `readCurationActivity` folds it, with the
-   * first names under *Show places*.
+   * The batch this entry stands for in the trail (#957): one row for the acts
+   * one click took on many places, as `readCurationActivity` folds them, its
+   * places under *Show places*.
    */
-  batch?: { count: number; names: string[] } | null;
+  batch?: { id: string; count: number; names: string[] } | null;
+  /** In a History, how many places the one click took this act on, where it was a batch's (#957). */
+  batchOf?: number;
 }
+
+/** An act one click took on many places, said the same on the trail and in a History. */
+const atOnce = (count: number) => `on ${count} places at once`;
 
 /** A batch's places as *More* lists them: the first names, and how many more. */
 function batchNames({ count, names }: { count: number; names: string[] }): string {
@@ -84,7 +93,7 @@ function byDay(entries: readonly ActEntry[]): Array<{ key: string; day: string; 
   return days;
 }
 
-export function CurationActTable({ entries, variant, showCurator = false, rowActions }: {
+export function CurationActTable({ entries, variant, showCurator = false, rowActions, batchActs }: {
   entries: readonly ActEntry[];
   variant: 'trail' | 'history';
   /** The feed across curators names who acted; one curator's own trail does not need to. */
@@ -95,6 +104,8 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
    * Curate dialog, which a History sits inside.
    */
   rowActions?: (entry: ActEntry) => ReactNode;
+  /** A batch's own acts, under its row once opened: the trail's, which reads them (#957). */
+  batchActs?: (batch: NonNullable<ActEntry['batch']>, entry: ActEntry) => ReactNode;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const trail = variant === 'trail';
@@ -136,6 +147,7 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
                   open={open === entry.id}
                   onToggle={() => setOpen(open === entry.id ? null : entry.id)}
                   actions={rowActions?.(entry)}
+                  batchActs={batchActs}
                 />
               ))}
             </Fragment>
@@ -146,7 +158,17 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
   );
 }
 
-function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions }: {
+/**
+ * A batch's rows: a publish took its places from waiting to shown, in its kind
+ * where all of them were in one; any other act reads as its newest place's did.
+ */
+function batchRows(entry: ActEntry): ActRow[] {
+  return entry.action === 'published'
+    ? [{ fact: entry.kind_name ?? null, before: 'Waiting', after: 'Shown to readers' }]
+    : actRows(entry);
+}
+
+function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, batchActs }: {
   entry: ActEntry;
   trail: boolean;
   showCurator: boolean;
@@ -154,15 +176,18 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions }
   open: boolean;
   onToggle: () => void;
   actions?: ReactNode;
+  batchActs?: (batch: NonNullable<ActEntry['batch']>, entry: ActEntry) => ReactNode;
 }) {
-  // A batch publish is one row: its places went from waiting to shown, named under *Show places*.
+  // A batch is one row, its places under *Show places*: their own acts where the
+  // trail reads them, else their names.
   const batch = entry.batch ?? null;
-  const rows: ActRow[] = batch ? [{ fact: null, before: 'Waiting', after: 'Shown to readers' }] : actRows(entry);
+  const rows: ActRow[] = batch ? batchRows(entry) : actRows(entry);
   const named = actionLabel(entry.action);
   const against = againstTheRule(entry);
   const why = batch ? null : actWhy(entry);
-  const note = batch ? null : actNote(entry);
+  const note = actNote(entry);
   const record = batch ? batchNames(batch) : actRecord(entry);
+  const many = batch?.count ?? entry.batchOf;
   const more = Boolean(why || note || record);
   let opens = 'More';
   if (batch) opens = 'Show places';
@@ -186,6 +211,11 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions }
               )}
               <TableCell rowSpan={span} sx={{ whiteSpace: 'nowrap', fontWeight: 500, color: named?.color }}>
                 {named?.label ?? entry.action.replace(/_/g, ' ')}
+                {many !== undefined && many > 1 && (
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 400 }}>
+                    {atOnce(many)}
+                  </Typography>
+                )}
                 {against && (
                   <Typography variant="caption" sx={{ display: 'block', color: 'warning.dark', fontWeight: 500 }}>
                     against the rule
@@ -239,7 +269,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions }
           <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover' }}>
             {why && <Typography variant="body2">{why}</Typography>}
             {note && <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>“{note}”</Typography>}
-            {record && (
+            {batch && batchActs ? batchActs(batch, entry) : record && (
               <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>{record}</Typography>
             )}
           </TableCell>
