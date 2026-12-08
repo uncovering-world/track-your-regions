@@ -40,6 +40,7 @@ import { lazyChunk } from '../utils/lazyChunk';
 import { ChunkBoundary } from './shared/ChunkBoundary';
 import { queryKeys } from '../api/queryKeys';
 import { plural } from '../utils/plural';
+import { ViewCreditLine } from './shared/ViewCreditLine';
 
 /** The height of the small *World View* select, which its placeholder holds while the world views load. */
 const SELECT_HEIGHT = 40;
@@ -189,6 +190,8 @@ export function HierarchySwitcher() {
               </MenuItem>
             ))}
           </Select>
+          {/* Whose work the view is, under the picker that offers it (#2086, ADR-0248). */}
+          <ViewCreditLine credit={selectedWorldView.credit} />
         </FormControl>
 
         {/* Admin-only: actions menu */}
