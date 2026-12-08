@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07
 **Status:** Accepted
-**Built by:** #2652, #2842
+**Built by:** #2652, #2842, #2847
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
 decision 6 (where a curator's no is kept, and which places are an area type); decision 3 says what
 a part a Wikidata statement or a curator claims changes
