@@ -541,6 +541,10 @@ export const CurationLogEntry = z.strictObject({
   folded_name: z.string().nullable().describe('The folded entry\'s name, beside `folded_id`.'),
   kind_id: z.number().int().nullable().describe('The kind the act was about; null where it names none.'),
   kind_name: z.string().nullable().describe('The kind the act was about, by name; null where it names none.'),
+  batch: z.strictObject({
+    id: z.uuid(),
+    count: z.number().int().describe('How many places the one click took this act on, this one included.'),
+  }).nullable().describe('The batch the act was one of (#957): one click over many places; null for an act on this place alone.'),
 }).describe("One act of the object's curation log.");
 export type CurationLogEntry = z.infer<typeof CurationLogEntry>;
 

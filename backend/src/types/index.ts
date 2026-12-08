@@ -1285,6 +1285,8 @@ export const curatorActivityQuerySchema = z.object({
   before: instantSchema.optional(),
   /** A place's name, or part of it: the trail of what happened to one place. */
   q: searchText(2, 100).transform(v => v.trim()).pipe(z.string().min(2)).optional(),
+  /** One batch's own acts, each an entry: what a batch's entry opens to (#957). */
+  batchId: z.uuid().optional(),
 });
 
 /** The feed across every curator: the same filters, and one author to narrow to. */

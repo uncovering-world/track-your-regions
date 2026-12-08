@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { getCurationActivity, getCuratorActivity } from './curationActivityController.js';
+import { getCurationLog } from '../experience/curationLogController.js';
 
 /**
  * The curation log read across curators and filtered (#611), against PostgreSQL.
@@ -33,11 +34,14 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
-async function act(name: string, experienceId: number, curatorId: number | null, action: string, at: string, regionId: number | null = null) {
+async function act(
+  name: string, experienceId: number, curatorId: number | null, action: string, at: string,
+  regionId: number | null = null, batchId: string | null = null, kindId: number | null = null,
+) {
   const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, region_id, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-    [experienceId, curatorId, curatorId === null ? 'catalogue' : 'curator', action, regionId, at],
+    `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, region_id, created_at, batch_id, kind_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+    [experienceId, curatorId, curatorId === null ? 'catalogue' : 'curator', action, regionId, at, batchId, kindId],
   );
   logIds[name] = row.rows[0].id;
 }
@@ -162,28 +166,75 @@ describe('the curation activity feed (#611)', () => {
     expect(named(await feed({ q: '100%' }))).toEqual([]);
   });
 
-  it('reads a batch publish as one entry with its count and first names, and counts every place of it (#956)', async () => {
-    // Six publications by the admin seconds apart across 05:15:59 and 05:16:00, as a batch
-    // publish of arrivals writes them: one run, whatever the clock minute.
-    for (let i = 0; i < 6; i += 1) {
-      const at = new Date(Date.parse('2001-11-02T05:15:57Z') + i * 1000).toISOString();
-      await act(`batch${i}`, [KINKAKU, ITSUKUSHIMA, COLOGNE][i % 3], admin, 'published', at);
+  it('reads the acts of one click as one entry with its count, first names and kind, and counts every place of it (#957)', async () => {
+    const PUT_BACK = '0f9b6a52-9711-4d2e-8a3c-000000000001';
+    for (const [i, place] of [KINKAKU, ITSUKUSHIMA, COLOGNE].entries()) {
+      await act(`batch${i}`, place, admin, 'admission_overridden', `2001-11-02T05:15:5${i}Z`, null, PUT_BACK, 4);
     }
     const answer = await feed({ since: '2001-11-01T00:00:00Z' });
-    expect(answer.activity).toHaveLength(1);
-    expect(answer.activity[0].batch).toEqual({ count: 6, names: expect.arrayContaining(['Kinkaku-ji (activity fixture)']) });
+    expect(named(answer)).toEqual(['batch2']);
+    expect(answer.activity[0]).toMatchObject({ action: 'admission_overridden', kind_id: 4 });
+    expect(answer.activity[0].batch).toEqual({ id: PUT_BACK, count: 3, names: [
+      'Cologne Cathedral (activity fixture)', 'Itsukushima Shrine (activity fixture)', 'Kinkaku-ji (activity fixture)',
+    ] });
     expect(answer.total).toBe(1);
-    expect(answer.counts).toEqual({ againstTheRule: 0, arrivalsTurnedAway: 0, keptOutAsTheRuleSaid: 0, editedByHand: 0, published: 6 });
-    // The fixture's publications, a minute or days apart, are acts of their own.
-    expect((await feed({ before: '2001-11-01T00:00:00Z' })).activity.every(entry => entry.batch === null)).toBe(true);
+    expect(answer.counts.againstTheRule).toBe(3);
+    // Its own acts, read by its id, are an entry each.
+    const opened = await feed({ batchId: PUT_BACK });
+    expect(named(opened)).toEqual(['batch2', 'batch1', 'batch0']);
+    expect(opened.activity.every(entry => entry.batch === null)).toBe(true);
+    // Under a region, the row counts the click's places there, and opens to those.
+    const inJapan = await feed({ since: '2001-11-01T00:00:00Z', regionId: JAPAN });
+    expect(inJapan.activity[0].batch).toMatchObject({ id: PUT_BACK, count: 2 });
+    expect(named(await feed({ batchId: PUT_BACK, regionId: JAPAN }))).toEqual(['batch1', 'batch0']);
+    // A place's History says the act was one of the click's, and a considered act says nothing.
+    const history = await getCurationLog({ params: { id: KINKAKU }, caller: { id: admin, role: 'admin' } as Express.User });
+    expect(history.find(entry => entry.id === logIds.batch0)?.batch).toEqual({ id: PUT_BACK, count: 3 });
+    expect(history.find(entry => entry.id === logIds.published)?.batch).toBeNull();
   });
 
-  it('breaks a run at a pause of a full minute, so four quick publications and a fifth a minute on are five acts', async () => {
-    for (const [i, at] of ['12:00:00', '12:00:01', '12:00:02', '12:00:03', '12:01:03'].entries()) {
-      await act(`run${i}`, KINKAKU, admin, 'published', `2001-11-03T${at}Z`);
+  it('names no kind on a batch whose acts span several, and folds each act of one click apart', async () => {
+    const CLICK = '0f9b6a52-9711-4d2e-8a3c-000000000002';
+    await act('towers', KINKAKU, admin, 'published', '2001-11-05T08:00:00Z', null, CLICK, 7);
+    await act('bridges', ITSUKUSHIMA, admin, 'published', '2001-11-05T08:00:00Z', null, CLICK, 8);
+    await act('putBack', COLOGNE, admin, 'admission_overridden', '2001-11-05T08:00:00Z', null, CLICK, 4);
+    const answer = await feed({ since: '2001-11-05T00:00:00Z', before: '2001-11-06T00:00:00Z' });
+    const published = answer.activity.find(entry => entry.action === 'published')!;
+    expect(published).toMatchObject({ kind_id: null, kind_name: null, batch: { id: CLICK, count: 2 } });
+    // Opened with its action, the row lists its own two places and not the put-back.
+    expect(named(await feed({ batchId: CLICK, action: 'published' }))).toEqual(['bridges', 'towers']);
+    // One place's act of the click reads as an act on one place.
+    expect(answer.activity.find(entry => entry.action === 'admission_overridden')).toMatchObject({ batch: null, kind_id: 4 });
+  });
+
+  it('counts the places of a click, not its acts: a place refused in two kinds is put back once (#957)', async () => {
+    const TWO_PLACES = '0f9b6a52-9711-4d2e-8a3c-000000000003';
+    await act('kinkakuWorship', KINKAKU, admin, 'admission_overridden', '2001-11-07T08:00:00Z', null, TWO_PLACES, 4);
+    await act('kinkakuTowers', KINKAKU, admin, 'admission_overridden', '2001-11-07T08:00:00Z', null, TWO_PLACES, 7);
+    await act('itsukushima', ITSUKUSHIMA, admin, 'admission_overridden', '2001-11-07T08:00:00Z', null, TWO_PLACES, 4);
+    const ONE_PLACE = '0f9b6a52-9711-4d2e-8a3c-000000000004';
+    await act('cologneWorship', COLOGNE, admin, 'admission_overridden', '2001-11-08T08:00:00Z', null, ONE_PLACE, 4);
+    await act('cologneTowers', COLOGNE, admin, 'admission_overridden', '2001-11-08T08:00:00Z', null, ONE_PLACE, 7);
+    const answer = await feed({ since: '2001-11-07T00:00:00Z', before: '2001-11-09T00:00:00Z' });
+    expect(answer.activity).toHaveLength(3);
+    const twoPlaces = answer.activity.find(entry => entry.batch?.id === TWO_PLACES)!;
+    expect(twoPlaces.batch).toMatchObject({ id: TWO_PLACES, count: 2 });
+    expect([...twoPlaces.batch!.names].sort()).toEqual(['Itsukushima Shrine (activity fixture)', 'Kinkaku-ji (activity fixture)']);
+    // One place put back in two kinds folds nothing: each act is an entry with its kind, as its History reads them.
+    expect(answer.activity.filter(entry => entry.experience_id === COLOGNE).map(entry => [entry.kind_id, entry.batch]))
+      .toEqual(expect.arrayContaining([[4, null], [7, null]]));
+    const history = await getCurationLog({ params: { id: COLOGNE }, caller: { id: admin, role: 'admin' } as Express.User });
+    expect(history.find(entry => entry.id === logIds.cologneWorship)?.batch).toBeNull();
+    const kinkaku = await getCurationLog({ params: { id: KINKAKU }, caller: { id: admin, role: 'admin' } as Express.User });
+    expect(kinkaku.find(entry => entry.id === logIds.kinkakuWorship)?.batch).toEqual({ id: TWO_PLACES, count: 2 });
+  });
+
+  it('never folds acts with no batch, however close together: six quick publications are six acts', async () => {
+    for (let i = 0; i < 6; i += 1) {
+      await act(`quick${i}`, KINKAKU, admin, 'published', `2001-11-03T12:00:0${i}Z`);
     }
     const answer = await feed({ since: '2001-11-03T00:00:00Z', before: '2001-11-04T00:00:00Z' });
-    expect(answer.activity).toHaveLength(5);
+    expect(answer.activity).toHaveLength(6);
     expect(answer.activity.every(entry => entry.batch === null)).toBe(true);
   });
 
