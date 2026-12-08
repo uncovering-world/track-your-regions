@@ -4,7 +4,9 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { cardVisitCount, offersWholeTick, seenWorkWords, standsInWords, wholeCountLabel } from './visitWords';
+import {
+  cardVisitCount, offersWholeTick, regionVisitCount, regionVisitWords, seenWorkWords, standsInWords, wholeCountLabel,
+} from './visitWords';
 
 const NOT_BEEN = { ticked: false, progress: undefined };
 const STRUVE = { has_parts: true };
@@ -97,5 +99,21 @@ describe('the words of a work cast more than once (ADR-0232 decision 4)', () => 
 
   it('says the work is seen, with no count of casts', () => {
     expect(seenWorkWords('Maman')).toBe('You have seen Maman');
+  });
+});
+
+describe('a region visited (#2653)', () => {
+  it('says Visited where it counts, and names the region where the traveller was only somewhere in it', () => {
+    expect(regionVisitWords('counted', 'Italy')).toBe('Visited');
+    expect(regionVisitWords('somewhere', 'France')).toBe('Somewhere in France');
+    expect(regionVisitWords(null, 'Denmark')).toBeNull();
+  });
+
+  it('counts the regions on screen, and those not yet placed only where there are any', () => {
+    // Europe's 48: Italy counted from Toscana, France ticked as a whole.
+    const europe = [...Array(46).fill(null), 'counted', 'somewhere'] as const;
+    expect(regionVisitCount([...europe])).toBe('Visited 2 of 48 · 1 not yet placed');
+    expect(regionVisitCount(['counted', ...Array(19).fill(null)])).toBe('Visited 1 of 20');
+    expect(regionVisitCount(Array(5).fill(null))).toBe('Visited 0 of 5');
   });
 });

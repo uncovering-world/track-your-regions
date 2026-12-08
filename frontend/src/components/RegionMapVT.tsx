@@ -100,8 +100,8 @@ export function RegionMapVT() {
     regionBreadcrumbs,
   } = useNavigation();
 
-  // Visited regions tracking (only for custom world views)
-  const { visitedRegionIds } = useVisitedRegions(
+  // How the reader's visits paint the view's regions (only views of regions)
+  const { visitStates } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
 
@@ -136,7 +136,7 @@ export function RegionMapVT() {
     mapLoaded,
     isCustomWorldView,
     isExploring,
-    visitedRegionIds,
+    visitStates,
     sourceLayerName,
     tileUrl,
     viewingRegionId,
@@ -469,6 +469,7 @@ export function RegionMapVT() {
       {!isExploring && (
         <HoveredRegionTooltip
           mapRef={mapRef}
+          visitStates={visitStates}
           metadataById={metadataById}
           sourceLayerName={sourceLayerName}
           contextLayerCount={contextLayers.length}

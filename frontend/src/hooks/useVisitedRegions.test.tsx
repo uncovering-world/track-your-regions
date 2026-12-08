@@ -1,12 +1,20 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const { mockFetchStates } = vi.hoisted(() => ({ mockFetchStates: vi.fn() }));
+const { mockFetchStates, mockMark, mockUnmark, mockNoteTicked } = vi.hoisted(() => ({
+  mockFetchStates: vi.fn(), mockMark: vi.fn(), mockUnmark: vi.fn(), mockNoteTicked: vi.fn(),
+}));
 vi.mock('../api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api')>()),
   fetchVisitedRegionsByWorldView: mockFetchStates,
+  markRegionVisited: mockMark,
+  unmarkRegionVisited: mockUnmark,
+}));
+vi.mock('../components/shared/visitRemovals', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../components/shared/visitRemovals')>()),
+  noteTicked: mockNoteTicked,
 }));
 vi.mock('./useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: { id: 7 } }) }));
 
@@ -35,8 +43,80 @@ describe("useVisitedRegions — a region's tick beside how it reads (#2653)", ()
     const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
 
     await waitFor(() => expect(result.current.visitedRegions).toHaveLength(4));
-    expect([...result.current.visitedRegionIds].sort()).toEqual([FRANCE, TOSCANA].sort());
+    expect(result.current.isVisited(FRANCE)).toBe(true);
+    expect(result.current.isVisited(TOSCANA)).toBe(true);
     expect(result.current.isVisited(ITALY)).toBe(false);
+    expect(result.current.isVisited(EUROPE)).toBe(false);
     expect(mockFetchStates).toHaveBeenCalledWith(5);
+  });
+
+  it('reads how each region is painted, and which tick waits to be narrowed', async () => {
+    mockFetchStates.mockResolvedValue([
+      { region_id: FRANCE, how: 'somewhere', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+      { region_id: ITALY, how: 'counted', tick: null },
+      { region_id: TOSCANA, how: 'counted', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+    ]);
+
+    const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
+
+    await waitFor(() => expect(result.current.visitedRegions).toHaveLength(3));
+    expect(result.current.howOf(ITALY)).toBe('counted');
+    expect(result.current.howOf(FRANCE)).toBe('somewhere');
+    expect(result.current.howOf(EUROPE)).toBeNull();
+    expect(result.current.visitStates.get(TOSCANA)).toBe('counted');
+    // France, ticked and only somewhere, waits; Toscana counts; Italy has no tick of its own.
+    expect(result.current.waits(FRANCE)).toBe(true);
+    expect(result.current.waits(TOSCANA)).toBe(false);
+    expect(result.current.waits(ITALY)).toBe(false);
+  });
+
+  it('ticks at once, and leaves how a region reads to the server until the refetch', async () => {
+    // Nothing visited: Toscana ticked shows its tick and no guessed reading,
+    // never "somewhere in Toscana" asking where in it.
+    mockFetchStates.mockResolvedValue([]);
+    mockMark.mockReturnValue(new Promise(() => {}));
+
+    const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
+    await waitFor(() => expect(mockFetchStates).toHaveBeenCalled());
+    act(() => result.current.toggleVisited(TOSCANA));
+
+    await waitFor(() => expect(result.current.isVisited(TOSCANA)).toBe(true));
+    expect(result.current.howOf(TOSCANA)).toBeNull();
+    expect(result.current.visitStates.has(TOSCANA)).toBe(false);
+    expect(result.current.waits(TOSCANA)).toBe(false);
+  });
+
+  it('keeps how a region reads while its tick is taken back, until the refetch says otherwise', async () => {
+    // Italy ticked and counted by Toscana: unticking Italy does not unpaint it.
+    mockFetchStates.mockResolvedValue([
+      { region_id: ITALY, how: 'counted', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+      { region_id: TOSCANA, how: 'counted', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+    ]);
+    mockUnmark.mockReturnValue(new Promise(() => {}));
+
+    const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
+    await waitFor(() => expect(result.current.isVisited(ITALY)).toBe(true));
+    act(() => result.current.toggleVisited(ITALY));
+
+    await waitFor(() => expect(result.current.isVisited(ITALY)).toBe(false));
+    expect(result.current.howOf(ITALY)).toBe('counted');
+  });
+
+  it('answers a waiting tick with a tick under it, the date offered under the waiting row', async () => {
+    const PROVENCE = 6893;
+    mockFetchStates.mockResolvedValue([
+      { region_id: FRANCE, how: 'somewhere', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+    ]);
+    const ticked = [{ visitOf: { of: 'region', id: PROVENCE }, venueId: null, name: "Provence-Alpes-Côte d'Azur", latitude: 43.9, longitude: 6.1 }];
+    mockMark.mockResolvedValue({ region_id: PROVENCE, marked_at: '2026-12-08T10:00:00.000Z', notes: null, ticked });
+
+    const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
+    await waitFor(() => expect(result.current.visitedRegions).toHaveLength(1));
+    act(() => result.current.narrowTo(FRANCE, PROVENCE));
+
+    await waitFor(() => expect(mockNoteTicked).toHaveBeenCalled());
+    expect(mockMark).toHaveBeenCalledWith(PROVENCE);
+    expect(mockNoteTicked.mock.calls[0][0]).toBe(`region:${FRANCE}`);
+    expect(mockNoteTicked.mock.calls[0][1]).toEqual(ticked);
   });
 });

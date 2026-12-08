@@ -18,6 +18,8 @@ import { Box, Typography } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { useRegionHoverSelector } from '../../hooks/useRegionHover';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
+import type { RegionVisitHow } from '@tyr/shared/visits';
+import { regionVisitWords } from '../shared/visitWords';
 
 const REGIONS_SOURCE_LAYER = 'regions';
 
@@ -26,6 +28,8 @@ interface HoveredRegionTooltipProps {
   metadataById: Record<number, { name: string }>;
   sourceLayerName: string;
   contextLayerCount: number;
+  /** How the reader's visits paint the view's regions, for the box's second line. */
+  visitStates?: Map<number, RegionVisitHow>;
 }
 
 export function HoveredRegionTooltip({
@@ -33,6 +37,7 @@ export function HoveredRegionTooltip({
   metadataById,
   sourceLayerName,
   contextLayerCount,
+  visitStates,
 }: HoveredRegionTooltipProps) {
   const hoveredRegionId = useRegionHoverSelector(id => id);
 
@@ -88,8 +93,9 @@ export function HoveredRegionTooltip({
       <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
         {hoveredRegionName}
       </Typography>
+      {/* Where the reader has been, in the row's words: the map's tint needs no legend. */}
       <Typography variant="caption" color="text.secondary">
-        Click to explore
+        {regionVisitWords(visitStates?.get(hoveredRegionId) ?? null, hoveredRegionName) ?? 'Click to explore'}
       </Typography>
     </Box>
   );

@@ -3,6 +3,7 @@ import { renderHook, act } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import type { MapRef } from 'react-map-gl/maplibre';
 
+import type { RegionVisitHow } from '@tyr/shared/visits';
 import { useMapFeatureState } from './useMapFeatureState';
 import { RegionHoverProvider, useRegionHoverActions } from '../../hooks/useRegionHover';
 
@@ -51,24 +52,25 @@ function renderState(
   map: ReturnType<typeof makeMap>['map'],
   mapLoaded = true,
   tileUrl: string | null = 'http://martin.test/tiles/{z}/{x}/{y}',
+  visitStates?: Map<number, RegionVisitHow>,
 ) {
   hoverActions = null;
   const mapRef = { current: { getMap: () => map } as unknown as MapRef };
   return renderHook(
-    ({ url }: { url: string | null }) =>
+    ({ url, states }: { url: string | null; states?: Map<number, RegionVisitHow> }) =>
       useMapFeatureState({
         mapRef: mapRef as React.RefObject<MapRef | null>,
         mapLoaded,
         isCustomWorldView: true,
         isExploring: false,
-        visitedRegionIds: undefined,
+        visitStates: states,
         sourceLayerName: 'regions',
         tileUrl: url,
         viewingRegionId: 'all-leaf',
         contextLayerCount: 0,
       }),
     {
-      initialProps: { url: tileUrl },
+      initialProps: { url: tileUrl, states: visitStates } as { url: string | null; states?: Map<number, RegionVisitHow> },
       // The hover arrives from the region hover store's subscription now, so
       // the hook needs the provider even where a test never hovers anything.
       wrapper: ({ children }: { children: ReactNode }) =>
@@ -173,6 +175,47 @@ describe('useMapFeatureState tile readiness', () => {
  * substitutes for that retry: the per-event source check, and the re-subscribe
  * on `tileUrl` whose call-once repaints the hover that was already standing.
  */
+describe('useMapFeatureState visited painting (#2653)', () => {
+  it('paints each region the reader has been to as counted or somewhere, and clears one no longer visited', () => {
+    // Toscana ticked counts Italy; France ticked as a whole is somewhere.
+    const { map } = makeMap();
+    map.getSource.mockImplementation((() => ({})) as never);
+    const target = (id: number) => ({ source: 'regions-vt', sourceLayer: 'regions', id });
+    const url = 'http://martin.test/tiles/{z}/{x}/{y}';
+    const { rerender } = renderState(map, true, url, new Map([[6959, 'counted'], [6884, 'somewhere']]));
+
+    expect(map.setFeatureState).toHaveBeenCalledWith(target(6959), { visited: 'counted' });
+    expect(map.setFeatureState).toHaveBeenCalledWith(target(6884), { visited: 'somewhere' });
+
+    // France unticked: its state goes, and Italy keeps its own.
+    rerender({ url, states: new Map([[6959, 'counted']]) });
+    expect(map.removeFeatureState).toHaveBeenCalledWith(target(6884), 'visited');
+    expect(map.removeFeatureState).not.toHaveBeenCalledWith(target(6959), 'visited');
+  });
+
+  it('lets no repaint a tile queued before a refetch paint the older state back', () => {
+    vi.useFakeTimers();
+    try {
+      const { map, emit } = makeMap();
+      map.getSource.mockImplementation((() => ({})) as never);
+      const target = (id: number) => ({ source: 'regions-vt', sourceLayer: 'regions', id });
+      const url = 'http://martin.test/tiles/{z}/{x}/{y}';
+      // France reads somewhere; a tile arrives and queues its repaint.
+      const { rerender } = renderState(map, true, url, new Map([[6884, 'somewhere']]));
+      act(() => { emit('sourcedata', { sourceId: 'regions-vt', isSourceLoaded: true, tile: {} }); });
+      // The refetch lands first: Provence ticked, France counted.
+      rerender({ url, states: new Map([[6884, 'counted']]) });
+      map.setFeatureState.mockClear();
+
+      act(() => { vi.advanceTimersByTime(200); });
+
+      expect(map.setFeatureState).not.toHaveBeenCalledWith(target(6884), { visited: 'somewhere' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe('useMapFeatureState hover painting', () => {
   it('paints a hover that arrived before the source, once the source lands', () => {
     const { map, emit } = makeMap();

@@ -7,6 +7,7 @@ import type { MapRef } from 'react-map-gl/maplibre';
 import type {
   ErrorEvent as MapErrorEvent, Map as MapLibreMap, MapSourceDataEvent,
 } from 'maplibre-gl';
+import type { RegionVisitHow } from '@tyr/shared/visits';
 import { subscribeToRegionHover, useRegionHoverActions } from '../../hooks/useRegionHover';
 
 const REGIONS_SOURCE_LAYER = 'regions';
@@ -87,7 +88,8 @@ interface UseMapFeatureStateOptions {
   mapLoaded: boolean;
   isCustomWorldView: boolean;
   isExploring: boolean;
-  visitedRegionIds: Set<number> | undefined;
+  /** How each region the reader has been to reads: counted or somewhere in (ADR-0219 decision 9). */
+  visitStates: Map<number, RegionVisitHow> | undefined;
   sourceLayerName: string;
   tileUrl: string | null;
   viewingRegionId: 'all-leaf' | number;
@@ -99,7 +101,7 @@ export function useMapFeatureState({
   mapLoaded,
   isCustomWorldView,
   isExploring,
-  visitedRegionIds,
+  visitStates,
   sourceLayerName,
   tileUrl,
   viewingRegionId,
@@ -113,24 +115,27 @@ export function useMapFeatureState({
   // Track previously visited region IDs to clear their state when unmarked
   const prevVisitedRef = useRef<Set<number>>(new Set());
 
-  // Apply visited state to features using setFeatureState
+  // Apply visited state to features using setFeatureState: `counted` or
+  // `somewhere`, every region the reader's visits paint in the view, ticked
+  // or not (Italy counted from Toscana, Europe from the Øresund Bridge). The
+  // default view draws divisions, which hold no region and no visit state.
   useEffect(() => {
     if (!mapLoaded || !mapRef.current || !isCustomWorldView) return;
 
     const map = mapRef.current.getMap();
-    const currentVisited = visitedRegionIds || new Set<number>();
+    const currentVisited = visitStates || new Map<number, RegionVisitHow>();
+    // A repaint a tile queued runs after this effect may be gone: France read
+    // somewhere then, counted now, and the stale one must not paint it back.
+    let active = true;
 
     const applyVisitedState = () => {
-      if (!map.getSource('regions-vt')) return;
+      if (!active || !map.getSource('regions-vt')) return;
 
       // Clear state for regions that were visited but are no longer
       prevVisitedRef.current.forEach((regionId) => {
         if (!currentVisited.has(regionId)) {
           try {
-            map.setFeatureState(
-              { source: 'regions-vt', sourceLayer: REGIONS_SOURCE_LAYER, id: regionId },
-              { visited: false }
-            );
+            map.removeFeatureState({ source: 'regions-vt', sourceLayer: REGIONS_SOURCE_LAYER, id: regionId }, 'visited');
           } catch {
             // Feature might not be loaded, ignore
           }
@@ -138,18 +143,18 @@ export function useMapFeatureState({
       });
 
       // Set visited state for currently visited regions
-      currentVisited.forEach((regionId) => {
+      currentVisited.forEach((how, regionId) => {
         try {
           map.setFeatureState(
             { source: 'regions-vt', sourceLayer: REGIONS_SOURCE_LAYER, id: regionId },
-            { visited: true }
+            { visited: how }
           );
         } catch {
           // Feature might not be loaded yet, ignore
         }
       });
 
-      prevVisitedRef.current = new Set(currentVisited);
+      prevVisitedRef.current = new Set(currentVisited.keys());
     };
 
     if (map.getSource('regions-vt')) {
@@ -167,8 +172,11 @@ export function useMapFeatureState({
     };
 
     map.on('sourcedata', handleSourceData);
-    return () => { map.off('sourcedata', handleSourceData); };
-  }, [mapLoaded, visitedRegionIds, isCustomWorldView, viewingRegionId, tileUrl, mapRef]);
+    return () => {
+      active = false;
+      map.off('sourcedata', handleSourceData);
+    };
+  }, [mapLoaded, visitStates, isCustomWorldView, viewingRegionId, tileUrl, mapRef]);
 
   // Defer root overlay loading until main tiles render
   useEffect(() => {
