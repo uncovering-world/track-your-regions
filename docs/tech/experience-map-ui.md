@@ -149,6 +149,10 @@ trips chunk, fetched on the first tick.
   until a tick too far, too soon, or a burst of ticks asks again.
 - A batch says how many places it covers: "3 places visited today, 12 Nov", "When were you at these 3
   places?".
+- A work seen is one thing seen, not two places, though the tick gave its venue a visit too (#2856):
+  "When did you see Venus de Milo at Louvre Museum?", or with no venue where the venue was visited
+  before, and "Seen today, 8 Dec" once a date is saved (`Seen` in `dateOffer.ts`; `thingsIn` in
+  `offerRuntime.ts` counts the venue with its work). A later tick that joins the line counts places again.
 - A wrong guess, once a session: a tick that turns a trip into past travels while places were saved as
   today in the last 2 hours first asks "Museo del Prado and Museo Thyssen-Bornemisza were saved as
   today. When were you there?" (two places by name, then "and 1 more place"), with the years of past
@@ -680,7 +684,7 @@ The list reads as groups and renders as one sequence. `flattenGroups()` in `Expe
 
 **A place's works are one list, chosen by kind** (#1263). Each work is listed once and marked with a dot per kind that holds it (`WorkKindDots`, from the read's `kind_ids`), under a chip per kind of the place (`WorkKindChips`): a chosen kind says how many works it holds, another how many it would add — a merged museum opened from Art Museums tells how many of its finds are not already among its works of art. A card opened from a kind's list chooses that kind, the card above the groups every kind, and the choice is reset whenever the card is opened anew (`useWorkKinds`); the last chosen kind stays chosen, and a work no kind holds is listed whichever is. The rule is `utils/worksByKind.ts`, and Discover's panel (`ContentsSection`, `ContentTile`) reads it as Map mode's card (`ArtworksList`) does, its noun included: "finds" while only Archaeology is chosen (`holdingsNounFor`). A place in one kind draws no chip and no dot.
 
-**A place's works that left are folded after its works** (#2622, mock V1). A work the source dates a departure for is not among the works there today and not counted by the heading: it is listed under a folded row at the end of the list, "No longer here (2)" at the Isabella Stewart Gardner Museum, which opens *The Concert* and *The Storm on the Sea of Galilee*, each with its mark ("Missing since 1990", whole to the day on hover; `workLeftWords` in `components/shared/noLongerWords.ts`). One component draws it on both surfaces (`NoLongerWorks`, after `ArtworksList`'s scroller and inside `ContentsSection`'s fold), from the works read's `noLonger`. A traveller who saw one of them there may tick it, unless it left before 1900. A work its source merely stopped placing is not listed: only a dated departure is (`docs/tech/experiences.md` § When a work was at a place).
+**A place's works that left are folded after its works** (#2622, mock V1). A work the source dates a departure for is not among the works there today and not counted by the heading: it is listed under a folded row at the end of the list, "No longer here (2)" at the Isabella Stewart Gardner Museum, which opens *The Concert* and *The Storm on the Sea of Galilee*, each with its mark ("Missing since 1990", whole to the day on hover; `workLeftWords` in `components/shared/noLongerWords.ts`). One component draws it on both surfaces (`NoLongerWorks`, after `ArtworksList`'s scroller and inside `ContentsSection`'s fold), from the works read's `noLonger`. A traveller who saw one of them there may tick it, unless it left before 1900. One they ticked already, at the venue it went to, shows its tick here too, and can be taken back from here. A work its source merely stopped placing is not listed: only a dated departure is (`docs/tech/experiences.md` § When a work was at a place).
 
 **A work names its Wikipedia article** (#1191, #1608, #2717). Each work's row in `ArtworksList` ends its makers line with a Wikipedia link. The link is kept whole at the end of the line while the makers truncate, and the work's name stays plain text, so it can be selected. It goes to the article the works runs stored on the work (`treasures.wikipedia_url`, `wikipedia_url` on the works read), which they chose in this order (`museum/workArticles.ts`, `docs/tech/experiences.md` § A written work's article): the English article; else the one read most. The reader's own languages come first (`useReaderEdition`), so the link opens the stored article only where the item has none of them. The words name the language it opens in, in its own name: "Wikipedia" for English, "Wikipedia (Italiano)" for Bruegel's *Head of an Old Peasant Woman* in the Alte Pinakothek, which has no English article and is read most in Italian (`wikipediaWords`). A work with no article at all, as the Pfirtscher Altarpiece's Saint Erasmus panel, or one no run has read, or one a curator created, shows no link: a link resolved from the item alone at the click led to Wikidata's "no page found" form for an item with no English article.
 
@@ -973,11 +977,26 @@ When a region is clicked (selected but not yet explored), it visually "pops" fro
 | State | Fill opacity | Outline width | Outline opacity |
 |-------|-------------|---------------|-----------------|
 | **Selected** | 0.22 (indigo) | 2px | 0.7 |
+| **Counted** | 0.48 (emerald) | 1.2px (emerald) | 0.6 |
 | **Hovered sibling** | 0.16 | 1.5px | 0.6 |
-| **Visited** | 0.20 (emerald) | 0.75px | 0.35 |
+| **Somewhere in it** | 0.14 (emerald) | 1.2px (emerald) | 0.6 |
 | **Default sibling** | 0.08 | 0.75px | 0.35 |
 
-The `case` expression in paint functions checks selected FIRST, so even if a selected region also has `hovered` feature-state, it keeps its selected styling.
+The `case` expression in paint functions checks selected FIRST, so even if a selected region also has `hovered` feature-state, it keeps its selected styling. A counted region's fill is checked before the hover, so hovering it does not lighten it; the hover shows in its sky-blue outline.
+
+### How a traveller's visits paint the regions
+
+Each region of the view on screen that the traveller's visits reach carries a `visited` feature state, `counted` or `somewhere` (`useMapFeatureState`, from `useVisitedRegions().visitStates`, the read of `docs/tech/experiences.md` § A region's visited state, ADR-0219 decisions 3 to 5 and 9). That is every region the read answers, ticked or not, in every view of regions. The default view draws divisions, which hold no visit. Europe in the Administrative view after Toscana, France and the Øresund Bridge were ticked:
+
+- **Counted**, a strong emerald fill: Italy, holding Toscana. A tick on a region of the counting layer counts, and so does every region above it.
+- **Somewhere in it**, a light emerald fill with the same emerald outline, so it reads as "been here" and not as unvisited: France, ticked as a whole. A place in two counted regions paints neither of them and paints the region holding both as somewhere. The Øresund Bridge paints neither Denmark nor Sweden; at the world's level it paints Europe, which Toscana counts already.
+- **Not visited**: Denmark and Sweden keep their own colour.
+
+The two are told apart by the fill, three times as strong, not by a hatch: MapLibre cannot drive `fill-pattern` or `line-dasharray` from a feature state. No legend is needed, since the words say the same. A region's row in the list says "Visited" or "Somewhere in France" under its name and is tinted as its fill is. The map's hover box says it too (`HoveredRegionTooltip`, `regionVisitWords` in `visitWords.ts`). Above the list, one line counts the level on screen: "Visited 2 of 48 · 1 not yet placed" in Europe, and "Visited 1 of 20" in Italy, where its second part is 0 and not said (`regionVisitCount`, ADR-0219 decision 3).
+
+**A lighter tick waits.** A tick of the traveller's own on a region they are only somewhere in waits to be narrowed (`useVisitedRegions().waits`). Its row asks "Where in France were you?" with *Choose a region*, a pop-up list of the regions under it that the traveller may tick (`RegionNarrowLine`). Picking Provence ticks it (`narrowTo`), with the date offer under France's row, where the traveller is, and France's question goes once a region under it reads visited. Where Provence is on the counting layer, France then holds a counted region. In a view that goes deeper, Provence's own tick is lighter in turn, and the question moves to Provence's row. The tick on France stays, with its trips. A tick shows at once, while how a region reads waits for the server's answer: Toscana ticked reads neither counted nor "somewhere" until the read comes back, and an untick keeps the region's reading until then (`useVisitedRegions`).
+
+Discover's region list reads the same state: each row says "Visited" or "Somewhere in France" and is tinted as Map mode's is (`DiscoverRegionList`'s `howOf`). Its map draws places, not regions, so it paints none, and the count stays Map mode's, since Discover lists only the regions that hold places.
 
 **Important**: Paint expressions use `['id']` (MapLibre feature ID expression), NOT `['get', 'id']` (property lookup). PostGIS `ST_AsMVT(..., 'id')` strips the `id` column from MVT properties when it's used as the feature ID — so `['get', 'id']` returns nothing. The `['id']` expression reads the MVT feature ID directly.
 

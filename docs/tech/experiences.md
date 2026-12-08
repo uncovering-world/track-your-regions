@@ -1381,7 +1381,13 @@ named "dates here" wherever a field's name is said (`fieldMeaning.tsx`).
 left and whether a visit may still be ticked (`left.tickable`: an end in or after 1900). The card
 folds them under "No longer here (2)" after the works (`NoLongerWorks`): at the Gardner, *The
 Concert* and *The Storm on the Sea of Galilee*, each "Missing since 1990". A work seen there
-before it left may still be ticked (`linkSeenOnVisitSql`).
+before it left may still be ticked (`linkSeenOnVisitSql`). The floor is stated once, in
+`linkHeldSinceFirstVisitDaySql` (`db/readerPredicates.ts`, the day `FIRST_VISIT_DAY_SQL` a place's
+tick is held to too): here today, or in a period not ended before 1900. The tick's gate and both
+`tickable`s read it. Every work also answers `tickable`, whether this caller may mark it seen: a
+published work held since 1900 (#2856). A curator's list of the Louvre shows works a curator has
+not published yet, the Mona Lisa among them; those offer no tick, since the tick's gate refuses an
+unpublished work, and *Napoleon I on his Imperial Throne*, which left in 1832, offers none either.
 
 **Which venue a work belongs to is decided, not read.** A source names whatever holds the work —
 often a curatorial department or an exhibition room, neither of which is a venue this catalogue
@@ -8673,6 +8679,11 @@ never ticked (the route's `scope`, ADR-0071). Measured on dev for
 a traveller of 500 places and 50 region ticks over three views, the `user_visits` rows supplied in the
 statement since dev holds none: 27 ms at p50 on the Wikivoyage view, 92 ms on the Administrative
 view, whose covers of the 25 ticks of the other views take most of it.
+
+Map mode's map and region list, and Discover's region list, read it: a counted region is filled
+strong, one visited somewhere light, its row saying "Visited" or "Somewhere in France", a count over
+the level on screen above Map mode's list, and a tick that waits asking where
+(`docs/tech/experience-map-ui.md` § How a traveller's visits paint the regions).
 
 **A visit is one row on the place ticked, and a whole is read through its parts** (#2120,
 [ADR-0199](../decisions/0199-a-visit-is-one-row-on-the-place-ticked-and-a-whole-is-read-through-its-parts.md)).
