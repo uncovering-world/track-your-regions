@@ -230,6 +230,18 @@ describe('SyncChangeList', () => {
     expect(reason.className).not.toMatch(/colorError/);
   });
 
+  it('says a held row with no field and no contents holds the place\'s dates (#2865)', async () => {
+    // The Historic Sanctuary of Machu Picchu: its source no longer reads 1981 as a
+    // beginning, and the list is asked from the record on the review page.
+    mockedGet.mockResolvedValue({
+      changes: [{ ...HELD_ROW, name_snapshot: 'Historic Sanctuary of Machu Picchu', changed_fields: [], contents: null }],
+      total: 1, limit: 50, offset: 0,
+    });
+    renderList();
+
+    expect(await screen.findByText('Its dates wait for a curator on the review page.')).toBeInTheDocument();
+  });
+
   it('names what a contents row gained, since it has no field rows at all', async () => {
     // Every field of the object came through, so `changed_fields` is empty and the
     // row would otherwise be a name and a chip. Which component arrived is the thing

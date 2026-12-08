@@ -165,6 +165,11 @@ function FieldRow({ change }: { change: ChangedField }) {
 }
 
 function ChangeRow({ change }: { change: SyncChange }) {
+  const lines = contentsLines(change.contents);
+  // A held row with neither a field nor contents holds only a list of the place's
+  // dates (`periodsAsked` in itemOutcome.ts, #2865), which the review page asks from
+  // the source's record, not from this row: without a line it would be a name and a chip.
+  const datesHeld = change.change_type === 'held' && !change.changed_fields?.length && lines.length === 0;
   return (
     <Box sx={{ py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
       <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
@@ -178,13 +183,16 @@ function ChangeRow({ change }: { change: SyncChange }) {
         )}
       </Stack>
       {change.changed_fields?.map((field, i) => <FieldRow key={i} change={field} />)}
-      {contentsLines(change.contents).map(line => (
+      {lines.map(line => (
         // Named, not counted: "gained 1 place" is what the run's own counters already
         // say badly, and *which* component arrived is the thing this column exists to
         // keep (ADR-0026). A `contents` row has no field rows at all, so without this
         // it would be a name and a chip.
         <Typography key={line} variant="body2" sx={{ pl: 2 }}>{line}</Typography>
       ))}
+      {datesHeld && (
+        <Typography variant="body2" sx={{ pl: 2 }}>Its dates wait for a curator on the review page.</Typography>
+      )}
       {change.error && (
         <Typography
           variant="body2"
