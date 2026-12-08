@@ -16,15 +16,27 @@
  *   stand. The Historic Sanctuary of Machu Picchu states 1981, Grand Canyon
  *   National Park 1919 and the Upper Middle Rhine Valley a start time of 2002:
  *   each reports no beginning, so no standing period unless an end or a gap
- *   gives one, and its ends and gaps are read as for any place. A building
- *   keeps its beginning, a building listed as a site of its own among them:
- *   the Sydney Opera House stands from 1973 and the Centennial Hall in
- *   Wrocław from 1911, whose items name the listing as a heritage designation
- *   (`P1435`), and the Church of the Ascension in Kolomenskoye from 1528,
- *   whose item names it as a class beside an architectural landmark. An item
- *   is a designation's only where no class of its own outside those trees is
- *   a built structure (`BUILT_ROOT`): the Lincoln Memorial, a National
- *   Memorial of the United States and a memorial, stands from 1922.
+ *   gives one, and its ends and gaps are read as for any place. So does a
+ *   United States national monument, a nation's listing (#2855): Devils Tower
+ *   was there before its proclamation of 1906. A building keeps its
+ *   beginning, a building listed as a site of its own among them: the Sydney
+ *   Opera House stands from 1973 and the Centennial Hall in Wrocław from
+ *   1911, whose items name the listing as a heritage designation (`P1435`),
+ *   and the Church of the Ascension in Kolomenskoye from 1528, whose item
+ *   names it as a class beside an architectural landmark. An item is a
+ *   designation's only where no class of its own outside those trees is a
+ *   built structure (`BUILT_ROOT`): the Lincoln Memorial, a National Memorial
+ *   of the United States and a memorial, stands from 1922. A designation's
+ *   class that is a built structure's too, as that one is, keeps the
+ *   beginning of an item that names who made it (`MAKER_PROPERTIES`): the
+ *   Jefferson Memorial, whose item names only that class and its architect,
+ *   stands from 1943, and the Coronado National Memorial, ground set aside in
+ *   1952, names nobody and reports no beginning.
+ * - **A beginning on the day of a listing** is the listing's (#2855): where
+ *   an item that is no built structure states its beginning on the day one of
+ *   its designations started (`designatedSince`), as the Danube Delta's
+ *   inception and its World Heritage listing are both 1991, it reports no
+ *   beginning, as a designation's item does.
  * - **A gap**: an end the place outlived, one after the beginning that a
  *   start follows, and the first start wholly after it (`gapsOf`). The place
  *   stood in one period more than its gaps: the Cathedral of Christ the
@@ -520,7 +532,11 @@ function membershipReading(houses: ReadonlySet<string> | null, house: boolean): 
  * Landscape of Sintra) are under neither. Each tree is the size
  * `fetchClassTree` is for, walked best-rank on that subset: 1157 classes
  * under *protected area*, 758 under *natural heritage*, and 22, 11 and 2 under
- * the other three.
+ * the other three. *National monument* (Q893745, #2855) is an instance of
+ * *heritage designation* (Q30634609) and a subclass of *monument*, and its
+ * tree holds 2 classes: a United States national monument's item names it
+ * beside *National Monument of the United States*, and its date is the
+ * proclamation's, Devils Tower's 1906 among them.
  */
 const DESIGNATION_ROOTS: Readonly<Record<string, string>> = {
   Q473972: 'protected area',
@@ -528,33 +544,72 @@ const DESIGNATION_ROOTS: Readonly<Record<string, string>> = {
   Q386426: 'natural heritage',
   Q1129474: 'cultural landscape',
   Q9259: 'World Heritage Site',
+  Q893745: 'national monument',
+};
+
+/**
+ * Places whose item is a designation's and whose inception is the day the
+ * ground itself formed, kept by name with the reason (#2855). No class,
+ * property or qualifier tells Surtsey's 1963 from the inception of Coiba
+ * National Park or K'gari, both islands typed a protected area whose 1992 is
+ * the designation's, so the exception is a name, as `REMAINS_ON_SHOW` is.
+ */
+const FORMED_ON_ITS_INCEPTION: Readonly<Record<string, string>> = {
+  Q178124: 'Surtsey: an island that rose from the sea in an eruption from 14 November 1963',
 };
 
 /**
  * Wikidata's *built structure*: a class of an item's own under it says the
  * item is what was built, and keeps its beginning, unless the class is a
- * designation's too, as *National Memorial of the United States* is.
+ * designation's too, as *National Memorial of the United States* is, and the
+ * item names nobody who made it.
  */
 const BUILT_ROOT = 'Q811979';
 
+/** Whether one date lies within the other: a year holds each of its days. */
+const within = (a: Read, b: Read): boolean => (a.first <= b.first && b.last <= a.last) || (b.first <= a.first && a.last <= b.last);
+
 /**
- * The items among `facts` that are a designation's (`DESIGNATION_ROOTS`): a
- * class says so, and no class outside those trees is a built structure. Grand
- * Canyon National Park is one; the Lincoln Memorial, also a *memorial*, and
- * the Church of the Ascension in Kolomenskoye, also an *architectural
- * landmark*, are not. Whether a class is a built structure is asked of the
- * few classes the designations carry (`fetchRootsOfClasses`), never of the
- * whole tree, which holds 19 226 classes in the subset of 2026-11-23.
+ * Whether the item's beginning is the day one of its designations started
+ * (`designatedSince`), as precisely as the coarser of the two is stated: the
+ * Danube Delta's inception of 1991 is its World Heritage listing of 1991. A
+ * date known to no closer than a span is no listing's day.
  */
-async function designationsOf(sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>): Promise<ReadonlySet<string>> {
+function beganWhenListed(facts: StandingFacts, today: CalendarDay): boolean {
+  const { began } = datesOf(facts, today);
+  if (!began || began.date.span !== null) return false;
+  return facts.designatedSince.some((time) => {
+    const listed = time ? readStatement({ time, julian: false, circa: false, statement: '', property: 'P580' }, today.year) : null;
+    return listed !== null && listed.date.span === null && within(began, listed);
+  });
+}
+
+/**
+ * The items among `facts` whose stated beginning is a designation's: one that
+ * names a class of `DESIGNATION_ROOTS`, or one that began on the day it was
+ * listed (`beganWhenListed`), and is no built structure. Grand Canyon National
+ * Park and the Danube Delta are such items; the Lincoln Memorial, also a
+ * *memorial*, and the Church of the Ascension in Kolomenskoye, also an
+ * *architectural landmark*, are not, and neither is the Jefferson Memorial,
+ * whose designation's class is a built structure's too and whose item names
+ * its architect. Whether a class is a built structure is asked of the few
+ * classes these items carry (`fetchRootsOfClasses`), never of the whole tree,
+ * which holds 19 226 classes in the subset of 2026-11-23.
+ */
+async function designationsOf(
+  sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>, today: CalendarDay,
+): Promise<ReadonlySet<string>> {
   const designated = new Set<string>();
   for (const [root, label] of Object.entries(DESIGNATION_ROOTS)) {
     for (const cls of await fetchClassTree(sparql, root, `${label} classes`)) designated.add(cls);
   }
-  const named = [...facts].filter(([, known]) => known.classes.some((cls) => designated.has(cls)));
-  const others = named.flatMap(([, known]) => known.classes.filter((cls) => !designated.has(cls)));
-  const built = new Set((await fetchRootsOfClasses(sparql, others, [BUILT_ROOT])).keys());
-  return new Set(named.filter(([, known]) => !known.classes.some((cls) => built.has(cls))).map(([qid]) => qid));
+  const asked = [...facts].filter(([qid, known]) => !FORMED_ON_ITS_INCEPTION[qid]
+    && (known.classes.some((cls) => designated.has(cls)) || beganWhenListed(known, today)));
+  const built = new Set((await fetchRootsOfClasses(sparql, asked.flatMap(([, known]) => known.classes), [BUILT_ROOT])).keys());
+  // What was built: a class of its own under built structure outside the designations,
+  // or a designation's that is a built structure's too, on an item that names its maker.
+  const isBuilt = (known: StandingFacts) => known.classes.some((cls) => built.has(cls) && (known.made || !designated.has(cls)));
+  return new Set(asked.filter(([, known]) => !isBuilt(known)).map(([qid]) => qid));
 }
 
 /**
@@ -573,7 +628,7 @@ export async function readLifetimes(
   const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
   const classes = reading.end ? await goneClassesOf(sparql) : null;
   const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
-  const designations = await designationsOf(sparql, facts);
+  const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()));
   const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);
