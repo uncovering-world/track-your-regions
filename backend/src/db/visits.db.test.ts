@@ -34,7 +34,11 @@ const CAST_WORK = 9436;
 const GRAND = 9437;
 const CAST_A = 9438;
 const CAST_B = 9439;
-const PLACES = [SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, CAST_WORK, GRAND, CAST_A, CAST_B];
+/** A town whose part a statement claims is one of the site's components, as Regensburg's Danube Limes fortress (#2860). */
+const OLD_TOWN = 9441;
+/** A whole a curator nests inside the site around one of its components, as Oshino Hakkai inside Fujisan. */
+const MIDDLE = 9443;
+const PLACES = [SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, CAST_WORK, GRAND, CAST_A, CAST_B, OLD_TOWN, MIDDLE];
 const WORLD_VIEW = 'Visits fixture world view (#2121)';
 const TRAVELLER = '00000000-0000-4000-8000-000000009431';
 const WORK = 'Q9431-visits-fixture-work';
@@ -290,6 +294,30 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     await visit(PART_A);
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 }, [GRAND]: { visited: 1, total: 3 } });
     expect(await states()).toEqual([SITE, PART_A, GRAND]);
+  });
+
+  it("counts no town k of N by another site's component a statement makes its part, as Regensburg's Danube Limes fortress (#2860)", async () => {
+    // The town a statement claims the monastery for: the monastery is the
+    // site's component, so the site counts it, and the town, whose parts no
+    // list names in full, is visited with it and reads no "1 of 1".
+    await place(OLD_TOWN, 'An old town (visits fixture)', true, null);
+    await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'wikidata_part_of')`, [OLD_TOWN, PART_B]);
+    await visit(PART_B);
+
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
+    expect(await states()).toEqual([SITE, PART_B, OLD_TOWN]);
+  });
+
+  it("counts a whole a curator nests inside the site by the site's list, as Oshino Hakkai's ponds inside Fujisan (#2860)", async () => {
+    // The component's site is above the nested whole, so its places are listed in full.
+    await place(MIDDLE, 'A group inside the site (visits fixture)', true, null);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator'), ($3, $1, 'curator')`,
+      [MIDDLE, PART_A, SITE],
+    );
+    await visit(PART_A);
+
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 }, [MIDDLE]: { visited: 1, total: 1 } });
   });
 
   it('reads a whole ticked as a whole, or through a whole inside it, as ? of N', async () => {
