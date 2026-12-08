@@ -16,7 +16,7 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { itemClaimedSql } from './reviewQueueMergeProposals.js';
+import { itemClaimedSql, partOfSql } from './reviewQueueMergeProposals.js';
 
 /** What Jev can say of a pair: one place, two places, or one part of the other. */
 export type PairJudgement = CheckValue<'experience_merge_suggestions', 'judgement'>;
@@ -28,19 +28,22 @@ export type PairJudgement = CheckValue<'experience_merge_suggestions', 'judgemen
  * differ in how a number is spelled. Every fact the question's sentences read
  * is in the key (#2194): the words the pair matched on, the rule that found it
  * and the reach it was asked within (#2125: an outline pair claims no reach),
- * and whether each place claims its item, so a pass that fills the words or a
- * claim that moves asks
- * the question again rather than serving the judgement of a question that
- * said something else. The usage count (`jevUsageController.ts`) does not
+ * whether each place claims its item, and the serial site each is a part of,
+ * so a pass that fills the words, a claim that moves or a part claim on one of
+ * the places (a curator's *part of* on another of its pairs, #2847) asks the
+ * question again rather than serving the judgement of a question that said
+ * something else. The usage count (`jevUsageController.ts`) does not
  * match on it: an answered pair's places have moved on — a *one place* answer
- * folds one of them — so it takes the newest judgement asked before the
- * answer, which is the one the curator saw.
+ * folds one of them, a *part of* makes one a part of the other — so it takes
+ * the newest judgement asked before the answer, which is the one the curator
+ * saw.
  */
 export function askedPairSql(p = 'p', a = 'a', b = 'b'): string {
   return `jsonb_build_object('aName', ${a}.name, 'bName', ${b}.name, 'distanceM', ${p}.distance_m,
                              'similarity', ${p}.name_similarity, 'exact', ${p}.exact,
                              'matchedWords', ${p}.matched_words, 'foundBy', ${p}.found_by, 'reachM', ${p}.reach_m,
-                             'aItemClaimed', ${itemClaimedSql(a)}, 'bItemClaimed', ${itemClaimedSql(b)})`;
+                             'aItemClaimed', ${itemClaimedSql(a)}, 'bItemClaimed', ${itemClaimedSql(b)},
+                             'aPartOf', ${partOfSql(a)}, 'bPartOf', ${partOfSql(b)})`;
 }
 
 /** What Jev answered for one pair, by its proposal. */

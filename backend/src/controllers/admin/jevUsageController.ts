@@ -107,7 +107,8 @@ export async function getJevUsage(): Promise<JevUsage> {
       -- The judgement the curator saw: the newest asked before the answer. Not
       -- a match on the question's key (askedPairSql), which reads the places as
       -- they stand now: a *one place* answer folds the other place, whose claim
-      -- on its item then reads false, and the key no longer matches (#2194).
+      -- on its item then reads false, and a *part of* answer makes one place a
+      -- part of the other, so the key no longer matches (#2194, #2847).
       JOIN LATERAL (
         SELECT s.judgement
           FROM experience_merge_suggestions s
