@@ -437,7 +437,13 @@ export const CLASS_WALK_SESSION: readonly (readonly [string, string])[] = [['wor
 
 /**
  * For every class a kept item is an instance of, the class and every class
- * above it through subclass of; a deprecated statement is not followed.
+ * above it through subclass of, by each class's best statements as
+ * `wdt:P279*` follows them: its preferred ones where it has any, its normal
+ * ones otherwise, never a deprecated one. An unknown or no value is ranked
+ * with the rest, as `wdt:` and `subsetClassTree` (`kit.ts`) rank it, so a class
+ * whose preferred parent is unknown climbs no further. Every reader of the
+ * closure answers as a live twin (`docs/tech/dumps.md` § The class closure
+ * follows the best statements, #2854).
  *
  * The subclass edges are read once, before the walk (`edges`, materialized):
  * joined to the claims table directly, every step of the recursion hashed a
@@ -458,8 +464,12 @@ export async function deriveClassClosure(signal: AbortSignal): Promise<void> {
     signal,
     `INSERT INTO ${next('wikidata_class_closure')} (class, ancestor)
      WITH RECURSIVE edges AS MATERIALIZED (
-       SELECT subject, value_item FROM ${next('wikidata_claims')}
-        WHERE property = 'P279' AND value_item IS NOT NULL AND rank >= 0
+       SELECT subject, value_item FROM (
+         SELECT subject, value_item, rank, max(rank) OVER (PARTITION BY subject) AS best
+           FROM ${next('wikidata_claims')}
+          WHERE property = 'P279' AND rank >= 0
+       ) statements
+        WHERE rank = best AND value_item IS NOT NULL
      ),
      up(class, ancestor) AS (
        SELECT DISTINCT value_item, value_item FROM ${next('wikidata_claims')}

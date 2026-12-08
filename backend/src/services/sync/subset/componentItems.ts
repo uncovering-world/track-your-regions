@@ -261,8 +261,8 @@ export async function itemsInBoxes(
  * archaeological site. Wikidata files a castrum under all three, so a Roman
  * fort is no settlement, while Tarentum is a *city* beside being a *polis* — a
  * dig — and a city is what the near rule must set aside for a site whose parts
- * are not towns. The closure follows every subclass statement that is not
- * deprecated, where `wdt:P279*` followed the best ones.
+ * are not towns. The closure follows each class's best subclass statements,
+ * as `wdt:P279*` does.
  */
 export async function settlementsAmong(ids: readonly string[], progress: Progress, asClasses = false): Promise<Set<string>> {
   const settled = (cls: string) => `EXISTS (SELECT 1 FROM wikidata_class_closure k WHERE k.class = ${cls} AND k.ancestor = $2)

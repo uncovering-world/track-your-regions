@@ -56,8 +56,8 @@ export async function subsetStreetArtMarks(qids: string[]): Promise<Map<string, 
 /**
  * Which of `roots` each class is a kind of, a root counting as a kind of
  * itself, through the class tree (`wikidata_class_closure`), as
- * `fetchRootsOfClasses` answers. The closure follows every subclass
- * statement that is not deprecated, where `wdt:P279*` follows the best ones.
+ * `fetchRootsOfClasses` answers: the closure follows each class's best
+ * subclass statements, as `wdt:P279*` does (#2854).
  */
 export async function subsetRootsOfClasses(classes: string[], roots: readonly string[]): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
