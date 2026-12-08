@@ -16,9 +16,9 @@
  */
 
 import { periodOf, type LinkEnding, type PlaceEnding } from '@tyr/shared/lifetime';
-import { FIRST_VISIT_YEAR, type VisitReferent } from '@tyr/shared/visits';
+import type { VisitReferent } from '@tyr/shared/visits';
 import {
-  hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql, stoodPeriodSql,
+  FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql, stoodPeriodSql,
 } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
 
@@ -371,7 +371,7 @@ export function tripMisfitSql(place: string, link: string, firstDay: string, las
 }
 
 /** The days a tick is held to: from 1 January `FIRST_VISIT_YEAR` to today. */
-const TICK_DAYS = { first: `date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL)`, last: 'current_day_index()' } as const;
+const TICK_DAYS = { first: FIRST_VISIT_DAY_SQL, last: 'current_day_index()' } as const;
 
 /**
  * Whether the place `place` (an int expression) takes a tick (ADR-0225

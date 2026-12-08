@@ -9,6 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
 import {
+  FIRST_VISIT_DAY_SQL,
   placeOrPartOfferedSql,
   placeClaimableSql,
   hasPinSql,
@@ -18,6 +19,7 @@ import {
   offeredLinkSql,
   placedLinkSql,
   linkStoodOnSql,
+  linkHeldSinceFirstVisitDaySql,
   linkSeenOnVisitSql,
   linkedForReaderSql,
   partOfferedSql,
@@ -107,8 +109,15 @@ describe('a work that left (#2622)', () => {
   it('lets a visit be recorded of a work that left, unless every period ended before 1900', () => {
     const sql = linkSeenOnVisitSql('e', 'et').replace(/\s+/g, ' ');
     expect(sql).toContain('et.here_today OR EXISTS');
-    expect(sql).toContain('lp.until_last >= date_first(1900, NULL, NULL, NULL)');
+    expect(sql).toContain(linkHeldSinceFirstVisitDaySql('et').replace(/\s+/g, ' '));
     expect(sql).not.toContain('AND et.here_today');
+  });
+
+  it('states a work\'s 1900 floor once: here today, or a period not ended before 1 January 1900', () => {
+    const sql = linkHeldSinceFirstVisitDaySql('et').replace(/\s+/g, ' ');
+    expect(FIRST_VISIT_DAY_SQL).toBe('date_first(1900, NULL, NULL, NULL)');
+    expect(sql).toContain('et.here_today OR EXISTS');
+    expect(sql).toContain('held.until_last IS NULL OR held.until_last >= date_first(1900, NULL, NULL, NULL)');
   });
 });
 
