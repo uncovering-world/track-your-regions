@@ -206,16 +206,22 @@ DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
 -- this order. A place with components and a World Heritage record is none, whatever a curator
 -- pinned: a serial site is its components (Würzburg's two, 159 m apart). A part a Wikidata statement
 -- or a curator claims does not make it one: the Town Hall and Roland on the Marketplace of Bremen,
--- which holds the Roland as a part, is still the marketplace (#2125). So is a work cast more than once, a
+-- which holds the Roland as a part, is still the marketplace (#2125). Its components are its own
+-- parts by its own list's lines, never a component of another site at the foot of a part it claims,
+-- which listedWholeSql (backend/src/db/visits.ts) reads at any depth for the count of a whole above
+-- a serial site (Fujisan's Oshino Hakkai and its ponds): the list inscribed the Old Town of
+-- Regensburg with Stadtamhof as one property, and a part claimed in it that is the Danube Limes'
+-- legionary fortress there does not make the old town that fortress. So is a work cast more than once, a
 -- whole of its casts (parts of the reason copy, ADR-0232 decision 4), however few and however near:
 -- the Gates of Hell, whose one cast the catalogue holds stands at Heimplatz, is no area around it. A
 -- pinned shape stands over every other rule. Otherwise what the place's kinds say of its type, a line over an area over a point: a street
 -- or a promenade is a line (Nevsky Prospect); a bridge, a tunnel, a dam or an aqueduct is a line where
 -- its own line spans 1 km or more end to end, never its summed length (the Øresund Bridge spans
 -- 8,335 m; Charles Bridge, 503 m, is a point drawn with its line); a square is an area (Palace
--- Square). Then the parts: a place with parts keeps the area or the none they gave it (an outlier
--- part 44 km off does not take a valley's coordinate away), and a point that gains them is none where
--- they lie more than 1 km apart and an area otherwise. Then the outline: a place holding an outline
+-- Square). Then the parts: a place with parts keeps the area or the none it holds (ADR-0246 decision
+-- 3: an outlier part 44 km off does not take a valley's coordinate away; settle_place_shapes() asks
+-- a none again as a point only where its last listed component has just left), and a point that
+-- gains them is none where they lie more than 1 km apart and an area otherwise. Then the outline: a place holding an outline
 -- of its own of 1 ha or more is an area (outline_makes_an_area(): the Palaces and Parks of Potsdam,
 -- Pompeii's amphitheatre). Every other place is a point. The type words are the type vocabularies of
 -- @tyr/shared/placeTypes. `outline` and `line` are what the write holds, which may be new; `point` is
@@ -516,19 +522,33 @@ CREATE TRIGGER trg_place_pin_marks_pairing
                        OR (OLD.path IS NULL) <> (NEW.path IS NULL) OR NOT ST_OrderingEquals(OLD.path, NEW.path))
     EXECUTE FUNCTION place_pin_marks_pairing();
 
+-- The wholes a component left are a second argument (ADR-0246 decision 3).
+DROP FUNCTION IF EXISTS settle_place_shapes(integer[]);
+
 -- Class (b): the shape of the places `places` follows what its default reads from other tables, a
 -- part gained or lost, a kind record's type and a World Heritage record's inscribed area (ADR-0218
 -- decision 3, ADR-0239): only where the default differs, rewritten through place_ground(), which
 -- settles the shape, the coordinate and the zoom in the same write. A curator's pinned shape is read
--- by default_shape() and stands.
-CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[]) RETURNS void
+-- by default_shape() and stands, and a whole already an area or none keeps that shape (ADR-0246
+-- decision 3). The wholes `unlisted` have just lost a listed component, and the listed components
+-- are the one rule that took a World Heritage site's pin for its record alone (ADR-0246 decision 3),
+-- so an unpinned none among them is asked again as the point it was. One that still holds a listed
+-- component stays none; one that lost its last is shaped by the parts a Wikidata statement or a
+-- curator claims as any whole is, an area where they stand within a walk and none only where they
+-- lie more than 1 km apart.
+CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[], unlisted integer[] DEFAULT '{}')
+RETURNS void
 LANGUAGE sql AS $$
   UPDATE experiences e
-     SET shape = e.shape, updated_at = now()
-   WHERE e.id = ANY (places)
+     SET shape = a.asked, updated_at = now()
+    FROM (SELECT x.id,
+                 CASE WHEN x.shape = 'none' AND x.shape_pinned_by IS NULL AND x.id = ANY (unlisted)
+                      THEN 'point' ELSE x.shape END AS asked
+            FROM experiences x WHERE x.id = ANY (places || unlisted)) a
+   WHERE e.id = a.id
      AND e.shape IS DISTINCT FROM default_shape(e.id, e.boundary, e.path,
                                                 coalesce(e.location, place_reference_point(e.id, e.claimed_location)),
-                                                e.shape, e.shape_pinned_by IS NOT NULL)
+                                                a.asked, e.shape_pinned_by IS NOT NULL)
 $$;
 
 -- A serial whole holds no outline and no zoom of its own (ADR-0242): the zoom its outline was drawn
@@ -546,11 +566,13 @@ END;
 $$;
 
 -- Class (b): a whole's shape follows its parts (ADR-0218 decision 3): a record that loses its last
--- part takes its default again, a point where it holds a coordinate to take back.
+-- part takes its default again, a point where it holds a coordinate to take back; a whole that loses
+-- a listed component is asked again as a point, which only a whole that lost its last one takes.
 CREATE OR REPLACE FUNCTION place_shape_follows_old_parts() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM settle_place_shapes(ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o));
+  PERFORM settle_place_shapes(ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o),
+                              ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o WHERE o.reason = 'component'));
   RETURN NULL;
 END;
 $$;
