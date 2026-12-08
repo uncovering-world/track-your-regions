@@ -20,9 +20,14 @@ export function collectPageTitles(node: TreeNode): Set<string> {
   return titles;
 }
 
-/** Add wikidataId to each node in the tree from the lookup map */
+/**
+ * Add wikidataId to each node in the tree from the lookup map. A leaf with no
+ * source, a region on a section of its parent's page, has no page, so no
+ * item: its title's redirect leads to the parent's (#2879).
+ */
 export function enrichWikidataIds(node: TreeNode, wikidataMap: Map<string, string>): void {
-  const wid = wikidataMap.get(node.name);
+  const pageless = !node.sourceUrl && node.children.length === 0;
+  const wid = pageless ? undefined : wikidataMap.get(node.name);
   if (wid) {
     node.wikidataId = wid;
   }

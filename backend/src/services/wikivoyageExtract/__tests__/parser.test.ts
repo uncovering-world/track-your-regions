@@ -8,6 +8,7 @@ import {
   extractFileMapImage,
   extractImageCandidates,
   classifyMultiLink,
+  parseMapshapes,
   parseRegionlist,
   parseBulletLinks,
   findBalancedTemplateEnd,
@@ -312,6 +313,60 @@ describe('parseRegionlist', () => {
     const { regions } = parseRegionlist(wt);
     expect(regions).toHaveLength(1);
     expect(regions[0].name).toBe('Visible');
+  });
+});
+
+describe('a region name as a traveller reads it (#2879)', () => {
+  it("decodes a name's character references, linked or plain", () => {
+    const wt = `{{Regionlist
+| region1name=[[Abitibi-T&eacute;miscamingue]]
+| region2name=Centre-du-Qu&eacute;bec
+| region3name=[[Chaudi&egrave;re-Appalaches]] and [[Bas-Saint-Laurent]]
+| region3items=[[Chaudi&egrave;re-Appalaches]], [[Bas-Saint-Laurent]]
+| region4name=[[Saint-L&#233;onard]]
+}}`;
+    const { regions } = parseRegionlist(wt);
+    expect(regions.map(r => [r.name, r.hasLink])).toEqual([
+      ['Abitibi-Témiscamingue', true],
+      ['Centre-du-Québec', false],
+      ['Chaudière-Appalaches and Bas-Saint-Laurent', false],
+      ['Saint-Léonard', true],
+    ]);
+    expect(regions[2].items).toEqual(['Chaudière-Appalaches', 'Bas-Saint-Laurent']);
+  });
+
+  it("names a region a link to a section of its parent's page gives by the section's title, as Hunter's Greater Newcastle", () => {
+    const wt = `{{Regionlist
+| region1name=[[#Greater Newcastle]]
+| region2name=[[# Lower Hunter|Lower Hunter]]
+| region3name=[[Port Stephens]]
+}}`;
+    const { regions } = parseRegionlist(wt);
+    expect(regions.map(r => [r.name, r.hasLink])).toEqual([
+      ['Greater Newcastle', true],
+      ['Lower Hunter', true],
+      ['Port Stephens', true],
+    ]);
+    expect(regions.map(r => r.section)).toEqual([true, true, undefined]);
+    expect(parseBulletLinks('* [[#Greater Newcastle]]\n* [[Port Stephens]]')).toEqual(['Greater Newcastle', 'Port Stephens']);
+    // A section link among several reads without its # in the name, as in the items.
+    const [several] = parseRegionlist('{{Regionlist\n| region1name=[[#Lower Hunter]] and [[Port Stephens]]\n}}').regions;
+    expect(several).toEqual({ name: 'Lower Hunter and Port Stephens', items: ['Lower Hunter', 'Port Stephens'], hasLink: false });
+    const [piped] = parseRegionlist('{{Regionlist\n| region1name=[[#Lower Hunter|Lower Hunter]] and [[Port Stephens]]\n}}').regions;
+    expect(piped.name).toBe('Lower Hunter and Port Stephens');
+    expect(extractAllWikilinks('[[#]] and [[File:Hunter.svg]]')).toEqual([]);
+  });
+
+  it("drops a link's direction mark, as Rheingau's trailing U+200E, and decodes a map shape's title", () => {
+    const { regions } = parseRegionlist('{{Regionlist\n| region1name=[[Rheingau\u200E]]\n| region2name=Taunus&lrm;\n}}');
+    expect(regions.map(r => r.name)).toEqual(['Rheingau', 'Taunus']);
+    const [shape] = parseMapshapes('{{mapshape|type=geoshape|wikidata=Q123|title=[[Abitibi-T&eacute;miscamingue]]}}');
+    expect(shape.title).toBe('Abitibi-Témiscamingue');
+  });
+
+  it('leaves a reference it cannot read as written', () => {
+    const { regions } = parseRegionlist('{{Regionlist\n| region1name=Fish &chips; and &#0; more\n}}');
+    expect(regions[0].name).toBe('Fish &chips; and &#0; more');
   });
 });
 

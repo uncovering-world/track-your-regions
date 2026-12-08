@@ -182,6 +182,8 @@ export interface RegionEntry {
   name: string;
   items: string[];
   hasLink: boolean;
+  /** A link to a section of the page the region is listed on, [[#Greater Newcastle]]: a region with no page of its own. */
+  section?: boolean;
 }
 
 /** A mapshape entry from {{mapshape}} template (Kartographer region overlay) */

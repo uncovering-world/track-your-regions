@@ -554,7 +554,13 @@ async function buildChildren(
   for (const region of childRegions) {
     if (progress.cancel) break;
 
-    if (region.hasLink) {
+    if (region.section) {
+      // A region described on its parent's page is a leaf there with no page
+      // of its own, so no source: its title is never followed, since it may
+      // name another article (Kef's disambiguation), and no reader of a source
+      // takes the parent's page for its own.
+      node.children.push({ name: region.name, children: [] });
+    } else if (region.hasLink) {
       const child = await buildTree(
         wiki, region.name, maxDepth, progress,
         currentDepth + 1, branchAncestors, aiContext,
