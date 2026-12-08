@@ -21,6 +21,8 @@ import {
   Switch,
   Chip,
   Alert,
+  List,
+  ListItem,
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
@@ -31,8 +33,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAuth } from '../hooks/useAuth';
 import { createWorldView, updateWorldView, deleteWorldView } from '../api';
-import { getDeleteImpact, WORLD_VIEW_DESCRIPTION_MAX_LENGTH } from '../api/worldViews';
-import type { CreateWorldViewBody, DeleteImpact, UpdateWorldViewBody } from '../api/worldViews';
+import { getDeleteImpact, regionsWithoutGeometryOf, WORLD_VIEW_DESCRIPTION_MAX_LENGTH } from '../api/worldViews';
+import type { CreateWorldViewBody, DeleteImpact, RegionWithoutGeometry, UpdateWorldViewBody } from '../api/worldViews';
 import { useEditForm } from '../hooks/useEditForm';
 import { lazyChunk } from '../utils/lazyChunk';
 import { ChunkBoundary } from './shared/ChunkBoundary';
@@ -62,6 +64,9 @@ export function HierarchySwitcher() {
   const [adminMenuEl, setAdminMenuEl] = useState<HTMLElement | null>(null);
   const [deleteImpact, setDeleteImpact] = useState<DeleteImpact | null>(null);
   const [loadingImpact, setLoadingImpact] = useState(false);
+  // The regions a refused publish named: the view stays hidden until each has
+  // something on the map (#2631).
+  const [withoutGeometry, setWithoutGeometry] = useState<{ total: number; regions: RegionWithoutGeometry[] } | null>(null);
 
   // Each dialog's fields and its refusal come from the form layer (ADR-0076):
   // it opens on blanks (create) or the stored values (settings), sends what
@@ -121,10 +126,24 @@ export function HierarchySwitcher() {
   const handleOpenCreate = () => setCreateDialogOpen(true);
 
   const handleOpenSettings = () => {
-    if (selectedWorldView) setSettingsDialogOpen(true);
+    if (!selectedWorldView) return;
+    setWithoutGeometry(null);
+    setSettingsDialogOpen(true);
   };
 
-  const handleUpdateWorldView = () => settingsForm.submit(updateMutation.mutateAsync);
+  // A publish refused for regions with nothing on the map shows them in place
+  // of the sentence, and turns the switch back off: the view stays hidden.
+  const handleUpdateWorldView = () => {
+    setWithoutGeometry(null);
+    return settingsForm.submit(changes => updateMutation.mutateAsync(changes).catch((err: unknown) => {
+      const refused = regionsWithoutGeometryOf(err);
+      if (refused) {
+        setWithoutGeometry(refused);
+        settingsForm.set('isPublic', false);
+      }
+      throw err;
+    }));
+  };
 
   const handleDeleteWorldView = () => {
     deleteMutation.mutate();
@@ -282,7 +301,10 @@ export function HierarchySwitcher() {
             control={
               <Switch
                 checked={settingsForm.values.isPublic}
-                onChange={(e) => settingsForm.set('isPublic', e.target.checked)}
+                onChange={(e) => {
+                  setWithoutGeometry(null);
+                  settingsForm.set('isPublic', e.target.checked);
+                }}
               />
             }
             label="Visible to everyone"
@@ -290,7 +312,9 @@ export function HierarchySwitcher() {
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: -0.5 }}>
             Off: only admins can see or read this world view.
           </Typography>
-          {settingsForm.formError && (
+          {withoutGeometry ? (
+            <RegionsWithoutGeometry {...withoutGeometry} />
+          ) : settingsForm.formError && (
             <Alert severity="error" sx={{ mt: 2 }}>{settingsForm.formError}</Alert>
           )}
 
@@ -404,5 +428,26 @@ export function HierarchySwitcher() {
         </DialogActions>
       </Dialog>
     </Box>
+  );
+}
+
+/**
+ * Why the world view stays hidden: the regions with nothing on the map, by
+ * name, as the server named them, and how many more there are. The editor has
+ * no address for a region, so the names are plain.
+ */
+function RegionsWithoutGeometry({ total, regions }: { total: number; regions: RegionWithoutGeometry[] }) {
+  const more = total - regions.length;
+  return (
+    <Alert severity="warning" sx={{ mt: 2 }}>
+      This world view cannot be made visible while {total.toLocaleString()} of its regions {total === 1 ? 'has' : 'have'} nothing
+      on the map. Add divisions to each or draw its boundary in the editor, then save again.
+      <List dense disablePadding sx={{ mt: 1, maxHeight: 200, overflowY: 'auto' }}>
+        {regions.map(region => (
+          <ListItem key={region.id} disableGutters sx={{ py: 0 }}>{region.name}</ListItem>
+        ))}
+      </List>
+      {more > 0 && <Typography variant="body2">and {more.toLocaleString()} more</Typography>}
+    </Alert>
   );
 }

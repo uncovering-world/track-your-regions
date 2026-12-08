@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, setAccessToken } from './fetchUtils';
-import { updateWorldView } from './worldViews';
+import { regionsWithoutGeometryOf, updateWorldView } from './worldViews';
 
 function answer(status: number, body: unknown) {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
@@ -75,5 +75,23 @@ describe('a refused request', () => {
 
     expect(error.message).toBe('Conflict');
     expect(error.fieldIssues).toEqual([]);
+  });
+
+  it('carries what a refusal holds beside its sentence: the regions a publish waits on (#2631)', async () => {
+    const sentence = 'This world view cannot be made visible while 2 of its regions have nothing on the map.';
+    answer(409, {
+      error: sentence, code: 'regions-without-geometry', total: 2,
+      regions: [{ id: 9012, name: 'Casamance' }, { id: 9013, name: 'Sine-Saloum' }],
+    });
+
+    const error = await refusalOf(updateWorldView(5, { isPublic: true }));
+
+    expect(error.message).toBe(sentence);
+    expect(regionsWithoutGeometryOf(error)).toEqual({
+      total: 2, regions: [{ id: 9012, name: 'Casamance' }, { id: 9013, name: 'Sine-Saloum' }],
+    });
+    // Any other refusal is not one, whatever it carries.
+    answer(409, { error: 'Conflict', total: 2, regions: [] });
+    expect(regionsWithoutGeometryOf(await refusalOf(updateWorldView(5, { isPublic: true })))).toBeNull();
   });
 });

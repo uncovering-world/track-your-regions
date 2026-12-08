@@ -95,6 +95,54 @@ describe('the world view settings dialog', () => {
   });
 });
 
+/**
+ * A world view is made visible only once every region in it has something on
+ * the map (#2631): the server refuses the publish and names the regions, and
+ * the dialog shows them with the switch back off.
+ */
+describe('a publish refused for regions with nothing on the map', () => {
+  const hidden = { ...wikivoyage, isPublic: false } as WorldView;
+
+  beforeEach(() => {
+    updateWorldView.mockReset();
+    navigation.state = { ...loaded(), selectedWorldView: hidden };
+  });
+
+  function refuse(total: number, regions: Array<{ id: number; name: string }>) {
+    const sentence = 'This world view cannot be made visible while some of its regions have nothing on the map.';
+    updateWorldView.mockRejectedValue(new ApiError(sentence, 409, sentence, 'regions-without-geometry', [],
+      { error: sentence, code: 'regions-without-geometry', total, regions }));
+  }
+
+  async function publish() {
+    renderSwitcher();
+    openMenuItem('Settings');
+    fireEvent.click(screen.getByLabelText('Visible to everyone'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+    await waitFor(() => expect(updateWorldView).toHaveBeenCalledWith(2, { isPublic: true }));
+  }
+
+  it('says why, names the regions, and turns the switch back off', async () => {
+    refuse(2, [{ id: 9012, name: 'Casamance' }, { id: 9013, name: 'Sine-Saloum' }]);
+    await publish();
+
+    expect(await screen.findByText(/cannot be made visible while 2 of its regions have nothing on the map/)).toBeInTheDocument();
+    expect(screen.getByText('Casamance')).toBeInTheDocument();
+    expect(screen.getByText('Sine-Saloum')).toBeInTheDocument();
+    expect(screen.queryByText(/more$/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Visible to everyone')).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
+  });
+
+  it('counts the regions past the ones it names', async () => {
+    refuse(4000, [{ id: 9012, name: 'Casamance' }]);
+    await publish();
+
+    expect(await screen.findByText(/while 4,000 of its regions have/)).toBeInTheDocument();
+    expect(screen.getByText('and 3,999 more')).toBeInTheDocument();
+  });
+});
+
 describe('the create dialog', () => {
   it('sends what was filled in, and no empty description', async () => {
     createWorldView.mockResolvedValue({ ...wikivoyage, id: 9, name: 'Cultural Regions' });

@@ -272,8 +272,10 @@ function refusalMessage(sentence: string | undefined, status: number, issues: Fi
 /**
  * A refused request: its message is the server's sentence where it sent one,
  * with the first field a validation refusal names; `code` is the
- * machine-readable reason some answers carry (`EMAIL_NOT_VERIFIED`), and
- * `fieldIssues` every field the refusal names.
+ * machine-readable reason some answers carry (`EMAIL_NOT_VERIFIED`),
+ * `fieldIssues` every field the refusal names, and `answer` the whole body,
+ * for a refusal that carries more than its sentence (the regions a world view
+ * cannot be made visible without).
  */
 export class ApiError extends Error {
   constructor(
@@ -283,6 +285,7 @@ export class ApiError extends Error {
     readonly sentence: string | undefined,
     readonly code: string | undefined,
     readonly fieldIssues: readonly FieldIssue[] = [],
+    readonly answer: Readonly<Record<string, unknown>> = {},
   ) {
     super(message);
   }
@@ -293,7 +296,7 @@ async function parseJsonResponse<T>(response: Response, noContent: () => T): Pro
   if (!response.ok) {
     const error: { error?: string; code?: string; details?: unknown } = await response.json().catch(() => ({}));
     const issues = fieldIssuesOf(error.details);
-    throw new ApiError(refusalMessage(error.error, response.status, issues), response.status, error.error, error.code, issues);
+    throw new ApiError(refusalMessage(error.error, response.status, issues), response.status, error.error, error.code, issues, error);
   }
   // An image route answers a picture, which the generated types call a Blob.
   if (response.headers?.get('Content-Type')?.startsWith('image/')) return response.blob() as Promise<T>;
