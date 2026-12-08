@@ -15,6 +15,8 @@ import {
   buildingEnd, fetchStandingFacts, neverBuiltReason, refuseNeverBuilt, siteEnd, structureEnd, venueEnd, workEnd,
   type EndFacts, type EndRule, type StandingFacts,
 } from './gone.js';
+import { standingFactsOf } from '../subset/standing.js';
+import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 
 const DEMOLISHED = 'Q56556915';
 const PERMANENTLY_CLOSED = 'Q104664889';
@@ -29,7 +31,7 @@ const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [],
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [],
   destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
 const RULES: readonly [string, EndRule][] = [
@@ -166,7 +168,7 @@ describe('neverBuiltReason', () => {
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [], ...over,
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], ...over,
 });
 
 describe('fetchStandingFacts on the live service', () => {
@@ -214,6 +216,32 @@ describe('fetchStandingFacts on the live service', () => {
     expect(answer.get('Q15272827')).toEqual(standing({
       heritage: true, designatedSince: [{ year: 1997, month: 5, day: 16, precision: 11 }], events: ['Q331483'],
     }));
+  });
+});
+
+describe('whether an item names who made it (#2855)', () => {
+  const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+
+  it('reads it from an architect, a creator or a designer on the live service, and from none as not made', async () => {
+    // The Jefferson Memorial names John Russell Pope as its architect and its creator, the United States Air Force
+    // Memorial James Ingo Freed as its designer; the Coronado National Memorial names nobody.
+    const rows: SparqlBinding[] = [
+      { e: e('Q326183'), class: e('Q1967454') }, { e: e('Q326183'), maker: e('Q973881') }, { e: e('Q326183'), maker: e('Q973881') },
+      { e: e('Q7889224'), maker: e('Q95330') },
+      { e: e('Q788488'), class: e('Q1967454') },
+    ] as SparqlBinding[];
+    const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q326183', 'Q7889224', 'Q788488']);
+    expect([...answer].map(([qid, known]) => [qid, known.made])).toEqual([['Q326183', true], ['Q7889224', true], ['Q788488', false]]);
+  });
+
+  it('reads it from the best-rank statements of the subset, and a maker of no value as none', () => {
+    const maker = (value: unknown, rank?: string) => [{ id: 'Q1$m', value, ...(rank ? { rank } : {}) }] as CompactStatement[];
+    expect(standingFactsOf({ P84: maker('Q973881') }).made).toBe(true);
+    expect(standingFactsOf({ P287: maker('Q95330') }).made).toBe(true);
+    expect(standingFactsOf({ P170: maker({ somevalue: true }) }).made).toBe(true);
+    expect(standingFactsOf({ P170: maker({ novalue: true }) }).made).toBe(false);
+    expect(standingFactsOf({ P170: maker('Q973881', 'deprecated') }).made).toBe(false);
+    expect(standingFactsOf({}).made).toBe(false);
   });
 });
 
