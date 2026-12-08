@@ -51,9 +51,8 @@ CREATE TABLE IF NOT EXISTS treasures (
     -- measurement and a threshold on it, and not external_id, which is identity.
     curated_fields varchar(40)[] NOT NULL DEFAULT '{}'
         CONSTRAINT treasures_curated_fields_check CHECK (curated_fields <@ ARRAY['name', 'artists', 'made', 'image_url']::varchar[]),
-    -- The Wikipedia article the work links, as the last works run chose it (#1608, #2717): the
-    -- English one where it has one, else the one in its museum's country's language, else the one
-    -- read most; the host is its edition ('https://de.wikipedia.org/wiki/...'), which the link is
+    -- The Wikipedia article the work links, as the last works run chose it (#1608, #2717, #2736):
+    -- the English one where it has one, else the one read most; the host is its edition ('https://de.wikipedia.org/wiki/...'), which the link is
     -- labelled with. NULL: no article, or no run has read the work yet, and no link is shown.
     wikipedia_url varchar(1000),
     created_at timestamptz DEFAULT now(),

@@ -109,7 +109,7 @@ export async function readWorks(
 /**
  * The year's views of each item's article in each edition the year counts,
  * raw: which of a work's articles its readers read most, for the link a work
- * with no English article and none in its museum's language shows (#2717).
+ * with no English article shows (#2717, #2736).
  * Decision 3 sets no pair aside here, since a link is chosen and nothing is
  * admitted by it; an item read in no counted edition is absent.
  */

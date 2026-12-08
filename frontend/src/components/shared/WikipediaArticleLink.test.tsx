@@ -65,7 +65,7 @@ describe('a Wikipedia link in the reader\'s language', () => {
   });
 });
 
-/** Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek: no English article, a German and a French one. */
+/** Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek: no English article, a German and a French one among its editions. */
 const GERMAN = 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin';
 const FRENCH = 'https://fr.wikipedia.org/wiki/T%C3%AAte_de_paysanne';
 

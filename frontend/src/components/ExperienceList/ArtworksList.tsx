@@ -61,7 +61,7 @@ function ArtworkRow({
   // every treasure image stored today is a Commons `Special:FilePath` URL.
   const url = content.image_url ? toThumbnailUrl(content.image_url) : '';
   // The article a works run chose (#1608, #2717): English where the work has
-  // one, else in its museum's language or the one read most; none where it has
+  // one, else the one read most; none where it has
   // none, or no run has read it yet, and then no link: never a guess.
   const stored = content.wikipedia_url;
   // The same article in the reader's first language ahead of English, where its item has one (#2209).

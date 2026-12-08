@@ -155,10 +155,10 @@ async function liveEditionCodes(sparql: SparqlFn, codes: string[]): Promise<Set<
 /**
  * The facts live: the places' countries and their languages, each language's
  * code by the same walk as the subset's (`codesOfLanguages`), and the places'
- * articles unless `articles` is false. Countries, languages and parents are
- * taken in item order, the live answer keeping none.
+ * articles. Countries, languages and parents are taken in item order, the
+ * live answer keeping none.
  */
-async function fetchLanguageFacts(sparql: SparqlFn, qids: string[], { articles = true } = {}): Promise<LanguageFacts> {
+async function fetchLanguageFacts(sparql: SparqlFn, qids: string[]): Promise<LanguageFacts> {
   const { countries, languagesOf } = await liveLanguagesOf(sparql, qids);
   const codesOf = await codesOfLanguages(
     [...new Set([...languagesOf.values()].flat())],
@@ -168,22 +168,8 @@ async function fetchLanguageFacts(sparql: SparqlFn, qids: string[], { articles =
   const languages = new Map<string, string[]>([...languagesOf].map(([country, official]) => [
     country, [...new Set(official.flatMap((language) => codesOf.get(language) ?? []))],
   ]));
-  const sitelinks = articles && countries.size ? await fetchWikipediaArticles(sparql, [...countries.keys()]) : new Map();
+  const sitelinks = countries.size ? await fetchWikipediaArticles(sparql, [...countries.keys()]) : new Map();
   return { countries, languages, sitelinks };
-}
-
-/**
- * The Wikimedia language codes of each place's countries, country by country
- * and language by language, each once: what a work's link is read in where it
- * has no English article, the museum that holds it being the place (#2717). A
- * place whose countries name no language with an edition has none.
- */
-export async function fetchCountryLanguages(sparql: SparqlFn, qids: string[]): Promise<Map<string, string[]>> {
-  const asked = [...new Set(qids)];
-  if (!asked.length) return new Map();
-  const facts = readsSubset(sparql) ? await subsetLanguageFacts(asked) : await fetchLanguageFacts(sparql, asked, { articles: false });
-  return new Map(asked.map((qid) => [qid, [...new Set((facts.countries.get(qid) ?? [])
-    .flatMap((country) => facts.languages.get(country) ?? []))]] as const));
 }
 
 /**
