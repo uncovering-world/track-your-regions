@@ -35,7 +35,7 @@ import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
-import type { Reasoned } from '../shared/ReasonMenu';
+import type { Reasoned } from '../shared/reasonList';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { HeritageMissingAnswer } from './HeritageMissing';
 import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';

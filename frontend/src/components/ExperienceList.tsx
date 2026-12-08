@@ -51,7 +51,7 @@ import { fetchExperienceKinds, type Experience, type ExperienceTreasure } from '
 import type { SectionMark } from './shared/sectionMarks';
 import { usePastYear } from './shared/pastYear';
 import { unrejectExperience, removeExperienceFromRegion } from '../api/curation';
-import type { Reasoned } from './shared/ReasonMenu';
+import type { Reasoned } from './shared/reasonList';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { useNavigation } from '../hooks/useNavigation';
 import { LazyAddExperienceDialog, LazyCurationDialog, LazyPinCorrectionDialog, LazyWorkPreviewDialog } from './shared/lazyCurationDialogs';

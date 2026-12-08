@@ -175,13 +175,18 @@ describe('rejecting from the region (#613)', () => {
       'Wrong place', 'Nothing to see', 'Same as another', 'Gone or not built', 'Other…',
     ]);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Wrong place' }));
+    // A pick only chooses (#2676): the button that names the act records it.
+    expect(mockedReject).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Reject: wrong place' }));
     await waitFor(() => expect(mockedReject).toHaveBeenCalledWith(1, { regionId: 5, reasonCode: 'wrong-place' }));
 
     mockedReject.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Change the reason (Reject)' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     fireEvent.change(screen.getByLabelText('A few words'), { target: { value: 'the valley lies in Bamyan, not here' } });
-    fireEvent.click(within(screen.getByRole('dialog', { name: 'Reject' })).getByRole('button', { name: 'Reject' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Reject' })).getByRole('button', { name: 'Done' }));
+    expect(mockedReject).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Reject: another reason' }));
     await waitFor(() => expect(mockedReject).toHaveBeenCalledWith(1, {
       regionId: 5, reasonCode: 'other', reason: 'the valley lies in Bamyan, not here',
     }));
@@ -195,6 +200,8 @@ describe('rejecting from the region (#613)', () => {
     expect(screen.getByText('Reason: Same as another')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Remove from region' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Same as another' }));
+    expect(mockedRemove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove from region: same as another' }));
     await waitFor(() => expect(mockedRemove).toHaveBeenCalledWith(1, 5, { reasonCode: 'duplicate' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Unreject' }));
@@ -222,6 +229,8 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
     const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
     expect(lines).toEqual(['It was never gone', 'Rebuilt since', 'Other…']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Rebuilt since' }));
+    expect(answer).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'It still stands: rebuilt since' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
       answer: 'stands', reasonCode: 'rebuilt', regionId: 5, expected: { gone: true },
@@ -230,14 +239,19 @@ describe('a place\'s dates and whether it stands (#2649)', () => {
 
   it('ends a standing place on the year a curator types, asking why', async () => {
     const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
+    answer.mockReset();
     answer.mockResolvedValue({ experienceId: 1, gone: true });
     renderDialog();
 
     fireEvent.click(await screen.findByRole('button', { name: 'It no longer stands…' }));
     const dialog = await screen.findByRole('dialog', { name: 'It no longer stands' });
     fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: '2001' } });
+    // The reason is a field of the form, and Save waits for it (#2676).
+    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled();
+    fireEvent.mouseDown(within(dialog).getByRole('combobox', { name: 'Why?' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'The rule missed it' }));
+    expect(answer).not.toHaveBeenCalled();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
 
     await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
       answer: 'gone', reasonCode: 'missing-from-rule', regionId: 5, expected: { gone: false },

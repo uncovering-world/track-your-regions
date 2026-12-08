@@ -68,7 +68,8 @@ import { DenseThumbnail } from './DenseThumbnail';
 import { PictureWithCredit } from './PictureWithCredit';
 import { typeOptionsFor } from '../../utils/experienceTypes';
 import { queryKeys } from '../../api/queryKeys';
-import { ReasonMenu, type Reasoned } from './ReasonMenu';
+import type { Reasoned } from './reasonList';
+import { ReasonedButton } from './ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
 
 /** Why a place is created or added by hand (#863). */
@@ -793,14 +794,15 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
 
             {form.formError && <Alert severity="error">{form.formError}</Alert>}
 
-            <ReasonMenu
-              label={createMutation.isPending ? 'Creating...' : 'Create Experience'}
+            <ReasonedButton
+              label="Create Experience"
+              busy={createMutation.isPending}
               heading={ADDITION_HEADING}
               reasons={ADDITION_REASON_CODES}
               variant="contained"
               color="primary"
               disabled={form.missing || createMutation.isPending}
-              onChoose={(reasonCode, note) => { void handleCreate(reasonCode, note); }}
+              onRecord={(reasonCode, note) => { void handleCreate(reasonCode, note); }}
             />
           </Box>
         )}
@@ -844,14 +846,14 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
                         gap: 1.5,
                       }}
                       secondaryAction={
-                        <ReasonMenu
+                        <ReasonedButton
                           label="Add"
                           heading={ADDITION_HEADING}
                           reasons={ADDITION_REASON_CODES}
                           size="small"
                           color="primary"
                           disabled={assignMutation.isPending}
-                          onChoose={(reasonCode, note) => assignMutation.mutate({ experienceId: exp.id, reasonCode, note })}
+                          onRecord={(reasonCode, note) => assignMutation.mutate({ experienceId: exp.id, reasonCode, note })}
                         />
                       }
                     >

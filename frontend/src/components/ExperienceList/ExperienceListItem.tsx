@@ -40,7 +40,7 @@ import type { WholeProgress } from '@tyr/shared/visits';
 import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
 import { LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
-import type { Reasoned } from '../shared/ReasonMenu';
+import type { Reasoned } from '../shared/reasonList';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 
 /**

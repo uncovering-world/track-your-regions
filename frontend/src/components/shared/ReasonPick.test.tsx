@@ -16,7 +16,7 @@ function pickLine(name: string) {
 }
 
 describe('ReasonedButton', () => {
-  function renderAct(props: { disabled?: boolean } = {}) {
+  function renderAct(props: { disabled?: boolean; heading?: string } = {}) {
     const onRecord = vi.fn();
     render(<ReasonedButton label="Turn away" reasons={REFUSAL} color="warning" onRecord={onRecord} {...props} />);
     return onRecord;
@@ -65,6 +65,43 @@ describe('ReasonedButton', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Turn away: another reason' }));
     expect(onRecord).toHaveBeenCalledWith('other', 'a contested crossing');
+  });
+
+  it('takes Other with no words, since the words are optional, and nothing when they are cancelled', async () => {
+    const onRecord = renderAct();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
+    pickLine('Other…');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.queryByRole('button', { name: 'Turn away: another reason' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
+    pickLine('Other…');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Done' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Turn away: another reason' }));
+    expect(onRecord).toHaveBeenCalledWith('other', undefined);
+  });
+
+  it('takes the words on Enter, but not on the Enter an IME confirms its conversion with', async () => {
+    const onRecord = renderAct();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
+    pickLine('Other…');
+    const field = within(screen.getByRole('dialog')).getByLabelText('A few words');
+    fireEvent.change(field, { target: { value: '国境' } });
+    fireEvent.keyDown(field, { key: 'Enter', isComposing: true });
+    // Safari: the composition has ended, and the confirming keydown carries keyCode 229.
+    fireEvent.keyDown(field, { key: 'Enter', keyCode: 229 });
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.keyDown(field, { key: 'Enter' });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Turn away: another reason' }));
+    expect(onRecord).toHaveBeenCalledWith('other', '国境');
+  });
+
+  it('says what the reasons are about where its label does not', () => {
+    renderAct({ heading: 'Why the arrivals are turned away' });
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
+    expect(within(screen.getByRole('menu')).getByText('Why the arrivals are turned away')).toBeInTheDocument();
   });
 
   it('opens nothing while disabled', () => {

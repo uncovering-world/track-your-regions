@@ -22,7 +22,7 @@ import { useMutation } from '@tanstack/react-query';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
 import { addToKind, type AddableKind } from '../../api/curation';
 import { typeOptionsFor } from '../../utils/experienceTypes';
-import { ReasonMenu } from './ReasonMenu';
+import { ReasonedButton } from './ReasonPick';
 
 type AdditionReason = (typeof ADDITION_REASON_CODES)[number];
 
@@ -98,14 +98,14 @@ export function PlaceKindAdd({ experienceId, addable, regionId, onAdded }: {
           </Typography>
         )}
         <Stack direction="row" spacing={1}>
-          <ReasonMenu
+          <ReasonedButton
             label={kind ? `Add to ${kind.kindName}` : 'Add'}
             reasons={ADDITION_REASON_CODES}
             size="small"
             variant="contained"
             color="primary"
             disabled={!ready || add.isPending}
-            onChoose={(reasonCode, note) => add.mutate({ reasonCode, note })}
+            onRecord={(reasonCode, note) => add.mutate({ reasonCode, note })}
           />
           <Button size="small" disabled={add.isPending} onClick={reset}>Cancel</Button>
         </Stack>

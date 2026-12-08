@@ -76,7 +76,8 @@ import { PlaceDatesSection } from './PlaceDatesSection';
 import { ClosuresSection } from './ClosuresSection';
 import { PlaceKinds } from './PlaceKinds';
 import { PlaceShapeField } from './PlaceShapeField';
-import { ReasonMenu, type Reasoned } from './ReasonMenu';
+import type { Reasoned } from './reasonList';
+import { ReasonedButton } from './ReasonPick';
 import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { typeOptionsFor } from '../../utils/experienceTypes';
 import { tidyLabel } from '@tyr/shared/labels';
@@ -541,13 +542,13 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                   >
                     Unreject
                   </AnswerButton>
-                  <ReasonMenu
+                  <ReasonedButton
                     label="Remove from region"
                     reasons={REGION_REFUSAL_REASON_CODES}
                     size="small"
                     color="error"
                     busy={isPending}
-                    onChoose={(reasonCode, note) => handleRemove(reasonCode, note)}
+                    onRecord={(reasonCode, note) => handleRemove(reasonCode, note)}
                   />
                 </Box>
                 <AnswerRefusal reason={region.refusal} />
@@ -560,13 +561,13 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
                   Hides <strong>{experience.name}</strong> from this region. Other regions are not affected.
                 </Typography>
-                <ReasonMenu
+                <ReasonedButton
                   label="Reject"
                   reasons={REGION_REFUSAL_REASON_CODES}
                   size="small"
                   color="error"
                   busy={isPending}
-                  onChoose={(reasonCode, note) => handleReject(reasonCode, note)}
+                  onRecord={(reasonCode, note) => handleReject(reasonCode, note)}
                 />
                 <AnswerRefusal reason={region.refusal} />
               </Box>

@@ -53,6 +53,9 @@ describe('taking a rejected place out of the region', () => {
       'Wrong place', 'Nothing to see', 'Same as another', 'Gone or not built', 'Other…',
     ]);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Wrong place' }));
+    // A pick only chooses (#2676): the button that names the act records it.
+    expect(onRemove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove: wrong place' }));
 
     expect(onRemove).toHaveBeenCalledWith({ reasonCode: 'wrong-place' });
     expect(onCardClick).not.toHaveBeenCalled();

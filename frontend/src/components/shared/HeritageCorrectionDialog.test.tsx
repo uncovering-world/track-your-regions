@@ -40,6 +40,12 @@ function renderDialog(record: HeritageRecord = SEVILLE) {
 
 beforeEach(() => correct.mockReset());
 
+/** The reason the form asks, picked from its list: UNESCO's own page says otherwise. */
+function pickWhy() {
+  fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Why does it differ from UNESCO’s data?' }));
+  fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'UNESCO’s own page says otherwise' }));
+}
+
 describe('HeritageCorrectionDialog', () => {
   it('shows the ten criteria, cultural apart from natural, each with its meaning', () => {
     renderDialog();
@@ -72,9 +78,11 @@ describe('HeritageCorrectionDialog', () => {
     expect(save).toBeDisabled();
     const cultural = screen.getByText('Cultural criteria').closest('fieldset') as HTMLElement;
     fireEvent.click(within(cultural).getAllByRole('checkbox')[5]);
+    // The reason is a field of the form, and Save waits for it (#2676).
+    expect(save).toBeDisabled();
+    pickWhy();
+    expect(correct).not.toHaveBeenCalled();
     fireEvent.click(save);
-    expect(screen.getByText('Why does it differ from UNESCO’s data?')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('menuitem', { name: 'UNESCO’s own page says otherwise' }));
 
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
     expect(correct).toHaveBeenCalledWith(9786, { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], reasonCode: 'source-page' });
@@ -87,8 +95,8 @@ describe('HeritageCorrectionDialog', () => {
 
     const cultural = screen.getByText('Cultural criteria').closest('fieldset') as HTMLElement;
     fireEvent.click(within(cultural).getAllByRole('checkbox')[5]);
+    pickWhy();
     fireEvent.click(screen.getByRole('button', { name: /Save/ }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'UNESCO’s own page says otherwise' }));
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled());
     answer({ heritage: SEVILLE, corrected: ['heritage.criteria'] });

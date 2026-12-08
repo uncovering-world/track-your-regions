@@ -53,7 +53,7 @@ import { OpenInMapsLink } from '../shared/OpenInMapsLink';
 import { ApproximateLocationNote } from '../shared/ApproximateLocationNote';
 import { NoPlaceShownNote } from '../shared/NoPlaceShownNote';
 import { ShareButton } from '../shared/ShareButton';
-import type { Reasoned } from '../shared/ReasonMenu';
+import type { Reasoned } from '../shared/reasonList';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
