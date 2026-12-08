@@ -4,8 +4,8 @@
  * best-ranked end of existence (`P576`), state of use (`P5817`), state of
  * conservation (`P5816`), inceptions (`P571`) and significant events
  * (`P793`), the start time of each coordinate (`P625`) that still holds, and
- * each heritage designation (`P1435`) that still holds, with its start time;
- * and every dated statement and dated event a place's lifetime is read from
+ * each heritage designation (`P1435`) that still holds, with its start time,
+ * and whether the item names who made it (`MAKER_PROPERTIES`); and every dated statement and dated event a place's lifetime is read from
  * (#1719, #2578, `places/lifetime.ts`).
  */
 
@@ -48,11 +48,21 @@ export interface StandingFacts {
   placedSince: readonly StatedTime[];
   /** The significant events (`P793`). */
   events: readonly string[];
+  /** Whether the item names who made it (`MAKER_PROPERTIES`), known or not, as `wdt:` reads it (#2855). */
+  made: boolean;
   /** The best-rank statements a place's lifetime is read from, each with its time (#1719). */
   dated: readonly DatedStatement[];
   /** The dated significant events that say the place was destroyed or stands again (#2578). */
   datedEvents: readonly DatedEvent[];
 }
+
+/**
+ * The properties that name who made a thing: its architect (`P84`), its
+ * creator (`P170`) and who designed it (`P287`). The Jefferson Memorial names
+ * John Russell Pope, the United States Air Force Memorial James Ingo Freed;
+ * the Coronado National Memorial, ground set aside, names nobody.
+ */
+export const MAKER_PROPERTIES = ['P84', 'P170', 'P287'] as const;
 
 /** The properties a place's lifetime is read from: its starts, then its ends. */
 export const LIFETIME_PROPERTIES = ['P571', 'P1619', 'P580', 'P576', 'P3999', 'P582'] as const;
@@ -303,6 +313,7 @@ export function standingFactsOf(
     inceptions: timesOf(bestStatements(claims.P571).map((statement) => statement.value)),
     placedSince: standingStatements(claims.P625).flatMap((statement) => timesOf(statement.qualifiers?.P580 ?? [])),
     events: itemsOf(bestStatements(claims.P793)),
+    made: MAKER_PROPERTIES.some((property) => bestStatements(claims[property]).some((statement) => !isNoValue(statement.value))),
     dated: datedStatementsOf(claims),
     datedEvents: datedEventsOf(claims, eventClasses),
   };

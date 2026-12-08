@@ -65,7 +65,7 @@ import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidat
 import { readsSubset } from '../subset/reader.js';
 import {
   APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES,
-  earlierBound, subsetStandingFacts,
+  MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
   type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
 } from '../subset/standing.js';
 import { liveTimeOf } from '../wikidataYears.js';
@@ -334,6 +334,7 @@ interface LiveFacts {
   inceptions: StatedTime[];
   placedSince: StatedTime[];
   events: Set<string>;
+  made: boolean;
   /** By statement, so a statement the answer names twice counts once. */
   dated: Map<string, DatedStatement>;
   /** By statement, qualifier, time and precision, so a date the answer names twice counts once. */
@@ -387,6 +388,7 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
   const placed = liveTimeOf(row.placedSince, row.placedSincePrecision);
   if (placed) facts.placedSince.push(placed);
   if (row.event?.value) facts.events.add(extractQid(row.event.value));
+  if (row.maker?.value) facts.made = true;
   addDatedRow(facts, row);
   addEventRow(facts, row);
 }
@@ -427,6 +429,9 @@ const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
 
+/** Who made the place, by any of its properties, as one path of truthy predicates. */
+const MAKER_PATH = MAKER_PROPERTIES.map((property) => `wdt:${property}`).join('|');
+
 /** The ends dated by their point in time where their value is unknown, as statement and value predicates. */
 const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${property}" p:${property} ps:${property})`).join(' ');
 
@@ -444,7 +449,7 @@ const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${propert
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
     SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
-           ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event
+           ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event ?maker
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
       VALUES ?e { ${values(qids)} }
@@ -459,6 +464,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       UNION { ?e p:P625 ?c . ?c a wikibase:BestRank ; pqv:P580 [ wikibase:timeValue ?placedSince ; wikibase:timePrecision ?placedSincePrecision ] .
         FILTER NOT EXISTS { ?c pq:P582 ?cEnded } }
       UNION { ?e wdt:P793 ?event }
+      UNION { ?e ${MAKER_PATH} ?maker }
       UNION { ?e wikibase:sitelinks ?known }
       UNION { VALUES (?datedProperty ?datedClaim ?datedValue) { ${LIFETIME_VALUES} }
         ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ;
@@ -477,7 +483,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     if (!isQid(qid)) continue;
     const facts = out.get(qid) ?? {
       ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
-      designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(),
+      designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(), made: false,
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
     };
     addRow(facts, row);
