@@ -4,7 +4,7 @@ import { useAuth } from '../../../hooks/useAuth';
 import { queryKeys } from '../../../api/queryKeys';
 import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
 import { clearRemovedVisits, removedVisitsOf, UNDOES_REMOVAL, visitKey } from '../visitRemovals';
-import { dropHeldGuesses } from './dateOffer';
+import { dropHeldGuesses, refusedDate } from './dateOffer';
 import {
   addTrip, changeTrip, fetchTrips, removeTrip, restoreVisits, type TripDateBody, type VisitOf,
 } from '../../../api/trips';
@@ -14,7 +14,8 @@ import {
  * the venue `venueId`, or a region (#2653). Every write carries the
  * visit-write key, so every visit control waits while one is on its way
  * (`useVisitWritePending`), and refreshes the visits, which a trip can make.
- * `failed` says the last of them did not go through.
+ * `failed` says the last of them did not go through: the server's own words
+ * where it refused the date (`refusedDate`), and `true` for any other failure.
  */
 export function useTrips(visitOf: VisitOf, venueId?: number) {
   const { user } = useAuth();
@@ -24,10 +25,10 @@ export function useTrips(visitOf: VisitOf, venueId?: number) {
     queryFn: () => fetchTrips(visitOf),
   });
   // Whether the last trip write failed, for the section to say so until the next one starts.
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | boolean>(false);
   const written = {
     onMutate: () => setFailed(false),
-    onError: () => setFailed(true),
+    onError: (error: unknown) => setFailed(refusedDate(error) ?? true),
     onSuccess: () => invalidateVisitedStatus(queryClient),
   };
   const add = useMutation({

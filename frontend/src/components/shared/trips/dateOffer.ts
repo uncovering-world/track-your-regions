@@ -8,6 +8,7 @@
  * the hours before (`today`), since those were likely past travels too.
  */
 import type { TripDateBody } from '../../../api/trips';
+import { ApiError } from '../../../api/fetchUtils';
 import { formatApproximateDate } from '../../../utils/dateFormat';
 import { plural } from '../../../utils/plural';
 import { OFFER_SESSION_KEY, OFFER_SILENCE_KEY } from '../visitRemovals';
@@ -64,7 +65,17 @@ export const FRESH_SESSION: OfferSession = {
 /** What the line under the newest tick says: a date it saved, or a question. */
 export type OfferLine =
   | { kind: 'saved'; date: TripDateBody; count: number; carried: number | null }
-  | { kind: 'ask'; count: number; first: { year: number; label: string } | null };
+  | { kind: 'ask'; count: number; first: { year: number; label: string } | null; why?: string };
+
+/**
+ * Why the server refused a date, in its words, or null for any other failure
+ * (#2653): a trip is held to what stood on its days, and the refusal says
+ * why and asks again, "Nelson's Pillar was destroyed on 8 March 1966. When
+ * were you there?". The rule is the server's; nothing here re-derives it.
+ */
+export function refusedDate(error: unknown): string | null {
+  return error instanceof ApiError && error.status === 409 ? error.sentence ?? null : null;
+}
 
 /** Great-circle distance in kilometres. */
 export function distanceKm(a: Spot, b: Spot): number {
@@ -137,7 +148,7 @@ export function offerForTick(
   };
   const base = { session: next, save: null, guessed: false, today };
   if (pending?.kind === 'ask' && !silenced) {
-    return { ...base, line: { ...pending, count: pending.count + tick.count } };
+    return { ...base, line: { ...pending, count: pending.count + tick.count, why: undefined } };
   }
   if (!past) {
     const follow = session.follow && distanceKm(session.follow, tick) <= OFFER.NEARBY_KM ? session.follow.date : null;
@@ -258,8 +269,12 @@ export function movedSentence(guesses: Guess[], date: TripDateBody): string {
   return date.year === null ? `Date not remembered for ${names}` : `Moved to ${formatApproximateDate(date)}: ${names}`;
 }
 
-/** What an asking line says: "When were you here?", or for a batch "When were you at these 3 places?". */
+/**
+ * What an asking line says: "When were you here?", or for a batch "When were
+ * you at these 3 places?"; after a refused date, the refusal (`refusedDate`).
+ */
 export function askSentence(line: Extract<OfferLine, { kind: 'ask' }>): string {
+  if (line.why) return line.why;
   return line.count > 1 ? `When were you at these ${line.count} places?` : 'When were you here?';
 }
 

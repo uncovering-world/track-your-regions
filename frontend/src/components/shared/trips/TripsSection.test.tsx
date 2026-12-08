@@ -16,9 +16,9 @@ const change = vi.fn();
 const remove = vi.fn();
 let visited = true;
 let pending = false;
-let failed = false;
-const trip = (id: number, year: number | null, month: number | null = null, day: number | null = null) =>
-  ({ id, year, month, day, createdAt: null });
+let failed: string | boolean = false;
+const trip = (id: number, year: number | null, month: number | null = null, day: number | null = null, doesNotFit: string | null = null) =>
+  ({ id, year, month, day, createdAt: null, doesNotFit });
 let trips = [trip(2, 2022, 3), trip(1, 2015), trip(3, null)];
 
 const who = vi.hoisted(() => ({ user: { id: 7 } }));
@@ -140,6 +140,14 @@ describe("a place's trips on its card", () => {
     failed = true;
     rerender(<TripsSection visitOf={UFFIZI} />);
     expect(screen.getByRole('alert').textContent).toBe('Your trips were not changed. Try again.');
+  });
+
+  it("shows the server's words for a date it refused, and for a trip that no longer fits (#2653)", () => {
+    failed = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
+    trips = [trip(4, 1970, null, null, "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip."), trip(5, 1960)];
+    render(<TripsSection visitOf={UFFIZI} />);
+    expect(screen.getByRole('alert').textContent).toBe(failed);
+    expect(screen.getAllByText(/Change the date or remove this trip/)).toHaveLength(1);
   });
 
   it('keeps the quick choices open when adding a trip fails', () => {
