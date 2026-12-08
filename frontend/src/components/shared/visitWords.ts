@@ -1,4 +1,4 @@
-import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
+import type { RegionVisitHow, VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
 /**
  * What a place's own visit button reads, in Map mode's card and Discover's
@@ -123,4 +123,30 @@ export function seenWorkWords(name: string): string {
 export function visitedLabel(place: { name: string; cast_group: boolean }, visited: boolean): string {
   if (!visited) return 'Not visited';
   return place.cast_group ? seenWorkWords(place.name) : 'Visited';
+}
+
+/**
+ * What a region's row and the map's hover box say of the traveller's visit
+ * there (ADR-0219 decisions 3 to 5, #2653): "Visited" where it counts, and
+ * where they were somewhere in it without saying where on the counting layer,
+ * the region by name, "Somewhere in France". Null where they have not been.
+ */
+export function regionVisitWords(how: RegionVisitHow | null, name: string): string | null {
+  if (how === 'counted') return 'Visited';
+  if (how === 'somewhere') return `Somewhere in ${name}`;
+  return null;
+}
+
+/**
+ * The count over a list of regions, the level on screen: how many the
+ * traveller has been to, and how many of those are not yet placed on the
+ * counting layer, said only where there are any (ADR-0219 decision 3's "30
+ * countries, 12 of them not yet placed"). Europe after Toscana and France:
+ * "Visited 2 of 48 · 1 not yet placed"; Italy after Toscana: "Visited 1 of 20".
+ */
+export function regionVisitCount(hows: (RegionVisitHow | null)[]): string {
+  const visited = hows.filter(how => how !== null).length;
+  const notPlaced = hows.filter(how => how === 'somewhere').length;
+  const count = `Visited ${visited.toLocaleString()} of ${hows.length.toLocaleString()}`;
+  return notPlaced > 0 ? `${count} · ${notPlaced.toLocaleString()} not yet placed` : count;
 }

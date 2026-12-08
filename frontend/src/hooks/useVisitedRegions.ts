@@ -11,7 +11,9 @@
  * own tick is on it, and only a tick is toggled here.
  */
 
+import { useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { RegionVisitHow } from '@tyr/shared/visits';
 import {
   fetchVisitedRegionsByWorldView,
   markRegionVisited,
@@ -22,13 +24,20 @@ import { useAuth } from './useAuth';
 import { queryKeys } from '../api/queryKeys';
 import { noteRemovedVisits, noteTicked, regionRowKey, writeOrigin } from '../components/shared/visitRemovals';
 
+/**
+ * A region's state as the hook holds it: the server's row, or a tick's
+ * optimistic row before the refetch, whose `how` is a placeholder no reading
+ * uses (`guessed`).
+ */
+type HeldRegionState = RegionVisitState & { guessed?: true };
+
 export function useVisitedRegions(worldViewId: number | undefined) {
   const queryClient = useQueryClient();
   const { isAuthenticated, user } = useAuth();
   const queryKey = queryKeys.visited.regions(user?.id, worldViewId);
 
   // Fetch visited regions for this world view (only if authenticated)
-  const { data: visitedRegions = [], isLoading } = useQuery({
+  const { data: visitedRegions = [], isLoading } = useQuery<HeldRegionState[]>({
     queryKey,
     queryFn: () => fetchVisitedRegionsByWorldView(worldViewId!),
     enabled: !!worldViewId && isAuthenticated,
@@ -36,15 +45,36 @@ export function useVisitedRegions(worldViewId: number | undefined) {
   });
 
   // The regions the reader ticked themselves, for quick lookup
-  const visitedRegionIds = new Set(visitedRegions.filter(vr => vr.tick !== null).map(vr => vr.region_id));
+  const visitedRegionIds = useMemo(
+    () => new Set(visitedRegions.filter(vr => vr.tick !== null).map(vr => vr.region_id)),
+    [visitedRegions],
+  );
+  // How each region the reader's visits paint reads: counted or somewhere in.
+  // The server's answer only: a tick's guessed row waits for the refetch.
+  const visitStates = useMemo(
+    () => new Map<number, RegionVisitHow>(
+      visitedRegions.filter(vr => !vr.guessed).map(vr => [vr.region_id, vr.how]),
+    ),
+    [visitedRegions],
+  );
 
   // Check if a region is visited
   const isVisited = (regionId: number) => visitedRegionIds.has(regionId);
+  /** How the region reads visited, or null where the reader has not been. */
+  const howOf = (regionId: number): RegionVisitHow | null => visitStates.get(regionId) ?? null;
+  /**
+   * A lighter tick that waits for the reader to name a region under it
+   * (ADR-0219 decision 3): their own tick, on a region they are only
+   * somewhere in. France waits; once Provence is ticked it counts, and stops.
+   */
+  const waits = (regionId: number) => isVisited(regionId) && howOf(regionId) === 'somewhere';
 
   // Toggle visited mutation
   const toggleMutation = useMutation({
     mutationKey: queryKeys.visited.write,
-    mutationFn: async ({ regionId, visited }: { regionId: number; visited: boolean }) => {
+    // `lineUnder`: the row the date offer opens under, the region's own unless
+    // the tick was made from another row's line, as a waiting tick's is.
+    mutationFn: async ({ regionId, visited }: { regionId: number; visited: boolean; lineUnder?: number }) => {
       if (!isAuthenticated) {
         throw new Error('Sign in to track visited regions');
       }
@@ -60,21 +90,25 @@ export function useVisitedRegions(worldViewId: number | undefined) {
       await queryClient.cancelQueries({ queryKey });
 
       // Snapshot the previous value
-      const previousVisited = queryClient.getQueryData<RegionVisitState[]>(queryKey);
+      const previousVisited = queryClient.getQueryData<HeldRegionState[]>(queryKey);
 
-      // Optimistically update
-      // The tick alone: how the region reads comes back with the refetch.
-      queryClient.setQueryData<RegionVisitState[]>(queryKey, (old = []) => {
+      // Optimistically update the tick alone. How a region reads is the
+      // server's, and comes back with the refetch: a row the read already
+      // holds keeps its reading, an untick of Italy that Toscana counts
+      // included, and a tick on a region the read does not hold is a guessed
+      // row that no reading uses, so Toscana ticked never reads "somewhere".
+      queryClient.setQueryData<HeldRegionState[]>(queryKey, (old = []) => {
+        const held = old.find(vr => vr.region_id === regionId);
         const others = old.filter(vr => vr.region_id !== regionId);
-        if (!visited) return others;
-        const how = old.find(vr => vr.region_id === regionId)?.how ?? 'somewhere';
-        return [...others, { region_id: regionId, how, tick: { marked_at: new Date().toISOString(), notes: null } }];
+        const tick = visited ? { marked_at: new Date().toISOString(), notes: null } : null;
+        if (held) return [...others, { ...held, tick }];
+        return visited ? [...others, { region_id: regionId, how: 'somewhere', tick, guessed: true }] : others;
       });
 
       return { previousVisited, origin };
     },
-    onSuccess: (answer, { regionId }, context) => {
-      if (answer.marked) noteTicked(regionRowKey(regionId), answer.marked.ticked, queryClient, context?.origin);
+    onSuccess: (answer, { regionId, lineUnder }, context) => {
+      if (answer.marked) noteTicked(regionRowKey(lineUnder ?? regionId), answer.marked.ticked, queryClient, context?.origin);
       if (answer.unmarked) noteRemovedVisits(answer.unmarked.removed, queryClient, context?.origin);
     },
     // If mutation fails, rollback
@@ -95,12 +129,24 @@ export function useVisitedRegions(worldViewId: number | undefined) {
     toggleMutation.mutate({ regionId, visited: !currentlyVisited });
   };
 
+  /**
+   * Answer a waiting tick by ticking a region under it: Provence for France.
+   * The waiting tick stays, satisfied (ADR-0219 decision 3), and the date
+   * offer opens under its row, where the traveller is.
+   */
+  const narrowTo = (waitingId: number, regionId: number) => {
+    toggleMutation.mutate({ regionId, visited: true, lineUnder: waitingId });
+  };
+
   return {
     visitedRegions,
-    visitedRegionIds,
+    visitStates,
     isLoading,
     isVisited,
+    howOf,
+    waits,
     toggleVisited,
+    narrowTo,
     isToggling: toggleMutation.isPending,
     // Whether user can toggle visited status (requires auth)
     canToggle: isAuthenticated,

@@ -3,15 +3,32 @@
  *
  * Paint/layout config objects as factory functions taking selectedId.
  *
- * Priority: selected > hovered > visited > default.
- * Selected must always be the most prominent region on the map,
+ * Priority: selected > hovered > visited > default, except the fill of a
+ * counted region, which a hover does not lighten: the hover shows in the
+ * outline. Selected must always be the most prominent region on the map,
  * even when siblings are hovered.
+ *
+ * A region the traveller has been to reads by its `visited` feature state
+ * (`useMapFeatureState`, ADR-0219 decisions 3 to 5 and 9): `counted`, a strong
+ * emerald fill (Toscana, and Italy and Europe above it), or `somewhere`, a
+ * light one with the same emerald outline (France ticked as a whole, or
+ * Europe holding the Øresund Bridge, whose side is not said). Light rather
+ * than hatched: MapLibre cannot drive `fill-pattern` or `line-dasharray` from
+ * a feature state. The list's row and the hover box say the same in words, so
+ * no legend is needed.
  */
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 
 type FillPaint = FillLayerSpecification['paint'];
 type LinePaint = LineLayerSpecification['paint'];
+
+/** The traveller's visit counts in the region. */
+const COUNTED: ExpressionSpecification = ['==', ['feature-state', 'visited'], 'counted'];
+/** The traveller was somewhere in the region and has not said where on the counting layer. */
+const SOMEWHERE: ExpressionSpecification = ['==', ['feature-state', 'visited'], 'somewhere'];
+/** Either: the traveller has been in the region. */
+const VISITED: ExpressionSpecification = ['any', COUNTED, SOMEWHERE];
 
 export interface ExploringParams {
   active: boolean;
@@ -27,7 +44,7 @@ export function hullFillPaint(selectedId: number | undefined): FillPaint {
       'case',
       ['==', ['id'], selectedId ?? -1],
       '#6366f1', // Indigo for selected
-      ['boolean', ['feature-state', 'visited'], false],
+      VISITED,
       '#10b981', // Emerald for visited
       ['has', 'color'],
       ['coalesce', ['get', 'color'], '#6366f1'],
@@ -38,10 +55,12 @@ export function hullFillPaint(selectedId: number | undefined): FillPaint {
       // Selected always wins — strongest fill
       ['==', ['id'], selectedId ?? -1],
       0.18,
+      COUNTED,
+      0.36,
       // Hover on non-selected — below selected
       ['boolean', ['feature-state', 'hovered'], false],
       0.12,
-      ['boolean', ['feature-state', 'visited'], false],
+      SOMEWHERE,
       0.10,
       0.04,
     ],
@@ -57,7 +76,7 @@ export function regionFillPaint(selectedId: number | undefined): FillPaint {
       'case',
       ['==', ['id'], selectedId ?? -1],
       '#6366f1', // Indigo for selected
-      ['boolean', ['feature-state', 'visited'], false],
+      VISITED,
       '#10b981', // Emerald for visited
       ['has', 'color'],
       ['coalesce', ['get', 'color'], '#6366f1'],
@@ -68,11 +87,15 @@ export function regionFillPaint(selectedId: number | undefined): FillPaint {
       // Selected always wins — strongest fill
       ['==', ['id'], selectedId ?? -1],
       0.22,
+      // Counted reads strong, hovered or not: told apart from somewhere at a glance
+      COUNTED,
+      0.48,
       // Hover on non-selected — noticeably below selected
       ['boolean', ['feature-state', 'hovered'], false],
       0.16,
-      ['boolean', ['feature-state', 'visited'], false],
-      0.20,
+      // Somewhere in it: light, its emerald outline saying "been here"
+      SOMEWHERE,
+      0.14,
       0.08,
     ],
   };
@@ -112,8 +135,8 @@ function outlinePaint(
       '#4f46e5', // Darker indigo for selected outline
       ['boolean', ['feature-state', 'hovered'], false],
       '#0ea5e9', // Sky blue for hover
-      ['boolean', ['feature-state', 'visited'], false],
-      '#059669', // Darker emerald for visited
+      VISITED,
+      '#059669', // Darker emerald for visited, counted or somewhere
       ['has', 'color'],
       ['coalesce', ['get', 'color'], '#6366f1'],
       '#6366f1',
@@ -125,6 +148,8 @@ function outlinePaint(
       2,
       ['boolean', ['feature-state', 'hovered'], false],
       1.5,
+      VISITED,
+      1.2,
       0.75,
     ],
     'line-opacity': [
@@ -132,6 +157,8 @@ function outlinePaint(
       ['==', ['id'], selectedId ?? -1],
       0.7,
       ['boolean', ['feature-state', 'hovered'], false],
+      0.6,
+      VISITED,
       0.6,
       0.35,
     ],

@@ -90,16 +90,27 @@ describe('regionFillPaint', () => {
     expect(selectedValue(paint!['fill-color'], 42)).toBe('#6366f1');
   });
 
-  it('selected fill opacity (0.22) > hover (0.16) > default (0.08)', () => {
+  it('selected fill opacity (0.22) > hover (0.16) > default (0.08), counted strongest of all', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    // Order: selected, hovered, visited, default
-    expect(opacities).toEqual([0.22, 0.16, 0.20, 0.08]);
+    // Order: selected, counted, hovered, somewhere, default
+    expect(opacities).toEqual([0.22, 0.48, 0.16, 0.14, 0.08]);
   });
 
   it('enforces visual hierarchy: selected > hover > default', () => {
-    const [selected, hovered, , def] = caseValues(paint!['fill-opacity']);
+    const [selected, , hovered, , def] = caseValues(paint!['fill-opacity']);
     expect(selected).toBeGreaterThan(hovered);
     expect(hovered).toBeGreaterThan(def);
+  });
+
+  it('tells a counted region from one visited somewhere at a glance, both emerald (#2653)', () => {
+    // Toscana counted, France ticked as a whole: the same hue, three times the fill.
+    const [, counted, , somewhere, def] = caseValues(paint!['fill-opacity']);
+    expect(counted).toBeGreaterThanOrEqual(3 * somewhere);
+    expect(somewhere).toBeGreaterThan(def);
+    const expr = JSON.stringify(paint!['fill-opacity']);
+    expect(expr).toContain('["==",["feature-state","visited"],"counted"]');
+    expect(expr).toContain('["==",["feature-state","visited"],"somewhere"]');
+    expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"]],"#10b981"');
   });
 
   it('uses -1 as fallback selectedId when undefined', () => {
@@ -116,7 +127,7 @@ describe('hullFillPaint', () => {
 
   it('selected hull fill opacity (0.18) > hover (0.12) > default (0.04)', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.18, 0.12, 0.10, 0.04]);
+    expect(opacities).toEqual([0.18, 0.36, 0.12, 0.10, 0.04]);
   });
 
   it('hull opacities are lower than region opacities', () => {
@@ -143,14 +154,19 @@ describe('regionOutlinePaint — normal mode', () => {
     expect(selectedValue(paint!['line-color'], 5)).toBe('#4f46e5');
   });
 
-  it('selected width (2) > hovered (1.5) > default (0.75)', () => {
+  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.75)', () => {
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([2, 1.5, 0.75]);
+    expect(widths).toEqual([2, 1.5, 1.2, 0.75]);
   });
 
-  it('selected opacity (0.7) > hovered (0.6) > default (0.35)', () => {
+  it('selected opacity (0.7) > hovered and visited (0.6) > default (0.35)', () => {
     const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.7, 0.6, 0.35]);
+    expect(opacities).toEqual([0.7, 0.6, 0.6, 0.35]);
+  });
+
+  it('outlines a region visited somewhere in emerald, as a counted one, so it reads as been there', () => {
+    expect(caseStringValues(paint!['line-color'])).toContain('#059669');
+    expect(JSON.stringify(paint!['line-color'])).toContain('"somewhere"');
   });
 
   it('hullOutlinePaint returns identical output', () => {
