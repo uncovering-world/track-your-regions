@@ -6,6 +6,8 @@ import { writeListings, type StoredListing } from '../../db/listingWriter.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { stoodAtLevelOnDaysSql, yearDaysSql } from '../../db/readerPredicates.js';
 import { readRegionCounts, readRegionList } from './experienceQueryController.js';
+import { markVisited } from './experienceVisitController.js';
+import { addTrip } from './tripController.js';
 
 /**
  * A region's lists as of a past year (#2653, ADR-0217 decisions 6 to 8),
@@ -27,6 +29,9 @@ import { readRegionCounts, readRegionList } from './experienceQueryController.js
  *   art museum from 1984: as of 1950 and of 1980 it was no art museum yet,
  *   lost or standing.
  *
+ * - the Euston Arch in London, built in 1837, whose demolition its source
+ *   dates only to the 1960s: seeded by the spec that reads it alone.
+ *
  * Ids and record ids are the fixture's own. The register's time-008, -009 and
  * -011 are Liverpool's: listed in 2015 and in 2021, the year of its delisting,
  * and not in 2022 or today.
@@ -40,6 +45,8 @@ const SAVIOUR = 9865;
 const ARCH = 9866;
 const CASTLE = 9867;
 const PLACES = [LIVERPOOL, MACHU_PICCHU, OPERA_HOUSE, NELSON, SAVIOUR, ARCH, CASTLE];
+const EUSTON = 9868;
+const TRAVELLER = '00000000-0000-4000-8000-000000009861';
 const NAMES: Record<number, string> = {
   [LIVERPOOL]: 'Liverpool – Maritime Mercantile City (past fixture)',
   [MACHU_PICCHU]: 'Historic Sanctuary of Machu Picchu (past fixture)',
@@ -48,12 +55,15 @@ const NAMES: Record<number, string> = {
   [SAVIOUR]: 'Cathedral of Christ the Saviour (past fixture)',
   [ARCH]: 'Arch of Reunification (past fixture)',
   [CASTLE]: 'Royal Castle in Warsaw (past fixture)',
+  [EUSTON]: 'Euston Arch (past fixture)',
 };
 
 let region = { id: 0, worldViewId: 0, parentId: null as number | null };
 
 const on = (year: number, month: number | null = null, day: number | null = null): SourcedDate =>
   ({ year, month, day, span: null, circa: false, property: 'P571', statement: null });
+/** A year its source knows only to the decade: "the 1960s" is 1960 to the decade. */
+const inDecade = (year: number): SourcedDate => ({ ...on(year), span: 'decade' });
 const stood = (from: SourcedDate, until: SourcedDate | null = null): SourcedPeriod =>
   ({ from, ended: until !== null, until, ending: until ? 'demolished' : null, what: null });
 const listed = (sourceId: number, from: SourcedDate, until: SourcedDate | null = null): StoredListing =>
@@ -69,7 +79,8 @@ async function sourceOf(name: string): Promise<Source> {
 }
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+  await pool.query('DELETE FROM users WHERE uuid = $1', [TRAVELLER]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[...PLACES, EUSTON]]);
 }
 
 /** A place in one kind, published, placed in the region, with its standing, its listings and its standing in the kind. */
@@ -106,7 +117,7 @@ async function read(year?: number): Promise<Read> {
   const { list, notYet } = await readRegionList({
     regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
   });
-  const ours = (rows: Array<{ id: number }>) => rows.filter(row => PLACES.includes(row.id)).map(row => NAMES[row.id]).sort();
+  const ours = (rows: Array<{ id: number }>) => rows.filter(row => row.id in NAMES).map(row => NAMES[row.id]).sort();
   return { list: ours(list.experiences), noLonger: ours(list.noLonger), notYet: ours(notYet), total: list.total };
 }
 
@@ -204,6 +215,46 @@ describe("a region's list as of a past year", () => {
       for (const row of list.experiences) listedByKind[row.kind_id] = (listedByKind[row.kind_id] ?? 0) + 1;
       const counts = await readRegionCounts(region.worldViewId, region.parentId ?? undefined, year);
       expect([year, counts.find(entry => entry.region_id === region.id)?.kind_counts]).toEqual([year, listedByKind]);
+    }
+  });
+});
+
+describe('a place whose dates do not settle the year (ADR-0217 decision 6)', () => {
+  it('offers the Euston Arch, demolished in the 1960s, in every year of that decade, and holds it under No longer there after', async () => {
+    const monuments = await sourceOf('Monuments & memorials');
+    await seed(EUSTON, monuments, [stood(on(1837), inDecade(1960))]);
+
+    // Its source says the 1960s and no closer: a trip of 1962 may have met it, so the list offers it.
+    for (const year of [1951, 1962, 1969]) {
+      const answer = await read(year);
+      expect([year, answer.list.includes(NAMES[EUSTON]), answer.noLonger.includes(NAMES[EUSTON])]).toEqual([year, true, false]);
+    }
+    const in1970 = await read(1970);
+    expect(in1970.list).not.toContain(NAMES[EUSTON]);
+    expect(in1970.noLonger).toContain(NAMES[EUSTON]);
+  });
+});
+
+describe('a tick on a place that left its list (R16)', () => {
+  it('ticks Liverpool under No longer listed as any place, offering a date and asking no other question', async () => {
+    const user = (await pool.query<{ id: number }>(
+      `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
+    )).rows[0].id;
+    const caller = { id: user, role: 'user' } as Express.User;
+    expect((await read(2023)).noLonger).toContain(NAMES[LIVERPOOL]);
+
+    const ticked = await markVisited({ params: { experienceId: LIVERPOOL }, body: {}, caller });
+
+    // The ordinary answer: the place, for the line that offers a date, and nothing that waits on one.
+    expect(ticked.ticked).toEqual([expect.objectContaining({ visitOf: { of: 'place', id: LIVERPOOL } })]);
+    const visits = await pool.query<{ trips: number }>(
+      `SELECT (SELECT count(*)::int FROM user_visit_trips t WHERE t.visit_id = v.id) AS trips
+         FROM user_visits v WHERE v.user_id = $1 AND v.experience_id = $2`, [user, LIVERPOOL]);
+    expect(visits.rows).toEqual([{ trips: 0 }]);
+    // A trip after its delisting is held to what stood, never to the list: 2023 is saved as 2015 is.
+    for (const year of [2015, 2023]) {
+      const saved = await addTrip({ params: { experienceId: LIVERPOOL }, body: { year, month: null, day: null }, caller });
+      expect(saved.trip.year).toBe(year);
     }
   });
 });
