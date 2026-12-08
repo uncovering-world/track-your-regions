@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { drawnGroundsOf, groundsOf } from '../controllers/experience/placeGrounds.js';
 import { pool } from './index.js';
+import { writeStatementPartRecords } from '../services/sync/statementPartWriter.js';
 
 /**
  * A place's ground (ADR-0218 decisions 3 to 6, ADR-0232), against PostgreSQL:
@@ -171,6 +172,100 @@ describe("a record's default shape at the 1 km rule (ADR-0218)", () => {
     expect(await shapeOf([[0, 0], [40, 90]])).toBe('area');
     await onTheList(WHOLE);
     expect((await groundOf(WHOLE)).shape).toBe('area');
+  });
+});
+
+describe('a World Heritage site whose last listed component leaves (ADR-0246 decision 3, #2847)', () => {
+  const SITE = 923500;
+  const OTHER_SITE = 923501;
+  const COMPONENT = 923502;
+  const NEAR = 923503;
+  const FAR = 923504;
+
+  /** A place of no source, `metres` from the centre at `bearing`. */
+  async function standing(id: number, metres: number, bearing: number): Promise<void> {
+    await pool.query(
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1::int, 'Part fixture ' || $1::int,
+               ST_Project(ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326)::geography, $2::float8, radians($3::float8))::geometry)`,
+      [id, metres, bearing, CENTRE.lon, CENTRE.lat],
+    );
+  }
+
+  /** A part a Wikidata statement claims, by its record in the whole. */
+  async function claimed(whole: number, part: number): Promise<void> {
+    const client = await pool.connect();
+    try {
+      expect(await writeStatementPartRecords(client, [{ wholeId: whole, partId: part, statementId: `Q${whole}$${part}` }])).toBe(1);
+    } finally {
+      client.release();
+    }
+  }
+
+  /** A curator moves the component's line to the other site's list. */
+  const moveComponent = () => pool.query(
+    `UPDATE source_records SET whole_id = $2, external_id = $2::int || '-001' WHERE experience_id = $1 AND whole_id = $3 AND source_id = 10`,
+    [COMPONENT, OTHER_SITE, SITE],
+  );
+
+  beforeEach(async () => {
+    // A serial site with one component 100 m off, and a part a statement claims 40 m off.
+    await place(SITE, 'A serial site (fixture)', 'UNESCO World Heritage Sites', null, [CENTRE.lon, CENTRE.lat]);
+    await place(OTHER_SITE, 'Another serial site (fixture)', 'UNESCO World Heritage Sites', null, [CENTRE.lon + 1, CENTRE.lat]);
+    await standing(COMPONENT, 100, 0);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at)
+       VALUES ($1::int, $2::int, 10, $2::int || '-001', 'auto', NOW())`,
+      [COMPONENT, SITE],
+    );
+    await standing(NEAR, 40, 90);
+    await claimed(SITE, NEAR);
+    expect(await groundOf(SITE)).toMatchObject({ shape: 'none', location: null, pin: null });
+  });
+
+  it('is an area again, at its own point, beside the part claimed within a walk', async () => {
+    await moveComponent();
+    const ground = await groundOf(SITE);
+    expect(ground).toMatchObject({ shape: 'area', location: `POINT(${CENTRE.lon} ${CENTRE.lat})` });
+    expect(ground.pin).toBe(ground.location);
+  });
+
+  it('is an area again when the component it loses is a part a statement claims too', async () => {
+    // The pair stays, a Wikidata statement's now, and no longer the list's.
+    await claimed(SITE, COMPONENT);
+    await moveComponent();
+    const part = await pool.query('SELECT reason FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [SITE, COMPONENT]);
+    expect(part.rows).toEqual([{ reason: 'wikidata_part_of' }]);
+    expect((await groundOf(SITE)).shape).toBe('area');
+  });
+
+  it('stays none where the parts it keeps lie more than 1 km apart', async () => {
+    await standing(FAR, 1500, 270);
+    await claimed(SITE, FAR);
+    await moveComponent();
+    expect(await groundOf(SITE)).toMatchObject({ shape: 'none', location: null, pin: null });
+  });
+
+  it("keeps a curator's pinned none", async () => {
+    await pool.query('UPDATE experiences SET shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1', [SITE, await curator()]);
+    await moveComponent();
+    expect(await groundOf(SITE)).toMatchObject({ shape: 'none', location: null, pin: null });
+  });
+
+  it('leaves a whole of no list none when a curator takes the part that lay apart away', async () => {
+    // A memorial complex whose two parts, claimed by Wikidata statements, lie 1.5 km apart.
+    const COMPLEX = 923505;
+    await place(COMPLEX, 'A memorial complex (fixture)', 'Monuments & memorials', null, [CENTRE.lon, CENTRE.lat]);
+    await standing(923506, 40, 90);
+    await standing(923507, 1500, 270);
+    await pool.query(
+      "INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, g, 'wikidata_part_of' FROM unnest($2::int[]) AS g",
+      [COMPLEX, [923506, 923507]],
+    );
+    expect(await groundOf(COMPLEX)).toMatchObject({ shape: 'none', location: null, pin: null });
+    // The near part alone stands within a walk, and a whole already none keeps that shape.
+    await pool.query('DELETE FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [COMPLEX, 923507]);
+    expect(await groundOf(COMPLEX)).toMatchObject({ shape: 'none', location: null, pin: null });
   });
 });
 

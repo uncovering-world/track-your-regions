@@ -4564,6 +4564,13 @@ BEGIN
     INSERT INTO experience_parts (whole_id, part_id, reason) VALUES (p_whole, p_part, wanted);
   ELSIF wanted IS DISTINCT FROM held THEN
     UPDATE experience_parts SET reason = wanted WHERE whole_id = p_whole AND part_id = p_part;
+    -- A component or a cast decides the whole's shape (default_shape(), 08-ground.sql), which the
+    -- part triggers settle on an insert or a delete only: a component's record moved to another
+    -- site leaves the pair a Wikidata statement's, and the whole is asked again as a point, as a
+    -- whole is that loses a component's pair (settle_place_shapes()).
+    PERFORM settle_place_shapes(ARRAY[p_whole],
+                                CASE WHEN held = 'component' AND wanted <> 'component'
+                                     THEN ARRAY[p_whole] ELSE '{}'::integer[] END);
   END IF;
 END;
 $$ LANGUAGE plpgsql;
