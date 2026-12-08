@@ -315,7 +315,7 @@ In `case` expressions that check multiple feature states, **selected must be che
   'case',
   ['==', ['id'], selectedId ?? -1], 0.22,       // selected (strongest)
   ['boolean', ['feature-state', 'hovered'], false], 0.16,  // hovered
-  ['boolean', ['feature-state', 'visited'], false], 0.20,  // visited
+  ['==', ['feature-state', 'visited'], 'counted'], 0.20,   // counted visit
   0.08,                                                     // default
 ]
 
@@ -323,7 +323,7 @@ In `case` expressions that check multiple feature states, **selected must be che
 'fill-opacity': [
   'case',
   ['boolean', ['feature-state', 'hovered'], false], 0.45,  // hover checked first!
-  ['boolean', ['feature-state', 'visited'], false], 0.35,
+  ['==', ['feature-state', 'visited'], 'counted'], 0.35,
   0.2,
 ]
 ```
