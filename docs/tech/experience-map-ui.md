@@ -296,7 +296,7 @@ places, never a stored point (`placePins.ts`).
 **It reads the endpoint rather than a tile source, and that was measured rather than
 assumed** (ADR-0061). The first build of this layer *was* a Martin function, and what decided
 against it is that a tile cannot go stale honestly: Martin caches under the tile URL and sends
-no cache headers, so a place a curator had marked lost kept being drawn until the server was
+no `Cache-Control` (its `ETag` hashes the cached bytes, stale ones included), so a place a curator had marked lost kept being drawn until the server was
 restarted. Through the endpoint the read is a React Query key that `invalidateExperiences`
 clears, and a verdict was measured showing up in the very next request.
 
