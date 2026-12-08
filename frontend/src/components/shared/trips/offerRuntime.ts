@@ -95,7 +95,21 @@ function failedOn(offer: CurrentOffer, error: unknown, before?: OfferSession, an
       .map(part => [part, before[part]]));
     writeSession({ ...now, ...back }, offer.owner);
   }
-  if (mine(offer)) show(why && current ? { ...current, line: { kind: 'ask', count: current.line.count, first: null, why } } : null);
+  if (mine(offer)) {
+    show(why && current
+      ? { ...current, line: { kind: 'ask', count: current.line.count, first: null, why, seen: current.line.seen } }
+      : null);
+  }
+}
+
+/**
+ * How many things the traveller met in a batch of visits: a work seen and the
+ * visit its venue took with it are one, so the Venus de Milo seen at the
+ * Louvre is never "these 2 places" (#2856).
+ */
+function thingsIn(visits: TripTarget[]): number {
+  const venues = new Set(visits.flatMap(v => (v.of === 'work' && typeof v.venueId === 'number' ? [v.venueId] : [])));
+  return visits.filter(v => !(v.of === 'place' && venues.has(v.id))).length;
 }
 
 /**
@@ -132,15 +146,18 @@ async function saveOn(
   }
   if (!mine(offer) || !current) return;
   // The batch leaves out a visit removed meanwhile: the line says only what
-  // was saved, and closes when nothing was.
+  // was saved, and closes when nothing was. A work unticked meanwhile leaves
+  // its venue's trip, which the line no longer names as the work seen.
   const saved = answer.trips;
   if (!saved.length) return show(null);
   const savedKeys = new Set(saved.map(s => visitKey(s.visitOf)));
+  const visits = current.visits.filter(v => savedKeys.has(visitKey(v)));
+  const seen = visits.some(v => v.of === 'work') ? current.line.seen : undefined;
   show({
     ...current,
     trips: saved.map(s => s.trip.id),
-    visits: current.visits.filter(v => savedKeys.has(visitKey(v))),
-    line: current.line.kind === 'saved' ? { ...current.line, count: saved.length } : current.line,
+    visits,
+    line: current.line.kind === 'saved' ? { ...current.line, count: thingsIn(visits), seen } : current.line,
   });
 }
 
@@ -153,7 +170,14 @@ export function offerDate(at: RowKey, ticked: Ticked[], client: QueryClient, ori
   if (!isCurrentOrigin(origin)) return;
   const { owner, createdAt } = origin;
   const place = ticked[0];
-  const tick = { time: Date.now(), lat: place.latitude, lon: place.longitude, count: ticked.length, label: place.name };
+  const visits: TripTarget[] = ticked.map(t => ({ ...t.visitOf, venueId: t.venueId }));
+  // A work seen is named with its venue, whose visit the tick gave too (#2856).
+  const work = ticked.find(t => t.visitOf.of === 'work');
+  const venue = work && ticked.find(t => t.visitOf.of === 'place' && t.visitOf.id === work.venueId);
+  const tick = {
+    time: Date.now(), lat: place.latitude, lon: place.longitude, count: thingsIn(visits), label: place.name,
+    seen: work && { work: work.name, at: venue?.name ?? null },
+  };
   // A question still on screen moves down to this tick; one closed is gone,
   // and so is one asked again about trips already saved, which a new trip
   // would not move (#2653).
@@ -162,7 +186,6 @@ export function offerDate(at: RowKey, ticked: Ticked[], client: QueryClient, ori
   const created = createdAt ? Date.parse(createdAt) : null;
   const { session, save, guessed, line, today } = offerForTick(readSession(owner), tick, created, pending?.line ?? null);
   writeSession(session, owner);
-  const visits: TripTarget[] = ticked.map(t => ({ ...t.visitOf, venueId: t.venueId }));
   // The question about the guessed dates, still unanswered, moves down with the line's own.
   const unanswered = pending?.guesses?.kind === 'ask' ? pending.guesses : null;
   const guesses: GuessesLine | null = today ? { kind: 'ask', guesses: today } : unanswered;

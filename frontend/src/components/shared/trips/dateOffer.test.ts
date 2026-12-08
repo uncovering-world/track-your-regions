@@ -305,3 +305,23 @@ describe('the session across a reload (#2536)', () => {
     expect((await import('./dateOffer')).readSession(7).guesses.map(g => g.visit)).toEqual(['place:2']);
   });
 });
+
+describe('a work seen (#2856)', () => {
+  const seen = { work: 'Venus de Milo', at: 'Louvre Museum' };
+  it('asks when the work was seen at its venue, not about places', () => {
+    expect(askSentence({ kind: 'ask', count: 1, first: null, seen })).toBe('When did you see Venus de Milo at Louvre Museum?');
+    expect(askSentence({ kind: 'ask', count: 1, first: null, seen: { work: 'Venus de Milo', at: null } })).toBe('When did you see Venus de Milo?');
+  });
+
+  it('says it was seen once a date is saved', () => {
+    const now = Date.UTC(2026, 11, 8, 12);
+    expect(savedSentence({ kind: 'saved', date: { year: 2015, month: null, day: null }, count: 1, carried: null, seen }, now))
+      .toBe('Seen in 2015');
+  });
+
+  it('counts places again once another tick joins the line', () => {
+    const tick = { time: 0, lat: 48.86, lon: 2.34, count: 1, label: 'Musée d\'Orsay' };
+    const { line } = offerForTick(FRESH_SESSION, tick, null, { kind: 'ask', count: 1, first: null, seen });
+    expect(line).toMatchObject({ kind: 'ask', count: 2, seen: undefined });
+  });
+});

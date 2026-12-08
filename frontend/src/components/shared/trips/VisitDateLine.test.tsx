@@ -230,6 +230,55 @@ describe('the line under the newest tick', () => {
     expect(sessionStorage).toHaveLength(0);
   });
 
+  it('names a work seen and its venue, never "these 2 places" (#2856)', async () => {
+    // The Venus de Milo ticked at the Louvre: the tick gave the work its visit and the Louvre its own.
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) => ({
+      success: true, trips: [venus, louvre].map((t, i) => ({ visitOf: t.visitOf, trip: { id: 80 + i, year: d.year, month: d.month, day: d.day, createdAt: null } })),
+    }));
+    await act(async () => offerDate('work:437', [venus, louvre], new QueryClient(), writeOrigin(7)));
+    render(<VisitDateLine />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/^Seen today, /));
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect(screen.getByRole('group', { name: 'When did you see Venus de Milo at Louvre Museum?' })).toBeInTheDocument();
+  });
+
+  it('still names the work seen once a refused year is answered with one the server takes (#2653)', async () => {
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    const why = 'The Louvre Museum opened on 10 August 1793. When were you there?';
+    addTrips
+      .mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); })
+      .mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) => ({
+        success: true, trips: [venus, louvre].map((t, i) => ({ visitOf: t.visitOf, trip: { id: 80 + i, year: d.year, month: d.month, day: d.day, createdAt: null } })),
+      }));
+    // A new traveller is asked for a year, and the first one is refused.
+    await act(async () => offerDate('work:437', [venus, louvre], new QueryClient(), writeOrigin(7, new Date().toISOString())));
+    render(<VisitDateLine />);
+    const thisYear = new Date().getFullYear();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 2) })); });
+    expect(screen.getByRole('status').textContent).toBe(`Seen in ${thisYear - 2}. Using ${thisYear - 2} for the next places`);
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect(screen.getByRole('group', { name: 'When did you see Venus de Milo at Louvre Museum?' })).toBeInTheDocument();
+  });
+
+  it('names no work seen once the work was unticked before its date was written', async () => {
+    // Another tab took the Venus de Milo back: only the Louvre's trip was saved.
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) => ({
+      success: true, trips: [{ visitOf: louvre.visitOf, trip: { id: 81, year: d.year, month: d.month, day: d.day, createdAt: null } }],
+    }));
+    await act(async () => offerDate('work:437', [venus, louvre], new QueryClient(), writeOrigin(7)));
+    render(<VisitDateLine />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/^Visited today, /));
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    expect(screen.getByRole('group', { name: 'When were you here?' })).toBeInTheDocument();
+  });
+
   it('says only what was saved, and closes when nothing was', async () => {
     // Three places marked at once; another tab unticked one before the dates were written.
     const places = [PANTHEON, { ...PANTHEON, visitOf: { of: 'place' as const, id: 9002 }, name: 'Trevi Fountain' }, { ...PANTHEON, visitOf: { of: 'place' as const, id: 9003 }, name: 'Colosseum' }];
