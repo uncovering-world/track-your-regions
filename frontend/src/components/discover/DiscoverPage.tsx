@@ -22,6 +22,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { useDiscoverExperiences } from '../../hooks/useDiscoverExperiences';
 import { useAuth } from '../../hooks/useAuth';
+import { useVisitedRegions } from '../../hooks/useVisitedRegions';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { HoverProvider } from '../../hooks/useHoverContext';
@@ -75,7 +76,9 @@ export function DiscoverPage() {
     tail,
   } = useDiscoverExperiences();
 
-  const { isCurator, isAdmin } = useAuth();
+  const { isCurator, isAdmin, isAuthenticated } = useAuth();
+  // How the reader's visits paint this view's regions, as Map mode reads them (#2653).
+  const { howOf } = useVisitedRegions(selectedWorldView?.id);
   const { isLoading: worldViewsLoading } = useNavigation();
 
   // Fetch curator scopes (for determining which regions show "+" button)
@@ -268,6 +271,7 @@ export function DiscoverPage() {
           onKindClick={openExperienceView}
           onAddExperience={canAddToRegion ? handleAddExperience : undefined}
           canAddToRegion={canAddToRegion}
+          howOf={isAuthenticated ? howOf : undefined}
         />
       </Box>
 

@@ -1,0 +1,127 @@
+/**
+ * The region list reads the traveller's visit state (#2653, mocks V1 and V2):
+ * Europe in the Administrative view after Toscana and France were ticked.
+ * Italy is counted from Toscana and reads "Visited"; France was ticked as a
+ * whole and reads "Somewhere in France", its row asking where in France with
+ * the regions under it; the list's count says "Visited 2 of 3 · 1 not yet
+ * placed".
+ */
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { RegionVisitHow } from '@tyr/shared/visits';
+
+const EUROPE = { id: 6737, worldViewId: 5, name: 'Europe', description: null, parentRegionId: null, color: null, hasSubregions: true, tickable: true };
+const region = (id: number, name: string, parentRegionId: number, hasSubregions = false) =>
+  ({ id, worldViewId: 5, name, description: null, parentRegionId, color: null, hasSubregions, tickable: true });
+const FRANCE = region(6884, 'France', EUROPE.id, true);
+const ITALY = region(6959, 'Italy', EUROPE.id, true);
+const DENMARK = region(6854, 'Denmark', EUROPE.id, true);
+const PROVENCE = region(6893, "Provence-Alpes-Côte d'Azur", FRANCE.id);
+const CORSE = region(6888, 'Corse', FRANCE.id);
+
+vi.mock('../hooks/useNavigation', () => ({
+  useNavigation: () => ({
+    selectedWorldView: { id: 5, name: 'Administrative', isDefault: false },
+    selectedDivision: null,
+    setSelectedDivision: vi.fn(),
+    isCustomWorldView: true,
+    selectedRegion: EUROPE,
+    setSelectedRegion: vi.fn(),
+    rootRegions: [],
+    rootRegionsLoading: false,
+  }),
+}));
+
+vi.mock('../api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api')>()),
+  fetchSubregions: vi.fn(async (id: number) => (id === EUROPE.id ? [DENMARK, FRANCE, ITALY] : [PROVENCE, CORSE])),
+}));
+
+const narrowTo = vi.fn();
+let states = new Map<number, RegionVisitHow>();
+let ticked = new Set<number>();
+vi.mock('../hooks/useVisitedRegions', () => ({
+  useVisitedRegions: () => ({
+    isVisited: (id: number) => ticked.has(id),
+    howOf: (id: number) => states.get(id) ?? null,
+    waits: (id: number) => ticked.has(id) && states.get(id) === 'somewhere',
+    toggleVisited: vi.fn(),
+    narrowTo,
+    canToggle: true,
+  }),
+}));
+vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => false }));
+// The date line and the trips are the offer's own, specced beside it.
+vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyTripsSection: () => null }));
+// A moved tick's card above the list is specced beside it (`MovedVisitCards.test.tsx`).
+vi.mock('./MovedVisitCards', () => ({ MovedVisitCards: () => null }));
+
+import { RegionList } from './RegionList';
+import { RegionHoverProvider } from '../hooks/useRegionHover';
+
+// The list is virtualised and happy-dom has no layout: a height mounts its rows.
+const realOffsetHeight = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight');
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, get() { return 600; } });
+});
+afterAll(() => {
+  if (realOffsetHeight) Object.defineProperty(HTMLElement.prototype, 'offsetHeight', realOffsetHeight);
+});
+
+function wrapper({ children }: { children: ReactNode }) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return <QueryClientProvider client={client}><RegionHoverProvider>{children}</RegionHoverProvider></QueryClientProvider>;
+}
+
+describe('the region list reads the visit state (#2653)', () => {
+  beforeEach(() => {
+    narrowTo.mockReset();
+    // Toscana ticked counts Italy; France ticked as a whole.
+    states = new Map<number, RegionVisitHow>([[ITALY.id, 'counted'], [FRANCE.id, 'somewhere']]);
+    ticked = new Set([FRANCE.id]);
+  });
+
+  it('says on each row where the traveller was, and counts the level in one line', async () => {
+    render(<RegionList />, { wrapper });
+
+    await waitFor(() => expect(screen.getByText('Italy')).toBeInTheDocument());
+    expect(screen.getByText('Visited')).toBeInTheDocument();
+    expect(screen.getByText('Somewhere in France')).toBeInTheDocument();
+    expect(screen.getByText('Visited 2 of 3 · 1 not yet placed')).toBeInTheDocument();
+  });
+
+  it('asks where in France, offers the regions under it, and ticks the one picked under France', async () => {
+    render(<RegionList />, { wrapper });
+
+    await waitFor(() => expect(screen.getByText('Where in France were you?')).toBeInTheDocument());
+    fireEvent.click(await screen.findByRole('button', { name: 'Choose a region' }));
+    const list = screen.getByRole('menu', { name: 'Where in France were you?' });
+    expect(within(list).getAllByRole('menuitem').map(item => item.textContent)).toEqual(["Provence-Alpes-Côte d'Azur", 'Corse']);
+    fireEvent.click(within(list).getByRole('menuitem', { name: 'Corse' }));
+    expect(narrowTo).toHaveBeenCalledWith(FRANCE.id, CORSE.id);
+  });
+
+  it('leaves the question to Provence once it is ticked in a view that goes deeper', async () => {
+    // Provence holds regions of its own here, so its tick is lighter too: France
+    // is answered, and Provence's row is the one that asks.
+    states.set(PROVENCE.id, 'somewhere');
+    ticked.add(PROVENCE.id);
+    render(<RegionList />, { wrapper });
+
+    await waitFor(() => expect(screen.getByText('Somewhere in France')).toBeInTheDocument());
+    // The line waits for France's regions before it decides; give it the time to.
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(screen.queryByText('Where in France were you?')).not.toBeInTheDocument();
+  });
+
+  it('asks nothing once a region under the tick counts it', async () => {
+    states.set(FRANCE.id, 'counted');
+    render(<RegionList />, { wrapper });
+
+    await waitFor(() => expect(screen.getByText('France')).toBeInTheDocument());
+    expect(screen.queryByText('Where in France were you?')).not.toBeInTheDocument();
+    expect(screen.getByText('Visited 2 of 3')).toBeInTheDocument();
+  });
+});
