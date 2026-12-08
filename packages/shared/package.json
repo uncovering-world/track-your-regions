@@ -34,6 +34,7 @@
     "./reviewQueue": "./src/reviewQueue.ts",
     "./runStatuses": "./src/runStatuses.ts",
     "./textCredits": "./src/textCredits.ts",
+    "./viewCredits": "./src/viewCredits.ts",
     "./visits": "./src/visits.ts"
   },
   "scripts": {

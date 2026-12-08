@@ -1897,6 +1897,7 @@ export interface WorldViewsRow {
   is_canon: boolean;
   source_credit: string | null;
   source_licence: string | null;
+  source_adapted: boolean;
 }
 
 /**

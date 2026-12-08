@@ -52329,6 +52329,37 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Bumped whenever the world view's tiles are rebuilt at unchanged URLs, so a tile URL carrying it misses the stale cache."
+          },
+          "credit": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "credit": {
+                    "type": "string",
+                    "description": "Whose work the view is taken from, as the licence asks it to be named: \"Wikivoyage contributors\"."
+                  },
+                  "licence": {
+                    "type": "string",
+                    "description": "The licence the work and the view are offered under: \"CC BY-SA 4.0\"."
+                  },
+                  "adapted": {
+                    "type": "boolean",
+                    "description": "The view adapts the work: regrouped, renamed or redrawn in review, its ground assembled from divisions."
+                  }
+                },
+                "required": [
+                  "credit",
+                  "licence",
+                  "adapted"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The credit the view is shown with wherever it is offered or read (ADR-0248); null for a view of our own."
           }
         },
         "required": [
@@ -52338,7 +52369,8 @@
           "source",
           "isDefault",
           "isPublic",
-          "tileVersion"
+          "tileVersion",
+          "credit"
         ],
         "additionalProperties": false,
         "description": "A way of dividing the world into regions: GADM itself, or a hierarchy built over it."

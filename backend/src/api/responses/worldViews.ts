@@ -21,6 +21,11 @@ export const WorldView = z.strictObject({
   isPublic: z.boolean().describe('False for an admin-only world view, which the listing hides from everyone else.'),
   tileVersion: z.number().int()
     .describe('Bumped whenever the world view\'s tiles are rebuilt at unchanged URLs, so a tile URL carrying it misses the stale cache.'),
+  credit: z.strictObject({
+    credit: z.string().describe('Whose work the view is taken from, as the licence asks it to be named: "Wikivoyage contributors".'),
+    licence: z.string().describe('The licence the work and the view are offered under: "CC BY-SA 4.0".'),
+    adapted: z.boolean().describe('The view adapts the work: regrouped, renamed or redrawn in review, its ground assembled from divisions.'),
+  }).nullable().describe('The credit the view is shown with wherever it is offered or read (ADR-0248); null for a view of our own.'),
 }).describe('A way of dividing the world into regions: GADM itself, or a hierarchy built over it.');
 export type WorldView = z.infer<typeof WorldView>;
 

@@ -26,6 +26,7 @@ const EXTRACT_STEPS = { extract: 1, questions: 2, enrich: 3, import: 4, names: 5
 import OpenAI from 'openai';
 import { isOpenAIAvailable } from '../ai/openaiService.js';
 import { createExtractionAccumulator, preloadLearnedRules } from './aiRegionParser.js';
+import { VIEW_SOURCES } from '@tyr/shared/viewCredits';
 
 export type { ExtractionProgress, ExtractionConfig } from './types.js';
 
@@ -295,6 +296,8 @@ async function runImportPhase(
     sourceType: 'wikivoyage',
     source: 'English Wikivoyage',
     sourceDumpDate: wiki.dumpDate,
+    // Wikivoyage's hierarchy is CC BY-SA 4.0, and the view adapts it (ADR-0248).
+    credit: VIEW_SOURCES.wikivoyage,
     description: `Imported from Wikivoyage region hierarchy (${totalNodes} regions)`,
   });
 
