@@ -334,6 +334,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0245](0245-a-monuments-line-says-what-it-commemorates-today.md) | A monument's line says what it commemorates today | Accepted | 2026-12-07 |
 | [0246](0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md) | A no to lying within is a pair's answer, and a claimed part is counted by no list | Accepted | 2026-12-07 |
 | [0247](0247-a-world-views-deletion-moves-its-region-ticks-and-is-refused-only-where-one-has-nowhere-to-go.md) | A world view's deletion moves its region ticks, and is refused only where one has nowhere to go | Accepted | 2026-12-08 |
+| [0248](0248-a-world-view-taken-from-wikivoyage-credits-its-contributors-beside-it-and-is-offered-under-cc-by-sa.md) | A world view taken from Wikivoyage credits its contributors beside it and is offered under CC BY-SA | Accepted | 2026-12-08 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

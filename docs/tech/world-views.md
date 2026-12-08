@@ -234,6 +234,17 @@ The three sources today:
 - **JSON file** (`FileSource.tsx`) — uploads a pre-generated JSON region tree for any other external source, with a matching-policy dropdown.
 - **Administrative base layer** (`BaseLayerSource.tsx`) — see Base Layer Import above.
 
+## Whose work a view is
+
+A world view imported from Wikivoyage adapts Wikivoyage's region hierarchy, which is CC BY-SA 4.0. Its names and its tree are offered under that licence, and the ground its regions stand on stays a separate work under the divisions' own terms ([ADR-0248](../decisions/0248-a-world-view-taken-from-wikivoyage-credits-its-contributors-beside-it-and-is-offered-under-cc-by-sa.md), #2086).
+
+- **The view holds its credit.** `world_views.source_credit`, `source_licence` and `source_adapted` are written by `importTree` (`services/worldViewImport/importer.ts`) from its `credit` option. The Wikivoyage extraction passes `VIEW_SOURCES.wikivoyage` (`@tyr/shared/viewCredits`). A file upload and the base layer pass none. The schema holds credit and licence together (`world_views_credit_pair`) and an adaptation only on a credited view (`world_views_adapted_credited`). A view the import wrote no credit on, such as one imported before migration 302, shows none until it is imported again: no reader derives a credit from `source_type`.
+- **The read carries it.** Every world view answer has `credit: { credit, licence, adapted } | null` (`worldViewOf` in `controllers/worldView/worldViewAnswerRows.ts`).
+- **The screens draw it beside the view**, visible without interaction (`components/shared/ViewCreditLine.tsx`):
+  - under both world-view pickers (`HierarchySwitcher`, `DiscoverWorldViewSelect`): `ViewCreditLine`, "Adapted from Wikivoyage contributors · CC BY-SA 4.0", the contributors linked to Wikivoyage and the licence to its page;
+  - under a region's name on the map page (`MainDisplay`): `RegionCreditLine`, "Wikivoyage: <article title> · CC BY-SA 4.0", linked to the region's own article (`Region.sourceUrl`). A region with no article, such as one a curator added by hand, carries the view's line.
+- **A copy that leaves the product carries it too.** No public dump or export of a world view exists yet. The first one writes the credit and the licence into its description and its files' header (ADR-0248 decision 5).
+
 ---
 
 ## Features
