@@ -808,8 +808,7 @@ ADR-0055 counts — those whose twelve `editions` totals add up to more than 15
 million views — which the door picks from those totals; summing every edition
 would count the small ones the ADR leaves out. A works run also reads the
 year's views of a work's article per counted edition (`editionViews`), to link
-the one read most where the work has no English article and none in its
-museum's language (#2717).
+the one read most where the work has no English article (#2717, #2736).
 
 **A redirect's views count under the article it points to** (ADR-0055
 decision 2, #1650). A month's staged title that is a redirect in
