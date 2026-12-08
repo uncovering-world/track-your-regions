@@ -325,7 +325,7 @@ export interface UpdateWorldViewBody {
 }
 
 /**
- * What deleting a world view would destroy, for the admin to read before confirming.
+ * What deleting a world view would destroy or move, for the admin to read before confirming.
  */
 export interface DeleteImpact {
   /**
@@ -340,11 +340,13 @@ export interface DeleteImpact {
      */
   experienceAssignmentCount: number;
   /**
-     * Readers' visits to its regions that go with them.
+     * Readers' visits to its regions, which move to the regions of another world view that hold the same ground.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   userVisitCount: number;
+  /** The names of its regions readers marked visited that no other world view holds; while any is named, the delete is refused. */
+  visitsWithNowhereToGo: string[];
   /** True means the delete will be refused. */
   isDefault: boolean;
 }
@@ -1444,6 +1446,101 @@ export interface RegionVisitState {
  * Every region of one world view the reader has visited, read from their ticks on its regions, their ticks in other views through the region here that holds all of the ticked region's divisions, and the places they ticked, by where each place's own ground lies. Nothing is stored for it. A whole ticked as a whole paints nothing, nor does a whole or a container visited through a place inside it.
  */
 export type RegionVisitStates = RegionVisitState[];
+
+export type MovedRegionVisitChangeAct = typeof MovedRegionVisitChangeAct[keyof typeof MovedRegionVisitChangeAct];
+
+
+export const MovedRegionVisitChangeAct = {
+  deleted: 'deleted',
+  merged: 'merged',
+  flattened: 'flattened',
+  pruned: 'pruned',
+  split: 'split',
+  gained_children: 'gained_children',
+  view_replaced: 'view_replaced',
+  closed: 'closed',
+} as const;
+
+/**
+ * The edit that moved it, or null where the world view it was in was deleted.
+ */
+export type MovedRegionVisitChange = {
+  act: MovedRegionVisitChangeAct;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  decidedAt: string;
+} | null;
+
+export type MovedRegionVisitOffersItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type MovedRegionVisitTripsItem = {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+};
+
+/**
+ * A tick an edit of its world view moved and turned lighter (ADR-0219 decision 6): "Tuscany was divided in three. Which were you in?", or "Tuscany is no longer on this map".
+ */
+export interface MovedRegionVisit {
+  /**
+     * The region the tick is on now: Central Italy.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  regionName: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  worldViewId: number;
+  worldViewName: string;
+  /** The region the tick was on before an edit of its world view moved it: Tuscany. */
+  formerRegionName: string;
+  /** The edit that moved it, or null where the world view it was in was deleted. */
+  change: MovedRegionVisitChange;
+  /** The regions now on the ground of the region it was on, which the reader may choose; none where nothing replaced it. */
+  offers: MovedRegionVisitOffersItem[];
+  markedAt: string | null;
+  /** @nullable */
+  notes: string | null;
+  /** The tick's trips, newest first. */
+  trips: MovedRegionVisitTripsItem[];
+}
+
+/**
+ * The reader's moved ticks still asked about.
+ */
+export type MovedRegionVisits = MovedRegionVisit[];
+
+export interface MovedRegionVisitAnswerBody {
+  /**
+     * The offered regions chosen; empty leaves the tick where it is.
+     * @maxItems 500
+     * @items.maximum 2147483647
+     * @items.exclusiveMinimum 0
+     */
+  regionIds: number[];
+}
+
+/**
+ * A moved tick answered: it stays where it is, asked no more.
+ */
+export interface MovedRegionVisitAnswered {
+  /**
+     * The regions chosen that the answer gave a visit; one already ticked keeps its own.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  ticked: number;
+}
 
 export interface VisitedRegionBody {
   /** @maxLength 2000 */
@@ -14540,6 +14637,71 @@ export const getUsersMeVisitedRegionsByWorldViewByWorldViewId = async (worldView
     method: 'GET'
 
 
+  }
+);}
+
+
+
+export const getGetUsersMeVisitedRegionsMovedUrl = () => {
+
+
+
+
+  return `/api/users/me/visited-regions/moved`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary List the caller's region ticks that an edit of a world view moved and asks about, with the regions offered
+ */
+export const getUsersMeVisitedRegionsMoved = async ( options?: Parameters<typeof apiFetch>[1]): Promise<MovedRegionVisits> => {
+
+  return apiFetch<MovedRegionVisits>(getGetUsersMeVisitedRegionsMovedUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostUsersMeVisitedRegionsByRegionIdMovedAnswerUrl = (regionId: number,) => {
+
+
+
+
+  return `/api/users/me/visited-regions/${encodeURIComponent(String(regionId))}/moved-answer`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Answer a moved region tick: give the offered regions chosen a visit with its note and trips, or leave it where it is
+ */
+export const postUsersMeVisitedRegionsByRegionIdMovedAnswer = async (regionId: number,
+    movedRegionVisitAnswerBody: MovedRegionVisitAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<MovedRegionVisitAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<MovedRegionVisitAnswered>(getPostUsersMeVisitedRegionsByRegionIdMovedAnswerUrl(regionId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(movedRegionVisitAnswerBody)
   }
 );}
 

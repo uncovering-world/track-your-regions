@@ -97,8 +97,8 @@ export function useTreeMutations(worldViewId: number, deps: TreeMutationDeps) {
     message: string;
     worldViewId: number;
   } | null>(null);
-  // A tree edit the server refused, such as one that would delete a region a
-  // traveller has visited (#764). Kept apart from undoSnackbar, whose Undo
+  // A tree edit the server refused, such as one that would leave a traveller's
+  // visit with nowhere to go. Kept apart from undoSnackbar, whose Undo
   // would reverse the previous edit rather than this one.
   const [treeEditError, setTreeEditError] = useState<Error | null>(null);
 

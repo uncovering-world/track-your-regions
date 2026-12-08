@@ -29,6 +29,12 @@ vi.mock('../api', () => ({
   deleteWorldView: vi.fn(),
 }));
 
+const getDeleteImpact = vi.fn();
+vi.mock('../api/worldViews', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../api/worldViews')>(),
+  getDeleteImpact: (...args: unknown[]) => getDeleteImpact(...args),
+}));
+
 const { HierarchySwitcher } = await import('./HierarchySwitcher');
 
 beforeEach(() => { navigation.state = loaded(); });
@@ -141,5 +147,35 @@ describe('the world view select before the world views load', () => {
     renderSwitcher();
     expect(screen.queryByTestId('world-view-select-placeholder')).not.toBeInTheDocument();
     expect(screen.getByLabelText('World View')).toBeInTheDocument();
+  });
+});
+
+/**
+ * A world view's deletion moves its travellers' visits to another view, and is
+ * refused while one has nowhere to go (ADR-0247): the dialog says which.
+ */
+describe('the world view delete dialog', () => {
+  const impact = (homeless: string[]) => ({
+    regionCount: 12, experienceAssignmentCount: 0, userVisitCount: 3, visitsWithNowhereToGo: homeless,
+  });
+
+  it('says the visits move, and lets the delete go', async () => {
+    getDeleteImpact.mockResolvedValue(impact([]));
+    renderSwitcher();
+    openMenuItem('Settings');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete World View' }));
+
+    expect(await screen.findByText(/3 traveller visits on its regions move/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled();
+  });
+
+  it('names the regions whose visits have nowhere to go, and keeps the delete asleep', async () => {
+    getDeleteImpact.mockResolvedValue(impact(['Oceania']));
+    renderSwitcher();
+    openMenuItem('Settings');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete World View' }));
+
+    expect(await screen.findByText(/Travellers marked Oceania visited/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
   });
 });

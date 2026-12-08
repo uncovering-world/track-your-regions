@@ -10,9 +10,9 @@ interface EditRefusedSnackbarProps {
 
 /**
  * Says why a hierarchy edit did not happen. A delete, flatten, merge,
- * dismiss or prune that would take a traveller's visit is refused with 409
- * (#764), and without this the World View Editor and the import review would
- * simply leave the region where it was.
+ * dismiss or prune that would leave a traveller's visit or a hand placement
+ * with nowhere to go is refused with 409, and without this the World View
+ * Editor and the import review would simply leave the region where it was.
  */
 export function EditRefusedSnackbar({ error, lead, onClose }: EditRefusedSnackbarProps) {
   return (

@@ -20,6 +20,7 @@ import { useRegionHoverActions, useRegionHoverSelector } from '../hooks/useRegio
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { fetchRootDivisions, fetchSubdivisions, fetchSubregions, fetchRootRegions } from '../api';
 import { LoadingSpinner } from './shared/LoadingSpinner';
+import { MovedVisitCards } from './MovedVisitCards';
 import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
 import type { AdministrativeDivision, Region } from '../types';
@@ -238,6 +239,15 @@ function RegionRow({
 /** A row's height while nothing is open under it. */
 const ROW_HEIGHT = 48;
 
+/**
+ * The regions whose moved ticks ask above the list: the selected region and
+ * the one whose list it is shown in; none selected, every one of the view.
+ */
+function movedCardRegions(selected: Region | null): number[] | null {
+  if (!selected) return null;
+  return selected.parentRegionId ? [selected.id, selected.parentRegionId] : [selected.id];
+}
+
 export function RegionList() {
   const {
     selectedWorldView,
@@ -334,64 +344,75 @@ export function RegionList() {
     return <LoadingSpinner />;
   }
 
+  // A tick an edit moved asks above the list of the region it moved to (#2653).
+  const moved = isCustomWorldView && (
+    <MovedVisitCards worldViewId={selectedWorldView?.id} regionIds={movedCardRegions(selectedRegion)} />
+  );
+
   // Show message if no items
   if (itemCount === 0) {
     return (
-      <Paper sx={{ p: 2 }}>
-        <Typography color="text.secondary" align="center">
-          {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
-        </Typography>
-      </Paper>
+      <>
+        {moved}
+        <Paper sx={{ p: 2 }}>
+          <Typography color="text.secondary" align="center">
+            {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
+          </Typography>
+        </Paper>
+      </>
     );
   }
 
   return (
-    <Paper
-      ref={parentRef}
-      sx={{
-        height: 400,
-        overflow: 'auto',
-        border: 1,
-        borderColor: 'grey.300',
-      }}
-    >
-      <List
+    <>
+      {moved}
+      <Paper
+        ref={parentRef}
         sx={{
-          height: `${virtualizer.getTotalSize()}px`,
-          width: '100%',
-          position: 'relative',
+          height: 400,
+          overflow: 'auto',
+          border: 1,
+          borderColor: 'grey.300',
         }}
       >
-        {virtualizer.getVirtualItems().map((virtualRow) => {
-          if (isCustomWorldView) {
-            const region = regions[virtualRow.index];
+        <List
+          sx={{
+            height: `${virtualizer.getTotalSize()}px`,
+            width: '100%',
+            position: 'relative',
+          }}
+        >
+          {virtualizer.getVirtualItems().map((virtualRow) => {
+            if (isCustomWorldView) {
+              const region = regions[virtualRow.index];
+              return (
+                <RegionRow
+                  key={region.id}
+                  region={region}
+                  placement={virtualRow}
+                  visited={isVisited(region.id)}
+                  tripsOpen={tripsOf === region.id}
+                  onClick={handleRegionClick}
+                  onHoverChange={setHoveredRegionId}
+                  onToggleVisited={toggleVisited}
+                  onToggleTrips={toggleTrips}
+                  measure={virtualizer.measureElement}
+                />
+              );
+            }
+            const division = divisions[virtualRow.index];
             return (
-              <RegionRow
-                key={region.id}
-                region={region}
+              <DivisionRow
+                key={division.id}
+                division={division}
                 placement={virtualRow}
-                visited={isVisited(region.id)}
-                tripsOpen={tripsOf === region.id}
-                onClick={handleRegionClick}
+                onClick={handleDivisionClick}
                 onHoverChange={setHoveredRegionId}
-                onToggleVisited={toggleVisited}
-                onToggleTrips={toggleTrips}
-                measure={virtualizer.measureElement}
               />
             );
-          }
-          const division = divisions[virtualRow.index];
-          return (
-            <DivisionRow
-              key={division.id}
-              division={division}
-              placement={virtualRow}
-              onClick={handleDivisionClick}
-              onHoverChange={setHoveredRegionId}
-            />
-          );
-        })}
-      </List>
-    </Paper>
+          })}
+        </List>
+      </Paper>
+    </>
   );
 }

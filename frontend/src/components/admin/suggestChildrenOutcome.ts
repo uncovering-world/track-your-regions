@@ -1,7 +1,8 @@
 /**
  * What AI Review Children says when some of its actions failed: how many, and
- * the server's own sentences, once each. A remove refused because a traveller
- * visited the child (#764) says so, which a pointer to the console did not.
+ * the server's own sentences, once each. A remove the server refused, one that
+ * would leave a traveller's visit with nowhere to go, says why, which a
+ * pointer to the console did not.
  */
 export function failedActionsError(results: PromiseSettledResult<unknown>[]): Error | null {
   const failures = results.filter((r): r is PromiseRejectedResult => r.status === 'rejected');

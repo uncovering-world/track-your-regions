@@ -364,9 +364,16 @@ export function HierarchySwitcher() {
                 </Typography>
               )}
               {deleteImpact.userVisitCount > 0 && (
-                <Typography variant="body2" color="error.main">
-                  &bull; {plural(deleteImpact.userVisitCount, 'user visit record')}
+                <Typography variant="body2" sx={{ mt: 1 }}>
+                  {plural(deleteImpact.userVisitCount, 'traveller visit')} on its regions move to the regions of
+                  another world view that hold the same ground.
                 </Typography>
+              )}
+              {deleteImpact.visitsWithNowhereToGo.length > 0 && (
+                <Alert severity="error" sx={{ mt: 1 }}>
+                  Travellers marked {deleteImpact.visitsWithNowhereToGo.join(', ')} visited, and no other world view
+                  holds that ground. This world view cannot be deleted while those visits have nowhere to go.
+                </Alert>
               )}
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
                 Experiences themselves are not deleted, only their region assignments. This action cannot be undone.
@@ -390,7 +397,7 @@ export function HierarchySwitcher() {
             variant="contained"
             color="error"
             onClick={handleDeleteWorldView}
-            disabled={loadingImpact || deleteMutation.isPending}
+            disabled={loadingImpact || deleteMutation.isPending || (deleteImpact?.visitsWithNowhereToGo.length ?? 0) > 0}
           >
             {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
           </Button>

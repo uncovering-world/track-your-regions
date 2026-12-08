@@ -12,8 +12,8 @@ vi.mock('../../api/admin/worldViewImport', async (importOriginal) => ({
 
 import { useTreeMutations } from './useTreeMutations';
 
-const REFUSAL = 'Travellers have recorded visits on a region this change would delete. '
-  + 'A hierarchy edit does not delete a visit, so this edit was not made.';
+const REFUSAL = 'Travellers marked Caucasus visited, and this change would leave no region to hold their visits. '
+  + 'No other world view holds the same ground, so the change was not made.';
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
@@ -27,7 +27,7 @@ const deps = {
   setRemoveDialogState: () => {},
 };
 
-describe('a tree edit the server refuses (#764)', () => {
+describe('a tree edit the server refuses', () => {
   it('keeps the refusal for the import review to show, apart from the undo snackbar', async () => {
     mockRemove.mockRejectedValue(new Error(REFUSAL));
     const { result } = renderHook(() => useTreeMutations(31, deps), { wrapper });

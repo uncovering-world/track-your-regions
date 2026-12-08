@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { failedActionsError } from './suggestChildrenOutcome';
 
-const REFUSAL = 'Travellers have recorded visits on a region this change would delete. '
-  + 'A hierarchy edit does not delete a visit, so this edit was not made.';
+const REFUSAL = 'Travellers marked Caucasus visited, and this change would leave no region to hold their visits. '
+  + 'No other world view holds the same ground, so the change was not made.';
 
 describe('failedActionsError', () => {
   beforeEach(() => { vi.spyOn(console, 'error').mockImplementation(() => {}); });
@@ -12,7 +12,7 @@ describe('failedActionsError', () => {
     expect(failedActionsError([{ status: 'fulfilled', value: undefined }])).toBeNull();
   });
 
-  it('carries the server\'s sentence for a refused remove, once, with the count (#764)', () => {
+  it('carries the server\'s sentence for a refused remove, once, with the count', () => {
     const error = failedActionsError([
       { status: 'fulfilled', value: undefined },
       { status: 'rejected', reason: new Error(REFUSAL) },
