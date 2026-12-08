@@ -57,22 +57,29 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION region_bricks(integer[]) IS 'The bricks of each region given: the divisions its members and those of every region under it hold, each once, with its area in km2 (ADR-0219 decision 4).';
 
--- Class (c): how much of each brick of `region` each region of `world_view` holds, a set walk up the
--- division tree from both sides and never down to the leaves: whole, when the region holds the
--- brick's division or a division above it (the Administrative Mali, one division, holds all of the
--- import's eight regions of Mali); else the km2 of the divisions under the brick it holds, a division
--- under another it holds counted once, and of the cuts of the brick's division or of one under it.
--- Against a cut brick each of them counts its overlap with the cut (a Firenze held whole holds all
--- of a cut of Toscana that lies in Firenze), the one place an outline is read: where a
--- region holds a cut of the brick, all it holds of the brick is measured as one union, so two cuts
--- that overlap, or a cut and a division it covers, count their ground once, and a cut of a division
--- it holds whole counts nothing more. A region holds what its members and every region under it
--- hold.
-CREATE OR REPLACE FUNCTION region_brick_shares(region integer, world_view integer)
-RETURNS TABLE (holder integer, brick bigint, whole boolean, km2 double precision, brick_km2 double precision)
+-- The form that took one region, before the visits read asked for many at once (#2653).
+DROP FUNCTION IF EXISTS region_brick_shares(integer, integer);
+DROP FUNCTION IF EXISTS regions_holding(integer, integer);
+
+-- Class (c): how much of each brick of each of `regions` each region of `world_view` holds, a set
+-- walk up the division tree from both sides and never down to the leaves, the view's side walked once
+-- for all the regions given: whole, when the region holds the brick's division or a division above it
+-- (the Administrative Mali, one division, holds all of the import's eight regions of Mali); else the
+-- km2 of the divisions under the brick it holds, a division under another it holds counted once, and
+-- of the cuts of the brick's division or of one under it. Against a cut brick each of them counts its
+-- overlap with the cut (a Firenze held whole holds all of a cut of Toscana that lies in Firenze), the
+-- one place an outline is read: where a region holds a cut of the brick, all it holds of the brick is
+-- measured as one union, so two cuts that overlap, or a cut and a division it covers, count their
+-- ground once, and a cut of a division it holds whole counts nothing more. A region holds what its
+-- members and every region under it hold. Each brick is numbered once across all the regions given.
+-- A division counted under another the region holds is found by a join on its path (shadowed), never
+-- by a test of the path's membership, which the planner can only run as a loop over every pair of
+-- rows: two seconds for the 25 ticks of a heavy traveller on the Administrative view.
+CREATE OR REPLACE FUNCTION region_brick_shares(regions integer[], world_view integer)
+RETURNS TABLE (region_id integer, holder integer, brick bigint, whole boolean, km2 double precision, brick_km2 double precision)
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE asked AS MATERIALIZED (
-    SELECT row_number() OVER () AS brick, b.division_id, b.cut, b.km2 FROM region_bricks(ARRAY[region]) b),
+    SELECT b.region_id, row_number() OVER () AS brick, b.division_id, b.cut, b.km2 FROM region_bricks(regions) b),
   asked_up (brick, division_id, depth) AS (
     SELECT a.brick, a.division_id, 0 FROM asked a
     UNION ALL
@@ -110,17 +117,19 @@ LANGUAGE sql STABLE AS $$
   held AS MATERIALIZED (
     SELECT DISTINCT h.holder, p.brick, p.whole, p.division_id, p.cut, p.path, p.km2, p.ground
       FROM pieces p JOIN holders h ON h.member_region = p.region_id),
+  shadowed AS MATERIALIZED (
+    SELECT DISTINCT h.holder, h.brick, h.path FROM held h CROSS JOIN LATERAL unnest(h.path) AS p(division_id)
+      JOIN held above ON above.holder = h.holder AND above.brick = h.brick AND above.division_id = p.division_id
+                     AND NOT above.whole AND above.cut IS NULL),
   counted AS MATERIALIZED (
     SELECT held.* FROM held
-     WHERE NOT EXISTS (SELECT 1 FROM held above
-                        WHERE above.holder = held.holder AND above.brick = held.brick AND NOT above.whole
-                          AND above.cut IS NULL AND above.division_id = ANY(held.path))
+     WHERE NOT EXISTS (SELECT 1 FROM shadowed s WHERE (s.holder, s.brick, s.path) = (held.holder, held.brick, held.path))
        AND (held.cut IS NULL OR NOT EXISTS (SELECT 1 FROM held same
                                              WHERE same.holder = held.holder AND same.brick = held.brick
                                                AND NOT same.whole AND same.cut IS NULL
                                                AND same.division_id = held.division_id))),
   cut AS MATERIALIZED (SELECT DISTINCT c.holder, c.brick FROM counted c WHERE c.ground IS NOT NULL)
-  SELECT c.holder, c.brick, bool_or(c.whole),
+  SELECT a.region_id, c.holder, c.brick, bool_or(c.whole),
          COALESCE(sum(c.km2) FILTER (WHERE x.holder IS NULL), 0)
            + COALESCE(ST_Area(ST_Union(COALESCE(c.ground, (SELECT d.geom FROM administrative_divisions d
                                                              WHERE d.id = c.division_id)))
@@ -128,39 +137,52 @@ LANGUAGE sql STABLE AS $$
          max(a.km2)
     FROM counted c JOIN asked a ON a.brick = c.brick
     LEFT JOIN cut x ON x.holder = c.holder AND x.brick = c.brick
-   GROUP BY c.holder, c.brick
+   GROUP BY a.region_id, c.holder, c.brick
 $$;
-COMMENT ON FUNCTION region_brick_shares(integer, integer) IS 'For each region of a world view and each brick of the region given, whether it holds the brick whole, else the km2 of it it holds, beside the brick''s own km2 (ADR-0219 decision 4).';
+COMMENT ON FUNCTION region_brick_shares(integer[], integer) IS 'For each region given and each of its bricks, each region of a world view holding some of it: whether it holds the brick whole, else the km2 of it it holds, beside the brick''s own km2 (ADR-0219 decision 4).';
 
--- Class (c): the regions of `world_view` that hold all of the bricks of `region`, each brick within
--- brick_allowance() of its area (ADR-0219 decision 4, ADR-0224 decision 5). The share is divided by
--- all of the region's bricks, never by the part another view happens to hold. A region with no bricks
--- (drawn by hand, or holding no division yet) is held by none. Tuscany against a Tuscany matched to
--- the same divisions, or to Toscana's provinces: held, 1.0000; the import's Mali lacking Bamako
--- against the Administrative Mali: held, 0.9998.
-CREATE OR REPLACE FUNCTION regions_holding(region integer, world_view integer)
-RETURNS TABLE (region_id integer)
+-- Class (c): for each of `regions`, the regions of `world_view` that hold all of its bricks, each
+-- brick within brick_allowance() of its area (ADR-0219 decision 4, ADR-0224 decision 5). The share is
+-- divided by all of the region's bricks, never by the part another view happens to hold. A region
+-- with no bricks (drawn by hand, or holding no division yet) is held by none. Tuscany against a
+-- Tuscany matched to the same divisions, or to Toscana's provinces: held, 1.0000; the import's Mali
+-- lacking Bamako against the Administrative Mali: held, 0.9998.
+CREATE OR REPLACE FUNCTION regions_holding(regions integer[], world_view integer)
+RETURNS TABLE (region_id integer, holder integer)
 LANGUAGE sql STABLE AS $$
-  SELECT s.holder
-    FROM region_brick_shares(region, world_view) s
+  WITH bricks AS MATERIALIZED (SELECT b.region_id, count(*) AS n FROM region_bricks(regions) b GROUP BY b.region_id)
+  SELECT s.region_id, s.holder
+    FROM region_brick_shares(regions, world_view) s
+    JOIN bricks ON bricks.region_id = s.region_id
    WHERE s.whole OR s.km2 >= (1 - brick_allowance()) * s.brick_km2
-   GROUP BY s.holder
-  HAVING count(*) = (SELECT count(*) FROM region_bricks(ARRAY[region]))
+   GROUP BY s.region_id, s.holder
+  HAVING count(*) = max(bricks.n)
 $$;
-COMMENT ON FUNCTION regions_holding(integer, integer) IS 'The regions of a world view holding every brick of the region given, but for brick_allowance() of each (ADR-0219 decision 4, ADR-0224 decision 5).';
+COMMENT ON FUNCTION regions_holding(integer[], integer) IS 'For each region given, the regions of a world view holding every one of its bricks, but for brick_allowance() of each (ADR-0219 decision 4, ADR-0224 decision 5).';
 
--- Class (c): the covering region of `region` in `world_view` (ADR-0219 decision 4): the smallest
--- region holding all of its bricks, which is one region, or one on each branch where a view lists
--- the same ground twice (the Wikivoyage view's two Caucasus branches), or none where no region holds
--- all of it (a whole Turkey against the Administrative view, whose Europe and Asia each hold a part).
--- What a hand placement is listed in in every other view; the visits slice (#2653) reads a tick by it.
+-- Class (c): the covering region of each of `regions` in `world_view` (ADR-0219 decision 4): the
+-- smallest region holding all of its bricks, which is one region, or one on each branch where a view
+-- lists the same ground twice (the Wikivoyage view's two Caucasus branches), or none where no region
+-- holds all of it (a whole Turkey against the Administrative view, whose Europe and Asia each hold a
+-- part). The view's members are walked once for all the regions given: the visited state of a
+-- traveller's regions (backend/src/db/regionVisits.ts) reads the covers of all their ticks made in
+-- other views in one call.
+CREATE OR REPLACE FUNCTION covering_regions(regions integer[], world_view integer)
+RETURNS TABLE (region_id integer, cover integer)
+LANGUAGE sql STABLE AS $$
+  WITH holding AS MATERIALIZED (SELECT h.region_id, h.holder FROM regions_holding(regions, world_view) h)
+  SELECT h.region_id, h.holder FROM holding h
+   WHERE NOT EXISTS (SELECT 1 FROM holding below JOIN regions r ON r.id = below.holder
+                      WHERE below.region_id = h.region_id AND r.parent_region_id = h.holder)
+$$;
+COMMENT ON FUNCTION covering_regions(integer[], integer) IS 'For each region given, the smallest region of a world view holding all of its bricks, one per branch, or none (ADR-0219 decision 4).';
+
+-- Class (c): the covering region of `region` in `world_view`, covering_regions() asked of one region:
+-- what a hand placement is listed in in every other view (place_named_regions()).
 CREATE OR REPLACE FUNCTION covering_region(region integer, world_view integer)
 RETURNS TABLE (region_id integer)
 LANGUAGE sql STABLE AS $$
-  WITH holding AS MATERIALIZED (SELECT h.region_id FROM regions_holding(region, world_view) h)
-  SELECT h.region_id FROM holding h
-   WHERE NOT EXISTS (SELECT 1 FROM holding below JOIN regions r ON r.id = below.region_id
-                      WHERE r.parent_region_id = h.region_id)
+  SELECT c.cover FROM covering_regions(ARRAY[region], world_view) c
 $$;
 COMMENT ON FUNCTION covering_region(integer, integer) IS 'The smallest region of a world view holding all of the bricks of the region given, one per branch, or none (ADR-0219 decision 4).';
 
@@ -171,10 +193,10 @@ COMMENT ON FUNCTION covering_region(integer, integer) IS 'The smallest region of
 CREATE OR REPLACE FUNCTION regions_hold_same_bricks(one integer, other integer)
 RETURNS boolean
 LANGUAGE sql STABLE AS $$
-  SELECT EXISTS (SELECT 1 FROM regions_holding(one, (SELECT r.world_view_id FROM regions r WHERE r.id = other)) h
-                  WHERE h.region_id = other)
-     AND EXISTS (SELECT 1 FROM regions_holding(other, (SELECT r.world_view_id FROM regions r WHERE r.id = one)) h
-                  WHERE h.region_id = one)
+  SELECT EXISTS (SELECT 1 FROM regions_holding(ARRAY[one], (SELECT r.world_view_id FROM regions r WHERE r.id = other)) h
+                  WHERE h.holder = other)
+     AND EXISTS (SELECT 1 FROM regions_holding(ARRAY[other], (SELECT r.world_view_id FROM regions r WHERE r.id = one)) h
+                  WHERE h.holder = one)
 $$;
 COMMENT ON FUNCTION regions_hold_same_bricks(integer, integer) IS 'Whether two regions hold the same bricks, each all of the other''s but for brick_allowance() (ADR-0219 decisions 4 and 7).';
 

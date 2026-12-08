@@ -139,7 +139,7 @@ const reparent = (regionId: number, parentRegionId: number | null) => updateRegi
 async function shares(region: number, view: number, holder: number): Promise<number[]> {
   const result = await pool.query<{ share: number }>(`
     SELECT CASE WHEN s.whole THEN 1 ELSE s.km2 / s.brick_km2 END AS share
-      FROM region_brick_shares($1, $2) s WHERE s.holder = $3 ORDER BY s.brick`, [region, view, holder]);
+      FROM region_brick_shares(ARRAY[$1::int], $2) s WHERE s.holder = $3 ORDER BY s.brick`, [region, view, holder]);
   return result.rows.map((row) => Number(row.share));
 }
 
