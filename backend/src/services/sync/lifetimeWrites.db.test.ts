@@ -72,8 +72,8 @@ const recordPeriods = async () => (await pool.query(
 )).rows;
 /** The lists of the record's view its run held for a curator. */
 const askedLists = async () => (await pool.query<{ says: string }>(
-  `SELECT DISTINCT rp.says FROM record_periods rp JOIN source_records m ON m.id = rp.record_id
-    WHERE m.source_id = $1 AND m.external_id = $2 AND rp.asked_at IS NOT NULL ORDER BY rp.says`,
+  `SELECT q.says FROM record_period_questions q JOIN source_records m ON m.id = q.record_id
+    WHERE m.source_id = $1 AND m.external_id = $2 AND q.asked_at IS NOT NULL ORDER BY q.says`,
   [archaeology, QID],
 )).rows.map((row) => row.says);
 const standsToday = async () => (await pool.query<{ stands_today: boolean }>(

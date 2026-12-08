@@ -1287,6 +1287,16 @@ export interface RecordListingsRow {
   updated_at: Date;
 }
 
+/** The table `record_period_questions`. */
+export interface RecordPeriodQuestionsRow {
+  record_id: number;
+  of_membership: boolean;
+  says: string;
+  asked_at: Date | null;
+  refused_by: number | null;
+  refused_at: Date | null;
+}
+
 /** The table `record_periods`. */
 export interface RecordPeriodsRow {
   record_id: number;
@@ -1312,9 +1322,6 @@ export interface RecordPeriodsRow {
   what: string | null;
   from_first: number | null;
   until_last: number | null;
-  asked_at: Date | null;
-  refused_by: number | null;
-  refused_at: Date | null;
   read_at: Date;
 }
 
@@ -1986,6 +1993,7 @@ export const RELATION_SCHEMAS = {
   record_geometries: "public",
   record_heritage_inscriptions: "public",
   record_listings: "public",
+  record_period_questions: "public",
   record_periods: "public",
   record_rule_reads: "public",
   refresh_tokens: "public",
@@ -2370,6 +2378,9 @@ export const COLUMN_WIDTHS = {
     until_property: 12,
     ending: 10,
   },
+  record_period_questions: {
+    says: 8,
+  },
   record_periods: {
     says: 8,
     from_span: 10,
@@ -2677,6 +2688,9 @@ export const CHECK_VALUES = {
     ending: ["delisted", "dropped"],
     from_span: ["decade", "century", "millennium"],
     until_span: ["decade", "century", "millennium"],
+  },
+  record_period_questions: {
+    says: ["stood", "used", "closed", "held"],
   },
   record_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],

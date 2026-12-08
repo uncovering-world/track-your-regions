@@ -206,14 +206,6 @@ CREATE TABLE IF NOT EXISTS record_periods (
     what text,
     from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
     until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
-    -- When the run held this view back for a curator (services/sync/lifetimeWrites.ts): it differs
-    -- from what the place holds in a way only a curator settles, on a place readers see. Cleared
-    -- when the place takes the view or the view changes.
-    asked_at timestamptz,
-    -- A curator's no to this view, so the same view is not asked again; a run that reports another
-    -- view rewrites the row and clears it.
-    refused_by integer CONSTRAINT record_periods_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    refused_at timestamptz,
     read_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT record_periods_pkey PRIMARY KEY (record_id, of_membership, says, ordinal),
     CONSTRAINT record_periods_period CHECK (period_ok(
@@ -222,14 +214,34 @@ CREATE TABLE IF NOT EXISTS record_periods (
     CONSTRAINT record_periods_ending_of_standing CHECK (ending IS NULL OR (says = 'stood' AND ended)),
     CONSTRAINT record_periods_closed_of_membership CHECK (ending IS DISTINCT FROM 'closed' OR of_membership),
     CONSTRAINT record_periods_what_of_use CHECK (what IS NULL OR (says IN ('used', 'closed') AND btrim(what) <> '')),
-    CONSTRAINT record_periods_membership_of_standing CHECK (NOT of_membership OR says IN ('stood', 'closed')),
-    CONSTRAINT record_periods_refused_pair CHECK (refused_by IS NULL OR refused_at IS NOT NULL)
+    CONSTRAINT record_periods_membership_of_standing CHECK (NOT of_membership OR says IN ('stood', 'closed'))
 );
-CREATE INDEX IF NOT EXISTS idx_record_periods_refused ON record_periods (record_id) WHERE refused_at IS NOT NULL;
--- The held-period card finds the views a run asked about and no curator has refused.
-CREATE INDEX IF NOT EXISTS idx_record_periods_asked ON record_periods (record_id) WHERE asked_at IS NOT NULL AND refused_at IS NULL;
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
+
+-- The question a run raised about one list of a record's view (#2865, ADR-0217 decision 3): the view
+-- differs from what the place holds in a way only a curator settles, on a place readers see. One row
+-- per list rather than a mark on its periods, so a list the source no longer reports at all is asked
+-- too: UNESCO's record of the Historic Sanctuary of Machu Picchu reports no period where the place
+-- holds "since 1981", a designation's year. Cleared when the view changes. Writer:
+-- db/placePeriodsWriter.ts. Reader: controllers/experience/heldPeriods.ts.
+CREATE TABLE IF NOT EXISTS record_period_questions (
+    record_id integer NOT NULL CONSTRAINT record_period_questions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    -- Whose standing the list reports, and what it says, as in record_periods.
+    of_membership boolean NOT NULL,
+    says varchar(8) NOT NULL CONSTRAINT record_period_questions_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
+    -- When the run first held the list back; NULL once it no longer does while a curator's no stands.
+    asked_at timestamptz,
+    -- A curator's no to the list, so the same view is not asked again.
+    refused_by integer CONSTRAINT record_period_questions_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    refused_at timestamptz,
+    CONSTRAINT record_period_questions_pkey PRIMARY KEY (record_id, of_membership, says),
+    CONSTRAINT record_period_questions_membership_of_standing CHECK (NOT of_membership OR says IN ('stood', 'closed')),
+    CONSTRAINT record_period_questions_refused_pair CHECK (refused_by IS NULL OR refused_at IS NOT NULL),
+    CONSTRAINT record_period_questions_asked_or_refused CHECK (asked_at IS NOT NULL OR refused_at IS NOT NULL)
+);
+
+COMMENT ON TABLE record_period_questions IS 'The question a run raised about one list of a record''s view of a place''s periods, and a curator''s no to it (#2865, ADR-0217 decision 3). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 
 -- The periods a membership is listed in its kind, and a part's record in its whole (ADR-0217
 -- decision 4), in the period block place_periods uses. A record with none is listed at every date:

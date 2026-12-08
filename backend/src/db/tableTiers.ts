@@ -122,6 +122,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   readership_month_files: 'workbench',
   readership_months: 'workbench',
   readership_staging: 'workbench',
+  record_period_questions: 'serving',
   record_periods: 'serving',
   refresh_tokens: 'serving',
   region_geom_pieces: 'serving',

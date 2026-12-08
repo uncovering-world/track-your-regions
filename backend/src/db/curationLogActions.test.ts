@@ -153,6 +153,7 @@ describe('the period vocabularies both sides import (#2578)', () => {
       expect([...DATE_SPANS]).toEqual([...CHECK_VALUES[table].until_span]);
       expect([...PLACE_ENDINGS]).toEqual([...CHECK_VALUES[table].ending]);
     }
+    expect([...PERIOD_SAYS]).toEqual([...CHECK_VALUES.record_period_questions.says]);
   });
 
   it('name exactly how a work\'s time at a place may end, on the link\'s periods and on each view (#2622)', () => {

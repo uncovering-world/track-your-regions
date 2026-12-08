@@ -206,14 +206,16 @@ const CONFLICT_DECISION_WRITE = 'experience_conflict_decisions is written by its
 const CONFLICT_DECISION_WRITE_RULES = spelledWriteRules('experience_conflict_decisions', CONFLICT_DECISION_WRITE);
 
 /**
- * A place's periods and each source's view of them (#2578, ADR-0217): the two
- * tables `src/db/placePeriodsWriter.ts` writes under the place's lock.
+ * A place's periods, each source's view of them and the questions a run raised
+ * about a view (#2578, #2865, ADR-0217): the three tables
+ * `src/db/placePeriodsWriter.ts` writes under the place's lock.
  */
-const PLACE_PERIOD_WRITE = 'place_periods and record_periods are written by their writer module only (ADR-0069): add a named '
-  + 'write to src/db/placePeriodsWriter.ts, taking the place\'s LockedExperience token.';
+const PLACE_PERIOD_WRITE = 'place_periods, record_periods and record_period_questions are written by their writer module only '
+  + '(ADR-0069): add a named write to src/db/placePeriodsWriter.ts, taking the place\'s LockedExperience token.';
 const PLACE_PERIOD_WRITE_RULES = [
   ...spelledWriteRules('place_periods', PLACE_PERIOD_WRITE),
   ...spelledWriteRules('record_periods', PLACE_PERIOD_WRITE),
+  ...spelledWriteRules('record_period_questions', PLACE_PERIOD_WRITE),
 ];
 
 /**

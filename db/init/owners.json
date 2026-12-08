@@ -505,7 +505,13 @@
    "table": "record_periods",
    "writer": "db/placePeriodsWriter.ts",
    "reader": "controllers/experience/heldPeriods.ts",
-   "when": "a run's write of its view of a place's periods, and a curator's no to that view, under the place's lock"
+   "when": "a run's write of its view of a place's periods, under the place's lock"
+  },
+  {
+   "table": "record_period_questions",
+   "writer": "db/placePeriodsWriter.ts",
+   "reader": "controllers/experience/heldPeriods.ts",
+   "when": "a run's question about a list of its view of a place's periods, and a curator's answer to it, under the place's lock"
   },
   {
    "table": "record_rule_reads",

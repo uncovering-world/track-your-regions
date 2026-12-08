@@ -30,7 +30,7 @@ const PREDICATE = /reader predicate is composed/;
 const WRITE = /^experiences is written by its writer modules only/;
 const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_placements are written by their writer modules only/;
 const REGION_WRITE = /^regions is written by its writer modules only/;
-const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
+const PERIOD_WRITE = /^place_periods, record_periods and record_period_questions are written by their writer module only/;
 const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
 const SUBJECT_WRITE = /^experience_subject_lines and experience_subjects are written by their writer module only/;
 const MAKER_WRITE = /^experience_makers is written by its writer module only/;
@@ -133,6 +133,7 @@ describe('the catalogue lint rules', () => {
     ['a place\'s period set in a controller', 'export const q = `INSERT INTO place_periods (experience_id, says, ordinal) VALUES ($1, $2, $3)`;\n', 'src/controllers/experience/lint-fixture.ts'],
     ['a place\'s periods taken off in a sync service', "export const q = 'delete from place_periods where experience_id = $1';\n", 'src/services/sync/lint-fixture.ts'],
     ['a record\'s view rewritten in the run\'s upsert', 'export const q = `UPDATE record_periods SET ended = true WHERE record_id = $1`;\n', 'src/services/sync/experienceUpsert.ts'],
+    ['a held list marked asked in a controller', 'export const q = `UPDATE record_period_questions SET asked_at = NULL WHERE record_id = $1`;\n', 'src/controllers/experience/heldPeriods.ts'],
   ])('refuses a write to a place\'s periods outside their writer: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => PERIOD_WRITE.test(m))).toBe(true);
   });
