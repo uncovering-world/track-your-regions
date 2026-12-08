@@ -572,12 +572,15 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
 }
 
 /**
- * The next round: every place, for the whole pass, or the marked places and
- * the parts of the wholes among them. A part is paired while its whole is
- * offered (`placeOrPartOfferedSql`, any relation), so a whole marked for a
- * change of its own state is paired with its parts: published, refused or
- * taken back, the whole itself is in no pair (#1250). A mark a writer holds is
- * skipped (`SKIP LOCKED`), and stays for a later round.
+ * The next round: every place, for the whole pass, or the marked places, the
+ * parts of the wholes among them and their leaves at any depth. A part is
+ * paired while its whole is offered (`placeOrPartOfferedSql`, any relation),
+ * so a whole marked for a change of its own state is paired with its parts:
+ * published, refused or taken back, the whole itself is in no pair (#1250).
+ * And a leaf holds what lies within it only while a whole above it is offered
+ * (`lies_within_outer()`), so the round reaches the ponds of an Oshino Hakkai
+ * a curator nests inside Fujisan when Fujisan's own standing changes (#2863).
+ * A mark a writer holds is skipped (`SKIP LOCKED`), and stays for a later round.
  */
 async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Round> {
   const marked = await client.query<{ experience_id: number; marked_at: string }>(
@@ -588,7 +591,8 @@ async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Rou
     ? await client.query<{ id: number }>('SELECT id FROM experiences ORDER BY id')
     : await client.query<{ id: number }>(
       `SELECT u.id FROM unnest($1::int[]) AS u(id)
-        UNION SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[]) ORDER BY 1`,
+        UNION SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])
+        UNION SELECT leaf_id FROM whole_leaves WHERE whole_id = ANY($1::int[]) ORDER BY 1`,
       [[...marks.keys()]],
     );
   return { places: places.rows.map(row => row.id), marks };

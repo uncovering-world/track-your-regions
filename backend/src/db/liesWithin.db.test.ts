@@ -5,7 +5,7 @@ import { lockTwoExperiences } from './experienceWriter.js';
 import { getVisitedIds } from '../controllers/experience/experienceVisitController.js';
 import { takeBackMergeProposal } from '../controllers/experience/mergeProposalAnswers.js';
 import { withdrawStatementPartRecord, writeStatementPartRecords } from '../services/sync/statementPartWriter.js';
-import { candidatePairsSql } from '../services/sync/mergeProposalFinder.js';
+import { candidatePairsSql, drainPairing } from '../services/sync/mergeProposalFinder.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
 import { getExperience } from '../controllers/experience/experienceQueryController.js';
 import { leafCountSql } from './visits.js';
@@ -57,6 +57,10 @@ const ROLAND = 926081;
 const MARKETPLACE = 926082;
 const PERGAMON = 926090;
 const ALTAR = 926091;
+const FUJISAN = 926100;
+const OSHINO_HAKKAI = 926101;
+const POND = 926102;
+const SHRINE = 926103;
 const TRAVELLER = '00000000-0000-4000-8000-000000926999';
 const CURATOR = '00000000-0000-4000-8000-000000926998';
 
@@ -572,5 +576,37 @@ describe('a part a Wikidata statement claims', () => {
     } finally {
       client.release();
     }
+  });
+});
+
+describe('a leaf of a whole nested in a site (#2863)', () => {
+  it('takes what lies within a pond away once the site above its group is refused, and the drain reaches the pond', async () => {
+    // Fujisan, a site; Oshino Hakkai, its component with no kind of its own; a
+    // pond a curator nests in Oshino Hakkai, holding an outline; a shrine on it.
+    await place(FUJISAN, 'Fujisan', 'UNESCO World Heritage Sites', {});
+    await place(OSHINO_HAKKAI, 'Oshino Hakkai', '', { location: point(138.835, 35.46) });
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id, curation_state, published_at)
+       VALUES ($1::int, $2::int, 10, $2::int || '-001', 'auto', NOW())`,
+      [OSHINO_HAKKAI, FUJISAN],
+    );
+    await place(POND, 'Wakuike', '', {});
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id, admission, curation_state, published_at)
+       VALUES ($1, $2, 11, 'curator-' || $3::int || '-' || $1::int, 'admitted', 'verified', NOW())`,
+      [POND, OSHINO_HAKKAI, curatorId],
+    );
+    await view(POND, 'outline', box(138.8327, 35.4606, 0.0005));
+    await place(SHRINE, 'A shrine on the pond', 'Monuments & memorials', { location: point(138.8327, 35.4606) });
+    await refresh([SHRINE]);
+    // A drain first, so the one after the refusal pairs the marked places alone,
+    // never the whole catalogue a stored rule version older than the rule asks for.
+    await drainPairing();
+    expect((await pairs()).filter(pair => pair.startsWith(`${SHRINE}:`))).toEqual([`${SHRINE}:${POND}:point`]);
+
+    // The refusal marks Fujisan alone; the pond two levels down is no outer any more.
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND kind_id IS NOT NULL`, [FUJISAN]);
+    await drainPairing();
+    expect((await pairs()).filter(pair => pair.startsWith(`${SHRINE}:`))).toEqual([]);
   });
 });
