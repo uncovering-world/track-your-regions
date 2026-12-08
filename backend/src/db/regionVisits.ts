@@ -1,33 +1,20 @@
 /**
  * A traveller's visits on the regions of a world view: how each region reads
- * visited (`regionVisitStates`, ADR-0219 decision 9), and why a hierarchy edit
- * never deletes a tick (#764).
+ * visited (`regionVisitStates`, ADR-0219 decision 9), and the ticks a region
+ * edit moved and asks about (`movedTicks`, decision 6).
  *
- * **The edit.** `user_visits.region_id` references `regions` with `ON DELETE NO
- * ACTION`, so the database refuses any delete of a visited region, whichever
- * writer asks — region CRUD, flatten, the import review's tree operations and
- * smart flatten. That is the guarantee. This module is how the refusal
- * reaches the curator:
- *
- * - a writer that runs in one transaction lets the violation through (a
- *   handler that answers its own failures, like `smartFlatten`, rethrows this
- *   one), and `errorHandler` answers it 409 with `VISITED_REGION_REFUSAL`;
- * - a writer that is not one transaction (`deleteRegion`, `flattenSubregion`
- *   write before they delete, and `smartFlatten` auto-matches before its
- *   transaction opens) asks `visitsUnder` or `visitsOn` first and refuses
- *   before its first write, since failing at the delete would leave the
- *   writes before it standing.
- *
- * The world view delete is the one path that removes visits: its preview
- * counts them and the admin confirms.
+ * A tick is never lost when its region goes: the region writer moves it, in
+ * the edit's transaction (`retireRegions`, `deleteRegions` and
+ * `moveViewTicks` in `db/regionWriter.ts`, the moves in `db/visitWriter.ts`).
  */
 
 import type { PoolClient } from 'pg';
+import type { RegionChangeAct } from '@tyr/shared/regionChanges';
 import type { RegionVisitHow } from '@tyr/shared/visits';
 import { pool } from './index.js';
 import { countedRegionSql, hasPinSql } from './readerPredicates.js';
 import type { UserVisitsRow } from './schema.generated.js';
-import { liveVisitsSql } from './visits.js';
+import { liveVisitsSql, tripOrderSql } from './visits.js';
 
 /** A region of the view the traveller has visited, and their own tick on it if they made one. */
 export interface RegionVisitStateRow {
@@ -147,56 +134,44 @@ export async function regionVisitStates(
   return (await db.query<RegionVisitStateRow>(REGION_VISIT_STATES_SQL, [userId, worldViewId])).rows;
 }
 
-/** The foreign key a visited region's delete violates; its name is the schema's. */
-export const VISITED_REGION_FK = 'user_visits_region_id_fkey';
-
-export const VISITED_REGION_REFUSAL =
-  'Travellers have recorded visits on a region this change would delete. '
-  + 'A hierarchy edit does not delete a visit, so this edit was not made.';
-
-/** Is this the database refusing to delete a visited region? */
-export function isVisitedRegionDelete(err: unknown): boolean {
-  if (typeof err !== 'object' || err === null) return false;
-  const { code, constraint } = err as { code?: unknown; constraint?: unknown };
-  return code === '23503' && constraint === VISITED_REGION_FK;
+/** A tick a region edit moved and asks about, as `movedTicks` reads it. */
+export interface MovedTickRow {
+  region_id: number;
+  region_name: string;
+  world_view_id: number;
+  world_view_name: string;
+  former_region_name: string;
+  act: RegionChangeAct | null;
+  decided_at: Date | null;
+  offers: { id: number; name: string }[];
+  marked_at: UserVisitsRow['marked_at'];
+  notes: UserVisitsRow['notes'];
+  trips: { year: number | null; month: number | null; day: number | null }[];
 }
 
 /**
- * The visits recorded on a region, and on every region under it when the
- * edit takes its descendants too.
+ * The ticks of the traveller `userId` that an edit of a world view moved and
+ * turned lighter, still asked about (ADR-0219 decision 6), each with the
+ * region it is on now, the edit and the regions offered, those still standing
+ * in name order. A tick in a world view the traveller may not see is not
+ * listed: `admin` sees every view. The traveller's own data: the caller asks
+ * it of its own caller only.
  */
-export async function visitsUnder(
-  regionId: number,
-  withDescendants: boolean,
-  db: Pick<PoolClient, 'query'> = pool,
-): Promise<number> {
-  const result = await db.query<{ visits: number }>(
-    withDescendants
-      ? `WITH RECURSIVE subtree AS (
-           SELECT id FROM regions WHERE id = $1
-           UNION ALL
-           SELECT r.id FROM regions r JOIN subtree s ON r.parent_region_id = s.id
-         )
-         SELECT count(*)::int AS visits FROM user_visits
-         WHERE region_id IN (SELECT id FROM subtree)`
-      : 'SELECT count(*)::int AS visits FROM user_visits WHERE region_id = $1',
-    [regionId],
-  );
-  return result.rows[0].visits;
-}
-
-/** The visits recorded on exactly these regions — a writer that already listed what it will delete. */
-export async function visitsOn(regionIds: number[]): Promise<number> {
-  const result = await pool.query<{ visits: number }>(
-    'SELECT count(*)::int AS visits FROM user_visits WHERE region_id = ANY($1::int[])',
-    [regionIds],
-  );
-  return result.rows[0].visits;
-}
-
-/** The refusal a writer gives before its first write, with the count it found. */
-export function visitedRegionRefusal(visits: number): string {
-  const noun = visits === 1 ? 'visit' : 'visits';
-  return `Travellers have recorded ${visits} ${noun} on this region or a region this change would delete. `
-    + 'A hierarchy edit does not delete a visit, so this edit was not made.';
+export async function movedTicks(userId: number, admin: boolean): Promise<MovedTickRow[]> {
+  return (await pool.query<MovedTickRow>(`
+    SELECT r.id AS region_id, r.name AS region_name, w.id AS world_view_id, w.name AS world_view_name,
+           v.former_region_name, c.act, c.decided_at,
+           COALESCE((SELECT json_agg(json_build_object('id', o.id, 'name', o.name) ORDER BY o.name, o.id)
+                       FROM regions o WHERE o.id = ANY(v.offered_region_ids)), '[]'::json) AS offers,
+           v.marked_at, v.notes,
+           COALESCE((SELECT json_agg(json_build_object('year', t.year, 'month', t.month, 'day', t.day)
+                                     ORDER BY ${tripOrderSql('t')})
+                       FROM user_visit_trips t WHERE t.visit_id = v.id), '[]'::json) AS trips
+      FROM user_visits v
+      JOIN regions r ON r.id = v.region_id
+      JOIN world_views w ON w.id = r.world_view_id AND (w.is_public OR $2)
+      LEFT JOIN region_changes c ON c.id = v.former_change_id
+     WHERE v.user_id = $1 AND v.offered_region_ids IS NOT NULL
+     ORDER BY v.marked_at DESC, v.id
+  `, [userId, admin])).rows;
 }

@@ -7,7 +7,6 @@
 
 import { computeGeoSimilarityIfNeeded } from '../../services/worldViewImport/geoshapeCache.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { isVisitedRegionDelete, visitedRegionRefusal, visitsOn } from '../../db/regionVisits.js';
 import type { InstancesSynced } from '../../api/responses/worldViewImport.js';
 import {
   matchChildrenAsCountries,
@@ -509,13 +508,6 @@ export async function smartFlatten(
 
     const descendantIds = descendants.rows.map(r => r.id);
 
-    // Before the name search, which is the slow part: a visited descendant
-    // refuses the flatten whatever it would match (#764).
-    const visits = await visitsOn(descendantIds);
-    if (visits > 0) {
-      throw createError(visitedRegionRefusal(visits), 409);
-    }
-
     // The matched divisions are absorbed by the transaction that deletes the
     // descendants, so a flatten that is blocked or fails writes none (#1097).
     const { matches, stillUnmatched } = await planDescendantMatches(descendants.rows);
@@ -523,11 +515,8 @@ export async function smartFlatten(
       ? { blocked: true, unmatched: stillUnmatched }
       : await absorbDescendants(worldViewId, regionId, descendantIds, matches, caller.id);
   } catch (err) {
-    // absorbDescendants has rolled back; a visited descendant is errorHandler's
-    // 409, not this handler's 500 with the driver's text (#764).
-    if (isVisitedRegionDelete(err)) throw err;
-    // Its own refusals (a missing region, no children, a visited descendant)
-    // carry their status; only an unexpected failure becomes the 500.
+    // Its own refusals (a missing region, no children, a tick with nowhere to
+    // go) carry their status; only an unexpected failure becomes the 500.
     if (typeof (err as { statusCode?: unknown }).statusCode === 'number') throw err;
     console.error(`[WV Import] Smart flatten failed:`, err);
     throw failure('Smart flatten failed', 500);

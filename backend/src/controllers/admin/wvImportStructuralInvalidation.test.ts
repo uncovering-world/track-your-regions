@@ -351,7 +351,6 @@ describe('pruneToLeaves', () => {
 describe('smartFlatten', () => {
   it('clears the region that absorbed the divisions of the descendants it deleted', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }, { id: 202, name: 'B' }]],
       [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }, { region_id: 202 }]],
@@ -369,7 +368,6 @@ describe('smartFlatten', () => {
     // Read before auto-matching, outside the transaction: a region moved into
     // the branch since would be deleted without its members moving up.
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
       [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }]],
@@ -387,7 +385,6 @@ describe('smartFlatten', () => {
 
   it('clears nothing when the flatten is refused for an unmatched child', async () => {
     mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visits/, [{ visits: 0 }]],
       [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
       [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
       [/SELECT DISTINCT region_id FROM region_members/, []],
@@ -400,46 +397,5 @@ describe('smartFlatten', () => {
     expect(res._status).toBeUndefined();
     expect(res._body).toEqual({ blocked: true, unmatched: [{ id: 201, name: 'A' }] });
     expect(invalidated()).toEqual([]);
-  });
-
-  it('hands a visited descendant to the error handler rather than answering 500 (#764)', async () => {
-    mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visits/, [{ visits: 0 }]],
-      [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
-      [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
-      [/SELECT DISTINCT region_id FROM region_members/, [{ region_id: 201 }]],
-    ]));
-    const refusal = Object.assign(new Error('violates foreign key constraint "user_visits_region_id_fkey"'), {
-      code: '23503', constraint: 'user_visits_region_id_fkey',
-    });
-    const answer = answering([[/FOR UPDATE OF r|SELECT id, root FROM subtree/, [{ id: 201, root: 100 }]]]);
-    mockClientQuery.mockImplementation(async (sql: string) => {
-      if (/DELETE FROM regions/.test(sql)) throw refusal;
-      return answer(sql);
-    });
-
-    const res = makeRes();
-    await expect(answerRoute(smartFlattenRoute, makeReq({ regionId: 100 }), res)).rejects.toBe(refusal);
-
-    expect(res._status).toBeUndefined();
-    expect(mockClientQuery.mock.calls.map(([sql]) => String(sql))).toContain('ROLLBACK');
-    expect(invalidated()).toEqual([]);
-  });
-
-  it('refuses a visited descendant before auto-matching writes anything (#764)', async () => {
-    mockPoolQuery.mockImplementation(answering([
-      [/FROM user_visits/, [{ visits: 3 }]],
-      [/SELECT id, name FROM regions WHERE id = \$1 AND world_view_id/, [{ id: 100, name: 'Parent' }]],
-      [/WITH RECURSIVE/, [{ id: 201, name: 'A' }]],
-    ]));
-
-    const res = makeRes();
-    await answerRoute(smartFlattenRoute, makeReq({ regionId: 100 }), res);
-
-    expect(res._status).toBe(409);
-    expect(res._body).toMatchObject({ error: expect.stringContaining('3 visits') });
-    const writes = mockPoolQuery.mock.calls.map(([sql]) => String(sql)).filter((sql) => /\b(INSERT|UPDATE|DELETE)\b/.test(sql));
-    expect(writes).toEqual([]);
-    expect(mockPoolConnect).not.toHaveBeenCalled();
   });
 });

@@ -136,7 +136,6 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('SELECT parent_region_id FROM regions')) {
         return { rows: [{ parent_region_id: PARENT }] };
       }
-      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 0 }] };
       return { rows: [], rowCount: 0 };
     });
   });
@@ -156,7 +155,6 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
       if (String(sql).includes('SELECT parent_region_id FROM regions')) {
         return { rows: [{ parent_region_id: null }] };
       }
-      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 0 }] };
       return { rows: [], rowCount: 0 };
     });
     // The admin who deleted it: a region change records who decided it (#2652).
@@ -166,30 +164,6 @@ describe('deleteRegion invalidates the parent it left behind (#680)', () => {
     await answerRoute(deleteRegionRoute, req, res);
 
     expect(invalidatedIds()).toEqual([]);
-  });
-
-  it('refuses before its first write when a traveller has visited the branch (#764)', async () => {
-    poolQuery.mockImplementation(async (sql: string) => {
-      if (String(sql).includes('SELECT parent_region_id FROM regions')) {
-        return { rows: [{ parent_region_id: PARENT }] };
-      }
-      if (String(sql).includes('FROM user_visits')) return { rows: [{ visits: 2 }] };
-      return { rows: [], rowCount: 0 };
-    });
-    const req = { params: { regionId: String(REGION) }, query: {} } as unknown as Request;
-    const status = vi.fn(() => ({ send: vi.fn(), json: vi.fn() }));
-
-    await answerRoute(deleteRegionRoute, req, { status });
-
-    expect(status).toHaveBeenCalledWith(409);
-
-    const writes = sent().filter((sql) => /^(UPDATE|DELETE|INSERT)\b/.test(sql));
-    expect(writes).toEqual([]);
-    expect(invalidatedIds()).toEqual([]);
-    // Counted inside the transaction, under the region's lock, which then
-    // commits nothing (#689).
-    expect(sent()).toContain('BEGIN');
-    expect(sent()).not.toContain('COMMIT');
   });
 });
 

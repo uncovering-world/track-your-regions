@@ -11,6 +11,7 @@
  * which also says why.
  */
 
+import { REGION_CHANGE_ACTS } from '@tyr/shared/regionChanges';
 import { REGION_VISIT_HOWS, VISIT_REFERENTS } from '@tyr/shared/visits';
 import { z } from 'zod/v4';
 
@@ -238,6 +239,37 @@ export const RegionVisitMarked = z.strictObject({
   ticked: z.array(Ticked).describe('The region, when the tick gave it a visit it did not have and it has a point to stand at.'),
 }).describe('A region marked visited, or its visit renewed.');
 export type RegionVisitMarked = z.infer<typeof RegionVisitMarked>;
+
+export const MovedRegionVisit = z.strictObject({
+  regionId: z.number().int().describe('The region the tick is on now: Central Italy.'),
+  regionName: z.string(),
+  worldViewId: z.number().int(),
+  worldViewName: z.string(),
+  formerRegionName: z.string().describe('The region the tick was on before an edit of its world view moved it: Tuscany.'),
+  change: z.strictObject({
+    act: z.enum(REGION_CHANGE_ACTS),
+    decidedAt: z.iso.datetime({ offset: true }),
+  }).nullable().describe('The edit that moved it, or null where the world view it was in was deleted.'),
+  offers: z.array(z.strictObject({ id: z.number().int(), name: z.string() }))
+    .describe('The regions now on the ground of the region it was on, which the reader may choose; none where nothing replaced it.'),
+  markedAt: timestamp,
+  notes: z.string().nullable(),
+  trips: z.array(z.strictObject({
+    year: z.number().int().nullable(), month: z.number().int().nullable(), day: z.number().int().nullable(),
+  })).describe('The tick\'s trips, newest first.'),
+}).describe(
+  'A tick an edit of its world view moved and turned lighter (ADR-0219 decision 6): "Tuscany was divided in three.'
+  + ' Which were you in?", or "Tuscany is no longer on this map".',
+);
+export type MovedRegionVisit = z.infer<typeof MovedRegionVisit>;
+
+export const MovedRegionVisits = z.array(MovedRegionVisit).describe('The reader\'s moved ticks still asked about.');
+export type MovedRegionVisits = z.infer<typeof MovedRegionVisits>;
+
+export const MovedRegionVisitAnswered = z.strictObject({
+  ticked: z.number().int().describe('The regions chosen that the answer gave a visit; one already ticked keeps its own.'),
+}).describe('A moved tick answered: it stays where it is, asked no more.');
+export type MovedRegionVisitAnswered = z.infer<typeof MovedRegionVisitAnswered>;
 
 export const RegionVisitUnmarked = z.strictObject({
   success: z.literal(true),

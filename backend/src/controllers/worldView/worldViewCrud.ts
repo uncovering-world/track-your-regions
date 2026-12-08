@@ -14,7 +14,7 @@ import type {
 import {
   deleteImpactOf, WORLD_VIEW_COLUMNS_SQL, worldViewOf, type DeleteImpactRow, type WorldViewRow,
 } from './worldViewAnswerRows.js';
-import { viewTicksGoneSql } from '../../db/visitWriter.js';
+import { inRegionTransaction, moveViewTicks, viewTickHavens } from '../../db/regionWriter.js';
 
 type WorldViewParams = z.output<typeof worldViewIdParamSchema>;
 
@@ -93,9 +93,10 @@ export async function updateWorldView(
 }
 
 /**
- * Get a preview of what deleting a World View will destroy.
- * Returns counts of regions, experience-to-region assignments, and user visit
- * records so admins can see the blast radius before confirming deletion.
+ * Get a preview of what deleting a World View will destroy: counts of
+ * regions and experience-to-region assignments, the travellers' visits on its
+ * regions, which move to another world view (ADR-0219 decision 6), and the
+ * ticked regions no other view holds, which would stop the delete.
  */
 export async function getDeleteImpact(
   { params: { worldViewId } }: { params: WorldViewParams },
@@ -119,11 +120,15 @@ export async function getDeleteImpact(
        WHERE r.world_view_id = $1)::int AS user_visit_count
   `, [worldViewId]);
 
-  return deleteImpactOf(result.rows[0], check.rows[0].is_default);
+  const homeless = (await viewTickHavens(pool, worldViewId, false)).filter((tick) => tick.haven === null);
+  return deleteImpactOf(result.rows[0], check.rows[0].is_default, homeless.map((tick) => tick.name));
 }
 
 /**
- * Delete a World View
+ * Delete a World View. Every traveller's tick on its regions moves first, in
+ * the same transaction, to the region of another view that holds its ground
+ * (`moveViewTicks`, ADR-0219 decision 6, ADR-0247); where a ticked region has
+ * none, the delete is refused with 409 and nothing changes.
  */
 export async function deleteWorldView(
   { params: { worldViewId } }: { params: WorldViewParams },
@@ -142,11 +147,10 @@ export async function deleteWorldView(
     throw badRequest('Cannot delete the default GADM World View');
   }
 
-  // The one delete that takes visits with it (`viewTicksGoneSql`).
-  await pool.query(`
-    WITH visits_gone AS (${viewTicksGoneSql('$1')})
-    DELETE FROM world_views WHERE id = $1
-  `, [worldViewId]);
+  await inRegionTransaction(async (tx) => {
+    await moveViewTicks(tx, worldViewId);
+    await tx.query('DELETE FROM world_views WHERE id = $1', [worldViewId]);
+  });
 
   return NO_CONTENT;
 }

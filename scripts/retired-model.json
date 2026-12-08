@@ -531,6 +531,22 @@
       "state": "retired"
     },
     {
+      "id": "visited-region-refusal",
+      "what": "the refusal of #764: a region edit that would delete a ticked region counted the ticks first and refused, and a world view's deletion took its ticks with it; every edit and a view's deletion now move the ticks, plainly or asking, and refuse only a tick with nowhere to go (moveTicks, moveViewTicks, ADR-0219 decision 6, ADR-0247)",
+      "names": [
+        "visitsUnder",
+        "visitsOn",
+        "visitedRegionRefusal",
+        "VISITED_REGION_REFUSAL",
+        "VISITED_REGION_FK",
+        "isVisitedRegionDelete",
+        "viewTicksGoneSql"
+      ],
+      "slice": "S6",
+      "issue": 2653,
+      "state": "retired"
+    },
+    {
       "id": "curator-point-corrections",
       "what": "the curator's screens keyed on a stored point: the point read, the point correction and the point-named reads; a curator corrects the place a pin names, and asks about a component on its record (#2652)",
       "names": [

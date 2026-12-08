@@ -32,11 +32,12 @@ export interface DeleteImpactRow {
   user_visit_count: number;
 }
 
-export function deleteImpactOf(row: DeleteImpactRow, isDefault: boolean | null): DeleteImpact {
+export function deleteImpactOf(row: DeleteImpactRow, isDefault: boolean | null, homeless: string[] = []): DeleteImpact {
   return {
     regionCount: row.region_count,
     experienceAssignmentCount: row.experience_assignment_count,
     userVisitCount: row.user_visit_count,
+    visitsWithNowhereToGo: homeless,
     isDefault: isDefault ?? false,
   };
 }

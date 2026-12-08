@@ -147,7 +147,9 @@ export async function tickWork(
  * given (ADR-0219 decision 3): only on a region with ground to read the tick
  * from (`visitTargetSql`), held by a key-share lock so a delete waits. Answers
  * `found` false for no such region, `placeable` false for a region with
- * neither a division nor an outline, and otherwise the visit.
+ * neither a division nor an outline, and otherwise the visit. A tick on a
+ * region a moved tick was offered answers it: that tick stays where it is,
+ * asked no more (ADR-0219 decision 6).
  */
 export async function tickRegion(user: number, region: number, notes: string | null): Promise<{
   found: boolean; placeable: boolean; marked_at: Date | null; notes: string | null; inserted: boolean | null;
@@ -162,7 +164,12 @@ export async function tickRegion(user: number, region: number, notes: string | n
       SELECT $1, target.id, $3, NOW() FROM target
       ON CONFLICT ${oneVisitSql('region')} DO UPDATE SET
         marked_at = NOW(), notes = COALESCE($3, user_visits.notes)
-      RETURNING marked_at, notes, (xmax = 0) AS inserted)
+      RETURNING marked_at, notes, (xmax = 0) AS inserted),
+    answered AS (
+      UPDATE user_visits asked
+         SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL
+        FROM target
+       WHERE asked.user_id = $1 AND asked.region_id <> target.id AND target.id = ANY(asked.offered_region_ids))
     SELECT EXISTS (SELECT 1 FROM region) AS found, EXISTS (SELECT 1 FROM target) AS placeable, visit.*
       FROM (SELECT 1) one LEFT JOIN visit ON true
   `, [user, region, notes]);
@@ -664,7 +671,7 @@ export async function unfoldVisits(client: PoolClient, visits: ReconciledVisits)
 }
 
 // =============================================================================
-// A curator's separation (ADR-0144, #1887), and a world view's deletion
+// A curator's separation (ADR-0144, #1887)
 // =============================================================================
 
 /**
@@ -689,15 +696,213 @@ export async function dropSeparatedVisitQuestions(client: PoolClient, separation
   await client.query('DELETE FROM separated_visit_questions WHERE separation_id = $1 AND answer IS NULL', [separation]);
 }
 
+// =============================================================================
+// A region that goes: the ticks on it move (ADR-0219 decision 6)
+// =============================================================================
+
 /**
- * The ticks on the regions of the world view `view` (an int expression),
- * deleted as a CTE of the statement that deletes the view: the one delete
- * that takes ticks with it, which the admin was shown counted and confirmed
- * (`getDeleteImpact`). Every other delete of a ticked region is refused by the
- * key, checked at the end of the statement, so the ticks go in the same
- * statement as the regions they stand on (#764).
+ * The regions among `regionIds` a traveller ticked. With `hold`, their ticks
+ * are held for the rest of the transaction so an untick waits for the edit:
+ * the region writer asks once it has locked the regions, so a tick committed
+ * before that lock is read here and one after it waits and finds the region
+ * gone. A preview asks without.
  */
-export function viewTicksGoneSql(view: string): string {
-  return `DELETE FROM user_visits gone_tick USING regions gone_region
-           WHERE gone_region.id = gone_tick.region_id AND gone_region.world_view_id = ${view}`;
+export async function tickedRegions(
+  client: Pick<PoolClient, 'query'>, regionIds: readonly number[], hold = true,
+): Promise<number[]> {
+  const held = await client.query<{ region_id: number }>(
+    `SELECT v.region_id FROM user_visits v WHERE v.region_id = ANY($1::int[]) ORDER BY v.id${hold ? ' FOR UPDATE OF v' : ''}`,
+    [regionIds],
+  );
+  return [...new Set(held.rows.map(row => row.region_id))].sort((a, b) => a - b);
+}
+
+/** Where a tick on a region goes in another world view (`tick_havens()`). */
+export interface TickHaven { haven: number; same: boolean; counted: boolean }
+
+/**
+ * For each of `regionIds`, the region of another public world view, never
+ * `leavingView`, its ticks move to when it goes (`tick_havens()`): one of the
+ * same bricks first, then the one of least ground. A region missing from the
+ * answer has none.
+ */
+export async function tickHavens(
+  client: Pick<PoolClient, 'query'>, regionIds: readonly number[], leavingView: number,
+): Promise<Map<number, TickHaven>> {
+  if (regionIds.length === 0) return new Map();
+  const result = await client.query<{ region_id: number; haven: number; same: boolean; counted: boolean }>(
+    'SELECT h.region_id, h.haven, h.same, h.counted FROM tick_havens($1::int[], $2) h', [regionIds, leavingView],
+  );
+  return new Map(result.rows.map(row => [row.region_id, { haven: row.haven, same: row.same, counted: row.counted }]));
+}
+
+/** The ticks on one region that goes, and where they go. */
+export interface TickMove {
+  from: number;
+  to: number;
+  /** The tick still says what it said: `to` holds the same bricks, or is on its view's counting layer. */
+  plain: boolean;
+  /** `to` is on its view's counting layer once the edit is done. */
+  counted: boolean;
+  /** The region's name, which a lighter tick keeps: "Tuscany". */
+  formerName: string;
+  /** The change recorded for the region; none where its world view goes with it. */
+  changeId: number | null;
+  /** The divisions the region held, its old ground, read before the edit moved anything. */
+  divisions: readonly number[];
+}
+
+/** A tick's mark of a change in an UPDATE, as expressions: its region's name, its change and its offers. */
+interface MarkSql { name: string; change: string; offers: string }
+
+/**
+ * What a tick's mark of a change becomes on the region it moves to (`$2`), as
+ * the SET list of an UPDATE whose own mark is `mark`, with the values its
+ * placeholders take from `$3` on: emptied where the tick counts again; set on
+ * a lighter move. A tick already asked keeps its region's name and change,
+ * and is offered what lies on the ground it first stood on, never on the
+ * region it sat on since: a Tuscany tick asked on Central Italy is not
+ * offered Umbria when Central Italy goes. That ground is its change's
+ * divisions, or, where its world view went with the change, the offers it had
+ * that stay.
+ */
+function movedMarkSql(
+  move: TickMove, offers: number[] | null, leaving: readonly number[], mark: MarkSql,
+): { set: string; values: unknown[] } {
+  if (move.plain && move.counted) {
+    return { set: 'former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL', values: [] };
+  }
+  const earlier = `CASE WHEN ${mark.change} IS NOT NULL
+          THEN tick_offers($2, (SELECT c.division_ids FROM region_changes c WHERE c.id = ${mark.change}), $3::int[])
+          ELSE ARRAY(SELECT o FROM unnest(${mark.offers}) AS o WHERE NOT o = ANY($3::int[])) END`;
+  if (move.plain) {
+    return {
+      set: `former_region_name = ${mark.name}, former_change_id = ${mark.change},
+            offered_region_ids = CASE WHEN ${mark.name} IS NULL THEN NULL ELSE ${earlier} END`,
+      values: [leaving],
+    };
+  }
+  return {
+    set: `former_region_name = COALESCE(${mark.name}, $4::varchar),
+          former_change_id = CASE WHEN ${mark.name} IS NULL THEN $5::int ELSE ${mark.change} END,
+          offered_region_ids = CASE WHEN ${mark.name} IS NULL THEN $6::int[] ELSE ${earlier} END`,
+    values: [leaving, move.formerName, move.changeId, offers],
+  };
+}
+
+/**
+ * Move every tick on each region of `moves` to its `to`, on `client` inside
+ * the edit's transaction, before the regions are deleted (ADR-0219 decision
+ * 6). A traveller who ticked both ends with one visit on `to`: the earlier
+ * mark, both notes and the rating as a place merge keeps them, and every trip
+ * of both. A tick that no longer says what it said keeps the region's name,
+ * the change and the regions now on its old ground (`tick_offers()`, none of
+ * `leaving`), for the traveller to answer: "Tuscany was divided in three.
+ * Which were you in?". One that counts again is asked nothing.
+ */
+export async function moveTicks(
+  client: Pick<PoolClient, 'query'>, moves: readonly TickMove[], leaving: readonly number[],
+): Promise<void> {
+  for (const move of moves) {
+    const offers = move.plain ? null
+      : (await client.query<{ offers: number[] }>(
+        'SELECT tick_offers($1, $2::int[], $3::int[]) AS offers', [move.to, move.divisions, leaving],
+      )).rows[0].offers;
+    const ends = [move.from, move.to];
+    await client.query(`
+      UPDATE user_visit_trips t SET visit_id = s.id
+        FROM user_visits f JOIN user_visits s ON s.user_id = f.user_id AND s.region_id = $2
+       WHERE f.region_id = $1 AND t.visit_id = f.id
+    `, ends);
+    const folded = movedMarkSql(move, offers, leaving, {
+      name: 'COALESCE(s.former_region_name, f.former_region_name)',
+      change: 'CASE WHEN s.former_region_name IS NULL THEN f.former_change_id ELSE s.former_change_id END',
+      offers: 'CASE WHEN s.former_region_name IS NULL THEN f.offered_region_ids ELSE s.offered_region_ids END',
+    });
+    await client.query(`
+      UPDATE user_visits s
+         SET marked_at = LEAST(s.marked_at, f.marked_at),
+             notes = ${joinedNotesSql('s', 'f')},
+             rating = CASE WHEN s.rating IS NULL THEN f.rating
+                           WHEN f.rating IS NULL OR f.rating = s.rating THEN s.rating
+                           WHEN f.marked_at > s.marked_at THEN f.rating
+                           ELSE s.rating END,
+             ${folded.set}
+        FROM user_visits f
+       WHERE f.region_id = $1 AND s.region_id = $2 AND s.user_id = f.user_id
+    `, [...ends, ...folded.values]);
+    await client.query(`
+      DELETE FROM user_visits f USING user_visits s
+       WHERE f.region_id = $1 AND s.region_id = $2 AND s.user_id = f.user_id
+    `, ends);
+    const own = movedMarkSql(move, offers, leaving, {
+      name: 'r.former_region_name', change: 'r.former_change_id', offers: 'r.offered_region_ids',
+    });
+    await client.query(`UPDATE user_visits r SET region_id = $2, ${own.set} WHERE r.region_id = $1`, [...ends, ...own.values]);
+  }
+}
+
+/** A tick a region edit moved and asked about, as the traveller's answer finds it. */
+interface AskedTick { id: number; notes: string | null; offered_region_ids: number[] }
+
+/**
+ * The traveller's answer to a tick a region edit moved onto `region` and
+ * asked about (ADR-0219 decision 6): each region of `chosen` gets a visit with
+ * the tick's note and every trip of it, and the tick stays where it is, asked
+ * no more; an empty `chosen` leaves it there. Only regions the tick was
+ * offered, each still one a tick may be made on. Answers `found` false where
+ * the traveller holds no such tick, `refused` true, having written nothing,
+ * where a region chosen is not offered, and otherwise the visits it made.
+ */
+export async function answerMovedTick(user: number, region: number, chosen: readonly number[]): Promise<{
+  found: boolean; refused: boolean; ticked: number;
+}> {
+  const client = await pool.connect();
+  let unusable: Error | undefined;
+  try {
+    await client.query('BEGIN');
+    const asked = (await client.query<AskedTick>(
+      `SELECT v.id, v.notes, v.offered_region_ids FROM user_visits v
+        WHERE v.user_id = $1 AND v.region_id = $2 AND v.offered_region_ids IS NOT NULL FOR UPDATE OF v`,
+      [user, region],
+    )).rows[0];
+    if (!asked) {
+      await client.query('ROLLBACK');
+      return { found: false, refused: false, ticked: 0 };
+    }
+    const wanted = [...new Set(chosen)];
+    const targets = await client.query<{ id: number }>(`
+      SELECT r.id FROM regions r
+       WHERE r.id = ANY($1::int[]) AND r.id = ANY($2::int[]) AND region_placeable(r.id)
+       ORDER BY r.id FOR KEY SHARE OF r
+    `, [wanted, asked.offered_region_ids]);
+    if (targets.rows.length !== wanted.length) {
+      await client.query('ROLLBACK');
+      return { found: true, refused: true, ticked: 0 };
+    }
+    const made = await client.query<{ ticked: number }>(`
+      WITH visit AS (
+        INSERT INTO user_visits (user_id, region_id, notes, marked_at)
+        SELECT $1, t, $3, NOW() FROM unnest($2::int[]) AS t
+        ON CONFLICT ${oneVisitSql('region')} DO NOTHING
+        RETURNING id),
+      trips AS (
+        INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, created_at)
+        SELECT visit.id, o.year, o.month, o.day, o.first_day, o.last_day, o.created_at
+          FROM visit CROSS JOIN user_visit_trips o WHERE o.visit_id = $4
+        RETURNING 1),
+      settled AS (
+        UPDATE user_visits SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL
+         WHERE id = $4
+        RETURNING 1)
+      SELECT (SELECT count(*)::int FROM visit) AS ticked
+    `, [user, targets.rows.map(row => row.id), asked.notes, asked.id]);
+    await client.query('COMMIT');
+    return { found: true, refused: false, ticked: made.rows[0].ticked };
+  } catch (error) {
+    unusable = await rollbackQuietly(client);
+    throw error;
+  } finally {
+    client.release(unusable);
+  }
 }

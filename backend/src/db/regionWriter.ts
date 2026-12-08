@@ -29,6 +29,7 @@ import type { RegionChangeAct } from '@tyr/shared/regionChanges';
 import { createError } from '../middleware/errorHandler.js';
 import { pool, rollbackQuietly } from './index.js';
 import { VIEW_TREE_LOCK } from './locks.js';
+import { moveTicks, tickedRegions, tickHavens, type TickHaven, type TickMove } from './visitWriter.js';
 
 declare const regionTransaction: unique symbol;
 
@@ -436,15 +437,31 @@ interface PlacementMove {
   plain: boolean;
 }
 
+/** A region an edit deletes that travellers ticked, and the places its ticks may go (ADR-0219 decision 6). */
+interface TickedRetiring {
+  regionId: number;
+  regionName: string;
+  changeId: number;
+  /** S, the nearest region above it that the edit keeps; null where there is none. */
+  successorId: number | null;
+  /** The land was handed to S, and S holds the same bricks as the region. */
+  same: boolean;
+  /** The region of another world view its ticks go to where S does not do (`tick_havens()`). */
+  haven: TickHaven | null;
+  /** The divisions it held, its ground, as the change records them. */
+  divisions: readonly number[];
+}
+
 /**
  * The regions an edit is about to delete, read by `retireRegions` before the
  * edit moves a member or a child, and the only thing `deleteRegions` takes:
- * a delete with no record of the change, or with the hand placements on it
- * left to the cascade, cannot be written.
+ * a delete with no record of the change, or with the hand placements or the
+ * ticks on it left to the cascade, cannot be written.
  */
 export interface RetiringRegions {
   readonly ids: readonly number[];
   readonly moves: readonly PlacementMove[];
+  readonly ticks: readonly TickedRetiring[];
   readonly places: readonly number[];
   readonly [retiringRegions]: true;
 }
@@ -479,8 +496,12 @@ export interface RegionChange {
  * land was handed to it (a single child merged into its parent), and
  * otherwise with the region's name and the regions offered in its place, for
  * a curator to answer in the review queue (Senegal merged into Senegambia).
- * Refused, before any write of the edit, where a placement would have
- * nowhere to go: a root region no edit hands its land to.
+ * A traveller's tick on one of them moves too (`deleteRegions`), and where
+ * S may not say what it said, a region of another world view of the same
+ * ground is read here, while the region still holds its members. Refused,
+ * before any write of the edit, where a placement or a tick would have
+ * nowhere to go: a placement on a root region no edit hands its land to, and
+ * a tick on one that no other view holds either (`tick_havens()`).
  */
 export async function retireRegions(
   tx: RegionTx,
@@ -497,13 +518,15 @@ export async function retireRegions(
   // The walk up ends at a bound, as `region_offers()` does: a parent link that
   // loops among the regions going (one stored as its own parent) leaves them
   // no S, and a hand placement there is refused below.
-  const gone = await tx.query<{ id: number; name: string; successor: number | null; placed: number[]; listed: number[] }>(`
+  const gone = await tx.query<{
+    id: number; name: string; world_view_id: number; successor: number | null; placed: number[]; listed: number[];
+  }>(`
     WITH RECURSIVE up (id, ancestor, depth) AS (
       SELECT r.id, r.parent_region_id, 1 FROM regions r WHERE r.id = ANY($1) AND r.parent_region_id IS NOT NULL
       UNION ALL
       SELECT up.id, r.parent_region_id, up.depth + 1 FROM up JOIN regions r ON r.id = up.ancestor
        WHERE up.ancestor = ANY($1) AND r.parent_region_id IS NOT NULL AND up.depth < 32)
-    SELECT r.id, r.name,
+    SELECT r.id, r.name, r.world_view_id,
            (SELECT up.ancestor FROM up WHERE up.id = r.id AND NOT up.ancestor = ANY($1)
              ORDER BY up.depth LIMIT 1) AS successor,
            ARRAY(SELECT er.experience_id FROM experience_regions er
@@ -523,26 +546,55 @@ export async function retireRegions(
     );
   }
 
+  // Whether each region S takes the land of holds the same bricks, read
+  // before anything moves, for the hand placements and the ticks on it.
+  const ticked = new Set(await tickedRegions(tx, ids));
+  const sameOf = new Map<number, boolean>();
+  for (const row of gone.rows) {
+    if ((row.placed.length === 0 && !ticked.has(row.id)) || row.successor === null || !change.landHanded) continue;
+    sameOf.set(row.id, (await tx.query<{ same: boolean }>(
+      'SELECT regions_hold_same_bricks($1, $2) AS same', [row.id, row.successor],
+    )).rows[0].same);
+  }
+  const askedElsewhere = gone.rows.filter((row) => ticked.has(row.id) && !sameOf.get(row.id));
+  const havens = await tickHavens(tx, askedElsewhere.map((row) => row.id), gone.rows[0]?.world_view_id ?? 0);
+  const homeless = askedElsewhere.filter((row) => row.successor === null && !havens.has(row.id));
+  if (homeless.length > 0) {
+    throw createError(
+      `Travellers marked ${homeless.map((row) => row.name).join(', ')} visited, and this change would leave no region `
+      + 'to hold their visits. No other world view holds the same ground, so the change was not made.',
+      409,
+    );
+  }
+
   // Dated by the clock, not by the transaction's start: a placement committed
   // after this edit began and before its lock is moved by it, and its card
   // dates the change after the placement.
-  const recorded = await tx.query<{ id: number; region_id: number }>(`
+  const recorded = await tx.query<{ id: number; region_id: number; division_ids: number[] }>(`
     INSERT INTO region_changes (world_view_id, region_id, region_name, kind, act, successor_region_id, decided_by, decided_at, division_ids)
     SELECT r.world_view_id, r.id, r.name, 'redrawn', $3, s.successor, $4, clock_timestamp(),
            ARRAY(SELECT DISTINCT b.division_id FROM region_bricks(ARRAY[r.id]) b ORDER BY 1)
       FROM unnest($1::int[], $2::int[]) AS s(id, successor)
       JOIN regions r ON r.id = s.id
-    RETURNING id, region_id
+    RETURNING id, region_id, division_ids
   `, [gone.rows.map((row) => row.id), gone.rows.map((row) => row.successor), change.act, change.decidedBy]);
-  const changeOf = new Map(recorded.rows.map((row) => [row.region_id, row.id]));
+  const changeOf = new Map(recorded.rows.map((row) => [row.region_id, row]));
 
   const moves: PlacementMove[] = [];
+  const ticks: TickedRetiring[] = [];
   for (const row of gone.rows) {
+    const recordedChange = changeOf.get(row.id)!;
+    if (ticked.has(row.id)) {
+      ticks.push({
+        regionId: row.id, regionName: row.name, changeId: recordedChange.id, successorId: row.successor,
+        same: sameOf.get(row.id) ?? false, haven: havens.get(row.id) ?? null, divisions: recordedChange.division_ids,
+      });
+    }
     if (row.placed.length === 0 || row.successor === null) continue;
-    const same = change.landHanded
-      ? (await tx.query<{ same: boolean }>('SELECT regions_hold_same_bricks($1, $2) AS same', [row.id, row.successor])).rows[0].same
-      : false;
-    moves.push({ regionId: row.id, regionName: row.name, changeId: changeOf.get(row.id)!, successorId: row.successor, plain: same });
+    moves.push({
+      regionId: row.id, regionName: row.name, changeId: recordedChange.id, successorId: row.successor,
+      plain: sameOf.get(row.id) ?? false,
+    });
   }
   // A place placed by hand in two regions that go to one S keeps one row
   // there, the first moved: the plain move first, so whether it is asked
@@ -571,7 +623,7 @@ export async function retireRegions(
   `, [ids, gained])).rows[0]?.places ?? [];
   const places = [...new Set([...gone.rows.flatMap((row) => [...row.placed, ...row.listed]), ...shrunk])].sort((a, b) => a - b);
   if (places.length > 0) await tx.query('SELECT lock_place_regions($1::int[])', [places]);
-  return { ids, moves, places } as unknown as RetiringRegions;
+  return { ids, moves, ticks, places } as unknown as RetiringRegions;
 }
 
 /**
@@ -591,6 +643,7 @@ export async function retireRegions(
  */
 export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Promise<void> {
   const ids = [...retiring.ids];
+  await moveTicks(tx, await tickMovesOf(tx, retiring.ticks, ids), ids);
   const asked: number[] = [];
   for (const move of retiring.moves) {
     await tx.query(`
@@ -635,6 +688,108 @@ export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Pr
   if (retiring.places.length > 0) {
     await tx.query('SELECT refresh_place_named_regions($1::int[])', [[...retiring.places]]);
   }
+}
+
+/**
+ * Where the ticks on each region an edit deletes go (ADR-0219 decision 6),
+ * read once the edit has moved its children and members, before the
+ * regions are deleted. To S plainly where it still counts the tick: S holds
+ * the same bricks and was handed the land (a single child merged into its
+ * parent), or S is a leaf once the edit is done (a flatten, Tuscany and
+ * Umbria merged into one leaf). Otherwise to the region of another world view
+ * of the same bricks, plainly (the Administrative Toscana when the Wikivoyage
+ * Tuscany goes). Otherwise to S, a lighter tick that asks (Tuscany divided
+ * in three under Central Italy). Where there is no S, to the region of
+ * another view that holds its ground (`retireRegions` refused the edit where
+ * there is none). A region with no bricks never moves plainly: no bricks say
+ * that S is the same ground.
+ */
+async function tickMovesOf(tx: RegionTx, ticked: readonly TickedRetiring[], ids: number[]): Promise<TickMove[]> {
+  const moves: TickMove[] = [];
+  for (const tick of ticked) {
+    const known = { from: tick.regionId, formerName: tick.regionName, changeId: tick.changeId, divisions: tick.divisions };
+    const grounded = tick.divisions.length > 0;
+    if (tick.successorId === null) {
+      const haven = tick.haven!;
+      moves.push({ ...known, to: haven.haven, plain: grounded && (haven.same || haven.counted), counted: haven.counted });
+      continue;
+    }
+    const counted = (await tx.query<{ leaf: boolean }>(
+      'SELECT NOT EXISTS (SELECT 1 FROM regions c WHERE c.parent_region_id = $1 AND NOT c.id = ANY($2::int[])) AS leaf',
+      [tick.successorId, ids],
+    )).rows[0].leaf;
+    if (grounded && (tick.same || counted)) {
+      moves.push({ ...known, to: tick.successorId, plain: true, counted });
+    } else if (tick.haven?.same) {
+      moves.push({ ...known, to: tick.haven.haven, plain: true, counted: tick.haven.counted });
+    } else {
+      moves.push({ ...known, to: tick.successorId, plain: false, counted });
+    }
+  }
+  return moves;
+}
+
+/** A ticked region of a world view about to be deleted, and the region of another view its ticks go to. */
+interface ViewTick { regionId: number; name: string; haven: TickHaven | null }
+
+/**
+ * The regions of the world view `worldViewId` that travellers ticked, each
+ * with the region of another public view its ticks go to when the view is
+ * deleted (`tick_havens()`), none where no other view holds its ground. Read
+ * by the delete's preview, which names the regions that would stop it, and
+ * by the delete itself, which `hold`s the view's regions and their ticks, so
+ * a tick made meanwhile waits and finds its region gone.
+ */
+export async function viewTickHavens(
+  client: Pick<PoolClient, 'query'>, worldViewId: number, hold: boolean,
+): Promise<ViewTick[]> {
+  const regions = await client.query<{ id: number; name: string }>(
+    `SELECT r.id, r.name FROM regions r WHERE r.world_view_id = $1 ORDER BY r.id${hold ? ' FOR UPDATE OF r' : ''}`,
+    [worldViewId],
+  );
+  const ticked = new Set(await tickedRegions(client, regions.rows.map((row) => row.id), hold));
+  const rows = regions.rows.filter((row) => ticked.has(row.id));
+  const havens = await tickHavens(client, rows.map((row) => row.id), worldViewId);
+  return rows.map((row) => ({ regionId: row.id, name: row.name, haven: havens.get(row.id) ?? null }));
+}
+
+/**
+ * Before the world view `worldViewId` is deleted, in the delete's
+ * transaction, its view tree held: move every tick on its regions to the
+ * region of another public view that holds the same ground (ADR-0219
+ * decisions 4 and 6, ADR-0247), plainly where it holds the same bricks or
+ * is a leaf of its view, and otherwise as a lighter tick that keeps the
+ * region's name and is offered the regions under its new one on that ground
+ * (the view's own changes go with it). Refused with 409, having moved
+ * nothing, where a ticked region has no such region: the Wikivoyage Caucasus,
+ * which the Administrative view splits between Europe and Asia.
+ */
+export async function moveViewTicks(tx: RegionTx, worldViewId: number): Promise<void> {
+  await holdWorldViewTree(tx, worldViewId);
+  const ticks = await viewTickHavens(tx, worldViewId, true);
+  const homeless = ticks.filter((tick) => tick.haven === null);
+  if (homeless.length > 0) {
+    const named = homeless.slice(0, 5).map((tick) => tick.name).join(', ');
+    const rest = homeless.length > 5 ? ` and ${(homeless.length - 5).toLocaleString('en')} more` : '';
+    throw createError(
+      `Travellers marked ${named}${rest} visited, and no other world view holds the same ground. `
+      + 'Deleting this world view would lose those visits, so it was not deleted.',
+      409,
+    );
+  }
+  if (ticks.length === 0) return;
+  const bricks = await tx.query<{ region_id: number; divisions: number[] }>(`
+    SELECT b.region_id, array_agg(DISTINCT b.division_id ORDER BY b.division_id) AS divisions
+      FROM region_bricks($1::int[]) b GROUP BY b.region_id
+  `, [ticks.map((tick) => tick.regionId)]);
+  const groundOf = new Map(bricks.rows.map((row) => [row.region_id, row.divisions]));
+  await moveTicks(tx, ticks.map((tick) => {
+    const haven = tick.haven!;
+    return {
+      from: tick.regionId, to: haven.haven, plain: haven.same || haven.counted, counted: haven.counted,
+      formerName: tick.name, changeId: null, divisions: groundOf.get(tick.regionId) ?? [],
+    };
+  }), []);
 }
 
 /**

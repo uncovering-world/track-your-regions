@@ -3377,6 +3377,105 @@
         }
       }
     },
+    "/api/users/me/visited-regions/moved": {
+      "get": {
+        "operationId": "getUsersMeVisitedRegionsMoved",
+        "summary": "List the caller's region ticks that an edit of a world view moved and asks about, with the regions offered",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovedRegionVisits"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me/visited-regions/{regionId}/moved-answer": {
+      "post": {
+        "operationId": "postUsersMeVisitedRegionsByRegionIdMovedAnswer",
+        "summary": "Answer a moved region tick: give the offered regions chosen a visit with its note and trips, or leave it where it is",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovedRegionVisitAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovedRegionVisitAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users/me/visited-regions/{regionId}": {
       "post": {
         "operationId": "postUsersMeVisitedRegionsByRegionId",
@@ -26723,7 +26822,14 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Readers' visits to its regions that go with them."
+            "description": "Readers' visits to its regions, which move to the regions of another world view that hold the same ground."
+          },
+          "visitsWithNowhereToGo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of its regions readers marked visited that no other world view holds; while any is named, the delete is refused."
           },
           "isDefault": {
             "type": "boolean",
@@ -26734,10 +26840,11 @@
           "regionCount",
           "experienceAssignmentCount",
           "userVisitCount",
+          "visitsWithNowhereToGo",
           "isDefault"
         ],
         "additionalProperties": false,
-        "description": "What deleting a world view would destroy, for the admin to read before confirming."
+        "description": "What deleting a world view would destroy or move, for the admin to read before confirming."
       },
       "DescendantMemberGeometries": {
         "type": "object",
@@ -36335,6 +36442,214 @@
           "memberRowId",
           "toRegionId"
         ]
+      },
+      "MovedRegionVisit": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The region the tick is on now: Central Italy."
+          },
+          "regionName": {
+            "type": "string"
+          },
+          "worldViewId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "worldViewName": {
+            "type": "string"
+          },
+          "formerRegionName": {
+            "type": "string",
+            "description": "The region the tick was on before an edit of its world view moved it: Tuscany."
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "act": {
+                    "type": "string",
+                    "enum": [
+                      "deleted",
+                      "merged",
+                      "flattened",
+                      "pruned",
+                      "split",
+                      "gained_children",
+                      "view_replaced",
+                      "closed"
+                    ]
+                  },
+                  "decidedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                },
+                "required": [
+                  "act",
+                  "decidedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The edit that moved it, or null where the world view it was in was deleted."
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The regions now on the ground of the region it was on, which the reader may choose; none where nothing replaced it."
+          },
+          "markedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "month": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "day": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "year",
+                "month",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The tick's trips, newest first."
+          }
+        },
+        "required": [
+          "regionId",
+          "regionName",
+          "worldViewId",
+          "worldViewName",
+          "formerRegionName",
+          "change",
+          "offers",
+          "markedAt",
+          "notes",
+          "trips"
+        ],
+        "additionalProperties": false,
+        "description": "A tick an edit of its world view moved and turned lighter (ADR-0219 decision 6): \"Tuscany was divided in three. Which were you in?\", or \"Tuscany is no longer on this map\"."
+      },
+      "MovedRegionVisitAnswerBody": {
+        "type": "object",
+        "properties": {
+          "regionIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "description": "The offered regions chosen; empty leaves the tick where it is."
+          }
+        },
+        "required": [
+          "regionIds"
+        ]
+      },
+      "MovedRegionVisitAnswered": {
+        "type": "object",
+        "properties": {
+          "ticked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The regions chosen that the answer gave a visit; one already ticked keeps its own."
+          }
+        },
+        "required": [
+          "ticked"
+        ],
+        "additionalProperties": false,
+        "description": "A moved tick answered: it stays where it is, asked no more."
+      },
+      "MovedRegionVisits": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MovedRegionVisit"
+        },
+        "description": "The reader's moved ticks still asked about."
       },
       "MultiLineString": {
         "type": "object",
