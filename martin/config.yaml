@@ -13,10 +13,22 @@
 # Listen address
 listen_addresses: '0.0.0.0:3000'
 
+# The in-memory tile cache, keyed on the request URL. 512 MB for tiles is what
+# Martin 0.14 gave its one cache when nothing set it; 1.x splits the cache by
+# kind and gives tiles half of `size_mb`, and reads `tile_size_mb` only when
+# `size_mb` is set, so both are stated. The other kinds' shares (PMTiles
+# directories, fonts, sprites) hold nothing here, since no such source is
+# served, and an empty cache takes no memory.
+cache:
+  size_mb: 512
+  tile_size_mb: 512
+
 # Database connection
 postgres:
-  # Connection string from environment variable
-  connection_string: ${DATABASE_URL}
+  # Connection string from environment variable. Not named DATABASE_URL:
+  # Martin 1.x still reads that one implicitly when no config is given, and
+  # warns at startup whenever it is set, as a fallback v2 removes.
+  connection_string: ${TILES_DATABASE_URL}
 
   # `functions: true` auto-discovers every compatible function in the
   # database and publishes a tile source for it — this is not a curated

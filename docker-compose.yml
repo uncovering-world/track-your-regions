@@ -230,12 +230,15 @@ services:
       - backend
 
   # Martin Vector Tile Server
-  # Serves MVT tiles directly from PostGIS for fast map rendering
+  # Serves MVT tiles directly from PostGIS for fast map rendering. Pinned by tag
+  # and digest, so the image is the one the tiles were compared on; moving it
+  # follows martin/README.md (the 1.x line's tags carry no "v").
   martin:
-    image: ghcr.io/maplibre/martin:v0.14.2
+    image: ghcr.io/maplibre/martin:1.16.1@sha256:59902019bf9038926ff0c71174237d6852e64c457830a6349abe7090be8818ca
     container_name: ${STACK_NAME:-tyr-ng}-martin
     environment:
-      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-track_regions}
+      # Read by martin/config.yaml; see there why it is not DATABASE_URL.
+      TILES_DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-track_regions}
     ports:
       - "${MARTIN_PORT:-3000}:3000"
     volumes:

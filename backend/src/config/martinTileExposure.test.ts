@@ -25,10 +25,9 @@
  * `YAML.parse()`'s `uniqueKeys` option (on by default; passed explicitly
  * below because this guard's correctness leans on it) rejects a file with a
  * repeated key — e.g. two `auto_publish:` entries — the same way Martin
- * does: Martin (serde_yaml) refuses to start on such a file with `Unable to
- * parse config file /config.yaml: postgres: duplicate entry with key
- * "auto_publish"`, verified by running the real martin:0.14.2 image against
- * this project's database.
+ * does: Martin refuses to start on such a file with `duplicate mapping key:
+ * auto_publish`, verified by running the martin:1.16.1 image docker-compose.yml
+ * pins on a config holding one.
  */
 
 import { describe, it, expect } from 'vitest';
