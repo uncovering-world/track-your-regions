@@ -129,6 +129,23 @@ describe('buildTree', () => {
     expect(wiki.article.mock.calls.map(([title]) => title)).toEqual(['A']);
   });
 
+  it("keeps a region on a section of its parent's page as a leaf there, never following its title (#2879)", async () => {
+    // Hunter lists Greater Newcastle as a section of its own page; a page of
+    // that title exists and is another article, as Kef's disambiguation.
+    const wiki = fakeWiki({
+      Hunter: withRegions('| region1name=[[#Greater Newcastle]]\n| region2name=[[Port Stephens]]'),
+      'Greater Newcastle': withRegions('| region1name=[[Elsewhere]]\n| region2name=[[Nowhere]]'),
+      'Port Stephens': LEAF,
+    });
+    const tree = await buildTree(wiki, 'Hunter', 5, progress) as TreeNode;
+
+    expect(tree.children).toEqual([
+      { name: 'Greater Newcastle', children: [] },
+      expect.objectContaining({ name: 'Port Stephens' }),
+    ]);
+    expect(wiki.article).not.toHaveBeenCalledWith('Greater Newcastle');
+  });
+
   it('handles grouping nodes', async () => {
     const wiki = fakeWiki({
       Root: withRegions('| region1name=Island Group\n| region1items=[[IslandA]], [[IslandB]]'),

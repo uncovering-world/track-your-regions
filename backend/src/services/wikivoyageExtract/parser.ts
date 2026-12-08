@@ -7,6 +7,7 @@
  */
 
 import type { WikiSection, RegionEntry, MapshapeEntry } from './types.js';
+import { readableName } from './htmlEntities.js';
 
 const COMMONS_FILE_URL = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 
@@ -58,22 +59,36 @@ export function findRegionsSection(sections: WikiSection[]): string | null {
 
 // ─── Wikilink extraction ────────────────────────────────────────────────────
 
+/**
+ * The page a wikilink's target names, as a traveller reads it (#2879), or
+ * null for a namespace link ([[File:…]]). A link to a section of the page it
+ * is on names the region by the section's title: [[#Greater Newcastle]] on
+ * Hunter is the region Greater Newcastle (`sectionLink`).
+ */
+function linkedPage(target: string): string | null {
+  const page = readableName(target).replace(/^#\s*/, '');
+  return page === '' || page.includes(':') ? null : page;
+}
+
+/** Whether a name's text is one link to a section of the page it is on, [[#Greater Newcastle]]. */
+function sectionLink(nameText: string): boolean {
+  return /^\[\[\s*#/.test(nameText.trim());
+}
+
 /** Extract ALL [[Target]] wikilinks from text, skipping namespace links */
 export function extractAllWikilinks(text: string): string[] {
   const results: string[] = [];
   for (const m of text.trim().matchAll(WIKILINK_RE_GLOBAL)) {
-    const target = m[1].trim();
-    if (!target.includes(':')) {
-      results.push(target);
-    }
+    const page = linkedPage(m[1]);
+    if (page) results.push(page);
   }
   return results;
 }
 
-/** Extract the first wikilink from text */
+/** Extract the first wikilink from text, null for a namespace link */
 function extractWikilink(text: string): string | null {
   const m = text.trim().match(WIKILINK_RE_SINGLE);
-  return m ? m[1].trim() : null;
+  return m ? linkedPage(m[1]) : null;
 }
 
 // ─── HTML comment stripping ─────────────────────────────────────────────────
@@ -283,15 +298,15 @@ function extractMapshapeTitle(resolved: string): string {
     resolved.match(/title\s*=\s*([^|]{1,500})/i)?.[1] ??
     resolved.match(/name\s*=\s*([^|]{1,500})/i)?.[1];
   if (!raw) return '';
-  // Strip [[Target]] and [[Target|Display]] → Target.
+  // Strip [[Target]] and [[Target|Display]] → Target, then read it as a region name is read (#2879).
   // Bounded repetition to cap backtracking.
-  return raw
+  return readableName(raw
     .trim()
     .replace(
       // eslint-disable-next-line security/detect-unsafe-regex -- bounded character classes ({1,500} and {0,500}) with non-overlapping anchors; no nested quantifiers
       /\[\[([^\]|]{1,500})(?:\|[^\]]{0,500})?\]\]/g,
       '$1',
-    );
+    ));
 }
 
 /** Parse one balanced mapshape body into an entry (or null if unusable). */
@@ -422,10 +437,8 @@ function buildRegionItemsLookup(cleanText: string): Map<string, string[]> {
     const itemsText = m[2];
     const items: string[] = [];
     for (const wl of itemsText.matchAll(WIKILINK_RE_GLOBAL)) {
-      const item = wl[1].trim();
-      if (!item.includes(':')) {
-        items.push(item);
-      }
+      const item = linkedPage(wl[1]);
+      if (item) items.push(item);
     }
     itemsByNum.set(num, items);
   }
@@ -454,7 +467,8 @@ function stripParentheticalAnnotations(nameText: string): string {
 
 /**
  * Clean a plain-text region name: drop `{{templates}}`, bold markers, stray
- * brackets, external links, and bare URLs.
+ * brackets, external links, and bare URLs, and decode its character
+ * references (#2879).
  */
 function cleanPlainTextRegionName(nameText: string): string {
   let link = nameText.replace(/\{\{[^}]{0,500}\}\}/g, ''); // remove {{...}}
@@ -463,7 +477,7 @@ function cleanPlainTextRegionName(nameText: string): string {
   link = link.replace(/\[https?:\/\/\S{1,500}\s+([^\]]{1,500})\]/g, '$1');
   link = link.replace(/'''?|\[\[|\]\]/g, '');
   link = link.replace(/https?:\/\/\S{1,500}/g, '').trim(); // strip bare URLs
-  return link;
+  return readableName(link);
 }
 
 /**
@@ -478,20 +492,21 @@ function buildRegionEntry(
   const coreLinks = extractAllWikilinks(strippedParens);
 
   if (coreLinks.length === 1) {
-    // Single wikilink — normal linked child
-    return { name: coreLinks[0], items, hasLink: true };
+    // Single wikilink — normal linked child; a section of this page is a region on it
+    return { name: coreLinks[0], items, hasLink: true, ...(sectionLink(strippedParens) ? { section: true } : {}) };
   }
   if (coreLinks.length === 2 && /\]\]'s\s*\[\[/.test(strippedParens)) {
     // Possessive pattern: [[A]]'s [[B]] → B is the actual region (A is context)
     return { name: coreLinks[1], items, hasLink: true };
   }
   if (coreLinks.length > 1) {
-    // Multiple wikilinks — emit as unlinked so AI extraction handles it
-    let cleanName = strippedParens.replace(
+    // Multiple wikilinks — emit as unlinked so AI extraction handles it; a
+    // section link, piped or not, reads without its #, as its item does
+    let cleanName = strippedParens.replace(/\[\[\s*#\s*/g, '[[').replace(
       /\[\[([^|\]]{1,500})\|[^\]]{0,500}\]\]/g,
       '$1',
     );
-    cleanName = cleanName.replace(/\[\[|\]\]/g, '').trim();
+    cleanName = readableName(cleanName.replace(/\[\[|\]\]/g, ''));
     return { name: cleanName, items: coreLinks, hasLink: false };
   }
   // Plain text branch
@@ -638,7 +653,7 @@ export function parseBulletLinks(wikitext: string): string[] {
     // Only look for wikilinks before the first dash separator
     const namePart = stripped.split(BULLET_SEPARATOR_RE)[0];
     const link = extractWikilink(namePart);
-    if (link && !link.includes(':') && !seen.has(link)) {
+    if (link && !seen.has(link)) {
       links.push(link);
       seen.add(link);
     }
