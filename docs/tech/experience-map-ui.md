@@ -180,6 +180,28 @@ Only the newest tick keeps a line; an untick closes it, and so does a change of 
 it is read out once when the line opens or changes; every choice is a button, held by
 `useVisitWritePending()` while a visit write is on its way, and no focus moves.
 
+### A tick the server refuses
+
+A tick or an untick the server refuses opens no line: it says why in a snackbar at the foot of the
+screen, in Map mode and Discover alike, and the box stays as it was (#2856). The tick and untick
+writes of `useVisitedExperiences`, `usePinVisits` and `useViewedTreasures` keep the refusal in their
+`onError` for the traveller who made it (`refusedVisit` in `visitRefusals.ts`); `useVisitedRegions`
+rolls its optimistic tick back first and then keeps it (`noteRefusedVisit`). `VisitRefusedSnackbar`,
+mounted once in the shell (`App.tsx`), draws it through `EditRefusedSnackbar` until it is dismissed
+or the next visit write starts. A trip's date is not among these: a refused date is said in the date
+line or the trips section itself. The words are the server's where it wrote them for the traveller,
+a 409: "Old St. Peter's Basilica was demolished in 1505. No visit can be recorded before 1900.",
+"This region is not on the map yet, so it cannot be marked visited." A 404 on a work, one a curator
+took off the list while the page was open, says "This work is no longer offered, so your visits were
+not changed. Reload the page to see the list as it is now.", and on a place the same of the place.
+On a region it says "This region is no longer in this world view, so your visits were not changed.
+Reload the page to see it as it is now." A failure with no answer, or a server error, may come after
+the write was made, so it says only "Saving this could not be confirmed. Reload the page to see your
+visits as they are now." (`refusalWords`). A write the server answered 401, whose session could
+then not be renewed, was refused unread and not sent again, and says so in the words `apiFetch` gives it: "Your session could not be renewed just now, so
+nothing was done. Try again in a moment." It is kept for the sign-in that made it: another traveller
+signed in after it never reads it, nor does the same traveller once they signed out and in again.
+
 ### Lifecycle and what the map draws
 
 The markers draw what stands and is listed today, as the list does: offering somewhere
