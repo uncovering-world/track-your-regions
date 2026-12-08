@@ -11,6 +11,7 @@ import { DiscoverPage } from './components/discover/DiscoverPage';
 import { AuthCallbackHandler, VerifyEmailPage } from './components/auth';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
 import { ChunkBoundary } from './components/shared/ChunkBoundary';
+import { VisitRefusedSnackbar } from './components/shared/VisitRefusedSnackbar';
 import { lazyChunk } from './utils/lazyChunk';
 import { NavigationProvider } from './hooks/useNavigation';
 import { AuthProvider, useAuth } from './hooks/useAuth';
@@ -227,6 +228,8 @@ function ThemedApp() {
               <Route path="/review" element={<CurationReview />} />
               <Route path="/*" element={<MainContent />} />
             </Routes>
+            {/* A tick the server refused, said on whichever screen made it (#2856). */}
+            <VisitRefusedSnackbar />
           </NavigationProvider>
           </ReadingLanguagesProvider>
         </MapsAppProvider>

@@ -4,7 +4,8 @@
  *
  * A region's tick and untick are visit writes as a place's are (#2653): they
  * carry the visit-write key, a tick offers a date under the region's row and
- * an untick that removed trips offers its Undo (`visitRemovals.ts`).
+ * an untick that removed trips offers its Undo (`visitRemovals.ts`), and a
+ * refused one is rolled back and says why (`visitRefusals.ts`).
  *
  * The read answers every region the reader's visits paint, counted or
  * somewhere in (ADR-0219 decision 9); a region is ticked where the reader's
@@ -23,6 +24,7 @@ import {
 import { useAuth } from './useAuth';
 import { queryKeys } from '../api/queryKeys';
 import { noteRemovedVisits, noteTicked, regionRowKey, writeOrigin } from '../components/shared/visitRemovals';
+import { noteRefusedVisit } from '../components/shared/visitRefusals';
 
 /**
  * A region's state as the hook holds it: the server's row, or a tick's
@@ -111,11 +113,13 @@ export function useVisitedRegions(worldViewId: number | undefined) {
       if (answer.marked) noteTicked(regionRowKey(lineUnder ?? regionId), answer.marked.ticked, queryClient, context?.origin);
       if (answer.unmarked) noteRemovedVisits(answer.unmarked.removed, queryClient, context?.origin);
     },
-    // If mutation fails, rollback
-    onError: (_err, _vars, context) => {
+    // A refused tick or untick is rolled back, and says why (#2856): a region
+    // not on the map yet, in the server's words.
+    onError: (error, _vars, context) => {
       if (context?.previousVisited) {
         queryClient.setQueryData(queryKey, context.previousVisited);
       }
+      noteRefusedVisit(error, 'region', context?.origin);
     },
     // Always refetch after error or success
     onSettled: () => {

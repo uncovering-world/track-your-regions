@@ -13,6 +13,7 @@ interface EditRefusedSnackbarProps {
  * dismiss or prune that would leave a traveller's visit or a hand placement
  * with nowhere to go is refused with 409, and without this the World View
  * Editor and the import review would simply leave the region where it was.
+ * A refused tick is said through it too (`VisitRefusedSnackbar`, #2856).
  */
 export function EditRefusedSnackbar({ error, lead, onClose }: EditRefusedSnackbarProps) {
   return (
