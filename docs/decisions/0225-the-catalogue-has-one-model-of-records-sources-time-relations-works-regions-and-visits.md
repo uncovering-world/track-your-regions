@@ -3,7 +3,7 @@
 **Date:** 2026-11-18
 **Status:** Accepted — by the session that owns queue #2458, to which the maintainer delegated the acceptance on 2026-11-17 ([#2458, 21:21Z](https://github.com/uncovering-world/track-your-regions/issues/2458#issuecomment-6961352212): "the model document (#2634) is the session's to build, verify by several independent reviews and accept; no page for the maintainer and no further questions"); decisions 1 and 2 narrowed by [ADR-0226](0226-the-catalogues-target-model-is-a-reference-map-adopted-area-by-area.md); decision 39 narrowed by [ADR-0247](0247-a-world-views-deletion-moves-its-region-ticks-and-is-refused-only-where-one-has-nowhere-to-go.md)
 **Issue:** [#2634](https://github.com/uncovering-world/track-your-regions/issues/2634), queue #2458
-**Built by:** #2634, #2124, #2125, #2126, #2127, #1719, #2128, #2584, #2585, #2008, #2009, #768, #1169, #2135, #2594, #1171, #2580, #2631, #1948, #1676, #2581, #2582, #2583, #2577, #2578, #2579, #2116, #2129, #2132, #2131, #586, #1907, #2015, #584, #2633
+**Built by:** #2634, #2124, #2125, #2126, #2127, #1719, #2128, #2584, #2585, #2008, #2009, #768, #1169, #2135, #2594, #1171, #2580, #2631, #1948, #1676, #2581, #2582, #2583, #2577, #2578, #2579, #2116, #2129, #2132, #2131, #586, #1907, #2015, #584, #2633, #1887, #2890, #2891, #2892, #2893
 **Narrows:** [ADR-0022](0022-locations-are-marked-not-deleted.md) decisions 1 to 3 (a point's `missing_since`: the points retire, and a part's record carries it);
 [ADR-0023](0023-works-first-museum-selection.md) decision 2 (no place carries the Iconic badge);
 [ADR-0024](0024-a-category-may-refuse-what-the-source-still-lists.md) decisions 1 and 5 (`admission_reason` is a code with its evidence; no place badge; `curated_fields` is a list of words);
