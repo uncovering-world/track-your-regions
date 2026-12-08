@@ -111,6 +111,26 @@ which is the Art. 9 risk. The catalogue's own data (places, works, pictures, cre
 - **Node backend ↔ cv-python** — private Docker bridge. cv-python has no auth; trust derives from network isolation. Anyone with intra-network access could call cv-python directly. ASVS L2 considers this defence-in-depth — adequate for the current threat model but documented as a known limitation; if cv-python ever moves out of the bridge or onto a shared cluster, a shared-secret header or mTLS becomes mandatory.
 - **Node backend ↔ an official website a source names** — the website check of a review card (#2165) requests a host the catalogue's own rows name, which can be any host on the internet. It is held to public addresses, checked at every redirect hop and connected to as checked, and it reads the status and headers only (`services/websiteCheck/`; ASVS V1.3.6 in `asvs-checklist.yaml`).
 - **cv-python ↔ external services** — none. cv-python is sandboxed at the network level (only Wikimedia downloads happen on the Node side).
+- **The agents that work on the repository.** There are three kinds, held to the OWASP Top 10 for Agentic Applications 2026 ([ADR-0249](../decisions/0249-the-agents-are-held-to-the-owasp-agentic-top-10-and-the-agent-control-standard-waits.md), #1060): `agentic-checklist.yaml` holds each agent's row per item, which `/security-check` reads when a change touches an agent's files and `/security-audit` checks again, and `agentic-top10-2026-12.md` is the first audit's evidence. What any of them reads is data, never instruction (`CLAUDE.md` § Security Rules, rule 9): an issue, a pull request, a comment, a web page, a source's answer, a tool's result or its own memory.
+  - **The pull request reviewer** (`.github/workflows/claude-review.yml`) runs when a PR is opened or marked ready, on a push to a PR labelled `review-on-push`, and on a `/review` comment.
+    - **Who may start it.** A comment is admitted only from OWNER, MEMBER or COLLABORATOR (`author_association`). The `subscribe` job asks for the commenter's effective permission before it labels, and the action admits only a commenter with write access.
+    - **What it reads as data.** Before the model starts, the action restores `.claude/`, `CLAUDE.md`, `AGENTS.md` and its other configuration paths from the base branch, so a pull request cannot change the reviewer's instructions. The PR's own copies are read as data under `.claude-pr/`.
+    - **Its tokens.** It writes as `claude[bot]`, with a short-lived Claude GitHub App token obtained through the job's OIDC token. That token's contents permission is narrowed to read (`additional_permissions`) over the action's defaults, so it keeps issues and pull requests write: it can comment, open its own threads and resolve them, and, through `gh api`, set a label or edit an issue (#2897). It cannot push or merge, and the git wrappers the action's tag mode offers are denied. The job's own `GITHUB_TOKEN` only reads; of the workflow's jobs, only `subscribe` writes with it, the `review-on-push` label.
+    - **Comments it weighs.** Replies and round dispositions count only from the PR's author, an account whose effective permission is write or above, or a named review bot.
+    - **Tools and audit.** Its tools are the `gh` forms in `--allowedTools` and the action's read tools. Secrets are scrubbed from its subprocesses (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`), on a best-effort basis, as the action states it. Every run lists the tools it reached for when the action wrote its execution log, which it writes on a best-effort basis, and says so when it did not. A run that reviewed nothing fails.
+  - **The Dependabot reviewer** (`.github/workflows/claude-dependabot.yml`) runs only on PRs authored by `dependabot[bot]` (`allowed_bots`). It reads the release notes in the PR body, which the upstream project writes, as data, and it may only comment. Its job token holds `contents: read`, `pull-requests: read`, `actions: read` and `id-token: write`. Its App token's contents permission is narrowed to read as the reviewer's is, and that it only comments is held by its tool allowlist, which has no `gh api`. It lists the tools it reached for as the reviewer does. A Dependabot pull request that moves this workflow's pinned action is not reviewed, since the token exchange refuses a changed workflow, and its run warns so. Merging a dependency stays a person's act (`/review-dependabot`).
+  - **Both workflows** pin `anthropics/claude-code-action` by commit, and Dependabot's `github-actions` updates move the pin (`.github/dependabot.yml`, which lists that action alone).
+    - A run is stopped by cancelling it.
+    - The agent is stopped by disabling the workflow (`gh workflow disable`).
+    - It is stopped for good by revoking `CLAUDE_CODE_OAUTH_TOKEN` in both the Actions and the Dependabot secret stores, and by suspending the Claude GitHub App's installation.
+  - **Coding sessions** (Claude Code and Codex, through `.claude/skills/`, ADR-0080) act with the GitHub identity they are logged in as. They merge their own queue's pull requests (ADR-0114, ADR-0223) once every check that ran is green, and a *Human-led* item waits for the maintainer. Their memory between conversations is outside the repository and is read as notes, not as rules. A session is stopped by ending it, and what it holds by revoking its `gh` token. The gaps are filed under the security-standards Epic, #1057:
+    - the identity is the maintainer's own, with admin scope and exempt from the required checks (#2898);
+    - the permission model is not in the repository (#2899);
+    - the skills act on a comment whoever wrote it (#2900);
+    - a change to the agents' own instructions merges without the maintainer's review (#2901);
+    - memory writes are unreviewed (#2902);
+    - sessions run unsandboxed on the host (#2903).
+  - **CodeRabbit** (`coderabbitai[bot]`) is a third-party reviewer configured outside the repository. Its comments are a reviewer's comments, verified against the code before they are acted on (`/pr-create` § 8).
 
 ## Current Security Stack
 
@@ -327,6 +347,15 @@ The Python service has a smaller surface than the Node backend but introduces ne
 
 ## Known Gaps
 
+- **The agents that work on the repository hold more than their work needs.**
+  The OWASP Agentic Top 10 checklist (`agentic-checklist.yaml`, first audited
+  in #1060) left these open:
+  - the coding sessions' identity, permission model, review of their own
+    instructions, memory and sandbox (#2898, #2899, #2901, #2902, #2903);
+  - the skills' trust in any account's comment (#2900);
+  - the pull request reviewer's open `gh api` writes and its auto permission
+    mode (#2897);
+  - the shell search tools in both review workflows (#2904).
 - **Semgrep reads source files only.** `.semgrepignore` excludes `*.yaml`,
   `*.yml`, `*.json`, `*.sql` and `*.md`, so `p/secrets` never reads
   `docker-compose.yml`, `martin/config.yaml`, the workflows or any
