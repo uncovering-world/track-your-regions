@@ -97,11 +97,20 @@ export function leafCountSql(place: string): string {
  * count against: the Town Hall and Roland on the Marketplace of Bremen,
  * holding the Roland, is visited with it and reads no "1 of 1". Nor does a
  * work cast more than once (`castGroupSql`).
+ *
+ * The component is one of a site in the whole's own line (#2860): the whole
+ * itself, a site under it, or a site above it, as Fujisan is above Oshino
+ * Hakkai. A component of an unrelated site under a claimed part lists nothing:
+ * the Old Town of Regensburg holding the Danube Limes' fortress there, a part
+ * a statement claims, reads no "1 of 1".
  */
 export function listedWholeSql(place: string): string {
   return `EXISTS (SELECT 1 FROM whole_leaves lw_wl
                    JOIN experience_parts lw_p ON lw_p.part_id = lw_wl.leaf_id AND lw_p.reason = 'component'
-                  WHERE lw_wl.whole_id = ${place})`;
+                  WHERE lw_wl.whole_id = ${place}
+                    AND (lw_p.whole_id = ${place}
+                         OR lw_p.whole_id IN (SELECT place_ancestors(ARRAY[${place}]))
+                         OR ${place} IN (SELECT place_ancestors(ARRAY[lw_p.whole_id]))))`;
 }
 
 /**
