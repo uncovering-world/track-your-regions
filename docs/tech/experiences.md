@@ -341,25 +341,47 @@ refusals or in the facts any verdict reads.
 - An item that is a designation of ground has no beginning (#2850): its inception, opening or
   start time is the day the ground was declared, not the day it began to stand. Such an item has
   a class under *protected area*, *group of protected areas*, *natural heritage*, *cultural
-  landscape* or *World Heritage Site* (`DESIGNATION_ROOTS` in `places/lifetime.ts`), and no class
-  of its own outside those trees under *built structure* (`BUILT_ROOT`, asked of its classes by
-  `fetchRootsOfClasses`, never by walking that tree). The Historic Sanctuary of Machu Picchu
-  (1981), Grand Canyon National Park (1919), Gros Morne National Park (2005) and the Upper Middle
-  Rhine Valley (a start time of 2002) report no standing period; an end or a gap is read as on any
-  place. A building keeps its beginning, a building listed as a site of its own among them: the
-  Sydney Opera House (1973), the Centennial Hall in Wrocław (1911), and the Church of the Ascension
-  in Kolomenskoye (1528), whose item names *World Heritage Site* as a class beside *architectural
-  landmark*. The Lincoln Memorial, a *National Memorial of the United States* and a *memorial*,
-  keeps 1922; the Jefferson Memorial, whose item names only the first, reports no beginning, so no
-  trip to it is refused for its date. The classes leave two cases as they were: an item that names
-  no designation, as the English Lake District's 1951 (a mountain range, a region) and the Danube
-  Delta's 1991 (a river delta); and a United States national monument, whose item names *national
-  monument* (Q893745), a designated structure, beside its designation, so Devils Tower still
-  begins in 1906. A designation's later dates are still read as the place's, as #2850 asks: a
-  dissolution (`P576`) or a re-designation after it would make a gap or an end. None of the items
-  the rule reaches states one on 2026-12-07. A beginning a run wrote before the rule is taken
-  off by the gate below, as any period the source no longer reports: written under a trusted
-  source or on a place no reader sees, and asked on a place a reader sees under a gated one.
+  landscape*, *World Heritage Site* or *national monument* (`DESIGNATION_ROOTS` in
+  `places/lifetime.ts`), and no class of its own outside those trees under *built structure*
+  (`BUILT_ROOT`, asked of its classes by `fetchRootsOfClasses`, never by walking that tree). The
+  Historic Sanctuary of Machu Picchu (1981), Grand Canyon National Park (1919), Gros Morne
+  National Park (2005) and the Upper Middle Rhine Valley (a start time of 2002) report no standing
+  period; an end or a gap is read as on any place. *National monument* (Q893745) is an instance of
+  *heritage designation*, a nation's listing (#2855): Devils Tower, a *National Monument of the
+  United States* and a *national monument* proclaimed on 24 September 1906, reports no beginning,
+  so a trip to it in 1902 is not refused. A building keeps its beginning, a building listed as a
+  site of its own among them: the Sydney Opera House (1973), the Centennial Hall in Wrocław
+  (1911), and the Church of the Ascension in Kolomenskoye (1528), whose item names *World Heritage
+  Site* as a class beside *architectural landmark*. The Lincoln Memorial, a *National Memorial of
+  the United States* and a *memorial*, keeps 1922.
+- A designation's class that is a built structure's too, as *National Memorial of the United
+  States* and *national monument* are, keeps the beginning of an item that names who made it: an
+  architect (`P84`), a creator (`P170`) or a designer (`P287`, `MAKER_PROPERTIES` in
+  `subset/standing.ts`, read as the standing facts' `made`) (#2855). The Jefferson Memorial, whose
+  item names only that class and John Russell Pope as its architect, stands from 1943, and the
+  United States Air Force Memorial, designed by James Ingo Freed, from 14 October 2006; the
+  Coronado National Memorial, ground set aside in 1952, names nobody and reports no beginning.
+  Surtsey is the one place kept by name (`FORMED_ON_ITS_INCEPTION`): an island and a protected
+  area whose inception is the day it rose from the sea, 14 November 1963. No class or statement
+  tells it from Coiba, an island and a national park whose 1992 is the park's.
+- A beginning on the day of a listing is the listing's (#2855): an item that is no built structure
+  and states its beginning on the day one of its designations started (`designatedSince`, as
+  precisely as the coarser of the two is stated) reports no beginning. The Danube Delta's inception
+  and its World Heritage listing are both 1991; so are Jungfrau-Aletsch's 2001, Altamira's 1985,
+  Bosra's 1980 and the Jewish-Medieval Heritage of Erfurt's 2023. A built structure keeps its
+  beginning whatever day it was listed: the Vietnam Veterans Memorial was dedicated and listed on
+  13 November 1982.
+- What the rules leave as it was, on the development catalogue on 2026-12-08: the English Lake
+  District's 1951 and the Old Town of Lviv's 1975, each the date of a designation the item does not
+  state (a national park, a historical reserve); Sítio Roberto Burle Marx's 1995, on a *botanical
+  garden*, a built structure; and the United States national monuments whose item also names a
+  built class of its own, which read as what was built, such as Gila Cliff Dwellings (a *cliff
+  dwelling*, 1907), Aztec Ruins (a *house*, 1923) and Fort Matanzas (a *fort*, 1924). A designation's later
+  dates are still read as the place's, as #2850 asks: a dissolution (`P576`) or a re-designation
+  after it would make a gap or an end. None of the items the rule reaches states one on
+  2026-12-07. A beginning a run wrote before the rule is taken off by the gate below, as any
+  period the source no longer reports: written under a trusted source or on a place no reader
+  sees, and asked on a place a reader sees under a gated one.
 - A gap is an end the place outlived and the first start wholly after it (`gapsOf`): the
   Cathedral of Christ the Saviour in Moscow, opened in 1883 and blown up on 5 December 1931,
   states an inception of 19 August 2000, and reads as two standing periods, 1883 → 5 December
