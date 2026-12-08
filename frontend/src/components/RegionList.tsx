@@ -23,6 +23,10 @@ import { LoadingSpinner } from './shared/LoadingSpinner';
 import { MovedVisitCards } from './MovedVisitCards';
 import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
+import { regionVisitCount, regionVisitWords } from './shared/visitWords';
+import { RegionNarrowLine } from './RegionNarrowLine';
+import { useVisitWritePending } from '../hooks/useVisitedExperiences';
+import type { RegionVisitHow } from '@tyr/shared/visits';
 import type { AdministrativeDivision, Region } from '../types';
 import type { WorldView } from '../api/worldViews';
 import { queryKeys } from '../api/queryKeys';
@@ -137,7 +141,12 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
 interface RegionRowProps {
   region: Region;
   placement: RowPlacement & { index: number };
+  /** The traveller's own tick is on it. */
   visited: boolean;
+  /** How the traveller's visits paint it, ticked or not: counted, somewhere in it, or null. */
+  how: RegionVisitHow | null;
+  /** Their tick waits to be narrowed, and the row asks where (`RegionNarrowLine`); null where it does not. */
+  narrow: React.ReactNode;
   /** The traveller's trips in the region are open under its row. */
   tripsOpen: boolean;
   onClick: (region: Region) => void;
@@ -148,8 +157,10 @@ interface RegionRowProps {
   measure: (element: Element | null) => void;
 }
 
-function regionRowBackground(visited: boolean, isHovered: boolean): string {
-  if (visited) return 'rgba(76, 175, 80, 0.1)';
+/** A counted region's row is tinted as its fill is on the map, one visited somewhere in lighter. */
+function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean): string {
+  if (how === 'counted') return 'rgba(76, 175, 80, 0.14)';
+  if (how === 'somewhere') return 'rgba(76, 175, 80, 0.05)';
   return isHovered ? 'action.hover' : 'transparent';
 }
 
@@ -160,7 +171,7 @@ function regionRowBackground(visited: boolean, isHovered: boolean): string {
  * date line a tick opens, the row growing to hold them.
  */
 function RegionRow({
-  region, placement, visited, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+  region, placement, visited, how, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -178,7 +189,7 @@ function RegionRow({
         selected={isHovered}
         sx={{
           height: `${ROW_HEIGHT}px`,
-          backgroundColor: regionRowBackground(visited, isHovered),
+          backgroundColor: regionRowBackground(how, isHovered),
           borderLeft: `4px solid ${region.color || '#3388ff'}`,
         }}
       >
@@ -187,10 +198,15 @@ function RegionRow({
         </ListItemIcon>
         <ListItemText
           primary={region.name}
+          // Where the traveller was, in words, so the tint needs no legend:
+          // "Visited", or "Somewhere in France" while they have not said where.
+          secondary={regionVisitWords(how, region.name)}
           primaryTypographyProps={{
             noWrap: true,
             sx: { fontSize: '0.9rem' },
           }}
+          secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
+          sx={{ my: 0 }}
         />
         {visited && (
           <Tooltip title="Your trips">
@@ -229,6 +245,7 @@ function RegionRow({
         )}
       </ListItemButton>
       <Box sx={{ px: 2 }}>
+        {narrow}
         <LazyVisitDateLine at={regionRowKey(region.id)} />
         {visited && tripsOpen && <LazyTripsSection visitOf={{ of: 'region', id: region.id }} />}
       </Box>
@@ -265,9 +282,10 @@ export function RegionList() {
   const { setHoveredRegionId } = useRegionHoverActions();
 
   // Visited regions tracking (only for custom world views)
-  const { isVisited, toggleVisited } = useVisitedRegions(
+  const { isVisited, howOf, waits, toggleVisited, narrowTo, canToggle } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
+  const visitWritePending = useVisitWritePending();
   // The one region whose trips are open under its row.
   const [tripsOf, setTripsOf] = useState<number | null>(null);
   const toggleTrips = useCallback((regionId: number) => {
@@ -366,6 +384,13 @@ export function RegionList() {
   return (
     <>
       {moved}
+      {/* What the traveller has been to of the level on screen (ADR-0219
+          decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
+      {isCustomWorldView && canToggle && (
+        <Typography variant="body2" color="text.secondary" sx={{ px: 0.5, pb: 0.5 }}>
+          {regionVisitCount(regions.map(region => howOf(region.id)))}
+        </Typography>
+      )}
       <Paper
         ref={parentRef}
         sx={{
@@ -391,6 +416,15 @@ export function RegionList() {
                   region={region}
                   placement={virtualRow}
                   visited={isVisited(region.id)}
+                  how={howOf(region.id)}
+                  narrow={waits(region.id) && (
+                    <RegionNarrowLine
+                      region={region}
+                      readsVisited={id => howOf(id) !== null}
+                      disabled={visitWritePending}
+                      onPick={(regionId) => narrowTo(region.id, regionId)}
+                    />
+                  )}
                   tripsOpen={tripsOf === region.id}
                   onClick={handleRegionClick}
                   onHoverChange={setHoveredRegionId}

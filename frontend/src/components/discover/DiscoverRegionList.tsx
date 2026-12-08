@@ -24,6 +24,8 @@ import { kindColor, shortKindName } from '../../utils/kindColors';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { EmptyState } from '../shared/EmptyState';
 import { VirtualRow } from '../shared/VirtualRow';
+import { regionVisitWords } from '../shared/visitWords';
+import type { RegionVisitHow } from '@tyr/shared/visits';
 
 /** A row's height with its pills beside the name; a row whose pills wrap grows from it. */
 const ROW_MIN_HEIGHT = 48;
@@ -46,7 +48,18 @@ interface DiscoverRegionListProps {
   onAddExperience?: (regionId: number, regionName: string) => void;
   /** Predicate to check if the curator can add to a specific region. If not provided, all regions are allowed. */
   canAddToRegion?: (regionId: number) => boolean;
+  /**
+   * How the reader's visits paint a region, as Map mode's list and map read it
+   * (ADR-0219 decision 9): counted, somewhere in it, or null. Absent signed out.
+   */
+  howOf?: (regionId: number) => RegionVisitHow | null;
 }
+
+/** A counted region's row is tinted as Map mode's is, one visited somewhere in lighter. */
+const VISIT_TINT: Record<RegionVisitHow, string> = {
+  counted: 'rgba(76, 175, 80, 0.14)',
+  somewhere: 'rgba(76, 175, 80, 0.05)',
+};
 
 export function DiscoverRegionList({
   regions,
@@ -56,6 +69,7 @@ export function DiscoverRegionList({
   onKindClick,
   onAddExperience,
   canAddToRegion,
+  howOf,
 }: DiscoverRegionListProps) {
   const parentRef = useRef<HTMLDivElement>(null);
 
@@ -97,6 +111,8 @@ export function DiscoverRegionList({
         {virtualizer.getVirtualItems().map((virtualRow) => {
           const region = regions[virtualRow.index];
           const hasChildren = region.has_subregions;
+          const how = howOf?.(region.region_id) ?? null;
+          const visitWords = regionVisitWords(how, region.region_name);
 
           // Sorted source entries (by display_priority)
           const sortedKindEntries = Object.entries(region.kind_counts)
@@ -128,6 +144,7 @@ export function DiscoverRegionList({
                   borderColor: 'divider',
                   borderLeft: '3px solid',
                   borderLeftColor: region.region_color || 'primary.main',
+                  bgcolor: how ? VISIT_TINT[how] : undefined,
                   transition: 'background-color 0.1s ease',
                   '&:hover': { bgcolor: 'action.hover' },
                 }}
@@ -151,17 +168,25 @@ export function DiscoverRegionList({
                   ) : (
                     <PlaceIcon sx={{ fontSize: 18, color: 'action.active', flexShrink: 0 }} />
                   )}
-                  <Typography
-                    variant="body2"
-                    noWrap
-                    sx={{
-                      fontWeight: 500,
-                      fontSize: '0.85rem',
-                      '&:hover': hasChildren ? { textDecoration: 'underline' } : {},
-                    }}
-                  >
-                    {region.region_name}
-                  </Typography>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography
+                      variant="body2"
+                      noWrap
+                      sx={{
+                        fontWeight: 500,
+                        fontSize: '0.85rem',
+                        '&:hover': hasChildren ? { textDecoration: 'underline' } : {},
+                      }}
+                    >
+                      {region.region_name}
+                    </Typography>
+                    {/* Where the reader was, in Map mode's words: "Visited", "Somewhere in France". */}
+                    {visitWords && (
+                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', lineHeight: 1.3 }}>
+                        {visitWords}
+                      </Typography>
+                    )}
+                  </Box>
                   {hasChildren && (
                     <ChevronRightIcon sx={{ fontSize: 16, color: 'action.active', flexShrink: 0 }} />
                   )}
