@@ -335,6 +335,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0246](0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md) | A no to lying within is a pair's answer, and a claimed part is counted by no list | Accepted | 2026-12-07 |
 | [0247](0247-a-world-views-deletion-moves-its-region-ticks-and-is-refused-only-where-one-has-nowhere-to-go.md) | A world view's deletion moves its region ticks, and is refused only where one has nowhere to go | Accepted | 2026-12-08 |
 | [0248](0248-a-world-view-taken-from-wikivoyage-credits-its-contributors-beside-it-and-is-offered-under-cc-by-sa.md) | A world view taken from Wikivoyage credits its contributors beside it and is offered under CC BY-SA | Accepted | 2026-12-08 |
+| [0249](0249-the-agents-are-held-to-the-owasp-agentic-top-10-and-the-agent-control-standard-waits.md) | The agents are held to the OWASP Agentic Top 10, and the Agent Control Standard waits | Accepted | 2026-12-08 |
 | [0250](0250-a-confirmed-series-is-marked-by-its-curators-pinned-none-and-the-series-question-records-only-the-question.md) | A confirmed series is marked by its curator's pinned none, and the series question records only the question | Accepted | 2026-12-09 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
