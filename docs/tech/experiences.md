@@ -111,7 +111,7 @@ The inventory this section held — every reader of `category_id` on both stacks
 - `experiences`: the place (`location`, optional `boundary`, the curator's claims, whether its sources still list it as a derivation of its memberships)
 - `experience_kinds`: what a traveller browses by (ADR-0045 decision 1); five rows under the sources' ids
 - `source_records`: a place's membership in a kind (ADR-0045 decision 4, #822) — the source that brought it, the admission verdict and its reason, the tier, the curator's pins on the admission, and the gate state of the arrival
-- `place_periods` and `record_periods`: a place's time as periods, and each source's view of it (§ A place's periods)
+- `place_periods`, `record_periods` and `record_period_questions`: a place's time as periods, each source's view of it, and the questions a run raised about a view (§ A place's periods)
 - `experience_regions`: the regions a place is in, its parts included, one row per region (`assignment_type = auto | manual`; `listing`, whether a reader finds it there, ADR-0197)
 - `user_visits`: a traveller's visits, on a place, a work or a region, with their trips in `user_visit_trips` (`db/init/12-visits.sql`, § User visits)
 - `experience_sync_logs`: sync audit log by source (`source_id`)
@@ -131,7 +131,9 @@ order:
 
 Only the end of the place's standing says the place is gone; the end of a use never does. Each
 source's view of the same periods is in `record_periods`, keyed by its record, as its view of the
-name and the picture is its `reported_*` columns (ADR-0084).
+name and the picture is its `reported_*` columns (ADR-0084). The question a run raised about one
+list of that view is a row of its own in `record_period_questions`, keyed by the record and the
+list (#2865), so a list the source no longer reports at all is asked too.
 
 **A date.** Each end of a period is a date (`from_*`, `until_*`), or is not known (no year). A date
 is not a Postgres `date`, which stops at 4713 BC. It is a year with a month and a day where
@@ -485,9 +487,12 @@ third:
   told the same way where the place says how it ended, and leaves the place standing or not as it
   was. The cathedral held as "1883 → open" and reported as "1883 → 1931, 2000 → open" is one;
 - any other difference on a place a reader sees, under a gated source, is held back and asked:
-  not written, its record keeps the view it reports and marks the list asked (`asked_at`), which
-  the held-period card reads. A view that drops a held date, moves 1883 to 1881 or tells an end
-  another way is one;
+  not written, its record keeps the view it reports and the list is marked asked
+  (`record_period_questions.asked_at`), which the held-period card reads, and the run counts the
+  place as held. A view that drops a held date, moves 1883 to 1881 or tells an end another way is
+  one, and so is a view emptied of the list: the Historic Sanctuary of Machu Picchu, held as
+  standing since 1981, a designation's year, which its source no longer reads as a beginning, is
+  asked against no date (#2865);
 - the end of the last standing period, the place's or a membership's, is never a fill, since it
   takes the place off today's lists: it is asked on a place a reader sees whatever the source,
   since three of six museum end dates read on 2026-11-17 dated the prison or the station the museum
@@ -577,7 +582,7 @@ gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experience
 list as it stands, as the source's and decided by the curator, or, with the curator's own day or
 word, as the curator's, and unmarks it (a day that leaves the list out of order is a 400, as on
 `/:id/standing`); a no keeps what readers see and marks the list refused
-(`refused_at`), which a run clears once the source reports another view. Each answer gives its
+(`record_period_questions.refused_at`), which a run clears once the source reports another view. Each answer gives its
 reason from its own list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`) and is
 logged as `held_period_answered`. A batch answer is refused: the day and the word are read off
 each card.
@@ -2691,8 +2696,12 @@ card, so the unit is on screen: Held 1,272 is 1,272 sites, Conflicts 3 is three 
 counter stays claims-only — nobody has claimed a held field — so the two never share a field, and
 a row carrying both a claim and a hold is counted in both. The
 increment and the changeset row's `held` word come from one predicate, `wasHeld` in
-`itemOutcome.ts`: the row was not created and carries a held field (`heldFields`) or held contents
-(`contentsHeld`: a field of a point or a work readers can see, ADR-0037). `computeChangeSet` files
+`itemOutcome.ts`: the row was not created and carries a held field (`heldFields`), held contents
+(`contentsHeld`: a field of a point or a work readers can see, ADR-0037) or a list of the place's
+periods the gate held back (`periodsAsked`, #2865), which is not filed among `heldFields`, since the
+held-period card asks it from the record. A held row with no field and no contents, whose only
+hold is such a list, is named in the run report as dates waiting for a curator (`ChangeRow` in
+`SyncChangeList.tsx`); a row that holds a list beside a field shows only the field. `computeChangeSet` files
 a held row's unclaimed diffs that do not pass the gate under `heldFields`; one that passes (a date
 filled where the place held none, a credit re-read for the same file) is written and filed under
 `changedFields`, which makes the row's own bucket `updated`. So since #1719 `total_held` is no
