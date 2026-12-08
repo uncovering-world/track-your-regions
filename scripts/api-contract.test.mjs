@@ -139,6 +139,10 @@ describe('the API contract lane', () => {
   });
 
   describe('the routes that call a service outside the stack (#2428)', () => {
+    it("include the curator's search of what a monument commemorates, which asks Wikidata's search (#2886)", () => {
+      expect(OUTSIDE.getExperiencesCommemoratesSearch).toMatchObject({ service: 'Wikidata', caller: 'curator' });
+    });
+
     it('are GET routes the document has, each read by a caller its access admits', () => {
       for (const [id, route] of Object.entries(OUTSIDE)) {
         const operation = operations.find((one) => one.id === id);
