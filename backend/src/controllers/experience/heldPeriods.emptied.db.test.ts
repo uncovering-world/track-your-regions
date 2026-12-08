@@ -2,6 +2,9 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import type { RecordPeriods, SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
+import { recordItemOutcome } from '../../services/sync/itemOutcome.js';
+import type { ChangeRecord } from '../../services/sync/changeRecorder.js';
+import { makeConfig, makeProgress } from '../../services/sync/syncOrchestrator.fixtures.js';
 import { answerHeldPeriodUnderLock, queryHeldPeriods } from './heldPeriods.js';
 
 /**
@@ -13,7 +16,7 @@ import { answerHeldPeriodUnderLock, queryHeldPeriods } from './heldPeriods.js';
  * stand, and now reports no period at all. On a place readers see under a
  * gated source the run must not take the date off silently, and must not
  * lose the question either: the held-period card asks the place's list
- * against no date. Archaeology is the
+ * against no date, and the run counts the place as held. Archaeology is the
  * gated source here; ids are the fixture's own, deleted before and after.
  */
 
@@ -117,15 +120,26 @@ afterAll(async () => {
 });
 
 describe('a view emptied of a list is asked (#2865)', () => {
-  it('asks the place\'s list against no date on the held-period card, and keeps the date', async () => {
+  it('asks the place\'s list against no date on the held-period card, keeps the date, and counts the place as held', async () => {
     const placeId = await published();
     const emptied = await write({});
 
     expect(await placeStood()).toEqual([{ from_year: 1981, own: true }]);
     expect(emptied.changeSet.changedFields.filter((f) => f.field === 'stood')).toEqual([]);
+    expect(emptied.changeSet.periodsAsked).toBe(1);
     const [card, ...more] = await cards(placeId);
     expect(more).toEqual([]);
     expect(card).toMatchObject({ says: 'stood', proposed: [], current: [{ from: { year: 1981 } }] });
+
+    // The run counts it as held, and records the row that says so.
+    const progress = makeProgress({ logId });
+    const changes: ChangeRecord[] = [];
+    recordItemOutcome(makeConfig(), { id: QID, name: 'Historic Sanctuary of Machu Picchu' }, {
+      outcome: emptied.changeSet.changeType,
+      experienceId: placeId, nameSnapshot: emptied.nameSnapshot, changeSet: emptied.changeSet, returnedFromMissing: false,
+    }, progress, changes);
+    expect(progress).toMatchObject({ held: 1, unchanged: 1, updated: 0 });
+    expect(changes.map((change) => change.changeType)).toEqual(['held']);
 
     // The next run reads the same nothing: the same question, asked since the same moment.
     await write({});
@@ -144,6 +158,7 @@ describe('a view emptied of a list is asked (#2865)', () => {
     expect(await cards(placeId)).toEqual([]);
 
     const next = await write({});
+    expect(next.changeSet.periodsAsked).toBeUndefined();
     expect(await cards(placeId)).toEqual([]);
   });
 
@@ -165,6 +180,7 @@ describe('a view emptied of a list is asked (#2865)', () => {
 
   it('writes nothing and asks nothing of a place the run creates with no period', async () => {
     const created = await write({});
+    expect(created.changeSet.periodsAsked).toBeUndefined();
     expect(await placeStood()).toEqual([]);
     expect(await cards(created.experienceId)).toEqual([]);
   });

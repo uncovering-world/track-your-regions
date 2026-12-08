@@ -27,7 +27,9 @@ import { contentsHeld, recordedContents } from './types.js';
  * `held` counter — so the two can never disagree, which migration 038 relies on
  * to fill the counter for runs that predate it from the rows they recorded.
  * Not `heldFields` alone: a created row under a gate is written pending rather
- * than refused, and `created` already carries that news.
+ * than refused, and `created` already carries that news. A list of the place's
+ * periods the gate held back holds the row too (`periodsAsked`, #2865), though
+ * its card reads the list from the record rather than from the row.
  *
  * Either level. A field of a part readers can see is held like the object's own
  * since ADR-0037, and the row is then held whichever level the proposal sits at
@@ -38,7 +40,7 @@ import { contentsHeld, recordedContents } from './types.js';
  */
 function wasHeld(result: ProcessItemResult, contents: ContentsByKind | null): boolean {
   return result.outcome !== 'created'
-    && (result.changeSet.heldFields.length > 0 || contentsHeld(contents));
+    && (result.changeSet.heldFields.length > 0 || (result.changeSet.periodsAsked ?? 0) > 0 || contentsHeld(contents));
 }
 
 /**
@@ -185,6 +187,7 @@ export function recordItemOutcome<T>(
   const worthRecording = result.outcome !== 'unchanged'
     || curatedConflicts.length > 0
     || heldFields.length > 0
+    || (result.changeSet.periodsAsked ?? 0) > 0
     || result.returnedFromMissing
     || contents !== null;
   if (!worthRecording) return;

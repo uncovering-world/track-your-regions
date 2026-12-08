@@ -708,16 +708,16 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
     // a gate the proposal is what a curator is being asked about, so a preview
     // that reported "nothing would change" would hide the question. The hold
     // rides along so it lands in the bucket that says it was refused.
-    changeSet: await previewHeritage(withDates(
-      proposedBy(row, await previewMakers(pool, row.id, await previewSubjects(
+    changeSet: await previewHeritage(proposedBy(row, withDates(
+      await previewMakers(pool, row.id, await previewSubjects(
         pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
         params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
-      ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] })),
+      ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] }),
       lifetime && decideLifetime(
         await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row), undefined,
         lifetime.membership ? await membershipStandingOf(row.id, params.sourceId) : undefined,
       ),
-    ), params, heritage, heldFromView),
+    )), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
       ? (row.name as string)
       : written.name,
@@ -1245,10 +1245,10 @@ async function writeUnderLock(
   const makers = await writeUpsertMakers(client, locked, row as UpsertedPlace, params.makers, { sourceId: params.sourceId, held });
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
-  // A refusing run proposes none of its subject lines or makers either (#2391): they are the place's fields.
-  const changeSet = withHeritageChanges(withDates(proposedBy(stored, withMakerChanges(withSubjectChanges(
+  // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
+  const changeSet = withHeritageChanges(proposedBy(stored, withDates(withMakerChanges(withSubjectChanges(
     computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held), subjects,
-  ), makers)), dates), heritage);
+  ), makers), dates)), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
   // A curator's pass covered the object that was there; a changed object has not

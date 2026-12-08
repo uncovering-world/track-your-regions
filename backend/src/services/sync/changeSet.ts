@@ -210,6 +210,12 @@ export interface ChangeSetResult {
   curatedConflicts: FieldChange[];
   /** Fields the gate refused. Proposed, recorded, and waiting on a curator. */
   heldFields: FieldChange[];
+  /**
+   * How many lists of the place's periods the gate held back (`lifetimeWrites.ts`,
+   * #2865): the place is held as for a held field, and each list is asked on
+   * the held-period card from its record, not from this change set.
+   */
+  periodsAsked?: number;
 }
 
 /**
@@ -876,5 +882,5 @@ export function nothingProposed(changeSet: ChangeSetResult): ChangeSetResult {
   if (changedFields.length > 0) {
     significance = changedFields.some(f => f.significance === 'major') ? 'major' : 'minor';
   }
-  return { ...changeSet, significance, curatedConflicts: [], heldFields: [] };
+  return { ...changeSet, significance, curatedConflicts: [], heldFields: [], periodsAsked: undefined };
 }
