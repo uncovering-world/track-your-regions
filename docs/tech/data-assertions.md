@@ -74,6 +74,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 | regions | A region whose anchor point is more than 500 km from its own geometry | watch |
 | regions | A parent region whose geometry covers less than nine tenths of what its children hold | invariant |
 | regions | A region with no geometry, in a world view whose geometry has been computed | invariant |
+| regions | A world view visible to everyone holds a region with neither divisions nor an outline | invariant |
 | regions | A display rung drawing holes its source has not, or missing pieces its source has | invariant |
 | regions | A place within a kilometre of another region, its side not confirmed by its Wikidata item | invariant |
 | boundaries | A division stored as a leaf while divisions hang beneath it | invariant |
@@ -431,6 +432,21 @@ rule whenever anything under it is computed, and stays there until the next
 world-view run takes it bottom-up. That is the design and not a defect: a region
 with nothing on the map is exactly what the panel should say out loud, and the
 count falls back on its own.
+
+**A visible world view holding a region with nothing on the map**
+(`public-view-region-without-geometry`, #2631) asks the question publishing asks:
+a world view is made visible only once every region in it holds bricks or an
+outline, `region_placeable()` (ADR-0219 decision 7), and the publish refuses
+otherwise (`publishNeedsGeometry.ts`, [world-views.md](world-views.md) §
+Visibility). Nothing stops a view losing that afterwards — an import adds regions,
+an edit takes a region's divisions away — so this rule reads every visible view
+and reports one row per view: how many of its regions have nothing on the map and
+the ids of the first five by name. It composes the predicate rather than reading
+`geom` and the members, so it cannot report clear while the publish would refuse.
+The count is views, since what an admin decides is per view: give the regions
+their ground, or hide the view until they have it. On the development catalogue
+two public views answer it, Wikivoyage Regions with 4,000 of its 4,301 regions
+and a second view with 2,757 of 3,234.
 
 **A rung unlike its source** asks something exact rather than a proportion —
 as `region-without-geometry` does, where the nine tenths is a scope and the
@@ -813,8 +829,10 @@ A rule need not live in that file. Where a subject brings several at once, they
 go in a file of their own beside it, exporting an array the registry imports and
 spreads — `regionGeometryAssertions.ts` was the first: `region-without-geometry`,
 `framed-as-the-world`, `anchor-far-from-its-region`,
-`parent-short-of-its-children` and `rung-unlike-its-source`, rules about a
-region's shape, its focus box, its anchor and the rungs the map draws it from;
+`parent-short-of-its-children`, `public-view-region-without-geometry` and
+`rung-unlike-its-source`, rules about a region's shape, its focus box, its
+anchor, the rungs the map draws it from and whether a visible world view draws
+every region it lists;
 `divisionTreeAssertions.ts` and `objectAssertions.ts` (the
 works' makers, the public-art row typed as a building, the place
 no kind holds and the membership keyed on another source) take the same shape, and a rule about an
