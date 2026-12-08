@@ -16,13 +16,16 @@ import { MemoryRouter, useLocation, useNavigationType } from 'react-router';
 import type { Experience } from '../api/experiences';
 import { ApiError } from '../api/fetchUtils';
 
-const { mockFetchByRegion, mockFetchOne } = vi.hoisted(() => ({ mockFetchByRegion: vi.fn(), mockFetchOne: vi.fn() }));
+const { mockFetchByRegion, mockFetchOne, mockFetchPast } = vi.hoisted(() => ({
+  mockFetchByRegion: vi.fn(), mockFetchOne: vi.fn(), mockFetchPast: vi.fn(),
+}));
 vi.mock('../api/experiences', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/experiences')>();
-  return { ...actual, fetchExperiencesByRegion: mockFetchByRegion, fetchExperience: mockFetchOne };
+  return { ...actual, fetchExperiencesByRegion: mockFetchByRegion, fetchExperience: mockFetchOne, fetchPastRegionList: mockFetchPast };
 });
 
 import { ExperienceProvider, useExperienceContext } from './useExperienceContext';
+import { forgetPastYear, showYear } from '../components/shared/pastYear';
 
 const STONEHENGE = { id: 1234, name: 'Stonehenge', type: 'cultural', kind_name: 'World Heritage Sites' } as Experience;
 
@@ -107,18 +110,21 @@ describe('the open card is in the address', () => {
   it('keeps a card its kind\'s section holds, and opens that section for it once (ADR-0217 decision 7)', async () => {
     // Search lands in Dublin with Nelson's Pillar in the address: no list of
     // today holds it, its kind's section does.
-    const pillar = { id: 4500, name: "Nelson's Pillar", kind_id: 6, kind_name: 'Monuments & memorials' };
+    const pillar = {
+      id: 4500, name: "Nelson's Pillar", kind_id: 6, kind_name: 'Monuments & memorials',
+      no_longer: { cause: 'place', ending: 'destroyed', until: null, tickable: true, kept_outside: false },
+    };
     mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [pillar] });
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/4500') });
 
-    await waitFor(() => expect(result.current.ctx.noLonger.open.has(6)).toBe(true));
+    await waitFor(() => expect(result.current.ctx.noLonger.open.has('6:no-longer')).toBe(true));
     await waitFor(() => expect(result.current.at).toBe("/wv/5/r/6737-europe/e/4500-nelson-s-pillar"));
     expect(result.current.ctx.selectedExperienceId).toBe(4500);
     expect(result.current.ctx.noLonger.shown.map(row => row.id)).toEqual([4500]);
 
     // Folded by the reader, it stays folded for the same card.
-    act(() => { result.current.ctx.noLonger.toggle(6); });
-    expect(result.current.ctx.noLonger.open.has(6)).toBe(false);
+    act(() => { result.current.ctx.noLonger.toggle('6:no-longer'); });
+    expect(result.current.ctx.noLonger.open.has('6:no-longer')).toBe(false);
   });
 
   it('moves the address of a place a merge folded to the surviving place\'s card, in place', async () => {
@@ -222,5 +228,33 @@ describe('the open card is in the address', () => {
   it('arrives at no card from a region address', () => {
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737') });
     expect(result.current.ctx.arrivedAtExperienceId).toBeNull();
+  });
+});
+
+// The United Kingdom as of 2015 (#2653): Liverpool still listed, the Flow Country not yet.
+describe('the list as of a past year', () => {
+  const LIVERPOOL = { id: 1701, name: 'Liverpool – Maritime Mercantile City', kind_id: 1, kind_name: 'World Heritage Sites' } as Experience;
+  const FLOW = {
+    id: 1702, name: 'The Flow Country', kind_id: 1, kind_name: 'World Heritage Sites',
+    not_yet: { from: { year: 2024, month: null, day: null, span: null, circa: false } },
+  };
+
+  beforeEach(() => {
+    mockFetchByRegion.mockReset().mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [] });
+    mockFetchPast.mockReset().mockResolvedValue({ experiences: [LIVERPOOL], total: 1, noLonger: [], notYet: [FLOW], crowdedOut: [] });
+  });
+
+  it("reads the traveller's own past list with the year, its not-yet places in a section, and today's again after", async () => {
+    act(() => showYear(2015));
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/7385-united-kingdom', 7385) });
+    await waitFor(() => expect(result.current.ctx.experiences.map(e => e.name)).toEqual([LIVERPOOL.name]));
+    expect(mockFetchPast).toHaveBeenCalledWith(7385, { includeChildren: false, limit: expect.any(Number) }, 2015);
+    expect(mockFetchByRegion).not.toHaveBeenCalled();
+    expect(result.current.ctx.noLonger.rows.map(row => [row.name, row.no_longer.cause])).toEqual([['The Flow Country', 'not-yet']]);
+    expect(result.current.at).toBe('/wv/5/r/7385-united-kingdom');
+
+    act(() => forgetPastYear());
+    await waitFor(() => expect(result.current.ctx.experiences.map(e => e.name)).toEqual(['Stonehenge']));
+    expect(result.current.ctx.noLonger.rows).toEqual([]);
   });
 });

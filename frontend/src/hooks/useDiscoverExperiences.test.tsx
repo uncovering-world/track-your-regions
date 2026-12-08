@@ -401,7 +401,7 @@ describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2
     const calls = mockFetchByRegion.mock.calls.length;
     const set = result.current.discover.experienceSet;
 
-    act(() => result.current.discover.noLonger.toggle(3));
+    act(() => result.current.discover.noLonger.toggle('3:no-longer'));
 
     expect(result.current.discover.noLonger.shown.map(e => e.name)).toEqual(["Nelson's Pillar"]);
     expect(mockFetchByRegion).toHaveBeenCalledTimes(calls);
@@ -419,6 +419,15 @@ describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2
     const { result } = renderAt('/discover/wv/5/r/7100/e/9102?kind=3');
 
     await waitFor(() => expect(result.current.discover.noLonger.shown.map(e => e.id)).toEqual([9102]));
+    expect(result.current.discover.selectedExperienceId).toBe(9102);
+  });
+
+  it('opens a card Map mode hands over without a kind in the kind whose section holds it', async () => {
+    // A kind's section holds what that kind may no longer offer.
+    mockFetchByRegion.mockResolvedValue({ experiences: [SPIRE, TRINITY], total: 2, noLonger: [{ ...PILLAR, kinds: [] }] });
+    const { result } = renderAt('/discover/wv/5/r/7100/e/9102');
+
+    await waitFor(() => expect(result.current.at).toMatch(/\/e\/9102[^?]*\?kind=3$/));
     expect(result.current.discover.selectedExperienceId).toBe(9102);
   });
 });

@@ -32,6 +32,7 @@ import { LazyVisitRemovedLine } from '../components/shared/lazyVisitTrips';
 import {
   clearRemovedVisits, dateLineAt, noteRemovedVisits, OFFER_SESSION_KEY, OFFER_SILENCE_KEY, removedVisitsOf, showDateLine, writeOrigin,
 } from '../components/shared/visitRemovals';
+import type { CurrentOffer } from '../components/shared/trips/offerRuntime';
 import { AuthProvider, useAuth } from './useAuth';
 
 /** An access token `useAuth` can read: only its expiry is looked at. */
@@ -155,7 +156,7 @@ describe("the Undo of a traveller's untick and the next sign-in", () => {
     renderTab();
     await waitFor(() => expect(auth.isLoading).toBe(false));
     await signIn(7);
-    act(() => showDateLine(9461, 7));
+    act(() => showDateLine({ at: 9461, owner: 7 } as CurrentOffer));
     sessionStorage.setItem(OFFER_SILENCE_KEY, JSON.stringify({ owner: 7, until: Date.now() + 3_600_000 }));
 
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => traveller(8) })));

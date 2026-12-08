@@ -47,7 +47,9 @@ import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { tailPins } from '../hooks/useRegionTail';
 import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../hooks/useVisitedExperiences';
 import { useRegionLocations } from '../hooks/useRegionLocations';
-import { fetchExperienceKinds, type Experience, type ExperienceTreasure, type NoLongerMark } from '../api/experiences';
+import { fetchExperienceKinds, type Experience, type ExperienceTreasure } from '../api/experiences';
+import type { SectionMark } from './shared/sectionMarks';
+import { usePastYear } from './shared/pastYear';
 import { unrejectExperience, removeExperienceFromRegion } from '../api/curation';
 import type { Reasoned } from './shared/ReasonMenu';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
@@ -243,7 +245,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     () => withNoLongerGroups(tailGroups, noLongerRows),
     [tailGroups, noLongerRows],
   );
-  const gone = useMemo(() => noLongerSections(noLongerRows, noLonger.open), [noLongerRows, noLonger.open]);
+  const listYear = usePastYear();
+  const gone = useMemo(() => noLongerSections(noLongerRows, noLonger.open, listYear), [noLongerRows, noLonger.open, listYear]);
   // The open card where only a section holds it: its group opens for it.
   const sectionCard = useMemo(
     () => (selectedExperienceId === null || experiences.some(exp => exp.id === selectedExperienceId)
@@ -296,8 +299,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // blocked the main thread for 2.5 s in one task, and 2.9 s of the 3.8 s that
   // opening a region cost was these rows (#552).
   const flatRows = useMemo(
-    () => flattenGroups(groups, expandedGroups, cardAbove, tails, gone),
-    [groups, expandedGroups, cardAbove, tails, gone],
+    () => flattenGroups(groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind),
+    [groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind],
   );
 
   // Where each experience sits, so the scroll hook can ask the virtualiser for a
@@ -553,7 +556,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   };
 
   const renderExperienceItem = (
-    exp: Experience, rejected = false, aboveGroups = false, inTail = false, mark?: NoLongerMark,
+    exp: Experience, rejected = false, aboveGroups = false, inTail = false, mark?: SectionMark,
   ) => {
     const points = rowPoints(exp, inTail);
     // A section's row of a place today's list shows elsewhere is an echo of it.
@@ -666,7 +669,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
               {row.kind === 'header' && renderGroupHeader(row.group)}
               {row.kind === 'tail' && <TailRow section={row.section} onToggle={tail.toggle} />}
               {row.kind === 'tail-place' && <TailPlace>{renderExperienceItem(row.exp, false, false, true)}</TailPlace>}
-              {row.kind === 'gone' && <NoLongerRow section={row.section} onToggle={noLonger.toggle} />}
+              {row.kind === 'gone' && <NoLongerRow section={row.section} onToggle={noLonger.toggle} lead={row.lead} />}
               {row.kind === 'gone-place' && (
                 <NoLongerPlace>{renderExperienceItem(row.exp, false, false, false, row.exp.no_longer)}</NoLongerPlace>
               )}

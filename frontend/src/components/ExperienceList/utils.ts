@@ -2,7 +2,8 @@
  * Shared constants and helpers for the ExperienceList components.
  */
 
-import type { Experience, NoLongerExperience } from '../../api/experiences';
+import type { Experience } from '../../api/experiences';
+import type { SectionExperience } from '../shared/sectionMarks';
 import type { NoLongerSection } from './noLongerRows';
 import type { TailSection } from './tailRows';
 
@@ -75,9 +76,9 @@ export type FlatRow =
   /** One place of an open tail, under that row and apart from the group's own rows. */
   | { kind: 'tail-place'; exp: Experience }
   /** The folded row that ends a group whose kind holds places no longer there or no longer listed (`noLongerRows.ts`, #2649). */
-  | { kind: 'gone'; group: ExperienceGroupLike; section: NoLongerSection }
+  | { kind: 'gone'; group: ExperienceGroupLike; section: NoLongerSection; lead: string | null }
   /** One place of an open section, under that row. */
-  | { kind: 'gone-place'; exp: NoLongerExperience };
+  | { kind: 'gone-place'; exp: SectionExperience };
 
 /**
  * A row's identity, not its position: the virtualiser caches measured heights
@@ -89,7 +90,7 @@ export function rowKey(row: FlatRow): string {
     case 'tail': return `t:${row.group.kindName}`;
     case 'card': return `c:${row.exp.id}`;
     case 'tail-place': return `p:${row.exp.id}:${row.exp.kind_id}`;
-    case 'gone': return `g:${row.group.kindName}`;
+    case 'gone': return `g:${row.group.kindName}:${row.section.key}`;
     case 'gone-place': return `n:${row.exp.id}:${row.exp.kind_id}`;
     default: return `e:${row.exp.id}:${row.exp.kind_id}`;
   }
@@ -187,15 +188,19 @@ export function flattenGroups(
   cardAbove: Experience | null = null,
   /** Each group's tail by its name (`tailSections`): a row after its places, and the tail's places under it while open. */
   tails: ReadonlyMap<string, TailSection> = new Map(),
-  /** Each group's section by its name (`noLongerSections`): the last row of the group, its places under it while open. */
-  gone: ReadonlyMap<string, NoLongerSection> = new Map(),
+  /** Each group's sections by its name (`noLongerSections`): the last rows of the group, each one's places under it while open. */
+  gone: ReadonlyMap<string, readonly NoLongerSection[]> = new Map(),
+  /** The year the list is read as of, which a group with none listed then says it of. */
+  year: number | null = null,
+  /** Each group's places in the whole region by its name, before the view and the type chips narrow it: what "none listed" is asked of. */
+  listedByKind: ReadonlyMap<string, number> = new Map(),
 ): FlatRow[] {
   const rows: FlatRow[] = cardAbove ? [{ kind: 'card', exp: cardAbove }] : [];
   for (const group of groups) {
     rows.push({ kind: 'header', group });
     if (!expandedGroups.has(group.kindName)) continue;
     for (const exp of group.experiences) rows.push({ kind: 'experience', exp });
-    rows.push(...tailRows(group, tails.get(group.kindName)), ...goneRows(group, gone.get(group.kindName)));
+    rows.push(...tailRows(group, tails.get(group.kindName)), ...goneRows(group, gone.get(group.kindName), year, listedByKind.get(group.kindName)));
   }
   return rows;
 }
@@ -207,11 +212,35 @@ function tailRows(group: ExperienceGroupLike, section: TailSection | undefined):
   return [{ kind: 'tail', group, section }, ...places.map(exp => ({ kind: 'tail-place' as const, exp }))];
 }
 
-/** A group's section row, and its places while open; nothing where the kind holds none. */
-function goneRows(group: ExperienceGroupLike, section: NoLongerSection | undefined): FlatRow[] {
-  if (!section) return [];
-  const places = section.open ? section.places : [];
-  return [{ kind: 'gone', group, section }, ...places.map(exp => ({ kind: 'gone-place' as const, exp }))];
+/**
+ * A group's section rows, and each one's places while open; nothing where the
+ * kind holds none. A group with no place listed in the year read says so
+ * above its first section: Peru's World Heritage Sites as of 1980, "None was
+ * listed here in 1980. Those listed later are below."
+ */
+function goneRows(
+  group: ExperienceGroupLike, sections: readonly NoLongerSection[] | undefined, year: number | null, listed = group.experiences.length,
+): FlatRow[] {
+  if (!sections) return [];
+  return sections.flatMap((section, index): FlatRow[] => {
+    const lead = index === 0 ? sectionsLead(year, listed, sections) : null;
+    const places = section.open ? section.places : [];
+    return [{ kind: 'gone', group, section, lead }, ...places.map(exp => ({ kind: 'gone-place' as const, exp }))];
+  });
+}
+
+/** What a kind's group says when none of its places was listed in the year read, and some were later. */
+const noneListedThen = (year: number): string => `None was listed here in ${year}. Those listed later are below.`;
+
+/**
+ * The line above a kind's sections, both lists' (#2653): as of a past year, a
+ * kind that listed none of its places then and holds what was listed later
+ * says so; otherwise none.
+ */
+export function sectionsLead(
+  year: number | null, listed: number, sections: readonly { section: string }[],
+): string | null {
+  return year !== null && listed === 0 && sections.some(s => s.section === 'not-yet') ? noneListedThen(year) : null;
 }
 
 /**

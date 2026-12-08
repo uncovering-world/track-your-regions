@@ -1,45 +1,55 @@
 /**
  * Where a kind's section sits in a region's list (ADR-0217 decision 7, #2649):
- * a folded row at the very end of the kind's group, "No longer there · 1",
+ * a folded row at the very end of the kind's group, "No longer there · 1"
+ * (and, as of a past year, "Not yet listed · 11" after it),
  * which opens the places under it — never mixed into the group's rows, and
  * counted by none of them.
  *
  * Pure: the section's state is `useNoLonger`'s, the rows are `flattenGroups`'.
  */
 
-import type { NoLongerExperience } from '../../api/experiences';
 import { noLongerSectionWords } from '../shared/noLongerWords';
+import { sectionKey, sectionOf, type SectionExperience, type SectionKind } from '../shared/sectionMarks';
 import type { KindGroup } from './kindRows';
 
-/** One kind's section, as the list draws it at the end of the kind's group. */
+/** One of a kind's sections, as the list draws it at the end of the kind's group. */
 export interface NoLongerSection {
   kindId: number;
-  /** "No longer listed" for a list kept outside the catalogue, "No longer there" otherwise. */
+  /** The section's key (`sectionKey`): what it is opened and folded by. */
+  key: string;
+  section: SectionKind;
+  /** "No longer listed" for a list kept outside the catalogue, "No longer there" otherwise; "Not yet listed". */
   heading: string;
   /** What the section holds, and that opening it shows them on the map. */
   info: string;
   count: number;
   open: boolean;
   /** Its places, by name; drawn while open. */
-  places: NoLongerExperience[];
+  places: SectionExperience[];
 }
 
-/** Each kind's section, by the kind's name. */
+/**
+ * Each kind's sections, by the kind's name: what no longer stands or is
+ * listed, then, as of a past `year`, what was not yet listed. The rows come
+ * in that order (`sectionRows`), and so do a kind's sections.
+ */
 export function noLongerSections(
-  rows: readonly NoLongerExperience[], open: ReadonlySet<number>,
-): Map<string, NoLongerSection> {
-  const sections = new Map<string, NoLongerSection>();
+  rows: readonly SectionExperience[], open: ReadonlySet<string>, year: number | null = null,
+): Map<string, NoLongerSection[]> {
+  const sections = new Map<string, NoLongerSection[]>();
   for (const row of rows) {
-    const section = sections.get(row.kind_name);
+    const which = sectionOf(row.no_longer);
+    const key = sectionKey(row.kind_id, which);
+    const kind = sections.get(row.kind_name) ?? [];
+    sections.set(row.kind_name, kind);
+    const section = kind.find(entry => entry.key === key);
     if (section) {
       section.places.push(row);
       section.count += 1;
       continue;
     }
-    const words = noLongerSectionWords(row.no_longer.kept_outside, row.kind_id);
-    sections.set(row.kind_name, {
-      kindId: row.kind_id, ...words, count: 1, open: open.has(row.kind_id), places: [row],
-    });
+    const words = noLongerSectionWords(row.no_longer.kept_outside, row.kind_id, which, year);
+    kind.push({ kindId: row.kind_id, key, section: which, ...words, count: 1, open: open.has(key), places: [row] });
   }
   return sections;
 }
@@ -51,7 +61,7 @@ export function noLongerSections(
  * a section in view needs its group even when today's places are off screen.
  */
 export function withNoLongerGroups(
-  groups: KindGroup[], rows: readonly NoLongerExperience[],
+  groups: KindGroup[], rows: readonly SectionExperience[],
 ): KindGroup[] {
   const names = new Set(groups.map(group => group.kindName));
   const added: KindGroup[] = [];

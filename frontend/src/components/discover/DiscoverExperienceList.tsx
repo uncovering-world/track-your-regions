@@ -21,7 +21,10 @@ import ClearIcon from '@mui/icons-material/Clear';
 import PlaylistAddIcon from '@mui/icons-material/PlaylistAdd';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { WholeProgress } from '@tyr/shared/visits';
-import type { Experience, NoLongerExperience, NoLongerMark } from '../../api/experiences';
+import type { Experience } from '../../api/experiences';
+import type { SectionExperience, SectionKind, SectionMark } from '../shared/sectionMarks';
+import { sectionsLead } from '../ExperienceList/utils';
+import { PastYearControl } from '../shared/PastYearControl';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { subscribeToHoverTarget, useHoverActions, useHoverSelector } from '../../hooks/useHoverContext';
 import { useSeenWindowIds } from '../../hooks/useSeenWindowIds';
@@ -57,7 +60,7 @@ interface DiscoverExperienceRowProps {
   onVisitedToggle: (experienceId: number, visited: boolean, e: React.MouseEvent) => void;
   onCurate: (experience: Experience) => void;
   /** What ended, on a row of the kind's section (ADR-0217 decision 7). */
-  mark?: NoLongerMark;
+  mark?: SectionMark;
 }
 
 /**
@@ -131,13 +134,17 @@ type ListRow =
   | { kind: 'place'; exp: Experience }
   | { kind: 'tail' }
   | { kind: 'tail-place'; exp: Experience }
-  | { kind: 'gone' }
-  | { kind: 'gone-place'; exp: NoLongerExperience };
+  | { kind: 'gone'; section: DiscoverSection; lead: string | null }
+  | { kind: 'gone-place'; exp: SectionExperience };
+
+/** One of the kind's sections: its row, and while open its places. */
+type DiscoverSection = NoLongerRowSection & { section: SectionKind; places: SectionExperience[] };
 
 function rowKey(row: ListRow | undefined, index: number): string | number {
   if (!row) return index;
   if (row.kind === 'place') return row.exp.id;
-  if (row.kind === 'tail' || row.kind === 'gone') return row.kind;
+  if (row.kind === 'tail') return row.kind;
+  if (row.kind === 'gone') return `gone:${row.section.key}`;
   return row.kind === 'tail-place' ? `tail:${row.exp.id}` : `gone:${row.exp.id}`;
 }
 
@@ -158,11 +165,15 @@ interface DiscoverExperienceListProps {
   onTailToggle: (kindId: number) => void;
   isLoading: boolean;
   /**
-   * The kind's section, the last row of its list (ADR-0217 decision 7), or
-   * null where the region holds none: its row, and while open its places.
+   * The kind's sections, the last rows of its list (ADR-0217 decision 7),
+   * empty where the region holds none: each one's row, and while open its
+   * places. As of a past year, what was not yet listed after what was no
+   * longer (#2653).
    */
-  noLonger: (NoLongerRowSection & { places: NoLongerExperience[] }) | null;
-  onNoLongerToggle: (kindId: number) => void;
+  sections: readonly DiscoverSection[];
+  onNoLongerToggle: (key: string) => void;
+  /** The year the list is read as of, null for today. */
+  listYear: number | null;
   search: string;
   setSearch: (value: string) => void;
   /** The types the list can be narrowed to, with how many rows each keeps; empty for none (#589). */
@@ -196,8 +207,9 @@ export function DiscoverExperienceList({
   tailPlaces = NO_PLACES,
   onTailToggle,
   isLoading,
-  noLonger,
+  sections,
   onNoLongerToggle,
+  listYear,
   search,
   setSearch,
   types,
@@ -230,9 +242,12 @@ export function DiscoverExperienceList({
     ...filteredExperiences.map(exp => ({ kind: 'place' as const, exp })),
     ...(tail ? [{ kind: 'tail' as const }] : []),
     ...(tail?.places ?? []).map(exp => ({ kind: 'tail-place' as const, exp })),
-    ...(noLonger ? [{ kind: 'gone' as const }] : []),
-    ...(noLonger?.open ? noLonger.places : []).map(exp => ({ kind: 'gone-place' as const, exp })),
-  ], [filteredExperiences, tail, noLonger]);
+    ...sections.flatMap((section, index): ListRow[] => [
+      // A kind none of whose places was listed in the year read says so above its sections.
+      { kind: 'gone', section, lead: index === 0 ? sectionsLead(listYear, experiences.length, sections) : null },
+      ...(section.open ? section.places : []).map(exp => ({ kind: 'gone-place' as const, exp })),
+    ]),
+  ], [filteredExperiences, tail, sections, listYear, experiences.length]);
 
   // A row's identity, not its position: the name filter removes rows above,
   // and a height measured for "row 40" handed to whatever moved into slot 40
@@ -365,6 +380,9 @@ export function DiscoverExperienceList({
             )}
           </Box>
 
+          {/* The year the lists are read as of (#2653): today, or a past trip's. */}
+          {isAuthenticated && <PastYearControl />}
+
           {/* The Undo of an untick that took trips with it (#2120). */}
           <LazyVisitRemovedLine scope={`${activeView.regionId}:${activeView.kindId}`} />
 
@@ -435,7 +453,7 @@ export function DiscoverExperienceList({
             {/* Not over a tail that may hold the places, unless a name is typed and the tail,
                 folded or opened without it, shows no place it matches: its row counts the
                 type, never the name. */}
-            {!isLoading && filteredExperiences.length === 0 && noLonger === null && emptyBesideTail(tail, search) && (
+            {!isLoading && filteredExperiences.length === 0 && sections.length === 0 && emptyBesideTail(tail, search) && (
               <EmptyState message={search || typeFilter ? 'No experiences match your filter.' : 'No experiences found.'} />
             )}
             {!isLoading && rows.length > 0 && (
@@ -477,7 +495,7 @@ export function DiscoverExperienceList({
                       {row.kind === 'tail' && tail && <TailRow section={tail} onToggle={onTailToggle} />}
                       {row.kind === 'tail-place' && <TailPlace>{card}</TailPlace>}
                       {/* The kind's section, at the very end of its list. */}
-                      {row.kind === 'gone' && noLonger && <NoLongerRow section={noLonger} onToggle={onNoLongerToggle} />}
+                      {row.kind === 'gone' && <NoLongerRow section={row.section} onToggle={onNoLongerToggle} lead={row.lead} />}
                       {row.kind === 'gone-place' && <NoLongerPlace>{card}</NoLongerPlace>}
                       {row.kind === 'place' && card}
                     </VirtualRow>

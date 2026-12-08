@@ -13,7 +13,8 @@ import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { extractImageUrl, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { experienceColors, shortKindName } from '../../utils/kindColors';
 import { inDangerLabel } from '../../utils/dangerLabel';
-import type { Experience, NoLongerMark } from '../../api/experiences';
+import type { Experience } from '../../api/experiences';
+import type { SectionMark } from '../shared/sectionMarks';
 import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
@@ -84,7 +85,7 @@ interface ExperienceCardProps {
   /** Curator: opens curation dialog */
   onCurate?: () => void;
   /** What ended, on a card of its kind's section (ADR-0217 decision 7): its chip, and no tick before 1900. */
-  mark?: NoLongerMark;
+  mark?: SectionMark;
 }
 
 export function ExperienceCard({

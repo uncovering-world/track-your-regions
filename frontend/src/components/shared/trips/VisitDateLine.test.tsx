@@ -8,6 +8,7 @@
  * is ticked ten minutes later.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useEffect } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 
@@ -27,6 +28,8 @@ import { closeOffer, forgetGuessesOn, forgetOffer, offerDate, useCurrentOffer } 
 import { readSession, type OfferSession } from './dateOffer';
 import { formatApproximateDate, monthNames } from '../../../utils/dateFormat';
 import { ApiError } from '../../../api/fetchUtils';
+import { forgetPastYear, noteLineOffer, useGivenYears, useLineYear, usePastYear } from '../pastYear';
+import { PastYearOffer } from '../PastYearOffer';
 import { dateLineAt, forgetTraveller, handleTicks, OFFER_SESSION_KEY, OFFER_SILENCE_KEY, writeOrigin } from '../visitRemovals';
 
 const PANTHEON = { visitOf: { of: 'place' as const, id: 9001 }, venueId: null, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769 };
@@ -41,11 +44,19 @@ beforeEach(() => {
     ({ success: true, trips: [savedTrip(71, d.year, d.month, d.day)] }));
   changeTrips.mockReset().mockImplementation(async () => ({ success: true, trips: [savedTrip(71, 2026, 1, 1)] }));
 });
-afterEach(() => act(() => closeOffer()));
+afterEach(() => act(() => { closeOffer(); forgetPastYear(); }));
+
+/** What `LazyVisitDateLine` does with the offer the line shows: tells the lists the year it saved. */
+function LineYear() {
+  const offer = useCurrentOffer();
+  useEffect(() => { noteLineOffer(offer); }, [offer]);
+  return null;
+}
 
 function tickPantheon(createdAt?: string, owner = 7) {
   act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(owner, createdAt)));
-  render(<VisitDateLine />);
+  // As the lazy line mounts it: the offer of the year it saved beside it, in the list's chunk.
+  render(<><VisitDateLine /><LineYear /><PastYearOffer /></>);
 }
 
 describe('the line under the newest tick', () => {
@@ -96,6 +107,36 @@ describe('the line under the newest tick', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
     expect(addTrips).toHaveBeenCalledWith([{ ...PANTHEON.visitOf, venueId: null }], { year: thisYear - 1, month: null, day: null });
     expect(screen.getByRole('status').textContent).toBe(`Visited in ${thisYear - 1}. Using ${thisYear - 1} for the next places`);
+  });
+
+  it('offers the lists as of a saved past year once, notes it for the menu, and never switches them by itself (#2653)', async () => {
+    function ListsYear() {
+      const given = useGivenYears();
+      const noted = given.map(g => [g.year, g.label].join(' ')).join(',');
+      return <span data-testid="lists">{`${usePastYear() ?? 'today'} ${noted}`}</span>;
+    }
+    tickPantheon(new Date().toISOString());
+    render(<ListsYear />);
+    const past = new Date().getFullYear() - 1;
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(past) })); });
+    expect(screen.getByText(`Show places as they were in ${past}?`)).toBeTruthy();
+    expect(screen.getByTestId('lists').textContent).toBe(`today ${past} Pantheon`);
+    fireEvent.click(screen.getByRole('button', { name: `Show ${past}` }));
+    expect(screen.getByTestId('lists').textContent).toBe(`${past} ${past} Pantheon`);
+    expect(screen.queryByText(`Show places as they were in ${past}?`)).toBeNull();
+  });
+
+  it('keeps the lists on today after "Not now", and asks nothing for a trip saved with no date (#2653)', async () => {
+    tickPantheon(new Date().toISOString());
+    const past = new Date().getFullYear() - 2;
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(past) })); });
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    expect(screen.queryByText(`Show places as they were in ${past}?`)).toBeNull();
+    act(() => closeOffer());
+    act(() => offerDate(PANTHEON.visitOf.id, [PANTHEON], new QueryClient(), writeOrigin(8, new Date().toISOString())));
+    fireEvent.click(screen.getByRole('button', { name: 'Earlier…' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: "I don't remember" })); });
+    expect(screen.queryByText(/Show places as they were/)).toBeNull();
   });
 
   it('asks again, saying why, when the server refuses the year, and carries it to no other place (#2653)', async () => {
@@ -357,10 +398,10 @@ describe('a wrong guess of today, asked about once', () => {
     vi.spyOn(Date, 'now').mockReturnValue(START + minutes * 60_000);
     await act(async () => offerDate(place.visitOf.id, [place], new QueryClient(), writeOrigin(7)));
   }
-  /** The Prado and the Thyssen ticked on the sofa, each saved as today. */
-  async function sofa() {
+  /** The Prado and the Thyssen ticked on the sofa, each saved as today; with `lists`, the lists are told the year the line saved. */
+  async function sofa(lists = false) {
     await tickAt(PRADO, 0);
-    render(<VisitDateLine />);
+    render(<><VisitDateLine />{lists && <LineYear />}</>);
     await tickAt(THYSSEN, 2);
     await waitFor(() => expect(readSession(7).guesses.map(g => g.trip)).toEqual([tripOf(9101), tripOf(9102)]));
   }
@@ -395,6 +436,20 @@ describe('a wrong guess of today, asked about once', () => {
     ]);
     await waitFor(() => expect(status()).toEqual(['When were you here?']));
     expect(screen.queryByRole('button', { name: '2019, like Museo del Prado' })).toBeNull();
+  });
+
+  it('tells the lists the year the guesses moved to while the tick\'s own date is still asked, and none once undone (#2653)', async () => {
+    function LineYear() {
+      const given = useGivenYears().map(g => [g.year, g.label].join(' ')).join(',');
+      return <span data-testid="line">{`${useLineYear() ?? 'none'}; ${given}`}</span>;
+    }
+    await sofa(true);
+    render(<LineYear />);
+    await tickAt(KINKAKUJI, 12);
+    await answer2019();
+    await waitFor(() => expect(screen.getByTestId('line').textContent).toBe('2019; 2019 Museo del Prado'));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Undo' })); });
+    await waitFor(() => expect(screen.getByTestId('line').textContent).toBe('none; 2019 Museo del Prado'));
   });
 
   it('asks about the guesses again, saying why, when the server refuses the year for one of them (#2653)', async () => {

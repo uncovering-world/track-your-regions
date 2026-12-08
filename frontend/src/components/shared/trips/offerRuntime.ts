@@ -51,7 +51,7 @@ const subscribe = (listener: () => void) => { listeners.add(listener); return ()
 function show(next: CurrentOffer | null): void {
   current = next;
   listeners.forEach(listener => listener());
-  showDateLine(next && next.at, next?.owner);
+  showDateLine(next);
 }
 
 export function useCurrentOffer(): CurrentOffer | null {

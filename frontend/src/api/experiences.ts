@@ -10,7 +10,7 @@
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import type {
   ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture, ExperienceSearch, ExperiencesByRegionResponse,
-  ExperienceTreasuresResponse, GroundShape, NewBadgesSeen, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
+  ExperienceTreasuresResponse, GroundShape, NewBadgesSeen, PastRegionListResponse, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
   RegionExperienceLocationsResponse, RegionGroundsResponse, RegionTailResponse, SiteFindsResponse,
 } from './client.generated';
 import {
@@ -20,6 +20,7 @@ import {
   getExperiencesByRegionByRegionIdTail, getExperiencesKinds,
   getExperiencesByRegionByRegionIdTailCounts,
   getExperiencesRegionCounts, getExperiencesSearch, postExperiencesNewBadgesSeen,
+  postUsersMePastListsRegionCounts, postUsersMePastListsRegionsByRegionId,
 } from './client.generated';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
@@ -29,7 +30,8 @@ export type {
   CommemoratedSubject, DrawnGround, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceLocationDetail, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
-  ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceGround, PlaceMaker,
+  ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark,
+  NotYetExperience, PastRegionListResponse, PlaceGround, PlaceMaker,
   PlaceTime,
   ClosureMark, SeasonMark,
   RegionExperienceCount,
@@ -104,6 +106,19 @@ export async function fetchExperiencesByRegion(
     limit: options?.limit || undefined,
     offset: options?.offset || undefined,
   });
+}
+
+/**
+ * A region's list as of a past `year` (#2653, ADR-0217 decision 6): the
+ * signed-in traveller's own read, its year in the body of a POST under
+ * `/api/users/me` and never in an address. Today's list, its counts and its
+ * sections, with one more section: what a list kept outside the catalogue had
+ * not listed yet.
+ */
+export async function fetchPastRegionList(
+  regionId: number, options: { includeChildren: boolean; limit: number }, year: number,
+): Promise<PastRegionListResponse> {
+  return postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
 }
 
 /**
@@ -261,6 +276,17 @@ export async function fetchExperienceRegionCounts(
   // so on a hidden world view every anonymous call 404s and the Discover tree
   // renders counts it never received.
   return getExperiencesRegionCounts({ worldViewId, parentRegionId: parentRegionId || undefined });
+}
+
+/**
+ * The tree counts of one level as of a past `year` (#2653, ADR-0217 decision
+ * 8): a count runs over the list of the date shown. The traveller's own read,
+ * as `fetchPastRegionList`'s.
+ */
+export async function fetchPastRegionCounts(
+  worldViewId: number, parentRegionId: number | undefined, year: number,
+): Promise<RegionExperienceCounts> {
+  return postUsersMePastListsRegionCounts({ year, worldViewId, ...(parentRegionId ? { parentRegionId } : {}) });
 }
 
 /**

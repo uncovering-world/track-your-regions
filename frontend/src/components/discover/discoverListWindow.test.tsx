@@ -85,7 +85,7 @@ function GrabActions() {
 
 function renderList(
   count: number,
-  ended: { noLonger?: ComponentProps<typeof DiscoverExperienceList>['noLonger']; onNoLongerToggle?: (kindId: number) => void } = {},
+  ended: { noLonger?: ComponentProps<typeof DiscoverExperienceList>['sections'][number]; onNoLongerToggle?: (key: string) => void } = {},
   typed: {
     types?: { type: string; count: number }[];
     typeFilter?: string | null;
@@ -112,8 +112,9 @@ function renderList(
         typeFilter={typed.typeFilter ?? null}
         setTypeFilter={typed.setTypeFilter ?? noop}
         isLoading={false}
-        noLonger={ended.noLonger ?? null}
+        sections={ended.noLonger ? [ended.noLonger] : []}
         onNoLongerToggle={ended.onNoLongerToggle ?? noop}
+        listYear={null}
         search={search}
         setSearch={noop}
         shortKindName="UNESCO"
@@ -210,7 +211,7 @@ describe("the Discover list's section of what no longer stands (ADR-0217 decisio
     no_longer: { cause: 'place', ending: 'destroyed', until: { year: 1966, month: 3, day: 8, span: null, circa: false }, tickable: true, kept_outside: false },
   } as unknown as NoLongerExperience;
   const section = (open: boolean) => ({
-    kindId: 1, heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.',
+    key: '1:no-longer', section: 'no-longer' as const, heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.',
     count: 1, open, places: [pillar],
   });
 
@@ -225,7 +226,7 @@ describe("the Discover list's section of what no longer stands (ADR-0217 decisio
     expect(screen.getByText('No longer there · 1')).toBeInTheDocument();
     expect(screen.queryByTestId('card-90')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /No longer there/ }));
-    expect(onNoLongerToggle).toHaveBeenCalledWith(1);
+    expect(onNoLongerToggle).toHaveBeenCalledWith('1:no-longer');
   });
 
   it('draws its places under it while open, marked with what ended', () => {

@@ -14,8 +14,8 @@ import type {
   Experience,
   RegionExperienceLocation,
   ExperienceTreasure,
-  NoLongerMark,
 } from '../../api/experiences';
+import type { SectionMark } from '../shared/sectionMarks';
 import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
@@ -142,7 +142,7 @@ export interface ExperienceListItemProps {
    * What ended, on a row of its kind's section (ADR-0217 decision 7): its
    * chip, and no tick where it ended before visits can be recorded.
    */
-  mark?: NoLongerMark;
+  mark?: SectionMark;
 }
 
 /**
