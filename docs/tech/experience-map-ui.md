@@ -192,6 +192,40 @@ asks for nothing new, and a row the list shows always has its pins rather than a
 `0/N in region`. See `docs/tech/experiences.md` § The section of what no longer stands for the
 rule itself.
 
+**As of a past year** (#2653, mock V4). A signed-in traveller sets *Places as of: Today ▾* at the
+head of Map mode's Experiences panel (`RegionDescriptionSection`) or of Discover's kind list
+(`DiscoverExperienceList`), both one `PastYearControl` (`components/shared/`) over one setting for
+the tab (`pastYear.ts`, a module store read with `usePastYear`): both lists, their counts,
+Discover's tree counts and the map follow it, and the visits do not change. Its menu holds
+*Today*, the years given on a trip in this tab, each captioned "The year you gave for Chavín"
+(`noteLineOffer`, told the offer the date line shows), and *Another year…*, a
+*Year* field held to 1900 to this year in UTC, the rule the read holds its body to (`isListYear` in `@tyr/shared/visits`). A year set tints the strip, puts an ⓘ beside it ("Lists
+show what stood and was listed in 1980. Your visits do not change.") and *Back to today*. The date
+line under a tick offers it once per year in the tab, "Show places as they were in 1980?" with
+*Show 1980* and *Not now* (`PastYearOffer`, which `LazyVisitDateLine` draws under the line); it
+never switches by itself, and a trip saved with no date offers nothing. The offer and the year
+live in the list's chunk, not the trips editor's, which a tick fetches and which adds nothing for
+them: the offer hands itself to the date line's store (`showDateLine` in `visitRemovals.ts`), as
+it did its row, and `LazyVisitDateLine` reads it there (`useDateLine`) and tells `noteLineOffer`
+(`pastYear.ts`) the year the tick saved, or while the tick's own date is still asked the year its
+answer to the guessed dates moved them to, Museo del Prado and Museo Thyssen-Bornemisza to 2019.
+
+A year set reads the traveller's own past lists (`fetchPastRegionList`, `fetchPastRegionCounts`
+in `api/experiences.ts`), under query keys that carry the year (`queryKeys.experiences.byRegion`,
+`discover.experiences`, `discover.regionCounts`), so going back to today reads today's cached
+answer. Each kind's sections follow its list in the order *No longer there* or *No longer
+listed*, then *Not yet listed*, each folded and opened by its own key (`sectionKey`,
+`components/shared/sectionMarks.ts`: a kind and a section); a not-yet place's chip reads
+"Inscribed in 1983" (`noLongerWords`), and a kind that listed none of its places in the year
+says so above its sections ("None was listed here in 1980. Those listed later are below.",
+`sectionsLead`), asked of the kind's places in the whole region, not of those the map's view and
+the type chips leave (`totalByKind`). The locations batch stays today's: it holds every past screen's pins already,
+since what a past list or section offers is offered today or in today's sections, and neither
+the past list nor its sections hold a place a crowded city crowds out today, whose pins the
+batch leaves to its tail. The year is
+in no address and no browser storage, and a change of who is signed in forgets it
+(`forgetPastYear`, from `forgetTraveller`).
+
 ## Marker model
 
 **Every place, not one of them** ([#558](https://github.com/uncovering-world/track-your-regions/issues/558), ADR-0028 decision 1). A serial nomination *is* its parts, and the map used to draw one of them: Gondwana Rainforests was a single dot 171 km from any component, and the Rock Art of the Mediterranean Basin one dot for 734 rock shelters. `buildExperienceMarkers()` now emits a marker per place a reader may go to, and both surfaces call it — Map Mode and Discover cannot disagree about what an object is. Measured on Europe with the World Heritage kind expanded, which is the set both surfaces were reading: its **467 objects drew 467 markers and now draw 3463**. The whole region holds 661 offered objects over 3725 visible places in the database (3531 of them under UNESCO); the app draws fewer than the raw count because an object with any in-region place draws only those. The Rock Art of the Mediterranean Basin contributes 734 of the 3463, the Frontiers of the Roman Empire 420 and Aalto Works 13. Panning at marker zoom holds a **59.9 FPS median** (p95 50 ms, worst frame 83 ms) with 1698 of them drawn.
@@ -665,7 +699,7 @@ The mechanism is small because the data is already here: a region arrives in one
 - **`RegionMapVT` publishes the view on `moveend`**, into `viewBounds` on the experience context, and once on `load` so the first list is already the view's. Never on `move`: re-sorting during a pan rearranges what the reader is in the middle of reading.
 - **`experienceIdsInView()` (`ExperienceList/inView.ts`) asks the same points the map draws**, in the builder's own branches: each of `representablePlaces()`, and the place's own coordinate when the batch holds none of its points. A place standing on its own outline or line is asked where the map draws it (#2782): at its `pin` below its `shape_min_zoom`, and from that whole zoom where its outline or line meets the view (`shapeMeetsView`: a segment crosses or lies in the view, or the view lies wholly inside an outline, in the box's own frame). Zoomed to 12 near Maun, the Okavango Delta's south-eastern edge crosses the map while its pin stands 100 km away, and the list names it. Inside Babelsberg Park, one of the Palaces and Parks of Potsdam's six, the list names the place whose pin is in Sanssouci. The view the map publishes carries its zoom (`MapView`), and `useInViewFilter` reads the outlines and lines through `useGroundShapes`, asking by the rule the map's own read asks by: once the view has settled (`GROUNDS_SETTLE_MS`), and the question held while it covers the view, a fresh one otherwise (`questionForView`). The cache answers both with one request. An object made of parts is asked at its parts' pins, each of them standing on its own outline at its `pin`. Anything else would let the list hide a row whose pin the reader can see, or keep a row whose pin is elsewhere. An object is in view when **any** of its places is, which is what a planner looking at a city means by "here" — the Rock Art of the Mediterranean Basin as soon as one of its shelters is on screen. An object made of parts with none of them at hand has no pin to be out of view, and is kept (#2122).
 - **The longitude test works in the box's own frame**, because MapLibre's boxes are not shaped like this repository's. `LngLatBounds.extend` assigns `Math.min`/`Math.max` on longitude, so `getBounds()` always answers `west <= east`, and the corners come from `pointLocation` unwrapped around the transform's centre — a view straddling the dateline is `{west: 175, east: 185}`, and panning on past it gives `{west: 170, east: 210}`. Meanwhile the API returns places in `[-180, 180]`, and MapLibre draws world copies, so a place at `-179` has a pin on that screen. `pointInView` therefore measures the width from `west` eastwards and shifts the point into `[west, west + 360)` before comparing — which also answers the `west > east` form `focus_bbox` and the `bbox` parameter use, so one of those can be passed straight in. A literal `west <= lng && lng <= east` empties the list beside a screen full of pins, which is the failure this feature exists to remove.
-- **`useInViewFilter` holds the way back**: "12 more in this region — show them all", shown only when the view is hiding something. What hides the control is the count itself: when the view holds every one of the region's objects, `outsideView` is zero and nothing renders — which is what happens whenever the reader is zoomed out far enough, without any zoom threshold being consulted. No mode to remember, and nothing keyed to `HEATMAP_MAX_ZOOM`. The ask is stored as *which region* it was made in, the same shape as a section's open kinds (`useNoLonger`), so it cannot follow the reader into the next region.
+- **`useInViewFilter` holds the way back**: "12 more in this region — show them all", shown only when the view is hiding something. What hides the control is the count itself: when the view holds every one of the region's objects, `outsideView` is zero and nothing renders — which is what happens whenever the reader is zoomed out far enough, without any zoom threshold being consulted. No mode to remember, and nothing keyed to `HEATMAP_MAX_ZOOM`. The ask is stored as *which region* it was made in, the same shape as the open sections (`useNoLonger`), so it cannot follow the reader into the next region.
 - **Kind headers carry both numbers** while filtering — "World Heritage Sites (12 of 467)" — because one number cannot say both what is here and that the region holds more.
 - **The open row stays listed** wherever the camera goes: a pan that drifts its last pin off screen would otherwise close what the reader is reading, and that row carries the only control that takes them back to it.
 - **A click re-aims at its own card if the flight moves the rows.** The click flies the map, the camera settling republishes the view, and the view decides what is listed — so the opened row can land at a different index about half a second after it was scrolled to (a card is ready at 315 ms; the flight takes 800). The re-aim is gated three ways: only inside the window that click's flight opens, only if the index actually moved, and only if the row has left the screen. Expanding a group, refetching after a curation action, or panning the map by hand all fall outside that window, so none of them moves the list under someone reading it. The window opens only where the list asked the map to fly, and it names the row it flew for — a selection made from a marker moves no camera and opens none.

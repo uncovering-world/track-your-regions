@@ -8540,6 +8540,54 @@ one draws its places with no second request; search finds a section's place wher
 today holds it and answers its mark with the section's kind (`no_longer`), and its link opens the
 region with that card, which opens the section (`useNoLonger`).
 
+**The lists as of a past year** (ADR-0217 decisions 6 to 8, #2653). A signed-in traveller can
+read a region's list, its count, its kinds' sections and the tree's counts as of a year from 1900
+to this one: `POST /api/users/me/past-lists/regions/:regionId` and
+`POST /api/users/me/past-lists/region-counts` (`controllers/experience/pastListController.ts`,
+body `types/pastLists.ts`), the same reads as today's (`readRegionList`, `readRegionCounts` in
+`experienceQueryController.ts`) with the year bound as a parameter (`yearDaysSql`, every day of
+it), and a hidden world view answers 404 to anyone but an admin, as today's do (`scope`). One body decides what a past list holds, its counts and its sections alike:
+`offeredOnDaySql` in `db/readerPredicates.ts` — offered as today (admission and the gate are not
+dated, since the catalogue's own curation is not history), its place and its standing in the
+kind standing on one of the days by the stood periods' outer days (`standsOnDaysSql`, a level
+with no stood period standing at every date, so a date that does not settle it offers the place,
+decision 6), and listed then: on a list kept outside the catalogue by its listing periods'
+outer days (`listedOnDaysSql`), on the catalogue's own kinds by today's listing. Not crowded out
+on top of that is `shownOnDaySql`, the twin of `membershipShownSql`, which the list, its count,
+the kinds column (`rowKindJoinSql`, `placeKindsSql`, taking the predicate as `ShownSql`) and the
+tree's counts (`countedMembershipSql`) all read. Today passes no year and reads the derived
+columns as before.
+
+The sections are relative to the year (`noLongerOnDaySql`, `notYetListedSql`,
+`noLongerSection.ts`): *No longer there* holds what had ended before it in the place or the kind,
+*No longer listed* what a list kept outside had struck off before it while it stood, and a past
+read adds a third, *Not yet listed* (`notYet`, each with the first listing after the year as
+`not_yet.from`): what stood then on a list kept outside and was listed only later. A place that
+did not yet stand is on no screen, and so is one not yet in the kind: the Royal Castle in Warsaw,
+an art museum from 1984, is under no section of Art Museums as of 1950, after the castle was
+destroyed in 1944. On the United Kingdom, Liverpool – Maritime Mercantile City is
+in the list as of 2015 and 2021 and under *No longer listed* as of 2023; Peru as of 1980 holds
+Machu Picchu under *Not yet listed* (inscribed in 1983); Australia as of 1960 has no Sydney Opera
+House anywhere and as of 1980 holds it under *Not yet listed*; Dublin's Monuments & memorials as
+of 1960 list Nelson's Pillar; the Cathedral of Christ the Saviour as of 1980 is under *No longer
+there*; Pyongyang as of 2019 lists the Arch of Reunification. `pastLists.db.test.ts` holds
+those, the counts against the list kind by kind, and the place level of `standsOnDaysSql` to one
+answer with `place_stood_within()`, the rule a dated trip is held to, which the read spells as two
+`EXISTS` rather than calls: a SQL function whose body holds a subquery is never inlined, and the
+United Kingdom's list as of 2015 took 245 ms through it against 54 ms spelled. A past list read
+with its subregions (Discover) reads the region's placements first, materialized
+(`region_rows`), so the per-row predicate runs over the region's rows and not the catalogue's.
+
+What a past read leaves as today's: the tail of a crowded city (ADR-0172), whose counts and
+places say how a screen is drawn rather than what stood; the location batch, which already holds
+every past screen's pins, since a place offered on a past day is offered today or in today's
+sections, a place not yet listed is in today's list or its section, and the past sections, as
+the past list, leave out what a crowded city crowds out today (`membershipCrowdedSql`), whose
+pins the batch leaves to its tail; and every visit, which a
+year read changes nothing of. The year is the traveller's own data (`docs/security/SECURITY.md`
+§ Personal data): it travels in the body only, the answer is `private, no-store`, and it is in no
+address, log line or error message.
+
 **Taking a verdict back.** The review queue lists only flagged rows, so it lets go of an object
 the moment it is answered, and a `lost` verdict then hides it from lists, map, search and
 counts. `CurationDialog` is therefore the one surface a curator can still reach it from, and it
@@ -8560,9 +8608,13 @@ of the kind's group (`noLongerSections`, `withNoLongerGroups` and `flattenGroups
 the last row of the open kind's list (`DiscoverExperienceList`). Opening a section draws its
 places under it, each marked by `NoLongerChip` ("Destroyed in 1966", to the year, and to its
 precision in the tooltip, `noLongerWords`), and on the map; a place gone before 1900 shows an ⓘ
-where the tick would be. Which kinds are open is held per region (`useNoLonger`, read by the
+where the tick would be. Which sections are open is held per region, each by its kind and
+which section it is (`sectionKey`; `useNoLonger`, read by the
 experience context in Map mode and by `useDiscoverExperiences`), and a card only a section holds
-opens its section once, so a reader who folds it afterwards is not overruled.
+opens its section once, so a reader who folds it afterwards is not overruled; a new year that
+moves the card to another section opens that one (Liverpool's, from *No longer listed* as of
+2023 to *Not yet listed* as of 1980). A card Map mode hands Discover without a kind opens in the
+kind whose section holds it (`useKindlessCard`), though that kind may offer it no more.
 
 A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes the
 place's standing periods, its uses and its standing in each kind it is offered in, from the by-id
