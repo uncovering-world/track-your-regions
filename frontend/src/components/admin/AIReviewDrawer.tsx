@@ -19,8 +19,10 @@ import {
   FormControlLabel,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import ReactMarkdown from 'react-markdown';
+import type { ReactNode } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import type { HierarchyReviewAction, HierarchyReviewResult } from '../../api/admin/ai';
+import { safeHref } from '../../utils/safeHref';
 import { linkifyRegionNames } from './importTreeLinkify';
 
 /** An action as the drawer holds it: the review's, and whether the admin has done it and which choice they picked. */
@@ -45,6 +47,19 @@ export interface AIReviewDrawerProps {
   regionNameRegex: RegExp | null;
   regionNameToId: Map<string, number>;
   navigateToRegion: (regionId: number) => void;
+}
+
+/**
+ * The report is markdown the model wrote, from a tree an import brought in.
+ * It draws no image — a picture's URL is fetched from whatever host it names
+ * the moment the drawer opens, and the URL can carry anything the model saw —
+ * and a link goes through `safeHref`, its text alone when that refuses it.
+ */
+const NO_PICTURES = ['img'];
+
+function ReportLink({ href, children }: { href?: string; children?: ReactNode }) {
+  const safe = safeHref(href);
+  return safe ? <a href={safe} target="_blank" rel="noopener noreferrer">{children}</a> : <>{children}</>;
 }
 
 /** Update a single action inside the active report without touching others. */
@@ -122,14 +137,17 @@ export function AIReviewDrawer({
         ) : (
           <>
             <Box sx={{ '& h2': { mt: 2, mb: 1, fontSize: '1.1rem' }, '& h3': { mt: 1.5, mb: 0.5, fontSize: '0.95rem' }, '& ul': { pl: 2 }, '& p': { my: 0.5 }, fontSize: '0.8rem', lineHeight: 1.5 }}>
-              <ReactMarkdown components={regionNameRegex ? {
-                // Override text-containing elements to linkify region names
-                p: ({ children }) => <p>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</p>,
-                li: ({ children }) => <li>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</li>,
-                h2: ({ children }) => <h2>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</h2>,
-                h3: ({ children }) => <h3>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</h3>,
-                strong: ({ children }) => <strong>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</strong>,
-              } : undefined}>{activeReport?.report ?? ''}</ReactMarkdown>
+              <ReactMarkdown disallowedElements={NO_PICTURES} components={{
+                a: ReportLink,
+                ...(regionNameRegex ? {
+                  // Override text-containing elements to linkify region names
+                  p: ({ children }) => <p>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</p>,
+                  li: ({ children }) => <li>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</li>,
+                  h2: ({ children }) => <h2>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</h2>,
+                  h3: ({ children }) => <h3>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</h3>,
+                  strong: ({ children }) => <strong>{linkifyRegionNames(children, regionNameRegex, regionNameToId, navigateToRegion)}</strong>,
+                } satisfies Components : {}),
+              }}>{activeReport?.report ?? ''}</ReactMarkdown>
             </Box>
             {/* Actions checklist */}
             {activeReport && activeReport.actions.length > 0 && (
