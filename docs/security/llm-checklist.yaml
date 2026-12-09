@@ -14,9 +14,9 @@ meta:
   edition: "2026, resource dated 2026-08-03"
   url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
   last_audit: "2026-12-09"
-  last_update: "2026-12-09, #2928"
+  last_update: "2026-12-09, #2926"
   threat_model: llm-threat-model.md
-  result: "40 rows: 27 pass, 5 partial, 4 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues."
+  result: "40 rows: 29 pass, 5 partial, 2 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues. Fixed in #2926: the extraction interview's rule is saved only on the admin's approval of its words, its re-extract guidance is labelled as the model's and fenced, and a rule review's replacement text is bounded; with #2928's bounds that moves LLM03 of S1 from fail to pass, and LLM05 of S1 moves from fail to pass."
 
 # The model calls, grouped where their rows stand or fall together, with the paths each
 # surface is made of.
@@ -35,6 +35,7 @@ surfaces:
       - backend/src/controllers/admin/wvImportMatchGeometryController.ts
       - backend/src/controllers/admin/wikivoyageExtractController.ts
       - frontend/src/components/admin/AIReviewDrawer.tsx
+      - frontend/src/components/admin/ProposedRulesList.tsx
       - frontend/src/components/WorldViewEditor/components/dialogs/CustomSubdivisionDialog/
   S2_curator_geocode:
     what: "OpenAI behind a curator route: the AI geocode of a typed description (O1)"
@@ -61,7 +62,7 @@ items:
     desc: "What the model reads cannot change what it is asked to do, or what the code does with its answer"
     S1_openai_admin:
       status: pass
-      notes: "The fence (UNTRUSTED_DATA_RULE, sanitizePromptData and sanitizePromptText in openaiShared.ts) holds for the world view's source and description in O2-O4 and for live Wikivoyage wikitext, which anyone can edit: O8 and O9 keep our rules alone in the system role and quote the region, its children and up to 4000 characters of the Regions wikitext in the user prompt, fenced, with the fence characters removed and the lines kept (buildAuditPrompt, buildEnrichPrompt in wvImportChildReviewPrompts.ts), and O15 so quotes the page's title, its whole Regions wikitext and the names read from it (extractRegionsWithAI), with the rule last in its system prompt. On the web-search path our rules go as the Responses API's instructions and the task, its data fenced, as its input (callResponsesAPIWithWebSearch). The search takes any domain by design: it exists to find a region's sources wherever they are, and what it brings back is held as data, as any other answer is. What an injection can steer is bounded where the answer is held to what was offered: O2's group to the offered names (suggestionOf), O6's division id to the leaf's offered candidates (aiMatchResultsOf), O10's clusters and regions (clusterRegionMatchesOf); and O8/O9's actions wait for the admin's tick."
+      notes: "The fence (UNTRUSTED_DATA_RULE, sanitizePromptData and sanitizePromptText in openaiShared.ts) holds for the world view's source and description in O2-O4 and for live Wikivoyage wikitext, which anyone can edit: O8 and O9 keep our rules alone in the system role and quote the region, its children and up to 4000 characters of the Regions wikitext in the user prompt, fenced, with the fence characters removed and the lines kept (buildAuditPrompt, buildEnrichPrompt in wvImportChildReviewPrompts.ts), and O15 so quotes the page's title, its whole Regions wikitext, the names read from it and, on a re-extract, O18's guidance (extractRegionsWithAI), with the rule last in its system prompt. On the web-search path our rules go as the Responses API's instructions and the task, its data fenced, as its input (callResponsesAPIWithWebSearch). The search takes any domain by design: it exists to find a region's sources wherever they are, and what it brings back is held as data, as any other answer is. What an injection can steer is bounded where the answer is held to what was offered: O2's group to the offered names (suggestionOf), O6's division id to the leaf's offered candidates (aiMatchResultsOf), O10's clusters and regions (clusterRegionMatchesOf); and O8/O9's actions wait for the admin's tick."
     S2_curator_geocode:
       status: pass
       notes: "The prompt holds our instructions and the curator's own description (geocodeDescription); no third-party text enters it, and the answer is a coordinate the curator places by hand (geocodeOf, LocationPicker.tsx)."
@@ -90,9 +91,8 @@ items:
   LLM03_excessive_agency:
     desc: "The model's tools and the writes its answer drives reach only what the task needs, and a person accepts what matters"
     S1_openai_admin:
-      status: fail
-      notes: "O18's rule is written into ai_learned_rules the moment the admin answers a question, with no approval of its words, and from then on overrides the defaults of every extraction (handleAnswerAction in wikivoyageExtractController.ts, buildLearnedRulesPrompt) (#2926). The web-search tool takes any domain, by design (LLM01's row says why), and the call is bounded by a timeout and an output cap (callResponsesAPIWithWebSearch). The batch match's assignment of a high-confidence leaf (processSingleResult in aiMatcherApply.ts) is held to an offered candidate or a division the name lookup resolves, inside a private world view the import review reads, as the text matcher's own auto_matched is. O15 writes the extracted tree into a private world view under the same review. Every other answer is returned for the admin to act on."
-      issue: "#2926"
+      status: pass
+      notes: "O18's rule is a proposal held apart from the run until the admin saves it, in an editable field, in the words approved, or discards it (proposedRules.ts, handleSaveRuleAction in wikivoyageExtractController.ts, ProposedRulesList.tsx); the answer alone writes nothing to ai_learned_rules (#2926). The web-search tool takes any domain, by design (LLM01's row says why), and the call is bounded by a timeout and an output cap (callResponsesAPIWithWebSearch). The batch match's assignment of a high-confidence leaf (processSingleResult in aiMatcherApply.ts) is held to an offered candidate or a division the name lookup resolves, inside a private world view the import review reads, as the text matcher's own auto_matched is. O15 writes the extracted tree into a private world view under the same review. Every other answer is returned for the admin to act on."
     S2_curator_geocode:
       status: pass
       notes: "No tool, no write: the curator places the point."
@@ -124,9 +124,8 @@ items:
   LLM05_data_and_model_poisoning:
     desc: "Nothing a model or a third party writes persists into a later prompt or the catalogue without review"
     S1_openai_admin:
-      status: fail
-      notes: "ai_learned_rules is model output fed back as instruction: O18's rule is saved unreviewed and read by O15's system prompt as overriding the defaults, by O17, O18 and O14; O18's guidance enters O15's re-extract labelled ADMIN FEEDBACK; O14's replacement text has no length bound (applyRuleReviewBodySchema) (#2926). A Wikivoyage page that injects the first question can so steer every later extraction. Region names O15 wrote are read by later import prompts as the tree, under the import review."
-      issue: "#2926"
+      status: pass
+      notes: "What a model writes reaches ai_learned_rules only through the admin: O18's rule is saved only when the admin saves it, edited or not (save_rule), and O14's replacement only on the admin's apply, each held to a rule's bound (learnedRuleSchemas.ts). O18's guidance enters O15's re-extract of that page alone, labelled as the model's proposal from the admin's answer and fenced as data (buildUserPrompt in aiRegionParser.ts), and is not kept. Region names O15 wrote are read by later import prompts as the tree, under the import review."
     S2_curator_geocode:
       status: pass
       notes: "Nothing it answers is kept or read by a later prompt."
