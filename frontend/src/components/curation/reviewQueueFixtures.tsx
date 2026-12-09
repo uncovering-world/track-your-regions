@@ -108,7 +108,7 @@ export function shaped(over: QueuePatch = {}) {
     componentItems: [],
     mergeProposals: [],
     pinQuestions: [],
-    visitQuestions: [], heldPeriods: [], timeProposals: [], handPlacements: [],
+    visitQuestions: [], heldPeriods: [], timeProposals: [], handPlacements: [], seriesQuestions: [],
     approximatePoints: [],
     approximateUnhinted: [],
     findSites: [],

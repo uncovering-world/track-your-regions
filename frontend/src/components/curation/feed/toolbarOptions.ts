@@ -134,6 +134,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'which region?',
     swatch: KIND_COLOR['hand-placements'],
   },
+  {
+    key: 'series-questions',
+    label: 'One place, or a group of places?',
+    short: 'a group of places?',
+    swatch: KIND_COLOR['series-questions'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */

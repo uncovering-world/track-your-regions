@@ -18,6 +18,7 @@ import { describe, it, expect } from 'vitest';
 import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
 import {
   ACTION_LABELS, actionLabel, catalogueActor, catalogueMerge, formatLogDetails, takeableItems, takeablePair,
+  takeableSeriesAnswer,
 } from './curationLog';
 
 /** An entry as the controllers write it. */
@@ -621,6 +622,18 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     expect(takeablePair(fromWikidata, [two, takenBack, fromWikidata])).toBeNull();
     expect(takeablePair({ id: 10, action: 'merge_proposal_answered', details: { proposalId: 52, answer: 'one', mergeId: 3 } }, [])).toBeNull();
     expect(takeablePair(takenBack, [takenBack])).toBeNull();
+  });
+
+  it("offers a series answer back until a later act of the place's own question, never a folded place's (#2126)", () => {
+    const answered = { id: 20, action: 'series_question_answered', folded_id: null };
+    expect(takeableSeriesAnswer(answered, [answered])).toBe(true);
+    expect(takeableSeriesAnswer(answered, [{ id: 21, action: 'series_question_taken_back', folded_id: null }, answered])).toBe(false);
+    // The Catacombs of Priscilla, folded in, had a question of its own answered later.
+    expect(takeableSeriesAnswer(answered, [{ id: 22, action: 'series_question_answered', folded_id: 42028 }, answered])).toBe(true);
+    expect(formatLogDetails(entry('series_question_taken_back', { answer: 'not_series', withdrawn: [], askedAgain: true })))
+      .toBe('One place, taken back: asked again');
+    expect(formatLogDetails(entry('series_question_taken_back', { answer: 'not_series', withdrawn: [], askedAgain: false })))
+      .toBe('One place, taken back');
   });
 });
 

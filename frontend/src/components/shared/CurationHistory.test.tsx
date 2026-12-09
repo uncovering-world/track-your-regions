@@ -13,9 +13,10 @@ import type { CurationLogEntry } from '../../api/curation';
 vi.mock('../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn() }));
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
+  takeBackSeriesAnswer: vi.fn(),
 }));
 
-import { fetchCurationLog, takeBackMergeProposal, takeBackPointItem, undoPlaceMerge } from '../../api/curation';
+import { fetchCurationLog, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge } from '../../api/curation';
 import { CurationHistory } from './CurationHistory';
 
 const mockedLog = fetchCurationLog as unknown as ReturnType<typeof vi.fn>;
@@ -206,6 +207,45 @@ describe("a near pair's answer in the history of the place it is recorded on", (
     openHistory(202);
 
     expect(await screen.findByText('Sassi di Matera (#15334): part of this place — taken back from Wikidata, asked again')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Take back/ })).toBeNull();
+  });
+});
+
+describe("a curator's series answer in the history (#2126)", () => {
+  const ANSWERED = {
+    id: 30, action: 'series_question_answered', curator_name: 'Ada', region_name: 'Lazio', folded_id: null, folded_name: null,
+    created_at: '2026-12-09T08:00:00Z',
+    details: { proposalId: 7, answer: 'series', members: [{ id: 42028, name: 'Catacomb of Priscilla' }] },
+  } as unknown as CurationLogEntry;
+  const mockedTakeBackSeries = takeBackSeriesAnswer as unknown as ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    mockedLog.mockReset();
+    mockedTakeBackSeries.mockReset();
+  });
+
+  it('takes back the answer of its row, and says where the place could not be re-placed', async () => {
+    mockedLog.mockResolvedValue([ANSWERED]);
+    mockedTakeBackSeries.mockResolvedValue({
+      experienceId: 13534, withdrawn: 1, shapeRestored: true,
+      placementFailed: true, placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
+    });
+    openHistory(13534);
+
+    expect(await screen.findByText('A group of places: Catacomb of Priscilla')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Take back this answer' }));
+    await waitFor(() => expect(mockedTakeBackSeries).toHaveBeenCalledWith(13534, 30));
+    expect(await screen.findByText(/It could not be re-placed into .*Wikivoyage.*\. Tell an admin\./)).toBeTruthy();
+  });
+
+  it('says it is asked again only where the take-back made it a question again', async () => {
+    const taken = (askedAgain: boolean) => ({
+      ...ANSWERED, id: 31, action: 'series_question_taken_back',
+      details: { answer: 'series', withdrawn: [{ id: 42028, name: 'Catacomb of Priscilla' }], askedAgain },
+    }) as unknown as CurationLogEntry;
+    mockedLog.mockResolvedValue([taken(false), ANSWERED]);
+    openHistory(13534);
+    expect(await screen.findByText('A group of places, taken back: 1 part left it')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Take back/ })).toBeNull();
   });
 });

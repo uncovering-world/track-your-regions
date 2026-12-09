@@ -68,6 +68,7 @@ const QUESTION: Record<RowKind, string> = {
   'held-periods': 'dates a source reads otherwise',
   'time-proposals': 'closed or seasonal, says OpenStreetMap',
   'hand-placements': 'its region was changed by an admin',
+  'series-questions': 'one place, or a group of places',
 };
 
 /** The server's word for a question kind, mapped to this file's own — only `conflict` differs. */
@@ -88,6 +89,7 @@ const ROW_KIND: Record<QueueOrderEntry['kind'], RowKind> = {
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
+  'series-questions': 'series-questions',
 };
 
 /**
@@ -202,6 +204,7 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
     'held-periods': byPlace(data.heldPeriods),
     'time-proposals': byPlace(data.timeProposals),
     'hand-placements': byPlace(data.handPlacements),
+    'series-questions': byPlace(data.seriesQuestions),
   };
 
   const rows: QueueRow[] = [];

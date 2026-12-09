@@ -47,6 +47,7 @@ export const KIND_COLOR: Record<RowKind | 'arrival' | 'contents', string> = {
   'held-periods': '#5D4037',
   'time-proposals': '#6D4C41',
   'hand-placements': '#0277BD',
+  'series-questions': '#2E7D32',
 };
 
 /** The question word a row prints in bold, ahead of its specific text. */
@@ -69,6 +70,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
   'held-periods': 'dates differ',
   'time-proposals': 'closed or seasonal?',
   'hand-placements': 'which region?',
+  'series-questions': 'a group of places?',
 };
 
 /** Jev's reading a visit question was raised on (#1770), as a row says it in a few words. */
