@@ -4499,6 +4499,21 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    in a whole by a statement id and nothing else (`source_record_fits_scheme()`).
    Tokyo's cast is named Minato, the part the point names (ADR-0145 decision 1); naming it by the
    catalogue place it stands at is #2652's later work.
+   **A cast is shown by its work's name with where it stands** (#2939): its stored name stays the
+   place it stands at, which the work's card lists under *Where it stands*, but a row that shows the
+   cast on its own reads "Maman (London)", since "London" alone reads as the city.
+   `shownNameSql` (`db/placeWholes.ts`) is the one rule: the name of the work the place is a part
+   of by the reason `copy` (the lower id where two works hold it), then the place's own name in
+   brackets; a place that is no cast, or a cast whose name names its work already (one the source
+   gave no place, called by its work), reads its name as it stands. The near-places card's pair and
+   its own head (`queryMergeProposals`), the search (`searchExperiences`) and a place's parts, its
+   wholes and the places a curator may add (`partPlaceSql`, `partRecordRead.ts`, read by the series
+   card too) select it, and a read for a card names the place on screen, so the work's own card
+   keeps its casts' bare names. Beside a name that names its work, the near-places card names no
+   "Part of" the same work (`partOfBesideNameSql`): the Millennium Bridge is asked about "Maman
+   (London)", not "Maman (London)" with "Part of Maman". A cast is found in the search by its own
+   name, and only where it holds a kind's record of its own, as one a merge left in Public art:
+   a cast in no kind is on no list.
 
 **Street-art places** (#2035, `publicArt/streetArtPlaces.ts`, `publicArt/streetArtTest.ts`, its entrance in `publicArt/entrances.ts`). No
 class names a place a traveller goes to for the art painted on it: Wikidata types the Lennon Wall
