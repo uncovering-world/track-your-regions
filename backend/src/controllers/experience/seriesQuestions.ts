@@ -51,7 +51,7 @@ export async function querySeriesQuestions(ids: number[], ctx: SeriesQuestionsCo
                                 THEN jsonb_build_object('item', q.group_class, 'label', q.group_class_label) END,
              'members', COALESCE((
                  SELECT jsonb_agg(jsonb_build_object(
-                          'place', ${partPlaceSql('o')}, 'item', ${wikidataItemSql('o')},
+                          'place', ${partPlaceSql('o', 'e.id')}, 'item', ${wikidataItemSql('o')},
                           'distanceM', round(${distance}),
                           'inScope', (${caller.admin} OR ${canCurateExperienceSql(caller.user, 'o')}))
                           ORDER BY ${distance} NULLS LAST, o.id)
