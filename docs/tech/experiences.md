@@ -10357,14 +10357,41 @@ contradicts the card's own hard evidence it says "Jev disagrees with the card's 
 of the suggestion (`disagrees`), and the admin's tooltip says what Jev said and how sure it was.
 The component-items card passes it for a candidate that states it is part of the site under the
 component's own name (`basis` *part_of*, the names the same), which Jev calls another place at
-the leaning level or above (`contradictsEvidence` in `ComponentItemsCard.tsx`). A reading under
-the leaning bar holds no view and says "Jev does not know" instead. The review page introduces Jev
+the leaning level or above (`contradictsEvidence` in `ComponentItemsCard.tsx`). The near-places
+card (`MergeProposalsCard`) passes it for a pair whose two places both claim one Wikidata item as
+their own, which Jev calls two places at the leaning level or above (`contradictsEvidence` there):
+an item one place claims and the other only refers to, as the Saint Stepanos Monastery's item is
+carried by its ensemble's main church, fits two places or a part, and the reading stands. A reading
+under the leaning bar holds no view and says "Jev does not know" instead. The review page introduces Jev
 once: `ReviewBench` mounts `JevIntroProvider`, and the first reading on the card on the bench, by
 the page's order, carries an ⓘ (`HelpHint`, `icon="info"`) that says "A model that reads this
 card's evidence and suggests an answer. It does not decide." (`JEV_INTRO`). A reading drawn
-outside the review page carries none. The near-places card (`MergeProposalsCard`) still words its
-reading on its own, with the figure on its face, and reads `JEV_SURE` through
-`ComponentItemsCard`'s re-export.
+outside the review page carries none.
+
+**Where each card's reading comes from** (#2188, ADR-0087 decision 4). Every reading is stored
+with the evidence its question was built from, and a card shows the newest one asked on the
+evidence as it stands now; once that evidence changes, the next opening asks again and pays once
+more. A reading is reused wherever the same question is built from the same evidence, and nowhere
+else:
+
+| Card | Table | Current while it stands |
+|---|---|---|
+| Sources (`SourcesCard`) | `experience_view_suggestions` | the field's views (`viewsOfFieldSql`) |
+| Component items (`ComponentItemsCard`) | `experience_component_item_suggestions` | the candidate's label, distance, name similarity and rule (`askedSql`, `componentItemSuggestions.ts`) |
+| *Where is it?* (`ApproximatePointsCard`) | `experience_point_hint_suggestions` | the hint's label, distance and tags (`hintAskedSql`, `pointHintSuggestions.ts`) |
+| Near places (`MergeProposalsCard`) | `experience_merge_suggestions` | the pair as `askedPairSql` states it (`mergeProposalSuggestions.ts`) |
+| An arrival's visit line (`VisitReadingLine`) | `experience_visit_suggestions` | the place's name, countries, the kinds it is admitted to, tag and article (`askedSql`, `services/sync/visit/visitSuggestions.ts`) |
+| An arrival's kind line (`KindReadingLine`) | `experience_kind_suggestions` | the place's name, countries, description, tag and article, and a digest of the kinds offered (`askedSql`, `kindSuggestions.ts`) |
+
+The visit reading is the one shared across two places: a kind's run, raising its questions about
+offered places with nothing to see, reuses the reading an arrival's card stored for the place as
+it stands, and the card reuses the run's, since both build the one question from the same evidence
+(`readVisit`). A candidate item that is also a hint on the *Where is it?* card is the same pair, a
+component's record and a Wikidata item, on two cards, but not the same question: the
+component-items question reads the rule that found the item, the name similarity and how a
+component is named, and the hint question reads why the list's point is rough and the item as one
+hint among others, and each is current on evidence the other does not hold. So each card keeps
+its own reading of that pair, and one may say *sure* where the other leans.
 
 **Jev's suggestion on the sources card** (#1260, Epic #929, [ADR-0087](../decisions/0087-jev-suggests-an-answer-on-a-curator-card-and-a-curator-decides.md)). Where `JEV_API_KEY` is set, the
 card asks `POST /api/experiences/:id/view-suggestions` (`viewSuggestionController.ts`) when it
@@ -10954,10 +10981,12 @@ measures finds it. The pair is recorded as it was when the question was built �
 its measures, read with the pair before the call — so a pair the pass measured anew while Jev was
 answering gets its answer stamped with the old pair, which the next opening reads as stale and asks
 about again, and one the pass dropped meanwhile is still recorded, with no proposal, its cost
-counted. The card shows "Jev says one
-place · N %", "Jev says two places · N %" or "Jev says one part of the other · N %" beside the
-pair — "Jev is unsure, leans …" under 50 % — in grey, apart from the facts, and chooses nothing;
-one button answers *one place* for every pair Jev calls one place at `JEV_SURE` (0.9) or more,
+counted. The card shows Jev's reading beside the pair at its level, "Jev is sure: one place",
+"Jev leans to two places", "Jev leans to one part of the other" or "Jev does not know", or that Jev
+disagrees with the card's evidence where both places claim one item as their own and Jev calls them
+two places (§ How a review card says Jev's reading), in grey, apart from the facts, and chooses
+nothing; one button, "One place for the N pairs Jev is very sure of", answers *one place* for every
+pair Jev calls one place at `JEV_SURE` (0.9) or more, a part of the rows' *sure* level only,
 while a pair Jev calls two, and which place is the part, stay the curator's click. AI Settings
 counts the judgements with the other cards' (`jevUsageController.ts`, `mergeProposals` in
 `byQuestion`): a curator's answer is compared with the newest judgement made for the pair as it
