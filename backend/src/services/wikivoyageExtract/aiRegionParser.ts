@@ -12,6 +12,8 @@ import { calculateCost } from '../ai/pricingService.js';
 import { chatCompletion } from '../ai/chatCompletion.js';
 import { logAIUsage } from '../ai/aiUsageLogger.js';
 import { buildLearnedRulesPrompt } from '../ai/learnedRulesService.js';
+import { sanitizePromptData, sanitizePromptText, UNTRUSTED_DATA_RULE } from '../ai/openaiShared.js';
+import { stripHtmlComments } from './parser.js';
 
 export interface AIExtractionAccumulator {
   apiCalls: number;
@@ -25,7 +27,7 @@ export function createExtractionAccumulator(): AIExtractionAccumulator {
 }
 
 const SYSTEM_PROMPT = `You extract subregions from a Wikivoyage page's "Regions" (or "Countries"/"States") section wikitext.
-The page title will be provided in the user message so you know WHAT place this is about.
+The page title and the section's wikitext will be provided in the user message, each between <<< and >>>, so you know WHAT place this is about.
 
 CORE PRINCIPLE: Represent regions exactly as they appear on the Wikivoyage page.
 Each entry in the Regions section = one entry in your output. Do NOT split what the page treats as one entry.
@@ -114,11 +116,18 @@ function buildUserPrompt(
   wikitext: string,
   options?: { adminFeedback?: string; pageExistence?: Map<string, boolean> },
 ): string {
-  let content = `Page: "${pageTitle}"\n\n${wikitext}`;
+  // Anyone can edit the page, so its title, the section and the names read
+  // from it are quoted as data, whole, with the fence characters taken out.
+  // The section's comments go first: no reader of the page sees them, and an
+  // entry commented out would read as a live one once its markers are gone.
+  let content = `Page: <<<${sanitizePromptData(pageTitle)}>>>\n\nSection wikitext:\n<<<${sanitizePromptText(stripHtmlComments(wikitext))}>>>`;
 
-  if (options?.pageExistence && options.pageExistence.size > 0) {
-    const exists = [...options.pageExistence.entries()].filter(([, v]) => v).map(([k]) => k);
-    const missing = [...options.pageExistence.entries()].filter(([, v]) => !v).map(([k]) => k);
+  const checked = options?.pageExistence;
+  if (checked && checked.size > 0) {
+    const fenced = (want: boolean) => [...checked.entries()]
+      .filter(([, v]) => v === want).map(([k]) => `<<<${sanitizePromptData(k)}>>>`);
+    const exists = fenced(true);
+    const missing = fenced(false);
     content += '\n\nPAGE EXISTENCE CHECK (verified against Wikivoyage):';
     if (exists.length > 0) content += `\nHave pages: ${exists.join(', ')}`;
     if (missing.length > 0) content += `\nNo pages: ${missing.join(', ')}`;
@@ -196,7 +205,7 @@ export async function extractRegionsWithAI(
     return { regions: [], questions: [] };
   }
 
-  const systemPrompt = SYSTEM_PROMPT + (cachedLearnedRules ?? '');
+  const systemPrompt = `${SYSTEM_PROMPT}${cachedLearnedRules ?? ''}\n\n${UNTRUSTED_DATA_RULE}`;
   const userContent = buildUserPrompt(pageTitle, wikitext, options);
 
   let response;

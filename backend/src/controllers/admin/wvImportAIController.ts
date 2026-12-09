@@ -22,6 +22,7 @@ import { foundSuggestionOf } from './wvImportAnswerRows.js';
 import type { ClusterRegionSuggestions } from '../../api/responses/wvImportCvMatch.js';
 import type { ChildrenReviewed } from '../../api/responses/wvImportTreeOps.js';
 import { auditOf, enrichmentsOf, type Enrichment, type NormalizedAction } from './wvImportChildReviewRows.js';
+import { buildAuditPrompt, buildEnrichPrompt } from './wvImportChildReviewPrompts.js';
 import { clusterRegionMatchesOf } from './wvImportCvAnswerRows.js';
 import {
   startAIMatching,
@@ -457,78 +458,6 @@ async function fetchRegionsSectionWikitext(
   return wikitext.length === 0 ? null : wikitext;
 }
 
-/** Build the audit prompt for AI Call 1. */
-function buildAuditPrompt(regionName: string, existingChildren: ExistingChild[], wikitext: string): string {
-  const existingList = existingChildren.length > 0
-    ? existingChildren.map(c => `  - ${c.name}`).join('\n')
-    : '  (none — the region has no children yet)';
-
-  return `You are a travel geography expert. A user is building a region hierarchy for travel tracking.
-
-=== REGION: "${regionName}" ===
-
-=== EXISTING CHILDREN (${existingChildren.length} total): ===
-${existingList}
-
-=== RAW WIKITEXT from the "Regions" section of the Wikivoyage page: ===
-${wikitext.slice(0, 4000)}
-=== END WIKITEXT ===
-
-YOUR TASK — full audit of the children list:
-
-1. **Add**: Extract ALL sub-regions from the wikitext that are NOT in the existing children list (case-insensitive). The wikitext may use various formats: {{Regionlist}} templates, bullet-point wikilinks, bold text, subsections, or prose. Only include actual regions/areas/provinces/states — NOT cities or towns.
-
-2. **Remove**: Identify existing children that should NOT be in the list. Reasons: it's a city/town (not a region), it doesn't appear in the Wikivoyage page as a sub-region, or it doesn't geographically belong as a direct child of "${regionName}".
-
-3. **Rename**: Identify existing children whose names don't match the canonical Wikivoyage name. Suggest the correct name.
-
-4. Provide a brief analysis summary.
-
-Respond with JSON only (no markdown fences):
-{
-  "actions": [
-    { "type": "add", "name": "Region Name", "reason": "brief reason" },
-    { "type": "remove", "childName": "Existing Name", "reason": "brief reason" },
-    { "type": "rename", "childName": "Current Name", "newName": "Correct Name", "reason": "brief reason" }
-  ],
-  "analysis": "1-2 sentence summary"
-}
-
-Rules:
-- Use canonical region names from the Wikivoyage page (not alternate spellings).
-- Only suggest regions that genuinely belong as direct children of "${regionName}".
-- If everything looks correct, return an empty actions array.
-- For renames, the childName must exactly match an existing child name.`;
-}
-
-/** Build the enrichment prompt for AI Call 2. */
-function buildEnrichPrompt(enrichTargets: string[], wikitext: string): string {
-  return `You are a Wikivoyage and Wikidata expert. Given a list of region names and the raw wikitext they were extracted from, provide the exact Wikivoyage page title and Wikidata QID for each.
-
-=== RAW WIKITEXT: ===
-${wikitext.slice(0, 4000)}
-=== END WIKITEXT ===
-
-=== REGIONS TO ENRICH: ===
-${enrichTargets.map(n => `  - ${n}`).join('\n')}
-
-For each region, extract:
-1. **wikivoyageTitle**: The exact Wikivoyage page title. Look for wikilinks like [[Page Title]] or [[Page Title|Display Name]] in the wikitext. If no wikilink exists, use the region name as-is.
-2. **wikidataQID**: The Wikidata QID (e.g. Q12345) if referenced in the wikitext (e.g. in {{Regionlist}} wikidata= parameters). If not in the wikitext, provide your best guess or null.
-
-Respond with JSON only (no markdown fences):
-{
-  "enrichments": [
-    { "name": "Region Name", "wikivoyageTitle": "Page Title", "wikidataQID": "Q12345" }
-  ]
-}
-
-Rules:
-- The "name" field must exactly match one of the regions listed above.
-- wikivoyageTitle should be the page title WITHOUT the "en.wikivoyage.org/wiki/" prefix.
-- If unsure about a QID, set it to null rather than guessing wrong.`;
-}
-
 /** Identify existing children missing Wikivoyage metadata that weren't renamed/removed. */
 function findChildrenNeedingEnrichment(
   existingChildren: ExistingChild[],
@@ -663,8 +592,8 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
     temperature: 0.3,
     max_completion_tokens: 4000,
     messages: [
-      { role: 'system', content: auditPrompt },
-      { role: 'user', content: `Audit the children of "${regionName}": compare wikitext against the ${existingChildren.length} existing children.` },
+      { role: 'system', content: auditPrompt.system },
+      { role: 'user', content: auditPrompt.user },
     ],
   });
 
@@ -720,8 +649,8 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
     temperature: 0.1,
     max_completion_tokens: 2000,
     messages: [
-      { role: 'system', content: enrichPrompt },
-      { role: 'user', content: `Enrich these ${enrichTargets.length} regions with Wikivoyage titles and Wikidata QIDs.` },
+      { role: 'system', content: enrichPrompt.system },
+      { role: 'user', content: enrichPrompt.user },
     ],
   });
 
