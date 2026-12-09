@@ -2,9 +2,14 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import type { MergePair } from '../../api/responses/reviewQueue.js';
 import { pool } from '../../db/index.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { keptApartSql } from '../../services/sync/statementPartWriter.js';
+import { identifierAssertions } from '../admin/dataAssertions/identifierAssertions.js';
 import { getVisitedIds } from './experienceVisitController.js';
 import { answerMergeProposalsOneByOne, openPairs, type PairAnswer } from './mergeProposalController.js';
+import { separateMembership, undoSeparation } from './membershipSeparation.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
+import { readPair } from './partRecordController.js';
+import { mergePlaces, undoMerge } from './placeMerge.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 
 /**
@@ -13,12 +18,14 @@ import { queryMergeProposals } from './reviewQueueMergeProposals.js';
  *
  * Modelled on the development catalogue of 2026-12-09:
  * - Khajuraho: the temple group in Places of worship and the World Heritage
- *   site, never merged on *one place*, since the site is made of parts.
+ *   site, the site the lower id; *the same group* folds the kind's place into
+ *   the site, which keeps its count over the parts UNESCO lists.
  * - Baalbek: the Archaeology entry, here under the lower id, and the site of
  *   the city's item; *a part of it* makes it one of the places the site
- *   counts.
- * - The Mausoleum of the First Qin Emperor: Archaeology's tomb and the site
- *   whose part 441-001 stands on it.
+ *   counts, and *the same group* keeps the site whatever the ids.
+ * - The Mausoleum of the First Qin Emperor: Archaeology's tomb and the site's
+ *   part 441-001, one outline; *the same place as one of its parts* folds the
+ *   part into the tomb, the lower id, which becomes the site's part.
  * - Macao: the site holds the items of nine places of worship, each asked on
  *   its own card.
  * - The Burghers of Calais: a place made of parts on the kind's side, whose
@@ -43,10 +50,13 @@ const TERRACOTTA = 98933;
 const MACAO_SITE = 98940;
 const MACAO_CHURCHES = [98941, 98942, 98943, 98944, 98945, 98946, 98947, 98948, 98949];
 const MACAO_PART = 98950;
+const OLD_SITE = 98960;
+const OLD_KIND = 98961;
+const OLD_PART = 98962;
 const PLACES = [
   KHAJURAHO_SITE, KHAJURAHO_WEST, KHAJURAHO_EAST, KHAJURAHO, BURGHERS, BURGHERS_CAST, BAALBEK, BAALBEK_SITE,
   BAALBEK_SANCTUARY, BAALBEK_MERCURY, MAUSOLEUM, MAUSOLEUM_SITE, MAUSOLEUM_PART, TERRACOTTA, MACAO_SITE,
-  ...MACAO_CHURCHES, MACAO_PART,
+  ...MACAO_CHURCHES, MACAO_PART, OLD_SITE, OLD_KIND, OLD_PART,
 ];
 const ADMIN = '00000000-0000-4000-8000-000000098901';
 const TRAVELLER = '00000000-0000-4000-8000-000000098902';
@@ -58,11 +68,17 @@ let curatorId = 0;
 let travellerId = 0;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1::int[]) OR place_b = ANY($1::int[])', [PLACES]);
-  await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [PLACES]);
-  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [PLACES]);
-  await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [PLACES]);
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+  // The fixture's places, and any place a separation made of one of them.
+  const places = [...PLACES, ...(await pool.query<{ id: number }>(
+    'SELECT separated_id AS id FROM experience_separations WHERE original_id = ANY($1::int[])', [PLACES],
+  )).rows.map(row => row.id)];
+  await pool.query('DELETE FROM experience_separations WHERE original_id = ANY($1::int[]) OR separated_id = ANY($1::int[])', [places]);
+  await pool.query('DELETE FROM place_identifier_verdicts WHERE experience_id = ANY($1::int[])', [places]);
+  await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1::int[]) OR place_b = ANY($1::int[])', [places]);
+  await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [places]);
+  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [places]);
+  await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [places]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [places]);
   await pool.query('DELETE FROM users WHERE uuid = ANY($1::text[])', [[ADMIN, TRAVELLER]]);
 }
 
@@ -123,10 +139,22 @@ const wholesOf = async (part: number) => (await pool.query<{ whole_id: number }>
   'SELECT whole_id FROM experience_parts WHERE part_id = $1 ORDER BY whole_id', [part],
 )).rows.map(row => row.whole_id);
 
+const kindsOf = async (id: number) => (await pool.query<{ source_id: number }>(
+  'SELECT source_id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL ORDER BY source_id', [id],
+)).rows.map(row => row.source_id);
+
 async function progressOf(whole: number): Promise<{ visited: number | null; total: number } | undefined> {
   const states = await getVisitedIds({ query: {}, caller: { id: travellerId, role: 'user' } as Express.User });
   const row = states.wholeProgress.find(one => one.experienceId === whole);
   return row && { visited: row.visited, total: row.total };
+}
+
+/** The check's rows among the fixture's merges, by merge id. */
+async function mergesOntoAWhole(): Promise<number[]> {
+  const check = identifierAssertions.find(assertion => assertion.id === 'merge-onto-a-whole')!;
+  return (await pool.query<{ merge_id: number; survivor_id: number }>(check.sql)).rows
+    .filter(row => PLACES.includes(Number(row.survivor_id)))
+    .map(row => Number(row.merge_id));
 }
 
 beforeEach(async () => {
@@ -202,13 +230,48 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     expect(await cardPairs(MACAO_SITE)).toEqual([]);
   });
 
-  it('never merges Khajuraho’s temple group into the site on one place', async () => {
+  it('folds Khajuraho’s temple group into the site on the same group, which keeps its count over its parts', async () => {
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [travellerId, KHAJURAHO_WEST]);
+    expect(await progressOf(KHAJURAHO_SITE)).toEqual({ visited: 1, total: 2 });
     const { id } = await pairOf(KHAJURAHO);
+
     const outcome = await answer(KHAJURAHO, [{ proposalId: id, answer: 'one' }]);
-    expect(outcome.refused).toHaveLength(1);
-    expect(outcome.merged).toEqual([]);
+    expect(outcome.refused).toEqual([]);
+    expect(await foldedInto(KHAJURAHO)).toBe(KHAJURAHO_SITE);
+    // One card, listed in both kinds.
+    expect(await kindsOf(KHAJURAHO_SITE)).toEqual([1, 4]);
+    expect(await progressOf(KHAJURAHO_SITE)).toEqual({ visited: 1, total: 2 });
+    // The one standing merge onto a whole the check leaves out.
+    expect(await mergesOntoAWhole()).toEqual([]);
+
+    // Undone from its own row, the pair is asked again.
+    expect((await undoMerge(outcome.merged[0].mergeId, curatorId)).refusal).toBeUndefined();
     expect(await foldedInto(KHAJURAHO)).toBeNull();
     expect((await pairOf(KHAJURAHO)).answer).toBeNull();
+  });
+
+  it('folds a kind separated from the site after the same group back into it on the separation’s undo', async () => {
+    const { id } = await pairOf(KHAJURAHO);
+    await answer(KHAJURAHO, [{ proposalId: id, answer: 'one' }]);
+    const membership = (await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 4 AND kind_id IS NOT NULL', [KHAJURAHO_SITE],
+    )).rows[0].id;
+    const separated = await separateMembership({ placeId: KHAJURAHO_SITE, membershipId: membership, separatedBy: curatorId });
+    expect(separated.refusal).toBeUndefined();
+    expect(await kindsOf(KHAJURAHO_SITE)).toEqual([1]);
+
+    const undone = await undoSeparation(separated.result!.separationId, curatorId);
+    expect(undone.refusal).toBeUndefined();
+    expect(await kindsOf(KHAJURAHO_SITE)).toEqual([1, 4]);
+    expect(await mergesOntoAWhole()).toEqual([]);
+  });
+
+  it('keeps the site on the same group even where the kind’s place has the lower id', async () => {
+    const { id } = await pairOf(BAALBEK);
+    const outcome = await answer(BAALBEK, [{ proposalId: id, answer: 'one' }]);
+    expect(outcome.refused).toEqual([]);
+    expect(await foldedInto(BAALBEK)).toBe(BAALBEK_SITE);
+    expect(await foldedInto(BAALBEK_SITE)).toBeNull();
   });
 
   it('makes Baalbek’s Archaeology entry a part of the site on a part of it, and takes it back', async () => {
@@ -230,6 +293,24 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     });
     expect(await wholesOf(BAALBEK)).toEqual([]);
     expect((await pairOf(BAALBEK)).answer).toBeNull();
+  });
+
+  it('folds the site’s part into the mausoleum, the lower id, on the same place as one of its parts', async () => {
+    const { id } = await pairOf(MAUSOLEUM);
+    // Only one of the site's parts can be named.
+    const elsewhere = await answer(MAUSOLEUM, [{ proposalId: id, answer: 'one_with_part', withPartId: BAALBEK_MERCURY }]);
+    expect(elsewhere.refused).toHaveLength(1);
+    expect(elsewhere.merged).toEqual([]);
+
+    const outcome = await answer(MAUSOLEUM, [{ proposalId: id, answer: 'one_with_part', withPartId: MAUSOLEUM_PART }]);
+    expect(outcome.refused).toEqual([]);
+    expect(await foldedInto(MAUSOLEUM_PART)).toBe(MAUSOLEUM);
+    expect(await wholesOf(MAUSOLEUM)).toEqual([MAUSOLEUM_SITE]);
+    expect(await pairOf(MAUSOLEUM)).toMatchObject({ answer: 'one_with_part', with_part_id: MAUSOLEUM_PART });
+
+    expect((await undoMerge(outcome.merged[0].mergeId, curatorId)).refusal).toBeUndefined();
+    expect(await foldedInto(MAUSOLEUM_PART)).toBeNull();
+    expect(await pairOf(MAUSOLEUM)).toMatchObject({ answer: null, with_part_id: null });
   });
 
   it('takes unrelated back on the kind’s place’s card, though it is the higher id', async () => {
@@ -254,4 +335,33 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     expect(await cardPairs(BAALBEK)).toEqual([]);
   });
 
+  it('lists a merge onto a whole in the check, the same group’s apart, and refuses a part, a curator’s or a statement’s, only after such a merge', async () => {
+    const { id } = await pairOf(KHAJURAHO);
+    await answer(KHAJURAHO, [{ proposalId: id, answer: 'one' }]);
+    // A merge made while a site still had no parts, as the catalogue's join made them.
+    await place(OLD_SITE, 'An old site', 'UNESCO World Heritage Sites', 81.0);
+    await place(OLD_KIND, 'An old site', 'Archaeology', 81.0);
+    const old = await mergePlaces({ survivorId: OLD_SITE, foldedId: OLD_KIND, mergedBy: curatorId, reason: 'curator' });
+    expect(old.refusal).toBeUndefined();
+    await place(OLD_PART, 'Its first part', null, 81.001);
+
+    const client = await pool.connect();
+    try {
+      const caller = { id: curatorId, role: 'admin' } as const;
+      expect((await readPair(client, OLD_SITE, OLD_PART, caller)).whole_merged_onto).toBe(true);
+      // Its parts gone, the site the same group stands on still takes a curator's first part.
+      await pool.query('DELETE FROM source_records WHERE whole_id = $1 AND source_id = 10', [KHAJURAHO_SITE]);
+      expect((await readPair(client, KHAJURAHO_SITE, OLD_PART, caller)).whole_merged_onto).toBe(false);
+      // The near-places drain holds a Wikidata statement's part to the same rule.
+      const keptApart = async (whole: number) => (await client.query<{ kept: boolean }>(
+        `SELECT ${keptApartSql('$1::int', '$2::int')} AS kept`, [whole, OLD_PART],
+      )).rows[0].kept;
+      expect(await keptApart(OLD_SITE)).toBe(true);
+      expect(await keptApart(KHAJURAHO_SITE)).toBe(false);
+    } finally {
+      client.release();
+    }
+    await parts(OLD_SITE, OLD_PART);
+    expect(await mergesOntoAWhole()).toEqual([old.result!.mergeId]);
+  });
 });

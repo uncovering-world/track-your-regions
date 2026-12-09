@@ -51,6 +51,7 @@ import {
 } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
+import { SAME_GROUP } from '../../db/placeWholes.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
@@ -306,11 +307,17 @@ export async function undoSeparation(
   )).rows[0];
   if (!found) return { refusal: { status: 404, error: 'Separation not found' } };
   if (found.undone_at !== null) return { refusal: { status: 409, error: 'Already answered: this separation was undone' } };
+  // A kind separated from a place made of parts goes back into it the one way
+  // a whole takes a place in (ADR-0218 decision 14): as the same group, which
+  // `partsBarMerge` admits and a curator's merge it refuses.
+  const intoAWhole = (await pool.query<{ whole: boolean }>(
+    'SELECT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $1) AS whole', [found.original_id],
+  )).rows[0].whole;
   // The bookkeeping rides in the merge's own transaction, under both places'
   // locks: a merge committed without it would leave a separation nobody can
   // finish undoing, since a second attempt finds the new place folded.
   const merged = await mergePlaces({
-    survivorId: found.original_id, foldedId: found.separated_id, mergedBy: userId, reason: 'curator', regionId,
+    survivorId: found.original_id, foldedId: found.separated_id, mergedBy: userId, reason: intoAWhole ? SAME_GROUP : 'curator', regionId,
     detail: { separationId },
     within: async (client, mergeId, locks) => {
       await returnSeparatedUnescoText(client, locks.survivor, locks.folded, separationId);

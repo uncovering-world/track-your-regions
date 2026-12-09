@@ -32,7 +32,11 @@ export function sharesAWholeSql(a: string, b: string): string {
  *
  * - `whole`: either is made of parts. A whole is never merged with anything,
  *   its own parts included; what is one place with another kind's place is
- *   one of its parts, the Temple of Karnak rather than Ancient Thebes.
+ *   one of its parts, the Temple of Karnak rather than Ancient Thebes. The
+ *   one exception is a *same group* merge (`sameGroup`, ADR-0218 decision
+ *   14), a curator's answer or a separation's undo: the kind's place folds
+ *   into the place made of parts, which stays, and only the folded place is
+ *   held to having none.
  * - `one-whole`: both are parts of one whole, or each holds a record of one
  *   source in one whole. Two lines of one list are two places on the ground,
  *   and a source holds one record of a place in a whole.
@@ -45,13 +49,14 @@ export function sharesAWholeSql(a: string, b: string): string {
  */
 export async function partsBarMerge(
   client: PoolClient,
-  a: LockedExperience,
-  b: LockedExperience,
+  survivor: LockedExperience,
+  folded: LockedExperience,
+  sameGroup = false,
 ): Promise<'whole' | 'one-whole' | null> {
   const found = await client.query<{ whole: boolean; one_whole: boolean }>(
-    `SELECT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id IN ($1, $2)) AS whole,
+    `SELECT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $2 OR (whole_id = $1 AND NOT $3::boolean)) AS whole,
             ${sharesAWholeSql('$1', '$2')} AS one_whole`,
-    [a.id, b.id],
+    [survivor.id, folded.id, sameGroup],
   );
   const { whole, one_whole: oneWhole } = found.rows[0];
   if (whole) return 'whole';

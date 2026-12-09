@@ -12,6 +12,7 @@
 
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
+import { SAME_GROUP } from '../../../db/placeWholes.js';
 
 /**
  * Two live places that each claim one identifier.
@@ -151,7 +152,11 @@ const identifiersRedirected: CatalogueAssertion = {
  * curator's undo settles: the merge records what it moved, so the undo from
  * the place's history gives the other place back its kind and its point, and
  * the join never merges the two again, since the undone merge is a curator's
- * word.
+ * word. A merge of the same group is the one merge onto a whole that stands
+ * (ADR-0218 decision 14, #2126), told apart by its reason: a curator's *same
+ * group* answer, Places of worship's Khajuraho Group of Monuments folded into
+ * the World Heritage site, or the undo of a kind's separation from a whole
+ * (`undoSeparation`).
  */
 const mergeOntoAWhole: CatalogueAssertion = {
   id: 'merge-onto-a-whole',
@@ -159,15 +164,15 @@ const mergeOntoAWhole: CatalogueAssertion = {
   title: 'A place made of parts that another place was merged into',
   kind: 'invariant',
   meaning:
-    'A place made of parts is never merged with anything, since its parts are what a traveller stands at. '
-    + 'A curator undoes the merge from the history on its card. '
-    + 'The other place is then its own place again, with its kind and its pin.',
+    'A place made of parts is never merged, since its parts are what a traveller stands at. '
+    + 'A merge of the same group is not listed: a curator\'s answer that the two are one group, or a separation\'s undo. '
+    + 'Otherwise a curator undoes the merge from its history, and the other place gets its kind and pin back.',
   sql: `SELECT m.id AS merge_id, m.survivor_id, s.name AS survivor_name, m.folded_id, f.name AS folded_name,
                m.merged_by IS NULL AS by_catalogue
           FROM experience_merges m
           JOIN experiences s ON s.id = m.survivor_id
           JOIN experiences f ON f.id = m.folded_id
-         WHERE m.undone_at IS NULL
+         WHERE m.undone_at IS NULL AND m.reason <> '${SAME_GROUP}'
            AND (place_is_whole(m.survivor_id) OR place_is_whole(m.folded_id))
          ORDER BY s.name, m.id`,
   describe: row => `${text(row, 'folded_name')} (#${count(row, 'folded_id')}) was merged into `

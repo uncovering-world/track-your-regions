@@ -533,15 +533,17 @@ export const answerComponentItemsBodySchema = z.object({
  * pair, one place, two places, or one part of the other — which names the
  * part. Bounded by what one place can have open: a handful of near places.
  */
+const WITH_PART_NAMED = 'The same place as one of its parts names the part, and no other answer does';
 export const answerMergeProposalsBodySchema = z.object({
   answers: z.array(z.object({
     proposalId: bodyRowIdSchema,
-    // The same place as one of a whole's parts (#2126) is not answered here yet.
-    answer: z.enum(CHECK_VALUES.experience_merge_proposals.answer).exclude(['one_with_part']),
+    answer: z.enum(CHECK_VALUES.experience_merge_proposals.answer),
     partId: bodyRowIdSchema.optional(),
+    /** The part of the place made of parts the kind's place is the same place as (#2126). */
+    withPartId: bodyRowIdSchema.optional(),
   }).refine(one => (one.answer === 'part_of') === (one.partId !== undefined), {
     message: 'Part of names the part, and no other answer does',
-  })).min(1).max(100).refine(answers => new Set(answers.map(one => one.proposalId)).size === answers.length, {
+  }).refine(one => (one.answer === 'one_with_part') === (one.withPartId !== undefined), { message: WITH_PART_NAMED })).min(1).max(100).refine(answers => new Set(answers.map(one => one.proposalId)).size === answers.length, {
     message: 'Each pair is answered once',
   }),
 });

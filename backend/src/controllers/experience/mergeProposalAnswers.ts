@@ -21,7 +21,7 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 
-/** The three answers a pair takes, in the table's own words. */
+/** The answers a pair takes, in the table's own words: the fourth, `one_with_part`, only a pair one item proposes (#2126). */
 export type MergeProposalAnswer = CheckValue<'experience_merge_proposals', 'answer'>;
 
 /** One pair answered: what the answer was about, for the log. */
@@ -35,8 +35,10 @@ export interface AnsweredPair {
  * Record one answer on an open pair of the two locked places, and say which
  * pair it was: a pair already answered, or another pair's id, is left out
  * rather than rewritten. `partId` names the part for `part_of` and is null
- * otherwise; `mergeId` names the merge *one place* ran and is null otherwise —
- * the schema holds both to their answer.
+ * otherwise; `withPartId` names the whole's part for `one_with_part` (#2126)
+ * and is null otherwise; `mergeId` names the merge *one place* or
+ * `one_with_part` ran and is null otherwise — the schema holds each to its
+ * answer.
  */
 export async function answerMergeProposal(
   client: PoolClient,
@@ -44,15 +46,14 @@ export async function answerMergeProposal(
   userId: number,
   proposalId: number,
   answer: MergeProposalAnswer,
-  partId: number | null,
-  mergeId: number | null,
+  { partId, withPartId, mergeId }: { partId: number | null; withPartId: number | null; mergeId: number | null },
 ): Promise<AnsweredPair | null> {
   const result = await client.query<{ id: number; place_a: number; place_b: number }>(
     `UPDATE experience_merge_proposals p
-        SET answer = $4, part_id = $5, merge_id = $6, answered_by = $7, answered_at = NOW()
+        SET answer = $4, part_id = $5, merge_id = $6, answered_by = $7, answered_at = NOW(), with_part_id = $8
       WHERE p.id = $1 AND p.place_a = $2 AND p.place_b = $3 AND p.answer IS NULL
       RETURNING p.id, p.place_a, p.place_b`,
-    [proposalId, locks.a.id, locks.b.id, answer, partId, mergeId, userId],
+    [proposalId, locks.a.id, locks.b.id, answer, partId, mergeId, userId, withPartId],
   );
   const row = result.rows[0];
   return row ? { id: row.id, placeA: row.place_a, placeB: row.place_b } : null;
@@ -62,7 +63,9 @@ export async function answerMergeProposal(
  * Open the pair a merge's undo takes apart again: the places stand apart, so
  * a record saying *one place* would be wrong and would keep the pass from
  * ever asking about them. Under both places' locks, as the undo holds them.
- * Answers whether a pair named the merge.
+ * A pair answered *the same place as one of its parts* (#2126) ran its merge
+ * between the kind's place and that part, so it is named by one of the two
+ * and its part. Answers whether a pair named the merge.
  */
 export async function reopenMergedPair(
   client: PoolClient,
@@ -71,8 +74,11 @@ export async function reopenMergedPair(
 ): Promise<boolean> {
   const result = await client.query(
     `UPDATE experience_merge_proposals p
-        SET answer = NULL, part_id = NULL, merge_id = NULL, answered_by = NULL, answered_at = NULL
-      WHERE p.merge_id = $1::int AND p.place_a = LEAST($2::int, $3::int) AND p.place_b = GREATEST($2::int, $3::int)`,
+        SET answer = NULL, part_id = NULL, merge_id = NULL, with_part_id = NULL, answered_by = NULL, answered_at = NULL
+      WHERE p.merge_id = $1::int
+        AND ((p.place_a = LEAST($2::int, $3::int) AND p.place_b = GREATEST($2::int, $3::int))
+          OR (p.answer = 'one_with_part' AND p.with_part_id IN ($2::int, $3::int)
+              AND (p.place_a IN ($2::int, $3::int) OR p.place_b IN ($2::int, $3::int))))`,
     [mergeId, locks.a.id, locks.b.id],
   );
   return (result.rowCount ?? 0) > 0;

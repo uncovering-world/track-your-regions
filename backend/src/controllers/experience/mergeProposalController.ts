@@ -12,15 +12,8 @@
  * of the Curators source in the whole, as the card's own *Add a part* writes
  * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`) and to
  * the caller's scope over both places, since it changes both. Each answer is
- * one act of the curation log on the card's place, beside the merged row the
- * merge itself writes.
- *
- * A pair one Wikidata item proposes (`shared_item`, ADR-0218 decision 14,
- * #2126) is a kind's place, the card's, and a place made of parts that holds
- * its item: *a part of it* (`part_of`) makes the kind's place a part, as
- * above, as Baalbek's Archaeology entry of the site; *unrelated* (`two`) is
- * recorded alone. It is never answered *one place*, since a place made of
- * parts is never merged (ADR-0203).
+ * one act of the curation log on the card's place (`pairAnchorSql`), beside
+ * the merged row the merge itself writes, even where the merge folded it.
  *
  * Each pair is its own act, behind an advisory lock on the pair: the merge
  * owns its transaction (ADR-0086) and a pair it refuses — both places in one
@@ -46,12 +39,17 @@ import { mergePlaces } from './placeMerge.js';
 import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
 import { addRefusal, holdPartWords, readPair } from './partRecordController.js';
 import { mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, pairOnCardSql, pairOtherSql } from './reviewQueuePredicates.js';
+import { SAME_GROUP } from '../../db/placeWholes.js';
 
-/** One pair and the answer the curator gives it; `partId` names the part for `part_of`. */
+/**
+ * One pair and the answer the curator gives it; `partId` names the part for
+ * `part_of`, `withPartId` the whole's part for `one_with_part` (#2126).
+ */
 export interface PairAnswer {
   proposalId: number;
   answer: MergeProposalAnswer;
   partId?: number;
+  withPartId?: number;
 }
 
 interface Refused {
@@ -103,27 +101,36 @@ function makePairPart(
   return makePart(client, whole, part, caller);
 }
 
+/** The whole's part a pair answered *the same place as one of its parts* names (#2126). */
+interface WithPart {
+  id: number;
+  name: string;
+}
+
 /** The history's row of an answer: the pair, the other place, and what the answer made or named. */
 function answeredDetails(
   pair: OpenPair, answer: MergeProposalAnswer,
-  made: { partId: number | null; mergeId: number | null; recordId: number | null },
+  made: { partId: number | null; mergeId: number | null; recordId: number | null; withPart: WithPart | null },
 ): Record<string, unknown> {
-  const { partId, mergeId, recordId } = made;
+  const { partId, mergeId, recordId, withPart } = made;
   return {
     proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer,
     ...(partId === null ? {} : { partId }), ...(mergeId === null ? {} : { mergeId }),
     ...(recordId === null ? {} : { recordId }),
     ...(pair.shared_item ? { foundBy: 'shared_item' } : {}),
+    ...(withPart === null ? {} : { withPartId: withPart.id, withPartName: withPart.name }),
   };
 }
 
 /**
  * Record one answer under both places' locks, with its log row: the pair is
  * read again under the lock, so one answered meanwhile is refused with
- * nothing written. `mergeId` is the merge *one place* ran before this.
+ * nothing written. `mergeId` is the merge *one place* or *the same place as
+ * one of its parts* ran before this, and `withPart` the part the latter named.
  */
 async function recordAnswer(
   pair: OpenPair, caller: Answerer, logRegionId: number | null, answer: PairAnswer, mergeId: number | null,
+  withPart: WithPart | null,
 ): Promise<Refused | null> {
   const partId = answer.answer === 'part_of' ? answer.partId ?? null : null;
   if (partId !== null) {
@@ -152,14 +159,16 @@ async function recordAnswer(
       return { proposalId: pair.id, error: made.error };
     }
     const { recordId } = made;
-    const written = await answerMergeProposal(client, locks, caller.id, pair.id, answer.answer, partId, mergeId);
+    const written = await answerMergeProposal(
+      client, locks, caller.id, pair.id, answer.answer, { partId, withPartId: withPart?.id ?? null, mergeId },
+    );
     if (!written) {
       unusable = await rollbackQuietly(client);
       return { proposalId: pair.id, error: `This pair was answered already${RELOAD}` };
     }
     await logCurationAct(client, {
       experienceId: pair.anchor_id, curatorId: caller.id, action: 'merge_proposal_answered', regionId: logRegionId,
-      details: answeredDetails(pair, answer.answer, { partId, mergeId, recordId }),
+      details: answeredDetails(pair, answer.answer, { partId, mergeId, recordId, withPart }),
     });
     await client.query('COMMIT');
     return null;
@@ -281,24 +290,56 @@ async function answerOnePair(
 }
 
 /**
- * Why the answer is refused, or null: a *part of* names one of the two
- * places, and on a pair one item proposes (#2126) the kind's place, since the
- * place made of parts is a part of nothing here. *One place* on such a pair
- * is the merge's to refuse, a place made of parts being never merged
- * (`partsBarMerge`, ADR-0203).
+ * What the answer is refused for, or what it names: a *part of* names one of
+ * the two places. A pair one item proposes (#2126) asks more of it, and any
+ * other pair answers null: *a part of it* names the kind's place as the part, since the
+ * place made of parts is never a part of it; *the same place as one of its
+ * parts* names one of its parts, read here with its name
+ * for the history. That answer belongs to such a pair alone.
  */
-function answerRefusal(pair: OpenPair, answer: PairAnswer): string | null {
+async function answerRefusal(
+  client: PoolClient, pair: OpenPair, answer: PairAnswer,
+): Promise<{ error: string } | { withPart: WithPart | null } | null> {
   if (answer.answer === 'part_of' && answer.partId !== pair.place_a && answer.partId !== pair.place_b) {
-    return 'The part named is neither place of the pair';
+    return { error: 'The part named is neither place of the pair' };
   }
-  if (!pair.shared_item) return null;
+  if (!pair.shared_item) {
+    return answer.answer === 'one_with_part' ? { error: 'Only a place and a place made of parts that share an item have parts to name' } : null;
+  }
   if (answer.answer === 'part_of' && answer.partId !== pair.anchor_id) {
-    return `${pair.other_name} is made of parts and is a part of nothing here`;
+    return { error: `${pair.other_name} is made of parts and is a part of nothing here` };
+  }
+  if (answer.answer !== 'one_with_part') return { withPart: null };
+  const part = await client.query<WithPart>(
+    `SELECT pp.id, pp.name FROM experience_parts x JOIN experiences pp ON pp.id = x.part_id
+      WHERE x.whole_id = $1 AND x.part_id = $2 AND pp.merged_into_id IS NULL`,
+    [pair.other_id, answer.withPartId],
+  );
+  return part.rows[0] ? { withPart: part.rows[0] } : { error: `The part named is not one of ${pair.other_name}'s${RELOAD}` };
+}
+
+/**
+ * The merge an answer runs, or null: *one place* folds the higher id into the
+ * lower (ADR-0086 decision 2); *the same group* folds the kind's place into
+ * the place made of parts, which stays whichever id is lower (ADR-0218
+ * decision 14), under a merge its reason tells apart; *the same place as one
+ * of its parts* folds the higher of the kind's place and the part into the
+ * lower, as ADR-0100 decision 4 has a part merged.
+ */
+function mergeOfAnswer(
+  pair: OpenPair, answer: PairAnswer, withPart: WithPart | null,
+): Pick<Parameters<typeof mergePlaces>[0], 'survivorId' | 'foldedId' | 'reason'> | null {
+  if (answer.answer === 'one' && pair.shared_item) return { survivorId: pair.other_id, foldedId: pair.anchor_id, reason: SAME_GROUP };
+  if (answer.answer === 'one') return { survivorId: pair.place_a, foldedId: pair.place_b, reason: 'curator' };
+  if (answer.answer === 'one_with_part' && withPart) {
+    return {
+      survivorId: Math.min(pair.anchor_id, withPart.id), foldedId: Math.max(pair.anchor_id, withPart.id), reason: 'curator',
+    };
   }
   return null;
 }
 
-/** The act itself, behind the pair's lock: the scope of this pair, the merge where the answer is *one place*, then the record. */
+/** The act itself, behind the pair's lock: the scope of this pair, the merge where the answer runs one, then the record. */
 async function answerLockedPair(
   client: PoolClient, anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer,
   permittedSources: readonly number[],
@@ -312,13 +353,13 @@ async function answerLockedPair(
   if (!pair.source_ids.some(sourceId => permittedSources.includes(sourceId))) {
     return { refused: { proposalId: pair.id, error: 'Neither place of this pair is in a source you curate' } };
   }
-  const refusal = answerRefusal(pair, answer);
-  if (refusal) return { refused: { proposalId: pair.id, error: refusal } };
+  const asked = await answerRefusal(client, pair, answer);
+  if (asked && 'error' in asked) return { refused: { proposalId: pair.id, error: asked.error } };
+  const withPart = asked?.withPart ?? null;
   let mergeId: number | null = null;
-  if (answer.answer === 'one') {
-    const merged = await mergePlaces({
-      survivorId: pair.place_a, foldedId: pair.place_b, mergedBy: caller.id, reason: 'curator', detail: { proposalId: pair.id },
-    });
+  const merge = mergeOfAnswer(pair, answer, withPart);
+  if (merge) {
+    const merged = await mergePlaces({ ...merge, mergedBy: caller.id, detail: { proposalId: pair.id } });
     if (merged.refusal) return { refused: { proposalId: pair.id, error: merged.refusal.error } };
     mergeId = merged.result!.mergeId;
   }
@@ -328,7 +369,7 @@ async function answerLockedPair(
   // failure in the write — travels beside it as a note rather than turning a
   // merge that happened into a refusal that says nothing did.
   try {
-    const refused = await recordAnswer(pair, caller, logRegionId, answer, mergeId);
+    const refused = await recordAnswer(pair, caller, logRegionId, answer, mergeId, withPart);
     if (!refused) return { mergeId };
     if (mergeId === null) return { refused };
     console.warn('[Merge proposals] Pair %d merged as merge %d, but the answer was not recorded: %s', pair.id, mergeId, refused.error);

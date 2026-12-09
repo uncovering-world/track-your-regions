@@ -11,7 +11,10 @@
  *   is in, as a card reads it, and `partOfReasonSql` how it belongs to it;
  * - `answeringPlaceOfSql` is the place a curator's write about a place is
  *   judged and locked under;
- * - `itemHeldSql` asks whether a list line already is an item.
+ * - `itemHeldSql` asks whether a list line already is an item;
+ * - `standingMergeOntoSql` asks whether a place stands merged into another,
+ *   which keeps it from being made a whole, save a *same group* answer's
+ *   (`SAME_GROUP`, ADR-0218 decision 14).
  */
 
 import { MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, siteMembershipSql } from './membership.js';
@@ -122,4 +125,25 @@ export function answeringPlaceOfSql(place: string): string {
 export function itemHeldSql(item: string): string {
   return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} held_rec
                    WHERE ${componentRecordSql('held_rec')} AND held_rec.wikidata_items @> ARRAY[(${item})::text])`;
+}
+
+/**
+ * The reason a merge records when a place folds into the place made of parts
+ * it is one group with (ADR-0218 decision 14, #2126): a curator's answer that
+ * a kind's place and the place made of parts that holds its item are the same
+ * group, or the undo of a kind's separation from such a place
+ * (`undoSeparation`). It is the one merge onto a place made of parts that stands.
+ * The merge asks it (`partsBarMerge`), a curator's part word reads past such a
+ * merge (`standingMergeOntoSql`), and the Catalogue Check lists every other.
+ */
+export const SAME_GROUP = 'same_group';
+
+/**
+ * Whether a merge into the place `survivor` (an SQL expression) stands that
+ * is not a *same group* answer: the place another place was folded into,
+ * which a first part would make a place made of parts (ADR-0203).
+ */
+export function standingMergeOntoSql(survivor: string): string {
+  return `EXISTS (SELECT 1 FROM experience_merges m
+                   WHERE m.survivor_id = ${survivor} AND m.undone_at IS NULL AND m.reason <> '${SAME_GROUP}')`;
 }

@@ -20909,10 +20909,16 @@
                   "enum": [
                     "one",
                     "two",
-                    "part_of"
+                    "part_of",
+                    "one_with_part"
                   ]
                 },
                 "partId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "withPartId": {
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 2147483647
