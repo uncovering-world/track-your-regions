@@ -40,6 +40,28 @@ jobs:
         with:
           fetch-depth: 1
 
+      # The scrub runs each command the model starts in a bubblewrap sandbox,
+      # which needs bubblewrap and socat on the runner. The action installs
+      # them only for allowed_non_write_users, so without this step the
+      # sandbox fails to start and no Bash command runs, gh included (#1060).
+      # A failed install, or a sandbox that still does not start, fails the
+      # job rather than leave a review without its tools.
+      - name: Install the subprocess sandbox's dependencies
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends bubblewrap socat && break
+            [ "$i" = 3 ] && exit 1
+            sleep 5
+          done
+          # Ubuntu 24.04 and later restrict unprivileged user namespaces through AppArmor.
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          # A sandbox that still cannot start fails here, before the model runs,
+          # rather than leave a green review that ran no command.
+          command -v socat >/dev/null
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid true
+
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
