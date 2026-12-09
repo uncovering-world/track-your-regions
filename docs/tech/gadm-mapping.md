@@ -19,6 +19,7 @@ Imported rows land in `administrative_divisions`:
 - `parent_id`
 - `has_children`
 - `gadm_uid`
+- `gadm_country` (§ The country code)
 - `geom` (4326)
 - simplified/display/derived geometry columns maintained by DB functions/triggers
 
@@ -148,6 +149,40 @@ otherwise set from the row that first created a division and no later row
 revisits it, so a division created by a row that named nothing below it would
 stay a leaf however many children arrived afterwards — the shape a catalogue
 check now asserts against (`docs/tech/data-assertions.md`, boundaries).
+
+## The country code
+
+Every division from a country's down carries GADM's code for that country (`gadm_country`, #2135):
+`GID_0`, which is the ISO 3166-1 alpha-3 code of every country ISO lists and GADM's own code for a
+unit it files as a country that ISO does not list (`XKO` for Kosovo, `XCA` for the Caspian Sea,
+`XNC` for Northern Cyprus). It is the code a source's countries are kept in
+(`source_records.reported_countries`, `docs/tech/experiences.md`), so the two join with no table of
+countries between, and the code `place_countries()` reads a place's country by.
+
+Which division is the country's is read from each GADM row as the loader reads it (`country_row`
+and `countries_of_divisions` in `db/gadm_countries.py`). The code `GID_0` is the code of the unit
+`NAME_0` names where that differs from the row's `COUNTRY` (Aksai Chin, `Z03`, filed under China),
+and of `COUNTRY` otherwise. On the row's path in the tree that unit's division is the one of its name
+at the same count of namesakes from the top, or the last of them where the load merged a level into
+its namesake. The code is counted from that division down, never above it, and a division where two
+countries' rows still meet carries none. Three cases make a reading by name or by level wrong:
+
+- **A continent merged with its one country is the country.** Where GADM's continent and country
+  share a name the load merges them (`merge_single_children`), so Australia's root carries `AUS`
+  and the Sydney Tower, placed in New South Wales one level below it, reads Australia. The root
+  Antarctica was not merged, since it holds Heard Island and Bouvet Island too: it carries none, and
+  the Antarctica under it `ATA`.
+- **A state over a territory keeps its own code, and gives the territory none of it.** Europe's
+  United Kingdom carries `GBR` and Jersey under it `JEY`; Asia's China `CHN` and Aksai Chin `Z03`;
+  North America's Denmark, which holds Greenland alone, carries nothing, and Greenland `GRL`.
+- **A country GADM files under two continents** (Turkey, Azerbaijan, Russia) carries its code under
+  each, and `place_countries()` reads it once.
+
+The load writes the codes as its last step (`write_country_codes` in `db/init-db.py`), on the tree
+the merge left. A database loaded before the code existed gets it from `npm run db:country-codes`,
+which reads the same GeoPackage copy the load does and writes only the codes: the database holds
+each leaf's GADM row id (`gadm_uid`) but not its code, so no migration can derive it. The pass is
+re-runnable, and a run over codes already right writes nothing.
 
 ## Geometry Strategy
 
