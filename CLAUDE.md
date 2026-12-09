@@ -156,7 +156,7 @@ When modifying code, always clean up leftovers from the change:
 
 This project follows OWASP ASVS 5.0 Level 2.
 Security profile: `docs/security/SECURITY.md`
-Current audit status: `docs/security/asvs-checklist.yaml`; the agents that work on the repository (the review workflows, the coding sessions) are held to the OWASP Top 10 for Agentic Applications in `docs/security/agentic-checklist.yaml` (ADR-0249)
+Current audit status: `docs/security/asvs-checklist.yaml`; the agents that work on the repository (the review workflows, the coding sessions) are held to the OWASP Top 10 for Agentic Applications in `docs/security/agentic-checklist.yaml` (ADR-0249), and the product's own model calls to the OWASP Top 10 for LLM Applications in `docs/security/llm-checklist.yaml` (#1059)
 
 ### Security Rules (Always Apply)
 
@@ -256,7 +256,7 @@ Before working in a specific area, read the relevant docs. Start from the area g
 | **Anything that changes what the browser loads or draws** (a dependency, a route, a layout, a hot endpoint) | `docs/tech/development-guide.md` § Performance | `docs/tech/performance.md` — the lane, the baseline, the budgets and the rule for moving them |
 | **Opening a pull request** (how much review the branch asks for) | `docs/tech/development-guide.md` § Review Surface | `docs/tech/review-surface.md` — the baseline over merged PRs, the budget and the rule for moving it |
 | **Anything that adds or changes a gate** (a lint, a test lane, a scan, a CI job) | `docs/tech/gates.md` | ADR-0062 — the rule, the input classes, how CI applies the map and what it does not reach |
-| **Security** | `docs/security/SECURITY.md` | `docs/security/asvs-checklist.yaml` — per-requirement status; `docs/security/agentic-checklist.yaml` — the agents' rows |
+| **Security** | `docs/security/SECURITY.md` | `docs/security/asvs-checklist.yaml` — per-requirement status; `docs/security/agentic-checklist.yaml` — the agents' rows; `docs/security/llm-checklist.yaml` — the product's model calls |
 | **Auth flows** | `docs/tech/authentication.md` | JWT, OAuth, tokens, email verification |
 | **Anything that changes what a catalogue record is** (a place's geometry or shape, its time, a visit, how a record or a visit belongs to a region) | `docs/decisions/README.md`, the ADRs of the clean model | ADR-0217 (time is held as periods, and the catalogue is read as of a date), ADR-0218 (a record states its shape; arrival points), ADR-0219 (one visit model; a tick on a region moves or asks when the region changes). Where an issue's body and one of these say different things, neither wins by default: it is put to the maintainer before any code (§ Architecture Decision Records) |
 | **Architecture decisions** | `docs/decisions/README.md` | ADR index, when/how to create, template |

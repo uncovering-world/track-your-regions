@@ -59,6 +59,10 @@ Read the rows of every agent whose `inputs` the change touches in `docs/security
 - **A skill or a rule that widens what a session does without the maintainer** (merging, pushing to `main`, writing to the memory store, changing settings or secrets) is named in the report (ASI06, ASI08)
 - **A new agent** (a workflow that runs a model, a new kind of session) has its block in `agentic-checklist.yaml` in the same change
 
+### The product's model calls (the paths of every surface's `inputs` in `docs/security/llm-checklist.yaml`)
+
+Read the rows of every surface whose `inputs` the change touches (OWASP Top 10 for LLM Applications 2026, #1059), and check that the change keeps each one where it stands. A new or changed call also changes its row in `docs/security/llm-threat-model.md`: what enters the prompt and who controls it, the tools, where the answer goes and who acts on it. Text another party controls (Wikivoyage, Wikidata, a web page, a stored world view's text) goes in as fenced data, and an answer is read field by field and held to what was offered before anything is written.
+
 A change that turns a row from `pass` to `partial` or `fail` is HIGH. A change that closes a row's issue updates the row to the status it now holds, with its evidence.
 
 Keep the output concise. Only report actual issues, not theoretical concerns.
