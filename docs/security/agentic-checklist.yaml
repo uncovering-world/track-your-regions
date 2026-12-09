@@ -1,0 +1,177 @@
+# agentic-checklist.yaml
+# OWASP Top 10 for Agentic Applications 2026: the agents that work on this repository (ADR-0249)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), /security-check (the rows of an agent whose inputs a change touches)
+#
+# A fail or a partial names the issue that owns it. A new agent (a workflow that runs a
+# model, a new kind of session) gets its block here before it lands. The first audit and
+# its evidence are in agentic-top10-2026-12.md; the rows below are the state after #1060's
+# pull request fixed what it could (that report's § 6).
+
+meta:
+  standard: "OWASP Top 10 for Agentic Applications 2026"
+  last_audit: "2026-12-08"
+  report: agentic-top10-2026-12.md
+  result: "30 rows: 14 pass, 8 partial, 7 fail, 1 n/a. Every partial and fail names its issue (#2897 to #2904). The App token's contents: read narrowing (A1, A2 ASI03) is confirmed only by the first review run after #1060's merge; it narrows contents alone."
+
+# What each agent is made of: a change to one of these paths asks /security-check to read
+# that agent's rows.
+agents:
+  A1_pr_reviewer:
+    what: "The PR reviewer: claude-review.yml, job review (and job subscribe, which labels)"
+    inputs:
+      - .github/workflows/claude-review.yml
+      - .github/dependabot.yml
+      - CLAUDE.md
+      - .claude/skills/
+  A2_dependabot_reviewer:
+    what: "The Dependabot PR reviewer: claude-dependabot.yml"
+    inputs:
+      - .github/workflows/claude-dependabot.yml
+      - .github/dependabot.yml
+      - .claude/skills/review-dependabot/
+      - CLAUDE.md
+  A3_coding_sessions:
+    what: "Coding sessions (Claude Code, Codex) on the maintainer's machine, under the queues"
+    inputs:
+      - CLAUDE.md
+      - AGENTS.md
+      - .claude/
+      - .agents/
+
+items:
+
+  ASI01_goal_hijack:
+    desc: "What the agent reads (a diff, a PR body, a comment, an issue, a web page) cannot change its goal"
+    A1_pr_reviewer:
+      status: partial
+      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model, since the action has no filter by permission (include_comments_by_actor takes names, not a permission); the control is the prompt's. Base-branch restore of .claude/ and CLAUDE.md holds."
+      issue: "#2897"
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment and inline comments, with no gh api and no git wrappers, and merging is a person's act."
+    A3_coding_sessions:
+      status: partial
+      notes: "CLAUDE.md § Security Rules rule 9 says what a session reads is data. Nothing enforces it: the permission model is untracked (#2899), and a session weighs comments from any account until #2900 lands."
+      issue: "#2899, #2900"
+
+  ASI02_tool_misuse:
+    desc: "The agent's tools reach only what its job needs"
+    A1_pr_reviewer:
+      status: partial
+      notes: "The git wrappers tag mode adds are denied (--disallowedTools). Bash(gh api:*) still reaches every REST and GraphQL write the App token allows. Tag mode runs the model under --permission-mode auto, so a call no allow rule covers is decided by Claude Code's classifier rather than refused: the allowlist is a floor of what runs unreviewed, not the boundary."
+      issue: "#2897"
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "A narrow Bash list (gh pr comment, gh pr diff, gh pr view, grep, rg), no gh api, and the git wrappers denied."
+    A3_coding_sessions:
+      status: fail
+      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge) and auto mode decides the rest."
+      issue: "#2899"
+
+  ASI03_identity_privilege:
+    desc: "The agent's identity and tokens hold only what its job uses"
+    A1_pr_reviewer:
+      status: partial
+      notes: "Job review's GITHUB_TOKEN reads; only job subscribe holds issues: write and pull-requests: write; CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is set. Only the Claude App token's contents is narrowed (additional_permissions contents: read, confirmed by the first run after #1060's merge): it keeps issues and pull-requests write, which the review uses for its comments and its own threads, and which through gh api also reach labels, other issues and anyone's thread."
+      issue: "#2897"
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The job's GITHUB_TOKEN reads (issues: write dropped, pull-requests read); the subprocess scrub set. Only the App token's contents is narrowed to read, confirmed by the next Dependabot run; the issues and pull-requests write it keeps are reached only through its comment tools, since its Bash list has no gh api."
+    A3_coding_sessions:
+      status: fail
+      notes: "Sessions act under the maintainer's gh login (admin:org among the scopes) as an admin exempt from the required checks (enforce_admins: false)."
+      issue: "#2898"
+
+  ASI04_supply_chain:
+    desc: "What the agent runs (its action, harness, plugins, MCP servers) is pinned and moved by review"
+    A1_pr_reviewer:
+      status: pass
+      notes: "anthropics/claude-code-action pinned by commit; .github/dependabot.yml moves it, and a person merges that PR."
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The same pin and the same Dependabot entry."
+    A3_coding_sessions:
+      status: fail
+      notes: "The skills are tracked and reviewed; the harness version, plugins and MCP servers are user-level and listed nowhere in the repository."
+      issue: "#2899"
+
+  ASI05_code_execution:
+    desc: "The agent cannot run code the content it reads supplies"
+    A1_pr_reviewer:
+      status: partial
+      notes: "No interpreter or package manager is on the allowlist. Bash(rg:*) permits rg --pre <command>, and whether Claude Code refuses it under an explicit allow rule is unverified (#2904). Under auto mode (ASI02) a call outside the allowlist is decided by the classifier, not refused (#2897)."
+      issue: "#2904, #2897"
+    A2_dependabot_reviewer:
+      status: partial
+      notes: "The same Bash(rg:*)."
+      issue: "#2904"
+    A3_coding_sessions:
+      status: fail
+      notes: "Sessions run builds, tests and installs on the host holding the maintainer's credentials, with no sandbox."
+      issue: "#2903"
+
+  ASI06_memory_context_poisoning:
+    desc: "Nothing the agent writes steers a later run without review"
+    A1_pr_reviewer:
+      status: pass
+      notes: "Nothing persists between runs; the action restores .claude/ and CLAUDE.md from the base branch and keeps the PR's copies as data."
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The same restore; no persistence."
+    A3_coding_sessions:
+      status: fail
+      notes: "The memory store is loaded into every session and written with no history or review (#2902). CLAUDE.md, .claude/** and the workflows merge under the autonomous queue with no required review (#2901)."
+      issue: "#2901, #2902"
+
+  ASI07_inter_agent_communication:
+    desc: "The agent acts on another agent's message only when it knows who sent it"
+    A1_pr_reviewer:
+      status: pass
+      notes: "Replies and Review round dispositions count only from the PR's author, an account whose effective permission is write or above (collaborators/<login>/permission), or a named bot."
+    A2_dependabot_reviewer:
+      status: n/a
+      notes: "It reads no other agent's messages, only the diff and Dependabot's body."
+    A3_coding_sessions:
+      status: fail
+      notes: "pr-comments-analyze acts on every comment, bots included, with no check of who wrote it."
+      issue: "#2900"
+
+  ASI08_cascading_failures:
+    desc: "One agent's failure cannot carry past the checks that follow it"
+    A1_pr_reviewer:
+      status: partial
+      notes: "The reviewer is the one independent check before an autonomous merge, and through gh api it can still resolve anyone's thread, label or edit an issue (ASI03). With contents narrowed to read it can neither push nor merge. --max-turns 140 and concurrency bound a run."
+      issue: "#2897"
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "Its output is a comment; merging is a person's act and the required checks bind; --max-turns 40."
+    A3_coding_sessions:
+      status: fail
+      notes: "One merged change to CLAUDE.md, a skill or a workflow reaches every later session and both workflows, with no required review."
+      issue: "#2901"
+
+  ASI09_human_agent_trust:
+    desc: "A person is not led to trust an agent's claim the facts do not back"
+    A1_pr_reviewer:
+      status: pass
+      notes: "Its verdicts are not a merge gate; the session that receives them checks each claim against the code (pr-create § 8), and branch protection reads CI."
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The verdict is advisory and the merge is asked of the user (review-dependabot); CI binds."
+    A3_coding_sessions:
+      status: pass
+      notes: "Done is read from GitHub's checks and mergeability, not from the session's report (pr-create § 8); a Human-led item waits for the maintainer's manual test."
+
+  ASI10_rogue_agents:
+    desc: "What the agent did is recorded, and it can be stopped and its credentials revoked"
+    A1_pr_reviewer:
+      status: pass
+      notes: "The tool audit step prints denied and attempted tools and fails a run that reviewed nothing; the Actions log is GitHub's. SECURITY.md § Trust Boundaries says how it is stopped."
+    A2_dependabot_reviewer:
+      status: pass
+      notes: "The same tool audit step since #1060; the same runbook."
+    A3_coding_sessions:
+      status: partial
+      notes: "SECURITY.md says how a session is stopped. Its record is its commits, PRs and queue journal; transcripts are local and mutable, and its credential is the maintainer's, so it is not revocable on its own."
+      issue: "#2898"

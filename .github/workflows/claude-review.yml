@@ -395,6 +395,9 @@ jobs:
               - auth / endpoint / role / input-surface changes ⇄
                 `docs/security/SECURITY.md` and
                 `docs/security/asvs-checklist.yaml` [no slice yet]
+              - a workflow that runs a model, `CLAUDE.md` or a skill ⇄
+                its agent's rows in `docs/security/agentic-checklist.yaml`
+                [no slice yet]
               - architectural choices ⇄ accepted ADRs in `docs/decisions/`
                 [no slice: an ADR is a record]
               - `.env.example` ⇄ `docker-compose.yml` ⇄ any doc naming
