@@ -16,6 +16,7 @@ import type {
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
+  SeriesQuestionAnswered, SeriesAnswerTakenBack,
 } from './client.generated';
 import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
@@ -28,6 +29,7 @@ import {
   postExperiencesByIdVisitSuggestion, postExperiencesByIdVisitQuestion, type VisitQuestionAnswerBody,
   getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
   type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
+  postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
@@ -68,6 +70,7 @@ export type {
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
   PlaceStanding, PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
+  SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
 } from './client.generated';
 
 /**
@@ -497,6 +500,22 @@ export async function assignExperienceToRegion(
  */
 export async function answerHandPlacement(experienceId: number, body: HandPlacementAnswerBody): Promise<HandPlacementAnswered> {
   return postExperiencesByIdHandPlacements(experienceId, body);
+}
+
+/**
+ * Answer the series check's question of a place (#2126): a group of places,
+ * with the places ticked as its parts, or one place.
+ */
+export async function answerSeriesQuestion(experienceId: number, body: SeriesAnswerBody): Promise<SeriesQuestionAnswered> {
+  return postExperiencesByIdSeriesQuestion(experienceId, body);
+}
+
+/**
+ * Take back a curator's answer to the series question of a place, offered on its
+ * history row `answerLogId`, which must still be the answer: it is asked again.
+ */
+export async function takeBackSeriesAnswer(experienceId: number, answerLogId: number): Promise<SeriesAnswerTakenBack> {
+  return postExperiencesByIdSeriesQuestionTakeBack(experienceId, { answerLogId });
 }
 
 /**

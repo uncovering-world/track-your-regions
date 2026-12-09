@@ -2273,6 +2273,8 @@ export const CuratorActivityEntryAction = {
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
   admission_changed: 'admission_changed',
+  series_question_answered: 'series_question_answered',
+  series_question_taken_back: 'series_question_taken_back',
 } as const;
 
 /**
@@ -6390,6 +6392,8 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
   admission_changed: 'admission_changed',
+  series_question_answered: 'series_question_answered',
+  series_question_taken_back: 'series_question_taken_back',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6481,6 +6485,8 @@ export const GetAdminCurationActivityAction = {
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
   admission_changed: 'admission_changed',
+  series_question_answered: 'series_question_answered',
+  series_question_taken_back: 'series_question_taken_back',
 } as const;
 
 export type GetAdminUsersSearchParams = {

@@ -20,6 +20,7 @@ import { FindSitesCard } from './FindSitesCard';
 import { HeldPeriodCard } from './HeldPeriodCard';
 import { TimeProposalCard } from './TimeProposalCard';
 import { HandPlacementCard } from './HandPlacementCard';
+import { SeriesQuestionCard } from './SeriesQuestionCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -59,6 +60,7 @@ const KIND_NOTE: Record<RowKind, string> = {
   'held-periods': 'Places whose dates a source reads otherwise than readers see them.',
   'time-proposals': '',
   'hand-placements': '',
+  'series-questions': '',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
@@ -176,6 +178,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} />}
       {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'hand-placements' && row.items && <HandPlacementCard items={row.items} onDone={onDone} onSkip={onSkip} />}
+      {row.kind === 'series-questions' && row.item && <SeriesQuestionCard item={row.item} onDone={onDone} onSkip={onSkip} />}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}

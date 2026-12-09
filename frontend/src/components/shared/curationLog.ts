@@ -147,6 +147,10 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // A closure or a season OpenStreetMap proposed, answered; and the curate
   // dialog's end, correction or removal of one (#2649).
   time_proposal_answered: { label: 'Closure or season answered', color: BLUE },
+  // Whether a place is one place or a group of places (#2126), and the way back
+  // from that answer, green like the other take-backs: it is asked again.
+  series_question_answered: { label: 'One place or a group answered', color: BLUE },
+  series_question_taken_back: { label: 'Answer taken back', color: GREEN },
   closure_changed: { label: 'Closure changed', color: BLUE },
   season_changed: { label: 'Season changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
@@ -598,6 +602,8 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   visit_question_answered: d => formatVisitQuestionAnswered(d),
   held_period_answered: d => formatHeldPeriodAnswered(d),
   time_proposal_answered: d => formatTimeProposalAnswered(d),
+  series_question_answered: d => formatSeriesAnswered(d),
+  series_question_taken_back: d => formatSeriesTakenBack(d),
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   kept_out: d => formatKeptOut(d),
@@ -771,6 +777,36 @@ function formatMergeProposalTakenBack(d: Record<string, unknown>): string | null
   // A no to lying within, taken back, asks nothing: the place lies within the other again (#2125).
   if (d.foundBy === 'within') return `${answer} — taken back`;
   return `${answer} — taken back${d.catalogue === 'wikidata' ? ' from Wikidata' : ''}, asked again`;
+}
+
+/** The names a series act lists, in its order: a group's members, or the parts its take-back withdrew. */
+function namesIn(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((place: { name?: unknown } | null) => (typeof place?.name === 'string' ? [place.name] : []));
+}
+
+/** "A group of places: Catacombs of Domitilla, Catacombs of Priscilla"; "A group of places, no part yet"; "One place". */
+function formatSeriesAnswered(d: Record<string, unknown>): string | null {
+  if (d.answer === 'not_series') return 'One place';
+  if (d.answer !== 'series') return null;
+  const members = namesIn(d.members);
+  return members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+}
+
+const SERIES_ANSWER_WORDS: Record<string, string> = { series: 'A group of places', not_series: 'One place' };
+
+/**
+ * "A group of places, taken back: 4 parts left it, asked again"; "One place, taken back: asked
+ * again"; "One place, taken back" where a part or a pinned shape left standing answers it.
+ */
+function formatSeriesTakenBack(d: Record<string, unknown>): string | null {
+  const answer = SERIES_ANSWER_WORDS[String(d.answer)];
+  if (answer === undefined) return null;
+  const left = namesIn(d.withdrawn).length;
+  const noun = left === 1 ? 'part' : 'parts';
+  const said = [left === 0 ? null : `${left} ${noun} left it`, d.askedAgain === true ? 'asked again' : null]
+    .filter((part): part is string => part !== null);
+  return said.length === 0 ? `${answer}, taken back` : `${answer}, taken back: ${said.join(', ')}`;
 }
 
 /** What each word a curator may say of an identifier reads as in the history (#1896). */
@@ -986,6 +1022,21 @@ export function takeablePair(
     && (other.action === 'merge_proposal_taken_back' || other.action === 'merge_proposal_answered')
     && (other.details as { proposalId?: unknown } | null | undefined)?.proposalId === proposalId);
   return superseded ? null : proposalId;
+}
+
+/**
+ * Whether a `series_question_answered` row can still be taken back (#2126):
+ * no later answer or take-back of the place's question, which is then the one
+ * to read. Whether it may run now is the server's answer.
+ */
+export function takeableSeriesAnswer(
+  entry: { id: number; action: string; folded_id: number | null },
+  log: readonly { id: number; action: string; folded_id: number | null }[],
+): boolean {
+  if (entry.action !== 'series_question_answered') return false;
+  // A place folded into this one has a question of its own: its acts say nothing of this one's.
+  return !log.some(other => other.id > entry.id && other.folded_id === entry.folded_id
+    && (other.action === 'series_question_answered' || other.action === 'series_question_taken_back'));
 }
 
 /** Whether a history row is the catalogue's own merge of two places sharing a Wikidata item (ADR-0086). */

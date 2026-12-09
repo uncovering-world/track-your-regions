@@ -43,7 +43,8 @@ export type AnswerableKind =
   | 'merge-proposals' | 'pin-question' | 'visit-question' | 'approximate-points' | 'approximate-unhinted' | 'find-sites'
   | 'held-periods'
   | 'time-proposals'
-  | 'hand-placements';
+  | 'hand-placements'
+  | 'series-questions';
 
 export interface AnswerWords {
   /** What the row proposes, as the bar's expansion states it. */
@@ -169,6 +170,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Answer them on each card',
     reject: 'Answer them on each card',
   },
+  // A group's parts are ticked on its card (#2126): the server refuses an accept.
+  'series-questions': {
+    proposes: 'say whether a place is one place or a group of places',
+    accept: 'Make groups on each card',
+    reject: 'Keep each as one place',
+  },
 };
 
 /** The plural noun the bar counts a kind by. */
@@ -191,6 +198,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'held-periods': ['place whose dates a source reads otherwise', 'places whose dates a source reads otherwise'],
   'time-proposals': ['place OpenStreetMap says is closed or seasonal', 'places OpenStreetMap says are closed or seasonal'],
   'hand-placements': ['place placed by hand in a changed region', 'places placed by hand in a changed region'],
+  'series-questions': ['place that may be a group of places', 'places that may be groups of places'],
 };
 
 /**

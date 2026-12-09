@@ -5062,6 +5062,8 @@ export const CurationLogEntryAction = {
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
   admission_changed: 'admission_changed',
+  series_question_answered: 'series_question_answered',
+  series_question_taken_back: 'series_question_taken_back',
 } as const;
 
 /**
@@ -5399,6 +5401,7 @@ export const ReviewQueueItemKind = {
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
+  'series-questions': 'series-questions',
 } as const;
 
 /**
@@ -6951,6 +6954,107 @@ export interface HandPlacement {
   otherViews: HandPlacementOtherViewsItem[];
 }
 
+export interface PartPlace {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** @nullable */
+  subtitle: string | null;
+  /**
+     * The kind the place stands in, first by display order; null for a place in no kind of its own.
+     * @nullable
+     */
+  kind_name: string | null;
+  /** Every kind the place stands in waits for a curator: no reader is shown it yet. */
+  waiting: boolean;
+  /** @nullable */
+  image_url: string | null;
+  /** Whose photograph the picture is, shown with it. */
+  image_credit: ImageCredit | null;
+  /** @nullable */
+  longitude: number | null;
+  /** @nullable */
+  latitude: number | null;
+}
+
+export type SeriesQuestionPartsNamedItem = {
+  /** A Wikidata item, "Q741051". */
+  item: string;
+  /** @nullable */
+  label: string | null;
+};
+
+/**
+ * The group class its item states directly: a sculpture series, a group of buildings.
+ */
+export type SeriesQuestionGroupClass = {
+  /** A Wikidata item, "Q741051". */
+  item: string;
+  /** @nullable */
+  label: string | null;
+} | null;
+
+export type SeriesQuestionMembersItem = {
+  place: PartPlace;
+  /** The Wikidata item this place is known by. */
+  item: string | null;
+  /**
+     * How far it lies from the pin of the place asked about.
+     * @nullable
+     */
+  distanceM: number | null;
+  /** The caller may make it a part: their scope reaches it as a place. */
+  inScope: boolean;
+};
+
+/**
+ * A place the series check asks about: one place, or a group of places? (#2126).
+ */
+export interface SeriesQuestion {
+  /** The place's own Wikidata item, the one its kind's record knows it by. */
+  item: string | null;
+  /**
+     * When the check first asked it.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  askedAt: string;
+  /**
+     * When the check last read its item: what the card shows is that read.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  readAt: string;
+  /**
+     * How many parts Wikidata names for its item, by P527 on it and P361 on them.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  parts: number;
+  /** Those parts by name where Wikidata names five or fewer; empty otherwise. */
+  partsNamed: SeriesQuestionPartsNamedItem[];
+  /**
+     * How far apart the two farthest parts with a coordinate lie; null under two.
+     * @nullable
+     */
+  partsSpreadM: number | null;
+  /**
+     * How far its pin lies from the nearest part with a coordinate.
+     * @nullable
+     */
+  nearestPartM: number | null;
+  /**
+     * How far apart its own coordinates lie, where it states two or more and none names the part it applies to.
+     * @nullable
+     */
+  ownSpreadM: number | null;
+  /** The group class its item states directly: a sculpture series, a group of buildings. */
+  groupClass: SeriesQuestionGroupClass;
+  /** The catalogue places among those parts, nearest first: what a group of places is offered as its parts. */
+  members: SeriesQuestionMembersItem[];
+}
+
 /**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
@@ -7211,6 +7315,8 @@ export interface ReviewQueueItem {
   time_proposal?: TimeProposal | null;
   /** `hand-placements` items only (#2652): one card per placement asked about. */
   hand_placement?: HandPlacement | null;
+  /** `series-questions` items only (#2126): one card per place asked. */
+  series_question?: SeriesQuestion | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -7238,6 +7344,7 @@ export const QueueKind = {
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
+  'series-questions': 'series-questions',
 } as const;
 
 /**
@@ -7289,6 +7396,7 @@ export const QueueFacetsKindItemKind = {
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
+  'series-questions': 'series-questions',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -7422,6 +7530,8 @@ export interface ReviewQueue {
   timeProposals: ReviewQueueItem[];
   /** Hand placements whose region an edit of a world view changed, asked where they go (#2652). */
   handPlacements: ReviewQueueItem[];
+  /** Places the series check asks about: one place, or a group of places (#2126). */
+  seriesQuestions: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -7548,6 +7658,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
+  'series-questions': 'series-questions',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -7680,6 +7791,12 @@ export interface ReviewAnswerDid {
      * @maximum 9007199254740991
      */
   visitQuestions?: number;
+  /**
+     * Places answered as one place, for a series-questions row (#2126); an accept is refused, since a group's parts are ticked on its card.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  seriesQuestions?: number;
 }
 
 export type ReviewAnswerResultAnsweredItem = {
@@ -10191,32 +10308,6 @@ export interface PublishResult {
   placementFailedWorldViews?: PlacementFailure[];
 }
 
-export type PlacePartsPartsItemPlace = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** @nullable */
-  subtitle: string | null;
-  /**
-     * The kind the place stands in, first by display order; null for a place in no kind of its own.
-     * @nullable
-     */
-  kind_name: string | null;
-  /** Every kind the place stands in waits for a curator: no reader is shown it yet. */
-  waiting: boolean;
-  /** @nullable */
-  image_url: string | null;
-  /** Whose photograph the picture is, shown with it. */
-  image_credit: ImageCredit | null;
-  /** @nullable */
-  longitude: number | null;
-  /** @nullable */
-  latitude: number | null;
-};
-
 /**
  * UNESCO's list names the place among the whole's components.
  */
@@ -10256,7 +10347,7 @@ export type PlacePartsPartsItemCurator = {
 } | null;
 
 export type PlacePartsPartsItem = {
-  place: PlacePartsPartsItemPlace;
+  place: PartPlace;
   /** The caller's scope reaches the other place, so the pair is theirs to answer; a place outside it is listed only while readers are offered it. */
   in_scope: boolean;
   /** The place is a part of the whole now; false on a row a curator keeps out. */
@@ -10266,32 +10357,6 @@ export type PlacePartsPartsItem = {
   /** A Wikidata statement says the place is a part of the whole. */
   statement: boolean;
   curator: PlacePartsPartsItemCurator;
-};
-
-export type PlacePartsWholesItemPlace = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** @nullable */
-  subtitle: string | null;
-  /**
-     * The kind the place stands in, first by display order; null for a place in no kind of its own.
-     * @nullable
-     */
-  kind_name: string | null;
-  /** Every kind the place stands in waits for a curator: no reader is shown it yet. */
-  waiting: boolean;
-  /** @nullable */
-  image_url: string | null;
-  /** Whose photograph the picture is, shown with it. */
-  image_credit: ImageCredit | null;
-  /** @nullable */
-  longitude: number | null;
-  /** @nullable */
-  latitude: number | null;
 };
 
 /**
@@ -10333,7 +10398,7 @@ export type PlacePartsWholesItemCurator = {
 } | null;
 
 export type PlacePartsWholesItem = {
-  place: PlacePartsWholesItemPlace;
+  place: PartPlace;
   /** The caller's scope reaches the other place, so the pair is theirs to answer; a place outside it is listed only while readers are offered it. */
   in_scope: boolean;
   /** The place is a part of the whole now; false on a row a curator keeps out. */
@@ -10424,32 +10489,6 @@ export const PartCandidatesRole = {
   line: 'line',
 } as const;
 
-export type PartCandidatesCandidatesItemPlace = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** @nullable */
-  subtitle: string | null;
-  /**
-     * The kind the place stands in, first by display order; null for a place in no kind of its own.
-     * @nullable
-     */
-  kind_name: string | null;
-  /** Every kind the place stands in waits for a curator: no reader is shown it yet. */
-  waiting: boolean;
-  /** @nullable */
-  image_url: string | null;
-  /** Whose photograph the picture is, shown with it. */
-  image_credit: ImageCredit | null;
-  /** @nullable */
-  longitude: number | null;
-  /** @nullable */
-  latitude: number | null;
-};
-
 /**
  * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope.
  */
@@ -10464,7 +10503,7 @@ export const PartCandidatesCandidatesItemTaken = {
 } as const;
 
 export type PartCandidatesCandidatesItem = {
-  place: PartCandidatesCandidatesItemPlace;
+  place: PartPlace;
   /**
      * Metres from the nearest of the whole's parts, or from the place itself.
      * @nullable
@@ -10593,6 +10632,93 @@ export interface LiesWithinRefused {
      * @maximum 9007199254740991
      */
   outerId: number;
+}
+
+export type SeriesAnswerBodyAnswer = typeof SeriesAnswerBodyAnswer[keyof typeof SeriesAnswerBodyAnswer];
+
+
+export const SeriesAnswerBodyAnswer = {
+  series: 'series',
+  not_series: 'not_series',
+} as const;
+
+export interface SeriesAnswerBody {
+  answer: SeriesAnswerBodyAnswer;
+  /**
+     * For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.
+     * @maxItems 500
+     * @items.maximum 2147483647
+     * @items.exclusiveMinimum 0
+     */
+  members?: number[];
+}
+
+export type SeriesQuestionAnsweredAnswer = typeof SeriesQuestionAnsweredAnswer[keyof typeof SeriesQuestionAnsweredAnswer];
+
+
+export const SeriesQuestionAnsweredAnswer = {
+  series: 'series',
+  not_series: 'not_series',
+} as const;
+
+/**
+ * A series question answered.
+ */
+export interface SeriesQuestionAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  answer: SeriesQuestionAnsweredAnswer;
+  /**
+     * The places made its parts, for a group of places.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  members: number[];
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
+}
+
+export interface SeriesTakeBackBody {
+  /**
+     * The `series_question_answered` history row the take-back was offered on.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  answerLogId: number;
+}
+
+/**
+ * A series answer taken back: the question is asked again.
+ */
+export interface SeriesAnswerTakenBack {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /**
+     * How many of the parts the answer made left it again.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  withdrawn: number;
+  /** The shape the answer pinned was taken back, so the place stands as its sources say. */
+  shapeRestored: boolean;
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
 }
 
 export type ViewSuggestionsSuggestionsItemField = typeof ViewSuggestionsSuggestionsItemField[keyof typeof ViewSuggestionsSuggestionsItemField];
@@ -18784,6 +18910,86 @@ export const postExperiencesByIdLiesWithinByOuterIdRefuse = async (id: number,
     method: 'POST'
 
 
+  }
+);}
+
+
+
+export const getPostExperiencesByIdSeriesQuestionUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/series-question`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer whether a place is a group of places, naming its parts among those Wikidata names, or one place
+ */
+export const postExperiencesByIdSeriesQuestion = async (id: number,
+    seriesAnswerBody: SeriesAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<SeriesQuestionAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<SeriesQuestionAnswered>(getPostExperiencesByIdSeriesQuestionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(seriesAnswerBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdSeriesQuestionTakeBackUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/series-question/take-back`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Take back the answer to whether a place is a group of places, which asks the question again
+ */
+export const postExperiencesByIdSeriesQuestionTakeBack = async (id: number,
+    seriesTakeBackBody: SeriesTakeBackBody, options?: Parameters<typeof apiFetch>[1]): Promise<SeriesAnswerTakenBack> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<SeriesAnswerTakenBack>(getPostExperiencesByIdSeriesQuestionTakeBackUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(seriesTakeBackBody)
   }
 );}
 

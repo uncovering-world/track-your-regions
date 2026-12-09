@@ -1,0 +1,296 @@
+/**
+ * The series card (#2126): a place Wikidata describes as made of places far
+ * apart, asked whether it is one place or a group of places. Until a curator
+ * answers, visitors see it as one place with one pin.
+ *
+ * The review cards' one head names the place (`ItemHeader`). Under it, the
+ * table of what was read, open: what Wikidata says it is, how many parts it
+ * names, how far apart they lie, where its pin stands among them, and which
+ * parts are catalogue places, each with its distance. Then the question and
+ * its answers: "Is Catacombs of Rome one place, or a group of places? [A group
+ * of places] [One place] [Not sure]". A pick only chooses. *A group of places*
+ * opens the step that ticks its parts among the catalogue places, all ticked
+ * at first, and says the pin goes; one button records it, "Save: a group of
+ * 4". The Airlift Memorial, whose three memorials the catalogue holds none of,
+ * is a group with no part yet, and the step says nothing is drawn until one is
+ * added. *One place* keeps its pin, and the question is not asked again. "Not
+ * sure" writes nothing and moves on.
+ */
+
+import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Box, Card, CardContent, Checkbox, Link, Stack, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
+
+import { answerSeriesQuestion, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
+import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { ApiError } from '../../api/fetchUtils';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { formatDayMonth } from '../../utils/dateFormat';
+import { distanceLabel } from '../../utils/moveDescription';
+import { invalidateExperiences } from '../../utils/queryInvalidation';
+import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { worldViewList } from '../../utils/worldViewList';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { DenseThumbnail } from '../shared/DenseThumbnail';
+import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
+import { placeLine } from './parts/partWords';
+import { ReadFold, type ReadRow } from './ReadFold';
+import { ItemHeader } from './queueCard';
+
+type OnDone = (message?: string) => void;
+type Picked = 'series' | 'not_series';
+
+const QUIET = { fontSize: 13, color: 'text.secondary' } as const;
+const STEP_TEXT = { fontSize: 14 } as const;
+
+/** A pin this close to a part stands on it. */
+const ON_A_PART_M = 100;
+
+/** The item's Wikidata page, as the table's source cell. */
+function WikidataLink({ item }: { item: string | null }) {
+  const href = wikidataItemUrl(item);
+  if (!href) return null;
+  return <Link href={href} target="_blank" rel="noopener noreferrer">Wikidata ↗</Link>;
+}
+
+/** A class as a sentence starts with it: "A sculpture series". */
+function classWords(label: string | null, item: string): string {
+  if (!label) return item;
+  const article = /^[aeiou]/i.test(label) ? 'An' : 'A';
+  return `${article} ${label}`;
+}
+
+function places(n: number): string {
+  return `${n.toLocaleString()} ${n === 1 ? 'place' : 'places'}`;
+}
+
+/** Its parts in the table's words: named, each linked, where Wikidata names five or fewer. */
+function PartsCell({ question }: { question: SeriesQuestion }) {
+  if (question.partsNamed.length === 0) return <>{places(question.parts)}</>;
+  return (
+    <>
+      {places(question.parts)}:{' '}
+      {question.partsNamed.map((part, i) => (
+        <span key={part.item}>
+          {i > 0 && ', '}
+          <Link href={wikidataItemUrl(part.item) ?? undefined} target="_blank" rel="noopener noreferrer">{part.label ?? part.item}</Link>
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Where its pin stands among its parts, or null where no part has a coordinate. */
+function pinWords(question: SeriesQuestion): string | null {
+  if (question.nearestPartM === null) return null;
+  if (question.nearestPartM < ON_A_PART_M) return 'On one of its parts';
+  return `${distanceLabel(question.nearestPartM)} from the nearest part`;
+}
+
+/** The distance of a member from the pin, "4 km from its pin", or null where it has no point. */
+function fromPin(member: SeriesQuestionMembersItem): string | null {
+  return member.distanceM === null ? null : `${distanceLabel(member.distanceM)} from its pin`;
+}
+
+/** What was read, open: one row per fact, and one under "In the catalogue" per catalogue place among its parts. */
+function ReadTable({ question }: { question: SeriesQuestion }) {
+  const source = <WikidataLink item={question.item} />;
+  const rows: ReadRow[] = [];
+  if (question.groupClass) {
+    rows.push({ label: 'What it is', cells: [classWords(question.groupClass.label, question.groupClass.item)], source });
+  }
+  rows.push({ label: 'Its parts', cells: [<PartsCell key="parts" question={question} />], source });
+  if (question.partsSpreadM !== null) rows.push({ label: 'Farthest two apart', cells: [distanceLabel(question.partsSpreadM)], source });
+  if (question.ownSpreadM !== null) {
+    rows.push({ label: 'Its own coordinates', cells: [`${distanceLabel(question.ownSpreadM)} apart`], source });
+  }
+  const pin = pinWords(question);
+  if (pin) rows.push({ label: 'Its pin', cells: [pin], source });
+  const held = question.members.length;
+  rows.push({
+    label: 'In the catalogue',
+    cells: [held > 0
+      ? `${held.toLocaleString()} of its parts`
+      : <Box key="none" component="span" sx={{ color: 'text.disabled' }}>None of its parts</Box>],
+  });
+  for (const member of question.members) {
+    rows.push({
+      label: <Box component="span" sx={{ fontWeight: 500, pl: 1.75 }}>{member.place.name}</Box>,
+      cells: [fromPin(member) ?? ''],
+      source: <WikidataLink item={member.item} />,
+    });
+  }
+  return (
+    <ReadFold
+      folded={false}
+      columns={['Read']}
+      rows={rows}
+      footer={(
+        <Typography sx={{ ...QUIET, mt: 0.75 }}>
+          Read {formatDayMonth(question.readAt)}. Until you answer, visitors see it as one place with one pin.
+        </Typography>
+      )}
+    />
+  );
+}
+
+/** A catalogue place among its parts, ticked to be one: `PartRow`'s look. */
+function MemberRow({ member, ticked, busy, onTick }: {
+  member: SeriesQuestionMembersItem; ticked: boolean; busy: boolean; onTick: (ticked: boolean) => void;
+}) {
+  const { place } = member;
+  const distance = fromPin(member);
+  return (
+    <Box
+      component="label"
+      sx={{
+        display: 'flex', gap: 1.25, alignItems: 'flex-start', p: 1.25, borderBottom: 1, borderColor: 'divider',
+        '&:last-of-type': { borderBottom: 0 }, cursor: member.inScope ? 'pointer' : 'default',
+        bgcolor: (theme) => (ticked ? alpha(theme.palette.primary.main, 0.06) : undefined),
+      }}
+    >
+      <Checkbox
+        size="small" checked={ticked} disabled={busy || !member.inScope} onChange={(event) => onTick(event.target.checked)}
+        sx={{ p: 0, mt: 0.25 }} slotProps={{ input: { 'aria-label': place.name } }}
+      />
+      <DenseThumbnail imageUrl={place.image_url} title={place.name} credit={place.image_credit} reserve />
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Typography variant="body2" sx={{ fontWeight: 600 }}>{place.name}</Typography>
+        <Typography variant="caption" color="text.secondary" display="block">
+          {placeLine(place)}
+          {place.waiting && <Box component="span" sx={{ color: 'warning.main' }}> · waiting for a curator</Box>}
+        </Typography>
+        <Typography variant="caption" color="text.secondary" display="block">
+          Wikidata says it is a part{distance && ` · ${distance}`}
+        </Typography>
+        {!member.inScope && (
+          <Typography variant="caption" color="text.secondary" display="block">Outside the regions you curate</Typography>
+        )}
+      </Box>
+    </Box>
+  );
+}
+
+/** The step under *A group of places*: its parts ticked among the catalogue places, or none to tick. */
+function GroupStep({ question, ticked, busy, onTick }: {
+  question: SeriesQuestion; ticked: ReadonlySet<number>; busy: boolean; onTick: (id: number, on: boolean) => void;
+}) {
+  if (question.members.length === 0) {
+    return (
+      <>
+        <Box sx={{ border: 1, borderStyle: 'dashed', borderColor: 'divider', borderRadius: 1, p: 1.5 }}>
+          <Typography sx={STEP_TEXT}>None of its {question.parts.toLocaleString()} parts is in the catalogue yet.</Typography>
+          <Typography sx={{ ...STEP_TEXT, mt: 0.75 }}>
+            It stays in lists, but nothing is drawn on the map until a part is added. Its pin goes.
+          </Typography>
+        </Box>
+        <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>Add a part from its card once one is in the catalogue.</Typography>
+      </>
+    );
+  }
+  const waiting = question.members.some((member) => member.place.waiting);
+  return (
+    <>
+      <Typography sx={STEP_TEXT}>
+        Its pin goes. The places you tick are drawn instead, and a visit to any of them counts here. More parts can be
+        added later from its card.
+      </Typography>
+      <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
+        {question.members.map((member) => (
+          <MemberRow key={member.place.id} member={member} ticked={member.inScope && ticked.has(member.place.id)} busy={busy}
+            onTick={(on) => onTick(member.place.id, on)} />
+        ))}
+      </Box>
+      {waiting && (
+        <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>A place waiting for a curator is drawn once it is published.</Typography>
+      )}
+    </>
+  );
+}
+
+/** What Save records, in the button's words: "a group of 4", "a group, no part yet", "one place". */
+function savedWords(picked: Picked, parts: number): string {
+  if (picked === 'not_series') return 'one place';
+  return parts > 0 ? `a group of ${parts.toLocaleString()}` : 'a group, no part yet';
+}
+
+/** The answer in the quiet line's words, once the card steps aside. */
+function saidWords(picked: Picked, parts: number): string {
+  if (picked === 'not_series') return 'Kept as one place';
+  return parts > 0 ? `Made a group of ${places(parts)}` : 'Made a group, no part yet';
+}
+
+/**
+ * One card per place asked. "Not sure" calls `onSkip`, which opens the next
+ * place; without `onSkip` the card offers none.
+ */
+export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueueItem; onDone: OnDone; onSkip?: () => void }) {
+  const question = item.series_question;
+  const [picked, setPicked] = useState<Picked | null>(null);
+  // Every place the curator may make a part starts ticked.
+  const [ticked, setTicked] = useState<ReadonlySet<number>>(
+    () => new Set((question?.members ?? []).filter((member) => member.inScope).map((member) => member.place.id)),
+  );
+  const answering = useReviewAnswer({ placeId: item.id, onDone });
+  const queryClient = useQueryClient();
+  if (!question) return null;
+  const busy = answering.busy;
+  // A member the caller's scope no longer reaches shows unticked and disabled, and is not sent.
+  const members = question.members
+    .filter((member) => member.inScope && ticked.has(member.place.id))
+    .map((member) => member.place.id);
+  const parts = picked === 'series' ? members.length : 0;
+  const ask = `Is ${item.name} one place, or a group of places?`;
+  const tick = (id: number, on: boolean) => setTicked((before) => {
+    const after = new Set(before);
+    if (on) after.add(id); else after.delete(id);
+    return after;
+  });
+  const save = () => {
+    if (!picked) return;
+    answering.press({
+      send: () => answerSeriesQuestion(item.id, picked === 'series' ? { answer: 'series', members } : { answer: 'not_series' }),
+      said: saidWords(picked, parts),
+      outcome: (data) => (data.placementFailed
+        ? `${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
+        : undefined),
+      // Answered elsewhere, or its parts changed: the queue is read again.
+      onRefused: (error) => {
+        if (error instanceof ApiError && error.status === 409) invalidateExperiences(queryClient, { experienceId: item.id });
+      },
+    });
+  };
+  return (
+    <Card variant="outlined">
+      <CardContent>
+        <ItemHeader item={item} />
+        <ReadTable question={question} />
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{ask}</Typography>
+        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={ask}>
+          <ChoiceButton on={picked === 'series'} disabled={busy} onClick={() => setPicked('series')}>A group of places</ChoiceButton>
+          <ChoiceButton on={picked === 'not_series'} disabled={busy} onClick={() => setPicked('not_series')}>One place</ChoiceButton>
+          <NotSure onSkip={onSkip} busy={busy} />
+        </Stack>
+        {!picked && answering.refusal && <Box sx={{ mt: 2 }}><AnswerRefusal reason={answering.refusal} /></Box>}
+        {picked && (
+          <Stack spacing={1.5} sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: 'divider' }}>
+            {picked === 'series' && (
+              <>
+                <Typography component="h4" sx={{ fontSize: 16, fontWeight: 500 }}>Which places are its parts?</Typography>
+                <GroupStep question={question} ticked={ticked} busy={busy} onTick={tick} />
+              </>
+            )}
+            {picked === 'not_series' && (
+              <Typography sx={STEP_TEXT}>It keeps its one pin, and this question is not asked again.</Typography>
+            )}
+            <AnswerRefusal reason={answering.refusal} />
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <AnswerButton variant="contained" busy={busy} onClick={save}>{saveLabel(savedWords(picked, parts))}</AnswerButton>
+            </Box>
+          </Stack>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
