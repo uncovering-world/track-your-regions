@@ -33,6 +33,23 @@ transaction statement and a new enum value in it (the value goes into the
 does, which refuses a statement PostgreSQL runs in no transaction block. No ledger keeps them; the run
 prints each file it re-applied.
 
+**A re-apply that loses a lock race is tried again.** A backend left running
+during the migrate reads the tables whose triggers a domain file drops and
+re-creates, and the two can deadlock, as the re-apply of `09-placement.sql`
+and the near-places pairing drain do (#2923).
+Postgres ends a deadlock by rolling one transaction back, and a lock timeout
+rolls back the one that waited. So a domain file whose re-apply fails with
+`40P01` (deadlock detected) or `55P03` (lock not available) is tried again,
+up to three tries with a pause of two seconds before each, and every retry is
+printed with the file's name and the try. That is safe because the failed
+transaction was rolled back whole and a domain file is written to load on a
+database that already holds it (ADR-0227). Any other failure — a syntax error,
+a check the file raises — is the file's own and stops the run at once, as
+does a third lost race. `scripts/db-migrate.sh` reads the error's code under
+psql's `VERBOSITY verbose`, never its text (`error_sqlstate`), and re-applies
+with `client_min_messages` at `error`, so no notice's code — the "already
+exists, skipping" of every `IF NOT EXISTS` — can be taken for the failure's.
+
 **A slice's migration does not write into its area's tables.** The tables are
 created empty and filled by the area's runs (`docs/tech/model-transition.md`
 rule 3), so the migration holds only what a database that holds data needs
