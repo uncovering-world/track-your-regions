@@ -14,15 +14,16 @@
  * table), the site, its parts and where this pin stands among them (UNESCO),
  * and how many of the parts this place's kind holds too. Then the question,
  * "What are Places of worship's Khajuraho Group of Monuments and the World
- * Heritage site to each other?", answered *A part of it* or *Unrelated*, with
- * none coloured, or "Not sure". A pick only chooses: each opens one step that
- * says what is now and what is after the save, and ends in one button that
- * says what it records, "Save: a part of Baalbek". "Not sure" writes nothing
- * and moves on.
+ * Heritage site to each other?", and four answers with none coloured, and
+ * "Not sure". A pick only chooses: each opens one step that says what is now
+ * and what is after the save, and ends in one button that says what it
+ * records, "Save: the same group". *The same place as one of its parts* first
+ * asks which part. "Not sure" writes nothing and moves on.
  */
 
 import { useState, type ReactNode } from 'react';
-import { Box, Card, CardContent, Link, Stack, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, Link, Stack, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 
 import { answerMergeProposals, type AnswerMergeProposalsBody } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
@@ -32,6 +33,7 @@ import { typeWordFor } from '../../utils/experienceTypes';
 import { distanceLabel } from '../../utils/moveDescription';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { extentLabel } from '../shared/ExtentLine';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
 import { ReadFold, type ReadRow } from './ReadFold';
@@ -40,7 +42,7 @@ import { ItemHeader } from './queueCard';
 type Pair = NonNullable<ReviewQueueItem['merge_pairs']>[number];
 type Shared = NonNullable<Pair['sharedItem']>;
 type Part = Shared['parts'][number];
-type Picked = 'part_of' | 'two';
+type Picked = AnswerMergeProposalsBody['answers'][number]['answer'];
 type OnDone = (message?: string) => void;
 
 const QUIET = { fontSize: 13, color: 'text.secondary' } as const;
@@ -182,6 +184,30 @@ function ReadTable({ item, pair, shared }: { item: ReviewQueueItem; pair: Pair; 
   );
 }
 
+/** One part of the site, chosen as the one this place is the same place as: `MemberRow`'s look. */
+function PartChoice({ part, chosen, busy, onChoose }: { part: Part; chosen: boolean; busy: boolean; onChoose: () => void }) {
+  return (
+    <Box
+      sx={{
+        display: 'flex', gap: 1.25, alignItems: 'flex-start', p: 1.25, borderBottom: 1, borderColor: 'divider',
+        '&:last-of-type': { borderBottom: 0 },
+        bgcolor: (theme) => (chosen ? alpha(theme.palette.primary.main, 0.06) : undefined),
+      }}
+    >
+      <DenseThumbnail imageUrl={part.imageUrl} title={part.name} credit={part.imageCredit} reserve />
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Typography variant="body2" sx={{ fontWeight: 600 }}>{part.name}</Typography>
+        {part.ref && <Typography variant="caption" color="text.secondary" display="block">UNESCO lists it as {part.ref}</Typography>}
+        <Typography variant="caption" color="text.secondary" display="block">{partFromPin(part)}</Typography>
+      </Box>
+      <Button size="small" variant="outlined" color="inherit" disabled={busy} aria-pressed={chosen} onClick={onChoose}
+        sx={{ textTransform: 'none', flexShrink: 0 }}>
+        {chosen ? 'Chosen' : 'Choose'}
+      </Button>
+    </Box>
+  );
+}
+
 /** What is now and what is after the save, as a table under the answer. */
 function NowAfter({ rows }: { rows: [string, string, string][] }) {
   return (
@@ -194,12 +220,32 @@ function NowAfter({ rows }: { rows: [string, string, string][] }) {
   );
 }
 
-/** The step under the picked answer: what it changes. */
-function Step({ shared, picked }: { shared: Shared; picked: Picked }) {
+/** The step under the picked answer: what it changes, and for the third, which part. */
+function Step({ item, shared, picked, part, busy, onChoose }: {
+  item: ReviewQueueItem; shared: Shared; picked: Picked; part: Part | null; busy: boolean; onChoose: (part: Part) => void;
+}) {
   const n = shared.parts.length;
   const noun = siteNoun(shared);
   // UNESCO lists the parts it has a line for; a curator's part is counted beside them.
   const named = listed(shared) ? shared.parts.filter(part => part.ref).length : n;
+  const lister = listed(shared) ? 'UNESCO lists' : 'it holds';
+  const undo = <Typography sx={STEP_TEXT}>You can undo it from its history.</Typography>;
+  if (picked === 'one') {
+    return (
+      <>
+        <NowAfter rows={[
+          ['Cards', '2, one in each kind', '1, listed in both kinds'],
+          ['On the map', shared.placeHasPin ? `This pin, and the ${noun}’s ${n} parts` : `The ${noun}’s ${n} parts`, `The ${noun}’s ${n} parts`],
+          ['A visit here', 'Counts on this card', `Counts on the ${noun}`],
+        ]} />
+        <Typography sx={STEP_TEXT}>
+          The {listed(shared) ? 'World Heritage site' : 'group'}’s entry stays, and this one folds into it. The {noun} keeps its
+          count over its {n} parts, such as “1 of {n}”.
+        </Typography>
+        {undo}
+      </>
+    );
+  }
   if (picked === 'part_of') {
     return (
       <>
@@ -209,10 +255,34 @@ function Step({ shared, picked }: { shared: Shared; picked: Picked }) {
           ['A visit here', 'Counts on this card', `Counts on this card and on the ${noun}`],
         ]} />
         <Typography sx={STEP_TEXT}>
-          It is not one of the {named} parts {listed(shared) ? 'UNESCO lists' : 'it holds'}, but the {noun} counts it with
-          them: {n + 1} places.
+          It is not one of the {named} parts {lister}, but the {noun} counts it with them: {n + 1} places.
         </Typography>
-        <Typography sx={STEP_TEXT}>You can undo it from its history.</Typography>
+        {undo}
+      </>
+    );
+  }
+  if (picked === 'one_with_part') {
+    const older = part && part.id < item.id;
+    const stays = older ? 'This place folds into the part’s entry, the older.' : 'The part’s entry folds into this one, the older.';
+    return (
+      <>
+        <Typography component="h4" sx={{ fontSize: 16, fontWeight: 500 }}>The same place as which part?</Typography>
+        <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
+          {shared.parts.map(one => (
+            <PartChoice key={one.id} part={one} chosen={part?.id === one.id} busy={busy} onChoose={() => onChoose(one)} />
+          ))}
+        </Box>
+        {part && (
+          <>
+            <NowAfter rows={[
+              ['On the map', part.sameOutline ? 'Two places on one outline' : 'Two pins', 'One place'],
+              ['Listed in', `${item.kind_name} for this place, the ${noun} for the part`, `Both, as one of the ${noun}’s ${n} parts`],
+              ['A visit here', 'Counts on this card', `Counts on this card and as 1 of the ${noun}’s ${n}`],
+            ]} />
+            <Typography sx={STEP_TEXT}>{stays}</Typography>
+            {undo}
+          </>
+        )}
       </>
     );
   }
@@ -225,24 +295,32 @@ function Step({ shared, picked }: { shared: Shared; picked: Picked }) {
 }
 
 /** What Save records, in the button's words. */
-function savedWords(picked: Picked, shared: Shared): string {
-  return picked === 'part_of' ? `a part of ${shared.wholeName}` : 'unrelated';
+function savedWords(picked: Picked, shared: Shared, part: Part | null): string | null {
+  if (picked === 'one') return 'the same group';
+  if (picked === 'part_of') return `a part of ${shared.wholeName}`;
+  if (picked === 'one_with_part') return part && `the same place as ${part.name}`;
+  return 'unrelated';
 }
 
 /** The answer in the quiet line's words, once the card steps aside. */
-function saidWords(picked: Picked, shared: Shared): string {
-  return picked === 'part_of' ? `Made a part of ${shared.wholeName}` : `Unrelated to ${shared.wholeName}`;
+function saidWords(picked: Picked, shared: Shared, part: Part | null): string {
+  if (picked === 'one') return `The same group as ${shared.wholeName}`;
+  if (picked === 'part_of') return `Made a part of ${shared.wholeName}`;
+  if (picked === 'one_with_part') return `The same place as ${part?.name ?? 'one of its parts'}`;
+  return `Unrelated to ${shared.wholeName}`;
 }
 
-/** What the answer sends: the pair, and for *a part of it* the kind's place as the part. */
-function answerOf(item: ReviewQueueItem, pair: Pair, picked: Picked): AnswerMergeProposalsBody['answers'][number] {
-  return picked === 'part_of'
-    ? { proposalId: pair.proposalId, answer: picked, partId: item.id }
-    : { proposalId: pair.proposalId, answer: picked };
+/** What the answer sends: the pair, and the part where the answer names one. */
+function answerOf(item: ReviewQueueItem, pair: Pair, picked: Picked, part: Part | null): AnswerMergeProposalsBody['answers'][number] {
+  if (picked === 'part_of') return { proposalId: pair.proposalId, answer: picked, partId: item.id };
+  if (picked === 'one_with_part') return { proposalId: pair.proposalId, answer: picked, withPartId: part!.id };
+  return { proposalId: pair.proposalId, answer: picked };
 }
 
 const ANSWERS: [Picked, string][] = [
+  ['one', 'The same group'],
   ['part_of', 'A part of it'],
+  ['one_with_part', 'The same place as one of its parts'],
   ['two', 'Unrelated'],
 ];
 
@@ -256,20 +334,23 @@ export function SharedItemQuestion({ item, pair, settles, onDone, onSkip }: {
 }) {
   const shared = pair.sharedItem;
   const [picked, setPicked] = useState<Picked | null>(null);
+  const [part, setPart] = useState<Part | null>(null);
   const answering = useReviewAnswer({ placeId: item.id, onDone });
   if (!shared) return null;
   const busy = answering.busy;
   const ask = `What are ${item.kind_name}’s ${item.name} and ${siteTitle(item, shared)} to each other?`;
   const save = () => {
-    if (!picked) return;
+    if (!picked || (picked === 'one_with_part' && !part)) return;
     answering.press({
       send: async () => {
-        const data = await answerMergeProposals(item.id, [answerOf(item, pair, picked)]);
+        const data = await answerMergeProposals(item.id, [answerOf(item, pair, picked, part)]);
         // A pair refused with nothing written is a refusal, and the card comes back with its reason.
-        if (data.refused.length > 0) throw new Error(data.refused[0].error);
+        const refused = data.refused.find(one => !data.merged.some(merged => merged.proposalId === one.proposalId));
+        if (refused) throw new Error(refused.error);
         return data;
       },
-      said: settles ? saidWords(picked, shared) : undefined,
+      said: settles ? saidWords(picked, shared, part) : undefined,
+      outcome: data => (data.refused.length > 0 ? `${item.name}: ${data.refused[0].error}` : undefined),
     });
   };
   return (
@@ -287,11 +368,11 @@ export function SharedItemQuestion({ item, pair, settles, onDone, onSkip }: {
         {!picked && answering.refusal && <Box sx={{ mt: 2 }}><AnswerRefusal reason={answering.refusal} /></Box>}
         {picked && (
           <Stack spacing={1.5} sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: 'divider' }}>
-            <Step shared={shared} picked={picked} />
+            <Step item={item} shared={shared} picked={picked} part={part} busy={busy} onChoose={setPart} />
             <AnswerRefusal reason={answering.refusal} />
             <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <AnswerButton variant="contained" busy={busy} onClick={save}>
-                {saveLabel(savedWords(picked, shared))}
+              <AnswerButton variant="contained" busy={busy} disabled={picked === 'one_with_part' && !part} onClick={save}>
+                {saveLabel(savedWords(picked, shared, part))}
               </AnswerButton>
             </Box>
           </Stack>

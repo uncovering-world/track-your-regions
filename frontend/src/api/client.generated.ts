@@ -9780,6 +9780,7 @@ export const AnswerMergeProposalsBodyAnswersItemAnswer = {
   one: 'one',
   two: 'two',
   part_of: 'part_of',
+  one_with_part: 'one_with_part',
 } as const;
 
 export type AnswerMergeProposalsBodyAnswersItem = {
@@ -9794,6 +9795,11 @@ export type AnswerMergeProposalsBodyAnswersItem = {
      * @exclusiveMinimum 0
      */
   partId?: number;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  withPartId?: number;
 };
 
 export interface AnswerMergeProposalsBody {

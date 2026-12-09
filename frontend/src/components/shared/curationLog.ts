@@ -752,8 +752,14 @@ function pairAnswerLine(d: Record<string, unknown>): string | null {
   return d.partId === d.otherId ? `${other}: part of this place` : `${other}: this place is part of it`;
 }
 
-/** A pair one Wikidata item proposed (#2126), on the kind's place's history: "Baalbek (#644): unrelated". */
+/**
+ * A pair one Wikidata item proposed (#2126), on the kind's place's history:
+ * "Khajuraho Group of Monuments (#170): the same group, this place folded
+ * into it". Its merges are undone from their own rows.
+ */
 function sharedItemAnswerLine(d: Record<string, unknown>, other: string): string {
+  if (d.answer === 'one') return `${other}: the same group, this place folded into it`;
+  if (d.answer === 'one_with_part') return `${other}: the same place as its part ${mergedPlace(d.withPartName, d.withPartId)}`;
   if (d.answer === 'part_of') return `${other}: this place is part of it`;
   return `${other}: unrelated`;
 }

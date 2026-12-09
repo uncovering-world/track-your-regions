@@ -673,21 +673,37 @@ describe("a curator's answer to a crowded city (#2282)", () => {
   });
 });
 
-/** A pair one Wikidata item proposed (#2126): Baalbek's Archaeology entry (14736) and the World Heritage site (644). */
+/**
+ * A pair one Wikidata item proposed (#2126): Khajuraho's temple group in
+ * Places of worship (13685) and the World Heritage site (170), Baalbek's
+ * Archaeology entry (14736) and the site (644), and the Mausoleum of the First
+ * Qin Emperor (15044) and the site's part 441-001 (37374).
+ */
 describe('a pair one Wikidata item proposed (#2126)', () => {
   const shared = (more: Record<string, unknown>) => ({ proposalId: 81, foundBy: 'shared_item', ...more });
 
-  it('reads a part of it and unrelated in their own words', () => {
+  it('reads each of the four answers in its own words', () => {
+    expect(formatLogDetails(entry('merge_proposal_answered', shared({
+      otherId: 170, otherName: 'Khajuraho Group of Monuments', answer: 'one', mergeId: 9,
+    })))).toBe('Khajuraho Group of Monuments (#170): the same group, this place folded into it');
     expect(formatLogDetails(entry('merge_proposal_answered', shared({
       otherId: 644, otherName: 'Baalbek', answer: 'part_of', partId: 14736,
     })))).toBe('Baalbek (#644): this place is part of it');
+    expect(formatLogDetails(entry('merge_proposal_answered', shared({
+      otherId: 481, otherName: 'Mausoleum of the First Qin Emperor', answer: 'one_with_part', mergeId: 10,
+      withPartId: 37374, withPartName: 'Mausoleum of the First Qin Emperor (Lintong)',
+    })))).toBe(
+      'Mausoleum of the First Qin Emperor (#481): the same place as its part Mausoleum of the First Qin Emperor (Lintong) (#37374)',
+    );
     expect(formatLogDetails(entry('merge_proposal_answered', shared({ otherId: 644, otherName: 'Baalbek', answer: 'two' }))))
       .toBe('Baalbek (#644): unrelated');
   });
 
-  it('offers a take-back for both', () => {
+  it('offers a take-back for a part of and unrelated, and leaves a merge to its own undo', () => {
     const row = (id: number, answer: string) => ({ id, action: 'merge_proposal_answered', details: shared({ answer, otherId: 644 }) });
     expect(takeablePair(row(1, 'part_of'), [])).toBe(81);
     expect(takeablePair(row(2, 'two'), [])).toBe(81);
+    expect(takeablePair(row(3, 'one'), [])).toBeNull();
+    expect(takeablePair(row(4, 'one_with_part'), [])).toBeNull();
   });
 });
