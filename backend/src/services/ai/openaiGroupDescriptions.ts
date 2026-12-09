@@ -12,7 +12,9 @@ import {
   getWebSearchModel,
   invokeModel,
   buildTokenUsage,
+  cutAnswerResult,
   parseJsonResponse,
+  WebSearchIncompleteError,
   sanitizePromptData,
   UNTRUSTED_DATA_RULE,
   type TokenUsage,
@@ -162,22 +164,10 @@ export async function generateGroupDescriptions(
   logDescriptionsRequest(groups, useWebSearchFlag, systemPrompt, userPrompt);
 
   const modelToUse = useWebSearchFlag ? getWebSearchModel() : getModel();
-  const raw = await invokeModel(systemPrompt, userPrompt, {
-    useWebSearch: useWebSearchFlag,
-    modelToUse,
-    temperature: 0.1,
-  });
-
-  if (!raw.content) throw new Error('Empty response from OpenAI');
-
-  const usage = buildTokenUsage(raw, modelToUse);
-
-  logDescriptionsResponse(raw.content, usage, useWebSearchFlag, raw.webSearchWasUsed);
-
-  logAIUsage({
+  const logUsage = (usage: ReturnType<typeof buildTokenUsage>, what: string) => logAIUsage({
     feature: 'subdivision_assist',
     model: modelToUse,
-    description: `Group descriptions: ${groups.length} groups`,
+    description: `${what}: ${groups.length} groups`,
     apiCalls: 1,
     promptTokens: usage.promptTokens,
     completionTokens: usage.completionTokens,
@@ -188,6 +178,28 @@ export async function generateGroupDescriptions(
       err instanceof Error ? err.message : err,
     ),
   );
+
+  let raw;
+  try {
+    raw = await invokeModel(systemPrompt, userPrompt, {
+      useWebSearch: useWebSearchFlag,
+      modelToUse,
+      temperature: 0.1,
+    });
+  } catch (error) {
+    // A cut answer is billed in full: it reaches the usage page as one.
+    if (error instanceof WebSearchIncompleteError) {
+      logUsage(buildTokenUsage(cutAnswerResult(error), error.model), 'Group descriptions (answer cut short)');
+    }
+    throw error;
+  }
+
+  if (!raw.content) throw new Error('Empty response from OpenAI');
+
+  const usage = buildTokenUsage(raw, modelToUse);
+
+  logDescriptionsResponse(raw.content, usage, useWebSearchFlag, raw.webSearchWasUsed);
+  logUsage(usage, 'Group descriptions');
 
   return { descriptions: descriptionsOf(parseJsonResponse<unknown>(raw.content)), usage };
 }
