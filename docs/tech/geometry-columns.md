@@ -293,7 +293,10 @@ longitude: Russia's parts reach both sides of the antimeridian, so the boxes of 
 piece of a hundred vertices is found by its own box. `experiences.md` § Region assignment has the
 rule placement follows and what it measured. A place's coordinate, its own outline and its own
 line are placed through the same pieces (ADR-0207): the leaf holding the coordinate, the share of
-an outline or a line each leaf holds, and the leaf nearest a coordinate no leaf holds.
+an outline or a line each leaf holds, and the leaf nearest a coordinate no leaf holds. The countries
+a place's sources name are read against the same pieces (ADR-0251): the nearest leaf of a country
+the sources agree on, within 25 km of a coordinate (basis `source`), and a minority share of an
+outline or a line kept only in a country a source names (`experiences.md` § Region assignment).
 
 - **Leaves only.** Placement takes a non-leaf's rows from the tree, and asks a non-leaf directly
   only about a point no leaf holds. Cutting continents too would add minutes to every write of

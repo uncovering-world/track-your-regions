@@ -77,6 +77,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 | regions | A world view visible to everyone holds a region with neither divisions nor an outline | invariant |
 | regions | A display rung drawing holes its source has not, or missing pieces its source has | invariant |
 | regions | A place within a kilometre of another region, its side not confirmed by its Wikidata item | invariant |
+| regions | A place listed in a country none of its sources names, while they name another | invariant |
 | boundaries | A division stored as a leaf while divisions hang beneath it | invariant |
 | boundaries | A division holding a single source polygon while divisions hang beneath it | invariant |
 | objects | A work names several makers in an order nobody has confirmed | watch |
@@ -118,6 +119,29 @@ chain confirmed 54, and the rule asked about 129 of the other 136, those a
 reader is offered. Geghard, Garni and the Umayyad Mosque are among them, where
 the chain names the neighbour; so are Kourion and Old St. Peter's, where the
 chain is wrong, and the sites of Jerusalem's Old City on a disputed line.
+
+**A place listed in a country none of its sources names, while they name another**
+(`countryAssertions.ts`, #2135, ADR-0251) is what placement leaves of the countries a place's
+sources name. Placement adds the countries a place's sources agree on, within 25 km of its
+coordinate, and holds a minority share of an outline or a line to the countries a source names
+(`experiences.md` § Region assignment). It never takes a place out of the country its own pin, the
+largest share of its outline or one of its parts lies in. A row is an offered place whose kind
+records name some country (`place_named_countries()`) and which the base-layer world view lists, by
+its own ground or a part's, in a leaf of a country none of them names. The leaf's country is its
+attribution under the neutral point of view every reader passes by default (`neutralPovSql`,
+GADM's until the canon brings points of view), and a leaf with no answer, none written yet or one
+that names no country, lists nothing. The row says
+what put it there: its pin, a share of its outline or line,
+a source's point, the leaf nearest its pin, or a part. It names only what placement lists the place by:
+a part a reader is shown, and a source's point only where neither such a part nor a curator's hand places
+the place in that view. By the development catalogue's measurement of 2026-12-09 on #2135, it
+is to hold the Armenian Monastic Ensembles of Iran, listed in Azerbaijan through
+the Chupan and Darresham chapels, whose pins lie inside GADM's Nakhchivan while UNESCO names Iran;
+Kourion, which stands mostly in the British base of Akrotiri while its sources name Cyprus; Tel Dan,
+whose pin lies 84 m inside GADM's Lebanon; and Visoki Dečani, in Kosovo, whose item names Serbia. A
+place on a line two points of view dispute is not a curator's question: which country such a line
+shows is the canon's, under each point of view (#786), and the check's text says so. A curator answers
+the others once a place's countries can be set from its card (#2135's later slices).
 
 **A work no place a reader is offered holds** (`workAssertions.ts`, #1444) is
 what a refusal by one kind can take from every kind. A work is shown only on the
@@ -252,9 +276,11 @@ near a border (#1054): a curator adds the object to the right region by hand,
 and the row leaves the list. The next region is what left the row here: the
 Øresund Bridge is 3.1 km from Copenhagen and 4.5 km from Skåne, and belongs to
 both. Its line, read from OpenStreetMap at the next layer build, places it in
-both (ADR-0212); a place with no line, such as the sunken city of Heracleion,
-stays on the list. A point farther than 25 km from every leaf is the open ocean (#470):
-Malpelo's nearest leaf, 355 km off, is in Panama, and the island is Colombian.
+both (ADR-0212). A point farther than 25 km from every leaf is the open ocean (#470):
+Malpelo's nearest leaf, 355 km off, is in Panama, and the island is Colombian. A place in no region
+whose sources agree on a country takes that country's nearest leaf at any distance (ADR-0251), so
+Malpelo, named Colombian by UNESCO, and the sunken city of Heracleion, named Egyptian, leave the list
+once their records name their countries; one whose sources name none stays on it.
 Measured on world view 5 on 2026-10-18: 33 objects in no region, 28 with a
 suggestion, and the statement takes about 1.5 s; the rule places most of them.
 
