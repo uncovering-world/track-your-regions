@@ -23,6 +23,10 @@
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
  *    ones a curator keeps in the list or the shadow (ADR-0180).
+ * 5. For a pass of the Wikidata place kinds, the series check asks which
+ *    places may be a group of places (#2126, `askSeriesQuestions`), after the
+ *    joins and the pairing, which fold places it would otherwise ask about. It
+ *    reads the local Wikidata subset, so it waits for it as the search does.
  *
  * Each step is guarded on its own (#2074): one that fails is logged, named in
  * the closing line, and the steps after it still run. The search needs the
@@ -49,6 +53,8 @@ import { FINDER_STEPS, heldSubset } from '../../services/sync/componentItemFinde
 import { runComponentItemSearch, type AcceptExact } from '../../services/sync/componentItemJob.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
+import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
+import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
 import { holdCopiesForReading } from '../../services/dumps/swapGuard.js';
@@ -148,6 +154,23 @@ async function recountCrowding(shown: SyncProgress, operation: Operation, index:
 }
 
 /**
+ * The series check over every place, after a pass of the place kinds: the
+ * places it asks about anew, and the open questions it no longer asks.
+ */
+async function askSeries(shown: SyncProgress, operation: Operation, index: number): Promise<string | null> {
+  operation.step(index, 'Asking which places may be groups of places', 1);
+  if (shown.cancel) return 'the series check waits for the next run';
+  if (!(await heldSubset())) {
+    operation.note('The local Wikidata subset is not built: the series check waits for it');
+    return null;
+  }
+  shown.statusMessage = 'Asking which places may be groups of places...';
+  const sentence = seriesSentence(await askSeriesQuestions(null));
+  operation.advance();
+  return sentence;
+}
+
+/**
  * One step, answering its clause; a step that fails answers a clause naming
  * it, so that the steps after it still run.
  */
@@ -185,7 +208,9 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   // other run's (#1800).
   shown.cancel = false;
   const searches = startedId === UNESCO_SOURCE_ID;
-  const steps = (searches ? FINDER_STEPS : 0) + 2;
+  const asksSeries = pass.some(sourceId => PLACE_KIND_SOURCES.includes(sourceId));
+  const before = searches ? FINDER_STEPS : 0;
+  const steps = before + 2 + (asksSeries ? 1 : 0);
   const operation = new Operation(LOG_PREFIX, steps);
   for (const run of runs) run.progress.continues = true;
   shown.operation = operation;
@@ -215,8 +240,9 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     if (searches) {
       await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept));
     }
-    await run('the pairing of near places', () => pairNearPlaces(shown, operation, steps - 1));
-    await run('the display of crowded cities', () => recountCrowding(shown, operation, steps));
+    await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 1));
+    await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 2));
+    if (asksSeries) await run('the series check', () => askSeries(shown, operation, before + 3));
     operation.finish(said.join('; '));
   } finally {
     await releaseCopies?.();

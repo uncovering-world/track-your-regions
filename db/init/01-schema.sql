@@ -3655,7 +3655,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     -- Null on the catalogue's own merge alone (ADR-0086): the check below.
     curator_id INTEGER REFERENCES users(id),
-    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed')),
+    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back')),
     region_id INTEGER REFERENCES regions(id) ON DELETE SET NULL,
     details JSONB,
     created_at TIMESTAMPTZ DEFAULT NOW()
@@ -3675,7 +3675,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back'));
 
 -- An existing database's NOT NULL goes with migration 076; a fresh one never had it.
 -- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
@@ -6835,29 +6835,44 @@ CREATE TABLE IF NOT EXISTS experience_relation_periods (
 );
 
 -- ADR-0218 decisions 3 and 9: outside the World Heritage list no rule makes a record
--- a whole; a check proposes candidates and a curator answers. The answered row is also the mark of a
--- confirmed series that has no part yet, which a class object (shape none, no parts) is not.
--- Writers: the series-candidate check and the series answer's writer (under the record's lock).
+-- a whole; a check proposes candidates and a curator answers. The row records the check's question
+-- and its answer only: a confirmed series is marked by the curator's pinned shape none, which the
+-- shape menu writes as well, and a class object holds a class item instead (ADR-0250).
+-- Writer: backend/src/db/seriesQuestionWriter.ts, for the check after a run of the Wikidata place
+-- kinds and for a curator's answer and its take-back (under the place's lock).
 CREATE TABLE IF NOT EXISTS experience_series_proposals (
     id            SERIAL CONSTRAINT experience_series_proposals_pkey PRIMARY KEY,
-    -- The Egyptian pyramids (pin at an arbitrary point in Cairo); Khajuraho in Places of worship.
+    -- The Catacombs of Rome (one pin in the city, its catacombs 20 km apart); the Airlift Memorial.
     experience_id integer NOT NULL CONSTRAINT experience_series_proposals_experience_id_key UNIQUE CONSTRAINT experience_series_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    -- far_parts (Wikidata parts with coordinates of their own far apart), second_point (a second distant
-    -- coordinate), ensemble_class, part_claims (records already name it as their whole), curator (a
-    -- curator made it a series from its card).
+    -- The first signal that asked, in this order: far_parts (Wikidata parts with coordinates of their
+    -- own over 3 km apart), second_point (a second coordinate over 1 km off), ensemble_class (a group
+    -- class stated directly), part_claims (catalogue places whose items name it as their whole).
     found_by      varchar(14) NOT NULL
-                  CONSTRAINT experience_series_proposals_found_by_check CHECK (found_by IN ('far_parts', 'second_point', 'ensemble_class', 'part_claims', 'curator')),
-    signal_m      integer,      -- the spread the signal measured, in metres; NULL for a class or a claim
+                  CONSTRAINT experience_series_proposals_found_by_check CHECK (found_by IN ('far_parts', 'second_point', 'ensemble_class', 'part_claims')),
     proposed_at   timestamptz NOT NULL DEFAULT now(),
-    -- series: shape none at once through the shape writer (pinned), listed, drawn by its parts once
-    -- any is shown; not_series: never asked again; same_place: the second coordinate is another
-    -- record of the same thing, and the answer is a merge.
+    -- What the check read of the item in the local Wikidata subset, as it last asked: the card shows
+    -- it, and a reader's route reads no workbench table (ADR-0124). Kept as it was once answered.
+    read_at       timestamptz NOT NULL DEFAULT now(),
+    parts         integer NOT NULL DEFAULT 0,  -- the parts its item names: P527 on it, P361 on them
+    named_parts   jsonb,        -- those parts by name where five or fewer, [{"item", "label"}]
+    parts_spread_m integer,     -- how far apart the two farthest parts with a coordinate lie
+    nearest_part_m integer,     -- how far its pin lies from the nearest part with a coordinate
+    own_spread_m  integer,      -- how far apart its own coordinates lie, none stating its part (P518)
+    group_class   varchar(20),  -- the group class it states directly (P31), Q19479037 sculpture series
+    group_class_label text,
+    -- The catalogue places among its parts: what a group is offered as its parts, and all it may take.
+    offered_ids   integer[] NOT NULL DEFAULT '{}',
+    -- series: the shape none pinned at once through the shape writer, and a curator's record in the
+    -- whole for each member ticked; not_series: never asked again; same_place: the second coordinate is
+    -- another record of the same thing, and the answer is a merge.
     answer        varchar(12) CONSTRAINT experience_series_proposals_answer_check CHECK (answer IN ('series', 'not_series', 'same_place')),
     answered_at   timestamptz,
     answered_by   integer CONSTRAINT experience_series_proposals_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    -- The places a series answer made its parts, each by a curator's record: what its take-back withdraws.
+    member_ids    integer[],
     taken_back_at timestamptz,
     CONSTRAINT experience_series_proposals_answer_answered_at_check CHECK ((answer IS NULL) = (answered_at IS NULL)),
-    CONSTRAINT experience_series_proposals_found_by_answer_check CHECK (found_by <> 'curator' OR answer = 'series')
+    CONSTRAINT experience_series_proposals_member_ids_check CHECK (member_ids IS NULL OR answer = 'series')
 );
 
 CREATE TABLE IF NOT EXISTS settlements (

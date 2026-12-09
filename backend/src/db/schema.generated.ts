@@ -631,11 +631,20 @@ export interface ExperienceSeriesProposalsRow {
   id: number;
   experience_id: number;
   found_by: string;
-  signal_m: number | null;
   proposed_at: Date;
+  read_at: Date;
+  parts: number;
+  named_parts: unknown | null;
+  parts_spread_m: number | null;
+  nearest_part_m: number | null;
+  own_spread_m: number | null;
+  group_class: string | null;
+  group_class_label: string | null;
+  offered_ids: number[];
   answer: string | null;
   answered_at: Date | null;
   answered_by: number | null;
+  member_ids: number[] | null;
   taken_back_at: Date | null;
 }
 
@@ -2229,6 +2238,7 @@ export const COLUMN_WIDTHS = {
   },
   experience_series_proposals: {
     found_by: 14,
+    group_class: 20,
     answer: 12,
   },
   experience_shape_regions: {
@@ -2526,7 +2536,7 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back"],
     actor: ["curator", "catalogue"],
     reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
   },
@@ -2582,7 +2592,7 @@ export const CHECK_VALUES = {
   },
   experience_series_proposals: {
     answer: ["series", "not_series", "same_place"],
-    found_by: ["far_parts", "second_point", "ensemble_class", "part_claims", "curator"],
+    found_by: ["far_parts", "second_point", "ensemble_class", "part_claims"],
   },
   experience_shape_regions: {
     basis: ["point", "area", "line", "nearest", "record", "named"],
