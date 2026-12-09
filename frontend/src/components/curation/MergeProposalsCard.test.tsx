@@ -11,6 +11,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/curation', () => ({ answerMergeProposals: vi.fn(), suggestMergeProposals: vi.fn() }));
+const auth = vi.hoisted(() => ({ isAdmin: false }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => auth }));
 vi.mock('../shared/PointPreviewDialog', () => ({
   PointPreviewDialog: ({ open, name, pins }: { open: boolean; name: string; pins?: readonly { label: string; own?: boolean; detail?: string }[] }) => (
     open ? <div data-testid="the-map-dialog" data-name={name} data-pins={pins?.map(pin => [`${pin.label}${pin.own ? ' (this card)' : ''}`, pin.detail].filter(Boolean).join(' — ')).join(' | ')} /> : null
@@ -82,6 +84,22 @@ const BISOTUN = {
     otherWikidataLabel: null, otherWikidataDescription: null, anchorWikidataLabel: null, anchorWikidataDescription: null,
     distanceM: 451, nameSimilarity: 0.8, exact: false, reachM: 3000, foundBy: 'similar', matchedWords: null,
     proposedAt: '2026-10-30T10:00:00.000Z',
+  }],
+} as unknown as ReviewQueueItem;
+
+/**
+ * Saint Stepanos Monastery and the main church of its ensemble (#2194):
+ * Q957628 is the monastery's own item, and each of the ensemble's three
+ * components carries it too, only referring to it.
+ */
+const STEPANOS = {
+  ...DURHAM, id: 13548, name: 'Saint Stepanos Monastery', kind_name: 'Places of worship',
+  merge_pairs: [{
+    ...(DURHAM.merge_pairs ?? [])[0], proposalId: 346, otherId: 37659,
+    otherName: 'The main church (Monastery of Saint Stepanos Esemble)', otherKinds: [],
+    otherPartOf: 'Armenian Monastic Ensembles of Iran', anchorKinds: ['Places of worship'],
+    otherWikidataItem: 'Q957628', anchorWikidataItem: 'Q957628', otherItemClaimed: false, anchorItemClaimed: true,
+    anchorWikidataLabel: 'Saint Stepanos Monastery', anchorWikidataDescription: 'Armenian monastery in Iran',
   }],
 } as unknown as ReviewQueueItem;
 
@@ -341,22 +359,7 @@ describe('a pair found because one name stands within the other (#1652)', () => 
   });
 
   it("says whose item one shared item is, where only one place claims it as its own (#2194)", () => {
-    // Q957628 is the Saint Stepanos Monastery's own; each of the ensemble's three components carries it too.
-    const stepanos = {
-      ...DURHAM, id: 13548, name: 'Saint Stepanos Monastery', kind_name: 'Places of worship',
-      merge_pairs: [{
-        ...(DURHAM.merge_pairs ?? [])[0], proposalId: 346, otherId: 37659,
-        otherName: 'The main church (Monastery of Saint Stepanos Esemble)', otherKinds: [],
-        otherPartOf: 'Armenian Monastic Ensembles of Iran', anchorKinds: ['Places of worship'],
-        otherWikidataItem: 'Q957628', anchorWikidataItem: 'Q957628', otherItemClaimed: false, anchorItemClaimed: true,
-        anchorWikidataLabel: 'Saint Stepanos Monastery', anchorWikidataDescription: 'Armenian monastery in Iran',
-      }],
-    } as unknown as ReviewQueueItem;
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <MergeProposalsCard item={stepanos} onDone={vi.fn()} />
-      </QueryClientProvider>,
-    );
+    renderCard(vi.fn(), STEPANOS);
     const line = screen.getByText(/is Saint Stepanos Monastery’s own item/);
     expect(line.textContent).toContain('Wikidata Q957628 — Saint Stepanos Monastery, Armenian monastery in Iran is Saint Stepanos Monastery’s own item; '
       + 'The main church (Monastery of Saint Stepanos Esemble) carries it too, as several places do, and only refers to it.');
@@ -366,6 +369,7 @@ describe('a pair found because one name stands within the other (#1652)', () => 
 
 describe("Jev's judgement on the card (#1249)", () => {
   beforeEach(() => {
+    auth.isAdmin = false;
     mockedAnswer.mockReset();
     mockedSuggest.mockReset();
     mockedSuggest.mockResolvedValue({
@@ -377,28 +381,49 @@ describe("Jev's judgement on the card (#1249)", () => {
     });
   });
 
-  it('says what Jev makes of each pair, a low confidence as leaning, and chooses nothing for the curator', async () => {
+  it('says what Jev makes of each pair at its level, with no figure, and chooses nothing for the curator', async () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
       suggestions: [
         // A margin of 42 points between its options: a near coin toss, said as leaning.
-        { proposalId: 41, judgement: 'two', confidence: 0.42 },
+        { proposalId: 41, judgement: 'part_of', confidence: 0.42 },
         { proposalId: 42, judgement: 'one', confidence: 0.95 },
       ],
     });
     renderCard();
-    expect(await screen.findByText('Jev says one place · 95 %')).toBeTruthy();
-    expect(screen.getByText('Jev is unsure, leans two places · 42 %')).toBeTruthy();
+    expect(await screen.findByText('Jev is sure: one place')).toBeTruthy();
+    expect(screen.getByText('Jev leans to one part of the other')).toBeTruthy();
+    // The names' likeness is a percentage of the card's own; Jev's figure is not on its face.
+    expect(screen.queryByText(/42 %|95 %/)).toBeNull();
     expect(mockedSuggest).toHaveBeenCalledWith(1225);
     expect(screen.getByRole('button', { name: 'Save answers' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'One place: Durham Castle and Cathedral' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('answers one place at one press only for the pairs Jev calls one place and is sure of', async () => {
+  it('says Jev does not know where its margin is under the leaning bar', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [{ proposalId: 42, judgement: 'one', confidence: 0.08 }],
+    });
+    renderCard();
+    expect(await screen.findByText('Jev does not know')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Jev is very sure of/ })).toBeNull();
+  });
+
+  it('shows an admin the figure only behind the words', async () => {
+    auth.isAdmin = true;
+    renderCard();
+    const words = await screen.findByText('Jev is sure: one place');
+    expect(words).toHaveTextContent(/^Jev is sure: one place$/);
+    fireEvent.mouseOver(words);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Confidence 95 %');
+  });
+
+  it('answers one place at one press only for the pairs Jev calls one place and is very sure of', async () => {
     mockedAnswer.mockResolvedValue({ experienceId: 1225, merged: [{ proposalId: 42, mergeId: 7 }], two: 0, partOf: 0, refused: [] });
     renderCard();
-    expect(await screen.findByText('Jev says one part of the other · 84 %')).toBeTruthy();
-    const button = screen.getByRole('button', { name: 'One place for the pair Jev is sure of' });
+    expect(await screen.findByText('Jev is sure: one part of the other')).toBeTruthy();
+    const button = screen.getByRole('button', { name: 'One place for the pair Jev is very sure of' });
     fireEvent.click(button);
     expect(button).toBeDisabled();
     expect(screen.getByRole('button', { name: 'One place: Durham Castle and Cathedral' })).toHaveAttribute('aria-pressed', 'true');
@@ -408,18 +433,65 @@ describe("Jev's judgement on the card (#1249)", () => {
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(1225, [{ proposalId: 42, answer: 'one' }]));
   });
 
-  it('offers no such button when Jev is sure of no pair being one place', async () => {
+  it('offers no such button when Jev is very sure of no pair being one place', async () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
       suggestions: [
         { proposalId: 41, judgement: 'part_of', confidence: 0.95 },
+        // Sure, as the row says, but under the button's bar.
         { proposalId: 42, judgement: 'one', confidence: 0.6 },
       ],
     });
     renderCard();
-    expect(await screen.findByText('Jev says one place · 60 %')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Jev is sure of/ })).toBeNull();
+    expect(await screen.findByText('Jev is sure: one place')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Jev is very sure of/ })).toBeNull();
     // The exact pair's own button stands regardless of Jev.
     expect(screen.getByRole('button', { name: 'One place for the exact pair' })).toBeTruthy();
+  });
+});
+
+describe("Jev's judgement against the pair's own item (#2188)", () => {
+  beforeEach(() => {
+    auth.isAdmin = false;
+    mockedAnswer.mockReset();
+    mockedSuggest.mockReset();
+  });
+
+  it('says Jev disagrees where both places claim one item as their own and Jev calls them two places', async () => {
+    // Durham Cathedral and the site both claim Q1250209; the public-art pair carries another item.
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [
+        { proposalId: 41, judgement: 'two', confidence: 0.3 },
+        { proposalId: 42, judgement: 'two', confidence: 0.7 },
+      ],
+    });
+    renderCard();
+    expect(await screen.findByText("Jev disagrees with the card's evidence")).toBeTruthy();
+    expect(screen.queryByText('Jev leans to two places')).toBeNull();
+    // Two items tell two things apart: the same reading of the other pair is Jev's to give.
+    expect(screen.getByText('Jev is sure: two places')).toBeTruthy();
+  });
+
+  it('tells an admin what Jev said and how sure, behind the disagreement', async () => {
+    auth.isAdmin = true;
+    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 41, judgement: 'two', confidence: 0.7 }] });
+    renderCard();
+    fireEvent.mouseOver(await screen.findByText("Jev disagrees with the card's evidence"));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Jev is sure: two places · confidence 70 %');
+  });
+
+  it('says Jev does not know, not that it disagrees, where its margin is under the leaning bar', async () => {
+    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 41, judgement: 'two', confidence: 0.1 }] });
+    renderCard();
+    expect(await screen.findByText('Jev does not know')).toBeTruthy();
+    expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
+  });
+
+  it('leaves two places as the suggestion where only one place claims the item and the other refers to it', async () => {
+    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 346, judgement: 'two', confidence: 0.7 }] });
+    renderCard(vi.fn(), STEPANOS);
+    expect(await screen.findByText('Jev is sure: two places')).toBeTruthy();
+    expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
   });
 });

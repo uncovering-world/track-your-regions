@@ -14,6 +14,13 @@
  * is marked, and one button answers every such pair *one place* at once; a
  * pair merely alike is read and judged on its own. Nothing is written until
  * the curator saves.
+ *
+ * Where the deployment asks Jev (#1249, ADR-0087), each pair also says what
+ * Jev makes of it at its level (`JevReading`), in grey beside the facts and
+ * never chosen for the curator; where both places claim one Wikidata item and
+ * Jev calls them two places, it says Jev disagrees with that evidence instead
+ * (`contradictsEvidence`). One button answers *one place* for every pair Jev
+ * calls one place at `JEV_SURE` or more.
  */
 
 import { useState } from 'react';
@@ -33,9 +40,9 @@ import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
-import { JEV_SURE } from './ComponentItemsCard';
 import { ANSWERED_ROW, ItemHeader, partOfLead } from './queueCard';
 import { CuratePlaceButton } from './CuratePlaceButton';
+import { JEV_SURE, JevReading, levelWords, readingLevel } from './JevReading';
 import { SAID } from './selection/answerWords';
 import { SharedItemQuestion } from './SharedItemQuestion';
 
@@ -45,7 +52,7 @@ type Answer = AnswerMergeProposalsBody['answers'][number]['answer'];
 interface PairAnswer { answer: Answer; partId?: number }
 type Judgement = MergeProposalSuggestions['suggestions'][number];
 
-/** What Jev makes of a pair, in the words the caption uses. */
+/** What Jev makes of a pair, in the words its reading is said in (`levelWords`). */
 const JUDGEMENT_WORDS: Record<Judgement['judgement'], string> = {
   one: 'one place',
   two: 'two places',
@@ -53,14 +60,21 @@ const JUDGEMENT_WORDS: Record<Judgement['judgement'], string> = {
 };
 
 /**
- * Jev's confidence is the margin over its other options, so a low one is a
- * near coin toss rather than a weak yes: said as leaning, not as saying.
+ * Whether Jev's reading of a pair contradicts the card's own hard evidence:
+ * both places claim one Wikidata item as their own, the strongest sign of one
+ * place a pair carries, and Jev, leaning or sure, calls them two places. An
+ * item one place claims and the other only refers to, or that neither claims,
+ * is one several places carry, and two places or one part of the other fits
+ * it: the Saint Stepanos Monastery's item, which its ensemble's main church
+ * carries. A reading Jev does not know holds no view to disagree with.
  */
-function judgementWords(judgement: Judgement): string {
-  const percent = `${Math.round(judgement.confidence * 100)} %`;
-  return judgement.confidence < 0.5
-    ? `Jev is unsure, leans ${JUDGEMENT_WORDS[judgement.judgement]} · ${percent}`
-    : `Jev says ${JUDGEMENT_WORDS[judgement.judgement]} · ${percent}`;
+function contradictsEvidence(
+  pair: Pick<Pair, 'anchorWikidataItem' | 'otherWikidataItem' | 'anchorItemClaimed' | 'otherItemClaimed'>,
+  judgement: Pick<Judgement, 'judgement' | 'confidence'>,
+): boolean {
+  return Boolean(pair.anchorWikidataItem) && pair.anchorWikidataItem === pair.otherWikidataItem
+    && pair.anchorItemClaimed && pair.otherItemClaimed
+    && judgement.judgement === 'two' && readingLevel(judgement.confidence) !== 'unknown';
 }
 
 /**
@@ -235,7 +249,9 @@ function PairRow({ item, pair, judgement, answer, onAnswer }: {
             {judgement && (
               // In grey, apart from the facts: a judgement is not a state of the places.
               <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
-                {judgementWords(judgement)}
+                <JevReading confidence={judgement.confidence}
+                  words={levelWords(judgement.confidence, JUDGEMENT_WORDS[judgement.judgement])}
+                  disagrees={contradictsEvidence(pair, judgement)} />
               </Typography>
             )}
             {located && (
@@ -386,8 +402,9 @@ function NearPairsCard({ item, onDone }: {
   });
   const judgementOf = (proposalId: number) => judged?.suggestions.find(one => one.proposalId === proposalId);
   // The one-button confirmation takes only the pairs Jev calls one place and
-  // is sure of (`JEV_SURE`): which is the part, and a pair it calls two, stay
-  // the curator's click.
+  // is very sure of (`JEV_SURE`), a part of the rows' *sure* level only, so the
+  // button names it by its own words: which is the part, and a pair it calls
+  // two, stay the curator's click.
   const sure = pairs.filter(pair => {
     const judgement = judgementOf(pair.proposalId);
     return judgement?.judgement === 'one' && judgement.confidence >= JEV_SURE;
@@ -450,7 +467,7 @@ function NearPairsCard({ item, onDone }: {
           )}
           {sure.length > 0 && (
             <Button variant="outlined" disabled={sureLeft === 0 || answer.busy} onClick={confirmOne(sure)}>
-              One place for {sure.length === 1 ? 'the pair' : `the ${sure.length} pairs`} Jev is sure of
+              One place for {sure.length === 1 ? 'the pair' : `the ${sure.length} pairs`} Jev is very sure of
             </Button>
           )}
         </Stack>
