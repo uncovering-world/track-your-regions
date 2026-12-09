@@ -332,6 +332,7 @@ export function archaeologySource(
     // rule reads: an end statement is no end of a ruin, Basilica Aemilia's (#1719, #2649).
     lifetimeReading: { end: siteEnd },
     lifetimeItem: (item) => item.qid,
+    countriesItem: (item) => item.qid,
     getItemName: (item) => item.label,
     getItemId: (item) => item.qid,
   };

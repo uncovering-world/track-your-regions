@@ -642,6 +642,21 @@ CREATE TRIGGER trg_place_regions_record_delete
   REFERENCING OLD TABLE AS old_records
   FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_old_records();
 
+-- The countries a source names on its record of a place, as GADM's country codes (GID_0, ISO 3166-1
+-- alpha-3 where ISO lists the country, GADM's own XKO for Kosovo), the codes the base layer's
+-- divisions carry (administrative_divisions.gadm_country), so the two join with no registry between
+-- them (ADR-0225 decision 14). The source's view of the place, written whole by its run every pass
+-- (services/sync/experienceUpsert.ts): the UNESCO run its states parties, Victoria Falls {ZMB, ZWE};
+-- a Wikidata kind's run the countries its item names (P17 at its best rank, with no end time and not
+-- disputed, services/sync/sourceCountries.ts), Trajan's Bridge {ROU, SRB}. NULL where the source
+-- names none or the run has not read it. Never the place's country, which is read from its placement
+-- (place_countries() below, ADR-0232 decision 5).
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_countries char(3)[];
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_reported_countries_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_reported_countries_check
+    CHECK (reported_countries IS NULL OR (cardinality(reported_countries) > 0
+        AND array_to_string(reported_countries, ',') ~ '^[A-Z0-9]{3}(,[A-Z0-9]{3})*$'));
+
 -- Class (e): the countries a place is in, read from where it is placed (ADR-0232 decision 5): the
 -- GADM country codes of the divisions behind the deepest base-layer regions that hold a row of the
 -- place, each named after its country's division, the highest that carries the code (the loader
@@ -652,7 +667,7 @@ CREATE TRIGGER trg_place_regions_record_delete
 -- its ten countries through its stations, the Sydney Tower Australia, whose states the view sets
 -- straight under its continent, and a country GADM files under two continents (Turkey, Azerbaijan)
 -- once. A unit GADM files as a country with none behind it reads as itself: old Baku's Maiden Tower
--- lies in GADM's Caspian Sea (#2938). A source's own list stays on its record.
+-- lies in GADM's Caspian Sea (#2938). A source's own list stays on its record (reported_countries).
 -- A reader that needs a country composes this in its own statement.
 CREATE OR REPLACE FUNCTION place_countries(places integer[])
 RETURNS TABLE (experience_id integer, country char(3), name text)

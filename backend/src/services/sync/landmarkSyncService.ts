@@ -334,6 +334,7 @@ async function upsertLandmarkExperience(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId,
     externalId: landmark.qid,
+    reportedCountries: context.countries?.get(landmark.qid),
     name: landmark.label,
     nameLocal: { en: landmark.label },
     subtitle: landmark.description,
@@ -551,6 +552,7 @@ export function placeSource(
     processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, credits, landmark, context),
     // Each place's lifetime, from its own item, with the end the kind's rule reads (#1719, #2649).
     lifetimeItem: (lm) => lm.qid,
+    countriesItem: (lm) => lm.qid,
     lifetimeReading: { end: classifier.end ?? structureEnd },
     getItemName: (lm) => lm.label,
     getItemId: (lm) => lm.qid,

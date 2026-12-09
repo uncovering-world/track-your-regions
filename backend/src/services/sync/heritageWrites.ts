@@ -44,7 +44,7 @@ import { criteriaSet, HERITAGE_FIELDS, type HeritageCriterion, type HeritageFiel
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  heritageOf, writeDangerStays, writeInscription, writeStatesParties,
+  heritageOf, writeDangerStays, writeInscription,
   type HeldHeritage, type HeritagePeriod, type Inscription, type StoredStay,
 } from '../../db/heritageWriter.js';
 import { writeListings, type ListingPeriod, type StoredListing } from '../../db/listingWriter.js';
@@ -63,12 +63,6 @@ export interface HeritageReading extends Inscription {
   openStay: HeritagePeriod | null;
   /** The stays Wikidata states for the site; null where they were not read. */
   stated: readonly HeritagePeriod[] | null;
-  /**
-   * The states parties the dataset gives (ISO alpha-2, upper case), null where it gives none: a
-   * delisted site, which the dataset no longer holds. Written whole past the gate, since no
-   * reader is shown it (`writeStatesParties`, ADR-0232 decision 5).
-   */
-  statesParties: readonly string[] | null;
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -368,8 +362,8 @@ function listingDecision(stored: HeldHeritage, reading: HeritageReading, gate: H
 
 /**
  * Write what the gate lets through for a site's World Heritage membership,
- * and its states parties, which no gate holds, under the place's lock. Answers
- * the decision, whose changes the caller files on the run's change set.
+ * under the place's lock. Answers the decision, whose changes the caller files
+ * on the run's change set.
  */
 export async function writeHeritage(
   client: PoolClient, lock: LockedExperience, recordId: number, reading: HeritageReading, gate: HeritageGate,
@@ -378,7 +372,6 @@ export async function writeHeritage(
   if (decision.inscription) await writeInscription(client, lock, recordId, decision.inscription);
   if (decision.stays) await writeDangerStays(client, lock, recordId, decision.stays);
   if (decision.listings) await writeListings(client, lock, recordId, decision.listings);
-  await writeStatesParties(client, lock, recordId, reading.statesParties);
   return decision;
 }
 

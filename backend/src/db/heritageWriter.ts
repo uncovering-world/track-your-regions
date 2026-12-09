@@ -1,6 +1,6 @@
 /**
  * The writes to what UNESCO's list says of a World Heritage Site (#2648): the
- * inscription's criteria, area and states parties (`record_heritage_inscriptions`) and the
+ * inscription's criteria and area (`record_heritage_inscriptions`) and the
  * stays on the List of World Heritage in Danger (`record_danger_periods`),
  * each keyed by the site's World Heritage membership
  * (`db/init/10-world-heritage.sql`). The periods the site is on the List are
@@ -134,24 +134,6 @@ export async function writeInscription(
      WHERE (record_heritage_inscriptions.criteria, record_heritage_inscriptions.area_ha)
            IS DISTINCT FROM (EXCLUDED.criteria, EXCLUDED.area_ha)`,
     [recordId, inscription.criteria, inscription.areaHa],
-  );
-}
-
-/**
- * Write the states parties UNESCO's dataset gives for a record (ISO 3166-1
- * alpha-2, upper case; null where it gives none): the list's own view of where
- * the site is, which no reader is shown and no curator is asked about, so the
- * run writes it whole each pass (ADR-0232 decision 5: a source's own country
- * list stays on its record). The Struve Geodetic Arc's ten, Seville {ES}.
- */
-export async function writeStatesParties(
-  client: PoolClient, _lock: LockedExperience, recordId: number, statesParties: readonly string[] | null,
-): Promise<void> {
-  await client.query(
-    `INSERT INTO record_heritage_inscriptions (record_id, states_parties) VALUES ($1, $2)
-     ON CONFLICT (record_id) DO UPDATE SET states_parties = EXCLUDED.states_parties
-     WHERE record_heritage_inscriptions.states_parties IS DISTINCT FROM EXCLUDED.states_parties`,
-    [recordId, statesParties],
   );
 }
 

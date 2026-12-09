@@ -28,14 +28,6 @@ CREATE TABLE IF NOT EXISTS record_heritage_inscriptions (
     -- dataset's 0.0 for the Struve Geodetic Arc, and for 84 other sites, is no area, and is read as none.
     area_ha numeric(16,4) CONSTRAINT record_heritage_inscriptions_area_ha_check CHECK (area_ha > 0)
 );
--- The states parties that inscribed the property, as UNESCO's dataset gives them (ISO 3166-1
--- alpha-2, upper case): the Struve Geodetic Arc's ten, Seville {'ES'}. The list's own view of where
--- the site is, which a catalogue coverage survey asks the list by (#2652, ADR-0232 decision 5: a
--- source's own country list stays on its record); a reader shown where a place is reads its
--- placement instead (place_countries(), 09-placement.sql). NULL where the dataset gives none.
-ALTER TABLE record_heritage_inscriptions ADD COLUMN IF NOT EXISTS states_parties char(2)[]
-    CONSTRAINT record_heritage_inscriptions_states_parties_check CHECK (states_parties IS NULL
-        OR (cardinality(states_parties) > 0 AND array_to_string(states_parties, ',') ~ '^[A-Z]{2}(,[A-Z]{2})*$'));
 
 -- When the property stood on the List of World Heritage in Danger: a period per stay, in the period
 -- block place_periods uses. Cologne Cathedral 2004 -> 2006; Liverpool 2012 -> 21 July 2021 (its

@@ -674,10 +674,11 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the run's view of the makers, none here (#2651), and
     // whether a new membership waits for a curator whatever the gate (#2648),
-    // the code and figures of the door that alone admitted it, none here (#2650), and whether the
-    // place arrives gone at a dated end, which it does not (#2682).
-    expect(params).toHaveLength(36);
-    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null, false]);
+    // the code and figures of the door that alone admitted it, none here (#2650), whether the
+    // place arrives gone at a dated end, which it does not (#2682), and the countries the source
+    // names and whether the run read them, which this run did not (#2135).
+    expect(params).toHaveLength(38);
+    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null, false, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 

@@ -36,9 +36,10 @@ const QID = {
 } as const;
 
 /**
- * The fixture region's country is ZZ (#2406). A place its World Heritage record puts in XA alone lies
- * outside the reach, one in XA and ZZ stands on the border and stays, and one whose item
- * names a country with the code XB (P17, then P297) lies outside too.
+ * The fixture region's country is South Korea, KR (#2406), as Seoul's is. A place its World
+ * Heritage record names in North Korea alone (PRK, Kaesong's) lies outside the reach, one in both
+ * Koreas stands on the border and stays, and one whose item names a country with the code XB (P17,
+ * then P297) lies outside too.
  */
 const COUNTRY_XB = 'Q96000070';
 const ENTITIES: Record<string, unknown> = {
@@ -112,16 +113,15 @@ async function place(
 }
 
 /**
- * A World Heritage record naming the place's states parties (ADR-0232 decision 5), refused so it
- * counts in no kind and offers the place nowhere else.
+ * A World Heritage record naming the place's states parties as GADM's codes (ADR-0232 decision 5,
+ * #2135), refused so it counts in no kind and offers the place nowhere else.
  */
 async function statesParties(id: number, codes: string[]): Promise<void> {
-  const record = await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
-     VALUES ($1, 1, 1, $2, 'refused', 'verified') RETURNING id`,
-    [id, String(id)],
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, reported_countries)
+     VALUES ($1, 1, 1, $2, 'refused', 'verified', $3)`,
+    [id, String(id), codes],
   );
-  await pool.query('INSERT INTO record_heritage_inscriptions (record_id, states_parties) VALUES ($1, $2)', [record.rows[0].id, codes]);
 }
 
 async function work(externalId: string, venue: number): Promise<void> {
@@ -158,7 +158,7 @@ async function files(): Promise<CoverageFiles> {
       { slug: 'festivals-and-events', name: 'Festivals & events', form: 'event', definition: 'A festival.', ...proposed, issue: 1300 },
     ],
     regions: [
-      { slug: REGION, name: 'A region of the db lane', country: 'Nowhere', country_code: 'ZZ', lat: AT.lat, lon: AT.lon, radius_km: 50, surveyed: '2026-10-01' },
+      { slug: REGION, name: 'A region of the db lane', country: 'South Korea', country_code: 'KR', lat: AT.lat, lon: AT.lon, radius_km: 50, surveyed: '2026-10-01' },
       { slug: NORTH.slug, name: 'Far north', country: 'Nowhere', country_code: 'ZZ', lat: NORTH.lat, lon: NORTH.lon, radius_km: 50, surveyed: '2026-10-01' },
       { slug: FAR_EAST.slug, name: 'Across the line', country: 'Nowhere', country_code: 'ZZ', lat: FAR_EAST.lat, lon: FAR_EAST.lon, radius_km: 50, surveyed: '2026-10-01' },
       { slug: POLE.slug, name: 'By the pole', country: 'Nowhere', country_code: 'ZZ', lat: POLE.lat, lon: POLE.lon, radius_km: 50, surveyed: '2026-10-01' },
@@ -273,8 +273,8 @@ beforeAll(async () => {
   await place(PLACES.abroad, QID.abroad, AT.lon + 0.25, dig, 'admitted', 'verified');
   await place(PLACES.astride, QID.astride, AT.lon + 0.3, dig, 'admitted', 'verified');
   await place(PLACES.abroadByItem, QID.abroadByItem, AT.lon + 0.35, dig, 'admitted', 'verified');
-  await statesParties(PLACES.abroad, ['XA']);
-  await statesParties(PLACES.astride, ['XA', 'ZZ']);
+  await statesParties(PLACES.abroad, ['PRK']);
+  await statesParties(PLACES.astride, ['KOR', 'PRK']);
   await clearEntities();
   for (const [id, entity] of Object.entries(ENTITIES)) {
     await pool.query('INSERT INTO workbench.wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)', [id, JSON.stringify(entity)]);

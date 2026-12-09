@@ -20,8 +20,6 @@ const liverpool: HeritageReading = {
   listing: { from: day(2004), ended: true, until: day(2021, 7, 21), ending: 'delisted' },
   openStay: null,
   stated: [{ from: day(2012), ended: false, until: null }],
-  // A site struck off the List: the dataset no longer holds it.
-  statesParties: null,
 };
 
 /** The client's answers in the order the write asks: the lock, the gate, then the record's three tables. */

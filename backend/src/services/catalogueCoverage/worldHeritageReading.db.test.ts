@@ -4,8 +4,9 @@ import { worldHeritageReading } from './worldHeritageReading.js';
 
 /**
  * The World Heritage List as a survey reads it (#1981), against PostgreSQL: a
- * serial property of the fixture's own (id 9981) in a country nobody else
- * uses, with its list lines as its parts' records in it (a line, a renumbered
+ * serial property of the fixture's own (id 9981) in a country no other
+ * fixture names (Antarctica: AQ as a survey names it, ATA as the record keeps
+ * it), with its list lines as its parts' records in it (a line, a renumbered
  * one, one a part that holds a kind of its own answers for, and one the
  * source withdrew), a site of one line holding its line as its record of
  * itself, and a property the source no longer lists. Ids are the fixture's
@@ -16,7 +17,7 @@ const SITE = 9981;
 const PARTS = [9982, 9984, 9985, 9986];
 const DELISTED = 9983;
 const SINGLE = 9987;
-const COUNTRY = 'XQ';
+const COUNTRY = 'AQ';
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, ...PARTS, DELISTED, SINGLE]]);
@@ -27,14 +28,13 @@ async function place(id: number, externalId: string, name: string, missing = fal
     `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(10, 10), 4326))`,
     [id, name],
   );
-  const membership = await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END
-       FROM experience_sources s WHERE s.id = 1 RETURNING id`,
+  // The states parties the list gives, as GADM's codes on the site's World Heritage record (ADR-0232 decision 5).
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since, reported_countries)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END, ARRAY['ATA']
+       FROM experience_sources s WHERE s.id = 1`,
     [id, externalId, missing],
   );
-  // The states parties the list gives, on the site's World Heritage record (ADR-0232 decision 5).
-  await pool.query('INSERT INTO record_heritage_inscriptions (record_id, states_parties) VALUES ($1, $2)', [membership.rows[0].id, [COUNTRY]]);
 }
 
 /** A line of `whole` under `ref`: a part `partId` and its record in the whole, or the whole's own line where the two are one. */

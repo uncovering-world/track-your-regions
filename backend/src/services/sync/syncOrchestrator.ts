@@ -43,6 +43,7 @@ import { passOf } from './passes.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
+import { fetchItemCountries } from './sourceCountries.js';
 import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
 
@@ -89,6 +90,14 @@ function initSyncProgress(dryRun: boolean): SyncProgress {
   };
 }
 
+/** The source's own door to Wikidata for a read before the items: the subset, or the live service paced. */
+function runDoorOf<T>(config: SyncServiceConfig<T>, progress: SyncProgress) {
+  return wikidataRunDoor(config.sourceId, progress, () => {
+    const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
+    return (query) => door(query);
+  });
+}
+
 /**
  * Each item's place's lifetime as the source sees it (#1719), read through the
  * source's own door to Wikidata, the subset or the live service, in one pass
@@ -108,13 +117,34 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
   const empty = items.filter((item) => lifetimeItem(item) === null).map((item) => [config.getItemId(item), { place: {} }] as const);
   try {
     progress.statusMessage = 'Reading when each place began and ended...';
-    const sparql = await wikidataRunDoor(config.sourceId, progress, () => {
-      const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
-      return (query) => door(query);
-    });
+    const sparql = await runDoorOf(config, progress);
     return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading)]);
   } catch (error) {
     console.error('%s Could not read the places\' lifetimes; their records keep what they hold:', config.logPrefix, error);
+    return new Map();
+  }
+}
+
+/**
+ * The countries each item's Wikidata item names (#2135), read through the
+ * source's own door in one pass before the first item is written, as the
+ * lifetimes are. A preview writes no record's view and reads none; a door that
+ * does not answer leaves every record's countries as they stand.
+ */
+async function runCountries<T>(config: SyncServiceConfig<T>, items: T[], progress: SyncProgress, dryRun: boolean): Promise<ReadonlyMap<string, readonly string[] | null>> {
+  const { countriesItem } = config;
+  if (!countriesItem || dryRun) return new Map();
+  const asked = items.flatMap((item) => {
+    const qid = countriesItem(item);
+    return qid ? [{ key: config.getItemId(item), qid }] : [];
+  });
+  try {
+    progress.statusMessage = 'Reading the countries Wikidata names for each place...';
+    const sparql = await runDoorOf(config, progress);
+    const read = await fetchItemCountries(sparql, asked.map((item) => item.qid));
+    return new Map(asked.flatMap(({ key, qid }) => (read.has(qid) ? [[key, read.get(qid) ?? null] as const] : [])));
+  } catch (error) {
+    console.error('%s Could not read the places\' countries; their records keep what they hold:', config.logPrefix, error);
     return new Map();
   }
 }
@@ -337,6 +367,7 @@ export async function orchestrateSync<T>(
       onLocationsChanged: (experienceId) => movedExperiences.add(experienceId),
       withdrawalSkippedReason,
       lifetimes: await runLifetimes(config, items, progress),
+      countries: await runCountries(config, items, progress, dryRun),
       readAt: await wikidataReadDay(sourceId),
     };
     await processItemsLoop(config, items, progress, errorDetails, changes, context);

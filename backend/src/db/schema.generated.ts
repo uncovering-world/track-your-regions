@@ -1265,7 +1265,6 @@ export interface RecordHeritageInscriptionsRow {
   record_id: number;
   criteria: string[] | null;
   area_ha: string | null;
-  states_parties: string[] | null;
 }
 
 /** The table `record_listings`. */
@@ -1629,6 +1628,7 @@ export interface SourceRecordsRow {
   admission_question_evidence: unknown | null;
   gone: boolean;
   reported_makers: unknown | null;
+  reported_countries: string[] | null;
 }
 
 /** The table `treasures`. */
@@ -2384,7 +2384,6 @@ export const COLUMN_WIDTHS = {
   },
   record_heritage_inscriptions: {
     criteria: 6,
-    states_parties: 2,
   },
   record_listings: {
     from_span: 10,
@@ -2466,6 +2465,7 @@ export const COLUMN_WIDTHS = {
     admission_code: 40,
     admission_pin_code: 40,
     admission_question_code: 40,
+    reported_countries: 3,
   },
   treasures: {
     external_id: 255,
