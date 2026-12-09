@@ -4,21 +4,24 @@
  * sections read, the places a curator may add, a curator's word that a place
  * is a part of a whole or is taken out of it, a list line moved to the
  * place it names (#2527), and a curator's no to a place lying within another
- * (#2125). In a module of its own because the curation routes'
+ * (#2125), and a curator's answer to the series check, a group of places or
+ * one place, and its take-back (#2126). In a module of its own because the curation routes'
  * file is at the size the development guide allows.
  */
 
 import { defineRoute } from '../api/route.js';
 import { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
 import { LiesWithinRefused } from '../api/responses/curation.js';
+import { SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
+import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
 import {
   addPart, findPartCandidates, listPlaceParts, replacePartPlace, takeOutPart,
 } from '../controllers/experience/index.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import { idParamSchema, liesWithinParamsSchema } from '../types/index.js';
 import {
-  partCandidatesQuerySchema, partWordBodySchema, replacePartBodySchema, takeOutPartBodySchema,
+  partCandidatesQuerySchema, partWordBodySchema, replacePartBodySchema, seriesAnswerBodySchema, seriesTakeBackBodySchema, takeOutPartBodySchema,
 } from '../types/partSchemas.js';
 
 export const experiencePartRoutes = [
@@ -79,5 +82,26 @@ export const experiencePartRoutes = [
     params: liesWithinParamsSchema,
     response: LiesWithinRefused,
     handler: refuseLiesWithinAnswer,
+  }),
+  // A curator's answer to the series check (#2126), from its review card: a
+  // group of places pins the shape none and writes a curator's record in the
+  // whole for each place ticked, under the locks of the place and every member;
+  // one place is the answer alone. The take-back, from the history, restores
+  // both and asks the question again.
+  defineRoute({
+    method: 'post', path: '/:id/series-question', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Answer whether a place is a group of places, naming its parts among those Wikidata names, or one place',
+    params: idParamSchema,
+    body: seriesAnswerBodySchema,
+    response: SeriesQuestionAnswered,
+    handler: answerSeriesQuestionRoute,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/series-question/take-back', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Take back the answer to whether a place is a group of places, which asks the question again',
+    params: idParamSchema,
+    body: seriesTakeBackBodySchema,
+    response: SeriesAnswerTakenBack,
+    handler: takeBackSeriesAnswer,
   }),
 ];

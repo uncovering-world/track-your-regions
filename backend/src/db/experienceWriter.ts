@@ -420,6 +420,19 @@ export async function pinShape(
 }
 
 /**
+ * Take a curator's pinned shape back under the lock (#2126): the place stands
+ * as its sources say again, its coordinate from its kinds' records, as it did
+ * before the pin. A series answer's take-back calls it while the pin is still
+ * that answer's.
+ */
+export async function unpinShape(client: PoolClient, lock: LockedExperience): Promise<void> {
+  await client.query(
+    'UPDATE experiences SET shape_pinned_by = NULL, shape_pinned_at = NULL, updated_at = NOW() WHERE id = $1',
+    [lock.id],
+  );
+}
+
+/**
  * A place a curator adds by hand, as `createManualExperience` builds it:
  * `is_manual`, owned by nobody's run, and `active` from the moment it exists.
  *

@@ -10,7 +10,7 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { ImageCredit } from './experiences.js';
 
 /** A place as a row of the section or of its search shows it. */
-const PartPlace = z.strictObject({
+export const PartPlace = z.strictObject({
   id: z.number().int(),
   name: z.string(),
   subtitle: z.string().nullable(),

@@ -95,7 +95,7 @@ export function shownToCallerSql(alias: string, caller: CallerParams): string {
 }
 
 /** A place as a row shows it, read off `experiences` under `alias`. */
-function partPlaceSql(alias: string): string {
+export function partPlaceSql(alias: string): string {
   return `json_build_object(
     'id', ${alias}.id, 'name', ${alias}.name, 'subtitle', ${alias}.subtitle,
     'kind_name', (SELECT kd.name FROM ${MEMBERSHIPS} own JOIN ${KINDS} kd ON kd.id = own.kind_id
@@ -105,7 +105,7 @@ function partPlaceSql(alias: string): string {
     'longitude', ST_X(${alias}.pin), 'latitude', ST_Y(${alias}.pin))`;
 }
 
-interface PartPlaceRow {
+export interface PartPlaceRow {
   id: number;
   name: string;
   subtitle: string | null;
@@ -117,7 +117,7 @@ interface PartPlaceRow {
   latitude: number | null;
 }
 
-function placeOf(row: PartPlaceRow): PlaceParts['parts'][number]['place'] {
+export function placeOf(row: PartPlaceRow): PlaceParts['parts'][number]['place'] {
   return { ...row, image_credit: creditOf(row.image_credit) };
 }
 

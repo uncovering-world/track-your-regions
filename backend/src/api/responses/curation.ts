@@ -338,7 +338,7 @@ export type AdmissionResult = z.infer<typeof AdmissionResult>;
 // The pair every answer carries whose call may re-place the object, in
 // `PublishResult`'s words. A partial of `publication` so each schema below takes
 // the same two keys with the same descriptions, and `placementTogether` holds them.
-const placement = publication.pick({ placementFailed: true, placementFailedWorldViews: true });
+export const placement = publication.pick({ placementFailed: true, placementFailedWorldViews: true });
 
 const SourceMembership = z.enum(CHECK_VALUES.experiences.source_membership)
   .describe('Whether the source still lists it: `former` once it has delisted it.');

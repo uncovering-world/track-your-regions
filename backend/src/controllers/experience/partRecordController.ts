@@ -60,7 +60,7 @@ type PartWord = z.output<typeof partWordBodySchema>;
 type TakeOut = z.output<typeof takeOutPartBodySchema>;
 
 /** Who may act, and the region each place's history names. */
-interface Authority {
+export interface Authority {
   userId: number;
   wholeRegionId: number | null;
   partRegionId: number | null;
@@ -129,7 +129,7 @@ async function authorityOver(caller: Express.User, wholeId: number, partId: numb
   return { userId: caller.id, wholeRegionId: whole.logRegionId, partRegionId: part.logRegionId };
 }
 
-type Locks = { whole: LockedExperience; part: LockedExperience };
+export type Locks = { whole: LockedExperience; part: LockedExperience };
 type Within = (client: PoolClient, locks: Locks, state: PairState) =>
   Promise<{ result: PartWordAnswered } | { refusal: AnswerRefusal }>;
 
@@ -270,7 +270,7 @@ export function addRefusal(state: PairState, makesWhole: boolean): AnswerRefusal
   return null;
 }
 
-async function addWithin(
+export async function addWithin(
   client: PoolClient, locks: Locks, state: PairState, authority: Authority, body: PartWord,
 ): Promise<{ result: PartWordAnswered } | { refusal: AnswerRefusal }> {
   if (state.standing) {

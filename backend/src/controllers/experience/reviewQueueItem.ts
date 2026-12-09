@@ -24,6 +24,7 @@ import type { TextSource } from '@tyr/shared/textCredits';
 import type { ListingEndOffer } from '../../services/sync/heritageStatements.js';
 import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
 import type { HandPlacement } from '../../api/responses/handPlacement.js';
+import type { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
 
 /**
  * A queue row as the driver hands it over, after `withDangerFields`: the
@@ -132,6 +133,8 @@ export interface QueueRow {
   held_period?: HeldPeriod | null;
   /** The placement of a `hand-placements` card (#2652), dated as `pin_question` is. */
   hand_placement?: HandPlacement | null;
+  /** The question of a `series-questions` card (#2126), dated as `pin_question` is. */
+  series_question?: SeriesQuestion | null;
   /** The proposal of a `time-proposals` card (#2649), dated as `pin_question` is. */
   time_proposal?: TimeProposal | null;
 }
@@ -286,5 +289,6 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     held_period: row.held_period,
     time_proposal: row.time_proposal,
     hand_placement: row.hand_placement,
+    series_question: row.series_question,
   };
 }
