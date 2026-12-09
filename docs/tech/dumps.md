@@ -647,7 +647,13 @@ mounts the database's volume read-only at `/app/db-disk` for that, since
 `DATA_DIR` may point at another disk) — and on one disk where the two share
 it; the build is refused, with the figures, unless each disk holds its share
 and `HEADROOM` besides. Without `DB_DISK_DIR` (a managed database) only the
-spool's disk is checked, and the build's message says the database's was not.
+spool's disk is checked, and the build's message says the database's was not. A disk that
+reads short is read again every 5 s for a minute before the build is refused
+(`FREE_SPACE_SETTLE`, #2909). Pass 1's read removes the older copies of the dump
+only seconds before the check, and on btrfs the space of a removed file shows in
+`statfs` only once the filesystem commits, by default within 30 s. Build 95 on
+2026-12-09 was refused with 77 GB read free, 5 s after its 147 GB older copy
+went, on a disk that then held 224 GB.
 
 Both passes run in worker threads (`linePool.ts`, #1479): the main thread
 decompresses, hashes and hands pieces of text to a pool of workers, every core
