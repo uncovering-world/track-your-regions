@@ -13,11 +13,11 @@
 
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
-import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { CURATOR_SCOPED_REGIONS_CTE, canCurateExperienceSql } from '../../middleware/auth.js';
 import { seriesItemSql } from '../../services/sync/seriesCandidates.js';
-import { partPlaceSql, placeOf, shownToCallerSql, type PartPlaceRow } from './partRecordRead.js';
+import { partPlaceSql, placeOf, wikidataPartsOfferedSql, type PartPlaceRow } from './partRecordRead.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
 
@@ -56,12 +56,8 @@ export async function querySeriesQuestions(ids: number[], ctx: SeriesQuestionsCo
                           'inScope', (${caller.admin} OR ${canCurateExperienceSql(caller.user, 'o')}))
                           ORDER BY ${distance} NULLS LAST, o.id)
                    FROM experiences o
-                  WHERE o.id = ANY(q.offered_ids) AND o.merged_into_id IS NULL
-                    AND ${shownToCallerSql('o', caller)}
-                    -- A place a curator kept out of it is put back from its card, never by the answer.
-                    AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} k
-                                     WHERE k.source_id = ${CURATOR_SOURCE_ID} AND k.whole_id = e.id
-                                       AND k.experience_id = o.id AND k.admission = 'refused')), '[]'::jsonb)
+                  -- A place a curator kept out of it is put back from its card, never by the answer.
+                  WHERE ${wikidataPartsOfferedSql('q', 'e', 'o', caller)}), '[]'::jsonb)
            ) AS series_question
     FROM experiences e
     JOIN experience_series_proposals q ON q.experience_id = e.id

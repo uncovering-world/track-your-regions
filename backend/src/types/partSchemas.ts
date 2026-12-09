@@ -8,6 +8,7 @@
 import { z } from 'zod/v4';
 import { searchText } from './index.js';
 import { TWO_SEARCHED } from './queryPatterns.js';
+import { CHECK_VALUES } from '../db/schema.generated.js';
 import { bodyRowIdSchema } from './rowId.js';
 
 /**
@@ -27,11 +28,12 @@ export const partWordBodySchema = z.object({
  * The search of the curator's part sections (#2118): `part` looks for places
  * to add to `:id` as its parts, `whole` for wholes to add `:id` to, and `line`
  * for the place a list line of `:id` moves to (#2527), which may be a part
- * already so long as it holds no line of the list; with no `q`, the places
- * near it.
+ * already so long as it holds no line of the list, and `same` for the place
+ * `:id` is the same place as, which the series answer merges it with (#2126);
+ * with no `q`, the places near it.
  */
 export const partCandidatesQuerySchema = z.object({
-  role: z.enum(['part', 'whole', 'line']),
+  role: z.enum(['part', 'whole', 'line', 'same']),
   q: searchText(2, 100).regex(TWO_SEARCHED).transform(v => v.trim()).pipe(z.string().min(2)).optional(),
 });
 
@@ -65,14 +67,20 @@ export const takeOutPartBodySchema = z.object({
 
 /**
  * A curator's answer to the series check on the place `:id` (#2126): a group
- * of places, with the places among its Wikidata parts that become its parts,
- * or one place, which is never asked again.
+ * of places, with the places among its Wikidata parts that become its parts;
+ * one place, which is never asked again; or the same place as another
+ * catalogue place, which merges the two.
  */
 export const seriesAnswerBodySchema = z.object({
-  answer: z.enum(['series', 'not_series']),
+  answer: z.enum(CHECK_VALUES.experience_series_proposals.answer),
   members: z.array(bodyRowIdSchema).max(500).optional()
     .describe('For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.'),
+  sameAs: bodyRowIdSchema.optional()
+    .describe('For same_place only, and required there: the catalogue place it is the same place as, which the two are merged into one with.'),
 }).refine((body) => body.answer === 'series' || body.members === undefined, {
   message: 'Members are named for a group of places, and only for one',
   path: ['members'],
+}).refine((body) => (body.answer === 'same_place') === (body.sameAs !== undefined), {
+  message: 'The same place names the other place, and only it does',
+  path: ['sameAs'],
 });

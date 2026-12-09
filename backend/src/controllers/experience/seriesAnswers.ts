@@ -15,6 +15,13 @@
  *   made a group of its four catacombs; the Airlift Memorial, whose three
  *   memorials the catalogue holds none of, a group with no part yet.
  * - **One place** is the answer alone, and the place is never asked again.
+ * - **The same place as …** names another catalogue place, and the two are
+ *   folded into one through the merge machinery (`mergePlaces`), the one owner
+ *   of a merge, which refuses what it refuses: a place made of parts, two parts
+ *   of one whole, two places of one kind. The lower id stays (ADR-0086 decision
+ *   2): Medinet Habu folds into the Mortuary Temple of Ramesses III, 70 m from
+ *   it. The answer is written inside the merge, naming it, and has no take-back
+ *   of its own: the merge's Undo from the history asks the question again.
  * - **The take-back** withdraws the curator's records the answer wrote that
  *   still stand, then the pin where it is still the answer's, so the place
  *   stands at its sources' point again, and asks the question again.
@@ -34,7 +41,7 @@ import { holdPairingShared, lockPlaces, pinShape, unpinShape, type LockedExperie
 import { logCurationAct, logCurationActs } from '../../db/curationLogWriter.js';
 import { answerSeriesQuestion, reopenSeriesQuestion } from '../../db/seriesQuestionWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
-import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
+import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { seriesAnswerBodySchema, seriesTakeBackBodySchema } from '../../types/partSchemas.js';
 import { resolveExperienceScope } from './experienceScope.js';
@@ -42,8 +49,9 @@ import type { AnswerRefusal } from './lifecycleController.js';
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
 import { placementReport } from './placementReport.js';
 import { addWithin, holdPartWords, readPair, settle, type Authority } from './partRecordController.js';
+import { mergePlaces } from './placeMerge.js';
 import { placeAfterRelease } from './publishContents.js';
-import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
+import { seriesQuestionOpenSql, seriesQuestionUnansweredSql } from './seriesQuestionPredicates.js';
 
 type SeriesAnswer = z.output<typeof seriesAnswerBodySchema>;
 type Outcome<T> = { result: T; refusal?: undefined } | { refusal: AnswerRefusal; result?: undefined };
@@ -127,6 +135,7 @@ export async function answerSeriesQuestionRoute(
     params: z.output<typeof idParamSchema>; body: SeriesAnswer; caller: Express.User;
   },
 ): Promise<SeriesQuestionAnswered> {
+  if (body.answer === 'same_place') return answerSamePlace(placeId, body.sameAs!, caller);
   const members = [...new Set(body.members ?? [])];
   if (members.includes(placeId)) throw badRequest('A place cannot be a part of itself');
   const regions = await scopeOver(caller, [placeId, ...members]);
@@ -172,12 +181,51 @@ async function recordAnswer(
   logRegionId: number | null,
 ): Promise<Outcome<SeriesQuestionAnswered>> {
   const answer = members === null ? 'not_series' : 'series';
-  await answerSeriesQuestion(client, place, answer, userId, members);
+  await answerSeriesQuestion(client, place, answer, userId, { memberIds: members });
   await logCurationAct(client, {
     experienceId: place.id, curatorId: userId, action: 'series_question_answered', regionId: logRegionId,
     details: { proposalId, answer, members: await namesOf(client, members ?? []) },
   });
-  return { result: { experienceId: place.id, answer, members: [...members ?? []] } };
+  return { result: { experienceId: place.id, answer, members: [...members ?? []], mergeId: null } };
+}
+
+/**
+ * *The same place as …*: the place asked and `sameAs` folded into one by the
+ * merge machinery, the answer written in the merge's transaction under both
+ * places' locks, so a question answered meanwhile rolls the merge back.
+ */
+async function answerSamePlace(placeId: number, sameAs: number, caller: Express.User): Promise<SeriesQuestionAnswered> {
+  if (sameAs === placeId) throw badRequest('A place cannot be the same place as itself');
+  const regions = await scopeOver(caller, [placeId, sameAs]);
+  const open = await pool.query<{ id: number }>(
+    `SELECT q.id FROM experience_series_proposals q JOIN experiences e ON e.id = q.experience_id
+      WHERE q.experience_id = $1 AND ${seriesQuestionOpenSql('q', 'e')}`,
+    [placeId],
+  );
+  const proposalId = open.rows[0]?.id;
+  if (proposalId === undefined) throw createError(ANSWERED, 409);
+  const regionId = regions.get(placeId) ?? null;
+  const merged = await mergePlaces({
+    survivorId: Math.min(placeId, sameAs), foldedId: Math.max(placeId, sameAs), mergedBy: caller.id, reason: 'curator',
+    regionId,
+    within: async (client, mergeId, { survivor, folded }) => {
+      const place = survivor.id === placeId ? survivor : folded;
+      // Under both locks now: a part, a pin or an answer given since the read answers it, and the merge rolls back.
+      const still = await client.query(
+        `SELECT 1 FROM experience_series_proposals q JOIN experiences e ON e.id = q.experience_id
+          WHERE q.id = $1 AND ${seriesQuestionUnansweredSql('q', 'e')} FOR UPDATE OF q`,
+        [proposalId],
+      );
+      if (still.rowCount === 0) throw createError(ANSWERED, 409);
+      await answerSeriesQuestion(client, place, 'same_place', caller.id, { mergeId });
+      await logCurationAct(client, {
+        experienceId: placeId, curatorId: caller.id, action: 'series_question_answered', regionId,
+        details: { proposalId, answer: 'same_place', mergeId, sameAs: (await namesOf(client, [sameAs]))[0] },
+      });
+    },
+  });
+  if (merged.refusal) throw new Refusal(merged.refusal.status, { error: merged.refusal.error });
+  return { experienceId: placeId, answer: 'same_place', members: [], mergeId: merged.result!.mergeId };
 }
 
 /**
@@ -239,6 +287,10 @@ export async function takeBackSeriesAnswer(
   );
   const asked = found.rows[0];
   if (!asked) throw createError('This question has no answer to take back. Reload the history to see where it stands.', 409);
+  // The merge is the answer: its own Undo takes it back, and asks the question again.
+  if (asked.answer === 'same_place') {
+    throw createError('This answer merged two places. Undo the merge from the history of the place that stayed.', 409);
+  }
   // A member folded into another place since took its record with it: the survivor's is not the answer's.
   const live = await pool.query<{ id: number }>(
     'SELECT id FROM experiences WHERE id = ANY($1::int[]) AND merged_into_id IS NULL ORDER BY id', [asked.member_ids ?? []],

@@ -6,6 +6,7 @@
  */
 
 import { z } from 'zod/v4';
+import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { placementTogether } from '../placementTogether.js';
 import { placement } from './curation.js';
 import { PartPlace } from './parts.js';
@@ -36,8 +37,10 @@ export type SeriesQuestion = z.infer<typeof SeriesQuestion>;
 
 export const SeriesQuestionAnswered = z.strictObject({
   experienceId: z.number().int(),
-  answer: z.enum(['series', 'not_series']),
+  answer: z.enum(CHECK_VALUES.experience_series_proposals.answer),
   members: z.array(z.number().int()).describe('The places made its parts, for a group of places.'),
+  mergeId: z.number().int().nullable()
+    .describe('The merge the same place ran, which its Undo in the history takes back and asks again; null for the other answers.'),
   ...placement.shape,
 }).superRefine(placementTogether).describe('A series question answered.');
 export type SeriesQuestionAnswered = z.infer<typeof SeriesQuestionAnswered>;

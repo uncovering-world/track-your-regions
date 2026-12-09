@@ -2,6 +2,8 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
 import { pool } from '../../db/index.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
+import { addPart, takeOutPart } from './partRecordController.js';
+import { listPlaceParts } from './partRecordRead.js';
 import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from './seriesAnswers.js';
 import { querySeriesQuestions } from './seriesQuestions.js';
 
@@ -219,6 +221,21 @@ async function askedAgainSaid(id: number): Promise<unknown> {
   )).rows[0]?.said;
 }
 
+/** The shape the curator's menu pins as *Shown by its parts*, with the coordinate kept as curated. */
+async function pinNone(id: number): Promise<void> {
+  await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [id, adminId]);
+}
+
+/** The places the place's *Parts* section offers, with why one cannot be chosen, and whether it reads as a group. */
+async function offered(id: number): Promise<{ series: boolean; offered: Array<[number, string | null]>; standing: number[] }> {
+  const read = await listPlaceParts({ params: { id }, caller: admin() });
+  return {
+    series: read.series,
+    offered: read.offered.map(row => [row.place.id, row.taken]),
+    standing: read.parts.filter(row => row.standing).map(row => row.place.id),
+  };
+}
+
 async function acts(id: number): Promise<string[]> {
   return (await pool.query<{ action: string }>(
     'SELECT action FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [id],
@@ -269,6 +286,14 @@ describe('the series check (#2126)', () => {
     expect(found.has(MOON)).toBe(false);
   });
 
+  it('keeps the question of a place a curator made a group from its card since, as it read it', async () => {
+    await ask();
+    await pinNone(CATACOMBS);
+    expect(await ask()).toEqual({ asked: 0, withdrawn: 0 });
+    expect(await questions()).toContainEqual({ experience_id: CATACOMBS, found_by: 'far_parts', offered_ids: MEMBERS, answer: null });
+    expect(await card(CATACOMBS)).toBeUndefined();
+  });
+
   it('takes back an open question it no longer asks, and asks no place a curator pinned the shape of', async () => {
     await ask();
     await pool.query("UPDATE experiences SET shape = 'point', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [AIRLIFT, adminId]);
@@ -293,7 +318,7 @@ describe("a curator's answer to the series question (#2126)", () => {
   it('makes the Catacombs a group of its four catacombs: its pin goes and the question is not asked again', async () => {
     await ask();
     expect(await answer(CATACOMBS, { answer: 'series', members: MEMBERS }))
-      .toEqual({ experienceId: CATACOMBS, answer: 'series', members: MEMBERS });
+      .toEqual({ experienceId: CATACOMBS, answer: 'series', members: MEMBERS, mergeId: null });
     expect(await parts(CATACOMBS)).toEqual(MEMBERS);
     expect(await ground(CATACOMBS)).toEqual({ shape: 'none', pinned: true, pin: false });
     expect(await acts(CATACOMBS)).toEqual(['part_added', 'part_added', 'part_added', 'part_added', 'series_question_answered']);
@@ -417,5 +442,56 @@ describe("taking back a curator's answer to the series question (#2126)", () => 
     expect(await takeBack(CATACOMBS)).toEqual({ experienceId: CATACOMBS, withdrawn: 0, shapeRestored: false });
     expect(await card(CATACOMBS)).toBeDefined();
     await expect(takeBack(CATACOMBS)).rejects.toMatchObject({ statusCode: 409 });
+  });
+});
+
+describe("a group of places made from its card is offered its parts on its card (#2126, mock M3)", () => {
+  /** The four catacombs by name, as the section lists them. */
+  const BY_NAME = [DOMITILLA, PRISCILLA, CALLIXTUS, SEBASTIANO];
+
+  it('offers the Catacombs, once Shown by its parts, exactly the four catacombs Wikidata names, and no place before', async () => {
+    await ask();
+    expect(await offered(CATACOMBS)).toEqual({ series: false, offered: [], standing: [] });
+    await pool.query("UPDATE experiences SET shape = 'point', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [CATACOMBS, adminId]);
+    expect(await offered(CATACOMBS)).toEqual({ series: false, offered: [], standing: [] });
+    await pinNone(CATACOMBS);
+    await ask();
+    expect(await offered(CATACOMBS)).toEqual({ series: true, offered: BY_NAME.map(id => [id, null]), standing: [] });
+    // A place the check never asked is offered nothing but the search.
+    await pinNone(OSTIA);
+    expect(await offered(OSTIA)).toEqual({ series: true, offered: [], standing: [] });
+  });
+
+  it('adds a part from the offer, which leaves the three others offered, and Undo puts it back among them', async () => {
+    await ask();
+    await pinNone(CATACOMBS);
+    await addPart({ params: { id: CATACOMBS }, body: { partId: CALLIXTUS, makesWhole: true }, caller: admin() });
+    expect(await offered(CATACOMBS)).toEqual({ series: true, offered: [DOMITILLA, PRISCILLA, SEBASTIANO].map(id => [id, null]), standing: [CALLIXTUS] });
+    await takeOutPart({ params: { id: CATACOMBS }, body: { partId: CALLIXTUS }, caller: admin() });
+    expect(await offered(CATACOMBS)).toEqual({ series: true, offered: BY_NAME.map(id => [id, null]), standing: [] });
+  });
+
+  it('refuses an add that would nest a fifth place, and says which offered place is one of its wholes', async () => {
+    await ask();
+    await pinNone(CATACOMBS);
+    for (const [i, id] of ABOVE.entries()) await place(id, `A whole ${i + 1} (fixture)`, 'Squares & streets', 12.49, 41.90);
+    await curatorPart(ABOVE[0], ABOVE[1]);
+    await curatorPart(ABOVE[1], ABOVE[2]);
+    await curatorPart(ABOVE[2], CATACOMBS);
+    await expect(addPart({ params: { id: CATACOMBS }, body: { partId: CALLIXTUS, makesWhole: true }, caller: admin() }))
+      .rejects.toMatchObject({ statusCode: 409, body: { code: 'too-deep' } });
+    expect(await parts(CATACOMBS)).toEqual([]);
+    // Priscilla made a whole the Catacombs are a part of: adding it back would close a loop.
+    await curatorPart(PRISCILLA, ABOVE[0]);
+    expect((await offered(CATACOMBS)).offered).toContainEqual([PRISCILLA, 'loop']);
+  });
+
+  it('leaves out a place a curator kept out, which the section lists to put back', async () => {
+    await ask();
+    await pinNone(CATACOMBS);
+    await curatorPart(CATACOMBS, DOMITILLA, 'refused');
+    const read = await listPlaceParts({ params: { id: CATACOMBS }, caller: admin() });
+    expect(read.offered.map(row => row.place.id)).toEqual([PRISCILLA, CALLIXTUS, SEBASTIANO]);
+    expect(read.parts.map(row => [row.place.id, row.standing])).toEqual([[DOMITILLA, false]]);
   });
 });

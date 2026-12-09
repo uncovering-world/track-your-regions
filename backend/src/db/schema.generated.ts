@@ -645,6 +645,7 @@ export interface ExperienceSeriesProposalsRow {
   answered_at: Date | null;
   answered_by: number | null;
   member_ids: number[] | null;
+  merge_id: number | null;
   taken_back_at: Date | null;
 }
 
