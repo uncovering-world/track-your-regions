@@ -969,9 +969,14 @@ withdrawn where a source still names the place, so the sources decide the pair a
 both places' object locks in the place order (`lockTwoExperiences`, `placeLockOrderSql`), the whole first, then the key curators' words share (below),
 then the region keys the relation's refresh reaches (`lock_place_regions`), then read the pair in a statement of their own, so the order
 stays objects, keys, rows (`db/locks.ts`). Refused with nothing written: a place in itself, a loop (the
-whole is one of the place's parts at some level), a chain of more than four places (`MOST_LEVELS`,
-#2126's rule), and a place folded into another. A chain too deep answers the longest chain above the
-whole and below the place (`chain`), by the names of the places the caller may be shown, as the reads
+whole is one of the place's parts at some level), a chain of more than four places, and a place
+folded into another. The loop and the depth are one rule in the database, `part_chain_refusal(whole,
+part)` beside `place_ancestors()` in `db/init/01-schema.sql`, which answers `loop`, `too-deep` or
+nothing and the chain the relation would join, with the limit stated once in
+`part_chain_most_levels()` (#2126); a Wikidata statement's record asks it too (§ What lies within
+what). Each side of the chain is walked to one place past the limit and no further, enough to show
+it too deep, so a chain longer than that is answered cut at that bound, not whole. A chain too deep
+answers that chain above the whole and below the place (`chain`), by the names of the places the caller may be shown, as the reads
 below name them (`shownToCallerSql`), and null for one no reader is offered outside the caller's
 scope; the message counts those as places the curator does not curate and never names them (#2522).
 Curators' words take one transaction-level key in turn
@@ -1232,10 +1237,19 @@ the part's record in its whole, of the source *Wikidata part-of statements* (id 
 Roland's item states that it is part of (`P361`) the Town Hall and Roland on the Marketplace of
 Bremen, whose item says it has (`P527`) the Town Hall and the Roland, so the Roland is a part of
 the marketplace. A curator's *part of* writes a Curators record the same way. No record is written
-that would close a loop or names a whole another place was merged into, since a place made of parts
-is never merged (ADR-0203). The records of a batch are written one statement each, so each is held
-to the parts the ones before it made: three statements that hold each other round (A holds B, B
-holds C, C holds A) write the first two and not the third (#2842). Such a part makes "Part of X" on its card, and a visit to it visits the
+that would close a loop or nest wholes more than four places deep, the curator's card's rule
+(`part_chain_refusal()`, #2126), or that names a whole another place was merged into, since a place
+made of parts is never merged (ADR-0203). The records of a batch are written one statement each, so
+each is held to the parts the ones before it made: three statements that hold each other round (A
+holds B, B holds C, C holds A) write the first two and not the third (#2842), and the Frontiers of
+the Roman Empire over Hadrian's Wall over its Whin Sill sector over Milecastle 39 stand, four places,
+while the milecastle's gateway under it, a fifth, is not written. A pair whose record these rules
+refuse is opened again, with no history row, so it waits on the review queue for a curator rather
+than standing answered *part of* with no part. That holds whenever the pair was answered: one
+answered earlier with no part is opened the next time one of its places is drained, and keeps the
+history row of its answer: on the development catalogue on 2026-12-09 three such pairs, the Qutb Minar, the
+Burana Tower and the Leaning Tower of Pisa, each under a whole another place is merged into. A
+statement whose id cannot key the record (`source_id_fits_scheme`) answers no pair. Such a part makes "Part of X" on its card, and a visit to it visits the
 whole. The whole reads no count, since no list names its parts in full (`listedWholeSql`,
 `part_of.listed`), and a claim alone never takes its point the way a listed component does: it
 loses its point only as any whole does, where its parts lie more than a kilometre apart and no
@@ -10735,7 +10749,9 @@ are tied only by P276 "location" or by nothing, when the subset holds no stateme
 curator took its answer back (`taken_back_at`). The answer names no curator: `answered_by` is null,
 `answered_by_catalogue` is true and `answer_statement` holds `{property, subject, value}`, P361
 first where both state the relation. Schema checks hold the three to each other (migration 173). Its
-`merge_proposal_answered` row carries `catalogue: 'wikidata'` and the statement, and the history
+`merge_proposal_answered` row is written with the part's record (`writeCatalogueParts`), so a pair
+the part rules refuse is opened again and leaves none (*A part a Wikidata statement claims*, § What lies within
+what); the row carries `catalogue: 'wikidata'` and the statement, and the history
 shows it as *The catalogue — Wikidata*, with the statement beside its ids
 (`frontend/src/components/shared/curationLog.ts`). A pair a curator is answering at that moment
 holds the pair's advisory lock and is skipped (`pg_try_advisory_xact_lock`), and a curator's answer
