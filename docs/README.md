@@ -98,6 +98,7 @@ decided. § Where things live says what goes where.
 |----------|-------|
 | [SECURITY.md](security/SECURITY.md) | Application security profile, OWASP ASVS target level, known gaps |
 | [asvs-checklist.yaml](security/asvs-checklist.yaml) | OWASP ASVS 5.0 verification checklist (machine-readable) |
+| [agentic-checklist.yaml](security/agentic-checklist.yaml) | OWASP Top 10 for Agentic Applications checklist of the agents that work on the repository (machine-readable, ADR-0249) |
 
 Security audits are run via Claude Code slash commands (`/security-audit`, `/security-check`, `/security-review`).
 Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`.

@@ -1,11 +1,11 @@
 ---
 name: security-audit
-description: "Security Audit (OWASP ASVS 5.0): Run a security audit of the codebase against OWASP ASVS 5.0 requirements."
+description: "Security Audit (OWASP ASVS 5.0): Run a security audit of the codebase against OWASP ASVS 5.0 requirements, and of the agents that work on it against the OWASP Top 10 for Agentic Applications."
 ---
 
 # Security Audit (OWASP ASVS 5.0)
 
-Run a security audit of the codebase against OWASP ASVS 5.0 requirements.
+Run a security audit of the codebase against OWASP ASVS 5.0 requirements, and of the agents that work on it against the OWASP Top 10 for Agentic Applications (ADR-0249).
 
 ## Instructions
 
@@ -14,7 +14,9 @@ Run a security audit of the codebase against OWASP ASVS 5.0 requirements.
 3. Scan the codebase systematically by ASVS chapter (focus on chapters listed in SECURITY.md)
 4. For each requirement, check if the codebase satisfies it
 5. Update `asvs-checklist.yaml` with findings
-6. Generate a report at `/docs/security/audit-YYYY-MM-DD.md`
+6. Read `/docs/security/agentic-checklist.yaml` and check every row again: each of the three agents against each item of the OWASP Top 10 for Agentic Applications (ADR-0249), as § Agents below says
+7. Update `agentic-checklist.yaml` with findings, its `meta` with the date and the counts
+8. Generate a report at `/docs/security/audit-YYYY-MM-DD.md`, with the agents' results as a chapter of their own
 
 ## Audit Focus Areas
 
@@ -81,6 +83,18 @@ Run a security audit of the codebase against OWASP ASVS 5.0 requirements.
 - **V11/V12** — N/A (no crypto or external traffic from cv-python)
 - **V16 (Logging)** — the service logs through stdlib `logging` to stdout, collected by Docker (`app/logging_config.py`, level from `CV_LOG_LEVEL`). Verify that no log line carries an uploaded image's contents or a caller's precise coordinates. Structured fields and a per-upload request id are not there yet
 
+### Agents (OWASP Top 10 for Agentic Applications)
+
+The agents that work on the repository are held to it (ADR-0249); `agentic-checklist.yaml` has their rows and `agentic-top10-2026-12.md` the first audit's evidence. For each agent:
+- **Find every agent first**: a workflow under `.github/workflows/` that runs a model, and every kind of session. One with no block in the checklist is a finding
+- **Tokens and identity (ASI03)**: each job's `permissions:`, the Claude App token's `additional_permissions`, the identity and scopes a session acts under (`gh auth status`), and whether branch protection binds it (`enforce_admins`)
+- **Tools (ASI02, ASI05)**: the effective tool list of a run, read from its log, and what each `Bash(...)` form reaches beyond its purpose
+- **Inputs and trust (ASI01, ASI07)**: what each agent reads, who can write it, and whether a prompt or skill weighs a comment only from the PR's author, a write-access account or a named bot
+- **Supply chain (ASI04)**: every action that runs a model pinned by commit and moved by Dependabot; the harness, plugins and MCP servers a session loads
+- **Memory and instructions (ASI06, ASI08)**: what persists between runs or sessions, and whether a change to `CLAUDE.md`, a skill or a workflow merges with a review
+- **Record and stop (ASI10)**: what each run leaves in a log, and how each agent is stopped and its credential revoked (`SECURITY.md` § Trust Boundaries)
+- **Each `partial` or `fail` names its issue**: a row whose issue closed is checked against what it delivered
+
 ### Python tooling expectations
 
 The Python toolchain must be wired up in CI on par with the Node side:
@@ -109,6 +123,9 @@ The Python toolchain must be wired up in CI on par with the Node side:
 
 ## Chapter Results
 [Per-chapter breakdown]
+
+## Agents
+[OWASP Top 10 for Agentic Applications: each agent's pass / partial / fail / n/a counts, and every row that changed since the last audit]
 
 ## Recommendations
 [Prioritized action items]
