@@ -23,36 +23,67 @@ export interface StatementPart {
 }
 
 /**
+ * Whether the curator rules keep `whole` and `part` apart, as the card's
+ * *Add a part* does (`addRefusal`): a loop or a chain of wholes too deep
+ * (`part_chain_refusal()`), or a whole another place stands merged into,
+ * since a place made of parts is never merged (ADR-0203). The drain asks it
+ * before it answers a pair *part of* and this writer before it writes the
+ * pair's record, so a pair is never answered for a part that cannot stand.
+ */
+export const keptApartSql = (whole: string, part: string): string =>
+  `((SELECT walk.refusal FROM part_chain_refusal(${whole}, ${part}) AS walk) IS NOT NULL
+    OR EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = ${whole} AND m.undone_at IS NULL))`;
+
+/** What a batch of statements wrote: the pairs it made parts, and the pairs the rules keep apart. */
+export interface StatementPartsWritten {
+  written: StatementPart[];
+  refused: StatementPart[];
+}
+
+/**
  * Write the records of the Wikidata statements the near-places pass answered
  * pairs part of with (#2125, ADR-0225 decision 20): one record of the source
  * of Wikidata part-of statements in the whole, keyed by the statement, which
  * makes the part (`parts_follow_records()`): the Roland's P361 makes it a part
  * of the Town Hall and Roland on the Marketplace of Bremen. Inside the drain's
  * batch transaction, as a run writes its records, holding no place's lock. A
- * pair the curator rules keep apart gets no record, as the card refuses the
- * same word (`addRefusal`): a loop, where the whole is already below the part,
- * and a whole another place was merged into, since a place made of parts is
- * never merged (ADR-0203). One statement per pair, in the order given, so a
- * pair is held to the parts the pairs before it made: a part follows its
- * record when the statement that wrote it ends, and three statements that
- * close a loop between them (A holds B, B holds C, C holds A) write the first
- * two and not the third (#2842). Answers how many records it wrote.
+ * pair the curator rules keep apart (`keptApartSql`) gets no record: a loop,
+ * where the whole is already below the part, a chain of wholes deeper than the
+ * most places they nest, and a whole another place was merged into. One
+ * statement per pair, in the order given, so a pair is held to the parts the
+ * pairs before it made: a part follows its record when the statement that
+ * wrote it ends, so three statements that close a loop between them (A holds
+ * B, B holds C, C holds A) write the first two and not the third (#2842), and
+ * four that would nest five places write the first three. A statement id that
+ * does not fit the record's scheme gets none either. Answers the pairs whose
+ * record it wrote and the pairs it refused; a pair whose record stands already
+ * is in neither.
  */
-export async function writeStatementPartRecords(client: PoolClient, pairs: readonly StatementPart[]): Promise<number> {
-  let written = 0;
+export async function writeStatementPartRecords(
+  client: PoolClient, pairs: readonly StatementPart[],
+): Promise<StatementPartsWritten> {
+  const outcome: StatementPartsWritten = { written: [], refused: [] };
   for (const pair of pairs) {
-    const one = await client.query(
-      `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
-       SELECT $2::int, $1::int, ${STATEMENT_SOURCE_ID}, $3::text
-        WHERE source_id_fits_scheme('wikidata-statement', $3::text)
-          AND NOT $2::int IN (SELECT up.place_id FROM place_ancestors(ARRAY[$1::int]) AS up(place_id))
-          AND NOT EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1::int AND m.undone_at IS NULL)
-       ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING`,
+    const one = await client.query<{ held: boolean; may: boolean; wrote: boolean }>(
+      `WITH asked AS (
+         SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} rec
+                         WHERE rec.source_id = ${STATEMENT_SOURCE_ID} AND rec.whole_id = $1::int AND rec.experience_id = $2::int)
+                AS held,
+                source_id_fits_scheme('wikidata-statement', $3::text) AND NOT ${keptApartSql('$1::int', '$2::int')} AS may
+       ), wrote AS (
+         INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
+         SELECT $2::int, $1::int, ${STATEMENT_SOURCE_ID}, $3::text FROM asked WHERE asked.may AND NOT asked.held
+         ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING
+         RETURNING 1
+       )
+       SELECT asked.held, asked.may, EXISTS (SELECT 1 FROM wrote) AS wrote FROM asked`,
       [pair.wholeId, pair.partId, pair.statementId],
     );
-    written += one.rowCount ?? 0;
+    const { held, may, wrote } = one.rows[0];
+    if (wrote) outcome.written.push(pair);
+    else if (!held && !may) outcome.refused.push(pair);
   }
-  return written;
+  return outcome;
 }
 
 /**

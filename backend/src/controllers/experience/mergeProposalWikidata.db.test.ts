@@ -22,12 +22,18 @@ const ISLAND = { lat: -2.0, lon: -171.0 };
 const P = {
   site: 9750, district: 9751, square: 9752, squareTwin: 9753, abbey: 9754, abbeyTwin: 9755, fort: 9756, fortTwin: 9757,
   lighthouse: 928431, harbour: 928432, crane: 928433,
+  frontiers: 928434, wall: 928435, sector: 928436, milecastle: 928437, gateway: 928438,
+  frontiers2: 928439, wall2: 928440, milecastle42: 928441, gate42: 928442, pivot42: 928443,
+  turret: 928444, turretStair: 928445,
 } as const;
 const ALL = Object.values(P);
 const ITEM: Record<number, string> = {
   [P.site]: 'Q9750003', [P.district]: 'Q9751003', [P.square]: 'Q9752003', [P.squareTwin]: 'Q9753003',
   [P.abbey]: 'Q9754003', [P.abbeyTwin]: 'Q9755003', [P.fort]: 'Q9756003', [P.fortTwin]: 'Q9757003',
   [P.lighthouse]: 'Q928431003', [P.harbour]: 'Q928432003', [P.crane]: 'Q928433003',
+  [P.frontiers]: 'Q928434003', [P.wall]: 'Q928435003', [P.sector]: 'Q928436003', [P.milecastle]: 'Q928437003',
+  [P.gateway]: 'Q928438003', [P.frontiers2]: 'Q928439003', [P.wall2]: 'Q928440003', [P.milecastle42]: 'Q928441003',
+  [P.gate42]: 'Q928442003', [P.pivot42]: 'Q928443003', [P.turret]: 'Q928444003', [P.turretStair]: 'Q928445003',
 };
 const ITEMS = Object.values(ITEM);
 const ADMIN = '00000000-0000-4000-8000-000000009750';
@@ -57,10 +63,11 @@ async function place(id: number, name: string, source: 'Places of worship' | 'Ar
   );
 }
 
+/** A statement of the subject's item, its id of Wikidata's shape, which a part's record is keyed by. */
 async function statement(subject: number, property: string, value: number): Promise<void> {
   await pool.query(
     `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item)
-     VALUES ($1, $2, $1 || '$fixture-' || $2, 0, $3)`,
+     VALUES ($1, $2, $1 || '$' || md5($1 || $2 || $3), 0, $3)`,
     [ITEM[subject], property, ITEM[value]],
   );
 }
@@ -179,6 +186,114 @@ describe('a whole whose parts fall in different batches of the drain (#2842)', (
       [STATEMENT_SOURCE_ID, P.harbour],
     );
     expect(records.rows.map(row => row.experience_id)).toEqual([P.lighthouse, P.crane]);
+  });
+});
+
+describe('a near pair whose part the chain rule refuses (#2126)', () => {
+  /** Each place a part of the one after it, as the parts stand before the drain. */
+  async function nest(chain: number[]): Promise<void> {
+    for (let i = 0; i + 1 < chain.length; i++) {
+      await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [chain[i], chain[i + 1]]);
+    }
+  }
+  const pairBetween = async (a: number, b: number) => (await pool.query<PairRow>(
+    `SELECT id, place_a, answer, part_id, answered_by, answered_by_catalogue, answer_statement, taken_back_at
+       FROM experience_merge_proposals WHERE place_a = $1 AND place_b = $2`,
+    [a, b],
+  )).rows[0];
+  const recordsIn = async (whole: number) =>
+    (await pool.query('SELECT 1 FROM source_records WHERE whole_id = $1 AND source_id = $2', [whole, STATEMENT_SOURCE_ID])).rowCount;
+
+  it('stays open for a curator, with no history row, where its part would nest a fifth place', async () => {
+    // The Frontiers of the Roman Empire over Hadrian's Wall over its sector over Milecastle 39: four places,
+    // each a part of the one before. The milecastle's north gate, 20 m off, states P361 "part of" the
+    // milecastle's item; as the milecastle's part it would be the fifth.
+    await place(P.frontiers, 'Fixture Frontiers of the Roman Empire', 'Archaeology', east(60000));
+    await place(P.wall, "Fixture Hadrian's Wall", 'Archaeology', east(62000));
+    await place(P.sector, 'Fixture Whin Sill Sector', 'Archaeology', east(64000));
+    await place(P.milecastle, 'Fixture Milecastle 39', 'Archaeology', east(66000));
+    await place(P.gateway, 'Fixture Milecastle 39 North Gate', 'Places of worship', east(66020));
+    await nest([P.frontiers, P.wall, P.sector, P.milecastle]);
+    await statement(P.gateway, 'P361', P.milecastle);
+
+    await drainPairing();
+
+    expect(await pairOf(P.milecastle)).toMatchObject({
+      answer: null, part_id: null, answered_by_catalogue: false, answer_statement: null, taken_back_at: null,
+    });
+    expect(await recordsIn(P.milecastle)).toBe(0);
+    expect(await logOf(P.milecastle)).toEqual([]);
+    expect(await logOf(P.gateway)).toEqual([]);
+  });
+
+  it('opens a pair again where the parts its round wrote make it a fifth place, and the drain ends', async () => {
+    // The frontiers over the wall over Milecastle 42 stand: three places. In one round the milecastle's
+    // gate states P361 "part of" the milecastle and the gate's pivot stone "part of" the gate. Each passes
+    // on the parts as they stand; whichever record is written first, the second would make five. Two
+    // places of one kind are never a pair, so the gate stands in another kind than the other two.
+    await place(P.frontiers2, 'Fixture Frontiers of the Roman Empire, again', 'Archaeology', east(70000));
+    await place(P.wall2, "Fixture Hadrian's Wall, again", 'Archaeology', east(72000));
+    await place(P.milecastle42, 'Fixture Milecastle 42', 'Archaeology', east(74000));
+    await place(P.gate42, 'Fixture Milecastle 42 Gate', 'Places of worship', east(74020));
+    await place(P.pivot42, 'Fixture Milecastle 42 Gate Pivot Stone', 'Archaeology', east(74030));
+    await nest([P.frontiers2, P.wall2, P.milecastle42]);
+    await statement(P.gate42, 'P361', P.milecastle42);
+    await statement(P.pivot42, 'P361', P.gate42);
+
+    expect(await drainPairing()).not.toBeNull();
+
+    // One record stands, with its answer and its history row. The other pair is open again with no
+    // part, or gone where its round made one of its places a whole, which the pass leaves out.
+    const pairs = [
+      { pair: await pairBetween(P.milecastle42, P.gate42), whole: P.milecastle42 },
+      { pair: await pairBetween(P.gate42, P.pivot42), whole: P.gate42 },
+    ];
+    const standing = pairs.filter(one => one.pair?.answer === 'part_of');
+    const refused = pairs.filter(one => one.pair?.answer !== 'part_of');
+    expect(standing).toHaveLength(1);
+    expect(await recordsIn(standing[0].whole)).toBe(1);
+    expect(await recordsIn(refused[0].whole)).toBe(0);
+    if (refused[0].pair) {
+      expect(refused[0].pair).toMatchObject({
+        answer: null, part_id: null, answered_by_catalogue: false, answer_statement: null, taken_back_at: null,
+      });
+    }
+    const answered = (await Promise.all([P.milecastle42, P.gate42, P.pivot42].map(logOf))).flat()
+      .filter(row => row.action === 'merge_proposal_answered');
+    expect(answered.map(row => row.details.proposalId)).toEqual([standing[0].pair.id]);
+  });
+
+  it('answers no pair by a statement whose id cannot key the record, and leaves it to a curator', async () => {
+    await place(P.turret, 'Fixture Turret 39a', 'Archaeology', east(80000));
+    await place(P.turretStair, 'Fixture Turret 39a Stair', 'Places of worship', east(80015));
+    await pool.query(
+      `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item)
+       VALUES ($1, 'P361', $1 || '$not-a-statement-id', 0, $2)`,
+      [ITEM[P.turretStair], ITEM[P.turret]],
+    );
+
+    expect(await drainPairing()).not.toBeNull();
+
+    expect(await pairBetween(P.turret, P.turretStair)).toMatchObject({ answer: null, answered_by_catalogue: false });
+    expect(await recordsIn(P.turret)).toBe(0);
+    expect(await logOf(P.turret)).toEqual([]);
+
+    // A pair the catalogue answered by that statement before the answer read only ids that fit stands
+    // answered with no part; the next drain of its places opens it again.
+    await pool.query(
+      `UPDATE experience_merge_proposals
+          SET answer = 'part_of', part_id = $3, answered_at = NOW(), answered_by_catalogue = true,
+              answer_statement = jsonb_build_object('property', 'P361', 'subject', $4::text, 'value', $5::text)
+        WHERE place_a = $1 AND place_b = $2`,
+      [P.turret, P.turretStair, P.turretStair, ITEM[P.turretStair], ITEM[P.turret]],
+    );
+
+    expect(await drainPairing()).not.toBeNull();
+
+    expect(await pairBetween(P.turret, P.turretStair)).toMatchObject({
+      answer: null, part_id: null, answered_by_catalogue: false, answer_statement: null,
+    });
+    expect(await recordsIn(P.turret)).toBe(0);
   });
 });
 

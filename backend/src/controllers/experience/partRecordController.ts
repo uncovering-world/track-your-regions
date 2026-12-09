@@ -22,9 +22,10 @@
  *   made a part loses that word, and with it the whole.
  *
  * Refused, with nothing written: a place in itself; a loop, where the whole is
- * already one of the place's parts, at any depth; a chain longer than
- * `MOST_LEVELS` places (#2126's rule, applied here since a curator can make
- * one); a place folded into another. Curators' words take one key in turn
+ * already one of the place's parts, at any depth, and a chain longer than the
+ * most places wholes nest, both answered by `part_chain_refusal()`, the rule a
+ * Wikidata statement's record is held to as well (#2126); a place folded into
+ * another. Curators' words take one key in turn
  * (`holdPartWords`), so two words on disjoint pairs cannot make a chain too
  * deep together: with B over Z over C standing, B put under A and D under C. The first part of a place makes it a
  * place made of parts (ADR-0203), which is never merged and claims no item:
@@ -58,9 +59,6 @@ import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
 type PartWord = z.output<typeof partWordBodySchema>;
 type TakeOut = z.output<typeof takeOutPartBodySchema>;
 
-/** The longest chain of places, whole over part, a curator may make (#2126). */
-export const MOST_LEVELS = 4;
-
 /** Who may act, and the region each place's history names. */
 interface Authority {
   userId: number;
@@ -78,10 +76,12 @@ export interface PairState {
   whole_has_parts: boolean;
   whole_in_kind: boolean;
   whole_merged_onto: boolean;
-  loop: boolean;
-  /** The longest chain above the whole and below the part, by name; null for a place the caller may not be shown. */
-  above: (string | null)[];
-  below: (string | null)[];
+  /** What `part_chain_refusal()` answers of the new relation: a loop, a chain too deep, or nothing. */
+  chain_refusal: 'loop' | 'too-deep' | null;
+  /** The chain it would join, top whole first, by name; null for a place the caller may not be shown. */
+  chain: (string | null)[];
+  /** The most places a chain may hold (`part_chain_most_levels()`). */
+  most_levels: number;
 }
 
 export async function addPart(
@@ -190,12 +190,13 @@ async function underLocks(
 /**
  * The pair as it stands: whether the relation stands, the curator's word on
  * it and how many sources' records claim it, whether the whole is one yet, and
- * the chains a new relation would join — the wholes above the whole, the
- * parts below the place, each the longest, by name, and whether the whole is
- * already under the place (a loop). A place of a chain is named only where
- * the caller may be shown it (`shownToCallerSql`), as the reads of a place's
- * parts name one: an unread place outside the caller's scope is null, so a
- * refusal counts it and never names it (#2522).
+ * what the chain rule answers of the new relation (`part_chain_refusal()`):
+ * a loop or a chain too deep, and the chain it would join — the longest
+ * above the whole, then the longest below the place, each walked to one place
+ * past the limit — by name. A place of a
+ * chain is named only where the caller may be shown it (`shownToCallerSql`),
+ * as the reads of a place's parts name one: an unread place outside the
+ * caller's scope is null, so a refusal counts it and never names it (#2522).
  */
 export async function readPair(
   client: PoolClient, wholeId: number, partId: number, caller: Pick<Express.User, 'id' | 'role'>,
@@ -203,20 +204,7 @@ export async function readPair(
   // $3 says whether the caller is an admin, $4 is the caller.
   const asked: CallerParams = { user: '$4', admin: '$3::boolean' };
   const read = await client.query<PairState>(
-    `WITH RECURSIVE above AS (
-       SELECT $1::int AS id, ARRAY[$1::int] AS chain
-       UNION ALL
-       SELECT prt.whole_id, prt.whole_id || a.chain FROM experience_parts prt JOIN above a ON prt.part_id = a.id
-        WHERE NOT prt.whole_id = ANY(a.chain) AND cardinality(a.chain) <= ${MOST_LEVELS}
-     ), below AS (
-       SELECT $2::int AS id, ARRAY[$2::int] AS chain
-       UNION ALL
-       SELECT prt.part_id, b.chain || prt.part_id FROM experience_parts prt JOIN below b ON prt.whole_id = b.id
-        WHERE NOT prt.part_id = ANY(b.chain) AND cardinality(b.chain) <= ${MOST_LEVELS}
-     ),
-     longest_above AS (SELECT chain FROM above ORDER BY cardinality(chain) DESC LIMIT 1),
-     longest_below AS (SELECT chain FROM below ORDER BY cardinality(chain) DESC LIMIT 1)
-     SELECT (SELECT name FROM experiences WHERE id = $1) AS whole_name,
+    `SELECT (SELECT name FROM experiences WHERE id = $1) AS whole_name,
             (SELECT name FROM experiences WHERE id = $2) AS part_name,
             EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $1 AND part_id = $2) AS standing,
             (SELECT rec.admission FROM ${MEMBERSHIPS} rec
@@ -228,13 +216,12 @@ export async function readPair(
             EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $1) AS whole_has_parts,
             EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS whole_in_kind,
             EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1 AND m.undone_at IS NULL) AS whole_merged_onto,
-            EXISTS (SELECT 1 FROM below WHERE id = $1) AS loop,
+            walk.refusal AS chain_refusal,
             ARRAY(SELECT CASE WHEN ${shownToCallerSql('e', asked)} THEN e.name END
-                    FROM longest_above, unnest(longest_above.chain) WITH ORDINALITY AS c(id, n)
-                    JOIN experiences e ON e.id = c.id ORDER BY c.n) AS above,
-            ARRAY(SELECT CASE WHEN ${shownToCallerSql('e', asked)} THEN e.name END
-                    FROM longest_below, unnest(longest_below.chain) WITH ORDINALITY AS c(id, n)
-                    JOIN experiences e ON e.id = c.id ORDER BY c.n) AS below`,
+                    FROM unnest(walk.chain) WITH ORDINALITY AS c(id, n)
+                    JOIN experiences e ON e.id = c.id ORDER BY c.n) AS chain,
+            part_chain_most_levels() AS most_levels
+       FROM part_chain_refusal($1, $2) AS walk`,
     [wholeId, partId, caller.role === 'admin', caller.id],
   );
   return read.rows[0];
@@ -252,17 +239,17 @@ function hiddenInChain(chain: readonly (string | null)[]): string {
 
 /** The refusals an add meets before it writes, or null where none does. */
 export function addRefusal(state: PairState, makesWhole: boolean): AnswerRefusal | null {
-  if (state.loop) {
+  if (state.chain_refusal === 'loop') {
     return {
       status: 409, code: 'loop',
       error: `${state.whole_name} is already one of ${state.part_name}'s parts. A whole cannot become a part of its own part.`,
     };
   }
-  const chain = [...state.above, ...state.below];
-  if (chain.length > MOST_LEVELS) {
+  if (state.chain_refusal === 'too-deep') {
+    const { chain } = state;
     return {
       status: 409, code: 'too-deep', chain,
-      error: `It would sit ${chain.length} levels down, and ${MOST_LEVELS} is the most. Add it to a whole higher up the chain.`
+      error: `It would sit ${chain.length} levels down, and ${state.most_levels} is the most. Add it to a whole higher up the chain.`
         + hiddenInChain(chain),
     };
   }

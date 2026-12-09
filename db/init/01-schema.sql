@@ -3796,8 +3796,8 @@ COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the plac
 -- parts of, the wholes those are parts of, and so on. A part relation is
 -- derived from records with no loop guard of their own (parts_follow_records),
 -- so the walk carries its path and never steps onto a place already on it,
--- and stops eight levels up; a curator's word refuses a chain deeper than
--- four (partRecordController.ts, MOST_LEVELS).
+-- and stops eight levels up; the writers of a part that ask part_chain_refusal()
+-- refuse a chain deeper than part_chain_most_levels().
 CREATE OR REPLACE FUNCTION place_ancestors(places INTEGER[]) RETURNS SETOF INTEGER
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE up (place_id, path) AS (
@@ -3810,6 +3810,43 @@ LANGUAGE sql STABLE AS $$
   SELECT DISTINCT up.place_id FROM up
 $$;
 COMMENT ON FUNCTION place_ancestors(INTEGER[]) IS 'The wholes above these places at any depth, the places themselves left out (ADR-0206): cycle-safe, eight levels at most. What refresh_whole_leaves() and refresh_place_regions() lock and rewrite above a change (ADR-0211).';
+
+-- Class (a): the most places a chain of wholes may hold, whole over part, and the one statement of
+-- that limit (#2126): Frontiers of the Roman Empire over Hadrian's Wall over a milecastle is three.
+-- part_chain_refusal() applies it, the card's refusal says it and the Catalogue Check
+-- parts-in-a-loop-or-too-deep lists a chain past it.
+CREATE OR REPLACE FUNCTION part_chain_most_levels() RETURNS integer
+LANGUAGE sql IMMUTABLE AS $$ SELECT 4 $$;
+
+-- Class (a): whether a new part relation, p_whole over p_part, may stand (#2126), a walk of the part
+-- graph no CHECK or key can state. refusal is loop where p_whole is p_part or already one of its
+-- parts at some level, too-deep where the chain it would join holds more than
+-- part_chain_most_levels() places, NULL where it may stand. chain is that chain, top whole first:
+-- the longest above p_whole, then the longest below p_part, each walked to one place past the limit
+-- and no further, so a longer chain is answered cut at that bound. Each walk carries its path and
+-- never steps onto a place already on it. The writers of a part that can lengthen a chain ask it before they
+-- write: a curator's word (readPair) and a Wikidata statement's record (writeStatementPartRecords).
+CREATE OR REPLACE FUNCTION part_chain_refusal(p_whole integer, p_part integer, OUT refusal text, OUT chain integer[])
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE above (id, path) AS (
+    SELECT p_whole, ARRAY[p_whole]
+    UNION ALL
+    SELECT prt.whole_id, prt.whole_id || a.path FROM experience_parts prt JOIN above a ON prt.part_id = a.id
+     WHERE NOT prt.whole_id = ANY(a.path) AND cardinality(a.path) <= part_chain_most_levels()
+  ), below (id, path) AS (
+    SELECT p_part, ARRAY[p_part]
+    UNION ALL
+    SELECT prt.part_id, b.path || prt.part_id FROM experience_parts prt JOIN below b ON prt.whole_id = b.id
+     WHERE NOT prt.part_id = ANY(b.path) AND cardinality(b.path) <= part_chain_most_levels()
+  ), joined AS (
+    SELECT (SELECT path FROM above ORDER BY cardinality(path) DESC LIMIT 1)
+        || (SELECT path FROM below ORDER BY cardinality(path) DESC LIMIT 1) AS path
+  )
+  SELECT CASE WHEN EXISTS (SELECT 1 FROM below WHERE id = p_whole) THEN 'loop'
+              WHEN cardinality(joined.path) > part_chain_most_levels() THEN 'too-deep' END,
+         joined.path
+    FROM joined
+$$;
 
 -- A place's external identifiers, one registry derived from the columns that
 -- carry them (ADR-0143 decision 2, #1892). See db/migrations/159.

@@ -196,7 +196,8 @@ describe('a World Heritage site whose last listed component leaves (ADR-0246 dec
   async function claimed(whole: number, part: number): Promise<void> {
     const client = await pool.connect();
     try {
-      expect(await writeStatementPartRecords(client, [{ wholeId: whole, partId: part, statementId: `Q${whole}$${part}` }])).toBe(1);
+      const outcome = await writeStatementPartRecords(client, [{ wholeId: whole, partId: part, statementId: `Q${whole}$${part}` }]);
+      expect(outcome.written).toHaveLength(1);
     } finally {
       client.release();
     }

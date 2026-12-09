@@ -515,9 +515,10 @@ describe('a part a Wikidata statement claims', () => {
   it('makes the Roland a part of the marketplace, which stays an area of its own and reads no count', async () => {
     const client = await pool.connect();
     try {
-      expect(await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: statement }])).toBe(1);
-      // Written once: a second write of the same pair writes nothing.
-      expect(await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: statement }])).toBe(0);
+      const pair = { wholeId: BREMEN, partId: ROLAND, statementId: statement };
+      expect((await writeStatementPartRecords(client, [pair])).written).toEqual([pair]);
+      // Written once: a second write of the same pair writes nothing, and refuses nothing.
+      expect(await writeStatementPartRecords(client, [pair])).toEqual({ written: [], refused: [] });
     } finally {
       client.release();
     }
@@ -551,11 +552,13 @@ describe('a part a Wikidata statement claims', () => {
     await place(MARKETPLACE, 'Bremen Marketplace', 'Squares & streets', { location: point(8.8072, 53.0757) });
     const client = await pool.connect();
     try {
-      expect(await writeStatementPartRecords(client, [
+      const outcome = await writeStatementPartRecords(client, [
         { wholeId: BREMEN, partId: ROLAND, statementId: 'Q19665$00000000-0000-0000-0000-000000000001' },
         { wholeId: ROLAND, partId: MARKETPLACE, statementId: 'Q19665$00000000-0000-0000-0000-000000000002' },
         { wholeId: MARKETPLACE, partId: BREMEN, statementId: 'Q19665$00000000-0000-0000-0000-000000000003' },
-      ])).toBe(2);
+      ]);
+      expect(outcome.written).toHaveLength(2);
+      expect(outcome.refused).toMatchObject([{ wholeId: MARKETPLACE, partId: BREMEN }]);
     } finally {
       client.release();
     }
@@ -570,9 +573,11 @@ describe('a part a Wikidata statement claims', () => {
     await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [ROLAND, BREMEN]);
     const client = await pool.connect();
     try {
-      expect(await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: statement }])).toBe(0);
-      expect(await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: 'q19665$not-a-statement' }]))
-        .toBe(0);
+      expect((await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: statement }])).refused)
+        .toHaveLength(1);
+      expect((await writeStatementPartRecords(client, [
+        { wholeId: BREMEN, partId: ROLAND, statementId: 'q19665$not-a-statement' },
+      ])).refused).toHaveLength(1);
     } finally {
       client.release();
     }
