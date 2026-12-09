@@ -112,6 +112,12 @@ describe("a serial site's part proposed as one place with another kind's row (#1
         WHERE s.name = 'UNESCO World Heritage Sites'`,
     );
     expect(rows[0]).toMatchObject({ id: BAPTISTERY, kind_id: worldHeritage.rows[0].id, kind_name: worldHeritage.rows[0].name, kind_type: null });
+    // The id it is shown under is its site's, as its kind is: a part has none of its own,
+    // and the queue's schema refuses a row with none.
+    const site = await pool.query<{ external_id: string }>(
+      `SELECT external_id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL`, [SITE],
+    );
+    expect(rows[0].external_id).toBe(site.rows[0].external_id);
   });
 
   it('makes one place of the two, the part relation moving onto the row that stays', async () => {

@@ -36,7 +36,8 @@ import { sharedItemSql } from './reviewQueueSharedItem.js';
  * fortress, a part of the Danube Limes, asks under World Heritage Sites, as a
  * traveller finds it: the whole `wholeOfSql` names, which the card's site and
  * its answer's scope name too. Joined as `wk` and `wkd`, only where
- * `membership` found no kind.
+ * `membership` found no kind; the row's kind, and the id that kind knows the
+ * place by, are then the whole's, since the part has neither of its own.
  */
 function wholeKindJoinSql(experience: string, membership: string): string {
   const whole = wholeOfSql(experience + '.id');
@@ -159,7 +160,7 @@ type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription
 
 export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
   const result = await pool.query<{ merge_pairs: BarePair[] | null }>(`
-    SELECT e.id, mk.external_id, e.name,
+    SELECT e.id, COALESCE(mk.external_id, wk.external_id) AS external_id, e.name,
            COALESCE(mk.kind_id, wk.kind_id) AS kind_id, COALESCE(kd.name, wkd.name) AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'merge-proposals' AS kind, NULL::jsonb AS proposed,
