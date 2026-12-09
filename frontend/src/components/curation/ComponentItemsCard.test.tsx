@@ -319,6 +319,63 @@ describe("Jev's judgement on the card (#1272)", () => {
   });
 });
 
+describe("Jev against the card's own evidence (#2188)", () => {
+  // Gilău's fort as Prašuma Janj's item was: it states it is part of the site, under the component's own name.
+  const STATED = {
+    ...DACIA,
+    component_items: (DACIA.component_items ?? []).map(candidate =>
+      candidate.item === 'Q98504' ? { ...candidate, label: 'Gilău', similarity: 1 } : candidate),
+  } as ReviewQueueItem;
+  const renderStated = () => render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ComponentItemsCard item={STATED} onDone={vi.fn()} />
+    </QueryClientProvider>,
+  );
+
+  beforeEach(() => {
+    mockedAnswer.mockReset();
+    mockedSuggest.mockReset();
+  });
+
+  it('says Jev disagrees with the evidence where it calls a stated part of the same name another place', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [
+        { recordId: 503, item: 'Q98504', judgement: 'other', confidence: 0.22 },
+        // The same reading of a candidate found only near the point is Jev's to give.
+        { recordId: 502, item: 'Q98503', judgement: 'other', confidence: 0.7 },
+      ],
+    });
+    renderStated();
+
+    expect(await screen.findByText("Jev disagrees with the card's evidence")).toBeTruthy();
+    expect(screen.getByText('Jev is sure: another place')).toBeTruthy();
+    expect(screen.queryByText('Jev leans to another place')).toBeNull();
+  });
+
+  it('says Jev does not know, not that it disagrees, where its margin is under the leaning bar', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [{ recordId: 503, item: 'Q98504', judgement: 'other', confidence: 0 }],
+    });
+    renderStated();
+
+    expect(await screen.findByText('Jev does not know')).toBeTruthy();
+    expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
+  });
+
+  it('leaves a reading that agrees with the evidence as the suggestion', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [{ recordId: 503, item: 'Q98504', judgement: 'same', confidence: 0.75 }],
+    });
+    renderStated();
+
+    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
+    expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
+  });
+});
+
 describe('candidates that compete for a point or an item (#1272)', () => {
   beforeEach(() => {
     mockedAnswer.mockReset();

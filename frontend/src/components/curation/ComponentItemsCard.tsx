@@ -19,11 +19,13 @@
  * Where the deployment asks Jev (#1272, ADR-0087), each candidate also says
  * what Jev makes of it — the same place, or another — at its level
  * (`JevReading`), in grey beside the facts and never chosen for the curator.
- * One button confirms every candidate Jev calls the same place at `JEV_SURE`
- * or more, under the same exception as the exact matches. The two buttons
- * share it: a candidate that competes with any candidate either button would
- * take is left to the curator, so neither button can undo the other's
- * confirmation.
+ * A candidate that states it is part of the site under the component's own
+ * name, which Jev calls another place, says Jev disagrees with that evidence
+ * instead (`contradictsEvidence`). One button confirms every candidate Jev
+ * calls the same place at `JEV_SURE` or more, under the same exception as the
+ * exact matches. The two buttons share it: a candidate that competes with any
+ * candidate either button would take is left to the curator, so neither button
+ * can undo the other's confirmation.
  *
  * The site is the container and each component a part of it (#1342): the
  * header says what the site is made of, each component is a part-card with its
@@ -49,7 +51,7 @@ import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
 import { ANSWERED_ROW, ItemHeader } from './queueCard';
-import { JEV_SURE, JevReading, placeReadingWords } from './JevReading';
+import { JEV_SURE, JevReading, placeReadingWords, readingLevel } from './JevReading';
 import { SAID } from './selection/answerWords';
 
 /** The source whose components the search reads: UNESCO's World Heritage sites. */
@@ -69,6 +71,21 @@ export { JEV_SURE } from './JevReading';
 /** Where the sticky map stands, and the room a row's control keeps above it: the map's offset, its height and a gap. */
 const MAP_TOP = 8;
 const MAP_ROOM = MAP_TOP + MAP_HEIGHT + 16;
+
+/**
+ * Whether Jev's reading of a candidate contradicts the card's own hard
+ * evidence: the item states it is part of the site and carries the
+ * component's own name, and Jev, leaning or sure, calls it another place.
+ * Prašuma Janj's item Janj is the shape. A reading Jev does not know is said
+ * as such, since it holds no view to disagree with.
+ */
+export function contradictsEvidence(
+  candidate: Pick<Candidate, 'basis' | 'similarity'>,
+  judgement: Pick<Judgement, 'judgement' | 'confidence'>,
+): boolean {
+  return candidate.basis === 'part_of' && candidate.similarity >= 1 && judgement.judgement === 'other'
+    && readingLevel(judgement.confidence) !== 'unknown';
+}
 
 /** The rule that found a candidate, in the words a curator reads. */
 const BASIS_WORDS: Record<Candidate['basis'], string> = {
@@ -188,7 +205,8 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
         {judgement && (
           // In grey, apart from the facts: a judgement is not a state of the place.
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
-            <JevReading confidence={judgement.confidence} words={placeReadingWords(judgement)} />
+            <JevReading confidence={judgement.confidence} words={placeReadingWords(judgement)}
+              disagrees={contradictsEvidence(candidate, judgement)} />
           </Typography>
         )}
       </Box>
