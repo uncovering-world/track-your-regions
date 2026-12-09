@@ -16,10 +16,14 @@ vi.mock('../../api/curation', async (original) => ({
   answerSeriesQuestion: vi.fn(),
 }));
 
+vi.mock('../../api/parts', () => ({ findPartCandidates: vi.fn() }));
+
 import { answerSeriesQuestion } from '../../api/curation';
+import { findPartCandidates, type PartCandidate } from '../../api/parts';
 import { SeriesQuestionCard } from './SeriesQuestionCard';
 
 const mockedAnswer = answerSeriesQuestion as unknown as ReturnType<typeof vi.fn>;
+const mockedFind = vi.mocked(findPartCandidates);
 
 const catacomb = (id: number, name: string, item: string, distanceM: number, waiting: boolean, inScope = true) => ({
   place: {
@@ -86,7 +90,7 @@ describe('a place that may be a group of places', () => {
     expect(screen.queryByText('What it is')).toBeNull();
     expect(screen.getByText(/Until you answer, visitors see it as one place with one pin\./)).toBeTruthy();
     const answers = within(screen.getByRole('group', { name: QUESTION })).getAllByRole('button').map((b) => b.textContent);
-    expect(answers).toEqual(['A group of places', 'One place', 'Not sure']);
+    expect(answers).toEqual(['A group of places', 'One place', 'The same place as …', 'Not sure']);
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
   });
 
@@ -160,5 +164,63 @@ describe('a place that may be a group of places', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Not sure' }));
     expect(onSkip).toHaveBeenCalled();
     expect(mockedAnswer).not.toHaveBeenCalled();
+  });
+});
+
+describe('the same place as … (#2126)', () => {
+  // Medinet Habu (15323) and the places near it on the development catalogue of 9 December.
+  const near = (id: number, name: string, kind: string, subtitle: string, distance: number, extra: Partial<PartCandidate> = {}): PartCandidate => ({
+    place: { id, name, subtitle, kind_name: kind, waiting: false, image_url: null, image_credit: null, longitude: 32.6, latitude: 25.72 },
+    distance_m: distance, near_name: null, taken: null, kept_out: false, also_part_of: null, named_part: false, ...extra,
+  });
+  const RAMESSES = near(14132, 'Mortuary Temple of Ramesses III', 'Places of worship', 'mortuary temple of Ramesses III in Egypt', 70, { named_part: true });
+  const AMENHOTEP = near(14133, 'Mortuary Temple of Amenhotep III', 'Places of worship', 'temple of Egyptian pharaoh Amenhotep III', 771);
+  const THEBES = near(15330, 'Thebes', 'Archaeology', 'ancient Egyptian city', 919, { taken: 'kind' });
+  const DEIR = near(56200, 'Deir el-Medina', 'Towers', 'ancient village of workers', 1200, { taken: 'one-whole' });
+  const MEDINET_HABU = item(15323, 'Medinet Habu', {
+    item: 'Q932622', askedAt: '2026-12-09T08:00:00Z', readAt: '2026-12-09T08:00:00Z', parts: 3, partsNamed: [],
+    partsSpreadM: 263, nearestPartM: 70, ownSpreadM: null, groupClass: null,
+    members: [catacomb(14132, 'Mortuary Temple of Ramesses III', 'Q1361232', 70, false)],
+  });
+
+  beforeEach(() => {
+    mockedAnswer.mockReset();
+    mockedFind.mockResolvedValue({ experienceId: 15323, role: 'same', near: true, candidates: [RAMESSES, AMENHOTEP, THEBES, DEIR] });
+  });
+
+  it('offers the places near it, says which Wikidata names a part and which cannot be the same place', async () => {
+    show(MEDINET_HABU);
+    fireEvent.click(screen.getByRole('button', { name: 'The same place as …' }));
+    expect(screen.getByRole('heading', { name: 'The same place as which?' })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Find the place by name' })).toBeTruthy();
+    expect(await screen.findByText('Wikidata says it is a part · 70 m from it')).toBeTruthy();
+    expect(mockedFind).toHaveBeenCalledWith(15323, 'same', '');
+    expect(screen.getByText('771 m from it')).toBeTruthy();
+    expect(screen.getByText('It stands in a kind Medinet Habu stands in too. One place holds one record of a kind.')).toBeTruthy();
+    expect(screen.getByText('It is a part of a whole Medinet Habu is a part of too. Two parts of one whole are two places.')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Choose' })).toHaveLength(2);
+    expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('folds Medinet Habu into the older entry it is the same place as, with one Save', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 15323, answer: 'same_place', members: [], mergeId: 61 });
+    show(MEDINET_HABU);
+    fireEvent.click(screen.getByRole('button', { name: 'The same place as …' }));
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Choose' }))[0]);
+    expect(screen.getByRole('button', { name: 'Chosen' })).toBeTruthy();
+    expect(screen.getByText(/^Medinet Habu folds into Mortuary Temple of Ramesses III, the older entry\./)).toBeTruthy();
+    expect(screen.getByText(/You can undo it from its history\./)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: the same place as Mortuary Temple of Ramesses III' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(15323, { answer: 'same_place', sameAs: 14132 }));
+  });
+
+  it('says the place asked stays where it is the older entry', async () => {
+    mockedFind.mockResolvedValue({
+      experienceId: 15323, role: 'same', near: true, candidates: [near(56180, 'Medinet Habu temple', 'Towers', 'temple', 40)],
+    });
+    show(MEDINET_HABU);
+    fireEvent.click(screen.getByRole('button', { name: 'The same place as …' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Choose' }));
+    expect(screen.getByText(/^Medinet Habu temple folds into Medinet Habu, the older entry\./)).toBeTruthy();
   });
 });

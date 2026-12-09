@@ -7,7 +7,12 @@
  * makes it one, and adds a part at once, with Undo; *Part of*, on a part,
  * lists the wholes it counts toward and adds it to another. Taking one out
  * asks first (`PartRow`). An empty World Heritage site is offered the places
- * near it (the Brâncuși ensemble and its three works). The first part of a
+ * near it (the Brâncuși ensemble and its three works). A group of places a
+ * curator made, shown by its parts, is offered the catalogue places Wikidata
+ * names as its parts, each with *Add*, above the search (#2126, mock M3): the
+ * Catacombs of Rome its four catacombs, "Wikidata names 3 more in the
+ * catalogue" once one is added. Its first part asks nothing more, since the
+ * curator chose the group. The first part of a
  * place in a kind of its own makes it a place made of parts, never merged and
  * found by no item, so the card says so before the search, and the add says
  * it knew (`makesWhole`). Every word is a record of the Curators source that
@@ -30,7 +35,7 @@ import { refusalLine, useReviewAnswer } from '../../../hooks/useReviewAnswer';
 import { plural } from '../../../utils/plural';
 import { AnswerButton, AnswerRefusal } from '../../shared/AnswerButton';
 import { PartRow } from './PartRow';
-import { PartSearch } from './PartSearch';
+import { Candidate, PartSearch } from './PartSearch';
 
 /**
  * One word on a pair: the whole, the place, and what the curator was told; for
@@ -67,14 +72,25 @@ function useParts(experienceId: number) {
   });
 }
 
-/** The heading and line over a section's box. */
-function SectionHead({ title, caption }: { title: string; caption: string }) {
+/** The heading and lines over a section's box. */
+function SectionHead({ title, caption, more }: { title: string; caption: string; more?: string }) {
   return (
     <>
       <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>{title}</Typography>
-      <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>{caption}</Typography>
+      <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: more ? 0 : 1 }}>{caption}</Typography>
+      {more && <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>{more}</Typography>}
     </>
   );
+}
+
+/** What the *Parts* section says over its box: its parts, or what a place with none shows. */
+function partsCaption(standing: number, series: boolean, offered: number): { caption: string; more?: string } {
+  if (standing > 0) return { caption: 'The places a traveller visits for it. A visit to any of them counts here.' };
+  if (!series) return { caption: 'No parts yet. Visitors see it as one place with one pin.' };
+  const more = 'Nothing is drawn on the map until one is added.';
+  if (offered === 0) return { caption: 'No part yet.', more };
+  const these = offered === 1 ? 'this place' : `these ${offered.toLocaleString()} places`;
+  return { caption: `No part yet. Wikidata names ${these} in the catalogue as its parts.`, more };
 }
 
 /** The warning a place in a kind of its own carries before its first part. */
@@ -173,9 +189,12 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
   const shownParts = allParts ? standing : standing.slice(0, FIRST_PARTS);
   const hiddenParts = standing.length - shownParts.length;
   const isWhole = data.parts.length > 0;
-  const firstPartAsks = standing.length === 0 && data.in_kind;
+  const makesWhole = standing.length === 0 && data.in_kind;
+  // A group a curator made asks nothing of its first part: the curator chose it.
+  const firstPartAsks = makesWhole && !data.series;
   const addPartOf = (c: PartCandidate) =>
-    say({ wholeId: experienceId, partId: c.place.id, partName: c.place.name, makesWhole: firstPartAsks || undefined }, 'add');
+    say({ wholeId: experienceId, partId: c.place.id, partName: c.place.name, makesWhole: makesWhole || undefined }, 'add');
+  const offeredIds = new Set(data.offered.map(c => c.place.id));
   const addToWhole = (c: PartCandidate) => say({ wholeId: c.place.id, partId: experienceId, partName: data.name }, 'add');
   const rowsOf = (rows: Row[], side: 'parts' | 'wholes') => rows.map(row => {
     const pair = side === 'parts'
@@ -207,7 +226,9 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
       ) : (
         <>
           {firstPartAsks && <FirstPartNote name={data.name} />}
-          <PartSearch experienceId={experienceId} selfName={data.name} role="part" pending={word.busy} onChoose={addPartOf} />
+          <PartSearch
+            experienceId={experienceId} selfName={data.name} role="part" pending={word.busy} onChoose={addPartOf} leaveOut={offeredIds}
+          />
         </>
       )}
     </Box>
@@ -215,12 +236,11 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
 
   return (
     <Box sx={{ mb: 2 }}>
-      {(isWhole || isSite) && (
+      {(isWhole || isSite || data.series) && (
         <Box sx={{ mb: 2 }}>
           <SectionHead
             title={standing.length > 0 ? `Parts (${standing.length})` : 'Parts'}
-            caption={standing.length > 0 ? 'The places a traveller visits for it. A visit to any of them counts here.'
-              : 'No parts yet. Visitors see it as one place with one pin.'}
+            {...partsCaption(standing.length, data.series, data.offered.length)}
           />
           <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
             {rowsOf(shownParts, 'parts')}
@@ -230,7 +250,23 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
               </Box>
             )}
             {rowsOf(data.parts.filter(row => !row.standing), 'parts')}
-            <Box sx={{ borderTop: data.parts.length > 0 ? 1 : 0, borderColor: 'divider' }}>{partsSearch}</Box>
+            {data.offered.length > 0 && (
+              <Box sx={{ px: 1.25, '& > :first-of-type': { borderTop: 0 } }}>
+                {standing.length > 0 && (
+                  <Typography variant="overline" color="text.secondary" display="block" sx={{ pt: 1, lineHeight: 1.5 }}>
+                    Wikidata names {data.offered.length.toLocaleString()} more in the catalogue
+                  </Typography>
+                )}
+                {/* The caption or the heading says Wikidata names them: no row says it again. */}
+                {data.offered.map(candidate => (
+                  <Candidate
+                    key={candidate.place.id} candidate={{ ...candidate, named_part: false }} role="part" selfName={data.name}
+                    pending={word.busy} onChoose={addPartOf}
+                  />
+                ))}
+              </Box>
+            )}
+            <Box sx={{ borderTop: data.parts.length > 0 || data.offered.length > 0 ? 1 : 0, borderColor: 'divider' }}>{partsSearch}</Box>
           </Box>
         </Box>
       )}
@@ -242,7 +278,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
             ? <PartSearch experienceId={experienceId} selfName={data.name} role="whole" pending={word.busy} onChoose={addToWhole} />
             : <Button size="small" onClick={() => setOpened('whole')}>Add it to a whole…</Button>}
         </Box>
-        {!isWhole && !isSite && (
+        {!isWhole && !isSite && !data.series && (
           <Box sx={{ p: 1.25, borderTop: 1, borderColor: 'divider' }}>
             {opened === 'part' ? partsSearch : <Button size="small" onClick={() => setOpened('part')}>Add a part to it…</Button>}
           </Box>

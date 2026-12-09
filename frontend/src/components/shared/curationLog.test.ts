@@ -635,6 +635,13 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     expect(formatLogDetails(entry('series_question_taken_back', { answer: 'not_series', withdrawn: [], askedAgain: false })))
       .toBe('One place, taken back');
   });
+
+  it('names the place a series answer said it is the same place as, and leaves its take-back to the merge (#2126)', () => {
+    const details = { proposalId: 8, answer: 'same_place', mergeId: 61, sameAs: { id: 14132, name: 'Mortuary Temple of Ramesses III' } };
+    expect(formatLogDetails(entry('series_question_answered', details))).toBe('The same place as Mortuary Temple of Ramesses III');
+    const answered = { id: 23, action: 'series_question_answered', folded_id: null, details };
+    expect(takeableSeriesAnswer(answered, [answered])).toBe(false);
+  });
 });
 
 describe("a site's curator's answer on where a find comes from (#2242)", () => {

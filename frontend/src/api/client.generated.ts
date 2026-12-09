@@ -10411,6 +10411,47 @@ export type PlacePartsWholesItem = {
 };
 
 /**
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already.
+ */
+export type PlacePartsOfferedItemTaken = typeof PlacePartsOfferedItemTaken[keyof typeof PlacePartsOfferedItemTaken] | null;
+
+
+export const PlacePartsOfferedItemTaken = {
+  self: 'self',
+  already: 'already',
+  loop: 'loop',
+  scope: 'scope',
+  whole: 'whole',
+  'one-whole': 'one-whole',
+  kind: 'kind',
+} as const;
+
+export type PlacePartsOfferedItem = {
+  place: PartPlace;
+  /**
+     * Metres from the nearest of the whole's parts, or from the place itself.
+     * @nullable
+     */
+  distance_m: number | null;
+  /**
+     * The part the distance is measured from; null where it is the place itself.
+     * @nullable
+     */
+  near_name: string | null;
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already. */
+  taken: PlacePartsOfferedItemTaken;
+  /** A curator keeps it out of the whole: choosing it puts it back. */
+  kept_out: boolean;
+  /**
+     * Another whole it is a part of, which it stays a part of.
+     * @nullable
+     */
+  also_part_of: string | null;
+  /** Wikidata names it among the place's parts, as the series check read them: "Wikidata says it is a part". */
+  named_part: boolean;
+};
+
+/**
  * A place's parts and the wholes it is a part of, with whose word makes each one, for the curator's card (#2118).
  */
 export interface PlaceParts {
@@ -10428,6 +10469,10 @@ export interface PlaceParts {
   parts: PlacePartsPartsItem[];
   /** The wholes it is a part of, then the ones a curator keeps it out of. */
   wholes: PlacePartsWholesItem[];
+  /** A curator made it a group of places: it is shown by its parts, nothing drawn until one is. */
+  series: boolean;
+  /** For a group of places, the catalogue places Wikidata names as its parts that are not yet parts nor kept out, as the series check read them: the places its review card offered. Empty otherwise. */
+  offered: PlacePartsOfferedItem[];
 }
 
 export interface PartWordBody {
@@ -10487,10 +10532,11 @@ export const PartCandidatesRole = {
   part: 'part',
   whole: 'whole',
   line: 'line',
+  same: 'same',
 } as const;
 
 /**
- * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope.
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already.
  */
 export type PartCandidatesCandidatesItemTaken = typeof PartCandidatesCandidatesItemTaken[keyof typeof PartCandidatesCandidatesItemTaken] | null;
 
@@ -10500,6 +10546,9 @@ export const PartCandidatesCandidatesItemTaken = {
   already: 'already',
   loop: 'loop',
   scope: 'scope',
+  whole: 'whole',
+  'one-whole': 'one-whole',
+  kind: 'kind',
 } as const;
 
 export type PartCandidatesCandidatesItem = {
@@ -10514,7 +10563,7 @@ export type PartCandidatesCandidatesItem = {
      * @nullable
      */
   near_name: string | null;
-  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. */
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already. */
   taken: PartCandidatesCandidatesItemTaken;
   /** A curator keeps it out of the whole: choosing it puts it back. */
   kept_out: boolean;
@@ -10523,10 +10572,12 @@ export type PartCandidatesCandidatesItem = {
      * @nullable
      */
   also_part_of: string | null;
+  /** Wikidata names it among the place's parts, as the series check read them: "Wikidata says it is a part". */
+  named_part: boolean;
 };
 
 /**
- * Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118).
+ * Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126).
  */
 export interface PartCandidates {
   /**
@@ -10640,6 +10691,7 @@ export type SeriesAnswerBodyAnswer = typeof SeriesAnswerBodyAnswer[keyof typeof 
 export const SeriesAnswerBodyAnswer = {
   series: 'series',
   not_series: 'not_series',
+  same_place: 'same_place',
 } as const;
 
 export interface SeriesAnswerBody {
@@ -10651,6 +10703,12 @@ export interface SeriesAnswerBody {
      * @items.exclusiveMinimum 0
      */
   members?: number[];
+  /**
+     * For same_place only, and required there: the catalogue place it is the same place as, which the two are merged into one with.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  sameAs?: number;
 }
 
 export type SeriesQuestionAnsweredAnswer = typeof SeriesQuestionAnsweredAnswer[keyof typeof SeriesQuestionAnsweredAnswer];
@@ -10659,6 +10717,7 @@ export type SeriesQuestionAnsweredAnswer = typeof SeriesQuestionAnsweredAnswer[k
 export const SeriesQuestionAnsweredAnswer = {
   series: 'series',
   not_series: 'not_series',
+  same_place: 'same_place',
 } as const;
 
 /**
@@ -10677,6 +10736,8 @@ export interface SeriesQuestionAnswered {
      * @items.maximum 9007199254740991
      */
   members: number[];
+  /** The merge the same place ran, which its Undo in the history takes back and asks again; null for the other answers. */
+  mergeId: number | null;
   /** Set when the publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -12943,6 +13004,7 @@ export const GetExperiencesByIdPartCandidatesRole = {
   part: 'part',
   whole: 'whole',
   line: 'line',
+  same: 'same',
 } as const;
 
 export type GetExperiencesReviewArticleLeadsParams = {

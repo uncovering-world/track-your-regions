@@ -34,7 +34,7 @@ const renderIt = (experience: Experience, onSeparated = vi.fn()) => render(
 
 /** The place's *Part of* rows: the wholes given, each named by UNESCO's list or by a curator alone. */
 const partOf = (...wholes: Array<{ name: string; listed: boolean }>): PlaceParts => ({
-  experienceId: 9710, name: 'Pantheon', in_kind: true, merged_onto: false, parts: [],
+  experienceId: 9710, name: 'Pantheon', in_kind: true, merged_onto: false, parts: [], series: false, offered: [],
   wholes: wholes.map(whole => ({
     place: { id: 9720, name: whole.name, subtitle: null, kind_name: 'World Heritage Sites', waiting: false,
       image_url: null, image_credit: null, longitude: null, latitude: null },
