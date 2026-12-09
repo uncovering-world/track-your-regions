@@ -360,6 +360,10 @@ memorials run, #2472).
   description, map images; from the run, a monument's name and the lead of its English Wikipedia
   article, or of its article in its country's language with that language named (#2491). No
   user's data.
+- *Code:* `chatCompletion()` bounds a chat call at 120 s, the SDK's retries included; the world-view
+  editor's web search (the Responses API with `web_search_preview`, `callResponsesAPIWithWebSearch`)
+  is bounded the same, and its answer at 16,000 output tokens; a call made straight through the SDK
+  takes the SDK's default timeout and retries.
 - *Rules:*
   - [your data](https://developers.openai.com/api/docs/guides/your-data): API data is not used for
     training by default, abuse-monitoring logs are kept up to 30 days, and the Responses API stores
