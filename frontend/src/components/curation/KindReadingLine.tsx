@@ -7,7 +7,8 @@
  * Shown only where Jev names something other than the kind the place is
  * arriving in and is sure of it (`JEV_SURE`), as the visit reading is (#1926,
  * #2703): an echo of the card, or a near coin toss, is a line a curator learns
- * to skip. The line is words alone, with no figure. A live kind is chosen
+ * to skip. The line's words are drawn through `JevReading`, whose figure only
+ * an admin reads, behind them (#2188). A live kind is chosen
  * when the curator opens the arrival's own "Another kind ▾"
  * (`suggestedKindOf`), so one control moves a place; the line promises
  * nothing of it, since the form offers only the kinds the curator's scope
@@ -25,7 +26,7 @@ import { answerPlannedKind, suggestKind, type KindSuggestion } from '../../api/c
 import { queryKeys } from '../../api/queryKeys';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
-import { JEV_SURE } from './ComponentItemsCard';
+import { JEV_SURE, JevReading } from './JevReading';
 
 type Reading = NonNullable<KindSuggestion['suggestion']>;
 type Held = NonNullable<NonNullable<Reading['kind']>['held']>;
@@ -135,7 +136,7 @@ export function KindReadingLine({ experienceId, name, arrivingKindId }: {
   const { kind } = reading;
   return (
     <Typography component="div" variant="caption" color="text.secondary" display="block" role="note" sx={{ mt: 0.5 }}>
-      <Box component="span">{`Jev reads this as ${namedWords(reading)}`}</Box>
+      <JevReading confidence={reading.confidence} words={`Jev reads this as ${namedWords(reading)}`} />
       {kind?.held && <Box component="span">{` · ${HELD_WORDS[kind.held](kind.name)}`}</Box>}
       {reading.plannedKind && <PlannedAnswer experienceId={experienceId} name={name} planned={reading.plannedKind} />}
     </Typography>

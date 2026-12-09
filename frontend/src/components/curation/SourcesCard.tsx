@@ -11,8 +11,8 @@
  * my choices" writes the picks. The facts both sources agree on, or that only
  * one of them reports, are named in one line under the table rather than
  * asked. A choice stands until one of the sources sends something different.
- * Where Jev is sure of a value (`JEV_SURE`) it carries a small "suggested"
- * mark (#1260); never chosen for the curator.
+ * Where Jev is very sure of a value (`JEV_SURE`) it carries a small "suggested"
+ * mark (#1260), drawn through `JevReading`; never chosen for the curator.
  *
  * Two kinds that read one item are one column (#2212), and two records that
  * hold one value are one choice: picking either picks the value. A kind that
@@ -39,7 +39,7 @@ import type { MapPin } from '../shared/PointPreviewPins';
 import { VIEW_FIELD_WORD } from './feed/rowSpecific';
 import { minuteCellSize } from './minuteCell';
 import { ItemHeader } from './queueCard';
-import { JEV_SURE } from './ComponentItemsCard';
+import { JEV_SURE, JevReading } from './JevReading';
 import { SAID } from './selection/answerWords';
 import { sourceIdHref, worldHeritagePartsHref } from './SourceId';
 import { kindsOf, recordsOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
@@ -228,8 +228,8 @@ function ViewCell({ field, view, group, chosen, suggested, experienceId, onPick 
   group: ViewGroup;
   /** Whether the value this view holds is the one chosen. */
   chosen: boolean;
-  /** Whether Jev is sure this value is the one to show. */
-  suggested: boolean;
+  /** How sure Jev is that this value is the one to show, where it is sure enough to mark it. */
+  suggested: number | undefined;
   experienceId: number;
   onPick: () => void;
 }) {
@@ -247,10 +247,10 @@ function ViewCell({ field, view, group, chosen, suggested, experienceId, onPick 
       <Box sx={{ minWidth: 0 }}>
         <ViewValue field={field} view={view} experienceId={experienceId} />
         {!first && <Box sx={SMALL}>{`the same as ${group.views[0].source_name}`}</Box>}
-        {first && (seen || suggested) && (
+        {first && (seen || suggested !== undefined) && (
           <Box>
             {seen && <Mark seen>readers see this</Mark>}
-            {suggested && <Mark>suggested</Mark>}
+            {suggested !== undefined && <Mark><JevReading confidence={suggested} words="suggested" intro={false} /></Mark>}
           </Box>
         )}
       </Box>
@@ -307,8 +307,11 @@ export function SourcesCard({ item, onDone }: {
     staleTime: 300_000,
     retry: false,
   });
-  const suggestedFor = (field: string, group: ViewGroup) => (suggestions?.suggestions
-    .find(one => one.field === field && group.views.some(view => view.membership_id === one.membershipId))?.confidence ?? 0) >= JEV_SURE;
+  const suggestedFor = (field: string, group: ViewGroup) => {
+    const confidence = suggestions?.suggestions
+      .find(one => one.field === field && group.views.some(view => view.membership_id === one.membershipId))?.confidence;
+    return confidence !== undefined && confidence >= JEV_SURE ? confidence : undefined;
+  };
   const pick = (field: string, membershipId: number) => setChosen(previous => ({ ...previous, [field]: membershipId }));
   const quiet = quietLine(item.quiet_fields ?? [], columns.length);
 

@@ -1,7 +1,7 @@
 /**
  * A run asks about an offered place with nothing to see (#1770). Eboracum,
  * Roman York, is offered by Archaeology with no witness vouching for it, and
- * Jev reads it at 90 % as not one place. The card says what vouched and what
+ * Jev reads it, sure, as not one place. The card says what vouched and what
  * did not, and its two answers send the membership it asks about.
  */
 
@@ -11,6 +11,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/curation', () => ({ answerVisitQuestion: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 
 import { answerVisitQuestion } from '../../api/curation';
 import { VisitQuestionCard, witnessLines } from './VisitQuestionCard';
@@ -41,7 +42,8 @@ describe('an offered place with nothing to see', () => {
     show([EBORACUM]);
     expect(screen.getByText('None of the four witnesses says a visitor goes here.')).toBeTruthy();
     expect(screen.getByText(/^Missing: no travel guide lists it; too few photographs/)).toBeTruthy();
-    expect(screen.getByText(/Jev reads it as not one place: a culture, a kingdom or a group of sites · 90 %/)).toBeTruthy();
+    expect(screen.getByText('Jev reads it as not one place: a culture, a kingdom or a group of sites')).toBeTruthy();
+    expect(screen.queryByText(/90 %/)).toBeNull();
     expect(screen.getByText('Suggested: refuse it from Archaeology.')).toBeTruthy();
   });
 

@@ -32,7 +32,7 @@ import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { ComponentItemsMap, type MapFocus } from './ComponentItemsMap';
 import { minuteCell, minuteCellSize } from './minuteCell';
 import { ItemHeader } from './queueCard';
-import { JEV_SURE, judgementWords } from './ComponentItemsCard';
+import { JEV_SURE, JevReading, placeReadingWords } from './JevReading';
 import { SAID } from './selection/answerWords';
 
 type OnDone = (message?: string) => void;
@@ -44,7 +44,7 @@ type HintJudgement = PointHintSuggestions['suggestions'][number];
 const hintKey = (recordId: number, hint: Pick<Hint, 'source' | 'ref'>) => `${recordId}:${hint.source}:${hint.ref}`;
 
 /**
- * A point's hints in the card's order, with a hint Jev is sure is another
+ * A point's hints in the card's order, with a hint Jev is very sure is another
  * place (`JEV_SURE`) moved after the rest (#1913): kept in the list, since a
  * judgement is a suggestion and never chosen for the curator.
  */
@@ -220,7 +220,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                         {distanceLabel(h.metres)} from the list&apos;s point
                         {judgement && (
                           <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-                            {judgementWords(judgement)}
+                            <JevReading confidence={judgement.confidence} words={placeReadingWords(judgement)} />
                           </Typography>
                         )}
                       </Typography>
