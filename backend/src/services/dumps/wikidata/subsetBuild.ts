@@ -182,7 +182,7 @@ export async function buildSubset(file: DumpFile, options: SubsetBuildOptions): 
   const spoolPath = join(spoolDir, `${file.fileName}.terms.gz`);
   const resume = await whatToPickUpAfter(resumeKey, spoolPath, options);
   const written = resume ? { tables: await entitiesCopySize(), spool: resume.spoolEnd } : undefined;
-  for (const note of await assertRoomToWrite(spoolDir, scope.counts, undefined, written)) options.onNote?.(note);
+  for (const note of await assertRoomToWrite(spoolDir, scope.counts, undefined, written, undefined, signal)) options.onNote?.(note);
   const spool = new TermsSpool(spoolPath);
   let keep = false;
   try {

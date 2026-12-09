@@ -77,6 +77,9 @@ vi.mock('../localCopies.js', async (importOriginal) => ({
 }));
 
 const { buildSubset, rederiveSubset } = await import('./subsetBuild.js');
+const { FREE_SPACE_SETTLE } = await import('./diskRoom.js');
+// A disk these specs make short stays short: the build is refused at once rather than read again for a minute.
+const settle = FREE_SPACE_SETTLE.ms;
 const { createNextTables } = await import('./subsetTables.js');
 const { currentRules, whatTheCopyNeeds } = await import('./buildRules.js');
 type BuildRules = import('./buildRules.js').BuildRules;
@@ -159,11 +162,13 @@ const nextTables = async () =>
 const ids = async (table: string) => (await pool.query<{ id: string }>(`SELECT DISTINCT id FROM ${table}`)).rows.map(r => r.id).sort();
 
 beforeAll(async () => {
+  FREE_SPACE_SETTLE.ms = 0;
   lines = DUMP;
   await build();
 });
 
 afterAll(async () => {
+  FREE_SPACE_SETTLE.ms = settle;
   await pool.query('DELETE FROM wikidata_subset_builds');
   await pool.query("DELETE FROM dump_builds WHERE file_name = 'subset-fixture-all.json.gz'");
   for (const table of ['wikidata_entities', 'wikidata_claims', 'wikidata_labels', 'wikidata_sitelinks', 'wikidata_class_closure']) {
