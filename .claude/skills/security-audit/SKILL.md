@@ -16,7 +16,8 @@ Run a security audit of the codebase against OWASP ASVS 5.0 requirements, and of
 5. Update `asvs-checklist.yaml` with findings
 6. Read `/docs/security/agentic-checklist.yaml` and check every row again: each of the three agents against each item of the OWASP Top 10 for Agentic Applications (ADR-0249), as § Agents below says
 7. Update `agentic-checklist.yaml` with findings, its `meta` with the date and the counts
-8. Generate a report at `/docs/security/audit-YYYY-MM-DD.md`, with the agents' results as a chapter of their own
+8. Read `/docs/security/llm-checklist.yaml` and check every row again against the model calls in `llm-threat-model.md` (OWASP Top 10 for LLM Applications 2026, #1059); a model call the code makes with no row there is a finding. Update its rows and its `meta` as step 7 does
+9. Generate a report at `/docs/security/audit-YYYY-MM-DD.md`, with the agents' results as a chapter of their own
 
 ## Audit Focus Areas
 
