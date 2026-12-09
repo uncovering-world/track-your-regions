@@ -32,6 +32,7 @@ import type { SubdivisionGroup } from './types';
 import { getGroupColor } from './types';
 import type { RegionSuggestion } from './aiAssistTypes';
 import type { EscalationLevel } from '@/api';
+import { safeHref } from '@/utils/safeHref';
 
 interface AIDivisionListProps {
   allDivisions: RegionMember[];
@@ -317,24 +318,34 @@ export function AIDivisionList({
                         <strong>🌐 Sources:</strong>
                       </Typography>
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25, mt: 0.5 }}>
-                        {suggestionData.suggestion.sources.map((source, idx) => (
-                          <Typography
-                            key={idx}
-                            variant="caption"
-                            component="a"
-                            href={source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            sx={{
-                              color: 'primary.main',
-                              textDecoration: 'none',
-                              '&:hover': { textDecoration: 'underline' },
-                              wordBreak: 'break-all',
-                            }}
-                          >
-                            {source.length > 60 ? source.substring(0, 60) + '...' : source}
-                          </Typography>
-                        ))}
+                        {suggestionData.suggestion.sources.map((source, idx) => {
+                          // The model writes these, from web results when it searched: a
+                          // value safeHref refuses is shown as text and links nowhere.
+                          const href = safeHref(source);
+                          const label = source.length > 60 ? source.substring(0, 60) + '...' : source;
+                          return href ? (
+                            <Typography
+                              key={idx}
+                              variant="caption"
+                              component="a"
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              sx={{
+                                color: 'primary.main',
+                                textDecoration: 'none',
+                                '&:hover': { textDecoration: 'underline' },
+                                wordBreak: 'break-all',
+                              }}
+                            >
+                              {label}
+                            </Typography>
+                          ) : (
+                            <Typography key={idx} variant="caption" color="text.secondary" sx={{ wordBreak: 'break-all' }}>
+                              {label}
+                            </Typography>
+                          );
+                        })}
                       </Box>
                     </Box>
                   )}
