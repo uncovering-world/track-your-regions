@@ -40,9 +40,8 @@ name: Claude PR Review
 # effective permission before it labels anything (MEMBER covers a read-only
 # member too), the action then admits only a commenter with write access,
 # restores `.claude/` and `CLAUDE.md` from the base branch before Claude
-# starts (docs/security.md), and Bash is limited to the review's own
-# commands under --allowedTools, each bound to this repository and to the
-# pull request under review; a search goes through the action's `Grep` tool.
+# starts (docs/security.md), and Bash is limited to the `gh` forms under
+# --allowedTools; a search goes through the action's `Grep` tool.
 #
 # A pull request that changes this file gets no review from its own
 # `pull_request` runs: the action refuses to run when the workflow file differs
@@ -209,27 +208,12 @@ jobs:
       #   counts only the probe's own lines.
       # - review-resolve: resolves one thread on this pull request, and only
       #   one whose first comment is claude[bot]'s.
-      # Two more stand in for the gh forms the review used to call directly
-      # (#2917). gh runs with the App token in its environment, and its --jq
-      # reads the environment (env, $ENV), so no caller's expression reaches
-      # gh unchecked; and gh pr comment takes any PR number, so a hijacked run
-      # could post on another PR a claude[bot] comment that the next review
-      # there trusts as its own.
-      # - review-pr: view, diff and comment on this pull request alone, in
-      #   this repository alone, with no --template, --web or --edit-last, and
-      #   a --jq expression checked as review-read checks one.
-      # - review-issues: searches this repository's open issues, so a
-      #   [pre-existing] note can name the one that covers it; the caller
-      #   gives the words, never a jq expression or a template.
       - name: Install the review's API commands
         id: api
         env:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: |
-          # Every command is bound to this pull request: a missing number
-          # would bind it to nothing.
-          case "$PR" in ''|*[!0-9]*) echo "::error::No pull request number ('$PR')."; exit 1 ;; esac
           bin="$RUNNER_TEMP/review-bin"
           mkdir -p "$bin"
           cat > "$bin/review-read" <<'EOF'
@@ -309,67 +293,10 @@ jobs:
             mutation($id: ID!) { resolveReviewThread(input: { threadId: $id }) { thread { isResolved } } }' \
             --jq '.data.resolveReviewThread.thread.isResolved'
           EOF
-          cat > "$bin/review-pr" <<'EOF'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          REPO='@REPO@'
-          PR='@PR@'
-          refuse() { echo "review-pr: $1" >&2; exit 2; }
-          # gh's jq reads the environment (env, $ENV), and gh runs with the App
-          # token in it: an expression is never let near either.
-          jq_ok() { case "$1" in *env*|*ENV*|*input*|*debug*|*stderr*) refuse "that --jq expression is not allowed" ;; esac; }
-          sub="${1:-}"
-          case "$sub" in
-            view|diff|comment) shift ;;
-            *) refuse "usage: review-pr view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
-          esac
-          args=()
-          bodies=0
-          while [ $# -gt 0 ]; do
-            case "$sub:$1" in
-              # The pull request under review may be named; it is the only one.
-              *:"$PR"|*:"#$PR") shift ;;
-              *:[0-9]*|*:"#"[0-9]*|*:http*) refuse "$1 is not #$PR, the pull request under review" ;;
-              *:-R|*:--repo|*:-R*|*:--repo=*) refuse "the repository is $REPO" ;;
-              *:-t|*:--template|*:--template=*) refuse "no --template; read fields with --json and --jq" ;;
-              *:-w|*:--web) refuse "no --web" ;;
-              comment:--edit-last|comment:--delete-last|comment:--create-if-none) refuse "$1 is not allowed: a comment is a new one" ;;
-              view:--json)
-                case "${2:-}" in ''|*[!A-Za-z,]*) refuse "--json takes field names, comma-separated" ;; esac
-                args+=(--json "$2"); shift 2 ;;
-              view:--jq|view:-q) jq_ok "${2:?}"; args+=(--jq "$2"); shift 2 ;;
-              diff:--name-only|diff:--patch) args+=("$1"); shift ;;
-              comment:--body) args+=(--body "${2:?}"); bodies=$((bodies + 1)); shift 2 ;;
-              # No --body-file: gh would read any file it is named, .git/config
-              # and /proc/self/environ among them, past every Read deny, and
-              # the review writes no file to name.
-              *) refuse "$1 is not allowed with $sub" ;;
-            esac
-          done
-          if [ "$sub" = comment ] && [ "$bodies" -ne 1 ]; then
-            refuse "a comment takes one --body TEXT"
-          fi
-          exec gh pr "$sub" "$PR" -R "$REPO" "${args[@]}"
-          EOF
-          cat > "$bin/review-issues" <<'EOF'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          REPO='@REPO@'
-          refuse() { echo "review-issues: $1" >&2; exit 2; }
-          [ $# -eq 1 ] || refuse 'usage: review-issues "<two or three words>"'
-          shopt -s nocasematch
-          case "$1" in
-            *repo:*|*org:*|*user:*|*owner:*) refuse "the search reads $REPO's issues alone: no repo:, org:, user: or owner: qualifier" ;;
-          esac
-          # The limit is an upper bound: a narrow query costs nothing, and a
-          # common word matches more open issues than a small cut shows.
-          exec gh issue list -R "$REPO" --state open --search "$1" --json number,title --limit 500
-          EOF
           nonce=$(openssl rand -hex 16)
-          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@NONCE@|$nonce|" \
-            "$bin/review-read" "$bin/review-resolve" "$bin/review-pr" "$bin/review-issues"
+          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@NONCE@|$nonce|" "$bin/review-read" "$bin/review-resolve"
           echo "nonce=$nonce" >> "$GITHUB_OUTPUT"
-          chmod 755 "$bin/review-read" "$bin/review-resolve" "$bin/review-pr" "$bin/review-issues"
+          chmod 755 "$bin/review-read" "$bin/review-resolve"
           echo "$bin" >> "$GITHUB_PATH"
 
       - name: Run Claude Code
@@ -411,7 +338,7 @@ jobs:
           # a line it changed, goes inline through the MCP tool, where it is a
           # thread the author must resolve; everything else — Minor, Note,
           # `[pre-existing]` of any severity — is a line in the one summary
-          # comment `review-pr comment` posts, which blocks nothing (#796). Per docs/capabilities-and-
+          # comment `gh pr comment` posts, which blocks nothing (#796). Per docs/capabilities-and-
           # limitations.md the action itself updates only its tracking
           # comment; the summary is a second comment, posted by the CLI.
           prompt: |
@@ -545,7 +472,7 @@ jobs:
             `docs/tech/*` doc for the area touched by this PR. Note the
             project's patterns and conventions for this domain.
 
-            **Phase 2 — Diff.** Get the diff with `review-pr diff`.
+            **Phase 2 — Diff.** Get the diff with `gh pr diff <PR NUMBER>`.
             The checkout is the PR head except for the paths the action
             restores from main before you start — `.claude/`, `CLAUDE.md`
             and its other configuration paths (docs/security.md) — and it
@@ -694,9 +621,8 @@ jobs:
             main requires it resolved before the merge — so open one only
             for what must change before this branch merges.
 
-            **Summary comment** — ONE top-level comment via `review-pr
-            comment --body '<text>'`, posted after
-            the inline threads:
+            **Summary comment** — ONE top-level comment via `gh pr comment`,
+            posted after the inline threads:
               1. A 1–2 sentence verdict with a tally, e.g. "2 blocking
                  findings inline; 3 notes below." or "Clean."
               2. The head SHA you recorded at step 1 of the Workflow, on
@@ -713,12 +639,12 @@ jobs:
                  with a reason — so it names the defect, its `path:line`,
                  and the open issue that already covers it when one
                  exists: before writing the line, run
-                 `review-issues "<two or three words of the defect>"`
-                 (it lists up to 500 open issues: the limit is an upper
-                 bound, so a narrow query costs nothing, while a query
-                 with a common word matches more open issues than any
-                 small cut shows; it is the depth the author's own search
-                 uses), and end the
+                 `gh issue list --search "<two or three words of the
+                 defect>" --state open --limit 500` (the limit is an
+                 upper bound, so a narrow query costs nothing, while a
+                 query with a common word matches more open issues than
+                 any small cut shows; it is the depth the author's own
+                 search uses), and end the
                  line with `→ #N` when a hit clearly covers it, with
                  nothing when none does.
               4. Never repeat the inline findings in the summary — that
@@ -767,18 +693,18 @@ jobs:
 
             Workflow:
             1. Record the head you are reviewing before you read anything:
-               `review-pr view --json headRefOid`. That SHA is what the
-               summary's `Reviewed <sha>` names. Then get the diff:
-               `review-pr diff` (it reads this PR whatever the checkout: on
-               a `/review` run the checkout began on main)
+               `gh pr view <PR NUMBER> --json headRefOid`. That SHA is what
+               the summary's `Reviewed <sha>` names. Then get the diff:
+               `gh pr diff <PR NUMBER>` (by number: on a `/review` run the
+               checkout began on main)
             2. Run the Phase 4 repo search for every claim the diff changes
             3. For each Critical or Major finding that is the branch's own
                (CRITICAL INSTRUCTION #4), on a line the diff changed →
                inline thread
             4. Once all inline threads are posted → ONE summary via
-               `review-pr comment`: verdict, `Reviewed <sha>`, the notes —
+               `gh pr comment`: verdict, `Reviewed <sha>`, the notes —
                each `[pre-existing]` note ending with `→ #N` where an
-               open issue already covers it (`review-issues "<words>"`)
+               open issue already covers it (`gh issue list --search`)
             5. On a re-review (TRIGGER is `issue_comment` or
                `pull_request synchronize`, or the PR already carries a
                claude[bot] summary): read the last summary's SHA (the
@@ -799,22 +725,15 @@ jobs:
             Other rules:
             - Only post GitHub comments — don't submit review text as chat messages.
             - The shell runs only the commands this review is given, one per
-              call: `review-pr`, `review-issues`, `review-read` and
-              `review-resolve`. `review-pr` reaches this PR alone, so it takes
-              no PR number other than this one and no `-R`:
-              `review-pr view [--json <fields>] [--jq <expr>]`,
-              `review-pr diff [--name-only|--patch]` and
-              `review-pr comment --body '<text>'`. `review-issues
-              "<words>"` searches this repository's open issues. A call
+              call: `gh pr view`, `gh pr diff`, `gh pr comment`,
+              `gh issue list`, `review-read` and `review-resolve`, and the
+              action's own `git status`, `git diff` and `git log`. A call
               that joins commands (`;`, `&&`, a pipe) or redirects output is
-              refused, and so is any other command: every `git` command
-              (read the diff with `review-pr diff` and the commits with
-              `review-pr view --json commits`), `sed`, `cat`, `wc`,
-              `grep`, `gh pr`, `gh issue` and `gh api` among them, and Read
-              under `.git`, `/proc` and `/sys`. Read a file, or a long result the session saved to a
-              file, with Read; search with Grep; reach the API with
-              `review-read`; and compare two heads with
-              `review-read repos/<REPO>/compare/<sha>...<head>`.
+              refused, and so is any other command: `git fetch`, `sed`,
+              `cat`, `wc`, `grep` and `gh api` among them. Read a file, or a long
+              result the session saved to a file, with Read; search with
+              Grep; reach the API with `review-read`; and compare two heads
+              with `review-read repos/<REPO>/compare/<sha>...<head>`.
             - Be terse. Actionable findings only, no narration of what the PR does.
 
           # Grep/Glob/Read come from the action's own base tool set, and the
@@ -823,13 +742,10 @@ jobs:
           # which a prefix rule cannot keep to reads: a REST path is one shell
           # token (#962), and `gh api graphql` takes a mutation as readily as
           # a query (#2897).
-          # The pull request is reached through review-pr, never `gh pr`: the
-          # gh forms take a --jq that reads the App token from gh's environment
-          # and a PR number that reaches any pull request, and review-pr is
-          # bound to this one (#2917). review-issues is what lets a
-          # `[pre-existing]` note name the open issue that already covers it,
-          # so the author links rather than files twice (#924); it reads, and
-          # the summary is still the one place the reviewer writes.
+          # `gh issue list` is what lets a `[pre-existing]` note name the open
+          # issue that already covers it, so the author links rather than
+          # files twice (#924); it reads, and the summary is still the one
+          # place the reviewer writes.
           #
           # --max-turns is headroom, not a fix: runs reporting num_turns of
           # 29-59 against a cap of 50 have still ended `subtype: success`, so
@@ -848,20 +764,7 @@ jobs:
           # maps these denials onto its wrappers (#1060, OWASP Agentic ASI02).
           # The shell's grep and rg are denied too: `rg --pre <command>` runs a
           # command on every file it reads, and here a file can come from the
-          # pull request (#2904, OWASP Agentic ASI05). So are the raw gh forms
-          # review-pr, review-issues and review-read stand in for, so a call
-          # to one is refused even if the permission mode changes (#2917).
-          # Read, which Grep and Glob follow, is denied /proc and /sys, since
-          # the session's own process holds the App token in its environment,
-          # and the checkout's .git, since the action writes the token into
-          # origin's URL in .git/config where neither allowed_bots nor
-          # allowed_non_write_users is set. Every git command is denied
-          # (`Bash(git:*)`; the four named ones stay listed for the action's
-          # mapping above): the action allows git status, diff and log, and
-          # Claude Code runs some git reads as read-only built-ins, so
-          # `git diff --no-index` or `git remote -v` would print a file or
-          # origin's URL with the token past the Read deny. The review reads
-          # its diff and commits through review-pr.
+          # pull request (#2904, OWASP Agentic ASI05).
           #
           # --permission-mode default: the action otherwise runs tag mode in
           # auto mode, where a call no rule covers goes to a classifier and
@@ -879,8 +782,8 @@ jobs:
             --effort high
             --max-turns 140
             --permission-mode default
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(review-pr:*),Bash(review-issues:*),Bash(review-read:*),Bash(review-resolve:*)"
-            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*),Bash(gh pr:*),Bash(gh issue:*),Bash(gh api:*),Read(//proc/**),Read(//sys/**),Read(./.git/**),Bash(git:*)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(review-read:*),Bash(review-resolve:*),Bash(gh issue list:*)"
+            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*)"
 
       # The action prints only `permission_denials_count`, never which tool
       # was refused; the detail lives in an execution log it does not surface

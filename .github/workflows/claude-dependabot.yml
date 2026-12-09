@@ -62,72 +62,6 @@ jobs:
           command -v socat >/dev/null
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid true
 
-      # The review reaches its pull request through review-pr, written here,
-      # from main's copy of this file, into the runner's temp directory,
-      # outside the checkout a pull request controls, rather than through the
-      # gh forms (#2917). gh runs with the App token in its environment, and
-      # its --jq reads the environment (env, $ENV), so no caller's expression
-      # reaches gh unchecked; and gh pr comment takes any PR number, where
-      # review-pr views, diffs and comments on this pull request alone, in
-      # this repository alone, with no --template, --web or --edit-last.
-      # The same command as claude-review.yml's, inline rather than a local
-      # action, since a local action's file would come from the PR's checkout.
-      - name: Install the review's pull request command
-        env:
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          # The command is bound to this pull request: a missing number would
-          # bind it to nothing.
-          case "$PR" in ''|*[!0-9]*) echo "::error::No pull request number ('$PR')."; exit 1 ;; esac
-          bin="$RUNNER_TEMP/review-bin"
-          mkdir -p "$bin"
-          cat > "$bin/review-pr" <<'EOF'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          REPO='@REPO@'
-          PR='@PR@'
-          refuse() { echo "review-pr: $1" >&2; exit 2; }
-          # gh's jq reads the environment (env, $ENV), and gh runs with the App
-          # token in it: an expression is never let near either.
-          jq_ok() { case "$1" in *env*|*ENV*|*input*|*debug*|*stderr*) refuse "that --jq expression is not allowed" ;; esac; }
-          sub="${1:-}"
-          case "$sub" in
-            view|diff|comment) shift ;;
-            *) refuse "usage: review-pr view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
-          esac
-          args=()
-          bodies=0
-          while [ $# -gt 0 ]; do
-            case "$sub:$1" in
-              # The pull request under review may be named; it is the only one.
-              *:"$PR"|*:"#$PR") shift ;;
-              *:[0-9]*|*:"#"[0-9]*|*:http*) refuse "$1 is not #$PR, the pull request under review" ;;
-              *:-R|*:--repo|*:-R*|*:--repo=*) refuse "the repository is $REPO" ;;
-              *:-t|*:--template|*:--template=*) refuse "no --template; read fields with --json and --jq" ;;
-              *:-w|*:--web) refuse "no --web" ;;
-              comment:--edit-last|comment:--delete-last|comment:--create-if-none) refuse "$1 is not allowed: a comment is a new one" ;;
-              view:--json)
-                case "${2:-}" in ''|*[!A-Za-z,]*) refuse "--json takes field names, comma-separated" ;; esac
-                args+=(--json "$2"); shift 2 ;;
-              view:--jq|view:-q) jq_ok "${2:?}"; args+=(--jq "$2"); shift 2 ;;
-              diff:--name-only|diff:--patch) args+=("$1"); shift ;;
-              comment:--body) args+=(--body "${2:?}"); bodies=$((bodies + 1)); shift 2 ;;
-              # No --body-file: gh would read any file it is named, .git/config
-              # and /proc/self/environ among them, past every Read deny, and
-              # the review writes no file to name.
-              *) refuse "$1 is not allowed with $sub" ;;
-            esac
-          done
-          if [ "$sub" = comment ] && [ "$bodies" -ne 1 ]; then
-            refuse "a comment takes one --body TEXT"
-          fi
-          exec gh pr "$sub" "$PR" -R "$REPO" "${args[@]}"
-          EOF
-          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|" "$bin/review-pr"
-          chmod 755 "$bin/review-pr"
-          echo "$bin" >> "$GITHUB_PATH"
-
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
@@ -162,10 +96,10 @@ jobs:
 
             ## Workflow
 
-            1. **Read the diff**: `review-pr diff` — typically `package.json`
+            1. **Read the diff**: `gh pr diff` — typically `package.json`
                + `package-lock.json` only. Anything else is unusual and
                warrants attention.
-            2. **Read the PR body**: `review-pr view --json body` — extract
+            2. **Read the PR body**: `gh pr view --json body` — extract
                version change (from → to), bump type (major/minor/patch),
                and whether release notes mention breaking changes,
                security fixes (CVEs), or peer-dep changes.
@@ -185,9 +119,8 @@ jobs:
 
             ## Output (mandatory)
 
-            Post ONE top-level summary via `review-pr comment --body
-            '<text>'` with a clear verdict, in
-            this exact format (use the headers verbatim):
+            Post ONE top-level summary via `gh pr comment` with a clear
+            verdict, in this exact format (use the headers verbatim):
 
             **Verdict**: SAFE TO MERGE / LIKELY SAFE / SECURITY FIX (merge ASAP) /
             NEEDS CARE — see inline / HOLD OFF — significant rework
@@ -208,15 +141,6 @@ jobs:
             Be terse. No narration of what the PR does — Dependabot
             already says it in the PR body.
 
-            The shell runs only `review-pr`, one call at a time, and it
-            reaches this PR alone, so it takes no PR number other than this
-            one and no `-R`: `review-pr view [--json <fields>] [--jq <expr>]`,
-            `review-pr diff [--name-only|--patch]` and `review-pr comment`.
-            Where the skill names `gh pr view` or `gh pr diff`, use these;
-            its other `gh` commands (`gh pr checks`, `gh api`, `gh pr merge`)
-            are a person's session's and are not given here. Read a file
-            with Read and search with Grep.
-
           # Turn budget sized off observed runs: 6-16 turns for minor bumps.
           # A major bump with a wide usage surface costs more, and running
           # out mid-analysis posts a truncated verdict rather than failing
@@ -228,27 +152,12 @@ jobs:
           # A search goes through the action's Grep tool; the shell's grep and
           # rg are denied, since `rg --pre <command>` runs a command on every
           # file it reads (#2904, OWASP Agentic ASI05).
-          #
-          # The pull request is reached through review-pr (the step above),
-          # never `gh pr`: the gh forms take a --jq that reads the App token
-          # from gh's environment and a PR number that reaches any pull
-          # request. The raw gh forms are denied, so a call to one is refused
-          # even if the permission mode changes (#2917). Read, which Grep and
-          # Glob follow, is denied /proc and /sys, where the session's own
-          # process holds the App token in its environment, and the checkout's
-          # .git. Every git command is denied (`Bash(git:*)`), since some
-          # git reads print a file or the remote's URL past the Read deny.
-          #
-          # --permission-mode default, as in the PR reviewer: tag mode
-          # otherwise runs in auto or acceptEdits, where Edit and Write, which
-          # no rule names, could change the checkout on a PR body's word.
           claude_args: |
             --model claude-opus-5-5
             --effort high
             --max-turns 40
-            --permission-mode default
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(review-pr:*)"
-            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*),Bash(gh pr:*),Bash(gh issue:*),Bash(gh api:*),Read(//proc/**),Read(//sys/**),Read(./.git/**),Bash(git:*)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
+            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*)"
 
       # The action prints only `permission_denials_count`, never which tool
       # was refused; the detail lives in an execution log it does not surface
