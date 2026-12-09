@@ -89,10 +89,16 @@ fi
 
 # The file handed to psql is a migration with its ledger row appended. Removed
 # on the way out however the run ends, including an interrupt mid-migration.
+# Beside it, what psql said on stderr while it re-applied a domain file, read
+# for the error's SQLSTATE (reapply_domain_file).
 TMP_SQL=""
+TMP_ERR=""
 cleanup() {
     if [[ -n "$TMP_SQL" ]]; then
         rm -f "$TMP_SQL"
+    fi
+    if [[ -n "$TMP_ERR" ]]; then
+        rm -f "$TMP_ERR"
     fi
 }
 trap cleanup EXIT
@@ -390,19 +396,76 @@ reapply_domain_files() {
         base="$(basename "$path")"
         [[ "$base" == "$LEGACY_SCHEMA" ]] && continue
         echo -e "${BLUE}--> re-applying ${base}${NC}"
-        TMP_SQL="$(mktemp)"
-        { echo 'BEGIN;'; cat "$path"; printf '\nCOMMIT;\n'; } > "$TMP_SQL"
-        if db_psql -d "$DB" -q -v ON_ERROR_STOP=1 < "$TMP_SQL" > /dev/null; then
-            cleanup
-            reapplied=$((reapplied + 1))
-        else
-            cleanup
-            die "$base failed to re-apply; its transaction was rolled back. A domain file is written to load on a database that holds it (ADR-0227)."
-        fi
+        reapply_domain_file "$path"
+        reapplied=$((reapplied + 1))
     done
     if [[ $reapplied -gt 0 ]]; then
         echo -e "${GREEN}Re-applied $reapplied domain file(s) of db/init/ to '$DB'.${NC}"
     fi
+}
+
+# How many times a domain file's re-apply is tried when it loses a lock race,
+# and the pause before each try after the first, in seconds.
+REAPPLY_ATTEMPTS=3
+REAPPLY_PAUSE=2
+
+# The SQLSTATE of the error a psql run stopped on, read from its stderr; empty
+# when it stopped on none, as when the connection was lost.
+#
+# The script sets VERBOSITY verbose, so every message psql prints from the
+# server leads with its code: "ERROR:  40P01: deadlock detected". The code is
+# read, not the message, since the severity word and the text are in the
+# server's lc_messages. The script also sets client_min_messages to error, so
+# the error the run stopped on is the only coded line: a NOTICE carries a code
+# too (42P07 for every CREATE ... IF NOT EXISTS of a database that holds the
+# file), and would otherwise name the failure of a run that stopped on a
+# message with none. The DETAIL, CONTEXT and LOCATION lines carry none.
+error_sqlstate() {
+    sed -nE 's/^(psql:[^[:space:]]+: )?[^[:space:]]+:  ([0-9A-Z]{5}): .*/\2/p' "$1" | tail -n 1
+}
+
+# Re-apply one domain file in a transaction of its own, and stop the run when
+# it fails.
+#
+# A deadlock (40P01) or a lock timeout (55P03) is retried, up to
+# REAPPLY_ATTEMPTS tries: a backend left running during the migrate reads the
+# tables a domain file re-creates the triggers of, and Postgres ends a cycle
+# between them by rolling one transaction back (#2923). Retrying is safe
+# because the transaction was rolled back whole and the file is written to load
+# on a database that already holds it (ADR-0227). Every other failure is the
+# file's own and stops the run at once.
+reapply_domain_file() {
+    local path="$1" base attempt=1 state why
+    base="$(basename "$path")"
+    TMP_SQL="$(mktemp)"
+    TMP_ERR="$(mktemp)"
+    {
+        printf '%s\n' '\set VERBOSITY verbose' 'SET client_min_messages = error;' 'BEGIN;'
+        cat "$path"
+        printf '\nCOMMIT;\n'
+    } > "$TMP_SQL"
+    while true; do
+        if db_psql -d "$DB" -q -v ON_ERROR_STOP=1 < "$TMP_SQL" > /dev/null 2> "$TMP_ERR"; then
+            cat "$TMP_ERR" >&2
+            cleanup
+            return 0
+        fi
+        cat "$TMP_ERR" >&2
+        state="$(error_sqlstate "$TMP_ERR")"
+        case "$state" in
+            40P01) why="deadlocked with another session" ;;
+            55P03) why="timed out waiting for a lock" ;;
+            *) why="" ;;
+        esac
+        if [[ -n "$why" && $attempt -lt $REAPPLY_ATTEMPTS ]]; then
+            attempt=$((attempt + 1))
+            echo -e "${YELLOW}    $base $why ($state) and was rolled back; retrying, attempt $attempt of $REAPPLY_ATTEMPTS${NC}"
+            sleep "$REAPPLY_PAUSE"
+            continue
+        fi
+        cleanup
+        die "$base failed to re-apply${state:+ ($state)} on attempt $attempt; its transaction was rolled back. A domain file is written to load on a database that holds it (ADR-0227)."
+    done
 }
 
 # The pending migrations, in filename order, each recorded only when psql

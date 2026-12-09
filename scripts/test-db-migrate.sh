@@ -257,7 +257,90 @@ else
 fi
 check_eq "f" "$(q "SELECT to_regclass('public.domain_test_broken') IS NOT NULL")" \
     "and its transaction was rolled back"
-rm "$FIXTURES/004-drop-old-things.sql" "$DOMAIN/10-things.sql" "$DOMAIN/20-broken.sql" "$DOMAIN/01-schema.sql"
+rm "$DOMAIN/20-broken.sql"
+
+echo ""
+echo "a domain file that loses a lock race is retried, and nothing else is"
+# A backend left running during the migrate can deadlock with a re-apply
+# (#2923). Each file counts its own tries on a sequence, which a rolled-back
+# transaction does not take back, and the first raises what Postgres raises on
+# the losing side of a deadlock.
+psql_cmd -d "$TEST_DB" -q -c "CREATE SEQUENCE domain_test_deadlock_tries; CREATE SEQUENCE domain_test_locked_tries; CREATE SEQUENCE domain_test_syntax_tries; CREATE SEQUENCE domain_test_lost_tries" > /dev/null
+cat > "$DOMAIN/30-deadlocks-once.sql" <<'SQL'
+CREATE TABLE IF NOT EXISTS domain_test_after_deadlock (id INTEGER);
+DO $$ BEGIN
+    IF nextval('domain_test_deadlock_tries') = 1 THEN
+        RAISE EXCEPTION 'deadlock detected' USING ERRCODE = 'deadlock_detected';
+    END IF;
+END $$;
+SQL
+out="$(run_migrate apply)" || fail "a domain file that deadlocks once is re-applied on its second try" "$out"
+check_contains "$out" "30-deadlocks-once.sql deadlocked with another session (40P01) and was rolled back; retrying, attempt 2 of 3" \
+    "the retry is printed, naming the file and the try"
+check_eq "2" "$(q "SELECT last_value FROM domain_test_deadlock_tries")" "it was tried twice"
+check_eq "t" "$(q "SELECT to_regclass('public.domain_test_after_deadlock') IS NOT NULL")" \
+    "and its second try committed"
+
+# A lock timeout every time: the tries are bounded, and the run then stops.
+cat > "$DOMAIN/40-always-locked.sql" <<'SQL'
+DO $$ BEGIN
+    PERFORM nextval('domain_test_locked_tries');
+    RAISE EXCEPTION 'canceling statement due to lock timeout' USING ERRCODE = 'lock_not_available';
+END $$;
+SQL
+if out="$(run_migrate apply)"; then
+    fail "a domain file that keeps timing out on a lock stops the run" "it exited 0"
+else
+    check_contains "$out" "40-always-locked.sql failed to re-apply (55P03) on attempt 3" \
+        "a domain file that keeps timing out on a lock stops the run after three tries"
+fi
+check_contains "$out" "40-always-locked.sql timed out waiting for a lock (55P03) and was rolled back; retrying, attempt 3 of 3" \
+    "a lock timeout is retried too"
+check_eq "3" "$(q "SELECT last_value FROM domain_test_locked_tries")" "it was tried three times, no more"
+rm "$DOMAIN/40-always-locked.sql"
+
+cat > "$DOMAIN/50-syntax-error.sql" <<'SQL'
+SELECT nextval('domain_test_syntax_tries');
+SELEC 1;
+SQL
+if out="$(run_migrate apply)"; then
+    fail "a domain file with a syntax error stops the run" "it exited 0"
+else
+    check_contains "$out" "50-syntax-error.sql failed to re-apply (42601) on attempt 1" \
+        "a domain file with a syntax error stops the run on its first try"
+fi
+if [[ "$out" == *"retrying"* ]]; then
+    fail "a syntax error is never retried" "$out"
+else
+    pass "a syntax error is never retried"
+fi
+check_eq "1" "$(q "SELECT last_value FROM domain_test_syntax_tries")" "it was tried once"
+rm "$DOMAIN/50-syntax-error.sql"
+
+# A run that stops on a message with no code, as a lost connection does, is
+# not named by a notice printed before it, even one under a race's code: psql
+# is killed after the notice, so nothing coded follows it.
+cat > "$DOMAIN/60-lost-connection.sql" <<'SQL'
+DO $$ BEGIN
+    PERFORM nextval('domain_test_lost_tries');
+    RAISE NOTICE 'not a deadlock' USING ERRCODE = 'deadlock_detected';
+END $$;
+\! kill -9 $PPID
+SQL
+if out="$(run_migrate apply)"; then
+    fail "a domain file whose connection is lost stops the run" "it exited 0"
+else
+    check_contains "$out" "60-lost-connection.sql failed to re-apply on attempt 1" \
+        "a domain file whose connection is lost stops the run, with no code named"
+fi
+if [[ "$out" == *"retrying"* ]]; then
+    fail "a lost connection is not retried on a notice's code" "$out"
+else
+    pass "a lost connection is not retried on a notice's code"
+fi
+check_eq "1" "$(q "SELECT last_value FROM domain_test_lost_tries")" "it was tried once"
+rm "$FIXTURES/004-drop-old-things.sql" "$DOMAIN/10-things.sql" "$DOMAIN/30-deadlocks-once.sql" \
+    "$DOMAIN/60-lost-connection.sql" "$DOMAIN/01-schema.sql"
 
 echo ""
 echo "a migration that fails is not recorded"
