@@ -61,13 +61,6 @@ type Candidate = NonNullable<ReviewQueueItem['component_items']>[number];
 type Answer = AnswerComponentItemsBody['answers'][number]['answer'];
 type Judgement = ComponentItemSuggestions['suggestions'][number];
 
-/**
- * Re-exported only for `MergeProposalsCard`, which still imports the bar from
- * here; the bar is `JevReading.tsx`'s, and this line goes once that card reads
- * its suggestion through `JevReading` as well.
- */
-export { JEV_SURE } from './JevReading';
-
 /** Where the sticky map stands, and the room a row's control keeps above it: the map's offset, its height and a gap. */
 const MAP_TOP = 8;
 const MAP_ROOM = MAP_TOP + MAP_HEIGHT + 16;
