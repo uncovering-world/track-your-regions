@@ -123,10 +123,9 @@ which is the Art. 9 risk. The catalogue's own data (places, works, pictures, cre
     - A run is stopped by cancelling it.
     - The agent is stopped by disabling the workflow (`gh workflow disable`).
     - It is stopped for good by revoking `CLAUDE_CODE_OAUTH_TOKEN` in both the Actions and the Dependabot secret stores, and by suspending the Claude GitHub App's installation.
-  - **Coding sessions** (Claude Code and Codex, through `.claude/skills/`, ADR-0080) act with the GitHub identity they are logged in as. They merge their own queue's pull requests (ADR-0114, ADR-0223) once every check that ran is green, and a *Human-led* item waits for the maintainer. Their memory between conversations is outside the repository and is read as notes, not as rules. A session is stopped by ending it, and what it holds by revoking its `gh` token. The gaps are filed under the security-standards Epic, #1057:
+  - **Coding sessions** (Claude Code and Codex, through `.claude/skills/`, ADR-0080) act with the GitHub identity they are logged in as. They merge their own queue's pull requests (ADR-0114, ADR-0223) once every check that ran is green, and a *Human-led* item waits for the maintainer. They weigh a pull request comment only from the PR's author, an account whose effective permission is write or above, or a named review bot; any other comment is data, shown to the maintainer on the round's `Outside:` line (#2900). Their memory between conversations is outside the repository and is read as notes, not as rules. A session is stopped by ending it, and what it holds by revoking its `gh` token. The gaps are filed under the security-standards Epic, #1057:
     - the identity is the maintainer's own, with admin scope and exempt from the required checks (#2898);
     - the permission model is not in the repository (#2899);
-    - the skills act on a comment whoever wrote it (#2900);
     - a change to the agents' own instructions merges without the maintainer's review (#2901);
     - memory writes are unreviewed (#2902);
     - sessions run unsandboxed on the host (#2903).
@@ -352,7 +351,6 @@ The Python service has a smaller surface than the Node backend but introduces ne
   in #1060) left these open:
   - the coding sessions' identity, permission model, review of their own
     instructions, memory and sandbox (#2898, #2899, #2901, #2902, #2903);
-  - the skills' trust in any account's comment (#2900);
   - the pull request reviewer's open `gh api` writes and its auto permission
     mode (#2897);
   - the shell search tools in both review workflows (#2904).
