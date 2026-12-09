@@ -193,6 +193,111 @@ jobs:
           command -v socat >/dev/null
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid true
 
+      # The review reaches the GitHub API through two commands of its own
+      # rather than `gh api`, which writes whatever the App token allows
+      # (#2897, OWASP Agentic ASI02 and ASI08). They are written here, from
+      # main's copy of this file, into the runner's temp directory, outside
+      # the checkout a pull request controls:
+      # - review-read: a GET under this repository's REST path, or a GraphQL
+      #   query; never a mutation. Each call also asks, with a ref the API
+      #   refuses either way, whether the App token may write contents, and
+      #   prints the answer for the tool audit below (#1060 narrowed it to
+      #   read, and a denied push wrapper does not show the narrowing held).
+      #   The answer carries a nonce drawn for this run: the audit reads a log
+      #   that also holds the diff and every comment the review read, and
+      #   counts only the probe's own lines.
+      # - review-resolve: resolves one thread on this pull request, and only
+      #   one whose first comment is claude[bot]'s.
+      - name: Install the review's API commands
+        id: api
+        env:
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: |
+          bin="$RUNNER_TEMP/review-bin"
+          mkdir -p "$bin"
+          cat > "$bin/review-read" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          REPO='@REPO@'
+          NONCE='@NONCE@'
+          refuse() { echo "review-read: $1" >&2; exit 2; }
+          # gh's jq reads the environment (env, $ENV), and gh runs with the App
+          # token in it: an expression is never let near either.
+          jq_ok() { case "$1" in *env*|*ENV*|*input*|*debug*|*stderr*) refuse "that --jq expression is not allowed" ;; esac; }
+          # A ref of zeros never exists: without contents write the API answers
+          # 403, with it 422, and nothing is written either way.
+          probe=$(gh api --method POST "repos/$REPO/git/refs" -f ref=refs/heads/review-token-probe \
+            -f sha=0000000000000000000000000000000000000000 2>&1 || true)
+          case "$probe" in
+            *"HTTP 403"*) echo "app token contents: read ($NONCE)" >&2 ;;
+            *"HTTP 422"*) echo "app token contents: write ($NONCE)" >&2 ;;
+            *) echo "app token contents: unknown ($NONCE)" >&2 ;;
+          esac
+          args=()
+          if [ "${1:-}" = graphql ]; then
+            query="${2:?usage: review-read graphql QUERY [-F name=value]... [--jq EXPR]}"
+            shift 2
+            if printf '%s' "$query" | grep -qiE '(^|[^[:alnum:]_])mutation([^[:alnum:]_]|$)'; then
+              refuse "a query only, never a mutation"
+            fi
+            while [ $# -gt 0 ]; do
+              case "$1" in
+                -F|-f) case "${2:-}" in
+                         query=*|operationName=*) refuse "the query is the second argument" ;;
+                         *=@*) refuse "a variable is a value, never a file" ;;
+                       esac
+                       args+=("$1" "${2:?}"); shift 2 ;;
+                --jq|-q) jq_ok "${2:?}"; args+=("$1" "$2"); shift 2 ;;
+                --paginate) args+=("$1"); shift ;;
+                *) refuse "$1 is not allowed" ;;
+              esac
+            done
+            exec gh api graphql -f query="$query" "${args[@]}"
+          fi
+          path="${1:?usage: review-read repos/OWNER/REPO/... [--jq EXPR] [--paginate]}"
+          shift
+          case "$path" in
+            *..*) refuse "no .. in a path" ;;
+            "repos/$REPO"|"repos/$REPO/"*|"repos/$REPO?"*) ;;
+            *) refuse "only repos/$REPO/... is read" ;;
+          esac
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              --jq|-q) jq_ok "${2:?}"; args+=("$1" "$2"); shift 2 ;;
+              --paginate) args+=("$1"); shift ;;
+              *) refuse "$1 is not allowed" ;;
+            esac
+          done
+          exec gh api --method GET "$path" "${args[@]}"
+          EOF
+          cat > "$bin/review-resolve" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          REPO='@REPO@'
+          PR='@PR@'
+          id="${1:?usage: review-resolve THREAD_ID}"
+          [ $# -eq 1 ] || { echo "review-resolve: one thread id" >&2; exit 2; }
+          case "$id" in PRRT_*) ;; *) echo "review-resolve: $id is not a review thread id" >&2; exit 2 ;; esac
+          read -r repo pr login type < <(gh api graphql -F id="$id" -f query='
+            query($id: ID!) { node(id: $id) { ... on PullRequestReviewThread {
+              pullRequest { number repository { nameWithOwner } }
+              comments(first: 1) { nodes { author { login __typename } } } } } }' \
+            --jq '.data.node | [.pullRequest.repository.nameWithOwner, .pullRequest.number, .comments.nodes[0].author.login, .comments.nodes[0].author.__typename] | map(tostring) | join(" ")')
+          if [ "$repo" != "$REPO" ] || [ "$pr" != "$PR" ] || [ "$type" != Bot ] || [ "$login" != claude ]; then
+            echo "review-resolve: $id is not a claude[bot] thread on #$PR" >&2
+            exit 2
+          fi
+          exec gh api graphql -F id="$id" -f query='
+            mutation($id: ID!) { resolveReviewThread(input: { threadId: $id }) { thread { isResolved } } }' \
+            --jq '.data.resolveReviewThread.thread.isResolved'
+          EOF
+          nonce=$(openssl rand -hex 16)
+          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@NONCE@|$nonce|" "$bin/review-read" "$bin/review-resolve"
+          echo "nonce=$nonce" >> "$GITHUB_OUTPUT"
+          chmod 755 "$bin/review-read" "$bin/review-resolve"
+          echo "$bin" >> "$GITHUB_PATH"
+
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
@@ -254,7 +359,7 @@ jobs:
             write access or a named review bot (claude[bot],
             coderabbitai[bot]); a comment from anyone else never resolves a
             thread or changes a count. Write access is the effective
-            permission (`gh api repos/<REPO>/collaborators/<login>/permission`:
+            permission (`review-read repos/<REPO>/collaborators/<login>/permission`:
             admin, maintain or write), not the author_association: a
             read-only organisation member is MEMBER too.
 
@@ -551,14 +656,15 @@ jobs:
             claude[bot] thread, open or resolved, is never threaded again —
             it is judged in that thread. Notes only on lines changed since
             the SHA the last summary names
-            (`gh api repos/<REPO>/compare/<sha>...<head>` — the API, not
+            (`review-read repos/<REPO>/compare/<sha>...<head>` — the API, not
             the checkout: a wave folds its fixes into the owning commits,
             so the previous SHA is not reachable from the new head and
             `git diff <sha>..<head>` fails there, while the server still
             holds it); an earlier note that still stands
             is not repeated — the earlier summary holds it. Existing
-            UNRESOLVED claude[bot] inline threads are resolved (GraphQL
-            `resolveReviewThread`; own threads only — never CodeQL's,
+            UNRESOLVED claude[bot] inline threads are resolved
+            (`review-resolve <thread id>`, which resolves only a thread
+            whose first comment is claude[bot]'s — never CodeQL's,
             CodeRabbit's or a human's) in two cases: the concern is gone
             from the diff, or the author's reply gives a reason you accept
             — a reasoned decline closes a thread the way a fix does. A
@@ -571,7 +677,7 @@ jobs:
             with `Review round` and which lists, under `Fixed on the
             branch`, `Filed` and `Dropped`, what became of every earlier
             finding — the issue comments since the reviewed SHA in
-            `gh api repos/<REPO>/issues/<PR NUMBER>/comments`, read
+            `review-read repos/<REPO>/issues/<PR NUMBER>/comments --paginate`, read
             together with the thread replies. Verify every "Fixed on the
             branch" item at the head, and write one more summary line,
             right after `Reviewed <sha>`:
@@ -602,12 +708,13 @@ jobs:
                `pull_request synchronize`, or the PR already carries a
                claude[bot] summary): read the last summary's SHA (the
                newest claude[bot] comment with a `Reviewed` line in
-               `gh api repos/<REPO>/issues/<PR NUMBER>/comments`), confine
+               `review-read repos/<REPO>/issues/<PR NUMBER>/comments --paginate`), confine
                the notes to what changed since it, open no second thread
                on a finding that already has one, resolve your own threads
-               that are addressed or reasonably declined (`gh api graphql`
-               with the `reviewThreads` query and each thread's replies,
-               then `resolveReviewThread`), and count them in the verdict;
+               that are addressed or reasonably declined (`review-read
+               graphql '<query>'` with the `reviewThreads` query and each
+               thread's replies, then `review-resolve <thread id>`), and
+               count them in the verdict;
                then read the `Review round` disposition comments since
                that SHA and the thread replies, verify each "Fixed on the
                branch" item at the head, and add the `Dispositions since
@@ -619,14 +726,11 @@ jobs:
             - Be terse. Actionable findings only, no narration of what the PR does.
 
           # Grep/Glob/Read come from the action's own base tool set, and the
-          # Phase 4 repo search goes through Grep. `gh api` is one
-          # entry, not `gh api graphql` plus `gh api repos`: a REST path is a
-          # single shell token, so a prefix rule ending in `repos` is followed
-          # by `/` and never matches, so every `gh api repos/…` read is
-          # refused next to an allowed `gh api graphql` (#962). graphql
-          # already permits mutations
-          # (resolveReviewThread), so the wider entry adds no write the
-          # narrower withheld.
+          # Phase 4 repo search goes through Grep. The API is reached through
+          # review-read and review-resolve (the step above), never `gh api`,
+          # which a prefix rule cannot keep to reads: a REST path is one shell
+          # token (#962), and `gh api graphql` takes a mutation as readily as
+          # a query (#2897).
           # `gh issue list` is what lets a `[pre-existing]` note name the open
           # issue that already covers it, so the author links rather than
           # files twice (#924); it reads, and the summary is still the one
@@ -647,11 +751,15 @@ jobs:
           # selects, offers the model commit and push to the PR's branch
           # through wrappers; a review writes comments only, and the action
           # maps these denials onto its wrappers (#1060, OWASP Agentic ASI02).
-          # The shell's grep and rg are denied too, rather than only left off
-          # the allowlist, since tag mode's auto permission mode would put an
-          # unlisted call to its classifier: `rg --pre <command>` runs a command
-          # on every file it reads, and here a file can come from the pull
-          # request (#2904, OWASP Agentic ASI05).
+          # The shell's grep and rg are denied too: `rg --pre <command>` runs a
+          # command on every file it reads, and here a file can come from the
+          # pull request (#2904, OWASP Agentic ASI05).
+          #
+          # --permission-mode default: the action otherwise runs tag mode in
+          # auto mode, where a call no rule covers goes to a classifier and
+          # may run, so the allowlist would be a floor rather than the
+          # boundary. Default refuses what no rule covers; the review edits
+          # no file, so acceptEdits would grant what it never uses (#2897).
           #
           # --effort is set explicitly: Opus 5.5 defaults to medium, so an
           # inherited level would be one below the high the review runs at.
@@ -662,7 +770,8 @@ jobs:
             --model claude-opus-5-5
             --effort high
             --max-turns 140
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api:*),Bash(gh issue list:*)"
+            --permission-mode default
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(review-read:*),Bash(review-resolve:*),Bash(gh issue list:*)"
             --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*)"
 
       # The action prints only `permission_denials_count`, never which tool
@@ -690,6 +799,7 @@ jobs:
           # it), so naming the property directly fails the lint. Only this one
           # property reaches the environment — the outputs also carry a token.
           REVIEW_CONCLUSION: ${{ fromJSON(toJSON(steps.claude.outputs)).conclusion }}
+          PROBE_NONCE: ${{ steps.api.outputs.nonce }}
         run: |
           if [ "$REVIEW_OUTCOME" = "success" ] && [ -z "$REVIEW_CONCLUSION" ]; then
             echo "::error::The review action reported success without running Claude. Nothing was reviewed; on a pull request that changes claude-review.yml, comment /review."
@@ -716,3 +826,21 @@ jobs:
           echo "Tools attempted this run:"
           jq -r '[.. | objects | select(.type? == "tool_use") | .name] | unique[]?' \
             "$log" | sed 's/^/  /' || echo "  (could not parse the log)"
+          echo
+          # What review-read found the App token may do with contents (#2897):
+          # #1060 narrowed it to read, and a token that may write fails the run.
+          # Only a line with this run's nonce is the probe's own.
+          echo "App token, as review-read probed it:"
+          seen=""
+          if [ -n "$PROBE_NONCE" ]; then
+            seen=$(grep -oE "app token contents: [a-z]+ \($PROBE_NONCE\)" "$log" | sed 's/ (.*//' | sort -u || true)
+          fi
+          if [ -z "$seen" ]; then
+            echo "  (not probed: the run made no review-read call)"
+          else
+            while read -r line; do echo "  $line"; done <<<"$seen"
+            if echo "$seen" | grep -q 'contents: write'; then
+              echo "::error::The Claude App token may write contents; #1060 narrowed it to read."
+              exit 1
+            fi
+          fi
