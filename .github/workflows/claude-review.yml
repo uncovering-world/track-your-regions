@@ -226,10 +226,12 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          TRIGGER: ${{ github.event_name }} ${{ github.event.action }}
         run: |
           # Every command is bound to this pull request: a missing number
           # would bind it to nothing.
           case "$PR" in ''|*[!0-9]*) echo "::error::No pull request number ('$PR')."; exit 1 ;; esac
+          case "$TRIGGER" in *[!a-z_\ ]*) echo "::error::Unexpected trigger ('$TRIGGER')."; exit 1 ;; esac
           bin="$RUNNER_TEMP/review-bin"
           mkdir -p "$bin"
           cat > "$bin/review-read" <<'EOF'
@@ -314,14 +316,19 @@ jobs:
           set -euo pipefail
           REPO='@REPO@'
           PR='@PR@'
+          TRIGGER='@TRIGGER@'
           refuse() { echo "review-pr: $1" >&2; exit 2; }
           # gh's jq reads the environment (env, $ENV), and gh runs with the App
           # token in it: an expression is never let near either.
           jq_ok() { case "$1" in *env*|*ENV*|*input*|*debug*|*stderr*) refuse "that --jq expression is not allowed" ;; esac; }
           sub="${1:-}"
           case "$sub" in
+            # What the prompt would otherwise hold as expressions: GitHub reads
+            # a prompt with one as a single expression, capped at 21,000 chars.
+            context) [ $# -eq 1 ] || refuse "context takes no argument"
+                     printf 'REPO: %s\nPR NUMBER: %s\nTRIGGER: %s\n' "$REPO" "$PR" "$TRIGGER"; exit 0 ;;
             view|diff|comment) shift ;;
-            *) refuse "usage: review-pr view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
+            *) refuse "usage: review-pr context | view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
           esac
           args=()
           bodies=0
@@ -366,7 +373,7 @@ jobs:
           exec gh issue list -R "$REPO" --state open --search "$1" --json number,title --limit 500
           EOF
           nonce=$(openssl rand -hex 16)
-          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@NONCE@|$nonce|" \
+          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@NONCE@|$nonce|; s|@TRIGGER@|$TRIGGER|" \
             "$bin/review-read" "$bin/review-resolve" "$bin/review-pr" "$bin/review-issues"
           echo "nonce=$nonce" >> "$GITHUB_OUTPUT"
           chmod 755 "$bin/review-read" "$bin/review-resolve" "$bin/review-pr" "$bin/review-issues"
@@ -414,10 +421,14 @@ jobs:
           # comment `review-pr comment` posts, which blocks nothing (#796). Per docs/capabilities-and-
           # limitations.md the action itself updates only its tracking
           # comment; the summary is a second comment, posted by the CLI.
+          #
+          # The prompt holds no `${{ }}` expression: GitHub evaluates a string
+          # that holds one as a single expression, capped at 21,000 characters,
+          # and refuses the whole file past it (#2924). What it would carry,
+          # REPO, PR NUMBER and TRIGGER, comes from `review-pr context`.
           prompt: |
-            REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
-            TRIGGER: ${{ github.event_name }} ${{ github.event.action }}
+            First run `review-pr context`. It prints REPO, PR NUMBER and
+            TRIGGER, which the rest of this prompt names.
 
             You are reviewing this PR. Project conventions live in CLAUDE.md
             (already in your context). The structure below mirrors
@@ -802,6 +813,7 @@ jobs:
               call: `review-pr`, `review-issues`, `review-read` and
               `review-resolve`. `review-pr` reaches this PR alone, so it takes
               no PR number other than this one and no `-R`:
+              `review-pr context`,
               `review-pr view [--json <fields>] [--jq <expr>]`,
               `review-pr diff [--name-only|--patch]` and
               `review-pr comment --body '<text>'`. `review-issues

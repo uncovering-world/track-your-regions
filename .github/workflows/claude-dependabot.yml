@@ -76,10 +76,12 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          TRIGGER: ${{ github.event_name }} ${{ github.event.action }}
         run: |
           # The command is bound to this pull request: a missing number would
           # bind it to nothing.
           case "$PR" in ''|*[!0-9]*) echo "::error::No pull request number ('$PR')."; exit 1 ;; esac
+          case "$TRIGGER" in *[!a-z_\ ]*) echo "::error::Unexpected trigger ('$TRIGGER')."; exit 1 ;; esac
           bin="$RUNNER_TEMP/review-bin"
           mkdir -p "$bin"
           cat > "$bin/review-pr" <<'EOF'
@@ -87,14 +89,19 @@ jobs:
           set -euo pipefail
           REPO='@REPO@'
           PR='@PR@'
+          TRIGGER='@TRIGGER@'
           refuse() { echo "review-pr: $1" >&2; exit 2; }
           # gh's jq reads the environment (env, $ENV), and gh runs with the App
           # token in it: an expression is never let near either.
           jq_ok() { case "$1" in *env*|*ENV*|*input*|*debug*|*stderr*) refuse "that --jq expression is not allowed" ;; esac; }
           sub="${1:-}"
           case "$sub" in
+            # What the prompt would otherwise hold as expressions: GitHub reads
+            # a prompt with one as a single expression, capped at 21,000 chars.
+            context) [ $# -eq 1 ] || refuse "context takes no argument"
+                     printf 'REPO: %s\nPR NUMBER: %s\nTRIGGER: %s\n' "$REPO" "$PR" "$TRIGGER"; exit 0 ;;
             view|diff|comment) shift ;;
-            *) refuse "usage: review-pr view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
+            *) refuse "usage: review-pr context | view [--json FIELDS] [--jq EXPR] | diff [--name-only|--patch] | comment --body TEXT" ;;
           esac
           args=()
           bodies=0
@@ -124,7 +131,7 @@ jobs:
           fi
           exec gh pr "$sub" "$PR" -R "$REPO" "${args[@]}"
           EOF
-          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|" "$bin/review-pr"
+          sed -i "s|@REPO@|$REPO|; s|@PR@|$PR|; s|@TRIGGER@|$TRIGGER|" "$bin/review-pr"
           chmod 755 "$bin/review-pr"
           echo "$bin" >> "$GITHUB_PATH"
 
