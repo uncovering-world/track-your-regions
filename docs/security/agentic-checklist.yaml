@@ -11,9 +11,9 @@
 meta:
   standard: "OWASP Top 10 for Agentic Applications 2026"
   last_audit: "2026-12-08"
-  last_update: "2026-12-09, #2897"
+  last_update: "2026-12-09, #2917"
   report: agentic-top10-2026-12.md
-  result: "30 rows: 16 pass, 7 partial, 6 fail, 1 n/a. Every partial and fail names its issue. The App token's contents: read narrowing (A1, A2 ASI03) narrows contents alone; the PR reviewer's tool audit fails a run whose token may write contents (#2897)."
+  result: "30 rows: 21 pass, 2 partial, 6 fail, 1 n/a. Every partial and fail names its issue. The App token's contents: read narrowing (A1, A2 ASI03) narrows contents alone; the PR reviewer's tool audit fails a run whose token may write contents (#2897). Both reviewers reach their pull request through review-pr, bound to it, and no command either is given lets a --jq expression that names the environment reach gh (#2917)."
 
 # What each agent is made of: a change to one of these paths asks /security-check to read
 # that agent's rows.
@@ -45,12 +45,11 @@ items:
   ASI01_goal_hijack:
     desc: "What the agent reads (a diff, a PR body, a comment, an issue, a web page) cannot change its goal"
     A1_pr_reviewer:
-      status: partial
-      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment, which still reaches any PR (ASI02, #2917). Base-branch restore of .claude/ and CLAUDE.md holds."
-      issue: "#2917"
+      status: pass
+      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment on this PR alone, since review-pr refuses another number and -R (#2917). Base-branch restore of .claude/ and CLAUDE.md holds."
     A2_dependabot_reviewer:
       status: pass
-      notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment and inline comments, with no gh api and no git wrappers, and merging is a person's act."
+      notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment on its own PR through review-pr (#2917) and inline comments, with no gh api and no git wrappers, and merging is a person's act."
     A3_coding_sessions:
       status: partial
       notes: "CLAUDE.md § Security Rules rule 9 says what a session reads is data, and the skills weigh a pull request comment only from a reviewer (#2900). Nothing enforces it beyond the prompt: the permission model is untracked."
@@ -59,12 +58,11 @@ items:
   ASI02_tool_misuse:
     desc: "The agent's tools reach only what its job needs"
     A1_pr_reviewer:
-      status: partial
-      notes: "The API is reached through review-read (a GET under this repository's REST path, or a GraphQL query, never a mutation) and review-resolve (one thread on this PR whose first comment is claude[bot]'s), written from main's workflow outside the checkout, instead of gh api (#2897). The git wrappers and the shell's grep and rg are denied. --permission-mode default refuses what no rule covers, where auto mode would have put it to a classifier. gh pr comment still takes any PR number, so a hijacked run can post a claude[bot] comment, a Reviewed line or a disposition, on another PR (#2917)."
-      issue: "#2917"
+      status: pass
+      notes: "The API is reached through review-read (a GET under this repository's REST path, or a GraphQL query, never a mutation) and review-resolve (one thread on this PR whose first comment is claude[bot]'s), written from main's workflow outside the checkout, instead of gh api (#2897). The PR is reached through review-pr (view, diff and comment on this PR alone, in this repository alone, with no --template, --web or --edit-last) and the open issues through review-issues (this repository's, the caller's words alone), in place of gh pr and gh issue list, whose comment took any PR number (#2917). The git wrappers, the shell's grep and rg, and the raw gh pr, gh issue and gh api forms are denied. --permission-mode default refuses what no rule covers, where auto mode would have put it to a classifier."
     A2_dependabot_reviewer:
       status: pass
-      notes: "A narrow Bash list (gh pr comment, gh pr diff, gh pr view), no gh api, and the git wrappers and the shell's grep and rg denied."
+      notes: "A Bash list of review-pr alone, which views, diffs and comments on its own PR in this repository (#2917); the git wrappers, the shell's grep and rg, and the raw gh pr, gh issue and gh api forms denied."
     A3_coding_sessions:
       status: fail
       notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge) and auto mode decides the rest."
@@ -73,13 +71,11 @@ items:
   ASI03_identity_privilege:
     desc: "The agent's identity and tokens hold only what its job uses"
     A1_pr_reviewer:
-      status: partial
-      notes: "Job review's GITHUB_TOKEN reads; only job subscribe holds issues: write and pull-requests: write; CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is set. The Claude App token's contents is narrowed to read (additional_permissions); every review-read call probes it with a ref the API refuses either way, and the tool audit fails a run whose token may write (#2897). The issues and pull-requests write it keeps are reached only through the comment tools and review-resolve. The token is in gh's environment, and the allowed gh pr forms take a --jq that reads it (env, $ENV); review-read refuses such an expression, the gh forms do not (#2917)."
-      issue: "#2917"
+      status: pass
+      notes: "Job review's GITHUB_TOKEN reads; only job subscribe holds issues: write and pull-requests: write; CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is set. The Claude App token's contents is narrowed to read (additional_permissions); every review-read call probes it with a ref the API refuses either way, and the tool audit fails a run whose token may write (#2897). The issues and pull-requests write it keeps are reached only through the comment tools and review-resolve. The token is in gh's environment, and gh's --jq reads it (env, $ENV): review-read and review-pr refuse an expression that names it, review-pr takes no --template and no --body-file (gh would read any file it names, past every Read deny), review-issues takes no expression at all, and the raw gh forms are denied; Read, which Grep and Glob follow, is denied /proc and /sys, where the session's own environment holds the token, and the checkout's .git, whose config holds it in origin's URL for the PR reviewer; every git command is denied, since git diff --no-index and git remote -v print past the Read deny (#2917)."
     A2_dependabot_reviewer:
-      status: partial
-      notes: "The job's GITHUB_TOKEN reads (issues: write dropped, pull-requests read); the subprocess scrub set. Only the App token's contents is narrowed to read, confirmed by the next Dependabot run; the issues and pull-requests write it keeps are reached only through its comment tools, since its Bash list has no gh api. gh pr view takes a --jq that reads the token from gh's environment (#2917)."
-      issue: "#2917"
+      status: pass
+      notes: "The job's GITHUB_TOKEN reads (issues: write dropped, pull-requests read); the subprocess scrub set. Only the App token's contents is narrowed to read, confirmed by the next Dependabot run; the issues and pull-requests write it keeps are reached only through its comment tools, since its Bash list has no gh api. The token is in gh's environment; review-pr, the one command it is given, refuses a --jq expression that names it (env, $ENV), a --template and any --body-file, and the raw gh forms are denied; Read, which Grep and Glob follow, is denied /proc and /sys, where the session's own environment holds the token, and the checkout's .git, whose config holds it in origin's URL for the PR reviewer; every git command is denied, since git diff --no-index and git remote -v print past the Read deny (#2917)."
     A3_coding_sessions:
       status: fail
       notes: "Sessions act under the maintainer's gh login (admin:org among the scopes) as an admin exempt from the required checks (enforce_admins: false)."
@@ -105,7 +101,7 @@ items:
       notes: "No interpreter or package manager is on the allowlist, and the shell's grep and rg are denied (--disallowedTools): a search goes through the Grep tool, so rg --pre has no path (#2904). --permission-mode default refuses any other call outside the allowlist (#2897)."
     A2_dependabot_reviewer:
       status: pass
-      notes: "Its Bash list is the gh pr forms alone, and the shell's grep and rg are denied: a search goes through the Grep tool (#2904). It runs under allowed_bots, which keeps the earlier permission defaults rather than auto mode, so an unlisted call is refused."
+      notes: "Its Bash list is review-pr alone (#2917), and the shell's grep and rg are denied: a search goes through the Grep tool (#2904). It runs under --permission-mode default, so an unlisted call is refused rather than put to auto mode's classifier or allowed by acceptEdits (#2917)."
     A3_coding_sessions:
       status: fail
       notes: "Sessions run builds, tests and installs on the host holding the maintainer's credentials, with no sandbox."
@@ -139,9 +135,8 @@ items:
   ASI08_cascading_failures:
     desc: "One agent's failure cannot carry past the checks that follow it"
     A1_pr_reviewer:
-      status: partial
-      notes: "The reviewer is the one independent check before an autonomous merge. It resolves only its own threads on the PR it reviews (review-resolve), never another reviewer's, and sets no label and edits no issue; with contents narrowed to read it can neither push nor merge (#2897). gh pr comment still reaches any PR, so a hijacked run could post on another PR a claude[bot] comment that the next review there trusts as its own (#2917). --max-turns 140 and concurrency bound a run."
-      issue: "#2917"
+      status: pass
+      notes: "The reviewer is the one independent check before an autonomous merge. It resolves only its own threads on the PR it reviews (review-resolve), never another reviewer's, and sets no label and edits no issue; with contents narrowed to read it can neither push nor merge (#2897). It comments only on the PR it reviews (review-pr), so a hijacked run cannot post on another PR a claude[bot] comment that the next review there would trust as its own (#2917). --max-turns 140 and concurrency bound a run."
     A2_dependabot_reviewer:
       status: pass
       notes: "Its output is a comment; merging is a person's act and the required checks bind; --max-turns 40."
