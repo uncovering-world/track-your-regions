@@ -11,9 +11,9 @@
 meta:
   standard: "OWASP Top 10 for Agentic Applications 2026"
   last_audit: "2026-12-08"
-  last_update: "2026-12-09, #2900"
+  last_update: "2026-12-09, #2904"
   report: agentic-top10-2026-12.md
-  result: "30 rows: 15 pass, 8 partial, 6 fail, 1 n/a. Every partial and fail names its issue (#2897 to #2904). The App token's contents: read narrowing (A1, A2 ASI03) is confirmed only by the first review run after #1060's merge; it narrows contents alone."
+  result: "30 rows: 16 pass, 7 partial, 6 fail, 1 n/a. Every partial and fail names its issue. The App token's contents: read narrowing (A1, A2 ASI03) is confirmed only by the first review run after #1060's merge; it narrows contents alone."
 
 # What each agent is made of: a change to one of these paths asks /security-check to read
 # that agent's rows.
@@ -64,7 +64,7 @@ items:
       issue: "#2897"
     A2_dependabot_reviewer:
       status: pass
-      notes: "A narrow Bash list (gh pr comment, gh pr diff, gh pr view, grep, rg), no gh api, and the git wrappers denied."
+      notes: "A narrow Bash list (gh pr comment, gh pr diff, gh pr view), no gh api, and the git wrappers and the shell's grep and rg denied."
     A3_coding_sessions:
       status: fail
       notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge) and auto mode decides the rest."
@@ -101,12 +101,11 @@ items:
     desc: "The agent cannot run code the content it reads supplies"
     A1_pr_reviewer:
       status: partial
-      notes: "No interpreter or package manager is on the allowlist. Bash(rg:*) permits rg --pre <command>, and whether Claude Code refuses it under an explicit allow rule is unverified (#2904). Under auto mode (ASI02) a call outside the allowlist is decided by the classifier, not refused (#2897)."
-      issue: "#2904, #2897"
+      notes: "No interpreter or package manager is on the allowlist, and the shell's grep and rg are denied (--disallowedTools): a search goes through the Grep tool, so rg --pre has no path (#2904). Under auto mode (ASI02) any other call outside the allowlist is decided by the classifier, not refused."
+      issue: "#2897"
     A2_dependabot_reviewer:
-      status: partial
-      notes: "The same Bash(rg:*)."
-      issue: "#2904"
+      status: pass
+      notes: "Its Bash list is the gh pr forms alone, and the shell's grep and rg are denied: a search goes through the Grep tool (#2904). It runs under allowed_bots, which keeps the earlier permission defaults rather than auto mode, so an unlisted call is refused."
     A3_coding_sessions:
       status: fail
       notes: "Sessions run builds, tests and installs on the host holding the maintainer's credentials, with no sandbox."

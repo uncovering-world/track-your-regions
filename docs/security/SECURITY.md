@@ -353,7 +353,6 @@ The Python service has a smaller surface than the Node backend but introduces ne
     instructions, memory and sandbox (#2898, #2899, #2901, #2902, #2903);
   - the pull request reviewer's open `gh api` writes and its auto permission
     mode (#2897);
-  - the shell search tools in both review workflows (#2904).
 - **Semgrep reads source files only.** `.semgrepignore` excludes `*.yaml`,
   `*.yml`, `*.json`, `*.sql` and `*.md`, so `p/secrets` never reads
   `docker-compose.yml`, `martin/config.yaml`, the workflows or any
