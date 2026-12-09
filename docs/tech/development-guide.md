@@ -46,6 +46,7 @@ Exceptions: files with dense, non-decomposable JSX can exceed the ~500 target if
 | User-facing behavior (UI, workflows, inputs) | `docs/vision/vision.md` — describe what users/curators/admins see or do |
 | New/changed API endpoints, auth flows, input surfaces | `docs/security/SECURITY.md` and/or `docs/security/asvs-checklist.yaml` |
 | A workflow that runs a model, `CLAUDE.md`, a skill (what an agent is made of) | the agent's rows in `docs/security/agentic-checklist.yaml` (ADR-0249) |
+| A call the product makes to a language model: a new one, or its prompt, tools, parser or where its answer goes | its row in `docs/security/llm-threat-model.md` and its surface's rows in `docs/security/llm-checklist.yaml` (#1059) |
 | A PR that carries a local plan merges | File what the plan holds and the branch did not build as issues, then delete or archive `docs/local/plans/<N>-*.md` (`docs/README.md` § Where things live) |
 | New tech doc | Add it to `docs/README.md` index table |
 | A line pointer, a count of places or a tally in living prose | Replace it with the symbol, the names or the class (§ What a living document may not say, below) |
