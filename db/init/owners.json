@@ -504,7 +504,7 @@
   },
   {
    "function": "place_countries",
-   "does": "answers the countries a place is in, read from its placement in the base-layer world view, and writes nothing",
+   "does": "answers the countries a place is in, by the GADM country code of the base-layer divisions it is placed in, each named after its country's division, and writes nothing",
    "called_by": [
     "the backend readers that send a place's countries (backend/src/controllers/experience/kindSuggestions.ts and the other suggestion readers)"
    ]

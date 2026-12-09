@@ -6423,6 +6423,14 @@ END $$;
 -- The new columns of today's tables (264) -------------------------------------
 
 ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS gadm_country character(3);
+-- The GADM country a division belongs to (GID_0: ISO 3166-1 alpha-3, or GADM's own code for a unit
+-- ISO does not list, XKO for Kosovo, XCA for the Caspian Sea), on the country's division and every
+-- one under it, never on a continent or on a state's group of territories: Australia's root carries
+-- AUS, Greenland GRL and the Denmark above it in North America none (#2135). Written by
+-- db/init-db.py at the end of a load and by its --country-codes pass (npm run db:country-codes) on
+-- a base layer loaded before; read by place_countries() and joined to a source's
+-- reported_countries.
+COMMENT ON COLUMN administrative_divisions.gadm_country IS 'The GADM country code (GID_0) of the country this division belongs to, from the country''s division down; NULL on a continent and on a state''s group of territories. Written by db/init-db.py (#2135).';
 
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS undoes_log_id integer;
 

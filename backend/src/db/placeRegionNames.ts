@@ -24,8 +24,9 @@ export function placeLeafRegionNamesSql(experience: string): string {
 }
 
 /**
- * The names of the countries a place is placed in (`place_countries()`), in name
- * order, as a `text[]`; NULL where it is placed in none. What a suggestion's
+ * The names of the countries a place is placed in (`place_countries()`, each
+ * read by its GADM code and named after its country's division, #2135), in
+ * name order, as a `text[]`; NULL where it is placed in none. What a suggestion's
  * question tells a model of where a place is: Haghpat and Sanahin "Armenia", the
  * Struve Geodetic Arc its ten. `experience` is an SQL expression for the place's id.
  */

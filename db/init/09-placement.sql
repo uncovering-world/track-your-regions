@@ -643,19 +643,40 @@ CREATE TRIGGER trg_place_regions_record_delete
   FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_old_records();
 
 -- Class (e): the countries a place is in, read from where it is placed (ADR-0232 decision 5): the
--- regions of the base-layer world view one level under its roots that hold a row of the place, as
--- GADM files its countries under its continents. Until the canon brings points of view, GADM's is
+-- GADM country codes of the divisions behind the deepest base-layer regions that hold a row of the
+-- place, each named after its country's division, the highest that carries the code (the loader
+-- writes it from the country down, never on a continent, and a state's code never on the territory
+-- it holds). The deepest only, since placement holds the regions above as well: Mont Orgueil reads
+-- Jersey, never the United Kingdom above it too. Until the canon brings points of view, GADM's is
 -- the one reading: the chapel on the Iranian bank of the Aras reads Iran, the Struve Geodetic Arc
--- its ten countries through its stations. A source's own list stays on its record. A reader that
--- needs a country composes this in its own statement.
+-- its ten countries through its stations, the Sydney Tower Australia, whose states the view sets
+-- straight under its continent, and a country GADM files under two continents (Turkey, Azerbaijan)
+-- once. A unit GADM files as a country with none behind it reads as itself: old Baku's Maiden Tower
+-- lies in GADM's Caspian Sea (#2938). A source's own list stays on its record.
+-- A reader that needs a country composes this in its own statement.
 CREATE OR REPLACE FUNCTION place_countries(places integer[])
-RETURNS TABLE (experience_id integer, region_id integer, name text)
+RETURNS TABLE (experience_id integer, country char(3), name text)
 LANGUAGE sql STABLE AS $$
-  SELECT DISTINCT er.experience_id, country.id, country.name::text
-    FROM experience_regions er
-    JOIN regions country ON country.id = er.region_id
-    JOIN world_views w ON w.id = country.world_view_id AND w.source_type = 'base_layer'
-    JOIN regions root ON root.id = country.parent_region_id AND root.parent_region_id IS NULL
-   WHERE er.experience_id = ANY(places)
+  WITH RECURSIVE held AS (
+    SELECT DISTINCT er.experience_id, d.id, d.parent_id, d.gadm_country, d.name
+      FROM experience_regions er
+      JOIN regions r ON r.id = er.region_id
+      JOIN world_views w ON w.id = r.world_view_id AND w.source_type = 'base_layer'
+      JOIN region_members rm ON rm.region_id = r.id
+      JOIN administrative_divisions d ON d.id = rm.division_id AND d.gadm_country IS NOT NULL
+     WHERE er.experience_id = ANY(places)
+       AND NOT EXISTS (SELECT 1 FROM experience_regions below
+                         JOIN regions c ON c.id = below.region_id AND c.parent_region_id = r.id
+                        WHERE below.experience_id = er.experience_id)
+    UNION
+    SELECT held.experience_id, up.id, up.parent_id, up.gadm_country, up.name
+      FROM held
+      JOIN administrative_divisions up ON up.id = held.parent_id AND up.gadm_country = held.gadm_country
+  )
+  SELECT held.experience_id, held.gadm_country, min(held.name)::text
+    FROM held
+    LEFT JOIN administrative_divisions above ON above.id = held.parent_id
+   WHERE above.gadm_country IS DISTINCT FROM held.gadm_country
+   GROUP BY held.experience_id, held.gadm_country
 $$;
-COMMENT ON FUNCTION place_countries(integer[]) IS 'The countries these places are in, read from their placement in the base-layer world view (GADM''s countries under its continents) until the canon brings points of view (ADR-0232 decision 5).';
+COMMENT ON FUNCTION place_countries(integer[]) IS 'The countries these places are in, by the GADM country code of the divisions behind the base-layer world view''s regions they are placed in, each named after the highest division carrying it, until the canon brings points of view (ADR-0232 decision 5).';
