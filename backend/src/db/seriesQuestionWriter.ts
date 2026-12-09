@@ -9,13 +9,18 @@
  * again while nobody has answered, and takes back a question nobody answered
  * that it no longer asks. An answered place is
  * never asked again, so its row stays as the record of the answer; a take-back
- * opens it again. An answer and its take-back are written under the place's
- * lock, with the writes they decide (`controllers/experience/seriesAnswers.ts`).
+ * opens it again. A place a curator made a confirmed series from its card
+ * since it was asked keeps its row as last read too: the pin answers it, and
+ * the catalogue places among its parts are what its card offers it as parts
+ * (`listPlaceParts`). An answer and its take-back are written under the place's
+ * lock, with the writes they decide (`controllers/experience/seriesAnswers.ts`);
+ * *the same place as …* inside the merge it runs, whose Undo opens it again.
  */
 
 import type { PoolClient } from 'pg';
 import type { CheckValue } from './schema.generated.js';
 import type { LockedExperience } from './experienceWriter.js';
+import { confirmedSeriesSql } from './readerPredicates.js';
 
 /** One question the check asks: the first signal that asked it, and what it read of the item. */
 export interface SeriesQuestion {
@@ -37,8 +42,9 @@ export interface SeriesQuestion {
  * Write the questions the check asks, with what it read: a new one, or an open
  * one read again; an answered one keeps the read it was answered on. Take back
  * the open ones of the places it read (`readIds`, every place where null) that
- * it no longer asks. Answers how many places it asked anew and how many open
- * questions it took back.
+ * it no longer asks, but for a confirmed series's, which its pin answered and
+ * whose read its card offers. Answers how many places it asked anew and how
+ * many open questions it took back.
  */
 export async function writeSeriesQuestions(
   client: Pick<PoolClient, 'query'>, asked: readonly SeriesQuestion[], readIds: readonly number[] | null,
@@ -68,7 +74,9 @@ export async function writeSeriesQuestions(
   const withdrawn = await client.query(
     `DELETE FROM experience_series_proposals q
       WHERE q.answer IS NULL AND NOT q.experience_id = ANY($1::int[])
-        AND ($2::int[] IS NULL OR q.experience_id = ANY($2::int[]))`,
+        AND ($2::int[] IS NULL OR q.experience_id = ANY($2::int[]))
+        AND NOT EXISTS (SELECT 1 FROM experiences e
+                         WHERE e.id = q.experience_id AND e.merged_into_id IS NULL AND ${confirmedSeriesSql('e')})`,
     [asked.map(q => q.experienceId), readIds],
   );
   return { asked: written.rows.filter(row => row.asked).length, withdrawn: withdrawn.rowCount ?? 0 };
@@ -76,21 +84,37 @@ export async function writeSeriesQuestions(
 
 /**
  * Record a curator's answer to the open question of the locked place, with
- * the places a series answer made its parts. Answers when it was answered, or
- * null where the question is not open.
+ * the places a series answer made its parts, or the merge *the same place as
+ * …* ran. Answers when it was answered, or null where the question is not open.
  */
 export async function answerSeriesQuestion(
-  client: PoolClient, place: LockedExperience, answer: 'series' | 'not_series', curatorId: number,
-  memberIds: readonly number[] | null,
+  client: PoolClient, place: LockedExperience, answer: CheckValue<'experience_series_proposals', 'answer'>, curatorId: number,
+  { memberIds = null, mergeId = null }: { memberIds?: readonly number[] | null; mergeId?: number | null } = {},
 ): Promise<Date | null> {
   const answered = await client.query<{ answered_at: Date }>(
     `UPDATE experience_series_proposals
-        SET answer = $2, answered_at = NOW(), answered_by = $3, member_ids = $4::int[]
+        SET answer = $2, answered_at = NOW(), answered_by = $3, member_ids = $4::int[], merge_id = $5::int
       WHERE experience_id = $1 AND answer IS NULL
       RETURNING answered_at`,
-    [place.id, answer, curatorId, memberIds],
+    [place.id, answer, curatorId, memberIds, mergeId],
   );
   return answered.rows[0]?.answered_at ?? null;
+}
+
+/**
+ * Open the question *the same place as …* answered with the merge `mergeId`
+ * again, as the merge's Undo takes the two places apart (`undoMerge`, under
+ * both places' locks): the place stands on its own, so a record saying it is
+ * another place would be wrong. Answers whether a question named the merge.
+ */
+export async function reopenSeriesQuestionOfMerge(client: PoolClient, mergeId: number): Promise<boolean> {
+  const reopened = await client.query(
+    `UPDATE experience_series_proposals
+        SET answer = NULL, answered_at = NULL, answered_by = NULL, merge_id = NULL, taken_back_at = NOW()
+      WHERE merge_id = $1`,
+    [mergeId],
+  );
+  return (reopened.rowCount ?? 0) > 0;
 }
 
 /** Open the answered question of the locked place again, as a take-back does: it is asked again. */

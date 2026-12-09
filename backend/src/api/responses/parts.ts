@@ -45,6 +45,25 @@ const PartRow = z.strictObject({
   curator: CuratorWord.nullable(),
 });
 
+/** One place a curator may choose: of the search, or of the parts Wikidata names for a confirmed series. */
+const PartCandidate = z.strictObject({
+  place: PartPlace,
+  distance_m: z.number().nullable().describe('Metres from the nearest of the whole\'s parts, or from the place itself.'),
+  near_name: z.string().nullable().describe('The part the distance is measured from; null where it is the place itself.'),
+  taken: z.enum(['self', 'already', 'loop', 'scope', 'whole', 'one-whole', 'kind']).nullable().describe(
+    'Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line '
+    + 'of the list already), a whole of the place at some level, '
+    + 'or a place readers are offered outside the caller\'s scope. A place no reader is offered is listed only in scope. '
+    + 'For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, '
+    + 'or one in a kind the place stands in already.',
+  ),
+  kept_out: z.boolean().describe('A curator keeps it out of the whole: choosing it puts it back.'),
+  also_part_of: z.string().nullable().describe('Another whole it is a part of, which it stays a part of.'),
+  named_part: z.boolean().describe(
+    'Wikidata names it among the place\'s parts, as the series check read them: "Wikidata says it is a part".',
+  ),
+});
+
 export const PlaceParts = z.strictObject({
   experienceId: z.number().int(),
   name: z.string(),
@@ -52,26 +71,22 @@ export const PlaceParts = z.strictObject({
   merged_onto: z.boolean().describe('Another place stands merged into it, so it takes no first part until the merge is undone.'),
   parts: z.array(PartRow).describe('Its parts, standing first, then the places a curator keeps out.'),
   wholes: z.array(PartRow).describe('The wholes it is a part of, then the ones a curator keeps it out of.'),
+  series: z.boolean().describe('A curator made it a group of places: it is shown by its parts, nothing drawn until one is.'),
+  offered: z.array(PartCandidate).describe(
+    'For a group of places, the catalogue places Wikidata names as its parts that are not yet parts nor kept out, '
+    + 'as the series check read them: the places its review card offered. Empty otherwise.',
+  ),
 }).describe("A place's parts and the wholes it is a part of, with whose word makes each one, for the curator's card (#2118).");
 export type PlaceParts = z.infer<typeof PlaceParts>;
 
 export const PartCandidates = z.strictObject({
   experienceId: z.number().int(),
-  role: z.enum(['part', 'whole', 'line']),
+  role: z.enum(['part', 'whole', 'line', 'same']),
   near: z.boolean().describe('No name was asked: the places nearest the anchor, within a kilometre for parts.'),
-  candidates: z.array(z.strictObject({
-    place: PartPlace,
-    distance_m: z.number().nullable().describe('Metres from the nearest of the whole\'s parts, or from the place itself.'),
-    near_name: z.string().nullable().describe('The part the distance is measured from; null where it is the place itself.'),
-    taken: z.enum(['self', 'already', 'loop', 'scope']).nullable().describe(
-      'Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line '
-      + 'of the list already), a whole of the place at some level, '
-      + 'or a place readers are offered outside the caller\'s scope. A place no reader is offered is listed only in scope.',
-    ),
-    kept_out: z.boolean().describe('A curator keeps it out of the whole: choosing it puts it back.'),
-    also_part_of: z.string().nullable().describe('Another whole it is a part of, which it stays a part of.'),
-  })),
-}).describe('Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118).');
+  candidates: z.array(PartCandidate),
+}).describe(
+  'Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126).',
+);
 export type PartCandidates = z.infer<typeof PartCandidates>;
 
 export const PartWordAnswered = z.strictObject({

@@ -14,6 +14,19 @@ import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 
 /**
+ * Whether places `a` and `b` (SQL expressions) are parts of one whole, or each
+ * holds a record of one source in one whole: the merge's `one-whole`, which
+ * the same-place search says before a curator chooses (`partRecordRead.ts`).
+ */
+export function sharesAWholeSql(a: string, b: string): string {
+  return `(EXISTS (SELECT 1 FROM experience_parts pa JOIN experience_parts pb ON pb.whole_id = pa.whole_id
+                    WHERE pa.part_id = ${a} AND pb.part_id = ${b})
+           OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ra
+                        JOIN ${MEMBERSHIPS} rb ON rb.whole_id = ra.whole_id AND rb.source_id = ra.source_id
+                       WHERE ra.experience_id = ${a} AND rb.experience_id = ${b}))`;
+}
+
+/**
  * Why the parts of two places keep them from being one place (ADR-0203), or
  * null where they do not:
  *
@@ -37,11 +50,7 @@ export async function partsBarMerge(
 ): Promise<'whole' | 'one-whole' | null> {
   const found = await client.query<{ whole: boolean; one_whole: boolean }>(
     `SELECT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id IN ($1, $2)) AS whole,
-            EXISTS (SELECT 1 FROM experience_parts pa JOIN experience_parts pb ON pb.whole_id = pa.whole_id
-                     WHERE pa.part_id = $1 AND pb.part_id = $2)
-            OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ra
-                         JOIN ${MEMBERSHIPS} rb ON rb.whole_id = ra.whole_id AND rb.source_id = ra.source_id
-                        WHERE ra.experience_id = $1 AND rb.experience_id = $2) AS one_whole`,
+            ${sharesAWholeSql('$1', '$2')} AS one_whole`,
     [a.id, b.id],
   );
   const { whole, one_whole: oneWhole } = found.rows[0];

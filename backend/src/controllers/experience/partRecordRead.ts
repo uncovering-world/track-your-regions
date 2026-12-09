@@ -11,12 +11,19 @@
  * Wikidata statement, or a curator (`partRecordController.ts`). A pair a
  * curator keeps out is listed after the standing ones, so it can be put back.
  *
+ * A confirmed series (ADR-0250) is also offered the catalogue places Wikidata
+ * names as its parts, as the series check read them, by the read its review
+ * card offers them with (`wikidataPartsOfferedSql`): the Catacombs of Rome,
+ * made a group from its card, its four catacombs (#2126).
+ *
  * The search offers, with no name asked, the places within a kilometre of the
  * whole's parts — or of the place itself while it has none, the three works
  * near the Brâncuși ensemble — and the wholes near a place; with a name, the
  * places so named, nearest first. A candidate that cannot be chosen says why
  * (`taken`); one the write would refuse for its depth is refused there, with
- * the chain.
+ * the chain. The series card's *the same place as …* searches the same way for
+ * the place to merge with (`same`), and says which the merge would refuse: a
+ * place made of parts, or one in a kind the place stands in already.
  *
  * Every row, of either read, names a place the caller may be shown: one
  * readers are offered, or one in the caller's scope; so does every distance,
@@ -34,11 +41,12 @@ import {
 } from '../../db/membership.js';
 import { CURATOR_PLACE_SCOPE_EXISTS, CURATOR_SCOPED_REGIONS_CTE, canCurateExperienceSql } from '../../middleware/auth.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
-import { hasPinSql, placeOrPartOfferedSql, shownByPartsSql } from '../../db/readerPredicates.js';
+import { confirmedSeriesSql, hasPinSql, placeOrPartOfferedSql, shownByPartsSql } from '../../db/readerPredicates.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { partCandidatesQuerySchema } from '../../types/partSchemas.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { resolveExperienceScope } from './experienceScope.js';
+import { sharesAWholeSql } from './partWriter.js';
 import { likeParam } from './reviewQueueKeys.js';
 
 /** How far, in metres, the search offers a place near a whole's parts with no name asked. */
@@ -94,6 +102,22 @@ export function shownToCallerSql(alias: string, caller: CallerParams): string {
   return `(${placeOrPartOfferedSql(alias)} OR ${inScopeSql(alias, caller)})`;
 }
 
+/**
+ * The place `o` is offered to the place `e` as a part because Wikidata names
+ * it among `e`'s parts, as the series check read them onto its question `q`
+ * (`offered_ids`), and the caller may be shown it, and no curator keeps it out
+ * of `e`: what the series card offers a group (`seriesQuestions.ts`) and what
+ * a confirmed series's *Parts* section offers, one read so the two never
+ * disagree. A curator's route reads no workbench table (ADR-0124): the read is
+ * the check's, kept on the question.
+ */
+export function wikidataPartsOfferedSql(q: string, e: string, o: string, caller: CallerParams): string {
+  return `${o}.id = ANY(${q}.offered_ids) AND ${o}.merged_into_id IS NULL AND ${shownToCallerSql(o, caller)}
+    AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} kept
+                     WHERE kept.source_id = ${CURATOR_SOURCE_ID} AND kept.whole_id = ${e}.id
+                       AND kept.experience_id = ${o}.id AND kept.admission = 'refused')`;
+}
+
 /** A place as a row shows it, read off `experiences` under `alias`. */
 export function partPlaceSql(alias: string): string {
   return `json_build_object(
@@ -146,9 +170,11 @@ export async function listPlaceParts(
   { params: { id }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceParts> {
   const name = await requirePlaceScope(id, caller);
-  const facts = await pool.query<{ in_kind: boolean; merged_onto: boolean }>(
+  const facts = await pool.query<{ in_kind: boolean; merged_onto: boolean; series: boolean }>(
     `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS in_kind,
-            EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1 AND m.undone_at IS NULL) AS merged_onto`,
+            EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1 AND m.undone_at IS NULL) AS merged_onto,
+            ${confirmedSeriesSql('e')} AS series
+       FROM experiences e WHERE e.id = $1`,
     [id],
   );
   // Every pair a record names, from either end, a place's record of itself
@@ -216,6 +242,7 @@ export async function listPlaceParts(
       note: row.note,
     },
   });
+  const series = facts.rows[0].series;
   return {
     experienceId: id,
     name,
@@ -223,6 +250,51 @@ export async function listPlaceParts(
     merged_onto: facts.rows[0].merged_onto,
     parts: pairs.rows.filter(row => row.side === 'part').map(rowOf),
     wholes: pairs.rows.filter(row => row.side === 'whole').map(rowOf),
+    series,
+    offered: series ? await offeredParts(id, caller) : [],
+  };
+}
+
+/**
+ * The places a confirmed series is offered as its parts (above), asked only of
+ * one: those no record makes a part of it or keeps out of it yet, by name. One the chain rule refuses as a
+ * loop says so; one too deep is refused by the add, with its chain.
+ */
+async function offeredParts(id: number, caller: Express.User): Promise<PartCandidates['candidates']> {
+  const asked: CallerParams = { user: '$1', admin: '$3::boolean' };
+  const read = await pool.query<CandidateRow>(
+    `${CURATOR_SCOPED_REGIONS_CTE}
+     SELECT ${partPlaceSql('o')} AS place, NULL::int AS distance_m, NULL::text AS near_name,
+            CASE WHEN (SELECT walk.refusal FROM part_chain_refusal($2::int, o.id) AS walk) = 'loop' THEN 'loop'
+                 WHEN NOT ${inScopeSql('o', asked)} THEN 'scope' END AS taken,
+            false AS kept_out, ${alsoPartOfSql('o', '$2::int', asked)} AS also_part_of, true AS named_part
+       FROM experience_series_proposals q
+       JOIN experiences e ON e.id = q.experience_id
+       JOIN experiences o ON ${wikidataPartsOfferedSql('q', 'e', 'o', asked)}
+      WHERE q.experience_id = $2::int
+        AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} pair WHERE pair.whole_id = $2::int AND pair.experience_id = o.id)
+      ORDER BY o.name, o.id`,
+    [caller.id, id, caller.role === 'admin'],
+  );
+  return read.rows.map(candidateOf);
+}
+
+/** Another whole the candidate `c` is a part of, besides the place `self`, that the caller may be shown. */
+function alsoPartOfSql(c: string, self: string, asked: CallerParams): string {
+  return `(SELECT other.name FROM experience_parts prt JOIN experiences other ON other.id = prt.whole_id
+            WHERE prt.part_id = ${c}.id AND prt.whole_id <> ${self} AND ${shownToCallerSql('other', asked)}
+            ORDER BY other.name LIMIT 1)`;
+}
+
+function candidateOf(row: CandidateRow): PartCandidates['candidates'][number] {
+  return {
+    place: placeOf(row.place),
+    distance_m: row.distance_m,
+    near_name: row.near_name,
+    taken: row.taken,
+    kept_out: row.kept_out,
+    also_part_of: row.also_part_of,
+    named_part: row.named_part,
   };
 }
 
@@ -230,9 +302,10 @@ interface CandidateRow {
   place: PartPlaceRow;
   distance_m: number | null;
   near_name: string | null;
-  taken: 'self' | 'already' | 'loop' | 'scope' | null;
+  taken: PartCandidates['candidates'][number]['taken'];
   kept_out: boolean;
   also_part_of: string | null;
+  named_part: boolean;
 }
 
 export async function findPartCandidates(
@@ -250,11 +323,32 @@ export async function findPartCandidates(
   // What makes a candidate taken already: the pair stands; for a list line's
   // new place (#2527), the candidate holds a line of the list, since a part
   // that holds none (a part by a statement or a curator's word) may take one.
-  const already = role === 'line'
-    ? `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ln WHERE ln.whole_id = $1 AND ln.experience_id = c.id AND ${componentRecordSql('ln')})`
-    : `EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = ${whole} AND prt.part_id = ${part})`;
+  // A place is never a part of the place it is the same place as: nothing is taken already.
+  let already = `EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = ${whole} AND prt.part_id = ${part})`;
+  if (role === 'line') {
+    already = `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ln WHERE ln.whole_id = $1 AND ln.experience_id = c.id AND ${componentRecordSql('ln')})`;
+  } else if (role === 'same') {
+    already = 'FALSE';
+  }
   // $4 is the caller, $6 whether the caller is an admin.
   const asked: CallerParams = { user: '$4', admin: '$6::boolean' };
+  // The place the series answer merges with (#2126): what the merge refuses is
+  // said before it is chosen (`mergePlaces`, `partsBarMerge`): a place made of
+  // parts, a part of a whole the place is a part of too, and one in a kind the
+  // place stands in, which one place cannot hold twice.
+  const taken = role === 'same'
+    ? `CASE WHEN c.id = $1 THEN 'self'
+            WHEN EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = c.id) THEN 'whole'
+            WHEN ${sharesAWholeSql('$1', 'c.id')} THEN 'one-whole'
+            WHEN EXISTS (SELECT 1 FROM ${MEMBERSHIPS} theirs JOIN ${MEMBERSHIPS} own ON own.kind_id = theirs.kind_id
+                          WHERE theirs.experience_id = c.id AND own.experience_id = $1) THEN 'kind'
+            WHEN NOT ${inScopeSql('c', asked)} THEN 'scope' END`
+    : `CASE WHEN c.id = $1 THEN 'self'
+            WHEN ${already} THEN 'already'
+            WHEN c.id IN (SELECT id FROM related) THEN 'loop'
+            -- Offered to readers but outside the caller's scope: the write
+            -- asks the caller's scope over both places, so it cannot be chosen.
+            WHEN NOT ${inScopeSql('c', asked)} THEN 'scope' END`;
   const result = await pool.query<CandidateRow>(
     `WITH RECURSIVE anchors AS (
        -- What a distance is measured from: the whole's parts the caller may be
@@ -331,35 +425,17 @@ export async function findPartCandidates(
         LIMIT ${MOST_CANDIDATES}
      )
      SELECT ${partPlaceSql('c')} AS place,
-            round(f.distance_m)::int AS distance_m, f.near_name,
-            CASE WHEN c.id = $1 THEN 'self'
-                 WHEN ${already} THEN 'already'
-                 WHEN c.id IN (SELECT id FROM related) THEN 'loop'
-                 -- Offered to readers but outside the caller's scope: the write
-                 -- asks the caller's scope over both places, so it cannot be chosen.
-                 WHEN NOT ${inScopeSql('c', asked)} THEN 'scope' END AS taken,
-            EXISTS (SELECT 1 FROM ${MEMBERSHIPS} word
+            round(f.distance_m)::int AS distance_m, f.near_name, ${taken} AS taken,
+            ${role === 'same' ? 'false' : `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} word
                      WHERE word.source_id = ${CURATOR_SOURCE_ID} AND word.admission = 'refused'
-                       AND word.whole_id = ${whole} AND word.experience_id = ${part}) AS kept_out,
-            CASE WHEN $2::boolean THEN
-              (SELECT other.name FROM experience_parts prt JOIN experiences other ON other.id = prt.whole_id
-                WHERE prt.part_id = c.id AND prt.whole_id <> $1 AND ${shownToCallerSql('other', asked)}
-                ORDER BY other.name LIMIT 1) END AS also_part_of
+                       AND word.whole_id = ${whole} AND word.experience_id = ${part})`} AS kept_out,
+            CASE WHEN $2::boolean AND $7::boolean THEN ${alsoPartOfSql('c', '$1', asked)} END AS also_part_of,
+            -- Wikidata names it among the place's parts, as the series check read them.
+            $2::boolean AND EXISTS (SELECT 1 FROM experience_series_proposals sq
+                                     WHERE sq.experience_id = $1 AND c.id = ANY(sq.offered_ids)) AS named_part
        FROM found f JOIN experiences c ON c.id = f.id
       ORDER BY f.distance_m NULLS LAST, c.name, c.id`,
-    [id, asPart, q ? likeParam(q) : null, caller.id, asPart ? NEAR_PARTS_M : NEAR_WHOLES_M, caller.role === 'admin'],
+    [id, asPart, q ? likeParam(q) : null, caller.id, asPart ? NEAR_PARTS_M : NEAR_WHOLES_M, caller.role === 'admin', role !== 'same'],
   );
-  return {
-    experienceId: id,
-    role,
-    near: !q,
-    candidates: result.rows.map(row => ({
-      place: placeOf(row.place),
-      distance_m: row.distance_m,
-      near_name: row.near_name,
-      taken: row.taken,
-      kept_out: row.kept_out,
-      also_part_of: row.also_part_of,
-    })),
-  };
+  return { experienceId: id, role, near: !q, candidates: result.rows.map(candidateOf) };
 }

@@ -40,6 +40,7 @@ import { moveMemberships, moveWholeRecords } from './membershipWriter.js';
 import { partsBarMerge } from './partWriter.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
+import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
 import { reopenSeparationsUndoneBy } from './separationReopening.js';
 import { placeAfterRelease } from './publishContents.js';
 import { moveViewChoices } from './viewChoices.js';
@@ -386,6 +387,9 @@ export async function undoMerge(
     // again, the two are a question again, or the record would say one place
     // of two places and the pass would never ask.
     await reopenMergedPair(client, { a: survivor.lock, b: folded.lock }, mergeId);
+    // So does a series question answered *the same place as …* (#2126): the
+    // place stands on its own again, and is asked again.
+    await reopenSeriesQuestionOfMerge(client, mergeId);
     // A merge that undid a separation (ADR-0144 decision 5): undone, the two
     // are separate again, so the separation stands again, with its word and
     // its questions.

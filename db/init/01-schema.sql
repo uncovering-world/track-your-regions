@@ -6863,16 +6863,19 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     -- The catalogue places among its parts: what a group is offered as its parts, and all it may take.
     offered_ids   integer[] NOT NULL DEFAULT '{}',
     -- series: the shape none pinned at once through the shape writer, and a curator's record in the
-    -- whole for each member ticked; not_series: never asked again; same_place: the second coordinate is
-    -- another record of the same thing, and the answer is a merge.
+    -- whole for each member ticked; not_series: never asked again; same_place: it is the same place as
+    -- another catalogue place, and the answer is a merge of the two (merge_id).
     answer        varchar(12) CONSTRAINT experience_series_proposals_answer_check CHECK (answer IN ('series', 'not_series', 'same_place')),
     answered_at   timestamptz,
     answered_by   integer CONSTRAINT experience_series_proposals_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     -- The places a series answer made its parts, each by a curator's record: what its take-back withdraws.
     member_ids    integer[],
+    -- The merge a same_place answer ran, whose own Undo, from the history, asks the question again.
+    merge_id      integer CONSTRAINT experience_series_proposals_merge_id_fkey REFERENCES experience_merges(id),
     taken_back_at timestamptz,
     CONSTRAINT experience_series_proposals_answer_answered_at_check CHECK ((answer IS NULL) = (answered_at IS NULL)),
-    CONSTRAINT experience_series_proposals_member_ids_check CHECK (member_ids IS NULL OR answer = 'series')
+    CONSTRAINT experience_series_proposals_member_ids_check CHECK (member_ids IS NULL OR answer = 'series'),
+    CONSTRAINT experience_series_proposals_merge_id_check CHECK ((merge_id IS NOT NULL) = coalesce(answer = 'same_place', false))
 );
 
 CREATE TABLE IF NOT EXISTS settlements (

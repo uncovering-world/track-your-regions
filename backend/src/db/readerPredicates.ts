@@ -102,6 +102,16 @@ export function shownByPartsSql(e = 'e'): string {
 }
 
 /**
+ * Whether the record `e` is a confirmed series (ADR-0250 decision 1): a
+ * curator pinned its shape `none`, from the series card's *A group of places*
+ * or the shape menu's *Shown by its parts*, and it holds no class item. The
+ * Catacombs of Rome, with or without a part yet.
+ */
+export function confirmedSeriesSql(e = 'e'): string {
+  return `(${e}.shape_pinned_by IS NOT NULL AND ${shownByPartsSql(e)} AND ${e}.class_item IS NULL)`;
+}
+
+/**
  * Whether the record `e` has a pin (ADR-0218 decisions 5 and 11): a point a
  * marker, a distance or a fly-to can stand on. Every shape but `none` has one,
  * derived by `place_ground()` (`db/init/08-ground.sql`): the coordinate, else a

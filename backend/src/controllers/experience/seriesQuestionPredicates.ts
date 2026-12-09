@@ -13,7 +13,16 @@ import { MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 
 /** The series question `q` of the place `e` is open: nothing has answered it. */
 export function seriesQuestionOpenSql(q = 'q', e = 'e'): string {
-  return `${q}.answer IS NULL AND ${e}.merged_into_id IS NULL AND ${e}.shape_pinned_by IS NULL
+  return `${e}.merged_into_id IS NULL AND ${seriesQuestionUnansweredSql(q, e)}`;
+}
+
+/**
+ * The series question `q` of the place `e` has no answer, no pinned shape and
+ * no part to answer it: open, unless the place is folded. What *the same place
+ * as …* asks again inside its merge, which may have folded the place asked.
+ */
+export function seriesQuestionUnansweredSql(q = 'q', e = 'e'): string {
+  return `${q}.answer IS NULL AND ${e}.shape_pinned_by IS NULL
       AND NOT EXISTS (SELECT 1 FROM experience_parts x WHERE x.whole_id = ${e}.id)`;
 }
 
