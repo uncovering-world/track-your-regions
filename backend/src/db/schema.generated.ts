@@ -2189,8 +2189,8 @@ export const COLUMN_WIDTHS = {
     maker_article_url: 1000,
   },
   experience_merge_proposals: {
-    answer: 10,
-    found_by: 10,
+    answer: 16,
+    found_by: 16,
     shared_item: 20,
   },
   experience_merge_suggestions: {
@@ -2559,14 +2559,14 @@ export const CHECK_VALUES = {
     role: ["creator", "architect", "engineer", "cast_by"],
   },
   experience_merge_proposals: {
-    answer: ["one", "two", "part_of"],
-    found_by: ["similar", "words", "outline", "within"],
+    answer: ["one", "two", "part_of", "one_with_part"],
+    found_by: ["similar", "words", "outline", "within", "shared_item"],
   },
   experience_merge_suggestions: {
     judgement: ["one", "two", "part_of"],
   },
   experience_merges: {
-    reason: ["equal_wikidata_item", "curator"],
+    reason: ["equal_wikidata_item", "curator", "same_group"],
   },
   experience_parts: {
     reason: ["component", "copy", "wikidata_part_of", "curator"],

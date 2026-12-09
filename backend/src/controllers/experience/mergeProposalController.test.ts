@@ -13,7 +13,7 @@ vi.mock('./experienceScope.js', () => ({ resolveExperienceScope: vi.fn() }));
 import { pool } from '../../db/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { mergeProposalSourceIds, mergeProposalsScope, openPairs } from './mergeProposalController.js';
-import { mergeProposalOpenSql, pairMembershipSql } from './reviewQueuePredicates.js';
+import { mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, pairOnCardSql } from './reviewQueuePredicates.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedScope = resolveExperienceScope as unknown as ReturnType<typeof vi.fn>;
@@ -25,11 +25,13 @@ describe('the open pairs of a place', () => {
     mockedQuery.mockResolvedValue({ rows: [{ id: 41 }, { id: 42 }] });
   });
 
-  it('asks the one open predicate the queue asks, anchored on the lower id', async () => {
+  it('asks the one open predicate the queue asks, anchored as the card is', async () => {
     await openPairs(1225, 'all');
     const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
     expect(collapse(sql)).toContain(collapse(mergeProposalOpenSql('p', 'a', 'b')));
-    expect(sql).toContain('p.place_a = $1');
+    // The lower id, or the kind's place of a pair one item proposed (#2126).
+    expect(collapse(sql)).toContain(collapse(`JOIN experiences a ON a.id = ${pairAnchorSql('p')}`));
+    expect(collapse(sql)).toContain(collapse(pairOnCardSql('p', '$1')));
     expect(params).toEqual([1225, true]);
   });
 

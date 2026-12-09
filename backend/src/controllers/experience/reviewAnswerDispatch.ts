@@ -18,7 +18,7 @@
  * | conflict | take the source's value for every open field | keep ours for every open field | — |
  * | sources | refused: which source is chosen on the card | keep what the place shows for every open field | — |
  * | component-items | confirm the exact candidates: the same name at the same spot | turn down every open candidate | — |
- * | merge-proposals | make the exact pairs one place: the same name within fifty metres | keep every open pair two places | — |
+ * | merge-proposals | make the exact pairs one place: the same name within fifty metres | keep every open near pair two places | — |
  * | pin-question | refused: a pin is a person's answer, answered on its card | refused, the same | — |
  * | visit-question | refused: a refusal pins the place out of its kind, answered on its card | keep it in the kind | — |
  * | approximate-points | refused: where a component stands is read off its card's map | refused, the same | — |
@@ -343,8 +343,9 @@ async function answerComponentItems(who: Answerer, answer: Answer): Promise<Outc
 /**
  * Two near places with similar names (#1249). A batch makes one place only of
  * the exact pairs — one and the same name within fifty metres — and keeps
- * every open pair two places; which is the part, and a pair that is alike but
- * not the same name, are judged on the card, pair by pair. Through the card's
+ * every open near pair two places; which is the part, a pair that is alike
+ * but not the same name, and a pair one Wikidata item proposed (#2126), are
+ * judged on the card, pair by pair. Through the card's
  * own writer, each pair its own act; a batch whose every pair was refused is
  * the row refused with the first reason.
  */
@@ -354,7 +355,7 @@ async function answerMergeProposals(who: Answerer, answer: Answer): Promise<Outc
   if (ids.length === 0) {
     return answer === 'accept'
       ? refused(409, 'No pair here is the same name at the same spot — answer on the place\'s card')
-      : refused(409, 'Already answered: this place has no near place waiting');
+      : refused(409, 'No near place waits here — answer on the place\'s card');
   }
   const verdict = answer === 'accept' ? 'one' : 'two';
   // The sources the row's scope admitted the curator for (`mergeProposalsScope`,

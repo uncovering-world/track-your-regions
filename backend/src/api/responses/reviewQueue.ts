@@ -22,6 +22,7 @@ import { z } from 'zod/v4';
 import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
+import { SharedItem } from './sharedItem.js';
 import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { WITNESSES } from '../../services/sync/visit/witnesses.js';
@@ -391,7 +392,7 @@ export type ApproximatePoint = z.infer<typeof ApproximatePoint>;
 
 export const MergePair = z.strictObject({
   proposalId: z.number().int().describe('What an answer names.'),
-  otherId: z.number().int().describe('The other place of the pair; the card is the place with the lower id, which stays if the two are made one.'),
+  otherId: z.number().int().describe('The other place of the pair; the card is the lower id, or a shared item\'s kind\'s place (#2126).'),
   otherName: z.string(),
   otherKinds: z.array(z.string()).describe('The names of the kinds the other place is in, in display order.'),
   otherImageUrl: z.string().nullable(),
@@ -416,14 +417,14 @@ export const MergePair = z.strictObject({
   nameSimilarity: z.number().describe('The best trigram similarity between any two of their folded names, 0 to 1.'),
   exact: z.boolean().describe('One and the same folded name within fifty metres: what a batch accept makes one place.'),
   reachM: z.number().int().describe('The distance the pass found the pair under: 300 m, or a property\'s area radius up to 3 km.'),
-  foundBy: z.enum(['similar', 'words', 'outline']).describe(
-    'Which rule found the pair: names alike by trigrams, one name\'s words all standing in the other\'s (#1652), or two'
-    + ' places drawn with one outline, whatever their names (#2125).',
+  foundBy: z.enum(['similar', 'words', 'outline', 'shared_item']).describe(
+    'Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).',
   ),
   matchedWords: z.array(z.string()).nullable().describe(
     'For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town\'s name both carry'
     + ' ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded.',
   ),
+  sharedItem: SharedItem.nullable().describe('For a pair one item proposes: what the card reads of it; null otherwise.'),
   proposedAt: timestamp,
 }).describe('Two near places with similar names, proposed as one place (#1249, ADR-0046 decision 2).');
 export type MergePair = z.infer<typeof MergePair>;
@@ -678,8 +679,8 @@ export const ReviewQueueItem = z.strictObject({
     + ' `find-sites` items only; the questions are the place dialog\'s, read by `GET /:id/find-links`.',
   ),
   merge_pairs: z.array(MergePair).nullable().optional().describe(
-    'The open pairs of near places with similar names this place is the lower id of, the most alike first (#1249).'
-    + ' `merge-proposals` items only.',
+    'The open pairs asked on this place\'s card, the most alike first: near places with similar names it is the lower id of'
+    + ' (#1249), and a place made of parts that holds its item (#2126). `merge-proposals` items only.',
   ),
   pin_question: PinQuestion.nullable().optional().describe('`pin-question` items only (#1367).'),
   visit_question: VisitQuestion.nullable().optional().describe('`visit-question` items only (#1770).'),
@@ -849,7 +850,7 @@ export const ReviewAnswerDid = z.strictObject({
     'Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones.',
   ),
   pairs: z.number().int().optional().describe(
-    'Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open pair two.',
+    'Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open near pair two; a pair one Wikidata item proposed is left to the card.',
   ),
   visitQuestions: z.number().int().optional().describe(
     'Questions about a place with nothing to see answered, for a visit-question row (#1770): a reject keeps the place; an accept is refused, since a refusal is answered on the card.',

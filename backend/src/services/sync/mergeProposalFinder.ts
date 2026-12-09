@@ -24,7 +24,11 @@
  *
  * An equal Wikidata item never reaches a proposal: a run finds the place its
  * item names before it creates one (ADR-0143), and an item recorded on a place
- * that exists is joined without a question (`equalItemMerges.ts`).
+ * that exists is joined without a question (`equalItemMerges.ts`). A place
+ * made of parts is never found by its item (ADR-0203), so an item a kind's
+ * place shares with one is a question instead (`shared_item`, ADR-0218
+ * decision 14, #2126): Places of worship's Khajuraho Group of Monuments and
+ * the World Heritage site of that name.
  * The second universal signal is weaker and is a proposal: two places whose
  * pins stand within the pair's reach and whose names reach a
  * trigram similarity of 0.5 on unaccented lower case — the Statue of Liberty
@@ -71,7 +75,7 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
-import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { partOfNameSql } from '../../db/placeWholes.js';
@@ -310,6 +314,47 @@ export function candidatePairsSql(among: string | null = null): string {
                           OR (sep.original_id = f.place_b AND sep.separated_id = f.place_a)))`;
 }
 
+/**
+ * Every pair of a kind's place and a place made of parts that holds the item
+ * of the kind's place (ADR-0218 decision 14, #2126), holding one of the places
+ * `among` names, in the columns `candidatePairsSql` answers, with the item as
+ * `shared_item`. Places of worship's Khajuraho Group of Monuments carries
+ * Q167298 on its admitted record, and the World Heritage site of that name
+ * holds it as referring: the item proposes the question and never answers it,
+ * whatever the two are named and however far apart they stand. The kind's
+ * place is pairable (`pairableSql`), so it has no part; the whole is offered,
+ * standing and not folded; a place already a part of the whole, or that a
+ * curator separated from it, is not asked. Measured from the kind's pin to
+ * the nearest part's, which the card does not show; `shared_kind` is false,
+ * since the answers other than *the same group* hold for two places of one
+ * kind, and the merge refuses that one with its reason.
+ */
+function sharedItemPairsSql(among: string): string {
+  return `
+  SELECT LEAST(k.id, w.id) AS place_a, GREATEST(k.id, w.id) AS place_b,
+         COALESCE((SELECT round(min(ST_Distance(k.pin::geography, pp.pin::geography)))::int
+                     FROM experience_parts x JOIN experiences pp ON pp.id = x.part_id
+                    WHERE x.whole_id = w.id AND ${hasPinSql('pp')}), 0) AS distance_m,
+         0 AS reach_m,
+         similarity(unaccent(lower(k.name)), unaccent(lower(w.name)))::real AS name_similarity,
+         false AS exact, false AS shared_kind, 'shared_item' AS found_by, NULL::text[] AS matched_words,
+         min(r.external_id) AS shared_item
+    FROM experiences k
+    JOIN ${MEMBERSHIPS} r ON r.experience_id = k.id AND ${membershipAdmittedInKindSql('r')} AND r.external_id ~ '^Q[1-9][0-9]*$'
+    JOIN place_identifiers pi ON pi.scheme = 'wikidata' AND pi.value = r.external_id AND pi.experience_id <> k.id
+    JOIN experiences w ON w.id = pi.experience_id
+   WHERE (k.id = ANY(${among}) OR w.id = ANY(${among}))
+     AND ${pairableSql('k')}
+     AND w.merged_into_id IS NULL AND ${placeOrPartOfferedSql('w')} AND ${hideLostSql('w')}
+     AND EXISTS (SELECT 1 FROM experience_parts wp WHERE wp.whole_id = w.id)
+     AND NOT EXISTS (SELECT 1 FROM experience_parts kp WHERE kp.whole_id = w.id AND kp.part_id = k.id)
+     AND NOT EXISTS (SELECT 1 FROM experience_separations sep
+                      WHERE sep.undone_at IS NULL
+                        AND ((sep.original_id = k.id AND sep.separated_id = w.id)
+                          OR (sep.original_id = w.id AND sep.separated_id = k.id)))
+   GROUP BY k.id, w.id`;
+}
+
 /** A proposal as the check lists it, with both places named; the drain writes these rows (`writeProposals`). */
 export const PROPOSAL_ROWS_SQL = `
   SELECT p.id, p.distance_m, p.name_similarity, p.exact, p.reach_m, p.found_by, p.matched_words, p.proposed_at, p.answer,
@@ -338,7 +383,13 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
   // The pairs holding one of those places, read from them outward (#2719); the
   // whole pass is the same statement over every place in batches, so the two
   // cannot measure a pair differently.
-  await client.query(`CREATE TEMP TABLE found ON COMMIT DROP AS ${candidatePairsSql('$1::int[]')}`, [among]);
+  // And the pairs one item proposes (#2126), which no name or reach finds: their whole has parts.
+  await client.query(
+    `CREATE TEMP TABLE found ON COMMIT DROP AS
+       SELECT c.*, NULL::text AS shared_item FROM (${candidatePairsSql('$1::int[]')}) c
+       UNION ALL ${sharedItemPairsSql('$1::int[]')}`,
+    [among],
+  );
   await client.query(
     `DELETE FROM experience_merge_proposals p
       WHERE p.answer IS NULL AND ${holdsOne('p')}
@@ -346,14 +397,15 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
     [among],
   );
   await client.query(
-    `INSERT INTO experience_merge_proposals AS p (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words)
-     SELECT f.place_a, f.place_b, f.distance_m, f.name_similarity, f.exact, f.reach_m, f.found_by, f.matched_words
+    `INSERT INTO experience_merge_proposals AS p
+       (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words, shared_item)
+     SELECT f.place_a, f.place_b, f.distance_m, f.name_similarity, f.exact, f.reach_m, f.found_by, f.matched_words, f.shared_item
        FROM found f
       WHERE NOT f.shared_kind
      ON CONFLICT (place_a, place_b) DO UPDATE
         SET distance_m = EXCLUDED.distance_m, name_similarity = EXCLUDED.name_similarity,
             exact = EXCLUDED.exact, reach_m = EXCLUDED.reach_m, found_by = EXCLUDED.found_by,
-            matched_words = EXCLUDED.matched_words, proposed_at = NOW()
+            matched_words = EXCLUDED.matched_words, shared_item = EXCLUDED.shared_item, proposed_at = NOW()
       WHERE p.answer IS NULL`,
   );
 }
@@ -369,8 +421,9 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
  * subset's best statements whose id can key the part's record
  * (`statementKeySql`). A pair whose statements name both places as the part
  * is asked, as is one with only P276 "location", one with none, one a curator
- * took back, and every pair where the subset is absent. P361 is the statement
- * recorded where both state the one relation.
+ * took back, one an item proposed, whose four answers are a curator's (#2126),
+ * and every pair where the subset is absent. P361 is the statement recorded
+ * where both state the one relation.
  */
 function wikidataPartsSql(scope: string): string {
   return `
@@ -387,7 +440,7 @@ function wikidataPartsSql(scope: string): string {
       JOIN wikidata_claims c
         ON (c.property = 'P361' AND c.subject = part.item AND c.value_item = whole.item)
         OR (c.property = 'P527' AND c.subject = whole.item AND c.value_item = part.item)
-     WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND ${scope}
+     WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND p.found_by <> 'shared_item' AND ${scope}
        AND c.rank >= 0 AND ${BEST('c')} AND source_id_fits_scheme('wikidata-statement', ${statementKeySql('c')})
   )
   SELECT s.id, min(s.part_id) AS part_id,
@@ -503,9 +556,10 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * nothing new and fills `matched_words` on every open pair; 6 measures a pair
  * between the places' pins rather than their stored points (#2652); 7 asks two
  * places whose outlines hold each other, writes the part each answer from
- * Wikidata names, and derives what lies within what (#2125).
+ * Wikidata names, and derives what lies within what (#2125); 8 asks a kind's
+ * place and the place made of parts that holds its item (#2126).
  */
-export const PAIRING_RULE_VERSION = 7;
+export const PAIRING_RULE_VERSION = 8;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran

@@ -12,8 +12,15 @@
  * of the Curators source in the whole, as the card's own *Add a part* writes
  * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`) and to
  * the caller's scope over both places, since it changes both. Each answer is
- * one act of the curation log on the place that stays, beside the merged row
- * the merge itself writes.
+ * one act of the curation log on the card's place, beside the merged row the
+ * merge itself writes.
+ *
+ * A pair one Wikidata item proposes (`shared_item`, ADR-0218 decision 14,
+ * #2126) is a kind's place, the card's, and a place made of parts that holds
+ * its item: *a part of it* (`part_of`) makes the kind's place a part, as
+ * above, as Baalbek's Archaeology entry of the site; *unrelated* (`two`) is
+ * recorded alone. It is never answered *one place*, since a place made of
+ * parts is never merged (ADR-0203).
  *
  * Each pair is its own act, behind an advisory lock on the pair: the merge
  * owns its transaction (ADR-0086) and a pair it refuses — both places in one
@@ -38,7 +45,7 @@ import { answerMergeProposal, type MergeProposalAnswer } from './mergeProposalAn
 import { mergePlaces } from './placeMerge.js';
 import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
 import { addRefusal, holdPartWords, readPair } from './partRecordController.js';
-import { mergeProposalOpenSql, pairMembershipSql } from './reviewQueuePredicates.js';
+import { mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, pairOnCardSql, pairOtherSql } from './reviewQueuePredicates.js';
 
 /** One pair and the answer the curator gives it; `partId` names the part for `part_of`. */
 export interface PairAnswer {
@@ -54,25 +61,34 @@ interface Refused {
 
 const RELOAD = ' — reload to see where it stands';
 
-/** An open pair of the anchor's, as it stands, with the sources of both places' memberships. */
+/**
+ * An open pair of the anchor's, as it stands, with the sources of both places'
+ * memberships: `anchor_id` is the card's place, `other_id` the other, and a
+ * pair one item proposes (`shared_item`, #2126) has the kind's place as its
+ * anchor and the place made of parts as the other.
+ */
 interface OpenPair {
   id: number;
   place_a: number;
   place_b: number;
+  anchor_id: number;
+  other_id: number;
   other_name: string;
+  shared_item: boolean;
   source_ids: number[];
 }
 
 /** The pair, read on `client` so the read sits behind the pair's advisory lock. */
 async function openPair(client: PoolClient, anchorId: number, proposalId: number): Promise<OpenPair | null> {
   const result = await client.query<OpenPair>(
-    `SELECT p.id, p.place_a, p.place_b, b.name AS other_name,
+    `SELECT p.id, p.place_a, p.place_b, a.id AS anchor_id, b.id AS other_id, b.name AS other_name,
+            p.found_by = 'shared_item' AS shared_item,
             (SELECT array_agg(DISTINCT m.source_id) FROM ${MEMBERSHIPS} m
               WHERE ${pairMembershipSql('p', 'm')}) AS source_ids
        FROM experience_merge_proposals p
-       JOIN experiences a ON a.id = p.place_a
-       JOIN experiences b ON b.id = p.place_b
-      WHERE p.id = $1 AND p.place_a = $2 AND ${mergeProposalOpenSql('p', 'a', 'b')}`,
+       JOIN experiences a ON a.id = ${pairAnchorSql('p')}
+       JOIN experiences b ON b.id = ${pairOtherSql('p')}
+      WHERE p.id = $1 AND ${pairOnCardSql('p', '$2')} AND ${mergeProposalOpenSql('p', 'a', 'b')}`,
     [proposalId, anchorId],
   );
   return result.rows[0] ?? null;
@@ -85,6 +101,20 @@ function makePairPart(
   const part = partId === pair.place_a ? locks.a : locks.b;
   const whole = partId === pair.place_a ? locks.b : locks.a;
   return makePart(client, whole, part, caller);
+}
+
+/** The history's row of an answer: the pair, the other place, and what the answer made or named. */
+function answeredDetails(
+  pair: OpenPair, answer: MergeProposalAnswer,
+  made: { partId: number | null; mergeId: number | null; recordId: number | null },
+): Record<string, unknown> {
+  const { partId, mergeId, recordId } = made;
+  return {
+    proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer,
+    ...(partId === null ? {} : { partId }), ...(mergeId === null ? {} : { mergeId }),
+    ...(recordId === null ? {} : { recordId }),
+    ...(pair.shared_item ? { foundBy: 'shared_item' } : {}),
+  };
 }
 
 /**
@@ -128,12 +158,8 @@ async function recordAnswer(
       return { proposalId: pair.id, error: `This pair was answered already${RELOAD}` };
     }
     await logCurationAct(client, {
-      experienceId: pair.place_a, curatorId: caller.id, action: 'merge_proposal_answered', regionId: logRegionId,
-      details: {
-        proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: answer.answer,
-        ...(partId === null ? {} : { partId }), ...(mergeId === null ? {} : { mergeId }),
-        ...(recordId === null ? {} : { recordId }),
-      },
+      experienceId: pair.anchor_id, curatorId: caller.id, action: 'merge_proposal_answered', regionId: logRegionId,
+      details: answeredDetails(pair, answer.answer, { partId, mergeId, recordId }),
     });
     await client.query('COMMIT');
     return null;
@@ -254,6 +280,24 @@ async function answerOnePair(
   }
 }
 
+/**
+ * Why the answer is refused, or null: a *part of* names one of the two
+ * places, and on a pair one item proposes (#2126) the kind's place, since the
+ * place made of parts is a part of nothing here. *One place* on such a pair
+ * is the merge's to refuse, a place made of parts being never merged
+ * (`partsBarMerge`, ADR-0203).
+ */
+function answerRefusal(pair: OpenPair, answer: PairAnswer): string | null {
+  if (answer.answer === 'part_of' && answer.partId !== pair.place_a && answer.partId !== pair.place_b) {
+    return 'The part named is neither place of the pair';
+  }
+  if (!pair.shared_item) return null;
+  if (answer.answer === 'part_of' && answer.partId !== pair.anchor_id) {
+    return `${pair.other_name} is made of parts and is a part of nothing here`;
+  }
+  return null;
+}
+
 /** The act itself, behind the pair's lock: the scope of this pair, the merge where the answer is *one place*, then the record. */
 async function answerLockedPair(
   client: PoolClient, anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer,
@@ -268,9 +312,8 @@ async function answerLockedPair(
   if (!pair.source_ids.some(sourceId => permittedSources.includes(sourceId))) {
     return { refused: { proposalId: pair.id, error: 'Neither place of this pair is in a source you curate' } };
   }
-  if (answer.answer === 'part_of' && answer.partId !== pair.place_a && answer.partId !== pair.place_b) {
-    return { refused: { proposalId: pair.id, error: 'The part named is neither place of the pair' } };
-  }
+  const refusal = answerRefusal(pair, answer);
+  if (refusal) return { refused: { proposalId: pair.id, error: refusal } };
   let mergeId: number | null = null;
   if (answer.answer === 'one') {
     const merged = await mergePlaces({
@@ -298,18 +341,21 @@ async function answerLockedPair(
 }
 
 /**
- * The open pairs of a place, for the batch answer (`reviewAnswerDispatch.ts`):
- * the exact ones — one and the same name within fifty metres, which a batch
- * accept makes one place — or all of them, which a batch reject keeps apart.
+ * The open near pairs of a place, for the batch answer
+ * (`reviewAnswerDispatch.ts`): the exact ones — one and the same name within
+ * fifty metres, which a batch accept makes one place — or all of them, which
+ * a batch reject keeps apart. A pair one item proposed (#2126) is answered on
+ * the card alone, since its *two* says the two are unrelated, which "two
+ * places" does not.
  */
 export async function openPairs(anchorId: number, only: 'exact' | 'all'): Promise<number[]> {
   const result = await pool.query<{ id: number }>(
     `SELECT p.id
        FROM experience_merge_proposals p
-       JOIN experiences a ON a.id = p.place_a
-       JOIN experiences b ON b.id = p.place_b
-      WHERE p.place_a = $1 AND ${mergeProposalOpenSql('p', 'a', 'b')}
-        AND ($2::boolean OR p.exact)
+       JOIN experiences a ON a.id = ${pairAnchorSql('p')}
+       JOIN experiences b ON b.id = ${pairOtherSql('p')}
+      WHERE ${pairOnCardSql('p', '$1')} AND ${mergeProposalOpenSql('p', 'a', 'b')}
+        AND p.found_by <> 'shared_item' AND ($2::boolean OR p.exact)
       ORDER BY p.id`,
     [anchorId, only === 'all'],
   );
@@ -326,10 +372,10 @@ export async function mergeProposalSourceIds(anchorId: number): Promise<(number 
   const result = await pool.query<{ source_ids: number[] | null }>(
     `SELECT (SELECT array_agg(DISTINCT m.source_id)
                FROM experience_merge_proposals p
-               JOIN experiences a ON a.id = p.place_a
-               JOIN experiences b ON b.id = p.place_b
+               JOIN experiences a ON a.id = ${pairAnchorSql('p')}
+               JOIN experiences b ON b.id = ${pairOtherSql('p')}
                JOIN ${MEMBERSHIPS} m ON ${pairMembershipSql('p', 'm')}
-              WHERE p.place_a = e.id AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS source_ids
+              WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS source_ids
        FROM experiences e WHERE e.id = $1`,
     [anchorId],
   );

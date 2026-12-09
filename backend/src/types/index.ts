@@ -536,7 +536,8 @@ export const answerComponentItemsBodySchema = z.object({
 export const answerMergeProposalsBodySchema = z.object({
   answers: z.array(z.object({
     proposalId: bodyRowIdSchema,
-    answer: z.enum(CHECK_VALUES.experience_merge_proposals.answer),
+    // The same place as one of a whole's parts (#2126) is not answered here yet.
+    answer: z.enum(CHECK_VALUES.experience_merge_proposals.answer).exclude(['one_with_part']),
     partId: bodyRowIdSchema.optional(),
   }).refine(one => (one.answer === 'part_of') === (one.partId !== undefined), {
     message: 'Part of names the part, and no other answer does',

@@ -36333,7 +36333,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The other place of the pair; the card is the place with the lower id, which stays if the two are made one."
+            "description": "The other place of the pair; the card is the lower id, or a shared item's kind's place (#2126)."
           },
           "otherName": {
             "type": "string"
@@ -36469,9 +36469,10 @@
             "enum": [
               "similar",
               "words",
-              "outline"
+              "outline",
+              "shared_item"
             ],
-            "description": "Which rule found the pair: names alike by trigrams, one name's words all standing in the other's (#1652), or two places drawn with one outline, whatever their names (#2125)."
+            "description": "Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126)."
           },
           "matchedWords": {
             "anyOf": [
@@ -36486,6 +36487,17 @@
               }
             ],
             "description": "For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town's name both carry (\"tallinn\"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded."
+          },
+          "sharedItem": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SharedItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a pair one item proposes: what the card reads of it; null otherwise."
           },
           "proposedAt": {
             "type": "string",
@@ -36519,6 +36531,7 @@
           "reachM",
           "foundBy",
           "matchedWords",
+          "sharedItem",
           "proposedAt"
         ],
         "additionalProperties": false,
@@ -36622,7 +36635,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The place the card is about: the lower id of each pair, which stays."
+            "description": "The place the card is about, each pair's anchor: the lower id of a near pair, the kind's place of a shared item's."
           },
           "merged": {
             "type": "array",
@@ -45650,7 +45663,7 @@
             "maximum": 9007199254740991
           },
           "pairs": {
-            "description": "Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open pair two.",
+            "description": "Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open near pair two; a pair one Wikidata item proposed is left to the card.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -46872,7 +46885,7 @@
             ]
           },
           "merge_pairs": {
-            "description": "The open pairs of near places with similar names this place is the lower id of, the most alike first (#1249). `merge-proposals` items only.",
+            "description": "The open pairs asked on this place's card, the most alike first: near places with similar names it is the lower id of (#1249), and a place made of parts that holds its item (#2126). `merge-proposals` items only.",
             "anyOf": [
               {
                 "type": "array",
@@ -47846,6 +47859,185 @@
         ],
         "additionalProperties": false,
         "description": "Whose work a drawn region shape is, and under which licence (#2085): shown with the shape wherever it is drawn."
+      },
+      "SharedItem": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "The Wikidata item both hold: the kind's place on its record, the whole as referring."
+          },
+          "label": {
+            "description": "The item's label in the local Wikidata subset, English first.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Its description there.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wholeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "wholeName": {
+            "type": "string"
+          },
+          "wholeKinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The kinds the place made of parts is in, in display order."
+          },
+          "wholeRef": {
+            "description": "Its World Heritage number, which its UNESCO page is named by; null for a whole no list gives.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "placeHasPin": {
+            "type": "boolean",
+            "description": "Whether the card's place has a pin."
+          },
+          "placeAreaKm2": {
+            "description": "The area of the outline the card's place shows, in km²; null for none.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "placeOutline": {
+            "description": "The OpenStreetMap object that outline was read from, 'way/257071487'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "partsSpreadM": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The farthest two of the whole's parts apart, in metres."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ref": {
+                  "description": "Its line on the whole's list, '441-001', where a list names it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "distanceM": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "From the card's place's pin to the part's, in metres; null where either has none."
+                },
+                "holdsPin": {
+                  "type": "boolean",
+                  "description": "The part's outline holds the card's place's pin."
+                },
+                "sameOutline": {
+                  "type": "boolean",
+                  "description": "The part and the card's place show the one OpenStreetMap outline."
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "imageCredit": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ImageCredit"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "ref",
+                "distanceM",
+                "holdsPin",
+                "sameOutline",
+                "imageUrl",
+                "imageCredit"
+              ],
+              "additionalProperties": false,
+              "description": "One part of the place made of parts: its line, and where it stands to the card's place."
+            },
+            "description": "The parts of the whole, read or not, by their line, then by name."
+          },
+          "partsInKind": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of those parts the card's place's own kinds hold too."
+          },
+          "partsInKindWaiting": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of those wait for a curator."
+          }
+        },
+        "required": [
+          "item",
+          "label",
+          "description",
+          "wholeId",
+          "wholeName",
+          "wholeKinds",
+          "wholeRef",
+          "placeHasPin",
+          "placeAreaKm2",
+          "placeOutline",
+          "partsSpreadM",
+          "parts",
+          "partsInKind",
+          "partsInKindWaiting"
+        ],
+        "additionalProperties": false,
+        "description": "A kind's place and a place made of parts that hold one Wikidata item (#2126, ADR-0218 decision 14)."
       },
       "ShownAt": {
         "type": "object",
