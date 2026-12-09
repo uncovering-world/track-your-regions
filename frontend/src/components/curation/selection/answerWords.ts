@@ -112,11 +112,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
   },
   // A batch makes one place only of the exact pairs, the same name within
   // fifty metres (#1249); a pair merely alike, and which is the part, are
-  // judged on the card, pair by pair.
+  // judged on the card, pair by pair, as is a pair one Wikidata item
+  // proposed (#2126), which a batch never answers.
   'merge-proposals': {
     proposes: 'make this place one with a near place of a name alike',
     accept: 'One place — merge the exact pairs, the same name at the same spot',
-    reject: 'Two places — keep every pair apart',
+    reject: 'Two places — keep every near pair apart',
   },
   // A pin is a person's answer to one row: a batch neither keeps nor releases
   // one (#1367), and the server refuses both.

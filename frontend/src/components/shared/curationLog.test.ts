@@ -672,3 +672,22 @@ describe("a curator's answer to a crowded city (#2282)", () => {
     }))).toBe('Kept out of Squares & streets, its crowding pin cleared — the rule had it in the shadow');
   });
 });
+
+/** A pair one Wikidata item proposed (#2126): Baalbek's Archaeology entry (14736) and the World Heritage site (644). */
+describe('a pair one Wikidata item proposed (#2126)', () => {
+  const shared = (more: Record<string, unknown>) => ({ proposalId: 81, foundBy: 'shared_item', ...more });
+
+  it('reads a part of it and unrelated in their own words', () => {
+    expect(formatLogDetails(entry('merge_proposal_answered', shared({
+      otherId: 644, otherName: 'Baalbek', answer: 'part_of', partId: 14736,
+    })))).toBe('Baalbek (#644): this place is part of it');
+    expect(formatLogDetails(entry('merge_proposal_answered', shared({ otherId: 644, otherName: 'Baalbek', answer: 'two' }))))
+      .toBe('Baalbek (#644): unrelated');
+  });
+
+  it('offers a take-back for both', () => {
+    const row = (id: number, answer: string) => ({ id, action: 'merge_proposal_answered', details: shared({ answer, otherId: 644 }) });
+    expect(takeablePair(row(1, 'part_of'), [])).toBe(81);
+    expect(takeablePair(row(2, 'two'), [])).toBe(81);
+  });
+});
