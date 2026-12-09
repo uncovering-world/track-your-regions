@@ -99,3 +99,20 @@ describe('the countries a Wikidata kind keeps on its record (#2135)', () => {
     expect(await countriesOf(IDS.trajansBridge)).toBeNull();
   });
 });
+
+describe('a change of the countries a record names (#2135, ADR-0251)', () => {
+  it('moves what the place is placed by, so the run places it again, and a run that read none moves nothing', async () => {
+    const source = (await pool.query<{ id: number }>(`SELECT id FROM experience_sources WHERE name = 'Bridges & engineering marvels'`)).rows[0].id;
+    const id = new Map((await pool.query<{ key: string; id: number }>(
+      `SELECT key, id FROM countries WHERE key IN ('RO', 'RS')`,
+    )).rows.map(row => [row.key, row.id]));
+    const [romania, serbia] = [id.get('RO')!, id.get('RS')!];
+    await upsertExperienceRecord(trajansBridge(source, [romania, serbia]));
+    expect((await upsertExperienceRecord(trajansBridge(source, [serbia, romania]))).groundMoved).toBe(false);
+    // A run whose door did not answer for the item leaves the record's countries, and the place, where they were.
+    expect((await upsertExperienceRecord(trajansBridge(source))).groundMoved).toBe(false);
+    expect((await upsertExperienceRecord(trajansBridge(source, [romania]))).groundMoved).toBe(true);
+    expect((await upsertExperienceRecord(trajansBridge(source, null))).groundMoved).toBe(true);
+    expect((await upsertExperienceRecord(trajansBridge(source, null))).groundMoved).toBe(false);
+  });
+});

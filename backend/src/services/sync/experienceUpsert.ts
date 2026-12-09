@@ -376,7 +376,7 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
-         ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
+         sm.reported_countries, ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
    WHERE e.id = ${place}`;
@@ -597,9 +597,11 @@ async function shortMovePasses(
 /**
  * Whether a write moved what a place is placed by (`UpsertOutcome.groundMoved`):
  * a new place, or one joined by its identifier, whose run's record held no
- * coordinate yet; a coordinate the place took; or the coordinate the record
- * reports, which is all a record of shape none is placed by. Compared exactly:
- * a region's edge is a line, so no move is too short to cross one.
+ * coordinate yet; a coordinate the place took; the coordinate the record
+ * reports, which is all a record of shape none is placed by; or the countries
+ * the record names, which place a place in the countries its sources agree on
+ * (ADR-0251): Victoria Falls is in Zimbabwe once UNESCO names it. Compared
+ * exactly: a region's edge is a line, so no move is too short to cross one.
  */
 function groundMoved(
   stored: Record<string, unknown> | null,
@@ -612,7 +614,15 @@ function groundMoved(
     ? Number(lon) === Number(toLon) && Number(lat) === Number(toLat)
     : held(lon) === held(toLon));
   return !same(stored.lon, stored.lat, written.lon, written.lat)
-    || !same(stored.reported_lon, stored.reported_lat, params.lon, params.lat);
+    || !same(stored.reported_lon, stored.reported_lat, params.lon, params.lat)
+    || countriesMoved(stored.reported_countries, params.reportedCountries);
+}
+
+/** Whether a run that read the countries its source names wrote other ones than its record held. */
+function countriesMoved(stored: unknown, sent: readonly number[] | null | undefined): boolean {
+  if (sent === undefined) return false;
+  const inOrder = (ids: readonly unknown[]) => ids.map(Number).sort((x, y) => x - y).join();
+  return inOrder(Array.isArray(stored) ? stored : []) !== inOrder(sent ?? []);
 }
 
 /** What a record is named from (#1967). */

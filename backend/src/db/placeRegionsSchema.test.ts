@@ -53,15 +53,24 @@ describe('the ground that places a place (ADR-0232 decision 5)', () => {
   });
 
   it('asks an outline whether it is the place\'s own before it places anything', () => {
-    const body = functionBody(placement, 'place_drawn_regions');
+    const body = functionBody(placement, 'place_drawn_shares');
     expect(body).toContain('coalesce(e.location, e.pin) AS location');
     expect(body).toContain('outline_reaches_place(s.boundary, s.location)');
   });
 
-  it('asks the nearest leaf only of a place its coordinate, outline and line put nowhere', () => {
+  it('asks the nearest leaf only of a place its coordinate, outline, line and sources put nowhere', () => {
     expect(functionBody(placement, 'place_nearest_regions')).toContain('e.id NOT IN (SELECT unnest(placed))');
-    expect(functionBody(placement, 'place_shape_regions_expected'))
-      .toContain('place_nearest_regions(places, world_view, ARRAY(SELECT DISTINCT d.experience_id FROM direct d))');
+    expect(functionBody(placement, 'place_shape_regions_expected')).toContain(
+      'place_nearest_regions(places, world_view, ARRAY(SELECT d.experience_id FROM direct d UNION SELECT s.experience_id FROM sourced s))',
+    );
+  });
+
+  it('reads the countries a place\'s sources name off the records a rule admits, as a record\'s point places it (ADR-0251)', () => {
+    expect(functionBody(placement, 'place_named_countries'))
+      .toContain(`${kindRecordSql('m')} AND ${membershipAdmittedSql('m')} AND m.reported_countries IS NOT NULL`);
+    // Only sources that agree place a place in a country; a minority share is held to any source's word.
+    expect(functionBody(placement, 'place_source_regions')).toContain('place_named_countries(places) n ON n.experience_id = e.id AND n.agreed');
+    expect(functionBody(placement, 'place_drawn_regions')).toContain('place_named_countries(ARRAY(SELECT DISTINCT shares.experience_id FROM shares))');
   });
 
   it('places by a kind record\'s point only a record of shape none, by the terms a record is offered by', () => {

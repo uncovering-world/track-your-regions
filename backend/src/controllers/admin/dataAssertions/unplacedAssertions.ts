@@ -16,7 +16,10 @@
  * 3.1 km from Copenhagen and 4.5 km from Skåne, until its line places it), and
  * the open sea, the Phoenix Islands at 86 km to Malpelo at 355 km, whose
  * nearest leaf names nothing a traveller would recognise as theirs (#470).
- * Those a curator decides, as a place near a border is decided (#1054): the
+ * A place in no region whose sources agree on a country is placed in that
+ * country's nearest leaf at any distance (`place_source_regions()`,
+ * ADR-0251), so Malpelo, named Colombian, leaves the list. The rest a curator
+ * decides, as a place near a border is decided (#1054): the
  * curator adds the object to the region by hand, and that row is told apart
  * from a containment by its `assignment_type`. The next region and its
  * distance are what say which of the two a row is.

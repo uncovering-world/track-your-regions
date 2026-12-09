@@ -407,7 +407,7 @@
   },
   {
    "function": "refresh_place_shape_regions",
-   "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
+   "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, the countries its sources agree on, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
    "called_by": [
     "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, a curator's re-place, the admin panel's Region Assignment)"
    ]
