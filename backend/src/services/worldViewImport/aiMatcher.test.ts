@@ -13,8 +13,10 @@ vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn(), connect: vi.fn() }
 const { aiMatchResultsOf } = await import('./aiMatcher.js');
 
 // Wikivoyage's Eswatini, which GADM lists as Swaziland, and Donbas, which is
-// two oblasts.
-const BATCH = [{ id: 101 }, { id: 102 }];
+// two oblasts. The text matching offered Eswatini two candidates.
+const SWAZILAND = { divisionId: 4711, name: 'Swaziland', path: 'Swaziland', score: 420 };
+const HHOHHO = { divisionId: 4712, name: 'Hhohho', path: 'Swaziland > Hhohho', score: 310 };
+const BATCH = [{ id: 101, suggestions: [SWAZILAND, HHOHHO] }, { id: 102, suggestions: [] }];
 
 describe('the batch AI match reads the model\'s answer', () => {
   it('reads a well-formed answer as it was written', () => {
@@ -78,6 +80,18 @@ describe('the batch AI match reads the model\'s answer', () => {
   it('answers nothing for JSON that is not a list', () => {
     expect(aiMatchResultsOf({ regionIndex: 1, divisionName: 'Swaziland', confidence: 'high' }, BATCH, true)).toEqual([]);
     expect(aiMatchResultsOf(null, BATCH, true)).toEqual([]);
+  });
+
+  it('keeps a division id only when it is one of the candidates the leaf was offered', () => {
+    const answer = (divisionId: unknown) => [{ regionIndex: 1, divisionId, divisionName: 'Swaziland', confidence: 'high' }];
+
+    expect(aiMatchResultsOf(answer(4711), BATCH, false)[0].divisionId).toBe(4711);
+    expect(aiMatchResultsOf(answer('4712'), BATCH, false)[0].divisionId).toBe(4712);
+    // An id the text matching never proposed: the name lookup decides instead.
+    expect(aiMatchResultsOf(answer(1), BATCH, false)[0]).toMatchObject({ divisionId: null, divisionName: 'Swaziland' });
+    // Donbas was offered nothing, so no id the model names is one of its candidates.
+    expect(aiMatchResultsOf([{ regionIndex: 2, divisionId: 4711, confidence: 'high' }], BATCH, false)[0].divisionId)
+      .toBeNull();
   });
 
   it('keeps a low-confidence answer only when the single-region match asks for it', () => {
