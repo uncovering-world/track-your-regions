@@ -427,9 +427,11 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A pin a curator handed back with no question asked (#1369): the claim
     // off, and the next run of the source decides.
     'admission_pin_handed_back',
-    // A curator's answer to two near places with similar names (#1249): one
+    // A curator's answer to two near places with similar names (#1249), or to
+    // a kind's place and a place made of parts that hold its item (#2126): one
     // place, which ran the merge the `merged` row records; two places; or one
-    // part of the other, with which. Written on the place that stays.
+    // part of the other, with which. Written on the card's place, which the
+    // same group folds away.
     'merge_proposal_answered',
     // A curator's answer to a run's question about an offered place with
     // nothing to see (#1770): refused from the kind, or kept.

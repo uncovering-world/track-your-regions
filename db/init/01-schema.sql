@@ -3708,7 +3708,7 @@ CREATE TABLE IF NOT EXISTS experience_merges (
 CREATE INDEX IF NOT EXISTS idx_experience_merges_survivor ON experience_merges(survivor_id);
 CREATE INDEX IF NOT EXISTS idx_experience_merges_folded ON experience_merges(folded_id);
 COMMENT ON TABLE experience_merges IS 'A merge of one place into another (ADR-0086): what moved, for the undo; merged_by null on the catalogue''s own.';
-COMMENT ON COLUMN experience_merges.reason IS 'Why the two are one: equal_wikidata_item, the catalogue''s join; curator, a curator''s merge; same_group, a curator''s answer that a kind''s place and the place made of parts that holds its item are the same group (ADR-0218 decision 14, #2126): the kind''s place folds into the place made of parts, the one merge onto such a place that stands.';
+COMMENT ON COLUMN experience_merges.reason IS 'Why the two are one: equal_wikidata_item, the catalogue''s join; curator, a curator''s merge; same_group, a place folded into the place made of parts it is one group with (ADR-0218 decision 14, #2126), on a curator''s answer that a kind''s place and the place made of parts that holds its item are the same group or on the undo of a kind''s separation from it: the one merge onto such a place that stands.';
 
 -- A curator's separation of one kind's membership of a place into a place of
 -- its own (ADR-0144, #1885): the way back from a merge or a run's join that a

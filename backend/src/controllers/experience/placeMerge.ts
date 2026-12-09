@@ -19,7 +19,10 @@
  *
  * A place made of parts is never merged, and two parts of one whole stay two
  * places (ADR-0203, `partsBarMerge`): what is one place with another kind's
- * place is one of the whole's parts.
+ * place is one of the whole's parts. The one exception is a curator's *same
+ * group* answer (ADR-0218 decision 14, #2126): Places of worship's Khajuraho
+ * Group of Monuments folds into the World Heritage site that holds its item,
+ * which stays whichever id is lower, under a merge whose reason says so.
  *
  * Every write to a catalogue table goes through that table's writer module;
  * this module orders them and writes the merge's own record, the visits and the
@@ -38,6 +41,7 @@ import { moveConflictDecisions } from './conflictDecisions.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveWholeRecords } from './membershipWriter.js';
 import { partsBarMerge } from './partWriter.js';
+import { SAME_GROUP } from '../../db/placeWholes.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
 import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
@@ -48,7 +52,7 @@ import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWrite
 import { shareViewTrees } from '../../db/regionWriter.js';
 import { foldVisits, unfoldVisits, type ReconciledVisits } from '../../db/visitWriter.js';
 
-export type MergeReason = 'equal_wikidata_item' | 'curator';
+export type MergeReason = 'equal_wikidata_item' | 'curator' | typeof SAME_GROUP;
 
 /** What a curator reads when a merge would join a place made of parts (ADR-0203). */
 export const WHOLE_REFUSAL = 'A place made of parts is never merged. Merge the part that is the same place instead.';
@@ -134,7 +138,7 @@ export async function mergePlaces(
     // ADR-0203: a place made of parts is never merged, and two parts of one
     // whole stay two places. Asked first: a site and its own part, or a site
     // holding a kind's record, would otherwise be refused as something else.
-    const barred = await partsBarMerge(client, survivor.lock, folded.lock);
+    const barred = await partsBarMerge(client, survivor.lock, folded.lock, reason === SAME_GROUP);
     if (barred === 'whole') return await refuse({ status: 409, error: WHOLE_REFUSAL });
     if (barred === 'one-whole') return await refuse({ status: 409, error: ONE_WHOLE_REFUSAL });
     const shared = await client.query(

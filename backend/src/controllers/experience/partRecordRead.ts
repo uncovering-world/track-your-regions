@@ -47,6 +47,7 @@ import type { partCandidatesQuerySchema } from '../../types/partSchemas.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { sharesAWholeSql } from './partWriter.js';
+import { standingMergeOntoSql } from '../../db/placeWholes.js';
 import { likeParam } from './reviewQueueKeys.js';
 
 /** How far, in metres, the search offers a place near a whole's parts with no name asked. */
@@ -172,7 +173,7 @@ export async function listPlaceParts(
   const name = await requirePlaceScope(id, caller);
   const facts = await pool.query<{ in_kind: boolean; merged_onto: boolean; series: boolean }>(
     `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS in_kind,
-            EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1 AND m.undone_at IS NULL) AS merged_onto,
+            ${standingMergeOntoSql('$1')} AS merged_onto,
             ${confirmedSeriesSql('e')} AS series
        FROM experiences e WHERE e.id = $1`,
     [id],

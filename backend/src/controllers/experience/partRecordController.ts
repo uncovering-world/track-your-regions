@@ -55,6 +55,7 @@ import { resolveExperienceScope } from './experienceScope.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
+import { standingMergeOntoSql } from '../../db/placeWholes.js';
 
 type PartWord = z.output<typeof partWordBodySchema>;
 type TakeOut = z.output<typeof takeOutPartBodySchema>;
@@ -215,7 +216,8 @@ export async function readPair(
                 AND (rec.part_role IS DISTINCT FROM 'copy' OR rec.missing_since IS NULL)) AS other_claims,
             EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $1) AS whole_has_parts,
             EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS whole_in_kind,
-            EXISTS (SELECT 1 FROM experience_merges m WHERE m.survivor_id = $1 AND m.undone_at IS NULL) AS whole_merged_onto,
+            -- A same group answer's merge holds a place made of parts already (ADR-0218 decision 14).
+            ${standingMergeOntoSql('$1')} AS whole_merged_onto,
             walk.refusal AS chain_refusal,
             ARRAY(SELECT CASE WHEN ${shownToCallerSql('e', asked)} THEN e.name END
                     FROM unnest(walk.chain) WITH ORDINALITY AS c(id, n)
