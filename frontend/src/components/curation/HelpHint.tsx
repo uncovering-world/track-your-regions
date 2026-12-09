@@ -15,15 +15,21 @@
  *
  * Renders nothing when there is nothing to add, rather than a question mark that answers
  * none — an affordance that disappoints is worse than no affordance.
+ *
+ * The question mark explains a rule; the ⓘ (`icon="info"`) introduces a thing the card shows, as
+ * Jev's reading is introduced once on the review page (`JevReading`).
  */
 
 import { IconButton, Tooltip, Typography } from '@mui/material';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
-export function HelpHint({ text, label }: {
+export function HelpHint({ text, label, icon = 'help' }: {
   text: string | null;
   /** What the hint explains, for the button's accessible name: "how this rule decides". */
   label: string;
+  /** The question mark, or the ⓘ. */
+  icon?: 'help' | 'info';
 }) {
   if (!text) return null;
 
@@ -40,7 +46,7 @@ export function HelpHint({ text, label }: {
       slotProps={{ tooltip: { sx: { maxWidth: 360 } } }}
     >
       <IconButton size="small" aria-label={label} sx={{ p: 0.25 }}>
-        <HelpOutlineIcon fontSize="inherit" />
+        {icon === 'info' ? <InfoOutlinedIcon fontSize="inherit" /> : <HelpOutlineIcon fontSize="inherit" />}
       </IconButton>
     </Tooltip>
   );

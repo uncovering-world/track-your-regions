@@ -21,6 +21,7 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { ItemHeader } from './queueCard';
 import { readingWords } from './VisitReadingLine';
+import { JevReading } from './JevReading';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { GuideArticlesButton } from '../shared/GuideArticlesButton';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
@@ -133,7 +134,8 @@ function VisitSection({ item, membershipId, question, heading, settles, onDone }
       </Typography>
       <Typography variant="body2" color="text.secondary">Missing: {witnesses.missing}.</Typography>
       <Typography variant="body2" sx={{ mt: 1 }}>
-        {readingWords({ reading: question.reading, confidence: question.confidence })}.
+        <JevReading confidence={question.confidence}
+          words={readingWords({ reading: question.reading, confidence: question.confidence })} />.
       </Typography>
       <Typography variant="body2" sx={{ fontWeight: 600, mt: 1 }}>
         Suggested: refuse it from {item.kind_name}.

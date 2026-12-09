@@ -9,6 +9,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({ suggestVisit: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 
 import { suggestVisit } from '../../api/curation';
 import { VisitReadingLine } from './VisitReadingLine';

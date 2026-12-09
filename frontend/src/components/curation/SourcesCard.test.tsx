@@ -11,6 +11,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/curation', () => ({ chooseSourceViews: vi.fn(), suggestSourceViews: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 vi.mock('../shared/PointPreviewDialog', () => ({
   PointPreviewDialog: ({ open, name, pins, movedTo }: {
     open: boolean; name: string; movedTo?: unknown;

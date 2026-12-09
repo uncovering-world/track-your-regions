@@ -10,6 +10,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({ suggestKind: vi.fn(), answerPlannedKind: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 
 import { answerPlannedKind, suggestKind } from '../../api/curation';
 import { KindReadingLine, suggestedKindOf } from './KindReadingLine';

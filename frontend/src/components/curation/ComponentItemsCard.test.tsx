@@ -293,12 +293,13 @@ describe("Jev's judgement on the card (#1272)", () => {
     });
   });
 
-  it('says what Jev makes of each candidate, a low confidence as leaning, and chooses nothing for the curator', async () => {
+  it('says what Jev makes of each candidate at its level, with no figure, and chooses nothing for the curator', async () => {
     renderCard();
 
-    expect(await screen.findByText('Jev says the same place · 93 %')).toBeTruthy();
-    expect(screen.getByText('Jev says another place · 81 %')).toBeTruthy();
-    expect(screen.getByText('Jev is unsure, leans the same place · 42 %')).toBeTruthy();
+    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
+    expect(screen.getByText('Jev is sure: another place')).toBeTruthy();
+    expect(screen.getByText('Jev leans to the same place')).toBeTruthy();
+    expect(screen.queryByText(/· \d+ %/)).toBeNull();
     expect(screen.getAllByRole('button', { name: /^Same place:/ }).every(b => b.getAttribute('aria-pressed') === 'false')).toBe(true);
     expect((screen.getByRole('button', { name: 'Save answers' }) as HTMLButtonElement).disabled).toBe(true);
   });
@@ -307,7 +308,7 @@ describe("Jev's judgement on the card (#1272)", () => {
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
     renderCard();
 
-    // Buciumi's fort at 42 % is not sure enough; the tower is another place.
+    // Buciumi's fort at 42 % is only leaning; the tower is another place.
     fireEvent.click(await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is sure of' }));
     const [fortForBologa] = screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' });
     expect(fortForBologa.getAttribute('aria-pressed')).toBe('true');
@@ -364,7 +365,7 @@ describe('the two one-button confirmations together (#1272)', () => {
     });
     renderCard();
 
-    expect(await screen.findByText('Jev says the same place · 91 %')).toBeTruthy();
+    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Jev is sure of/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Confirm the exact match/ })).toBeNull();
   });

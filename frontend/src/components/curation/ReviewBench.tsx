@@ -29,6 +29,7 @@ import { asksOfKinds } from './kindQuestions';
 import { GatedCard } from './WaitingToPublish';
 import { WithdrawnCard } from './WithdrawnPoints';
 import { SteppedAside } from './SteppedAside';
+import { JevIntroProvider } from './JevReading';
 import { AnswerBenchContext, type AnswerStage, type AsideLine } from '../../hooks/useReviewAnswer';
 
 /**
@@ -94,7 +95,8 @@ export function ReviewBench({ row, onDone, onSkip, stage, aside = [] }: {
   // A kind whose source stopped listing a place others still list asks something
   // narrower than the place's own card, and its note must not offer what it does not.
   const note = row.kind === 'missing' && asksOfKinds(row.items) ? KIND_MISSING_NOTE : KIND_NOTE[row.kind];
-  const card = <BenchCard row={row} onDone={onDone} onSkip={onSkip} />;
+  // The bench is keyed by its row, so each card on it introduces Jev afresh, by its first reading.
+  const card = <JevIntroProvider><BenchCard row={row} onDone={onDone} onSkip={onSkip} /></JevIntroProvider>;
 
   return (
     <Box sx={{ p: 3 }}>

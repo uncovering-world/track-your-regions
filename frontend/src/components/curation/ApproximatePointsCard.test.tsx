@@ -12,6 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/curation', () => ({ correctPlace: vi.fn(), suggestPointHints: vi.fn(), askPointNamesakes: vi.fn() }));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 // The map, as the card hands it its focus: the hint picked, by its label.
 vi.mock('./ComponentItemsMap', async (original) => ({
   ...(await original<typeof import('./ComponentItemsMap')>()),
@@ -192,14 +193,14 @@ describe("Jev's judgement of the hints (#1913)", () => {
       { recordId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'same', confidence: 0.93 },
     ] });
     renderCard();
-    expect(await screen.findByText('Jev says the same place · 93 %')).toBeTruthy();
+    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
   });
 
   it('moves a hint Jev is sure is another place after the rest, and keeps it', () => {
     const sure = { recordId: 10741, source: 'osm-ref' as const, ref: 'W194252618', judgement: 'other' as const, confidence: 0.95 };
     const ordered = hintsInOrder(GAYANEH, key => (key === '10741:osm-ref:W194252618' ? sure : undefined));
     expect(ordered.map(h => h.source)).toEqual(['candidate', 'osm-ref']);
-    // Unsure, it stays where it was.
+    // Sure, but under the very-sure bar, it stays where it was.
     const unsure = hintsInOrder(GAYANEH, () => ({ ...sure, confidence: 0.6 }));
     expect(unsure.map(h => h.source)).toEqual(['osm-ref', 'candidate']);
   });
@@ -223,7 +224,7 @@ describe('the hint picked on the map (#1913)', () => {
     answer({ configured: true, suggestions: [
       { recordId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'other', confidence: 0.95 },
     ] });
-    expect(await screen.findByText('Jev says another place · 95 %')).toBeTruthy();
+    expect(await screen.findByText('Jev is sure: another place')).toBeTruthy();
     expect(screen.getByText('map on The candidate item')).toBeTruthy();
   });
 

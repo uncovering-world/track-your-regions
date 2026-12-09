@@ -17,12 +17,13 @@
  * follow onto the component's part where the item has them.
  *
  * Where the deployment asks Jev (#1272, ADR-0087), each candidate also says
- * what Jev makes of it — the same place, or another — and how sure it is, in
- * grey beside the facts and never chosen for the curator; one button confirms
- * every candidate Jev calls the same place at `JEV_SURE` or more, under the
- * same exception. The two buttons share it: a candidate that competes with any
- * candidate either button would take is left to the curator, so neither button
- * can undo the other's confirmation.
+ * what Jev makes of it — the same place, or another — at its level
+ * (`JevReading`), in grey beside the facts and never chosen for the curator.
+ * One button confirms every candidate Jev calls the same place at `JEV_SURE`
+ * or more, under the same exception as the exact matches. The two buttons
+ * share it: a candidate that competes with any candidate either button would
+ * take is left to the curator, so neither button can undo the other's
+ * confirmation.
  *
  * The site is the container and each component a part of it (#1342): the
  * header says what the site is made of, each component is a part-card with its
@@ -48,6 +49,7 @@ import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
 import { ANSWERED_ROW, ItemHeader } from './queueCard';
+import { JEV_SURE, JevReading, placeReadingWords } from './JevReading';
 import { SAID } from './selection/answerWords';
 
 /** The source whose components the search reads: UNESCO's World Heritage sites. */
@@ -58,33 +60,15 @@ type Answer = AnswerComponentItemsBody['answers'][number]['answer'];
 type Judgement = ComponentItemSuggestions['suggestions'][number];
 
 /**
- * How sure Jev has to be for the one-button confirmation to take a candidate
- * it calls the same place: at 0.9 or more its answers agreed with independent
- * labels on 99 % of a thousand entries (#1249's measurement), against 92 %
- * over all of them.
+ * Re-exported only for `MergeProposalsCard`, which still imports the bar from
+ * here; the bar is `JevReading.tsx`'s, and this line goes once that card reads
+ * its suggestion through `JevReading` as well.
  */
-export const JEV_SURE = 0.9;
+export { JEV_SURE } from './JevReading';
 
 /** Where the sticky map stands, and the room a row's control keeps above it: the map's offset, its height and a gap. */
 const MAP_TOP = 8;
 const MAP_ROOM = MAP_TOP + MAP_HEIGHT + 16;
-
-/** What Jev makes of a candidate, or of a hint (#1913), in the words the caption uses. */
-const JUDGEMENT_WORDS: Record<'same' | 'other', string> = {
-  same: 'the same place',
-  other: 'another place',
-};
-
-/**
- * Jev's confidence is the margin between its two options, so a low one is a
- * near coin toss rather than a weak yes: said as leaning, not as saying.
- */
-export function judgementWords(judgement: { judgement: 'same' | 'other'; confidence: number }): string {
-  const percent = `${Math.round(judgement.confidence * 100)} %`;
-  return judgement.confidence < 0.5
-    ? `Jev is unsure, leans ${JUDGEMENT_WORDS[judgement.judgement]} · ${percent}`
-    : `Jev says ${JUDGEMENT_WORDS[judgement.judgement]} · ${percent}`;
-}
 
 /** The rule that found a candidate, in the words a curator reads. */
 const BASIS_WORDS: Record<Candidate['basis'], string> = {
@@ -204,7 +188,7 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
         {judgement && (
           // In grey, apart from the facts: a judgement is not a state of the place.
           <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
-            {judgementWords(judgement)}
+            <JevReading confidence={judgement.confidence} words={placeReadingWords(judgement)} />
           </Typography>
         )}
       </Box>
