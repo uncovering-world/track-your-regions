@@ -88,6 +88,73 @@ function extractFencedJson(content: string): string {
   return content.slice(start, end);
 }
 
+const CONFIDENCES: ReadonlySet<string> = new Set<AIMatchResult['confidence']>(['high', 'medium', 'low']);
+
+const isText = (value: unknown): value is string => typeof value === 'string';
+
+function objectOf(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null;
+}
+
+function namesOf(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter(isText) : [];
+}
+
+/** A division id as the model wrote it: a positive integer, or its digits as a string. */
+function divisionIdOf(value: unknown): number | null {
+  const id = isText(value) && /^\d{1,12}$/.test(value) ? Number(value) : value;
+  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+/** The divisions beyond the first a region spans, each with a name that is a string. */
+function additionalDivisionsOf(value: unknown): AIMatchResult['additionalDivisions'] {
+  return (Array.isArray(value) ? value : [])
+    .map(objectOf)
+    .flatMap(d => (d && isText(d.name) ? [{ name: d.name, alternativeNames: namesOf(d.alternativeNames) }] : []));
+}
+
+/** One entry of the answer, or null where its region or its confidence cannot be read. */
+function aiMatchResultOf(
+  entry: unknown,
+  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id'>>,
+): AIMatchResult | null {
+  const answer = objectOf(entry);
+  if (!answer) return null;
+  const { regionIndex, confidence } = answer;
+  const leaf = typeof regionIndex === 'number' && Number.isInteger(regionIndex) ? batch[regionIndex - 1] : undefined;
+  if (!leaf || !isText(confidence) || !CONFIDENCES.has(confidence)) return null;
+  return {
+    regionId: leaf.id,
+    divisionId: divisionIdOf(answer.divisionId),
+    divisionName: isText(answer.divisionName) && answer.divisionName.trim() ? answer.divisionName : null,
+    alternativeNames: namesOf(answer.alternativeNames),
+    additionalDivisions: additionalDivisionsOf(answer.additionalDivisions),
+    confidence: confidence as AIMatchResult['confidence'],
+    reasoning: isText(answer.reasoning) ? answer.reasoning : '',
+  };
+}
+
+/**
+ * The batch's answers, read key by key from what the model wrote. The model's
+ * JSON is untrusted: the apply step trims every name and binds every id, so a
+ * name that is not a string, or an index outside the batch, would throw inside
+ * its transaction and fail the whole run. An entry whose region or confidence
+ * cannot be read is dropped; a name that is not a string is left out.
+ */
+export function aiMatchResultsOf(
+  parsed: unknown,
+  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id'>>,
+  includeLowConfidence: boolean,
+): AIMatchResult[] {
+  if (!Array.isArray(parsed)) return [];
+  return parsed
+    .map(entry => aiMatchResultOf(entry, batch))
+    .filter((result): result is AIMatchResult => result !== null
+      && (includeLowConfidence || result.confidence !== 'low'));
+}
+
 /**
  * Start AI-assisted re-matching for unresolved leaves.
  * Returns immediately; runs in background.
@@ -303,31 +370,7 @@ Use additionalDivisions when a region maps to 2+ GADM divisions (e.g., Donbas â†
     // than a lazy regex, which sonarjs/super-linear-regex flags.
     const jsonStr = extractFencedJson(content);
 
-    const parsed = JSON.parse(jsonStr.trim()) as Array<{
-      regionIndex: number;
-      divisionId: number | null;
-      divisionName: string | null;
-      alternativeNames?: string[];
-      additionalDivisions?: Array<{ name: string; alternativeNames?: string[] }>;
-      confidence: 'high' | 'medium' | 'low';
-      reasoning: string;
-    }>;
-
-    return parsed
-      .filter(r => includeLowConfidence || r.confidence === 'high' || r.confidence === 'medium')
-      .map(r => ({
-        regionId: batch[r.regionIndex - 1]?.id,
-        divisionId: r.divisionId,
-        divisionName: r.divisionName,
-        alternativeNames: r.alternativeNames ?? [],
-        additionalDivisions: (r.additionalDivisions ?? []).map(d => ({
-          name: d.name,
-          alternativeNames: d.alternativeNames ?? [],
-        })),
-        confidence: r.confidence,
-        reasoning: r.reasoning,
-      }))
-      .filter(r => r.regionId !== undefined);
+    return aiMatchResultsOf(JSON.parse(jsonStr.trim()), batch, includeLowConfidence);
   } catch (err) {
     console.error('[AI Matcher] API call failed:', err instanceof Error ? err.message : err);
     return [];
