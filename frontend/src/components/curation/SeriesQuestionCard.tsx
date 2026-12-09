@@ -13,7 +13,12 @@
  * at first, and says the pin goes; one button records it, "Save: a group of
  * 4". The Airlift Memorial, whose three memorials the catalogue holds none of,
  * is a group with no part yet, and the step says nothing is drawn until one is
- * added. *One place* keeps its pin, and the question is not asked again. "Not
+ * added. *One place* keeps its pin, and the question is not asked again.
+ * *The same place as …* opens a search with the places near it (`PartSearch`,
+ * `same`): Medinet Habu and the Mortuary Temple of Ramesses III, 70 m apart,
+ * which Wikidata says is a part of it. The step says which of the two folds
+ * into which, the older entry staying, and that the merge is undone from its
+ * history; "Save: the same place as Mortuary Temple of Ramesses III". "Not
  * sure" writes nothing and moves on.
  */
 
@@ -23,6 +28,7 @@ import { Box, Card, CardContent, Checkbox, Link, Stack, Typography } from '@mui/
 import { alpha } from '@mui/material/styles';
 
 import { answerSeriesQuestion, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
+import type { PartCandidate } from '../../api/parts';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { ApiError } from '../../api/fetchUtils';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
@@ -34,12 +40,15 @@ import { worldViewList } from '../../utils/worldViewList';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
+import { PartSearch } from './parts/PartSearch';
 import { placeLine } from './parts/partWords';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
 
 type OnDone = (message?: string) => void;
-type Picked = 'series' | 'not_series';
+type Picked = 'series' | 'not_series' | 'same_place';
+/** The place *the same place as …* names, as the search offered it. */
+type Same = Pick<PartCandidate['place'], 'id' | 'name'>;
 
 const QUIET = { fontSize: 13, color: 'text.secondary' } as const;
 const STEP_TEXT = { fontSize: 14 } as const;
@@ -209,16 +218,51 @@ function GroupStep({ question, ticked, busy, onTick }: {
   );
 }
 
+/**
+ * The step under *The same place as …*: the places near it, or any found by
+ * name, and once one is chosen, which of the two stays. The lower id is the
+ * older entry, and stays.
+ */
+function SamePlaceStep({ item, same, busy, onChoose }: {
+  item: ReviewQueueItem; same: Same | null; busy: boolean; onChoose: (same: Same) => void;
+}) {
+  const stays = same && (same.id < item.id ? same.name : item.name);
+  const folds = same && (same.id < item.id ? item.name : same.name);
+  return (
+    <>
+      <PartSearch
+        experienceId={item.id} selfName={item.name} role="same" pending={busy} prompt="Find the place by name"
+        chooseLabel="Choose" chosenId={same?.id ?? null} onChoose={(candidate) => onChoose(candidate.place)}
+      />
+      {same && (
+        <Typography sx={STEP_TEXT}>
+          {folds} folds into {stays}, the older entry. One pin stays, with both places’ kinds and visits. You can undo
+          it from its history.
+        </Typography>
+      )}
+    </>
+  );
+}
+
 /** What Save records, in the button's words: "a group of 4", "a group, no part yet", "one place". */
-function savedWords(picked: Picked, parts: number): string {
+function savedWords(picked: Picked, parts: number, same: Same | null): string | null {
+  if (picked === 'same_place') return same && `the same place as ${same.name}`;
   if (picked === 'not_series') return 'one place';
   return parts > 0 ? `a group of ${parts.toLocaleString()}` : 'a group, no part yet';
 }
 
 /** The answer in the quiet line's words, once the card steps aside. */
-function saidWords(picked: Picked, parts: number): string {
+function saidWords(picked: Picked, parts: number, same: Same | null): string {
+  if (picked === 'same_place') return `The same place as ${same?.name ?? 'another place'}`;
   if (picked === 'not_series') return 'Kept as one place';
   return parts > 0 ? `Made a group of ${places(parts)}` : 'Made a group, no part yet';
+}
+
+/** What the answer sends: a group with its parts, one place, or the place it is the same place as. */
+function bodyOf(picked: Picked, members: number[], same: Same | null) {
+  if (picked === 'series') return { answer: picked, members };
+  if (picked === 'same_place') return { answer: picked, sameAs: same!.id };
+  return { answer: picked };
 }
 
 /**
@@ -228,6 +272,7 @@ function saidWords(picked: Picked, parts: number): string {
 export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueueItem; onDone: OnDone; onSkip?: () => void }) {
   const question = item.series_question;
   const [picked, setPicked] = useState<Picked | null>(null);
+  const [same, setSame] = useState<Same | null>(null);
   // Every place the curator may make a part starts ticked.
   const [ticked, setTicked] = useState<ReadonlySet<number>>(
     () => new Set((question?.members ?? []).filter((member) => member.inScope).map((member) => member.place.id)),
@@ -248,10 +293,10 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
     return after;
   });
   const save = () => {
-    if (!picked) return;
+    if (!picked || (picked === 'same_place' && !same)) return;
     answering.press({
-      send: () => answerSeriesQuestion(item.id, picked === 'series' ? { answer: 'series', members } : { answer: 'not_series' }),
-      said: saidWords(picked, parts),
+      send: () => answerSeriesQuestion(item.id, bodyOf(picked, members, same)),
+      said: saidWords(picked, parts, same),
       outcome: (data) => (data.placementFailed
         ? `${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
         : undefined),
@@ -270,6 +315,9 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={ask}>
           <ChoiceButton on={picked === 'series'} disabled={busy} onClick={() => setPicked('series')}>A group of places</ChoiceButton>
           <ChoiceButton on={picked === 'not_series'} disabled={busy} onClick={() => setPicked('not_series')}>One place</ChoiceButton>
+          <ChoiceButton on={picked === 'same_place'} disabled={busy} onClick={() => setPicked('same_place')}>
+            The same place as …
+          </ChoiceButton>
           <NotSure onSkip={onSkip} busy={busy} />
         </Stack>
         {!picked && answering.refusal && <Box sx={{ mt: 2 }}><AnswerRefusal reason={answering.refusal} /></Box>}
@@ -284,9 +332,17 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
             {picked === 'not_series' && (
               <Typography sx={STEP_TEXT}>It keeps its one pin, and this question is not asked again.</Typography>
             )}
+            {picked === 'same_place' && (
+              <>
+                <Typography component="h4" sx={{ fontSize: 16, fontWeight: 500 }}>The same place as which?</Typography>
+                <SamePlaceStep item={item} same={same} busy={busy} onChoose={setSame} />
+              </>
+            )}
             <AnswerRefusal reason={answering.refusal} />
             <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <AnswerButton variant="contained" busy={busy} onClick={save}>{saveLabel(savedWords(picked, parts))}</AnswerButton>
+              <AnswerButton variant="contained" busy={busy} disabled={picked === 'same_place' && !same} onClick={save}>
+                {saveLabel(savedWords(picked, parts, same))}
+              </AnswerButton>
             </Box>
           </Stack>
         )}

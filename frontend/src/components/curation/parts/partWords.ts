@@ -54,10 +54,19 @@ export function nearLine(candidate: PartCandidate, role: PartSearchRole): string
 /** What a place outside the caller's scope says: the word on it is another curator's. */
 export const OUTSIDE_SCOPE = 'Outside the regions you curate. A curator of its region adds it.';
 
+/** The line under a candidate's own: whether Wikidata names it a part, and how near it stands. */
+export function aboutLine(candidate: PartCandidate, role: PartSearchRole): string | null {
+  const said = [candidate.named_part ? 'Wikidata says it is a part' : null, nearLine(candidate, role)].filter(Boolean);
+  return said.length > 0 ? said.join(' · ') : null;
+}
+
 /** Why a candidate cannot be chosen, in the curator's words; null where it can. */
 export function takenLine(candidate: PartCandidate, role: PartSearchRole, selfName: string): string | null {
   switch (candidate.taken) {
-    case 'self': return 'A place cannot be a part of itself.';
+    case 'self': return role === 'same' ? 'It is this place.' : 'A place cannot be a part of itself.';
+    case 'whole': return 'A place made of parts is never merged. Choose the part that is the same place.';
+    case 'one-whole': return `It is a part of a whole ${selfName} is a part of too. Two parts of one whole are two places.`;
+    case 'kind': return `It stands in a kind ${selfName} stands in too. One place holds one record of a kind.`;
     case 'already':
       if (role === 'line') return 'Holds a line of the list already';
       return role === 'part' ? 'Already a part' : 'Already part of it';

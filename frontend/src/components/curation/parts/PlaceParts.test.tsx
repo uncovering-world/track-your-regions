@@ -39,10 +39,10 @@ const SEVILLE = 1175;
 const CATHEDRAL = row(place(13223, 'Seville Cathedral', 'Places of worship'), { list: { reference: '383bis-001', name: null } });
 const SITE: Parts = {
   experienceId: SEVILLE, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', in_kind: true, merged_onto: false,
-  parts: [CATHEDRAL], wholes: [],
+  parts: [CATHEDRAL], wholes: [], series: false, offered: [],
 };
 const GIRALDA: PartCandidate = {
-  place: place(40598, 'Giralda', 'Towers'), distance_m: 77, near_name: 'Seville Cathedral', taken: null, kept_out: false, also_part_of: null,
+  place: place(40598, 'Giralda', 'Towers'), distance_m: 77, near_name: 'Seville Cathedral', taken: null, kept_out: false, also_part_of: null, named_part: false,
 };
 
 function show(experienceId = SEVILLE, isSite = true) {
@@ -166,7 +166,7 @@ describe('an empty whole and a part', () => {
 
   it("lists a part's wholes, and refuses a whole that is one of its own parts", async () => {
     mockedParts.mockResolvedValue({
-      experienceId: 13223, name: 'Seville Cathedral', in_kind: true, merged_onto: true, parts: [],
+      experienceId: 13223, name: 'Seville Cathedral', in_kind: true, merged_onto: true, parts: [], series: false, offered: [],
       wholes: [row(place(SEVILLE, SITE.name, 'World Heritage Sites'), { list: { reference: '383bis-001', name: null } })],
     });
     mockedFind.mockResolvedValue({ experienceId: 13223, role: 'whole', near: true, candidates: [] });
@@ -185,7 +185,7 @@ describe('moving a list line to the place it names (#2527)', () => {
   const SOPHIA = row(place(13723, 'Hagia Sophia', 'Places of worship'));
   const ROTUNDA: PartCandidate = {
     place: place(44213, 'Rotunda', 'Places of worship'), distance_m: 151, near_name: 'Arch of Galerius and Rotunda',
-    taken: null, kept_out: false, also_part_of: null,
+    taken: null, kept_out: false, also_part_of: null, named_part: false,
   };
   const moved = (fromId: number, toId: number, logId = 7001) => ({
     wholeId: THESSALONIKI, fromId, toId, reference: '456-002', keptOut: false, logId,
@@ -195,7 +195,7 @@ describe('moving a list line to the place it names (#2527)', () => {
     vi.clearAllMocks();
     mockedParts.mockResolvedValue({
       experienceId: THESSALONIKI, name: 'Paleochristian and Byzantine Monuments of Thessalonika', in_kind: true, merged_onto: false,
-      parts: [ARCH, SOPHIA], wholes: [],
+      parts: [ARCH, SOPHIA], wholes: [], series: false, offered: [],
     });
     mockedFind.mockResolvedValue({ experienceId: THESSALONIKI, role: 'line', near: true, candidates: [ROTUNDA] });
   });
@@ -281,5 +281,66 @@ describe('a word on a pair, as it is sent (#2718)', () => {
     await waitFor(() => expect(mockedAdd).toHaveBeenLastCalledWith(SEVILLE, { partId: 40598, note: undefined, makesWhole: true }));
     expect(await screen.findByText('Giralda added as a part.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add all the same' })).toBeNull();
+  });
+});
+
+describe('a group of places a curator made, with no part yet (#2126, mock M3)', () => {
+  // The Catacombs of Rome after "Shown by its parts", and the four catacombs Wikidata names as its parts.
+  const CATACOMBS = 13534;
+  const offer = (id: number, name: string): PartCandidate => ({
+    place: place(id, name, 'Archaeology'), distance_m: null, near_name: null, taken: null, kept_out: false, also_part_of: null,
+    named_part: true,
+  });
+  const CALLIXTUS = offer(15436, 'Catacomb of Callixtus');
+  const OTHERS = [offer(42042, 'Catacombs of Domitilla'), offer(42028, 'Catacomb of Priscilla'), offer(42065, 'Catacombs of San Sebastiano')];
+  const EMPTY: Parts = {
+    experienceId: CATACOMBS, name: 'Catacombs of Rome', in_kind: true, merged_onto: false, parts: [], wholes: [],
+    series: true, offered: [CALLIXTUS, ...OTHERS],
+  };
+  const added = { wholeId: CATACOMBS, partId: 15436, act: 'added' as const, standing: true, keptOut: false, recordId: 7, becameWhole: true };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    // The search's near list would offer Domitilla again, 370 m from Callixtus: it is listed above already.
+    mockedFind.mockResolvedValue({ experienceId: CATACOMBS, role: 'part', near: true, candidates: [{ ...OTHERS[0], distance_m: 370 }] });
+  });
+
+  it('offers the places Wikidata names as its parts, with Add, and the search under them', async () => {
+    mockedParts.mockResolvedValue(EMPTY);
+    show(CATACOMBS, false);
+    expect(await screen.findByText('No part yet. Wikidata names these 4 places in the catalogue as its parts.')).toBeInTheDocument();
+    expect(screen.getByText('Nothing is drawn on the map until one is added.')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Add' })).toHaveLength(4);
+    expect(screen.queryByText('Wikidata says it is a part')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Add a part: find a place by name' })).toBeInTheDocument();
+    await waitFor(() => expect(mockedFind).toHaveBeenCalled());
+    expect(screen.queryByText(/370 m from it/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Its first part makes/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add a part to it…' })).not.toBeInTheDocument();
+  });
+
+  it('adds one at once, then reads Parts (1) with the three more, and Undo takes it out again', async () => {
+    mockedParts.mockResolvedValueOnce(EMPTY).mockResolvedValue({
+      ...EMPTY, offered: OTHERS,
+      parts: [row(CALLIXTUS.place, { curator: { admission: 'admitted', answered_at: '2026-12-09T10:00:00Z', by_you: true, note: null } })],
+    });
+    mockedAdd.mockResolvedValue(added);
+    mockedTakeOut.mockResolvedValue({ ...added, act: 'taken_out', standing: false, recordId: null });
+    show(CATACOMBS, false);
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Add' }))[0]);
+    await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(CATACOMBS, { partId: 15436, note: undefined, makesWhole: true }));
+    expect(await screen.findByText('Parts (1)')).toBeInTheDocument();
+    expect(screen.getByText('Wikidata names 3 more in the catalogue')).toBeInTheDocument();
+    expect(screen.getByText('Catacomb of Callixtus added as a part.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(mockedTakeOut).toHaveBeenCalledWith(CATACOMBS, { partId: 15436, note: undefined }));
+  });
+
+  it('says a group with none of its parts in the catalogue has nothing drawn until one is added', async () => {
+    mockedParts.mockResolvedValue({ ...EMPTY, offered: [] });
+    mockedFind.mockResolvedValue({ experienceId: CATACOMBS, role: 'part', near: true, candidates: [] });
+    show(CATACOMBS, false);
+    expect(await screen.findByText('No part yet.')).toBeInTheDocument();
+    expect(screen.getByText('Nothing is drawn on the map until one is added.')).toBeInTheDocument();
   });
 });

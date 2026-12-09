@@ -3,35 +3,52 @@
  * (#2118). Empty, it offers the places nearest the whole's parts — or the
  * place itself while it has none, the three works near the Brâncuși ensemble
  * — and, for a whole, the wholes near the place; typed, the places so named,
- * nearest first. Each says how near it stands and whether it waits for a
- * curator. One that cannot be chosen says why, and one far from every part
- * asks the curator to check it is the place meant.
+ * nearest first. Each says how near it stands, whether Wikidata names it a
+ * part, and whether it waits for a curator. One that cannot be chosen says
+ * why, and one far from every part asks the curator to check it is the place
+ * meant. The series card picks *the same place as …* with it (`same`): the
+ * place picked reads *Chosen*, and the card's one Save records it.
  */
 
 import { useState } from 'react';
 import { Alert, Box, Button, Chip, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import SearchIcon from '@mui/icons-material/Search';
 import { useQuery } from '@tanstack/react-query';
 import { findPartCandidates, type PartCandidate, type PartSearchRole } from '../../../api/parts';
 import { queryKeys } from '../../../api/queryKeys';
 import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 import { DenseThumbnail } from '../../shared/DenseThumbnail';
-import { FAR_M, nearLine, placeLine, takenLine } from './partWords';
+import { FAR_M, aboutLine, placeLine, takenLine } from './partWords';
 
-function Candidate({ candidate, role, selfName, pending, onChoose, chooseLabel }: {
+/** What a candidate's button says: *Chosen* once picked, else the pick's own word, *Put it back* or *Add*. */
+function buttonLabel(candidate: PartCandidate, chosen: boolean, chooseLabel: string | undefined): string {
+  if (chosen) return 'Chosen';
+  if (chooseLabel) return chooseLabel;
+  return candidate.kept_out ? 'Put it back' : 'Add';
+}
+
+export function Candidate({ candidate, role, selfName, pending, onChoose, chooseLabel, chosen = false }: {
   candidate: PartCandidate;
   role: PartSearchRole;
   selfName: string;
   pending: boolean;
   onChoose: (candidate: PartCandidate) => void;
   chooseLabel?: string;
+  /** The place a pick chose, which a Save then records: it reads *Chosen*. */
+  chosen?: boolean;
 }) {
   const taken = takenLine(candidate, role, selfName);
-  const refused = candidate.taken === 'self' || candidate.taken === 'loop' || candidate.taken === 'scope';
+  const refused = candidate.taken !== null && candidate.taken !== 'already';
   const far = candidate.distance_m !== null && candidate.distance_m > FAR_M;
-  const near = nearLine(candidate, role);
+  const near = aboutLine(candidate, role);
   return (
-    <Box sx={{ py: 1, borderTop: 1, borderColor: 'divider', opacity: candidate.taken ? 0.7 : 1 }}>
+    <Box
+      sx={{
+        py: 1, borderTop: 1, borderColor: 'divider', opacity: candidate.taken ? 0.7 : 1,
+        bgcolor: (theme) => (chosen ? alpha(theme.palette.primary.main, 0.06) : undefined),
+      }}
+    >
       <Stack direction="row" spacing={1.25} alignItems="flex-start">
         <DenseThumbnail imageUrl={candidate.place.image_url} title={candidate.place.name} credit={candidate.place.image_credit} reserve />
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -54,8 +71,11 @@ function Candidate({ candidate, role, selfName, pending, onChoose, chooseLabel }
           )}
         </Box>
         {!candidate.taken && (
-          <Button size="small" variant="outlined" disabled={pending} onClick={() => onChoose(candidate)} sx={{ flexShrink: 0 }}>
-            {chooseLabel ?? (candidate.kept_out ? 'Put it back' : 'Add')}
+          <Button
+            size="small" variant="outlined" color={chosen ? 'inherit' : 'primary'} aria-pressed={chosen ? true : undefined}
+            disabled={pending} onClick={() => onChoose(candidate)} sx={{ flexShrink: 0 }}
+          >
+            {buttonLabel(candidate, chosen, chooseLabel)}
           </Button>
         )}
       </Stack>
@@ -63,11 +83,11 @@ function Candidate({ candidate, role, selfName, pending, onChoose, chooseLabel }
   );
 }
 
-export function PartSearch({ experienceId, selfName, role, pending, onChoose, chooseLabel, prompt }: {
+export function PartSearch({ experienceId, selfName, role, pending, onChoose, chooseLabel, prompt, chosenId, leaveOut }: {
   experienceId: number;
   /** The place the card is about, as a refusal names it. */
   selfName: string;
-  /** `part`: places to add as its parts; `whole`: wholes to add it to. */
+  /** `part`: places to add as its parts; `whole`: wholes to add it to; `same`: the place it is the same place as. */
   role: PartSearchRole;
   pending: boolean;
   onChoose: (candidate: PartCandidate) => void;
@@ -75,6 +95,10 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
   chooseLabel?: string;
   /** The search box's prompt, where it is not an add. */
   prompt?: string;
+  /** The place picked, where a Save records the pick: it reads *Chosen*. */
+  chosenId?: number | null;
+  /** Places listed above the search already, as a group's offered parts, which it leaves out. */
+  leaveOut?: ReadonlySet<number>;
 }) {
   const [q, setQ] = useState('');
   const asked = useDebouncedValue(q.trim(), 300);
@@ -83,7 +107,7 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
     queryKey: queryKeys.curation.partCandidates(experienceId, role, named),
     queryFn: () => findPartCandidates(experienceId, role, named),
   });
-  const candidates = found.data?.candidates ?? [];
+  const candidates = (found.data?.candidates ?? []).filter(candidate => !leaveOut?.has(candidate.place.id));
   const placeholder = prompt ?? (role === 'part' ? 'Add a part: find a place by name' : 'Add it to a whole: find the whole by name');
   let heading: string | null = null;
   if (!named && candidates.length > 0) heading = role === 'whole' ? 'Wholes near it' : 'Near it';
@@ -117,6 +141,7 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
           pending={pending}
           onChoose={onChoose}
           chooseLabel={chooseLabel}
+          chosen={candidate.place.id === chosenId}
         />
       ))}
     </Box>

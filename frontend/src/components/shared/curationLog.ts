@@ -785,9 +785,16 @@ function namesIn(value: unknown): string[] {
   return value.flatMap((place: { name?: unknown } | null) => (typeof place?.name === 'string' ? [place.name] : []));
 }
 
-/** "A group of places: Catacombs of Domitilla, Catacombs of Priscilla"; "A group of places, no part yet"; "One place". */
+/**
+ * "A group of places: Catacombs of Domitilla, Catacombs of Priscilla"; "A group of places, no part yet"; "One place";
+ * "The same place as Mortuary Temple of Ramesses III".
+ */
 function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   if (d.answer === 'not_series') return 'One place';
+  if (d.answer === 'same_place') {
+    const [same] = namesIn([d.sameAs]);
+    return same ? `The same place as ${same}` : 'The same place as another place';
+  }
   if (d.answer !== 'series') return null;
   const members = namesIn(d.members);
   return members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
@@ -1027,13 +1034,16 @@ export function takeablePair(
 /**
  * Whether a `series_question_answered` row can still be taken back (#2126):
  * no later answer or take-back of the place's question, which is then the one
- * to read. Whether it may run now is the server's answer.
+ * to read. *The same place as …* is undone with its merge instead, from the
+ * history of the place that stayed. Whether it may run now is the server's
+ * answer.
  */
 export function takeableSeriesAnswer(
-  entry: { id: number; action: string; folded_id: number | null },
+  entry: { id: number; action: string; folded_id: number | null; details?: unknown },
   log: readonly { id: number; action: string; folded_id: number | null }[],
 ): boolean {
   if (entry.action !== 'series_question_answered') return false;
+  if ((entry.details as { answer?: unknown } | null | undefined)?.answer === 'same_place') return false;
   // A place folded into this one has a question of its own: its acts say nothing of this one's.
   return !log.some(other => other.id > entry.id && other.folded_id === entry.folded_id
     && (other.action === 'series_question_answered' || other.action === 'series_question_taken_back'));
