@@ -48,7 +48,9 @@
  * through its site, and is paired by the same rule: Svetitskhoveli Cathedral,
  * a part of the Historical Monuments of Mtskheta, 62 m from the Places of
  * worship row of the same name; the merge moves the part's relations onto the
- * place that stays. Left out, on purpose: a place that has parts — a serial
+ * place that stays. A cast is such a part too, compared by its work's names,
+ * since its own name says where it stands (`foldedNamesSql`, #2940). Left
+ * out, on purpose: a place that has parts — a serial
  * site is never merged as a whole with one of its parts' twins (ADR-0100
  * decision 6); a pair in one kind, which one place cannot hold twice (ADR-0086
  * decision 4), found and not proposed, two parts among them, since each holds
@@ -182,22 +184,39 @@ export function reachSql(e = 'e'): string {
 }
 
 /**
+ * The places whose names `e` is compared by: its work for a cast, a part of
+ * the reason `copy` (ADR-0232 decision 4), else `e` itself. A cast is named
+ * after where it stands — *Maman*'s are Bilbao, London, Minato and Ottawa — so
+ * its own name says which city it is in, not what it is, and would pair it
+ * with any place of that city's name: the Millennium Bridge (London) 283 m
+ * from *Maman*'s London cast, on one word, "london" (#2940).
+ */
+function namedPlacesSql(e: string): string {
+  return `SELECT cw.whole_id FROM experience_parts cw WHERE cw.part_id = ${e}.id AND cw.reason = 'copy'
+          UNION ALL
+          SELECT ${e}.id WHERE NOT EXISTS (SELECT 1 FROM experience_parts cc WHERE cc.part_id = ${e}.id AND cc.reason = 'copy')`;
+}
+
+/**
  * The names a place is known by, folded for comparison: its own name, each
  * source's view of it (`reported_name`, a part's in its site among them) and its names in other languages
  * (`name_local`), unaccented and in lower case, as an array of distinct
- * strings.
+ * strings. A cast is known by its work's (`namedPlacesSql`).
  */
 export function foldedNamesSql(e = 'e'): string {
   return `ARRAY(SELECT DISTINCT unaccent(lower(btrim(named.n)))
-            FROM (SELECT ${e}.name AS n
+            FROM experiences nm
+            CROSS JOIN LATERAL (
+                  SELECT nm.name AS n
                   -- A site's record of its own list line (ADR-0200) names a
                   -- component of it, not the place.
                   UNION ALL SELECT rn.reported_name FROM ${MEMBERSHIPS} rn
-                             WHERE rn.experience_id = ${e}.id AND rn.whole_id IS DISTINCT FROM rn.experience_id
+                             WHERE rn.experience_id = nm.id AND rn.whole_id IS DISTINCT FROM rn.experience_id
                   UNION ALL SELECT loc.v FROM jsonb_each_text(
-                    CASE WHEN jsonb_typeof(${e}.name_local) = 'object' THEN ${e}.name_local ELSE '{}'::jsonb END) AS loc(k, v)
+                    CASE WHEN jsonb_typeof(nm.name_local) = 'object' THEN nm.name_local ELSE '{}'::jsonb END) AS loc(k, v)
                  ) named
-           WHERE named.n IS NOT NULL AND btrim(named.n) <> '')`;
+           WHERE nm.id IN (${namedPlacesSql(e)})
+             AND named.n IS NOT NULL AND btrim(named.n) <> '')`;
 }
 
 /** Whether `e` may be one of a pair: offered to readers, a serial site's part through its site, standing, not folded into another and no whole of parts (ADR-0100). */
@@ -557,9 +576,10 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * between the places' pins rather than their stored points (#2652); 7 asks two
  * places whose outlines hold each other, writes the part each answer from
  * Wikidata names, and derives what lies within what (#2125); 8 asks a kind's
- * place and the place made of parts that holds its item (#2126).
+ * place and the place made of parts that holds its item (#2126); 9 compares a
+ * cast by its work's names rather than the name of where it stands (#2940).
  */
-export const PAIRING_RULE_VERSION = 8;
+export const PAIRING_RULE_VERSION = 9;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran

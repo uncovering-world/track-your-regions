@@ -4299,8 +4299,17 @@ CREATE TABLE IF NOT EXISTS experience_pairing_rule (
 INSERT INTO experience_pairing_rule (only_row, rule_version) VALUES (TRUE, 0) ON CONFLICT (only_row) DO NOTHING;
 COMMENT ON TABLE experience_pairing_rule IS 'The version of the near-places pairing rule the stored proposals were found under (#1950): when the backend''s rule (PAIRING_RULE_VERSION) differs, the next drain pairs the whole catalogue and records the new version. 0 is none yet, so every database gets the current rule''s pairs once.';
 
+-- Class (b): the near-places marks a trigger keeps, through mark_pairing_due():
+-- the places given and the casts of each, since a cast is compared by its
+-- work's names (#2940).
+CREATE OR REPLACE FUNCTION places_with_their_casts(ids INTEGER[]) RETURNS INTEGER[] AS $$
+  SELECT ids || ARRAY(SELECT cp.part_id FROM experience_parts cp
+                       WHERE cp.whole_id = ANY(ids) AND cp.reason = 'copy');
+$$ LANGUAGE sql STABLE;
+
 -- One function for every table: the row's place, and for a move between
--- places both of them.
+-- places both of them. A cast is compared by its work's names (#2940), so a
+-- place marked marks its casts too.
 CREATE OR REPLACE FUNCTION mark_pairing_due() RETURNS TRIGGER AS $$
 DECLARE
   ids INTEGER[];
@@ -4321,7 +4330,7 @@ BEGIN
   -- drain deleting it waits for this transaction to commit and then pairs the
   -- place as this transaction left it.
   INSERT INTO experience_pairing_due (experience_id)
-  SELECT DISTINCT i FROM unnest(ids) AS i
+  SELECT DISTINCT i FROM unnest(places_with_their_casts(ids)) AS i
    WHERE i IS NOT NULL AND EXISTS (SELECT 1 FROM experiences e WHERE e.id = i)
   ON CONFLICT (experience_id) DO UPDATE SET marked_at = NOW();
   RETURN NULL;
@@ -4360,7 +4369,9 @@ CREATE TRIGGER pairing_due_membership_update AFTER UPDATE ON source_records
   EXECUTE FUNCTION mark_pairing_due();
 
 DROP TRIGGER IF EXISTS pairing_due_part ON experience_parts;
-CREATE TRIGGER pairing_due_part AFTER INSERT OR DELETE ON experience_parts
+-- refresh_part_relation() moves a pair's reason in place, and a cast's reason
+-- decides whose names it is compared by.
+CREATE TRIGGER pairing_due_part AFTER INSERT OR DELETE OR UPDATE OF reason ON experience_parts
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
 
 DROP TRIGGER IF EXISTS pairing_due_separation ON experience_separations;

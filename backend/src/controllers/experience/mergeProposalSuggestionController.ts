@@ -138,8 +138,9 @@ function itemsWords(anchor: Anchor, pair: PairRow): string {
  * Why the words rule asked: the words it stood on (#2194), since "every
  * significant word of one name stands in the other's" overstates a match on
  * a town's name alone. Said of the places' names, not of the two shown: the
- * rule reads every name a place is known by (`foldedNamesSql`), and the word
- * may stand in a source's or a local name the question does not print.
+ * rule reads every name a place is known by (`foldedNamesSql`), a cast by its
+ * work's, and the word may stand in a source's or a local name the question
+ * does not print.
  */
 function withinWords(matched: string[] | null): string {
   if (matched === null) return 'Every significant word of one of the places\' names stands in one of the other\'s. ';
