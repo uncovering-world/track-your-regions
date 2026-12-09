@@ -487,7 +487,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `database` | `/^db\/(?!catalogue-coverage\/.*\.jsonl$)/` | The schema, the migrations and the loaders: what a database is built from. The backend unit lane reads db/ through repoFile() — schema parity, the migration ledger, the trigger guards — and the stack lanes stand on it. No lint, typecheck or web gate reads it. |
 | `tiles` | `martin/` | Martin's configuration. The backend unit lane asserts on the tile sources it publishes, and the smoke and Lighthouse lanes draw them. |
 | `scripts` | `scripts/` | The repository's own scripts and their specs, whole: the tooling specs run in the backend unit lane, and two of its specs scan the tree for anything that switches the geometry triggers off. |
-| `runners` | `/^scripts\/(?!.*\.test\.mjs$)(?!(?:adr-issues\.sh\|affected-specs\.mjs\|board\.sh\|catalogue-coverage\.sh\|check-screen-allowance\.mjs\|check-shrunk-files\.mjs\|ci-graph-measure\.mjs\|db-cli\.sh\|db-migrate\.sh\|db-types\.sh\|gate-cache\.mjs\|gates\.mjs\|gates-base\.mjs\|gates-run\.mjs\|lib\/db-env\.sh\|lint-line-pointers\.mjs\|lint-retired-model\.mjs\|match-snapshot\.sh\|migrate-on-rows\.mjs\|openapi-breaking\.mjs\|require-node-tools\.sh\|require-py-tools\.sh\|require-python-312\.sh\|retired-model\.json\|review-surface\.mjs\|scan-image\.sh\|scan-secrets\.sh\|setup\.sh\|setup-integrations\.sh\|test-db-migrate\.sh\|test-migrate-on-rows\.sh\|check-owners\.mjs\|sql-db-check\.mjs\|sql-gate\.mjs\|sql-gate\/.*)$)/` | The scripts the unit and stack lanes run through: test-report.mjs, test-stack.sh, the report parsers the web's specs import, the API contract and performance runners. Everything under scripts/ but the specs and the tools no lane executes, so a new script counts as a runner until it is named a tool. |
+| `runners` | `/^scripts\/(?!.*\.test\.mjs$)(?!(?:adr-issues\.sh\|affected-specs\.mjs\|board\.sh\|catalogue-coverage\.sh\|check-screen-allowance\.mjs\|check-shrunk-files\.mjs\|ci-graph-measure\.mjs\|db-cli\.sh\|db-migrate\.sh\|db-types\.sh\|gate-cache\.mjs\|gates\.mjs\|gates-base\.mjs\|gates-run\.mjs\|lib\/db-env\.sh\|lint-line-pointers\.mjs\|lint-retired-model\.mjs\|lint-workflow-expressions\.mjs\|match-snapshot\.sh\|migrate-on-rows\.mjs\|openapi-breaking\.mjs\|require-node-tools\.sh\|require-py-tools\.sh\|require-python-312\.sh\|retired-model\.json\|review-surface\.mjs\|scan-image\.sh\|scan-secrets\.sh\|setup\.sh\|setup-integrations\.sh\|test-db-migrate\.sh\|test-migrate-on-rows\.sh\|check-owners\.mjs\|sql-db-check\.mjs\|sql-gate\.mjs\|sql-gate\/.*)$)/` | The scripts the unit and stack lanes run through: test-report.mjs, test-stack.sh, the report parsers the web's specs import, the API contract and performance runners. Everything under scripts/ but the specs and the tools no lane executes, so a new script counts as a runner until it is named a tool. |
 | `compose` | `docker-compose.yml`, `docker-compose.test.yml`, `.env.example` | What the containers are: the dev and test stacks, the unit lanes' container shape and the variables they read. Every lane that runs in a container reads it; no lint or typecheck does. |
 | `python` | `cv-python/` | The computer-vision service is its own interpreter, its own dependency set and its own image; no Node gate reads it except the Semgrep scan pointed at the whole checkout. |
 | `db-python` | `/^db\/.*\.py$/`, `db/pyproject.toml`, `db/requirements.txt` | The GADM loaders live in db/: the Python test lane runs their tests, check:py and Bandit read them with db/’s own configuration (#1736), and pip-audit reads the versions their image carries (#1782, db/requirements.txt). |
@@ -527,7 +527,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `security:secrets` | check | `backend`, `web`, `shared`, `database`, `tiles`, `scripts`, `runners`, `compose`, `python`, `db-python`, `db-image`, `coverage`, `schema`, `migrations`, `sql-target`, `sql-gates`, `node-deps`, `research`, `docs`, `shell`, `docker`, `workflows`, `prose`, `api-contract`; reads `.gitleaks.toml`, `scripts/scan-secrets.sh` | `npm run security:secrets` | check | on the same inputs |
 | `lint:shell` | check | `shell` | `npm run lint:shell` | check | on the same inputs |
 | `lint:docker` | check | `docker` | `npm run lint:docker` | check | on the same inputs |
-| `lint:actions` | check | `workflows` | `npm run lint:actions` | check | on the same inputs |
+| `lint:actions` | check | `workflows`; reads `scripts/lint-workflow-expressions.mjs` | `npm run lint:actions` | check | on the same inputs |
 | `lint:md` | check | `docs`; reads `.markdownlint-cli2.jsonc`, `package-lock.json`, `scripts/require-node-tools.sh` | `npm run lint:md` | check | on the same inputs |
 | `lint:links` | check | `docs` | `npm run lint:links` | check | never: lychee resolves links to files of every type, and its input class holds the Markdown only |
 | `lint:openapi` | check | `shared` | `npm run lint:openapi` | check | on the same inputs |
@@ -1241,7 +1241,12 @@ fresh build at the end of the move.
   `.github/workflows/` whole (#951). It parses each file, type-checks the `${{ }}`
   expressions against the outputs and contexts actually available, checks a `uses:`
   step's inputs against the action's own, and runs shellcheck over every `run:`
-  block. What it cannot see is the half that lives outside the file: whether a
+  block. Before it, `scripts/lint-workflow-expressions.mjs` holds the one limit
+  of the file that actionlint does not know: GitHub evaluates a string that holds
+  a `${{ }}` expression as a single expression, and refuses the whole file once
+  one is longer than 21,000 characters. So a long string holds no expression,
+  and the check stops a block scalar that does above 20,000 (#2924). What it
+  cannot see is the half that lives outside the file: whether a
   secret, a variable, a permission or an environment the workflow names exists in
   this repository's settings, and whether a job does what it says. An unset secret
   is not an error but the empty string, so neither this gate nor GitHub's own parser
