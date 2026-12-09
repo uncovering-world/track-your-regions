@@ -5,7 +5,7 @@
  * Baalbek's Archaeology entry and the site of three, and the Mausoleum of the
  * First Qin Emperor, drawn by the same outline as the site's part 441-001.
  * The card says what was read and where, asks what the two are to each other,
- * and records *a part of it* or *unrelated* with one button.
+ * and records the pick with one button.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -109,9 +109,6 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
 
   it('says what was read, each row with its source, and where this pin stands among 15 parts', () => {
     show(KHAJURAHO, vi.fn());
-    expect(screen.getAllByRole('button').map(button => button.textContent))
-      .toEqual(expect.arrayContaining(['A part of it', 'Unrelated', 'Not sure']));
-    expect(screen.queryByRole('button', { name: 'The same group' })).toBeNull();
     expect(cells('The item they share'))
       .toEqual(['The item they share', 'Khajuraho Group of Monuments, historical temples located in India', 'Wikidata ↗']);
     expect(cells('This place')).toEqual(['This place', 'In Places of worship, as a temple, with one pin', 'Wikidata ↗']);
@@ -131,6 +128,28 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
       .toBe('What are Places of worship’s Khajuraho Group of Monuments and the World Heritage site to each other?');
   });
 
+  it('records the same group with one button, after saying what it changes', async () => {
+    mockedAnswer.mockResolvedValue({ ...ANSWERED, merged: [{ proposalId: 901, mergeId: 5 }] });
+    const onDone = show(KHAJURAHO, vi.fn());
+    expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'The same group' }));
+    expect(cells('Cards')).toEqual(['Cards', '2, one in each kind', '1, listed in both kinds']);
+    expect(cells('A visit here')).toEqual(['A visit here', 'Counts on this card', 'Counts on the site']);
+    expect(screen.getByText(/The World Heritage site’s entry stays, and this one folds into it/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: the same group' }));
+    await waitFor(() => expect(onDone).toHaveBeenCalled());
+    expect(mockedAnswer).toHaveBeenCalledWith(13685, [{ proposalId: 901, answer: 'one' }]);
+  });
+
+  it('says once that a merge stood whose answer was not recorded', async () => {
+    const unrecorded = 'Merged, but the answer could not be recorded: This pair was answered already';
+    mockedAnswer.mockResolvedValue({ ...ANSWERED, merged: [{ proposalId: 901, mergeId: 5 }], refused: [{ proposalId: 901, error: unrecorded }] });
+    const onDone = show(KHAJURAHO, vi.fn());
+    fireEvent.click(screen.getByRole('button', { name: 'The same group' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save: the same group' }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(`Khajuraho Group of Monuments: ${unrecorded}`));
+  });
+
   it('names each of a few parts and the site by name where the names differ, and records a part of it', async () => {
     mockedAnswer.mockResolvedValue({ ...ANSWERED, partOf: 1 });
     const onDone = show(BAALBEK, vi.fn());
@@ -148,16 +167,27 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
     expect(mockedAnswer).toHaveBeenCalledWith(14736, [{ proposalId: 902, answer: 'part_of', partId: 14736 }]);
   });
 
-  it('shows the outline with its OpenStreetMap credit, and each of two parts', () => {
+  it('shows the outline with its OpenStreetMap credit, and asks which part before the same place as one of its parts', async () => {
+    mockedAnswer.mockResolvedValue({ ...ANSWERED, merged: [{ proposalId: 903, mergeId: 6 }] });
     show(MAUSOLEUM, vi.fn());
     expect(cells('This place')).toEqual(['This place', 'In Archaeology, as a site', 'Wikidata ↗']);
     expect(cells('Its outline')).toEqual(['Its outline', 'One area of 13 ha', 'OpenStreetMap ↗']);
     expect(screen.getByRole('link', { name: 'OpenStreetMap ↗' }).getAttribute('href')).toBe('https://www.openstreetmap.org/way/257071487');
     expect(screen.getByRole('link', { name: '© OpenStreetMap contributors' }).getAttribute('href'))
       .toBe('https://www.openstreetmap.org/copyright');
-    expect(cells('Its parts')).toEqual(['Its parts', '2 places, 1.9 km apart', 'UNESCO ↗']);
     expect(cells('Mausoleum of the First Qin Emperor (Lintong)'))
       .toEqual(['Mausoleum of the First Qin Emperor (Lintong)', 'Drawn by the same outline as this place', 'UNESCO ↗']);
+    fireEvent.click(screen.getByRole('button', { name: 'The same place as one of its parts' }));
+    expect(screen.getByRole('button', { name: 'Save' }).hasAttribute('disabled')).toBe(true);
+    expect(screen.getByText('UNESCO lists it as 441-002')).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Choose' })[0]);
+    expect(screen.getByRole('button', { name: 'Chosen' })).toBeTruthy();
+    expect(cells('On the map')).toEqual(['On the map', 'Two places on one outline', 'One place']);
+    expect(screen.getByText('The part’s entry folds into this one, the older.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: the same place as Mausoleum of the First Qin Emperor (Lintong)' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(
+      15044, [{ proposalId: 903, answer: 'one_with_part', withPartId: 37374 }],
+    ));
   });
 
   it('counts a curator’s part on the site, but not among the parts UNESCO lists', () => {
