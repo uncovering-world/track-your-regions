@@ -44,6 +44,7 @@ import { WorldViewImportReview } from './WorldViewImportReview';
 import { ComputeGeometriesOffer } from './WorldViewGeometryCompute';
 import { OperationProgressView } from './OperationProgressView';
 import { ImportSourcePanel } from './ImportSourcePanel';
+import { ProposedRulesList } from './ProposedRulesList';
 import { safeHref } from '../../utils/safeHref';
 import { deleteWorldView } from '../../api/worldViews';
 import { queryKeys } from '../../api/queryKeys';
@@ -402,7 +403,7 @@ export function WorldViewImportPanel() {
 
   const answerMutation = useMutation({
     mutationFn: (params: { questionId: number; action: 'accept' | 'skip' | 'answer' | 'delete_rule'; answer?: string; ruleId?: number }) =>
-      answerExtractionQuestion(params.questionId, params.action, params.answer, params.ruleId),
+      answerExtractionQuestion(params.questionId, params.action, params.answer, params.ruleId, extractStatus?.operationId),
     onMutate: () => setAnswerError(null),
     onSuccess: (_data, variables) => {
       setCustomAnswers(prev => { const next = { ...prev }; delete next[variables.questionId]; return next; });
@@ -480,6 +481,9 @@ export function WorldViewImportPanel() {
         base layer — and the shared pipeline handles matching and review from
         there.
       </Typography>
+
+      {/* Rules the AI proposed from answers, waiting for a save or a discard; held past the run's end until the admin decides or the server restarts */}
+      <ProposedRulesList proposals={extractStatus?.proposedRules} />
 
       {/* Existing imported world views — persist across sessions */}
       {!isRunning && importedWorldViews.length > 0 && (

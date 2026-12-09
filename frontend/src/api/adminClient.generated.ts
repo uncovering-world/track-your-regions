@@ -2719,7 +2719,6 @@ export interface ApplyRuleReviewBody {
      * @items.exclusiveMinimum 0
      */
   deleteIds: number[];
-  /** @nullable */
   replacementText?: string | null;
 }
 
@@ -2908,6 +2907,22 @@ export interface PendingQuestion {
 }
 
 /**
+ * A rule a model proposed from the admin's answer, saved only when the admin saves it; it waits past its run's end until the admin decides or the server restarts.
+ */
+export interface ProposedRule {
+  /**
+     * The proposal's own id, which a save or a discard names; not a question's.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /** The page whose answer the rule was proposed from. */
+  pageTitle: string;
+  /** The rule's words, as the model proposed them. */
+  text: string;
+}
+
+/**
  * A world view an extraction imported.
  */
 export interface ImportedWorldView {
@@ -3003,6 +3018,8 @@ export interface ExtractionStatus {
   aiCompletionTokens?: number;
   aiTotalCost?: number;
   pendingQuestions?: PendingQuestion[];
+  /** Every rule waiting for the admin to save or discard it, whatever run proposed it. */
+  proposedRules: ProposedRule[];
   /** The step the extraction is on, of the six, and how far through it (#1356). */
   operation?: OperationProgressAnswer;
   /** Newest first. */
@@ -3027,6 +3044,8 @@ export const WvExtractAnswerBodyAction = {
   skip: 'skip',
   answer: 'answer',
   delete_rule: 'delete_rule',
+  save_rule: 'save_rule',
+  discard_rule: 'discard_rule',
 } as const;
 
 export interface WvExtractAnswerBody {
@@ -3034,7 +3053,9 @@ export interface WvExtractAnswerBody {
      * @maximum 2147483647
      * @exclusiveMinimum 0
      */
-  questionId: number;
+  questionId?: number;
+  /** @maxLength 100 */
+  operationId?: string;
   action: WvExtractAnswerBodyAction;
   /** @maxLength 10000 */
   answer?: string;
@@ -3043,10 +3064,20 @@ export interface WvExtractAnswerBody {
      * @exclusiveMinimum 0
      */
   ruleId?: number;
+  /**
+     * @minLength 1
+     * @maxLength 2000
+     */
+  ruleText?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  proposalId?: number;
 }
 
 /**
- * A page's question after the admin answered it, accepted the page, skipped it, or deleted a rule it leaned on.
+ * A page's question after the admin answered it, accepted the page, skipped it, deleted a rule it leaned on, or saved or discarded the rule proposed from the answer.
  */
 export interface ExtractionAnswer {
   /** Absent only when a rule was deleted and its question has gone meanwhile. */
@@ -3055,10 +3086,12 @@ export interface ExtractionAnswer {
   extractedRegions?: RegionPreview[];
   currentQuestion?: InterviewQuestion | null;
   /**
-     * A rule the answer taught, in general words.
+     * The rule a model proposed from the answer, in general words, not saved.
      * @nullable
      */
-  ruleSaved?: string | null;
+  proposedRule?: string | null;
+  /** The rule the admin saved, in the words saved. */
+  ruleSaved?: string;
   ruleDeleted?: true;
   /**
      * The rule deleted.
