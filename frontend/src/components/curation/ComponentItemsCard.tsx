@@ -303,18 +303,20 @@ export function ComponentItemsCard({ item, onDone }: {
     retry: false,
   });
   const judgementOf = (key: string) => judged?.suggestions.find(one => candidateKey(one) === key);
-  const sureAll = candidates.filter(candidate => {
+  // The button's set: Jev very sure, at `JEV_SURE`, which is a part of the
+  // rows' *sure* level only, so the button names it by its own words.
+  const verySureAll = candidates.filter(candidate => {
     if (candidate.takenBack) return false;
     const judgement = judgementOf(candidateKey(candidate));
     return judgement?.judgement === 'same' && judgement.confidence >= JEV_SURE;
   });
   // Contested over both buttons' candidates at once: an exact candidate and a
-  // sure one for the same point would otherwise undo each other, button by button.
-  const offered = new Set(uncontested([...new Set([...exactAll, ...sureAll])]).map(candidateKey));
+  // very sure one for the same point would otherwise undo each other, button by button.
+  const offered = new Set(uncontested([...new Set([...exactAll, ...verySureAll])]).map(candidateKey));
   const exact = exactAll.filter(candidate => offered.has(candidateKey(candidate)));
-  const sure = sureAll.filter(candidate => offered.has(candidateKey(candidate)));
+  const verySure = verySureAll.filter(candidate => offered.has(candidateKey(candidate)));
   const exactLeft = exact.filter(candidate => answers[candidateKey(candidate)] !== 'accepted').length;
-  const sureLeft = sure.filter(candidate => answers[candidateKey(candidate)] !== 'accepted').length;
+  const verySureLeft = verySure.filter(candidate => answers[candidateKey(candidate)] !== 'accepted').length;
 
   const set = (key: string, answer: Answer | undefined) => setAnswers(previous => {
     const next = { ...previous };
@@ -337,7 +339,7 @@ export function ComponentItemsCard({ item, onDone }: {
     next === 'accepted' ? confirm(candidate) : set(candidateKey(candidate), next)
   );
   const confirmExact = () => { for (const candidate of exact) confirm(candidate); };
-  const confirmSure = () => { for (const candidate of sure) confirm(candidate); };
+  const confirmVerySure = () => { for (const candidate of verySure) confirm(candidate); };
 
   return (
     // Visible overflow, since a card clips by default and a clipped ancestor turns the sticky map off.
@@ -420,9 +422,9 @@ export function ComponentItemsCard({ item, onDone }: {
               Confirm {exact.length === 1 ? 'the exact match' : `all ${exact.length} exact matches`}
             </Button>
           )}
-          {sure.length > 0 && (
-            <Button variant="outlined" disabled={sureLeft === 0 || saving.busy} onClick={confirmSure}>
-              Confirm {plural(sure.length, 'candidate')} Jev is sure of
+          {verySure.length > 0 && (
+            <Button variant="outlined" disabled={verySureLeft === 0 || saving.busy} onClick={confirmVerySure}>
+              Confirm {plural(verySure.length, 'candidate')} Jev is very sure of
             </Button>
           )}
           {isAdmin && (

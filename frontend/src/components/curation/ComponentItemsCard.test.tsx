@@ -304,18 +304,29 @@ describe("Jev's judgement on the card (#1272)", () => {
     expect((screen.getByRole('button', { name: 'Save answers' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('confirms at one press only the candidates Jev calls the same place and is sure of', async () => {
+  it('confirms at one press only the candidates Jev calls the same place and is very sure of', async () => {
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
     renderCard();
 
     // Buciumi's fort at 42 % is only leaning; the tower is another place.
-    fireEvent.click(await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is sure of' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is very sure of' }));
     const [fortForBologa] = screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' });
     expect(fortForBologa.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }).getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ recordId: 501, item: 'Q98501', answer: 'accepted' }]));
+  });
+
+  it('offers no one-button confirmation for a candidate Jev is sure of below the very-sure bar', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true,
+      suggestions: [{ recordId: 502, item: 'Q98503', judgement: 'same', confidence: 0.6 }],
+    });
+    renderCard();
+
+    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Jev is very sure of/ })).toBeNull();
   });
 });
 
@@ -397,7 +408,7 @@ describe('candidates that compete for a point or an item (#1272)', () => {
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
     renderCard();
 
-    const button = await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is sure of' });
+    const button = await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is very sure of' });
     fireEvent.click(button);
     expect(screen.getByRole('button', { name: 'Same place: Kastell Gilău' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }).getAttribute('aria-pressed')).toBe('false');
@@ -423,7 +434,7 @@ describe('the two one-button confirmations together (#1272)', () => {
     renderCard();
 
     expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Jev is sure of/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Jev is very sure of/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Confirm the exact match/ })).toBeNull();
   });
 });
@@ -455,7 +466,7 @@ describe('a candidate a curator confirmed and took back (#1336)', () => {
 
     expect(await screen.findByText('taken back')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Confirm the exact match/ })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Jev is sure of/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Jev is very sure of/ })).toBeNull();
     const [fortForBologa] = screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' });
     fireEvent.click(fortForBologa);
     expect(fortForBologa.getAttribute('aria-pressed')).toBe('true');
