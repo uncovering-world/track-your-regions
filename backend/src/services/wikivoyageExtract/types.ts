@@ -31,8 +31,8 @@ export interface PendingAIQuestion {
    * where the page ended before any node was built (not serialized).
    */
   nodes: Array<{ node: TreeNode; fromAnswer: boolean; rebuild: (regions: RegionPreview[]) => Promise<void> }>;
-  /** Internal: re-run AI with admin feedback, returns updated preview (not serialized) */
-  reExtract: (feedback: string) => Promise<{ regions: RegionPreview[]; questions: string[] }>;
+  /** Internal: re-run AI with the interview model's guidance, returns updated preview (not serialized) */
+  reExtract: (guidance: string) => Promise<{ regions: RegionPreview[]; questions: string[] }>;
   /** Internal: formulate next interview question or auto-resolve (not serialized) */
   formulateNextQuestion: () => Promise<InterviewQuestion | 'auto_resolved'>;
   /** Internal: process answer and get rule + guidance (not serialized) */

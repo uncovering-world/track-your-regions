@@ -4,7 +4,7 @@
  * Modern HITL (Human-in-the-Loop) pattern for AI-assisted decision making:
  * - AI recommends with confidence → human confirms or overrides
  * - One structured question at a time with clickable options
- * - Answers produce GENERIC rules that improve ALL future extractions
+ * - Answers propose GENERIC rules, which every later extraction reads once the admin saves one
  * - Learned rules inform the AI's recommendation but never bypass the admin
  *
  * Uses a separate (potentially smarter) model configured as 'extraction_interview'.
@@ -23,9 +23,9 @@ import type { AIExtractionAccumulator } from './aiRegionParser.js';
 export type FormulateResult = { question: InterviewQuestion };
 
 export interface AnswerResult {
-  /** Generic rule to save (if the answer produced one) */
+  /** Generic rule proposed for the admin to save (if the answer produced one) */
   rule: string | null;
-  /** Guidance for re-extraction (injected as adminFeedback) */
+  /** Guidance for re-extraction, quoted in its prompt as the model's proposal */
   reExtractGuidance: string | null;
 }
 
@@ -253,7 +253,8 @@ Formulate a question for the admin. Use the rules above to inform your recommend
 
 /**
  * Process an admin's answer and determine next steps.
- * Returns a rule (if generalizable) and re-extraction guidance for this page.
+ * Returns a proposed rule (if generalizable), which the caller holds for the admin
+ * to save, and re-extraction guidance for this page.
  */
 export async function processAnswer(
   pageTitle: string,

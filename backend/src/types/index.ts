@@ -35,6 +35,8 @@ export * from './reviewQueueMapNamesSchema.js';
 export * from './curatorActSchemas.js';
 // A curator's word on a place's closures and seasons (#2649).
 export * from './closureSchemas.js';
+// A learned rule's words, wherever a request sends them (#2926).
+export * from './learnedRuleSchemas.js';
 import {
   additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema, workMadeDaySchema,
 } from './curatorActSchemas.js';
@@ -1539,24 +1541,9 @@ export const aiSettingValueBodySchema = z.object({
   value: z.string().trim().min(1).max(2000),
 });
 
-export const addLearnedRuleBodySchema = z.object({
-  feature: z.string().trim().min(1).max(COLUMN_WIDTHS.ai_learned_rules.feature),
-  // rule_text and context are TEXT columns, so 2000 is not a width — it is the
-  // same refuse-the-absurd bound every other free-text request field carries.
-  ruleText: z.string().trim().min(1).max(2000),
-  context: z.string().max(2000).optional(),
-});
-
 /** `DELETE /api/admin/ai/rules/:id` — a learned rule's id. */
 export const aiRuleIdParamSchema = z.object({
   id: rowIdSchema,
-});
-
-/** `POST /api/admin/ai/rules/apply-review` — one suggestion of a rule review, as the panel sends it back. */
-export const applyRuleReviewBodySchema = z.object({
-  keepId: bodyRowIdSchema,
-  deleteIds: z.array(bodyRowIdSchema),
-  replacementText: z.string().nullable().optional(),
 });
 
 /** `POST /api/admin/ai/hierarchy-review/:worldViewId` — the subtree to review, or none for the whole tree. */

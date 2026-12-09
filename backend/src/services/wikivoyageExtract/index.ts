@@ -33,8 +33,12 @@ export type { ExtractionProgress, ExtractionConfig } from './types.js';
 /** In-memory progress map, keyed by operation ID */
 const runningExtractions = new Map<string, ExtractionProgress>();
 
-/** Auto-incrementing operation ID */
-let nextOpId = 1;
+/**
+ * Auto-incrementing operation ID, seeded from the clock in seconds so a run's
+ * id does not repeat after a restart: a question action names the run it was
+ * shown from (`findPendingQuestion`).
+ */
+let nextOpId = Math.floor(Date.now() / 1000);
 
 /**
  * Start a Wikivoyage extraction (background operation).
@@ -98,14 +102,17 @@ export function cancelExtraction(opId?: string): boolean {
 }
 
 /**
- * Find a pending AI question across all running extractions.
+ * Find a pending AI question of the latest extraction, the one the status shows.
+ * Question ids restart at 1 in every run, so an earlier run still in memory (a
+ * cancelled one, say) may hold a question under the same id that the admin is
+ * not looking at. A request that names the run it was shown (`operationId`)
+ * finds nothing once another run has started: a tab still showing a cancelled
+ * run's question never answers the new run's question of the same number.
  */
-export function findPendingQuestion(questionId: number) {
-  for (const progress of runningExtractions.values()) {
-    const q = progress.pendingQuestions.find(pq => pq.id === questionId);
-    if (q) return q;
-  }
-  return null;
+export function findPendingQuestion(questionId: number, operationId?: string) {
+  const latest = getLatestExtractionStatus();
+  if (!latest || (operationId !== undefined && latest.opId !== operationId)) return null;
+  return latest.progress.pendingQuestions.find(pq => pq.id === questionId) ?? null;
 }
 
 function isTerminalStatus(status: string): boolean {

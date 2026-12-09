@@ -341,9 +341,9 @@ function makePendingQuestion(args: {
     queuedRegions: capturedRegions,
     nodes: [],
     resolved: false,
-    reExtract: async (feedback: string) => {
+    reExtract: async (guidance: string) => {
       const retryResult = await extractRegionsWithAI(
-        resolved, wikitext, openai, acc, { adminFeedback: feedback, pageExistence: existenceSnapshot },
+        resolved, wikitext, openai, acc, { reExtractGuidance: guidance, pageExistence: existenceSnapshot },
       );
       syncAiAccumulatorToProgress(prog, acc);
       const retryNames = retryResult.regions.flatMap(r => r.hasLink ? [r.name] : r.items);

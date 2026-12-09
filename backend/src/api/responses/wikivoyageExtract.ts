@@ -61,6 +61,13 @@ export const PendingQuestion = z.strictObject({
 }).describe('A page waiting on the admin\'s answer; the extraction goes on meanwhile.');
 export type PendingQuestion = z.infer<typeof PendingQuestion>;
 
+export const ProposedRule = z.strictObject({
+  id: z.number().int().describe("The proposal's own id, which a save or a discard names; not a question's."),
+  pageTitle: z.string().describe('The page whose answer the rule was proposed from.'),
+  text: z.string().describe("The rule's words, as the model proposed them."),
+}).describe("A rule a model proposed from the admin's answer, saved only when the admin saves it; it waits past its run's end until the admin decides or the server restarts.");
+export type ProposedRule = z.infer<typeof ProposedRule>;
+
 export const ImportedWorldView = z.strictObject({
   id: z.number().int(),
   name: z.string(),
@@ -90,6 +97,7 @@ export const ExtractionStatus = z.strictObject({
   aiCompletionTokens: z.number().int().optional(),
   aiTotalCost: z.number().optional(),
   pendingQuestions: z.array(PendingQuestion).optional(),
+  proposedRules: z.array(ProposedRule).describe('Every rule waiting for the admin to save or discard it, whatever run proposed it.'),
   operation: OperationProgressAnswer.optional().describe('The step the extraction is on, of the six, and how far through it (#1356).'),
   importedWorldViews: z.array(ImportedWorldView).describe('Newest first.'),
   copy: WikivoyageCopy.nullable().describe('Null while no copy is kept, when an extraction is refused.'),
@@ -101,8 +109,9 @@ export const ExtractionAnswer = z.strictObject({
   resolved: z.boolean().optional(),
   extractedRegions: z.array(RegionPreview).optional(),
   currentQuestion: InterviewQuestion.nullable().optional(),
-  ruleSaved: z.string().nullable().optional().describe('A rule the answer taught, in general words.'),
+  proposedRule: z.string().nullable().optional().describe('The rule a model proposed from the answer, in general words, not saved.'),
+  ruleSaved: z.string().optional().describe('The rule the admin saved, in the words saved.'),
   ruleDeleted: z.literal(true).optional(),
   ruleId: z.number().int().optional().describe('The rule deleted.'),
-}).describe('A page\'s question after the admin answered it, accepted the page, skipped it, or deleted a rule it leaned on.');
+}).describe('A page\'s question after the admin answered it, accepted the page, skipped it, deleted a rule it leaned on, or saved or discarded the rule proposed from the answer.');
 export type ExtractionAnswer = z.infer<typeof ExtractionAnswer>;
