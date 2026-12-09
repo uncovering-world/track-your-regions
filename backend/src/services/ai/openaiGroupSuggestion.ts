@@ -20,6 +20,8 @@ import {
   buildStrictnessNote,
   sanitizePromptData,
   UNTRUSTED_DATA_RULE,
+  WebSearchIncompleteError,
+  cutAnswerResult,
   type TokenUsage,
   type EscalationLevel,
   type RawModelResult,
@@ -297,6 +299,21 @@ export async function suggestGroupForRegion(
     return singleSuggestionOf(parseJsonResponse<unknown>(raw.content), availableGroups, escalationLevel, usage);
   } catch (error) {
     console.log('❌ AI Error:', error instanceof Error ? error.message : error);
+    if (error instanceof WebSearchIncompleteError) {
+      // A cut answer is billed in full: it reaches the usage page as one.
+      const usage = buildTokenUsage(cutAnswerResult(error), error.model);
+      logAIUsage({
+        feature: 'subdivision_assist',
+        model: error.model,
+        description: `Group suggestion (answer cut short): "${regionName}" → "${parentRegion}"`,
+        apiCalls: 1,
+        promptTokens: usage.promptTokens,
+        completionTokens: usage.completionTokens,
+        totalCost: usage.cost.totalCost,
+      }).catch(err =>
+        console.warn('[OpenAI] Failed to log usage:', err instanceof Error ? err.message : err),
+      );
+    }
     throw error;
   }
 }
@@ -475,7 +492,9 @@ async function processBatch(
     const message = error instanceof Error ? error.message : error;
     // nosemgrep: javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring -- batchNum is a number
     console.log(`❌ AI Batch Error (batch ${batchNum}):`, message);
-    return { success: false };
+    // A cut answer was paid for, so it goes on as one that cannot be read.
+    if (!(error instanceof WebSearchIncompleteError)) return { success: false };
+    raw = cutAnswerResult(error);
   }
 
   // An answer is paid for whether or not it can be read, so it is counted and

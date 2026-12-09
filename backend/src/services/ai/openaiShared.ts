@@ -9,7 +9,12 @@
 
 import OpenAI from 'openai';
 import { calculateCost, loadPricing } from './pricingService.js';
-import { chatCompletion } from './chatCompletion.js';
+import {
+  buildRequestSignal,
+  chatCompletion,
+  ChatCompletionTimeoutError,
+  DEFAULT_AI_TIMEOUT_MS,
+} from './chatCompletion.js';
 import type { AIModel, EscalationLevel, TokenUsage } from '../../api/responses/ai.js';
 
 // The model list, a request's cost and its escalation level are what the AI
@@ -240,21 +245,87 @@ export function parseJsonResponse<T>(content: string): T {
 // =============================================================================
 
 /**
- * Attempt a web-search-enabled call via the Responses API. Returns a partial
- * result whose `content` is null if the call fails (so callers can fall back).
+ * The most the web-search call may write, its reasoning included (a reasoning
+ * model counts that against the cap). The largest answer on this path is O4's
+ * descriptions of up to 100 groups (`generateDescriptionsBodySchema`), one or
+ * two sentences each, about 5,000 tokens of JSON; O3's batch of 20 regions
+ * with reasoning and sources is about half that. 16,000 leaves the reasoning
+ * room the hierarchy review's chat calls are given (`max_completion_tokens`).
+ */
+export const WEB_SEARCH_MAX_OUTPUT_TOKENS = 16_000;
+
+/**
+ * Thrown when the web-search answer stops short of complete, most often cut at
+ * `WEB_SEARCH_MAX_OUTPUT_TOKENS`, so a half-written JSON answer reaches the
+ * caller's error path rather than its parser. It carries the tokens the answer
+ * used: a cut answer is billed in full, and its caller counts it.
+ */
+export class WebSearchIncompleteError extends Error {
+  constructor(
+    public readonly model: string,
+    public readonly reason: string,
+    public readonly promptTokens: number,
+    public readonly completionTokens: number,
+  ) {
+    super(`The web-search answer from model "${model}" is incomplete (${reason})`);
+    this.name = 'WebSearchIncompleteError';
+  }
+}
+
+/**
+ * A cut web-search answer as the model result it was paid for: its tokens and
+ * no content, since half an answer is none. Every caller counts it.
+ */
+export function cutAnswerResult(error: WebSearchIncompleteError): RawModelResult {
+  return {
+    content: null,
+    promptTokens: error.promptTokens,
+    completionTokens: error.completionTokens,
+    totalTokens: error.promptTokens + error.completionTokens,
+    webSearchWasUsed: true,
+  };
+}
+
+/**
+ * Attempt a web-search-enabled call via the Responses API. Our rules go as the
+ * request's `instructions` and the task, with its fenced data, as its `input`:
+ * the roles the chat path gives them as the system and the user message. The
+ * call is bounded at `DEFAULT_AI_TIMEOUT_MS`, the SDK's retries included, and
+ * at `WEB_SEARCH_MAX_OUTPUT_TOKENS`.
+ *
+ * A timeout throws `ChatCompletionTimeoutError` and an incomplete answer
+ * `WebSearchIncompleteError`, both to the caller: the wait is spent, and a cut
+ * answer is no answer. Any other failure (a model that refuses the tool)
+ * returns a result whose `content` is null, so `invokeModel` falls back to chat.
  */
 async function callResponsesAPIWithWebSearch(
   systemPrompt: string,
   userPrompt: string,
 ): Promise<RawModelResult> {
+  const model = webSearchModel;
+  const { requestSignal, timeoutSignal, cleanup } = buildRequestSignal(DEFAULT_AI_TIMEOUT_MS, undefined);
+  const startedAt = performance.now();
   try {
-    console.log(`   🌐 Using web search model: ${webSearchModel}`);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- OpenAI SDK at this version doesn't expose typed `responses.create` (web_search_preview tool path)
-    const response = await (openai as any).responses.create({
-      model: webSearchModel,
-      tools: [{ type: 'web_search_preview' }],
-      input: `${systemPrompt}\n\n${userPrompt}`,
-    });
+    console.log(`   🌐 Using web search model: ${model}`);
+    const response = await openai!.responses.create(
+      {
+        model,
+        tools: [{ type: 'web_search_preview' }],
+        instructions: systemPrompt,
+        input: userPrompt,
+        max_output_tokens: WEB_SEARCH_MAX_OUTPUT_TOKENS,
+      },
+      { signal: requestSignal },
+    );
+
+    if (response.status !== 'completed') {
+      throw new WebSearchIncompleteError(
+        model,
+        response.incomplete_details?.reason ?? response.status ?? 'no status',
+        response.usage?.input_tokens ?? 0,
+        response.usage?.output_tokens ?? 0,
+      );
+    }
 
     const promptTokens = response.usage?.input_tokens ?? 0;
     const completionTokens = response.usage?.output_tokens ?? 0;
@@ -268,6 +339,12 @@ async function callResponsesAPIWithWebSearch(
       webSearchWasUsed: true,
     };
   } catch (webSearchError) {
+    if (timeoutSignal?.aborted) {
+      const elapsedMs = performance.now() - startedAt;
+      console.warn(`[AI] ${model} web search timed out after ${elapsedMs.toFixed(0)}ms (limit ${DEFAULT_AI_TIMEOUT_MS}ms)`);
+      throw new ChatCompletionTimeoutError(DEFAULT_AI_TIMEOUT_MS, model, elapsedMs);
+    }
+    if (webSearchError instanceof WebSearchIncompleteError) throw webSearchError;
     const message = webSearchError instanceof Error ? webSearchError.message : webSearchError;
     console.log(`   ⚠️ Web search failed, falling back to standard API:`, message);
     return {
@@ -277,6 +354,8 @@ async function callResponsesAPIWithWebSearch(
       totalTokens: 0,
       webSearchWasUsed: false,
     };
+  } finally {
+    cleanup();
   }
 }
 
@@ -315,6 +394,8 @@ async function callChatCompletion(
 /**
  * Invoke the model, preferring web search when requested but falling back to
  * standard chat completions if the responses API fails or web search is off.
+ * A web search that times out or answers incompletely throws instead (see
+ * `callResponsesAPIWithWebSearch`).
  */
 export async function invokeModel(
   systemPrompt: string,

@@ -153,8 +153,9 @@ async function retryWithoutParam(
  * Returns the signal that goes to the SDK, plus the timeout signal handle
  * so the caller can detect "this aborted because of OUR timeout vs the
  * caller's cancellation", plus a cleanup function to clear the timer.
+ * The web-search call (`callResponsesAPIWithWebSearch`) bounds itself with it.
  */
-function buildRequestSignal(
+export function buildRequestSignal(
   timeoutMs: number | null | undefined,
   externalSignal: AbortSignal | undefined,
 ): {
