@@ -47,7 +47,7 @@ import type { partCandidatesQuerySchema } from '../../types/partSchemas.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { sharesAWholeSql } from './partWriter.js';
-import { standingMergeOntoSql } from '../../db/placeWholes.js';
+import { shownNameSql, standingMergeOntoSql } from '../../db/placeWholes.js';
 import { likeParam } from './reviewQueueKeys.js';
 
 /** How far, in metres, the search offers a place near a whole's parts with no name asked. */
@@ -119,10 +119,15 @@ export function wikidataPartsOfferedSql(q: string, e: string, o: string, caller:
                        AND kept.experience_id = ${o}.id AND kept.admission = 'refused')`;
 }
 
-/** A place as a row shows it, read off `experiences` under `alias`. */
-export function partPlaceSql(alias: string): string {
+/**
+ * A place as a row shows it, read off `experiences` under `alias`, on the card
+ * of the place `onScreen` (an id expression): named as a row of its own names
+ * it (`shownNameSql`), so a cast reads "Maman (London)" beside another whole
+ * and "London" among its own work's parts.
+ */
+export function partPlaceSql(alias: string, onScreen: string): string {
   return `json_build_object(
-    'id', ${alias}.id, 'name', ${alias}.name, 'subtitle', ${alias}.subtitle,
+    'id', ${alias}.id, 'name', ${shownNameSql(alias, onScreen)}, 'subtitle', ${alias}.subtitle,
     'kind_name', (SELECT kd.name FROM ${MEMBERSHIPS} own JOIN ${KINDS} kd ON kd.id = own.kind_id
                    WHERE own.experience_id = ${alias}.id ORDER BY kd.display_priority, kd.id LIMIT 1),
     'waiting', ${placeHoldsKindSql(`${alias}.id`)} AND NOT ${placeOfferedSql(alias)},
@@ -190,7 +195,7 @@ export async function listPlaceParts(
        SELECT DISTINCT 'whole', rec.whole_id, rec.experience_id FROM ${MEMBERSHIPS} rec
         WHERE rec.experience_id = $2 AND rec.whole_id IS NOT NULL AND rec.whole_id <> $2
      )
-     SELECT p.side, ${partPlaceSql('other')} AS place, ${inScopeSql('other', asked)} AS in_scope,
+     SELECT p.side, ${partPlaceSql('other', '$2')} AS place, ${inScopeSql('other', asked)} AS in_scope,
             EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = p.whole_id AND prt.part_id = p.part_id) AS standing,
             (SELECT json_build_object('reference', line.external_id,
                       'name', CASE WHEN line.reported_name IS DISTINCT FROM
@@ -265,7 +270,7 @@ async function offeredParts(id: number, caller: Express.User): Promise<PartCandi
   const asked: CallerParams = { user: '$1', admin: '$3::boolean' };
   const read = await pool.query<CandidateRow>(
     `${CURATOR_SCOPED_REGIONS_CTE}
-     SELECT ${partPlaceSql('o')} AS place, NULL::int AS distance_m, NULL::text AS near_name,
+     SELECT ${partPlaceSql('o', '$2::int')} AS place, NULL::int AS distance_m, NULL::text AS near_name,
             CASE WHEN (SELECT walk.refusal FROM part_chain_refusal($2::int, o.id) AS walk) = 'loop' THEN 'loop'
                  WHEN NOT ${inScopeSql('o', asked)} THEN 'scope' END AS taken,
             false AS kept_out, ${alsoPartOfSql('o', '$2::int', asked)} AS also_part_of, true AS named_part
@@ -425,7 +430,7 @@ export async function findPartCandidates(
         ORDER BY near.distance_m NULLS LAST, c.name, c.id
         LIMIT ${MOST_CANDIDATES}
      )
-     SELECT ${partPlaceSql('c')} AS place,
+     SELECT ${partPlaceSql('c', '$1')} AS place,
             round(f.distance_m)::int AS distance_m, f.near_name, ${taken} AS taken,
             ${role === 'same' ? 'false' : `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} word
                      WHERE word.source_id = ${CURATOR_SOURCE_ID} AND word.admission = 'refused'

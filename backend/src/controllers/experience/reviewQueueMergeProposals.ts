@@ -3,7 +3,8 @@
  * ADR-0046 decisions 2 to 4): one card per place that would stay if the pair
  * were made one — the lower id, `place_a`, or the kind's place of a pair one
  * Wikidata item proposes (`pairAnchorSql`, `sharedItemSql`, #2126) — with a row per open pair, the
- * other place beside it: its name, the kinds it is in, its picture, its point
+ * other place beside it: its name as a row shows it (`shownNameSql`, a cast
+ * by its work's name too), the kinds it is in, its picture, its point
  * and its Wikidata item, how far apart the two stand and how alike their names
  * are, whether they are *exact* (one and the same folded name within fifty
  * metres), and the reach the pass found them under.
@@ -22,7 +23,7 @@ import type { QueryResult } from 'pg';
 import type { MergePair } from '../../api/responses/reviewQueue.js';
 import { pool } from '../../db/index.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql, partRecordSql, rowKindJoinSql } from '../../db/membership.js';
-import { answeringPlaceOfSql, partOfNameSql, wholeOfSql } from '../../db/placeWholes.js';
+import { answeringPlaceOfSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
@@ -115,11 +116,22 @@ export function partOfSql(place: string): string {
   return partOfNameSql(`${place}.id`);
 }
 
+/**
+ * The whole the card names beside a place (`partOfSql`), or null where the
+ * name the place is shown by (`shownNameSql`) names it already: a cast of
+ * *Maman* reads "Maman (London)", with no "Part of Maman" beside it (#2939).
+ */
+function partOfBesideNameSql(place: string): string {
+  const reason = partOfReasonSql(place + '.id');
+  return `CASE WHEN ${shownNameSql(place)} <> ${place}.name AND ${reason} = 'copy' THEN NULL
+               ELSE ${partOfSql(place)} END`;
+}
+
 /** Every open pair of the anchor, as a jsonb array, the most alike first. */
 const PAIRS = `(SELECT jsonb_agg(jsonb_build_object(
            'proposalId', p.id,
            'otherId', b.id,
-           'otherName', b.name,
+           'otherName', ${shownNameSql('b')},
            'otherKinds', ${kindNamesSql('b')},
            'otherImageUrl', b.image_url,
            'otherImageCredit', b.metadata -> 'imageCredit',
@@ -130,8 +142,8 @@ const PAIRS = `(SELECT jsonb_agg(jsonb_build_object(
            'otherItemClaimed', ${itemClaimedSql('b')},
            'anchorItemClaimed', ${itemClaimedSql('e')},
            'anchorKinds', ${kindNamesSql('e')},
-           'otherPartOf', ${partOfSql('b')},
-           'anchorPartOf', ${partOfSql('e')},
+           'otherPartOf', ${partOfBesideNameSql('b')},
+           'anchorPartOf', ${partOfBesideNameSql('e')},
            'distanceM', p.distance_m,
            'nameSimilarity', p.name_similarity,
            'exact', p.exact,
@@ -160,7 +172,7 @@ type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription
 
 export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
   const result = await pool.query<{ merge_pairs: BarePair[] | null }>(`
-    SELECT e.id, COALESCE(mk.external_id, wk.external_id) AS external_id, e.name,
+    SELECT e.id, COALESCE(mk.external_id, wk.external_id) AS external_id, ${shownNameSql('e')} AS name,
            COALESCE(mk.kind_id, wk.kind_id) AS kind_id, COALESCE(kd.name, wkd.name) AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'merge-proposals' AS kind, NULL::jsonb AS proposed,

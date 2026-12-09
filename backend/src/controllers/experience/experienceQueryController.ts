@@ -26,7 +26,7 @@ import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
-import { wholeOfSql } from '../../db/placeWholes.js';
+import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
@@ -508,7 +508,10 @@ export async function searchExperiences(
     )
     SELECT
       m.id,
-      m.name,
+      -- The name a row shows: a cast by its work's name with where it stands,
+      -- "The Thinker (Musée Rodin)" (#2939). Read after the match and its
+      -- LIMIT, as the region context is; a place is found by its own name.
+      ${shownNameSql('m')} AS name,
       m.description,
       m.description_source,
       m.description_adapted,

@@ -9,6 +9,8 @@
  *   `withWholesSql` the places given and every whole above them;
  * - `wholeOfSql`, `partOfNameSql` and `partOfFactsSql` name the whole a part
  *   is in, as a card reads it, and `partOfReasonSql` how it belongs to it;
+ * - `shownNameSql` is the name a place is shown by on a row of its own, a
+ *   work's cast by its work's name with where it stands;
  * - `answeringPlaceOfSql` is the place a curator's write about a place is
  *   judged and locked under;
  * - `itemHeldSql` asks whether a list line already is an item;
@@ -78,6 +80,45 @@ export function partOfNameSql(place: string): string {
 export function partOfReasonSql(place: string): string {
   return `(SELECT whole_reason.reason FROM experience_parts whole_reason
             WHERE whole_reason.part_id = ${place} AND whole_reason.whole_id = ${wholeOfSql(place)})`;
+}
+
+/**
+ * Whether `name` already names `work`, as whole words in any case: "Maman" and
+ * "Maman (Tokyo)" name *Maman*, while "Cleveland Museum of Art" does not name
+ * *Eve*, which it holds only inside a word. The work's name is matched as
+ * text: every character that is neither a letter, a digit nor a space is
+ * escaped before it goes into the pattern, and it is bounded by the name's
+ * ends or a character that is no part of a word, so a work whose name ends in
+ * punctuation, "Spider (1997)", still names itself.
+ */
+function namesItsWorkSql(name: string, work: string): string {
+  return `(lower(${name}) ~ ('(^|\\W)' || regexp_replace(lower(${work}), '([^[:alnum:][:space:]])', '\\\\\\1', 'g') || '(\\W|$)'))`;
+}
+
+/**
+ * The name the place under the `experiences` alias `e` is shown by on a row of
+ * its own: a work's cast by the work's name with where it stands, "Maman
+ * (London)", and every other place by its name. A cast is a place named for
+ * where it stands (`writeCasts`, ADR-0232 decision 4), and "London" alone,
+ * beside the Millennium Bridge on the near-places card, reads as the city. The
+ * stored name stays where it stands, as the work's card lists its casts: there
+ * the work's name is on screen, and a read for such a card names the place
+ * whose card it is as `onScreen` (an id expression), so a cast of that work
+ * keeps its bare name. A cast of two works is shown by the lower id's, as
+ * `wholeOfSql` names one whole; a cast whose name names its work already (one
+ * the source gave no place, called by its work) is shown as it stands.
+ * Reads only `e.id` and `e.name`, so `e` may be a row a CTE carries them on.
+ */
+export function shownNameSql(e: string, onScreen?: string): string {
+  const besideItsWork = onScreen === undefined ? '' : `
+        AND NOT EXISTS (SELECT 1 FROM experience_parts on_screen
+                         WHERE on_screen.part_id = ${e}.id AND on_screen.whole_id = ${onScreen} AND on_screen.reason = 'copy')`;
+  const ownName = e + '.name';
+  const work = `(SELECT shown_work.name FROM experiences shown_work
+      WHERE shown_work.id = (SELECT min(cast_of.whole_id) FROM experience_parts cast_of
+                              WHERE cast_of.part_id = ${e}.id AND cast_of.reason = 'copy')
+        AND NOT ${namesItsWorkSql(ownName, 'shown_work.name')}${besideItsWork})`;
+  return `COALESCE(${work} || ' (' || ${e}.name || ')', ${e}.name)`;
 }
 
 /**
