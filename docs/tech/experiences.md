@@ -5238,11 +5238,12 @@ photographs. A place on the World Heritage list — one holding a World Heritage
 `onWorldHeritageListSql` in `visitSuggestions.ts` — is never asked, by the card or by a kind's run
 (#1926): its inscription already says it is real and visited, and the six asked on dev (the Pont du
 Gard, the Forth Bridge, the Ajanta Caves among them) all came back as a place with something to see.
-The card shows the reading only where Jev reads it as anything else and is sure of it (`JEV_SURE`,
-0.9, the threshold the parts and sources cards read), as one quiet line in the muted ink with no
-figure (#2703): "Jev doubts this card: a part of a larger place". 196 of 296 readings on dev only
-echoed the card's proposal, and a percentage helps nobody answer; a *visit* reading, or one Jev is
-not sure of, draws nothing but is still stored and counted. So where
+The card shows the reading only where Jev reads it as anything else and is very sure of it (`JEV_SURE`,
+0.9, the threshold the parts and sources cards read), as one quiet line in the muted ink (#2703):
+"Jev doubts this card: a part of a larger place", drawn through `JevReading` (§ How a review card
+says Jev's reading), whose figure only an admin reads, behind the words. 196 of 296 readings on dev
+only echoed the card's proposal, and a percentage helps no curator answer; a *visit* reading, or one
+Jev is not very sure of, draws nothing but is still stored and counted. So where
 `JEV_API_KEY` is set, an arrival's section on the review card
 (`VisitReadingLine`, under the run's question in `GatedSection`) asks
 `POST /api/experiences/:id/visit-suggestion` (`visitSuggestionController.ts`). Jev is asked one
@@ -9121,7 +9122,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/visit-suggestion` | Jev's reading of what a visitor finds at an arriving place (#1768, `visitSuggestionController.ts`), in the scope of an arriving membership's source (`resolveExperienceScope`). The stored reading made for the place as it stands (`askedSql`: name, countries, the kinds it is admitted to, the map's tag, the article), or a new one: the lead of the place's English Wikipedia article is read (`articleLead`), Jev is asked one `choice` over six readings — *visit*, *part*, *object*, *nothing*, *not-a-place*, *other-kind* — and the answer is recorded in `experience_visit_suggestions` with its confidence, the lead and what it cost, a refused answer with no reading so the place is not paid for again. Answers `VisitSuggestion`: `{ configured, suggestion: { reading, confidence } \| null }`; `configured: false` on a deployment without `JEV_API_KEY`; no suggestion for a place with no open arrival, a place on the World Heritage list (nothing asked or stored, #1926), a lead that could not be read (nothing asked or recorded), a failed call, or an answer about a place a run changed, or a curator answered, meanwhile. Never applied: the arrival's card shows it and a curator decides. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/kind-suggestion` | Jev's reading of which kind, live or planned, an arriving place belongs to (#2342, `kindSuggestionController.ts`), in the scope of an arriving membership's source. The stored reading made for the place and the kinds offered as they stand (`askedSql`: name, countries, description, the map's tag, the article and a digest of the kinds), or a new one: the lead is read (`articleLead`), Jev is asked one `choice` over the real kinds but World Heritage Sites, the register's planned place kinds and *none*, each with the register's definition (`kindReading.ts`), and the answer is recorded in `experience_kind_suggestions`, a refused one with no reading. Answers `KindSuggestion`: `{ configured, suggestion: { reading, kind, plannedKind, confidence } \| null }`, `plannedKind` carrying the register's issue and the curator's answer about it. No suggestion for a place with no open arrival, a lead that could not be read, a failed call, or an answer about a place changed or answered meanwhile. Never applied. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/planned-kind-answer` | `{ plannedKind, belongs }` — a curator's answer whether an arriving place belongs to a kind the register plans (#2342), in the scope of an arriving membership's source, written under the place's lock into `experience_planned_kind_answers` (`plannedKindAnswers.ts`), replacing an earlier answer about the same kind. A place no longer arriving is 409, a slug the register does not plan as a place kind 400. Answers `PlannedKindAnswered`. `authenticatedLimiter` |
-| POST | `/api/experiences/:id/component-items/:recordId/take-back` | The way back from a confirmed component item (#1317, `pointItemTakeBackController.ts`), in the site's scope, the component's record named under the place that answers for it (`recordAnswererSql`, #2652), the body naming the item the history showed (`{ item }`). Under the object's lock: the item and its claim come off the component's record (`releaseRecordItem`), with what the item gave its part where no curator has claimed the field — the picture, its credit, the subtitle and the article off the part row, since a part with no kind of its own has no other writer of them, while a part that holds a kind of its own loses nothing, its kind writing the same fields (ADR-0156) — the candidate's row is open again and marked `taken_back_at` (`reopenConfirmed`, #1336), so the card asks about the component with that candidate at once — a no or a second yes there is the answer on record, while neither batch confirmation (every exact match, every candidate Jev is sure of) takes it a second time: the batch's accept (`openCandidates`, `exact`) and the card's two buttons skip a marked candidate, which the card shows with a *taken back* chip, and the finder's next pass rewrites a marked candidate it finds again with its measures, mark kept, and drops one it no longer finds — while that pass searches the component again, and the act is one log row (`component_item_taken_back`, naming the record, the item and what came off). A record with no item, one whose item a run recorded off the component's reference (no claim), and one holding a different item than the body names — a history read before another curator took that item back and confirmed another — are 409 with nothing written. Answers `PointItemTakenBack`: `{ recordId, item, cleared }`. Offered from the place's curation history, on the row that confirmed the item (`takeableItems`, `curationLog.ts`), as a merge's undo is. `authenticatedLimiter` |
+| POST | `/api/experiences/:id/component-items/:recordId/take-back` | The way back from a confirmed component item (#1317, `pointItemTakeBackController.ts`), in the site's scope, the component's record named under the place that answers for it (`recordAnswererSql`, #2652), the body naming the item the history showed (`{ item }`). Under the object's lock: the item and its claim come off the component's record (`releaseRecordItem`), with what the item gave its part where no curator has claimed the field — the picture, its credit, the subtitle and the article off the part row, since a part with no kind of its own has no other writer of them, while a part that holds a kind of its own loses nothing, its kind writing the same fields (ADR-0156) — the candidate's row is open again and marked `taken_back_at` (`reopenConfirmed`, #1336), so the card asks about the component with that candidate at once — a no or a second yes there is the answer on record, while neither batch confirmation (every exact match, every candidate Jev is very sure of) takes it a second time: the batch's accept (`openCandidates`, `exact`) and the card's two buttons skip a marked candidate, which the card shows with a *taken back* chip, and the finder's next pass rewrites a marked candidate it finds again with its measures, mark kept, and drops one it no longer finds — while that pass searches the component again, and the act is one log row (`component_item_taken_back`, naming the record, the item and what came off). A record with no item, one whose item a run recorded off the component's reference (no claim), and one holding a different item than the body names — a history read before another curator took that item back and confirmed another — are 409 with nothing written. Answers `PointItemTakenBack`: `{ recordId, item, cleared }`. Offered from the place's curation history, on the row that confirmed the item (`takeableItems`, `curationLog.ts`), as a merge's undo is. `authenticatedLimiter` |
 | POST | `/api/experiences/new-badges/seen` | `{ experienceIds: number[] }` — records that these chips were shown to the caller. Rate-limited (`authenticatedLimiter`), unlike the curator routes beside it: this is an ordinary authenticated action and the only one here a client sends on its own initiative. Only the first impression per experience is kept; a stale id is ignored rather than failing the call, and the response names what was actually recorded |
 
 ### Geocoding (public + admin)
@@ -9543,8 +9544,8 @@ answered during the call are kept for what they cost, as the visit reading's are
 `coverage_kinds` is a serving table for this reason (migration 220, ADR-0124 decision 3); the rest
 of the survey stays in the workbench. The line draws nothing where Jev names the kind the place is
 arriving in, since an echo of the card is a line curators learn to skip (#1926), and where Jev is
-not sure (`JEV_SURE`, #2703). The line is words alone, "Jev reads this as Towers" with no figure, and
-no control of its own: a live kind is the one the card's *Another kind ▾*
+not very sure (`JEV_SURE`, #2703). The line is words, "Jev reads this as Towers", drawn through
+`JevReading` with the figure behind them for an admin only, and no control of its own: a live kind is the one the card's *Another kind ▾*
 opens with (`suggestedKindOf`, the card and the line sharing one query, `useKindReading`), and the
 form opens with nothing chosen where the curator's scope does not reach it (`addableKinds`), so the
 line promises nothing of it. A place with a membership in that kind already (`kind.held`, any state,
@@ -10335,6 +10336,36 @@ map (*Maps in art*); of 39 open proposals two are the same rendering of the Temp
 prefers no picture on its own: at that rate the mark on the card is the whole of the fix, and the
 rule is kept where it is until a run brings maps in numbers (#2192).
 
+**How a review card says Jev's reading** (#2188, ADR-0087). One module draws it
+(`components/curation/JevReading.tsx`). Jev returns the option it picks and a confidence, the margin
+over its other options, so a low one is a near coin toss rather than a weak yes. A card says a level
+and never the figure (`readingLevel`, the bars in `JEV_LEVELS`, one constant so #929's calibration
+moves them all):
+
+| Level | Margin | A candidate's or a hint's words (`placeReadingWords`) |
+|---|---|---|
+| sure | 0.5 or more | "Jev is sure: the same place", "Jev is sure: another place" |
+| leaning | 0.2 to under 0.5 | "Jev leans to the same place", "Jev leans to another place" |
+| does not know | under 0.2 | "Jev does not know" |
+
+`levelWords` gives a line its own words at the sure level: the visit question's "Jev reads it as
+a part of a larger place". A line drawn only from `JEV_SURE` (0.9) keeps its own words whole: the
+visit line's "Jev doubts this card: …", the kind line's "Jev reads this as …" and the sources
+card's *suggested* mark. `JevReading` draws every one of them: the words, and the figure behind
+them in a tooltip for an admin only (`useAuth().isAdmin`), never for a curator. Where a reading
+contradicts the card's own hard evidence it says "Jev disagrees with the card's evidence" in place
+of the suggestion (`disagrees`), and the admin's tooltip says what Jev said and how sure it was.
+The component-items card passes it for a candidate that states it is part of the site under the
+component's own name (`basis` *part_of*, the names the same), which Jev calls another place at
+the leaning level or above (`contradictsEvidence` in `ComponentItemsCard.tsx`). A reading under
+the leaning bar holds no view and says "Jev does not know" instead. The review page introduces Jev
+once: `ReviewBench` mounts `JevIntroProvider`, and the first reading on the card on the bench, by
+the page's order, carries an ⓘ (`HelpHint`, `icon="info"`) that says "A model that reads this
+card's evidence and suggests an answer. It does not decide." (`JEV_INTRO`). A reading drawn
+outside the review page carries none. The near-places card (`MergeProposalsCard`) still words its
+reading on its own, with the figure on its face, and reads `JEV_SURE` through
+`ComponentItemsCard`'s re-export.
+
 **Jev's suggestion on the sources card** (#1260, Epic #929, [ADR-0087](../decisions/0087-jev-suggests-an-answer-on-a-curator-card-and-a-curator-decides.md)). Where `JEV_API_KEY` is set, the
 card asks `POST /api/experiences/:id/view-suggestions` (`viewSuggestionController.ts`) when it
 opens: for each field it asks about, the newest stored suggestion made for the views as they
@@ -10347,8 +10378,9 @@ views it was asked about: an answer about views a run changed during the call is
 never shown, and an answer the client refused (an option it was not given, a confidence that is
 no probability) is recorded with no pick, so every paid call is counted and the same views are
 not paid for twice. The card
-marks the view picked *suggested* where Jev is sure of it (`JEV_SURE`, 0.9, the bar the parts card
-reads Jev by) and chooses nothing; a curator decides (#2703).
+marks the view picked *suggested* where Jev is very sure of it (`JEV_SURE`, 0.9, the bar the parts card
+reads Jev by), the mark drawn through `JevReading` with the figure behind it for an admin only, and
+chooses nothing; a curator decides (#2703).
 Unset, the endpoint answers `configured: false` and the card shows no suggestion. Admin → AI
 Settings shows what the calls cost (input tokens at Jev's published $0.042 per million, output
 free) and how often curators chose the view Jev suggested, comparing each choice with the
@@ -10554,11 +10586,12 @@ point's card, rows and a place of one point say it is approximate and why
 (`docs/tech/experience-map-ui.md`). A batch answers none of them
 (`reviewAnswerDispatch.ts`): where a component stands is read off its card's map. #1730, the
 question about UNESCO's point against its item's, will share the card once it is built. Where the deployment uses Jev, each hint also says what Jev makes of
-it, *the same place* or *another place*, and how sure it is (#1913, `POST
+it, *the same place* or *another place*, at its level (`JevReading`, § How a review card says
+Jev's reading) (#1913, `POST
 /api/experiences/:id/point-hint-suggestions`). The question is built from the catalogue's own data:
 the component, why its point is rough, the hint's source, label, coordinate and distance, and for an
 OpenStreetMap object the tags that say what it is, which the pass keeps on the hint
-(`experience_point_hints.tags`) since the card reads no workbench table. A hint Jev is sure is another
+(`experience_point_hints.tags`) since the card reads no workbench table. A hint Jev is very sure is another
 place (`JEV_SURE`) is listed after the rest and kept (`hintsInOrder`). AI Settings counts what these
 judgements cost and how often a curator's placement agreed: a point placed within `HINT_TAKEN_M`
 (25 m) of a hint agrees with *same*, one placed elsewhere, the list's point kept included, with
@@ -10591,17 +10624,19 @@ river it is named after, a record of finds.
 Every answer is recorded in `experience_component_item_suggestions` (migration 084, written
 only by `componentItemSuggestions.ts`), one row per question with its share of the call's input
 tokens, so the rows added up are what the calls cost; an answer the client refused is recorded
-with no judgement, so the same candidate is not paid for again. The card shows "Jev says the
-same place · N %" or "Jev says another place · N %" beside the candidate — "Jev is unsure, leans …"
-under 50 %, since the confidence is the margin between its two options and a low one is a near
-coin toss rather than a weak yes — and chooses nothing;
-one button confirms every candidate Jev calls the same place at `JEV_SURE` (0.9) or more — less
+with no judgement, so the same candidate is not paid for again. The card shows Jev's reading
+beside the candidate at its level, "Jev is sure: the same place", "Jev leans to another place" or
+"Jev does not know", or that Jev disagrees with the card's evidence (§ How a review card says Jev's
+reading), and chooses nothing;
+one button, "Confirm N candidates Jev is very sure of", confirms every candidate Jev calls the same
+place at `JEV_SURE` (0.9) or more. Its words are not the rows' *sure*, which starts at 0.5, so the
+button never names its set by a level its rows carry with another membership. It leaves out
 the ones competing for a point or an item with any candidate either that button or the
 exact-match button would take, which the curator picks between: the contest is judged over both
 buttons' candidates at once (`uncontested` over `offered`), so neither button undoes the other's
-confirmation — the
-confidence at which Jev's answers agreed with independent labels on 99 % of a thousand entries
-in #1249's measurement, against 92 % over all of them — and the curator still saves. AI
+confirmation, and the curator still saves. 0.9 is the confidence at which Jev's answers agreed
+with independent labels on 99 % of a thousand entries in #1249's measurement, against 92 % over
+all of them. AI
 Settings counts both questions apart and together (`jevUsageController.ts`): for this card, a
 curator's answer is compared with the newest judgement of the candidate as it stood, confirmed
 against *same* and turned down against *other*.
@@ -10951,7 +10986,7 @@ and the answer alike). One card per place, a question per membership, in scope b
 membership's source, under the run that asked and dated by when it asked; after every other class,
 since no source disputes the place and the question is a suggestion. The card (`VisitQuestionCard`)
 says which of the four witnesses vouched and which did not, Jev's reading in the arrival card's
-words (`readingWords`) with its confidence, and the suggested answer: refuse it from the kind. A
+words at its level (`readingWords`, drawn through `JevReading`), and the suggested answer: refuse it from the kind. A
 travel guide that vouched ("a travel guide lists it") opens the Wikivoyage articles behind it
 (`GuideArticlesButton`, § The Wikivoyage articles behind a guide's yes). Its
 two answers are `POST /api/experiences/:id/visit-question` (`visitQuestionController.ts`).
