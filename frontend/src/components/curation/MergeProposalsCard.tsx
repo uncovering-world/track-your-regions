@@ -37,6 +37,7 @@ import { JEV_SURE } from './ComponentItemsCard';
 import { ANSWERED_ROW, ItemHeader, partOfLead } from './queueCard';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { SAID } from './selection/answerWords';
+import { SharedItemQuestion } from './SharedItemQuestion';
 
 type Pair = NonNullable<ReviewQueueItem['merge_pairs']>[number];
 type Answer = AnswerMergeProposalsBody['answers'][number]['answer'];
@@ -324,7 +325,35 @@ function outcomeOf(name: string, result: MergeProposalsAnswered): string {
   return `${name}: ${parts.join(', ')}`;
 }
 
-export function MergeProposalsCard({ item, onDone }: {
+/**
+ * The card of a place's pairs. A pair one Wikidata item proposed (#2126) is
+ * its own question, asked first (`SharedItemQuestion`); the near pairs are
+ * read once it is answered or set aside. "Not sure" there sets the question
+ * aside for this card while the card has another pair to ask, and calls
+ * `onSkip` on its last.
+ */
+export function MergeProposalsCard({ item, onDone, onSkip }: {
+  item: ReviewQueueItem;
+  onDone: (message?: string) => void;
+  onSkip?: () => void;
+}) {
+  const [setAside, setSetAside] = useState<number[]>([]);
+  const pairs = item.merge_pairs ?? [];
+  const shared = pairs.find(pair => pair.sharedItem && !setAside.includes(pair.proposalId));
+  if (shared) {
+    const more = pairs.some(pair => pair !== shared && !setAside.includes(pair.proposalId));
+    return (
+      <SharedItemQuestion
+        key={shared.proposalId} item={item} pair={shared} settles={!more} onDone={onDone}
+        onSkip={more ? () => setSetAside(aside => [...aside, shared.proposalId]) : onSkip}
+      />
+    );
+  }
+  return <NearPairsCard item={{ ...item, merge_pairs: pairs.filter(pair => !pair.sharedItem) }} onDone={onDone} />;
+}
+
+/** The near pairs of a place, each with its three answers and one save. */
+function NearPairsCard({ item, onDone }: {
   item: ReviewQueueItem;
   onDone: (message?: string) => void;
 }) {

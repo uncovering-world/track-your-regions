@@ -6423,7 +6423,7 @@ export interface ApproximatePoint {
 }
 
 /**
- * Which rule found the pair: names alike by trigrams, one name's words all standing in the other's (#1652), or two places drawn with one outline, whatever their names (#2125).
+ * Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).
  */
 export type MergePairFoundBy = typeof MergePairFoundBy[keyof typeof MergePairFoundBy];
 
@@ -6432,7 +6432,93 @@ export const MergePairFoundBy = {
   similar: 'similar',
   words: 'words',
   outline: 'outline',
+  shared_item: 'shared_item',
 } as const;
+
+/**
+ * One part of the place made of parts: its line, and where it stands to the card's place.
+ */
+export type SharedItemPartsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * Its line on the whole's list, '441-001', where a list names it.
+     * @nullable
+     */
+  ref: string | null;
+  /** From the card's place's pin to the part's, in metres; null where either has none. */
+  distanceM: number | null;
+  /** The part's outline holds the card's place's pin. */
+  holdsPin: boolean;
+  /** The part and the card's place show the one OpenStreetMap outline. */
+  sameOutline: boolean;
+  /** @nullable */
+  imageUrl: string | null;
+  imageCredit: ImageCredit | null;
+};
+
+/**
+ * A kind's place and a place made of parts that hold one Wikidata item (#2126, ADR-0218 decision 14).
+ */
+export interface SharedItem {
+  /** The Wikidata item both hold: the kind's place on its record, the whole as referring. */
+  item: string;
+  /**
+     * The item's label in the local Wikidata subset, English first.
+     * @nullable
+     */
+  label: string | null;
+  /**
+     * Its description there.
+     * @nullable
+     */
+  description: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  wholeId: number;
+  wholeName: string;
+  /** The kinds the place made of parts is in, in display order. */
+  wholeKinds: string[];
+  /**
+     * Its World Heritage number, which its UNESCO page is named by; null for a whole no list gives.
+     * @nullable
+     */
+  wholeRef: string | null;
+  /** Whether the card's place has a pin. */
+  placeHasPin: boolean;
+  /**
+     * The area of the outline the card's place shows, in km²; null for none.
+     * @nullable
+     */
+  placeAreaKm2: number | null;
+  /**
+     * The OpenStreetMap object that outline was read from, 'way/257071487'.
+     * @nullable
+     */
+  placeOutline: string | null;
+  /** The farthest two of the whole's parts apart, in metres. */
+  partsSpreadM: number | null;
+  /** The parts of the whole, read or not, by their line, then by name. */
+  parts: SharedItemPartsItem[];
+  /**
+     * How many of those parts the card's place's own kinds hold too.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  partsInKind: number;
+  /**
+     * How many of those wait for a curator.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  partsInKindWaiting: number;
+}
 
 /**
  * Two near places with similar names, proposed as one place (#1249, ADR-0046 decision 2).
@@ -6445,7 +6531,7 @@ export interface MergePair {
      */
   proposalId: number;
   /**
-     * The other place of the pair; the card is the place with the lower id, which stays if the two are made one.
+     * The other place of the pair; the card is the lower id, or a shared item's kind's place (#2126).
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -6522,10 +6608,12 @@ export interface MergePair {
      * @maximum 9007199254740991
      */
   reachM: number;
-  /** Which rule found the pair: names alike by trigrams, one name's words all standing in the other's (#1652), or two places drawn with one outline, whatever their names (#2125). */
+  /** Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126). */
   foundBy: MergePairFoundBy;
   /** For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town's name both carry ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded. */
   matchedWords: string[] | null;
+  /** For a pair one item proposes: what the card reads of it; null otherwise. */
+  sharedItem: SharedItem | null;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
 }
@@ -7303,7 +7391,7 @@ export interface ReviewQueueItem {
   approximate_points?: ApproximatePoint[] | null;
   /** How many finds a run proposed for this site from their own points that no curator has answered (#2304). `find-sites` items only; the questions are the place dialog's, read by `GET /:id/find-links`. */
   find_proposals?: number | null;
-  /** The open pairs of near places with similar names this place is the lower id of, the most alike first (#1249). `merge-proposals` items only. */
+  /** The open pairs asked on this place's card, the most alike first: near places with similar names it is the lower id of (#1249), and a place made of parts that holds its item (#2126). `merge-proposals` items only. */
   merge_pairs?: MergePair[] | null;
   /** `pin-question` items only (#1367). */
   pin_question?: PinQuestion | null;
@@ -7780,7 +7868,7 @@ export interface ReviewAnswerDid {
      */
   items?: number;
   /**
-     * Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open pair two.
+     * Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open near pair two; a pair one Wikidata item proposed is left to the card.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -9744,7 +9832,7 @@ export type MergeProposalsAnsweredRefusedItem = {
  */
 export interface MergeProposalsAnswered {
   /**
-     * The place the card is about: the lower id of each pair, which stays.
+     * The place the card is about, each pair's anchor: the lower id of a near pair, the kind's place of a shared item's.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */

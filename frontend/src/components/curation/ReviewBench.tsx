@@ -170,7 +170,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'conflicts' && row.item && <ConflictCard item={row.item} onDone={onDone} />}
       {row.kind === 'sources' && row.item && <SourcesCard item={row.item} onDone={onDone} />}
       {row.kind === 'component-items' && row.item && <ComponentItemsCard item={row.item} onDone={onDone} />}
-      {row.kind === 'merge-proposals' && row.item && <MergeProposalsCard item={row.item} onDone={onDone} />}
+      {row.kind === 'merge-proposals' && row.item && <MergeProposalsCard item={row.item} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'refused' && row.items && <RefusedCard items={row.items} onDone={onDone} />}
       {row.kind === 'pin-question' && row.items && <PinQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}

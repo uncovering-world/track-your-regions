@@ -91,7 +91,7 @@ const ACT: Record<Kind, (answer: ReviewAnswer, rows: Rows) => string> = {
       : `${plural(items, 'candidate item')} turned down on ${plural(rows.length, 'site')}`;
   },
   // Counted by pair (#1249): a batch accept makes the exact pairs one place, a
-  // reject keeps every open pair two.
+  // reject keeps every open near pair two.
   'merge-proposals': (answer, rows) => {
     const pairs = rows.reduce((sum, r) => sum + (r.did.pairs ?? 0), 0);
     return answer === 'accept'
