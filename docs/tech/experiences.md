@@ -10674,6 +10674,13 @@ signals of identity that propose rather than merge: two places whose nearest
 offered points stand within the pair's reach and whose names reach a trigram similarity of 0.5,
 on unaccented lower case over every name each is known by — its own, each source's
 `reported_name`, its `name_local` values (`foldedNamesSql`, `services/sync/mergeProposalFinder.ts`).
+A cast, a part of the reason `copy` (ADR-0232 decision 4), is known to this rule and the next by its work's
+names instead of its own (`namedPlacesSql`, #2940): a cast is named after where it stands, so
+*Maman*'s London cast would otherwise be asked about against the Millennium Bridge (London) 283 m
+away on the one word *london*, as against any place of that city's name. Compared by the work's
+names, a cast is still asked about against a near place that carries the work's name, and against
+a near cast of another group of the same work. The card still prints the cast's own name; the
+words it says matched are the work's.
 A second rule finds a pair whose names fail that line when every significant word of one name stands
 in the other's (#1652, ADR-0120, `nameWithinSql`): words of three letters or more, less the connectives, the
 words that say what kind of place a name is and the words a World Heritage title adds around the
@@ -10740,8 +10747,9 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   listing or inscribed area (`record_heritage_inscriptions.area_ha`, marked by `inscription_area_marks_pairing()`, #2648), a
   part's record in its whole among them; a place's pin set, moved or taken away, or the place
   standing or no longer (`place_pin_marks_pairing()`, `db/init/08-ground.sql`, #2652); a part relation
-  written or removed; a separation written or undone. A write that changes none of these marks
-  nothing. One trigger function for the writers' list, as `invalidate_member_regions_geometry()` is
+  written, removed or given another reason; a separation written or undone. A cast is compared by
+  its work's names, so a write to a work's names or its kind record marks the work's casts too
+  (#2940). A write that changes none of these marks nothing. One trigger function for the writers' list, as `invalidate_member_regions_geometry()` is
   for a region's geometry, so no writer pairs by hand.
 - **The drain** (`drainPairing`). It takes the marks and runs the whole pass's statement over the
   marked places (`writeProposals`, `candidatePairsSql`), so the narrowed and the whole pass never
