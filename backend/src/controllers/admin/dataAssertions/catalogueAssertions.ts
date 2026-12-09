@@ -76,6 +76,7 @@ import { roughPointAssertions } from './roughPointAssertions.js';
 import { workAssertions } from './workAssertions.js';
 import { regionGeometryAssertions } from './regionGeometryAssertions.js';
 import { borderPlacementAssertions } from './borderPlacementAssertions.js';
+import { countryAssertions } from './countryAssertions.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
 import { outlineAssertions } from './outlineAssertions.js';
 import { closureAssertions } from './closureAssertions.js';
@@ -524,6 +525,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   ...outlineAssertions,
   ...regionGeometryAssertions,
   ...borderPlacementAssertions,
+  ...countryAssertions,
   ...divisionTreeAssertions,
   ...objectAssertions,
   ...identifierAssertions,

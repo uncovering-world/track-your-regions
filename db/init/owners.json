@@ -509,6 +509,13 @@
    ]
   },
   {
+   "function": "place_named_countries",
+   "does": "answers the countries the places' admitted kind records name and whether those records agree, and writes nothing",
+   "called_by": [
+    "backend/src/controllers/admin/dataAssertions/countryAssertions.ts (the check placed-in-a-country-no-source-names)"
+   ]
+  },
+  {
    "function": "place_countries",
    "does": "answers the countries the given places are in under a point of view, from the attributions of the base-layer leaves they are placed in, never a region above them, and writes nothing",
    "called_by": [
