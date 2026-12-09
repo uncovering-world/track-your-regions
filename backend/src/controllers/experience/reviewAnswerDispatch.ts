@@ -27,6 +27,7 @@
  * | held-periods | refused: a place's dates are read off its card, one list at a time | refused, the same | — |
  * | time-proposals | refused: a closure's end or a season's months is completed on its card | refused, the same | — |
  * | hand-placements | refused: where a record goes is a region chosen on its card | refused, the same | — |
+ * | series-questions | refused: a group's parts are ticked on its card | one place: never asked again | — |
  * | refused | keep it out (confirm, unpinned) | put it back for now (override, unpinned; publishes an arrival) | — |
  * | missing | former: delisted, still there | the object stays: false alarm | no longer exists |
  * | missing, one kind (#1264) | no longer that kind (former, or out of the kind) | it stays in the kind | — |
@@ -46,6 +47,7 @@ import {
 } from './componentItemController.js';
 import { answerMergeProposalsOneByOne, openPairs } from './mergeProposalController.js';
 import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
+import { answerOnePlaceUnderLock } from './seriesAnswers.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, membershipToAnswerSql, recordsAnsweredUnderSql } from '../../db/membership.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
@@ -146,6 +148,7 @@ export async function answerRow(
     case 'time-proposals': return refused(409, 'A closure or a season is answered on its card, one proposal at a time');
     // Where a hand-placed record goes is a region a curator picks on its card (#2652).
     case 'hand-placements': return refused(409, 'Where a record goes is answered on its card, one placement at a time');
+    case 'series-questions': return answerSeriesQuestion(who, answer);
     case 'refused': return answerRefused(who, answer);
     case 'missing': return answerMissing(who, answer);
     case 'withdrawn': return answerWithdrawn(who, answer);
@@ -384,6 +387,18 @@ async function answerVisitQuestion(who: Answerer, answer: Answer): Promise<Outco
   });
   if (outcome.refusal) return refusedBy(outcome.refusal);
   return { did: { visitQuestions: 1 } };
+}
+
+/**
+ * Whether a place is one place or a group of places (#2126). A group names its
+ * parts, ticked among the places the card offers, so it is answered there;
+ * reject is *one place*, the answer alone, which never asks the place again.
+ */
+async function answerSeriesQuestion(who: Answerer, answer: Answer): Promise<Outcome> {
+  if (answer === 'accept') return refused(409, "A group of places is answered on its card, where its parts are ticked");
+  const { experienceId, userId, logRegionId } = who;
+  const outcome = await answerOnePlaceUnderLock(experienceId, userId, logRegionId);
+  return outcome.refusal ? refusedBy(outcome.refusal) : { did: { seriesQuestions: 1 } };
 }
 
 /**

@@ -7045,7 +7045,9 @@
                 "time_proposal_answered",
                 "closure_changed",
                 "season_changed",
-                "admission_changed"
+                "admission_changed",
+                "series_question_answered",
+                "series_question_taken_back"
               ]
             }
           },
@@ -7223,7 +7225,9 @@
                 "time_proposal_answered",
                 "closure_changed",
                 "season_changed",
-                "admission_changed"
+                "admission_changed",
+                "series_question_answered",
+                "series_question_taken_back"
               ]
             }
           },
@@ -17569,6 +17573,126 @@
         }
       }
     },
+    "/api/experiences/{id}/series-question": {
+      "post": {
+        "operationId": "postExperiencesByIdSeriesQuestion",
+        "summary": "Answer whether a place is a group of places, naming its parts among those Wikidata names, or one place",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeriesAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesQuestionAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/series-question/take-back": {
+      "post": {
+        "operationId": "postExperiencesByIdSeriesQuestionTakeBack",
+        "summary": "Take back the answer to whether a place is a group of places, which asks the question again",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeriesTakeBackBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesAnswerTakenBack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/view-suggestions": {
       "post": {
         "operationId": "postExperiencesByIdViewSuggestions",
@@ -25789,7 +25913,9 @@
               "time_proposal_answered",
               "closure_changed",
               "season_changed",
-              "admission_changed"
+              "admission_changed",
+              "series_question_answered",
+              "series_question_taken_back"
             ]
           },
           "region_id": {
@@ -26071,7 +26197,9 @@
               "time_proposal_answered",
               "closure_changed",
               "season_changed",
-              "admission_changed"
+              "admission_changed",
+              "series_question_answered",
+              "series_question_taken_back"
             ]
           },
           "created_at": {
@@ -38313,75 +38441,7 @@
               "type": "object",
               "properties": {
                 "place": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "subtitle": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "kind_name": {
-                      "description": "The kind the place stands in, first by display order; null for a place in no kind of its own.",
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "waiting": {
-                      "type": "boolean",
-                      "description": "Every kind the place stands in waits for a curator: no reader is shown it yet."
-                    },
-                    "image_url": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "image_credit": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/ImageCredit"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "description": "Whose photograph the picture is, shown with it."
-                    },
-                    "longitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    },
-                    "latitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "subtitle",
-                    "kind_name",
-                    "waiting",
-                    "image_url",
-                    "image_credit",
-                    "longitude",
-                    "latitude"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/components/schemas/PartPlace"
                 },
                 "distance_m": {
                   "description": "Metres from the nearest of the whole's parts, or from the place itself.",
@@ -38563,6 +38623,77 @@
         ],
         "additionalProperties": false,
         "description": "The serial World Heritage site a place is a component of (#2158), the whole the near-places card names too (#1250)."
+      },
+      "PartPlace": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind_name": {
+            "description": "The kind the place stands in, first by display order; null for a place in no kind of its own.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "waiting": {
+            "type": "boolean",
+            "description": "Every kind the place stands in waits for a curator: no reader is shown it yet."
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose photograph the picture is, shown with it."
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "subtitle",
+          "kind_name",
+          "waiting",
+          "image_url",
+          "image_credit",
+          "longitude",
+          "latitude"
+        ],
+        "additionalProperties": false
       },
       "PartRecordStateResult": {
         "type": "object",
@@ -40392,75 +40523,7 @@
               "type": "object",
               "properties": {
                 "place": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "subtitle": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "kind_name": {
-                      "description": "The kind the place stands in, first by display order; null for a place in no kind of its own.",
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "waiting": {
-                      "type": "boolean",
-                      "description": "Every kind the place stands in waits for a curator: no reader is shown it yet."
-                    },
-                    "image_url": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "image_credit": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/ImageCredit"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "description": "Whose photograph the picture is, shown with it."
-                    },
-                    "longitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    },
-                    "latitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "subtitle",
-                    "kind_name",
-                    "waiting",
-                    "image_url",
-                    "image_credit",
-                    "longitude",
-                    "latitude"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/components/schemas/PartPlace"
                 },
                 "in_scope": {
                   "type": "boolean",
@@ -40566,75 +40629,7 @@
               "type": "object",
               "properties": {
                 "place": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "subtitle": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "kind_name": {
-                      "description": "The kind the place stands in, first by display order; null for a place in no kind of its own.",
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "waiting": {
-                      "type": "boolean",
-                      "description": "Every kind the place stands in waits for a curator: no reader is shown it yet."
-                    },
-                    "image_url": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "image_credit": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/ImageCredit"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "description": "Whose photograph the picture is, shown with it."
-                    },
-                    "longitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    },
-                    "latitude": {
-                      "type": [
-                        "number",
-                        "null"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "subtitle",
-                    "kind_name",
-                    "waiting",
-                    "image_url",
-                    "image_credit",
-                    "longitude",
-                    "latitude"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/components/schemas/PartPlace"
                 },
                 "in_scope": {
                   "type": "boolean",
@@ -42652,6 +42647,7 @@
                     "held-periods",
                     "time-proposals",
                     "hand-placements",
+                    "series-questions",
                     "arrival",
                     "held",
                     "contents"
@@ -42869,7 +42865,8 @@
           "find-sites",
           "held-periods",
           "time-proposals",
-          "hand-placements"
+          "hand-placements",
+          "series-questions"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -45451,7 +45448,8 @@
                     "find-sites",
                     "held-periods",
                     "time-proposals",
-                    "hand-placements"
+                    "hand-placements",
+                    "series-questions"
                   ]
                 },
                 "id": {
@@ -45572,6 +45570,12 @@
           },
           "visitQuestions": {
             "description": "Questions about a place with nothing to see answered, for a visit-question row (#1770): a reject keeps the place; an accept is refused, since a refusal is answered on the card.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "seriesQuestions": {
+            "description": "Places answered as one place, for a series-questions row (#2126); an accept is refused, since a group's parts are ticked on its card.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -45858,6 +45862,13 @@
             },
             "description": "Hand placements whose region an edit of a world view changed, asked where they go (#2652)."
           },
+          "seriesQuestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Places the series check asks about: one place, or a group of places (#2126)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -46038,6 +46049,7 @@
           "heldPeriods",
           "timeProposals",
           "handPlacements",
+          "seriesQuestions",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -46131,7 +46143,8 @@
               "find-sites",
               "held-periods",
               "time-proposals",
-              "hand-placements"
+              "hand-placements",
+              "series-questions"
             ]
           },
           "membership_id": {
@@ -46840,6 +46853,17 @@
               }
             ]
           },
+          "series_question": {
+            "description": "`series-questions` items only (#2126): one card per place asked.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeriesQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "crowding": {
             "description": "How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership.",
             "anyOf": [
@@ -47283,6 +47307,295 @@
         ],
         "additionalProperties": false,
         "description": "A separation undone (ADR-0144): the place it made merged back into the original."
+      },
+      "SeriesAnswerBody": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "series",
+              "not_series"
+            ]
+          },
+          "members": {
+            "description": "For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.",
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        },
+        "required": [
+          "answer"
+        ]
+      },
+      "SeriesAnswerTakenBack": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "withdrawn": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of the parts the answer made left it again."
+          },
+          "shapeRestored": {
+            "type": "boolean",
+            "description": "The shape the answer pinned was taken back, so the place stands as its sources say."
+          },
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          }
+        },
+        "required": [
+          "experienceId",
+          "withdrawn",
+          "shapeRestored"
+        ],
+        "additionalProperties": false,
+        "description": "A series answer taken back: the question is asked again."
+      },
+      "SeriesQuestion": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "A Wikidata item, \"Q741051\"."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place's own Wikidata item, the one its kind's record knows it by."
+          },
+          "askedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "When the check first asked it."
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "When the check last read its item: what the card shows is that read."
+          },
+          "parts": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many parts Wikidata names for its item, by P527 on it and P361 on them."
+          },
+          "partsNamed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "A Wikidata item, \"Q741051\"."
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "item",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Those parts by name where Wikidata names five or fewer; empty otherwise."
+          },
+          "partsSpreadM": {
+            "description": "How far apart the two farthest parts with a coordinate lie; null under two.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "nearestPartM": {
+            "description": "How far its pin lies from the nearest part with a coordinate.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ownSpreadM": {
+            "description": "How far apart its own coordinates lie, where it states two or more and none names the part it applies to.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "groupClass": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "description": "A Wikidata item, \"Q741051\"."
+                  },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "item",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The group class its item states directly: a sculpture series, a group of buildings."
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "place": {
+                  "$ref": "#/components/schemas/PartPlace"
+                },
+                "item": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "A Wikidata item, \"Q741051\"."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The Wikidata item this place is known by."
+                },
+                "distanceM": {
+                  "description": "How far it lies from the pin of the place asked about.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "inScope": {
+                  "type": "boolean",
+                  "description": "The caller may make it a part: their scope reaches it as a place."
+                }
+              },
+              "required": [
+                "place",
+                "item",
+                "distanceM",
+                "inScope"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The catalogue places among those parts, nearest first: what a group of places is offered as its parts."
+          }
+        },
+        "required": [
+          "item",
+          "askedAt",
+          "readAt",
+          "parts",
+          "partsNamed",
+          "partsSpreadM",
+          "nearestPartM",
+          "ownSpreadM",
+          "groupClass",
+          "members"
+        ],
+        "additionalProperties": false,
+        "description": "A place the series check asks about: one place, or a group of places? (#2126)."
+      },
+      "SeriesQuestionAnswered": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "series",
+              "not_series"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The places made its parts, for a group of places."
+          },
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          }
+        },
+        "required": [
+          "experienceId",
+          "answer",
+          "members"
+        ],
+        "additionalProperties": false,
+        "description": "A series question answered."
+      },
+      "SeriesTakeBackBody": {
+        "type": "object",
+        "properties": {
+          "answerLogId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647,
+            "description": "The `series_question_answered` history row the take-back was offered on."
+          }
+        },
+        "required": [
+          "answerLogId"
+        ]
       },
       "SessionStarted": {
         "type": "object",

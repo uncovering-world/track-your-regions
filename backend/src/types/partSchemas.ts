@@ -52,8 +52,27 @@ export const replacePartBodySchema = z.object({
   note: z.string().max(1000).optional(),
 });
 
+/** The take-back of a series answer names the history row it was offered on, which must still be the answer (#2126). */
+export const seriesTakeBackBodySchema = z.object({
+  answerLogId: bodyRowIdSchema.describe('The `series_question_answered` history row the take-back was offered on.'),
+});
+
 /** A place taken out of the whole `:id` (#2118): the place and why, kept in both places' histories. */
 export const takeOutPartBodySchema = z.object({
   partId: bodyRowIdSchema,
   note: z.string().max(1000).optional(),
+});
+
+/**
+ * A curator's answer to the series check on the place `:id` (#2126): a group
+ * of places, with the places among its Wikidata parts that become its parts,
+ * or one place, which is never asked again.
+ */
+export const seriesAnswerBodySchema = z.object({
+  answer: z.enum(['series', 'not_series']),
+  members: z.array(bodyRowIdSchema).max(500).optional()
+    .describe('For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.'),
+}).refine((body) => body.answer === 'series' || body.members === undefined, {
+  message: 'Members are named for a group of places, and only for one',
+  path: ['members'],
 });
