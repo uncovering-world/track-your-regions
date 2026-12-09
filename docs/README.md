@@ -99,6 +99,8 @@ decided. § Where things live says what goes where.
 | [SECURITY.md](security/SECURITY.md) | Application security profile, OWASP ASVS target level, known gaps |
 | [asvs-checklist.yaml](security/asvs-checklist.yaml) | OWASP ASVS 5.0 verification checklist (machine-readable) |
 | [agentic-checklist.yaml](security/agentic-checklist.yaml) | OWASP Top 10 for Agentic Applications checklist of the agents that work on the repository (machine-readable, ADR-0249) |
+| [llm-threat-model.md](security/llm-threat-model.md) | Every language-model call the product makes: what enters the prompt and who controls it, the tools, where the answer goes and who acts on it |
+| [llm-checklist.yaml](security/llm-checklist.yaml) | OWASP Top 10 for LLM Applications 2026 checklist of those calls (machine-readable, #1059) |
 
 Security audits are run via Claude Code slash commands (`/security-audit`, `/security-check`, `/security-review`).
 Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`.

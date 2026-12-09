@@ -350,6 +350,8 @@ This helps the operator visually verify whether a suggested GADM division matche
 
 The bulk "AI Match" button triggers batch re-matching for all unresolved regions (`needs_review` + `no_candidates`). Sends batches of 25 to OpenAI with the same alternate-names support. For leaf regions, high-confidence AI matches are auto-assigned; medium-confidence get added as top suggestions. Non-leaf regions always get `suggested` status regardless of AI confidence.
 
+The model's JSON is read key by key (`aiMatchResultsOf` in `aiMatcher.ts`) before the apply step sees it: an entry whose `regionIndex` is not one of the batch's or whose confidence is not `high`, `medium` or `low` is dropped, and a name that is not a string is left out, so an answer of the wrong shape costs that entry rather than rolling back the batch and failing the run. A `divisionId` is kept only when it is one of the candidates the prompt offered that leaf: the auto-assignment of a high-confidence leaf has no admin's accept in front of it, so the model reaches a division it was not offered only by name, through the same exact and trigram lookup (`aiMatcherApply.ts`) a matcher's name goes through.
+
 Cost: ~$0.05-0.20 for all unresolved leaves in a typical import.
 
 ## Wikivoyage Extraction Service
@@ -501,7 +503,7 @@ All require admin auth. Every call `frontend/src/api/admin/ai.ts` makes answers 
 | POST | `/rules/review`, `/rules/apply-review` | `RuleReviewResult`, `ReviewSuggestionApplied` |
 | POST | `/hierarchy-review/:worldViewId` | `HierarchyReviewResult`: the report, its actions and what it cost |
 
-What a model writes is read key by key before it is answered. A rule review's suggestion names a learned rule by its number in the prompt, which is mapped back to its id (`suggestionOf` in `ruleReviewService.ts`). A hierarchy review's action type the model made up is `other`, and an action with no id is `action-N` by its place in the list (`hierarchyActionOf` in `aiHierarchyReviewController.ts`).
+What a model writes is read key by key before it is answered. A rule review's suggestion names a learned rule by its number in the prompt, which is mapped back to its id (`suggestionOf` in `ruleReviewService.ts`). A hierarchy review's action type the model made up is `other`, and an action with no id is `action-N` by its place in the list (`hierarchyActionOf` in `aiHierarchyReviewController.ts`). The report itself is markdown the model wrote, and the drawer that shows it (`AIReviewDrawer.tsx`) draws no image from it, since an image's URL is fetched from its host when the drawer opens, and sends every link through `safeHref`, showing a refused one as its text; a group suggestion's `sources` are linked the same way in the AI assist tab (`AIDivisionList.tsx`). What each model call reads and where its answer goes is `docs/security/llm-threat-model.md`.
 
 ### WorldView Import (`/api/admin/wv-import/`)
 

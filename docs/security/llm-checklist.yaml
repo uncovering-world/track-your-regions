@@ -1,0 +1,218 @@
+# llm-checklist.yaml
+# OWASP Top 10 for LLM Applications 2026: the product's language-model calls (#1059)
+# Status: pass | partial | fail | n/a | not-checked
+# Updated by: /security-audit (every row), and by the change that adds or alters a model call (its surface's rows)
+#
+# A fail or a partial names the issue that owns it. A new model call gets its row in
+# llm-threat-model.md and its place in a surface below before it lands. The ids in the
+# notes (O1, A1, J1, ...) are that page's. This slice adopts no further standard: whether
+# the OWASP AI Security Verification Standard (AISVS) 1.0 is adopted is #2922, and its
+# rows would go here.
+
+meta:
+  standard: "OWASP Top 10 for LLM Applications 2026"
+  edition: "2026, resource dated 2026-08-03"
+  url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
+  last_audit: "2026-12-09"
+  last_update: "2026-12-09, #1059"
+  threat_model: llm-threat-model.md
+  result: "40 rows: 26 pass, 5 partial, 5 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image."
+
+# The model calls, grouped where their rows stand or fall together, with the paths each
+# surface is made of.
+surfaces:
+  S1_openai_admin:
+    what: "OpenAI behind admin routes: the world-view editor's AI assist (O2-O4), the world-view import (O5-O14) and the Wikivoyage extraction (O15-O18)"
+    inputs:
+      - backend/src/services/ai/
+      - backend/src/services/worldViewImport/aiMatcher.ts
+      - backend/src/services/worldViewImport/aiMatcherApply.ts
+      - backend/src/services/wikivoyageExtract/
+      - backend/src/controllers/aiController.ts
+      - backend/src/controllers/admin/aiController.ts
+      - backend/src/controllers/admin/aiHierarchyReviewController.ts
+      - backend/src/controllers/admin/wvImportAIController.ts
+      - backend/src/controllers/admin/wvImportMatchGeometryController.ts
+      - backend/src/controllers/admin/wikivoyageExtractController.ts
+      - frontend/src/components/admin/AIReviewDrawer.tsx
+      - frontend/src/components/WorldViewEditor/components/dialogs/CustomSubdivisionDialog/
+  S2_curator_geocode:
+    what: "OpenAI behind a curator route: the AI geocode of a typed description (O1)"
+    inputs:
+      - backend/src/services/ai/openaiService.ts
+      - backend/src/routes/geocodeRoutes.ts
+      - frontend/src/components/shared/LocationPicker.tsx
+  S3_dedication_pair:
+    what: "Anthropic and OpenAI reading a monument's dedication from its Wikipedia lead in a kind's run (A1, ADR-0201, ADR-0208)"
+    inputs:
+      - backend/src/services/sync/places/leadDedication.ts
+      - backend/src/services/ai/leadDedicationModels.ts
+  S4_jev:
+    what: "Jev (TypeSafe) suggesting a closed answer on a curator's card or in a kind's run (J1-J7, ADR-0087)"
+    inputs:
+      - backend/src/services/jev/
+      - backend/src/controllers/experience/
+      - backend/src/services/sync/visit/
+      - backend/src/routes/experienceSuggestionRoutes.ts
+
+items:
+
+  LLM01_prompt_injection:
+    desc: "What the model reads cannot change what it is asked to do, or what the code does with its answer"
+    S1_openai_admin:
+      status: fail
+      notes: "The fence (UNTRUSTED_DATA_RULE, sanitizePromptData in openaiShared.ts) holds only for the world view's source and description in O2-O4. Live Wikivoyage wikitext, which anyone can edit, goes into the system role unfenced in O8 and O9 (buildAuditPrompt, buildEnrichPrompt in wvImportAIController.ts), and a page's whole Regions wikitext into O15's user prompt unfenced (extractRegionsWithAI) (#2927). On the web-search path the system and user prompts go as one input (callResponsesAPIWithWebSearch) (#2928). The search takes any domain by design: it exists to find a region's sources wherever they are, and what it brings back is held as data, as any other answer is. What an injection can steer is bounded where the answer is held to what was offered: O2's group to the offered names (suggestionOf), O6's division id to the leaf's offered candidates (aiMatchResultsOf), O10's clusters and regions (clusterRegionMatchesOf); and O8/O9's actions wait for the admin's tick."
+      issue: "#2927, #2928"
+    S2_curator_geocode:
+      status: pass
+      notes: "The prompt holds our instructions and the curator's own description (geocodeDescription); no third-party text enters it, and the answer is a coordinate the curator places by hand (geocodeOf, LocationPicker.tsx)."
+    S3_dedication_pair:
+      status: pass
+      notes: "The lead, the name and the language are fenced under UNTRUSTED_DATA_RULE with the fence characters removed (dedicationQuestion, promptLead); the answer's link is a schema enum of the lead's own titles (dedicationSchema), re-checked (linkNamed), and written only where both providers agree (agreedLink) on an item that is a person, an occurrence or a group (dedicatedTo). The worst an injected lead can do is make both name a link it already holds."
+    S4_jev:
+      status: pass
+      notes: "Every question is a closed choice; the answer is held to the offered keys (outcomeOf in jevClient.ts) and never applied. Third-party text (a Wikidata label, OpenStreetMap tags, a source's view) sits in a question's instructions and options as well as its state; the closed answer and the curator's decision bound it."
+
+  LLM02_sensitive_information_disclosure:
+    desc: "No secret, key or personal data reaches a prompt, a log or an answer that should not hold it"
+    S1_openai_admin:
+      status: pass
+      notes: "Prompts carry the admin's import and catalogue data, nothing about a traveller. The key is read from the environment (initOpenAI) and never logged; an OpenAI error logged whole carries the status, the response's headers and the body (APIError), not the request. The group suggestion logs its full prompts and answer to stdout (logSingleSuggestionRequest, logBatchRequest): catalogue text only."
+    S2_curator_geocode:
+      status: pass
+      notes: "The curator's typed description goes to OpenAI as the feature's purpose; chatCompletion logs the model, tokens and time, not the prompt, and the controller logs the error (geocodeWithAI)."
+    S3_dedication_pair:
+      status: pass
+      notes: "The prompt is a place's name and its article's lead; logs name the model and the article, and an error's message only."
+    S4_jev:
+      status: pass
+      notes: "Catalogue data only, never a curator's or a traveller's (SECURITY.md § Trust Boundaries); JEV_API_KEY from the environment, never logged."
+
+  LLM03_excessive_agency:
+    desc: "The model's tools and the writes its answer drives reach only what the task needs, and a person accepts what matters"
+    S1_openai_admin:
+      status: fail
+      notes: "O18's rule is written into ai_learned_rules the moment the admin answers a question, with no approval of its words, and from then on overrides the defaults of every extraction (handleAnswerAction in wikivoyageExtractController.ts, buildLearnedRulesPrompt) (#2926). The web-search tool takes any domain, by design (LLM01's row says why), and the call has no timeout or output cap (#2928). The batch match's assignment of a high-confidence leaf (processSingleResult in aiMatcherApply.ts) is held to an offered candidate or a division the name lookup resolves, inside a private world view the import review reads, as the text matcher's own auto_matched is. O15 writes the extracted tree into a private world view under the same review. Every other answer is returned for the admin to act on."
+      issue: "#2926, #2928"
+    S2_curator_geocode:
+      status: pass
+      notes: "No tool, no write: the curator places the point."
+    S3_dedication_pair:
+      status: pass
+      notes: "No tool. The write without a curator's yes is the design (ADR-0201 decision 5), bounded as LLM01 says; a curator's claim on the line wins."
+    S4_jev:
+      status: pass
+      notes: "No tool; every answer is stored and shown, never applied (ADR-0087). J6's visit question opens a curator's question and refuses nothing."
+
+  LLM04_supply_chain:
+    desc: "The SDKs and the models a call uses are known, pinned and moved by review"
+    S1_openai_admin:
+      status: partial
+      notes: "The openai SDK is pinned by package-lock.json. Which model answers is any id an admin writes (setModel, setWebSearchModel; updateAISetting writes any key and value; O10 takes one from the body), and the selected model switches itself to the newest chat model OpenAI lists when it is not among them (fetchAvailableModelsFromAPI) (#2931). ai_usage_log names the model of each logged call. The price table is refreshed from LiteLLM's published JSON by an admin's click (updatePricingFromRemote) and moves only the cost figures."
+      issue: "#2931"
+    S2_curator_geocode:
+      status: partial
+      notes: "Answers with the admin-selected model (getModel), any id (#2931)."
+      issue: "#2931"
+    S3_dedication_pair:
+      status: partial
+      notes: "Claude's model is a constant (CLAUDE_LEAD_MODEL); OpenAI's is the lead_dedication setting, any value (#2931). Both SDKs are pinned by package-lock.json, and each kept answer names its model."
+      issue: "#2931"
+    S4_jev:
+      status: pass
+      notes: "No SDK: one fetch to a fixed endpoint (jevClient.ts ENDPOINT). The model is the alias jev-latest, and every stored answer records the model the service says answered it."
+
+  LLM05_data_and_model_poisoning:
+    desc: "Nothing a model or a third party writes persists into a later prompt or the catalogue without review"
+    S1_openai_admin:
+      status: fail
+      notes: "ai_learned_rules is model output fed back as instruction: O18's rule is saved unreviewed and read by O15's system prompt as overriding the defaults, by O17, O18 and O14; O18's guidance enters O15's re-extract labelled ADMIN FEEDBACK; O14's replacement text has no length bound (applyRuleReviewBodySchema) (#2926). A Wikivoyage page that injects the first question can so steer every later extraction. Region names O15 wrote are read by later import prompts as the tree, under the import review."
+      issue: "#2926"
+    S2_curator_geocode:
+      status: pass
+      notes: "Nothing it answers is kept or read by a later prompt."
+    S3_dedication_pair:
+      status: pass
+      notes: "Each answer is kept per article revision and model in a workbench table no route reads, and reused only for the same revision; a changed lead is asked again."
+    S4_jev:
+      status: pass
+      notes: "A stored answer is reused only for the same inputs, as a cache; no answer reaches a later prompt."
+
+  LLM06_unbounded_consumption:
+    desc: "No caller, loop or hostile input can run the model calls past a bound of time, tokens and money"
+    S1_openai_admin:
+      status: fail
+      notes: "No admin model route carries a limiter (routes/aiRoutes.ts, the ai-* routes of adminImportRoutes.ts, hierarchy-review and rules/review in adminDeclaredRoutes.ts) (#2929). The web-search path has no timeout and no output cap (#2928). O5, O6 and O7 bypass chatCompletion and write no ai_usage_log row, O6 asks about every unresolved leaf with no cap, and no call has a spending ceiling (#2930). Several calls set no output cap (O2-O4, O14, O15-O18). Bounds that hold: chatCompletion's timeout, one extraction and one batch match per world view at a time, O3's 100 regions, O12's and O13's output caps."
+      issue: "#2928, #2929, #2930"
+    S2_curator_geocode:
+      status: fail
+      notes: "POST /api/geocode/ai is open to every curator with no limiter, sets no output cap and writes no ai_usage_log row, so its spending is neither bounded nor counted (#2929, #2930)."
+      issue: "#2929, #2930"
+    S3_dedication_pair:
+      status: partial
+      notes: "Each call is bounded (Anthropic client timeout and retries, chatCompletion, MAX_OUTPUT_TOKENS, MAX_LEAD_CHARS), four places at a time, a lead with an unchanged revision is not asked again, and usage is logged per pass; a run has no cap on the leads it asks about and no spending ceiling (#2930)."
+      issue: "#2930"
+    S4_jev:
+      status: partial
+      notes: "authenticatedLimiter on every curator route, a 15 s timeout, one short backoff, CALL_BUDGET_TOKENS per call, answers reused, cost summed on GET /api/admin/jev/usage. J6 asks about every offered place a run finds short of witnesses, and no ceiling bounds the spending (#2930)."
+      issue: "#2930"
+
+  LLM07_misinformation:
+    desc: "A model's claim about the world reaches a reader only through a check the facts back"
+    S1_openai_admin:
+      status: pass
+      notes: "Every answer is a proposal an admin accepts, or a write into a private world view (O6's assignment, O15's tree) that the import review reads before an admin publishes it (world_views.is_public defaults to false). O9's titles are checked against Wikivoyage before they are offered."
+    S2_curator_geocode:
+      status: pass
+      notes: "The curator sees the resolved name and the confidence and places the point."
+    S3_dedication_pair:
+      status: pass
+      notes: "Written to the catalogue without a curator (ADR-0201): two providers must name the same link from the lead, and its Wikidata item must be a person, an occurrence or a group; a curator's claim wins."
+    S4_jev:
+      status: pass
+      notes: "Shown beside the decision as a suggestion; a curator decides."
+
+  LLM08_hidden_context_exposure:
+    desc: "What a prompt holds that the person at the screen should not see (instructions, another caller's data, a secret) is not exposed"
+    S1_openai_admin:
+      status: pass
+      notes: "The prompts hold our instructions, the admin's own import and the learned rules, which the admin's screens show anyway; no key, secret or other user's data. A raw answer returned on a parse failure (O8's analysis, O11-O13's report) goes only to the admin who asked."
+    S2_curator_geocode:
+      status: pass
+      notes: "The prompt is our instructions and the curator's own text."
+    S3_dedication_pair:
+      status: pass
+      notes: "No route reads the prompts or the kept answers."
+    S4_jev:
+      status: pass
+      notes: "The questions hold catalogue data the curator's card shows; the answer is an option key."
+
+  LLM09_vector_and_embedding_weaknesses:
+    desc: "Retrieval over embeddings or a vector store cannot leak, poison or cross tenants"
+    S1_openai_admin:
+      status: n/a
+      notes: "No embedding call, vector column or vector store: the database's extensions are PostGIS, pg_trgm and unaccent (db/init/01-schema.sql), and the only 'embedding' in the backend is a word openaiShared.ts uses to keep non-chat models off the model list."
+    S2_curator_geocode:
+      status: n/a
+      notes: "As S1."
+    S3_dedication_pair:
+      status: n/a
+      notes: "As S1."
+    S4_jev:
+      status: n/a
+      notes: "As S1."
+
+  LLM10_improper_output_handling:
+    desc: "The answer is read to a shape and handled for every sink it reaches: SQL, HTML, a URL, a later prompt"
+    S1_openai_admin:
+      status: pass
+      notes: "Each answer is read key by key before it is used (suggestionOf, descriptionsOf, visionReadingOf, aiMatchResultsOf, auditOf, enrichmentsOf, clusterRegionMatchesOf, hierarchyActionOf, reviewOf, isValidClassification); O15's is cast, inside a try that answers no regions. Every statement binds its values. The screens draw text through React, a suggestion's sources through safeHref (AIDivisionList.tsx), and the hierarchy review's markdown with no raw HTML, no image and links through safeHref (AIReviewDrawer.tsx). The model's output in a later prompt is LLM05's row."
+    S2_curator_geocode:
+      status: pass
+      notes: "geocodeOf holds the coordinate to the globe and the confidence to its vocabulary; the name is drawn as text."
+    S3_dedication_pair:
+      status: pass
+      notes: "A JSON schema with an enum, a stop reason checked, and linkNamed on our side; the value written is a Wikidata item the run resolved, not the model's text."
+    S4_jev:
+      status: pass
+      notes: "An option key held to those offered and a probability in [0, 1] (outcomeOf); anything else is refused."
