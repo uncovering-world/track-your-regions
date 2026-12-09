@@ -76,7 +76,7 @@ import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { partOfNameSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
-import { writeStatementPartRecords } from './statementPartWriter.js';
+import { keptApartSql, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
 
 /** The reach every place has. */
@@ -366,10 +366,11 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
  * item the whole carries, since a place made of parts claims none (ADR-0203)
  * and the Town Hall and Roland on the Marketplace of Bremen, once the Roland
  * is its part, still names the Town Hall by its P527, and on the local
- * subset's best statements. A pair whose statements name both places as the
- * part is asked, as is one with only P276 "location", one with none, one a
- * curator took back, and every pair where the subset is absent. P361 is the
- * statement recorded where both state the one relation.
+ * subset's best statements whose id can key the part's record
+ * (`statementKeySql`). A pair whose statements name both places as the part
+ * is asked, as is one with only P276 "location", one with none, one a curator
+ * took back, and every pair where the subset is absent. P361 is the statement
+ * recorded where both state the one relation.
  */
 function wikidataPartsSql(scope: string): string {
   return `
@@ -387,7 +388,7 @@ function wikidataPartsSql(scope: string): string {
         ON (c.property = 'P361' AND c.subject = part.item AND c.value_item = whole.item)
         OR (c.property = 'P527' AND c.subject = whole.item AND c.value_item = part.item)
      WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND ${scope}
-       AND c.rank >= 0 AND ${BEST('c')}
+       AND c.rank >= 0 AND ${BEST('c')} AND source_id_fits_scheme('wikidata-statement', ${statementKeySql('c')})
   )
   SELECT s.id, min(s.part_id) AS part_id,
          (array_agg(s.statement ORDER BY s.statement->>'property', s.statement->>'subject', s.statement->>'value'))[1] AS statement
@@ -396,68 +397,98 @@ function wikidataPartsSql(scope: string): string {
   HAVING count(DISTINCT s.part_id) = 1`;
 }
 
+/**
+ * The id a statement `c` of the subset keys its part's record by: Wikidata's
+ * own, its item's letter upper case (`Q19665$ac9cc338-…`), which the record's
+ * scheme holds it to (`source_id_fits_scheme`).
+ */
+const statementKeySql = (c: string) => `regexp_replace(${c}.statement_id, '^q', 'Q')`;
+
 /** A pair `p` holding one of the batch's places, `$1`. */
 const HOLDS_ONE = '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
 
 /**
  * Answer "part of" every open pair Wikidata answers (`wikidataPartsSql`),
- * inside the drain's transaction, each with its row in the curation history
- * naming no curator. A pair a curator is answering at that moment holds its
- * advisory lock (`answerOnePair`) and is left for the curator. Answers how
- * many pairs it answered.
+ * inside the drain's transaction, naming no curator, where the curator rules
+ * let its part stand on the parts as they stand (`keptApartSql`). The
+ * answer's row in the curation history is written with its part
+ * (`writeCatalogueParts`). A pair a curator is answering at that moment holds
+ * its advisory lock (`answerOnePair`) and is left for the curator.
  */
-async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<number> {
-  const answered = await client.query<{
-    id: number; place_a: number; place_b: number; other_name: string; part_id: number; answer_statement: unknown;
-  }>(
+async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<void> {
+  await client.query(
     `UPDATE experience_merge_proposals p
         SET answer = 'part_of', part_id = d.part_id, answered_by = NULL, answered_at = NOW(),
             answered_by_catalogue = true, answer_statement = d.statement
        FROM (${wikidataPartsSql(HOLDS_ONE)}) d
       WHERE p.id = d.id AND p.answer IS NULL
-        AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))
-      RETURNING p.id, p.place_a, p.place_b, (SELECT b.name FROM experiences b WHERE b.id = p.place_b) AS other_name,
-                p.part_id, p.answer_statement`,
+        AND NOT ${keptApartSql('(CASE WHEN d.part_id = p.place_a THEN p.place_b ELSE p.place_a END)', 'd.part_id')}
+        AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
     [among],
   );
-  await logCurationActs(client, answered.rows.map(pair => ({
-    experienceId: pair.place_a, curatorId: null, action: 'merge_proposal_answered' as const,
-    details: {
-      proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: 'part_of',
-      partId: pair.part_id, catalogue: 'wikidata', statement: pair.answer_statement,
-    },
-  })));
-  return answered.rows.length;
 }
 
 /**
  * Write the part each answer of the catalogue names (#2125, ADR-0225 decision
  * 20): for every pair the pass answered part of from Wikidata among `among`,
  * the record of the statement it rests on, read again from the subset by its
- * subject, property and value for the statement's id, in the whole
- * (`writeStatementPartRecords`), which makes the part. A pair that holds its
- * record already, one whose statement the subset no longer holds, and one the
- * curator rules keep apart get none. Read under the batch's key
- * (`PAIRING_LOCK`), which a take-back holds shared: a take-back that commits
- * before the batch is read here as taken back, and one that starts during the
- * batch waits for it and withdraws what it wrote. Answers how many it wrote.
+ * subject, property and value for the statement's id (`statementKeySql`), one
+ * that can key the record before one that cannot, in the whole
+ * (`writeStatementPartRecords`), which makes the part, and the
+ * answer's row in the curation history, naming no curator. A pair that holds its record
+ * already and one whose statement the subset no longer holds get none. A pair
+ * the curator rules keep apart once the parts written before it stand, a loop
+ * or a chain too deep among them, is opened again, so it waits on the review
+ * queue for a curator rather than standing answered with no part: Milecastle
+ * 39's gateway, answered in the round that also made the milecastle the fourth
+ * place under the Frontiers of the Roman Empire. The next round's answer sees
+ * the chain and leaves the pair open, so the drain ends. Every pair the
+ * catalogue answered part of whose record these rules refuse is opened this
+ * way, whenever it was answered, the next time one of its places is drained,
+ * and keeps the history row of its answer: on the development
+ * catalogue on 2026-12-09, the Qutb Minar, the Burana Tower and the Leaning
+ * Tower of Pisa, each under a whole another place is merged into. Read under
+ * the batch's key (`PAIRING_LOCK`), which a take-back holds shared: a
+ * take-back that commits before the batch is read here as taken back, and one
+ * that starts during the batch waits for it and withdraws what it wrote.
+ * Answers how many parts it wrote.
  */
 async function writeCatalogueParts(client: PoolClient, among: readonly number[]): Promise<number> {
-  const said = await client.query<{ whole_id: number; part_id: number; statement_id: string }>(
-    `SELECT DISTINCT ON (p.id)
+  const said = await client.query<{
+    id: number; place_a: number; place_b: number; other_name: string; whole_id: number; part_id: number;
+    statement_id: string; answer_statement: unknown;
+  }>(
+    `SELECT DISTINCT ON (p.id) p.id, p.place_a, p.place_b,
+            (SELECT b.name FROM experiences b WHERE b.id = p.place_b) AS other_name,
             CASE WHEN p.part_id = p.place_a THEN p.place_b ELSE p.place_a END AS whole_id, p.part_id,
-            regexp_replace(c.statement_id, '^q', 'Q') AS statement_id
+            ${statementKeySql('c')} AS statement_id, p.answer_statement
        FROM experience_merge_proposals p
        JOIN wikidata_claims c
          ON c.subject = p.answer_statement->>'subject' AND c.property = p.answer_statement->>'property'
         AND c.value_item = p.answer_statement->>'value'
       WHERE p.answer = 'part_of' AND p.answered_by_catalogue AND ${HOLDS_ONE}
-      ORDER BY p.id, c.rank DESC, c.statement_id`,
+      ORDER BY p.id, source_id_fits_scheme('wikidata-statement', ${statementKeySql('c')}) DESC, c.rank DESC, c.statement_id`,
     [among],
   );
-  return writeStatementPartRecords(client, said.rows.map(row => ({
+  const { written, refused } = await writeStatementPartRecords(client, said.rows.map(row => ({
     wholeId: row.whole_id, partId: row.part_id, statementId: row.statement_id,
   })));
+  const byPair = new Map(said.rows.map(row => [`${row.whole_id}>${row.part_id}`, row]));
+  const pairOf = (pair: StatementPart) => byPair.get(`${pair.wholeId}>${pair.partId}`)!;
+  await logCurationActs(client, written.map(pairOf).map(pair => ({
+    experienceId: pair.place_a, curatorId: null, action: 'merge_proposal_answered' as const,
+    details: {
+      proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: 'part_of',
+      partId: pair.part_id, catalogue: 'wikidata', statement: pair.answer_statement,
+    },
+  })));
+  await client.query(
+    `UPDATE experience_merge_proposals p
+        SET answer = NULL, part_id = NULL, answered_at = NULL, answered_by_catalogue = false, answer_statement = NULL
+      WHERE p.id = ANY($1::int[]) AND p.answer = 'part_of' AND p.answered_by_catalogue`,
+    [refused.map(pairOf).map(pair => pair.id)],
+  );
+  return written.length;
 }
 
 /**
@@ -479,7 +510,7 @@ export const PAIRING_RULE_VERSION = 7;
 /**
  * What one drain did: how many marked places it paired again, whether it ran
  * over the whole catalogue, how many pairs it left open among them, and how
- * many it answered "part of" from Wikidata.
+ * many it answered "part of" from Wikidata, each with its part written.
  */
 export interface PairingDrain {
   places: number;
@@ -605,14 +636,14 @@ async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Rou
  * those answers name; then what lies within what (ADR-0232 decision 6) and
  * the round's marks on them cleared. Every pair is found before any part is
  * written, as the parts would take their wholes out of pairing. Answers how
- * many pairs Wikidata answered.
+ * many pairs Wikidata answered with a part written.
  */
 async function pairRound(client: PoolClient, round: Round, batch: number): Promise<number> {
   let fromWikidata = 0;
   const steps: ((places: number[]) => Promise<unknown>)[] = [
     places => writeProposals(client, places),
-    async places => { fromWikidata += await answerFromWikidata(client, places); },
-    places => writeCatalogueParts(client, places),
+    places => answerFromWikidata(client, places),
+    async places => { fromWikidata += await writeCatalogueParts(client, places); },
     async places => {
       await client.query('SELECT refresh_lies_within($1::int[])', [places]);
       await clearMarks(client, places, round.marks);

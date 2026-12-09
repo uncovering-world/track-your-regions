@@ -146,7 +146,7 @@ describe('a loop of parts, or a chain over four places (#2118)', () => {
     await curatorPart(LOWER, LOWEST);
     const rows = await chainRows();
     expect(rows).toMatchObject([{ whole_id: SITE, loop: false, places: 7 }]);
-    expect(rule.describe(rows[0])).toMatch(/^7 places deep: Rainforests of the Atsinanana \(parts fixture\) \(#9680\) › /);
+    expect(rule.describe(rows[0])).toMatch(/^7 places deep, of 4 at most: Rainforests of the Atsinanana \(parts fixture\) \(#9680\) › /);
   });
 
   it('names a loop as long as the walk goes, 32 places, once', async () => {

@@ -12,7 +12,6 @@ import {
 import {
   hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql, shownByPartsSql,
 } from '../../../db/readerPredicates.js';
-import { MOST_LEVELS } from '../../experience/partRecordController.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -137,10 +136,13 @@ const WALK_LIMIT = 32;
 
 /**
  * A whole that is, through its parts, a part of itself, or a chain of wholes
- * and parts longer than four places (#2118, #2126).
+ * and parts longer than the most places they nest (`part_chain_most_levels()`,
+ * the one statement of the limit; #2118, #2126).
  *
- * A curator's word refuses both (`partRecordController.ts`), and curators'
- * words take one key in turn, so two of them cannot close a loop together.
+ * A curator's word and a Wikidata statement's record refuse both before they
+ * are written (`part_chain_refusal()`, read by `partRecordController.ts` and
+ * `statementPartWriter.ts`), and curators' words take one key in turn, so two
+ * of them cannot close a loop together.
  * The other writers of part records do not ask: the World Heritage run makes
  * a site's component its part (`writeComponentLines`) whatever the site is
  * a part of, so a site a curator made a part of a place, whose component the
@@ -154,16 +156,16 @@ const WALK_LIMIT = 32;
  * One row per place a loop starts at, its least id, with the places the
  * shortest such loop goes round (a second loop through the same least place
  * shows once the first is undone);
- * one row per topmost whole of a chain too deep, with its longest chain and
- * how many places that is, counted to `WALK_LIMIT`.
+ * one row per topmost whole of a chain too deep, with its longest chain, how
+ * many places that is, counted to `WALK_LIMIT`, and the limit.
  */
 const partsInALoopOrTooDeep: CatalogueAssertion = {
   id: 'parts-in-a-loop-or-too-deep',
   area: 'places',
-  title: `A place that is a part of itself, or a chain of more than ${MOST_LEVELS} places`,
+  title: 'A place that is a part of itself, or a chain of wholes nested too deep',
   kind: 'invariant',
   meaning:
-    'A place cannot be a part of its own part, and wholes nest at most four places deep. '
+    'A place cannot be a part of its own part, and wholes nest only so many places deep: each row says how many. '
     + 'A curator takes the wrong part out under Parts on the card of a place named.',
   sql: `WITH RECURSIVE chain AS (
           SELECT ARRAY[prt.whole_id, prt.part_id] AS path, prt.part_id AS last, false AS closes, false AS revisits
@@ -181,11 +183,11 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
         ), deep AS (
           SELECT DISTINCT ON (c.path[1]) c.path[1] AS whole_id, false AS loop, cardinality(c.path) AS places, c.path
             FROM chain c
-           WHERE NOT c.closes AND NOT c.revisits AND cardinality(c.path) > ${MOST_LEVELS}
+           WHERE NOT c.closes AND NOT c.revisits AND cardinality(c.path) > part_chain_most_levels()
              AND NOT EXISTS (SELECT 1 FROM experience_parts up WHERE up.part_id = c.path[1])
            ORDER BY c.path[1], cardinality(c.path) DESC
         )
-        SELECT found.whole_id, found.loop, found.places,
+        SELECT found.whole_id, found.loop, found.places, part_chain_most_levels() AS most_levels,
                ARRAY(SELECT e.name || ' (#' || e.id || ')' FROM unnest(found.path) WITH ORDINALITY AS u(id, n)
                        JOIN experiences e ON e.id = u.id ORDER BY u.n) AS chain
           FROM (SELECT * FROM loops UNION ALL SELECT * FROM deep) found
@@ -195,7 +197,10 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
     const chain = Array.isArray(row.chain) ? (row.chain as unknown[]).map(one => text({ one }, 'one')) : [];
     const places = count(row, 'places');
     let shape = `A loop of ${places} places`;
-    if (!row.loop) shape = places >= WALK_LIMIT ? `${WALK_LIMIT} places deep or more` : `${places} places deep`;
+    if (!row.loop) {
+      const deep = places >= WALK_LIMIT ? `${WALK_LIMIT} places deep or more` : `${places} places deep`;
+      shape = `${deep}, of ${count(row, 'most_levels')} at most`;
+    }
     return `${shape}: ${chain.join(' › ')}`;
   },
 };

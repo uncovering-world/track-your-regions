@@ -1,0 +1,118 @@
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { pool } from '../../db/index.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
+import { writeStatementPartRecords, type StatementPart, type StatementPartsWritten } from './statementPartWriter.js';
+
+/**
+ * The records of Wikidata part-of statements are held to the chain rule a
+ * curator's word is held to (#2126, `part_chain_refusal()`), against
+ * PostgreSQL: wholes nest four places deep at most, and no record closes a
+ * loop.
+ *
+ * Modelled on the Frontiers of the Roman Empire, the World Heritage site whose
+ * item has Hadrian's Wall as a part, the wall's central sector along the Whin
+ * Sill, Milecastle 39 at Steel Rigg in that sector, and the milecastle's north
+ * gateway. Ids, items and statements are the fixture's own, deleted before and
+ * after.
+ */
+
+const FRONTIERS = 927101;
+const WALL = 927102;
+const SECTOR = 927103;
+const MILECASTLE = 927104;
+const GATEWAY = 927105;
+const ALL = [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY];
+
+async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
+}
+
+/** A place with its kind record from `source` (by name), offered. */
+async function place(id: number, name: string, source: string, lon: number, lat: number): Promise<void> {
+  await pool.query(
+    'INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))',
+    [id, name, lon, lat],
+  );
+  await pool.query(
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1::int, s.kind_id, s.id, CASE WHEN s.id_scheme = 'whc-site' THEN $1::int::text ELSE 'Q' || $1::int END,
+            'auto', NOW()
+       FROM experience_sources s WHERE s.name = $2`,
+    [id, source],
+  );
+}
+
+/** The part's item states it is a part of (P361) the whole: one statement, keyed by the part. */
+const statement = (whole: number, part: number): StatementPart => ({
+  wholeId: whole, partId: part, statementId: `Q${part}$00000000-0000-0000-0000-${String(whole).padStart(12, '0')}`,
+});
+
+async function write(pairs: StatementPart[]): Promise<StatementPartsWritten> {
+  const client = await pool.connect();
+  try {
+    return await writeStatementPartRecords(client, pairs);
+  } finally {
+    client.release();
+  }
+}
+
+/** The part relations among the fixture's places, as whole>part, in order. */
+async function parts(): Promise<string[]> {
+  const rows = await pool.query<{ pair: string }>(
+    `SELECT whole_id || '>' || part_id AS pair FROM experience_parts
+      WHERE whole_id = ANY($1::int[]) ORDER BY whole_id, part_id`,
+    [ALL],
+  );
+  return rows.rows.map(row => row.pair);
+}
+
+/** What the chain rule answers of a new relation `whole` over `part`. */
+async function chainRule(whole: number, part: number): Promise<{ refusal: string | null; chain: number[] }> {
+  const rows = await pool.query<{ refusal: string | null; chain: number[] }>(
+    'SELECT refusal, chain FROM part_chain_refusal($1, $2)', [whole, part],
+  );
+  return rows.rows[0];
+}
+
+beforeEach(async () => {
+  await clear();
+  await place(FRONTIERS, 'Frontiers of the Roman Empire (fixture)', 'UNESCO World Heritage Sites', -2.2919, 55.0241);
+  await place(WALL, "Hadrian's Wall (fixture)", 'Archaeology', -2.3306, 55.0133);
+  await place(SECTOR, "Hadrian's Wall, the Whin Sill sector (fixture)", 'Archaeology', -2.3700, 55.0030);
+  await place(MILECASTLE, 'Milecastle 39 (fixture)', 'Archaeology', -2.3741, 55.0036);
+  await place(GATEWAY, 'Milecastle 39, its north gateway (fixture)', 'Archaeology', -2.3741, 55.0037);
+});
+
+afterAll(async () => {
+  await clear();
+  await pool.end();
+});
+
+describe("a Wikidata statement's part, held to the chain rule (#2126)", () => {
+  it('nests the frontiers over the wall over its sector over a milecastle: four places, every record written', async () => {
+    const chain = [statement(FRONTIERS, WALL), statement(WALL, SECTOR), statement(SECTOR, MILECASTLE)];
+    expect(await write(chain)).toEqual({ written: chain, refused: [] });
+    expect(await parts()).toEqual([`${FRONTIERS}>${WALL}`, `${WALL}>${SECTOR}`, `${SECTOR}>${MILECASTLE}`]);
+    // The deepest relation stands in a chain of exactly the most places.
+    expect(await chainRule(SECTOR, MILECASTLE)).toEqual({ refusal: null, chain: [FRONTIERS, WALL, SECTOR, MILECASTLE] });
+  });
+
+  it('writes no record that would nest a fifth place, the gateway under the milecastle', async () => {
+    // One batch: the first three make four places, the fourth would make five.
+    const chain = [statement(FRONTIERS, WALL), statement(WALL, SECTOR), statement(SECTOR, MILECASTLE)];
+    const gateway = statement(MILECASTLE, GATEWAY);
+    expect(await write([...chain, gateway])).toEqual({ written: chain, refused: [gateway] });
+    expect(await parts()).toEqual([`${FRONTIERS}>${WALL}`, `${WALL}>${SECTOR}`, `${SECTOR}>${MILECASTLE}`]);
+    const records = await pool.query(`SELECT 1 FROM ${MEMBERSHIPS} WHERE whole_id = $1 AND experience_id = $2`, [MILECASTLE, GATEWAY]);
+    expect(records.rowCount).toBe(0);
+    expect(await chainRule(MILECASTLE, GATEWAY))
+      .toEqual({ refusal: 'too-deep', chain: [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY] });
+  });
+
+  it('writes no record that would close a loop, the wall under its own milecastle', async () => {
+    expect((await write([statement(WALL, MILECASTLE)])).written).toHaveLength(1);
+    expect(await chainRule(MILECASTLE, WALL)).toMatchObject({ refusal: 'loop' });
+    expect(await write([statement(MILECASTLE, WALL)])).toEqual({ written: [], refused: [statement(MILECASTLE, WALL)] });
+    expect(await parts()).toEqual([`${WALL}>${MILECASTLE}`]);
+  });
+});
