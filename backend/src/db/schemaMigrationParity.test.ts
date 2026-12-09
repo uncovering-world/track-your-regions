@@ -468,6 +468,9 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A run that refuses a membership it had admitted, which asks the curator
     // again: the catalogue's own act, naming the run (#2650).
     'admission_changed',
+    // A curator's answer to the series check, a group of places or one place,
+    // and its take-back from the history (#2126).
+    'series_question_answered', 'series_question_taken_back',
   ];
   const quoted = ACTIONS.map(action => `'${action}'`).join(', ');
   const actionCheck = `CHECK (action IN (${quoted}))`;

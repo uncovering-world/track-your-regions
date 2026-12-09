@@ -37,6 +37,7 @@ const MAKER_WRITE = /^experience_makers is written by its writer module only/;
 const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
+const SERIES_WRITE = /^experience_series_proposals is written by its writer module only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
@@ -224,6 +225,15 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO place_seasons (experience_id) VALUES ($1)`;\n', 'src/db/seed/lint-fixture.ts', SEASON_WRITE],
   ])('lets a write to a closure\'s or a season\'s tables stand where it belongs, or a statement that is no write: %s', async (_, code, file, rule) => {
     expect((await reported(code, file)).some(m => rule.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a question answered in a controller', 'export const q = `UPDATE experience_series_proposals SET answer = $2 WHERE id = $1`;\n', 'src/controllers/experience/lint-fixture.ts', true],
+    ['a question asked in a sync service', 'export const q = `INSERT INTO experience_series_proposals (experience_id) VALUES ($1)`;\n', 'src/services/sync/lint-fixture.ts', true],
+    ['a read', 'export const q = `SELECT answer FROM experience_series_proposals WHERE experience_id = $1`;\n', 'src/controllers/lint-fixture.ts', false],
+    ['the question writer', 'export const q = `DELETE FROM experience_series_proposals WHERE id = $1`;\n', 'src/db/seriesQuestionWriter.ts', false],
+  ])('holds a write to the series check\'s questions to its writer (#2126): %s', async (_, code, file, refused) => {
+    expect((await reported(code, file)).some(m => SERIES_WRITE.test(m))).toBe(refused);
   });
 
   it.each([
