@@ -40,8 +40,8 @@ name: Claude PR Review
 # effective permission before it labels anything (MEMBER covers a read-only
 # member too), the action then admits only a commenter with write access,
 # restores `.claude/` and `CLAUDE.md` from the base branch before Claude
-# starts (docs/security.md), and Bash is limited to the `gh`, `grep` and `rg`
-# forms under --allowedTools.
+# starts (docs/security.md), and Bash is limited to the `gh` forms under
+# --allowedTools; a search goes through the action's `Grep` tool.
 #
 # A pull request that changes this file gets no review from its own
 # `pull_request` runs: the action refuses to run when the workflow file differs
@@ -374,7 +374,7 @@ jobs:
             (`.claude-pr/.claude/skills/…`, `.claude-pr/CLAUDE.md`). So
             for those paths read `.claude-pr/` — whole files, which the
             Phase 4 search and the "fixed at the head" check both need —
-            or the diff, never the working tree: a grep there reads
+            or the diff, never the working tree: a search there reads
             pre-PR text and manufactures a contradiction the head does
             not have. Identify
             what changed: pure move vs new behavior vs deletion. For each
@@ -618,9 +618,8 @@ jobs:
             - Only post GitHub comments — don't submit review text as chat messages.
             - Be terse. Actionable findings only, no narration of what the PR does.
 
-          # Grep/Glob/Read come from the action's own base tool set; the
-          # grep/rg shell entries mirror claude-dependabot.yml so the Phase 4
-          # repo search has a path either way. `gh api` is one
+          # Grep/Glob/Read come from the action's own base tool set, and the
+          # Phase 4 repo search goes through Grep. `gh api` is one
           # entry, not `gh api graphql` plus `gh api repos`: a REST path is a
           # single shell token, so a prefix rule ending in `repos` is followed
           # by `/` and never matches, so every `gh api repos/…` read is
@@ -648,6 +647,11 @@ jobs:
           # selects, offers the model commit and push to the PR's branch
           # through wrappers; a review writes comments only, and the action
           # maps these denials onto its wrappers (#1060, OWASP Agentic ASI02).
+          # The shell's grep and rg are denied too, rather than only left off
+          # the allowlist, since tag mode's auto permission mode would put an
+          # unlisted call to its classifier: `rg --pre <command>` runs a command
+          # on every file it reads, and here a file can come from the pull
+          # request (#2904, OWASP Agentic ASI05).
           #
           # --effort is set explicitly: Opus 5.5 defaults to medium, so an
           # inherited level would be one below the high the review runs at.
@@ -658,8 +662,8 @@ jobs:
             --model claude-opus-5-5
             --effort high
             --max-turns 140
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api:*),Bash(gh issue list:*),Bash(grep:*),Bash(rg:*)"
-            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api:*),Bash(gh issue list:*)"
+            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git add:*),Bash(git rm:*),Bash(grep:*),Bash(rg:*)"
 
       # The action prints only `permission_denials_count`, never which tool
       # was refused; the detail lives in an execution log it does not surface
