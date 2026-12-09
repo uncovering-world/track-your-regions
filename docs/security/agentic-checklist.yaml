@@ -11,8 +11,9 @@
 meta:
   standard: "OWASP Top 10 for Agentic Applications 2026"
   last_audit: "2026-12-08"
+  last_update: "2026-12-09, #2900"
   report: agentic-top10-2026-12.md
-  result: "30 rows: 14 pass, 8 partial, 7 fail, 1 n/a. Every partial and fail names its issue (#2897 to #2904). The App token's contents: read narrowing (A1, A2 ASI03) is confirmed only by the first review run after #1060's merge; it narrows contents alone."
+  result: "30 rows: 15 pass, 8 partial, 6 fail, 1 n/a. Every partial and fail names its issue (#2897 to #2904). The App token's contents: read narrowing (A1, A2 ASI03) is confirmed only by the first review run after #1060's merge; it narrows contents alone."
 
 # What each agent is made of: a change to one of these paths asks /security-check to read
 # that agent's rows.
@@ -52,8 +53,8 @@ items:
       notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment and inline comments, with no gh api and no git wrappers, and merging is a person's act."
     A3_coding_sessions:
       status: partial
-      notes: "CLAUDE.md § Security Rules rule 9 says what a session reads is data. Nothing enforces it: the permission model is untracked (#2899), and a session weighs comments from any account until #2900 lands."
-      issue: "#2899, #2900"
+      notes: "CLAUDE.md § Security Rules rule 9 says what a session reads is data, and the skills weigh a pull request comment only from a reviewer (#2900). Nothing enforces it beyond the prompt: the permission model is untracked."
+      issue: "#2899"
 
   ASI02_tool_misuse:
     desc: "The agent's tools reach only what its job needs"
@@ -133,9 +134,8 @@ items:
       status: n/a
       notes: "It reads no other agent's messages, only the diff and Dependabot's body."
     A3_coding_sessions:
-      status: fail
-      notes: "pr-comments-analyze acts on every comment, bots included, with no check of who wrote it."
-      issue: "#2900"
+      status: pass
+      notes: "pr-comments-analyze and pr-create § 8 weigh a comment only from the PR's author, an account whose effective permission is write or above (collaborators/<login>/permission), or a named bot; any other comment is data, listed under From outside the review and on the round's Outside: line (#2900)."
 
   ASI08_cascading_failures:
     desc: "One agent's failure cannot carry past the checks that follow it"
