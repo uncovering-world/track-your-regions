@@ -1,5 +1,6 @@
 import { z } from 'zod/v4';
 import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
+import { learnedRuleTextSchema } from './learnedRuleSchemas.js';
 import { COLUMN_WIDTHS } from '../db/schema.generated.js';
 import { isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE } from './urlSafety.js';
 import { optionalSafeUrlSchema, requiredSafeUrlSchema, safeUrlSchema } from './urlSchemas.js';
@@ -19,19 +20,39 @@ export const wvExtractStartSchema = z.object({
   name: z.string().min(1).max(COLUMN_WIDTHS.world_views.name).default('Wikivoyage Regions'),
 });
 
+/** The answer actions that settle a proposed rule, which waits apart from any question (#2926). */
+const RULE_PROPOSAL_ACTIONS = ['save_rule', 'discard_rule'] as const;
+const settlesProposal = (action: string) => (RULE_PROPOSAL_ACTIONS as readonly string[]).includes(action);
+
 export const wvExtractAnswerSchema = z.object({
-  questionId: bodyRowIdSchema,
-  action: z.enum(['accept', 'skip', 'answer', 'delete_rule']),
+  /** The question answered (for every action but the two that settle a proposed rule) */
+  questionId: bodyRowIdSchema.optional(),
+  /** The extraction the question was shown from, so a stale tab answers no newer run's question */
+  operationId: z.string().max(100).optional(),
+  action: z.enum(['accept', 'skip', 'answer', 'delete_rule', ...RULE_PROPOSAL_ACTIONS]),
   /** Selected option value or custom text (for 'answer' action) */
   answer: z.string().max(10000).optional(),
   /** Rule ID to delete (for 'delete_rule' action) */
   ruleId: bodyRowIdSchema.optional(),
+  /** The proposed rule's words as the admin saves them, edited or not (for 'save_rule', #2926) */
+  ruleText: learnedRuleTextSchema.optional(),
+  /** The proposed rule saved or discarded (for 'save_rule' and 'discard_rule', #2926) */
+  proposalId: bodyRowIdSchema.optional(),
 }).refine(
+  data => settlesProposal(data.action) || data.questionId !== undefined,
+  { message: "questionId is required unless action is 'save_rule' or 'discard_rule'", path: ['questionId'] },
+).refine(
+  data => !settlesProposal(data.action) || data.proposalId !== undefined,
+  { message: "proposalId is required when action is 'save_rule' or 'discard_rule'", path: ['proposalId'] },
+).refine(
   data => data.action !== 'answer' || data.answer !== undefined,
   { message: "answer is required when action is 'answer'", path: ['answer'] },
 ).refine(
   data => data.action !== 'delete_rule' || data.ruleId !== undefined,
   { message: "ruleId is required when action is 'delete_rule'", path: ['ruleId'] },
+).refine(
+  data => data.action !== 'save_rule' || data.ruleText !== undefined,
+  { message: "ruleText is required when action is 'save_rule'", path: ['ruleText'] },
 );
 
 // =============================================================================

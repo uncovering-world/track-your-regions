@@ -19,6 +19,7 @@
     "./heritage": "./src/heritage.ts",
     "./identifiers": "./src/identifiers.ts",
     "./labels": "./src/labels.ts",
+    "./learnedRules": "./src/learnedRules.ts",
     "./lifecycle": "./src/lifecycle.ts",
     "./lifetime": "./src/lifetime.ts",
     "./links": "./src/links.ts",

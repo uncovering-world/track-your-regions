@@ -21109,9 +21109,14 @@
             }
           },
           "replacementText": {
-            "type": [
-              "string",
-              "null"
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
@@ -31122,12 +31127,16 @@
               }
             ]
           },
-          "ruleSaved": {
-            "description": "A rule the answer taught, in general words.",
+          "proposedRule": {
+            "description": "The rule a model proposed from the answer, in general words, not saved.",
             "type": [
               "string",
               "null"
             ]
+          },
+          "ruleSaved": {
+            "description": "The rule the admin saved, in the words saved.",
+            "type": "string"
           },
           "ruleDeleted": {
             "type": "boolean",
@@ -31141,7 +31150,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "A page's question after the admin answered it, accepted the page, skipped it, or deleted a rule it leaned on."
+        "description": "A page's question after the admin answered it, accepted the page, skipped it, deleted a rule it leaned on, or saved or discarded the rule proposed from the answer."
       },
       "ExtractionCancelled": {
         "type": "object",
@@ -31284,6 +31293,13 @@
               "$ref": "#/components/schemas/PendingQuestion"
             }
           },
+          "proposedRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProposedRule"
+            },
+            "description": "Every rule waiting for the admin to save or discard it, whatever run proposed it."
+          },
           "operation": {
             "description": "The step the extraction is on, of the six, and how far through it (#1356).",
             "$ref": "#/components/schemas/OperationProgressAnswer"
@@ -31309,6 +31325,7 @@
         },
         "required": [
           "running",
+          "proposedRules",
           "importedWorldViews",
           "copy"
         ],
@@ -42334,6 +42351,32 @@
         "additionalProperties": false,
         "description": "One of the object's own fields a run proposed, as its card asks about it."
       },
+      "ProposedRule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The proposal's own id, which a save or a discard names; not a question's."
+          },
+          "pageTitle": {
+            "type": "string",
+            "description": "The page whose answer the rule was proposed from."
+          },
+          "text": {
+            "type": "string",
+            "description": "The rule's words, as the model proposed them."
+          }
+        },
+        "required": [
+          "id",
+          "pageTitle",
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "A rule a model proposed from the admin's answer, saved only when the admin saves it; it waits past its run's end until the admin decides or the server restarts."
+      },
       "PublicUser": {
         "type": "object",
         "properties": {
@@ -53010,13 +53053,19 @@
             "exclusiveMinimum": 0,
             "maximum": 2147483647
           },
+          "operationId": {
+            "type": "string",
+            "maxLength": 100
+          },
           "action": {
             "type": "string",
             "enum": [
               "accept",
               "skip",
               "answer",
-              "delete_rule"
+              "delete_rule",
+              "save_rule",
+              "discard_rule"
             ]
           },
           "answer": {
@@ -53027,10 +53076,19 @@
             "type": "integer",
             "exclusiveMinimum": 0,
             "maximum": 2147483647
+          },
+          "ruleText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "proposalId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
           }
         },
         "required": [
-          "questionId",
           "action"
         ]
       },

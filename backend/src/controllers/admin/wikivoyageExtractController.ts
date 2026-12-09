@@ -23,6 +23,9 @@ import {
   cancelExtraction,
   findPendingQuestion,
 } from '../../services/wikivoyageExtract/index.js';
+import {
+  beginSave, endSave, proposeRule, takeRule, waitingRules, type WaitingRule,
+} from '../../services/wikivoyageExtract/proposedRules.js';
 import { latestPages } from '../../services/dumps/wikivoyage/pageTables.js';
 import { addRule, deleteRule } from '../../services/ai/learnedRulesService.js';
 import { WIKIVOYAGE_ELIGIBLE_SOURCE_TYPES_ALL } from '../../services/worldViewImport/sourceTypes.js';
@@ -101,7 +104,11 @@ export async function getWikivoyageExtractionStatus(): Promise<ExtractionStatus>
   const pages = await latestPages();
   const copy = pages ? { dumpDate: pages.dumpDate } : null;
 
-  if (!latest) return { running: false, importedWorldViews, copy };
+  // A proposed rule waits apart from the run that proposed it, until the admin
+  // saves or discards it: a later run, or none left in memory, hides none.
+  const proposedRules = waitingRules().map(({ id, pageTitle, text }) => ({ id, pageTitle, text }));
+
+  if (!latest) return { running: false, importedWorldViews, copy, proposedRules };
 
   const { progress } = latest;
   const running = !isTerminal(progress.status);
@@ -138,6 +145,7 @@ export async function getWikivoyageExtractionStatus(): Promise<ExtractionStatus>
     aiCompletionTokens: progress.aiCompletionTokens,
     aiTotalCost: progress.aiTotalCost,
     pendingQuestions,
+    proposedRules,
     ...(progress.operation ? { operation: operationAnswer(progress.operation.progress) } : {}),
     importedWorldViews,
     copy,
@@ -171,7 +179,7 @@ async function advanceToNextQuestion(question: PendingQuestionLike): Promise<voi
 /**
  * Delete a learned rule and re-formulate the current question so the admin can re-answer.
  */
-async function handleDeleteRuleAction(questionId: number, ruleId: number): Promise<ExtractionAnswer> {
+async function handleDeleteRuleAction(questionId: number, ruleId: number, operationId?: string): Promise<ExtractionAnswer> {
   const deleted = await deleteRule(ruleId);
   if (!deleted) throw notFound('Rule not found');
   console.log('[WV Extract] Deleted rule #%d from question #%d', ruleId, questionId);
@@ -179,7 +187,7 @@ async function handleDeleteRuleAction(questionId: number, ruleId: number): Promi
   // Re-formulate the question now that the rule is gone. Don't fail the
   // request if the AI is unavailable — the rule deletion already succeeded
   // and the admin can retry the question independently.
-  const question = findPendingQuestion(questionId);
+  const question = findPendingQuestion(questionId, operationId);
   if (question && !question.resolved && question.currentQuestion) {
     try {
       await advanceToNextQuestion(question);
@@ -211,8 +219,8 @@ async function handleDeleteRuleAction(questionId: number, ruleId: number): Promi
  * The admin's answer is final for this page: re-extract once with the
  * provided guidance so the regions reflect the decision, then mark the
  * question resolved regardless of any new uncertainties the extraction
- * model surfaces. Generic rules produced by processAnswer cover similar
- * pages going forward.
+ * model surfaces. A generic rule processAnswer proposes covers similar pages
+ * going forward once the admin saves it.
  */
 async function applyAnswerResult(
   question: PendingQuestionLike,
@@ -240,7 +248,9 @@ async function applyAnswerResult(
 
 /**
  * Handle the 'answer' action: process the admin's answer through the interview AI,
- * save a generic rule if produced, then apply the result.
+ * hold the generic rule it proposes for the admin to save or discard, then apply
+ * the result. The rule's words are model output from a page anyone can edit, so
+ * the answer alone writes nothing to `ai_learned_rules` (#2926).
  */
 async function handleAnswerAction(
   question: PendingQuestionLike,
@@ -252,22 +262,13 @@ async function handleAnswerAction(
   // Process the answer through interview AI
   const result = await question.processAnswer(question.currentQuestion, answer.trim());
 
-  // Save generic rule if the answer produced one. Best-effort — we still want
-  // the answer applied even if rule persistence fails.
-  let ruleSaved: string | null = null;
-  if (result.rule) {
-    const context = `Interview about "${question.pageTitle}": Q: "${question.currentQuestion.text}" A: "${answer.trim()}"`;
-    try {
-      await addRule('extraction', result.rule, context);
-      ruleSaved = result.rule;
-      console.log('[WV Extract] Saved generic rule from interview: "%s"', result.rule);
-    } catch (err) {
-      console.warn('[WV Extract] Failed to save generic rule from interview', {
-        pageTitle: question.pageTitle,
-        error: err instanceof Error ? err.message : err,
-      });
-    }
-  }
+  const proposal = result.rule
+    ? proposeRule({
+      pageTitle: question.pageTitle,
+      text: result.rule,
+      context: `Interview about "${question.pageTitle}": Q: "${question.currentQuestion.text}" A: "${answer.trim()}"`,
+    })
+    : null;
 
   await applyAnswerResult(question, result);
 
@@ -276,8 +277,43 @@ async function handleAnswerAction(
     resolved: question.resolved,
     extractedRegions: question.extractedRegions.map(regionPreviewOf),
     currentQuestion: interviewQuestionOf(question.currentQuestion),
-    ruleSaved,
+    proposedRule: proposal?.text ?? null,
   };
+}
+
+/**
+ * The proposed rule, or refused when none waits: it was saved, discarded, or
+ * lost to a restart, which keeps nothing in memory. A rule whose save is
+ * being written is refused the same way, since that save settles it.
+ */
+function waitingOrRefused(rule: WaitingRule | null): WaitingRule {
+  if (!rule) throw notFound('This rule is no longer waiting. It was saved or discarded, or the server restarted.');
+  return rule;
+}
+
+/**
+ * Save the proposed rule in the words the admin approved, edited or not, under
+ * the context of the answer it came from. It stays listed while the write runs
+ * and a second save is refused, so a double click saves once, and a failed
+ * write leaves it waiting with the admin's card and its edit still on screen.
+ */
+async function handleSaveRuleAction(proposalId: number, ruleText: string): Promise<ExtractionAnswer> {
+  const rule = waitingOrRefused(beginSave(proposalId));
+  let written = false;
+  try {
+    await addRule('extraction', ruleText, rule.context);
+    written = true;
+  } finally {
+    endSave(proposalId, written);
+  }
+  console.log('[WV Extract] Admin saved the proposed rule #%d', proposalId);
+  return { pageTitle: rule.pageTitle, ruleSaved: ruleText };
+}
+
+/** Drop the proposed rule unsaved. */
+function handleDiscardRuleAction(proposalId: number): ExtractionAnswer {
+  const rule = waitingOrRefused(takeRule(proposalId));
+  return { pageTitle: rule.pageTitle, proposedRule: null };
 }
 
 /**
@@ -285,21 +321,28 @@ async function handleAnswerAction(
  *
  * Interview-based HITL flow:
  * - 'answer': Process the admin's selected option through the interview AI.
- *   The AI determines: (a) generic rule to save, (b) re-extraction guidance.
- *   If a rule is found, it's saved to improve ALL future extractions.
+ *   The AI proposes: (a) a generic rule, held for the admin, (b) re-extraction guidance.
+ * - 'save_rule': Save the proposed rule in the admin's words; only this writes it.
+ * - 'discard_rule': Drop the proposed rule unsaved.
  * - 'accept': Accept current extraction as-is, mark resolved.
  * - 'skip': Skip this question, mark resolved.
  *
  * POST /api/admin/wv-extract/answer
  */
 export async function answerExtractionQuestion(
-  { body: { questionId, action, answer, ruleId } }: { body: z.output<typeof wvExtractAnswerSchema> },
+  { body: { questionId, operationId, action, answer, ruleId, ruleText, proposalId } }: { body: z.output<typeof wvExtractAnswerSchema> },
 ): Promise<ExtractionAnswer> {
+  // A proposed rule waits apart from any question, under its own id, which the
+  // schema requires with these two, and the words with a save.
+  if (action === 'save_rule') return handleSaveRuleAction(proposalId!, ruleText!);
+  if (action === 'discard_rule') return handleDiscardRuleAction(proposalId!);
+
+  // Every other action names a question, which the schema requires.
   // Delete a problematic rule (doesn't resolve the question — admin can then
   // re-answer). The schema requires a ruleId with this action.
-  if (action === 'delete_rule') return handleDeleteRuleAction(questionId, ruleId!);
+  if (action === 'delete_rule') return handleDeleteRuleAction(questionId!, ruleId!, operationId);
 
-  const question = findPendingQuestion(questionId);
+  const question = findPendingQuestion(questionId!, operationId);
   if (!question || question.resolved) throw notFound('Question not found or already resolved');
 
   if (action === 'answer') return handleAnswerAction(question, answer);
