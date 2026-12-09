@@ -112,9 +112,16 @@ describe('a place\'s folded names', () => {
 
   it('are its own name, each source\'s view of it and its names in other languages, unaccented and lower-cased', () => {
     expect(sql).toContain('unaccent(lower(btrim(named.n)))');
-    expect(sql).toContain('SELECT e.name AS n');
-    expect(sql).toContain('SELECT rn.reported_name FROM source_records rn WHERE rn.experience_id = e.id');
-    expect(sql).toContain("jsonb_typeof(e.name_local) = 'object'");
+    expect(sql).toContain('SELECT nm.name AS n');
+    expect(sql).toContain('SELECT rn.reported_name FROM source_records rn WHERE rn.experience_id = nm.id');
+    expect(sql).toContain("jsonb_typeof(nm.name_local) = 'object'");
+  });
+
+  it('are a cast\'s work\'s, not the name of where the cast stands (#2940)', () => {
+    expect(sql).toContain(
+      "WHERE nm.id IN (SELECT cw.whole_id FROM experience_parts cw WHERE cw.part_id = e.id AND cw.reason = 'copy' UNION ALL "
+      + "SELECT e.id WHERE NOT EXISTS (SELECT 1 FROM experience_parts cc WHERE cc.part_id = e.id AND cc.reason = 'copy'))",
+    );
   });
 
   it('leave out a missing or blank name rather than matching on it', () => {

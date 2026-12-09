@@ -267,6 +267,12 @@
    "kind": "mark"
   },
   {
+   "trigger": "pairing_due_part",
+   "table": "experience_parts",
+   "function": "mark_pairing_due",
+   "kind": "mark"
+  },
+  {
    "trigger": "trg_ground_follows_views",
    "table": "record_geometries",
    "function": "ground_follows_views",
