@@ -34,6 +34,7 @@ import { takeBackMergeProposal, type TakenBackPair } from './mergeProposalAnswer
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
 import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
 import { holdPartWords } from './partRecordController.js';
+import { pairAnchorSql } from './reviewQueuePredicates.js';
 
 /** The answered pair as the request finds it, with the sources of both places' memberships. */
 interface AnsweredPair {
@@ -43,6 +44,7 @@ interface AnsweredPair {
   answer: string | null;
   part_id: number | null;
   found_by: string;
+  other_id: number;
   other_name: string;
   source_ids: number[] | null;
 }
@@ -53,12 +55,12 @@ export async function takeBackMergeProposalAnswer(
   { params: { id, proposalId }, caller }: { params: z.output<typeof mergeProposalParamsSchema>; caller: Express.User },
 ): Promise<MergeProposalTakenBack> {
   const found = await pool.query<AnsweredPair>(
-    `SELECT p.id, p.place_a, p.place_b, p.answer, p.part_id, p.found_by, b.name AS other_name,
+    `SELECT p.id, p.place_a, p.place_b, p.answer, p.part_id, p.found_by, b.id AS other_id, b.name AS other_name,
             (SELECT array_agg(DISTINCT m.source_id) FROM ${MEMBERSHIPS} m
               WHERE m.experience_id IN (p.place_a, p.place_b)) AS source_ids
        FROM experience_merge_proposals p
-       JOIN experiences b ON b.id = p.place_b
-      WHERE p.id = $1 AND p.place_a = $2`,
+       JOIN experiences b ON b.id = CASE WHEN p.place_a = $2 THEN p.place_b ELSE p.place_a END
+      WHERE p.id = $1 AND $2 IN (p.place_a, ${pairAnchorSql('p')})`,
     [proposalId, id],
   );
   const pair = found.rows[0];
@@ -93,7 +95,7 @@ export async function takeBackMergeProposalAnswer(
     }
     await undoWhatItMade(client, pair, locks, taken);
     await logCurationAct(client, {
-      experienceId: pair.place_a, curatorId: caller.id, action: 'merge_proposal_taken_back', regionId: logRegionId,
+      experienceId: id, curatorId: caller.id, action: 'merge_proposal_taken_back', regionId: logRegionId,
       details: takenBackDetails(pair, taken),
     });
     await client.query('COMMIT');
@@ -151,7 +153,8 @@ async function undoWhatItMade(
 /** The take-back's log row: the pair and the answer taken back, as the answer's row named them. */
 function takenBackDetails(pair: AnsweredPair, taken: TakenBackPair): Record<string, unknown> {
   return {
-    proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: taken.answer,
+    proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer: taken.answer,
+    ...(taken.foundBy === 'shared_item' ? { foundBy: 'shared_item' } : {}),
     ...(taken.partId === null ? {} : { partId: taken.partId }), ...(taken.catalogue ? { catalogue: 'wikidata' } : {}),
     ...(taken.foundBy === 'within' ? { foundBy: 'within', innerId: taken.innerId, outerId: taken.outerId } : {}),
   };

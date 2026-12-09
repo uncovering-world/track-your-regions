@@ -21,7 +21,7 @@ import { queryQueueKeys, encodeCursor, decodeCursor, KIND_RANK } from './reviewQ
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import {
   missingOpenSql, refusedOpenSql, arrivalOpenSql, heldOpenSql, withdrawnPartRecordOpenSql, withdrawnContainerOpenSql,
-  conflictChangeOpenSql, mergeProposalOpenSql, pairMembershipSql, visitQuestionOpenSql,
+  conflictChangeOpenSql, mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, visitQuestionOpenSql,
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
 import { firstAskedSql } from '../../db/changeFields.js';
@@ -143,14 +143,14 @@ describe('queryQueueKeys', () => {
       .toHaveLength(19);
   });
 
-  it('dates a pair of near places by the newest proposal, anchors it on the lower id and scopes it by either place (#1249)', async () => {
+  it('dates a pair of near places by the newest proposal, anchors it as the card is and scopes it by either place (#1249, #2126)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
     const pairs = between(sql, "SELECT 'merge-proposals'", "SELECT 'pin-question'");
     expect(pairs).toContain(`'merge-proposals', ${KIND_RANK['merge-proposals']}, e.id, e.name`);
     expect(pairs).toContain('max(p.proposed_at)');
     expect(pairs).toContain('array_agg(DISTINCT m.source_id), NULL');
-    expect(pairs).toContain('JOIN experiences e ON e.id = p.place_a');
+    expect(pairs).toContain(`JOIN experiences e ON e.id = ${pairAnchorSql('p')}`);
     // Either place's sources, a part's through its site (#1250).
     expect(pairs).toContain(pairMembershipSql('p', 'm'));
     expect(pairs).toContain(mergeProposalOpenSql('p', 'e', 'b'));

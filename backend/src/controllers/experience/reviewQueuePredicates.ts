@@ -335,6 +335,34 @@ export function mergeProposalOpenSql(p = 'p', a = 'a', b = 'b'): string {
 }
 
 /**
+ * The place a pair `p` is asked on, the card's own (#2126): the lower id,
+ * `place_a`, the place *one place* keeps; and for a pair one item proposes
+ * (`shared_item`, ADR-0218 decision 14), the kind's place, the one of the two
+ * that is no whole, since the question is what that place is to the serial
+ * object: Places of worship's Khajuraho Group of Monuments, 13685, beside the
+ * World Heritage site, 170. The keys phase, the hydration, the answer and the
+ * take-back read it alike, and `pairOtherSql` the other place.
+ */
+export function pairAnchorSql(p = 'p'): string {
+  return `CASE WHEN ${p}.found_by = 'shared_item'
+                AND EXISTS (SELECT 1 FROM experience_parts anchor_parts WHERE anchor_parts.whole_id = ${p}.place_a)
+               THEN ${p}.place_b ELSE ${p}.place_a END`;
+}
+
+/**
+ * The pair is asked on the card of `placeId`: the place is one of the two,
+ * which the indexes on `place_a` and `place_b` find, and its anchor.
+ */
+export function pairOnCardSql(p: string, placeId: string): string {
+  return `${placeId} IN (${p}.place_a, ${p}.place_b) AND ${pairAnchorSql(p)} = ${placeId}`;
+}
+
+/** The pair's other place, beside its anchor (`pairAnchorSql`). */
+export function pairOtherSql(p = 'p'): string {
+  return `(${p}.place_a + ${p}.place_b - ${pairAnchorSql(p)})`;
+}
+
+/**
  * The memberships whose sources a pair `p` is in scope by, over the membership
  * alias `m`: every kind of either place, and of the site a serial site's
  * part with no kind of its own is answered for under (`answeringPlaceOfSql`,

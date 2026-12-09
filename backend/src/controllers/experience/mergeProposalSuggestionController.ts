@@ -194,7 +194,8 @@ async function openPairsOf(anchorId: number): Promise<Anchor | null> {
                                   ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY p.id)
                FROM experience_merge_proposals p
                JOIN experiences b ON b.id = p.place_b
-              WHERE p.place_a = a.id AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
+              -- A pair one item proposes is the curator's to answer (#2126): Jev is not asked it.
+              WHERE p.place_a = a.id AND p.found_by <> 'shared_item' AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
        FROM experiences a WHERE a.id = $1`,
     [anchorId],
   );

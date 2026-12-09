@@ -3698,7 +3698,7 @@ CREATE TABLE IF NOT EXISTS experience_merges (
     survivor_id INTEGER NOT NULL REFERENCES experiences(id),
     folded_id INTEGER NOT NULL REFERENCES experiences(id),
     merged_by INTEGER REFERENCES users(id),
-    reason VARCHAR(30) NOT NULL CHECK (reason IN ('equal_wikidata_item', 'curator')),
+    reason VARCHAR(30) NOT NULL CHECK (reason IN ('equal_wikidata_item', 'curator', 'same_group')),
     moved JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     undone_at TIMESTAMPTZ,
@@ -3708,6 +3708,7 @@ CREATE TABLE IF NOT EXISTS experience_merges (
 CREATE INDEX IF NOT EXISTS idx_experience_merges_survivor ON experience_merges(survivor_id);
 CREATE INDEX IF NOT EXISTS idx_experience_merges_folded ON experience_merges(folded_id);
 COMMENT ON TABLE experience_merges IS 'A merge of one place into another (ADR-0086): what moved, for the undo; merged_by null on the catalogue''s own.';
+COMMENT ON COLUMN experience_merges.reason IS 'Why the two are one: equal_wikidata_item, the catalogue''s join; curator, a curator''s merge; same_group, a curator''s answer that a kind''s place and the place made of parts that holds its item are the same group (ADR-0218 decision 14, #2126): the kind''s place folds into the place made of parts, the one merge onto such a place that stands.';
 
 -- A curator's separation of one kind's membership of a place into a place of
 -- its own (ADR-0144, #1885): the way back from a merge or a run's join that a
@@ -4234,7 +4235,7 @@ CREATE TABLE IF NOT EXISTS experience_merge_proposals (
     exact BOOLEAN NOT NULL DEFAULT false,
     reach_m INTEGER NOT NULL,
     proposed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    answer VARCHAR(10) CHECK (answer IN ('one', 'two', 'part_of')),
+    answer VARCHAR(16) CHECK (answer IN ('one', 'two', 'part_of', 'one_with_part')),
     part_id INTEGER REFERENCES experiences(id),
     answered_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
     answered_at TIMESTAMPTZ,
@@ -4243,18 +4244,21 @@ CREATE TABLE IF NOT EXISTS experience_merge_proposals (
     CHECK (place_a < place_b),
     CHECK ((answer IS NULL) = (answered_at IS NULL)),
     CHECK (answer IS DISTINCT FROM 'part_of' OR part_id = place_a OR part_id = place_b),
-    CHECK (answer = 'part_of' OR part_id IS NULL),
-    CHECK (merge_id IS NULL OR answer = 'one')
+    CHECK (answer = 'part_of' OR part_id IS NULL)
 );
+-- The merge an answer ran: one place, or the same place as one of a serial object's parts (#2126).
+ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_merge_id_check;
+ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_merge_id_check
+    CHECK (merge_id IS NULL OR answer IN ('one', 'one_with_part'));
 CREATE INDEX IF NOT EXISTS idx_experience_merge_proposals_open
   ON experience_merge_proposals(place_a) WHERE answer IS NULL;
 CREATE INDEX IF NOT EXISTS idx_experience_merge_proposals_place_b ON experience_merge_proposals(place_b);
 COMMENT ON TABLE experience_merge_proposals IS 'Two places near each other with similar names, or with one name standing within the other, proposed as one place (ADR-0046 decision 2, ADR-0120, #1249): the pair in id order, its distance, similarity and reach, and the curator''s answer -- one place, two places, or one part of the other. An answered pair is kept and never proposed again.';
-ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_by VARCHAR(10) NOT NULL DEFAULT 'similar';
+ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_by VARCHAR(16) NOT NULL DEFAULT 'similar';
 ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_found_by_check;
 ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_check
-    CHECK (found_by IN ('similar', 'words', 'outline', 'within'));
-COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652, #2125): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley"; outline, the two places'' own outlines hold each other (the Roman Forum and the Historic Centre of Rome''s component drawn with one polygon); within, a curator''s answer that a place does not lie within another (refresh_lies_within), always answered two.';
+    CHECK (found_by IN ('similar', 'words', 'outline', 'within', 'shared_item'));
+COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652, #2125): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley"; outline, the two places'' own outlines hold each other (the Roman Forum and the Historic Centre of Rome''s component drawn with one polygon); within, a curator''s answer that a place does not lie within another (refresh_lies_within), always answered two; shared_item, a kind''s place with no part whose admitted kind record carries an item a place made of parts holds (ADR-0218 decision 14, #2126), as Places of worship''s Khajuraho Group of Monuments and the World Heritage site of that name hold Q167298, asked whatever the names and the distance.';
 COMMENT ON COLUMN experience_merge_proposals.exact IS 'The two places carry one and the same folded name within fifty metres: the pairs a batch confirms.';
 COMMENT ON COLUMN experience_merge_proposals.reach_m IS 'The distance the pair was found under: 300 m, or the radius of a World Heritage property''s area up to 3 km.';
 COMMENT ON COLUMN experience_merge_proposals.part_id IS 'Which of the two is the part, when the answer is part_of. The answer stands on a record in the whole, which makes the part (parts_follow_records): the pass''s answer from Wikidata on the statement''s record, a curator''s on a record of the Curators source (#2125).';

@@ -1,7 +1,8 @@
 /**
  * The review queue's card for two near places with similar names (#1249,
  * ADR-0046 decisions 2 to 4): one card per place that would stay if the pair
- * were made one — the lower id, `place_a` — with a row per open pair, the
+ * were made one — the lower id, `place_a`, or the kind's place of a pair one
+ * Wikidata item proposes (`pairAnchorSql`, `sharedItemSql`, #2126) — with a row per open pair, the
  * other place beside it: its name, the kinds it is in, its picture, its point
  * and its Wikidata item, how far apart the two stand and how alike their names
  * are, whether they are *exact* (one and the same folded name within fifty
@@ -25,7 +26,8 @@ import { answeringPlaceOfSql, partOfNameSql, wholeOfSql } from '../../db/placeWh
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
-import { mergeProposalOpenSql } from './reviewQueuePredicates.js';
+import { mergeProposalOpenSql, pairOnCardSql, pairOtherSql } from './reviewQueuePredicates.js';
+import { sharedItemSql } from './reviewQueueSharedItem.js';
 
 /**
  * The kind a part with no kind of its own is shown under: its whole's. A
@@ -135,11 +137,12 @@ const PAIRS = `(SELECT jsonb_agg(jsonb_build_object(
            'reachM', p.reach_m,
            'foundBy', p.found_by,
            'matchedWords', p.matched_words,
+           'sharedItem', ${sharedItemSql('p', 'e', 'b')},
            'proposedAt', p.proposed_at)
          ORDER BY p.name_similarity DESC, p.distance_m, p.id)
        FROM experience_merge_proposals p
-       JOIN experiences b ON b.id = p.place_b
-      WHERE p.place_a = e.id AND ${mergeProposalOpenSql('p', 'e', 'b')})`;
+       JOIN experiences b ON b.id = ${pairOtherSql('p')}
+      WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'e', 'b')})`;
 
 /**
  * The anchor's first membership, or its site's for a part with no kind of its
@@ -151,7 +154,8 @@ const ANCHOR_MEMBERSHIP = `(SELECT m.id FROM ${MEMBERSHIPS} m
                              ORDER BY m.id LIMIT 1)`;
 
 /** A pair as the statement builds it, before its items' terms are read. */
-type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription' | 'anchorWikidataLabel' | 'anchorWikidataDescription'>;
+type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription' | 'anchorWikidataLabel' | 'anchorWikidataDescription'
+  | 'sharedItem'> & { sharedItem: Omit<NonNullable<MergePair['sharedItem']>, 'label' | 'description'> | null };
 
 export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
   const result = await pool.query<{ merge_pairs: BarePair[] | null }>(`
@@ -165,12 +169,13 @@ export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
       ${rowKindJoinSql('e', 'mk', 'kd')}
       ${wholeKindJoinSql('e', 'mk')}
      WHERE e.id = ANY($1::int[])
-       AND EXISTS (SELECT 1 FROM experience_merge_proposals p JOIN experiences b ON b.id = p.place_b
-                    WHERE p.place_a = e.id AND ${mergeProposalOpenSql('p', 'e', 'b')})
+       AND EXISTS (SELECT 1 FROM experience_merge_proposals p JOIN experiences b ON b.id = ${pairOtherSql('p')}
+                    WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'e', 'b')})
      ORDER BY e.id
   `, [ids]);
   const pairs = result.rows.flatMap(row => row.merge_pairs ?? []);
-  const terms = await termsOf([...new Set(pairs.flatMap(pair => [pair.otherWikidataItem, pair.anchorWikidataItem])
+  const terms = await termsOf([...new Set(pairs
+    .flatMap(pair => [pair.otherWikidataItem, pair.anchorWikidataItem, pair.sharedItem?.item ?? null])
     .filter((item): item is string => item !== null))]);
   const of = (item: string | null) => (item === null ? undefined : terms.get(item));
   for (const pair of pairs as MergePair[]) {
@@ -178,6 +183,10 @@ export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
     pair.otherWikidataDescription = of(pair.otherWikidataItem)?.description ?? null;
     pair.anchorWikidataLabel = of(pair.anchorWikidataItem)?.label ?? null;
     pair.anchorWikidataDescription = of(pair.anchorWikidataItem)?.description ?? null;
+    if (pair.sharedItem) {
+      pair.sharedItem.label = of(pair.sharedItem.item)?.label ?? null;
+      pair.sharedItem.description = of(pair.sharedItem.item)?.description ?? null;
+    }
   }
   return result;
 }

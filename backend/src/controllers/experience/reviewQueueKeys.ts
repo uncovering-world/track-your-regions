@@ -70,7 +70,8 @@ import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import {
   approximatePointAskedSql, approximatePointsOpenSql, arrivalOpenSql, claimKeySql, componentItemsOpenSql,
   conflictChangeOpenSql, heldOpenSql,
-  membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairMembershipSql, pinQuestionOpenSql,
+  membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairAnchorSql, pairMembershipSql, pairOtherSql,
+  pinQuestionOpenSql,
   refusedOpenSql,
   sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql,
 } from './reviewQueuePredicates.js';
@@ -507,7 +508,8 @@ function approximatePointsKeysSql(membershipScopeFilter: string, hinted: boolean
 /**
  * Two near places with similar names nobody has answered (#1249,
  * `mergeProposalOpenSql`): one row per place that stays if the two are made
- * one — the lower id, `place_a`, which anchors the card and a batch's row — in
+ * one — the lower id, `place_a`, which anchors the card and a batch's row, or
+ * the kind's place of a pair one item proposes (`pairAnchorSql`, #2126) — in
  * scope by the source of any membership of either place, since a curator of
  * either may say what the two are, a serial site's part by its site's
  * (`pairMembershipSql`, #1250), and dated by the newest proposal; the pass
@@ -518,8 +520,8 @@ function mergeProposalsKeysSql(membershipScopeFilter: string): string {
     SELECT 'merge-proposals', ${KIND_RANK['merge-proposals']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,
            max(p.proposed_at), ARRAY[]::text[]
     FROM experience_merge_proposals p
-    JOIN experiences e ON e.id = p.place_a
-    JOIN experiences b ON b.id = p.place_b
+    JOIN experiences e ON e.id = ${pairAnchorSql('p')}
+    JOIN experiences b ON b.id = ${pairOtherSql('p')}
     JOIN ${MEMBERSHIPS} m ON ${pairMembershipSql('p', 'm')}
     WHERE ${mergeProposalOpenSql('p', 'e', 'b')}
       AND ${membershipScopeFilter}

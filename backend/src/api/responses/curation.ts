@@ -592,7 +592,7 @@ export const ComponentItemsAnswered = z.strictObject({
 export type ComponentItemsAnswered = z.infer<typeof ComponentItemsAnswered>;
 
 export const MergeProposalsAnswered = z.strictObject({
-  experienceId: z.number().int().describe('The place the card is about: the lower id of each pair, which stays.'),
+  experienceId: z.number().int().describe('The place the card is about, each pair\'s anchor: the lower id of a near pair, the kind\'s place of a shared item\'s.'),
   merged: z.array(z.strictObject({
     proposalId: z.number().int(),
     mergeId: z.number().int().describe('The merge the answer ran, which the history can undo.'),
