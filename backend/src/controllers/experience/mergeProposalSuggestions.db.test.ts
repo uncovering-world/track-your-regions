@@ -40,6 +40,8 @@ let curatorId = 0;
 const PAIRS = { cathedral: 0, plaque: 0 };
 /** The base-layer world view the places' country is read from (ADR-0232 decision 5). */
 const VIEW = 'Merge suggestion fixture (base layer)';
+/** The GADM row id of the fixture's division of the United Kingdom, by which it is found and deleted. */
+const UK_UID = 979750;
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1) OR place_b = ANY($1)', [PLACES]);
@@ -50,10 +52,14 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
   await pool.query('DELETE FROM regions WHERE world_view_id IN (SELECT id FROM world_views WHERE name = $1)', [VIEW]);
   await pool.query('DELETE FROM world_views WHERE name = $1', [VIEW]);
+  await pool.query('DELETE FROM administrative_divisions WHERE gadm_uid = $1', [UK_UID]);
 }
 
-/** The places placed in the United Kingdom, a country under a root of a base-layer view: where their country is read from. */
+/** The places placed in the United Kingdom, a region of a base-layer view whose division is GADM's GBR: where their country is read from. */
 async function placeInTheUnitedKingdom(): Promise<void> {
+  const division = (await pool.query<{ id: number }>(
+    `INSERT INTO administrative_divisions (name, gadm_uid, gadm_country) VALUES ('United Kingdom', $1, 'GBR') RETURNING id`, [UK_UID],
+  )).rows[0].id;
   const view = (await pool.query<{ id: number }>(
     `INSERT INTO world_views (name, is_default, source_type) VALUES ($1, false, 'base_layer') RETURNING id`, [VIEW],
   )).rows[0].id;
@@ -63,6 +69,7 @@ async function placeInTheUnitedKingdom(): Promise<void> {
   const country = (await pool.query<{ id: number }>(
     `INSERT INTO regions (world_view_id, name, parent_region_id) VALUES ($1, 'United Kingdom', $2) RETURNING id`, [view, root],
   )).rows[0].id;
+  await pool.query('INSERT INTO region_members (region_id, division_id) VALUES ($1, $2)', [country, division]);
   await pool.query(
     `INSERT INTO experience_regions (experience_id, region_id, assignment_type) SELECT unnest($1::int[]), $2, 'manual'`,
     [PLACES, country],

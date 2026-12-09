@@ -21,12 +21,13 @@ import time
 from datetime import timedelta
 
 import psycopg2
-from psycopg2.extras import execute_batch
+from psycopg2.extras import execute_batch, execute_values
 
 # Which levels of a GADM row are divisions, what each is called and what
 # identifies it, is decided in gadm_levels.py -- one row in, a list of divisions
 # out (#665). PROPERTIES is the set of columns that decision reads, so the
 # SELECT below asks the GeoPackage for exactly them.
+from gadm_countries import TreeDivision, countries_of_divisions, country_row
 from gadm_levels import PROPERTIES, REMAINDER_SUFFIX, row_divisions
 from gadm_sample import continents, ogr_filter, resolve_continent, sql_filter
 
@@ -512,6 +513,48 @@ class GADMProcessor:
         self.pg_conn.commit()
         print(f"  Corrected {self.pg_cursor.rowcount} divisions")
 
+    def write_country_codes(self):
+        """Write each division's GADM country code, from the country's division down (#2135).
+
+        Read off the tree as it stands and the GeoPackage's rows, so the same
+        pass ends a load and fills a base layer loaded before it existed
+        (`--country-codes`): which division belongs to which country is
+        `countries_of_divisions`' answer. A division the answer leaves out has its code
+        taken off, and one already right is not rewritten.
+        """
+        print("\nWriting the divisions' country codes...")
+        self.pg_cursor.execute("SELECT id, parent_id, name, gadm_uid FROM administrative_divisions")
+        divisions = {row[0]: TreeDivision(row[1], row[2], row[3]) for row in self.pg_cursor.fetchall()}
+        # The whole file whatever the sample, since every division's code is written again: a row of a
+        # continent the database does not hold matches no leaf and says nothing.
+        cols = ", ".join(PROPERTIES)
+        # nosemgrep: python.lang.security.audit.formatted-sql-query.formatted-sql-query,python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query -- sqlite3, not SQLAlchemy; cols is the PROPERTIES module constant and table_name is validated against TABLE_NAME_RE in _get_gadm_table_name
+        self.sqlite_cursor.execute(f'SELECT {cols} FROM "{self.table_name}"')  # noqa: S608  # nosec B608 -- see the nosemgrep line above
+        rows = (country_row(dict(zip(PROPERTIES, row, strict=True))) for row in self.sqlite_cursor)
+        codes = countries_of_divisions(divisions, (row for row in rows if row is not None))
+        self.pg_cursor.execute(
+            "CREATE TEMP TABLE division_countries (id integer PRIMARY KEY, code char(3) NOT NULL) ON COMMIT DROP"
+        )
+        execute_values(
+            self.pg_cursor, "INSERT INTO division_countries (id, code) VALUES %s", list(codes.items()), page_size=10000
+        )
+        self.pg_cursor.execute("""
+            UPDATE administrative_divisions d SET gadm_country = c.code
+              FROM division_countries c
+             WHERE c.id = d.id AND d.gadm_country IS DISTINCT FROM c.code
+        """)
+        written = self.pg_cursor.rowcount
+        self.pg_cursor.execute("""
+            UPDATE administrative_divisions d SET gadm_country = NULL
+             WHERE d.gadm_country IS NOT NULL
+               AND NOT EXISTS (SELECT 1 FROM division_countries c WHERE c.id = d.id)
+        """)
+        cleared = self.pg_cursor.rowcount
+        self.pg_conn.commit()
+        print(
+            f"  {len(codes):,} of {len(divisions):,} divisions belong to one country: {written:,} written, {cleared:,} cleared"
+        )
+
     def _insert_division(self, name, parent_id, has_children, gadm_uid=None, geom=None):
         """Insert an administrative division and return its ID."""
         if geom and self.include_geometry:
@@ -751,6 +794,11 @@ def main():
         "column names it (e.g. Antarctica, Oceania). Omitted, the whole file.",
     )
     parser.add_argument(
+        "--country-codes",
+        action="store_true",
+        help="Only write the GADM country codes of a base layer already loaded (#2135): nothing else is read or written.",
+    )
+    parser.add_argument(
         "--skip-schema",
         action="store_true",
         help="Accepted for compatibility; the schema is always applied "
@@ -780,6 +828,10 @@ def main():
             continent=args.continent,
         )
 
+        if args.country_codes:
+            processor.write_country_codes()
+            return
+
         if args.geometry:
             processor.load_geometries_into_memory()
 
@@ -793,6 +845,9 @@ def main():
 
         # Last, because merging reparents children and so changes the answer
         processor.reconcile_has_children()
+
+        # On the tree the merge left, since which division is a country's is read off it
+        processor.write_country_codes()
 
         print_stats(pg_cur)
 

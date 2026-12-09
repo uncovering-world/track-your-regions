@@ -12,6 +12,7 @@
 #   mark-golden       - Mark current DB as protected
 #   unmark-golden     - Remove golden protection
 #   load-gadm         - Load GADM data into current DB (--continent NAME: a sample)
+#   country-codes     - Write GADM's country codes on a base layer loaded without them
 #   migrate [args]    - Apply pending db/migrations/ files, then re-apply the
 #                       domain files of db/init/ (see db-migrate.sh)
 #   shell             - Open psql to current DB
@@ -427,6 +428,52 @@ hold_gadm_copy() {
         backend npx tsx src/scripts/holdGadmCopy.ts | tail -n 1
 }
 
+# GADM's GeoPackage, extracted from the copy in the dumps directory, which
+# never leaves it: GADM's terms (https://gadm.org/license.html) forbid
+# redistributing the file, so it is read where it is kept and extracted beside
+# it for the one command alone. Sets GADM_GPKG to its path and GADM_DATA_MOUNT
+# to the mount that reaches it, as the loader container sees them, and removes
+# the extract when the script exits. Called in the script's own shell, never in
+# a $(...), whose exit would fire the trap at once.
+extract_gadm_gpkg() {
+    local active="$1" dumps zip
+    dumps=$(gadm_dumps_dir) || exit 1
+    mkdir -p "$(host_data_dir)/${dumps#/app/data/}"
+    echo -e "${BLUE}Holding the GADM copy in $dumps (downloaded first if missing)...${NC}"
+    zip=$(set -o pipefail; hold_gadm_copy "$dumps" "$active") || {
+        echo -e "${RED}Error: the GADM copy could not be held; the message above says why.${NC}"
+        exit 1
+    }
+    if [[ "$zip" != "$dumps"/* ]]; then
+        echo -e "${RED}Error: the copy's path ($zip) is not in $dumps.${NC}"
+        exit 1
+    fi
+    echo -e "${BLUE}Using GADM copy: $zip${NC}"
+
+    cd "$PROJECT_ROOT"
+    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
+    docker compose build db-loader
+
+    # Extracted into a directory of its own beside the zip, on the same disk
+    # and inside the dumps directory, and removed when the command ends.
+    local work="$dumps/.gadm-load-$$"
+    GADM_DATA_MOUNT="$(host_data_dir):/app/data:z"
+    # Expanded now, since the trap runs after this function's locals are gone,
+    # and quoted by printf %q, so a path with a quote in it still parses.
+    local cleanup
+    printf -v cleanup 'docker compose run --rm -T --no-deps -v %q db-loader rm -rf %q >/dev/null 2>&1 || true' \
+        "$GADM_DATA_MOUNT" "$work"
+    # shellcheck disable=SC2064
+    trap "$cleanup" EXIT
+    echo -e "${BLUE}Extracting the GeoPackage...${NC}"
+    GADM_GPKG=$(set -o pipefail; docker compose run --rm -T --no-deps -v "$GADM_DATA_MOUNT" db-loader python3 -c \
+        'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [g] = [n for n in z.namelist() if n.endswith(".gpkg")]; print(z.extract(g, sys.argv[2]))' \
+        "$zip" "$work" | tail -n 1) || {
+        echo -e "${RED}Error: the GeoPackage could not be extracted from $zip.${NC}"
+        exit 1
+    }
+}
+
 cmd_load_gadm() {
     local active continent=""
     active=$(get_active_db)
@@ -468,45 +515,8 @@ cmd_load_gadm() {
 
     echo -e "${BLUE}Loading GADM data into: $active${NC}"
 
-    # The copy in the dumps directory, which never leaves it: GADM's terms
-    # (https://gadm.org/license.html) forbid redistributing the file, so it is
-    # read where it is kept and extracted beside it for the load alone.
-    local dumps zip
-    dumps=$(gadm_dumps_dir) || exit 1
-    mkdir -p "$(host_data_dir)/${dumps#/app/data/}"
-    echo -e "${BLUE}Holding the GADM copy in $dumps (downloaded first if missing)...${NC}"
-    zip=$(set -o pipefail; hold_gadm_copy "$dumps" "$active") || {
-        echo -e "${RED}Error: the GADM copy could not be held; the message above says why.${NC}"
-        exit 1
-    }
-    if [[ "$zip" != "$dumps"/* ]]; then
-        echo -e "${RED}Error: the copy's path ($zip) is not in $dumps.${NC}"
-        exit 1
-    fi
-    echo -e "${BLUE}Using GADM copy: $zip${NC}"
-
-    cd "$PROJECT_ROOT"
-    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
-    docker compose build db-loader
-
-    # Extracted into a directory of its own beside the zip, on the same disk
-    # and inside the dumps directory, and removed when the load ends.
-    local work="$dumps/.gadm-load-$$" data_mount gpkg
-    data_mount="$(host_data_dir):/app/data:z"
-    # Expanded now, since the trap runs after this function's locals are gone,
-    # and quoted by printf %q, so a path with a quote in it still parses.
-    local cleanup
-    printf -v cleanup 'docker compose run --rm -T --no-deps -v %q db-loader rm -rf %q >/dev/null 2>&1 || true' \
-        "$data_mount" "$work"
-    # shellcheck disable=SC2064
-    trap "$cleanup" EXIT
-    echo -e "${BLUE}Extracting the GeoPackage...${NC}"
-    gpkg=$(set -o pipefail; docker compose run --rm -T --no-deps -v "$data_mount" db-loader python3 -c \
-        'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [g] = [n for n in z.namelist() if n.endswith(".gpkg")]; print(z.extract(g, sys.argv[2]))' \
-        "$zip" "$work" | tail -n 1) || {
-        echo -e "${RED}Error: the GeoPackage could not be extracted from $zip.${NC}"
-        exit 1
-    }
+    extract_gadm_gpkg "$active"
+    local gpkg="$GADM_GPKG" data_mount="$GADM_DATA_MOUNT"
 
     local loader_args=(-s "$gpkg" -g --skip-schema)
     if [[ -n "$continent" ]]; then
@@ -559,6 +569,28 @@ cmd_load_gadm() {
     else
         echo -e "${GREEN}GADM data loaded successfully!${NC}"
     fi
+}
+
+# The base layer's country codes (administrative_divisions.gadm_country,
+# #2135) for a database loaded before the loader wrote them: GADM's GID_0, read
+# from the GeoPackage by each leaf's GADM row and written from the country's
+# division down. The database holds GADM's row ids but not its codes, so no
+# migration can derive them. Re-runnable: a run over codes already right writes
+# nothing.
+cmd_country_codes() {
+    local active
+    active=$(get_active_db)
+    if [[ -z "$active" ]]; then
+        echo -e "${RED}Error: No active database. Use 'npm run db:use <name>' first.${NC}"
+        exit 1
+    fi
+    echo -e "${BLUE}Writing GADM's country codes into: $active${NC}"
+    extract_gadm_gpkg "$active"
+    docker compose run --rm -T \
+        -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
+        -v "$GADM_DATA_MOUNT" \
+        db-loader python3 /app/db/init-db.py -s "$GADM_GPKG" --country-codes
+    echo -e "${GREEN}Country codes written.${NC}"
 }
 
 # Hand the migration commands to the runner that owns them.
@@ -925,6 +957,9 @@ case "$command" in
     load-gadm)
         cmd_load_gadm "$@"
         ;;
+    country-codes)
+        cmd_country_codes
+        ;;
     migrate)
         cmd_migrate "$@"
         ;;
@@ -958,6 +993,7 @@ case "$command" in
         echo "  mark-golden     Mark current DB as protected"
         echo "  unmark-golden   Remove golden protection"
         echo "  load-gadm [--continent NAME]  Load GADM data into current DB (one continent: a sample)"
+        echo "  country-codes   Write GADM's country codes on a base layer loaded before the loader wrote them"
         echo "  migrate [args]  Apply pending db/migrations/ files, then re-apply the domain files of db/init/ (status | apply | baseline)"
         echo "  make-admin <email>  Promote a user to admin"
         echo "  shell           Open psql to current DB"
