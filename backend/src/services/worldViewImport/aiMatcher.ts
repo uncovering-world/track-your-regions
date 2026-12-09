@@ -102,10 +102,17 @@ function namesOf(value: unknown): string[] {
   return Array.isArray(value) ? value.filter(isText) : [];
 }
 
-/** A division id as the model wrote it: a positive integer, or its digits as a string. */
-function divisionIdOf(value: unknown): number | null {
+/**
+ * A division id as the model wrote it — a positive integer, or its digits as a
+ * string — kept only when it is one of the candidates the prompt offered this
+ * leaf. The prompt asks for an id "from candidates"; any other id is a division
+ * the text matching never proposed, and a high-confidence answer on a leaf is
+ * assigned without an admin's accept, so the model may not pick one by number.
+ * A division it knows by name still goes through the name lookup.
+ */
+function offeredDivisionIdOf(value: unknown, leaf: Pick<UnresolvedLeaf, 'suggestions'>): number | null {
   const id = isText(value) && /^\d{1,12}$/.test(value) ? Number(value) : value;
-  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : null;
+  return typeof id === 'number' && leaf.suggestions.some(s => s.divisionId === id) ? id : null;
 }
 
 /** The divisions beyond the first a region spans, each with a name that is a string. */
@@ -118,7 +125,7 @@ function additionalDivisionsOf(value: unknown): AIMatchResult['additionalDivisio
 /** One entry of the answer, or null where its region or its confidence cannot be read. */
 function aiMatchResultOf(
   entry: unknown,
-  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id'>>,
+  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id' | 'suggestions'>>,
 ): AIMatchResult | null {
   const answer = objectOf(entry);
   if (!answer) return null;
@@ -127,7 +134,7 @@ function aiMatchResultOf(
   if (!leaf || !isText(confidence) || !CONFIDENCES.has(confidence)) return null;
   return {
     regionId: leaf.id,
-    divisionId: divisionIdOf(answer.divisionId),
+    divisionId: offeredDivisionIdOf(answer.divisionId, leaf),
     divisionName: isText(answer.divisionName) && answer.divisionName.trim() ? answer.divisionName : null,
     alternativeNames: namesOf(answer.alternativeNames),
     additionalDivisions: additionalDivisionsOf(answer.additionalDivisions),
@@ -141,11 +148,12 @@ function aiMatchResultOf(
  * JSON is untrusted: the apply step trims every name and binds every id, so a
  * name that is not a string, or an index outside the batch, would throw inside
  * its transaction and fail the whole run. An entry whose region or confidence
- * cannot be read is dropped; a name that is not a string is left out.
+ * cannot be read is dropped; a name that is not a string is left out, and so
+ * is a division id the leaf was not offered.
  */
 export function aiMatchResultsOf(
   parsed: unknown,
-  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id'>>,
+  batch: ReadonlyArray<Pick<UnresolvedLeaf, 'id' | 'suggestions'>>,
   includeLowConfidence: boolean,
 ): AIMatchResult[] {
   if (!Array.isArray(parsed)) return [];
