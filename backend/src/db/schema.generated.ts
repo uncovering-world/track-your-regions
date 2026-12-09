@@ -2642,7 +2642,7 @@ export const CHECK_VALUES = {
     found_by: ["far_parts", "second_point", "ensemble_class", "part_claims"],
   },
   experience_shape_regions: {
-    basis: ["point", "area", "line", "nearest", "record", "named"],
+    basis: ["point", "area", "line", "nearest", "record", "source", "named"],
   },
   experience_sources: {
     id_scheme: ["whc-site", "whc-component", "wikidata", "wikidata-statement", "curator"],

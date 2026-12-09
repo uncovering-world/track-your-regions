@@ -7,9 +7,10 @@
  * Two statements of the database, in one transaction. `refresh_place_shape_regions()`
  * writes where each place's ground lies (`experience_shape_regions`): the
  * regions holding its coordinate, the leaves its own outline and its own line
- * lie in, the leaf nearest a coordinate no region holds, and for a record of
- * shape none the leaves of its kind records' points (ADR-0207), each leaf with
- * the regions above it. `refresh_place_regions()` then writes each place's rows,
+ * lie in, the nearest leaf of each country its sources agree on that its
+ * ground is not in (ADR-0251), the leaf nearest a coordinate no region holds,
+ * and for a record of shape none the leaves of its kind records' points
+ * (ADR-0207), each leaf with the regions above it. `refresh_place_regions()` then writes each place's rows,
  * its parts' included, from those, reading no geometry: the one statement of
  * which regions a place is in and whether a reader finds it there
  * (`db/init/09-placement.sql`).
