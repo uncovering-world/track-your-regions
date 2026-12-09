@@ -151,6 +151,13 @@ export interface SyncRunContext {
    */
   lifetimes?: ReadonlyMap<string, LifetimeView>;
   /**
+   * The countries each item's Wikidata item names, as GADM codes (#2135),
+   * keyed by the item's id (`getItemId`), read once before the first item is
+   * written: null where it names none. An item absent here is one the run read
+   * no countries of, and its record keeps the ones it holds.
+   */
+  countries?: ReadonlyMap<string, readonly string[] | null>;
+  /**
    * The day the run read its Wikidata answers, `YYYY-MM-DD`: the subset's dump
    * day for a source that reads the subset, the run's own day otherwise. Each
    * field the run proposes carries it with what it was read from
@@ -234,6 +241,14 @@ export interface SyncServiceConfig<T> {
    * lifetime.
    */
   lifetimeItem?: (item: T) => string | null | undefined;
+  /**
+   * The Wikidata item whose `P17` names the countries of each item's place
+   * (#2135, `sourceCountries.ts`), read once before the first item is written
+   * and kept on the run's record as its view (`reported_countries`). Undefined
+   * for an item the run reads none of; absent for a source that names its
+   * countries itself (UNESCO) or not at all.
+   */
+  countriesItem?: (item: T) => string | undefined;
   /**
    * How the kind reads its places' ends (#2259, #2280, #2649): the rule of a
    * place's end, and whether a membership's own standing is read (Art Museums).

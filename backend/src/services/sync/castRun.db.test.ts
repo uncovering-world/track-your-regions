@@ -43,6 +43,7 @@ function runOf(item: WikidataLandmark): SyncServiceConfig<WikidataLandmark> {
     fetchItems: () => Promise.resolve({ items: [item], fetchedCount: 1 }),
     recomputesMembership: false,
     lifetimeItem: undefined,
+    countriesItem: undefined,
   };
 }
 

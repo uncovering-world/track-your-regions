@@ -409,6 +409,7 @@ async function upsertMuseumExperience(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: MUSEUM_SOURCE_ID,
     externalId: museum.qid,
+    reportedCountries: context.countries?.get(museum.qid),
     name: details.museumLabel,
     nameLocal: { en: details.museumLabel },
     subtitle: details.description,
@@ -522,6 +523,7 @@ export function museumSource(
     // and a museum's own closing as its Art Museums membership's (#1719, #2649).
     lifetimeReading: { end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS } },
     lifetimeItem: (m) => m.qid,
+    countriesItem: (m) => m.qid,
     getItemName: (m) => m.details?.museumLabel || m.label,
     getItemId: (m) => m.qid,
   };

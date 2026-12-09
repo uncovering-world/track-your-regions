@@ -1,6 +1,6 @@
 /**
  * What UNESCO's dataset says of a site's inscription, as the run's reading of
- * it (`heritageWrites.ts`, #2648): the criteria, the area, the states parties,
+ * it (`heritageWrites.ts`, #2648): the criteria, the area,
  * the listing from the year of inscription, and the open stay on the List of World Heritage in
  * Danger, beside the stays Wikidata states (`heritageStatements.ts`).
  *
@@ -67,7 +67,8 @@ export function parseDelimitedField(value: unknown): string[] {
 /**
  * The states parties the dataset gives for a site (`iso_codes`), as ISO 3166-1 alpha-2 codes in
  * upper case, or null where it gives none: the list's own view of where the site is, which the
- * World Heritage record holds (ADR-0232 decision 5). Seville {ES}; the Struve Geodetic Arc ten.
+ * site's record keeps as GADM's codes (`reported_countries`, `sourceCountries.ts`, ADR-0232
+ * decision 5). Seville {ES}; the Struve Geodetic Arc ten.
  */
 export function statesPartiesOf(record: UnescoApiRecord): string[] | null {
   const codes = [...new Set(parseDelimitedField(record.iso_codes).map((code) => code.toUpperCase()))]
@@ -92,6 +93,5 @@ export function heritageReadingOf(
     listing: { from: yearDate(record.date_inscribed), ended: false, until: null, ending: null },
     openStay: inDanger ? { from: since === null ? null : yearDate(since), ended: false, until: null } : null,
     stated,
-    statesParties: statesPartiesOf(record),
   };
 }

@@ -1,7 +1,8 @@
 /**
- * #1719: a run reads each item's place's lifetime once, before the first item
- * is written, through the source's own door, and hands it to every item; a door
- * that does not answer leaves every record's view as it stands.
+ * What a run reads of each item's place once, before the first item is
+ * written, through the source's own door, and hands to every item: its
+ * lifetime (#1719) and the countries its item names (#2135). A door that does
+ * not answer leaves every record's view as it stands.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -59,12 +60,14 @@ vi.mock('./missingDetection.js', () => ({
   countSeenAmongActive: vi.fn().mockResolvedValue(0),
 }));
 
-// The door and the reader of lifetimes: what each spec here asserts on.
+// The door and the readers of lifetimes and countries: what each spec here asserts on.
 vi.mock('./subset/runDoor.js', () => ({ wikidataRunDoor: vi.fn(async () => vi.fn()), wikidataReadDay: vi.fn(async () => '2026-11-30') }));
 vi.mock('./places/lifetime.js', () => ({ readLifetimes: vi.fn() }));
+vi.mock('./sourceCountries.js', () => ({ fetchItemCountries: vi.fn() }));
 
 import { orchestrateSync } from './syncOrchestrator.js';
 import { readLifetimes } from './places/lifetime.js';
+import { fetchItemCountries } from './sourceCountries.js';
 import { wikidataRunDoor } from './subset/runDoor.js';
 import type { SyncRunContext } from './syncContract.js';
 import { TEST_SOURCE_ID, makeConfig, processed, resetOrchestratorMocks, restoreOrchestratorTimers } from './syncOrchestrator.fixtures.js';
@@ -120,5 +123,50 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     quiet.mockRestore();
     expect(processItem).toHaveBeenCalledTimes(2);
     expect((processItem.mock.calls[0][2] as SyncRunContext).lifetimes?.size).toBe(0);
+  });
+});
+
+/** Trajan's Bridge, in Serbia and Romania. */
+const TRAJANS_BRIDGE = 'Q849786';
+
+describe('the countries a run reads (#2135)', () => {
+  beforeEach(resetOrchestratorMocks);
+  afterEach(restoreOrchestratorTimers);
+
+  it('reads them once, by each item\'s item, and hands every item the map by the item\'s id', async () => {
+    vi.mocked(fetchItemCountries).mockResolvedValue(new Map([[TRAJANS_BRIDGE, ['ROU', 'SRB']], ['Q900000051', null]]));
+    const processItem = vi.fn().mockResolvedValue(processed('updated'));
+    await orchestrateSync(makeConfig({
+      processItem, countriesItem: (item) => (item.id === '1' ? TRAJANS_BRIDGE : 'Q900000051'),
+    }), 1);
+    expect(wikidataRunDoor).toHaveBeenCalledTimes(1);
+    expect(fetchItemCountries).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(fetchItemCountries).mock.calls[0][1]).toEqual([TRAJANS_BRIDGE, 'Q900000051']);
+    const contexts = processItem.mock.calls.map((call) => call[2] as SyncRunContext);
+    expect(contexts.map((context) => [context.countries?.get('1'), context.countries?.get('2')]))
+      .toEqual([[['ROU', 'SRB'], null], [['ROU', 'SRB'], null]]);
+  });
+
+  it('hands no entry for an item the door read nothing of, so its record keeps what it holds', async () => {
+    vi.mocked(fetchItemCountries).mockResolvedValue(new Map([[TRAJANS_BRIDGE, ['ROU', 'SRB']]]));
+    const processItem = vi.fn().mockResolvedValue(processed('updated'));
+    await orchestrateSync(makeConfig({ processItem, countriesItem: (item) => (item.id === '1' ? TRAJANS_BRIDGE : 'Q900000052') }), 1);
+    expect((processItem.mock.calls[0][2] as SyncRunContext).countries?.has('2')).toBe(false);
+  });
+
+  it('reads none for a source that names no item, or in a preview', async () => {
+    await orchestrateSync(makeConfig(), 1);
+    await orchestrateSync(makeConfig({ countriesItem: () => TRAJANS_BRIDGE }), 1, { dryRun: true });
+    expect(fetchItemCountries).not.toHaveBeenCalled();
+  });
+
+  it('goes on with no countries where the door does not answer', async () => {
+    vi.mocked(fetchItemCountries).mockRejectedValue(new Error('query service unavailable'));
+    const processItem = vi.fn().mockResolvedValue(processed('unchanged'));
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    await orchestrateSync(makeConfig({ processItem, countriesItem: () => TRAJANS_BRIDGE }), 1);
+    quiet.mockRestore();
+    expect(processItem).toHaveBeenCalledTimes(2);
+    expect((processItem.mock.calls[0][2] as SyncRunContext).countries?.size).toBe(0);
   });
 });

@@ -18,6 +18,7 @@
 
 import type { Pool, PoolClient } from 'pg';
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
+import { alpha2OfGadmCountry, gadmCountriesOfAlpha2 } from '../sync/sourceCountries.js';
 
 /** The World Heritage source, as seeded. */
 const UNESCO_SOURCE_ID = 1;
@@ -32,16 +33,18 @@ export interface WorldHeritageProperty {
 }
 
 /**
- * The properties in any of `countries` (ISO 3166-1 alpha-2 codes, as the
- * property's World Heritage record holds its states parties, ADR-0232
- * decision 5) or with any of `ids`, each with its components, in UNESCO's order.
+ * The properties in any of `countries` (ISO 3166-1 alpha-2 codes, as a survey
+ * names a country, against the states parties the property's World Heritage
+ * record keeps as GADM's codes, `reported_countries`, ADR-0232 decision 5) or
+ * with any of `ids`, each with its components, in UNESCO's order, and its
+ * countries named in alpha-2 again.
  */
 export async function worldHeritageReading(
   query: Pick<Pool | PoolClient, 'query'>,
   { countries = [], ids = [] }: { countries?: readonly string[]; ids?: readonly string[] },
 ): Promise<WorldHeritageProperty[]> {
   const result = await query.query<{ id: string; name: string; countries: string[] | null; components: Array<{ ref: string; name: string | null }> | null }>(
-    `SELECT m.external_id AS id, e.name, i.states_parties::text[] AS countries,
+    `SELECT m.external_id AS id, e.name, m.reported_countries::text[] AS countries,
             (SELECT json_agg(json_build_object('ref', c.ref, 'name', c.name) ORDER BY c.ref)
                FROM (SELECT rec.external_id AS ref,
                             CASE WHEN rec.experience_id = rec.whole_id THEN rec.reported_name ELSE part.name END AS name
@@ -50,13 +53,12 @@ export async function worldHeritageReading(
                       WHERE rec.whole_id = e.id AND ${componentRecordSql('rec')} AND rec.missing_since IS NULL) c) AS components
        FROM ${MEMBERSHIPS} m
        JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
-       LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id
       WHERE m.source_id = $1 AND m.missing_since IS NULL
-        AND (i.states_parties::text[] && $2::text[] OR m.external_id = ANY($3::text[]))
+        AND (m.reported_countries::text[] && $2::text[] OR m.external_id = ANY($3::text[]))
       ORDER BY (substring(m.external_id from '^[0-9]+'))::int, m.external_id`,
-    [UNESCO_SOURCE_ID, countries.map(code => code.toUpperCase()), [...ids]],
+    [UNESCO_SOURCE_ID, gadmCountriesOfAlpha2(countries) ?? [], [...ids]],
   );
   return result.rows.map(row => ({
-    id: row.id, name: row.name, countries: row.countries ?? [], components: row.components ?? [],
+    id: row.id, name: row.name, countries: (row.countries ?? []).map(code => alpha2OfGadmCountry(code) ?? code), components: row.components ?? [],
   }));
 }

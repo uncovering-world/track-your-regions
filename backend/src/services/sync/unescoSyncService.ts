@@ -45,7 +45,8 @@ import type { UpsertOptions } from './experienceUpsert.js';
 import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
 import { writeHeldHistory } from './heldHistory.js';
 import { historyOfSite, readHeritageStatements, type HeritageStatements } from './heritageStatements.js';
-import { heritageReadingOf } from './unescoHeritage.js';
+import { heritageReadingOf, statesPartiesOf } from './unescoHeritage.js';
+import { gadmCountriesOfAlpha2 } from './sourceCountries.js';
 import type {
   SyncProgress,
   UnescoApiRecord,
@@ -534,6 +535,8 @@ export function transformRecord(
     itemPictures: facts.picture?.itemPictures ?? [],
     readFrom: readingsOf(facts),
     metadata,
+    // The states parties the list names, as the record's view of where the site is (#2135).
+    reportedCountries: gadmCountriesOfAlpha2(statesPartiesOf(record)),
     locations,
   };
 }
@@ -564,6 +567,7 @@ async function upsertExperience(
     metadata: exp.metadata,
     readFrom: exp.readFrom,
     wikidataItems,
+    reportedCountries: exp.reportedCountries,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
   // A preview writes nothing downstream either: lines would belong to a row
