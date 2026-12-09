@@ -18,7 +18,11 @@ const poolQuery = vi.fn();
 
 vi.mock('../../db/index.js', () => ({ pool: { query: (...args: unknown[]) => poolQuery(...args) } }));
 vi.mock('../../services/ai/chatCompletion.js', () => ({ chatCompletion: (...args: unknown[]) => chatCompletion(...args) }));
-vi.mock('../../services/ai/openaiShared.js', () => ({ getOpenAIClient: () => ({}), isOpenAIAvailable: () => true }));
+vi.mock('../../services/ai/openaiShared.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../services/ai/openaiShared.js')>(),
+  getOpenAIClient: () => ({}),
+  isOpenAIAvailable: () => true,
+}));
 vi.mock('../../services/ai/aiSettingsService.js', () => ({ getModelForFeature: async () => 'gpt-4.1' }));
 vi.mock('../../services/ai/aiUsageLogger.js', () => ({ logAIUsage: () => Promise.resolve() }));
 vi.mock('../../services/ai/learnedRulesService.js', () => ({

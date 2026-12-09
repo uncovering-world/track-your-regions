@@ -425,6 +425,20 @@ export function sanitizePromptData(value: string, maxLength = 300): string {
 }
 
 /**
+ * `sanitizePromptData` for a text whose lines are its structure — a Wikipedia
+ * lead's paragraphs, a Wikivoyage section's lists and template parameters — so
+ * it is quoted between the fence markers as a block. The line feed stays; every
+ * other C0 and C1 control and the fence characters go, so the text can neither
+ * close its fence nor break a line that `\n` does not mark. Whitespace is not
+ * collapsed. Cut to `maxLength` where the call has one.
+ */
+export function sanitizePromptText(value: string, maxLength?: number): string {
+  return value
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F<>]/g, ' ')
+    .slice(0, maxLength);
+}
+
+/**
  * Build the fenced source reference. Returns text for the **user** message —
  * never splice this into a system prompt.
  */

@@ -64,7 +64,7 @@ import type { LeadDedicationReadingsRow } from '../../../db/schema.generated.js'
 import {
   leadDedicationModels, leadInstructions, type DedicationModel, type StructuredQuestion,
 } from '../../ai/leadDedicationModels.js';
-import { sanitizePromptData } from '../../ai/openaiShared.js';
+import { sanitizePromptData, sanitizePromptText } from '../../ai/openaiShared.js';
 import { enwikiTitleOf } from '../wikipediaCategories.js';
 import { articleUrl } from '../subset/values.js';
 import type { CommemorationPlace, CommemorationWiki, PlaceReading, SubjectKind } from './commemorates.js';
@@ -165,9 +165,7 @@ export function dedicationQuestion(name: string, lead: string, titles: readonly 
  */
 export function promptLead(wikitext: string): { text: string; titles: string[]; offered: string[] } {
   const marked = markedLead(wikitext);
-  let text = marked.text
-    .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F<>]/g, ' ')
-    .slice(0, MAX_LEAD_CHARS);
+  let text = sanitizePromptText(marked.text, MAX_LEAD_CHARS);
   const titles: string[] = [];
   const offered: string[] = [];
   for (const title of marked.titles.filter((t) => text.includes(`→${t}⟧`))) {
