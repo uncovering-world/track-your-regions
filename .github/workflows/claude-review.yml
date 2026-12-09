@@ -258,7 +258,8 @@ jobs:
           path="${1:?usage: review-read repos/OWNER/REPO/... [--jq EXPR] [--paginate]}"
           shift
           case "$path" in
-            *..*) refuse "no .. in a path" ;;
+            # A `..` segment, never the `...` of a compare range.
+            ../*|*/../*|*/..|..) refuse "no .. segment in a path" ;;
             "repos/$REPO"|"repos/$REPO/"*|"repos/$REPO?"*) ;;
             *) refuse "only repos/$REPO/... is read" ;;
           esac
@@ -723,6 +724,16 @@ jobs:
 
             Other rules:
             - Only post GitHub comments — don't submit review text as chat messages.
+            - The shell runs only the commands this review is given, one per
+              call: `gh pr view`, `gh pr diff`, `gh pr comment`,
+              `gh issue list`, `review-read` and `review-resolve`, and the
+              action's own `git status`, `git diff` and `git log`. A call
+              that joins commands (`;`, `&&`, a pipe) or redirects output is
+              refused, and so is any other command: `git fetch`, `sed`,
+              `cat`, `wc`, `grep` and `gh api` among them. Read a file, or a long
+              result the session saved to a file, with Read; search with
+              Grep; reach the API with `review-read`; and compare two heads
+              with `review-read repos/<REPO>/compare/<sha>...<head>`.
             - Be terse. Actionable findings only, no narration of what the PR does.
 
           # Grep/Glob/Read come from the action's own base tool set, and the
