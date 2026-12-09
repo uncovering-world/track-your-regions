@@ -14,9 +14,9 @@ meta:
   edition: "2026, resource dated 2026-08-03"
   url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
   last_audit: "2026-12-09"
-  last_update: "2026-12-09, #1059"
+  last_update: "2026-12-09, #2927"
   threat_model: llm-threat-model.md
-  result: "40 rows: 26 pass, 5 partial, 5 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image."
+  result: "40 rows: 26 pass, 6 partial, 4 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial."
 
 # The model calls, grouped where their rows stand or fall together, with the paths each
 # surface is made of.
@@ -60,9 +60,9 @@ items:
   LLM01_prompt_injection:
     desc: "What the model reads cannot change what it is asked to do, or what the code does with its answer"
     S1_openai_admin:
-      status: fail
-      notes: "The fence (UNTRUSTED_DATA_RULE, sanitizePromptData in openaiShared.ts) holds only for the world view's source and description in O2-O4. Live Wikivoyage wikitext, which anyone can edit, goes into the system role unfenced in O8 and O9 (buildAuditPrompt, buildEnrichPrompt in wvImportAIController.ts), and a page's whole Regions wikitext into O15's user prompt unfenced (extractRegionsWithAI) (#2927). On the web-search path the system and user prompts go as one input (callResponsesAPIWithWebSearch) (#2928). The search takes any domain by design: it exists to find a region's sources wherever they are, and what it brings back is held as data, as any other answer is. What an injection can steer is bounded where the answer is held to what was offered: O2's group to the offered names (suggestionOf), O6's division id to the leaf's offered candidates (aiMatchResultsOf), O10's clusters and regions (clusterRegionMatchesOf); and O8/O9's actions wait for the admin's tick."
-      issue: "#2927, #2928"
+      status: partial
+      notes: "The fence (UNTRUSTED_DATA_RULE, sanitizePromptData and sanitizePromptText in openaiShared.ts) holds for the world view's source and description in O2-O4 and for live Wikivoyage wikitext, which anyone can edit: O8 and O9 keep our rules alone in the system role and quote the region, its children and up to 4000 characters of the Regions wikitext in the user prompt, fenced, with the fence characters removed and the lines kept (buildAuditPrompt, buildEnrichPrompt in wvImportChildReviewPrompts.ts), and O15 so quotes the page's title, its whole Regions wikitext and the names read from it (extractRegionsWithAI), with the rule last in its system prompt. What keeps the row partial: on the web-search path the system and user prompts go as one input (callResponsesAPIWithWebSearch), so the rule and the data it fences reach the model in one role (#2928). The search takes any domain by design: it exists to find a region's sources wherever they are, and what it brings back is held as data, as any other answer is. What an injection can steer is bounded where the answer is held to what was offered: O2's group to the offered names (suggestionOf), O6's division id to the leaf's offered candidates (aiMatchResultsOf), O10's clusters and regions (clusterRegionMatchesOf); and O8/O9's actions wait for the admin's tick."
+      issue: "#2928"
     S2_curator_geocode:
       status: pass
       notes: "The prompt holds our instructions and the curator's own description (geocodeDescription); no third-party text enters it, and the answer is a coordinate the curator places by hand (geocodeOf, LocationPicker.tsx)."
