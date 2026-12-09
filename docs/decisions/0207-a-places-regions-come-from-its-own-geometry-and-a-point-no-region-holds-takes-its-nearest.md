@@ -1,8 +1,9 @@
 # ADR-0207: A place's regions come from its own geometry, and a point no region holds takes its nearest
 
 **Date:** 2026-11-15
-**Status:** Accepted — decision 1 narrowed by [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md): on a record that holds no coordinate an outline is tested against its reference point, and a line places a record only when it is the record's own; decisions 1 and 3 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): a place's coordinate is a basis of the one table, which the refresh reads alone
+**Status:** Accepted — decision 1 narrowed by [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md): on a record that holds no coordinate an outline is tested against its reference point, and a line places a record only when it is the record's own; decisions 1 and 3 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): a place's coordinate is a basis of the one table, which the refresh reads alone; decision 1 narrowed by [ADR-0251](0251-a-point-only-place-is-in-every-country-its-sources-agree-on-and-a-minority-share-is-held-to-its-sources.md): above the 1 % floor, a leaf whose country holds less than the most of an outline or a line places the place only where a source names that country, or where its sources name none
 **Issue:** [#2122](https://github.com/uncovering-world/track-your-regions/issues/2122), Epic #2115
+**Built by:** #2135
 **Narrows:** [ADR-0197](0197-a-places-regions-are-one-row-per-region-written-by-one-function-from-the-points-it-shows.md)
 decisions 2 and 3
 

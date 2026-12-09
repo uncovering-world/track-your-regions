@@ -1,9 +1,9 @@
 # ADR-0232: A place holds its ground, each source's geometry is its record's, and the point tables go
 
 **Date:** 2026-12-02
-**Status:** Accepted — decision 2 narrowed by [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md); decision 1 narrowed by [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md): an outline of a hectare or more makes an area, drawn from its first piece's zoom, and a serial object's outline is drawn under its parts; decision 2 narrowed by [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md): a serial site holds no outline, each of its parts holds its own on its record in the site; decision 6 narrowed by [ADR-0246](0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md): a curator's no is the pair's answer *two places* found by `within`, and the area types are named
+**Status:** Accepted — decision 2 narrowed by [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md); decision 1 narrowed by [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md): an outline of a hectare or more makes an area, drawn from its first piece's zoom, and a serial object's outline is drawn under its parts; decision 2 narrowed by [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md): a serial site holds no outline, each of its parts holds its own on its record in the site; decision 6 narrowed by [ADR-0246](0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md): a curator's no is the pair's answer *two places* found by `within`, and the area types are named; decision 5 narrowed by [ADR-0251](0251-a-point-only-place-is-in-every-country-its-sources-agree-on-and-a-minority-share-is-held-to-its-sources.md): the countries a place's sources agree on are an input to the placement its country is read from
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
-**Built by:** #2652, #2126, #2778
+**Built by:** #2652, #2126, #2778, #2939
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decision 5 (no point is written
 invisible: a source's coordinate is its record's, and a change to the coordinate a reader sees is
 held as one of the place's fields, decision 3);
