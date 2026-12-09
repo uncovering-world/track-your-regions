@@ -12,7 +12,9 @@
  * candidate judged, each carrying its share of its call's cost, and the
  * agreement compares each candidate a curator answered with the newest
  * judgement of it as it stood — confirmed against *same*, turned down against
- * *other*; a judgement the client refused compares with nothing. The near
+ * *other*; a judgement the client refused compares with nothing — or, where
+ * there was none, with the hint's reading the card showed in its place, the
+ * newest asked before the answer (#2188). The near
  * places card's: the rows of `experience_merge_suggestions`, one per pair
  * judged, and the agreement compares each pair a curator answered with the
  * newest judgement of it as it stood, in the same three words — *one*, *two*,
@@ -30,7 +32,11 @@
  * `experience_point_hint_suggestions`, one per hint judged, and the agreement
  * compares each component a curator has placed with the newest judgement of each
  * of its hints — a placement within `HINT_TAKEN_M` of the hint against *same*,
- * one elsewhere, the list's point kept included, against *other*. The kind
+ * one elsewhere, the list's point kept included, against *other*; a candidate
+ * hint the component-items card has read is left out, since that reading is
+ * the one the card showed for it, and is compared with the candidate's answer
+ * (#2188). Each reading is counted once among the calls, wherever it was
+ * shown. The kind
  * an arriving place belongs to (#2342): the rows of
  * `experience_kind_suggestions`, one per call, and the agreement compares the
  * place's newest reading with what a curator did after it — a planned kind
@@ -87,10 +93,21 @@ export async function getJevUsage(): Promise<JevUsage> {
                                OR (p.answer = 'refused' AND g.judgement = 'other'))::int AS agreed
       FROM experience_component_item_proposals p
       JOIN LATERAL (
-        SELECT s.judgement
-          FROM experience_component_item_suggestions s
-         WHERE s.record_id = p.record_id AND s.wikidata_item = p.wikidata_item AND s.asked = ${askedSql('p')}
-         ORDER BY s.asked_at DESC, s.id DESC LIMIT 1
+        SELECT r.judgement FROM (
+          (SELECT s.judgement, 1 AS rank
+             FROM experience_component_item_suggestions s
+            WHERE s.record_id = p.record_id AND s.wikidata_item = p.wikidata_item AND s.asked = ${askedSql('p')}
+            ORDER BY s.asked_at DESC, s.id DESC LIMIT 1)
+          UNION ALL
+          -- Where the card had none of its own, it showed the *Where is it?*
+          -- card's reading of the candidate as a hint (candidateReading.ts): the
+          -- newest asked before the answer, since the hint went with the answer.
+          (SELECT s.judgement, 2
+             FROM experience_point_hint_suggestions s
+            WHERE s.record_id = p.record_id AND s.source = 'candidate' AND s.ref = p.wikidata_item
+              AND s.asked_at <= p.answered_at
+            ORDER BY s.asked_at DESC, s.id DESC LIMIT 1)
+        ) r ORDER BY r.rank LIMIT 1
       ) g ON true
      -- A curator's answers only: the catalogue's own acceptance (ADR-0141) is no
      -- curator agreeing with anyone.
@@ -155,6 +172,12 @@ export async function getJevUsage(): Promise<JevUsage> {
            count(*) FILTER (WHERE (g.judgement = 'same') = ST_DWithin(g.hint_location::geography, pl.location::geography, ${HINT_TAKEN_M}))::int AS agreed
       FROM (SELECT DISTINCT ON (s.record_id, s.source, s.ref) s.record_id, s.judgement, s.hint_location
               FROM experience_point_hint_suggestions s
+             -- A candidate the component-items card has read: the *Where is
+             -- it?* card showed that reading in place of its own
+             -- (candidateReading.ts), and it is compared there.
+             WHERE NOT (s.source = 'candidate' AND EXISTS (
+                     SELECT 1 FROM experience_component_item_suggestions c
+                      WHERE c.record_id = s.record_id AND c.wikidata_item = s.ref))
              ORDER BY s.record_id, s.source, s.ref, s.asked_at DESC, s.id DESC) g
       JOIN ${MEMBERSHIPS} rec ON rec.id = g.record_id
       JOIN experiences pl ON pl.id = rec.experience_id

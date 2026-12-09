@@ -4,7 +4,9 @@
  * POST /api/experiences/:id/component-item-suggestions
  *
  * For each open candidate of the components the place answers for, the stored judgement where one was made
- * for the candidate as it stands, or a new one: the candidates not yet judged
+ * for the candidate as it stands — or, where none was, the *Where is it?*
+ * card's of the candidate as a hint, since the two cards read one pair alike
+ * (`candidateReadingSql`, #2188) — or a new one: the candidates not yet judged
  * go to Jev together, in as many calls as its context needs (`callsFor`), a
  * `choice` question per candidate — the item is this component, or another
  * place — and each answer is stored with its confidence
@@ -27,9 +29,8 @@ import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
-import {
-  askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement,
-} from './componentItemSuggestions.js';
+import { candidateReadingSql } from './candidateReading.js';
+import { recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
@@ -109,11 +110,7 @@ async function openCandidates(
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
-                      'stored', (SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
-                                   FROM experience_component_item_suggestions g
-                                  WHERE g.record_id = p.record_id AND g.wikidata_item = p.wikidata_item
-                                    AND g.asked = ${askedSql('p')}
-                                  ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY p.id)
+                      'stored', ${candidateReadingSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
                JOIN experience_component_item_proposals p ON p.record_id = rec.id

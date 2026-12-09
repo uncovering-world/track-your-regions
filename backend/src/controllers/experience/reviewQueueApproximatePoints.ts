@@ -28,6 +28,17 @@ import { approximatePointAskedSql, approximatePointsOpenSql, candidateHintsSql }
 import { namesAskedSql } from '../../services/sync/pointHints.js';
 
 /**
+ * The candidate items that are hints of the component record `rec` of the
+ * place `pl`, as the hint rows of `HINTS`: what the component-items card reads
+ * to find the *Where is it?* card's reading of one of its candidates
+ * (`candidateReading.ts`).
+ */
+export const CANDIDATE_HINTS = `
+  SELECT 'candidate' AS source, p.wikidata_item AS ref, p.item_label AS label, p.item_location AS at,
+         round(ST_Distance(p.item_location::geography, pl.location::geography))::int AS metres, NULL::jsonb AS tags
+    ${candidateHintsSql('p', 'rec', 'pl')}`;
+
+/**
  * Every hint of the component record `rec` of the place `pl`, with its
  * distance from the place and, for an OpenStreetMap object, its tags: what the
  * card lists and what Jev is asked about (`pointHintSuggestionController.ts`).
@@ -35,10 +46,7 @@ import { namesAskedSql } from '../../services/sync/pointHints.js';
 export const HINTS = `
   SELECT h.source, h.ref, h.label, h.location AS at, h.metres, h.tags
     FROM experience_point_hints h WHERE h.record_id = rec.id
-  UNION ALL
-  SELECT 'candidate', p.wikidata_item, p.item_label, p.item_location,
-         round(ST_Distance(p.item_location::geography, pl.location::geography))::int, NULL::jsonb
-    ${candidateHintsSql('p', 'rec', 'pl')}`;
+  UNION ALL ${CANDIDATE_HINTS}`;
 
 /** A component's hints, the component's own reference first, nearest first within each source. */
 const HINTS_OF_RECORD = `(SELECT COALESCE(jsonb_agg(jsonb_build_object(

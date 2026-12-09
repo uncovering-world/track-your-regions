@@ -4,8 +4,10 @@
  * POST /api/experiences/:id/point-hint-suggestions
  *
  * For each hint on the site's *Where is it?* card (`approximate-points`), the
- * stored judgement where one was made for the hint as it stands, or a new one:
- * the hints not yet judged go to Jev together, in as many calls as its
+ * stored judgement where one was made for the hint as it stands — for a
+ * `candidate`, the component-items card's of the same item where it has one,
+ * since the two cards read one pair alike (`hintReadingShownSql`, #2188) — or
+ * a new one: the hints not yet judged go to Jev together, in as many calls as its
  * context needs (`callsFor`), a `choice` question per hint — it is where the component stands, or another place — and each answer is
  * stored with its confidence (`pointHintSuggestions.ts`). A deployment without
  * Jev answers that it has none. The judgement is shown beside the hint and
@@ -28,9 +30,9 @@ import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
+import { hintReadingShownSql } from './candidateReading.js';
 import {
-  hintAskedSql, recordPointHintSuggestions,
-  type HintJudgement, type HintSource, type PointHintSuggestion,
+  recordPointHintSuggestions, type HintJudgement, type HintSource, type PointHintSuggestion,
 } from './pointHintSuggestions.js';
 import { approximatePointAskedSql } from './reviewQueuePredicates.js';
 import { HINTS } from './reviewQueueApproximatePoints.js';
@@ -108,11 +110,7 @@ async function openHints(experienceId: number): Promise<{ name: string; countrie
                       'lat', round(ST_Y(pl.location)::numeric, 5), 'lon', round(ST_X(pl.location)::numeric, 5),
                       'source', h.source, 'ref', h.ref, 'label', h.label, 'metres', h.metres, 'tags', h.tags,
                       'hintLat', round(ST_Y(h.at)::numeric, 5), 'hintLon', round(ST_X(h.at)::numeric, 5),
-                      'stored', (SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
-                                   FROM experience_point_hint_suggestions g
-                                  WHERE g.record_id = rec.id AND g.source = h.source AND g.ref = h.ref
-                                    AND g.asked = ${hintAskedSql('h')}
-                                  ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY rec.id, h.source, h.ref)
+                      'stored', ${hintReadingShownSql('rec', 'h')}) ORDER BY rec.id, h.source, h.ref)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
               CROSS JOIN LATERAL (${HINTS}) h
