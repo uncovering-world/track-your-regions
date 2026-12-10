@@ -14,9 +14,9 @@ meta:
   edition: "2026, resource dated 2026-08-03"
   url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
   last_audit: "2026-12-09"
-  last_update: "2026-12-10, #2929, #2930, #2954"
+  last_update: "2026-12-10, #2929, #2930, #2954, #2955, #2931"
   threat_model: llm-threat-model.md
-  result: "40 rows: 33 pass, 3 partial, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues. Fixed in #2926: the extraction interview's rule is saved only on the admin's approval of its words, its re-extract guidance is labelled as the model's and fenced, and a rule review's replacement text is bounded; with #2928's bounds that moves LLM03 of S1 from fail to pass, and LLM05 of S1 moves from fail to pass. Fixed in #2929: every route that asks a model carries a limiter of its own and the group suggestions' bodies are bounded, which moves LLM06 of S1 and of S2 from fail to partial. Fixed in #2930: every OpenAI and Anthropic call goes through a door that writes its usage row and asks an AI spending limit per day and per month, which an admin sets and none is by default, and a batch or a run stops asking at its first refusal; the AI geocode is capped. With #2929 that moves LLM06 of S2 to pass, and LLM06 of S3 from partial to pass; LLM06 of S4 moved to pass once the limit counted and stopped Jev's calls (#2955). Fixed in #2954: every admin model call sets an output cap, which moves LLM06 of S1 to pass."
+  result: "40 rows: 36 pass, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues. Fixed in #2926: the extraction interview's rule is saved only on the admin's approval of its words, its re-extract guidance is labelled as the model's and fenced, and a rule review's replacement text is bounded; with #2928's bounds that moves LLM03 of S1 from fail to pass, and LLM05 of S1 moves from fail to pass. Fixed in #2929: every route that asks a model carries a limiter of its own and the group suggestions' bodies are bounded, which moves LLM06 of S1 and of S2 from fail to partial. Fixed in #2930: every OpenAI and Anthropic call goes through a door that writes its usage row and asks an AI spending limit per day and per month, which an admin sets and none is by default, and a batch or a run stops asking at its first refusal; the AI geocode is capped. With #2929 that moves LLM06 of S2 to pass, and LLM06 of S3 from partial to pass; LLM06 of S4 moved to pass once the limit counted and stopped Jev's calls (#2955). Fixed in #2954: every admin model call sets an output cap, which moves LLM06 of S1 to pass. Fixed in #2931: a model is chosen only from the pricing table, a setting's key is one of those the code reads, and a selected model OpenAI stops listing is reported rather than replaced, which moves LLM04 of S1, S2 and S3 from partial to pass."
 
 # The model calls, grouped where their rows stand or fall together, with the paths each
 # surface is made of.
@@ -106,17 +106,14 @@ items:
   LLM04_supply_chain:
     desc: "The SDKs and the models a call uses are known, pinned and moved by review"
     S1_openai_admin:
-      status: partial
-      notes: "The openai SDK is pinned by package-lock.json. Which model answers is any id an admin writes (setModel, setWebSearchModel; updateAISetting writes any key and value; O10 takes one from the body), and the selected model switches itself to the newest chat model OpenAI lists when it is not among them (fetchAvailableModelsFromAPI) (#2931). ai_usage_log names the model of each logged call. The price table is refreshed from LiteLLM's published JSON by an admin's click (updatePricingFromRemote) and moves only the cost figures."
-      issue: "#2931"
+      status: pass
+      notes: "The openai SDK is pinned by package-lock.json. Which model answers is one the pricing table names, whoever names it: the editor's two models, each feature's setting and O10's model from the body (requirePricedModel in modelChoice.ts), the web-search model one that can search too. updateAISetting takes a feature's model or the CV pipeline as its key (aiSettingKeyParamSchema, @tyr/shared/aiSettings). A selected model OpenAI stops listing is kept and named in the editor, never replaced (unlistedSelectedModels) (#2931). ai_usage_log names the model of each logged call. The price table is refreshed from LiteLLM's published JSON by an admin's click (updatePricingFromRemote) and moves only the cost figures."
     S2_curator_geocode:
-      status: partial
-      notes: "Answers with the admin-selected model (getModel), any id (#2931)."
-      issue: "#2931"
+      status: pass
+      notes: "Answers with the admin-selected model (getModel), one the pricing table names (#2931)."
     S3_dedication_pair:
-      status: partial
-      notes: "Claude's model is a constant (CLAUDE_LEAD_MODEL); OpenAI's is the lead_dedication setting, any value (#2931). Both SDKs are pinned by package-lock.json, and each kept answer names its model."
-      issue: "#2931"
+      status: pass
+      notes: "Claude's model is a constant (CLAUDE_LEAD_MODEL); OpenAI's is the lead_dedication setting, a model the pricing table names (#2931). Both SDKs are pinned by package-lock.json, and each kept answer names its model."
     S4_jev:
       status: pass
       notes: "No SDK: one fetch to a fixed endpoint (jevClient.ts ENDPOINT). The model is the alias jev-latest, and every stored answer records the model the service says answered it."
