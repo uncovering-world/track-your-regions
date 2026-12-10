@@ -372,11 +372,13 @@ async function callChatCompletion(
   systemPrompt: string,
   userPrompt: string,
   temperature: number,
+  maxOutputTokens: number,
   topP?: number,
 ): Promise<RawModelResult> {
   const options: Parameters<typeof chatCompletion>[1] = {
     model,
     temperature,
+    max_completion_tokens: maxOutputTokens,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
@@ -409,6 +411,8 @@ export async function invokeModel(
     useWebSearch: boolean;
     modelToUse: string;
     temperature: number;
+    /** The most the chat call may answer (`ADMIN_OUTPUT_CAPS`); the web search has its own. */
+    maxOutputTokens: number;
     topP?: number;
   },
 ): Promise<RawModelResult> {
@@ -430,6 +434,7 @@ export async function invokeModel(
       systemPrompt,
       userPrompt,
       options.temperature,
+      options.maxOutputTokens,
       options.topP,
     );
   }

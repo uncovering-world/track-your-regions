@@ -12,6 +12,7 @@ import { chatCompletion } from './chatCompletion.js';
 import { calculateCost } from './pricingService.js';
 import { logAIUsage } from './aiUsageLogger.js';
 import { getOpenAIClient } from './openaiShared.js';
+import { ADMIN_OUTPUT_CAPS } from './outputCaps.js';
 
 const REVIEW_SYSTEM = `You review a set of learned rules used in AI prompts for a Wikivoyage region extraction system.
 
@@ -143,6 +144,7 @@ Important: Only suggest changes to LEARNED rules (#${firstLearnedSeq}+). If a le
   const response = await chatCompletion(openai, {
     model,
     temperature: 0.1,
+    max_completion_tokens: ADMIN_OUTPUT_CAPS.ruleReview,
     messages: [
       { role: 'system', content: REVIEW_SYSTEM },
       { role: 'user', content: userContent },
