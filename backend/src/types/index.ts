@@ -13,6 +13,7 @@ import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
 import { CONTENT_KINDS } from '../services/sync/types.js';
 import { foldLabel, tidyLabel } from '@tyr/shared/labels';
 import { SPENDING_LIMIT_MAX_USD } from '@tyr/shared/spendingLimits';
+import { CV_PIPELINE_SETTING, MODEL_SETTING_KEYS } from '@tyr/shared/aiSettings';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { admissionWhyBodySchema } from './admissionWhyBody.js';
@@ -1533,10 +1534,8 @@ export const setModelBodySchema = z.object({
   modelId: z.string().min(1).max(255),
 });
 
-/** `PUT /api/admin/ai/settings/:key` — the key is the row's primary key. */
-export const aiSettingKeyParamSchema = z.object({
-  key: z.string().trim().min(1).max(COLUMN_WIDTHS.ai_settings.key),
-});
+/** `PUT /api/admin/ai/settings/:key`: a feature's model, or the CV pipeline (#2931). */
+export const aiSettingKeyParamSchema = z.object({ key: z.enum([...MODEL_SETTING_KEYS, CV_PIPELINE_SETTING]) });
 
 export const aiSettingValueBodySchema = z.object({
   value: z.string().trim().min(1).max(2000),

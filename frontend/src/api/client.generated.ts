@@ -2757,7 +2757,7 @@ export interface RegionExperienceCount {
 export type RegionExperienceCounts = RegionExperienceCount[];
 
 /**
- * A chat model the configured API key can use.
+ * A chat model the configured API key can use and the pricing table names, so the spending limit counts it at its price.
  */
 export interface AIModel {
   /** The provider's model id, which is what a model is chosen by. */
@@ -2783,6 +2783,8 @@ export interface AIStatus {
   availableModels: AIModel[];
   /** The models that can search the web. */
   webSearchModels: AIModel[];
+  /** The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931). */
+  unlistedModels: string[];
 }
 
 /**
@@ -2796,6 +2798,8 @@ export interface AIModels {
   availableModels: AIModel[];
   /** The models that can search the web. */
   webSearchModels: AIModel[];
+  /** The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931). */
+  unlistedModels: string[];
 }
 
 export interface SetModelBody {

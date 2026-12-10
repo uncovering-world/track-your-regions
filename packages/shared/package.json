@@ -35,6 +35,7 @@
     "./reviewQueue": "./src/reviewQueue.ts",
     "./runStatuses": "./src/runStatuses.ts",
     "./spendingLimits": "./src/spendingLimits.ts",
+    "./aiSettings": "./src/aiSettings.ts",
     "./textCredits": "./src/textCredits.ts",
     "./viewCredits": "./src/viewCredits.ts",
     "./visits": "./src/visits.ts"

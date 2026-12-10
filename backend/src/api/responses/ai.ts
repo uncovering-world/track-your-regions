@@ -28,7 +28,7 @@ export const AIModel = z.strictObject({
   id: z.string().describe('The provider\'s model id, which is what a model is chosen by.'),
   name: z.string().describe('The name to list it under, which is its id.'),
   description: z.string().describe('The date the provider published it, as the server\'s locale writes it.'),
-}).describe('A chat model the configured API key can use.');
+}).describe('A chat model the configured API key can use and the pricing table names, so the spending limit counts it at its price.');
 export type AIModel = z.infer<typeof AIModel>;
 
 const modelChoice = {
@@ -36,6 +36,7 @@ const modelChoice = {
   webSearchModel: z.string().describe('The model id a request with web search uses.'),
   availableModels: z.array(AIModel),
   webSearchModels: z.array(AIModel).describe('The models that can search the web.'),
+  unlistedModels: z.array(z.string()).describe('The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931).'),
 };
 
 export const AIModels = z.strictObject(modelChoice)

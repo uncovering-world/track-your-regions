@@ -45,7 +45,7 @@ describe('reading a setting', () => {
 
   it('falls back to the per-feature default, then the global one', async () => {
     expect(await service.getModelForFeature('cv_cluster_match')).toBe('o4-mini');
-    expect(await service.getModelForFeature('never_configured')).toBe('gpt-4.1-mini');
+    expect(await service.getModelForFeature('rule_review')).toBe('gpt-4.1-mini');
     expect(await service.getSetting('absent')).toBeUndefined();
   });
 
