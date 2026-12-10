@@ -39,7 +39,7 @@ import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
 
-type Pair = NonNullable<ReviewQueueItem['merge_pairs']>[number];
+type Pair = NonNullable<ReviewQueueItem['merge_group']>['pairs'][number];
 type Shared = NonNullable<Pair['sharedItem']>;
 type Part = Shared['parts'][number];
 type Picked = AnswerMergeProposalsBody['answers'][number]['answer'];
