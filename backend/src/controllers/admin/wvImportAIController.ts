@@ -38,6 +38,7 @@ import { getModelForFeature } from '../../services/ai/aiSettingsService.js';
 import { calculateCost } from '../../services/ai/pricingService.js';
 import { chatCompletion } from '../../services/ai/chatCompletion.js';
 import { logAIUsage } from '../../services/ai/aiUsageLogger.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { WikivoyageFetcher } from '../../services/wikivoyageExtract/fetcher.js';
 import { findRegionsSection } from '../../services/wikivoyageExtract/parser.js';
 import type { WikiSection } from '../../services/wikivoyageExtract/types.js';
@@ -344,6 +345,7 @@ export async function aiMatchOneRegion(
       cost: result.cost,
     };
   } catch (err) {
+    if (err instanceof AISpendingLimitReached) throw err;
     console.error(`[WV Import] AI match one failed:`, err);
     throw failure('AI matching failed', 500);
   }
@@ -599,21 +601,28 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
 
   const auditTokensIn = auditResponse.usage?.prompt_tokens ?? 0;
   const auditTokensOut = auditResponse.usage?.completion_tokens ?? 0;
+  const auditCost = calculateCost(auditTokensIn, auditTokensOut, model);
 
   // Parse audit response
   const auditContent = auditResponse.choices[0]?.message?.content ?? '';
-  let audit: ReturnType<typeof auditOf>;
+  let audit: ReturnType<typeof auditOf> | null;
   try {
     audit = auditOf(parseFencedJson<unknown>(auditContent));
   } catch {
-    const auditCost = calculateCost(auditTokensIn, auditTokensOut, model);
-    logAIUsage({
-      feature: 'review_children',
-      model, apiCalls: 1,
-      promptTokens: auditTokensIn, completionTokens: auditTokensOut,
-      totalCost: auditCost.totalCost, durationMs: Date.now() - startTime,
-      description: `Review children for "${regionName}" (region ${regionId}) — parse error`,
-    }).catch((err) => console.warn('[AI Usage] Failed to log:', err));
+    audit = null;
+  }
+
+  // The audit is paid for now: logged before the enrichment asks, so the
+  // limit's check reads it and a refused or failed enrichment leaves it counted.
+  await logAIUsage({
+    feature: 'review_children',
+    model, apiCalls: 1,
+    promptTokens: auditTokensIn, completionTokens: auditTokensOut,
+    totalCost: auditCost.totalCost, durationMs: Date.now() - startTime,
+    description: `Review children for "${regionName}" (region ${regionId}) — audit${audit ? '' : ', parse error'}`,
+  }).catch((err) => console.warn('[AI Usage] Failed to log:', err));
+
+  if (!audit) {
     return {
       actions: [],
       analysis: auditContent || 'AI response could not be parsed.',
@@ -626,14 +635,6 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
   const enrichTargets = collectEnrichTargets(actions, childrenNeedingEnrichment);
 
   if (enrichTargets.length === 0) {
-    const auditCost = calculateCost(auditTokensIn, auditTokensOut, model);
-    logAIUsage({
-      feature: 'review_children',
-      model, apiCalls: 1,
-      promptTokens: auditTokensIn, completionTokens: auditTokensOut,
-      totalCost: auditCost.totalCost, durationMs: Date.now() - startTime,
-      description: `Review children for "${regionName}" (region ${regionId}) — no enrichable actions`,
-    }).catch((err) => console.warn('[AI Usage] Failed to log:', err));
     return {
       actions: actions.map(a => ({ ...a, sourceUrl: null, sourceExternalId: null, verified: false })),
       analysis: audit.analysis,
@@ -643,6 +644,7 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
 
   // 5. AI Call 2 — Enrichment
   const enrichPrompt = buildEnrichPrompt(enrichTargets, wikitext);
+  const enrichStart = Date.now();
 
   const enrichResponse = await chatCompletion(client, {
     model,
@@ -671,14 +673,12 @@ async function reviewRegionChildren(worldViewId: number, regionId: number): Prom
   const totalTokensIn = auditTokensIn + enrichTokensIn;
   const totalTokensOut = auditTokensOut + enrichTokensOut;
   const totalCost = calculateCost(totalTokensIn, totalTokensOut, model);
-  const durationMs = Date.now() - startTime;
-
   logAIUsage({
     feature: 'review_children',
-    model, apiCalls: 2,
-    promptTokens: totalTokensIn, completionTokens: totalTokensOut,
-    totalCost: totalCost.totalCost, durationMs,
-    description: `Review children for "${regionName}" (region ${regionId}) in wv ${worldViewId} — ${actions.length} actions`,
+    model, apiCalls: 1,
+    promptTokens: enrichTokensIn, completionTokens: enrichTokensOut,
+    totalCost: calculateCost(enrichTokensIn, enrichTokensOut, model).totalCost, durationMs: Date.now() - enrichStart,
+    description: `Review children for "${regionName}" (region ${regionId}) in wv ${worldViewId} — enrichment, ${actions.length} actions`,
   }).catch((err) => console.warn('[AI Usage] Failed to log:', err));
 
   const enrichedActions = buildEnrichedActions(actions, enrichMap, verifiedPages);
@@ -830,6 +830,7 @@ Match each cluster to the best Wikivoyage region name, or null if no match.`;
       stats: { model, promptTokens, completionTokens, cost: costResult.totalCost, durationMs },
     };
   } catch (err) {
+    if (err instanceof AISpendingLimitReached) throw err;
     console.error('[AI Suggest Clusters] Error:', err);
     throw failure('AI suggestion failed', 500);
   }

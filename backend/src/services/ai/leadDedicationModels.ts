@@ -19,7 +19,10 @@
  * Each model counts its calls and tokens, and the pass logs them once per
  * model to the AI usage log (`logUsage`), priced by `pricingService` for
  * OpenAI's model and by `CLAUDE_USD_PER_MILLION_TOKENS` for Claude's, which
- * that service's OpenAI price list does not hold.
+ * that service's OpenAI price list does not hold. A pass logs as it goes, every
+ * `LOG_EVERY_CALLS` calls of a model, so the AI spending limit sees what a
+ * long pass has spent; both models are refused once it is reached, Claude's
+ * here and OpenAI's in `chatCompletion` (#2930).
  */
 
 import Anthropic from '@anthropic-ai/sdk';
@@ -29,6 +32,7 @@ import { logAIUsage } from './aiUsageLogger.js';
 import { chatCompletion, DEFAULT_AI_TIMEOUT_MS } from './chatCompletion.js';
 import { getOpenAIClient, UNTRUSTED_DATA_RULE } from './openaiShared.js';
 import { calculateCost } from './pricingService.js';
+import { assertWithinSpendingLimit } from './spendingLimit.js';
 
 /** The feature the OpenAI model is configured and its usage logged under. */
 export const LEAD_DEDICATION_FEATURE = 'lead_dedication';
@@ -45,6 +49,14 @@ export const CLAUDE_USD_PER_MILLION_TOKENS = { input: 0.1, output: 0.5 } as cons
  * reasoning, so a lead's answer is never cut short at this.
  */
 const MAX_OUTPUT_TOKENS = 8000;
+
+/**
+ * How many calls a model's tally holds before it is logged during a pass: the
+ * spending limit reads only what is logged, and at about a tenth of a cent a
+ * call (the first sync's estimate on the AI Settings page) this keeps what a
+ * pass may spend past it to a few cents a model.
+ */
+export const LOG_EVERY_CALLS = 50;
 
 /**
  * What the models are told, as #2472 measured it, with the question asking
@@ -100,6 +112,9 @@ export interface DedicationModel {
   logUsage(description: string): Promise<void>;
 }
 
+/** What a model's calls cost, in US dollars, from their tokens. */
+type Cost = (prompt: number, completion: number) => number;
+
 /** A model's tally of calls and tokens since its usage was last logged. */
 class Tally {
   calls = 0;
@@ -113,7 +128,7 @@ class Tally {
   }
 
   /** Logs the tally under `model`, priced by `cost`, and starts it again. */
-  async log(model: string, description: string, cost: (prompt: number, completion: number) => number): Promise<void> {
+  async log(model: string, description: string, cost: Cost): Promise<void> {
     if (!this.calls) return;
     const { calls, promptTokens, completionTokens } = this;
     this.calls = 0;
@@ -122,8 +137,25 @@ class Tally {
     await logAIUsage({
       feature: LEAD_DEDICATION_FEATURE, model, description, apiCalls: calls, promptTokens, completionTokens,
       totalCost: cost(promptTokens, completionTokens),
-    }).catch((error: unknown) => console.warn(`[Lead dedication] usage of ${model} not logged: ${error instanceof Error ? error.message : String(error)}`));
+    }).catch((error: unknown) => {
+      // Kept for the next log to carry: the calls were paid for, and the
+      // calls that ended while the write was failing are already counted.
+      this.calls += calls;
+      this.promptTokens += promptTokens;
+      this.completionTokens += completionTokens;
+      console.warn(`[Lead dedication] usage of ${model} not logged yet: ${error instanceof Error ? error.message : String(error)}`);
+    });
   }
+}
+
+const claudeCost: Cost = (prompt, completion) =>
+  (prompt * CLAUDE_USD_PER_MILLION_TOKENS.input + completion * CLAUDE_USD_PER_MILLION_TOKENS.output) / 1_000_000;
+
+const openaiCost = (model: string): Cost => (prompt, completion) => calculateCost(prompt, completion, model).totalCost;
+
+/** Logs a tally that has reached `LOG_EVERY_CALLS` calls, so a long pass's spend is seen while it runs. */
+async function logEvery(tally: Tally, model: string, cost: Cost): Promise<void> {
+  if (tally.calls >= LOG_EVERY_CALLS) await tally.log(model, `Dedications read from leads, ${tally.calls} calls of a pass in progress`, cost);
 }
 
 /** The JSON a model wrote, or null where it is none. */
@@ -142,6 +174,7 @@ export function claudeModel(client: Anthropic): DedicationModel {
   return {
     model: CLAUDE_LEAD_MODEL,
     async ask({ system, user, schema }) {
+      await assertWithinSpendingLimit();
       const message = await client.messages.create({
         model: CLAUDE_LEAD_MODEL,
         max_tokens: MAX_OUTPUT_TOKENS,
@@ -150,12 +183,12 @@ export function claudeModel(client: Anthropic): DedicationModel {
         output_config: { format: { type: 'json_schema', schema } },
       });
       tally.add(message.usage.input_tokens, message.usage.output_tokens);
+      await logEvery(tally, CLAUDE_LEAD_MODEL, claudeCost);
       // A refusal or an answer cut at the limit holds no JSON to read.
       if (message.stop_reason !== 'end_turn') return null;
       return parsed(message.content.find((block): block is Anthropic.TextBlock => block.type === 'text')?.text);
     },
-    logUsage: (description) => tally.log(CLAUDE_LEAD_MODEL, description, (prompt, completion) =>
-      (prompt * CLAUDE_USD_PER_MILLION_TOKENS.input + completion * CLAUDE_USD_PER_MILLION_TOKENS.output) / 1_000_000),
+    logUsage: (description) => tally.log(CLAUDE_LEAD_MODEL, description, claudeCost),
   };
 }
 
@@ -172,10 +205,11 @@ export function openaiModel(client: OpenAI, model: string): DedicationModel {
         max_completion_tokens: MAX_OUTPUT_TOKENS,
       });
       tally.add(response.usage?.prompt_tokens ?? 0, response.usage?.completion_tokens ?? 0);
+      await logEvery(tally, model, openaiCost(model));
       const choice = response.choices[0];
       return choice?.finish_reason === 'stop' ? parsed(choice.message.content) : null;
     },
-    logUsage: (description) => tally.log(model, description, (prompt, completion) => calculateCost(prompt, completion, model).totalCost),
+    logUsage: (description) => tally.log(model, description, openaiCost(model)),
   };
 }
 

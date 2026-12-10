@@ -17,7 +17,7 @@ import {
   UserSearchResults, WikidataCache, WikidataCacheCleared, WikidataCacheTtlSet,
 } from '../api/responses/admin.js';
 import {
-  AISettings, AISettingSaved, AIUsageSummary, HierarchyReviewResult, LearnedRule, LearnedRuleDeleted, LearnedRules,
+  AISettings, AISettingSaved, AISpendingLimits, AIUsageSummary, HierarchyReviewResult, LearnedRule, LearnedRuleDeleted, LearnedRules,
   PricingUpdated, ReviewSuggestionApplied, RuleReviewResult,
 } from '../api/responses/adminAi.js';
 import { DataAssertion, DataAssertionReport } from '../api/responses/dataAssertions.js';
@@ -42,13 +42,13 @@ import { getCuratorActivity, getCurationActivity } from '../controllers/admin/cu
 import { searchUsers } from '../controllers/admin/userSearchController.js';
 import {
   getAISettings, updateAISetting, getAIUsage, updatePricing, getLearnedRules, addLearnedRule, deleteLearnedRule,
-  reviewLearnedRules, applyRuleReviewSuggestion,
+  reviewLearnedRules, applyRuleReviewSuggestion, updateSpendingLimits,
 } from '../controllers/admin/aiController.js';
 import { hierarchyReview } from '../controllers/admin/aiHierarchyReviewController.js';
 import { authenticatedLimiter, expensiveAdminLimiter, modelCallLimiter } from '../middleware/rateLimiter.js';
 import {
   addLearnedRuleBodySchema, adminUserSearchQuerySchema, aiRuleIdParamSchema, aiSettingKeyParamSchema,
-  aiSettingValueBodySchema, applyRuleReviewBodySchema, assignmentIdParamSchema, cacheKindParamSchema,
+  aiSettingValueBodySchema, aiSpendingLimitsBodySchema, applyRuleReviewBodySchema, assignmentIdParamSchema, cacheKindParamSchema,
   cacheTtlBodySchema, clearCacheQuerySchema, createCuratorAssignmentBodySchema, curationGateBodySchema, wikidataReaderBodySchema,
   curationActivityQuerySchema, curatorActivityQuerySchema, dataAssertionAcceptBodySchema, dumpBuildBodySchema, dumpKeyParamSchema, dumpScheduleBodySchema, experienceCountsQuerySchema, hierarchyReviewBodySchema,
   findComponentItemsQuerySchema, logIdParamSchema, regionAssignmentStatusQuerySchema, reorderSourcesBodySchema, sourceIdParamSchema,
@@ -445,6 +445,13 @@ export const adminDeclaredRoutes = [
     summary: 'Summarise AI spending today, this month and overall, by feature and model',
     response: AIUsageSummary,
     handler: getAIUsage,
+  }),
+  defineRoute({
+    ...ADMIN, method: 'put', path: '/ai/spending-limits',
+    summary: 'Set or clear the AI spending limits per day and per month, in US dollars',
+    body: aiSpendingLimitsBodySchema,
+    response: AISpendingLimits,
+    handler: updateSpendingLimits,
   }),
   defineRoute({
     ...ADMIN, method: 'post', path: '/ai/update-pricing',

@@ -16,6 +16,7 @@ import { getModelForFeature } from '../../services/ai/aiSettingsService.js';
 import { calculateCost } from '../../services/ai/pricingService.js';
 import { chatCompletion } from '../../services/ai/chatCompletion.js';
 import { logAIUsage } from '../../services/ai/aiUsageLogger.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { getOpenAIClient, isOpenAIAvailable } from '../../services/ai/openaiShared.js';
 
 // ---------------------------------------------------------------------------
@@ -438,6 +439,12 @@ type ReviewRun = {
   passes: number;
   /** Set where the run's own story differs from the endpoint's default one. */
   usageDescription?: string;
+  /**
+   * The share of the run already written to `ai_usage_log`: a first pass
+   * logged as soon as it answered, so the second pass's spending-limit check
+   * reads it and a refused or failed second pass leaves it counted.
+   */
+  logged?: { promptTokens: number; completionTokens: number; passes: number };
 };
 
 async function runSubtreeReview(
@@ -558,6 +565,7 @@ async function runFullTreeReview(
   model: string,
   worldViewId: number,
 ): Promise<ReviewRun> {
+  const startTime = Date.now();
   // Pass 1: summary -> flagged branches
   const summary = await buildTreeSummary(worldViewId);
   const pass1Response = await chatCompletion(client, {
@@ -595,6 +603,19 @@ async function runFullTreeReview(
     };
   }
 
+  // Pass 1 is paid for now: logged before pass 2 asks, so the limit's check
+  // reads it and a refused or failed pass 2 leaves it counted.
+  await logAIUsage({
+    feature: 'hierarchy_review',
+    model,
+    apiCalls: 1,
+    promptTokens: pass1PromptTokens,
+    completionTokens: pass1CompletionTokens,
+    totalCost: calculateCost(pass1PromptTokens, pass1CompletionTokens, model).totalCost,
+    durationMs: Date.now() - startTime,
+    description: `Full tree review, pass 1 of 2, for world view ${worldViewId}`,
+  });
+
   const pass2 = await runPass2(client, model, worldViewId, flaggedBranches, observations);
   return {
     report: pass2.report,
@@ -602,6 +623,8 @@ async function runFullTreeReview(
     promptTokens: pass1PromptTokens + pass2.promptTokens,
     completionTokens: pass1CompletionTokens + pass2.completionTokens,
     passes: 2,
+    usageDescription: `Full tree review, pass 2 of 2, for world view ${worldViewId}`,
+    logged: { promptTokens: pass1PromptTokens, completionTokens: pass1CompletionTokens, passes: 1 },
   };
 }
 
@@ -628,14 +651,21 @@ export async function hierarchyReview(
 
     const durationMs = Date.now() - startTime;
     const cost = calculateCost(review.promptTokens, review.completionTokens, model);
+    // What the run has not logged itself: the whole of a one-call review, the
+    // second pass of a full one.
+    const unlogged = {
+      promptTokens: review.promptTokens - (review.logged?.promptTokens ?? 0),
+      completionTokens: review.completionTokens - (review.logged?.completionTokens ?? 0),
+      passes: review.passes - (review.logged?.passes ?? 0),
+    };
 
     await logAIUsage({
       feature: 'hierarchy_review',
       model,
-      apiCalls: review.passes,
-      promptTokens: review.promptTokens,
-      completionTokens: review.completionTokens,
-      totalCost: cost.totalCost,
+      apiCalls: unlogged.passes,
+      promptTokens: unlogged.promptTokens,
+      completionTokens: unlogged.completionTokens,
+      totalCost: calculateCost(unlogged.promptTokens, unlogged.completionTokens, model).totalCost,
       durationMs,
       description: review.usageDescription ?? (regionId
         ? `Subtree review for region ${regionId} in world view ${worldViewId}`
@@ -654,7 +684,7 @@ export async function hierarchyReview(
     };
   } catch (err) {
     // A region the subtree review could not find is its own answer, not a failure.
-    if ((err as { statusCode?: unknown }).statusCode === 404) throw err;
+    if ((err as { statusCode?: unknown }).statusCode === 404 || err instanceof AISpendingLimitReached) throw err;
     console.error('[AI Hierarchy Review] Error:', err);
     throw failure('AI hierarchy review failed', 500);
   }

@@ -45,7 +45,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/controllers/admin/dataAssertions/unplacedAssertions.ts': { breaches: 3, slice: '#2447' },
   'src/controllers/admin/dataAssertions/workAssertions.ts': { breaches: 6, slice: '#2447' },
   'src/controllers/admin/syncController.ts': { breaches: 1, slice: '#2447' },
-  'src/controllers/admin/wvImportAIController.ts': { breaches: 3, slice: '#2447' },
+  'src/controllers/admin/wvImportAIController.ts': { breaches: 2, slice: '#2447' },
   'src/controllers/admin/wvImportCoverageController.ts': { breaches: 1, slice: '#2447' },
   'src/controllers/admin/wvImportFlattenController.ts': { breaches: 1, slice: '#2447' },
   'src/controllers/admin/wvImportMatchPipeline.ts': { breaches: 2, slice: '#2447' },

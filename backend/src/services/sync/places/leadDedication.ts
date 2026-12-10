@@ -56,6 +56,10 @@
  * earlier agreed revision gave stands; a split is kept as any answer is, and
  * stands from one pass to the next until the lead changes again. A split
  * English lead is no failure: the lead in the country's language is still read.
+ *
+ * Once the AI spending limit refuses a call (#2930), no lead is asked about
+ * for the rest of the run: each lead still to ask is unread, as a failed
+ * call's is, and the run goes on with what it has.
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
@@ -64,6 +68,7 @@ import type { LeadDedicationReadingsRow } from '../../../db/schema.generated.js'
 import {
   leadDedicationModels, leadInstructions, type DedicationModel, type StructuredQuestion,
 } from '../../ai/leadDedicationModels.js';
+import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { sanitizePromptData, sanitizePromptText } from '../../ai/openaiShared.js';
 import { enwikiTitleOf } from '../wikipediaCategories.js';
 import { articleUrl } from '../subset/values.js';
@@ -261,6 +266,8 @@ export interface LeadDedicationReader {
   models: readonly DedicationModel[];
   store: LeadAnswerStore;
   isCancelled?: () => boolean;
+  /** The spending limit's refusal of a call, once one came: no lead is asked about after it. */
+  refused?: AISpendingLimitReached;
 }
 
 let skipLogged = false;
@@ -289,11 +296,16 @@ interface Asked {
   language: string | null;
 }
 
-/** One model's answer about one lead: the article it names, whether it answered, and whether that answer is about an older revision. */
+/**
+ * One model's answer about one lead: the article it names, whether it
+ * answered, whether that answer is about an older revision, and the spending
+ * limit's refusal where that is why it was not asked.
+ */
 interface ModelAnswer {
   link: string | null;
   read: boolean;
   stale?: true;
+  refused?: AISpendingLimitReached;
 }
 
 /** A kept answer's article, where the lead still links it. */
@@ -324,7 +336,8 @@ async function linkOf(asked: Asked, model: DedicationModel, kept: KeptAnswer | u
     answer = await model.ask(dedicationQuestion(asked.name, asked.text, asked.offered, asked.language));
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
-    return lastAnswer(asked, model, kept, error instanceof Error ? error.message : String(error));
+    const last = lastAnswer(asked, model, kept, error instanceof Error ? error.message : String(error));
+    return error instanceof AISpendingLimitReached ? { ...last, refused: error } : last;
   }
   if (answer === null || !withinShape(answer, asked.offered)) return lastAnswer(asked, model, kept, 'no readable answer');
   const offered = linkNamed(answer, asked.offered);
@@ -338,6 +351,15 @@ interface LeadOutcome {
   link: string | null;
   read: boolean;
   split?: true;
+}
+
+/** Both answers about one lead as one outcome, as `agreedOf` says. */
+function outcomeOf(answers: readonly ModelAnswer[]): LeadOutcome {
+  if (answers.some((answer) => !answer.read)) return { link: null, read: false };
+  const link = agreedLink(answers.map((answer) => answer.link));
+  if (link) return { link, read: true };
+  if (answers.some((answer) => answer.stale)) return { link: null, read: false };
+  return answers.some((answer) => answer.link) ? { link: null, read: true, split: true } : { link: null, read: true };
 }
 
 /**
@@ -358,11 +380,8 @@ async function agreedOf(
       if (result.status === 'rejected') throw result.reason;
       return result.value;
     });
-    if (answers.some((answer) => !answer.read)) return { link: null, read: false };
-    const link = agreedLink(answers.map((answer) => answer.link));
-    if (link) return { link, read: true };
-    if (answers.some((answer) => answer.stale)) return { link: null, read: false };
-    return answers.some((answer) => answer.link) ? { link: null, read: true, split: true } : { link: null, read: true };
+    reader.refused ??= answers.find((answer) => answer.refused)?.refused;
+    return outcomeOf(answers);
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
     console.warn(`[Commemorates] the lead of ${asked.title} (${asked.wiki}) was not read for a dedication: ${error instanceof Error ? error.message : String(error)}`);
@@ -373,7 +392,8 @@ async function agreedOf(
 /**
  * Each lead's agreed article, by title, the titles a failed call left unread
  * and those the models read differently, `CONCURRENT_PLACES` leads at a time;
- * a cancelled run stops asking.
+ * a cancelled run stops asking, and once the spending limit has refused a
+ * call every lead left is unread, unasked.
  */
 async function agreedLinks(
   asked: readonly Asked[], reader: LeadDedicationReader, wiki: string,
@@ -386,6 +406,10 @@ async function agreedLinks(
   const work = async () => {
     while (next < asked.length && !reader.isCancelled?.()) {
       const one = asked[next++];
+      if (reader.refused) {
+        unread.add(one.title);
+        continue;
+      }
       const outcome = await agreedOf(one, reader, kept.get(one.title));
       if (outcome.link) agreed.set(one.title, outcome.link);
       if (!outcome.read) unread.add(one.title);
@@ -396,6 +420,7 @@ async function agreedLinks(
   const settled = await Promise.allSettled(Array.from({ length: Math.min(CONCURRENT_PLACES, asked.length) }, work));
   const failed = settled.find((result): result is PromiseRejectedResult => result.status === 'rejected');
   if (failed) throw failed.reason;
+  if (reader.refused) console.warn(`[Commemorates] ${reader.refused.reached} No more leads are asked about on ${wiki}, and ${unread.size} stay unread`);
   return { agreed, unread, split };
 }
 

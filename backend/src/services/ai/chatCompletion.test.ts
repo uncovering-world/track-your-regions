@@ -1,10 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type OpenAI from 'openai';
+
+// The spending limit reads the settings and the usage log; here it is a switch.
+const { withinLimit } = vi.hoisted(() => ({ withinLimit: vi.fn(async () => {}) }));
+vi.mock('./spendingLimit.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./spendingLimit.js')>(),
+  assertWithinSpendingLimit: () => withinLimit(),
+}));
+
 import {
   chatCompletion,
   ChatCompletionTimeoutError,
   DEFAULT_AI_TIMEOUT_MS,
 } from './chatCompletion.js';
+import { AISpendingLimitReached } from './spendingLimit.js';
 
 type CreateFn = OpenAI['chat']['completions']['create'];
 
@@ -225,5 +234,59 @@ describe('chatCompletion — timeout enforcement (#365)', () => {
     await expect(
       chatCompletion(client, { model: 'gpt-x', messages: [] }),
     ).rejects.toBe(networkErr);
+  });
+});
+
+describe('chatCompletion — the AI spending limit (#2930)', () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+    withinLimit.mockReset();
+  });
+
+  it('asks the limit before every call, and sends the call when it allows it', async () => {
+    withinLimit.mockResolvedValue(undefined);
+    const create = vi.fn().mockResolvedValue(makeResponse('gpt-x'));
+
+    await chatCompletion(makeClient(create as unknown as CreateFn), { model: 'gpt-x', messages: [] });
+    await chatCompletion(makeClient(create as unknown as CreateFn), { model: 'gpt-x', messages: [] });
+
+    expect(withinLimit).toHaveBeenCalledTimes(2);
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+
+  it('sends nothing past the limit, and passes its refusal on as it stands', async () => {
+    const refusal = new AISpendingLimitReached('month');
+    withinLimit.mockRejectedValue(refusal);
+    const create = vi.fn().mockResolvedValue(makeResponse('gpt-x'));
+
+    await expect(chatCompletion(makeClient(create as unknown as CreateFn), { model: 'gpt-x', messages: [] })).rejects.toBe(refusal);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  // The check reads the database; a read that stalls must not keep the call
+  // past its own deadline, and nothing is sent once the deadline has passed.
+  it('holds the check to the call\'s timeout, and sends nothing after it', async () => {
+    withinLimit.mockImplementation(() => new Promise<void>(() => {}));
+    const create = vi.fn().mockResolvedValue(makeResponse('gpt-x'));
+
+    const err = await chatCompletion(makeClient(create as unknown as CreateFn), { model: 'gpt-x', messages: [] }, { timeoutMs: 30 })
+      .catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(ChatCompletionTimeoutError);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('lets the caller cancel a call whose check has not answered', async () => {
+    withinLimit.mockImplementation(() => new Promise<void>(() => {}));
+    const create = vi.fn().mockResolvedValue(makeResponse('gpt-x'));
+    const ctl = new AbortController();
+    setTimeout(() => ctl.abort(new Error('cancelled')), 10);
+
+    const err = await chatCompletion(makeClient(create as unknown as CreateFn), { model: 'gpt-x', messages: [] }, { timeoutMs: 5_000, signal: ctl.signal })
+      .catch((e: unknown) => e);
+
+    expect(err).not.toBeInstanceOf(ChatCompletionTimeoutError);
+    expect((err as Error).message).toBe('cancelled');
+    expect(create).not.toHaveBeenCalled();
   });
 });

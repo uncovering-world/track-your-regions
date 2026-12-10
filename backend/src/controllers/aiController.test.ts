@@ -17,6 +17,7 @@ vi.mock('../services/ai/openaiService.js', () => ({
 import { isOpenAIAvailable, suggestGroupForRegion } from '../services/ai/openaiService.js';
 import { answer, routeAt } from '../api/routeTesting.js';
 import { aiRoutes } from '../routes/aiRoutes.js';
+import { AISpendingLimitReached } from '../services/ai/spendingLimit.js';
 
 const mockedAvailable = isOpenAIAvailable as unknown as ReturnType<typeof vi.fn>;
 const mockedSuggest = suggestGroupForRegion as unknown as ReturnType<typeof vi.fn>;
@@ -63,6 +64,16 @@ describe('asking the model for a group', () => {
     await answer(postSuggestGroup, { body: REQUEST, user: ADMIN }, res);
     expect(res.status).toHaveBeenCalledWith(429);
     expect(res.json).toHaveBeenCalledWith({ error: 'AI quota exceeded', code: 'quota_exceeded' });
+  });
+
+  it('answers the spending limit\'s refusal as a 429 with its own sentence (#2930)', async () => {
+    mockedSuggest.mockRejectedValue(new AISpendingLimitReached('month'));
+    const res = makeRes();
+    await answer(postSuggestGroup, { body: REQUEST, user: ADMIN }, res);
+    expect(res.status).toHaveBeenCalledWith(429);
+    expect(res.json).toHaveBeenCalledWith({
+      error: "This month's AI spending limit is reached. An admin can raise it.", code: 'spending_limit',
+    });
   });
 
   it('answers its own sentence for any other failure, never the SDK text', async () => {

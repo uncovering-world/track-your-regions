@@ -2,7 +2,8 @@
  * AI Usage Logger
  *
  * Logs per-session AI usage to the ai_usage_log table.
- * Provides summary queries for the admin dashboard.
+ * Provides summary queries for the admin dashboard, and the spend so far that
+ * the AI spending limit is held to (`spendingLimit.ts`, #2930).
  */
 
 import type { AIUsageSummary } from '../../api/responses/adminAi.js';
@@ -30,13 +31,32 @@ export async function logAIUsage(entry: {
   return result.rows[0].id as number;
 }
 
+/**
+ * Today and this month, as the usage page and the spending limit both count
+ * them: from midnight and from the first of the month, in the database's time.
+ */
+const TODAY_SQL = 'created_at >= CURRENT_DATE';
+const THIS_MONTH_SQL = "created_at >= date_trunc('month', CURRENT_DATE)";
+
+/** What the logged calls have cost today and this month, in US dollars. */
+export async function getSpendSoFar(): Promise<{ today: number; thisMonth: number }> {
+  const { rows } = await pool.query<{ today: number; this_month: number }>(`
+    SELECT
+      COALESCE(SUM(total_cost) FILTER (WHERE ${TODAY_SQL}), 0)::float AS today,
+      COALESCE(SUM(total_cost), 0)::float AS this_month
+    FROM ai_usage_log
+    WHERE ${THIS_MONTH_SQL}
+  `);
+  return { today: rows[0].today, thisMonth: rows[0].this_month };
+}
+
 /** Get usage summary for the admin dashboard. */
-export async function getUsageSummary(): Promise<AIUsageSummary> {
+export async function getUsageSummary(): Promise<Omit<AIUsageSummary, 'spendingLimits'>> {
   const [totals, grouped] = await Promise.all([
     pool.query(`
       SELECT
-        COALESCE(SUM(CASE WHEN created_at >= CURRENT_DATE THEN total_cost END), 0)::float AS today,
-        COALESCE(SUM(CASE WHEN created_at >= date_trunc('month', CURRENT_DATE) THEN total_cost END), 0)::float AS this_month,
+        COALESCE(SUM(CASE WHEN ${TODAY_SQL} THEN total_cost END), 0)::float AS today,
+        COALESCE(SUM(CASE WHEN ${THIS_MONTH_SQL} THEN total_cost END), 0)::float AS this_month,
         COALESCE(SUM(total_cost), 0)::float AS all_time
       FROM ai_usage_log
     `),

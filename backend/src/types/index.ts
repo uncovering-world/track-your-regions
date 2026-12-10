@@ -1541,6 +1541,15 @@ export const aiSettingValueBodySchema = z.object({
   value: z.string().trim().min(1).max(2000),
 });
 
+/** One AI spending limit in US dollars, or null for none (#2930). */
+const spendingLimitUsd = z.number().nonnegative().max(1_000_000).nullable();
+
+/** `PUT /api/admin/ai/spending-limits` — both ceilings, each set or cleared. */
+export const aiSpendingLimitsBodySchema = z.object({
+  day: spendingLimitUsd,
+  month: spendingLimitUsd,
+});
+
 /** `DELETE /api/admin/ai/rules/:id` — a learned rule's id. */
 export const aiRuleIdParamSchema = z.object({
   id: rowIdSchema,

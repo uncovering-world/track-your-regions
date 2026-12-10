@@ -23,6 +23,7 @@ import { pool } from '../../../db/index.js';
 import type { HeldLines } from '../../../db/subjectWriter.js';
 import { decideSubjects, type SubjectGate, type SubjectReading } from '../subjectWrites.js';
 import { leadInstructions, type DedicationModel } from '../../ai/leadDedicationModels.js';
+import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { UNTRUSTED_DATA_RULE } from '../../ai/openaiShared.js';
 import type { CommemorationWiki, PlaceReading, ResolvedArticle, SubjectKind } from './commemorates.js';
 import {
@@ -349,6 +350,21 @@ describe('reading the dedications of a run', () => {
       expect(inFlight).toBe(2);
     });
     await expect(read({ models: [claude, openai], store: memoryStore(), isCancelled: () => cancelled })).rejects.toThrow('cancelled');
+    for (const m of [claude, openai]) expect(m.logUsage).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks about no lead once the spending limit refuses a call, and leaves every lead left unread (#2930)', async () => {
+    const memorials = Array.from({ length: 10 }, (_, i) => ({ qid: `Q${9_930_000 + i}`, articleUrl: article(`Memorial_${i}`), label: `Memorial ${i}` }));
+    const leads = Object.fromEntries(memorials.map((_, i) => [`Memorial ${i}`, { wikitext: 'A memorial to the Emperor [[Trajan]].', revid: 100 + i }]));
+    const refusal = new AISpendingLimitReached('month');
+    const [claude, openai] = agreeing();
+    for (const m of [claude, openai]) vi.mocked(m.ask).mockRejectedValue(refusal);
+    const reader: LeadDedicationReader = { models: [claude, openai], store: memoryStore() };
+    const unread = await readLeadDedications(memorials, new Map(), { kinds: new Map(), articles: new Map() }, wiki(leads), wikidata(), reader);
+    expect(reader.refused).toBe(refusal);
+    expect(unread.size).toBe(10);
+    // The leads asked about are the four already in flight when the first refusal came, one a worker.
+    for (const m of [claude, openai]) expect(m.ask).toHaveBeenCalledTimes(4);
     for (const m of [claude, openai]) expect(m.logUsage).toHaveBeenCalledTimes(1);
   });
 

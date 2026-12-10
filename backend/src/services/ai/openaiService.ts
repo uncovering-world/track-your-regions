@@ -14,11 +14,13 @@
 
 import { chatCompletion } from './chatCompletion.js';
 import { Confidence, type AIGeocodeResult } from '../../api/responses/ai.js';
+import { logAIUsage } from './aiUsageLogger.js';
 import {
   getOpenAIClient,
   getModel,
   parseJsonResponse,
 } from './openaiShared.js';
+import { calculateCost } from './pricingService.js';
 
 // =============================================================================
 // Re-exports (preserve the public API for all existing callers)
@@ -77,8 +79,17 @@ function geocodeOf(value: unknown, description: string): AIGeocodeResult {
 }
 
 /**
+ * The most a geocode's answer may write, its reasoning included: the answer is
+ * a point, a name and a confidence, a few dozen tokens, and the margin is for a
+ * reasoning model's thinking, so an answer is never cut short at this.
+ */
+const GEOCODE_MAX_OUTPUT_TOKENS = 4000;
+
+/**
  * Use AI to geocode a natural-language place description.
- * Returns coordinates, a resolved name, and a confidence level.
+ * Returns coordinates, a resolved name, and a confidence level. The call is
+ * capped at `GEOCODE_MAX_OUTPUT_TOKENS` and logs its usage under `geocode`,
+ * without the description, which is the curator's own text (#2930).
  */
 export async function geocodeDescription(description: string): Promise<AIGeocodeResult> {
   const openai = getOpenAIClient();
@@ -94,14 +105,25 @@ Respond with valid JSON only, no markdown. Format:
 - "medium" = likely correct but could be ambiguous
 - "low" = best guess, uncertain`;
 
+  const model = getModel();
+  const startedAt = Date.now();
   const response = await chatCompletion(openai, {
-    model: getModel(),
+    model,
     temperature: 0.1,
+    max_completion_tokens: GEOCODE_MAX_OUTPUT_TOKENS,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: `Geocode this place: ${description}` },
     ],
   });
+
+  const promptTokens = response.usage?.prompt_tokens ?? 0;
+  const completionTokens = response.usage?.completion_tokens ?? 0;
+  await logAIUsage({
+    feature: 'geocode', model, description: 'Locate a described place',
+    apiCalls: 1, promptTokens, completionTokens,
+    totalCost: calculateCost(promptTokens, completionTokens, model, false).totalCost, durationMs: Date.now() - startedAt,
+  }).catch((err: unknown) => console.warn('[AI Geocode] Failed to log usage:', err instanceof Error ? err.message : err));
 
   const content = response.choices[0]?.message?.content;
   if (!content) throw new Error('Empty response from OpenAI');

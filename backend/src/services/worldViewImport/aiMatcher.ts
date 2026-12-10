@@ -7,6 +7,9 @@
  * Sends batches of unresolved leaves with their context (name, ancestor path,
  * country, current candidates) to OpenAI. The AI picks the best match or
  * identifies the correct GADM division name when string matching fails.
+ * Each batch's call goes through `chatCompletion` and logs its usage; once the
+ * AI spending limit refuses one, the run stops asking and keeps what the
+ * earlier batches matched (#2930).
  *
  * DB search (trigram) lives in dbSearchMatcher.ts.
  * Geocode matching lives in geocodeMatcher.ts.
@@ -15,8 +18,11 @@
 
 import OpenAI from 'openai';
 import { pool } from '../../db/index.js';
+import { logAIUsage } from '../ai/aiUsageLogger.js';
+import { chatCompletion } from '../ai/chatCompletion.js';
 import { isOpenAIAvailable } from '../ai/openaiService.js';
 import { calculateCost } from '../ai/pricingService.js';
+import { AISpendingLimitReached } from '../ai/spendingLimit.js';
 import type { MatchSuggestion, MatchStatus, AIMatchProgress, AIMatchResult } from './types.js';
 import { tryTrigramMatch } from './dbSearchMatcher.js';
 import { applyAIResults } from './aiMatcherApply.js';
@@ -268,7 +274,16 @@ async function runAIMatching(worldViewId: number, progress: AIMatchProgress): Pr
     const batch = leaves.slice(i, i + BATCH_SIZE);
     progress.statusMessage = `Processing batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(leaves.length / BATCH_SIZE)}...`;
 
-    const results = await processAIBatch(openai, batch, progress);
+    let results: AIMatchResult[];
+    try {
+      results = await processAIBatch(openai, batch, progress);
+    } catch (err) {
+      if (!(err instanceof AISpendingLimitReached)) throw err;
+      progress.status = 'failed';
+      progress.statusMessage = `${err.reached} The model was asked about ${progress.processedLeaves} of ${progress.totalLeaves} leaves, and the rest stay unresolved.`;
+      progress.operation?.finish(progress.statusMessage);
+      return;
+    }
 
     // Apply results
     if (results.length > 0) {
@@ -284,6 +299,11 @@ async function runAIMatching(worldViewId: number, progress: AIMatchProgress): Pr
   progress.operation?.finish(progress.statusMessage);
 }
 
+/**
+ * Asks the model about one batch of leaves and reads its answer. A failed call
+ * or an unreadable answer is no result; a refusal of the spending limit is
+ * thrown, so the caller stops asking.
+ */
 async function processAIBatch(
   openai: OpenAI,
   batch: UnresolvedLeaf[],
@@ -351,27 +371,32 @@ Respond with ONLY a JSON array, no markdown code blocks:
 Use additionalDivisions when a region maps to 2+ GADM divisions (e.g., Donbas → Donetsk + Luhansk oblasts). Leave it as [] for single-division matches.`;
 
   try {
-    const response = await openai.chat.completions.create({
+    const startedAt = Date.now();
+    const response = await chatCompletion(openai, {
       model: MODEL,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
       ],
       temperature: 0.1,
-      max_tokens: 4000,
+      max_completion_tokens: 4000,
     });
+
+    // Track cost: an empty answer was paid for too.
+    const promptTokens = response.usage?.prompt_tokens ?? 0;
+    const completionTokens = response.usage?.completion_tokens ?? 0;
+    const cost = calculateCost(promptTokens, completionTokens, MODEL, false);
+    progress.totalCost += cost.totalCost;
+    await logAIUsage({
+      feature: 'matching', model: MODEL, description: `Match ${batch.length} imported regions to GADM divisions`,
+      apiCalls: 1, promptTokens, completionTokens, totalCost: cost.totalCost, durationMs: Date.now() - startedAt,
+    }).catch((err: unknown) => console.warn('[AI Matcher] Failed to log usage:', err instanceof Error ? err.message : err));
 
     const content = response.choices[0]?.message?.content;
     if (!content) {
       console.warn('[AI Matcher] Empty response from OpenAI');
       return [];
     }
-
-    // Track cost
-    const promptTokens = response.usage?.prompt_tokens ?? 0;
-    const completionTokens = response.usage?.completion_tokens ?? 0;
-    const cost = calculateCost(promptTokens, completionTokens, MODEL, false);
-    progress.totalCost += cost.totalCost;
 
     // Parse JSON response — extract fenced code block if the model wrapped
     // the JSON in ```json ... ```. indexOf+slice (extractFencedJson) rather
@@ -380,6 +405,7 @@ Use additionalDivisions when a region maps to 2+ GADM divisions (e.g., Donbas �
 
     return aiMatchResultsOf(JSON.parse(jsonStr.trim()), batch, includeLowConfidence);
   } catch (err) {
+    if (err instanceof AISpendingLimitReached) throw err;
     console.error('[AI Matcher] API call failed:', err instanceof Error ? err.message : err);
     return [];
   }

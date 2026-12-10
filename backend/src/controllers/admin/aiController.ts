@@ -8,6 +8,7 @@ import type { z } from 'zod/v4';
 import type {
   AISettings,
   AISettingSaved,
+  AISpendingLimits,
   AIUsageSummary,
   LearnedRule,
   LearnedRuleDeleted,
@@ -19,10 +20,11 @@ import type {
 import { failure, notFound } from '../../middleware/errorHandler.js';
 import type {
   addLearnedRuleBodySchema, aiRuleIdParamSchema, aiSettingKeyParamSchema, aiSettingValueBodySchema,
-  applyRuleReviewBodySchema,
+  aiSpendingLimitsBodySchema, applyRuleReviewBodySchema,
 } from '../../types/index.js';
 import { featureDefaultSettings, getAllSettings, updateSetting } from '../../services/ai/aiSettingsService.js';
 import { getUsageSummary } from '../../services/ai/aiUsageLogger.js';
+import { getSpendingLimits, setSpendingLimits } from '../../services/ai/spendingLimit.js';
 import { getAllPricing, updatePricingFromRemote } from '../../services/ai/pricingService.js';
 import { getAllRules, addRule, deleteRule, updateRuleText, deleteRules, PREDEFINED_RULES } from '../../services/ai/learnedRulesService.js';
 import { reviewRules } from '../../services/ai/ruleReviewService.js';
@@ -44,8 +46,18 @@ export async function updateAISetting(
   return { ok: true };
 }
 
+/** What the AI features have cost, with the spending limits the spend is held to (#2930). */
 export async function getAIUsage(): Promise<AIUsageSummary> {
-  return getUsageSummary();
+  const [summary, spendingLimits] = await Promise.all([getUsageSummary(), getSpendingLimits()]);
+  return { ...summary, spendingLimits };
+}
+
+/** Set or clear both AI spending limits, and answer them as they now stand. */
+export async function updateSpendingLimits(
+  { body }: { body: z.output<typeof aiSpendingLimitsBodySchema> },
+): Promise<AISpendingLimits> {
+  await setSpendingLimits(body);
+  return getSpendingLimits();
 }
 
 export async function updatePricing(): Promise<PricingUpdated> {

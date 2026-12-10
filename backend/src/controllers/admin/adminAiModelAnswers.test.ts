@@ -15,6 +15,7 @@ const reviewLearnedRulesRoute = routeAt(adminDeclaredRoutes, '/ai/rules/review',
 
 const chatCompletion = vi.fn();
 const poolQuery = vi.fn();
+const logAIUsage = vi.fn((_entry: unknown) => Promise.resolve());
 
 vi.mock('../../db/index.js', () => ({ pool: { query: (...args: unknown[]) => poolQuery(...args) } }));
 vi.mock('../../services/ai/chatCompletion.js', () => ({ chatCompletion: (...args: unknown[]) => chatCompletion(...args) }));
@@ -24,7 +25,7 @@ vi.mock('../../services/ai/openaiShared.js', async (importOriginal) => ({
   isOpenAIAvailable: () => true,
 }));
 vi.mock('../../services/ai/aiSettingsService.js', () => ({ getModelForFeature: async () => 'gpt-4.1' }));
-vi.mock('../../services/ai/aiUsageLogger.js', () => ({ logAIUsage: () => Promise.resolve() }));
+vi.mock('../../services/ai/aiUsageLogger.js', () => ({ logAIUsage: (entry: unknown) => logAIUsage(entry) }));
 vi.mock('../../services/ai/learnedRulesService.js', () => ({
   PREDEFINED_RULES: [{ code: 'extraction.6', feature: 'extraction', ruleText: 'Cities are always leaf nodes.' }],
   getAllRules: async () => [
@@ -46,6 +47,7 @@ function makeRes() {
 beforeEach(() => {
   chatCompletion.mockReset();
   poolQuery.mockReset();
+  logAIUsage.mockClear();
 });
 
 describe('a rule review', () => {
@@ -106,5 +108,46 @@ describe('a hierarchy review of one branch', () => {
     await answerRoute(hierarchyReviewRoute, { params: { worldViewId: '5' }, body: { regionId: 7001 } } as never, res as never);
 
     expect(res.json.mock.calls[0][0]).toMatchObject({ report: 'The branch looks fine.', actions: [] });
+  });
+});
+
+describe('a hierarchy review of the whole tree', () => {
+  const tree = { rows: [
+    { id: 7001, name: 'Northwestern Russia', depth: 0, parent_id: null, child_count: 1, match_status: 'children_matched' },
+    { id: 7002, name: 'Karelia', depth: 1, parent_id: 7001, child_count: 0, match_status: 'matched' },
+  ] };
+
+  // Pass 1 is paid for once it answers: a second pass that fails, or that the
+  // spending limit refuses, must leave it in ai_usage_log, and the limit's
+  // check before pass 2 must read it.
+  it('logs its first pass before the second asks, so a failed second pass leaves it counted', async () => {
+    poolQuery.mockResolvedValueOnce(tree).mockResolvedValueOnce(tree);
+    modelWrites(JSON.stringify({ flaggedBranches: [{ regionId: 7001, reason: 'Saint Petersburg is missing' }], observations: 'One gap.' }));
+    chatCompletion.mockImplementationOnce(async () => {
+      expect(logAIUsage).toHaveBeenCalledTimes(1);
+      throw new Error('the second pass failed');
+    });
+    const res = makeRes();
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {});
+    await answerRoute(hierarchyReviewRoute, { params: { worldViewId: '5' }, body: {} } as never, res as never);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+
+    expect(logAIUsage).toHaveBeenCalledTimes(1);
+    expect(logAIUsage.mock.calls[0][0]).toMatchObject({ feature: 'hierarchy_review', apiCalls: 1, promptTokens: 900, completionTokens: 120 });
+  });
+
+  it('logs the second pass alone once both answer, so the two rows sum to the run', async () => {
+    poolQuery.mockResolvedValueOnce(tree).mockResolvedValueOnce(tree);
+    modelWrites(JSON.stringify({ flaggedBranches: [{ regionId: 7001, reason: 'Saint Petersburg is missing' }], observations: 'One gap.' }));
+    modelWrites(JSON.stringify({ report: '## Northwestern Russia', actions: [] }));
+    const res = makeRes();
+    await answerRoute(hierarchyReviewRoute, { params: { worldViewId: '5' }, body: {} } as never, res as never);
+
+    expect(logAIUsage.mock.calls.map(([entry]) => (entry as { apiCalls: number; promptTokens: number }))).toEqual([
+      expect.objectContaining({ apiCalls: 1, promptTokens: 900 }),
+      expect.objectContaining({ apiCalls: 1, promptTokens: 900 }),
+    ]);
+    expect(res.json.mock.calls[0][0].stats).toMatchObject({ passes: 2, inputTokens: 1800, outputTokens: 240 });
   });
 });

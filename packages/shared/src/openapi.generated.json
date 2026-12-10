@@ -7512,6 +7512,55 @@
         }
       }
     },
+    "/api/admin/ai/spending-limits": {
+      "put": {
+        "operationId": "putAdminAiSpendingLimits",
+        "summary": "Set or clear the AI spending limits per day and per month, in US dollars",
+        "tags": [
+          "admin"
+        ],
+        "description": "Requires an admin.",
+        "x-access": "admin",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiSpendingLimitsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AISpendingLimits"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/admin/ai/update-pricing": {
       "post": {
         "operationId": "postAdminAiUpdatePricing",
@@ -19341,6 +19390,31 @@
         "additionalProperties": false,
         "description": "The AI settings, and the models they can name."
       },
+      "AISpendingLimits": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "description": "US dollars a day may spend, or null for no limit.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "month": {
+            "description": "US dollars a month may spend, or null for no limit.",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "month"
+        ],
+        "additionalProperties": false,
+        "description": "The AI spending limits: a new OpenAI or Anthropic call is refused once today's or this month's spend reaches its limit."
+      },
       "AIStatus": {
         "type": "object",
         "properties": {
@@ -19448,6 +19522,10 @@
           "allTime": {
             "type": "number"
           },
+          "spendingLimits": {
+            "description": "The limits today's and this month's spend are held to.",
+            "$ref": "#/components/schemas/AISpendingLimits"
+          },
           "byModelFeature": {
             "type": "array",
             "items": {
@@ -19460,6 +19538,7 @@
           "today",
           "thisMonth",
           "allTime",
+          "spendingLimits",
           "byModelFeature"
         ],
         "additionalProperties": false,
@@ -20833,6 +20912,39 @@
         },
         "required": [
           "value"
+        ]
+      },
+      "AiSpendingLimitsBody": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "month"
         ]
       },
       "AnchorPoint": {
