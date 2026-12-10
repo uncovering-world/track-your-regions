@@ -19,7 +19,6 @@ Imported rows land in `administrative_divisions`:
 - `parent_id`
 - `has_children`
 - `gadm_uid`
-- `gadm_country` (§ The country code)
 - `geom` (4326)
 - simplified/display/derived geometry columns maintained by DB functions/triggers
 
@@ -152,37 +151,54 @@ check now asserts against (`docs/tech/data-assertions.md`, boundaries).
 
 ## The country code
 
-Every division from a country's down carries GADM's code for that country (`gadm_country`, #2135):
-`GID_0`, which is the ISO 3166-1 alpha-3 code of every country ISO lists and GADM's own code for a
-unit it files as a country that ISO does not list (`XKO` for Kosovo, `XCA` for the Caspian Sea,
-`XNC` for Northern Cyprus). It is the code a source's countries are kept in
-(`source_records.reported_countries`, `docs/tech/experiences.md`), so the two join with no table of
-countries between, and the code `place_countries()` reads a place's country by.
+No division stores a country (#2135, ADR-0232 decision 5). A country is a row of the registry of
+countries (`countries`, `db/init/13-countries.sql`): an ISO 3166-1 entry keyed by its alpha-2 code
+(`ZM`, `JE`), or a country ISO does not list under a key of its own (`XK` for Kosovo,
+`x-northern-cyprus`), each with its Wikidata item. A region's country is an attribution under a point
+of view (`attributions`), and GADM's reading of its own codes is one point of view, of kind `provider`
+(`points_of_view` row `gadm`). Until the canon brings points of view it is the one reading, and every
+reader passes it as the default (`neutralPovSql` in `backend/src/db/placeRegionNames.ts`: the canon's
+row where there is one, else GADM's). `place_countries()` reads a place's country from the
+attributions of the leaves it is placed in (`docs/tech/experiences.md`).
 
-Which division is the country's is read from each GADM row as the loader reads it (`country_row`
-and `countries_of_divisions` in `db/gadm_countries.py`). The code `GID_0` is the code of the unit
-`NAME_0` names where that differs from the row's `COUNTRY` (Aksai Chin, `Z03`, filed under China),
-and of `COUNTRY` otherwise. On the row's path in the tree that unit's division is the one of its name
-at the same count of namesakes from the top, or the last of them where the load merged a level into
-its namesake. The code is counted from that division down, never above it, and a division where two
-countries' rows still meet carries none. Three cases make a reading by name or by level wrong:
+GADM's loader writes one attribution for every leaf of every base-layer world view, its review open or
+closed (`source_type` `base_layer` or `base_layer_done`)
+(`write_attributions` in `db/init-db.py`, `codes_under` and `leaf_readings` in `db/gadm_countries.py`).
+A leaf reads the `GID_0` of every GADM row under the divisions it holds, so neither a name in the tree
+nor a division above the leaf is read; each code is then read as a registry key:
 
-- **A continent merged with its one country is the country.** Where GADM's continent and country
-  share a name the load merges them (`merge_single_children`), so Australia's root carries `AUS`
-  and the Sydney Tower, placed in New South Wales one level below it, reads Australia. The root
-  Antarctica was not merged, since it holds Heard Island and Bouvet Island too: it carries none, and
-  the Antarctica under it `ATA`.
-- **A state over a territory keeps its own code, and gives the territory none of it.** Europe's
-  United Kingdom carries `GBR` and Jersey under it `JEY`; Asia's China `CHN` and Aksai Chin `Z03`;
-  North America's Denmark, which holds Greenland alone, carries nothing, and Greenland `GRL`.
-- **A country GADM files under two continents** (Turkey, Azerbaijan, Russia) carries its code under
-  each, and `place_countries()` reads it once.
+- **An ISO code reads as its alpha-2 entry.** `GID_0` is the ISO 3166-1 alpha-3 code of every
+  country ISO lists, read through the ISO table: Jersey's `JEY` is `JE`, never the United Kingdom
+  GADM files it under; Greenland's `GRL` is `GL`; the Sydney Tower's New South Wales, under the root
+  where the load merged GADM's continent and country Australia, `AU`; a town of Victoria named
+  Denmark `AU` too.
+- **GADM's own codes read as GADM files each one.** GADM 4.1 gives sixteen units a code ISO does not
+  list. Thirteen are read under the state GADM's own `COUNTRY` or `SOVEREIGN` column names: `Z01`
+  Jammu and Kashmir, `Z04` Kaurik, `Z05` Lapthal, `Z07` Arunachal Pradesh and `Z09` Sang India's;
+  `Z02` Shaksgam Valley, `Z03` Aksai Chin and `Z08` Pa-li-chia-ssu China's; `Z06` Azad Kashmir
+  Pakistan's; `XAD` Akrotiri and Dhekelia the United Kingdom's; `XCL` Clipperton Island France's;
+  `XKO` Kosovo `XK`; `ZNC` Northern Cyprus `x-northern-cyprus`. That is GADM's view, and a party's
+  point of view may read Aksai Chin otherwise.
+- **A unit GADM files as a country with no state behind it has no country, for several holders**
+  (`no_country_basis` `several_holders`): `XCA` the Caspian Sea, whose shores are five states' and
+  which #2938 owns, `XPI` the Paracel Islands and `XSP` the Spratly Islands.
+- **A leaf whose codes read two answers, or a code this table does not hold, reads none**, and the
+  pass prints it: Oceania's Polynesia's France, a leaf over French Polynesia and Wallis and Futuna,
+  and Micronesia's United States, over the Northern Mariana Islands and the United States Minor
+  Outlying Islands. A leaf whose codes read one answer reads it: India's Arunachal Pradesh holds rows
+  of `IND` and of `Z07`.
 
-The load writes the codes as its last step (`write_country_codes` in `db/init-db.py`), on the tree
-the merge left. A database loaded before the code existed gets it from `npm run db:country-codes`,
-which reads the same GeoPackage copy the load does and writes only the codes: the database holds
-each leaf's GADM row id (`gadm_uid`) but not its code, so no migration can derive it. The pass is
-re-runnable, and a run over codes already right writes nothing.
+The pass prints every leaf that reads none, with its reason. Measured on 2026-12-10 on the development
+database's base layer (GADM 4.1, 3,594 leaves), 3,592 leaves read an answer and the two above read none.
+
+The pass runs after the base-layer world view is built (the admin panel's base-layer import), since it
+writes the view's leaves, and again after the view is rebuilt: an attribution goes with its region.
+`npm run db:gadm-attributions` runs it on the active database. It reads the GeoPackage copy the load
+reads (fetched into the dumps directory where it is missing, then held there), since the database
+holds each leaf's GADM row id (`gadm_uid`) but not its code, and no migration can derive it: a
+reading by name fails on Georgia, which GADM holds as a country and as a state of the United States.
+The pass replaces every attribution GADM's point of view held on base-layer views in one transaction,
+so a re-run over a view already answered writes the same rows.
 
 ## Geometry Strategy
 
