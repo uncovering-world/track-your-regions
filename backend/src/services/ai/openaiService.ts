@@ -35,6 +35,7 @@ export {
   getWebSearchModel,
   getWebSearchCapableModels,
   fetchAvailableModelsFromAPI,
+  unlistedSelectedModels,
   type AIModel,
   type TokenUsage,
   type EscalationLevel,

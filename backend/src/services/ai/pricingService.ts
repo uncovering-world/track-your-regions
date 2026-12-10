@@ -119,6 +119,17 @@ export function getModelPricing(modelId: string): ModelPricing | null {
 }
 
 /**
+ * Whether `modelId` is a model the pricing table names as it stands, the ones
+ * the AI Settings page offers. Only such a model may be chosen (#2931): the
+ * lookup's prefix match and its default rate would price any other id, and the
+ * AI spending limit would count it at a guess.
+ */
+export function isPricedModel(modelId: string): boolean {
+  loadPricing();
+  return pricingCache.has(modelId);
+}
+
+/**
  * Calculate cost for given token usage
  * @param webSearchUsed - if true, adds web search tool cost (per search)
  */

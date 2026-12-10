@@ -8,6 +8,7 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { inTransaction, pool } from '../../db/index.js';
 import type { AiSettingsRow } from '../../db/schema.generated.js';
+import type { ModelFeature } from '@tyr/shared/aiSettings';
 
 const CACHE_TTL_MS = 60_000;
 let cache: Map<string, string> | null = null;
@@ -30,7 +31,7 @@ function invalidateCache(): void {
 }
 
 /** Per-feature default models (override the global default). */
-const FEATURE_DEFAULTS: Record<string, string> = {
+const FEATURE_DEFAULTS: Partial<Record<ModelFeature, string>> = {
   cv_cluster_match: 'o4-mini',
   // The OpenAI half of the pair that reads a monument's dedication from its lead (ADR-0201, #2472): the model it was measured with.
   lead_dedication: 'gpt-5-mini',
@@ -42,7 +43,7 @@ export function featureDefaultSettings(): Record<string, string> {
 }
 
 /** Get the model ID configured for a feature. Uses per-feature default, then global default (gpt-4.1-mini). */
-export async function getModelForFeature(feature: string): Promise<string> {
+export async function getModelForFeature(feature: ModelFeature): Promise<string> {
   const settings = await loadCache();
   return settings.get(`model.${feature}`) ?? FEATURE_DEFAULTS[feature] ?? 'gpt-4.1-mini';
 }

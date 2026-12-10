@@ -5732,7 +5732,7 @@ CREATE TABLE IF NOT EXISTS workbench.ai_settings (
 );
 
 COMMENT ON TABLE workbench.ai_settings IS 'Admin-configurable AI settings: model selections, feature toggles, etc.';
-COMMENT ON COLUMN workbench.ai_settings.key IS 'Setting key, e.g. model.matching, cv_pipeline_implementation';
+COMMENT ON COLUMN workbench.ai_settings.key IS 'Setting key, e.g. model.extraction, cv_pipeline_implementation';
 
 -- =============================================================================
 -- AI Usage Logging
