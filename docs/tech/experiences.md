@@ -9178,7 +9178,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/component-item-suggestions` | Jev's judgement of the site's open candidate items (#1272, `componentItemSuggestionController.ts`), in the same scope as the answer. For each open candidate, the stored judgement made for the candidate as it stands (`askedSql`: label, distance, similarity, basis) — where there is none, the *Where is it?* card's judgement of the candidate as a hint as it stands, since the two cards read one pair alike (`candidateReadingSql`, #2188) — or a new one: the candidates not yet judged go to Jev together, in one call or in as many as Jev's context needs (`callsFor`, #2398), a `choice` question per candidate — *same*, the item is the component; *other*, another place — and every answer is recorded in `experience_component_item_suggestions` with its confidence, one row per question carrying its share of the call's input tokens, a refused answer with no judgement so the candidate is not paid for again. Answers `ComponentItemSuggestions`: `{ configured, suggestions: [{ recordId, item, judgement, confidence }] }`; `configured: false` and no suggestions on a deployment without `JEV_API_KEY`; a failed call answers the stored judgements alone. Never applied: the card shows it beside the candidate and a curator decides. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/point-namesakes/:recordId` | Ask the full OpenStreetMap for the objects named like one of the site's roughly placed components that the layer does not keep (#2243, `pointNamesakesController.ts`), once per component record and its place's name and coordinate. Answers `{ recordId, found, asked }`; `asked` false where the kept answer stands. The site's scope, `authenticatedLimiter`; 404 for a record the site does not answer for as open and rough |
 | POST | `/api/experiences/:id/point-hint-suggestions` | Jev's judgement of the hints on the site's *Where is it?* card (#1913, `pointHintSuggestionController.ts`), in the same scope as the component-items card. For each hint of a point the card asks about, the stored judgement made for the hint as it stands (`hintAskedSql`: label, distance, an OpenStreetMap object's tags) — for a `candidate` hint, the component-items card's judgement of the same item where it has one (`hintReadingShownSql`, #2188) — or a new one: the hints not yet judged go to Jev together, in one call or in as many as Jev's context needs (`callsFor`, #2398), a `choice` question per hint — *same*, the hint is where the component stands; *other*, another place — each recorded in `experience_point_hint_suggestions` with its confidence, the hint's coordinate and its share of the call's input tokens. Answers `PointHintSuggestions`: `{ configured, suggestions: [{ recordId, source, ref, judgement, confidence }] }`, as the candidates' route does. Never applied. `authenticatedLimiter` |
-| POST | `/api/experiences/:id/merge-proposals` | `{ answers: [{ proposalId, answer: 'one' \| 'two' \| 'part_of' \| 'one_with_part', partId?, withPartId? }] (1–100, each pair once; partId with part_of and only then, withPartId with one_with_part and only then) }` — a curator's answer to the pairs asked on this place's card (`pairAnchorSql`): the pairs of near places with similar names the pass proposed with this place as the lower id (#1249, `mergeProposalController.ts`), and a kind's place's pair with a place made of parts that holds its item (#2126). Admitted to a curator of any source of either place of an open pair (`mergeProposalsScope`), as the queue admits the row, and then held pair by pair: each pair is checked against the sources of its own two places, a serial site's part with no kind of its own by its site's (`pairMembershipSql`, #1250) (`answerLockedPair`), and one neither place of which is in a source the caller curates is refused with nothing written. Each pair is its own act: *one place* runs `mergePlaces` with this place as the survivor and `reason: 'curator'` — its own transaction and both places' locks — and then records the answer with the merge's id; *two places* records the answer, and the pair is never proposed again; *part of* records which place is the part and merges nothing. The answer is written under both places' locks (`mergeProposalAnswers.ts`) and is one log row (`merge_proposal_answered`) on this place, beside the `merged` row the merge writes. A pair answered meanwhile, a part that is neither place, or a merge the catalogue refuses (both places in one kind) is reported in `refused` with why while the other pairs stand; a request every pair of which was refused is 409 with the first reason. A pair one Wikidata item proposed (§ Review Queue, **A kind's place and a place made of parts that hold one Wikidata item**) is answered on the kind's place's card: *one* folds it into the place made of parts under `reason: 'same_group'`, *part_of* names the kind's place as the part, and *one_with_part* names one of the whole's parts, which it merges with the kind's place, the lower id staying; *one_with_part* on any other pair is refused. Answers `MergeProposalsAnswered`: `{ experienceId, merged: [{ proposalId, mergeId }], two, partOf, refused: [{ proposalId, error }] }`. `authenticatedLimiter` |
+| POST | `/api/experiences/:id/merge-proposals` | `{ answers: [{ proposalId, answer: 'one' \| 'two' \| 'part_of' \| 'one_with_part', partId?, withPartId? }] (1–100, each pair once; partId with part_of and only then, withPartId with one_with_part and only then) }` — a curator's answer to the pairs asked on this place's card (`pairOnCardSql`): the pairs of near places with similar names of the group whose lowest id this place is (#1249, #2829, `mergeProposalController.ts`), and a kind's place's pair with a place made of parts that holds its item (#2126). Admitted to a curator of any source of either place of an open pair (`mergeProposalsScope`), as the queue admits the row, and then held pair by pair: each pair is checked against the sources of its own two places, a serial site's part with no kind of its own by its site's (`pairMembershipSql`, #1250) (`answerLockedPair`), and one neither place of which is in a source the caller curates is refused with nothing written. Each pair is its own act: the answers are written two places first, then part of, then the merges; *one place* runs `mergePlaces` between the pair's two places as the request's earlier merges left them, the lower id staying, with `reason: 'curator'` — its own transaction and both places' locks — and then records the answer with the merge's id, while a pair an earlier merge already made one is written nothing; *two places* records the answer, and the pair is never proposed again; *part of* records which place is the part and merges nothing. The answer is written under both places' locks (`mergeProposalAnswers.ts`) and is one log row (`merge_proposal_answered`) on the pair's lower place, naming both, beside the `merged` row the merge writes. A pair answered meanwhile, a part that is neither place, or a merge the catalogue refuses (both places in one kind) is reported in `refused` with why while the other pairs stand; a request every pair of which was refused is 409 with the first reason. A pair one Wikidata item proposed (§ Review Queue, **A kind's place and a place made of parts that hold one Wikidata item**) is answered on the kind's place's card: *one* folds it into the place made of parts under `reason: 'same_group'`, *part_of* names the kind's place as the part, and *one_with_part* names one of the whole's parts, which it merges with the kind's place, the lower id staying; *one_with_part* on any other pair is refused. Answers `MergeProposalsAnswered`: `{ experienceId, merged: [{ proposalId, mergeId }], two, partOf, refused: [{ proposalId, error }] }`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/lies-within/:outerId/refuse` | — a curator's no to the place lying within `outerId` (#2125, `liesWithinController.ts`, ADR-0246 decision 1), in the `place` scope of both places: the pair must stand in `experience_lies_within`, and is answered *two places* found by `within` under both places' locks, derived again at once and logged as `merge_proposal_answered` on the lower id. A pair gone or answered meanwhile is 409. Answers `LiesWithinRefused`: `{ proposalId, innerId, outerId }`; the history's take-back deletes the answer, or gives back the names' answer it replaced, and derives the pair again (§ What lies within what). `authenticatedLimiter` |
 | POST | `/api/experiences/:id/merge-proposal-suggestions` | Jev's judgement of this place's open pairs of near places (#1249, `mergeProposalSuggestionController.ts`), in the same scope as the answer (`mergeProposalsScope`). For each open pair, the stored judgement made for the pair as it stands (`askedPairSql`, the key § Review Queue's *Jev's judgement on the near-places card* states), or a new one: the pairs not yet judged go to Jev together, in one call or in as many as Jev's context needs (`callsFor`, #2398), a `choice` question per pair — *one*, the two are one place; *two*, neighbours that stand apart; *part_of*, one lies within the other — and every answer is recorded in `experience_merge_suggestions` with its confidence, one row per question carrying its share of the call's input tokens, a refused answer with no judgement so the pair is not paid for again. Answers `MergeProposalSuggestions`: `{ configured, suggestions: [{ proposalId, judgement, confidence }] }`; `configured: false` and no suggestions on a deployment without `JEV_API_KEY`; a failed call answers the stored judgements alone. Never applied: the card shows it beside the pair and a curator decides. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/visit-suggestion` | Jev's reading of what a visitor finds at an arriving place (#1768, `visitSuggestionController.ts`), in the scope of an arriving membership's source (`resolveExperienceScope`). The stored reading made for the place as it stands (`askedSql`: name, countries, the kinds it is admitted to, the map's tag, the article), or a new one: the lead of the place's English Wikipedia article is read (`articleLead`), Jev is asked one `choice` over six readings — *visit*, *part*, *object*, *nothing*, *not-a-place*, *other-kind* — and the answer is recorded in `experience_visit_suggestions` with its confidence, the lead and what it cost, a refused answer with no reading so the place is not paid for again. Answers `VisitSuggestion`: `{ configured, suggestion: { reading, confidence } \| null }`; `configured: false` on a deployment without `JEV_API_KEY`; no suggestion for a place with no open arrival, a place on the World Heritage list (nothing asked or stored, #1926), a lead that could not be read (nothing asked or recorded), a failed call, or an answer about a place a run changed, or a curator answered, meanwhile. Never applied: the arrival's card shows it and a curator decides. `authenticatedLimiter` |
@@ -10914,57 +10914,85 @@ arrives with a later subset build, marks no place (`mark_pairing_due()` has no t
 `place_identifiers` or `wikidata_claims`), so such a pair stays a question until something else
 marks one of its places, or the rule's version moves.
 
-**Near places with similar names, on the queue** (`merge-proposals`) — one card per place that
-stays if a pair is made one, the lower id (`place_a`), with a row per open pair. Open while
-unanswered and while both places are still offered and unmerged (`mergeProposalOpenSql`,
-`reviewQueuePredicates.ts`, composed by the keys phase, the hydration
-`reviewQueueMergeProposals.ts` and the answer alike); in scope by the source of any membership of
-either place, a serial site's part by its site's (`pairMembershipSql`, #1250), since a curator of
-either may say what the two are — and then held pair by pair: each pair is checked against the
-sources of its own two places (`answerLockedPair`), and one neither place
-of which is in a source the caller curates is refused with nothing written, so admitted through one
-pair is not admitted to another; dated by the newest proposal and
-under no run, so never set aside with a batch; after the component items in the class order, since
-nothing is wrong on either card and the question is whether readers should see one card or two. The
-row carries the other place — its name, kinds, picture, point and Wikidata item beside the anchor's
-own, so two different items on a pair are visible — the distance, the similarity, whether the pair
-is *exact* and the reach (`MergePair`). Each item carries its label and description from the local
-Wikidata subset (`termsOf` in `services/sync/subset/entities.ts`, read by `queryMergeProposals`),
-never a live call, #1970. The card shows one item the two share as one link, and says whose it is
-(`anchorItemClaimed`, `otherItemClaimed`, `itemClaimedSql`, off `place_identifiers.claims_identity`,
-ADR-0143 decision 2, #2194): claimed by both as their own, the strongest sign of one place a pair
-carries, which the join leaves apart only where a curator took a merge of the two back; one place's own
-and carried by the other, which only refers to it — Q957628 is the Saint Stepanos Monastery's and each
-of the ensemble's three components carries it, so the join folds nothing and the question is whether
-the main church is the monastery or a part of it (all seven open same-item pairs on the development
-catalogue on 2026-10-31 are of this shape, Meroë, Dzordzor and Saint Thaddeus among them); or neither's
-own, as an item several places carry. `identifies` is not what the card reads, since a value two
-places claim identifies neither and two claimants would read as a shared reference; two items each beside
-the place that carries it, named with its kinds, so Babylon's city (Q5684) is told from the item of
-its World Heritage listing (Q100329356) under one and the same name; and a place that resolves to
-no item, a serial site or a place whose point was never written, as having none (`PairItems`). *Show
-both on the map* draws the pair on one map, this card's place first, each pin labelled with which
-place it is and its row under the map saying what it is (#2273) — *Bisotun (this card)*, the World
-Heritage site, beside *Bisotūn*, part of The Persian Caravanserai, the caravanserai at the foot of
-the rock 451 m off — so whether one stands within the other is read from the ground (`pairPins`,
-`PointPreviewDialog`'s `pins`, #2202). The card (`MergeProposalsCard.tsx`) gives each pair three
-answers, beside the other place where the card has room for both and wrapped onto a line of their own
-under it where it has not, as on a phone, so the place's name keeps its width (`ANSWERED_ROW` in `queueCard.tsx`, #2735; a serial site's
-candidate items lay out their *Same place* and *Not it* the same way).
-They are sent to `POST /api/experiences/:id/merge-proposals` (`mergeProposalController.ts`), each pair its
-own act: *one place* runs `mergePlaces` with the anchor as the survivor and `reason: 'curator'` —
-its own transaction and locks, so a pair the merge refuses (both places in one kind, ADR-0086
-decision 4) is reported with why while the other pairs stand — and then records the answer with
-the merge's id (an undo of that merge opens the pair again, `reopenMergedPair`, so the two are a question
-once more); *two places* records the answer and the pair is never proposed again; *part of*
-records which place is the part (`part_id`) and merges nothing, the relation itself being #823's.
-Every answer is written under both places' locks by `mergeProposalAnswers.ts` (the table's second
-writer on the closed list) and is one `merge_proposal_answered` row of the log on the card's place
-(`pairAnchorSql`), for a near pair the one that stays, beside the `merged` row the merge itself
-writes. A batch (`reviewAnswerDispatch.ts`) makes one place only of the exact pairs — one and the
-same folded name within fifty metres — and keeps every open near pair two; which is the part, a
-pair merely alike, and a pair one Wikidata item proposed, are the card's. The card's one
-button answers every exact pair *one place* at once, and nothing is written until the curator saves.
+**Near places with similar names, on the queue** (`merge-proposals`) — asked about as a group
+(#2829): every place an open near pair joins to another, through any number of pairs, is one
+question, on one card, the group's lowest id. A group is a connected component of the open pairs
+other than a shared item's (`nearPairOpenSql`, `mergeGroupSql` for one place's group, and
+`mergeGroupCardsSql`, every place's card in one pass, for the keys phase, `reviewQueuePredicates.ts`;
+a pair's card is `pairCardSql`, and which pairs a card answers `pairOnCardSql`). On the development
+catalogue on 2026-12-10 the open near pairs make 269 groups. Dzordzor is the shape the group was
+built for: the chapel as a place of worship and two lines of the Armenian Monastic Ensembles of
+Iran, the main chapel and the Baran village, standing on one point 21 m off; the pass paired the
+chapel with each line and the lines with nothing, and asked pair by pair the card had to be
+answered twice, from the chapel's side, about places that are one question. Open while unanswered
+and while both places are still offered and unmerged (`mergeProposalOpenSql`, composed by the keys
+phase, the hydration `reviewQueueMergeProposals.ts` and the answer alike); in scope by the source of
+any membership of either place of any of the group's pairs, a serial site's part by its site's
+(`pairMembershipSql`, #1250), since a curator of either may say what the two are — and then held
+pair by pair: each pair is checked against the sources of its own two places (`answerLockedPair`),
+and one neither place of which is in a source the caller curates is refused with nothing written,
+so admitted through one pair is not admitted to another; dated by the newest proposal and under no
+run, so never set aside with a batch; after the component items in the class order, since nothing
+is wrong on either card and the question is whether readers should see one card or two.
+
+The row carries the group (`merge_group`, `MergeGroup` in `api/responses/mergeGroup.ts`): its
+places, each alike — its name, kinds, the whole it is a part of with the list line's reference
+(`wholeBesideNameSql`; a cast shown by its work's name carries none, since the name says it),
+picture and credit, point, Wikidata item and whether that item is the place's own, and how far it
+stands from the nearest other place of the group — its pairs, each with its two places, the
+distance, the similarity, whether it is *exact*, the reach and how the pass found it, and the
+group's spread. Each item carries its label and description from the local Wikidata subset
+(`termsOf` in `services/sync/subset/entities.ts`, read by `queryMergeProposals`), never a live
+call, #1970. Whose an item is (`itemClaimed`, `itemClaimedSql`, off
+`place_identifiers.claims_identity`, ADR-0143 decision 2, #2194) is said per place, "its own" or
+"carried": claimed by two places as their own, the strongest sign of one place a group carries;
+one place's own and carried by the other, which only refers to it — Q2561858 is Dzordzor Chapel's,
+and the ensemble's two lines carry it, so the question is which of the lines is the chapel; or
+neither's own. `identifies` is not what the card reads, since a value two places claim identifies
+neither.
+
+The card (`MergeProposalsCard.tsx`, its table and map in `MergeGroupPlaces.tsx`) has the review
+cards' frame (`TimeProposalCard`): the head names the group by the words every name holds, *3
+places at Dzordzor*, or where they share none by its spread, *3 places within 320 m*
+(`groupHead`, `mergeGroup.ts`), with what the places are and where; the table of the places,
+open up to six places and folded past them; a quiet line of how the pass found them and what Jev
+reads. *Show the 3 places on the map* draws every place on one map, each pin labelled with its
+name and its row under the map saying what it is (#2273), so whether one stands within another is
+read from the ground (`PointPreviewDialog`'s `pins`, #2202). No place is the card's own, and no
+word on the card says "this place". The question is *Which of these are one place?*, with three
+answers that only choose (`AnswerChoice`) and *Not sure* at the right: *All apart* writes every
+pair *two places*; *All one place* writes every pair *one place*; *Some are one place…* gives each
+place a menu — a place of its own, the same place as, or a part of, one of the places it has an
+open pair with (`partnersOf`), so Dzordzor's village is offered the chapel and not the main chapel.
+*The same place as* reads both ways and through any number of picks (`clustersOf`); a pair within
+one cluster is written *one place*, a pair between a part's cluster and its whole's *part of* with
+the part named, once per relation and on the pair the pick named, and every other pair *two
+places* (`pairAnswers`). The menus open on the exact pairs and those Jev is very sure are one place
+(`prefilled`), once the curator opens them; no answer is pressed before the curator picks one, an exact group's included. One contained button
+names what the save records (`savedWords`): *Save: Dzordzor Chapel and The main chapel (Dzordzor)
+are one place*, *Save: 3 places, each its own*, *Save: 4 places made 2, 2 apart*. Which record
+keeps its id is the merge's rule, never asked.
+
+What is written stays per pair, sent to `POST /api/experiences/:id/merge-proposals`
+(`mergeProposalController.ts`), each pair its own act, and the answers are written two places
+first, then *part of*, then the merges, so a pair kept apart is recorded before a merge folds one
+of its places. *one place* runs `mergePlaces` between the pair's two places as they stand after
+the request's earlier merges — Tallinn's church, its tower and the Town Hall Square each paired
+with the Old Town, the highest id, are one place from the church's card, since the square's pair
+is merged with the church the Old Town already went into — the lower id staying, with `reason:
+'curator'`; its own transaction and locks, so a pair the merge refuses (both places in one kind,
+ADR-0086 decision 4) is reported with why while the other pairs stand; and a pair whose two places
+an earlier merge of the request already made one is written nothing and left closed. The answer is
+recorded with the merge's id, and an undo of that merge opens every pair recorded with it again
+(`reopenMergedPair`), so the two are a question once more. *two places* records the answer and the
+pair is never proposed again; *part of* records which place is the part (`part_id`) and merges
+nothing, the relation itself being #823's. A pair not on the card's group is refused. Every answer
+is written under both places' locks by `mergeProposalAnswers.ts` (the table's second writer on the
+closed list) and is one `merge_proposal_answered` row of the log on the pair's lower place
+(`pairAnchorSql`), naming both places (`placeName`, `otherName`), beside the `merged` row the merge
+itself writes. A batch (`reviewAnswerDispatch.ts`) makes one place only of the group's exact pairs
+— one and the same folded name within fifty metres — and keeps every other open near pair two;
+which is the part, a pair merely alike, and a pair one Wikidata item proposed, are the card's.
 
 **A kind's place and a place made of parts that hold one Wikidata item** (#2126, ADR-0218
 decision 14). The pass asks a fourth kind of pair (`found_by` `shared_item`, `sharedItemPairsSql` in
