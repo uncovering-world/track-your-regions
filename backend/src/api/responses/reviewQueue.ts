@@ -22,7 +22,7 @@ import { z } from 'zod/v4';
 import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
-import { SharedItem } from './sharedItem.js';
+import { MergeGroup } from './mergeGroup.js';
 import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { WITNESSES } from '../../services/sync/visit/witnesses.js';
@@ -390,45 +390,6 @@ export const ApproximatePoint = z.strictObject({
 }).describe('A component the World Heritage list placed only roughly, which nobody has placed since (#1853).');
 export type ApproximatePoint = z.infer<typeof ApproximatePoint>;
 
-export const MergePair = z.strictObject({
-  proposalId: z.number().int().describe('What an answer names.'),
-  otherId: z.number().int().describe('The other place of the pair; the card is the lower id, or a shared item\'s kind\'s place (#2126).'),
-  otherName: z.string(),
-  otherKinds: z.array(z.string()).describe('The names of the kinds the other place is in, in display order.'),
-  otherImageUrl: z.string().nullable(),
-  otherImageCredit: ImageCredit.nullable(),
-  otherLatitude: z.number().nullable(),
-  otherLongitude: z.number().nullable(),
-  otherWikidataItem: z.string().nullable().describe("The Wikidata item the other place's memberships make it, where one does."),
-  anchorWikidataItem: z.string().nullable().describe("The card's own place's item, the same way; two different items on a pair is worth a look."),
-  otherItemClaimed: z.boolean().describe(
-    "Whether the other place claims its item as its own in the registry (ADR-0143 decision 2), or only refers to it: a"
-    + " serial site's items, an item several components carry (#2194).",
-  ),
-  anchorItemClaimed: z.boolean().describe("The same of the card's own place's item."),
-  anchorKinds: z.array(z.string()).describe("The names of the kinds the card's own place is in, the same way, to name it beside its item."),
-  otherPartOf: z.string().nullable().describe("The serial World Heritage site the other place is a part of, by name, where it is one (#1250); null for a work's cast, whose shown name already names its work (#2939)."),
-  anchorPartOf: z.string().nullable().describe("The site the card's own place is a part of, the same way, null for a cast shown by its work's name."),
-  otherWikidataLabel: z.string().nullable().describe("The other place's item's label in the local Wikidata subset, English first (#1970)."),
-  otherWikidataDescription: z.string().nullable().describe("Its description there, which tells a city from the listing of its ruins."),
-  anchorWikidataLabel: z.string().nullable().describe("The card's own place's item's label, the same way."),
-  anchorWikidataDescription: z.string().nullable().describe("Its description, the same way."),
-  distanceM: z.number().int().describe("Between the two places' nearest offered points, in metres."),
-  nameSimilarity: z.number().describe('The best trigram similarity between any two of their folded names, 0 to 1.'),
-  exact: z.boolean().describe('One and the same folded name within fifty metres: what a batch accept makes one place.'),
-  reachM: z.number().int().describe('The distance the pass found the pair under: 300 m, or a property\'s area radius up to 3 km.'),
-  foundBy: z.enum(['similar', 'words', 'outline', 'shared_item']).describe(
-    'Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).',
-  ),
-  matchedWords: z.array(z.string()).nullable().describe(
-    'For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town\'s name both carry'
-    + ' ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded.',
-  ),
-  sharedItem: SharedItem.nullable().describe('For a pair one item proposes: what the card reads of it; null otherwise.'),
-  proposedAt: timestamp,
-}).describe('Two near places with similar names, proposed as one place (#1249, ADR-0046 decision 2).');
-export type MergePair = z.infer<typeof MergePair>;
-
 const Verdict = z.enum(['admitted', 'refused']);
 
 export const PinQuestion = z.strictObject({
@@ -678,9 +639,9 @@ export const ReviewQueueItem = z.strictObject({
     'How many finds a run proposed for this site from their own points that no curator has answered (#2304).'
     + ' `find-sites` items only; the questions are the place dialog\'s, read by `GET /:id/find-links`.',
   ),
-  merge_pairs: z.array(MergePair).nullable().optional().describe(
-    'The open pairs asked on this place\'s card, the most alike first: near places with similar names it is the lower id of'
-    + ' (#1249), and a place made of parts that holds its item (#2126). `merge-proposals` items only.',
+  merge_group: MergeGroup.nullable().optional().describe(
+    'What this card asks about near places: the group of near places it is the lowest id of (#2829), and the pairs one item'
+    + ' proposes that it is the kind\'s place of (#2126). `merge-proposals` items only.',
   ),
   pin_question: PinQuestion.nullable().optional().describe('`pin-question` items only (#1367).'),
   visit_question: VisitQuestion.nullable().optional().describe('`visit-question` items only (#1770).'),

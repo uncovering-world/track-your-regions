@@ -10,7 +10,7 @@
  */
 
 import type {
-  ApproximatePoint, ChangedField, ComponentItemProposal, CountedWork, AnsweredPoint, HeldPart, MergePair, PartOf,
+  ApproximatePoint, ChangedField, ComponentItemProposal, CountedWork, AnsweredPoint, HeldPart, PartOf,
   PendingPoint, PendingWork,
   PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SitePoint, SourceViewField,
   HeldPeriod, TimeProposal, VisitQuestion, WithdrawnPoint,
@@ -25,6 +25,7 @@ import type { ListingEndOffer } from '../../services/sync/heritageStatements.js'
 import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
 import type { HandPlacement } from '../../api/responses/handPlacement.js';
 import type { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
+import type { MergeGroup } from '../../api/responses/mergeGroup.js';
 
 /**
  * A queue row as the driver hands it over, after `withDangerFields`: the
@@ -120,8 +121,8 @@ export interface QueueRow {
   approximate_points?: ApproximatePoint[] | null;
   /** How many finds a `find-sites` card asks about (#2304). */
   find_proposals?: number | null;
-  /** The open pairs of a `merge-proposals` card (#1249). */
-  merge_pairs?: MergePair[] | null;
+  /** What a `merge-proposals` card asks about: its group of near places and its pairs (#1249, #2829). */
+  merge_group?: MergeGroup | null;
   /**
    * Postgres's jsonb renders the dates as strings, in the schema's shape;
    * `restated` is worked out here, as a run compares two reasons (`sameQuestion`).
@@ -277,7 +278,7 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     site_points: row.site_points,
     approximate_points: row.approximate_points,
     find_proposals: row.find_proposals,
-    merge_pairs: row.merge_pairs,
+    merge_group: row.merge_group,
     pin_question: row.pin_question && {
       ...row.pin_question,
       // The run says the answered verdict for the same reason again: a question raised by a

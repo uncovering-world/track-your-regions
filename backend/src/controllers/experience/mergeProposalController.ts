@@ -3,16 +3,17 @@
  * ADR-0046 decisions 2 to 4). POST /api/experiences/:id/merge-proposals
  *
  * A pair is a proposal by place and name, never a fact (ADR-0046 decision
- * 2): the curator says what the two are. *One place* runs the merge the
- * catalogue's join runs for a shared item (`mergePlaces`, ADR-0086), the
- * other place folded into this one, the lower id; the merge is undone from the
- * history like any other. *Two places* keeps the pair apart and never
+ * 2): the curator says what the two are. The card asks about a group of near
+ * places at once (#2829) and sends an answer for each of its pairs. *One
+ * place* runs the merge the catalogue's join runs for a shared item
+ * (`mergePlaces`, ADR-0086), the higher id folded into the lower; the merge is
+ * undone from the history like any other. *Two places* keeps the pair apart and never
  * proposed again (decision 4). *Part of* makes the place named a part of the
  * other and merges nothing (decision 6, #2125): the curator's word is a record
  * of the Curators source in the whole, as the card's own *Add a part* writes
  * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`) and to
  * the caller's scope over both places, since it changes both. Each answer is
- * one act of the curation log on the card's place (`pairAnchorSql`), beside
+ * one act of the curation log on the pair's anchor (`pairAnchorSql`), beside
  * the merged row the merge itself writes, even where the merge folded it.
  *
  * Each pair is its own act, behind an advisory lock on the pair: the merge
@@ -60,36 +61,77 @@ interface Refused {
 const RELOAD = ' — reload to see where it stands';
 
 /**
- * An open pair of the anchor's, as it stands, with the sources of both places'
- * memberships: `anchor_id` is the card's place, `other_id` the other, and a
- * pair one item proposes (`shared_item`, #2126) has the kind's place as its
- * anchor and the place made of parts as the other.
+ * An open pair, as it stands, with the sources of both places' memberships:
+ * `anchor_id` is the place its history row is written on (`pairAnchorSql`),
+ * `other_id` the other, and a pair one item proposes (`shared_item`, #2126)
+ * has the kind's place as its anchor and the place made of parts as the
+ * other. `one_a` and `one_b` are the places *one place* makes one: the pair's
+ * own, or, where this answer already folded one of them into another place,
+ * that place (`Folded`).
  */
 interface OpenPair {
   id: number;
   place_a: number;
   place_b: number;
   anchor_id: number;
+  anchor_name: string;
   other_id: number;
   other_name: string;
   shared_item: boolean;
   source_ids: number[];
+  one_a: number;
+  one_b: number;
 }
 
-/** The pair, read on `client` so the read sits behind the pair's advisory lock. */
-async function openPair(client: PoolClient, anchorId: number, proposalId: number): Promise<OpenPair | null> {
+/**
+ * The places this answer folded, each with the place it went into at last
+ * (#2829). A group answered *all one place* folds its places one pair at a
+ * time, and a pair one of whose places already went into another is made one
+ * with that place: a place whose only pair was with the one folded is not
+ * left out.
+ */
+type Folded = ReadonlyMap<number, number>;
+
+/**
+ * The pair, read on `client` so the read sits behind the pair's advisory lock:
+ * open, each place this answer folded read as the place it went into
+ * (`folded`), which only *one place* passes.
+ */
+async function openPair(client: PoolClient, proposalId: number, folded: Folded): Promise<OpenPair | null> {
   const result = await client.query<OpenPair>(
-    `SELECT p.id, p.place_a, p.place_b, a.id AS anchor_id, b.id AS other_id, b.name AS other_name,
+    `WITH went(folded_id, into_id) AS (SELECT * FROM unnest($2::int[], $3::int[]))
+     SELECT p.id, p.place_a, p.place_b, anchor.id AS anchor_id, anchor.name AS anchor_name,
+            other.id AS other_id, other.name AS other_name,
             p.found_by = 'shared_item' AS shared_item,
             (SELECT array_agg(DISTINCT m.source_id) FROM ${MEMBERSHIPS} m
-              WHERE ${pairMembershipSql('p', 'm')}) AS source_ids
+              WHERE ${pairMembershipSql('p', 'm')}) AS source_ids,
+            a.id AS one_a, b.id AS one_b
        FROM experience_merge_proposals p
-       JOIN experiences a ON a.id = ${pairAnchorSql('p')}
-       JOIN experiences b ON b.id = ${pairOtherSql('p')}
-      WHERE p.id = $1 AND ${pairOnCardSql('p', '$2')} AND ${mergeProposalOpenSql('p', 'a', 'b')}`,
-    [proposalId, anchorId],
+       JOIN experiences anchor ON anchor.id = ${pairAnchorSql('p')}
+       JOIN experiences other ON other.id = ${pairOtherSql('p')}
+       JOIN experiences a ON a.id = COALESCE((SELECT into_id FROM went WHERE folded_id = p.place_a), p.place_a)
+       JOIN experiences b ON b.id = COALESCE((SELECT into_id FROM went WHERE folded_id = p.place_b), p.place_b)
+      WHERE p.id = $1 AND ${mergeProposalOpenSql('p', 'a', 'b')}`,
+    [proposalId, [...folded.keys()], [...folded.values()]],
   );
   return result.rows[0] ?? null;
+}
+
+/**
+ * The open pairs asked with the place (`pairOnCardSql`): its group's, and the
+ * pairs one item proposes that it is the kind's place of. Read once, before
+ * anything is written, since a merge an answer runs closes pairs of the group
+ * on the way.
+ */
+async function pairsOnCard(placeId: number): Promise<Set<number>> {
+  const result = await pool.query<{ id: number }>(
+    `SELECT p.id FROM experience_merge_proposals p
+       JOIN experiences a ON a.id = p.place_a
+       JOIN experiences b ON b.id = p.place_b
+      WHERE ${pairOnCardSql('p', '$1')} AND ${mergeProposalOpenSql('p', 'a', 'b')}`,
+    [placeId],
+  );
+  return new Set(result.rows.map(row => row.id));
 }
 
 /** The part of a pair answered *part of*, `partId`, made one of the other: `makePart` with the pair's locks. */
@@ -114,7 +156,7 @@ function answeredDetails(
 ): Record<string, unknown> {
   const { partId, mergeId, recordId, withPart } = made;
   return {
-    proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer,
+    proposalId: pair.id, placeName: pair.anchor_name, otherId: pair.other_id, otherName: pair.other_name, answer,
     ...(partId === null ? {} : { partId }), ...(mergeId === null ? {} : { mergeId }),
     ...(recordId === null ? {} : { recordId }),
     ...(pair.shared_item ? { foundBy: 'shared_item' } : {}),
@@ -232,37 +274,83 @@ async function makePart(
 }
 
 /**
- * Answer the named pairs of the anchor place, each on its own: *one place*
- * merges first (the merge's own transaction and locks, ADR-0086 decision 6)
- * and records the answer with the merge's id once it stands; the other two
- * answers are recorded alone. A pair the merge refuses, or one answered
- * meanwhile, is reported and the rest go on.
+ * The order the answers are written in: the ones that keep both places
+ * first, *one place* last. A merge closes every other pair of the place it
+ * folds, so a *two places* written after it would find its pair gone: Dzordzor's
+ * village is kept apart from its chapel before the chapel's two records are
+ * made one.
+ */
+const WRITE_ORDER: Record<MergeProposalAnswer, number> = { two: 0, part_of: 1, one_with_part: 2, one: 3 };
+
+/** The place `id` went into through this answer's merges, or itself. */
+function wentInto(folded: Folded, id: number): number {
+  return folded.get(id) ?? id;
+}
+
+/** Record a merge this answer ran: the place folded, and every place that went into it, now go into its survivor. */
+function recordFold(folded: Map<number, number>, merge: { foldedId: number; survivorId: number }): void {
+  for (const [place, into] of folded) if (into === merge.foldedId) folded.set(place, merge.survivorId);
+  folded.set(merge.foldedId, wentInto(folded, merge.survivorId));
+}
+
+/**
+ * Answer the named pairs asked with the place (`pairsOnCard`), each on its
+ * own: *one place* merges first (the merge's own transaction and locks,
+ * ADR-0086 decision 6) and records the answer with the merge's id once it
+ * stands; the other answers are recorded alone. The keeping answers are
+ * written first (`WRITE_ORDER`). A *one place* whose two places an earlier
+ * merge of the same answer already made one writes nothing, and its pair
+ * asks nothing more. A pair the merge refuses, or one answered meanwhile, is
+ * reported and the rest go on.
  */
 export async function answerMergeProposalsOneByOne(
   anchorId: number, caller: Answerer, logRegionId: number | null, answers: readonly PairAnswer[],
   permittedSources: readonly number[],
 ): Promise<MergeProposalsAnswered> {
   const outcome: MergeProposalsAnswered = { experienceId: anchorId, merged: [], two: 0, partOf: 0, refused: [] };
-  for (const answer of answers) {
-    const done = await answerOnePair(anchorId, caller, logRegionId, answer, permittedSources);
+  const onCard = await pairsOnCard(anchorId);
+  const folded = new Map<number, number>();
+  const inOrder = [...answers].sort((x, y) => WRITE_ORDER[x.answer] - WRITE_ORDER[y.answer]);
+  for (const answer of inOrder) {
+    if (!onCard.has(answer.proposalId)) {
+      outcome.refused.push({ proposalId: answer.proposalId, error: `A pair is not one of this card's, or was answered already${RELOAD}` });
+      continue;
+    }
+    const done = await answerOnePair(caller, logRegionId, answer, permittedSources, folded);
     if ('refused' in done) {
       outcome.refused.push(done.refused);
       continue;
     }
-    if (done.mergeId !== null) {
+    if ('alreadyOne' in done) continue;
+    if (done.merge !== null) {
+      recordFold(folded, done.merge);
       // A merge that committed is reported as one whatever happened after it.
-      outcome.merged.push({ proposalId: answer.proposalId, mergeId: done.mergeId });
+      outcome.merged.push({ proposalId: answer.proposalId, mergeId: done.merge.mergeId });
       if (done.unrecorded) {
         outcome.refused.push({ proposalId: answer.proposalId, error: `Merged, but the answer could not be recorded: ${done.unrecorded}` });
       }
     } else if (answer.answer === 'two') outcome.two += 1;
     else outcome.partOf += 1;
   }
+  // Said in the order the answers were given, whatever order they were written in.
+  const given = answers.map(answer => answer.proposalId);
+  outcome.refused.sort((x, y) => given.indexOf(x.proposalId) - given.indexOf(y.proposalId));
   return outcome;
 }
 
-/** What one pair's act came to: a refusal with nothing written, or the merge's id (null for *two* and *part of*) and, where the record failed after a merge stood, why. */
-type PairOutcome = { refused: Refused } | { mergeId: number | null; unrecorded?: string };
+/** A merge an answer ran, and which place went into which. */
+interface RanMerge {
+  mergeId: number;
+  foldedId: number;
+  survivorId: number;
+}
+
+/**
+ * What one pair's act came to: a refusal with nothing written; the merge it
+ * ran (null for *two* and *part of*) and, where the record failed after a
+ * merge stood, why; or nothing to do, its two places one already.
+ */
+type PairOutcome = { refused: Refused } | { merge: RanMerge | null; unrecorded?: string } | { alreadyOne: true };
 
 /**
  * One pair's answer, start to finish, under an advisory lock on the pair
@@ -273,14 +361,14 @@ type PairOutcome = { refused: Refused } | { mergeId: number | null; unrecorded?:
  * its own, since the merge and the record are two transactions.
  */
 async function answerOnePair(
-  anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer, permittedSources: readonly number[],
+  caller: Answerer, logRegionId: number | null, answer: PairAnswer, permittedSources: readonly number[], folded: Folded,
 ): Promise<PairOutcome> {
   const client = await pool.connect();
   const key = `merge_proposal:${answer.proposalId}`;
   try {
     await client.query('SELECT pg_advisory_lock(hashtext($1))', [key]);
     try {
-      return await answerLockedPair(client, anchorId, caller, logRegionId, answer, permittedSources);
+      return await answerLockedPair(client, caller, logRegionId, answer, permittedSources, folded);
     } finally {
       await client.query('SELECT pg_advisory_unlock(hashtext($1))', [key]).catch(() => undefined);
     }
@@ -320,7 +408,8 @@ async function answerRefusal(
 
 /**
  * The merge an answer runs, or null: *one place* folds the higher id into the
- * lower (ADR-0086 decision 2); *the same group* folds the kind's place into
+ * lower (ADR-0086 decision 2), of the two places or of the places this
+ * answer already folded them into (`one_a`, `one_b`); *the same group* folds the kind's place into
  * the place made of parts, which stays whichever id is lower (ADR-0218
  * decision 14), under a merge its reason tells apart; *the same place as one
  * of its parts* folds the higher of the kind's place and the part into the
@@ -330,7 +419,9 @@ function mergeOfAnswer(
   pair: OpenPair, answer: PairAnswer, withPart: WithPart | null,
 ): Pick<Parameters<typeof mergePlaces>[0], 'survivorId' | 'foldedId' | 'reason'> | null {
   if (answer.answer === 'one' && pair.shared_item) return { survivorId: pair.other_id, foldedId: pair.anchor_id, reason: SAME_GROUP };
-  if (answer.answer === 'one') return { survivorId: pair.place_a, foldedId: pair.place_b, reason: 'curator' };
+  if (answer.answer === 'one') {
+    return { survivorId: Math.min(pair.one_a, pair.one_b), foldedId: Math.max(pair.one_a, pair.one_b), reason: 'curator' };
+  }
   if (answer.answer === 'one_with_part' && withPart) {
     return {
       survivorId: Math.min(pair.anchor_id, withPart.id), foldedId: Math.max(pair.anchor_id, withPart.id), reason: 'curator',
@@ -341,13 +432,14 @@ function mergeOfAnswer(
 
 /** The act itself, behind the pair's lock: the scope of this pair, the merge where the answer runs one, then the record. */
 async function answerLockedPair(
-  client: PoolClient, anchorId: number, caller: Answerer, logRegionId: number | null, answer: PairAnswer,
-  permittedSources: readonly number[],
+  client: PoolClient, caller: Answerer, logRegionId: number | null, answer: PairAnswer,
+  permittedSources: readonly number[], folded: Folded,
 ): Promise<PairOutcome> {
-  const pair = await openPair(client, anchorId, answer.proposalId);
+  const pair = await openPair(client, answer.proposalId, answer.answer === 'one' ? folded : new Map());
   if (!pair) {
-    return { refused: { proposalId: answer.proposalId, error: `A pair is not one of this place's, or was answered already${RELOAD}` } };
+    return { refused: { proposalId: answer.proposalId, error: `A pair is not one of this card's, or was answered already${RELOAD}` } };
   }
+  if (answer.answer === 'one' && pair.one_a === pair.one_b) return { alreadyOne: true };
   // Scoped pair by pair: a curator admitted to the card through one pair may
   // not answer another whose places are both outside their sources.
   if (!pair.source_ids.some(sourceId => permittedSources.includes(sourceId))) {
@@ -356,33 +448,43 @@ async function answerLockedPair(
   const asked = await answerRefusal(client, pair, answer);
   if (asked && 'error' in asked) return { refused: { proposalId: pair.id, error: asked.error } };
   const withPart = asked?.withPart ?? null;
-  let mergeId: number | null = null;
+  let ran: RanMerge | null = null;
   const merge = mergeOfAnswer(pair, answer, withPart);
   if (merge) {
     const merged = await mergePlaces({ ...merge, mergedBy: caller.id, detail: { proposalId: pair.id } });
     if (merged.refusal) return { refused: { proposalId: pair.id, error: merged.refusal.error } };
-    mergeId = merged.result!.mergeId;
+    ran = { mergeId: merged.result!.mergeId, foldedId: merge.foldedId, survivorId: merge.survivorId };
   }
-  // A merge that committed stands whatever the record does after it: the
-  // history has its row and the undo, so it is reported as merged, and a
-  // record that could not be written — the pair's row gone meanwhile, a
-  // failure in the write — travels beside it as a note rather than turning a
-  // merge that happened into a refusal that says nothing did.
+  return recordAfterMerge(pair, caller, logRegionId, answer, ran, withPart);
+}
+
+/**
+ * The answer's record, after the merge it ran if any. A merge that committed
+ * stands whatever the record does after it: the history has its row and the
+ * undo, so it is reported as merged, and a record that could not be written —
+ * the pair's row gone meanwhile, a failure in the write — travels beside it as
+ * a note rather than turning a merge that happened into a refusal that says
+ * nothing did.
+ */
+async function recordAfterMerge(
+  pair: OpenPair, caller: Answerer, logRegionId: number | null, answer: PairAnswer, ran: RanMerge | null, withPart: WithPart | null,
+): Promise<PairOutcome> {
+  const mergeId = ran?.mergeId ?? null;
   try {
     const refused = await recordAnswer(pair, caller, logRegionId, answer, mergeId, withPart);
-    if (!refused) return { mergeId };
+    if (!refused) return { merge: ran };
     if (mergeId === null) return { refused };
     console.warn('[Merge proposals] Pair %d merged as merge %d, but the answer was not recorded: %s', pair.id, mergeId, refused.error);
-    return { mergeId, unrecorded: refused.error };
+    return { merge: ran, unrecorded: refused.error };
   } catch (error) {
     if (mergeId === null) throw error;
     console.warn('[Merge proposals] Pair %d merged as merge %d, but recording the answer failed:', pair.id, mergeId, error);
-    return { mergeId, unrecorded: error instanceof Error ? error.message : String(error) };
+    return { merge: ran, unrecorded: error instanceof Error ? error.message : String(error) };
   }
 }
 
 /**
- * The open near pairs of a place, for the batch answer
+ * The open near pairs asked with a place, its group's (`pairOnCardSql`), for the batch answer
  * (`reviewAnswerDispatch.ts`): the exact ones — one and the same name within
  * fifty metres, which a batch accept makes one place — or all of them, which
  * a batch reject keeps apart. A pair one item proposed (#2126) is answered on
@@ -404,7 +506,7 @@ export async function openPairs(anchorId: number, only: 'exact' | 'all'): Promis
 }
 
 /**
- * The sources whose curators answer a place's pairs: every source of a
+ * The sources whose curators answer the pairs asked with a place: every source of a
  * membership of either place of an open pair — what the queue scopes the
  * question by — or, where none is left, the place as a whole (`'place'`).
  * Null for no such place.
@@ -416,7 +518,7 @@ export async function mergeProposalSourceIds(anchorId: number): Promise<(number 
                JOIN experiences a ON a.id = ${pairAnchorSql('p')}
                JOIN experiences b ON b.id = ${pairOtherSql('p')}
                JOIN ${MEMBERSHIPS} m ON ${pairMembershipSql('p', 'm')}
-              WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS source_ids
+              WHERE ${pairOnCardSql('p', '$1')} AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS source_ids
        FROM experiences e WHERE e.id = $1`,
     [anchorId],
   );

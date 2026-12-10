@@ -2,8 +2,9 @@
  * Jev's judgement of two near places with similar names (#1249, ADR-0087).
  * POST /api/experiences/:id/merge-proposal-suggestions
  *
- * For each open pair of the place the card is about, the stored judgement
- * where one was made for the pair as it stands, or a new one: the pairs not
+ * For each open near pair of the group the card asks about (#2829), the
+ * stored judgement where one was made for the pair as it stands, or a new
+ * one, asked of each pair's lower id about its own pairs: the pairs not
  * yet judged go to Jev together, in as many calls as its context needs
  * (`callsFor`), a `choice` question per pair — one place,
  * two places, or one part of the other — and each answer is stored with its
@@ -30,7 +31,7 @@ import {
   askedPairSql, recordMergeSuggestions, type MergeSuggestion, type PairJudgement,
 } from './mergeProposalSuggestions.js';
 import { itemClaimedSql, itemSql, kindNamesSql, partOfSql } from './reviewQueueMergeProposals.js';
-import { mergeProposalOpenSql } from './reviewQueuePredicates.js';
+import { mergeProposalOpenSql, pairOnCardSql } from './reviewQueuePredicates.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import { partOfReasonSql } from '../../db/placeWholes.js';
 
@@ -279,6 +280,35 @@ async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]
   }
 }
 
+/**
+ * The lower ids of the open near pairs of the place's group (`pairOnCardSql`,
+ * #2829): each is asked about its own pairs, as the question names it first
+ * and its judgements are stored under its lock.
+ */
+async function lowerPlacesOf(placeId: number): Promise<number[]> {
+  const result = await pool.query<{ place_a: number }>(
+    `SELECT DISTINCT p.place_a FROM experience_merge_proposals p
+      WHERE p.found_by <> 'shared_item' AND p.answer IS NULL AND ${pairOnCardSql('p', '$1')}
+      ORDER BY p.place_a`,
+    [placeId],
+  );
+  return result.rows.map(row => row.place_a);
+}
+
+/** One lower id's pairs: the judgement stored for each as it stands, and a new one for each not judged yet. */
+async function suggestionsOf(placeA: number): Promise<Suggestion[]> {
+  const anchor = await openPairsOf(placeA);
+  if (!anchor) return [];
+  // Judged already for the pair as it stands: Jev's word, or none where its
+  // answer was refused — either way not asked, nor paid for, again.
+  const kept = anchor.pairs
+    .filter(pair => pair.stored)
+    .map(pair => shown(pair, pair.stored!.judgement, pair.stored!.confidence))
+    .filter((s): s is Suggestion => s !== null);
+  const fresh = await judge(placeA, anchor, anchor.pairs.filter(pair => !pair.stored));
+  return [...kept, ...fresh];
+}
+
 export async function suggestMergeProposals(
   { params: { id }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<MergeProposalSuggestions> {
@@ -286,14 +316,7 @@ export async function suggestMergeProposals(
   if (!found) throw notFound('Experience not found');
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
   if (!jevConfigured()) return { configured: false, suggestions: [] };
-  const anchor = await openPairsOf(id);
-  if (!anchor) throw notFound('Experience not found');
-  // Judged already for the pair as it stands: Jev's word, or none where its
-  // answer was refused — either way not asked, nor paid for, again.
-  const kept = anchor.pairs
-    .filter(pair => pair.stored)
-    .map(pair => shown(pair, pair.stored!.judgement, pair.stored!.confidence))
-    .filter((s): s is Suggestion => s !== null);
-  const fresh = await judge(id, anchor, anchor.pairs.filter(pair => !pair.stored));
-  return { configured: true, suggestions: [...kept, ...fresh] };
+  const suggestions: Suggestion[] = [];
+  for (const placeA of await lowerPlacesOf(id)) suggestions.push(...await suggestionsOf(placeA));
+  return { configured: true, suggestions };
 }

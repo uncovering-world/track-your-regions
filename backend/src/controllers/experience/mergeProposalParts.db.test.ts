@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { answerMergeProposalsOneByOne, mergeProposalSourceIds, openPairs } from './mergeProposalController.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
-import type { MergePair } from '../../api/responses/reviewQueue.js';
+import type { MergeGroup } from '../../api/responses/mergeGroup.js';
 
 /**
  * A serial site's part and another kind's row near and alike, proposed as one
@@ -84,13 +84,16 @@ describe("a serial site's part proposed as one place with another kind's row (#1
     expect((await mergeProposalSourceIds(CATHEDRAL))?.sort()).toEqual([1, 4]);
   });
 
-  it("names the part's site on the card, with the component's item", async () => {
+  it("names the part's site and its line on the card, with the component's item", async () => {
     const result = await queryMergeProposals([CATHEDRAL]);
-    const [pair] = result.rows[0].merge_pairs as MergePair[];
-    expect(pair).toMatchObject({
-      otherId: PART, otherKinds: [], otherPartOf: 'Historical Monuments of Mtskheta (fixture)', otherWikidataItem: ITEM,
-      anchorPartOf: null, anchorKinds: ['Places of worship'],
-    });
+    const { places } = result.rows[0].merge_group as MergeGroup;
+    expect(places).toMatchObject([
+      { id: CATHEDRAL, kinds: ['Places of worship'], partOf: null },
+      {
+        id: PART, kinds: [], wikidataItem: ITEM,
+        partOf: { id: SITE, name: 'Historical Monuments of Mtskheta (fixture)', ref: '108bis-003', kinds: ['World Heritage Sites'] },
+      },
+    ]);
   });
 
   it("asks a part's own card under its site's kind, a part being in no kind of its own", async () => {
