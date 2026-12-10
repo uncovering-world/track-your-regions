@@ -473,6 +473,9 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A curator's answer to the series check, a group of places or one place,
     // and its take-back from the history (#2126).
     'series_question_answered', 'series_question_taken_back',
+    // A curator's answer to which country a place a source names another
+    // country of is in, and its take-back from the history (#2135).
+    'countries_answered', 'countries_taken_back',
   ];
   const quoted = ACTIONS.map(action => `'${action}'`).join(', ');
   const actionCheck = `CHECK (action IN (${quoted}))`;

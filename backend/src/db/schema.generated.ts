@@ -190,6 +190,19 @@ export interface CuratorAssignmentsRow {
   notes: string | null;
 }
 
+/** The table `curator_claims`. */
+export interface CuratorClaimsRow {
+  id: number;
+  experience_id: number;
+  field: string;
+  value_country_id: number | null;
+  value_region_id: number | null;
+  reason_code: string;
+  curator_id: number | null;
+  curation_log_id: number | null;
+  created_at: Date;
+}
+
 /** The table `curator_queue_set_aside`. */
 export interface CuratorQueueSetAsideRow {
   user_id: number;
@@ -1199,6 +1212,16 @@ export interface PlaceVenuesRow {
   measured_at: Date;
 }
 
+/** The table `placement_asks`. */
+export interface PlacementAsksRow {
+  experience_id: number;
+  world_view_id: number;
+  ask: string;
+  reason: string;
+  countries: number[];
+  raised_at: Date;
+}
+
 /** The table `points_of_view`. */
 export interface PointsOfViewRow {
   id: number;
@@ -1957,6 +1980,7 @@ export const RELATION_SCHEMAS = {
   coverage_kinds: "public",
   coverage_regions: "workbench",
   curator_assignments: "public",
+  curator_claims: "public",
   curator_queue_set_aside: "public",
   data_assertion_acceptances: "public",
   dump_builds: "workbench",
@@ -2028,6 +2052,7 @@ export const RELATION_SCHEMAS = {
   place_periods: "public",
   place_seasons: "public",
   place_venues: "public",
+  placement_asks: "public",
   points_of_view: "public",
   readership_month_files: "workbench",
   readership_months: "workbench",
@@ -2161,6 +2186,10 @@ export const COLUMN_WIDTHS = {
   },
   curator_assignments: {
     scope_type: 20,
+  },
+  curator_claims: {
+    field: 9,
+    reason_code: 20,
   },
   data_assertion_acceptances: {
     assertion_id: 80,
@@ -2407,6 +2436,10 @@ export const COLUMN_WIDTHS = {
     until_property: 12,
     ending: 12,
   },
+  placement_asks: {
+    ask: 9,
+    reason: 12,
+  },
   points_of_view: {
     key: 60,
     kind: 8,
@@ -2570,6 +2603,10 @@ export const CHECK_VALUES = {
   curator_assignments: {
     scope_type: ["region", "source", "global"],
   },
+  curator_claims: {
+    field: ["country", "placed_in"],
+    reason_code: ["source-says-so", "official-map", "been-there", "other"],
+  },
   dump_builds: {
     checksum_kind: ["md5", "sha1", "sha256"],
     mode: ["stream", "local"],
@@ -2583,9 +2620,9 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "countries_answered", "countries_taken_back"],
     actor: ["curator", "catalogue"],
-    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
+    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "source-says-so", "official-map", "been-there", "other"],
   },
   experience_held_decisions: {
     answer: ["published", "refused"],
@@ -2642,7 +2679,7 @@ export const CHECK_VALUES = {
     found_by: ["far_parts", "second_point", "ensemble_class", "part_claims"],
   },
   experience_shape_regions: {
-    basis: ["point", "area", "line", "nearest", "record", "source", "named"],
+    basis: ["point", "area", "line", "nearest", "record", "source", "curator", "named"],
   },
   experience_sources: {
     id_scheme: ["whc-site", "whc-component", "wikidata", "wikidata-statement", "curator"],
