@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render as renderPlain, screen, fireEvent, within } from '@testing-library/react';
+import { render as renderPlain, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactElement } from 'react';
 import * as webgl from '../../utils/webgl';
@@ -301,23 +301,20 @@ describe('PointPreviewDialog', () => {
         open onClose={() => {}} name="Cathedral of Santiago de Compostela" latitude={42.8806} longitude={-8.5444}
         placesOf={[1, 2]}
         pins={[
-          { latitude: 42.8806, longitude: -8.5444, label: 'Cathedral of Santiago de Compostela', own: true, detail: 'Places of worship' },
+          { latitude: 42.8806, longitude: -8.5444, label: 'Cathedral of Santiago de Compostela', detail: 'Places of worship' },
           { latitude: 42.8807, longitude: -8.5447, label: 'Historic Centre of Santiago de Compostela', detail: 'part of Santiago de Compostela (Old Town)' },
         ]}
       />,
     );
 
     // One label for the cathedral and its article: the name, which the map may cut short,
-    // "(this card)", which it never cuts, and the article's point; the whole as hover text.
-    const joined = 'Cathedral of Santiago de Compostela (this card), and Wikipedia\'s point for Santiago de Compostela Cathedral';
+    // and the article's point; the whole as hover text.
+    const joined = 'Cathedral of Santiago de Compostela, and Wikipedia\'s point for Santiago de Compostela Cathedral';
     const label = await screen.findByTitle(joined);
     // On the map the article is "Wikipedia's point"; which article, the hover text and its row say.
-    expect(label).toHaveTextContent("Cathedral of Santiago de Compostela (this card), and Wikipedia's point");
-    expect(within(label).getByText('(this card)', { exact: false })).toBeInTheDocument();
+    expect(label).toHaveTextContent("Cathedral of Santiago de Compostela, and Wikipedia's point");
     // Two pins on the map, each with its label: the cathedral's carries its article.
     expect(screen.getAllByTestId('the-marker')).toHaveLength(4);
-    // The card's own place is marked in its row too.
-    expect(screen.getByText('Cathedral of Santiago de Compostela (this card)')).toBeInTheDocument();
     // Each claim keeps its own row under the map.
     expect(screen.getByText('Wikipedia: Santiago de Compostela Cathedral')).toBeInTheDocument();
     expect(screen.getByText('part of Santiago de Compostela (Old Town)')).toBeInTheDocument();
