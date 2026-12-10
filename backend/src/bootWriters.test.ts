@@ -1,0 +1,67 @@
+/**
+ * A read-only preview of a branch starts none of the boot's writers (#2966),
+ * where an ordinary boot starts every one: the closers of what a previous
+ * process left running, the pairing drain, the standing sweep and the timers.
+ */
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Pool } from 'pg';
+
+const writers = vi.hoisted(() => ({
+  closeOrphanedSyncLogs: vi.fn(async () => ({ closed: 0 })),
+  closeStoppedPlacements: vi.fn(async () => ({ marked: 0 })),
+  closeOrphanedBuilds: vi.fn(async () => 0),
+  closeOrphanedComputations: vi.fn(async () => 0),
+  drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false })),
+  sweepStanding: vi.fn(async () => undefined),
+  findUserByEmail: vi.fn(async () => null),
+}));
+
+vi.mock('./services/sync/syncUtils.js', () => ({
+  closeOrphanedSyncLogs: writers.closeOrphanedSyncLogs, closeStoppedPlacements: writers.closeStoppedPlacements,
+}));
+vi.mock('./services/dumps/ledger.js', () => ({ closeOrphanedBuilds: writers.closeOrphanedBuilds }));
+vi.mock('./controllers/worldView/computationLedger.js', () => ({ closeOrphanedComputations: writers.closeOrphanedComputations }));
+vi.mock('./services/sync/mergeProposalFinder.js', () => ({ drainPairing: writers.drainPairing, pairingSentence: () => '' }));
+vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sweepStanding: writers.sweepStanding }));
+vi.mock('./services/authService.js', () => ({ findUserByEmail: writers.findUserByEmail }));
+vi.mock('./services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn() }));
+
+import { startBootWriters } from './bootWriters.js';
+
+const query = vi.fn(async () => ({ rowCount: 0, rows: [] }));
+const pool = { query } as unknown as Pool;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.spyOn(console, 'log').mockImplementation(() => {});
+});
+
+afterEach(() => {
+  vi.clearAllTimers();
+  vi.useRealTimers();
+  vi.clearAllMocks();
+});
+
+describe('the boot writers', () => {
+  it('start nothing in a read-only preview: no closer, no statement, no drain, no timer', async () => {
+    await startBootWriters(pool, { PREVIEW_READ_ONLY: '1', ADMIN_EMAIL: 'admin@example.test' });
+    for (const writer of Object.values(writers)) expect(writer).not.toHaveBeenCalled();
+    expect(query).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('start every closer, the import runs statement, the drain and the sweeps on an ordinary boot', async () => {
+    await startBootWriters(pool, { ADMIN_EMAIL: 'admin@example.test' });
+    expect(writers.closeOrphanedSyncLogs).toHaveBeenCalled();
+    expect(writers.closeStoppedPlacements).toHaveBeenCalled();
+    expect(writers.closeOrphanedBuilds).toHaveBeenCalled();
+    expect(writers.closeOrphanedComputations).toHaveBeenCalled();
+    expect(query).toHaveBeenCalledWith(expect.stringContaining('UPDATE import_runs'));
+    expect(writers.drainPairing).toHaveBeenCalled();
+    expect(writers.sweepStanding).toHaveBeenCalled();
+    expect(writers.findUserByEmail).toHaveBeenCalledWith('admin@example.test');
+    // The drain, the standing sweep and the token cleanup keep running.
+    expect(vi.getTimerCount()).toBe(3);
+  });
+});

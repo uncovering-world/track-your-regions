@@ -28,8 +28,6 @@ import { apiCors } from './middleware/cors.js';
 
 const app = express();
 const PORT = parseInt(process.env.BACKEND_PORT || '3001');
-/** How often the near-places pairing drains the marks no run or publish drained (#1950). */
-const PAIRING_DRAIN_MS = 5 * 60 * 1000;
 
 // Security middleware
 app.use(helmet({
@@ -93,59 +91,10 @@ const startServer = async () => {
   // answer rather than die on a refusal while it finishes starting (#775).
   const { waitForDatabase } = await import('./db/waitForDatabase.js');
   await waitForDatabase(pool);
-  // A run the previous process was in the middle of is closed with how far it
-  // got (#1131).
-  const { closeOrphanedSyncLogs, closeStoppedPlacements } = await import('./services/sync/syncUtils.js');
-  const orphaned = await closeOrphanedSyncLogs();
-  if (orphaned.closed > 0) {
-    console.log(`🧹 Marked ${orphaned.closed} stale sync log(s) as failed`);
-  }
-  // And a closed run it stopped while placing what it moved: the objects stay
-  // named on the row for the source's next run to place (#1152).
-  const stoppedPlacements = await closeStoppedPlacements();
-  if (stoppedPlacements.marked > 0) {
-    console.log(`🧹 Marked ${stoppedPlacements.marked} sync run(s) stopped while placing what they moved`);
-  }
-
-  // A dump build whose process stopped beating (ADR-0101): the dump worker
-  // runs them (ADR-0106) and closes its own on start; this closes the rest.
-  const { closeOrphanedBuilds } = await import('./services/dumps/ledger.js');
-  const orphanedBuilds = await closeOrphanedBuilds();
-  if (orphanedBuilds > 0) {
-    console.log(`🧹 Marked ${orphanedBuilds} stale dump build(s) as failed`);
-  }
-
-  // The same for a world view's geometry computation, which the dump worker
-  // runs too (ADR-0122).
-  const { closeOrphanedComputations } = await import('./controllers/worldView/computationLedger.js');
-  const orphanedComputations = await closeOrphanedComputations();
-  if (orphanedComputations > 0) {
-    console.log(`🧹 Marked ${orphanedComputations} stale geometry computation(s) as failed`);
-  }
-
-  // Mark any orphaned import_runs as failed (e.g., from a previous server crash)
-  const staleImportResult = await pool.query(
-    `UPDATE import_runs SET status = 'failed', completed_at = NOW()
-     WHERE status IN ('running', 'matching')`,
-  );
-  if (staleImportResult.rowCount && staleImportResult.rowCount > 0) {
-    console.log(`🧹 Marked ${staleImportResult.rowCount} stale import run(s) as failed`);
-  }
-
-  // The places whose names, points or standing changed since the last drain are
-  // paired with near places again, at startup and every few minutes, so a change
-  // no run or publish drained — a curator's edit, a merge, a separation, a
-  // writer's transaction that held its mark through the last drain — waits
-  // minutes, not a person (#1950). The first drain after a change of the pairing
-  // rule pairs the whole catalogue. Not awaited: boot never waits on it, and a
-  // failure is the drain's to log.
-  const { drainPairing, pairingSentence } = await import('./services/sync/mergeProposalFinder.js');
-  const drainAndSay = async () => {
-    const drain = await drainPairing();
-    if (drain === null || drain.places > 0 || drain.wholeCatalogue) console.log(`🔗 ${pairingSentence(drain)}`);
-  };
-  void drainAndSay();
-  setInterval(() => { void drainAndSay(); }, PAIRING_DRAIN_MS);
+  // Every write the boot makes, and the timers that keep writing, unless this
+  // process is a read-only preview of a branch (#2966).
+  const { startBootWriters } = await import('./bootWriters.js');
+  await startBootWriters(pool);
 
   // If no administrative divisions are loaded, the map will be empty — point the
   // operator at the loader (which can also download the GADM data if missing).
@@ -160,44 +109,6 @@ const startServer = async () => {
     );
   }
 
-  // Promote the ADMIN_EMAIL account to admin on startup if it already exists.
-  // This is also the backstop for accounts that predate ADMIN_EMAIL or that only
-  // log in via the existing-user OAuth path (intentionally not re-checked on every
-  // login to keep the hot path cheap). Best-effort: never block boot on it.
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (adminEmail) {
-    try {
-      const { findUserByEmail } = await import('./services/authService.js');
-      const { maybePromoteToAdmin } = await import('./services/adminBootstrap.js');
-      const existing = await findUserByEmail(adminEmail);
-      if (existing) {
-        await maybePromoteToAdmin(existing.id, existing.email!, existing.emailVerified);
-      }
-    } catch (err) {
-      console.error('Startup admin promotion failed (continuing):', err);
-    }
-  }
-
-  // A place whose opening day has come stands from that day (#1719): the sweep
-  // re-derives its standing at boot and every hour. Not awaited: boot never
-  // waits on it, and a failure is the sweep's to log.
-  const { STANDING_SWEEP_MS, sweepStanding } = await import('./services/standingSweep.js');
-  void sweepStanding();
-  setInterval(() => { void sweepStanding(); }, STANDING_SWEEP_MS);
-
-  // Schedule periodic cleanup of expired/revoked tokens (every 6 hours)
-  setInterval(async () => {
-    try {
-      await pool.query('SELECT cleanup_refresh_tokens()');
-      await pool.query('SELECT cleanup_verification_tokens()');
-      // Log only in development
-      if (process.env.NODE_ENV !== 'production') {
-        console.log('🧹 Auth token cleanup completed');
-      }
-    } catch (err) {
-      console.error('Auth token cleanup failed:', err);
-    }
-  }, 6 * 60 * 60 * 1000);
 
   const { default: routes } = await import('./routes/index.js');
   const { errorHandler } = await import('./middleware/errorHandler.js');
