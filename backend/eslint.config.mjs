@@ -291,6 +291,24 @@ const SERIES_QUESTION_WRITE = 'experience_series_proposals is written by its wri
 const SERIES_QUESTION_WRITE_RULES = [...spelledWriteRules('experience_series_proposals', SERIES_QUESTION_WRITE)];
 
 /**
+ * A curator's statement of a border place's countries (#2135, ADR-0251
+ * decision 6): the rows `src/db/curatorClaimWriter.ts` writes under the
+ * place's lock, for an answer and its take-back.
+ */
+const CURATOR_CLAIM_WRITE = 'curator_claims is written by its writer module only (ADR-0069): add a named '
+  + 'write to src/db/curatorClaimWriter.ts.';
+const CURATOR_CLAIM_WRITE_RULES = [...spelledWriteRules('curator_claims', CURATOR_CLAIM_WRITE)];
+
+/**
+ * What placement leaves to a curator about a place's country (#2135): the rows
+ * `src/services/sync/borderQuestions.ts` writes after placement and closes on
+ * a curator's answer.
+ */
+const PLACEMENT_ASK_WRITE = 'placement_asks is written by its writer module only (ADR-0069): add a named '
+  + 'write to src/services/sync/borderQuestions.ts.';
+const PLACEMENT_ASK_WRITE_RULES = [...spelledWriteRules('placement_asks', PLACEMENT_ASK_WRITE)];
+
+/**
  * Each source's outline and line of a place, on its record (ADR-0232 decision
  * 2): `src/db/recordGeometryWriter.ts`, which Archaeology's run and the layer
  * build's lines, site outlines and parts' outlines call. The place's copy
@@ -606,6 +624,7 @@ const SOURCE_RULE_FAMILIES = [
   EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, SERIES_QUESTION_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
+  CURATOR_CLAIM_WRITE_RULES, PLACEMENT_ASK_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
@@ -620,6 +639,7 @@ const TABLE_WRITE_FAMILIES = [
   EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, SERIES_QUESTION_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
+  CURATOR_CLAIM_WRITE_RULES, PLACEMENT_ASK_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
@@ -900,6 +920,18 @@ export default [
     files: ['src/db/seriesQuestionWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(SERIES_QUESTION_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/curatorClaimWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(CURATOR_CLAIM_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/services/sync/borderQuestions.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(PLACEMENT_ASK_WRITE_RULES),
     },
   },
   {
