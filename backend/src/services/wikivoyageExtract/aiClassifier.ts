@@ -10,6 +10,7 @@ import { getModelForFeature } from '../ai/aiSettingsService.js';
 import { calculateCost } from '../ai/pricingService.js';
 import { chatCompletion } from '../ai/chatCompletion.js';
 import { logAIUsage } from '../ai/aiUsageLogger.js';
+import { ADMIN_OUTPUT_CAPS } from '../ai/outputCaps.js';
 
 export interface ClassificationResult {
   type: 'country' | 'grouping' | 'sub_country';
@@ -77,6 +78,17 @@ function isValidClassification(parsed: ClassificationResult): boolean {
   return ['high', 'medium', 'low', 'cached'].includes(parsed.confidence);
 }
 
+/** The model's answer read as a classification, or null where it is empty, cut or of no known shape. */
+function classificationOf(content: string | null | undefined): ClassificationResult | null {
+  if (!content) return null;
+  try {
+    const parsed = JSON.parse(content) as ClassificationResult;
+    return isValidClassification(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Best-effort telemetry — failures here must not invalidate a successful classification. */
 async function logClassificationUsage(
   usage: { prompt_tokens: number; completion_tokens: number } | undefined,
@@ -139,18 +151,17 @@ export async function classifyEntity(
         { role: 'user', content: userMessage },
       ],
       temperature: 0,
+      max_completion_tokens: ADMIN_OUTPUT_CAPS.classification,
       response_format: { type: 'json_object' },
     });
 
-    const content = response.choices[0]?.message?.content;
-    if (!content) return null;
-
-    const parsed = JSON.parse(content) as ClassificationResult;
-    if (!isValidClassification(parsed)) return null;
+    // Paid for whether or not it can be read, an answer the output cap cut
+    // included: counted before an unreadable one is dropped.
+    const parsed = classificationOf(response.choices[0]?.message?.content);
+    await logClassificationUsage(response.usage, model, title, parentName, parsed?.type ?? 'unread');
+    if (!parsed) return null;
 
     cache.set(key, { type: parsed.type, area_km2: parsed.area_km2 });
-    await logClassificationUsage(response.usage, model, title, parentName, parsed.type);
-
     return parsed;
   } catch (err) {
     console.warn('[WV Extract] Classification failed for "%s":', title, err instanceof Error ? err.message : err);

@@ -33,6 +33,7 @@ import {
   type BatchSuggestions,
   type GroupSuggestion,
 } from '../../api/responses/ai.js';
+import { ADMIN_OUTPUT_CAPS } from './outputCaps.js';
 
 // =============================================================================
 // suggestGroupForRegion (single-region classification)
@@ -268,23 +269,13 @@ export async function suggestGroupForRegion(
       useWebSearch: shouldUseWebSearch,
       modelToUse,
       temperature,
+      maxOutputTokens: ADMIN_OUTPUT_CAPS.groupSuggestion,
       topP,
     });
 
-    if (!raw.content) {
-      throw new Error('Empty response from OpenAI');
-    }
-
+    // Paid for whether or not it can be read, an empty answer included (one
+    // the output cap cut while a reasoning model reasoned): counted first.
     const usage = buildTokenUsage(raw, modelToUse);
-
-    logSingleSuggestionResponse(
-      raw.content,
-      usage,
-      shouldUseWebSearch,
-      raw.webSearchWasUsed,
-      escalationLevel,
-    );
-
     logAIUsage({
       feature: 'subdivision_assist',
       model: modelToUse,
@@ -296,6 +287,19 @@ export async function suggestGroupForRegion(
     }).catch(err =>
       console.warn('[OpenAI] Failed to log usage:', err instanceof Error ? err.message : err),
     );
+
+    if (!raw.content) {
+      throw new Error('Empty response from OpenAI');
+    }
+
+    logSingleSuggestionResponse(
+      raw.content,
+      usage,
+      shouldUseWebSearch,
+      raw.webSearchWasUsed,
+      escalationLevel,
+    );
+
 
     return singleSuggestionOf(parseJsonResponse<unknown>(raw.content), availableGroups, escalationLevel, usage);
   } catch (error) {
@@ -488,6 +492,7 @@ async function processBatch(
       useWebSearch: args.useWebSearch,
       modelToUse,
       temperature: 0.1,
+      maxOutputTokens: ADMIN_OUTPUT_CAPS.groupSuggestionBatch,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : error;

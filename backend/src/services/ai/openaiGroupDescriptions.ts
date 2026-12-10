@@ -20,6 +20,7 @@ import {
   type TokenUsage,
 } from './openaiShared.js';
 import type { GroupDescriptions } from '../../api/responses/ai.js';
+import { ADMIN_OUTPUT_CAPS } from './outputCaps.js';
 
 /**
  * Build the system + user prompts for group description generation.
@@ -185,6 +186,7 @@ export async function generateGroupDescriptions(
       useWebSearch: useWebSearchFlag,
       modelToUse,
       temperature: 0.1,
+      maxOutputTokens: ADMIN_OUTPUT_CAPS.groupDescriptions,
     });
   } catch (error) {
     // A cut answer is billed in full: it reaches the usage page as one.
@@ -194,12 +196,12 @@ export async function generateGroupDescriptions(
     throw error;
   }
 
+  // Paid for whether or not it can be read, an empty answer included: counted first.
+  const usage = buildTokenUsage(raw, modelToUse);
+  logUsage(usage, raw.content ? 'Group descriptions' : 'Group descriptions (empty answer)');
   if (!raw.content) throw new Error('Empty response from OpenAI');
 
-  const usage = buildTokenUsage(raw, modelToUse);
-
   logDescriptionsResponse(raw.content, usage, useWebSearchFlag, raw.webSearchWasUsed);
-  logUsage(usage, 'Group descriptions');
 
   return { descriptions: descriptionsOf(parseJsonResponse<unknown>(raw.content)), usage };
 }

@@ -18,6 +18,7 @@ import { calculateCost } from '../ai/pricingService.js';
 import { chatCompletion } from '../ai/chatCompletion.js';
 import { logAIUsage } from '../ai/aiUsageLogger.js';
 import type { AIExtractionAccumulator } from './aiRegionParser.js';
+import { ADMIN_OUTPUT_CAPS } from '../ai/outputCaps.js';
 
 /** Result of formulateQuestion: always a question for the admin */
 export type FormulateResult = { question: InterviewQuestion };
@@ -175,6 +176,7 @@ Formulate a question for the admin. Use the rules above to inform your recommend
   const response = await chatCompletion(openai, {
     model,
     temperature: 0.2,
+    max_completion_tokens: ADMIN_OUTPUT_CAPS.interview,
     messages: [
       { role: 'system', content: FORMULATE_SYSTEM },
       { role: 'user', content: userContent },
@@ -295,6 +297,7 @@ Based on this answer:
   const response = await chatCompletion(openai, {
     model,
     temperature: 0.2,
+    max_completion_tokens: ADMIN_OUTPUT_CAPS.interview,
     messages: [
       { role: 'system', content: PROCESS_ANSWER_SYSTEM },
       { role: 'user', content: userContent },

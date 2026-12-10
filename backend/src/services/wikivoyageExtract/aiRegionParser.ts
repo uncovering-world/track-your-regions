@@ -15,6 +15,7 @@ import { logAIUsage } from '../ai/aiUsageLogger.js';
 import { buildLearnedRulesPrompt } from '../ai/learnedRulesService.js';
 import { sanitizePromptData, sanitizePromptText, UNTRUSTED_DATA_RULE } from '../ai/openaiShared.js';
 import { stripHtmlComments } from './parser.js';
+import { ADMIN_OUTPUT_CAPS } from '../ai/outputCaps.js';
 
 export interface AIExtractionAccumulator {
   apiCalls: number;
@@ -219,6 +220,7 @@ export async function extractRegionsWithAI(
     response = await chatCompletion(openai, {
       model,
       temperature: 0.1,
+      max_completion_tokens: ADMIN_OUTPUT_CAPS.extraction,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent },
