@@ -28,6 +28,7 @@
  * | time-proposals | refused: a closure's end or a season's months is completed on its card | refused, the same | — |
  * | hand-placements | refused: where a record goes is a region chosen on its card | refused, the same | — |
  * | series-questions | refused: a group's parts are ticked on its card | one place: never asked again | — |
+ * | border-countries | refused: the countries, and a region among several, are chosen on its card | refused, the same | — |
  * | refused | keep it out (confirm, unpinned) | put it back for now (override, unpinned; publishes an arrival) | — |
  * | missing | former: delisted, still there | the object stays: false alarm | no longer exists |
  * | missing, one kind (#1264) | no longer that kind (former, or out of the kind) | it stays in the kind | — |
@@ -149,6 +150,9 @@ export async function answerRow(
     // Where a hand-placed record goes is a region a curator picks on its card (#2652).
     case 'hand-placements': return refused(409, 'Where a record goes is answered on its card, one placement at a time');
     case 'series-questions': return answerSeriesQuestion(who, answer);
+    // Which country a place on a border is in is a curator's choice of countries,
+    // and of a region where one has several near its pin, read on its card (#2135).
+    case 'border-countries': return refused(409, 'Which country a place is in is answered on its card, one place at a time');
     case 'refused': return answerRefused(who, answer);
     case 'missing': return answerMissing(who, answer);
     case 'withdrawn': return answerWithdrawn(who, answer);
