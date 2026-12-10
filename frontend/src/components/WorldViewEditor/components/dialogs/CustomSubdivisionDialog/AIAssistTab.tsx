@@ -99,6 +99,8 @@ export function AIAssistTab({
     availableModels,
     webSearchModelId,
     webSearchModels,
+    unlistedModels,
+    modelError,
     changingModel,
     handleModelChange,
     handleWebSearchModelChange,
@@ -259,6 +261,8 @@ export function AIAssistTab({
         availableModels={availableModels}
         webSearchModelId={webSearchModelId}
         webSearchModels={webSearchModels}
+        unlistedModels={unlistedModels}
+        modelError={modelError}
         changingModel={changingModel}
         onModelChange={handleModelChange}
         onWebSearchModelChange={handleWebSearchModelChange}

@@ -19,7 +19,10 @@ export function useAIModelManager() {
   const [availableModels, setAvailableModels] = useState<AIModel[]>([]);
   const [webSearchModelId, setWebSearchModelId] = useState('gpt-4.1');
   const [webSearchModels, setWebSearchModels] = useState<AIModel[]>([]);
+  const [unlistedModels, setUnlistedModels] = useState<string[]>([]);
   const [changingModel, setChangingModel] = useState(false);
+  // Why the last model change was refused, shown beside the selectors until the next change
+  const [modelError, setModelError] = useState<string | null>(null);
 
   // Check AI availability on mount
   useEffect(() => {
@@ -33,6 +36,7 @@ export function useAIModelManager() {
         setAvailableModels(status.availableModels);
         setWebSearchModelId(status.webSearchModel);
         setWebSearchModels(status.webSearchModels);
+        setUnlistedModels(status.unlistedModels);
       } catch {
         setAiAvailable(false);
         setAiMessage('Failed to connect to AI service');
@@ -46,11 +50,12 @@ export function useAIModelManager() {
   // Handle model change
   const handleModelChange = useCallback(async (modelId: string) => {
     setChangingModel(true);
+    setModelError(null);
     try {
       const result = await setAIModel(modelId);
       setCurrentModel(result.currentModel);
     } catch (error) {
-      console.error('Failed to change model:', error);
+      setModelError(error instanceof Error ? error.message : 'The model could not be changed.');
     } finally {
       setChangingModel(false);
     }
@@ -59,11 +64,12 @@ export function useAIModelManager() {
   // Handle web search model change
   const handleWebSearchModelChange = useCallback(async (modelId: string) => {
     setChangingModel(true);
+    setModelError(null);
     try {
       const result = await setWebSearchModel(modelId);
       setWebSearchModelId(result.webSearchModel);
     } catch (error) {
-      console.error('Failed to change web search model:', error);
+      setModelError(error instanceof Error ? error.message : 'The model could not be changed.');
     } finally {
       setChangingModel(false);
     }
@@ -78,6 +84,8 @@ export function useAIModelManager() {
       setAvailableModels(result.availableModels);
       setWebSearchModelId(result.webSearchModel);
       setWebSearchModels(result.webSearchModels);
+      setUnlistedModels(result.unlistedModels);
+      setModelError(null);
     } catch (error) {
       console.error('Failed to refresh models:', error);
     } finally {
@@ -93,6 +101,9 @@ export function useAIModelManager() {
     availableModels,
     webSearchModelId,
     webSearchModels,
+    // A selected model OpenAI no longer lists, until another is chosen in its place (#2931)
+    unlistedModels: unlistedModels.filter(id => id === currentModel || id === webSearchModelId),
+    modelError,
     changingModel,
     handleModelChange,
     handleWebSearchModelChange,

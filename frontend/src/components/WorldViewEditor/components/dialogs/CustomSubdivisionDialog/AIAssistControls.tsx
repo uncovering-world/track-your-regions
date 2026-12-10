@@ -20,6 +20,7 @@ import {
   FormControlLabel,
   ToggleButton,
   ToggleButtonGroup,
+  Alert,
 } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
@@ -63,6 +64,10 @@ interface AIAssistControlsProps {
   availableModels: AIModel[];
   webSearchModelId: string;
   webSearchModels: AIModel[];
+  /** The selected models OpenAI no longer lists (#2931). */
+  unlistedModels: string[];
+  /** Why the last model change was refused, or null. */
+  modelError: string | null;
   changingModel: boolean;
   onModelChange: (modelId: string) => void;
   onWebSearchModelChange: (modelId: string) => void;
@@ -95,6 +100,8 @@ export function AIAssistControls({
   availableModels,
   webSearchModelId,
   webSearchModels,
+  unlistedModels,
+  modelError,
   changingModel,
   onModelChange,
   onWebSearchModelChange,
@@ -212,6 +219,12 @@ export function AIAssistControls({
       </Box>
 
       {/* Model selector row */}
+      {unlistedModels.length > 0 && (
+        <Alert severity="warning" sx={{ mb: 2 }}>
+          OpenAI no longer lists {unlistedModels.join(' or ')}, so its calls may fail. Choose another model.
+        </Alert>
+      )}
+      {modelError && <Alert severity="error" sx={{ mb: 2 }}>{modelError}</Alert>}
       <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center', flexWrap: 'wrap' }}>
           <FormControl size="small" sx={{ minWidth: 180 }}>
             <InputLabel id="ai-model-select-label">AI Model</InputLabel>
@@ -222,6 +235,10 @@ export function AIAssistControls({
               onChange={(e) => onModelChange(e.target.value)}
               disabled={changingModel || batchProcessing}
             >
+              {/* A selection the list does not offer, unlisted or not, stays shown rather than blank */}
+              {!availableModels.some(model => model.id === currentModel) && (
+                <MenuItem value={currentModel} disabled>{currentModel}</MenuItem>
+              )}
               {availableModels.map((model) => (
                 <MenuItem key={model.id} value={model.id}>
                   <Box>
@@ -246,6 +263,9 @@ export function AIAssistControls({
                 onChange={(e) => onWebSearchModelChange(e.target.value)}
                 disabled={changingModel || batchProcessing}
               >
+                {!webSearchModels.some(model => model.id === webSearchModelId) && (
+                  <MenuItem value={webSearchModelId} disabled>{webSearchModelId}</MenuItem>
+                )}
                 {webSearchModels.map((model) => (
                   <MenuItem key={model.id} value={model.id}>
                     <Box>

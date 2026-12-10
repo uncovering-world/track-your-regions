@@ -19,6 +19,7 @@ import {
 } from '@mui/material';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getAISettings, updateAISetting } from '../../api/admin/ai';
+import type { AISettingKey } from '@tyr/shared/aiSettings';
 import { queryKeys } from '../../api/queryKeys';
 
 export function CVSettingsPanel() {
@@ -33,7 +34,7 @@ export function CVSettingsPanel() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ key, value }: { key: string; value: string }) => updateAISetting(key, value),
+    mutationFn: ({ key, value }: { key: AISettingKey; value: string }) => updateAISetting(key, value),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.ai.settings });
       setSnackbar({ open: true, message: 'CV pipeline updated', severity: 'success' });
