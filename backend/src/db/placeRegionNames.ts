@@ -20,14 +20,16 @@ export const neutralPovSql = `coalesce((SELECT id FROM points_of_view WHERE kind
  * as a `text[]`; NULL where it is placed in none. What a curator's place line
  * and the search hint show where a place is: the Øresund Bridge "Hovedstaden,
  * Skåne", the Uffizi "Toscana" (ADR-0232 decision 5: a screen shows a country
- * only where a use case needs one). `experience` is an SQL expression for the
+ * only where a use case needs one). The base-layer view is read whether its
+ * match review is open or closed (`base_layer`, `base_layer_done`,
+ * `finalizedSourceType`, #2953). `experience` is an SQL expression for the
  * place's id.
  */
 export function placeLeafRegionNamesSql(experience: string): string {
   return `(SELECT array_agg(DISTINCT leaf.name::text ORDER BY leaf.name::text)
              FROM experience_regions er
              JOIN regions leaf ON leaf.id = er.region_id AND leaf.is_leaf
-             JOIN world_views w ON w.id = leaf.world_view_id AND w.source_type = 'base_layer'
+             JOIN world_views w ON w.id = leaf.world_view_id AND w.source_type IN ('base_layer', 'base_layer_done')
             WHERE er.experience_id = ${experience})`;
 }
 
