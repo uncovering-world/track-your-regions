@@ -78,7 +78,7 @@ Routes behind `requireAuth` + `requireAdmin` or `requireCurator` are **not** rat
 - Admin operations include long-running batch tasks (geometry computation, sync) where rate limiting could cause failures
 - The attack surface is negligible (requires compromised admin credentials)
 
-**Exempt by default:** `adminDeclaredRoutes.ts`, `adminImportRoutes.ts`, `adminImportReviewRoutes.ts`, `divisionRoutes.ts` and `aiRoutes.ts` (every route declared `admin`), `viewRoutes.ts`, plus write operations in `worldViewRoutes.ts` and `experienceRoutes.ts` curation routes.
+**Exempt by default:** `adminDeclaredRoutes.ts`, `adminImportRoutes.ts`, `adminImportReviewRoutes.ts`, `divisionRoutes.ts` and `aiRoutes.ts` (every route declared `admin`; the ones that ask a paid model are in the table below), `viewRoutes.ts`, plus write operations in `worldViewRoutes.ts` and `experienceRoutes.ts` curation routes.
 
 The exemption is about the *attack* surface, and it stops applying when a request
 is expensive to the system regardless of who sends it. The exceptions are named here, and the
@@ -87,8 +87,40 @@ what goes stale when a route is added to the row below (it has already happened 
 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
-| `expensiveAdminLimiter` | 1 min | 5 | `POST /api/admin/wv-import/matches/:worldViewId/rematch` and its `…/rematch/cancel` (#1613), `GET /api/admin/data-assertions`, `POST /api/admin/sync/sources/:sourceId/fix-images`, `POST /api/admin/sync/sources/:sourceId/find-component-items`, `POST /api/admin/dumps/:dump/build`, `POST /api/admin/dumps/:dump/keep`, `POST /api/admin/dumps/:dump/rederive` |
+| `expensiveAdminLimiter` | 1 min | 5 | `POST /api/admin/wv-import/matches/:worldViewId/rematch` and its `…/rematch/cancel` (#1613), `GET /api/admin/data-assertions`, `POST /api/admin/sync/sources/:sourceId/fix-images`, `POST /api/admin/sync/sources/:sourceId/find-component-items`, `POST /api/admin/dumps/:dump/build`, `POST /api/admin/dumps/:dump/keep`, `POST /api/admin/dumps/:dump/rederive`, `POST /api/admin/dumps/:dump/sample`, `POST /api/admin/dumps/:dump/trial` |
+| `modelCallLimiter` | 1 min | 20 | Every route whose request asks a paid model (#2929): `POST /api/geocode/ai`; `POST /api/ai/suggest-group`, `POST /api/ai/suggest-groups-batch`, `POST /api/ai/generate-group-descriptions`; `POST /api/admin/wv-import/matches/:worldViewId/ai-match`, `…/ai-match-one`, `…/ai-suggest-children`, `…/ai-suggest-clusters`, `…/vision-match`; `POST /api/admin/wv-extract/start`, and `POST /api/admin/wv-extract/answer` for its `answer` and `delete_rule` actions only (`extractionAnswerLimiter`: accepting or skipping a question, or saving or discarding a proposed rule, asks no model and spends no budget); `POST /api/admin/ai/rules/review`, `POST /api/admin/ai/hierarchy-review/:worldViewId` |
 | `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
+
+A model call is the plainest case of the criterion: every request spends on the
+deployment's OpenAI key, so a repeat costs money whoever sends it, the curator's
+AI geocode as much as the admin's import review. The routes take a limiter of
+their own rather than `expensiveAdminLimiter`, for two reasons. Five a minute is
+sized for one long, destructive operation, while a model route is asked one
+division, region or interview question after another: the group-suggestion
+dialog asks once per division a person clicks, the import tree once per region,
+the extraction's interview once per answer. Five would refuse that work within a
+minute. And a bucket is shared by every route that carries it, so on one bucket a
+re-match or a dump build would spend the budget of a model call, and the reverse.
+Twenty a minute is above a person who reads each answer, which takes seconds to
+arrive (3.3 s on average for the children review in the development usage log of
+2026-12-10), and holds a runaway client to 1,200 calls an hour. The starts carry it
+too: `…/ai-match` and `wv-extract/start` answer 409 while one runs, but a
+cancelled run started again pays for every call again: the extraction of
+2026-10-16 asked a model 279 times (the usage log's extraction, classification
+and interview rows of that day).
+The routes bound how often a model is asked, not what it costs: a spending ceiling
+is #2930's.
+
+Three routes that reach OpenAI stay without it, checked rather than assumed.
+`GET /api/ai/status` and `GET /api/ai/models` read OpenAI's list of models, which
+is not billed. `POST /api/admin/sync/sources/:sourceId/start` reaches a model in
+the pass that reads Public art and Monuments & memorials, which reads a
+dedication from a place's Wikipedia lead (`leadDedication.ts`), but a start is
+refused with 409 while any source of its pass runs, and a lead whose revision did
+not change is not asked again, so a repeated run asks only what changed; the
+run's own bound is #2930's.
+`routes/modelCallRoutes.test.ts` holds the list, and a route that starts to ask a
+model joins it in the same change.
 
 The catalogue checks split across both buckets on the same rule, and the split is
 the point. `GET /api/admin/data-assertions` runs a statement per assertion over
@@ -310,6 +342,7 @@ When adding a new route, choose the appropriate limiter:
 | Admin/curator only | None needed | — |
 | Admin/curator, **and** long-running or destructive | `expensiveAdminLimiter` | `middleware/rateLimiter.ts` |
 | Curator batch whose cost scales with a backlog | `authenticatedLimiter` | `middleware/rateLimiter.ts` |
+| Any route whose request asks a paid model | `modelCallLimiter` | `middleware/rateLimiter.ts` |
 
 The criterion for the long-running row is not "is it admin-only" but "does a repeat
 request cost more than the request": long-running, destructive, or discarding the

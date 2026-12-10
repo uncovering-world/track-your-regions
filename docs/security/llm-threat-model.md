@@ -15,7 +15,7 @@ The ids (`O1`, `A1`, `J1`, …) name a call here and in the checklist. A new mod
 
 ## OpenAI: the world-view editor's AI assist
 
-An admin splitting a region into groups asks which group a division belongs to (`frontend/src/components/WorldViewEditor/components/dialogs/CustomSubdivisionDialog/`). Routes under `/api/ai` (`routes/aiRoutes.ts`), `admin`, no limiter.
+An admin splitting a region into groups asks which group a division belongs to (`frontend/src/components/WorldViewEditor/components/dialogs/CustomSubdivisionDialog/`). Routes under `/api/ai` (`routes/aiRoutes.ts`), `admin`; the three that ask the model (O2, O3, O4) carry `modelCallLimiter`, twenty a minute per address (#2929).
 
 | Id | Call | What enters the prompt, and who controls it | Tools | Where the answer goes | Who acts on it |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ An admin splitting a region into groups asks which group a division belongs to (
 
 ## OpenAI: the world-view import
 
-The import review (`frontend/src/components/admin/`) asks a model about an imported tree. Routes under `/api/admin/wv-import/matches/:worldViewId/` (`routes/adminImportRoutes.ts`) and `/api/admin/ai/` (`routes/adminDeclaredRoutes.ts`), `admin`, no limiter. An imported world view is private until an admin publishes it (`world_views.is_public` defaults to false).
+The import review (`frontend/src/components/admin/`) asks a model about an imported tree. Routes under `/api/admin/wv-import/matches/:worldViewId/` (`routes/adminImportRoutes.ts`) and `/api/admin/ai/` (`routes/adminDeclaredRoutes.ts`), `admin`; each route that asks a model (O5 to O14) carries `modelCallLimiter`, twenty a minute per address (#2929). An imported world view is private until an admin publishes it (`world_views.is_public` defaults to false).
 
 | Id | Call | What enters the prompt, and who controls it | Tools | Where the answer goes | Who acts on it |
 |---|---|---|---|---|---|
@@ -40,7 +40,7 @@ The import review (`frontend/src/components/admin/`) asks a model about an impor
 
 ## OpenAI: the Wikivoyage extraction
 
-An admin builds a world view from English Wikivoyage's pages (`POST /api/admin/wv-extract/start`, `admin`, one extraction at a time, only from the kept dump copy, `PageCopy`). The model is asked only about the pages the deterministic parser cannot read.
+An admin builds a world view from English Wikivoyage's pages (`POST /api/admin/wv-extract/start`, `admin`, `modelCallLimiter` on the start and on the `answer` and `delete_rule` actions of `wv-extract/answer`, the two that ask the model, #2929, one extraction at a time, only from the kept dump copy, `PageCopy`). The model is asked only about the pages the deterministic parser cannot read.
 
 | Id | Call | What enters the prompt, and who controls it | Tools | Where the answer goes | Who acts on it |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ An admin builds a world view from English Wikivoyage's pages (`POST /api/admin/w
 
 | Id | Call | What enters the prompt, and who controls it | Tools | Where the answer goes | Who acts on it |
 |---|---|---|---|---|---|
-| O1 | `geocodeDescription` (`services/ai/openaiService.ts`), `POST /api/geocode/ai` (`routes/geocodeRoutes.ts`), `curator`, no limiter | Our rules; the curator's typed description, unfenced | None | `geocodeOf`: a coordinate on the globe, a confidence from the vocabulary, a name; returned, not stored | The curator, who places the point with a click (`LocationPicker.tsx`) |
+| O1 | `geocodeDescription` (`services/ai/openaiService.ts`), `POST /api/geocode/ai` (`routes/geocodeRoutes.ts`), `curator`, `modelCallLimiter` (#2929) | Our rules; the curator's typed description, unfenced | None | `geocodeOf`: a coordinate on the globe, a confidence from the vocabulary, a name; returned, not stored | The curator, who places the point with a click (`LocationPicker.tsx`) |
 
 ## Anthropic and OpenAI: a monument's dedication
 

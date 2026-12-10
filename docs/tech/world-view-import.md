@@ -507,7 +507,7 @@ What a model writes is read key by key before it is answered. A rule review's su
 
 ### WorldView Import (`/api/admin/wv-import/`)
 
-All require admin auth. Every route that answers with a JSON body — the import's start, status and cancel, and the match review's reads, decisions, per-region matchers, tree edits, coverage, finalize and rematch — is declared `admin` in `backend/src/routes/adminImportRoutes.ts` (ADR-0071), with the limiter it had: `expensiveAdminLimiter` on `rematch` and its cancel, none on the rest. The colour-match and coverage streams, the cluster and water-crop images and the review answers are declared `admin` in `backend/src/routes/adminImportReviewRoutes.ts`, with no limiter: the streams say `private, no-cache` (`revalidate`), and the images `private, max-age=300`, since the editor draws one several times over a review.
+All require admin auth. Every route that answers with a JSON body — the import's start, status and cancel, and the match review's reads, decisions, per-region matchers, tree edits, coverage, finalize and rematch — is declared `admin` in `backend/src/routes/adminImportRoutes.ts` (ADR-0071), with the limiter it had: `expensiveAdminLimiter` on `rematch` and its cancel, and `modelCallLimiter` on the routes that ask a paid model (`docs/tech/rate-limiting.md` § Admin/curator lists them, #2929), none on the rest. The colour-match and coverage streams, the cluster and water-crop images and the review answers are declared `admin` in `backend/src/routes/adminImportReviewRoutes.ts`, with no limiter: the streams say `private, no-cache` (`revalidate`), and the images `private, max-age=300`, since the editor draws one several times over a review.
 
 | Method | Path | Purpose |
 |--------|------|---------|
