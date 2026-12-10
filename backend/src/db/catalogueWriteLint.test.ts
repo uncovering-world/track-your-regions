@@ -38,6 +38,8 @@ const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
 const SERIES_WRITE = /^experience_series_proposals is written by its writer module only/;
+const CLAIM_WRITE = /^curator_claims is written by its writer module only/;
+const ASK_WRITE = /^placement_asks is written by its writer module only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
@@ -234,6 +236,17 @@ describe('the catalogue lint rules', () => {
     ['the question writer', 'export const q = `DELETE FROM experience_series_proposals WHERE id = $1`;\n', 'src/db/seriesQuestionWriter.ts', false],
   ])('holds a write to the series check\'s questions to its writer (#2126): %s', async (_, code, file, refused) => {
     expect((await reported(code, file)).some(m => SERIES_WRITE.test(m))).toBe(refused);
+  });
+
+  it.each([
+    ['a curator\'s countries written in a controller', 'export const q = `INSERT INTO curator_claims (experience_id) VALUES ($1)`;\n', 'src/controllers/experience/lint-fixture.ts', CLAIM_WRITE, true],
+    ['a curator\'s countries read', 'export const q = `SELECT field FROM curator_claims WHERE experience_id = $1`;\n', 'src/controllers/lint-fixture.ts', CLAIM_WRITE, false],
+    ['the claim writer', 'export const q = `DELETE FROM curator_claims WHERE experience_id = $1`;\n', 'src/db/curatorClaimWriter.ts', CLAIM_WRITE, false],
+    ['a country question closed in a controller', 'export const q = `DELETE FROM placement_asks WHERE experience_id = $1`;\n', 'src/controllers/experience/lint-fixture.ts', ASK_WRITE, true],
+    ['a country question read', 'export const q = `SELECT reason FROM placement_asks WHERE experience_id = $1`;\n', 'src/controllers/lint-fixture.ts', ASK_WRITE, false],
+    ['the question writer', 'export const q = `INSERT INTO placement_asks (experience_id) VALUES ($1)`;\n', 'src/services/sync/borderQuestions.ts', ASK_WRITE, false],
+  ])('holds a write to a curator\'s countries and to the country questions to their writers (#2135): %s', async (_, code, file, rule, refused) => {
+    expect((await reported(code, file)).some(m => rule.test(m))).toBe(refused);
   });
 
   it.each([

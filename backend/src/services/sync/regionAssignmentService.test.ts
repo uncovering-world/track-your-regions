@@ -69,14 +69,17 @@ describe('assignRegionsForExperiences', () => {
 
     await assignRegionsForExperiences([42], 1);
 
-    expect(calls).toHaveLength(5);
-    expect([calls[0].sql, calls[4].sql]).toEqual(['BEGIN', 'COMMIT']);
+    expect(calls).toHaveLength(6);
+    expect([calls[0].sql, calls[5].sql]).toEqual(['BEGIN', 'COMMIT']);
     // Every view's tree before the places' keys, as a region edit orders them (#2833).
     expect(calls[1].sql).toMatch(/^SELECT count\(pg_advisory_xact_lock_shared\(2833, /);
     expect(calls[2].sql).toBe(`SELECT refresh_place_shape_regions(${madeOfSql('$2::int[]')}, $1)`);
     expect(calls[3].sql).toContain(`SELECT refresh_place_regions(${madeOfSql('$2::int[]')}, $1)`);
     expect(calls[2].params).toEqual([1, [42]]);
     expect(calls[3].params).toEqual([1, [42]]);
+    // Then what that placement leaves to a curator about a place's country (#2135).
+    expect(calls[4].sql).toContain(`FROM place_country_asks(${madeOfSql('$2::int[]')}, $1)`);
+    expect(calls[4].params).toEqual([1, [42]]);
   });
 
   it('asks nothing for no places', async () => {
@@ -128,6 +131,7 @@ describe('assignExperiencesToRegions', () => {
       'SELECT refresh_place_shape_regions(NULL, $1)',
       'SELECT refresh_place_named_regions(NULL) AS',
       'SELECT refresh_place_regions(NULL, $1)',
+      'WITH found AS',
       'UPDATE world_views SET',
       'COMMIT',
     ]);

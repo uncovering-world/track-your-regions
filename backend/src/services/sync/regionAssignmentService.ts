@@ -13,7 +13,9 @@
  * (ADR-0207), each leaf with the regions above it. `refresh_place_regions()` then writes each place's rows,
  * its parts' included, from those, reading no geometry: the one statement of
  * which regions a place is in and whether a reader finds it there
- * (`db/init/09-placement.sql`).
+ * (`db/init/09-placement.sql`). A curator's countries stand over the sources'
+ * there (ADR-0251 decision 6), and what placement leaves to a curator about a
+ * place's country is asked last (`borderQuestions.ts`, #2135).
  */
 
 import { Operation } from '../operationProgress.js';
@@ -23,6 +25,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
 import { madeOfSql } from '../../db/placeWholes.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
+import { askPlaceCountries } from './borderQuestions.js';
 
 /**
  * A rebuild narrowed to one source ($2) is narrowed to the places that source
@@ -155,6 +158,9 @@ async function writePlaceRegions(
     sourceId ? [worldViewId, sourceId] : [worldViewId],
   );
   progress.placeRows = result.rows[0]?.written ?? 0;
+  // What the placement just written leaves to a curator about a place's
+  // country (#2135): asked from where it put the places, in the same transaction.
+  await askPlaceCountries(client, places, sourceId ? [worldViewId, sourceId] : [worldViewId]);
   progress.operation.advance(progress.placeRows);
 }
 
@@ -350,6 +356,7 @@ export async function assignRegionsForExperiences(
     const refreshed = await client.query<{ written: number }>(
       `SELECT refresh_place_regions(${THESE_PLACED}, $1) AS written`, params,
     );
+    await askPlaceCountries(client, THESE_PLACED, params);
     await client.query('COMMIT');
     return refreshed.rows[0]?.written ?? 0;
   } catch (err) {
