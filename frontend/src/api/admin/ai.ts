@@ -2,6 +2,7 @@ import type {
   AISettings, AISpendingLimits, AIUsageSummary, HierarchyReviewResult, LearnedRule, LearnedRules, PricingUpdated,
   ReviewSuggestion, ReviewSuggestionApplied, RuleReviewResult,
 } from '../adminClient.generated';
+import type { AISettingKey } from '@tyr/shared/aiSettings';
 import {
   deleteAdminAiRulesById, getAdminAiRules, getAdminAiSettings, getAdminAiUsage, postAdminAiHierarchyReviewByWorldViewId,
   postAdminAiRules, postAdminAiRulesApplyReview, postAdminAiRulesReview, postAdminAiUpdatePricing,
@@ -21,7 +22,7 @@ export async function getAISettings(): Promise<AISettings> {
   return getAdminAiSettings();
 }
 
-export async function updateAISetting(key: string, value: string): Promise<void> {
+export async function updateAISetting(key: AISettingKey, value: string): Promise<void> {
   await putAdminAiSettingsByKey(key, { value });
 }
 
