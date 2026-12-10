@@ -296,7 +296,8 @@ line are placed through the same pieces (ADR-0207): the leaf holding the coordin
 an outline or a line each leaf holds, and the leaf nearest a coordinate no leaf holds. The countries
 a place's sources name are read against the same pieces (ADR-0251): the nearest leaf of a country
 the sources agree on, within 25 km of a coordinate (basis `source`), and a minority share of an
-outline or a line kept only in a country a source names (`experiences.md` § Region assignment).
+outline or a line kept only in a country a source names (`experiences.md` § Region assignment). So
+are a curator's (basis `curator`, ADR-0251 decision 6).
 
 - **Leaves only.** Placement takes a non-leaf's rows from the tree, and asks a non-leaf directly
   only about a point no leaf holds. Cutting continents too would add minutes to every write of
