@@ -22,7 +22,7 @@ ratchets instead of aspiring.
 |------|------|-----------------|------|
 | Bundle size | gzip size of the entry chunk, the map's worker chunk and the stylesheet, from `vite build` | `frontend/package.json` → `"size-limit"` | CI **Build** job, after the frontend build; locally `npm run perf:size` |
 | Lighthouse | LCP, TBT, CLS, TTI, the performance score, and transfer size per resource type, on the map view, Discover, a region's page and an open card, against the **production build** served compressed inside the isolated test stack | `frontend/perf/lighthouse-budgets.json` | CI **Performance (Lighthouse)** job; locally `npm run perf` |
-| Backend latency | p50/p95/max of the hot read endpoints — the by-region experience reads and the Martin tile functions — and the bytes each one puts on the wire, in the encoding it puts them there in | — (a measurement, recorded here) | locally `npm run perf:api` against a stack holding the real catalogue — owed on a change to what answers those reads (`npm run gates -- run stack` marks it `run here`) |
+| Backend latency | p50/p95/max of the hot read endpoints — the by-region experience reads, search and the Martin tile functions — and the bytes each one puts on the wire, in the encoding it puts them there in | — (a measurement, recorded here) | locally `npm run perf:api` against a stack holding the real catalogue — owed on a change to what answers those reads (`npm run gates -- run stack` marks it `run here`) |
 | Local run | all three, on the dev stack's production build and its real catalogue: the map view and Discover of the world view the database exposes, and a region's page and an open card in it | `frontend/perf/lighthouse-budgets.local.json` | locally `npm run perf:local` — owed on a change that touches what the browser loads or draws (`npm run gates -- run stack` marks it `run here`) |
 
 Both CI jobs are gates in the map, on the product's input classes (`backend`,
@@ -1321,6 +1321,40 @@ The points read is back under the 348 kB it sent before ADR-0239, and its time d
 cut it no longer runs on any outline. The grounds read pays the cut for the few in view, and a pan
 inside the snapped box asks nothing. `perf:local` and `perf:api` on the development stack measure
 the card page and the read after the merge.
+
+### Search — 2026-12-10
+
+`GET /api/experiences/search` is the search box's read: a visitor sends it on every query typed.
+The probe did not measure it until #2950, so #2947's change to it, a subquery per result row
+that names a work's cast by its work, was timed by hand on the development stack. These are
+anonymous calls 1.2 s apart, the median of six for each query, before the merge (fe356d012)
+and after it (4a07181a6):
+
+| Query | before | after | body |
+|---|---:|---:|---:|
+| Maman | 27 ms | 27 ms | 5,522 B |
+| Louvre | 11 ms | 11 ms | 1,330 B |
+| Notre-Dame | 16 ms | 14 ms | 14,523 B |
+| Rome | 18 ms | 22 ms | 7,952 B |
+| castle | 22 ms | 25 ms | 25,500 B |
+
+The probe now reads three of these: "castle", the heaviest answer, matched by contains and by
+trigram both; "Louvre", one place; and "Maman", a work whose casts stand in several regions.
+Search answers under its own limiter (`searchLimiter`, 30 a minute per address), half the
+public read's, so the probe paces its samples 2.2 s apart, against the other reads' 1.1 s: a
+429 would count as a failed sample rather than a time. The three targets add about three and
+a half minutes to a run at its default 30 runs. No budget names search.
+
+The probe's first reading of search, `npm run perf:api` at 30 runs against the development stack
+on 944568fe1, the box idle (load 0.26), every sample answered 200:
+
+| Target | p50 | p95 | max | on the wire |
+|---|---:|---:|---:|---:|
+| "castle" (many rows) | 25 ms | 26 ms | 26 ms | 4,054 B br |
+| "Louvre" (one place) | 13 ms | 14 ms | 14 ms | 558 B br |
+| "Maman" (a work and its casts' regions) | 26 ms | 27 ms | 28 ms | 1,295 B br |
+
+It sits on the hand timings above, which read the bodies uncompressed.
 
 ## Budgets and the ratchet rule
 
