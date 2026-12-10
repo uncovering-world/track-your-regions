@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { shownNameSql } from './placeWholes.js';
-import type { MergePair } from '../api/responses/reviewQueue.js';
+import type { MergeGroup } from '../api/responses/mergeGroup.js';
 import { queryMergeProposals } from '../controllers/experience/reviewQueueMergeProposals.js';
 import { searchExperiences } from '../controllers/experience/experienceQueryController.js';
 import { findPartCandidates, listPlaceParts } from '../controllers/experience/partRecordRead.js';
@@ -120,13 +120,13 @@ describe("a work's cast, on a row of its own (#2939)", () => {
     await proposal(BRIDGE, LONDON, 283);
     await proposal(BRIDGE, NAMELESS, 9000);
     const { rows } = await queryMergeProposals([BRIDGE]);
-    const pairs = rows[0].merge_pairs as MergePair[];
-    expect(pairs.map(pair => [pair.otherId, pair.otherName, pair.otherPartOf])).toEqual([
+    const { places } = rows[0].merge_group as MergeGroup;
+    expect(places.map(place => [place.id, place.name, place.partOf?.name ?? null])).toEqual([
+      [BRIDGE, 'Millennium Bridge', null],
       [LONDON, 'Maman (London)', null],
       // A cast called by its work reads as it stands, and the card says whose part it is.
       [NAMELESS, 'Maman', 'Maman'],
     ]);
-    expect(pairs[0].anchorPartOf).toBeNull();
     // The stored name is where it stands.
     expect((await pool.query('SELECT name FROM experiences WHERE id = $1', [LONDON])).rows).toEqual([{ name: 'London' }]);
   });
@@ -135,8 +135,8 @@ describe("a work's cast, on a row of its own (#2939)", () => {
     await proposal(LONDON, TATE, 12);
     const { rows } = await queryMergeProposals([LONDON]);
     expect(rows[0].name).toBe('Maman (London)');
-    const [pair] = rows[0].merge_pairs as MergePair[];
-    expect([pair.otherName, pair.anchorPartOf]).toEqual(['Tate Modern', null]);
+    const { places } = rows[0].merge_group as MergeGroup;
+    expect(places.map(place => [place.name, place.partOf])).toEqual([['Maman (London)', null], ['Tate Modern', null]]);
   });
 
   it("reads The Thinker's cast in a search result by the work's name with where it stands", async () => {

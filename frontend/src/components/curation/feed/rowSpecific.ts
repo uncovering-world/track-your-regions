@@ -14,7 +14,7 @@ import type { HeldPart, ReviewQueueItem } from '../../../api/reviewQueue';
 import { sectionLabel, type GatedGroup } from '../gatedGroup';
 import type { RowKind } from '../queueRowTypes';
 import { askedFields } from '../factRows';
-import { distanceLabel } from '../../../utils/moveDescription';
+import { groupHead } from '../mergeGroup';
 
 /**
  * The colour a *question* is drawn in — never an object's own colour.
@@ -220,13 +220,13 @@ export function rowSpecific(row: {
       return `for ${countLabel(components, 'component', 'components')}, ${countLabel(candidates.length, 'candidate', 'candidates')}`;
     }
     case 'merge-proposals': {
-      // "may be one place with Durham Cathedral, 139 m apart": the other place by
-      // name, and the distance; several pairs name the nearest (#1249).
-      const pairs = row.item?.merge_pairs ?? [];
-      const [first] = pairs;
-      if (!first) return '';
-      const others = pairs.length > 1 ? ` and ${countLabel(pairs.length - 1, 'other place', 'other places')}` : '';
-      return `${first.otherName}, ${distanceLabel(first.distanceM)} apart${others}`;
+      // "3 places at Dzordzor": the group the card asks about (#2829); a card
+      // asked only by one Wikidata item names the whole it is the item of (#2126).
+      const group = row.item?.merge_group;
+      if (!group) return '';
+      if (group.places.length > 1) return groupHead(group);
+      const shared = group.pairs.find(pair => pair.sharedItem)?.sharedItem;
+      return shared ? `one item with ${shared.wholeName}` : '';
     }
     case 'pin-question':
       // What the run says now, per kind where two pins are asked (#1367).

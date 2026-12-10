@@ -21,7 +21,7 @@ import { queryQueueKeys, encodeCursor, decodeCursor, KIND_RANK } from './reviewQ
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import {
   missingOpenSql, refusedOpenSql, arrivalOpenSql, heldOpenSql, withdrawnPartRecordOpenSql, withdrawnContainerOpenSql,
-  conflictChangeOpenSql, mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, visitQuestionOpenSql,
+  conflictChangeOpenSql, mergeGroupCardsSql, mergeProposalOpenSql, pairCardSql, pairMembershipSql, visitQuestionOpenSql,
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
 import { firstAskedSql } from '../../db/changeFields.js';
@@ -143,17 +143,19 @@ describe('queryQueueKeys', () => {
       .toHaveLength(19);
   });
 
-  it('dates a pair of near places by the newest proposal, anchors it as the card is and scopes it by either place (#1249, #2126)', async () => {
+  it('dates near places by the newest proposal, files a group on one card and scopes it by either place of a pair (#1249, #2829)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
     const pairs = between(sql, "SELECT 'merge-proposals'", "SELECT 'pin-question'");
     expect(pairs).toContain(`'merge-proposals', ${KIND_RANK['merge-proposals']}, e.id, e.name`);
     expect(pairs).toContain('max(p.proposed_at)');
     expect(pairs).toContain('array_agg(DISTINCT m.source_id), NULL');
-    expect(pairs).toContain(`JOIN experiences e ON e.id = ${pairAnchorSql('p')}`);
+    // A group of near places is one row, on its card; a pair one item proposes on its anchor (#2126).
+    expect(pairs).toContain(`LEFT JOIN ${mergeGroupCardsSql()} cards ON p.found_by <> 'shared_item' AND cards.place_id = p.place_a`);
+    expect(pairs).toContain(`JOIN experiences e ON e.id = ${pairCardSql('p', 'cards')}`);
     // Either place's sources, a part's through its site (#1250).
     expect(pairs).toContain(pairMembershipSql('p', 'm'));
-    expect(pairs).toContain(mergeProposalOpenSql('p', 'e', 'b'));
+    expect(pairs).toContain(mergeProposalOpenSql('p', 'a', 'b'));
   });
 
   it("files a pin question under the run that asked it, dated when it was first asked (#1367)", async () => {

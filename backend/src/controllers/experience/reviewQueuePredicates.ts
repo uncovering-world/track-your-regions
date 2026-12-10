@@ -335,13 +335,69 @@ export function mergeProposalOpenSql(p = 'p', a = 'a', b = 'b'): string {
 }
 
 /**
- * The place a pair `p` is asked on, the card's own (#2126): the lower id,
- * `place_a`, the place *one place* keeps; and for a pair one item proposes
- * (`shared_item`, ADR-0218 decision 14), the kind's place, the one of the two
- * that is no whole, since the question is what that place is to the serial
- * object: Places of worship's Khajuraho Group of Monuments, 13685, beside the
- * World Heritage site, 170. The keys phase, the hydration, the answer and the
- * take-back read it alike, and `pairOtherSql` the other place.
+ * An open pair `p` of near places (`mergeProposalOpenSql`) that joins a group
+ * (#2829): found by names alike, by words or by one outline. A pair one item
+ * proposes (`shared_item`, #2126) asks another question, what a kind's place
+ * is to a place made of parts, and is asked on its own.
+ */
+export function nearPairOpenSql(p = 'p', a = 'a', b = 'b'): string {
+  return `${p}.found_by <> 'shared_item' AND ${mergeProposalOpenSql(p, a, b)}`;
+}
+
+/**
+ * The group of near places the place `place` (an id expression) is in
+ * (#2829), as a subquery of `place_id`: the place itself, and every place an
+ * open near pair reaches from it, through any number of pairs. Dzordzor's
+ * chapel, 13954, has a pair with each of its site's two list lines, 37652 and
+ * 37653, and none of the three is the one the others go into: one card asks
+ * about the three together. Found through the indexes on `place_a` and
+ * `place_b`, one step at a time.
+ */
+export function mergeGroupSql(place: string): string {
+  return `(WITH RECURSIVE near_group(place_id) AS (
+             SELECT (${place})::int
+             UNION
+             SELECT CASE WHEN gp.place_a = near_group.place_id THEN gp.place_b ELSE gp.place_a END
+               FROM near_group
+               JOIN experience_merge_proposals gp ON near_group.place_id IN (gp.place_a, gp.place_b)
+               JOIN experiences ga ON ga.id = gp.place_a
+               JOIN experiences gb ON gb.id = gp.place_b
+              WHERE ${nearPairOpenSql('gp', 'ga', 'gb')})
+           SELECT place_id FROM near_group)`;
+}
+
+/**
+ * Every place of an open near pair with the place its group's card is on, the
+ * group's lowest id (#2829), as a derived table of (`place_id`, `card_id`):
+ * the keys phase's one read of every group at once, where `mergeGroupSql`
+ * reads one place's.
+ */
+export function mergeGroupCardsSql(): string {
+  return `(WITH RECURSIVE open_near AS (
+             SELECT gp.place_a, gp.place_b FROM experience_merge_proposals gp
+               JOIN experiences ga ON ga.id = gp.place_a
+               JOIN experiences gb ON gb.id = gp.place_b
+              WHERE ${nearPairOpenSql('gp', 'ga', 'gb')}
+           ), near_edge(from_id, to_id) AS (
+             SELECT place_a, place_b FROM open_near UNION ALL SELECT place_b, place_a FROM open_near
+           ), near_reach(start_id, place_id) AS (
+             SELECT from_id, from_id FROM near_edge
+             UNION
+             SELECT near_reach.start_id, near_edge.to_id
+               FROM near_reach JOIN near_edge ON near_edge.from_id = near_reach.place_id
+           )
+           SELECT start_id AS place_id, min(place_id) AS card_id FROM near_reach GROUP BY start_id)`;
+}
+
+/**
+ * The anchor of a pair `p` (#2126): the lower id, `place_a`; and for a pair
+ * one item proposes (`shared_item`, ADR-0218 decision 14), the kind's place,
+ * the one of the two that is no whole, since the question is what that place
+ * is to the serial object: Places of worship's Khajuraho Group of Monuments,
+ * 13685, beside the World Heritage site, 170. Such a pair is asked on its
+ * anchor's card, and a near pair on its group's (`pairCardSql`, #2829). An
+ * answer's history row is written on the anchor; the answer and the take-back
+ * read it alike, and `pairOtherSql` the other place.
  */
 export function pairAnchorSql(p = 'p'): string {
   return `CASE WHEN ${p}.found_by = 'shared_item'
@@ -350,11 +406,25 @@ export function pairAnchorSql(p = 'p'): string {
 }
 
 /**
- * The pair is asked on the card of `placeId`: the place is one of the two,
- * which the indexes on `place_a` and `place_b` find, and its anchor.
+ * The place whose card asks the pair `p` (#2829): a near pair's group's
+ * lowest id, read off `cards` (a `mergeGroupCardsSql` row joined on the pair's
+ * `place_a`), and a pair one item proposes on its anchor (`pairAnchorSql`).
+ */
+export function pairCardSql(p: string, cards: string): string {
+  return `CASE WHEN ${p}.found_by = 'shared_item' THEN ${pairAnchorSql(p)} ELSE ${cards}.card_id END`;
+}
+
+/**
+ * The pair is asked with the place `placeId` (#2829): a near pair of the group
+ * the place is in (`mergeGroupSql`), whichever of the group's places it joins,
+ * and a pair one item proposes where the place is its anchor. The answer, its
+ * scope and a batch read it alike. `placeId` is a parameter or one row's id,
+ * so the group is read once.
  */
 export function pairOnCardSql(p: string, placeId: string): string {
-  return `${placeId} IN (${p}.place_a, ${p}.place_b) AND ${pairAnchorSql(p)} = ${placeId}`;
+  return `CASE WHEN ${p}.found_by = 'shared_item'
+               THEN ${placeId} IN (${p}.place_a, ${p}.place_b) AND ${pairAnchorSql(p)} = ${placeId}
+               ELSE ${p}.place_a IN ${mergeGroupSql(placeId)} END`;
 }
 
 /** The pair's other place, beside its anchor (`pairAnchorSql`). */

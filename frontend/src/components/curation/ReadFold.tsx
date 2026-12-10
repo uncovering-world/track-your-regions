@@ -45,7 +45,9 @@ const LISTED = {
   },
 } as const;
 
-export function ReadFold({ columns, rows, caption, footer, folded = true, field = 'Field' }: {
+export function ReadFold({
+  columns, rows, caption, footer, folded = true, field = 'Field', title = 'What we read about it, and where', openAtFirst = false,
+}: {
   /** The headings of the columns between the fact and its source: "Says"; "Aqua Claudia", "The bar". */
   columns: ReactNode[];
   /** The heading of the facts' column, "Field" unless the table is about one thing: "Wikivoyage Regions". */
@@ -53,16 +55,20 @@ export function ReadFold({ columns, rows, caption, footer, folded = true, field 
   rows: ReadRow[];
   caption?: ReactNode;
   footer?: ReactNode;
-  /** Whether the table waits behind "What we read about it, and where"; unfolded it is the card's own table. */
+  /** Whether the table waits behind its title; unfolded it is the card's own table. */
   folded?: boolean;
+  /** The words that fold it, where the table is about something else than what was read: "What each place is". */
+  title?: ReactNode;
+  /** A folded table drawn open, which its title folds: the near-places card's few places (#2829). */
+  openAtFirst?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openAtFirst);
   const sourced = rows.some((row) => row.source !== undefined);
   return (
     <Box sx={{ mt: folded ? 1.5 : 0 }}>
       {folded && (
         <Link component="button" type="button" variant="body2" underline="hover" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          What we read about it, and where
+          {title}
         </Link>
       )}
       <Collapse in={!folded || open}>

@@ -91,10 +91,12 @@ const logged = async (placeId: number) => (await pool.query<{ action: string; de
 )).rows;
 
 describe("a curator's answers to pairs of near places", () => {
-  it('lists the open pairs of a place, the exact ones alone for a batch accept, and scopes them by either place', async () => {
+  it('lists the open pairs of a group, the exact ones alone for a batch accept, and scopes them by either place', async () => {
     expect(await openPairs(SITE, 'all')).toEqual([PAIRS.cathedral, PAIRS.plaque]);
     expect(await openPairs(SITE, 'exact')).toEqual([PAIRS.plaque]);
-    expect(await openPairs(CATHEDRAL, 'all')).toEqual([]);
+    // The cathedral's pairs are its group's, whichever of its places asks (#2829); the chapels are a group of their own.
+    expect(await openPairs(CATHEDRAL, 'all')).toEqual([PAIRS.cathedral, PAIRS.plaque]);
+    expect(await openPairs(CHAPEL_B, 'all')).toEqual([PAIRS.chapels]);
     const sources = await mergeProposalSourceIds(SITE);
     expect(sources?.sort()).toEqual([1, 3, 4]);
   });

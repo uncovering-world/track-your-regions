@@ -591,6 +591,13 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     );
   });
 
+  it('names both places of a pair answered one place, whichever id the merge kept (#2829)', () => {
+    const one = { proposalId: 61, otherId: 41532, otherName: 'The main chapel (Dzordzor)', answer: 'one', placeName: 'Dzordzor Chapel' };
+    expect(formatLogDetails(entry('merge_proposal_answered', one))).toBe('Dzordzor Chapel and The main chapel (Dzordzor) (#41532): one place');
+    expect(formatLogDetails(entry('merge_proposal_answered', { ...one, placeName: undefined })))
+      .toBe('The main chapel (Dzordzor) (#41532): one place with this one');
+  });
+
   it("reads a curator's answer as before, with no statement and nobody but the curator", () => {
     const curator = { ...fromWikidata.details, catalogue: undefined, statement: undefined };
     expect(catalogueActor({ action: 'merge_proposal_answered', details: curator })).toBeNull();

@@ -70,7 +70,7 @@ import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import {
   approximatePointAskedSql, approximatePointsOpenSql, arrivalOpenSql, claimKeySql, componentItemsOpenSql,
   conflictChangeOpenSql, heldOpenSql,
-  membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairAnchorSql, pairMembershipSql, pairOtherSql,
+  membershipMissingOpenSql, mergeGroupCardsSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairCardSql, pairMembershipSql,
   pinQuestionOpenSql,
   refusedOpenSql,
   sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql,
@@ -506,12 +506,12 @@ function approximatePointsKeysSql(membershipScopeFilter: string, hinted: boolean
 }
 
 /**
- * Two near places with similar names nobody has answered (#1249,
- * `mergeProposalOpenSql`): one row per place that stays if the two are made
- * one — the lower id, `place_a`, which anchors the card and a batch's row, or
- * the kind's place of a pair one item proposes (`pairAnchorSql`, #2126) — in
- * scope by the source of any membership of either place, since a curator of
- * either may say what the two are, a serial site's part by its site's
+ * Near places with similar names nobody has answered (#1249,
+ * `mergeProposalOpenSql`): one row per card — a group of near places on its
+ * lowest id (`mergeGroupCardsSql`, #2829), and a pair one item proposes on
+ * its kind's place (`pairCardSql`, #2126) — in scope by the source of any
+ * membership of either place of any of its pairs, since a curator of either
+ * may say what the two are, a serial site's part by its site's
  * (`pairMembershipSql`, #1250), and dated by the newest proposal; the pass
  * is an admin's and names no run, so the row is never set aside with a batch.
  */
@@ -520,10 +520,12 @@ function mergeProposalsKeysSql(membershipScopeFilter: string): string {
     SELECT 'merge-proposals', ${KIND_RANK['merge-proposals']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,
            max(p.proposed_at), ARRAY[]::text[]
     FROM experience_merge_proposals p
-    JOIN experiences e ON e.id = ${pairAnchorSql('p')}
-    JOIN experiences b ON b.id = ${pairOtherSql('p')}
+    JOIN experiences a ON a.id = p.place_a
+    JOIN experiences b ON b.id = p.place_b
+    LEFT JOIN ${mergeGroupCardsSql()} cards ON p.found_by <> 'shared_item' AND cards.place_id = p.place_a
+    JOIN experiences e ON e.id = ${pairCardSql('p', 'cards')}
     JOIN ${MEMBERSHIPS} m ON ${pairMembershipSql('p', 'm')}
-    WHERE ${mergeProposalOpenSql('p', 'e', 'b')}
+    WHERE ${mergeProposalOpenSql('p', 'a', 'b')}
       AND ${membershipScopeFilter}
     GROUP BY e.id, e.name`;
 }

@@ -1,33 +1,38 @@
 /**
- * The review queue's card for two near places with similar names (#1249,
- * ADR-0046 decisions 2 to 4): one card per place that would stay if the pair
- * were made one — the lower id, `place_a`, or the kind's place of a pair one
- * Wikidata item proposes (`pairAnchorSql`, `sharedItemSql`, #2126) — with a row per open pair, the
- * other place beside it: its name as a row shows it (`shownNameSql`, a cast
- * by its work's name too), the kinds it is in, its picture, its point
- * and its Wikidata item, how far apart the two stand and how alike their names
- * are, whether they are *exact* (one and the same folded name within fifty
- * metres), and the reach the pass found them under.
+ * The review queue's card for near places the pass proposed as one place
+ * (#1249, ADR-0046 decisions 2 to 4), asked about as a group (#2829): every
+ * place an open near pair reaches from another (`mergeGroupSql`), on the card
+ * of the group's lowest id, with nothing on the card saying which. Each place
+ * is read alike: its name as a row shows it (`shownNameSql`, a cast by its
+ * work's name too), the kinds it is in or the whole it is a line of, its
+ * picture, its point, its Wikidata item and whether it is the place's own,
+ * and how far it stands from the nearest other place of the group. Each open
+ * pair is read too, since an answer names pairs: how far apart and how alike,
+ * whether *exact* (one and the same folded name within fifty metres), and the
+ * reach the pass found it under. A pair one Wikidata item proposes is asked
+ * on its kind's place's card (`pairAnchorSql`, `sharedItemSql`, #2126).
  *
  * Which pairs are asked is `mergeProposalOpenSql` (`reviewQueuePredicates.ts`),
  * the one rule the keys phase and the answer (`mergeProposalController.ts`)
- * read too. The card names the anchor's first membership, so an answer from
+ * read too. The card names its place's first membership, so an answer from
  * the batch is scoped as the keys phase scoped the question: by a source of
- * either place. Each place's item carries its label and description from the
- * local Wikidata subset (`termsOf`), so a curator tells two items apart on the
- * card (#1970): Babylon's city, Q5684, from its World Heritage listing,
- * Q100329356.
+ * either place of a pair. Each place's item carries its label and description
+ * from the local Wikidata subset (`termsOf`), so a curator tells two items
+ * apart on the card (#1970): Babylon's city, Q5684, from its World Heritage
+ * listing, Q100329356.
  */
 
 import type { QueryResult } from 'pg';
-import type { MergePair } from '../../api/responses/reviewQueue.js';
+import type { MergeGroup, MergeGroupPlace } from '../../api/responses/mergeGroup.js';
 import { pool } from '../../db/index.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql, partRecordSql, rowKindJoinSql } from '../../db/membership.js';
-import { answeringPlaceOfSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
+import {
+  answeringPlaceOfSql, partOfFactsSql, partOfNameSql, partOfReasonSql, shownNameSql, wholeOfSql,
+} from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
-import { mergeProposalOpenSql, pairOnCardSql, pairOtherSql } from './reviewQueuePredicates.js';
+import { mergeGroupSql, mergeProposalOpenSql, pairAnchorSql, pairOtherSql } from './reviewQueuePredicates.js';
 import { sharedItemSql } from './reviewQueueSharedItem.js';
 
 /**
@@ -117,89 +122,142 @@ export function partOfSql(place: string): string {
 }
 
 /**
- * The whole the card names beside a place (`partOfSql`), or null where the
- * name the place is shown by (`shownNameSql`) names it already: a cast of
- * *Maman* reads "Maman (London)", with no "Part of Maman" beside it (#2939).
+ * The whole the card names beside a place, as a jsonb object — its id, name,
+ * the line its list gives the place ("1262-007") and the kinds it is in — or
+ * null where the name the place is shown by (`shownNameSql`) names it
+ * already: a cast of *Maman* reads "Maman (London)", with no "Part of Maman"
+ * beside it (#2939).
  */
-function partOfBesideNameSql(place: string): string {
+function wholeBesideNameSql(place: string): string {
   const reason = partOfReasonSql(place + '.id');
   return `CASE WHEN ${shownNameSql(place)} <> ${place}.name AND ${reason} = 'copy' THEN NULL
-               ELSE ${partOfSql(place)} END`;
+               ELSE (SELECT jsonb_build_object('id', w.id, 'name', w.name,
+                                               'ref', ${partOfFactsSql(place + '.id')} ->> 'component_ref',
+                                               'kinds', ${kindNamesSql('w')})
+                       FROM experiences w WHERE w.id = ${wholeOfSql(place + '.id')}) END`;
 }
 
-/** Every open pair of the anchor, as a jsonb array, the most alike first. */
+/**
+ * The places of the group whose card is `e`'s, by id, as the lateral `grp`'s
+ * `ids`: the group `e` is in where `e` is its lowest id, and none otherwise,
+ * since that group is asked on another place's card.
+ */
+const GROUP_IDS = `(SELECT CASE WHEN count(*) > 1 AND min(near_places.place_id) = e.id
+                                THEN array_agg(near_places.place_id ORDER BY near_places.place_id)
+                                ELSE ARRAY[]::int[] END AS ids
+                      FROM ${mergeGroupSql('e.id')} near_places)`;
+
+/** Every place of the group, alike, as a jsonb array by id. */
+const PLACES = `(SELECT jsonb_agg(jsonb_build_object(
+           'id', g.id,
+           'name', ${shownNameSql('g')},
+           'kinds', ${kindNamesSql('g')},
+           'partOf', ${wholeBesideNameSql('g')},
+           'imageUrl', g.image_url,
+           'imageCredit', g.metadata -> 'imageCredit',
+           'latitude', ST_Y(g.pin),
+           'longitude', ST_X(g.pin),
+           'wikidataItem', ${itemSql('g')},
+           'itemClaimed', ${itemClaimedSql('g')},
+           'nearestM', (SELECT round(min(ST_Distance(g.pin::geography, o.pin::geography)))::int
+                          FROM experiences o WHERE o.id = ANY(grp.ids) AND o.id <> g.id))
+         ORDER BY g.id)
+       FROM experiences g WHERE g.id = ANY(grp.ids))`;
+
+/** The farthest two pins of the group apart, in metres. */
+const SPREAD = `(SELECT round(max(ST_Distance(x.pin::geography, y.pin::geography)))::int
+                   FROM experiences x JOIN experiences y ON y.id > x.id
+                  WHERE x.id = ANY(grp.ids) AND y.id = ANY(grp.ids))`;
+
+/**
+ * The open pair `p`, of places `a` and `b`, is asked on `e`'s card: a near
+ * pair of its group (`grp`), or a pair one item proposes whose kind's place
+ * `e` is (`pairAnchorSql`).
+ */
+const ON_THIS_CARD = `${mergeProposalOpenSql('p', 'a', 'b')}
+        AND (p.place_a = ANY(grp.ids) OR e.id IN (p.place_a, p.place_b))
+        AND CASE WHEN p.found_by = 'shared_item' THEN ${pairAnchorSql('p')} = e.id ELSE p.place_a = ANY(grp.ids) END`;
+
+/** The card's open pairs, as a jsonb array: the group's, the most alike first, then those one item proposes. */
 const PAIRS = `(SELECT jsonb_agg(jsonb_build_object(
            'proposalId', p.id,
-           'otherId', b.id,
-           'otherName', ${shownNameSql('b')},
-           'otherKinds', ${kindNamesSql('b')},
-           'otherImageUrl', b.image_url,
-           'otherImageCredit', b.metadata -> 'imageCredit',
-           'otherLatitude', ST_Y(b.pin),
-           'otherLongitude', ST_X(b.pin),
-           'otherWikidataItem', ${itemSql('b')},
-           'anchorWikidataItem', ${itemSql('e')},
-           'otherItemClaimed', ${itemClaimedSql('b')},
-           'anchorItemClaimed', ${itemClaimedSql('e')},
-           'anchorKinds', ${kindNamesSql('e')},
-           'otherPartOf', ${partOfBesideNameSql('b')},
-           'anchorPartOf', ${partOfBesideNameSql('e')},
+           'placeA', p.place_a,
+           'placeB', p.place_b,
            'distanceM', p.distance_m,
            'nameSimilarity', p.name_similarity,
            'exact', p.exact,
            'reachM', p.reach_m,
            'foundBy', p.found_by,
            'matchedWords', p.matched_words,
-           'sharedItem', ${sharedItemSql('p', 'e', 'b')},
+           'sharedItem', ${sharedItemSql('p', 'e', 'o')},
            'proposedAt', p.proposed_at)
-         ORDER BY p.name_similarity DESC, p.distance_m, p.id)
+         ORDER BY p.found_by = 'shared_item', p.name_similarity DESC, p.distance_m, p.id)
        FROM experience_merge_proposals p
-       JOIN experiences b ON b.id = ${pairOtherSql('p')}
-      WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'e', 'b')})`;
+       JOIN experiences a ON a.id = p.place_a
+       JOIN experiences b ON b.id = p.place_b
+       JOIN experiences o ON o.id = ${pairOtherSql('p')}
+      WHERE ${ON_THIS_CARD})`;
 
 /**
- * The anchor's first membership, or its site's for a part with no kind of its
- * own (`answeringPlaceOfSql`): whose source a batch answer names, as the keys
- * phase scoped the row.
+ * The card's place's first membership, or its site's for a part with no kind
+ * of its own (`answeringPlaceOfSql`): whose source a batch answer names, as
+ * the keys phase scoped the row.
  */
-const ANCHOR_MEMBERSHIP = `(SELECT m.id FROM ${MEMBERSHIPS} m
-                             WHERE m.experience_id = ${answeringPlaceOfSql('e.id')} AND ${kindRecordSql('m')}
-                             ORDER BY m.id LIMIT 1)`;
+const CARD_MEMBERSHIP = `(SELECT m.id FROM ${MEMBERSHIPS} m
+                           WHERE m.experience_id = ${answeringPlaceOfSql('e.id')} AND ${kindRecordSql('m')}
+                           ORDER BY m.id LIMIT 1)`;
 
-/** A pair as the statement builds it, before its items' terms are read. */
-type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription' | 'anchorWikidataLabel' | 'anchorWikidataDescription'
-  | 'sharedItem'> & { sharedItem: Omit<NonNullable<MergePair['sharedItem']>, 'label' | 'description'> | null };
+/** A place as the statement builds it, before its item's terms are read. */
+type BarePlace = Omit<MergeGroupPlace, 'wikidataLabel' | 'wikidataDescription'>;
+type SharedItemRead = NonNullable<MergeGroup['pairs'][number]['sharedItem']>;
+/** The group as the statement builds it, before its items' terms are read. */
+interface BareGroup {
+  places: BarePlace[];
+  pairs: Array<Omit<MergeGroup['pairs'][number], 'sharedItem'> & { sharedItem: Omit<SharedItemRead, 'label' | 'description'> | null }>;
+  spreadM: number | null;
+}
 
-export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
-  const result = await pool.query<{ merge_pairs: BarePair[] | null }>(`
-    SELECT e.id, COALESCE(mk.external_id, wk.external_id) AS external_id, ${shownNameSql('e')} AS name,
-           COALESCE(mk.kind_id, wk.kind_id) AS kind_id, COALESCE(kd.name, wkd.name) AS kind_name, mk.type AS kind_type,
-           ${lifecycleSelectSql()}, ${objectContextSelectSql()},
-           'merge-proposals' AS kind, NULL::jsonb AS proposed,
-           ${ANCHOR_MEMBERSHIP} AS membership_id,
-           ${PAIRS} AS merge_pairs
-      FROM experiences e
-      ${rowKindJoinSql('e', 'mk', 'kd')}
-      ${wholeKindJoinSql('e', 'mk')}
-     WHERE e.id = ANY($1::int[])
-       AND EXISTS (SELECT 1 FROM experience_merge_proposals p JOIN experiences b ON b.id = ${pairOtherSql('p')}
-                    WHERE ${pairOnCardSql('p', 'e.id')} AND ${mergeProposalOpenSql('p', 'e', 'b')})
-     ORDER BY e.id
-  `, [ids]);
-  const pairs = result.rows.flatMap(row => row.merge_pairs ?? []);
-  const terms = await termsOf([...new Set(pairs
-    .flatMap(pair => [pair.otherWikidataItem, pair.anchorWikidataItem, pair.sharedItem?.item ?? null])
-    .filter((item): item is string => item !== null))]);
+/** Fill in each item's label and description from the local Wikidata subset, each item asked once. */
+async function withTerms(groups: BareGroup[]): Promise<void> {
+  const items = groups.flatMap(group => [
+    ...group.places.map(place => place.wikidataItem),
+    ...group.pairs.map(pair => pair.sharedItem?.item ?? null),
+  ]);
+  const terms = await termsOf([...new Set(items.filter((item): item is string => item !== null))]);
   const of = (item: string | null) => (item === null ? undefined : terms.get(item));
-  for (const pair of pairs as MergePair[]) {
-    pair.otherWikidataLabel = of(pair.otherWikidataItem)?.label ?? null;
-    pair.otherWikidataDescription = of(pair.otherWikidataItem)?.description ?? null;
-    pair.anchorWikidataLabel = of(pair.anchorWikidataItem)?.label ?? null;
-    pair.anchorWikidataDescription = of(pair.anchorWikidataItem)?.description ?? null;
-    if (pair.sharedItem) {
+  for (const group of groups as unknown as MergeGroup[]) {
+    for (const place of group.places) {
+      place.wikidataLabel = of(place.wikidataItem)?.label ?? null;
+      place.wikidataDescription = of(place.wikidataItem)?.description ?? null;
+    }
+    for (const pair of group.pairs) {
+      if (!pair.sharedItem) continue;
       pair.sharedItem.label = of(pair.sharedItem.item)?.label ?? null;
       pair.sharedItem.description = of(pair.sharedItem.item)?.description ?? null;
     }
   }
+}
+
+export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
+  const result = await pool.query<{ merge_group: BareGroup }>(`
+    SELECT e.id, COALESCE(mk.external_id, wk.external_id) AS external_id, ${shownNameSql('e')} AS name,
+           COALESCE(mk.kind_id, wk.kind_id) AS kind_id, COALESCE(kd.name, wkd.name) AS kind_name, mk.type AS kind_type,
+           ${lifecycleSelectSql()}, ${objectContextSelectSql()},
+           'merge-proposals' AS kind, NULL::jsonb AS proposed,
+           ${CARD_MEMBERSHIP} AS membership_id,
+           jsonb_build_object('places', COALESCE(${PLACES}, '[]'::jsonb), 'pairs', COALESCE(${PAIRS}, '[]'::jsonb),
+                              'spreadM', ${SPREAD}) AS merge_group
+      FROM experiences e
+      CROSS JOIN LATERAL ${GROUP_IDS} grp
+      ${rowKindJoinSql('e', 'mk', 'kd')}
+      ${wholeKindJoinSql('e', 'mk')}
+     WHERE e.id = ANY($1::int[])
+       AND EXISTS (SELECT 1 FROM experience_merge_proposals p
+                     JOIN experiences a ON a.id = p.place_a
+                     JOIN experiences b ON b.id = p.place_b
+                    WHERE ${ON_THIS_CARD})
+     ORDER BY e.id
+  `, [ids]);
+  await withTerms(result.rows.map(row => row.merge_group));
   return result;
 }
