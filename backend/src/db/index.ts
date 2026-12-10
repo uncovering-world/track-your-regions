@@ -1,16 +1,27 @@
 import { Pool } from 'pg';
-import type { PoolClient } from 'pg';
+import type { PoolClient, PoolConfig } from 'pg';
+import { isReadOnlyPreview } from '../config/previewMode.js';
 
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432'),
-  database: process.env.DB_NAME || 'track_regions',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
-  max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
-});
+/**
+ * The pool's settings from the environment. A read-only preview (#2966) opens
+ * every connection with `default_transaction_read_only`, so the database
+ * itself refuses a write the code attempts, whichever path sends it.
+ */
+export function poolConfig(env: NodeJS.ProcessEnv = process.env): PoolConfig {
+  return {
+    host: env.DB_HOST || 'localhost',
+    port: parseInt(env.DB_PORT || '5432'),
+    database: env.DB_NAME || 'track_regions',
+    user: env.DB_USER || 'postgres',
+    password: env.DB_PASSWORD || 'postgres',
+    max: 20,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000,
+    ...(isReadOnlyPreview(env) ? { options: '-c default_transaction_read_only=on' } : {}),
+  };
+}
+
+const pool = new Pool(poolConfig());
 
 // ADR-0064: every query is raw parameterized SQL on this pool, typed by the
 // generated rows in `schema.generated.ts`.

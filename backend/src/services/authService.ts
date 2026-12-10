@@ -5,6 +5,7 @@ import type { PublicUser } from '../api/responses/auth.js';
 import type { User, JWTPayload, AuthTokens, UserRole, AuthProvider } from '../types/auth.js';
 import { maybePromoteToAdmin } from './adminBootstrap.js';
 import { userAgent } from '../config/userAgent.js';
+import { isReadOnlyPreview } from '../config/previewMode.js';
 
 // =============================================================================
 // Configuration
@@ -302,7 +303,9 @@ export async function createUser(data: {
   return mapUserRow(result.rows[0]);
 }
 
+/** Mark the account seen now; a read-only preview of a branch (#2966) touches nothing, so its requests send no write the database would refuse. */
 export async function updateUserLastSeen(userId: number): Promise<void> {
+  if (isReadOnlyPreview()) return;
   await pool.query(
     `UPDATE users SET last_seen_at = NOW() WHERE id = $1`,
     [userId]
