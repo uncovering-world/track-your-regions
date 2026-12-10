@@ -24,7 +24,7 @@ import { MergeProposalsCard } from './MergeProposalsCard';
 
 const mockedAnswer = vi.mocked(answerMergeProposals);
 
-type Pair = NonNullable<ReviewQueueItem['merge_pairs']>[number];
+type Pair = NonNullable<ReviewQueueItem['merge_group']>['pairs'][number];
 type Shared = NonNullable<Pair['sharedItem']>;
 type Part = Shared['parts'][number];
 
@@ -41,17 +41,18 @@ const KHAJURAHO_PARTS = [
 ];
 
 const pair = (proposalId: number, otherId: number, otherName: string, shared: Omit<Shared, 'wholeId' | 'wholeName'>): Pair => ({
-  proposalId, otherId, otherName, otherKinds: ['World Heritage Sites'], otherImageUrl: null, otherImageCredit: null,
-  otherLatitude: null, otherLongitude: null, otherWikidataItem: shared.item, anchorWikidataItem: shared.item,
-  otherItemClaimed: false, anchorItemClaimed: true, anchorKinds: [], otherPartOf: null, anchorPartOf: null,
-  otherWikidataLabel: null, otherWikidataDescription: null, anchorWikidataLabel: null, anchorWikidataDescription: null,
-  distanceM: 0, nameSimilarity: 1, exact: false, reachM: 0, foundBy: 'shared_item', matchedWords: null,
-  proposedAt: '2026-12-09T08:00:00Z', sharedItem: { ...shared, wholeId: otherId, wholeName: otherName },
+  proposalId, placeA: otherId, placeB: otherId, distanceM: 0, nameSimilarity: 1, exact: false, reachM: 0,
+  foundBy: 'shared_item', matchedWords: null, proposedAt: '2026-12-09T08:00:00Z',
+  sharedItem: { ...shared, wholeId: otherId, wholeName: otherName },
 });
 
 const item = (id: number, name: string, kindId: number, kindName: string, kindType: string, pairs: Pair[]) => ({
   id, external_id: null, name, kind_id: kindId, kind_name: kindName, kind_type: kindType, kind: 'merge-proposals',
-  proposed: null, merge_pairs: pairs, region_names: ['Asia'], top_region_names: ['Asia'],
+  proposed: null, region_names: ['Asia'], top_region_names: ['Asia'],
+  // A pair's places in the order the table holds them, the lower id first.
+  merge_group: { places: [], spreadM: null, pairs: pairs.map(one => ({
+    ...one, placeA: Math.min(id, one.placeA), placeB: Math.max(id, one.placeA),
+  })) },
 } as unknown as ReviewQueueItem);
 
 const KHAJURAHO = item(13685, 'Khajuraho Group of Monuments', 4, 'Places of worship', 'temple', [
@@ -191,11 +192,11 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
   });
 
   it('counts a curator’s part on the site, but not among the parts UNESCO lists', () => {
-    const [baalbek] = BAALBEK.merge_pairs!;
+    const [baalbek] = BAALBEK.merge_group!.pairs;
     const shared = baalbek.sharedItem!;
-    const withCuratorPart = { ...BAALBEK, merge_pairs: [{ ...baalbek, sharedItem: {
+    const withCuratorPart = { ...BAALBEK, merge_group: { places: [], spreadM: null, pairs: [{ ...baalbek, sharedItem: {
       ...shared, parts: [...shared.parts, part(37304, 'Great Mosque of Baalbek', null, 300)],
-    } }] } as ReviewQueueItem;
+    } }] } } as ReviewQueueItem;
     show(withCuratorPart, vi.fn());
     fireEvent.click(screen.getByRole('button', { name: 'A part of it' }));
     expect(screen.getByText('It is not one of the 3 parts UNESCO lists, but the site counts it with them: 5 places.')).toBeTruthy();
@@ -220,11 +221,17 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
   });
 
   it('sets the question aside for the near pairs on Not sure, and asks a next question afresh', () => {
-    const [khajuraho] = KHAJURAHO.merge_pairs!;
-    const near = { ...khajuraho, proposalId: 906, otherId: 13690, otherName: 'Kandariya Mahadeva Temple',
-      otherKinds: ['Places of worship'], foundBy: 'similar' as const, sharedItem: null, distanceM: 40 };
+    const [khajuraho] = KHAJURAHO.merge_group!.pairs;
+    const near = { ...khajuraho, proposalId: 906, placeA: 13685, placeB: 13690, foundBy: 'similar' as const, sharedItem: null, distanceM: 40 };
     const second = { ...khajuraho, proposalId: 907 };
-    const both = { ...KHAJURAHO, merge_pairs: [khajuraho, second, near] } as ReviewQueueItem;
+    const place = (id: number, name: string) => ({
+      id, name, kinds: ['Places of worship'], partOf: null, imageUrl: null, imageCredit: null, latitude: null, longitude: null,
+      wikidataItem: null, itemClaimed: false, wikidataLabel: null, wikidataDescription: null, nearestM: 40,
+    });
+    const both = { ...KHAJURAHO, merge_group: {
+      places: [place(13685, 'Khajuraho Group of Monuments'), place(13690, 'Kandariya Mahadeva Temple')],
+      pairs: [khajuraho, second, near], spreadM: 40,
+    } } as ReviewQueueItem;
     const onSkip = vi.fn();
     show(both, onSkip);
     fireEvent.click(screen.getByRole('button', { name: 'Unrelated' }));
