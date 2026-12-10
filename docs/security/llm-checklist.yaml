@@ -14,9 +14,9 @@ meta:
   edition: "2026, resource dated 2026-08-03"
   url: "https://genai.owasp.org/top-10-for-llm-applications-2026/"
   last_audit: "2026-12-09"
-  last_update: "2026-12-09, #2926"
+  last_update: "2026-12-10, #2929"
   threat_model: llm-threat-model.md
-  result: "40 rows: 29 pass, 5 partial, 2 fail, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues. Fixed in #2926: the extraction interview's rule is saved only on the admin's approval of its words, its re-extract guidance is labelled as the model's and fenced, and a rule review's replacement text is bounded; with #2928's bounds that moves LLM03 of S1 from fail to pass, and LLM05 of S1 moves from fail to pass."
+  result: "40 rows: 29 pass, 7 partial, 4 n/a. Every partial and fail names its issue. Fixed in #1059: the import's AI match holds a division id to the candidates it offered and reads its answer key by key; a suggestion's sources and the hierarchy review's report link only through safeHref, and the report draws no image. Fixed in #2927: a Wikivoyage page's wikitext is fenced as data in the children review and the extraction, which moves LLM01 of S1 from fail to partial. Fixed in #2928: the web-search call sends our rules as the Responses API's instructions and is bounded by a timeout and an output cap; with #2927 that moves LLM01 of S1 to pass; the other rows it was part of stay as they were for their other issues. Fixed in #2926: the extraction interview's rule is saved only on the admin's approval of its words, its re-extract guidance is labelled as the model's and fenced, and a rule review's replacement text is bounded; with #2928's bounds that moves LLM03 of S1 from fail to pass, and LLM05 of S1 moves from fail to pass. Fixed in #2929: every route that asks a model carries a limiter of its own and the group suggestions' bodies are bounded, which moves LLM06 of S1 and of S2 from fail to partial; what keeps them partial is #2930's."
 
 # The model calls, grouped where their rows stand or fall together, with the paths each
 # surface is made of.
@@ -139,13 +139,13 @@ items:
   LLM06_unbounded_consumption:
     desc: "No caller, loop or hostile input can run the model calls past a bound of time, tokens and money"
     S1_openai_admin:
-      status: fail
-      notes: "No admin model route carries a limiter (routes/aiRoutes.ts, the ai-* routes of adminImportRoutes.ts, hierarchy-review and rules/review in adminDeclaredRoutes.ts) (#2929). O5, O6 and O7 bypass chatCompletion and write no ai_usage_log row, O6 asks about every unresolved leaf with no cap, and no call has a spending ceiling (#2930). Several calls set no output cap (O2-O4 off the web-search path, O14, O15-O18). Bounds that hold: chatCompletion's timeout, the web-search call's timeout and output cap (callResponsesAPIWithWebSearch), one extraction and one batch match per world view at a time, O3's 100 regions, O12's and O13's output caps."
-      issue: "#2929, #2930"
+      status: partial
+      notes: "Every admin route that asks a model carries modelCallLimiter, twenty a minute per address in a bucket of its own (the three model routes of routes/aiRoutes.ts, the ai-*, vision-match and wv-extract start routes of adminImportRoutes.ts and the answer route's answer and delete_rule actions, the two that ask the model (extractionAnswerLimiter), hierarchy-review and rules/review in adminDeclaredRoutes.ts; routes/modelCallRoutes.test.ts holds the list), and the group suggestions' groups and descriptions are bounded (suggestGroupBodySchema) (#2929). O5, O6 and O7 bypass chatCompletion and write no ai_usage_log row, O6 asks about every unresolved leaf with no cap, and no call has a spending ceiling (#2930). Several calls set no output cap (O2-O4 off the web-search path, O14, O15-O18). Bounds that hold: chatCompletion's timeout, the web-search call's timeout and output cap (callResponsesAPIWithWebSearch), one extraction and one batch match per world view at a time, O3's 100 regions, O12's and O13's output caps."
+      issue: "#2930"
     S2_curator_geocode:
-      status: fail
-      notes: "POST /api/geocode/ai is open to every curator with no limiter, sets no output cap and writes no ai_usage_log row, so its spending is neither bounded nor counted (#2929, #2930)."
-      issue: "#2929, #2930"
+      status: partial
+      notes: "POST /api/geocode/ai carries modelCallLimiter, twenty a minute per address (#2929), but sets no output cap and writes no ai_usage_log row, so a call's size is unbounded and the spending is not counted (#2930)."
+      issue: "#2930"
     S3_dedication_pair:
       status: partial
       notes: "Each call is bounded (Anthropic client timeout and retries, chatCompletion, MAX_OUTPUT_TOKENS, MAX_LEAD_CHARS), four places at a time, a lead with an unchanged revision is not asked again, and usage is logged per pass; a run has no cap on the leads it asks about and no spending ceiling (#2930)."
