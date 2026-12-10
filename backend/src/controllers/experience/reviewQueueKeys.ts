@@ -70,7 +70,8 @@ import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import {
   approximatePointAskedSql, approximatePointsOpenSql, arrivalOpenSql, claimKeySql, componentItemsOpenSql,
   conflictChangeOpenSql, heldOpenSql,
-  membershipMissingOpenSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairAnchorSql, pairMembershipSql, pairOtherSql,
+  membershipMissingOpenSql, mergeGroupCardsSql, mergeProposalOpenSql, missingOpenSql, openProposalSql, pairAnchorSql, pairCardSql,
+  pairMembershipSql,
   pinQuestionOpenSql,
   refusedOpenSql,
   sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPartRecordOpenSql,
@@ -509,25 +510,31 @@ function approximatePointsKeysSql(membershipScopeFilter: string, hinted: boolean
 }
 
 /**
- * Two near places with similar names nobody has answered (#1249,
- * `mergeProposalOpenSql`): one row per place that stays if the two are made
- * one — the lower id, `place_a`, which anchors the card and a batch's row, or
- * the kind's place of a pair one item proposes (`pairAnchorSql`, #2126) — in
- * scope by the source of any membership of either place, since a curator of
- * either may say what the two are, a serial site's part by its site's
- * (`pairMembershipSql`, #1250), and dated by the newest proposal; the pass
- * is an admin's and names no run, so the row is never set aside with a batch.
+ * Near places with similar names nobody has answered (#1249,
+ * `mergeProposalOpenSql`): one row per card — a group of near places on its
+ * lowest id (`mergeGroupCardsSql`, #2829), and a pair one item proposes on
+ * its kind's place (`pairCardSql`, #2126) — in scope by the source of any
+ * membership of either place of any of its pairs, since a curator of either
+ * may say what the two are, a serial site's part by its site's
+ * (`pairMembershipSql`, #1250), and in a region by the pair's own place
+ * (`pairAnchorSql`), as each pair was when it had a card of its own: a group
+ * is listed to a regional curator who may answer one of its pairs. Dated by
+ * the newest proposal; the pass is an admin's and names no run, so the row is
+ * never set aside with a batch.
  */
-function mergeProposalsKeysSql(membershipScopeFilter: string): string {
+function mergeProposalsKeysSql(isAdmin: boolean): string {
+  const pairScopeFilter = queueScopeSql(isAdmin, 'm.source_id', pairAnchorSql('p'));
   return `
     SELECT 'merge-proposals', ${KIND_RANK['merge-proposals']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,
            max(p.proposed_at), ARRAY[]::text[]
     FROM experience_merge_proposals p
-    JOIN experiences e ON e.id = ${pairAnchorSql('p')}
-    JOIN experiences b ON b.id = ${pairOtherSql('p')}
+    JOIN experiences a ON a.id = p.place_a
+    JOIN experiences b ON b.id = p.place_b
+    LEFT JOIN ${mergeGroupCardsSql()} cards ON p.found_by <> 'shared_item' AND cards.place_id = p.place_a
+    JOIN experiences e ON e.id = ${pairCardSql('p', 'cards')}
     JOIN ${MEMBERSHIPS} m ON ${pairMembershipSql('p', 'm')}
-    WHERE ${mergeProposalOpenSql('p', 'e', 'b')}
-      AND ${membershipScopeFilter}
+    WHERE ${mergeProposalOpenSql('p', 'a', 'b')}
+      AND ${pairScopeFilter}
     GROUP BY e.id, e.name`;
 }
 
@@ -669,6 +676,20 @@ export function likeParam(q: string): string {
   return `%${q.replace(/[\\%_]/g, (c) => '\\'.concat(c))}%`;
 }
 
+/**
+ * The search over a row's name: the place's own, and for a near-places group
+ * the name of any of its places (#2829), since a group is listed on its
+ * lowest id while the curator may look for any place in it. The groups whose
+ * places match are read once, not per row.
+ */
+function searchSql(q: string): string {
+  return `(k.name ILIKE ${q} ESCAPE '\\'
+           OR (k.kind = 'merge-proposals' AND k.id IN (
+             SELECT cards.card_id FROM ${mergeGroupCardsSql()} cards
+               JOIN experiences named ON named.id = cards.place_id
+              WHERE named.name ILIKE ${q} ESCAPE '\\')))`;
+}
+
 /** A selection's filters as predicates over `scoped k`, with their values bound. */
 export interface SelectionBound {
   source: string;
@@ -714,7 +735,7 @@ function boundSelection(selection: QueueSelection, bind: (value: unknown) => str
     region: region.predicate,
     regionCte: region.cte,
     run: selection.runId === undefined ? 'TRUE' : runFilterSql(bind(selection.runId)),
-    search: selection.q === undefined ? 'TRUE' : `k.name ILIKE ${bind(likeParam(selection.q))} ESCAPE '\\'`,
+    search: selection.q === undefined ? 'TRUE' : searchSql(bind(likeParam(selection.q))),
     aside: selection.showAside
       ? 'TRUE'
       : `NOT EXISTS (SELECT 1 FROM curator_queue_set_aside sa
@@ -811,10 +832,16 @@ function regionFilter(
     };
   }
   if (regionId === undefined) return { predicate: 'TRUE', cte: '' };
+  // A near-places group is within the region where any of its places is (#2829): it is listed on its lowest id,
+  // which may lie outside the region a curator of one of its pairs picks. The groups are read once, not per row.
   return {
-    predicate: `EXISTS (SELECT 1 FROM experience_regions er
-                         JOIN region_subtree rs ON rs.id = er.region_id
-                        WHERE er.experience_id = k.id)`,
+    predicate: `(EXISTS (SELECT 1 FROM experience_regions er
+                          JOIN region_subtree rs ON rs.id = er.region_id
+                         WHERE er.experience_id = k.id)
+                 OR (k.kind = 'merge-proposals' AND k.id IN (
+                   SELECT cards.card_id FROM ${mergeGroupCardsSql()} cards
+                     JOIN experience_regions er ON er.experience_id = cards.place_id
+                     JOIN region_subtree rs ON rs.id = er.region_id)))`,
     cte: regionSubtreeCte(bind(regionId)),
   };
 }
@@ -905,16 +932,19 @@ function toKey(row: KeyRow): QueueKey {
  * rather than on a request filter, since the union spans sources: `'place'`
  * for a question about the place as a whole, which a curator of any source the
  * place holds answers (`curatorPlaceScopeExists`), and `'m.source_id'` for one
- * a membership asks, which is that membership's source's.
+ * a membership asks, which is that membership's source's. The region is read
+ * on the row's place, or on `placeId` where a membership's question is
+ * another place's: a near pair on a group's card is in a region by its own
+ * place (#2829).
  */
-export function queueScopeSql(isAdmin: boolean, of: 'place' | 'm.source_id'): string {
+export function queueScopeSql(isAdmin: boolean, of: 'place' | 'm.source_id', placeId = 'e.id'): string {
   const unrestricted = of === 'place' ? curatorPlaceScopeExists('e.id') : curatorUnrestrictedScopeExists(of);
   return isAdmin
     ? 'TRUE'
     : `(${unrestricted} OR EXISTS (
          SELECT 1 FROM experience_regions er
          JOIN curator_scoped_regions s ON s.id = er.region_id
-         WHERE er.experience_id = e.id
+         WHERE er.experience_id = ${placeId}
        ))`;
 }
 
@@ -949,7 +979,7 @@ export function scopedQuestionsSql(
     UNION ALL${refusedKeysSql(membershipScopeFilter)}
     UNION ALL${missingKeysSql(scopeFilter, membershipScopeFilter)}
     UNION ALL${componentItemsKeysSql(membershipScopeFilter)}
-    UNION ALL${mergeProposalsKeysSql(membershipScopeFilter)}
+    UNION ALL${mergeProposalsKeysSql(isAdmin)}
     UNION ALL${pinQuestionKeysSql(membershipScopeFilter)}
     UNION ALL${visitQuestionKeysSql(membershipScopeFilter)}
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, true)}

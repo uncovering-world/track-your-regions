@@ -63,9 +63,13 @@ export async function answerMergeProposal(
  * Open the pair a merge's undo takes apart again: the places stand apart, so
  * a record saying *one place* would be wrong and would keep the pass from
  * ever asking about them. Under both places' locks, as the undo holds them.
- * A pair answered *the same place as one of its parts* (#2126) ran its merge
- * between the kind's place and that part, so it is named by one of the two
- * and its part. Answers whether a pair named the merge.
+ * A pair answered *one place* names the merge it ran, between its own two
+ * places or the places a group's answer had already folded them into
+ * (#2829): a place of Tallinn's whose one pair was with the Historic Centre
+ * is made one with the place the centre went into. A pair answered *the same
+ * place as one of its parts* (#2126) ran its merge between the kind's place
+ * and that part, so it is named by one of the two and its part. Answers
+ * whether a pair named the merge.
  */
 export async function reopenMergedPair(
   client: PoolClient,
@@ -76,7 +80,7 @@ export async function reopenMergedPair(
     `UPDATE experience_merge_proposals p
         SET answer = NULL, part_id = NULL, merge_id = NULL, with_part_id = NULL, answered_by = NULL, answered_at = NULL
       WHERE p.merge_id = $1::int
-        AND ((p.place_a = LEAST($2::int, $3::int) AND p.place_b = GREATEST($2::int, $3::int))
+        AND (p.answer = 'one'
           OR (p.answer = 'one_with_part' AND p.with_part_id IN ($2::int, $3::int)
               AND (p.place_a IN ($2::int, $3::int) OR p.place_b IN ($2::int, $3::int))))`,
     [mergeId, locks.a.id, locks.b.id],

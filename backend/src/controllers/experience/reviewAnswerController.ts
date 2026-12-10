@@ -31,7 +31,7 @@ import { pool } from '../../db/index.js';
 import type { reviewAnswerBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveEverySourceScope, resolveExperienceScope } from './experienceScope.js';
 import { componentItemsScope } from './componentItemController.js';
-import { mergeProposalsScope } from './mergeProposalController.js';
+import { mergeProposalsScope, type AdmittedPairs } from './mergeProposalController.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import {
   answerRow, type AnswerRow,
@@ -55,7 +55,7 @@ const ANSWERING_MEMBERSHIP: Record<string, 'waiting' | 'refused'> = { waiting: '
 async function scopeOfRow(
   userId: number, userRole: Parameters<typeof resolveExperienceScope>[1],
   row: { id: number; kind: string; membershipId: number | null },
-): Promise<{ permitted: boolean; logRegionId: number | null; sourceIds?: number[] }> {
+): Promise<{ permitted: boolean; logRegionId: number | null; sourceIds?: number[]; pairs?: AdmittedPairs }> {
   if (row.kind === 'sources') return resolveEverySourceScope(userId, userRole, row.id);
   if (row.kind === 'component-items') return componentItemsScope(userId, userRole, row.id);
   if (row.kind === 'merge-proposals') return mergeProposalsScope(userId, userRole, row.id);
@@ -111,7 +111,7 @@ export async function answerReviewRows(
     try {
       // A row naming a membership is scoped by that membership's source (#1264);
       // a choice between two sources' views by every source of the place (#1246).
-      const { permitted, logRegionId, sourceIds } = await scopeOfRow(userId, userRole, row);
+      const { permitted, logRegionId, sourceIds, pairs } = await scopeOfRow(userId, userRole, row);
       if (!permitted) {
         result.outOfScope += 1;
         continue;
@@ -119,7 +119,7 @@ export async function answerReviewRows(
       const outcome = await answerRow(
         {
           experienceId: row.id, userId, logRegionId, runId: row.runId, membershipId: row.membershipId,
-          scopedSourceIds: sourceIds,
+          scopedSourceIds: sourceIds, scopedPairs: pairs,
           batchId,
           reasonCode, note,
         },
