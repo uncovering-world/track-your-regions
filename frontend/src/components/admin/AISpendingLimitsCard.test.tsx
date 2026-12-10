@@ -16,7 +16,8 @@ vi.mock('../../api/admin/ai', () => ({
 }));
 
 const usage = (over: Partial<AIUsageSummary> = {}): AIUsageSummary => ({
-  today: 0.42, thisMonth: 12.5, allTime: 80, spendingLimits: { day: null, month: null }, byModelFeature: [], ...over,
+  today: 0.42, thisMonth: 12.5, allTime: 80, spendingLimits: { day: null, month: null },
+  limitedSpend: { today: 0.42, thisMonth: 12.5 }, byModelFeature: [], ...over,
 });
 
 function show(summary: AIUsageSummary) {
@@ -36,6 +37,13 @@ describe('the spending limits card', () => {
     expect((screen.getByLabelText('This month’s limit in US dollars') as HTMLInputElement).value).toBe('');
     expect(screen.queryByText('Reached')).toBeNull();
     expect(screen.getByRole('button', { name: 'Save limits' })).toBeDisabled();
+  });
+
+  it('shows the spend the limit is held to, Jev\'s suggestions included (#2955)', async () => {
+    show(usage({ today: 4.99, limitedSpend: { today: 5.01, thisMonth: 12.5 }, spendingLimits: { day: 5, month: null } }));
+    expect(await screen.findByText('$5.01')).toBeTruthy();
+    expect(screen.queryByText('$4.99')).toBeNull();
+    expect(screen.getAllByText('Reached')).toHaveLength(1);
   });
 
   it('says a limit is reached, and what that refuses', async () => {
