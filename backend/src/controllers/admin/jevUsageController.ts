@@ -48,7 +48,8 @@
 import type { JevUsage } from '../../api/responses/admin.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
-import { jevConfigured, JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../services/jev/jevClient.js';
+import { jevConfigured } from '../../services/jev/jevClient.js';
+import { JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../services/jev/jevSpend.js';
 import { askedSql } from '../experience/componentItemSuggestions.js';
 import { HINT_TAKEN_M } from '../experience/pointHintSuggestions.js';
 import { claimedSql } from '../../db/claims.js';

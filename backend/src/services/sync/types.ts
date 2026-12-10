@@ -128,6 +128,8 @@ export interface VisitQuestionTally {
   unread?: number;
   /** The asking failed (a source not answering, a write refused): nothing was asked, and the next run asks. */
   failed?: boolean;
+  /** The AI spending limit stopped Jev's reads (#2955): the places it left unread, read by the next run, and which limit. */
+  limited?: { notRead: number; period: 'day' | 'month' };
 }
 
 /** What a run proposed of its offered places' closures and seasons (#2649). */

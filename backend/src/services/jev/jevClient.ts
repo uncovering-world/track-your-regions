@@ -19,11 +19,12 @@
  * once, as the service asks, after the delay it names or a short one of our
  * own; a second refusal ends the call.
  *
- * Priced per input token, output free: `JEV_USD_PER_MILLION_INPUT_TOKENS`, as
- * published on 2026-10-08 for `jev-1.13.0`, which `jev-latest` names.
+ * Priced per input token, output free (`jevSpend.ts`), and asked only within
+ * the AI spending limit (#2955).
  */
 
 import { userAgent } from '../../config/userAgent.js';
+import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 
 const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
 const MODEL = 'jev-latest';
@@ -55,9 +56,6 @@ const CALL_BUDGET_TOKENS = 40_000;
  * the labels among the English, not such a call.
  */
 const BYTES_PER_TOKEN = 3;
-
-/** What one million input tokens cost, in US dollars (docs.typesafe.ai/models). */
-export const JEV_USD_PER_MILLION_INPUT_TOKENS = 0.042;
 
 /** Whether this deployment can ask Jev at all. */
 export function jevConfigured(): boolean {
@@ -220,12 +218,18 @@ async function askOneCall(
  * question the service answered outside its options comes back refused
  * rather than failing the others, since the call was made and paid for
  * whatever each answer was.
+ *
+ * @throws AISpendingLimitReached before any call, once the spend has reached a limit.
  */
 export async function askJevChoices(
   state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>,
 ): Promise<JevChoicesAnswer> {
   const key = process.env.JEV_API_KEY?.trim();
   if (!key) throw new Error('Jev is not configured');
+  // The AI spending limit (#2955) is asked once, before the first call: an
+  // ask's later calls (a large decision only) finish, since stopping between
+  // them would lose what the earlier ones cost before it is recorded.
+  await assertWithinSpendingLimit();
   const answered: JevChoicesAnswer = { answers: {}, model: MODEL, inputTokens: 0 };
   for (const [i, call] of callsFor(state, questions).entries()) {
     const one = await askOneCall(key, state, call);

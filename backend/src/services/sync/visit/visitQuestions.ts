@@ -47,6 +47,7 @@ import { fetchVisitFacts } from './visitFacts.js';
 import { articleLeads, type VisitAsked, type VisitReading } from './visitReading.js';
 import { askedSql, newestReadingSql, onWorldHeritageListSql } from './visitSuggestions.js';
 import { WITNESSES_NEEDED, mapWitness, witnessesOf, type Witness } from './witnesses.js';
+import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
 const LOG_PREFIX = '[Visit questions]';
 
@@ -186,7 +187,7 @@ export interface VisitQuestion {
  */
 export async function visitQuestionsOf(
   places: readonly OfferedPlace[], doors: VisitQuestionDoors, isCancelled: () => boolean = () => false,
-): Promise<{ short: number; unread: number; questions: VisitQuestion[] }> {
+): Promise<{ short: number; unread: number; questions: VisitQuestion[]; limited?: VisitQuestionTally['limited'] }> {
   const { witnesses, unread } = await witnessesOfPlaces(places, doors);
   const short = places.filter((place) => !unread.has(place.qid)
     && (witnesses.get(place.qid)?.length ?? 0) < WITNESSES_NEEDED);
@@ -198,24 +199,36 @@ export async function visitQuestionsOf(
   const leads = doors.leads ? await doors.leads(toRead.map((place) => place.asked.article)) : null;
   const noLead = new Set(leads ? toRead.filter((place) => !leads.has(place.asked.article)).map((place) => place.qid) : []);
   const readable = short.filter((place) => !noLead.has(place.qid));
-  const readings = await inTurn(readable, async (place) => {
-    // Read already for the place as it stands: Jev's word, or none where its
-    // answer was refused — either way not asked, nor paid for, again.
-    if (place.stored) {
-      return place.stored.reading === null ? null
-        : { reading: place.stored.reading, confidence: Number(place.stored.confidence) };
+  // Read already for the place as it stands: Jev's word, or none where its
+  // answer was refused — either way not asked, nor paid for, again.
+  const readings = new Map<string, Reading | null>(readable.filter((place) => place.stored).map((place) => [
+    place.qid, place.stored!.reading === null ? null
+      : { reading: place.stored!.reading, confidence: Number(place.stored!.confidence) },
+  ]));
+  // Once the AI spending limit refuses a read (#2955), no place is asked
+  // about after it: the places not read are the next run's, as unread ones are.
+  let refusal: AISpendingLimitReached | undefined;
+  await inTurn(readable.filter((place) => !place.stored), async (place) => {
+    try {
+      readings.set(place.qid, await read(place, leads ? leads.get(place.asked.article) : undefined));
+    } catch (error) {
+      if (!(error instanceof AISpendingLimitReached)) throw error;
+      refusal ??= error;
     }
-    return read(place, leads ? leads.get(place.asked.article) : undefined);
-  }, isCancelled);
+  }, () => isCancelled() || refusal !== undefined);
   const questions: VisitQuestion[] = [];
-  readable.forEach((place, i) => {
-    const reading = readings[i];
+  for (const place of readable) {
+    const reading = readings.get(place.qid);
     if (reading && NOT_A_VISIT.has(reading.reading) && reading.confidence >= VISIT_QUESTION_SURE) {
       questions.push({ place, witnesses: witnesses.get(place.qid) ?? [], reading });
     }
-  });
+  }
+  const notRead = new Set(refusal ? readable.filter((place) => !readings.has(place.qid)).map((place) => place.qid) : []);
   const unreadCount = places.filter((place) => unread.has(place.qid) || noLead.has(place.qid)).length;
-  return { short: readable.length, unread: unreadCount, questions };
+  return {
+    short: readable.length - notRead.size, unread: unreadCount, questions,
+    ...(refusal ? { limited: { notRead: notRead.size, period: refusal.period } } : {}),
+  };
 }
 
 /**
@@ -363,14 +376,16 @@ export async function askVisitQuestions(
       progress.visitQuestions = { read: 0, short: 0, asked: 0, stopped: true };
       return;
     }
-    const { short, unread, questions } = asking;
+    const { short, unread, questions, limited } = asking;
     const asked = progress.dryRun ? questions.length : await writeVisitQuestions(questions, logId);
     for (const question of questions) {
       console.log(`${LOG_PREFIX} ${progress.dryRun ? 'Would ask' : 'Asking'} about ${question.place.name} `
         + `(${question.place.qid}): ${question.reading.reading} at ${question.reading.confidence}, `
         + `witnesses: ${question.witnesses.join(', ') || 'none'}`);
     }
-    const tally: VisitQuestionTally = { read: places.length - unread, short, asked, ...(unread ? { unread } : {}) };
+    const tally: VisitQuestionTally = {
+      read: places.length - unread - (limited?.notRead ?? 0), short, asked, ...(unread ? { unread } : {}), ...(limited ? { limited } : {}),
+    };
     progress.visitQuestions = tally;
   } finally {
     progress.askingVisitQuestions = false;

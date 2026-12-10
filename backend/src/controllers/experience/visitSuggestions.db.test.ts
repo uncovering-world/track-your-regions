@@ -31,6 +31,8 @@ import { articleLead } from '../../services/sync/visit/visitReading.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { refuseArrivalUnderLock } from './curatorRefusalController.js';
 import { suggestVisit } from './visitSuggestionController.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
+import { getJevSpendSoFar, JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../services/jev/jevSpend.js';
 
 const mockedAsk = askJevChoice as unknown as ReturnType<typeof vi.fn>;
 const mockedLead = articleLead as unknown as ReturnType<typeof vi.fn>;
@@ -185,6 +187,24 @@ describe("Jev's reading of an arriving place (#1768)", () => {
 
     mockedScope.mockResolvedValueOnce({ permitted: false, logRegionId: null });
     await expect(ask()).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('counts what the reading cost toward the AI spending limit (#2955)', async () => {
+    const before = await getJevSpendSoFar();
+    await ask();
+    const after = await getJevSpendSoFar();
+
+    const cost = 812 * JEV_USD_PER_MILLION_INPUT_TOKENS / 1_000_000;
+    expect(after.today - before.today).toBeCloseTo(cost, 12);
+    expect(after.thisMonth - before.thisMonth).toBeCloseTo(cost, 12);
+  });
+
+  it('shows no reading and records nothing once the AI spending limit refuses (#2955)', async () => {
+    mockedAsk.mockRejectedValue(new AISpendingLimitReached('month'));
+
+    expect(await ask()).toEqual({ configured: true, suggestion: null });
+    const stored = await pool.query('SELECT 1 FROM experience_visit_suggestions WHERE experience_id = $1', [LUPANAR]);
+    expect(stored.rowCount).toBe(0);
   });
 
   it('asks nothing and records nothing while the article lead cannot be read', async () => {

@@ -2,7 +2,8 @@
  * The AI spending limit's decision (#2930): with no ceiling set nothing is read
  * of the usage log and nothing is refused; a ceiling the spend has reached
  * refuses, the month's before the day's; a stored value that is no amount
- * reads as no ceiling. The settings and the usage log are stand-ins here;
+ * reads as no ceiling; Jev's spend counts beside the logged calls' (#2955).
+ * The settings, the usage log and Jev's tables are stand-ins here;
  * `spendingLimit.db.test.ts` asks the same of the tables.
  */
 
@@ -19,17 +20,22 @@ vi.mock('./aiSettingsService.js', () => ({
   }),
 }));
 vi.mock('./aiUsageLogger.js', () => ({ getSpendSoFar: vi.fn() }));
+vi.mock('../jev/jevSpend.js', () => ({ getJevSpendSoFar: vi.fn() }));
 
 import { getSpendSoFar } from './aiUsageLogger.js';
+import { getJevSpendSoFar } from '../jev/jevSpend.js';
 import {
   AISpendingLimitReached, assertWithinSpendingLimit, getSpendingLimits, setSpendingLimits, SPENDING_LIMIT_KEYS,
 } from './spendingLimit.js';
 
 const spent = (today: number, thisMonth: number) => vi.mocked(getSpendSoFar).mockResolvedValue({ today, thisMonth });
+const jevSpent = (today: number, thisMonth: number) => vi.mocked(getJevSpendSoFar).mockResolvedValue({ today, thisMonth });
 
 beforeEach(() => {
   settings.clear();
   vi.mocked(getSpendSoFar).mockReset();
+  vi.mocked(getJevSpendSoFar).mockReset();
+  jevSpent(0, 0);
 });
 
 describe('with no limit set', () => {
@@ -37,6 +43,7 @@ describe('with no limit set', () => {
     spent(1_000, 10_000);
     await expect(assertWithinSpendingLimit()).resolves.toBeUndefined();
     expect(getSpendSoFar).not.toHaveBeenCalled();
+    expect(getJevSpendSoFar).not.toHaveBeenCalled();
   });
 
   it('reads a stored value that is no amount as no limit', async () => {
@@ -48,6 +55,15 @@ describe('with no limit set', () => {
 });
 
 describe('with a limit set', () => {
+  it('counts Jev\'s spend beside the logged calls\'', async () => {
+    await setSpendingLimits({ day: 5, month: 50 });
+    spent(4.99, 20);
+    jevSpent(0.01, 0.01);
+    await expect(assertWithinSpendingLimit()).rejects.toMatchObject({ period: 'day' });
+    jevSpent(0.009, 0.009);
+    await expect(assertWithinSpendingLimit()).resolves.toBeUndefined();
+  });
+
   it('lets a call through while the spend is under it', async () => {
     await setSpendingLimits({ day: 5, month: 50 });
     spent(4.99, 49.99);
