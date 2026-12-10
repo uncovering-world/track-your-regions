@@ -5,6 +5,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { generateGroupDescriptions } from '@/api';
 import type { UsageStats } from './aiAssistTypes';
+import { stopsAICalls } from './useAISuggestions';
 
 interface UseGroupDescriptionsOptions {
   regionId: number | undefined;
@@ -89,9 +90,7 @@ export function useGroupDescriptions({
     } catch (error) {
       console.error('Failed to generate descriptions:', error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      if (errorMessage.includes('quota') || errorMessage.includes('429')) {
-        setQuotaError(errorMessage);
-      }
+      if (stopsAICalls(error, errorMessage)) setQuotaError(errorMessage);
     } finally {
       setGeneratingDescriptions(false);
     }

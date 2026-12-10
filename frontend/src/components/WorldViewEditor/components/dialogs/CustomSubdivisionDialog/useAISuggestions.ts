@@ -8,6 +8,7 @@ import {
   suggestGroupsForMultipleRegions,
   type EscalationLevel,
 } from '@/api';
+import { ApiError } from '@/api/fetchUtils';
 import type { RegionMember } from '@/api/regions';
 import type { SubdivisionGroup } from './types';
 import type { UsageStats, LastOperation, RegionSuggestion } from './aiAssistTypes';
@@ -29,6 +30,16 @@ interface UseAISuggestionsOptions {
   setSingleRequestStats: React.Dispatch<React.SetStateAction<UsageStats>>;
   setBatchRequestStats: React.Dispatch<React.SetStateAction<UsageStats>>;
   setLastOperation: React.Dispatch<React.SetStateAction<LastOperation | null>>;
+}
+
+/**
+ * A refusal that stops every further AI call, said above the controls and
+ * disabling them: the provider's quota, or the AI spending limit (#2930),
+ * whose sentence says which limit was reached.
+ */
+export function stopsAICalls(error: unknown, message: string): boolean {
+  if (error instanceof ApiError && error.code === 'spending_limit') return true;
+  return message.includes('quota') || message.includes('429');
 }
 
 export function useAISuggestions({
@@ -119,7 +130,7 @@ export function useAISuggestions({
       });
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      if (errorMessage.includes('quota') || errorMessage.includes('429')) {
+      if (stopsAICalls(error, errorMessage)) {
         setQuotaError(errorMessage);
       }
 
@@ -213,7 +224,7 @@ export function useAISuggestions({
     } catch (error: unknown) {
       console.error('Batch processing failed:', error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      if (errorMessage.includes('quota') || errorMessage.includes('429')) {
+      if (stopsAICalls(error, errorMessage)) {
         setQuotaError(errorMessage);
       }
     } finally {

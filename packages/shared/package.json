@@ -34,6 +34,7 @@
     "./regionChanges": "./src/regionChanges.ts",
     "./reviewQueue": "./src/reviewQueue.ts",
     "./runStatuses": "./src/runStatuses.ts",
+    "./spendingLimits": "./src/spendingLimits.ts",
     "./textCredits": "./src/textCredits.ts",
     "./viewCredits": "./src/viewCredits.ts",
     "./visits": "./src/visits.ts"

@@ -12,6 +12,7 @@ import { parseBbox } from '../db/bboxEnvelopes.js';
 import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
 import { CONTENT_KINDS } from '../services/sync/types.js';
 import { foldLabel, tidyLabel } from '@tyr/shared/labels';
+import { SPENDING_LIMIT_MAX_USD } from '@tyr/shared/spendingLimits';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { admissionWhyBodySchema } from './admissionWhyBody.js';
@@ -1542,13 +1543,10 @@ export const aiSettingValueBodySchema = z.object({
 });
 
 /** One AI spending limit in US dollars, or null for none (#2930). */
-const spendingLimitUsd = z.number().nonnegative().max(1_000_000).nullable();
+const spendingLimitUsd = z.number().nonnegative().max(SPENDING_LIMIT_MAX_USD).nullable();
 
 /** `PUT /api/admin/ai/spending-limits` — both ceilings, each set or cleared. */
-export const aiSpendingLimitsBodySchema = z.object({
-  day: spendingLimitUsd,
-  month: spendingLimitUsd,
-});
+export const aiSpendingLimitsBodySchema = z.object({ day: spendingLimitUsd, month: spendingLimitUsd });
 
 /** `DELETE /api/admin/ai/rules/:id` — a learned rule's id. */
 export const aiRuleIdParamSchema = z.object({
