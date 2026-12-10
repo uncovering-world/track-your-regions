@@ -6433,16 +6433,6 @@ END $$;
 
 -- The new columns of today's tables (264) -------------------------------------
 
-ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS gadm_country character(3);
--- The GADM country a division belongs to (GID_0: ISO 3166-1 alpha-3, or GADM's own code for a unit
--- ISO does not list, XKO for Kosovo, XCA for the Caspian Sea), on the country's division and every
--- one under it, never on a continent or on a state's group of territories: Australia's root carries
--- AUS, Greenland GRL and the Denmark above it in North America none (#2135). Written by
--- db/init-db.py at the end of a load and by its --country-codes pass (npm run db:country-codes) on
--- a base layer loaded before; read by place_countries() and joined to a source's
--- reported_countries.
-COMMENT ON COLUMN administrative_divisions.gadm_country IS 'The GADM country code (GID_0) of the country this division belongs to, from the country''s division down; NULL on a continent and on a state''s group of territories. Written by db/init-db.py (#2135).';
-
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS undoes_log_id integer;
 
 
@@ -6532,9 +6522,6 @@ ALTER TABLE world_views ADD COLUMN IF NOT EXISTS source_adapted boolean DEFAULT 
 
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'administrative_divisions_gadm_country_check' AND conrelid = 'administrative_divisions'::regclass) THEN
-    ALTER TABLE administrative_divisions ADD CONSTRAINT administrative_divisions_gadm_country_check CHECK ((gadm_country ~ '^[A-Z0-9]{3}$'::text));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'world_views_credit_pair' AND conrelid = 'world_views'::regclass) THEN
     ALTER TABLE world_views ADD CONSTRAINT world_views_credit_pair CHECK (((source_credit IS NULL) = (source_licence IS NULL)));
   END IF;
@@ -6685,7 +6672,6 @@ END $$;
 -- Indexes
 -- ---------------------------------------------------------------------------
 
-CREATE INDEX IF NOT EXISTS idx_admin_divisions_gadm_country ON administrative_divisions USING btree (gadm_country) WHERE ((parent_id IS NOT NULL) AND (gadm_country IS NOT NULL));
 CREATE UNIQUE INDEX IF NOT EXISTS curation_log_undone_once ON experience_curation_log USING btree (undoes_log_id) WHERE (undoes_log_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_parts_order ON experience_parts USING btree (whole_id, ordinal);
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_triggered_by ON experience_sync_logs USING btree (triggered_by) WHERE (triggered_by IS NOT NULL);

@@ -510,9 +510,9 @@
   },
   {
    "function": "place_countries",
-   "does": "answers the countries a place is in, by the GADM country code of the base-layer divisions it is placed in, each named after its country's division, and writes nothing",
+   "does": "answers the countries the given places are in under a point of view, from the attributions of the base-layer leaves they are placed in, never a region above them, and writes nothing",
    "called_by": [
-    "the backend readers that send a place's countries (backend/src/controllers/experience/kindSuggestions.ts and the other suggestion readers)"
+    "the backend readers that send a place's countries, through placeCountryNamesSql under the neutral point of view (backend/src/db/placeRegionNames.ts; backend/src/controllers/experience/kindSuggestions.ts and the other suggestion readers)"
    ]
   },
   {
@@ -740,6 +740,23 @@
    "table": "separated_visit_questions",
    "writer": "db/visitWriter.ts",
    "when": "a curator's separation of a place a traveller ticked, its reopening and its undo"
+  },
+  {
+   "table": "countries",
+   "writer": "db/init/13-countries.sql",
+   "reader": "place_countries",
+   "when": "reference rows: the ISO 3166-1 entries with their Wikidata items and the de facto states GADM files as countries, re-applied with the domain files"
+  },
+  {
+   "table": "points_of_view",
+   "writer": "db/init/13-countries.sql",
+   "when": "reference rows: GADM's provider reading, re-applied with the domain files; the canon's and a party's come with the canon"
+  },
+  {
+   "table": "attributions",
+   "writer": "db/init-db.py",
+   "reader": "place_countries",
+   "when": "GADM's loader, its --attributions pass (npm run db:gadm-attributions), after the base-layer world view is built: every leaf's country under GADM's point of view, replaced whole"
   }
  ],
  "column_writers": [
