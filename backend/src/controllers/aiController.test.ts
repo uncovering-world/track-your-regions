@@ -72,7 +72,7 @@ describe('asking the model for a group', () => {
     await answer(postSuggestGroup, { body: REQUEST, user: ADMIN }, res);
     expect(res.status).toHaveBeenCalledWith(429);
     expect(res.json).toHaveBeenCalledWith({
-      error: "This month's AI spending limit is reached. An admin can raise it.", code: 'spending_limit',
+      error: "This month's AI spending limit is reached. An admin can raise it under AI Settings.", code: 'spending_limit',
     });
   });
 

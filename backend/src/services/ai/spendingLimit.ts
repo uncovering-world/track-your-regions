@@ -3,8 +3,9 @@
  * dollars, on what the OpenAI and Anthropic calls cost, as `ai_usage_log`
  * holds it (`getSpendSoFar`).
  *
- * Each ceiling is an AI setting (`SPENDING_LIMIT_KEYS`), set by an admin
- * (`setSpendingLimits`); unset is no ceiling, which is the default. The check
+ * Each ceiling is an AI setting (`SPENDING_LIMIT_KEYS`), set by an admin in
+ * the AI Settings page's *Spending limits* card (`setSpendingLimits`); unset
+ * is no ceiling, which is the default. The check
  * (`assertWithinSpendingLimit`) runs before every new paid call, at the one
  * door each provider's SDK is called through: `chatCompletion` for OpenAI's
  * chat, the web search in `openaiShared.ts` and Claude's half of the
@@ -52,7 +53,7 @@ export class AISpendingLimitReached extends ReaderFacingError {
   readonly reached: string;
 
   constructor(readonly period: SpendingPeriod) {
-    super(`${LIMIT_REACHED[period]} An admin can raise it.`);
+    super(`${LIMIT_REACHED[period]} An admin can raise it under AI Settings.`);
     this.reached = LIMIT_REACHED[period];
   }
 }
