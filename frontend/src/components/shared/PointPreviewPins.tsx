@@ -22,8 +22,6 @@ export interface MapPin {
   longitude: number;
   /** Whose the point is, as the map labels it: the place's name, a source or "Wikipedia". */
   label: string;
-  /** The card's own place: "(this card)" follows its name, and stays on the map however short the name is cut. */
-  own?: boolean;
   /**
    * What the place is (its kinds, the site it is part of), said once, in its row
    * under the map (#2273): on the map it made labels too long to read.
@@ -83,17 +81,9 @@ export function pinsApart(pins: readonly MapPin[]): string | null {
   return move ? `${distanceLabel(move.meters)} apart` : null;
 }
 
-/** What follows the card's own place's name, on the map and in its row. */
-const OWN_MARK = ' (this card)';
-
-/** A pin's name as its row and its hover text say it: the card's own place marked. */
-export function pinName(pin: Pick<MapPin, 'label' | 'own'>): string {
-  return pin.own ? `${pin.label}${OWN_MARK}` : pin.label;
-}
-
 /** A pin's name as a label joined to another pin's says it on the map: an article's point as Wikipedia's. */
-function shortName(pin: Pick<MapPin, 'label' | 'own'>): string {
-  return pin.label.startsWith('Wikipedia') ? 'Wikipedia' : pinName(pin);
+function shortName(pin: Pick<MapPin, 'label'>): string {
+  return pin.label.startsWith('Wikipedia') ? 'Wikipedia' : pin.label;
 }
 
 /**
@@ -177,7 +167,7 @@ export interface DrawnPoint { latitude: number; longitude: number; colour: strin
  * The labelled pins on the map (#2202, #2273): whose each point is, read
  * without looking away. Pins that stand on one point at the zoom drawn are one
  * pin, whose label names every one of them ("Cathedral of Santiago de
- * Compostela (this card), and Wikipedia's point"), so none is hidden under
+ * Compostela, and Wikipedia's point"), so none is hidden under
  * another. A label names the place and nothing else, is cut short past
  * `LABEL_MAX_WIDTH` with the whole as its hover text, and hangs on the side of
  * its pin where it covers no other pin or label (`labelSides`). Until the map
@@ -204,13 +194,12 @@ export function PinsOnMap({ pins, map, drawnElsewhere = [] }: {
     const colours = group.map(index => all[index].colour);
     if (named.length === 0) return { at, drawn: false, first: null, label: '', rest: '', colours, size: { width: 0, height: 0 } };
     const [first, ...others] = named;
-    const label = groupLabel(named.map(pinName));
+    const label = groupLabel(named.map(pin => pin.label));
     // What follows the first place's name on the map. An article's point joined to a pin is
-    // "Wikipedia's point": which article it is, its row and the hover text say. The name and
-    // this are cut short before "(this card)", which says which pin is the card's.
+    // "Wikipedia's point": which article it is, its row and the hover text say.
     const rest = groupLabel(['', ...others.map(shortName)]);
     const dots = colours.length > 1 ? colours.length * (DOT_WIDTH + DOT_GAP) : 0;
-    const width = Math.min(LABEL_MAX_WIDTH, textWidth(`${pinName(first)}${rest}`) + LABEL_CHROME + dots);
+    const width = Math.min(LABEL_MAX_WIDTH, textWidth(`${first.label}${rest}`) + LABEL_CHROME + dots);
     // A caller's pin stands there already; a second would cover it.
     return { at, drawn: group[0] >= fixed, first, label, rest, colours, size: { width, height: LABEL_HEIGHT } };
   });
@@ -239,7 +228,6 @@ export function PinsOnMap({ pins, map, drawnElsewhere = [] }: {
               {/* One run of text: the name is cut first, the names it is joined with next. */}
               <Box component="span" sx={{ display: 'flex', minWidth: 0, whiteSpace: 'pre' }}>
                 <Box component="span" sx={cutShort(first.label, 80)}>{first.label}</Box>
-                {first.own && <Box component="span" sx={{ flexShrink: 0 }}>{OWN_MARK}</Box>}
                 {rest && <Box component="span" sx={cutShort(rest, 64)}>{rest}</Box>}
               </Box>
             </Box>
@@ -289,7 +277,7 @@ export function PinLinks({ pins }: { pins: ReadonlyArray<MapPin & { colour: stri
       {pins.map((pin, index) => (
         <Typography key={`${index}:${pin.label}`} variant="body2" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'baseline' }}>
           <Box component="span" sx={{ color: pin.colour, fontWeight: 700 }}>●</Box>
-          <Box component="span" sx={{ fontWeight: 600 }}>{pinName(pin)}</Box>
+          <Box component="span" sx={{ fontWeight: 600 }}>{pin.label}</Box>
           {pin.detail && <Box component="span">{pin.detail}</Box>}
           <Box component="span" color="text.secondary">{pin.latitude.toFixed(4)}, {pin.longitude.toFixed(4)}</Box>
           {mapsTargets(pin, pin.label, 'other').map(target => (

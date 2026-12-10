@@ -40,8 +40,8 @@ function joined(label: string): string {
 }
 
 /**
- * The one label of pins that stand on one point: "A (this card), and
- * Wikipedia's point". An empty first name gives what follows it alone, ", and
+ * The one label of pins that stand on one point: "Cathedral of Santiago de
+ * Compostela, and Wikipedia's point". An empty first name gives what follows it alone, ", and
  * Wikipedia's point", which the map draws after a name it may cut short.
  */
 export function groupLabel(labels: readonly string[]): string {
