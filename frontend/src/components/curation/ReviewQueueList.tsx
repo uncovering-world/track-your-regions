@@ -50,6 +50,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'time-proposals': 'Places OpenStreetMap says are closed or open only in some months',
   'hand-placements': 'Places placed by hand in a region an admin changed',
   'series-questions': 'Places Wikidata describes as made of other places',
+  'border-countries': 'Places by a border whose country is not settled',
 };
 
 /** A group's heading a transition in `rows` opens — never computed for a row that continues its predecessor's group. */

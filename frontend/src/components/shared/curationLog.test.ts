@@ -18,6 +18,7 @@ import { describe, it, expect } from 'vitest';
 import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
 import {
   ACTION_LABELS, actionLabel, catalogueActor, catalogueMerge, formatLogDetails, takeableItems, takeablePair,
+  takeableCountries,
   takeableSeriesAnswer,
 } from './curationLog';
 
@@ -641,6 +642,20 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     expect(formatLogDetails(entry('series_question_answered', details))).toBe('The same place as Mortuary Temple of Ramesses III');
     const answered = { id: 23, action: 'series_question_answered', folded_id: null, details };
     expect(takeableSeriesAnswer(answered, [answered])).toBe(false);
+  });
+});
+
+describe('a curator\'s countries of a place by a border (#2135)', () => {
+  it('names the countries, the region chosen and the note, and offers the take-back until a later act', () => {
+    expect(formatLogDetails(entry('countries_answered', { countries: ['Israel'], regions: ['HaZafon'], note: null })))
+      .toBe('Israel, in HaZafon');
+    expect(formatLogDetails(entry('countries_answered', { countries: ['Lebanon'], regions: [], note: 'The 1949 line' })))
+      .toBe('Lebanon — “The 1949 line”');
+    expect(formatLogDetails(entry('countries_taken_back', { countries: ['Israel'] }))).toBe('Israel, taken back: asked again');
+    const answered = { id: 30, action: 'countries_answered', folded_id: null };
+    expect(takeableCountries(answered, [answered])).toBe(true);
+    expect(takeableCountries(answered, [{ id: 31, action: 'countries_taken_back', folded_id: null }, answered])).toBe(false);
+    expect(takeableCountries({ ...answered, action: 'countries_taken_back' }, [answered])).toBe(false);
   });
 });
 

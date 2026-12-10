@@ -44,7 +44,8 @@ export type AnswerableKind =
   | 'held-periods'
   | 'time-proposals'
   | 'hand-placements'
-  | 'series-questions';
+  | 'series-questions'
+  | 'border-countries';
 
 export interface AnswerWords {
   /** What the row proposes, as the bar's expansion states it. */
@@ -177,6 +178,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Make groups on each card',
     reject: 'Keep each as one place',
   },
+  // The countries, and a region among several, are chosen on its card (#2135): the server refuses both.
+  'border-countries': {
+    proposes: 'say which country a place by a border is in',
+    accept: 'Answer them on each card',
+    reject: 'Answer them on each card',
+  },
 };
 
 /** The plural noun the bar counts a kind by. */
@@ -200,6 +207,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'time-proposals': ['place OpenStreetMap says is closed or seasonal', 'places OpenStreetMap says are closed or seasonal'],
   'hand-placements': ['place placed by hand in a changed region', 'places placed by hand in a changed region'],
   'series-questions': ['place that may be a group of places', 'places that may be groups of places'],
+  'border-countries': ['place by a border', 'places by a border'],
 };
 
 /**

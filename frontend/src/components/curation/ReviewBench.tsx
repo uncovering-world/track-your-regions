@@ -21,6 +21,7 @@ import { HeldPeriodCard } from './HeldPeriodCard';
 import { TimeProposalCard } from './TimeProposalCard';
 import { HandPlacementCard } from './HandPlacementCard';
 import { SeriesQuestionCard } from './SeriesQuestionCard';
+import { LazyBorderCountriesCard } from './border/LazyBorderCountriesCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -62,6 +63,7 @@ const KIND_NOTE: Record<RowKind, string> = {
   'time-proposals': '',
   'hand-placements': '',
   'series-questions': '',
+  'border-countries': '',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
@@ -181,6 +183,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'hand-placements' && row.items && <HandPlacementCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'series-questions' && row.item && <SeriesQuestionCard item={row.item} onDone={onDone} onSkip={onSkip} />}
+      {row.kind === 'border-countries' && row.item && <LazyBorderCountriesCard item={row.item} onDone={onDone} onSkip={onSkip} />}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}

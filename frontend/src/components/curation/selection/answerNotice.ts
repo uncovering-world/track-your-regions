@@ -116,6 +116,8 @@ const ACT: Record<Kind, (answer: ReviewAnswer, rows: Rows) => string> = {
   'hand-placements': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
   // A group's parts are ticked on its card (#2126): the server refuses an accept.
   'series-questions': (answer, rows) => `${plural(rows.length, 'place')} ${answer === 'accept' ? 'answered' : 'kept as one place'}`,
+  // Answered on the card, one place at a time (#2135): the server refuses both.
+  'border-countries': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
   missing: (answer, rows) => missingAct(answer, rows.length),
   // A withdrawn row is answered point by point, and a point that moved under
   // the batch refuses on its own while the row still counts as answered — so

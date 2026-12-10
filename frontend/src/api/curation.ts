@@ -16,7 +16,7 @@ import type {
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
-  SeriesQuestionAnswered, SeriesAnswerTakenBack,
+  SeriesQuestionAnswered, SeriesAnswerTakenBack, BorderCountriesAnswered, BorderCountriesTakenBack,
 } from './client.generated';
 import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
@@ -30,6 +30,7 @@ import {
   getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
   type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
   postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
+  postExperiencesByIdBorderCountries, type BorderCountriesBody, postExperiencesByIdBorderCountriesTakeBack,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
@@ -71,6 +72,7 @@ export type {
   PlaceStanding, PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
   SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
+  BorderQuestion, BorderQuestionChoicesItem, BorderCountriesBody, BorderCountriesAnswered, BorderCountriesTakenBack,
 } from './client.generated';
 
 /**
@@ -516,6 +518,22 @@ export async function answerSeriesQuestion(experienceId: number, body: SeriesAns
  */
 export async function takeBackSeriesAnswer(experienceId: number, answerLogId: number): Promise<SeriesAnswerTakenBack> {
   return postExperiencesByIdSeriesQuestionTakeBack(experienceId, { answerLogId });
+}
+
+/**
+ * State the countries a place by a border is in (#2135), among those its card
+ * offered, and the region where a country has several near its pin.
+ */
+export async function answerBorderCountries(experienceId: number, body: BorderCountriesBody): Promise<BorderCountriesAnswered> {
+  return postExperiencesByIdBorderCountries(experienceId, body);
+}
+
+/**
+ * Take back a curator's countries of a place, offered on its history row
+ * `answerLogId`, which must still be the answer: placement asks again.
+ */
+export async function takeBackBorderCountries(experienceId: number, answerLogId: number): Promise<BorderCountriesTakenBack> {
+  return postExperiencesByIdBorderCountriesTakeBack(experienceId, { answerLogId });
 }
 
 /**
