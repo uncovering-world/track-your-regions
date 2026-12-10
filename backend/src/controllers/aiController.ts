@@ -25,7 +25,9 @@ import {
   getWebSearchModel,
   setWebSearchModel,
   getWebSearchCapableModels,
+  unlistedSelectedModels,
 } from '../services/ai/openaiService.js';
+import { requireOfferedModel, requireWebSearchModel } from '../services/ai/modelChoice.js';
 import { badRequest, failure } from '../middleware/errorHandler.js';
 import { AISpendingLimitReached } from '../services/ai/spendingLimit.js';
 import type {
@@ -49,6 +51,7 @@ export async function checkAIStatus(): Promise<AIStatus> {
     webSearchModel: getWebSearchModel(),
     availableModels,
     webSearchModels,
+    unlistedModels: unlistedSelectedModels(),
   };
 }
 
@@ -64,6 +67,7 @@ export async function getModels(): Promise<AIModels> {
     webSearchModel: getWebSearchModel(),
     availableModels,
     webSearchModels,
+    unlistedModels: unlistedSelectedModels(),
   };
 }
 
@@ -73,6 +77,7 @@ export async function getModels(): Promise<AIModels> {
 export async function setCurrentModel(
   { body: { modelId } }: { body: z.output<typeof setModelBodySchema> },
 ): Promise<ModelSet> {
+  requireOfferedModel(modelId);
   setModel(modelId);
   return { success: true, currentModel: getModel() };
 }
@@ -83,6 +88,7 @@ export async function setCurrentModel(
 export async function setCurrentWebSearchModel(
   { body: { modelId } }: { body: z.output<typeof setModelBodySchema> },
 ): Promise<WebSearchModelSet> {
+  requireWebSearchModel(modelId);
   setWebSearchModel(modelId);
   return { success: true, webSearchModel: getWebSearchModel() };
 }

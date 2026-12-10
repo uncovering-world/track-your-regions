@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "worker": "tsx src/worker.ts",
-    "build": "tsc && cp src/services/dumps/osm/layer.lua dist/services/dumps/osm/",
+    "build": "tsc && cp src/services/dumps/osm/layer.lua dist/services/dumps/osm/ && mkdir -p dist/data && cp src/data/openai_api_model_costs.csv dist/data/",
     "start": "node dist/index.js",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",

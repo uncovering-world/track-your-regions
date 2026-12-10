@@ -35,6 +35,7 @@ import {
 import type { AIMatchProgress } from '../../services/worldViewImport/aiMatcher.js';
 import { isOpenAIAvailable } from '../../services/ai/openaiService.js';
 import { getModelForFeature } from '../../services/ai/aiSettingsService.js';
+import { requirePricedModel } from '../../services/ai/modelChoice.js';
 import { calculateCost } from '../../services/ai/pricingService.js';
 import { chatCompletion } from '../../services/ai/chatCompletion.js';
 import { logAIUsage } from '../../services/ai/aiUsageLogger.js';
@@ -755,6 +756,7 @@ export async function aiSuggestClusterRegions(
   },
 ): Promise<ClusterRegionSuggestions> {
   console.log(`[WV Import] POST /matches/${worldViewId}/ai-suggest-clusters — ${clusters.length} clusters, ${childRegions.length} regions${formatModelOverrideSuffix(modelOverride)}`);
+  if (modelOverride) requirePricedModel(modelOverride);
 
   if (!isOpenAIAvailable()) {
     throw failure('OpenAI API not configured', 503);

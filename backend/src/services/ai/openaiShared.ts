@@ -8,7 +8,7 @@
  */
 
 import OpenAI from 'openai';
-import { calculateCost, loadPricing } from './pricingService.js';
+import { calculateCost, isPricedModel, loadPricing } from './pricingService.js';
 import { assertWithinSpendingLimit } from './spendingLimit.js';
 import {
   buildRequestSignal,
@@ -59,8 +59,10 @@ export function isOpenAIAvailable(): boolean {
 let currentModel: string = 'gpt-4.1';
 let webSearchModel: string = 'gpt-4.1';
 
-// Cache for available models
+// Cache for available models: the chat models OpenAI lists that the pricing table names
 let cachedModels: AIModel[] = [];
+// Every model OpenAI listed at the last read, chat or not, priced or not; null before a read answered
+let listedModelIds: Set<string> | null = null;
 
 export function setModel(modelId: string): boolean {
   currentModel = modelId;
@@ -89,7 +91,6 @@ export function getWebSearchModel(): string {
 const WEB_SEARCH_CAPABLE_MODELS = [
   'gpt-4.1',
   'gpt-4.1-mini',
-  'gpt-4.1-nano',
   'gpt-4o',
   'gpt-4o-mini',
   'gpt-5',
@@ -99,10 +100,37 @@ const WEB_SEARCH_CAPABLE_MODELS = [
   'gpt-5.2',
 ];
 
+/** A dated snapshot of a model: `gpt-4.1-2025-04-14` of `gpt-4.1`. */
+const SNAPSHOT_SUFFIX = /^-\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Whether `modelId` is one of the models that can search the web, or a dated
+ * snapshot of one: never a sibling that shares its prefix, since
+ * `gpt-4.1-nano` and `gpt-4o-audio-preview` cannot.
+ */
+export function canSearchTheWeb(modelId: string): boolean {
+  return WEB_SEARCH_CAPABLE_MODELS.some(wsm => modelId === wsm
+    || (modelId.startsWith(wsm) && SNAPSHOT_SUFFIX.test(modelId.slice(wsm.length))));
+}
+
 export function getWebSearchCapableModels(): AIModel[] {
-  return cachedModels.filter(m =>
-    WEB_SEARCH_CAPABLE_MODELS.some(wsm => m.id.startsWith(wsm))
-  );
+  return cachedModels.filter(m => canSearchTheWeb(m.id));
+}
+
+/** The ids the editor offers (the listed chat models that have a price), or null before a read answered. */
+export function offeredModelIds(): string[] | null {
+  return listedModelIds ? cachedModels.map(m => m.id) : null;
+}
+
+/**
+ * The selected models OpenAI no longer lists, at its last answer (#2931). A
+ * selection is never replaced on its own: the editor says which is gone, and an
+ * admin chooses another.
+ */
+export function unlistedSelectedModels(): string[] {
+  if (!listedModelIds) return [];
+  const listed = listedModelIds;
+  return [...new Set([currentModel, webSearchModel])].filter(id => !listed.has(id));
 }
 
 // Substrings that disqualify a model from being used as a chat model
@@ -159,21 +187,17 @@ export async function fetchAvailableModelsFromAPI(): Promise<AIModel[]> {
     console.log(`✅ Found ${chatModels.length} chat models:`);
     chatModels.forEach(m => console.log(`   - ${m.id}`));
 
-    // Map to our format - just use ID and creation date
-    const availableModels: AIModel[] = chatModels.map(m => ({
+    // Offered: the listed models the pricing table names, so the AI spending
+    // limit counts their calls at their price (#2931).
+    const availableModels: AIModel[] = chatModels.filter(m => isPricedModel(m.id)).map(m => ({
       id: m.id,
       name: m.id,
       description: new Date(m.created * 1000).toLocaleDateString(),
     }));
 
-    // Cache the models
     cachedModels = availableModels;
-
-    // If current model is not in list, switch to first available
-    if (availableModels.length > 0 && !availableModels.some(m => m.id === currentModel)) {
-      currentModel = availableModels[0].id;
-      console.log(`⚠️  Switched to: ${currentModel}`);
-    }
+    listedModelIds = new Set(models.map(m => m.id));
+    for (const id of unlistedSelectedModels()) console.warn(`⚠️  The selected model ${id} is no longer listed by OpenAI`);
 
     return availableModels;
   } catch (error) {

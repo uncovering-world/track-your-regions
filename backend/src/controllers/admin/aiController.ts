@@ -26,6 +26,7 @@ import { featureDefaultSettings, getAllSettings, updateSetting } from '../../ser
 import { getUsageSummary } from '../../services/ai/aiUsageLogger.js';
 import { getLimitedSpend, getSpendingLimits, setSpendingLimits } from '../../services/ai/spendingLimit.js';
 import { getAllPricing, updatePricingFromRemote } from '../../services/ai/pricingService.js';
+import { requireSettingValue } from '../../services/ai/modelChoice.js';
 import { getAllRules, addRule, deleteRule, updateRuleText, deleteRules, PREDEFINED_RULES } from '../../services/ai/learnedRulesService.js';
 import { reviewRules } from '../../services/ai/ruleReviewService.js';
 import { isOpenAIAvailable } from '../../services/ai/openaiShared.js';
@@ -42,6 +43,7 @@ export async function updateAISetting(
     params: z.output<typeof aiSettingKeyParamSchema>; body: z.output<typeof aiSettingValueBodySchema>;
   },
 ): Promise<AISettingSaved> {
+  requireSettingValue(key, value);
   await updateSetting(key, value);
   return { ok: true };
 }
