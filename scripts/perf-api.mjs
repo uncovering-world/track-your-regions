@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Latency probe for the reads the map depends on: the by-region experience
- * reads and the Martin tile functions. Sequential requests against a
+ * reads, the search box's read and the Martin tile functions. Sequential requests against a
  * running stack, wall-clock p50/p95/max per endpoint, plus the bytes that
  * crossed the wire and the encoding they crossed it in.
  *
@@ -33,8 +33,9 @@
  * database differs. Only the origin of --api and --martin is used, so
  * nothing else typed into them reaches the output.
  *
- * The backend's publicReadLimiter allows 60 requests a minute per address,
- * so backend requests are paced just under that rate - a 429 timed as an
+ * The backend limits each read per address: the public reads under
+ * publicReadLimiter's 60 a minute, search under searchLimiter's 30. Each
+ * target is paced just under its own limiter's rate - a 429 timed as an
  * answer would read as the fastest endpoint in the table. Tile requests
  * are not limited and run back to back. Every request has a deadline; one
  * that misses it, or answers anything but 200, is counted as a failure and
@@ -74,6 +75,12 @@ const RATE_LIMIT_PER_MINUTE = 60;
 // One request every 1.1 s keeps a rolling minute under the limiter with
 // room for the warm-up and for the previous endpoint's tail.
 const BACKEND_PACE_MS = Math.ceil(60_000 / RATE_LIMIT_PER_MINUTE) + 100;
+// Search answers under its own limiter, half the public read's: 30 a minute
+// per address (searchLimiter, RATE_LIMIT_SEARCH_MAX's default). One request
+// every 2.2 s keeps a minute under it with the same room, so no 429 is
+// counted as a failed sample. Its targets take about twice as long.
+const SEARCH_LIMIT_PER_MINUTE = 30;
+const SEARCH_PACE_MS = Math.ceil(60_000 / SEARCH_LIMIT_PER_MINUTE) + 200;
 const REQUEST_TIMEOUT_MS = 30_000;
 // What a browser offers, minus the zstd no server in this stack speaks.
 const ACCEPT_ENCODING = 'gzip, deflate, br';
@@ -116,6 +123,16 @@ const BACKEND_TARGETS = [
   },
 ].map((target) => ({ ...target, paceMs: BACKEND_PACE_MS }));
 
+// The search box's read, which a visitor sends on every query typed (#2950).
+// Three row shapes: a word many names hold, matched by contains and by
+// trigram both, the heaviest answer; one place found by its name; and a work
+// whose casts stand in several regions, so its region list is the long one.
+const SEARCH_TARGETS = [
+  { name: 'search: "castle" (many rows)', url: `${API}/api/experiences/search?q=castle` },
+  { name: 'search: "Louvre" (one place)', url: `${API}/api/experiences/search?q=Louvre` },
+  { name: 'search: "Maman" (a work and its casts\' regions)', url: `${API}/api/experiences/search?q=Maman` },
+].map((target) => ({ ...target, paceMs: SEARCH_PACE_MS }));
+
 // The z3 tile over Europe (3/4/2) is the one #551 measured at 676 ms of
 // Postgres time; the rest cover the other functions the map draws from.
 const TILE_TARGETS = [
@@ -133,7 +150,7 @@ if (!Number.isInteger(RUNS) || RUNS < 1) {
 const roots = await readRoots();
 const emptyRoots = roots.ok ? rootsWithoutGeometry(roots.regions) : [];
 const results = [];
-for (const target of [...BACKEND_TARGETS, ...TILE_TARGETS]) {
+for (const target of [...BACKEND_TARGETS, ...SEARCH_TARGETS, ...TILE_TARGETS]) {
   results.push(await probe(target));
 }
 for (const agent of Object.values(AGENTS)) {
