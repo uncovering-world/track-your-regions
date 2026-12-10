@@ -551,11 +551,10 @@ WebGL context by construction (MUI mounts nothing while it is closed):
 own and its Wikipedia article's point (#2206) among them, are laid out on screen whenever the camera
 moves. Pins within a pin's width of each other (`SAME_POINT_PX`) are drawn as one pin whose label
 names each: the Cathedral of Santiago de Compostela and its article's point, which come from one
-Wikidata statement and stand on one metre, read *Cathedral of Santiago de Compostela (this card),
+Wikidata statement and stand on one metre, read *Cathedral of Santiago de Compostela,
 and Wikipedia's point*, with a dot of each pin's colour, where the article's pin used to cover the
 cathedral's; which article it is, its row and the hover text say. A label names the place and
-nothing else, is cut short past 360 px with the whole as its hover text, the name first and never
-*(this card)*, and hangs under its pin, or above, right or
+nothing else, is cut short past 360 px with the whole as its hover text, the name first, and hangs under its pin, or above, right or
 left of it, on the first side where it covers no other pin or label and stays on the canvas
 (`labelSides`). A move's two pins are in the layout too (`drawnElsewhere`): an article's pin on the
 point the run proposes joins that pin rather than covering it, and every label avoids both. No legend
@@ -584,10 +583,10 @@ open it in OpenStreetMap and Google Maps (`PinLinks`, built by `utils/mapsLink.t
 device's own maps app and the visitor's choice of one (`OpenInMapsLink`) are not offered there: a
 curator checks a pin against another map at a desk.
 
-Who opens the third look: the near-places card (`MergeProposalsCard.tsx`, `pairPins`) on *Show both
-on the map*, this card's place first — *Bisotun (this card)*, a World Heritage site, beside *Bisotūn*,
-part of The Persian Caravanserai, the caravanserai at the foot of the rock 451 m off — and the
-other alone where the card's own place has no point; and the sources card (`SourcesCard.tsx`,
+Who opens the third look: the near-places card (`MergeGroupPlaces.tsx`, `GroupOnMap`) on *Show the
+3 places on the map*, one pin per place of the group, each labelled by its name and none the card's
+own (#2829) — *Bisotun*, a World Heritage site, beside *Bisotūn*, part of The Persian Caravanserai,
+the caravanserai at the foot of the rock 451 m off; and the sources card (`SourcesCard.tsx`,
 `BothPoints`) on *see both points on the map*, one pin per point labelled with every source that
 gives it (#2212) and the one readers see first; there each pin's row offers *keep this point* (`MapPin.action`), the same
 answer as choosing that source's tile for the point and pressing the card's one button, with the
