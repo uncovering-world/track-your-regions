@@ -7316,8 +7316,11 @@ is asked again once): a model is asked only where no answer of its
 own holds the lead's current revision on that edition, so a lead that did not change keeps its reading from one
 pass to the next and costs nothing. A failed call keeps no answer, and the place is asked again on
 the next pass; until then the place's line stands (§ A lead the pass could not read says nothing
-new, above). Four places are asked at once. Each model's calls of a pass are logged once to the
-AI usage log under `lead_dedication`, Claude's priced at `CLAUDE_USD_PER_MILLION_TOKENS`. Without
+new, above). Four places are asked at once. Each model's calls of a pass are logged to the AI
+usage log under `lead_dedication`, every `LOG_EVERY_CALLS` calls and the rest at the pass's end,
+Claude's priced at `CLAUDE_USD_PER_MILLION_TOKENS`. Once the AI spending limit refuses a call
+(#2930), no lead is asked about for the rest of the run: each lead left is unread, and its place's
+line stands (`docs/tech/world-view-import.md` § What the AI calls cost, and the spending limit). Without
 `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` the step reads nothing, said once in the backend's log, and
 the line of every place no other step names stands as it is, as an unread lead's does.
 

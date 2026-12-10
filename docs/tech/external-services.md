@@ -360,10 +360,12 @@ memorials run, #2472).
   description, map images; from the run, a monument's name and the lead of its English Wikipedia
   article, or of its article in its country's language with that language named (#2491). No
   user's data.
-- *Code:* `chatCompletion()` bounds a chat call at 120 s, the SDK's retries included; the world-view
-  editor's web search (the Responses API with `web_search_preview`, `callResponsesAPIWithWebSearch`)
-  is bounded the same, and its answer at 16,000 output tokens; a call made straight through the SDK
-  takes the SDK's default timeout and retries.
+- *Code:* every chat call goes through `chatCompletion()`, which bounds it at 120 s, the SDK's retries
+  included; the world-view editor's web search (the Responses API with `web_search_preview`,
+  `callResponsesAPIWithWebSearch`) is bounded the same, and its answer at 16,000 output tokens. Each
+  call writes its row of the AI usage log, and each is refused before it is sent once the AI
+  spending limit an admin set is reached (#2930, `docs/tech/world-view-import.md` § What the AI calls
+  cost, and the spending limit).
 - *Rules:*
   - [your data](https://developers.openai.com/api/docs/guides/your-data): API data is not used for
     training by default, abuse-monitoring logs are kept up to 30 days, and the Responses API stores
@@ -379,7 +381,7 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   marked, asked which link names its dedication; catalogue data, nothing about a user.
 - *Code:* the Messages API, Claude Haiku 5.5 with a JSON-schema output format, a 120 s timeout and
   the SDK's retries (four, which honour `Retry-After`); four places at a time, beside the same
-  question to OpenAI. A model is asked about a lead, English or in the place's country's language,
+  question to OpenAI, and none once the AI spending limit is reached. A model is asked about a lead, English or in the place's country's language,
   only where no answer of its own holds that lead's current revision on its edition
   (`workbench.lead_dedication_readings`), so only a lead edited since its last reading is asked
   again.
