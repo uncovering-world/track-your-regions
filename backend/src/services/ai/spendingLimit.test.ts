@@ -61,7 +61,7 @@ describe('with a limit set', () => {
     expect(refusal).toBeInstanceOf(AISpendingLimitReached);
     expect(refusal).toMatchObject({
       period: 'month', statusCode: 429, code: 'spending_limit',
-      message: "This month's AI spending limit is reached. An admin can raise it.",
+      message: "This month's AI spending limit is reached. An admin can raise it under AI Settings.",
     });
   });
 
