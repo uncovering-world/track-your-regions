@@ -27,7 +27,6 @@ import { venuesShowingSql } from '../../experience/siteFinds.js';
 import { placePinsSql } from '../../../db/placePins.js';
 import { WORLD_HERITAGE_KIND_ID } from '../../../db/inscription.js';
 import { PLACE_KIND_SOURCES } from '../../../services/sync/passes.js';
-import { ALPHA2_BY_GADM_JSON } from '../../../services/sync/sourceCountries.js';
 import { readClassReach, type ClassReach } from '../../../services/catalogueCoverage/classReach.js';
 
 export type KindRow = Pick<CoverageKindsRow, 'slug' | 'name' | 'form' | 'status' | 'experience_kind_id' | 'issue_number' | 'in_venue'> & {
@@ -324,8 +323,8 @@ const ITEM_COUNTRIES_UNION = `
  * the circle takes it in, and the region's guides may not name it, since a border lies
  * between. Seoul's 60 km take in Kaesong, in North Korea across the closed border. Its
  * countries are the states parties its World Heritage record names (`reported_countries`,
- * UNESCO's own list as GADM's codes, read in alpha-2 through `$2`, ADR-0232 decision 5) and
- * the countries its items name
+ * UNESCO's own list as rows of the registry of countries, read by their alpha-2 keys, ADR-0232
+ * decision 5) and the countries its items name
  * (`ITEM_COUNTRIES_SQL`); a place none of whose countries is known is not abroad, and
  * neither is the Bridge of No Return, which Wikidata places in both Koreas.
  */
@@ -389,16 +388,16 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
      WHERE m.experience_id IN (SELECT experience_id FROM reached)
        AND ${countedMembershipSql('m')}
      GROUP BY m.experience_id${itemCountries}
-  ), countries AS (
-    SELECT wh.experience_id, $2::jsonb ->> code AS code
+  ), place_codes AS (
+    SELECT wh.experience_id, reg.key AS code
       FROM ${MEMBERSHIPS} wh
-      CROSS JOIN LATERAL unnest(wh.reported_countries::text[]) AS code
+      JOIN countries reg ON reg.id = ANY (wh.reported_countries)
      WHERE wh.kind_id = ${WORLD_HERITAGE_KIND_ID} AND wh.experience_id IN (SELECT experience_id FROM reached)${itemCountriesUnion}
   ), abroad AS (
     SELECT rd.region_slug, rd.experience_id
       FROM reached rd
-     WHERE EXISTS (SELECT 1 FROM countries c WHERE c.experience_id = rd.experience_id)
-       AND NOT EXISTS (SELECT 1 FROM countries c WHERE c.experience_id = rd.experience_id AND c.code = rd.region_country)
+     WHERE EXISTS (SELECT 1 FROM place_codes pc WHERE pc.experience_id = rd.experience_id)
+       AND NOT EXISTS (SELECT 1 FROM place_codes pc WHERE pc.experience_id = rd.experience_id AND pc.code = rd.region_country)
   )
   SELECT rd.region_slug, rd.experience_id, rd.name, rd.km,
          i.wikidata_id, o.kind_ids,
@@ -558,7 +557,7 @@ export async function readCoverageFacts(regionSlugs?: string[]): Promise<Coverag
     pool.query<MatchRow>(MATCHES_SQL, [only]),
     pool.query<NearbyRow>(NEARBY_SQL, [only, SAME_SPOT_METRES]),
     pool.query<JudgementRow>(JUDGEMENTS_SQL, [only]),
-    pool.query<UnnamedRow>(unnamedStatement, [only, ALPHA2_BY_GADM_JSON]),
+    pool.query<UnnamedRow>(unnamedStatement, [only]),
     // A kind's list is the whole world's, so a region never narrows it.
     pool.query<CalibrationRow>(calibrationStatement),
     pool.query<CalibrationSourceRow>(CALIBRATION_SOURCES_SQL),

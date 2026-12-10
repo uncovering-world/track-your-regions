@@ -64,13 +64,13 @@ describe('a column becomes the type pg hands back', () => {
   it('an array column is the element type, listed', () => {
     const codes = column({
       column: 'reported_countries',
-      formatted: 'character(3)[]',
-      udtName: '_bpchar',
-      elementUdtName: 'bpchar',
+      formatted: 'smallint[]',
+      udtName: '_int2',
+      elementUdtName: 'int2',
       elementTyptype: 'b',
       notNull: false,
     });
-    expect(columnType(codes, enums)).toBe('string[] | null');
+    expect(columnType(codes, enums)).toBe('number[] | null');
     const bbox = column({
       column: 'focus_bbox',
       formatted: 'double precision[]',

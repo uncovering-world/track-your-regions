@@ -151,12 +151,13 @@ export interface SyncRunContext {
    */
   lifetimes?: ReadonlyMap<string, LifetimeView>;
   /**
-   * The countries each item's Wikidata item names, as GADM codes (#2135),
-   * keyed by the item's id (`getItemId`), read once before the first item is
-   * written: null where it names none. An item absent here is one the run read
-   * no countries of, and its record keeps the ones it holds.
+   * The countries each item names, as ids of the registry of countries
+   * (#2135, `sourceCountries.ts`), keyed by the item's id (`getItemId`), read
+   * once before the first item is written: null where it names none the
+   * registry holds. An item absent here is one the run read no countries of,
+   * and its record keeps the ones it holds.
    */
-  countries?: ReadonlyMap<string, readonly string[] | null>;
+  countries?: ReadonlyMap<string, readonly number[] | null>;
   /**
    * The day the run read its Wikidata answers, `YYYY-MM-DD`: the subset's dump
    * day for a source that reads the subset, the run's own day otherwise. Each
@@ -246,9 +247,15 @@ export interface SyncServiceConfig<T> {
    * (#2135, `sourceCountries.ts`), read once before the first item is written
    * and kept on the run's record as its view (`reported_countries`). Undefined
    * for an item the run reads none of; absent for a source that names its
-   * countries itself (UNESCO) or not at all.
+   * countries itself (`countryKeys`) or not at all.
    */
   countriesItem?: (item: T) => string | undefined;
+  /**
+   * The registry keys a source names each item's countries by itself (#2135):
+   * UNESCO's states parties, in ISO alpha-2. Undefined for an item that names
+   * none of its own.
+   */
+  countryKeys?: (item: T) => readonly string[] | null | undefined;
   /**
    * How the kind reads its places' ends (#2259, #2280, #2649): the rule of a
    * place's end, and whether a membership's own standing is read (Art Museums).

@@ -468,6 +468,23 @@
       "state": "retired"
     },
     {
+      "id": "division-country-code",
+      "what": "a division's stored GADM country code and the codes a source's countries were read into; a region's country is an attribution under a point of view, and a source names rows of the registry of countries",
+      "names": [
+        "gadm_country",
+        "idx_admin_divisions_gadm_country",
+        "write_country_codes",
+        "countries_of_divisions",
+        "gadmCountriesOfAlpha2",
+        "gadmCountriesOfAlpha3",
+        "alpha2OfGadmCountry",
+        "ALPHA2_BY_GADM_JSON"
+      ],
+      "slice": "S5",
+      "issue": 2135,
+      "state": "retired"
+    },
+    {
       "id": "region-metadata",
       "what": "regions.metadata; the reference model holds no JSON on a region",
       "names": [
