@@ -2840,7 +2840,10 @@ export interface SuggestGroupBody {
   regionPath: string;
   /** @maxLength 500 */
   regionName: string;
-  /** @items.maxLength 500 */
+  /**
+     * @maxItems 500
+     * @items.maxLength 500
+     */
   availableGroups: string[];
   /** @maxLength 500 */
   parentRegion: string;
@@ -2950,7 +2953,10 @@ export interface SuggestGroupsBatchBody {
      * @maxItems 100
      */
   regions: SuggestGroupsBatchBodyRegionsItem[];
-  /** @items.maxLength 500 */
+  /**
+     * @maxItems 500
+     * @items.maxLength 500
+     */
   availableGroups: string[];
   /** @maxLength 500 */
   parentRegion: string;
