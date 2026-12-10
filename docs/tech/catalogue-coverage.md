@@ -617,8 +617,8 @@ entry of the region names. A place that stands only in other countries than the 
 reach though the circle takes it in (#2406): Seoul's 60 km take in Kaesong, 58 km away in North
 Korea across the closed border, which no guide of Seoul can name. A place's countries are the
 states parties its World Heritage record holds (`source_records.reported_countries`, UNESCO's
-own list on its record as GADM codes, ADR-0232 decision 5, #2135; compared as their ISO alpha-2
-codes through `ALPHA2_BY_GADM_JSON`, `services/sync/sourceCountries.ts`) and the ISO codes of the countries its items name
+own list on its record as rows of the registry of countries, ADR-0232 decision 5, #2135; compared
+by the registry's keys, their ISO alpha-2 codes) and the ISO codes of the countries its items name
 (`P17` off the claims copy, through each country's `P297`, read where the copy of Wikidata is,
 `ITEM_COUNTRIES_SQL`), held against the region's `country_code`. A place none of whose
 countries is known stays, and so does one in the region's country and another: the Bridge of
