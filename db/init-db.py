@@ -27,7 +27,7 @@ from psycopg2.extras import execute_batch, execute_values
 # identifies it, is decided in gadm_levels.py -- one row in, a list of divisions
 # out (#665). PROPERTIES is the set of columns that decision reads, so the
 # SELECT below asks the GeoPackage for exactly them.
-from gadm_countries import TreeDivision, countries_of_divisions, country_row
+from gadm_countries import CountryRow, codes_under, leaf_readings
 from gadm_levels import PROPERTIES, REMAINDER_SUFFIX, row_divisions
 from gadm_sample import continents, ogr_filter, resolve_continent, sql_filter
 
@@ -513,47 +513,75 @@ class GADMProcessor:
         self.pg_conn.commit()
         print(f"  Corrected {self.pg_cursor.rowcount} divisions")
 
-    def write_country_codes(self):
-        """Write each division's GADM country code, from the country's division down (#2135).
+    def write_attributions(self):
+        """Write each base-layer leaf's country under GADM's point of view (#2135).
 
-        Read off the tree as it stands and the GeoPackage's rows, so the same
-        pass ends a load and fills a base layer loaded before it existed
-        (`--country-codes`): which division belongs to which country is
-        `countries_of_divisions`' answer. A division the answer leaves out has its code
-        taken off, and one already right is not rewritten.
+        GADM's loader states its reading of its own codes, as the model's
+        provider mirror does (`mirror_provider()`): the `GID_0` of the rows
+        under each leaf's division (`codes_under`), read as a key of the
+        registry (`leaf_readings`). Written for every leaf of every
+        base-layer world view, its review open or closed (`source_type`
+        `base_layer` or `base_layer_done`), so it runs after the view is built
+        from the loaded tree, and again after it is rebuilt;
+        the GADM rows replace every row GADM's point of view held on those
+        views. No division stores a country.
         """
-        print("\nWriting the divisions' country codes...")
-        self.pg_cursor.execute("SELECT id, parent_id, name, gadm_uid FROM administrative_divisions")
-        divisions = {row[0]: TreeDivision(row[1], row[2], row[3]) for row in self.pg_cursor.fetchall()}
-        # The whole file whatever the sample, since every division's code is written again: a row of a
-        # continent the database does not hold matches no leaf and says nothing.
-        cols = ", ".join(PROPERTIES)
-        # nosemgrep: python.lang.security.audit.formatted-sql-query.formatted-sql-query,python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query -- sqlite3, not SQLAlchemy; cols is the PROPERTIES module constant and table_name is validated against TABLE_NAME_RE in _get_gadm_table_name
-        self.sqlite_cursor.execute(f'SELECT {cols} FROM "{self.table_name}"')  # noqa: S608  # nosec B608 -- see the nosemgrep line above
-        rows = (country_row(dict(zip(PROPERTIES, row, strict=True))) for row in self.sqlite_cursor)
-        codes = countries_of_divisions(divisions, (row for row in rows if row is not None))
-        self.pg_cursor.execute(
-            "CREATE TEMP TABLE division_countries (id integer PRIMARY KEY, code char(3) NOT NULL) ON COMMIT DROP"
-        )
-        execute_values(
-            self.pg_cursor, "INSERT INTO division_countries (id, code) VALUES %s", list(codes.items()), page_size=10000
-        )
+        print("\nWriting the base-layer leaves' countries under GADM's point of view...")
+        self.pg_cursor.execute("SELECT id, parent_id, gadm_uid FROM administrative_divisions")
+        divisions = self.pg_cursor.fetchall()
+        parents = {id_: parent for id_, parent, _ in divisions}
+        uids = {uid: id_ for id_, _, uid in divisions if uid is not None}
+        # The whole file whatever the sample: a row of a continent the database does not hold matches
+        # no division and says nothing.
+        # nosemgrep: python.lang.security.audit.formatted-sql-query.formatted-sql-query,python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query -- sqlite3, not SQLAlchemy; table_name is validated against TABLE_NAME_RE in _get_gadm_table_name
+        self.sqlite_cursor.execute(f'SELECT UID, GID_0 FROM "{self.table_name}"')  # noqa: S608  # nosec B608 -- see the nosemgrep line above
+        codes = codes_under(parents, uids, (CountryRow(uid, code) for uid, code in self.sqlite_cursor if code))
+        # Every leaf, a leaf whose members were all taken off it too: it reads none, and says so.
         self.pg_cursor.execute("""
-            UPDATE administrative_divisions d SET gadm_country = c.code
-              FROM division_countries c
-             WHERE c.id = d.id AND d.gadm_country IS DISTINCT FROM c.code
+            SELECT r.id, array_remove(array_agg(rm.division_id), NULL)
+              FROM regions r
+              JOIN world_views w ON w.id = r.world_view_id AND w.source_type IN ('base_layer', 'base_layer_done')
+              LEFT JOIN region_members rm ON rm.region_id = r.id AND rm.division_id IS NOT NULL
+             WHERE r.is_leaf
+             GROUP BY r.id
+        """)
+        read, unread = leaf_readings(dict(self.pg_cursor.fetchall()), codes)
+        self.pg_cursor.execute("""
+            CREATE TEMP TABLE gadm_readings (region_id integer PRIMARY KEY, key text, basis text) ON COMMIT DROP
+        """)
+        if read:
+            execute_values(
+                self.pg_cursor,
+                "INSERT INTO gadm_readings (region_id, key, basis) VALUES %s",
+                [(leaf, reading.key, reading.no_country_basis) for leaf, reading in read.items()],
+                page_size=10000,
+            )
+        self.pg_cursor.execute("""
+            SELECT DISTINCT g.key FROM gadm_readings g
+             WHERE g.key IS NOT NULL AND NOT EXISTS (SELECT 1 FROM countries c WHERE c.key = g.key)
+        """)
+        missing = [row[0] for row in self.pg_cursor.fetchall()]
+        self.pg_cursor.execute("""
+            DELETE FROM attributions a
+             USING points_of_view p, regions r, world_views w
+             WHERE p.id = a.pov_id AND p.key = 'gadm' AND r.id = a.region_id
+               AND w.id = r.world_view_id AND w.source_type IN ('base_layer', 'base_layer_done')
+        """)
+        self.pg_cursor.execute("""
+            INSERT INTO attributions (pov_id, region_id, country_id, no_country_basis)
+            SELECT p.id, g.region_id, c.id, g.basis
+              FROM gadm_readings g
+              JOIN points_of_view p ON p.key = 'gadm'
+              LEFT JOIN countries c ON c.key = g.key
+             WHERE g.key IS NULL OR c.id IS NOT NULL
         """)
         written = self.pg_cursor.rowcount
-        self.pg_cursor.execute("""
-            UPDATE administrative_divisions d SET gadm_country = NULL
-             WHERE d.gadm_country IS NOT NULL
-               AND NOT EXISTS (SELECT 1 FROM division_countries c WHERE c.id = d.id)
-        """)
-        cleared = self.pg_cursor.rowcount
         self.pg_conn.commit()
-        print(
-            f"  {len(codes):,} of {len(divisions):,} divisions belong to one country: {written:,} written, {cleared:,} cleared"
-        )
+        print(f"  {written:,} of {len(read) + len(unread):,} base-layer leaves read a country, or why none")
+        for key in missing:
+            print(f"  The registry holds no country {key}; its leaves read none")
+        for leaf, why in sorted(unread.items()):
+            print(f"  Leaf region {leaf} reads none: {why}")
 
     def _insert_division(self, name, parent_id, has_children, gadm_uid=None, geom=None):
         """Insert an administrative division and return its ID."""
@@ -794,9 +822,10 @@ def main():
         "column names it (e.g. Antarctica, Oceania). Omitted, the whole file.",
     )
     parser.add_argument(
-        "--country-codes",
+        "--attributions",
         action="store_true",
-        help="Only write the GADM country codes of a base layer already loaded (#2135): nothing else is read or written.",
+        help="Only write the base-layer leaves' countries under GADM's point of view (#2135), "
+        "after the base-layer world view is built: nothing else is read or written.",
     )
     parser.add_argument(
         "--skip-schema",
@@ -828,8 +857,8 @@ def main():
             continent=args.continent,
         )
 
-        if args.country_codes:
-            processor.write_country_codes()
+        if args.attributions:
+            processor.write_attributions()
             return
 
         if args.geometry:
@@ -845,9 +874,6 @@ def main():
 
         # Last, because merging reparents children and so changes the answer
         processor.reconcile_has_children()
-
-        # On the tree the merge left, since which division is a country's is read off it
-        processor.write_country_codes()
 
         print_stats(pg_cur)
 
