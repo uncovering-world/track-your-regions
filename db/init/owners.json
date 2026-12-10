@@ -407,7 +407,7 @@
   },
   {
    "function": "refresh_place_shape_regions",
-   "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, the countries its sources agree on, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
+   "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, the countries its sources agree on or a curator states, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
    "called_by": [
     "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, a curator's re-place, the admin panel's Region Assignment)"
    ]
@@ -528,6 +528,13 @@
    "called_by": [
     "backend/src/services/sync/mergeProposalFinder.ts (drainPairing, after the proposals it writes)",
     "backend/src/controllers/experience/liesWithinController.ts (a curator's no to a place lying within another, at once)"
+   ]
+  },
+  {
+   "function": "place_country_asks",
+   "does": "reads which places placement leaves a curator a question about their country in one world view: a source names countries their own ground is not in",
+   "called_by": [
+    "backend/src/services/sync/borderQuestions.ts (after placement, in its transaction)"
    ]
   }
  ],
@@ -764,6 +771,18 @@
    "writer": "db/init-db.py",
    "reader": "place_countries",
    "when": "GADM's loader, its --attributions pass (npm run db:gadm-attributions), after the base-layer world view is built: every leaf's country under GADM's point of view, replaced whole"
+  },
+  {
+   "table": "curator_claims",
+   "writer": "db/curatorClaimWriter.ts",
+   "reader": "place_named_countries",
+   "when": "a curator's answer to a border place's countries on its card, and its take-back from the place's history, under the place's lock (#2135)"
+  },
+  {
+   "table": "placement_asks",
+   "writer": "services/sync/borderQuestions.ts",
+   "reader": "controllers/experience/borderCountries.ts",
+   "when": "after placement, from place_country_asks(), for the places it placed; closed by a curator's answer, under the place's lock (#2135)"
   }
  ],
  "column_writers": [

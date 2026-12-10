@@ -194,3 +194,174 @@ LANGUAGE sql STABLE AS $$
    WHERE er.experience_id = ANY (p_places)
 $$;
 COMMENT ON FUNCTION place_countries(integer[], smallint) IS 'The countries these places are in under a point of view, read from the attributions of the leaves they are placed in, never from a region above them (#2135, ADR-0232 decision 5).';
+
+-- A curator's statement of the countries a place is in, and of the leaf it stands in where a chosen
+-- country has several near it (#2135, ADR-0251 decision 6): the reference model's claims
+-- (schema/08-claims.sql) of a record of the Curators source, narrowed to the two fields this needs,
+-- country (many: one row per country of the registry) and placed_in (the leaf region chosen), and
+-- held apart from source_records until records and claims exist, since a record there must be in a
+-- kind or a whole and this statement is in neither (ADR-0226 decision 2). It is no column of the
+-- place, and no place stores a country: placement reads it ahead of the sources' countries
+-- (place_named_countries(), place_curator_regions()), so Tel Dan answered Israel, in HaZafon, is
+-- placed in HaZafon and no longer in Lebanon. Each row keeps the curator's reason and the history's
+-- act that wrote it, read back by the take-back. Written by backend/src/db/curatorClaimWriter.ts alone,
+-- under the place's lock; read by placement.
+CREATE TABLE IF NOT EXISTS curator_claims (
+    id               integer GENERATED ALWAYS AS IDENTITY CONSTRAINT curator_claims_pkey PRIMARY KEY,
+    experience_id    integer NOT NULL CONSTRAINT curator_claims_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    field            varchar(9) NOT NULL CONSTRAINT curator_claims_field_check CHECK (field IN ('country', 'placed_in')),
+    value_country_id smallint CONSTRAINT curator_claims_value_country_id_fkey REFERENCES countries,
+    value_region_id  integer CONSTRAINT curator_claims_value_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
+    reason_code      varchar(20) NOT NULL
+                     CONSTRAINT curator_claims_reason_code_check CHECK (reason_code IN ('source-says-so', 'official-map', 'been-there', 'other')),
+    curator_id       integer CONSTRAINT curator_claims_curator_id_fkey REFERENCES users(id) ON DELETE SET NULL,
+    curation_log_id  integer CONSTRAINT curator_claims_curation_log_id_fkey REFERENCES experience_curation_log(id) ON DELETE SET NULL,
+    created_at       timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT curator_claims_value_fits_field CHECK (CASE field WHEN 'country' THEN value_country_id IS NOT NULL AND value_region_id IS NULL
+                                                                 ELSE value_region_id IS NOT NULL AND value_country_id IS NULL END)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS curator_claims_country ON curator_claims (experience_id, value_country_id) WHERE field = 'country';
+CREATE UNIQUE INDEX IF NOT EXISTS curator_claims_placed_in ON curator_claims (experience_id, value_region_id) WHERE field = 'placed_in';
+COMMENT ON TABLE curator_claims IS 'A curator''s statement of the countries a place is in, and the leaf chosen where a country has several near it (#2135, ADR-0251 decision 6): the reference model''s claims of the Curators source, fields country and placed_in, held apart until records and claims exist; no column of the place. Written by backend/src/db/curatorClaimWriter.ts alone; read by place_named_countries() and place_curator_regions().';
+
+-- What placement leaves to a curator about a place's country (#2135, the reference model's
+-- placement_asks, schema/11-derived-state.sql), one row per place, world view and ask, with no
+-- release: the world view stands where the model has a release, and only a base-layer view, whose
+-- leaves carry attributions, asks anything. ask is country, and its reason named: a source names
+-- countries the place's own ground (its pin) holds none of, countries the ones named, whether or not
+-- placement reached them by its sources (ADR-0251): Tel Dan, in GADM's Lebanon, named Israel; the
+-- Maiden Tower, in GADM's Caspian Sea, named Azerbaijan. A curator's countries close it. A place on
+-- a line two points of view dispute is not asked (countries_disputed(), ADR-0251 decision 8).
+-- Written by backend/src/services/sync/borderQuestions.ts alone, after placement, from
+-- place_country_asks(); read by the review queue (backend/src/controllers/experience/borderCountries.ts).
+CREATE TABLE IF NOT EXISTS placement_asks (
+    experience_id integer NOT NULL CONSTRAINT placement_asks_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    world_view_id integer NOT NULL CONSTRAINT placement_asks_world_view_id_fkey REFERENCES world_views(id) ON DELETE CASCADE,
+    ask           varchar(9) NOT NULL CONSTRAINT placement_asks_ask_check CHECK (ask IN ('country')),
+    reason        varchar(12) NOT NULL CONSTRAINT placement_asks_reason_check CHECK (reason IN ('named')),
+    countries     smallint[] NOT NULL,
+    raised_at     timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT placement_asks_pkey PRIMARY KEY (experience_id, world_view_id, ask),
+    CONSTRAINT placement_asks_countries_fit_reason CHECK ((reason = 'named') = (cardinality(countries) > 0))
+);
+COMMENT ON TABLE placement_asks IS 'What placement leaves to a curator about a place''s country (#2135, the reference model''s placement_asks, per world view and with no release): named, a source names countries its pin''s leaf is not in. Written by backend/src/services/sync/borderQuestions.ts alone, from place_country_asks(); read by the review queue (controllers/experience/borderCountries.ts).';
+
+-- Class (c): whether two countries of the registry meet on a line two points of view dispute
+-- (ADR-0251 decision 8), which the canon's points of view decide (#786) and no curator is asked
+-- about one place at a time: a de facto state beside any country (Northern Cyprus, at Nicosia and
+-- Famagusta; Kosovo), and the two lines no kind of the registry marks, Russia and Ukraine (Crimea)
+-- and Israel and Palestine (East Jerusalem). NULL for a leaf that names no country disputes nothing.
+CREATE OR REPLACE FUNCTION countries_disputed(a smallint, b smallint) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT coalesce(bool_or(c.kind = 'de_facto_state') OR string_agg(c.key, '-' ORDER BY c.key) IN ('IL-PS', 'RU-UA'), false)
+    FROM countries c WHERE c.id IN (a, b) AND a <> b
+$$;
+COMMENT ON FUNCTION countries_disputed(smallint, smallint) IS 'Whether two countries meet on a line two points of view dispute (ADR-0251 decision 8): a de facto state beside any, Russia and Ukraine, Israel and Palestine.';
+
+-- Class (c): the leaves of one world view a curator's countries put a point-only place in beside its
+-- own (ADR-0251 decision 6, the model's cause curator), for each chosen country its kept ground
+-- (held_ids, held_regions, held_bases: its coordinate's rows a curator's countries leave, under the
+-- point of view pov) is not in: the leaf the curator chose (placed_in), else the country's nearest
+-- leaf at any distance. Tel Dan answered Israel, in HaZafon, is in HaZafon and not in the Golan its
+-- sources reached; the Maiden Tower answered Azerbaijan is in the leaf of old Baku. A place with an
+-- outline or a line is placed by them, and a curator's countries add nothing to it.
+CREATE OR REPLACE FUNCTION place_curator_regions(places integer[], world_view integer, pov smallint,
+                                                 held_ids integer[], held_regions integer[], held_bases text[])
+RETURNS TABLE (experience_id integer, region_id integer, basis text)
+LANGUAGE sql STABLE AS $$
+  WITH held AS MATERIALIZED (
+    SELECT g.place_id, g.region_id, g.basis FROM unnest(held_ids, held_regions, held_bases) AS g(place_id, region_id, basis)),
+  wanted AS MATERIALIZED (
+    SELECT e.id, coalesce(e.location, place_reference_point(e.id, e.claimed_location)) AS location, c.value_country_id AS country
+      FROM curator_claims c JOIN experiences e ON e.id = c.experience_id
+     WHERE c.field = 'country' AND (places IS NULL OR e.id = ANY(places)) AND e.pin IS NOT NULL AND e.merged_into_id IS NULL
+       AND NOT EXISTS (SELECT 1 FROM held h WHERE h.place_id = e.id AND h.basis <> 'point')
+       AND NOT EXISTS (SELECT 1 FROM held h JOIN attributions a ON a.region_id = h.region_id AND a.pov_id = pov
+                        WHERE h.place_id = e.id AND a.country_id = c.value_country_id))
+  SELECT w.id, coalesce(chosen.region_id, near.region_id), 'curator'
+    FROM wanted w
+    LEFT JOIN LATERAL (
+      SELECT p.value_region_id AS region_id FROM curator_claims p
+        JOIN regions l ON l.id = p.value_region_id AND l.world_view_id = world_view AND l.is_leaf
+        JOIN attributions a ON a.region_id = l.id AND a.pov_id = pov AND a.country_id = w.country
+       WHERE p.experience_id = w.id AND p.field = 'placed_in'
+       ORDER BY l.id LIMIT 1) chosen ON true
+    LEFT JOIN LATERAL country_leaf_nearest(w.location, w.country, world_view, pov, NULL) near ON chosen.region_id IS NULL
+   WHERE coalesce(chosen.region_id, near.region_id) IS NOT NULL
+$$;
+COMMENT ON FUNCTION place_curator_regions(integer[], integer, smallint, integer[], integer[], text[]) IS 'The leaves of one world view a curator''s countries put a point-only place in beside the coordinate rows they keep: the leaf the curator chose, else each chosen country''s nearest (ADR-0251 decision 6, basis curator).';
+
+-- Class (c): what placement leaves to a curator about the country of the places (NULL: every place)
+-- in one world view, read from where placement put them (experience_shape_regions) and their leaves'
+-- attributions under GADM's point of view, as placement reads them: a place a reader is offered,
+-- with a pin and its coordinate's leaves alone (no outline, no line, no parts), every leaf of which
+-- has an answer, is asked (named) where its sources name countries its own leaves hold none of (Tel
+-- Dan, the Maiden Tower). A curator's countries are its sources' then (place_named_countries()), and
+-- its pin keeps only a leaf of one of them, so a place a curator answered is not asked again. A pair of countries on a disputed line asks
+-- nothing (countries_disputed()): the Cyprus Museum in GADM's Northern Cyprus, the Crimean mosques.
+-- A view whose leaves carry no attributions asks nothing.
+CREATE OR REPLACE FUNCTION place_country_asks(places integer[], world_view integer)
+RETURNS TABLE (experience_id integer, reason text, countries smallint[])
+LANGUAGE sql STABLE AS $$
+  WITH own AS (SELECT p.id FROM points_of_view p WHERE p.key = 'gadm'),
+  home AS MATERIALIZED (
+    SELECT e.id, a.country_id, a.pov_id IS NOT NULL AS known
+      FROM experiences e
+      JOIN experience_shape_regions esr ON esr.experience_id = e.id AND esr.basis IN ('point', 'nearest')
+      JOIN regions l ON l.id = esr.region_id AND l.is_leaf AND l.world_view_id = world_view
+      LEFT JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT own.id FROM own)
+     WHERE (places IS NULL OR e.id = ANY(places)) AND e.merged_into_id IS NULL AND e.pin IS NOT NULL
+       AND e.location IS NOT NULL AND place_offered(e.id)
+       AND NOT EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
+       AND NOT EXISTS (SELECT 1 FROM experience_shape_regions d JOIN regions dl ON dl.id = d.region_id AND dl.world_view_id = world_view
+                        WHERE d.experience_id = e.id AND d.basis IN ('area', 'line'))),
+  judged AS MATERIALIZED (
+    SELECT h.id, array_agg(DISTINCT h.country_id) AS held FROM home h GROUP BY h.id HAVING bool_and(h.known))
+  SELECT j.id, 'named', s.countries FROM judged j JOIN place_named_countries(ARRAY(SELECT judged.id FROM judged)) s ON s.experience_id = j.id
+   WHERE NOT s.countries && j.held
+     AND NOT EXISTS (SELECT 1 FROM unnest(s.countries) nc, unnest(j.held) hc WHERE countries_disputed(nc, hc))
+$$;
+COMMENT ON FUNCTION place_country_asks(integer[], integer) IS 'What placement leaves to a curator about these places'' country in one world view (#2135): named, its sources name countries its own leaves hold none of; a disputed line asks nothing. What backend/src/services/sync/borderQuestions.ts writes into placement_asks.';
+
+-- Class (c): what a curator may answer to a place's open country question in one world view, read
+-- by its card and held to by its answer (#2135): every country it offers (the countries named and
+-- the country of its coordinate's leaf), and for each the leaves it
+-- would stand in: its coordinate's own leaf for that leaf's country (pinned), else the leaves of the
+-- country within 25 km of its coordinate, nearest first, or the country's nearest leaf at any
+-- distance where none lies that near. Tel Dan offers Israel, with Golan 84 m and HaZafon 431 m, and
+-- Lebanon, with its own Nabatiyeh; the Maiden Tower, in the Caspian Sea, Azerbaijan alone. No rows for a place not asked.
+CREATE OR REPLACE FUNCTION place_country_choices(place integer, world_view integer)
+RETURNS TABLE (country_id smallint, region_id integer, metres double precision, pinned boolean)
+LANGUAGE sql STABLE AS $$
+  WITH own AS (SELECT p.id FROM points_of_view p WHERE p.key = 'gadm'),
+  asked AS MATERIALIZED (
+    SELECT q.countries, e.location FROM placement_asks q JOIN experiences e ON e.id = q.experience_id
+     WHERE q.experience_id = place AND q.world_view_id = world_view AND q.ask = 'country' AND e.location IS NOT NULL),
+  pin AS MATERIALIZED (
+    SELECT esr.region_id, a.country_id FROM experience_shape_regions esr
+      JOIN regions l ON l.id = esr.region_id AND l.world_view_id = world_view AND l.is_leaf
+      JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT own.id FROM own)
+     WHERE esr.experience_id = place AND esr.basis IN ('point', 'nearest') AND a.country_id IS NOT NULL),
+  offered AS (
+    SELECT c AS country_id FROM asked CROSS JOIN LATERAL unnest(asked.countries) AS c
+    UNION SELECT pin.country_id FROM pin WHERE EXISTS (SELECT 1 FROM asked)),
+  near AS (
+    SELECT o.country_id, l.id AS region_id, min(ST_Distance(asked.location::geography, p.geom::geography)) AS metres
+      FROM offered o CROSS JOIN asked
+      JOIN region_geom_pieces p ON ST_DWithin(p.geom, asked.location, 1.5 * 25000 / 110000.0 / greatest(cos(radians(ST_Y(asked.location))), 0.05))
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
+      JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT own.id FROM own) AND a.country_id = o.country_id
+     WHERE o.country_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = o.country_id)
+     GROUP BY o.country_id, l.id
+    HAVING min(ST_Distance(asked.location::geography, p.geom::geography)) <= 25000)
+  SELECT pin.country_id, pin.region_id, 0::double precision, true FROM pin WHERE EXISTS (SELECT 1 FROM asked)
+  UNION ALL
+  SELECT near.country_id, near.region_id, near.metres, false FROM near
+  UNION ALL
+  SELECT o.country_id, far.region_id, far.metres, false
+    FROM offered o CROSS JOIN asked
+   CROSS JOIN LATERAL country_leaf_nearest(asked.location, o.country_id, world_view, (SELECT own.id FROM own), NULL) far
+   WHERE o.country_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = o.country_id)
+     AND NOT EXISTS (SELECT 1 FROM near WHERE near.country_id = o.country_id)
+$$;
+COMMENT ON FUNCTION place_country_choices(integer, integer) IS 'The countries a place''s open country question offers in one world view, each with the leaves it would stand in, nearest first: its coordinate''s leaf for that leaf''s country, else the country''s leaves within 25 km, else its nearest (#2135).';

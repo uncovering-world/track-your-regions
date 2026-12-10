@@ -24,8 +24,8 @@
 
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import {
-  CURATION_LOG_ACTIONS, CURATION_LOG_ACTORS, CURATION_REASON_CODES, POINT_VERDICT_ACTIONS,
-  type CurationLogAction, type CurationLogActor, type CurationReasonCode,
+  COUNTRY_REASON_CODES, CURATION_LOG_ACTIONS, CURATION_LOG_ACTORS, CURATION_REASON_CODES, POINT_VERDICT_ACTIONS,
+  type CountryReasonCode, type CurationLogAction, type CurationLogActor, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { AUTH_PROVIDERS, USER_ROLES, type AuthProvider, type UserRole } from '@tyr/shared/auth';
 import { MAPS_APPS, type MapsApp } from '@tyr/shared/preferences';
@@ -69,6 +69,11 @@ describe('the vocabularies both sides import', () => {
   it('name exactly the reasons a curation-log entry may carry', () => {
     expectTypeOf<CurationReasonCode>().toEqualTypeOf<CheckValue<'experience_curation_log', 'reason_code'>>();
     expect([...CURATION_REASON_CODES]).toEqual([...CHECK_VALUES.experience_curation_log.reason_code]);
+  });
+
+  it('name exactly how a curator knows a place\'s country (#2135)', () => {
+    expectTypeOf<CountryReasonCode>().toEqualTypeOf<CheckValue<'curator_claims', 'reason_code'>>();
+    expect([...COUNTRY_REASON_CODES]).toEqual([...CHECK_VALUES.curator_claims.reason_code]);
   });
 
   it('name exactly who may act in a curation-log entry (#2650)', () => {

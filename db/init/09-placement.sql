@@ -61,7 +61,8 @@ CREATE INDEX IF NOT EXISTS idx_experience_regions_asking
 -- own outline lies in; line, the leaves its line crosses; nearest, the leaf nearest a coordinate no
 -- region holds; record, the leaves of a record of shape none's kind records' points; source, the
 -- nearest leaf of each country the place's sources agree on that its ground is not in (ADR-0251);
--- named, the regions of every other view a curator's hand placement lists the place in (ADR-0219
+-- curator, the leaf of each country a curator's countries name that its coordinate is not in
+-- (ADR-0251 decision 6); named, the regions of every other view a curator's hand placement lists the place in (ADR-0219
 -- decision 7). Written by refresh_place_shape_regions(), which placement calls, since each basis
 -- reads geometry, and the named rows by refresh_place_named_regions() (11-hand-placement.sql), which
 -- reads bricks; read by refresh_place_regions(), so a refresh reads none.
@@ -71,10 +72,10 @@ CREATE TABLE IF NOT EXISTS experience_shape_regions (
     region_id integer NOT NULL
         CONSTRAINT experience_shape_regions_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
     basis varchar(8) NOT NULL
-        CONSTRAINT experience_shape_regions_basis_check CHECK (basis IN ('point', 'area', 'line', 'nearest', 'record', 'source', 'named')),
+        CONSTRAINT experience_shape_regions_basis_check CHECK (basis IN ('point', 'area', 'line', 'nearest', 'record', 'source', 'curator', 'named')),
     CONSTRAINT experience_shape_regions_pkey PRIMARY KEY (experience_id, region_id, basis)
 );
-COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf, kind records'' points or the countries its sources agree on put it in, with the regions above (ADR-0207, ADR-0232 decision 5, ADR-0251), and those a hand placement lists it in in every other view (named, ADR-0219 decision 7): written by refresh_place_shape_regions() and refresh_place_named_regions(), read by refresh_place_regions().';
+COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf, kind records'' points, the countries its sources agree on or a curator''s countries put it in, with the regions above (ADR-0207, ADR-0232 decision 5, ADR-0251), and those a hand placement lists it in in every other view (named, ADR-0219 decision 7): written by refresh_place_shape_regions() and refresh_place_named_regions(), read by refresh_place_regions().';
 CREATE INDEX IF NOT EXISTS idx_experience_shape_regions_region ON experience_shape_regions USING btree (region_id);
 
 -- The countries a source names on its record of a place, as rows of the registry (countries.id,
@@ -91,6 +92,8 @@ ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_reported_cou
 ALTER TABLE source_records ADD CONSTRAINT source_records_reported_countries_check
     CHECK (reported_countries IS NULL OR (cardinality(reported_countries) > 0 AND array_position(reported_countries, NULL) IS NULL));
 
+SET check_function_bodies = off;
+
 -- Class (b): the countries the places' sources name, which placement and the catalogue check
 -- placed-in-a-country-no-source-names read (ADR-0251): every country of the registry a kind record of
 -- the place a rule admits names (reported_countries above), and whether its records agree, as they do
@@ -98,20 +101,32 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_reported_countries_chec
 -- nothing. Victoria Falls: UNESCO and its item name Zambia and Zimbabwe, agreed; Monte San Giorgio:
 -- UNESCO Italy and Switzerland, its item Switzerland, not agreed. A place none of whose records names
 -- a country has no row. A part holds no kind record, so it names none: its whole's countries are the
--- whole's, not each part's (the Struve Geodetic Arc's ten are no station's).
+-- whole's, not each part's (the Struve Geodetic Arc's ten are no station's). A curator's countries
+-- (curator_claims, 13-countries.sql) stand over the sources' (ADR-0218 decision 10, ADR-0251
+-- decision 6): where a curator stated them, they are the place's countries, agreed. Created with
+-- check_function_bodies off: curator_claims is created by 13-countries.sql, after this file.
 CREATE OR REPLACE FUNCTION place_named_countries(places integer[])
 RETURNS TABLE (experience_id integer, countries smallint[], agreed boolean)
 LANGUAGE sql STABLE AS $$
-  WITH named AS MATERIALIZED (
+  WITH stated AS MATERIALIZED (
+    SELECT c.experience_id, array_agg(c.value_country_id ORDER BY c.value_country_id) AS ids
+      FROM curator_claims c
+     WHERE c.field = 'country' AND (places IS NULL OR c.experience_id = ANY(places))
+     GROUP BY c.experience_id),
+  named AS MATERIALIZED (
     SELECT m.experience_id, ARRAY(SELECT DISTINCT c FROM unnest(m.reported_countries) AS c ORDER BY c) AS ids
       FROM source_records m
      WHERE (places IS NULL OR m.experience_id = ANY(places))
-       AND m.kind_id IS NOT NULL AND m.admission <> 'refused' AND m.reported_countries IS NOT NULL)
+       AND m.kind_id IS NOT NULL AND m.admission <> 'refused' AND m.reported_countries IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM stated WHERE stated.experience_id = m.experience_id))
   SELECT named.experience_id, array_agg(DISTINCT country ORDER BY country), count(DISTINCT named.ids) = 1
     FROM named CROSS JOIN LATERAL unnest(named.ids) AS country
    GROUP BY named.experience_id
+  UNION ALL
+  SELECT stated.experience_id, stated.ids, true FROM stated
 $$;
-COMMENT ON FUNCTION place_named_countries(integer[]) IS 'The registry''s countries these places'' admitted kind records name (reported_countries), every one of them, and whether the records that name countries all name the same ones (ADR-0251): what placement and the check placed-in-a-country-no-source-names read.';
+RESET check_function_bodies;
+COMMENT ON FUNCTION place_named_countries(integer[]) IS 'The registry''s countries these places'' admitted kind records name (reported_countries), every one of them, and whether the records that name countries all name the same ones, or a curator''s countries where one stated them (ADR-0251): what placement and the check placed-in-a-country-no-source-names read.';
 
 -- Class (c): which regions of a world view hold each point, a geometry test over many points in one
 -- statement (ADR-0054). The leaves first, through their pieces (region_geom_pieces), and the whole
@@ -342,7 +357,7 @@ COMMENT ON FUNCTION country_leaf_nearest(geometry, smallint, integer, smallint, 
 -- layer whose attributions are not written yet, or written only in part, Kluane takes no British
 -- Columbian leaf beside the Yukon its pin is in; Juno Beach, in France and in no leaf of it, takes no
 -- Calvados. held_ids, held_regions and held_bases are the rows the places' coordinate, outline and
--- line give.
+-- line give. A place a curator's countries place takes none of this (place_curator_regions()).
 CREATE OR REPLACE FUNCTION place_source_regions(places integer[], world_view integer, pov smallint,
                                                 held_ids integer[], held_regions integer[], held_bases text[])
 RETURNS TABLE (experience_id integer, region_id integer, basis text)
@@ -363,6 +378,7 @@ LANGUAGE sql STABLE AS $$
      CROSS JOIN LATERAL unnest(n.countries) AS named(country)
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.pin IS NOT NULL AND e.merged_into_id IS NULL
        AND NOT EXISTS (SELECT 1 FROM ground WHERE ground.place_id = e.id AND ground.basis <> 'point')
+       AND NOT EXISTS (SELECT 1 FROM curator_claims c WHERE c.experience_id = e.id AND c.field = 'country')
        AND NOT EXISTS (SELECT 1 FROM ground_leaves g WHERE g.place_id = e.id AND g.country_id = named.country)
        AND (e.id IN (SELECT judged.place_id FROM judged) OR NOT EXISTS (SELECT 1 FROM ground WHERE ground.place_id = e.id)))
   SELECT asked.id, near.region_id, 'source'
@@ -376,7 +392,9 @@ COMMENT ON FUNCTION place_source_regions(integer[], integer, smallint, integer[]
 -- Class (c): the regions of world view `world_view` the places `places` (NULL: every place) are in
 -- by their own ground, one basis per row, each with the regions above it, as placement takes them
 -- (ADR-0054, ADR-0207, ADR-0232 decision 5): point, area and line first, then the countries the
--- place's sources agree on that those leave out (ADR-0251), the nearest leaf for a place none of
+-- place's sources agree on that those leave out (ADR-0251), or a curator's countries, which keep a
+-- point-only place's coordinate leaf only where its country is chosen and give each other chosen
+-- country a leaf (ADR-0251 decision 6, place_curator_regions()), the nearest leaf for a place none of
 -- those puts anywhere in the view, and the kind records' points of a record of shape none. What
 -- refresh_place_shape_regions() writes. The countries are read under the base layer's own point of
 -- view, GADM's reading of its codes (points_of_view key gadm), as the reference model places a
@@ -387,16 +405,30 @@ RETURNS TABLE (experience_id integer, region_id integer, basis text)
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE own AS (
     SELECT p.id FROM points_of_view p WHERE p.key = 'gadm'),
-  direct AS MATERIALIZED (
+  ground AS MATERIALIZED (
     SELECT g.experience_id, g.region_id, g.basis FROM place_point_regions(places, world_view) g
     UNION ALL
     SELECT g.experience_id, g.region_id, g.basis FROM place_drawn_regions(places, world_view, (SELECT own.id FROM own)) g),
+  -- a curator's countries keep a point-only place's coordinate leaf only where its country is chosen
+  direct AS MATERIALIZED (
+    SELECT g.experience_id, g.region_id, g.basis FROM ground g
+     WHERE g.basis <> 'point' OR NOT EXISTS (
+       SELECT 1 FROM attributions a
+        WHERE a.region_id = g.region_id AND a.pov_id = (SELECT own.id FROM own)
+          AND EXISTS (SELECT 1 FROM curator_claims c WHERE c.experience_id = g.experience_id AND c.field = 'country')
+          AND NOT EXISTS (SELECT 1 FROM curator_claims c WHERE c.experience_id = g.experience_id AND c.field = 'country'
+                             AND c.value_country_id IS NOT DISTINCT FROM a.country_id)
+          AND NOT EXISTS (SELECT 1 FROM ground o WHERE o.experience_id = g.experience_id AND o.basis <> 'point'))),
+  held AS MATERIALIZED (
+    SELECT array_agg(d.experience_id) AS ids, array_agg(d.region_id) AS regions, array_agg(d.basis) AS bases FROM direct d),
   sourced AS MATERIALIZED (
-    SELECT s.experience_id, s.region_id, s.basis
-      FROM (SELECT array_agg(d.experience_id) AS ids, array_agg(d.region_id) AS regions, array_agg(d.basis) AS bases
-              FROM direct d) held
+    SELECT s.experience_id, s.region_id, s.basis FROM held
      CROSS JOIN LATERAL place_source_regions(places, world_view, (SELECT own.id FROM own),
-                                             held.ids, held.regions, held.bases) s),
+                                             held.ids, held.regions, held.bases) s
+    UNION ALL
+    SELECT s.experience_id, s.region_id, s.basis FROM held
+     CROSS JOIN LATERAL place_curator_regions(places, world_view, (SELECT own.id FROM own),
+                                              held.ids, held.regions, held.bases) s),
   above (experience_id, region_id, basis) AS (
     SELECT d.experience_id, d.region_id, d.basis FROM direct d
     UNION
