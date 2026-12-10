@@ -3,15 +3,15 @@
  *
  * Given a region map image + an SVG of numbered candidate GADM divisions,
  * asks a vision-capable model which numbered divisions fall inside the
- * region's colored area.
- *
- * NOTE: Full implementation (chatCompletion + logAIUsage) is added in a
- * later chain. This version uses the OpenAI SDK directly.
+ * region's colored area. The call goes through `chatCompletion`, with its
+ * timeout, its retries and the spending limit, and logs its usage (#2930).
  */
 
 import OpenAI from 'openai';
 import { calculateCost } from './pricingService.js';
 import { getModelForFeature } from './aiSettingsService.js';
+import { logAIUsage } from './aiUsageLogger.js';
+import { chatCompletion } from './chatCompletion.js';
 import type { TokenUsage } from './openaiShared.js';
 
 export interface VisionMatchDivision {
@@ -106,7 +106,8 @@ export async function matchDivisionsByVision(
     `{"inside": [numbers inside "${regionName}"], "outside": [numbers outside], "unclear": [numbers on the border], "reasoning": "brief explanation"}`,
   ].join('\n');
 
-  const response = await openai.chat.completions.create({
+  const startedAt = Date.now();
+  const response = await chatCompletion(openai, {
     model: visionModel,
     temperature: 0.1,
     max_completion_tokens: 2000,
@@ -123,13 +124,18 @@ export async function matchDivisionsByVision(
     ],
   });
 
-  const content = response.choices[0]?.message?.content;
-  if (!content) throw new Error('Empty response from vision model');
-
   const promptTokens = response.usage?.prompt_tokens ?? 0;
   const completionTokens = response.usage?.completion_tokens ?? 0;
   const totalTokensUsed = response.usage?.total_tokens ?? 0;
   const costResult = calculateCost(promptTokens, completionTokens, visionModel, false);
+  // An empty answer was paid for too, so the usage is logged before it is read.
+  await logAIUsage({
+    feature: 'vision_match', model: visionModel, description: `Match the divisions of "${regionName}" on its map`,
+    apiCalls: 1, promptTokens, completionTokens, totalCost: costResult.totalCost, durationMs: Date.now() - startedAt,
+  }).catch((err: unknown) => console.warn('[Vision Match] Failed to log usage:', err instanceof Error ? err.message : err));
+
+  const content = response.choices[0]?.message?.content;
+  if (!content) throw new Error('Empty response from vision model');
 
   const usage: TokenUsage = {
     promptTokens,

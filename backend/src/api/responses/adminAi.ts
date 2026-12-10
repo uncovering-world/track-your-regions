@@ -55,10 +55,17 @@ export const AIUsageByModelFeature = z.strictObject({
 }).describe('What one feature has spent on one model.');
 export type AIUsageByModelFeature = z.infer<typeof AIUsageByModelFeature>;
 
+export const AISpendingLimits = z.strictObject({
+  day: z.number().nullable().describe('US dollars a day may spend, or null for no limit.'),
+  month: z.number().nullable().describe('US dollars a month may spend, or null for no limit.'),
+}).describe('The AI spending limits: a new OpenAI or Anthropic call is refused once today\'s or this month\'s spend reaches its limit.');
+export type AISpendingLimits = z.infer<typeof AISpendingLimits>;
+
 export const AIUsageSummary = z.strictObject({
   today: z.number().describe('US dollars spent since midnight, server time.'),
   thisMonth: z.number(),
   allTime: z.number(),
+  spendingLimits: AISpendingLimits.describe('The limits today\'s and this month\'s spend are held to.'),
   byModelFeature: z.array(AIUsageByModelFeature).describe('Most recently used first.'),
 }).describe('What the AI features have cost.');
 export type AIUsageSummary = z.infer<typeof AIUsageSummary>;

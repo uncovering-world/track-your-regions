@@ -2537,6 +2537,22 @@ export const AISettingSavedValue = {
 export type AISettingSaved = typeof AISettingSavedValue;
 
 /**
+ * The AI spending limits: a new OpenAI or Anthropic call is refused once today's or this month's spend reaches its limit.
+ */
+export interface AISpendingLimits {
+  /**
+     * US dollars a day may spend, or null for no limit.
+     * @nullable
+     */
+  day: number | null;
+  /**
+     * US dollars a month may spend, or null for no limit.
+     * @nullable
+     */
+  month: number | null;
+}
+
+/**
  * What one feature has spent on one model.
  */
 export interface AIUsageByModelFeature {
@@ -2572,8 +2588,15 @@ export interface AIUsageSummary {
   today: number;
   thisMonth: number;
   allTime: number;
+  /** The limits today's and this month's spend are held to. */
+  spendingLimits: AISpendingLimits;
   /** Most recently used first. */
   byModelFeature: AIUsageByModelFeature[];
+}
+
+export interface AiSpendingLimitsBody {
+  day: number | null;
+  month: number | null;
 }
 
 /**
@@ -7838,6 +7861,45 @@ export const getAdminAiUsage = async ( options?: Parameters<typeof apiFetch>[1])
     method: 'GET'
 
 
+  }
+);}
+
+
+
+export const getPutAdminAiSpendingLimitsUrl = () => {
+
+
+
+
+  return `/api/admin/ai/spending-limits`
+}
+
+/**
+ * Requires an admin.
+ * @summary Set or clear the AI spending limits per day and per month, in US dollars
+ */
+export const putAdminAiSpendingLimits = async (aiSpendingLimitsBody: AiSpendingLimitsBody, options?: Parameters<typeof apiFetch>[1]): Promise<AISpendingLimits> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<AISpendingLimits>(getPutAdminAiSpendingLimitsUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(aiSpendingLimitsBody)
   }
 );}
 

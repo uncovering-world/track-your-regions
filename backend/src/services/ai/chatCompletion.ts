@@ -10,11 +10,14 @@
  * `timeoutMs: null` to opt out entirely. An external `signal` can be passed
  * for caller-driven cancellation; it's combined with the timeout signal.
  *
- * Also logs per-call timing for performance diagnostics.
+ * Also logs per-call timing for performance diagnostics, and refuses the call
+ * before it is sent once the AI spending limit is reached
+ * (`assertWithinSpendingLimit`, #2930).
  */
 
 import type OpenAI from 'openai';
 import type { ChatCompletionCreateParamsNonStreaming } from 'openai/resources/chat/completions.js';
+import { assertWithinSpendingLimit } from './spendingLimit.js';
 
 /** Default request timeout in ms. Single non-streaming completion → 120s is generous. */
 export const DEFAULT_AI_TIMEOUT_MS = 120_000;
@@ -191,6 +194,8 @@ export function buildRequestSignal(
  *
  * @throws ChatCompletionTimeoutError if `options.timeoutMs` (default 120s)
  *   elapses before a response. Distinct from a caller-cancelled abort.
+ * @throws AISpendingLimitReached before anything is sent, once the spend has
+ *   reached a ceiling.
  */
 export async function chatCompletion(
   client: OpenAI,
@@ -205,6 +210,10 @@ export async function chatCompletion(
 
   const t0 = performance.now();
   try {
+    // The limit's check reads the database, so it is held to the call's own
+    // deadline and the caller's signal: a stalled read never keeps the call
+    // past its timeout, and nothing is sent once that deadline has passed.
+    await boundedBy(assertWithinSpendingLimit(), requestSignal);
     const result = await client.chat.completions.create(
       cleanParams,
       requestSignal ? { signal: requestSignal } : undefined,
@@ -246,6 +255,20 @@ export async function chatCompletion(
   } finally {
     cleanup();
   }
+}
+
+/** `work`, or the signal's reason once it aborts first. */
+function boundedBy<T>(work: Promise<T>, signal: AbortSignal | undefined): Promise<T> {
+  if (!signal) return work;
+  if (signal.aborted) return Promise.reject(signal.reason as Error);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = (): void => reject(signal.reason as Error);
+    signal.addEventListener('abort', onAbort, { once: true });
+    work.then(
+      (value) => { signal.removeEventListener('abort', onAbort); resolve(value); },
+      (error: unknown) => { signal.removeEventListener('abort', onAbort); reject(error as Error); },
+    );
+  });
 }
 
 /** Build the ChatCompletionTimeoutError + emit a uniform log line. */

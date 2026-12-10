@@ -8,6 +8,7 @@
 
 import { calculateCost } from './pricingService.js';
 import { logAIUsage } from './aiUsageLogger.js';
+import { AISpendingLimitReached } from './spendingLimit.js';
 import {
   getOpenAIClient,
   getModel,
@@ -492,6 +493,9 @@ async function processBatch(
     const message = error instanceof Error ? error.message : error;
     // nosemgrep: javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring -- batchNum is a number
     console.log(`❌ AI Batch Error (batch ${batchNum}):`, message);
+    // The spending limit's refusal ends the whole run, answered as itself:
+    // every later batch would be refused too.
+    if (error instanceof AISpendingLimitReached) throw error;
     // A cut answer was paid for, so it goes on as one that cannot be read.
     if (!(error instanceof WebSearchIncompleteError)) return { success: false };
     raw = cutAnswerResult(error);
@@ -521,6 +525,40 @@ async function processBatch(
     console.log(`❌ AI Batch answer unreadable (batch ${batchNum}):`, message);
   }
   return { success: true, raw, batchCost, modelToUse };
+}
+
+/**
+ * The batches of a run whose usage is not written yet. A write that fails
+ * keeps them, and the next batch's write carries them with its own: they
+ * were paid for, and the limit's check reads only what is written.
+ */
+class UnloggedBatches {
+  private calls = 0;
+  private promptTokens = 0;
+  private completionTokens = 0;
+  private cost = 0;
+
+  add(promptTokens: number, completionTokens: number, cost: number): void {
+    this.calls++;
+    this.promptTokens += promptTokens;
+    this.completionTokens += completionTokens;
+    this.cost += cost;
+  }
+
+  async write(model: string, description: string): Promise<void> {
+    try {
+      await logAIUsage({
+        feature: 'subdivision_assist', model, description, apiCalls: this.calls,
+        promptTokens: this.promptTokens, completionTokens: this.completionTokens, totalCost: this.cost,
+      });
+      this.calls = 0;
+      this.promptTokens = 0;
+      this.completionTokens = 0;
+      this.cost = 0;
+    } catch (err) {
+      console.warn('[OpenAI] Batch usage not logged yet:', err instanceof Error ? err.message : err);
+    }
+  }
 }
 
 /**
@@ -574,6 +612,7 @@ export async function suggestGroupsForMultipleRegions(
   };
 
   const totalBatches = Math.ceil(regions.length / BATCH_SIZE);
+  const unlogged = new UnloggedBatches();
 
   for (let i = 0; i < regions.length; i += BATCH_SIZE) {
     const batch = regions.slice(i, i + BATCH_SIZE);
@@ -590,6 +629,11 @@ export async function suggestGroupsForMultipleRegions(
 
     if (result.success) {
       apiRequestsCount++;
+      // Each batch is logged as it answers, so the limit's check before the
+      // next batch reads what this run has spent, and a refused batch leaves
+      // the ones before it counted.
+      unlogged.add(result.raw.promptTokens, result.raw.completionTokens, result.batchCost.totalCost);
+      await unlogged.write(result.modelToUse, `Batch group suggestion: through batch ${batchNum} of ${totalBatches}, for "${parentRegion}"`);
       totalUsage.promptTokens += result.raw.promptTokens;
       totalUsage.completionTokens += result.raw.completionTokens;
       totalUsage.totalTokens += result.raw.totalTokens;
@@ -609,21 +653,6 @@ export async function suggestGroupsForMultipleRegions(
   console.log(`   💵 Total cost: $${totalUsage.cost.totalCost.toFixed(6)}`);
   const avgPerRegion = (totalUsage.cost.totalCost / regions.length).toFixed(6);
   console.log(`   📊 Avg per region: $${avgPerRegion} (${regions.length} regions)`);
-
-  logAIUsage({
-    feature: 'subdivision_assist',
-    model: modelForCosts,
-    description: `Batch group suggestion: ${regions.length} regions for "${parentRegion}" (${apiRequestsCount} API calls)`,
-    apiCalls: apiRequestsCount,
-    promptTokens: totalUsage.promptTokens,
-    completionTokens: totalUsage.completionTokens,
-    totalCost: totalUsage.cost.totalCost,
-  }).catch(err =>
-    console.warn(
-      '[OpenAI] Failed to log batch usage:',
-      err instanceof Error ? err.message : err,
-    ),
-  );
 
   return { suggestions: Object.fromEntries(allResults), usage: totalUsage, apiRequestsCount };
 }

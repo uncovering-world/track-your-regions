@@ -9,6 +9,7 @@
 
 import OpenAI from 'openai';
 import { calculateCost, loadPricing } from './pricingService.js';
+import { assertWithinSpendingLimit } from './spendingLimit.js';
 import {
   buildRequestSignal,
   chatCompletion,
@@ -295,14 +296,18 @@ export function cutAnswerResult(error: WebSearchIncompleteError): RawModelResult
  *
  * A timeout throws `ChatCompletionTimeoutError` and an incomplete answer
  * `WebSearchIncompleteError`, both to the caller: the wait is spent, and a cut
- * answer is no answer. Any other failure (a model that refuses the tool)
- * returns a result whose `content` is null, so `invokeModel` falls back to chat.
+ * answer is no answer. A call past the AI spending limit throws
+ * `AISpendingLimitReached` before anything is sent. Any other failure (a model
+ * that refuses the tool) returns a result whose `content` is null, so
+ * `invokeModel` falls back to chat.
  */
 async function callResponsesAPIWithWebSearch(
   systemPrompt: string,
   userPrompt: string,
 ): Promise<RawModelResult> {
   const model = webSearchModel;
+  // Before the try: a refusal is the caller's to answer, never a reason to fall back to chat.
+  await assertWithinSpendingLimit();
   const { requestSignal, timeoutSignal, cleanup } = buildRequestSignal(DEFAULT_AI_TIMEOUT_MS, undefined);
   const startedAt = performance.now();
   try {

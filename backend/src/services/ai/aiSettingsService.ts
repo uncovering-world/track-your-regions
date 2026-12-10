@@ -6,7 +6,7 @@
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
-import { pool } from '../../db/index.js';
+import { inTransaction, pool } from '../../db/index.js';
 import type { AiSettingsRow } from '../../db/schema.generated.js';
 
 const CACHE_TTL_MS = 60_000;
@@ -67,5 +67,27 @@ export async function updateSetting(key: string, value: string): Promise<void> {
      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
     [key, value],
   );
+  invalidateCache();
+}
+
+/**
+ * Writes several settings in one transaction: a string sets a key, null
+ * deletes it. A failed write leaves every key as it was.
+ */
+export async function writeSettings(changes: Record<string, string | null>): Promise<void> {
+  await inTransaction(async (client) => {
+    for (const [key, value] of Object.entries(changes)) {
+      if (value === null) {
+        await client.query('DELETE FROM ai_settings WHERE key = $1', [key]);
+      } else {
+        await client.query(
+          `INSERT INTO ai_settings (key, value, updated_at)
+           VALUES ($1, $2, NOW())
+           ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
+          [key, value],
+        );
+      }
+    }
+  });
   invalidateCache();
 }

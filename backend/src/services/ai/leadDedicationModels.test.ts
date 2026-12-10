@@ -9,12 +9,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('./openaiShared.js', () => ({ getOpenAIClient: vi.fn(() => null) }));
 vi.mock('./aiSettingsService.js', () => ({ getModelForFeature: vi.fn(async () => 'gpt-5-mini') }));
 vi.mock('./aiUsageLogger.js', () => ({ logAIUsage: vi.fn(async () => 1) }));
+// The spending limit reads the settings and the usage log; here it is a switch.
+const { withinLimit } = vi.hoisted(() => ({ withinLimit: vi.fn(async () => {}) }));
+vi.mock('./spendingLimit.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./spendingLimit.js')>(),
+  assertWithinSpendingLimit: () => withinLimit(),
+}));
 
 import type Anthropic from '@anthropic-ai/sdk';
 import type OpenAI from 'openai';
 import { logAIUsage } from './aiUsageLogger.js';
 import { getOpenAIClient } from './openaiShared.js';
-import { claudeModel, CLAUDE_LEAD_MODEL, leadDedicationModels, openaiModel, type StructuredQuestion } from './leadDedicationModels.js';
+import {
+  claudeModel, CLAUDE_LEAD_MODEL, LOG_EVERY_CALLS, leadDedicationModels, openaiModel, type StructuredQuestion,
+} from './leadDedicationModels.js';
+import { AISpendingLimitReached } from './spendingLimit.js';
 
 const QUESTION: StructuredQuestion = {
   system: 'instructions',
@@ -36,7 +45,10 @@ function openaiClient(content: string | null, finish = 'stop') {
   return { client: { chat: { completions: { create } } } as unknown as OpenAI, create };
 }
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  withinLimit.mockResolvedValue(undefined);
+});
 
 describe('Claude', () => {
   it('is asked for the answer in its JSON shape, and its text read as that JSON', async () => {
@@ -66,6 +78,38 @@ describe('Claude', () => {
     expect(logAIUsage).toHaveBeenCalledWith(expect.objectContaining({
       feature: 'lead_dedication', model: CLAUDE_LEAD_MODEL, apiCalls: 2, promptTokens: 2800, completionTokens: 800,
       totalCost: expect.closeTo((2800 * 0.1 + 800 * 0.5) / 1_000_000, 12),
+    }));
+  });
+
+  it('is not asked past the AI spending limit, and passes its refusal on', async () => {
+    const refusal = new AISpendingLimitReached('month');
+    withinLimit.mockRejectedValue(refusal);
+    const { client, create } = claudeClient({ stop_reason: 'end_turn', content: [] });
+    await expect(claudeModel(client).ask(QUESTION)).rejects.toBe(refusal);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('logs a long pass as it goes, so the spending limit sees what it has spent', async () => {
+    const { client } = claudeClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }] as Anthropic.ContentBlock[] });
+    const claude = claudeModel(client);
+    for (let i = 0; i < LOG_EVERY_CALLS + 1; i++) await claude.ask(QUESTION);
+    expect(logAIUsage).toHaveBeenCalledTimes(1);
+    expect(logAIUsage).toHaveBeenCalledWith(expect.objectContaining({ apiCalls: LOG_EVERY_CALLS }));
+    await claude.logUsage('Dedications read from 51 leads');
+    expect(logAIUsage).toHaveBeenLastCalledWith(expect.objectContaining({ apiCalls: 1 }));
+  });
+
+  // The calls were paid for: a write that fails keeps them for the next log
+  // rather than losing them, and the next log carries them with its own.
+  it('keeps a tally whose write failed, and logs it with the next', async () => {
+    vi.spyOn(console, 'warn').mockImplementationOnce(() => {});
+    vi.mocked(logAIUsage).mockRejectedValueOnce(new Error('the database did not answer'));
+    const { client } = claudeClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }] as Anthropic.ContentBlock[] });
+    const claude = claudeModel(client);
+    for (let i = 0; i < LOG_EVERY_CALLS + 1; i++) await claude.ask(QUESTION);
+    await claude.logUsage('Dedications read from 51 leads');
+    expect(logAIUsage).toHaveBeenLastCalledWith(expect.objectContaining({
+      apiCalls: LOG_EVERY_CALLS + 1, promptTokens: 1400 * (LOG_EVERY_CALLS + 1),
     }));
   });
 });

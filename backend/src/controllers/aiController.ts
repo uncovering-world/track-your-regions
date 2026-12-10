@@ -27,6 +27,7 @@ import {
   getWebSearchCapableModels,
 } from '../services/ai/openaiService.js';
 import { badRequest, failure } from '../middleware/errorHandler.js';
+import { AISpendingLimitReached } from '../services/ai/spendingLimit.js';
 import type {
   aiGeocodeBodySchema, generateDescriptionsBodySchema, setModelBodySchema, suggestGroupBodySchema,
   suggestGroupsBatchBodySchema,
@@ -87,10 +88,12 @@ export async function setCurrentWebSearchModel(
 }
 
 /**
- * What a model call's failure answers: the quota refusal the web shows as
- * such, or the route's own sentence. Never the SDK's text (#1021).
+ * What a model call's failure answers: the spending limit's refusal as it
+ * stands (#2930), the quota refusal the web shows as such, or the route's own
+ * sentence. Never the SDK's text (#1021).
  */
 function modelFailure(error: unknown, sentence: string): Error {
+  if (error instanceof AISpendingLimitReached) return error;
   const errorObj = error as { status?: number; code?: string };
   if (errorObj?.status === 429 || errorObj?.code === 'insufficient_quota') {
     return failure('AI quota exceeded', 429, 'quota_exceeded');
