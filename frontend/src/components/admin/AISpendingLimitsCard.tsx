@@ -3,10 +3,11 @@
  * month's spend beside the limit each is held to, and the two limits, which an
  * admin sets or clears here.
  *
- * Once a period's spend reaches its limit the backend refuses every new OpenAI
- * and Claude call until the period ends or the limit is raised; an empty limit
- * is none, which is where a deployment starts. The spend is read from the same
- * usage summary as the dashboard below it, so the two never disagree.
+ * Once a period's spend reaches its limit the backend refuses every new OpenAI,
+ * Claude and Jev call until the period ends or the limit is raised; an empty
+ * limit is none, which is where a deployment starts. The spend shown is the one
+ * the limit is held to (`limitedSpend`, #2955): the dashboard's below it, with
+ * Jev's suggestions added, which the dashboard does not count.
  */
 
 import { useState } from 'react';
@@ -88,7 +89,7 @@ export function AISpendingLimitsCard() {
   if (!data) return null;
 
   const saved = data.spendingLimits;
-  const spent: Record<Period, number> = { day: data.today, month: data.thisMonth };
+  const spent: Record<Period, number> = { day: data.limitedSpend.today, month: data.limitedSpend.thisMonth };
   const textOf = (period: Period) => draft[period] ?? amountText(saved[period]);
   // A limit not typed in is sent back as it is stored, never re-read from its text.
   const typedOf = (period: Period) => (draft[period] === undefined ? saved[period] : limitTyped(draft[period]));
@@ -102,7 +103,7 @@ export function AISpendingLimitsCard() {
       <CardContent>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Typography variant="h6">Spending limits</Typography>
-          <HelpHint icon="info" label="what the limits count" text="They count the OpenAI and Claude calls. Jev’s suggestions are not counted." />
+          <HelpHint icon="info" label="what the limits count" text="They count the OpenAI and Claude calls and Jev’s suggestions." />
         </Box>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           A new AI call is refused once today’s or this month’s spend reaches its limit. An empty limit is no limit.
