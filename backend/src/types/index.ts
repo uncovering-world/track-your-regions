@@ -1551,12 +1551,30 @@ export const hierarchyReviewBodySchema = z.object({
   regionId: bodyRowIdSchema.optional(),
 });
 
+/**
+ * The groups a region is divided into, as the group suggestions send them to
+ * the model (#2929). The most children one region holds is 153, New South
+ * Wales's in the development catalogue of 2026-12-10, so 500 leaves room and
+ * still bounds the prompt.
+ */
+const MAX_GROUPS = 500;
+
+/** The groups' names, one per group. */
+const availableGroupsSchema = z.array(z.string().max(500)).max(MAX_GROUPS);
+
+/**
+ * A description per group name, as `generate-group-descriptions` wrote them:
+ * one or two sentences each, so 1,000 characters is room for an edited one.
+ */
+const groupDescriptionsSchema = z.record(z.string().max(500), z.string().max(1000))
+  .refine(descriptions => Object.keys(descriptions).length <= MAX_GROUPS, { message: 'Too many group descriptions' });
+
 export const suggestGroupBodySchema = z.object({
   regionPath: z.string().max(1000),
   regionName: z.string().max(500),
-  availableGroups: z.array(z.string().max(500)),
+  availableGroups: availableGroupsSchema,
   parentRegion: z.string().max(500),
-  groupDescriptions: z.record(z.string(), z.string()).optional(),
+  groupDescriptions: groupDescriptionsSchema.optional(),
   useWebSearch: z.boolean().optional(),
   worldViewSource: z.string().max(1000).optional(),
   escalationLevel: z.enum(['fast', 'reasoning', 'reasoning_search']).optional(),
@@ -1567,12 +1585,12 @@ export const suggestGroupsBatchBodySchema = z.object({
     path: z.string().max(1000),
     name: z.string().max(500),
   })).min(1).max(100),
-  availableGroups: z.array(z.string().max(500)),
+  availableGroups: availableGroupsSchema,
   parentRegion: z.string().max(500),
   worldViewDescription: z.string().max(2000).optional(),
   worldViewSource: z.string().max(1000).optional(),
   useWebSearch: z.boolean().optional(),
-  groupDescriptions: z.record(z.string(), z.string()).optional(),
+  groupDescriptions: groupDescriptionsSchema.optional(),
 });
 
 export const generateDescriptionsBodySchema = z.object({

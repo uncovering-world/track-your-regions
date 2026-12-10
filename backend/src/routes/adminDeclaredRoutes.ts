@@ -45,7 +45,7 @@ import {
   reviewLearnedRules, applyRuleReviewSuggestion,
 } from '../controllers/admin/aiController.js';
 import { hierarchyReview } from '../controllers/admin/aiHierarchyReviewController.js';
-import { authenticatedLimiter, expensiveAdminLimiter } from '../middleware/rateLimiter.js';
+import { authenticatedLimiter, expensiveAdminLimiter, modelCallLimiter } from '../middleware/rateLimiter.js';
 import {
   addLearnedRuleBodySchema, adminUserSearchQuerySchema, aiRuleIdParamSchema, aiSettingKeyParamSchema,
   aiSettingValueBodySchema, applyRuleReviewBodySchema, assignmentIdParamSchema, cacheKindParamSchema,
@@ -473,7 +473,7 @@ export const adminDeclaredRoutes = [
     handler: deleteLearnedRule,
   }),
   defineRoute({
-    ...ADMIN, method: 'post', path: '/ai/rules/review',
+    ...ADMIN, method: 'post', path: '/ai/rules/review', limiter: modelCallLimiter,
     summary: 'Ask the AI to find duplicate, conflicting or obsolete learned rules',
     response: RuleReviewResult,
     handler: reviewLearnedRules,
@@ -487,7 +487,7 @@ export const adminDeclaredRoutes = [
   }),
   // AI hierarchy review
   defineRoute({
-    ...ADMIN, method: 'post', path: '/ai/hierarchy-review/:worldViewId',
+    ...ADMIN, method: 'post', path: '/ai/hierarchy-review/:worldViewId', limiter: modelCallLimiter,
     summary: 'Ask the AI to review the region tree of a world view, or one subtree, as a travel expert',
     params: worldViewIdParamSchema,
     body: hierarchyReviewBodySchema,

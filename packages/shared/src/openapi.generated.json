@@ -49014,6 +49014,7 @@
             "maxLength": 500
           },
           "availableGroups": {
+            "maxItems": 500,
             "type": "array",
             "items": {
               "type": "string",
@@ -49027,10 +49028,12 @@
           "groupDescriptions": {
             "type": "object",
             "propertyNames": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 500
             },
             "additionalProperties": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 1000
             }
           },
           "useWebSearch": {
@@ -49082,6 +49085,7 @@
             }
           },
           "availableGroups": {
+            "maxItems": 500,
             "type": "array",
             "items": {
               "type": "string",
@@ -49106,10 +49110,12 @@
           "groupDescriptions": {
             "type": "object",
             "propertyNames": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 500
             },
             "additionalProperties": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 1000
             }
           }
         },
