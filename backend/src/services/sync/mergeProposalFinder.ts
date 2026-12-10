@@ -409,10 +409,16 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
        UNION ALL ${sharedItemPairsSql('$1::int[]')}`,
     [among],
   );
+  // A pair a curator's answer holds (`answerMergeProposalsOneByOne`) is left for
+  // that answer: a group answered *all one place* folds its places pair by
+  // pair, and the pairs of a place it folded, which this pass no longer finds,
+  // are still to be answered. One the answer leaves open asks nothing once a
+  // place of it is merged (`mergeProposalOpenSql`).
   await client.query(
     `DELETE FROM experience_merge_proposals p
       WHERE p.answer IS NULL AND ${holdsOne('p')}
-        AND NOT EXISTS (SELECT 1 FROM found f WHERE f.place_a = p.place_a AND f.place_b = p.place_b AND NOT f.shared_kind)`,
+        AND NOT EXISTS (SELECT 1 FROM found f WHERE f.place_a = p.place_a AND f.place_b = p.place_b AND NOT f.shared_kind)
+        AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
     [among],
   );
   await client.query(
@@ -485,7 +491,7 @@ const HOLDS_ONE = '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
  * let its part stand on the parts as they stand (`keptApartSql`). The
  * answer's row in the curation history is written with its part
  * (`writeCatalogueParts`). A pair a curator is answering at that moment holds
- * its advisory lock (`answerOnePair`) and is left for the curator.
+ * its advisory lock (`answerMergeProposalsOneByOne`) and is left for the curator.
  */
 async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<void> {
   await client.query(

@@ -46,7 +46,7 @@ import { chooseViewsUnderLock, keepingChoices } from './viewChoiceController.js'
 import {
   answerComponentItemsUnderLock, openCandidates, readItemContents,
 } from './componentItemController.js';
-import { answerMergeProposalsOneByOne, openPairs } from './mergeProposalController.js';
+import { answerMergeProposalsOneByOne, openPairs, type AdmittedPairs } from './mergeProposalController.js';
 import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
 import { answerOnePlaceUnderLock } from './seriesAnswers.js';
 import { pool } from '../../db/index.js';
@@ -101,6 +101,8 @@ type Answerer = {
   experienceId: number; userId: number; logRegionId: number | null; runId: number | null;
   /** For a `sources` row, the sources its scope was resolved over (`resolveEverySourceScope`). */
   scopedSourceIds?: readonly number[];
+  /** For a `merge-proposals` row, the pairs its scope admits, each with its history row's region (`mergeProposalsScope`). */
+  scopedPairs?: AdmittedPairs;
   /** The membership the row named (#1264), or null for the one each writer picks. */
   membershipId: number | null;
   /**
@@ -354,7 +356,7 @@ async function answerComponentItems(who: Answerer, answer: Answer): Promise<Outc
  * the row refused with the first reason.
  */
 async function answerMergeProposals(who: Answerer, answer: Answer): Promise<Outcome> {
-  const { experienceId, userId, logRegionId } = who;
+  const { experienceId, userId } = who;
   const ids = await openPairs(experienceId, answer === 'accept' ? 'exact' : 'all');
   if (ids.length === 0) {
     return answer === 'accept'
@@ -362,11 +364,11 @@ async function answerMergeProposals(who: Answerer, answer: Answer): Promise<Outc
       : refused(409, 'No near place waits here — answer on the place\'s card');
   }
   const verdict = answer === 'accept' ? 'one' : 'two';
-  // The sources the row's scope admitted the curator for (`mergeProposalsScope`,
-  // through `scopeOfRow`): each pair is held to them on its own.
+  // The pairs the row's scope admitted the curator to (`mergeProposalsScope`,
+  // through `scopeOfRow`), each by its own place and sources.
   const outcome = await answerMergeProposalsOneByOne(
-    experienceId, { id: userId, role: null }, logRegionId, ids.map(proposalId => ({ proposalId, answer: verdict })),
-    who.scopedSourceIds ?? [],
+    experienceId, { id: userId, role: null }, ids.map(proposalId => ({ proposalId, answer: verdict })),
+    who.scopedPairs ?? new Map(),
   );
   const answered = outcome.merged.length + outcome.two + outcome.partOf;
   if (answered === 0) return refused(409, outcome.refused[0]?.error ?? 'No pair could be answered');

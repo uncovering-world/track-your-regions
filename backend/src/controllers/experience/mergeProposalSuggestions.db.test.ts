@@ -26,8 +26,11 @@ vi.mock('./mergeProposalController.js', async (importOriginal) => ({
 import { pool } from '../../db/index.js';
 import { askJevChoices } from '../../services/jev/jevClient.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
-import { answerMergeProposalsOneByOne } from './mergeProposalController.js';
+import { answerMergeProposalsOneByOne, type AdmittedPairs } from './mergeProposalController.js';
 import { suggestMergeProposals } from './mergeProposalSuggestionController.js';
+
+/** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
+const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
 
@@ -268,28 +271,33 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
   });
 
   it("asks again about a pair once a curator's part of makes one of its places a part (#2847)", async () => {
-    // The cathedral and the plaque, an open pair of their own, asked on the
-    // cathedral's card: the cathedral is a part of nothing yet.
+    // The cathedral and the plaque, an open pair of their own, asked with the
+    // group the three places make (#2829): the cathedral is a part of nothing yet.
     const pair = await propose(CATHEDRAL, PLAQUE, 119, 0.6, false);
     const askCathedral = () => suggestMergeProposals({ params: { id: CATHEDRAL }, caller: { id: curatorId, role: 'curator' } as Express.User });
-    mockedAsk.mockResolvedValueOnce(jevSays({ [`p${pair}`]: { choice: 'two', confidence: 0.7 } }));
+    // Jev answers every pair it is asked; a group's pairs are asked per lower place.
+    const answerAll = (confidence: number) => mockedAsk.mockImplementation(async (_state: unknown, questions: Record<string, unknown>) => (
+      jevSays(Object.fromEntries(Object.keys(questions).map(key => [key, { choice: 'two', confidence }])))
+    ));
+    const askedPair = () => mockedAsk.mock.calls.filter(call => `p${pair}` in call[1]).map(call => call[1][`p${pair}`]);
+    answerAll(0.7);
     await askCathedral();
-    expect(mockedAsk.mock.calls[0][1][`p${pair}`].instructions).not.toContain('is a component of');
+    expect(askedPair()).toHaveLength(1);
+    expect(askedPair()[0].instructions).not.toContain('is a component of');
 
     // The cathedral recorded as a part of the site: the question about the
     // cathedral and the plaque now names the site it is a part of, as a part a
     // curator named, since the site's list holds no record of it (#2861). An
     // admin's word: a part of changes both places, and the fixture grants no scope.
-    expect(await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
+    expect(await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, [
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
-    ], [1, 3, 4])).toMatchObject({ partOf: 1, refused: [] });
-    mockedAsk.mockResolvedValueOnce(jevSays({ [`p${pair}`]: { choice: 'two', confidence: 0.9 } }));
+    ], ANY_PAIR)).toMatchObject({ partOf: 1, refused: [] });
+    answerAll(0.9);
     const again = await askCathedral();
 
-    expect(mockedAsk).toHaveBeenCalledTimes(2);
-    expect(mockedAsk.mock.calls[1][1][`p${pair}`].instructions)
-      .toContain('is a part of "Durham Castle and Cathedral"');
-    expect(again.suggestions).toEqual([{ proposalId: pair, judgement: 'two', confidence: 0.9 }]);
+    expect(askedPair()).toHaveLength(2);
+    expect(askedPair()[1].instructions).toContain('is a part of "Durham Castle and Cathedral"');
+    expect(again.suggestions).toContainEqual({ proposalId: pair, judgement: 'two', confidence: 0.9 });
   });
 
   it('leaves the pairs without a judgement when the call fails, and asks again next time', async () => {
@@ -306,10 +314,10 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
     await ask();
     // The cathedral recorded as the part, as Jev said; the plaque kept as two
     // places against Jev's word.
-    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, [
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
       { proposalId: PAIRS.plaque, answer: 'two' },
-    ], [1, 3, 4]);
+    ], ANY_PAIR);
 
     const usage = await getJevUsage();
     const pairs = usage.byQuestion.find(q => q.question === 'mergeProposals')!;
@@ -324,7 +332,7 @@ describe("Jev's judgement of a place's pairs of near places (#1249)", () => {
     // folded place's claim on its item reads false, and the key the pair was asked
     // under is no longer the key its places give now.
     await ask();
-    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], [1, 3, 4]);
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.plaque, answer: 'one' }], ANY_PAIR);
 
     const pairs = (await getJevUsage()).byQuestion.find(q => q.question === 'mergeProposals')!;
     expect(pairs).toMatchObject({ compared: 1, agreed: 1 });

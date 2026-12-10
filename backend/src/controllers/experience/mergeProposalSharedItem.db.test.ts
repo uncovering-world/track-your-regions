@@ -1,16 +1,19 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import type { MergePair } from '../../api/responses/reviewQueue.js';
+import type { MergeGroupPair } from '../../api/responses/mergeGroup.js';
 import { pool } from '../../db/index.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { keptApartSql } from '../../services/sync/statementPartWriter.js';
 import { identifierAssertions } from '../admin/dataAssertions/identifierAssertions.js';
 import { getVisitedIds } from './experienceVisitController.js';
-import { answerMergeProposalsOneByOne, openPairs, type PairAnswer } from './mergeProposalController.js';
+import { answerMergeProposalsOneByOne, openPairs, type PairAnswer, type AdmittedPairs } from './mergeProposalController.js';
 import { separateMembership, undoSeparation } from './membershipSeparation.js';
 import { takeBackMergeProposalAnswer } from './mergeProposalTakeBackController.js';
 import { readPair } from './partRecordController.js';
 import { mergePlaces, undoMerge } from './placeMerge.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
+
+/** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
+const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
 
 /**
  * The question one Wikidata item asks of a kind's place and a place made of
@@ -60,8 +63,6 @@ const PLACES = [
 ];
 const ADMIN = '00000000-0000-4000-8000-000000098901';
 const TRAVELLER = '00000000-0000-4000-8000-000000098902';
-/** World Heritage, Places of worship, Archaeology, Public art, its components and the Curators. */
-const ALL_SOURCES = [1, 3, 4, 5, 10, 11];
 
 const item = (id: number) => `Q${id}001`;
 let curatorId = 0;
@@ -122,14 +123,14 @@ async function pairOf(kindPlace: number): Promise<{ id: number; answer: string |
 }
 
 /** The pairs the item proposed on a place's card. */
-async function cardPairs(anchor: number): Promise<MergePair[]> {
+async function cardPairs(anchor: number): Promise<MergeGroupPair[]> {
   const read = await queryMergeProposals([anchor]);
   // The near pairs the names and the reach propose beside it are asked as ever.
-  return ((read.rows[0]?.merge_pairs ?? []) as MergePair[]).filter(pair => pair.foundBy === 'shared_item');
+  return ((read.rows[0]?.merge_group?.pairs ?? []) as MergeGroupPair[]).filter(pair => pair.foundBy === 'shared_item');
 }
 
 const answer = (anchor: number, answers: PairAnswer[]) =>
-  answerMergeProposalsOneByOne(anchor, { id: curatorId, role: 'admin' }, null, answers, ALL_SOURCES);
+  answerMergeProposalsOneByOne(anchor, { id: curatorId, role: 'admin' }, answers, ANY_PAIR);
 
 const foldedInto = async (id: number) => (await pool.query<{ merged_into_id: number | null }>(
   'SELECT merged_into_id FROM experiences WHERE id = $1', [id],
@@ -215,7 +216,7 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
 
   it('asks each on the kind’s place’s card, Macao’s nine on nine cards, with what the card reads', async () => {
     const [khajuraho] = await cardPairs(KHAJURAHO);
-    expect(khajuraho).toMatchObject({ otherId: KHAJURAHO_SITE, foundBy: 'shared_item' });
+    expect(khajuraho).toMatchObject({ placeA: KHAJURAHO_SITE, placeB: KHAJURAHO, foundBy: 'shared_item' });
     expect(khajuraho.sharedItem).toMatchObject({
       item: item(KHAJURAHO), wholeId: KHAJURAHO_SITE, wholeRef: String(KHAJURAHO_SITE), placeHasPin: true,
       parts: [
@@ -225,7 +226,7 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     });
     expect(await cardPairs(KHAJURAHO_SITE)).toEqual([]);
     for (const church of MACAO_CHURCHES) {
-      expect((await cardPairs(church)).map(pair => pair.otherId)).toEqual([MACAO_SITE]);
+      expect((await cardPairs(church)).map(pair => pair.sharedItem?.wholeId)).toEqual([MACAO_SITE]);
     }
     expect(await cardPairs(MACAO_SITE)).toEqual([]);
   });

@@ -535,8 +535,12 @@ export const answerComponentItemsBodySchema = z.object({
 /**
  * A curator's answer to pairs of near places with similar names (#1249): per
  * pair, one place, two places, or one part of the other — which names the
- * part. Bounded by what one place can have open: a handful of near places.
+ * part. A card asks about a group of near places (#2829) and answers every
+ * pair of it at once: the largest group on the development catalogue,
+ * sixteen rock shelters of Barranc de l'Infern, has 120 pairs, and the bound
+ * is every pair of a group of thirty-two (`MERGE_ANSWERS_MAX`).
  */
+const MERGE_ANSWERS_MAX = 496;
 const WITH_PART_NAMED = 'The same place as one of its parts names the part, and no other answer does';
 export const answerMergeProposalsBodySchema = z.object({
   answers: z.array(z.object({
@@ -547,7 +551,7 @@ export const answerMergeProposalsBodySchema = z.object({
     withPartId: bodyRowIdSchema.optional(),
   }).refine(one => (one.answer === 'part_of') === (one.partId !== undefined), {
     message: 'Part of names the part, and no other answer does',
-  }).refine(one => (one.answer === 'one_with_part') === (one.withPartId !== undefined), { message: WITH_PART_NAMED })).min(1).max(100).refine(answers => new Set(answers.map(one => one.proposalId)).size === answers.length, {
+  }).refine(one => (one.answer === 'one_with_part') === (one.withPartId !== undefined), { message: WITH_PART_NAMED })).min(1).max(MERGE_ANSWERS_MAX).refine(answers => new Set(answers.map(one => one.proposalId)).size === answers.length, {
     message: 'Each pair is answered once',
   }),
 });

@@ -1,8 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { answerMergeProposalsOneByOne, mergeProposalSourceIds, openPairs } from './mergeProposalController.js';
+import { answerMergeProposalsOneByOne, mergeProposalsScope, openPairs, type AdmittedPairs } from './mergeProposalController.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
-import type { MergePair } from '../../api/responses/reviewQueue.js';
+import type { MergeGroup } from '../../api/responses/mergeGroup.js';
+
+/** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
+const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
 
 /**
  * A serial site's part and another kind's row near and alike, proposed as one
@@ -80,17 +83,25 @@ afterAll(async () => {
 describe("a serial site's part proposed as one place with another kind's row (#1250)", () => {
   it('is open, and scoped by the part\'s site as well as by the other place', async () => {
     expect(await openPairs(CATHEDRAL, 'all')).toEqual([proposalId]);
-    // Places of worship (4) for the cathedral row, World Heritage (1) for the part, through its site.
-    expect((await mergeProposalSourceIds(CATHEDRAL))?.sort()).toEqual([1, 4]);
+    // A curator of World Heritage alone answers it: the part is in scope through its site.
+    await pool.query(
+      `INSERT INTO curator_assignments (user_id, scope_type, source_id, assigned_by)
+       SELECT $1, 'source', s.id, $1 FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
+      [curatorId],
+    );
+    expect([...(await mergeProposalsScope(curatorId, 'curator', CATHEDRAL)).pairs.keys()]).toEqual([proposalId]);
   });
 
-  it("names the part's site on the card, with the component's item", async () => {
+  it("names the part's site and its line on the card, with the component's item", async () => {
     const result = await queryMergeProposals([CATHEDRAL]);
-    const [pair] = result.rows[0].merge_pairs as MergePair[];
-    expect(pair).toMatchObject({
-      otherId: PART, otherKinds: [], otherPartOf: 'Historical Monuments of Mtskheta (fixture)', otherWikidataItem: ITEM,
-      anchorPartOf: null, anchorKinds: ['Places of worship'],
-    });
+    const { places } = result.rows[0].merge_group as MergeGroup;
+    expect(places).toMatchObject([
+      { id: CATHEDRAL, kinds: ['Places of worship'], partOf: null },
+      {
+        id: PART, kinds: [], wikidataItem: ITEM,
+        partOf: { id: SITE, name: 'Historical Monuments of Mtskheta (fixture)', ref: '108bis-003', kinds: ['World Heritage Sites'] },
+      },
+    ]);
   });
 
   it("asks a part's own card under its site's kind, a part being in no kind of its own", async () => {
@@ -121,7 +132,7 @@ describe("a serial site's part proposed as one place with another kind's row (#1
   });
 
   it('makes one place of the two, the part relation moving onto the row that stays', async () => {
-    const outcome = await answerMergeProposalsOneByOne(CATHEDRAL, { id: curatorId, role: 'curator' }, null, [{ proposalId, answer: 'one' }], [4]);
+    const outcome = await answerMergeProposalsOneByOne(CATHEDRAL, { id: curatorId, role: 'curator' }, [{ proposalId, answer: 'one' }], ANY_PAIR);
     expect(outcome.refused).toEqual([]);
     expect(outcome.merged).toHaveLength(1);
     const relation = await pool.query<{ part_id: number }>('SELECT part_id FROM experience_parts WHERE whole_id = $1', [SITE]);

@@ -15,7 +15,7 @@
  * since that changes both places, the caller's scope reaches each as a place,
  * as the answer's did.
  *
- * Behind the pair's advisory lock, as an answer is (`answerOnePair`), then
+ * Behind the pair's advisory lock, as an answer is (`answerMergeProposalsOneByOne`), then
  * both places' locks; scoped by the sources of both places' memberships, as
  * the answer was, falling back to the place as a whole where neither has one.
  */

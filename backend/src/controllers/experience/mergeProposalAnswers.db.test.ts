@@ -1,10 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { answerMergeProposalsOneByOne, mergeProposalSourceIds, openPairs } from './mergeProposalController.js';
+import { answerMergeProposalsOneByOne, mergeProposalsScope, openPairs, type AdmittedPairs } from './mergeProposalController.js';
 import { undoMerge } from './placeMerge.js';
 
-/** The sources of the fixture's places: World Heritage, Public art, Places of worship. */
-const ALL_SOURCES = [1, 3, 4];
+/** Every pair admitted, with no region: the scope is `mergeProposalsScope`'s, read in its own specs. */
+const ANY_PAIR: AdmittedPairs = { has: () => true, get: () => null };
+
 
 /**
  * A curator's answers to pairs of near places with similar names (#1249,
@@ -91,19 +92,19 @@ const logged = async (placeId: number) => (await pool.query<{ action: string; de
 )).rows;
 
 describe("a curator's answers to pairs of near places", () => {
-  it('lists the open pairs of a place, the exact ones alone for a batch accept, and scopes them by either place', async () => {
+  it('lists the open pairs of a group, the exact ones alone for a batch accept, and scopes them by either place', async () => {
     expect(await openPairs(SITE, 'all')).toEqual([PAIRS.cathedral, PAIRS.plaque]);
     expect(await openPairs(SITE, 'exact')).toEqual([PAIRS.plaque]);
-    expect(await openPairs(CATHEDRAL, 'all')).toEqual([]);
-    const sources = await mergeProposalSourceIds(SITE);
-    expect(sources?.sort()).toEqual([1, 3, 4]);
+    // The cathedral's pairs are its group's, whichever of its places asks (#2829); the chapels are a group of their own.
+    expect(await openPairs(CATHEDRAL, 'all')).toEqual([PAIRS.cathedral, PAIRS.plaque]);
+    expect(await openPairs(CHAPEL_B, 'all')).toEqual([PAIRS.chapels]);
   });
 
   it('keeps a pair as two places and records which is the part, each with its log row, and never asks again', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, [
       { proposalId: PAIRS.plaque, answer: 'two' },
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
-    ], ALL_SOURCES);
+    ], ANY_PAIR);
     expect(outcome).toEqual({ experienceId: SITE, merged: [], two: 1, partOf: 1, refused: [] });
     expect(await proposal(PAIRS.plaque)).toEqual({ answer: 'two', part_id: null, merge_id: null });
     expect(await proposal(PAIRS.cathedral)).toEqual({ answer: 'part_of', part_id: CATHEDRAL, merge_id: null });
@@ -138,9 +139,9 @@ describe("a curator's answers to pairs of near places", () => {
       (await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [SITE, CATHEDRAL])).rowCount;
     expect(await standing()).toBe(0);
 
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, null, [
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'admin' }, [
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: CATHEDRAL },
-    ], ALL_SOURCES);
+    ], ANY_PAIR);
     expect(outcome).toMatchObject({ partOf: 1, refused: [] });
     expect(await proposal(PAIRS.cathedral)).toEqual({ answer: 'part_of', part_id: CATHEDRAL, merge_id: null });
     expect(await standing()).toBe(1);
@@ -149,7 +150,7 @@ describe("a curator's answers to pairs of near places", () => {
   });
 
   it('makes one place of a pair through the merge, records the merge on the answer, and refuses a pair the merge refuses', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.plaque, answer: 'one' }], ANY_PAIR);
     expect(outcome.merged).toHaveLength(1);
     expect(outcome.refused).toEqual([]);
     const { mergeId } = outcome.merged[0];
@@ -163,19 +164,19 @@ describe("a curator's answers to pairs of near places", () => {
     // The merge's own row first, then the answer that ran it.
     expect((await logged(SITE)).map(row => row.action)).toEqual(['merged', 'merge_proposal_answered']);
 
-    const chapels = await answerMergeProposalsOneByOne(CHAPEL_A, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.chapels, answer: 'one' }], ALL_SOURCES);
+    const chapels = await answerMergeProposalsOneByOne(CHAPEL_A, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.chapels, answer: 'one' }], ANY_PAIR);
     expect(chapels.merged).toEqual([]);
     expect(chapels.refused).toEqual([{ proposalId: PAIRS.chapels, error: 'Both places belong to the same kind, which one place cannot hold twice' }]);
     expect(await proposal(PAIRS.chapels)).toEqual({ answer: null, part_id: null, merge_id: null });
   });
 
   it("refuses a pair that is not this place's, one answered meanwhile, and a part that is neither place", async () => {
-    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'two' }], ALL_SOURCES);
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [
+    await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.plaque, answer: 'two' }], ANY_PAIR);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [
       { proposalId: PAIRS.plaque, answer: 'one' },
       { proposalId: PAIRS.chapels, answer: 'two' },
       { proposalId: PAIRS.cathedral, answer: 'part_of', partId: PLAQUE },
-    ], ALL_SOURCES);
+    ], ANY_PAIR);
     expect(outcome.merged).toEqual([]);
     expect(outcome.two).toBe(0);
     expect(outcome.refused.map(r => r.proposalId)).toEqual([PAIRS.plaque, PAIRS.chapels, PAIRS.cathedral]);
@@ -187,20 +188,28 @@ describe("a curator's answers to pairs of near places", () => {
     // A curator of Places of worship alone reaches the card through the
     // cathedral and may answer that pair; the plaque's pair, a World Heritage
     // site and a public-art row, is outside their sources and is refused.
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [
+    await pool.query(
+      `INSERT INTO curator_assignments (user_id, scope_type, source_id, assigned_by)
+       SELECT $1, 'source', s.id, $1 FROM experience_sources s WHERE s.name = 'Places of worship'`,
+      [curatorId],
+    );
+    const scope = await mergeProposalsScope(curatorId, 'curator', SITE);
+    expect(scope).toMatchObject({ permitted: true, found: true });
+    expect([...scope.pairs.keys()]).toEqual([PAIRS.cathedral]);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [
       { proposalId: PAIRS.cathedral, answer: 'two' },
       { proposalId: PAIRS.plaque, answer: 'one' },
-    ], [4]);
+    ], scope.pairs);
     expect(outcome.two).toBe(1);
     expect(outcome.merged).toEqual([]);
-    expect(outcome.refused).toEqual([{ proposalId: PAIRS.plaque, error: 'Neither place of this pair is in a source you curate' }]);
+    expect(outcome.refused).toEqual([{ proposalId: PAIRS.plaque, error: 'Neither place of this pair is in a source or a region you curate' }]);
     expect(await proposal(PAIRS.plaque)).toEqual({ answer: null, part_id: null, merge_id: null });
     const folded = await pool.query('SELECT id FROM experiences WHERE id = $1 AND merged_into_id IS NOT NULL', [PLAQUE]);
     expect(folded.rows).toEqual([]);
   });
 
   it('opens the pair again when the merge it ran is undone, so the two are a question once more', async () => {
-    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, null, [{ proposalId: PAIRS.plaque, answer: 'one' }], ALL_SOURCES);
+    const outcome = await answerMergeProposalsOneByOne(SITE, { id: curatorId, role: 'curator' }, [{ proposalId: PAIRS.plaque, answer: 'one' }], ANY_PAIR);
     const { mergeId } = outcome.merged[0];
     expect(await openPairs(SITE, 'all')).toEqual([PAIRS.cathedral]);
     const undone = await undoMerge(mergeId, curatorId, null);

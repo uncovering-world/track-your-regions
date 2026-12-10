@@ -1,6 +1,6 @@
 /**
  * What the pair card reads of a pair one Wikidata item proposes (#2126,
- * ADR-0218 decision 14), beside a pair's own fields (`MergePair`).
+ * ADR-0218 decision 14), beside a pair's own fields (`MergeGroupPair` in `mergeGroup.ts`).
  */
 
 import { z } from 'zod/v4';
