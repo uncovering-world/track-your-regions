@@ -17,10 +17,16 @@ import base from './vite.config';
  * which the proxy presents, as the stack's own frontend would, for a request
  * from this page only. It listens on this machine alone: a tunnel reaches it,
  * the network does not.
+ *
+ * `BRANCH_API` names another backend: the branch's own, read-only, from
+ * `scripts/branch-preview.sh` (#2966). Signing in and refreshing the session
+ * write, so `/api/auth` goes to `BRANCH_AUTH_API`, the stack's backend there,
+ * which shares the signing secret.
  */
 
 const port = Number(process.env.BRANCH_PORT || 5181);
 const backend = process.env.BRANCH_API || 'http://localhost:3001';
+const authBackend = process.env.BRANCH_AUTH_API || backend;
 const martin = process.env.BRANCH_MARTIN || 'http://localhost:3000';
 const webOrigin = process.env.BRANCH_WEB_ORIGIN || 'http://localhost:5173';
 const ownOrigin = `http://localhost:${port}`;
@@ -31,8 +37,8 @@ const ownOrigin = `http://localhost:${port}`;
  * refused rather than vouched for, so this server cannot spend the session
  * cookie for a page the backend would not have answered.
  */
-const toBackend: ProxyOptions = {
-  target: backend,
+const toBackend = (target: string): ProxyOptions => ({
+  target,
   configure: proxy => {
     proxy.on('proxyReq', (proxyRequest, request, response) => {
       const origin = request.headers.origin;
@@ -44,7 +50,7 @@ const toBackend: ProxyOptions = {
       proxyRequest.setHeader('origin', webOrigin);
     });
   },
-};
+});
 
 const branch: UserConfig = {
   server: {
@@ -52,8 +58,10 @@ const branch: UserConfig = {
     port,
     strictPort: true,
     proxy: {
-      '/api': toBackend,
-      '/images': toBackend,
+      // Matched in order: the session's writes before the rest of the API.
+      '/api/auth': toBackend(authBackend),
+      '/api': toBackend(backend),
+      '/images': toBackend(backend),
       '/tiles': { target: martin, rewrite: path => path.replace(/^\/tiles/, '') },
     },
   },
