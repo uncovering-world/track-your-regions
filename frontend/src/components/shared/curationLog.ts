@@ -727,9 +727,9 @@ const CLEARED_WORDS: Record<string, string> = {
 };
 
 /**
- * A near place with a name alike answered (#1249): "Durham Cathedral (#13341):
- * one place, merged into this one", "…: two places", "…: part of this place" or
- * "…: this place is part of it".
+ * A near place with a name alike answered (#1249): "Dzordzor Chapel and The
+ * main chapel (Dzordzor) (#41532): one place", "Durham Cathedral (#13341): two
+ * places", "…: part of this place" or "…: this place is part of it".
  */
 function formatMergeProposalAnswered(d: Record<string, unknown>): string | null {
   const answer = pairAnswerLine(d);
@@ -743,7 +743,10 @@ function pairAnswerLine(d: Record<string, unknown>): string | null {
   if (typeof d.answer !== 'string') return null;
   const other = mergedPlace(d.otherName, d.otherId);
   if (d.foundBy === 'shared_item') return sharedItemAnswerLine(d, other);
-  if (d.answer === 'one') return `${other}: one place, merged into this one`;
+  // Asked as a group (#2829), the pair's two places are named: the merge may have kept a third place's id.
+  if (d.answer === 'one') {
+    return typeof d.placeName === 'string' ? `${d.placeName} and ${other}: one place` : `${other}: one place with this one`;
+  }
   // A curator's no to one place lying within the other (#2125), on either place's history.
   if (d.answer === 'two' && d.foundBy === 'within') {
     return d.outerId === d.otherId ? `${other}: this place is not within it` : `${other}: not within this place`;

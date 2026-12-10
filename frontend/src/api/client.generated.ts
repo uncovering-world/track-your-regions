@@ -6429,12 +6429,74 @@ export interface ApproximatePoint {
 }
 
 /**
+ * The whole it is a part of; null for none, and for a cast whose shown name names its work.
+ */
+export type MergeGroupPlacePartOf = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * The line the World Heritage list gives the place in its site, "1262-007"; null for a part no list names.
+     * @nullable
+     */
+  ref: string | null;
+  /** The names of the kinds the whole is in, in display order. */
+  kinds: string[];
+} | null;
+
+/**
+ * One place of the group, every one alike (#2829).
+ */
+export interface MergeGroupPlace {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /** The name the place is shown by on a row, a cast by its work's too (#2939). */
+  name: string;
+  /** The names of the kinds the place is in, in display order. */
+  kinds: string[];
+  /** The whole it is a part of; null for none, and for a cast whose shown name names its work. */
+  partOf: MergeGroupPlacePartOf;
+  /** @nullable */
+  imageUrl: string | null;
+  imageCredit: ImageCredit | null;
+  /** @nullable */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+  /**
+     * The Wikidata item the place's memberships make it, or a part's record's.
+     * @nullable
+     */
+  wikidataItem: string | null;
+  /** Whether the place claims that item as its own (ADR-0143 decision 2), or only carries it, as several components carry their ensemble's (#2194). */
+  itemClaimed: boolean;
+  /**
+     * The item's label in the local Wikidata subset, English first (#1970).
+     * @nullable
+     */
+  wikidataLabel: string | null;
+  /**
+     * Its description there.
+     * @nullable
+     */
+  wikidataDescription: string | null;
+  /** From the place's pin to the nearest pin of another place of the group, in metres; null where it has none. */
+  nearestM: number | null;
+}
+
+/**
  * Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).
  */
-export type MergePairFoundBy = typeof MergePairFoundBy[keyof typeof MergePairFoundBy];
+export type MergeGroupPairFoundBy = typeof MergeGroupPairFoundBy[keyof typeof MergeGroupPairFoundBy];
 
 
-export const MergePairFoundBy = {
+export const MergeGroupPairFoundBy = {
   similar: 'similar',
   words: 'words',
   outline: 'outline',
@@ -6527,9 +6589,9 @@ export interface SharedItem {
 }
 
 /**
- * Two near places with similar names, proposed as one place (#1249, ADR-0046 decision 2).
+ * An open pair: two places proposed as one place (#1249, ADR-0046 decision 2).
  */
-export interface MergePair {
+export interface MergeGroupPair {
   /**
      * What an answer names.
      * @minimum -9007199254740991
@@ -6537,67 +6599,17 @@ export interface MergePair {
      */
   proposalId: number;
   /**
-     * The other place of the pair; the card is the lower id, or a shared item's kind's place (#2126).
+     * One place of the pair, the lower id.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  otherId: number;
-  otherName: string;
-  /** The names of the kinds the other place is in, in display order. */
-  otherKinds: string[];
-  /** @nullable */
-  otherImageUrl: string | null;
-  otherImageCredit: ImageCredit | null;
-  /** @nullable */
-  otherLatitude: number | null;
-  /** @nullable */
-  otherLongitude: number | null;
+  placeA: number;
   /**
-     * The Wikidata item the other place's memberships make it, where one does.
-     * @nullable
+     * The other.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
      */
-  otherWikidataItem: string | null;
-  /**
-     * The card's own place's item, the same way; two different items on a pair is worth a look.
-     * @nullable
-     */
-  anchorWikidataItem: string | null;
-  /** Whether the other place claims its item as its own in the registry (ADR-0143 decision 2), or only refers to it: a serial site's items, an item several components carry (#2194). */
-  otherItemClaimed: boolean;
-  /** The same of the card's own place's item. */
-  anchorItemClaimed: boolean;
-  /** The names of the kinds the card's own place is in, the same way, to name it beside its item. */
-  anchorKinds: string[];
-  /**
-     * The serial World Heritage site the other place is a part of, by name, where it is one (#1250); null for a work's cast, whose shown name already names its work (#2939).
-     * @nullable
-     */
-  otherPartOf: string | null;
-  /**
-     * The site the card's own place is a part of, the same way, null for a cast shown by its work's name.
-     * @nullable
-     */
-  anchorPartOf: string | null;
-  /**
-     * The other place's item's label in the local Wikidata subset, English first (#1970).
-     * @nullable
-     */
-  otherWikidataLabel: string | null;
-  /**
-     * Its description there, which tells a city from the listing of its ruins.
-     * @nullable
-     */
-  otherWikidataDescription: string | null;
-  /**
-     * The card's own place's item's label, the same way.
-     * @nullable
-     */
-  anchorWikidataLabel: string | null;
-  /**
-     * Its description, the same way.
-     * @nullable
-     */
-  anchorWikidataDescription: string | null;
+  placeB: number;
   /**
      * Between the two places' nearest offered points, in metres.
      * @minimum -9007199254740991
@@ -6615,13 +6627,25 @@ export interface MergePair {
      */
   reachM: number;
   /** Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126). */
-  foundBy: MergePairFoundBy;
-  /** For a pair the words rule found: the words it stood on, folded as the rule reads them — one, a town's name both carry ("tallinn"), or several (#2194). Null for a pair found by similarity, or written before the words were recorded. */
+  foundBy: MergeGroupPairFoundBy;
+  /** For a pair the words rule found: the words it stood on, folded as the rule reads them (#2194). Null otherwise. */
   matchedWords: string[] | null;
-  /** For a pair one item proposes: what the card reads of it; null otherwise. */
+  /** For a pair one item proposes: what the card reads of it, the card's place its kind's place; null otherwise. */
   sharedItem: SharedItem | null;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
+}
+
+/**
+ * A group of near places, joined by the open pairs between them (#2829).
+ */
+export interface MergeGroup {
+  /** The group's places by id; empty on a card that asks only about pairs one item proposes. */
+  places: MergeGroupPlace[];
+  /** The group's open pairs, the most alike first, then the pairs one item proposes that the card's place is the kind's place of. */
+  pairs: MergeGroupPair[];
+  /** The farthest two pins of the group apart, in metres; null for fewer than two pins. */
+  spreadM: number | null;
 }
 
 /**
@@ -7397,8 +7421,8 @@ export interface ReviewQueueItem {
   approximate_points?: ApproximatePoint[] | null;
   /** How many finds a run proposed for this site from their own points that no curator has answered (#2304). `find-sites` items only; the questions are the place dialog's, read by `GET /:id/find-links`. */
   find_proposals?: number | null;
-  /** The open pairs asked on this place's card, the most alike first: near places with similar names it is the lower id of (#1249), and a place made of parts that holds its item (#2126). `merge-proposals` items only. */
-  merge_pairs?: MergePair[] | null;
+  /** What this card asks about near places: the group of near places it is the lowest id of (#2829), and the pairs one item proposes that it is the kind's place of (#2126). `merge-proposals` items only. */
+  merge_group?: MergeGroup | null;
   /** `pin-question` items only (#1367). */
   pin_question?: PinQuestion | null;
   /** `visit-question` items only (#1770). */

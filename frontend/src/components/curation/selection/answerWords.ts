@@ -110,12 +110,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Confirm the exact matches — the same name at the same spot',
     reject: 'Not these — turn every candidate down',
   },
-  // A batch makes one place only of the exact pairs, the same name within
-  // fifty metres (#1249); a pair merely alike, and which is the part, are
-  // judged on the card, pair by pair, as is a pair one Wikidata item
-  // proposed (#2126), which a batch never answers.
+  // A batch makes one place only of a group's exact pairs, the same name
+  // within fifty metres (#1249, #2829); a pair merely alike, and which is the
+  // part, are judged on the card, as is a pair one Wikidata item proposed
+  // (#2126), which a batch never answers.
   'merge-proposals': {
-    proposes: 'make this place one with a near place of a name alike',
+    proposes: 'make near places of a name alike one place',
     accept: 'One place — merge the exact pairs, the same name at the same spot',
     reject: 'Two places — keep every near pair apart',
   },
@@ -190,7 +190,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   missing: ['object gone from the source', 'objects gone from the source'],
   withdrawn: ['object with lost places', 'objects with lost places'],
   'component-items': ['site with candidate items', 'sites with candidate items'],
-  'merge-proposals': ['place with a near place of a name alike', 'places with a near place of a name alike'],
+  'merge-proposals': ['group of near places with names alike', 'groups of near places with names alike'],
   'pin-question': ['questioned pin', 'questioned pins'],
   'visit-question': ['place with nothing to see', 'places with nothing to see'],
   'approximate-points': ['site placed only roughly', 'sites placed only roughly'],
