@@ -46,7 +46,6 @@ import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delis
 import { writeHeldHistory } from './heldHistory.js';
 import { historyOfSite, readHeritageStatements, type HeritageStatements } from './heritageStatements.js';
 import { heritageReadingOf, statesPartiesOf } from './unescoHeritage.js';
-import { gadmCountriesOfAlpha2 } from './sourceCountries.js';
 import type {
   SyncProgress,
   UnescoApiRecord,
@@ -535,8 +534,6 @@ export function transformRecord(
     itemPictures: facts.picture?.itemPictures ?? [],
     readFrom: readingsOf(facts),
     metadata,
-    // The states parties the list names, as the record's view of where the site is (#2135).
-    reportedCountries: gadmCountriesOfAlpha2(statesPartiesOf(record)),
     locations,
   };
 }
@@ -567,7 +564,8 @@ async function upsertExperience(
     metadata: exp.metadata,
     readFrom: exp.readFrom,
     wikidataItems,
-    reportedCountries: exp.reportedCountries,
+    // The states parties the list names, as the record's view of where the site is (#2135).
+    reportedCountries: context.countries?.get(exp.externalId),
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
   // A preview writes nothing downstream either: lines would belong to a row
@@ -794,6 +792,8 @@ export function syncUnescoSites(
       const items = siteItems(facts, String(item.listed.id_no), item.listed.name_en);
       return items.length === 1 ? items[0] : null;
     },
+    // The states parties a listed site names, read as the registry's keys (#2135).
+    countryKeys: (item) => ('listed' in item ? statesPartiesOf(item.listed) : undefined),
     getItemName: itemName,
     getItemId: itemId,
   }, triggeredBy, options);

@@ -481,8 +481,6 @@ export interface ProcessedExperience {
   metadata: Record<string, unknown>;
   /** The item each field was read off, where the record does not hold it (`fieldEvidence.ts`, #2695). */
   readFrom?: Readonly<Record<string, WikidataReading>>;
-  /** The countries the source names, as GADM codes (`sourceCountries.ts`); absent where the run read none. */
-  reportedCountries?: readonly string[] | null;
   // Multi-location support
   locations: ParsedLocation[];
 }

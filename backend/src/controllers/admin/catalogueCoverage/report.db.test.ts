@@ -113,14 +113,15 @@ async function place(
 }
 
 /**
- * A World Heritage record naming the place's states parties as GADM's codes (ADR-0232 decision 5,
- * #2135), refused so it counts in no kind and offers the place nowhere else.
+ * A World Heritage record naming the place's states parties as rows of the registry of countries,
+ * by their keys (ADR-0232 decision 5, #2135), refused so it counts in no kind and offers the place
+ * nowhere else.
  */
-async function statesParties(id: number, codes: string[]): Promise<void> {
+async function statesParties(id: number, keys: string[]): Promise<void> {
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, reported_countries)
-     VALUES ($1, 1, 1, $2, 'refused', 'verified', $3)`,
-    [id, String(id), codes],
+     VALUES ($1, 1, 1, $2, 'refused', 'verified', (SELECT array_agg(id ORDER BY id) FROM countries WHERE key = ANY ($3::text[])))`,
+    [id, String(id), keys],
   );
 }
 
@@ -273,8 +274,8 @@ beforeAll(async () => {
   await place(PLACES.abroad, QID.abroad, AT.lon + 0.25, dig, 'admitted', 'verified');
   await place(PLACES.astride, QID.astride, AT.lon + 0.3, dig, 'admitted', 'verified');
   await place(PLACES.abroadByItem, QID.abroadByItem, AT.lon + 0.35, dig, 'admitted', 'verified');
-  await statesParties(PLACES.abroad, ['PRK']);
-  await statesParties(PLACES.astride, ['KOR', 'PRK']);
+  await statesParties(PLACES.abroad, ['KP']);
+  await statesParties(PLACES.astride, ['KR', 'KP']);
   await clearEntities();
   for (const [id, entity] of Object.entries(ENTITIES)) {
     await pool.query('INSERT INTO workbench.wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)', [id, JSON.stringify(entity)]);

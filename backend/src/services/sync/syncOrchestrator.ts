@@ -43,7 +43,7 @@ import { passOf } from './passes.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
-import { fetchItemCountries } from './sourceCountries.js';
+import { fetchItemCountries, resolveCountries, type NamedCountries } from './sourceCountries.js';
 import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
 
@@ -126,23 +126,38 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
 }
 
 /**
- * The countries each item's Wikidata item names (#2135), read through the
- * source's own door in one pass before the first item is written, as the
- * lifetimes are. A preview writes no record's view and reads none; a door that
- * does not answer leaves every record's countries as they stand.
+ * The countries each item names (#2135), as ids of the registry of countries:
+ * the keys a source names itself (`countryKeys`), or its Wikidata item's,
+ * read through the source's own door in one pass before the first item is
+ * written, as the lifetimes are. A preview writes no record's view and reads
+ * none; a door that does not answer leaves every record's countries as they
+ * stand.
  */
-async function runCountries<T>(config: SyncServiceConfig<T>, items: T[], progress: SyncProgress, dryRun: boolean): Promise<ReadonlyMap<string, readonly string[] | null>> {
-  const { countriesItem } = config;
-  if (!countriesItem || dryRun) return new Map();
+async function runCountries<T>(config: SyncServiceConfig<T>, items: T[], progress: SyncProgress, dryRun: boolean): Promise<ReadonlyMap<string, readonly number[] | null>> {
+  const { countriesItem, countryKeys } = config;
+  if ((!countriesItem && !countryKeys) || dryRun) return new Map();
+  const named = new Map<string, NamedCountries>();
+  for (const item of items) {
+    // A list that cannot be read is its own item's: that record keeps what it holds, and the run goes on.
+    try {
+      const keys = countryKeys?.(item);
+      if (keys !== undefined) named.set(config.getItemId(item), { keys });
+    } catch (error) {
+      console.error('%s Could not read the countries %s names; its record keeps what it holds:', config.logPrefix, config.getItemId(item), error);
+    }
+  }
   const asked = items.flatMap((item) => {
-    const qid = countriesItem(item);
+    const qid = countriesItem?.(item);
     return qid ? [{ key: config.getItemId(item), qid }] : [];
   });
   try {
-    progress.statusMessage = 'Reading the countries Wikidata names for each place...';
-    const sparql = await runDoorOf(config, progress);
-    const read = await fetchItemCountries(sparql, asked.map((item) => item.qid));
-    return new Map(asked.flatMap(({ key, qid }) => (read.has(qid) ? [[key, read.get(qid) ?? null] as const] : [])));
+    if (asked.length) {
+      progress.statusMessage = 'Reading the countries Wikidata names for each place...';
+      const sparql = await runDoorOf(config, progress);
+      const read = await fetchItemCountries(sparql, asked.map((item) => item.qid));
+      for (const { key, qid } of asked) if (read.has(qid)) named.set(key, { items: read.get(qid) });
+    }
+    return await resolveCountries(named, config.logPrefix);
   } catch (error) {
     console.error('%s Could not read the places\' countries; their records keep what they hold:', config.logPrefix, error);
     return new Map();

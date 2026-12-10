@@ -28,10 +28,11 @@ async function place(id: number, externalId: string, name: string, missing = fal
     `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(10, 10), 4326))`,
     [id, name],
   );
-  // The states parties the list gives, as GADM's codes on the site's World Heritage record (ADR-0232 decision 5).
+  // The states parties the list gives, as registry rows on the site's World Heritage record (ADR-0232 decision 5).
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since, reported_countries)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END, ARRAY['ATA']
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END,
+            ARRAY[(SELECT id FROM countries WHERE key = 'AQ')]
        FROM experience_sources s WHERE s.id = 1`,
     [id, externalId, missing],
   );

@@ -2,10 +2,18 @@
  * Where a place is, in words, read from its placement and never from a stored
  * field (ADR-0232 decision 5): a place's country is not stored, so a reader
  * that names where a place is composes one of these over `experience_regions`,
- * which placement writes. Until the canon brings points of view, the base-layer
- * world view (GADM) is the one reading, as `place_countries()`
- * (`db/init/09-placement.sql`) reads it.
+ * which placement writes. A country is read under a point of view
+ * (`place_countries()`, `db/init/13-countries.sql`, #2135).
  */
+
+/**
+ * The point of view a reader names when its use case names none, as an SQL
+ * expression for its id: the canon's, else GADM's. Until the canon brings
+ * points of view, the base-layer view (GADM) is the one reading (ADR-0232
+ * decision 5), and the registry holds no canon row.
+ */
+export const neutralPovSql = `coalesce((SELECT id FROM points_of_view WHERE kind = 'canon'),
+                                      (SELECT id FROM points_of_view WHERE key = 'gadm'))`;
 
 /**
  * The names of the base-layer leaf regions a place is placed in, in name order,
@@ -24,12 +32,15 @@ export function placeLeafRegionNamesSql(experience: string): string {
 }
 
 /**
- * The names of the countries a place is placed in (`place_countries()`, each
- * read by its GADM code and named after its country's division, #2135), in
- * name order, as a `text[]`; NULL where it is placed in none. What a suggestion's
- * question tells a model of where a place is: Haghpat and Sanahin "Armenia", the
- * Struve Geodetic Arc its ten. `experience` is an SQL expression for the place's id.
+ * The names of the countries a place is in under a point of view
+ * (`place_countries()`, the registry's names, #2135), in name order, as a
+ * `text[]`; NULL where it is in none. What a suggestion's question tells a
+ * model of where a place is: Haghpat and Sanahin "Armenia", the Struve Geodetic
+ * Arc its ten. `experience` is an SQL expression for the place's id, `pov` one
+ * for the point of view's, the neutral one by default.
  */
-export function placeCountryNamesSql(experience: string): string {
-  return `(SELECT array_agg(c.name ORDER BY c.name) FROM place_countries(ARRAY[${experience}]) c)`;
+export function placeCountryNamesSql(experience: string, pov: string = neutralPovSql): string {
+  return `(SELECT array_agg(DISTINCT c.name ORDER BY c.name)
+             FROM place_countries(ARRAY[${experience}], ${pov}) pc
+             JOIN countries c ON c.id = pc.country_id)`;
 }

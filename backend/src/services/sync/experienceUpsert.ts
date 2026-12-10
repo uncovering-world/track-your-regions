@@ -229,14 +229,14 @@ export interface ExperienceUpsertParams {
    */
   wikidataItems?: string[] | null;
   /**
-   * The countries the source names for the place, as GADM codes
-   * (`sourceCountries.ts`, #2135): the UNESCO run's states parties, a Wikidata
-   * run's item's `P17`. Recorded on the membership as its view every pass,
+   * The countries the source names for the place, as ids of the registry of
+   * countries (`sourceCountries.ts`, #2135): the UNESCO run's states parties, a
+   * Wikidata run's item's `P17`. Recorded on the membership as its view every pass,
    * whatever the gate holds, and never the place's country (ADR-0232 decision
    * 5); null or empty names none. Absent keeps what the membership holds, so a
    * run that read no countries clears none.
    */
-  reportedCountries?: readonly string[] | null;
+  reportedCountries?: readonly number[] | null;
 }
 
 export interface UpsertOutcome {
@@ -941,7 +941,7 @@ function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata |
 }
 
 /** The countries the run's view keeps (#2135): the source's list, or null where it names none. */
-const reportedCountriesOf = (countries: readonly string[] | null | undefined): string[] | null =>
+const reportedCountriesOf = (countries: readonly number[] | null | undefined): number[] | null =>
   (countries?.length ? [...countries] : null);
 
 async function writeUnderLock(
@@ -1150,7 +1150,7 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $13, $13, NOW(),
              $18, $19, $20, ST_SetSRID(ST_MakePoint($21, $22), 4326), $23::jsonb, $30::text, $24::text[], $31::text,
-             $32::jsonb, $34::text, $35::jsonb, $37::char(3)[]
+             $32::jsonb, $34::text, $35::jsonb, $37::smallint[]
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,

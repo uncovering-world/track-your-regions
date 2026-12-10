@@ -67,8 +67,8 @@ export function parseDelimitedField(value: unknown): string[] {
 /**
  * The states parties the dataset gives for a site (`iso_codes`), as ISO 3166-1 alpha-2 codes in
  * upper case, or null where it gives none: the list's own view of where the site is, which the
- * site's record keeps as GADM's codes (`reported_countries`, `sourceCountries.ts`, ADR-0232
- * decision 5). Seville {ES}; the Struve Geodetic Arc ten.
+ * site's record keeps as the registry's countries of those keys (`reported_countries`,
+ * `sourceCountries.ts`, ADR-0232 decision 5). Seville {ES}; the Struve Geodetic Arc ten.
  */
 export function statesPartiesOf(record: UnescoApiRecord): string[] | null {
   const codes = [...new Set(parseDelimitedField(record.iso_codes).map((code) => code.toUpperCase()))]
