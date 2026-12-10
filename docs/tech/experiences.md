@@ -5319,7 +5319,9 @@ twice. Without Jev nothing is asked. A Cancel pressed during the step stops the 
 (`askingVisitQuestions`, which `isCancellable` accepts): what was read by then is asked, and the run
 ends as it would have. The run's closing line says what it did
 (`visitQuestionsSentence`): "places with nothing to see: 34 asked of a curator, of 247 that fewer than
-two witnesses vouch for among 1011 read". The step never fails the run. Where the run's reader is the layer (`visitReadsLayer`: `OSM_READER=local`,
+two witnesses vouch for among 1011 read". Once the AI spending limit refuses a reading, Jev is
+asked about no other place, and the line says how many were left for the next run and which limit
+was reached (#2955). The step never fails the run. Where the run's reader is the layer (`visitReadsLayer`: `OSM_READER=local`,
 or unset while a fresh layer is in place, ADR-0134) the map is read from it (`localOsmReader`): on a
 fresh layer its misses are facts and nothing is asked live, on an older one the mirror is asked what
 it missed. Otherwise the map is read from the mirror, whichever live door `OSM_READER` names, a batch of
