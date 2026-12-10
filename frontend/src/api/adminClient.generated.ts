@@ -2537,7 +2537,15 @@ export const AISettingSavedValue = {
 export type AISettingSaved = typeof AISettingSavedValue;
 
 /**
- * The AI spending limits: a new OpenAI or Anthropic call is refused once today's or this month's spend reaches its limit.
+ * The spend the limits are held to, in US dollars: today's and this month's with Jev's suggestions added, which the usage log does not hold.
+ */
+export type AIUsageSummaryLimitedSpend = {
+  today: number;
+  thisMonth: number;
+};
+
+/**
+ * The AI spending limits: a new OpenAI, Anthropic or Jev call is refused once today's or this month's spend reaches its limit.
  */
 export interface AISpendingLimits {
   /**
@@ -2590,6 +2598,8 @@ export interface AIUsageSummary {
   allTime: number;
   /** The limits today's and this month's spend are held to. */
   spendingLimits: AISpendingLimits;
+  /** The spend the limits are held to, in US dollars: today's and this month's with Jev's suggestions added, which the usage log does not hold. */
+  limitedSpend: AIUsageSummaryLimitedSpend;
   /** Most recently used first. */
   byModelFeature: AIUsageByModelFeature[];
 }

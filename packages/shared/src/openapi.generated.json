@@ -19413,7 +19413,7 @@
           "month"
         ],
         "additionalProperties": false,
-        "description": "The AI spending limits: a new OpenAI or Anthropic call is refused once today's or this month's spend reaches its limit."
+        "description": "The AI spending limits: a new OpenAI, Anthropic or Jev call is refused once today's or this month's spend reaches its limit."
       },
       "AIStatus": {
         "type": "object",
@@ -19526,6 +19526,23 @@
             "description": "The limits today's and this month's spend are held to.",
             "$ref": "#/components/schemas/AISpendingLimits"
           },
+          "limitedSpend": {
+            "type": "object",
+            "properties": {
+              "today": {
+                "type": "number"
+              },
+              "thisMonth": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "today",
+              "thisMonth"
+            ],
+            "additionalProperties": false,
+            "description": "The spend the limits are held to, in US dollars: today's and this month's with Jev's suggestions added, which the usage log does not hold."
+          },
           "byModelFeature": {
             "type": "array",
             "items": {
@@ -19539,6 +19556,7 @@
           "thisMonth",
           "allTime",
           "spendingLimits",
+          "limitedSpend",
           "byModelFeature"
         ],
         "additionalProperties": false,

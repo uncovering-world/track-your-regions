@@ -37,6 +37,7 @@ import type { idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { arrivalOpenSql } from './reviewQueuePredicates.js';
 import { readVisit } from '../../services/sync/visit/readVisit.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { askedSql, newestReadingSql, onWorldHeritageListSql } from '../../services/sync/visit/visitSuggestions.js';
 
 interface PlaceRow {
@@ -99,5 +100,12 @@ export async function suggestVisit(
         : { reading: place.stored.reading, confidence: Number(place.stored.confidence) },
     };
   }
-  return { configured: true, suggestion: await readVisit(id, place.asked, STILL_ARRIVING) };
+  try {
+    return { configured: true, suggestion: await readVisit(id, place.asked, STILL_ARRIVING) };
+  } catch (error) {
+    // Past the AI spending limit (#2955) the card shows no reading, as every
+    // other Jev hint does then, and as on a deployment without Jev.
+    if (error instanceof AISpendingLimitReached) return { configured: true, suggestion: null };
+    throw error;
+  }
 }

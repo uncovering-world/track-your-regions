@@ -11,6 +11,7 @@ import { lockExperience } from '../../../db/experienceWriter.js';
 import { askJevChoice, JevAnswerRefused } from '../../jev/jevClient.js';
 import { articleLead, visitQuestion, type VisitAsked, type VisitReading } from './visitReading.js';
 import { recordVisitSuggestion, type VisitSuggestion } from './visitSuggestions.js';
+import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
 /** A reading as a card shows it and a run weighs it. */
 export interface Reading {
@@ -82,6 +83,9 @@ export async function readVisit(
     // cost, not shown, and the next ask is about the new one.
     return current ? { reading, confidence: answer.confidence } : null;
   } catch (error) {
+    // The spending limit's refusal sent nothing, and ends the asking: the
+    // caller stops (a run's pass, #2955) or shows no reading (a card).
+    if (error instanceof AISpendingLimitReached) throw error;
     // An answer the client refused was still paid for: recorded with no
     // reading, so the cost is counted and the same place is not asked again.
     if (error instanceof JevAnswerRefused) {

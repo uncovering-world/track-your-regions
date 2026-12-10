@@ -1,7 +1,8 @@
 /**
  * The AI spending limit (#2930): a ceiling per day and one per month, in US
- * dollars, on what the OpenAI and Anthropic calls cost, as `ai_usage_log`
- * holds it (`getSpendSoFar`).
+ * dollars, on what the OpenAI, Anthropic and Jev calls cost (`getLimitedSpend`):
+ * the first two as `ai_usage_log` holds them (`getSpendSoFar`), Jev's as its
+ * answers' tables do (`getJevSpendSoFar`, #2955).
  *
  * Each ceiling is an AI setting (`SPENDING_LIMIT_KEYS`), set by an admin in
  * the AI Settings page's *Spending limits* card (`setSpendingLimits`); unset
@@ -10,17 +11,17 @@
  * door each provider's SDK is called through: `chatCompletion` for OpenAI's
  * chat, the web search in `openaiShared.ts` and Claude's half of the
  * dedication pair (`leadDedicationModels.ts`). `modelCallDoors.test.ts`
- * holds every SDK call to those three files.
+ * holds every SDK call to those three files. Jev asks it once per ask
+ * (`askJevChoices`).
  *
  * The check reads what is logged, so the calls in flight when the spend
- * passes a ceiling are still answered, and paid for. Jev is not counted: its
- * calls are priced in its own tables and shown on its own card, and a whole
- * kind's run of them costs about a dollar.
+ * passes a ceiling are still answered, and paid for.
  */
 
 import { ReaderFacingError } from '../../api/readerFacingError.js';
 import { getAllSettings, writeSettings } from './aiSettingsService.js';
 import { getSpendSoFar } from './aiUsageLogger.js';
+import { getJevSpendSoFar } from '../jev/jevSpend.js';
 
 export type SpendingPeriod = 'day' | 'month';
 
@@ -85,6 +86,12 @@ export async function setSpendingLimits(limits: SpendingLimits): Promise<void> {
   });
 }
 
+/** What the limit is held to today and this month, in US dollars: every model call, and Jev's. */
+export async function getLimitedSpend(): Promise<{ today: number; thisMonth: number }> {
+  const [calls, jev] = await Promise.all([getSpendSoFar(), getJevSpendSoFar()]);
+  return { today: calls.today + jev.today, thisMonth: calls.thisMonth + jev.thisMonth };
+}
+
 /**
  * Refuses a new paid call once today's or this month's spend has reached its
  * ceiling, the month's first, since waiting for tomorrow does not lift it.
@@ -95,7 +102,7 @@ export async function setSpendingLimits(limits: SpendingLimits): Promise<void> {
 export async function assertWithinSpendingLimit(): Promise<void> {
   const limits = await getSpendingLimits();
   if (limits.day === null && limits.month === null) return;
-  const spend = await getSpendSoFar();
+  const spend = await getLimitedSpend();
   if (limits.month !== null && spend.thisMonth >= limits.month) throw new AISpendingLimitReached('month');
   if (limits.day !== null && spend.today >= limits.day) throw new AISpendingLimitReached('day');
 }

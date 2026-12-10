@@ -6,6 +6,7 @@ import type { SyncProgress } from '../types.js';
 import {
   mapOfWhatAnswered, visitQuestionsOf, visitReadsLayer, VISIT_QUESTION_SURE, type OfferedPlace, type VisitQuestionDoors,
 } from './visitQuestions.js';
+import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
 /**
  * Which offered places a run asks a curator about (#1770), on places the
@@ -117,6 +118,30 @@ describe('the places a run asks a curator about (#1770)', () => {
 
     expect(questions).toHaveLength(1);
     expect(open.read).not.toHaveBeenCalled();
+  });
+
+  it('stops asking Jev at the AI spending limit, and leaves the places not read for the next run (#2955)', async () => {
+    const open = doors({ Q856764: { reading: 'object', confidence: 0.96 } });
+    const refusal = new AISpendingLimitReached('day');
+    open.read.mockImplementation(async (asked: OfferedPlace) => {
+      if (asked.qid === 'Q856764') return { reading: 'object', confidence: 0.96 };
+      throw refusal;
+    });
+    const stored = { ...EBORACUM, stored: { reading: 'not-a-place' as const, confidence: 0.9 } };
+
+    const result = await visitQuestionsOf([stored, VENUS, CLOUD_GATE, SAQQARA], open);
+
+    // Eboracum's reading was stored and the Venus was read before the refusal:
+    // both are asked. Cloud Gate and Saqqara were refused, so they are unread.
+    expect(result.questions.map((q) => q.place.name)).toEqual(['Eboracum', 'Venus of Tan-Tan']);
+    expect(result).toMatchObject({ short: 2, unread: 0, limited: { notRead: 2, period: 'day' } });
+  });
+
+  it('lets any other failure of a read through', async () => {
+    const open = doors({});
+    open.read.mockRejectedValue(new Error('Jev answered 500'));
+
+    await expect(visitQuestionsOf([VENUS], open)).rejects.toThrow('Jev answered 500');
   });
 });
 

@@ -24,7 +24,7 @@ import type {
 } from '../../types/index.js';
 import { featureDefaultSettings, getAllSettings, updateSetting } from '../../services/ai/aiSettingsService.js';
 import { getUsageSummary } from '../../services/ai/aiUsageLogger.js';
-import { getSpendingLimits, setSpendingLimits } from '../../services/ai/spendingLimit.js';
+import { getLimitedSpend, getSpendingLimits, setSpendingLimits } from '../../services/ai/spendingLimit.js';
 import { getAllPricing, updatePricingFromRemote } from '../../services/ai/pricingService.js';
 import { getAllRules, addRule, deleteRule, updateRuleText, deleteRules, PREDEFINED_RULES } from '../../services/ai/learnedRulesService.js';
 import { reviewRules } from '../../services/ai/ruleReviewService.js';
@@ -48,8 +48,8 @@ export async function updateAISetting(
 
 /** What the AI features have cost, with the spending limits the spend is held to (#2930). */
 export async function getAIUsage(): Promise<AIUsageSummary> {
-  const [summary, spendingLimits] = await Promise.all([getUsageSummary(), getSpendingLimits()]);
-  return { ...summary, spendingLimits };
+  const [summary, spendingLimits, limitedSpend] = await Promise.all([getUsageSummary(), getSpendingLimits(), getLimitedSpend()]);
+  return { ...summary, spendingLimits, limitedSpend };
 }
 
 /** Set or clear both AI spending limits, and answer them as they now stand. */

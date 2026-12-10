@@ -23,6 +23,15 @@ describe("the run's closing line on places with nothing to see (#1770)", () => {
       + '200 left for the next run as OpenStreetMap or Wikipedia did not answer');
   });
 
+  it('says how many places the AI spending limit left for the next run (#2955)', () => {
+    expect(visitQuestionsSentence({ read: 935, short: 40, asked: 3, limited: { notRead: 120, period: 'day' } }))
+      .toBe('; places with nothing to see: 3 asked of a curator, of 40 that fewer than two witnesses vouch for among 935 read, '
+        + "120 left for the next run as today's AI spending limit was reached");
+    expect(visitQuestionsSentence({ read: 0, short: 0, asked: 0, limited: { notRead: 160, period: 'month' } }))
+      .toBe('; places with nothing to see: 0 asked of a curator, of 0 that fewer than two witnesses vouch for among 0 read, '
+        + "160 left for the next run as this month's AI spending limit was reached");
+  });
+
   it('says the asking failed, whatever failed, without naming a source', () => {
     expect(visitQuestionsSentence({ read: 0, short: 0, asked: 0, failed: true }))
       .toBe('; places with nothing to see: not asked, the step failed (see the backend log) — the next run asks');

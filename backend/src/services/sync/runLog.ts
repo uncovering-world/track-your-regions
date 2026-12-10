@@ -206,10 +206,12 @@ export function pinsSentence(pins: PinTally | undefined, dryRun = false): string
 export function visitQuestionsSentence(tally: VisitQuestionTally | undefined, dryRun = false): string {
   if (tally?.failed) return '; places with nothing to see: not asked, the step failed (see the backend log) — the next run asks';
   if (tally?.stopped && tally.read === 0) return '; places with nothing to see: stopped by Cancel before any was read';
-  if (!tally || (tally.read === 0 && !tally.unread)) return '';
+  const limit = tally?.limited && `${tally.limited.period === 'day' ? 'today' : 'this month'}'s AI spending limit was reached`;
+  if (!tally || (tally.read === 0 && !tally.unread && !tally.limited)) return '';
   return `; places with nothing to see: ${tally.asked} ${dryRun ? 'would be asked' : 'asked'} of a curator, `
     + `of ${tally.short} that fewer than two witnesses vouch for among ${tally.read} read`
     + (tally.unread ? `, ${tally.unread} left for the next run as OpenStreetMap or Wikipedia did not answer` : '')
+    + (tally.limited ? `, ${tally.limited.notRead} left for the next run as ${limit}` : '')
     + (tally.stopped ? ', stopped by Cancel' : '');
 }
 

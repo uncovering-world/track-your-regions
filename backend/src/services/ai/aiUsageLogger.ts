@@ -51,7 +51,7 @@ export async function getSpendSoFar(): Promise<{ today: number; thisMonth: numbe
 }
 
 /** Get usage summary for the admin dashboard. */
-export async function getUsageSummary(): Promise<Omit<AIUsageSummary, 'spendingLimits'>> {
+export async function getUsageSummary(): Promise<Omit<AIUsageSummary, 'spendingLimits' | 'limitedSpend'>> {
   const [totals, grouped] = await Promise.all([
     pool.query(`
       SELECT

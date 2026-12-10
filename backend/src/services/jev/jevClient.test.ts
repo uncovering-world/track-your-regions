@@ -1,9 +1,14 @@
 /**
  * The Jev client (#1260): asks nothing without a key, sends one `choice` with
- * the outbound User-Agent, and takes an answer only among the options it gave.
+ * the outbound User-Agent, and takes an answer only among the options it gave;
+ * past the AI spending limit it sends nothing (#2955).
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('../ai/spendingLimit.js', () => ({ assertWithinSpendingLimit: vi.fn(async () => undefined) }));
+
+import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 import { askJevChoice, jevConfigured, JevAnswerRefused } from './jevClient.js';
 import { userAgent } from '../../config/userAgent.js';
 
@@ -33,6 +38,13 @@ describe('the Jev client', () => {
     vi.stubEnv('JEV_API_KEY', '');
     expect(jevConfigured()).toBe(false);
     await expect(askJevChoice(QUESTION)).rejects.toThrow('not configured');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('sends nothing once the AI spending limit refuses', async () => {
+    const refusal = new Error('This month’s AI spending limit is reached.');
+    vi.mocked(assertWithinSpendingLimit).mockRejectedValueOnce(refusal);
+    await expect(askJevChoice(QUESTION)).rejects.toBe(refusal);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
