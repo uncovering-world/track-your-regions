@@ -151,6 +151,10 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // from that answer, green like the other take-backs: it is asked again.
   series_question_answered: { label: 'One place or a group answered', color: BLUE },
   series_question_taken_back: { label: 'Answer taken back', color: GREEN },
+  // A curator's countries of a place by a border (#2135), and the way back,
+  // which hands it to placement and the queue again.
+  countries_answered: { label: 'Countries answered', color: BLUE },
+  countries_taken_back: { label: 'Countries taken back', color: GREEN },
   closure_changed: { label: 'Closure changed', color: BLUE },
   season_changed: { label: 'Season changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
@@ -604,6 +608,8 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   time_proposal_answered: d => formatTimeProposalAnswered(d),
   series_question_answered: d => formatSeriesAnswered(d),
   series_question_taken_back: d => formatSeriesTakenBack(d),
+  countries_answered: d => formatCountriesAnswered(d),
+  countries_taken_back: d => formatCountriesTakenBack(d),
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   kept_out: d => formatKeptOut(d),
@@ -811,6 +817,26 @@ function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   if (d.answer !== 'series') return null;
   const members = namesIn(d.members);
   return members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+}
+
+/** A list of names the details carry, as strings. */
+function wordsIn(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((name): name is string => typeof name === 'string') : [];
+}
+
+/** "Italy, Switzerland"; "Israel, in HaZafon"; with the curator's note where they wrote one. */
+function formatCountriesAnswered(d: Record<string, unknown>): string | null {
+  const countries = wordsIn(d.countries);
+  if (countries.length === 0) return null;
+  const regions = wordsIn(d.regions);
+  const said = regions.length > 0 ? `${countries.join(', ')}, in ${regions.join(', ')}` : countries.join(', ');
+  return d.note ? `${said} — “${d.note}”` : said;
+}
+
+/** "Israel, taken back: asked again". */
+function formatCountriesTakenBack(d: Record<string, unknown>): string | null {
+  const countries = wordsIn(d.countries);
+  return countries.length > 0 ? `${countries.join(', ')}, taken back: asked again` : null;
 }
 
 const SERIES_ANSWER_WORDS: Record<string, string> = { series: 'A group of places', not_series: 'One place' };
@@ -1060,6 +1086,20 @@ export function takeableSeriesAnswer(
   // A place folded into this one has a question of its own: its acts say nothing of this one's.
   return !log.some(other => other.id > entry.id && other.folded_id === entry.folded_id
     && (other.action === 'series_question_answered' || other.action === 'series_question_taken_back'));
+}
+
+/**
+ * Whether a `countries_answered` row can still be taken back (#2135): no later
+ * answer or take-back of the place's countries, which is then the one to read.
+ * Whether it may run now is the server's answer.
+ */
+export function takeableCountries(
+  entry: { id: number; action: string; folded_id: number | null },
+  log: readonly { id: number; action: string; folded_id: number | null }[],
+): boolean {
+  if (entry.action !== 'countries_answered') return false;
+  return !log.some(other => other.id > entry.id && other.folded_id === entry.folded_id
+    && (other.action === 'countries_answered' || other.action === 'countries_taken_back'));
 }
 
 /** Whether a history row is the catalogue's own merge of two places sharing a Wikidata item (ADR-0086). */

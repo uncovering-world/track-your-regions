@@ -5070,6 +5070,8 @@ export const CurationLogEntryAction = {
   admission_changed: 'admission_changed',
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
+  countries_answered: 'countries_answered',
+  countries_taken_back: 'countries_taken_back',
 } as const;
 
 /**
@@ -5408,6 +5410,7 @@ export const ReviewQueueItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-countries': 'border-countries',
 } as const;
 
 /**
@@ -5579,6 +5582,9 @@ export const ReviewQueueItemAnswerReasonCode = {
   'never-closed': 'never-closed',
   'no-longer-seasonal': 'no-longer-seasonal',
   'never-seasonal': 'never-seasonal',
+  'source-says-so': 'source-says-so',
+  'official-map': 'official-map',
+  'been-there': 'been-there',
   other: 'other',
 } as const;
 
@@ -7150,6 +7156,148 @@ export interface SeriesQuestion {
 }
 
 /**
+ * named: a source names a country its pin is not in.
+ */
+export type BorderQuestionReason = typeof BorderQuestionReason[keyof typeof BorderQuestionReason];
+
+
+export const BorderQuestionReason = {
+  named: 'named',
+} as const;
+
+export type BorderQuestionSourcesItemScheme = typeof BorderQuestionSourcesItemScheme[keyof typeof BorderQuestionSourcesItemScheme];
+
+
+export const BorderQuestionSourcesItemScheme = {
+  'whc-site': 'whc-site',
+  'whc-component': 'whc-component',
+  wikidata: 'wikidata',
+  'wikidata-statement': 'wikidata-statement',
+  curator: 'curator',
+} as const;
+
+/**
+ * A country of the registry.
+ */
+export type BorderQuestionSourcesItemCountriesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type BorderQuestionSourcesItem = {
+  scheme: BorderQuestionSourcesItemScheme;
+  /** The id the source knows the place by: "1090", "Q1346856". */
+  externalId: string;
+  countries: BorderQuestionSourcesItemCountriesItem[];
+};
+
+export type BorderQuestionPinCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * The leaf its pin is in.
+ */
+export type BorderQuestionPin = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  country: BorderQuestionPinCountry;
+} | null;
+
+export type BorderQuestionNowItemCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea).
+ */
+export type BorderQuestionNowItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  country: BorderQuestionNowItemCountry;
+};
+
+/**
+ * A country of the registry.
+ */
+export type BorderQuestionChoicesItemCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type BorderQuestionChoicesItemLeavesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  metres: number;
+};
+
+export type BorderQuestionChoicesItem = {
+  /** A country of the registry. */
+  country: BorderQuestionChoicesItemCountry;
+  /** Its pin's own leaf is in this country, and keeps it there. */
+  pinned: boolean;
+  /** The leaves it would stand in, nearest first: those within 25 km of its pin, else the nearest. */
+  leaves: BorderQuestionChoicesItemLeavesItem[];
+};
+
+/**
+ * A place whose country placement leaves to a curator (#2135).
+ */
+export interface BorderQuestion {
+  /** named: a source names a country its pin is not in. */
+  reason: BorderQuestionReason;
+  /**
+     * When placement first asked it as it stands.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  askedAt: string;
+  /**
+     * The world view whose leaves the card names.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  worldViewId: number;
+  /** Each source record that names countries, once per record read. */
+  sources: BorderQuestionSourcesItem[];
+  /** The leaf its pin is in. */
+  pin: BorderQuestionPin;
+  /** The leaves it counts in now, until a curator answers. */
+  now: BorderQuestionNowItem[];
+  /** The countries a curator may answer, in the order the card offers them. */
+  choices: BorderQuestionChoicesItem[];
+}
+
+/**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
 export interface CardCrowding {
@@ -7411,6 +7559,8 @@ export interface ReviewQueueItem {
   hand_placement?: HandPlacement | null;
   /** `series-questions` items only (#2126): one card per place asked. */
   series_question?: SeriesQuestion | null;
+  /** `border-countries` items only (#2135): one card per place asked. */
+  border_question?: BorderQuestion | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -7439,6 +7589,7 @@ export const QueueKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-countries': 'border-countries',
 } as const;
 
 /**
@@ -7491,6 +7642,7 @@ export const QueueFacetsKindItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-countries': 'border-countries',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -7626,6 +7778,8 @@ export interface ReviewQueue {
   handPlacements: ReviewQueueItem[];
   /** Places the series check asks about: one place, or a group of places (#2126). */
   seriesQuestions: ReviewQueueItem[];
+  /** Places whose country placement leaves to a curator: a source names a country its pin is not in (#2135). */
+  borderCountries: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -7753,6 +7907,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-countries': 'border-countries',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -9262,6 +9417,9 @@ export const PlaceKindStandingAnswerReasonCode = {
   'never-closed': 'never-closed',
   'no-longer-seasonal': 'no-longer-seasonal',
   'never-seasonal': 'never-seasonal',
+  'source-says-so': 'source-says-so',
+  'official-map': 'official-map',
+  'been-there': 'been-there',
   other: 'other',
 } as const;
 
@@ -10873,6 +11031,97 @@ export interface SeriesAnswerTakenBack {
   withdrawn: number;
   /** The shape the answer pinned was taken back, so the place stands as its sources say. */
   shapeRestored: boolean;
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
+}
+
+/**
+ * How the curator knows.
+ */
+export type BorderCountriesBodyReasonCode = typeof BorderCountriesBodyReasonCode[keyof typeof BorderCountriesBodyReasonCode];
+
+
+export const BorderCountriesBodyReasonCode = {
+  'source-says-so': 'source-says-so',
+  'official-map': 'official-map',
+  'been-there': 'been-there',
+  other: 'other',
+} as const;
+
+export interface BorderCountriesBody {
+  /**
+     * The countries of the registry it is in, among those its card offered.
+     * @minItems 1
+     * @maxItems 8
+     * @items.maximum 32767
+     * @items.exclusiveMinimum 0
+     */
+  countryIds: number[];
+  /**
+     * For a country chosen with several leaves within 25 km of its pin: the leaf it stands in, one per country.
+     * @maxItems 8
+     * @items.maximum 2147483647
+     * @items.exclusiveMinimum 0
+     */
+  regionIds?: number[];
+  /** How the curator knows. */
+  reasonCode: BorderCountriesBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+}
+
+/**
+ * A border place's countries stated by a curator.
+ */
+export interface BorderCountriesAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /**
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  countryIds: number[];
+  /**
+     * The leaves chosen among a country's several.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  regionIds: number[];
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
+}
+
+export interface BorderCountriesTakeBackBody {
+  /**
+     * The `countries_answered` history row the take-back was offered on.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  answerLogId: number;
+}
+
+/**
+ * A curator's countries taken back: placement asks again.
+ */
+export interface BorderCountriesTakenBack {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
   /** Set when the publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -19152,6 +19401,86 @@ return apiFetch<SeriesAnswerTakenBack>(getPostExperiencesByIdSeriesQuestionTakeB
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(seriesTakeBackBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdBorderCountriesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/border-countries`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary State the countries a place on a border is in, and the region where a country has several near it
+ */
+export const postExperiencesByIdBorderCountries = async (id: number,
+    borderCountriesBody: BorderCountriesBody, options?: Parameters<typeof apiFetch>[1]): Promise<BorderCountriesAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<BorderCountriesAnswered>(getPostExperiencesByIdBorderCountriesUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(borderCountriesBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdBorderCountriesTakeBackUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/border-countries/take-back`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Take back the countries a curator stated for a place, which placement asks again
+ */
+export const postExperiencesByIdBorderCountriesTakeBack = async (id: number,
+    borderCountriesTakeBackBody: BorderCountriesTakeBackBody, options?: Parameters<typeof apiFetch>[1]): Promise<BorderCountriesTakenBack> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<BorderCountriesTakenBack>(getPostExperiencesByIdBorderCountriesTakeBackUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(borderCountriesTakeBackBody)
   }
 );}
 
