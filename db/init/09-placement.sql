@@ -7,7 +7,7 @@
 -- (backend/src/services/sync/regionAssignmentService.ts) writes where each place's ground lies
 -- (experience_shape_regions); refresh_place_regions() writes each place's rows from those, reading
 -- no geometry, so it runs inside a curator's transaction. A place's country is read from the same
--- rows (place_countries()) and is no stored fact.
+-- rows under a point of view (place_countries(), 13-countries.sql) and is no stored fact.
 
 -- The regions a place is in, one row per region, its parts' regions included (ADR-0197): the
 -- automatic rows refresh_place_regions() writes from experience_shape_regions, and a curator's manual
@@ -642,56 +642,16 @@ CREATE TRIGGER trg_place_regions_record_delete
   REFERENCING OLD TABLE AS old_records
   FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_old_records();
 
--- The countries a source names on its record of a place, as GADM's country codes (GID_0, ISO 3166-1
--- alpha-3 where ISO lists the country, GADM's own XKO for Kosovo), the codes the base layer's
--- divisions carry (administrative_divisions.gadm_country), so the two join with no registry between
--- them (ADR-0225 decision 14). The source's view of the place, written whole by its run every pass
--- (services/sync/experienceUpsert.ts): the UNESCO run its states parties, Victoria Falls {ZMB, ZWE};
--- a Wikidata kind's run the countries its item names (P17 at its best rank, with no end time and not
--- disputed, services/sync/sourceCountries.ts), Trajan's Bridge {ROU, SRB}. NULL where the source
--- names none or the run has not read it. Never the place's country, which is read from its placement
--- (place_countries() below, ADR-0232 decision 5).
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_countries char(3)[];
+-- The countries a source names on its record of a place, as rows of the registry (countries.id,
+-- db/init/13-countries.sql), as a source's country statement names one (ADR-0225 decision 14). The
+-- source's view of the place, written whole by its run every pass (services/sync/experienceUpsert.ts),
+-- each country resolved at the outside border by its key or its Wikidata item
+-- (services/sync/sourceCountries.ts): the UNESCO run its states parties, Victoria Falls Zambia and
+-- Zimbabwe; a Wikidata kind's run the countries its item names (P17 at its best rank, with no end time
+-- and not disputed), Trajan's Bridge Romania and Serbia. What the registry lacks is kept out, and the
+-- run says so. NULL where the source names none or the run has not read it. Never the place's
+-- country, which is read from its placement (place_countries(), 13-countries.sql, ADR-0232 decision 5).
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_countries smallint[];
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_reported_countries_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_reported_countries_check
-    CHECK (reported_countries IS NULL OR (cardinality(reported_countries) > 0
-        AND array_to_string(reported_countries, ',') ~ '^[A-Z0-9]{3}(,[A-Z0-9]{3})*$'));
-
--- Class (e): the countries a place is in, read from where it is placed (ADR-0232 decision 5): the
--- GADM country codes of the divisions behind the deepest base-layer regions that hold a row of the
--- place, each named after its country's division, the highest that carries the code (the loader
--- writes it from the country down, never on a continent, and a state's code never on the territory
--- it holds). The deepest only, since placement holds the regions above as well: Mont Orgueil reads
--- Jersey, never the United Kingdom above it too. Until the canon brings points of view, GADM's is
--- the one reading: the chapel on the Iranian bank of the Aras reads Iran, the Struve Geodetic Arc
--- its ten countries through its stations, the Sydney Tower Australia, whose states the view sets
--- straight under its continent, and a country GADM files under two continents (Turkey, Azerbaijan)
--- once. A unit GADM files as a country with none behind it reads as itself: old Baku's Maiden Tower
--- lies in GADM's Caspian Sea (#2938). A source's own list stays on its record (reported_countries).
--- A reader that needs a country composes this in its own statement.
-CREATE OR REPLACE FUNCTION place_countries(places integer[])
-RETURNS TABLE (experience_id integer, country char(3), name text)
-LANGUAGE sql STABLE AS $$
-  WITH RECURSIVE held AS (
-    SELECT DISTINCT er.experience_id, d.id, d.parent_id, d.gadm_country, d.name
-      FROM experience_regions er
-      JOIN regions r ON r.id = er.region_id
-      JOIN world_views w ON w.id = r.world_view_id AND w.source_type = 'base_layer'
-      JOIN region_members rm ON rm.region_id = r.id
-      JOIN administrative_divisions d ON d.id = rm.division_id AND d.gadm_country IS NOT NULL
-     WHERE er.experience_id = ANY(places)
-       AND NOT EXISTS (SELECT 1 FROM experience_regions below
-                         JOIN regions c ON c.id = below.region_id AND c.parent_region_id = r.id
-                        WHERE below.experience_id = er.experience_id)
-    UNION
-    SELECT held.experience_id, up.id, up.parent_id, up.gadm_country, up.name
-      FROM held
-      JOIN administrative_divisions up ON up.id = held.parent_id AND up.gadm_country = held.gadm_country
-  )
-  SELECT held.experience_id, held.gadm_country, min(held.name)::text
-    FROM held
-    LEFT JOIN administrative_divisions above ON above.id = held.parent_id
-   WHERE above.gadm_country IS DISTINCT FROM held.gadm_country
-   GROUP BY held.experience_id, held.gadm_country
-$$;
-COMMENT ON FUNCTION place_countries(integer[]) IS 'The countries these places are in, by the GADM country code of the divisions behind the base-layer world view''s regions they are placed in, each named after the highest division carrying it, until the canon brings points of view (ADR-0232 decision 5).';
+    CHECK (reported_countries IS NULL OR (cardinality(reported_countries) > 0 AND array_position(reported_countries, NULL) IS NULL));

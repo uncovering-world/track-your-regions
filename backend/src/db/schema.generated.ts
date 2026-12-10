@@ -41,7 +41,6 @@ export interface AdministrativeDivisionsRow {
   geom_overview_3857: string | null;
   geom_simplified_coarse_3857: string | null;
   geom_simplified_medium_3857: string | null;
-  gadm_country: string | null;
 }
 
 /** The table `ai_learned_rules`. */
@@ -72,6 +71,24 @@ export interface AiUsageLogRow {
   total_cost: string | null;
   duration_ms: number | null;
   created_at: Date | null;
+}
+
+/** The table `attributions`. */
+export interface AttributionsRow {
+  pov_id: number;
+  region_id: number;
+  country_id: number | null;
+  no_country_basis: string | null;
+}
+
+/** The table `countries`. */
+export interface CountriesRow {
+  id: number;
+  key: string;
+  iso_code: string | null;
+  item: string | null;
+  name: string;
+  kind: string;
 }
 
 /** The table `coverage_calibration_entries`. */
@@ -1182,6 +1199,15 @@ export interface PlaceVenuesRow {
   measured_at: Date;
 }
 
+/** The table `points_of_view`. */
+export interface PointsOfViewRow {
+  id: number;
+  key: string;
+  kind: string;
+  party_country_id: number | null;
+  source: string;
+}
+
 /** The table `readership_month_files`. */
 export interface ReadershipMonthFilesRow {
   month: Date;
@@ -1628,7 +1654,7 @@ export interface SourceRecordsRow {
   admission_question_evidence: unknown | null;
   gone: boolean;
   reported_makers: unknown | null;
-  reported_countries: string[] | null;
+  reported_countries: number[] | null;
 }
 
 /** The table `treasures`. */
@@ -1920,6 +1946,8 @@ export const RELATION_SCHEMAS = {
   ai_learned_rules: "workbench",
   ai_settings: "workbench",
   ai_usage_log: "workbench",
+  attributions: "public",
+  countries: "public",
   coverage_calibration_entries: "workbench",
   coverage_calibration_entry_sources: "workbench",
   coverage_calibration_sources: "workbench",
@@ -2000,6 +2028,7 @@ export const RELATION_SCHEMAS = {
   place_periods: "public",
   place_seasons: "public",
   place_venues: "public",
+  points_of_view: "public",
   readership_month_files: "workbench",
   readership_months: "workbench",
   readership_staging: "workbench",
@@ -2065,7 +2094,6 @@ export const RELATION_SCHEMAS = {
 export const COLUMN_WIDTHS = {
   administrative_divisions: {
     name: 255,
-    gadm_country: 3,
   },
   ai_learned_rules: {
     feature: 100,
@@ -2076,6 +2104,15 @@ export const COLUMN_WIDTHS = {
   ai_usage_log: {
     feature: 100,
     model: 100,
+  },
+  attributions: {
+    no_country_basis: 15,
+  },
+  countries: {
+    key: 60,
+    iso_code: 2,
+    item: 20,
+    kind: 16,
   },
   coverage_calibration_entries: {
     kind_slug: 80,
@@ -2370,6 +2407,10 @@ export const COLUMN_WIDTHS = {
     until_property: 12,
     ending: 12,
   },
+  points_of_view: {
+    key: 60,
+    kind: 8,
+  },
   record_danger_periods: {
     from_span: 10,
     from_property: 12,
@@ -2465,7 +2506,6 @@ export const COLUMN_WIDTHS = {
     admission_code: 40,
     admission_pin_code: 40,
     admission_question_code: 40,
-    reported_countries: 3,
   },
   treasures: {
     external_id: 255,
@@ -2511,6 +2551,12 @@ export const COLUMN_WIDTHS = {
  * reads it from here (`CheckValue`) rather than restating it.
  */
 export const CHECK_VALUES = {
+  attributions: {
+    no_country_basis: ["unclaimed", "own_regime", "several_holders"],
+  },
+  countries: {
+    kind: ["iso_entry", "de_facto_state", "historical_state"],
+  },
   coverage_expectations: {
     type: ["place", "work", "food", "drink", "event", "route", "activity", "title", "person", "species", "object", "sound"],
   },
@@ -2693,6 +2739,9 @@ export const CHECK_VALUES = {
     from_span: ["decade", "century", "millennium"],
     says: ["stood", "used", "closed", "held"],
     until_span: ["decade", "century", "millennium"],
+  },
+  points_of_view: {
+    kind: ["canon", "party", "provider"],
   },
   record_danger_periods: {
     from_span: ["decade", "century", "millennium"],
