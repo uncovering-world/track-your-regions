@@ -36,6 +36,8 @@ import {
   type AIModelOption,
 } from '../../api/admin/ai';
 import { queryKeys } from '../../api/queryKeys';
+import { AISpendingLimitsCard } from './AISpendingLimitsCard';
+import { formatCost } from './aiCost';
 import { JevUsageCard } from './JevUsageCard';
 
 const FEATURE_LABELS: Record<string, { label: string; description: string }> = {
@@ -63,6 +65,7 @@ const RAW_FEATURE_LABELS: Record<string, string> = {
   vision_match: 'Vision Match',
   cv_cluster_match: 'CV Cluster Match',
   lead_dedication: 'Dedication from a lead',
+  geocode: 'AI Geocode',
 };
 
 const FEATURE_KEYS = Object.keys(FEATURE_LABELS);
@@ -86,12 +89,6 @@ const SESSION_ESTIMATES: Record<string, { inputTokens: number; outputTokens: num
   'model.cv_cluster_match': { inputTokens: 4_000, outputTokens: 500, session: 'Single cluster-to-region match', description: '1 call per CV match: division names per cluster → region name mapping' },
   'model.lead_dedication': { inputTokens: 130_000, outputTokens: 130_000, session: 'First sync of Public art and Monuments & memorials', description: 'About 160 leads. Later syncs ask only about changed articles.' },
 };
-
-function formatCost(cost: number): string {
-  if (cost < 0.01) return `$${cost.toFixed(4)}`;
-  if (cost < 1) return `$${cost.toFixed(3)}`;
-  return `$${cost.toFixed(2)}`;
-}
 
 function formatTokens(tokens: number): string {
   if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(1)}M`;
@@ -280,6 +277,8 @@ export function AISettingsPanel() {
           </Select>
         </CardContent>
       </Card>
+
+      <AISpendingLimitsCard />
 
       {/* Card 2: Usage Dashboard — aggregated by model+feature */}
       <Card sx={{ mb: 3 }}>

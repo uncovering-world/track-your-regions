@@ -236,7 +236,7 @@ export function AIAssistTab({
           sx={{ mb: 2 }}
           icon={<span style={{ fontSize: '1.5rem' }}>🐹</span>}
         >
-          <AlertTitle>AI Credits Exhausted</AlertTitle>
+          <AlertTitle>AI calls are stopped</AlertTitle>
           {quotaError}
         </Alert>
       )}

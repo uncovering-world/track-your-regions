@@ -211,7 +211,7 @@ export function AIDivisionList({
                 <Box sx={{ display: 'flex', gap: 0.5 }}>
                   {/* Ask AI button */}
                   {isUnassigned && !suggestionData?.suggestion && (
-                    <Tooltip title={quotaError ? "AI credits exhausted" : "Ask AI for suggestion"}>
+                    <Tooltip title={quotaError ? "AI calls are stopped" : "Ask AI for suggestion"}>
                       <span>
                         <IconButton aria-label="Ask AI for a suggestion"
                           size="small"
