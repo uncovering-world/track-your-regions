@@ -9,8 +9,11 @@
  * 2. Search: moderate limits on search/geocode endpoints (30 req/min)
  * 3. Public read: generous limits for UI-serving read endpoints (60 req/min)
  * 4. Authenticated user: per-IP limits for logged-in user actions (60 req/min)
- * 5. Admin/curator: exempt — protected by requireAuth + requireAdmin/requireCurator
+ * 5. Admin/curator: exempt — protected by requireAuth + requireAdmin/requireCurator,
+ *    except the named routes whose repeat costs more than the request, and every
+ *    route that asks a paid model (20 req/min, a budget of its own)
  */
+import type { RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 
 /**
@@ -186,3 +189,45 @@ export const expensiveAdminLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many requests for this operation, please try again later' },
 });
+
+// =============================================================================
+// Paid Model Call Rate Limiter
+// =============================================================================
+
+/**
+ * Every route whose request asks a paid language model (#2929): the curator's
+ * AI geocode, the world-view editor's group suggestions, and the admin's
+ * import, extraction and review calls. Each request spends on the
+ * deployment's key, so a repeat costs money whoever sends it.
+ *
+ * A bucket of its own rather than `expensiveAdminLimiter`'s: that one's five a
+ * minute is sized for a single long, destructive operation, and a person asking
+ * a model about one division, region or interview question after another sends
+ * more than five in ordinary work; sharing it would also let a re-match or a
+ * dump build spend the budget of a model call, and the reverse. Twenty a minute
+ * is above a person reading each answer, which takes seconds to arrive, and
+ * holds a runaway client to 1,200 calls an hour.
+ */
+export const modelCallLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many AI requests, please try again later' },
+});
+
+/** The extraction answer's actions that ask the interview model. */
+const EXTRACTION_ACTIONS_THAT_ASK: ReadonlySet<unknown> = new Set(['answer', 'delete_rule']);
+
+/**
+ * `POST /api/admin/wv-extract/answer`: the model-call budget for the actions
+ * that ask the interview model, and none for the rest. Accepting or skipping a
+ * question, or saving or discarding a proposed rule, asks no model, so a run
+ * of quick presses neither meets a refusal nor spends the budget the other
+ * model routes share. The body is parsed before any route's middleware.
+ */
+export const extractionAnswerLimiter: RequestHandler = (req, res, next) => {
+  const action: unknown = (req.body as { action?: unknown } | undefined)?.action;
+  if (EXTRACTION_ACTIONS_THAT_ASK.has(action)) return modelCallLimiter(req, res, next);
+  next();
+};

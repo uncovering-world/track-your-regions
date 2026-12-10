@@ -12,7 +12,7 @@ import { ArticlePoint, ImageSuggestion, PlaceAtPoint, PlaceSearch } from '../api
 import { searchPlaces, suggestImage } from '../controllers/geocodeController.js';
 import { articlePoint, placeAtPoint } from '../controllers/pointReferenceController.js';
 import { geocodeWithAI } from '../controllers/aiController.js';
-import { authenticatedLimiter, searchLimiter } from '../middleware/rateLimiter.js';
+import { authenticatedLimiter, modelCallLimiter, searchLimiter } from '../middleware/rateLimiter.js';
 import {
   geocodeSearchQuerySchema, suggestImageQuerySchema, aiGeocodeBodySchema, idParamSchema, placeAtPointQuerySchema,
 } from '../types/index.js';
@@ -46,7 +46,7 @@ export const geocodeRoutes = [
     handler: articlePoint,
   }),
   defineRoute({
-    method: 'post', path: '/ai', access: 'curator', cache: 'no-store',
+    method: 'post', path: '/ai', access: 'curator', cache: 'no-store', limiter: modelCallLimiter,
     summary: 'Locate a place from a free-text description with an AI model, with a confidence',
     body: aiGeocodeBodySchema,
     response: AIGeocodeResult,

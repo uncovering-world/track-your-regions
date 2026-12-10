@@ -6,7 +6,7 @@
  */
 
 import { defineRoute } from '../api/route.js';
-import { expensiveAdminLimiter } from '../middleware/rateLimiter.js';
+import { expensiveAdminLimiter, extractionAnswerLimiter, modelCallLimiter } from '../middleware/rateLimiter.js';
 import {
   baseLayerImportBodySchema, childrenCoverageQuerySchema, divisionIdBodySchema, worldViewIdParamSchema,
   worldViewRegionIdParamSchema, wvExtractAnswerSchema, wvExtractStartSchema,
@@ -98,7 +98,7 @@ export const adminImportRoutes = [
   // ===========================================================================
   // Start extraction from Wikivoyage
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-extract/start',
+    ...ADMIN, method: 'post', path: '/wv-extract/start', limiter: modelCallLimiter,
     summary: "Start extracting the region tree of a world view from English Wikivoyage's kept copy in the background (409 while none is kept)",
     body: wvExtractStartSchema,
     response: ExtractionStarted,
@@ -120,7 +120,7 @@ export const adminImportRoutes = [
   }),
   // Answer a pending AI question during extraction
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-extract/answer',
+    ...ADMIN, method: 'post', path: '/wv-extract/answer', limiter: extractionAnswerLimiter,
     summary: 'Answer, accept or skip a question the extraction raised, or delete a learned rule',
     body: wvExtractAnswerSchema,
     response: ExtractionAnswer,
@@ -283,7 +283,7 @@ export const adminImportRoutes = [
   }),
   // AI vision-based division matching
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/vision-match',
+    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/vision-match', limiter: modelCallLimiter,
     summary: 'Ask a vision model which candidate divisions the map image of a region shows',
     params: worldViewIdParamSchema,
     body: wvImportVisionMatchSchema,
@@ -301,7 +301,7 @@ export const adminImportRoutes = [
   }),
   // AI-assisted re-matching
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-match',
+    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-match', limiter: modelCallLimiter,
     summary: 'Start AI matching of every unresolved leaf region in a world view',
     params: worldViewIdParamSchema,
     response: AIMatchStarted,
@@ -362,7 +362,7 @@ export const adminImportRoutes = [
     handler: resetMatch,
   }),
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-match-one',
+    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-match-one', limiter: modelCallLimiter,
     summary: 'Ask a model to suggest a better division match for one region',
     params: worldViewIdParamSchema,
     body: wvImportRegionIdSchema,
@@ -601,7 +601,7 @@ export const adminImportRoutes = [
   }),
   // AI suggest children for a region (Wikivoyage page + AI analysis)
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-suggest-children',
+    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-suggest-children', limiter: modelCallLimiter,
     summary: 'Ask a model to review the children of a region against its Wikivoyage page',
     params: worldViewIdParamSchema,
     body: wvImportRegionIdSchema,
@@ -610,7 +610,7 @@ export const adminImportRoutes = [
   }),
   // AI suggest cluster-to-region mapping (CV match pipeline)
   defineRoute({
-    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-suggest-clusters',
+    ...ADMIN, method: 'post', path: '/wv-import/matches/:worldViewId/ai-suggest-clusters', limiter: modelCallLimiter,
     summary: 'Ask a model to match colour clusters of divisions on a map to child regions',
     params: worldViewIdParamSchema,
     body: wvImportAiSuggestClustersSchema,

@@ -1,7 +1,10 @@
 /**
  * AI Routes for region grouping suggestions, mounted at /api/ai (ADR-0071).
  *
- * Every route is the editor's: `admin`, `no-store`.
+ * Every route is the editor's: `admin`, `no-store`. The three that ask the
+ * model carry `modelCallLimiter` (#2929); the status and the model list read
+ * OpenAI's list of models, which is not billed, and the two selections write
+ * nothing outside the process.
  */
 
 import { defineRoute } from '../api/route.js';
@@ -23,6 +26,7 @@ import {
   setCurrentModel,
   setCurrentWebSearchModel,
 } from '../controllers/aiController.js';
+import { modelCallLimiter } from '../middleware/rateLimiter.js';
 import {
   setModelBodySchema,
   suggestGroupBodySchema,
@@ -66,7 +70,7 @@ export const aiRoutes = [
 
   // Suggest the group for a single region
   defineRoute({
-    ...EDITOR, method: 'post', path: '/suggest-group',
+    ...EDITOR, method: 'post', path: '/suggest-group', limiter: modelCallLimiter,
     summary: 'Ask the AI model which of the given groups a single region belongs to',
     body: suggestGroupBodySchema,
     response: GroupSuggestion,
@@ -74,7 +78,7 @@ export const aiRoutes = [
   }),
   // Suggest groups for several regions at once
   defineRoute({
-    ...EDITOR, method: 'post', path: '/suggest-groups-batch',
+    ...EDITOR, method: 'post', path: '/suggest-groups-batch', limiter: modelCallLimiter,
     summary: 'Ask the AI model which of the given groups each of several regions belongs to',
     body: suggestGroupsBatchBodySchema,
     response: BatchSuggestions,
@@ -82,7 +86,7 @@ export const aiRoutes = [
   }),
   // Describe groups, to help the classification
   defineRoute({
-    ...EDITOR, method: 'post', path: '/generate-group-descriptions',
+    ...EDITOR, method: 'post', path: '/generate-group-descriptions', limiter: modelCallLimiter,
     summary: 'Have the AI model describe each group, to guide later group suggestions',
     body: generateDescriptionsBodySchema,
     response: GroupDescriptions,
