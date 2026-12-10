@@ -7047,7 +7047,9 @@
                 "season_changed",
                 "admission_changed",
                 "series_question_answered",
-                "series_question_taken_back"
+                "series_question_taken_back",
+                "countries_answered",
+                "countries_taken_back"
               ]
             }
           },
@@ -7227,7 +7229,9 @@
                 "season_changed",
                 "admission_changed",
                 "series_question_answered",
-                "series_question_taken_back"
+                "series_question_taken_back",
+                "countries_answered",
+                "countries_taken_back"
               ]
             }
           },
@@ -17743,6 +17747,126 @@
         }
       }
     },
+    "/api/experiences/{id}/border-countries": {
+      "post": {
+        "operationId": "postExperiencesByIdBorderCountries",
+        "summary": "State the countries a place on a border is in, and the region where a country has several near it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BorderCountriesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BorderCountriesAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/border-countries/take-back": {
+      "post": {
+        "operationId": "postExperiencesByIdBorderCountriesTakeBack",
+        "summary": "Take back the countries a curator stated for a place, which placement asks again",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BorderCountriesTakeBackBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BorderCountriesTakenBack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/view-suggestions": {
       "post": {
         "operationId": "postExperiencesByIdViewSuggestions",
@@ -21999,6 +22123,139 @@
         "additionalProperties": false,
         "description": "Group suggestions for a batch of regions, and what they cost, summed over every request the batch made."
       },
+      "BorderCountriesAnswered": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "countryIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "regionIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The leaves chosen among a country's several."
+          },
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          }
+        },
+        "required": [
+          "experienceId",
+          "countryIds",
+          "regionIds"
+        ],
+        "additionalProperties": false,
+        "description": "A border place's countries stated by a curator."
+      },
+      "BorderCountriesBody": {
+        "type": "object",
+        "properties": {
+          "countryIds": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 32767
+            },
+            "description": "The countries of the registry it is in, among those its card offered."
+          },
+          "regionIds": {
+            "description": "For a country chosen with several leaves within 25 km of its pin: the leaf it stands in, one per country.",
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "source-says-so",
+              "official-map",
+              "been-there",
+              "other"
+            ],
+            "description": "How the curator knows."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "countryIds",
+          "reasonCode"
+        ]
+      },
+      "BorderCountriesTakeBackBody": {
+        "type": "object",
+        "properties": {
+          "answerLogId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647,
+            "description": "The `countries_answered` history row the take-back was offered on."
+          }
+        },
+        "required": [
+          "answerLogId"
+        ]
+      },
+      "BorderCountriesTakenBack": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          }
+        },
+        "required": [
+          "experienceId"
+        ],
+        "additionalProperties": false,
+        "description": "A curator's countries taken back: placement asks again."
+      },
       "BorderPath": {
         "type": "object",
         "properties": {
@@ -22058,6 +22315,260 @@
         ],
         "additionalProperties": false,
         "description": "A border between two clusters, traced on the working image."
+      },
+      "BorderQuestion": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "named"
+            ],
+            "description": "named: a source names a country its pin is not in."
+          },
+          "askedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "When placement first asked it as it stands."
+          },
+          "worldViewId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The world view whose leaves the card names."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string",
+                  "enum": [
+                    "whc-site",
+                    "whc-component",
+                    "wikidata",
+                    "wikidata-statement",
+                    "curator"
+                  ]
+                },
+                "externalId": {
+                  "type": "string",
+                  "description": "The id the source knows the place by: \"1090\", \"Q1346856\"."
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "additionalProperties": false,
+                    "description": "A country of the registry."
+                  }
+                }
+              },
+              "required": [
+                "scheme",
+                "externalId",
+                "countries"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Each source record that names countries, once per record read."
+          },
+          "pin": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A country of the registry."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "country"
+                ],
+                "additionalProperties": false,
+                "description": "A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The leaf its pin is in."
+          },
+          "now": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false,
+                      "description": "A country of the registry."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "country"
+              ],
+              "additionalProperties": false,
+              "description": "A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea)."
+            },
+            "description": "The leaves it counts in now, until a curator answers."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "country": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A country of the registry."
+                },
+                "pinned": {
+                  "type": "boolean",
+                  "description": "Its pin's own leaf is in this country, and keeps it there."
+                },
+                "leaves": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "metres": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "metres"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "The leaves it would stand in, nearest first: those within 25 km of its pin, else the nearest."
+                }
+              },
+              "required": [
+                "country",
+                "pinned",
+                "leaves"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The countries a curator may answer, in the order the card offers them."
+          }
+        },
+        "required": [
+          "reason",
+          "askedAt",
+          "worldViewId",
+          "sources",
+          "pin",
+          "now",
+          "choices"
+        ],
+        "additionalProperties": false,
+        "description": "A place whose country placement leaves to a curator (#2135)."
       },
       "CacheTtlBody": {
         "type": "object",
@@ -26057,7 +26568,9 @@
               "season_changed",
               "admission_changed",
               "series_question_answered",
-              "series_question_taken_back"
+              "series_question_taken_back",
+              "countries_answered",
+              "countries_taken_back"
             ]
           },
           "region_id": {
@@ -26341,7 +26854,9 @@
               "season_changed",
               "admission_changed",
               "series_question_answered",
-              "series_question_taken_back"
+              "series_question_taken_back",
+              "countries_answered",
+              "countries_taken_back"
             ]
           },
           "created_at": {
@@ -40505,6 +41020,9 @@
                   "never-closed",
                   "no-longer-seasonal",
                   "never-seasonal",
+                  "source-says-so",
+                  "official-map",
+                  "been-there",
                   "other"
                 ]
               },
@@ -42927,6 +43445,7 @@
                     "time-proposals",
                     "hand-placements",
                     "series-questions",
+                    "border-countries",
                     "arrival",
                     "held",
                     "contents"
@@ -43145,7 +43664,8 @@
           "held-periods",
           "time-proposals",
           "hand-placements",
-          "series-questions"
+          "series-questions",
+          "border-countries"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -45728,7 +46248,8 @@
                     "held-periods",
                     "time-proposals",
                     "hand-placements",
-                    "series-questions"
+                    "series-questions",
+                    "border-countries"
                   ]
                 },
                 "id": {
@@ -46148,6 +46669,13 @@
             },
             "description": "Places the series check asks about: one place, or a group of places (#2126)."
           },
+          "borderCountries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Places whose country placement leaves to a curator: a source names a country its pin is not in (#2135)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -46329,6 +46857,7 @@
           "timeProposals",
           "handPlacements",
           "seriesQuestions",
+          "borderCountries",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -46423,7 +46952,8 @@
               "held-periods",
               "time-proposals",
               "hand-placements",
-              "series-questions"
+              "series-questions",
+              "border-countries"
             ]
           },
           "membership_id": {
@@ -46718,6 +47248,9 @@
                   "never-closed",
                   "no-longer-seasonal",
                   "never-seasonal",
+                  "source-says-so",
+                  "official-map",
+                  "been-there",
                   "other"
                 ]
               },
@@ -47137,6 +47670,17 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/SeriesQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "border_question": {
+            "description": "`border-countries` items only (#2135): one card per place asked.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BorderQuestion"
               },
               {
                 "type": "null"

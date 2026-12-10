@@ -22,6 +22,7 @@ import { z } from 'zod/v4';
 import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
+import { BorderQuestion } from './borderQuestion.js';
 import { SharedItem } from './sharedItem.js';
 import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -87,8 +88,7 @@ const changedField = {
     + ' under a tenth, a Wikidata item arriving where the place'
     + ' held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word'
     + ' for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting'
-    + ' alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place'
-    + ' (ADR-0140).',
+    + ' alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).',
   ),
   regionCrossings: z.array(RegionCrossing).optional().describe(
     'On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them.',
@@ -443,8 +443,7 @@ export const PinQuestion = z.strictObject({
   note: z.string().nullable().describe("The note given with it: the curator's own words."),
   systemNote: z.string().nullable().describe(
     'What the system recorded about how the answer came about, where a script answered on the curator\'s behalf'
-    + ' (the unread batch answer\'s pins, read as a list, ADR-0096): shown as the system\'s, never quoted as the'
-    + " curator's (#2195).",
+    + ' (the unread batch answer\'s pins, read as a list, ADR-0096): shown as the system\'s, never quoted as the curator\'s (#2195).',
   ),
 }).describe("A curator's admission pin a run no longer agrees with (#1367).");
 export type PinQuestion = z.infer<typeof PinQuestion>;
@@ -688,11 +687,11 @@ export const ReviewQueueItem = z.strictObject({
   time_proposal: TimeProposal.nullable().optional().describe('`time-proposals` items only (#2649): one card per proposal.'),
   hand_placement: HandPlacement.nullable().optional().describe('`hand-placements` items only (#2652): one card per placement asked about.'),
   series_question: SeriesQuestion.nullable().optional().describe('`series-questions` items only (#2126): one card per place asked.'),
+  border_question: BorderQuestion.nullable().optional().describe('`border-countries` items only (#2135): one card per place asked.'),
   crowding: CardCrowding.nullable().optional().describe(
     'How crowded the city of the membership this card asks about is (#2282), so the card offers the window over'
     + ' its type and says whether it is shadowed without reading the window. Null for a kind with no display rule,'
-    + ' a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about'
-    + ' no membership.',
+    + ' a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership.',
   ),
 }).describe('An object waiting on a curator, or one a curator can take a verdict back from.');
 export type ReviewQueueItem = z.infer<typeof ReviewQueueItem>;
@@ -770,6 +769,7 @@ export const ReviewQueue = z.strictObject({
   timeProposals: z.array(ReviewQueueItem).describe("Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649)."),
   handPlacements: z.array(ReviewQueueItem).describe('Hand placements whose region an edit of a world view changed, asked where they go (#2652).'),
   seriesQuestions: z.array(ReviewQueueItem).describe('Places the series check asks about: one place, or a group of places (#2126).'),
+  borderCountries: z.array(ReviewQueueItem).describe('Places whose country placement leaves to a curator: a source names a country its pin is not in (#2135).'),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),
