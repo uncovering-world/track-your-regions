@@ -1186,6 +1186,28 @@ name another backend, tile server and origin (`frontend/vite.branch.config.ts`).
 It reads and writes the stack's database like the stack's own frontend: look, do not answer, on a
 branch whose writes are not merged. Stop the server and the tunnel once the screenshots are taken.
 
+A branch whose frontend reads a field or a shape that only its own backend sends cannot be looked at
+against the stack's backend, which serves main: the screen fails or draws nothing. Such a branch is
+served with its own backend (`scripts/branch-preview.sh`, #2966):
+
+```bash
+npm run dev:branch                   # the branch's backend read-only on 3091, its frontend on 5181 against it
+```
+
+The backend runs against the stack's database in a read-only preview (`PREVIEW_READ_ONLY=1`,
+`backend/src/config/previewMode.ts`). It starts none of the boot's writers (`startBootWriters` in
+`backend/src/bootWriters.ts`), and its pool opens every connection with
+`default_transaction_read_only` (`poolConfig` in `backend/src/db/index.ts`), so the database refuses a
+write whichever path sends it. A second backend that writes at boot would close the runs, builds and
+computations the stack's own processes are running, fail its imports, and drain the stack's
+near-places pairing with the branch's code. That is why the branch's backend is never started
+against the stack's database any other way. It runs with no AI key: a call it made could not be
+recorded against the spending limit. Signing in and refreshing the session go to the stack's own
+backend (`BRANCH_AUTH_API`), which can write them and shares the signing secret. Every answer on such
+a screen is refused, so the screen is looked at, never answered. The stack's settings are read from
+the main checkout's `.env` (`STACK_ENV_FILE` names another), and `BRANCH_API_PORT` moves the backend
+off 3091. Ctrl-C stops both servers.
+
 ### The shape the smoke lane browses
 
 The test stack's frontend comes up in one of two shapes: the dev server
