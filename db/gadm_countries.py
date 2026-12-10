@@ -1,105 +1,149 @@
-"""Which GADM country each division of the base layer belongs to (#2135).
+"""What GADM reads each leaf of the base layer as: its country under GADM's point of view (#2135).
 
-A GADM row names its country twice: by code (`GID_0`, the ISO 3166-1 alpha-3
-code of every country ISO lists, and GADM's own for the rest: `XKO` for
-Kosovo, `XCA` for the Caspian Sea) and by name (`COUNTRY`). The base layer
-keeps the code on every division from the country's down
-(`administrative_divisions.gadm_country`), so that a source's country and a
-region can be joined (`source_records.reported_countries`) and a place's
-country read from where it is placed (`place_countries()`).
+No division stores a country. A country is a row of the registry (`countries`),
+and a base-layer leaf's country is an attribution under a point of view
+(`attributions`, `db/init/13-countries.sql`); this module is GADM's reading,
+the one point of view until the canon brings its own (ADR-0232 decision 5).
 
-Which division is the country's is read from the row as the loader read it
-(`row_levels`): the level GADM's `GID_0` names, which is `NAME_0` where it names
-something other than the row's `COUNTRY` (Aksai Chin, `Z03`, under China) and
-`COUNTRY` otherwise. On the row's path in the tree it is the division of that
-name at the same count of namesakes from the top, or the last of them where
-the load merged a level into its namesake: Australia's root is GADM's continent
-merged with its one country, so it is the country's, and the Sydney Tower reads
-Australia rather than New South Wales; the Antarctica under the continent of
-that name is the country's, and the continent carries no code. A code is
-counted only from that division down, so the state above a territory carries
-none of the territory's: the United Kingdom reads `GBR` whatever Jersey reads,
-North America's Denmark carries nothing over Greenland, and China reads `CHN`
-beside Aksai Chin. A division where two countries' rows still meet carries
-none.
+A GADM row names its country by code: `GID_0`, the ISO 3166-1 alpha-3 code of
+every country ISO lists, and GADM's own for the rest. A leaf of a base-layer
+world view reads the codes of every GADM row under the divisions it holds
+(`codes_under`), so no name in the tree is read and no division above it is:
+Sydney reads `AUS` though the load merged GADM's continent Australia with the
+country, a town of Victoria named Denmark reads `AUS`, and Jersey reads `JEY`
+under the United Kingdom.
+
+Each code is then read as a key of the registry (`reading_of`): an ISO code as
+its alpha-2 entry, `JEY` as `JE` and never `GB`; GADM's own codes as GADM 4.1
+files each one in its `COUNTRY` or `SOVEREIGN` column, `Z03` (Aksai Chin) as
+China's and `Z01` (Jammu and Kashmir) as India's, `XAD` (Akrotiri and Dhekelia)
+as the United Kingdom's; and a unit GADM files as a country with no state behind
+it as no country, for several holders: the Caspian Sea (#2938), the Paracel and
+Spratly Islands. A leaf takes the one reading of its codes (`leaf_readings`):
+India's Arunachal Pradesh holds rows of `IND` and of GADM's `Z07` and reads
+India; Polynesia's France, a leaf over French Polynesia and Wallis and Futuna,
+reads none.
 
 What is decided here needs no database and no GeoPackage, so the loader's test
-lane reads it; `init-db.py` reads the tree and the rows and writes the answer.
+lane reads it; `init-db.py` reads the tree, the rows and the leaves, and writes
+the answer.
 """
 
 from collections.abc import Iterable, Mapping
 from typing import NamedTuple
 
-from gadm_levels import row_levels
-
-
-class TreeDivision(NamedTuple):
-    """One division of the base layer, as the database holds it."""
-
-    parent_id: int | None
-    name: str
-    #: GADM's UID of the row whose polygon the division is, on a leaf.
-    gadm_uid: int | None
-
 
 class CountryRow(NamedTuple):
-    """What one GADM row says of its country."""
+    """One GADM row's country code: its `UID` and its `GID_0`."""
 
     uid: int
-    #: `GID_0`.
     code: str
-    #: The name of the division `GID_0` is the code of.
-    country: str
-    #: Which of the row's divisions of that name it is, counted from the top from 1.
-    ordinal: int = 1
 
 
-def country_row(record: dict) -> CountryRow | None:
-    """What a GADM row, as the loader reads it, says of its country; None for one that names none."""
-    levels = row_levels(record)
-    at = next((i for i, level in enumerate(levels) if level.level == "NAME_0"), None)
-    if at is None:
-        at = next((i for i, level in enumerate(levels) if level.level == "COUNTRY"), None)
-    name = levels[at].name if at is not None else None
-    if at is None or name is None or not record.get("GID_0"):
-        return None
-    ordinal = sum(1 for level in levels[: at + 1] if level.name == name)
-    return CountryRow(record["UID"], record["GID_0"], name, ordinal)
+def codes_under(
+    parents: Mapping[int, int | None], uids: Mapping[int, int], rows: Iterable[CountryRow]
+) -> dict[int, set[str]]:
+    """The `GID_0` codes of the GADM rows under each division: its own polygon's and every one below.
 
-
-def _path_down(divisions: Mapping[int, TreeDivision], leaf: int) -> list[int]:
-    """The division ids from the root down to `leaf`."""
-    path: list[int] = []
-    node: int | None = leaf
-    while node is not None and node not in path:
-        path.append(node)
-        node = divisions[node].parent_id if node in divisions else None
-    path.reverse()
-    return path
-
-
-def _start(divisions: Mapping[int, TreeDivision], path: list[int], row: CountryRow) -> int | None:
-    """Where on `path` the row's country's division stands, or None where no division bears its name."""
-    namesakes = [i for i, id_ in enumerate(path) if divisions[id_].name == row.country]
-    return namesakes[min(row.ordinal, len(namesakes)) - 1] if namesakes else None
-
-
-def countries_of_divisions(divisions: Mapping[int, TreeDivision], rows: Iterable[CountryRow]) -> dict[int, str]:
-    """The GADM country code of each division that belongs to one country.
-
-    `divisions` is the base layer by id, `rows` the GeoPackage's. A row whose
-    UID is no leaf's (the second of two rows one name path holds, #681) says
-    nothing, and neither does one whose country no division on its path is
-    called.
+    `parents` is each division's parent, `uids` each leaf division by the GADM
+    `UID` of the row whose polygon it is. A row whose `UID` is no division's
+    (the second of two rows one name path holds, #681) says nothing.
     """
-    by_uid = {division.gadm_uid: id_ for id_, division in divisions.items() if division.gadm_uid is not None}
-    named: dict[int, set[str]] = {}
+    under: dict[int, set[str]] = {}
     for row in rows:
-        leaf = by_uid.get(row.uid)
-        if leaf is None or not row.code:
-            continue
-        path = _path_down(divisions, leaf)
-        start = _start(divisions, path, row)
-        for id_ in path[start:] if start is not None else []:
-            named.setdefault(id_, set()).add(row.code)
-    return {id_: next(iter(codes)) for id_, codes in named.items() if len(codes) == 1}
+        node = uids.get(row.uid)
+        seen: set[int] = set()
+        while node is not None and node not in seen:
+            seen.add(node)
+            under.setdefault(node, set()).add(row.code)
+            node = parents.get(node)
+    return under
+
+
+#: ISO 3166-1 as alpha-2 and alpha-3 pairs, as the Debian iso-codes package (4.20) lists them: how an
+#: ISO `GID_0` is read as the registry's key, which is the entry's alpha-2 code.
+_ISO_3166_1 = """
+ADAND AEARE AFAFG AGATG AIAIA ALALB AMARM AOAGO AQATA ARARG ASASM ATAUT AUAUS AWABW AXALA AZAZE
+BABIH BBBRB BDBGD BEBEL BFBFA BGBGR BHBHR BIBDI BJBEN BLBLM BMBMU BNBRN BOBOL BQBES BRBRA BSBHS
+BTBTN BVBVT BWBWA BYBLR BZBLZ CACAN CCCCK CDCOD CFCAF CGCOG CHCHE CICIV CKCOK CLCHL CMCMR CNCHN
+COCOL CRCRI CUCUB CVCPV CWCUW CXCXR CYCYP CZCZE DEDEU DJDJI DKDNK DMDMA DODOM DZDZA ECECU EEEST
+EGEGY EHESH ERERI ESESP ETETH FIFIN FJFJI FKFLK FMFSM FOFRO FRFRA GAGAB GBGBR GDGRD GEGEO GFGUF
+GGGGY GHGHA GIGIB GLGRL GMGMB GNGIN GPGLP GQGNQ GRGRC GSSGS GTGTM GUGUM GWGNB GYGUY HKHKG HMHMD
+HNHND HRHRV HTHTI HUHUN IDIDN IEIRL ILISR IMIMN ININD IOIOT IQIRQ IRIRN ISISL ITITA JEJEY JMJAM
+JOJOR JPJPN KEKEN KGKGZ KHKHM KIKIR KMCOM KNKNA KPPRK KRKOR KWKWT KYCYM KZKAZ LALAO LBLBN LCLCA
+LILIE LKLKA LRLBR LSLSO LTLTU LULUX LVLVA LYLBY MAMAR MCMCO MDMDA MEMNE MFMAF MGMDG MHMHL MKMKD
+MLMLI MMMMR MNMNG MOMAC MPMNP MQMTQ MRMRT MSMSR MTMLT MUMUS MVMDV MWMWI MXMEX MYMYS MZMOZ NANAM
+NCNCL NENER NFNFK NGNGA NINIC NLNLD NONOR NPNPL NRNRU NUNIU NZNZL OMOMN PAPAN PEPER PFPYF PGPNG
+PHPHL PKPAK PLPOL PMSPM PNPCN PRPRI PSPSE PTPRT PWPLW PYPRY QAQAT REREU ROROU RSSRB RURUS RWRWA
+SASAU SBSLB SCSYC SDSDN SESWE SGSGP SHSHN SISVN SJSJM SKSVK SLSLE SMSMR SNSEN SOSOM SRSUR SSSSD
+STSTP SVSLV SXSXM SYSYR SZSWZ TCTCA TDTCD TFATF TGTGO THTHA TJTJK TKTKL TLTLS TMTKM TNTUN TOTON
+TRTUR TTTTO TVTUV TWTWN TZTZA UAUKR UGUGA UMUMI USUSA UYURY UZUZB VAVAT VCVCT VEVEN VGVGB VIVIR
+VNVNM VUVUT WFWLF WSWSM YEYEM YTMYT ZAZAF ZMZMB ZWZWE
+"""
+ALPHA2_OF_ALPHA3 = {pair[2:]: pair[:2] for pair in _ISO_3166_1.split()}
+
+#: GADM 4.1's codes for the units ISO 3166-1 does not list, read as GADM files each one: under the
+#: state its `COUNTRY` column names (the Z codes), or its `SOVEREIGN` (Akrotiri and Dhekelia, the
+#: United Kingdom's; Clipperton Island, France's); Kosovo and Northern Cyprus as the registry's
+#: own keys for them.
+GADM_OWN_CODES = {
+    "Z01": "IN",  # Jammu and Kashmir
+    "Z02": "CN",  # Shaksgam Valley
+    "Z03": "CN",  # Aksai Chin
+    "Z04": "IN",  # Kaurik
+    "Z05": "IN",  # Lapthal
+    "Z06": "PK",  # Azad Kashmir
+    "Z07": "IN",  # Arunachal Pradesh
+    "Z08": "CN",  # Pa-li-chia-ssu
+    "Z09": "IN",  # Sang
+    "XAD": "GB",
+    "XCL": "FR",
+    "XKO": "XK",
+    "ZNC": "x-northern-cyprus",
+}
+
+#: GADM 4.1's units filed as a country of their own with no state behind them, and why they have no
+#: country: the Caspian Sea, whose shores are five states' (#2938), and the Paracel and Spratly
+#: Islands, which several states hold or claim.
+GADM_NO_COUNTRY = {"XCA": "several_holders", "XPI": "several_holders", "XSP": "several_holders"}
+
+
+class Reading(NamedTuple):
+    """A leaf's country under GADM's point of view: a registry key, or the reason it has none."""
+
+    key: str | None
+    no_country_basis: str | None = None
+
+
+def reading_of(code: str) -> Reading | None:
+    """What GADM's `GID_0` code reads as; None for a code this edition does not hold."""
+    key = ALPHA2_OF_ALPHA3.get(code) or GADM_OWN_CODES.get(code)
+    if key is not None:
+        return Reading(key)
+    basis = GADM_NO_COUNTRY.get(code)
+    return Reading(None, basis) if basis is not None else None
+
+
+def leaf_readings(
+    leaves: Mapping[int, Iterable[int]], codes: Mapping[int, set[str]]
+) -> tuple[dict[int, Reading], dict[int, str]]:
+    """Each base-layer leaf's reading, from the codes under the divisions it holds.
+
+    `leaves` is each leaf region's member divisions, `codes` the codes under
+    each division (`codes_under`). Returns the leaves whose codes read one
+    answer, and why each other leaf reads none: no code, codes that read two
+    answers, or a code this edition does not hold.
+    """
+    read: dict[int, Reading] = {}
+    unread: dict[int, str] = {}
+    for leaf, members in leaves.items():
+        held = sorted({code for member in members for code in codes.get(member, set())})
+        unknown = [code for code in held if reading_of(code) is None]
+        readings = {reading for reading in map(reading_of, held) if reading is not None}
+        if unknown:
+            unread[leaf] = "GADM's code reads as no country: " + ", ".join(unknown)
+        elif len(readings) == 1:
+            read[leaf] = readings.pop()
+        else:
+            unread[leaf] = "its divisions are of no one country: " + (", ".join(held) or "none")
+    return read, unread

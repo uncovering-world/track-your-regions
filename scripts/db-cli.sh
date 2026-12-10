@@ -12,7 +12,7 @@
 #   mark-golden       - Mark current DB as protected
 #   unmark-golden     - Remove golden protection
 #   load-gadm         - Load GADM data into current DB (--continent NAME: a sample)
-#   country-codes     - Write GADM's country codes on a base layer loaded without them
+#   gadm-attributions - Write each base-layer leaf's country under GADM's point of view
 #   migrate [args]    - Apply pending db/migrations/ files, then re-apply the
 #                       domain files of db/init/ (see db-migrate.sh)
 #   shell             - Open psql to current DB
@@ -571,26 +571,27 @@ cmd_load_gadm() {
     fi
 }
 
-# The base layer's country codes (administrative_divisions.gadm_country,
-# #2135) for a database loaded before the loader wrote them: GADM's GID_0, read
-# from the GeoPackage by each leaf's GADM row and written from the country's
-# division down. The database holds GADM's row ids but not its codes, so no
-# migration can derive them. Re-runnable: a run over codes already right writes
-# nothing.
-cmd_country_codes() {
+# Each base-layer leaf's country under GADM's point of view (attributions,
+# #2135): GADM's reading of its own codes, from the GID_0 of the GeoPackage's
+# rows under each leaf's division, written for every leaf of every base-layer
+# world view. The database holds GADM's row ids but not its codes, so no
+# migration can derive them; it runs after the base-layer view is built, and
+# again after it is rebuilt. Re-runnable: it replaces what GADM's point of view
+# held on those views.
+cmd_gadm_attributions() {
     local active
     active=$(get_active_db)
     if [[ -z "$active" ]]; then
         echo -e "${RED}Error: No active database. Use 'npm run db:use <name>' first.${NC}"
         exit 1
     fi
-    echo -e "${BLUE}Writing GADM's country codes into: $active${NC}"
+    echo -e "${BLUE}Writing the base-layer leaves' countries under GADM's point of view into: $active${NC}"
     extract_gadm_gpkg "$active"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
         -v "$GADM_DATA_MOUNT" \
-        db-loader python3 /app/db/init-db.py -s "$GADM_GPKG" --country-codes
-    echo -e "${GREEN}Country codes written.${NC}"
+        db-loader python3 /app/db/init-db.py -s "$GADM_GPKG" --attributions
+    echo -e "${GREEN}Countries written.${NC}"
 }
 
 # Hand the migration commands to the runner that owns them.
@@ -957,8 +958,8 @@ case "$command" in
     load-gadm)
         cmd_load_gadm "$@"
         ;;
-    country-codes)
-        cmd_country_codes
+    gadm-attributions)
+        cmd_gadm_attributions
         ;;
     migrate)
         cmd_migrate "$@"
@@ -993,7 +994,7 @@ case "$command" in
         echo "  mark-golden     Mark current DB as protected"
         echo "  unmark-golden   Remove golden protection"
         echo "  load-gadm [--continent NAME]  Load GADM data into current DB (one continent: a sample)"
-        echo "  country-codes   Write GADM's country codes on a base layer loaded before the loader wrote them"
+        echo "  gadm-attributions  Write each base-layer leaf's country under GADM's point of view"
         echo "  migrate [args]  Apply pending db/migrations/ files, then re-apply the domain files of db/init/ (status | apply | baseline)"
         echo "  make-admin <email>  Promote a user to admin"
         echo "  shell           Open psql to current DB"
