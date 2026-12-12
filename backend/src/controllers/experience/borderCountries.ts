@@ -41,25 +41,27 @@ export function borderCountriesKeysSql(rank: number, scopeFilter: string): strin
     GROUP BY e.id, e.name`;
 }
 
+// What the card reads of a place `e` in the world view `q.world_view_id`, which the curate dialog's
+// read of its countries reads too (`placeCountries.ts`).
+
 /** A country of the registry as the card names it. */
-const countrySql = (id: string) => `(SELECT jsonb_build_object('id', c.id, 'name', c.name) FROM countries c WHERE c.id = ${id})`;
+export const countrySql = (id: string) => `(SELECT jsonb_build_object('id', c.id, 'name', c.name) FROM countries c WHERE c.id = ${id})`;
 
 /** The leaves of the world view `q.world_view_id` that hold the place now, with the country of each. */
-const NOW_SQL = `(SELECT jsonb_agg(DISTINCT jsonb_build_object('id', l.id, 'name', l.name, 'country', ${countrySql('a.country_id')}))
+export const NOW_SQL = `(SELECT jsonb_agg(DISTINCT jsonb_build_object('id', l.id, 'name', l.name, 'country', ${countrySql('a.country_id')}))
     FROM experience_shape_regions esr
     JOIN regions l ON l.id = esr.region_id AND l.world_view_id = q.world_view_id AND l.is_leaf
     LEFT JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT p.id FROM points_of_view p WHERE p.key = 'gadm')
    WHERE esr.experience_id = e.id)`;
 
-/** The leaf its pin is in, with its country, or null where its pin is in no leaf of the view. */
-const PIN_SQL = `(SELECT jsonb_build_object('id', l.id, 'name', l.name, 'country', ${countrySql('a.country_id')})
-    FROM experience_shape_regions esr
-    JOIN regions l ON l.id = esr.region_id AND l.world_view_id = q.world_view_id AND l.is_leaf
+/** The leaf its pin stands in (`place_pin_leaf()`), with its country, or null where it is in no leaf of the view. */
+export const PIN_SQL = `(SELECT jsonb_build_object('id', l.id, 'name', l.name, 'country', ${countrySql('a.country_id')})
+    FROM regions l
     LEFT JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT p.id FROM points_of_view p WHERE p.key = 'gadm')
-   WHERE esr.experience_id = e.id AND esr.basis IN ('point', 'nearest') ORDER BY l.id LIMIT 1)`;
+   WHERE l.id = place_pin_leaf(e.id, q.world_view_id))`;
 
 /** Each source record that names countries, once per scheme, id and countries: the Maiden Tower's three kinds read one item. */
-const SOURCES_SQL = `(SELECT jsonb_agg(jsonb_build_object('scheme', r.id_scheme, 'externalId', r.external_id, 'countries', r.countries)
+export const SOURCES_SQL = `(SELECT jsonb_agg(jsonb_build_object('scheme', r.id_scheme, 'externalId', r.external_id, 'countries', r.countries)
                                 ORDER BY r.priority, r.external_id)
     FROM (SELECT s.id_scheme, rec.external_id, min(s.display_priority) AS priority,
                  (SELECT jsonb_agg(${countrySql('c')} ORDER BY c) FROM unnest(rec.reported_countries) AS c) AS countries

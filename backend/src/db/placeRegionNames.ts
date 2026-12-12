@@ -34,6 +34,23 @@ export function placeLeafRegionNamesSql(experience: string): string {
 }
 
 /**
+ * The base-layer world view a place's countries are read and set in, as an SQL
+ * expression for its id: the first such view its own ground is placed in, else
+ * the first such view, whose leaves carry the countries (`attributions`,
+ * #2135). Its match review open or closed, as above. `experience` is an SQL
+ * expression for the place's id.
+ */
+export function placeBaseViewSql(experience: string): string {
+  return `coalesce(
+            (SELECT min(leaf.world_view_id)
+               FROM experience_shape_regions esr
+               JOIN regions leaf ON leaf.id = esr.region_id
+               JOIN world_views w ON w.id = leaf.world_view_id AND w.source_type IN ('base_layer', 'base_layer_done')
+              WHERE esr.experience_id = ${experience}),
+            (SELECT min(w.id) FROM world_views w WHERE w.source_type IN ('base_layer', 'base_layer_done')))`;
+}
+
+/**
  * The names of the countries a place is in under a point of view
  * (`place_countries()`, the registry's names, #2135), in name order, as a
  * `text[]`; NULL where it is in none. What a suggestion's question tells a

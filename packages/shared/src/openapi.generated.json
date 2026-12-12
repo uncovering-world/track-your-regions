@@ -17756,10 +17756,60 @@
         }
       }
     },
+    "/api/experiences/{id}/countries": {
+      "get": {
+        "operationId": "getExperiencesByIdCountries",
+        "summary": "A place's countries, what placed it in them, and what a curator may set them to, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceCountries"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/border-countries": {
       "post": {
         "operationId": "postExperiencesByIdBorderCountries",
-        "summary": "State the countries a place on a border is in, and the region where a country has several near it",
+        "summary": "State the countries a place its pin alone places is in, and the region where a country has several near it",
         "tags": [
           "experiences"
         ],
@@ -17819,7 +17869,7 @@
     "/api/experiences/{id}/border-countries/take-back": {
       "post": {
         "operationId": "postExperiencesByIdBorderCountriesTakeBack",
-        "summary": "Take back the countries a curator stated for a place, which placement asks again",
+        "summary": "Take back the countries a curator stated for a place, which placement asks again where it asked",
         "tags": [
           "experiences"
         ],
@@ -22207,7 +22257,7 @@
               "exclusiveMinimum": 0,
               "maximum": 32767
             },
-            "description": "The countries of the registry it is in, among those its card offered."
+            "description": "The countries of the registry it is in, among those it may be set to."
           },
           "regionIds": {
             "description": "For a country chosen with several leaves within 25 km of its pin: the leaf it stands in, one per country.",
@@ -40746,6 +40796,353 @@
         ],
         "additionalProperties": false,
         "description": "What a curator's correction to a place's name, position, picture or description did."
+      },
+      "PlaceCountries": {
+        "type": "object",
+        "properties": {
+          "worldViewId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The base-layer world view whose leaves it names; null where there is none."
+          },
+          "ground": {
+            "type": "string",
+            "enum": [
+              "pin",
+              "outline",
+              "line",
+              "parts",
+              "none"
+            ],
+            "description": "What places it: its pin alone, its outline, its line, its parts, or nothing (no pin)."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "description": "A country of the registry."
+            },
+            "description": "The countries it is in now, in name order."
+          },
+          "pin": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A country of the registry."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "country"
+                ],
+                "additionalProperties": false,
+                "description": "A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The leaf its pin is in."
+          },
+          "now": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false,
+                      "description": "A country of the registry."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "country"
+              ],
+              "additionalProperties": false,
+              "description": "A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea)."
+            },
+            "description": "The leaves it counts in now, until a curator answers."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string",
+                  "enum": [
+                    "whc-site",
+                    "whc-component",
+                    "wikidata",
+                    "wikidata-statement",
+                    "curator"
+                  ]
+                },
+                "externalId": {
+                  "type": "string",
+                  "description": "The id the source knows the place by: \"1090\", \"Q1346856\"."
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "additionalProperties": false,
+                    "description": "A country of the registry."
+                  }
+                }
+              },
+              "required": [
+                "scheme",
+                "externalId",
+                "countries"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Each source record that names countries, once per record read."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "country": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A country of the registry."
+                },
+                "pinned": {
+                  "type": "boolean",
+                  "description": "Its pin's own leaf is in this country, and keeps it there."
+                },
+                "leaves": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "metres": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "metres"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "The leaves it would stand in, nearest first: those within 25 km of its pin, else the nearest."
+                }
+              },
+              "required": [
+                "country",
+                "pinned",
+                "leaves"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The countries a curator may set it to, by name; empty unless its pin alone places it."
+          },
+          "largest": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A country of the registry."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "country"
+                ],
+                "additionalProperties": false,
+                "description": "A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For an outline or a line: the leaf of the country holding the most of it that holds the most."
+          },
+          "disputed": {
+            "type": "boolean",
+            "description": "Two of the countries offered meet on a line two points of view dispute."
+          },
+          "stated": {
+            "type": "boolean",
+            "description": "A curator stated its countries, and the statement stands."
+          }
+        },
+        "required": [
+          "worldViewId",
+          "ground",
+          "countries",
+          "pin",
+          "now",
+          "sources",
+          "choices",
+          "largest",
+          "disputed",
+          "stated"
+        ],
+        "additionalProperties": false,
+        "description": "A place's countries, what placed it in them, and what a curator may set them to (#2135)."
       },
       "PlaceFocus": {
         "type": "object",

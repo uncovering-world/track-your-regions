@@ -1,19 +1,24 @@
 /**
- * A curator's answer to a border place's countries (#2135, ADR-0251 decision
- * 6), from its review card, and its take-back from the history.
+ * A curator's statement of a place's countries (#2135, ADR-0251 decision 6),
+ * from its review card or its curate dialog, and its take-back from the
+ * history.
  *
  * POST /api/experiences/:id/border-countries            { countryIds, regionIds?, reasonCode, note? }
  * POST /api/experiences/:id/border-countries/take-back  { answerLogId }
  *
- * The answer states the countries the place is in, among those its card
- * offered (`place_country_choices()`), and for a country with several leaves
- * within 25 km of its pin the one it stands in: Tel Dan, Israel, in HaZafon.
- * It is written as the curator's claims (`db/curatorClaimWriter.ts`), closes
- * the question, and placement reads it ahead of the sources: the pin's leaf
- * stays only where its country is chosen, and each other country chosen gives
- * the leaf chosen, else its nearest. The take-back withdraws the claims, and
- * the next placement asks again. Both under the place's lock, with the scope
- * the place's regions give (`resolveExperienceScope(…, 'place')`).
+ * The answer states the countries a place its pin alone places is in, asked
+ * or not, among those it may be set to (`place_country_options()`: its pin's,
+ * the ones its records name, any with a leaf within 25 km of its pin), and for
+ * a country with several leaves within 25 km of its pin the one it stands in:
+ * Tel Dan, Israel, in HaZafon; the Cyprus Museum, never asked, Cyprus, in
+ * Nicosia. A place its outline, its line or its parts place is refused
+ * (Kourion). It is written as the curator's claims
+ * (`db/curatorClaimWriter.ts`), closes any open question, and placement reads
+ * it ahead of the sources: the pin's leaf stays only where its country is
+ * chosen, and each other country chosen gives the leaf chosen, else its
+ * nearest. The take-back withdraws the claims, and the next placement asks
+ * again where it asked before. Both under the place's lock, with the scope the
+ * place's regions give (`resolveExperienceScope(…, 'place')`).
  */
 
 import type { PoolClient } from 'pg';
@@ -23,6 +28,7 @@ import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { stateCountries, withdrawCountries } from '../../db/curatorClaimWriter.js';
+import { placeBaseViewSql, placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { closePlaceCountryAsks } from '../../services/sync/borderQuestions.js';
@@ -34,17 +40,17 @@ import { placeAfterRelease } from './publishContents.js';
 
 type Answer = z.output<typeof borderCountriesBodySchema>;
 
-/** One country the card offered and a leaf it would stand in. */
+/** One country the place may be set to and a leaf it would stand in. */
 interface Choice {
   country_id: number;
   region_id: number;
   pinned: boolean;
 }
 
-const ANSWERED = 'This question was answered already, or the place moved since. Reload to see where it stands.';
+const NOT_SET_HERE = 'Its outline, line or parts place it now, so its countries are not set here. Reload to see where it stands.';
 
 /** The caller's scope reaches the place by its regions, and the region its history records; refused otherwise. */
-async function scopeOf(caller: Express.User, placeId: number): Promise<number | null> {
+export async function scopeOf(caller: Express.User, placeId: number): Promise<number | null> {
   const exists = await pool.query('SELECT 1 FROM experiences WHERE id = $1', [placeId]);
   if (exists.rowCount === 0) throw notFound('Experience not found');
   const { permitted, logRegionId } = await resolveExperienceScope(caller.id, caller.role, placeId, 'place');
@@ -65,13 +71,15 @@ async function lockPlace(client: PoolClient, placeId: number, regionIds: readonl
 }
 
 /**
- * The leaves chosen, held to what the card offered: each a leaf of a country
- * chosen whose pin is not in it, one per country. Answers the refusal, or null.
+ * The countries and leaves chosen, held to what the place may be set to:
+ * every country offered, and each leaf one of a chosen country's leaves near
+ * the pin other than the pin's own, one per country.
+ * Answers the refusal, or null.
  */
 function refusalOf(answer: Answer, choices: readonly Choice[]): string | null {
   const offered = new Set(choices.map(c => c.country_id));
   if (answer.countryIds.some(id => !offered.has(id))) {
-    return 'A country chosen is not one this place was asked about. Reload to see the countries offered.';
+    return 'A country chosen is not one offered for this place. Reload to see the countries offered.';
   }
   const countries = (answer.regionIds ?? []).map(id => choices.find(c => c.region_id === id && !c.pinned)?.country_id);
   if (countries.some(country => country === undefined || !answer.countryIds.includes(country))) {
@@ -82,7 +90,7 @@ function refusalOf(answer: Answer, choices: readonly Choice[]): string | null {
 }
 
 /**
- * A curator's answer to the country question of a place.
+ * A curator's countries of a place, from its card or its curate dialog.
  * POST /api/experiences/:id/border-countries
  */
 export async function answerBorderCountries(
@@ -93,18 +101,16 @@ export async function answerBorderCountries(
   await inTransaction(async (client) => {
     const place = await lockPlace(client, placeId, regionIds);
     const choices = await client.query<Choice>(
-      `SELECT x.country_id, x.region_id, x.pinned
-         FROM (SELECT q.world_view_id FROM placement_asks q
-                WHERE q.experience_id = $1 AND q.ask = 'country' ORDER BY q.world_view_id LIMIT 1 FOR UPDATE) q
-        CROSS JOIN LATERAL place_country_choices($1, q.world_view_id) x`,
+      `SELECT x.country_id, x.region_id, x.pinned FROM place_country_options($1, ${placeBaseViewSql('$1')}) x`,
       [placeId],
     );
-    if (choices.rowCount === 0) throw createError(ANSWERED, 409);
+    if (choices.rowCount === 0) throw createError(NOT_SET_HERE, 409);
     const refusal = refusalOf(body, choices.rows);
     if (refusal) throw createError(refusal, 400);
     const act = await logCurationAct(client, {
       experienceId: placeId, curatorId: caller.id, action: 'countries_answered', regionId: logRegionId,
-      reasonCode: body.reasonCode, details: { ...await namesOf(client, body.countryIds, regionIds), note: body.note ?? null },
+      reasonCode: body.reasonCode,
+      details: { ...await namesOf(client, body.countryIds, regionIds), ...await beforeOf(client, placeId), note: body.note ?? null },
     });
     await stateCountries(client, place, {
       countryIds: body.countryIds, regionIds, reasonCode: body.reasonCode, curatorId: caller.id, curationLogId: act.id,
@@ -128,7 +134,22 @@ async function namesOf(
 }
 
 /**
- * Take back a curator's countries: placement reads the sources again, and asks again.
+ * The countries the place was in before the answer, which the history prints
+ * beside it, and whether a question about them was open: a take-back says the
+ * place is asked again only where it was asked (a dialog's answer may be of a
+ * place never asked).
+ */
+async function beforeOf(client: PoolClient, placeId: number): Promise<{ was: string[]; asked: boolean }> {
+  const read = await client.query<{ was: string[]; asked: boolean }>(
+    `SELECT coalesce(${placeCountryNamesSql('$1::int')}, '{}') AS was,
+            EXISTS (SELECT 1 FROM placement_asks q WHERE q.experience_id = $1 AND q.ask = 'country') AS asked`,
+    [placeId],
+  );
+  return read.rows[0];
+}
+
+/**
+ * Take back a curator's countries: placement reads the sources again, and asks again where it asked.
  * POST /api/experiences/:id/border-countries/take-back
  */
 export async function takeBackBorderCountries(
@@ -140,9 +161,11 @@ export async function takeBackBorderCountries(
   await inTransaction(async (client) => {
     const place = await lockPlace(client, placeId, []);
     // The history row the take-back was offered on is the act that wrote the claims standing.
-    const held = await client.query<{ countries: string[] }>(
+    // An answer logged before it said whether a question was open was a card's answer, so asked.
+    const held = await client.query<{ countries: string[]; asked: boolean }>(
       `SELECT ARRAY(SELECT n.name FROM curator_claims k JOIN countries n ON n.id = k.value_country_id
-                     WHERE k.experience_id = $1 AND k.field = 'country' ORDER BY n.name) AS countries
+                     WHERE k.experience_id = $1 AND k.field = 'country' ORDER BY n.name) AS countries,
+              coalesce((SELECT (l.details->>'asked')::boolean FROM experience_curation_log l WHERE l.id = $2), true) AS asked
         WHERE EXISTS (SELECT 1 FROM curator_claims c WHERE c.experience_id = $1 AND c.curation_log_id = $2)`,
       [placeId, answerLogId],
     );
@@ -152,7 +175,7 @@ export async function takeBackBorderCountries(
     await withdrawCountries(client, place);
     await logCurationAct(client, {
       experienceId: placeId, curatorId: caller.id, action: 'countries_taken_back', regionId: logRegionId,
-      details: { countries: held.rows[0].countries },
+      details: { countries: held.rows[0].countries, asked: held.rows[0].asked },
     });
   });
   const placed = placementReport(await placeAfterRelease(placeId, 'A curator took back the countries experience %d is in'));

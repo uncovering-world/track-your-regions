@@ -3,13 +3,14 @@ import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { answerBorderCountries, takeBackBorderCountries } from './borderAnswers.js';
 import { queryBorderCountries } from './borderCountries.js';
+import { getPlaceCountries } from './placeCountries.js';
 import type { BorderQuestion } from '../../api/responses/borderQuestion.js';
 import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
 
 /**
  * Which places placement asks a curator the country of, the card that asks it,
- * a curator's answer and its take-back (#2135, ADR-0251 decisions 6 and 8),
- * against PostgreSQL.
+ * the curate dialog's Countries field, a curator's answer from either and its
+ * take-back (#2135, ADR-0251 decisions 6 and 8), against PostgreSQL.
  *
  * The fixture is a base-layer world view of its own, its leaves drawn as boxes
  * where the real borders run, each carrying the attribution GADM's loader
@@ -257,7 +258,10 @@ describe('the border card and a curator\'s answer', () => {
     const logged = await pool.query(
       "SELECT reason_code, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'countries_answered'", [PLACE.telDan],
     );
-    expect(logged.rows).toEqual([{ reason_code: 'been-there', details: { countries: ['Israel'], regions: ['HaZafon'], note: null } }]);
+    expect(logged.rows).toEqual([{
+      reason_code: 'been-there',
+      details: { countries: ['Israel'], regions: ['HaZafon'], was: ['Israel', 'Lebanon'], asked: true, note: null },
+    }]);
   });
 
   it('keeps the pin\'s leaf where its country is chosen, out of the leaf its source reached', async () => {
@@ -282,7 +286,7 @@ describe('the border card and a curator\'s answer', () => {
       .rejects.toMatchObject({ statusCode: 409 });
   });
 
-  it('refuses what the card did not offer, a place not asked, and a curator whose scope does not reach the place', async () => {
+  it('refuses what the card did not offer, a place its outline places, and a curator whose scope does not reach the place', async () => {
     const israel = await countryId('IL');
     await expect(answer(PLACE.telDan, { countryIds: [await countryId('CH')], reasonCode: 'other' }))
       .rejects.toMatchObject({ statusCode: 400 });
@@ -292,11 +296,92 @@ describe('the border card and a curator\'s answer', () => {
       .rejects.toMatchObject({ statusCode: 400 });
     await expect(answer(PLACE.telDan, { countryIds: [israel], regionIds: [await regionId('Golan'), await regionId('HaZafon')], reasonCode: 'other' }))
       .rejects.toMatchObject({ statusCode: 400 });
-    await expect(answer(PLACE.victoriaFalls, { countryIds: [await countryId('ZM')], reasonCode: 'other' }))
+    // Its outline places it: no curator sets its countries.
+    await expect(answer(PLACE.danubeDelta, { countryIds: [await countryId('RO')], reasonCode: 'other' }))
       .rejects.toMatchObject({ statusCode: 409 });
     await expect(answer(PLACE.telDan, { countryIds: [israel], reasonCode: 'other' }, { id: curatorId, role: 'curator' } as Express.User))
       .rejects.toMatchObject({ statusCode: 403 });
     expect((await asked())[PLACE.telDan]?.reason).toBe('named');
     expect(await pool.query('SELECT 1 FROM curator_claims WHERE experience_id = $1', [PLACE.telDan])).toMatchObject({ rowCount: 0 });
+  });
+});
+
+describe('the curate dialog\'s Countries field', () => {
+  const read = (id: number, caller = admin()) => getPlaceCountries({ params: { id }, caller });
+
+  it('offers Victoria Falls, never asked, Zambia by its pin and Zimbabwe 80 m off, both of which UNESCO names', async () => {
+    const field = await read(PLACE.victoriaFalls);
+    expect(field).toMatchObject({ worldViewId: view, ground: 'pin', disputed: false, stated: false, largest: null });
+    expect(field.countries.map(c => c.name)).toEqual(['Zambia', 'Zimbabwe']);
+    expect(field.choices.map(c => [c.country.name, c.pinned, c.leaves.map(l => l.name)])).toEqual([
+      ['Zambia', true, ['Southern']],
+      ['Zimbabwe', false, ['Matabeleland North']],
+    ]);
+    // 78 m to the real line; the fixture's box edge is a great circle 1.5° long, which bows 150 m south.
+    expect(field.choices[1].leaves[0].metres).toBeGreaterThan(70);
+    expect(field.choices[1].leaves[0].metres).toBeLessThan(300);
+  });
+
+  it('offers the Cyprus Museum Cyprus beside GADM\'s Northern Cyprus, on a line the points of view dispute', async () => {
+    const field = await read(PLACE.cyprusMuseum);
+    expect(field.disputed).toBe(true);
+    expect(field.pin?.country?.name).toBe('Northern Cyprus');
+    expect(field.choices.map(c => [c.country.name, c.pinned, c.leaves.map(l => l.name)])).toEqual([
+      ['Cyprus', false, ['South Nicosia']],
+      ['Northern Cyprus', true, ['North Nicosia']],
+    ]);
+  });
+
+  it('reads the Danube Delta and the Kotwali Darwaza as placed by their outlines, and offers nothing to set', async () => {
+    const field = await read(PLACE.danubeDelta);
+    expect(field).toMatchObject({ ground: 'outline', choices: [], largest: { name: 'Tulcea', country: { name: 'Romania' } } });
+    expect(field.countries.map(c => c.name)).toEqual(['Romania']);
+    // A point drawn with its outline keeps its pin, and its outline still places it: Gauḍa's gate.
+    const gate = await read(PLACE.kotwaliDarwaza);
+    expect(gate).toMatchObject({ ground: 'outline', choices: [], largest: { name: 'Rajshahi', country: { name: 'Bangladesh' } } });
+    expect(gate.countries.map(c => c.name)).toEqual(['Bangladesh', 'India']);
+    await expect(answer(PLACE.kotwaliDarwaza, { countryIds: [await countryId('BD')], reasonCode: 'other' }))
+      .rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('sets a place never asked, says what it was in, and a take-back asks nothing', async () => {
+    expect((await asked())[PLACE.cyprusMuseum]).toBeUndefined();
+    // Wikidata names Cyprus, whose South Nicosia lies 222 m off: placement lists it in both.
+    expect(await placedIn(PLACE.cyprusMuseum)).toEqual(['North Nicosia', 'South Nicosia']);
+    await answer(PLACE.cyprusMuseum, { countryIds: [await countryId('CY')], reasonCode: 'official-map' });
+    expect(await placedIn(PLACE.cyprusMuseum)).toEqual(['South Nicosia']);
+    // Its pin still stands in North Nicosia, which the menu still offers as its pin's, with no region to pick.
+    const set = await read(PLACE.cyprusMuseum);
+    expect(set).toMatchObject({ stated: true, pin: { name: 'North Nicosia', country: { name: 'Northern Cyprus' } } });
+    expect(set.countries.map(c => c.name)).toEqual(['Cyprus']);
+    expect(set.choices.map(c => [c.country.name, c.pinned, c.leaves.map(l => [l.name, Math.round(l.metres)])])).toEqual([
+      ['Cyprus', false, [['South Nicosia', 219]]],
+      ['Northern Cyprus', true, [['North Nicosia', 0]]],
+    ]);
+    const act = (await pool.query<{ id: number; details: Record<string, unknown> }>(
+      "SELECT id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'countries_answered'", [PLACE.cyprusMuseum],
+    )).rows[0];
+    expect(act.details).toEqual({ countries: ['Cyprus'], regions: [], was: ['Cyprus', 'Northern Cyprus'], asked: false, note: null });
+    await takeBackBorderCountries({ params: { id: PLACE.cyprusMuseum }, body: { answerLogId: act.id }, caller: admin() });
+    expect(await placedIn(PLACE.cyprusMuseum)).toEqual(['North Nicosia', 'South Nicosia']);
+    expect((await asked())[PLACE.cyprusMuseum]).toBeUndefined();
+    const back = await pool.query(
+      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'countries_taken_back'", [PLACE.cyprusMuseum],
+    );
+    expect(back.rows).toEqual([{ details: { countries: ['Cyprus'], asked: false } }]);
+  });
+
+  it('closes the open question when the dialog answers a place the card asks', async () => {
+    expect((await asked())[PLACE.telDan]?.reason).toBe('named');
+    // Tel Dan's field offers what its card does.
+    expect((await read(PLACE.telDan)).choices.map(c => c.country.name)).toEqual(['Israel', 'Lebanon']);
+    await answer(PLACE.telDan, { countryIds: [await countryId('LB')], reasonCode: 'been-there' });
+    expect((await asked())[PLACE.telDan]).toBeUndefined();
+  });
+
+  it('refuses a curator whose scope does not reach the place', async () => {
+    await expect(read(PLACE.victoriaFalls, { id: curatorId, role: 'curator' } as Express.User)).rejects.toMatchObject({ statusCode: 403 });
+    await expect(answer(PLACE.victoriaFalls, { countryIds: [await countryId('ZM')], reasonCode: 'other' }, { id: curatorId, role: 'curator' } as Express.User))
+      .rejects.toMatchObject({ statusCode: 403 });
   });
 });

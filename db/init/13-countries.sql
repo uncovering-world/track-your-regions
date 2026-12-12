@@ -323,11 +323,77 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION place_country_asks(integer[], integer) IS 'What placement leaves to a curator about these places'' country in one world view (#2135): named, its sources name countries its own leaves hold none of; a disputed line asks nothing. What backend/src/services/sync/borderQuestions.ts writes into placement_asks.';
 
+-- Class (c): geometry, the leaf of one world view a place's pin stands in, read from its
+-- coordinate (place_point_regions()) and not from where placement put it: once a curator's
+-- countries leave out the pin's country, placement drops the pin's own row, and the Cyprus Museum
+-- set to Cyprus still stands in GADM's Lefkoşa. A pin no leaf holds (the sea off a coast with no
+-- sea leaf) is read from the leaf placement found nearest it. NULL where neither is.
+CREATE OR REPLACE FUNCTION place_pin_leaf(place integer, world_view integer)
+RETURNS integer
+LANGUAGE sql STABLE AS $$
+  SELECT coalesce(
+    (SELECT min(l.id) FROM place_point_regions(ARRAY[place], world_view) pt
+       JOIN regions l ON l.id = pt.region_id AND l.is_leaf),
+    (SELECT min(esr.region_id) FROM experience_shape_regions esr
+       JOIN regions l ON l.id = esr.region_id AND l.world_view_id = world_view AND l.is_leaf
+      WHERE esr.experience_id = place AND esr.basis = 'nearest'))
+$$;
+COMMENT ON FUNCTION place_pin_leaf(integer, integer) IS 'The leaf of one world view a place''s pin stands in, from its coordinate whatever a curator''s countries placed it in, else the leaf placement found nearest it (#2135).';
+
+-- Class (c): what a curator may set the countries of a place its coordinate alone places to, in one
+-- world view, from its curate dialog or its review card, and what an answer is held to (#2135),
+-- asked or not: the country of its coordinate's leaf, every country a record of it names or a
+-- curator stated, and every country with a leaf within 25 km of its coordinate. Each comes with the
+-- leaves it would stand in: its coordinate's own leaf for that leaf's country (pinned), else the
+-- country's leaves within 25 km, nearest first, or its nearest leaf at any distance where none lies
+-- that near. Victoria Falls offers Zambia, its pin's, and Zimbabwe, 80 m off; the Cyprus Museum, in
+-- GADM's Northern Cyprus, Cyprus, with Nicosia 245 m and Larnaca 18 km off. No rows for a place
+-- with no coordinate, or one its outline, its line or its parts place (Kourion, by its outline).
+CREATE OR REPLACE FUNCTION place_country_options(place integer, world_view integer)
+RETURNS TABLE (country_id smallint, region_id integer, metres double precision, pinned boolean)
+LANGUAGE sql STABLE AS $$
+  WITH own AS (SELECT p.id FROM points_of_view p WHERE p.key = 'gadm'),
+  here AS MATERIALIZED (
+    SELECT e.location FROM experiences e
+     WHERE e.id = place AND e.location IS NOT NULL AND e.merged_into_id IS NULL
+       AND NOT EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
+       AND NOT EXISTS (SELECT 1 FROM experience_shape_regions d JOIN regions dl ON dl.id = d.region_id AND dl.world_view_id = world_view
+                        WHERE d.experience_id = e.id AND d.basis IN ('area', 'line'))),
+  pin AS MATERIALIZED (
+    SELECT a.region_id, a.country_id FROM attributions a
+     WHERE a.region_id = place_pin_leaf(place, world_view) AND a.pov_id = (SELECT own.id FROM own)
+       AND a.country_id IS NOT NULL AND EXISTS (SELECT 1 FROM here)),
+  near AS MATERIALIZED (
+    SELECT a.country_id, l.id AS region_id, min(ST_Distance(here.location::geography, p.geom::geography)) AS metres
+      FROM here
+      JOIN region_geom_pieces p ON ST_DWithin(p.geom, here.location, 1.5 * 25000 / 110000.0 / greatest(cos(radians(ST_Y(here.location))), 0.05))
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
+      JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT own.id FROM own) AND a.country_id IS NOT NULL
+     WHERE NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = a.country_id)
+     GROUP BY a.country_id, l.id
+    HAVING min(ST_Distance(here.location::geography, p.geom::geography)) <= 25000),
+  named AS (
+    SELECT c AS country_id FROM source_records r CROSS JOIN LATERAL unnest(r.reported_countries) AS c
+     WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.admission <> 'refused'
+    UNION SELECT k.value_country_id FROM curator_claims k WHERE k.experience_id = place AND k.field = 'country')
+  SELECT pin.country_id, pin.region_id, 0::double precision, true FROM pin
+  UNION ALL
+  SELECT near.country_id, near.region_id, near.metres, false FROM near
+  UNION ALL
+  SELECT n.country_id, far.region_id, far.metres, false
+    FROM named n CROSS JOIN here
+   CROSS JOIN LATERAL country_leaf_nearest(here.location, n.country_id, world_view, (SELECT own.id FROM own), NULL) far
+   WHERE NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = n.country_id)
+     AND NOT EXISTS (SELECT 1 FROM near WHERE near.country_id = n.country_id)
+$$;
+COMMENT ON FUNCTION place_country_options(integer, integer) IS 'The countries a curator may set a place its coordinate alone places to in one world view, asked or not: its pin''s, those its records name or a curator stated, and those with a leaf within 25 km, each with the leaves it would stand in, nearest first (#2135).';
+
 -- Class (c): what a curator may answer to a place's open country question in one world view, read
--- by its card and held to by its answer (#2135): every country it offers (the countries named and
+-- by its card (#2135): every country it offers (the countries named and
 -- the country of its coordinate's leaf), and for each the leaves it
--- would stand in: its coordinate's own leaf for that leaf's country (pinned), else the leaves of the
--- country within 25 km of its coordinate, nearest first, or the country's nearest leaf at any
+-- would stand in, as it may be set to them (place_country_options()): its coordinate's own leaf
+-- for that leaf's country (pinned), else the leaves of the country within 25 km of its coordinate,
+-- nearest first, or the country's nearest leaf at any
 -- distance where none lies that near. Tel Dan offers Israel, with Golan 84 m and HaZafon 431 m, and
 -- Lebanon, with its own Nabatiyeh; the Maiden Tower, in the Caspian Sea, Azerbaijan alone. No rows for a place not asked.
 CREATE OR REPLACE FUNCTION place_country_choices(place integer, world_view integer)
@@ -344,24 +410,9 @@ LANGUAGE sql STABLE AS $$
      WHERE esr.experience_id = place AND esr.basis IN ('point', 'nearest') AND a.country_id IS NOT NULL),
   offered AS (
     SELECT c AS country_id FROM asked CROSS JOIN LATERAL unnest(asked.countries) AS c
-    UNION SELECT pin.country_id FROM pin WHERE EXISTS (SELECT 1 FROM asked)),
-  near AS (
-    SELECT o.country_id, l.id AS region_id, min(ST_Distance(asked.location::geography, p.geom::geography)) AS metres
-      FROM offered o CROSS JOIN asked
-      JOIN region_geom_pieces p ON ST_DWithin(p.geom, asked.location, 1.5 * 25000 / 110000.0 / greatest(cos(radians(ST_Y(asked.location))), 0.05))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
-      JOIN attributions a ON a.region_id = l.id AND a.pov_id = (SELECT own.id FROM own) AND a.country_id = o.country_id
-     WHERE o.country_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = o.country_id)
-     GROUP BY o.country_id, l.id
-    HAVING min(ST_Distance(asked.location::geography, p.geom::geography)) <= 25000)
-  SELECT pin.country_id, pin.region_id, 0::double precision, true FROM pin WHERE EXISTS (SELECT 1 FROM asked)
-  UNION ALL
-  SELECT near.country_id, near.region_id, near.metres, false FROM near
-  UNION ALL
-  SELECT o.country_id, far.region_id, far.metres, false
-    FROM offered o CROSS JOIN asked
-   CROSS JOIN LATERAL country_leaf_nearest(asked.location, o.country_id, world_view, (SELECT own.id FROM own), NULL) far
-   WHERE o.country_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM pin WHERE pin.country_id = o.country_id)
-     AND NOT EXISTS (SELECT 1 FROM near WHERE near.country_id = o.country_id)
+    UNION SELECT pin.country_id FROM pin WHERE EXISTS (SELECT 1 FROM asked))
+  SELECT o.country_id, o.region_id, o.metres, o.pinned
+    FROM place_country_options(place, world_view) o
+   WHERE o.country_id IN (SELECT offered.country_id FROM offered)
 $$;
 COMMENT ON FUNCTION place_country_choices(integer, integer) IS 'The countries a place''s open country question offers in one world view, each with the leaves it would stand in, nearest first: its coordinate''s leaf for that leaf''s country, else the country''s leaves within 25 km, else its nearest (#2135).';
