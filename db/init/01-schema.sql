@@ -3826,7 +3826,8 @@ LANGUAGE sql IMMUTABLE AS $$ SELECT 4 $$;
 -- the longest above p_whole, then the longest below p_part, each walked to one place past the limit
 -- and no further, so a longer chain is answered cut at that bound. Each walk carries its path and
 -- never steps onto a place already on it. The writers of a part that can lengthen a chain ask it before they
--- write: a curator's word (readPair) and a Wikidata statement's record (writeStatementPartRecords).
+-- write: a curator's word (readPair) and a Wikidata statement's record (writeStatementPartRecords); a merge
+-- asks it of the survivor's relations after its moves and rolls them back (mergePlaces).
 CREATE OR REPLACE FUNCTION part_chain_refusal(p_whole integer, p_part integer, OUT refusal text, OUT chain integer[])
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE above (id, path) AS (
@@ -3892,13 +3893,22 @@ CREATE INDEX IF NOT EXISTS idx_source_records_external_id
 CREATE INDEX IF NOT EXISTS idx_source_records_wikidata_items
     ON source_records USING GIN (wikidata_items) WHERE wikidata_items IS NOT NULL;
 
--- Whether a place is made of parts (ADR-0203): a whole, which the registry
--- never makes a Wikidata item's place and a merge never joins.
+-- Whether a place is a serial object (ADR-0203, narrowed by ADR-0218 decision 13): it has a part
+-- and no shape of its own, shape none. The registry never makes a Wikidata item such a place's, and
+-- a merge never joins it. A record with parts that is an area or a line is an extended object: its
+-- item names the object, so it is found by it as a place without parts is. The Canal du Midi is
+-- still Q202494 with the Fonserannes locks as its part; the Catacombs of Rome, met at their
+-- catacombs, are not their item. The one test of a serial object: every reader asks it here.
+-- Created with check_function_bodies off: db/init/08-ground.sql adds the shape, after this file.
+SET check_function_bodies = off;
 CREATE OR REPLACE FUNCTION place_is_whole(p_place INTEGER)
 RETURNS BOOLEAN LANGUAGE sql STABLE AS $$
-  SELECT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = p_place)
+  SELECT EXISTS (SELECT 1 FROM experiences serial
+                  WHERE serial.id = p_place AND serial.shape = 'none'
+                    AND EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = p_place))
 $$;
-COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is made of parts, a whole (ADR-0203): read by place_identifier_claims(), so a whole claims no Wikidata item, and followed by trg_whole_identifiers_part_* when a place becomes one or stops being one.';
+RESET check_function_bodies;
+COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is a serial object: it has a part and its shape is none (ADR-0203, narrowed by ADR-0218 decision 13). Read by place_identifier_claims(), so a serial object claims no Wikidata item, and by the merge and its checks; followed by trg_whole_identifiers_part_* and trg_place_identifiers_place_change when a place becomes one or stops being one.';
 
 -- Which live places carry each value, and whether each says the value is the
 -- place. The one statement of the rules (ADR-0143 decision 2), which the
@@ -3910,11 +3920,13 @@ COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is made of par
 -- of itself -- is its place unless another live place carries it the same way
 -- too, which makes it an ensemble's (the chapels and
 -- the village of Saint Thaddeus carry the monastery's). The World Heritage
--- source is source 1, whose ids are the sites' references. A place made of
--- parts claims no Wikidata item by any column (ADR-0203): a serial site is
--- its parts on the ground, so an item it carries names the site, one of its
--- parts or its ensemble, and is never followed to it or joined with another
--- place. A curator's word still stands over the columns.
+-- source is source 1, whose ids are the sites' references. A serial object
+-- claims no Wikidata item by any column (place_is_whole(), ADR-0203 narrowed
+-- by ADR-0218 decision 13): a serial site is its parts on the ground, so an
+-- item it carries names the site, one of its parts or its ensemble, and is
+-- never followed to it or joined with another place. An area or a line with
+-- parts claims its items as a place without parts does. A curator's word
+-- still stands over the columns.
 -- The Wikidata arms of place_identifier_claims(), below.
 CREATE OR REPLACE FUNCTION wikidata_identifier_claims(p_values TEXT[])
 RETURNS TABLE (experience_id INTEGER, value TEXT, basis TEXT, claims BOOLEAN)
@@ -4197,8 +4209,10 @@ CREATE OR REPLACE TRIGGER trg_place_identifiers_membership_update
 
 -- A part relation carries no identifier: a component's reference is its
 -- record's (ADR-0198), which trg_place_identifiers_membership_* follow. Whether
--- a place has parts decides its Wikidata claims (place_is_whole, ADR-0203),
--- which trg_whole_identifiers_part_* follow, beside the region triggers.
+-- a place has parts, with its shape, decides its Wikidata claims
+-- (place_is_whole, ADR-0203, ADR-0218 decision 13), which
+-- trg_whole_identifiers_part_* follow, beside the region triggers, and
+-- trg_place_identifiers_place_change for the shape.
 
 -- A curator's word refreshes its value: the row follows the word at once.
 CREATE OR REPLACE FUNCTION place_identifiers_follow_verdict() RETURNS trigger
@@ -4218,11 +4232,8 @@ CREATE OR REPLACE TRIGGER trg_place_identifier_verdicts_write
   AFTER INSERT OR UPDATE OR DELETE ON place_identifier_verdicts
   FOR EACH ROW EXECUTE FUNCTION place_identifiers_follow_verdict();
 
-CREATE OR REPLACE TRIGGER trg_place_identifiers_place_merged
-  AFTER UPDATE OF merged_into_id ON experiences
-  FOR EACH ROW
-  WHEN ((OLD.merged_into_id IS NULL) IS DISTINCT FROM (NEW.merged_into_id IS NULL))
-  EXECUTE FUNCTION place_identifiers_follow_place();
+-- A place folded or unfolded, or whose shape turns to none or from it, is followed by
+-- trg_place_identifiers_place_change, created in db/init/08-ground.sql beside the shape it reads.
 
 -- Two places near each other with similar names, proposed as one place
 -- (ADR-0046 decision 2, #1249). See db/migrations/117.
@@ -4669,11 +4680,15 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 $$;
 COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an outline holds the place''s point or lies within 1 km of it: one farther is another object, and places nothing (ADR-0207).';
 
--- A place that becomes a whole, or stops being one, claims its Wikidata items
--- differently (place_is_whole, ADR-0203), so its registry rows are refreshed:
--- once per statement, and only for the wholes the statement made or unmade,
--- so a run writing a site's forty parts refreshes the site once, with its
--- first part, and never again while it keeps one. Named to fire after
+-- A place that takes its first part, or loses its last, may become a serial
+-- object or stop being one, and then claims its Wikidata items differently
+-- (place_is_whole, ADR-0203, ADR-0218 decision 13), so its registry rows are
+-- refreshed: once per statement, and only for the places the statement gave
+-- a first part or left no serial object, so a run writing a site's forty parts
+-- refreshes the site once, with its first part, and never again while it
+-- keeps one. A place whose shape stays none, a series a curator confirmed,
+-- becomes a serial object here; one whose shape the parts move to none or from
+-- it is refreshed by trg_place_identifiers_place_change as well. Named to fire after
 -- trg_place_leaves_part_*, whose write of whole_leaves refreshes the wholes'
 -- regions: a writer takes a place's region keys before the registry's, as the
 -- membership trigger after a part's record does.

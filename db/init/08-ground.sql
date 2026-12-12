@@ -588,6 +588,20 @@ CREATE TRIGGER trg_place_shape_part_delete
     REFERENCING OLD TABLE AS old_parts
     FOR EACH STATEMENT EXECUTE FUNCTION place_shape_follows_old_parts();
 
+-- The identifier registry follows a place folded or unfolded, and a place whose shape turns to none
+-- or from it, which makes a place with parts a serial object or an extended one (place_is_whole(),
+-- ADR-0218 decision 13): a curator who pins the Catacombs of Rome an area makes its item find it
+-- from that write on. Created here, after the shape column, rather than in 01-schema.sql with its
+-- function. No column list: place_ground() settles the shape on a write of the coordinate, the
+-- outline or the line, and a column list names only what the statement sets.
+DROP TRIGGER IF EXISTS trg_place_identifiers_place_change ON experiences;
+CREATE TRIGGER trg_place_identifiers_place_change
+    AFTER UPDATE ON experiences
+    FOR EACH ROW
+    WHEN ((OLD.merged_into_id IS NULL) IS DISTINCT FROM (NEW.merged_into_id IS NULL)
+          OR (OLD.shape = 'none') IS DISTINCT FROM (NEW.shape = 'none'))
+    EXECUTE FUNCTION place_identifiers_follow_place();
+
 -- Class (b): a place's shape follows its kind records (ADR-0218 decision 3): a square's record makes
 -- Palace Square an area, a World Heritage record makes a place with parts none. Asked of the place
 -- the record leaves and the place it joins.
