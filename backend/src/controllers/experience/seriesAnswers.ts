@@ -228,10 +228,13 @@ async function answerSamePlace(placeId: number, sameAs: number, caller: Express.
   return { experienceId: placeId, answer: 'same_place', members: [], mergeId: merged.result!.mergeId };
 }
 
+const MERGED_ONTO_GROUP = 'Another place was merged into this place, and a group of places is never merged. Undo that merge from its history first.';
+
 /**
  * The members offered, the parts written one by one under the chain rule, then
- * the shape pinned: the refusal of the first member that may not be a part,
- * or null once the place is a group.
+ * the shape pinned: the refusal of the first member that may not be a part, or
+ * of a group another place's merge would stand on, or null once the place is a
+ * group.
  */
 async function makeGroup(
   client: PoolClient, { placeId, offered }: { placeId: number; offered: readonly number[] },
@@ -253,7 +256,10 @@ async function makeGroup(
     const added = await addWithin(client, { whole, part: locks.get(memberId)! }, state, authority, { partId: memberId, makesWhole: true });
     if ('refusal' in added) return added.refusal;
   }
-  await pinShape(client, whole, 'none', caller.id);
+  // A point takes its members as an area; the pin makes it a group, which no standing merge may stand on.
+  if ((await pinShape(client, whole, 'none', caller.id)).mergedOnto) {
+    return { status: 409, code: 'merged-onto', error: MERGED_ONTO_GROUP };
+  }
   return null;
 }
 

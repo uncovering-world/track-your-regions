@@ -369,10 +369,11 @@ export async function recordHeldAnswers(
  * ones a merge moved back on its undo (ADR-0086 decision 4): an answer goes
  * with the proposals it answers. An answer keyed by a part's record in the
  * place it leaves is keyed by the receiving place's record of the same part
- * from the same source, where that place holds one: a merge leaves the folded
- * site's record of a part the survivor already records where it is
- * (`moveWholeRecords`), and the proposals moved with the answer are read
- * against the survivor's record. The same rule takes it back on the undo.
+ * from the same source, where that place holds one. A merge refuses two
+ * places that both record one part (`SHARED_PART_REFUSAL`), so only the undo
+ * of a merge recorded before that refusal meets the case: that merge left the
+ * folded site's record of such a part where it was (`moveWholeRecords`) and
+ * keyed its answers by the survivor's record, and the undo keys them back.
  * Where the receiving place already holds an answer to the same field, of
  * that record or the same named part, its own stands and the moving one stays
  * where it is.

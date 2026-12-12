@@ -5,6 +5,7 @@ import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { replacePartPlace } from './partLineController.js';
 import { addPart } from './partRecordController.js';
 import { findPartCandidates, listPlaceParts } from './partRecordRead.js';
+import { mergePlaces } from './placeMerge.js';
 
 /**
  * A curator moves a World Heritage list line from the place that holds it to
@@ -25,13 +26,17 @@ const SITE = 9881;
 const ARCH = 9882;
 const ROTUNDA = 9883;
 const SOPHIA = 9884;
-const ALL = [SITE, ARCH, ROTUNDA, SOPHIA];
+/** Archaeology's entry for the site, merged into it. */
+const TWIN = 9885;
+const ALL = [SITE, ARCH, ROTUNDA, SOPHIA, TWIN];
 const ADMIN = '00000000-0000-4000-8000-000000009881';
 const LINE = { ref: '456-002', name: 'Rotunda', lon: 22.96967, lat: 40.64133 };
 
 let adminId = 0;
 
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ALL]);
+  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ALL]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
@@ -313,6 +318,16 @@ describe("the snackbar's Undo", () => {
 });
 
 describe('what a move refuses, writing nothing', () => {
+  it('refuses a line moved to a refused place whose withdrawn refusal would make the site, merged into, a serial object', async () => {
+    // Every place the list names is refused, so the site has no standing part and could take a merge.
+    for (const id of [ARCH, ROTUNDA, SOPHIA]) await curatorWord(id, 'refused');
+    await place(TWIN, 'Thessaloniki monuments (fixture)', src.archaeology, 22.9445, 40.6404);
+    expect((await mergePlaces({ survivorId: SITE, foldedId: TWIN, mergedBy: adminId, reason: 'curator' })).refusal).toBeUndefined();
+
+    await expect(replace(ARCH, ROTUNDA)).rejects.toMatchObject({ statusCode: 409 });
+    expect([await holderOf('456-002'), await wordOn(ROTUNDA), await isPart(ROTUNDA)]).toEqual([ARCH, 'refused', false]);
+  });
+
   it('refuses a place that holds no line of the list', async () => {
     await expect(replace(ROTUNDA, ARCH)).rejects.toMatchObject({ statusCode: 409 });
     expect(await holderOf('456-002')).toBe(ARCH);

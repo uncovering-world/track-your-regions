@@ -26,7 +26,7 @@ import { claimedSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
 import { shownByPartsSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
-import { madeOfSql } from './placeWholes.js';
+import { madeOfSql, standingMergeOntoSql } from './placeWholes.js';
 import { castGroupSql } from './visits.js';
 
 declare const locked: unique symbol;
@@ -398,11 +398,15 @@ export async function updateExperienceColumns(
  * back: a place added by hand would otherwise lose its only point, and no
  * other choice could be made for it again. Answers the shape the place holds
  * after the write, which the caller compares with the one the curator chose,
- * and the fields the curator holds, the claimed coordinate among them.
+ * the fields the curator holds, the claimed coordinate among them, and whether
+ * the pin made a place with parts that another place was merged into a serial
+ * object (`mergedOnto`), which is never merged (ADR-0203, ADR-0218 decision
+ * 13): the caller refuses it and rolls the write back, as a first part that
+ * makes one is refused (`serialRefusal`).
  */
 export async function pinShape(
   client: PoolClient, lock: LockedExperience, shape: string, curatorId: number,
-): Promise<{ shape: string; curatedFields: string[]; castGroup: boolean }> {
+): Promise<{ shape: string; curatedFields: string[]; castGroup: boolean; mergedOnto: boolean }> {
   const { rows } = await client.query<{ shape: string; curated_fields: string[]; cast_group: boolean }>(
     // eslint-disable-next-line no-restricted-syntax -- the writer keeps the coordinate it is about to give up; no reader asks the record's shape here
     `UPDATE experiences
@@ -416,7 +420,11 @@ export async function pinShape(
      RETURNING shape, curated_fields, ${castGroupSql('experiences.id')} AS cast_group`,
     [lock.id, shape, curatorId],
   );
-  return { shape: rows[0].shape, curatedFields: rows[0].curated_fields, castGroup: rows[0].cast_group };
+  // Read after the write: the statement's own functions see the row as it stood before it.
+  const mergedOnto = rows[0].shape === 'none' && (await client.query<{ barred: boolean }>(
+    `SELECT place_is_whole($1) AND ${standingMergeOntoSql('$1')} AS barred`, [lock.id],
+  )).rows[0].barred;
+  return { shape: rows[0].shape, curatedFields: rows[0].curated_fields, castGroup: rows[0].cast_group, mergedOnto };
 }
 
 /**

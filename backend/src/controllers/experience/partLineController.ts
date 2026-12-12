@@ -30,7 +30,9 @@
  * Refused, with nothing written: a place given twice; a place the line does
  * not hold; a line other than the one named; an Undo of a move that is not
  * the line's latest; a place that holds a line of this list already; a place the whole
- * may not take as a part (`addRefusal`: a loop, a chain too deep). The caller's
+ * may not take as a part (`addRefusal`: a loop, a chain too deep; and, once
+ * written and rolled back, `serialRefusal`: a first part that makes a merged
+ * place a serial object). The caller's
  * scope reaches all three places, and each place's history names the region
  * its own authority came from.
  */
@@ -51,7 +53,7 @@ import type { AnswerRefusal } from './lifecycleController.js';
 import {
   movePartLineRecord, setCuratorPartRecord, withdrawCuratorPartRecord,
 } from './membershipWriter.js';
-import { addRefusal, holdPartWords, readPair, settle, type PairState } from './partRecordController.js';
+import { addRefusal, holdPartWords, readPair, serialRefusal, settle, type PairState } from './partRecordController.js';
 
 type Replace = z.output<typeof replacePartBodySchema>;
 
@@ -217,7 +219,7 @@ async function checkMove(
       },
     };
   }
-  const refusal = addRefusal(reaching, true);
+  const refusal = addRefusal(reaching);
   if (refusal) return { refusal };
   if (body.undoes === undefined) return { line, undone: null };
   const undone = await moveToUndo(client, whole, body.undoes, from.id, to.id, line.reference);
@@ -265,8 +267,11 @@ async function replaceWithin(
 
   await movePartLineRecord(client, whole, from, to);
   await followTheirRecords(client, whole, [to.id]);
-
   const { keptOut, refusalId } = await settleWords(client, places, leaving, reaching, undone, caller.id);
+  // Asked once the words are settled, which can withdraw the refusal that kept the destination out:
+  // a first part that made a merged place serial is undone with the whole move.
+  const madeSerial = await serialRefusal(client, whole.id, reaching, true);
+  if (madeSerial) return { refusal: madeSerial };
 
   const details = {
     wholeId: whole.id, fromId: from.id, toId: to.id,

@@ -314,13 +314,12 @@ describe('near places asked about as a group (#2829)', () => {
   });
 
   it('refuses whole, writing nothing, an answer that makes a place both one with another and made of parts', async () => {
-    // A place made of parts is never merged, and a place another went into takes no first part: either order stops halfway.
+    // Refused before anything is written, whatever the whole's shape: either order could stop halfway.
     const outcome = await answerMergeProposalsOneByOne(PETER, { id: curatorId, role: 'curator' }, [
       { proposalId: PAIRS.peter, answer: 'one' },
       { proposalId: PAIRS.rigaSquare, answer: 'part_of', partId: RIGA_SQUARE },
     ], ANY_PAIR);
-    const said = 'Historic Centre of Riga cannot be one place with another and have a part in the same answer: '
-      + 'a place made of parts is never merged. Save one of the two first.';
+    const said = 'Historic Centre of Riga cannot be one place with another and have a part in the same answer. Save one of the two first.';
     expect(outcome).toMatchObject({ merged: [], two: 0, partOf: 0 });
     expect(outcome.refused).toEqual([{ proposalId: PAIRS.peter, error: said }, { proposalId: PAIRS.rigaSquare, error: said }]);
     expect(await mergedInto(RIGA)).toBeNull();

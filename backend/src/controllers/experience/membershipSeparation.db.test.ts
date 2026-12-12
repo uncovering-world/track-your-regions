@@ -523,4 +523,51 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(askedAgain.rows).toEqual([{ n: 1 }]);
     expect(await joinPlacesClaimingOneItem([QID])).toEqual({ merged: [], refused: [] });
   });
+
+  /** The Pantheon takes a part a curator states, the Pantheon's portico, standing 20 m north. */
+  const portico = async (): Promise<void> => {
+    const part = await pool.query<{ id: number }>(
+      `INSERT INTO experiences (name, location) VALUES ($1, ST_SetSRID(ST_MakePoint(12.4769, 41.8988), 4326)) RETURNING id`, [NAME],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)
+       VALUES ($1::int, $2::int, 11, 'curator-' || $2::int || '-' || $1::int, 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
+      [part.rows[0].id, PANTHEON],
+    );
+  };
+  const undoneAs = async (mergeId: number) => (await pool.query<{ reason: string }>(
+    'SELECT reason FROM experience_merges WHERE id = $1', [mergeId],
+  )).rows[0].reason;
+
+  it('takes a kind back into an area with parts as any place, and into a serial object as the same group (ADR-0218 decisions 13, 14)', async () => {
+    const first = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
+    await portico();
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [PANTHEON])).rows).toEqual([{ shape: 'area' }]);
+    const intoArea = await undoSeparation(first.result!.separationId, curatorId);
+    expect(intoArea.refusal).toBeUndefined();
+    expect(await undoneAs(intoArea.result!.mergeId)).toBe('curator');
+
+    expect((await undoMerge(intoArea.result!.mergeId, curatorId)).refusal).toBeUndefined();
+    await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [PANTHEON, curatorId]);
+    const intoSerial = await undoSeparation(first.result!.separationId, curatorId);
+    expect(intoSerial.refusal).toBeUndefined();
+    expect(await undoneAs(intoSerial.result!.mergeId)).toBe('same_group');
+  });
+
+  it("takes UNESCO's membership back into a site with listed parts as the same group, though a curator pinned the site an area", async () => {
+    const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
+    const part = (await pool.query<{ id: number }>(
+      `INSERT INTO experiences (name, location) VALUES ($1, ST_SetSRID(ST_MakePoint(12.4769, 41.8988), 4326)) RETURNING id`, [NAME],
+    )).rows[0].id;
+    await pool.query(
+      "INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, '9710-002')", [part, PANTHEON],
+    );
+    const { result } = await separateMembership({ placeId: PANTHEON, membershipId: unescoMembership, separatedBy: curatorId });
+    await pool.query("UPDATE experiences SET shape = 'area', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [PANTHEON, curatorId]);
+
+    // The membership's return makes the site none whatever its pin (default_shape()): a serial object, taken back into as one.
+    const undone = await undoSeparation(result!.separationId, curatorId);
+    expect(undone.refusal).toBeUndefined();
+    expect(await undoneAs(undone.result!.mergeId)).toBe('same_group');
+  });
 });

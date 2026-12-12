@@ -56,10 +56,14 @@ const MACAO_PART = 98950;
 const OLD_SITE = 98960;
 const OLD_KIND = 98961;
 const OLD_PART = 98962;
+const CATACOMBS = 98970;
+const CALLIXTUS = 98971;
+const PRISCILLA = 98972;
+const CATACOMBS_KIND = 98973;
 const PLACES = [
   KHAJURAHO_SITE, KHAJURAHO_WEST, KHAJURAHO_EAST, KHAJURAHO, BURGHERS, BURGHERS_CAST, BAALBEK, BAALBEK_SITE,
   BAALBEK_SANCTUARY, BAALBEK_MERCURY, MAUSOLEUM, MAUSOLEUM_SITE, MAUSOLEUM_PART, TERRACOTTA, MACAO_SITE,
-  ...MACAO_CHURCHES, MACAO_PART, OLD_SITE, OLD_KIND, OLD_PART,
+  ...MACAO_CHURCHES, MACAO_PART, OLD_SITE, OLD_KIND, OLD_PART, CATACOMBS, CALLIXTUS, PRISCILLA, CATACOMBS_KIND,
 ];
 const ADMIN = '00000000-0000-4000-8000-000000098901';
 const TRAVELLER = '00000000-0000-4000-8000-000000098902';
@@ -178,6 +182,8 @@ beforeEach(async () => {
      VALUES ($1, $2, 11, 'curator-' || $2::int || '-' || $1::int, 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
     [BURGHERS_CAST, BURGHERS],
   );
+  // Its casts stand in a dozen cities, so it has no ground of its own: shape none, as its copies make it.
+  await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [BURGHERS, curatorId]);
   // Baalbek: the Archaeology entry is the lower id.
   await place(BAALBEK, 'Baalbek (Baalbek-Hermel)', 'Archaeology', 80.100);
   await place(BAALBEK_SITE, 'Baalbek', 'UNESCO World Heritage Sites', 80.101, [item(BAALBEK)]);
@@ -323,6 +329,44 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     expect((await pairOf(KHAJURAHO)).answer).toBeNull();
   });
 
+  it('takes unrelated back on the kind’s place’s card after the group is pinned an area, which moves the card', async () => {
+    // The Catacombs of Rome: a group a curator confirmed, none from the answer on, holding the item
+    // Places of worship knows its own entry by; the group is the lower id.
+    await place(CATACOMBS, 'Catacombs of Rome', 'Archaeology', 81.20, [item(CATACOMBS_KIND)]);
+    await place(CALLIXTUS, 'Catacomb of Callixtus', null, 81.21);
+    await place(PRISCILLA, 'Catacomb of Priscilla', null, 81.25);
+    await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [CATACOMBS, curatorId]);
+    for (const part of [CALLIXTUS, PRISCILLA]) {
+      await pool.query(
+        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)
+         VALUES ($1, $2, 11, 'curator-' || $2::int || '-' || $1::int, 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
+        [part, CATACOMBS],
+      );
+    }
+    await place(CATACOMBS_KIND, 'Catacombs of Rome', 'Places of worship', 81.2001);
+    await drainPairing();
+    const { id } = await pairOf(CATACOMBS_KIND);
+    expect(await answer(CATACOMBS_KIND, [{ proposalId: id, answer: 'two' }])).toMatchObject({ refused: [], two: 1 });
+
+    // Pinned an area at the Via Appia's catacombs, the group is no serial object: the pair's card is now the lower id's.
+    await pool.query(
+      `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(81.21, 24.85), 4326),
+                              shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1`,
+      [CATACOMBS, curatorId],
+    );
+    expect(await takeBackMergeProposalAnswer({
+      params: { id: CATACOMBS_KIND, proposalId: id }, caller: { id: curatorId, role: 'admin' } as Express.User,
+    })).toMatchObject({ proposalId: id, answer: 'two' });
+  });
+
+  it('never asks about a kind’s place filed under a part of the site whose item it holds', async () => {
+    // A statement filed Places of worship's entry under the Western Group: the site's own part, one level down.
+    await parts(KHAJURAHO_WEST, KHAJURAHO);
+    await pool.query("UPDATE experiences SET name = name || ' ' WHERE id = $1", [KHAJURAHO]);
+    await drainPairing();
+    expect(await sharedPairs()).not.toContain(`${KHAJURAHO_SITE}-${KHAJURAHO}`);
+  });
+
   it('records unrelated alone, never by a batch, and never asks it again', async () => {
     const { id } = await pairOf(BAALBEK);
     // A batch's "two places" is not "unrelated": the queue's batch leaves the question to the card.
@@ -357,8 +401,14 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
       const keptApart = async (whole: number) => (await client.query<{ kept: boolean }>(
         `SELECT ${keptApartSql('$1::int', '$2::int')} AS kept`, [whole, OLD_PART],
       )).rows[0].kept;
-      expect(await keptApart(OLD_SITE)).toBe(true);
+      // A point takes a statement's part as an area, which is never a serial object (ADR-0218 decision 13).
+      expect(await keptApart(OLD_SITE)).toBe(false);
       expect(await keptApart(KHAJURAHO_SITE)).toBe(false);
+      // A site of shape none would be one with its first part: kept apart while the merge stands.
+      await pool.query(
+        'UPDATE experiences SET shape = $2, shape_pinned_by = $3, shape_pinned_at = NOW() WHERE id = $1', [OLD_SITE, 'none', curatorId],
+      );
+      expect(await keptApart(OLD_SITE)).toBe(true);
     } finally {
       client.release();
     }

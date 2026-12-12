@@ -143,11 +143,11 @@ const WALK_LIMIT = 32;
  * are written (`part_chain_refusal()`, read by `partRecordController.ts` and
  * `statementPartWriter.ts`), and curators' words take one key in turn, so two
  * of them cannot close a loop together.
- * The other writers of part records do not ask: the World Heritage run makes
- * a site's component its part (`writeComponentLines`) whatever the site is
- * a part of, so a site a curator made a part of a place, whose component the
- * run then finds that place to be, closes a loop; and a merge's record moves
- * join two places' chains. The longest chain on the development catalogue on
+ * A merge asks after its record moves and rolls them back where they take a
+ * relation past the limit (`placeMerge.ts`). The World Heritage run does not
+ * ask: it makes a site's component its part (`writeComponentLines`) whatever
+ * the site is a part of, so a site a curator made a part of a place, whose
+ * component the run then finds that place to be, closes a loop. The longest chain on the development catalogue on
  * 2026-11-13 held two places (Zacatecas in the Camino Real de Tierra
  * Adentro). A loop would make every walk up a whole's chain circle, and a
  * visit cascade up it. A curator takes the wrong part out on the card of a

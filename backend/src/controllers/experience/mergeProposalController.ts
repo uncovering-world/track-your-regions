@@ -11,10 +11,11 @@
  * proposed again (decision 4). *Part of* makes the place named a part of the
  * other and merges nothing (decision 6, #2125): the curator's word is a record
  * of the Curators source in the whole, as the card's own *Add a part* writes
- * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`) and to
- * the caller's scope over both places, since it changes both. Each answer is
- * one act of the curation log on the pair's anchor (`pairAnchorSql`), beside
- * the merged row the merge itself writes, even where the merge folded it.
+ * it (`setCuratorPartRecord`), held to the same rules (`addRefusal`,
+ * `serialRefusal`) and to the caller's scope over both places, since it
+ * changes both. Each answer is one act of the curation log on the pair's
+ * anchor (`pairAnchorSql`), beside the merged row the merge itself writes,
+ * even where the merge folded it.
  *
  * Each pair is its own act, behind an advisory lock on the pair: the merge
  * owns its transaction (ADR-0086) and a pair it refuses — both places in one
@@ -40,7 +41,7 @@ import { answerMergeProposal, type MergeProposalAnswer } from './mergeProposalAn
 import { wholeAnswerRefusal } from './mergeAnswerRefusals.js';
 import { mergePlaces } from './placeMerge.js';
 import { setCuratorPartRecord, withdrawCuratorPartRecord } from './membershipWriter.js';
-import { addRefusal, holdPartWords, readPair } from './partRecordController.js';
+import { addRefusal, holdPartWords, readPair, serialRefusal } from './partRecordController.js';
 import {
   mergeProposalOpenSql, pairAnchorSql, pairMembershipSql, pairOnCardSql, pairOtherSql,
 } from './reviewQueuePredicates.js';
@@ -253,8 +254,9 @@ async function partScopeRefusal(pair: OpenPair, caller: Answerer, partId: number
  * Make `part` a part of `whole` on the curator's word, inside the answer's
  * transaction and under both places' locks: the key curators' words take in
  * turn and the region keys the relation's refresh reaches, then the pair read
- * and held to the rules the card's *Add a part* holds it to (`addRefusal`),
- * the place's first part made knowingly, since the curator answered *part of*.
+ * and held to the rules the card's *Add a part* holds it to (`addRefusal`,
+ * and `serialRefusal` once written, the write undone with the answer), the
+ * place's first part made knowingly, since the curator answered *part of*.
  * A pair standing already writes nothing; a part the curator kept out of the
  * whole is put back. Answers the record written, or why not.
  */
@@ -265,13 +267,14 @@ async function makePart(
   await client.query('SELECT lock_place_regions(ARRAY[$1::int, $2::int])', [whole.id, part.id]);
   const state = await readPair(client, whole.id, part.id, { id: caller.id, role: caller.role! });
   if (state.standing) return { recordId: null };
-  const refusal = addRefusal(state, true);
+  const refusal = addRefusal(state);
   if (refusal) return { error: refusal.error };
-  if (state.curator === 'refused' && state.other_claims > 0) {
-    await withdrawCuratorPartRecord(client, whole, part);
-    return { recordId: null };
-  }
-  return { recordId: await setCuratorPartRecord(client, whole, part, 'admitted', caller.id) };
+  let recordId: number | null = null;
+  if (state.curator === 'refused' && state.other_claims > 0) await withdrawCuratorPartRecord(client, whole, part);
+  else recordId = await setCuratorPartRecord(client, whole, part, 'admitted', caller.id);
+  // Written, the shape has followed the parts: a first part that made a merged place serial is undone.
+  const madeSerial = await serialRefusal(client, whole.id, state, true);
+  return madeSerial ? { error: madeSerial.error } : { recordId };
 }
 
 /**

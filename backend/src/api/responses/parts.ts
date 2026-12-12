@@ -54,7 +54,8 @@ const PartCandidate = z.strictObject({
     'Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line '
     + 'of the list already), a whole of the place at some level, '
     + 'or a place readers are offered outside the caller\'s scope. A place no reader is offered is listed only in scope. '
-    + 'For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, '
+    + 'For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the '
+    + 'place at some level (loop), a part of a whole the place is a part of too, '
     + 'or one in a kind the place stands in already.',
   ),
   kept_out: z.boolean().describe('A curator keeps it out of the whole: choosing it puts it back.'),
@@ -67,8 +68,14 @@ const PartCandidate = z.strictObject({
 export const PlaceParts = z.strictObject({
   experienceId: z.number().int(),
   name: z.string(),
-  in_kind: z.boolean().describe('The place stands in a kind of its own, so its first part makes it a place made of parts.'),
-  merged_onto: z.boolean().describe('Another place stands merged into it, so it takes no first part until the merge is undone.'),
+  in_kind: z.boolean().describe(
+    'The place stands in a kind of its own and its first part makes it a place shown only by its parts: its shape is '
+    + 'none already. A point takes the shape of an area with one part, and keeps its item, as an area or a line does.',
+  ),
+  merged_onto: z.boolean().describe(
+    'Another place stands merged into it and its first part makes it a place shown only by its parts, '
+    + 'so it takes no first part until the merge is undone.',
+  ),
   parts: z.array(PartRow).describe('Its parts, standing first, then the places a curator keeps out.'),
   wholes: z.array(PartRow).describe('The wholes it is a part of, then the ones a curator keeps it out of.'),
   series: z.boolean().describe('A curator made it a group of places: it is shown by its parts, nothing drawn until one is.'),

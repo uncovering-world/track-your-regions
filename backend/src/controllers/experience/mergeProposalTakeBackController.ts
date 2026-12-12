@@ -34,7 +34,6 @@ import { takeBackMergeProposal, type TakenBackPair } from './mergeProposalAnswer
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
 import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
 import { holdPartWords } from './partRecordController.js';
-import { pairAnchorSql } from './reviewQueuePredicates.js';
 
 /** The answered pair as the request finds it, with the sources of both places' memberships. */
 interface AnsweredPair {
@@ -54,13 +53,17 @@ const RELOAD = ' — reload the history to see where it stands';
 export async function takeBackMergeProposalAnswer(
   { params: { id, proposalId }, caller }: { params: z.output<typeof mergeProposalParamsSchema>; caller: Express.User },
 ): Promise<MergeProposalTakenBack> {
+  // Taken back from the place its answer was logged on: the card's anchor
+  // (`pairAnchorSql`), which for a pair one item proposed follows the shape
+  // and moves when a curator pins the serial object an area, so either of
+  // its places is read rather than today's anchor.
   const found = await pool.query<AnsweredPair>(
     `SELECT p.id, p.place_a, p.place_b, p.answer, p.part_id, p.found_by, b.id AS other_id, b.name AS other_name,
             (SELECT array_agg(DISTINCT m.source_id) FROM ${MEMBERSHIPS} m
               WHERE m.experience_id IN (p.place_a, p.place_b)) AS source_ids
        FROM experience_merge_proposals p
        JOIN experiences b ON b.id = CASE WHEN p.place_a = $2 THEN p.place_b ELSE p.place_a END
-      WHERE p.id = $1 AND $2 IN (p.place_a, ${pairAnchorSql('p')})`,
+      WHERE p.id = $1 AND ($2 = p.place_a OR (p.found_by = 'shared_item' AND $2 = p.place_b))`,
     [proposalId, id],
   );
   const pair = found.rows[0];

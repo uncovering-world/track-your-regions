@@ -17,10 +17,13 @@
  * moves exactly that back: anything written to the survivor after the merge
  * stays with it.
  *
- * A place made of parts is never merged, and two parts of one whole stay two
- * places (ADR-0203, `partsBarMerge`): what is one place with another kind's
- * place is one of the whole's parts. The one exception is a curator's *same
- * group* answer (ADR-0218 decision 14, #2126): Places of worship's Khajuraho
+ * A serial object, a place shown only by its parts (`place_is_whole()`), is
+ * never merged, a place and its own part stay two places, and so do two parts
+ * of one whole (ADR-0203, ADR-0218 decision 13, `partsBarMerge`): what is one
+ * place with another kind's place is one of the serial object's parts, while
+ * an area or a line with parts, the Canal du Midi, merges as any place. The
+ * one exception is a curator's *same group* answer (ADR-0218 decision 14,
+ * #2126): Places of worship's Khajuraho
  * Group of Monuments folds into the World Heritage site that holds its item,
  * which stays whichever id is lower, under a merge whose reason says so.
  *
@@ -54,8 +57,16 @@ import { foldVisits, unfoldVisits, type ReconciledVisits } from '../../db/visitW
 
 export type MergeReason = 'equal_wikidata_item' | 'curator' | typeof SAME_GROUP;
 
-/** What a curator reads when a merge would join a place made of parts (ADR-0203). */
-export const WHOLE_REFUSAL = 'A place made of parts is never merged. Merge the part that is the same place instead.';
+/** What a curator reads when a merge would join a serial object (ADR-0203, ADR-0218 decision 13). */
+export const WHOLE_REFUSAL = 'A place shown only by its parts is never merged. Merge the part that is the same place instead.';
+/** What a curator reads when one place is a part of the other (ADR-0203). */
+export const OWN_PART_REFUSAL = 'One of the two places is a part of the other. A place and its own part are two places.';
+/** What a curator reads when the folded place's parts would make the place that stays a serial object (ADR-0218 decision 13). */
+export const SERIAL_SURVIVOR_REFUSAL = 'The parts would leave the place that stays shown only by its parts, which is never merged. Nothing was merged.';
+/** What a curator reads when the parts that move would nest past the most places a chain holds (`part_chain_most_levels()`). */
+export const TOO_DEEP_REFUSAL = 'The parts that move would nest more places deep than a chain of parts may. Nothing was merged.';
+/** What a curator reads when both places hold one source's record of the same part, which one place holds once. */
+export const SHARED_PART_REFUSAL = 'Both places have the same part from one source, which one place holds once. Nothing was merged.';
 /** What a curator reads when both places are parts of one place made of parts. */
 export const ONE_WHOLE_REFUSAL = 'Both places are parts of one place made of parts. Its parts are never merged.';
 
@@ -135,23 +146,41 @@ export async function mergePlaces(
     if (survivor.mergedInto !== null || folded.mergedInto !== null) {
       return await refuse({ status: 409, error: 'One of the two places has already been merged into another' });
     }
-    // ADR-0203: a place made of parts is never merged, and two parts of one
+    // ADR-0203, narrowed by ADR-0218 decision 13: a serial object is never
+    // merged, a place is never merged with its own part, and two parts of one
     // whole stay two places. Asked first: a site and its own part, or a site
     // holding a kind's record, would otherwise be refused as something else.
     const barred = await partsBarMerge(client, survivor.lock, folded.lock, reason === SAME_GROUP);
     if (barred === 'whole') return await refuse({ status: 409, error: WHOLE_REFUSAL });
+    if (barred === 'own-part') return await refuse({ status: 409, error: OWN_PART_REFUSAL });
     if (barred === 'one-whole') return await refuse({ status: 409, error: ONE_WHOLE_REFUSAL });
-    const shared = await client.query(
-      `SELECT 1 FROM ${MEMBERSHIPS} f JOIN ${MEMBERSHIPS} s ON s.kind_id = f.kind_id
-        WHERE f.experience_id = $1 AND s.experience_id = $2 LIMIT 1`,
-      [foldedId, survivorId],
-    );
-    if ((shared.rowCount ?? 0) > 0) {
-      // ADR-0086 decision 4: one place holds one membership per kind.
-      return await refuse({ status: 409, error: 'Both places belong to the same kind, which one place cannot hold twice' });
-    }
+    // A part deeper than `place_ancestors()` walks is still the place's own,
+    // and folded into its whole it would close a loop.
+    if (await partAtAnyDepth(client, survivorId, foldedId)) return await refuse({ status: 409, error: OWN_PART_REFUSAL });
+    const held = await heldByBoth(client, foldedId, survivorId);
+    if (held) return await refuse({ status: 409, error: held });
 
+    // A chain already past the limit is the catalogue check's to list
+    // (parts-in-a-loop-or-too-deep): the merge refuses only one it takes there.
+    const pastLimitBefore = await relationsPastLimit(client, [survivorId, foldedId], survivorId);
     const record = await moveEverything(client, folded.lock, survivor.lock);
+    // ADR-0218 decision 13: an area or a line with parts may be folded, and its
+    // parts' records move with it, one part at a time, so a point takes them
+    // as an area. A place a curator pinned none, which has no part yet, takes
+    // them as a serial object this merge would stand on. Asked once they have
+    // moved, as a first part's word is (`serialRefusal`), and refused but for
+    // a same group answer, which is the one merge onto a serial object.
+    if (reason !== SAME_GROUP) {
+      const serial = await client.query<{ serial: boolean }>('SELECT place_is_whole($1) AS serial', [survivorId]);
+      if (serial.rows[0].serial) return await refuse({ status: 409, error: SERIAL_SURVIVOR_REFUSAL });
+    }
+    // The folded place's part relations now hang under the survivor's wholes
+    // and over its parts: every chain through the survivor is asked of the
+    // one rule a part writer asks (`part_chain_refusal()`, #2126).
+    const pastLimitAfter = await relationsPastLimit(client, [survivorId], survivorId);
+    if ([...pastLimitAfter].some(relation => !pastLimitBefore.has(relation))) {
+      return await refuse({ status: 409, error: TOO_DEEP_REFUSAL });
+    }
     await markFolded(client, folded.lock, survivorId);
     // A folded place is placed nowhere (ADR-0232 decision 5): its rows go in
     // this transaction, under the region keys `moveEverything` took.
@@ -178,6 +207,70 @@ export async function mergePlaces(
   await placeAfterRelease(survivorId, 'Merging into experience %d moved its records');
   await placeAfterRelease(foldedId, 'Merging experience %d into another folded its ground');
   return { result: { mergeId } };
+}
+
+/**
+ * Why the survivor cannot take what the folded place holds, or null: a kind
+ * both are in, since one place holds one membership per kind (ADR-0086
+ * decision 4), or a part both hold one source's record of, since a source
+ * holds one record of a place in a whole, so the folded place's would stay
+ * behind with the folded place as that part's whole (`moveWholeRecords`).
+ */
+async function heldByBoth(client: PoolClient, foldedId: number, survivorId: number): Promise<string | null> {
+  const kind = await client.query(
+    `SELECT 1 FROM ${MEMBERSHIPS} f JOIN ${MEMBERSHIPS} s ON s.kind_id = f.kind_id
+      WHERE f.experience_id = $1 AND s.experience_id = $2 LIMIT 1`,
+    [foldedId, survivorId],
+  );
+  if ((kind.rowCount ?? 0) > 0) return 'Both places belong to the same kind, which one place cannot hold twice';
+  const part = await client.query(
+    `SELECT 1 FROM ${MEMBERSHIPS} f JOIN ${MEMBERSHIPS} s
+         ON s.whole_id = $2 AND s.source_id = f.source_id AND s.experience_id = f.experience_id
+      WHERE f.whole_id = $1 LIMIT 1`,
+    [foldedId, survivorId],
+  );
+  return (part.rowCount ?? 0) > 0 ? SHARED_PART_REFUSAL : null;
+}
+
+/**
+ * The relations of `places` that stand in a loop or a chain past
+ * `part_chain_most_levels()`, as `whole:part`, each of `places` read as `as`:
+ * a merge's moves give the folded place's relations to the survivor, so a
+ * relation past the limit after them that was not past it before is one the
+ * merge made.
+ */
+async function relationsPastLimit(client: PoolClient, places: number[], as: number): Promise<Set<string>> {
+  const found = await client.query<{ relation: string }>(
+    `SELECT DISTINCT (CASE WHEN p.whole_id = ANY($1::int[]) THEN $2 ELSE p.whole_id END) || ':'
+                  || (CASE WHEN p.part_id = ANY($1::int[]) THEN $2 ELSE p.part_id END) AS relation
+       FROM experience_parts p
+      WHERE (p.whole_id = ANY($1::int[]) OR p.part_id = ANY($1::int[]))
+        AND (part_chain_refusal(p.whole_id, p.part_id)).refusal IS NOT NULL`,
+    [places, as],
+  );
+  return new Set(found.rows.map(row => row.relation));
+}
+
+/**
+ * Whether one of two places is a part of the other at some level, walked to
+ * the end: `place_ancestors()` stops eight levels up, and a part deeper than
+ * that, folded into its whole, would close a loop. Each walk carries its path
+ * and never steps onto a place already on it, so a loop already in the data
+ * ends it rather than letting another through.
+ */
+async function partAtAnyDepth(client: PoolClient, a: number, b: number): Promise<boolean> {
+  const found = await client.query<{ own: boolean }>(
+    `WITH RECURSIVE below (top, id, path) AS (
+       SELECT p.whole_id, p.part_id, ARRAY[p.whole_id, p.part_id] FROM experience_parts p WHERE p.whole_id IN ($1, $2)
+       UNION ALL
+       SELECT b.top, p.part_id, b.path || p.part_id
+         FROM experience_parts p JOIN below b ON p.whole_id = b.id
+        WHERE NOT p.part_id = ANY(b.path)
+     )
+     SELECT EXISTS (SELECT 1 FROM below WHERE id = CASE WHEN top = $1 THEN $2 ELSE $1 END) AS own`,
+    [a, b],
+  );
+  return found.rows[0].own;
 }
 
 /** The moves, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */

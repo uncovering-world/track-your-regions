@@ -123,6 +123,26 @@ async function curatorRecord(whole: number, part: number): Promise<{ id: number;
   )).rows[0] ?? null;
 }
 
+/** A curator pins the place's shape (ADR-0218 decision 3). */
+async function pinShape(id: number, shape: 'point' | 'area' | 'line' | 'none'): Promise<void> {
+  await pool.query('UPDATE experiences SET shape = $2, shape_pinned_by = $3, shape_pinned_at = NOW() WHERE id = $1', [id, shape, adminId]);
+}
+
+const serial = async (id: number) => (await pool.query<{ whole: boolean }>(
+  'SELECT place_is_whole($1) AS whole', [id],
+)).rows[0].whole;
+
+/** A second row of the place folded into it by a curator, and the merge standing. */
+async function mergedInto(survivor: number): Promise<void> {
+  await place(FOLDED, 'Table of Silence, a second row (fixture)', 3, null, 23.2666);
+  await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [survivor, FOLDED]);
+  await pool.query(
+    `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved)
+     VALUES ($1, $2, $3, 'curator', '{}'::jsonb)`,
+    [survivor, FOLDED, adminId],
+  );
+}
+
 async function history(id: number): Promise<{ action: string; details: Record<string, unknown> }[]> {
   return (await pool.query<{ action: string; details: Record<string, unknown> }>(
     "SELECT action, details FROM experience_curation_log WHERE experience_id = $1 AND action LIKE 'part_%' ORDER BY id",
@@ -168,26 +188,52 @@ describe('adding a part', () => {
     expect(await relation(CHAIN[3], CHAIN[4])).toBeNull();
   });
 
-  it('asks before the first part makes a place in a kind of its own a place made of parts', async () => {
+  it('asks before the first part makes a place in a kind of its own a serial object', async () => {
+    // The ensemble's three works stand 1.5 km apart along one axis: a curator states it a group, shape none.
+    await pinShape(ENSEMBLE, 'none');
+    expect((await listPlaceParts({ params: { id: ENSEMBLE }, caller: admin() })).in_kind).toBe(true);
     await expect(add(ENSEMBLE, TABLE))
       .rejects.toMatchObject({ statusCode: 409, body: expect.objectContaining({ code: 'makes-whole' }) });
+    // The refusal comes once the record is written, and the write is rolled back with it.
     expect(await relation(ENSEMBLE, TABLE)).toBeNull();
+    expect(await curatorRecord(ENSEMBLE, TABLE)).toBeNull();
+    expect(await history(ENSEMBLE)).toEqual([]);
 
     const answer = await add(ENSEMBLE, TABLE, { makesWhole: true });
     expect(answer).toMatchObject({ act: 'added', becameWhole: true });
-    expect((await pool.query<{ whole: boolean }>('SELECT place_is_whole($1) AS whole', [ENSEMBLE])).rows[0].whole).toBe(true);
+    expect(await serial(ENSEMBLE)).toBe(true);
   });
 
-  it('refuses to make a place a whole while another place stands merged into it', async () => {
-    await place(FOLDED, 'Table of Silence, a second row (fixture)', 3, null, 23.2666);
-    await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [TABLE, FOLDED]);
-    await pool.query(
-      `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved)
-       VALUES ($1, $2, $3, 'curator', '{}'::jsonb)`,
-      [TABLE, FOLDED, adminId],
+  it('asks nothing of a point that takes its first part: it becomes an area and keeps its item (ADR-0218 decision 13)', async () => {
+    expect((await listPlaceParts({ params: { id: ENSEMBLE }, caller: admin() })).in_kind).toBe(false);
+    const answer = await add(ENSEMBLE, TABLE);
+    expect(answer).toMatchObject({ act: 'added', becameWhole: true });
+    expect(await relation(ENSEMBLE, TABLE)).toBe('curator');
+    expect((await pool.query<{ shape: string }>('SELECT shape FROM experiences WHERE id = $1', [ENSEMBLE])).rows[0].shape).toBe('area');
+    expect(await serial(ENSEMBLE)).toBe(false);
+    // Public art's item still finds the ensemble.
+    const held = await pool.query<{ identifies: boolean }>(
+      "SELECT identifies FROM place_identifiers WHERE experience_id = $1 AND scheme = 'wikidata' AND value = 'Q9861099'", [ENSEMBLE],
     );
+    expect(held.rows).toEqual([{ identifies: true }]);
+  });
+
+  it('refuses to make a place a serial object while another place stands merged into it', async () => {
+    await mergedInto(TABLE);
+    await pinShape(TABLE, 'none');
+    expect((await listPlaceParts({ params: { id: TABLE }, caller: admin() })).merged_onto).toBe(true);
     await expect(add(TABLE, GIRALDA, { makesWhole: true }))
       .rejects.toMatchObject({ statusCode: 409, body: expect.objectContaining({ code: 'merged-onto' }) });
+    expect(await relation(TABLE, GIRALDA)).toBeNull();
+    expect(await curatorRecord(TABLE, GIRALDA)).toBeNull();
+  });
+
+  it('gives a first part to a point another place stands merged into: it becomes an area, never merged-onto', async () => {
+    await mergedInto(TABLE);
+    expect((await listPlaceParts({ params: { id: TABLE }, caller: admin() })).merged_onto).toBe(false);
+    await add(TABLE, GIRALDA, { makesWhole: true });
+    expect(await relation(TABLE, GIRALDA)).toBe('curator');
+    expect(await serial(TABLE)).toBe(false);
   });
 
   it("refuses a curator whose scope reaches neither place", async () => {

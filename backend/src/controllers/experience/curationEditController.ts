@@ -372,7 +372,9 @@ const GROUND_CHECKS = new Set(['experiences_pin_follows_shape', 'experiences_sha
  * its parts and a work cast more than once by its casts whatever is chosen,
  * which the trigger answers by keeping `none`;
  * and a place with no coordinate to stand at cannot be shown at one, which the
- * row's check refuses. Either refusal rolls the whole edit back. Answers the
+ * row's check refuses; and a place with parts that another place was merged
+ * into is never shown by its parts alone, which would make it a serial object
+ * under a merge (ADR-0218 decision 13). Each refusal rolls the whole edit back. Answers the
  * fields the curator holds after it, the coordinate it claimed among them.
  */
 async function writeChosenShape(
@@ -390,6 +392,9 @@ async function writeChosenShape(
     throw badRequest(held.castGroup
       ? 'A work cast more than once is shown by its casts. Nothing was saved.'
       : 'A World Heritage site with components is shown by its parts. Nothing was saved.');
+  }
+  if (held.mergedOnto) {
+    throw createError('Another place was merged into this place, and a place shown only by its parts is never merged. Undo that merge from its history first. Nothing was saved.', 409);
   }
   return held.curatedFields;
 }

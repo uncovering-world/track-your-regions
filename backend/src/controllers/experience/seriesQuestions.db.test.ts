@@ -63,6 +63,8 @@ const ITEMS = [...ALL.map(item), SANT_AGNESE, GENEROSA, ...AIRLIFT_PARTS, ...OST
 let adminId = 0;
 
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ALL]);
+  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ALL]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
   await pool.query('DELETE FROM wikidata_claims WHERE subject = ANY($1::text[])', [ITEMS]);
@@ -337,6 +339,21 @@ describe("a curator's answer to the series question (#2126)", () => {
     expect(await ground(CATACOMBS)).toMatchObject({ shape: 'point', pinned: false });
     expect(await ask()).toEqual({ asked: 0, withdrawn: 0 });
     expect(await card(CATACOMBS)).toBeUndefined();
+  });
+
+  it('refuses to make the Catacombs a group while another place stands merged into them, and writes nothing (ADR-0218 decision 13)', async () => {
+    await ask();
+    // Ostia Antica's entry folded into the Catacombs by mistake, the merge still standing.
+    await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [CATACOMBS, OSTIA]);
+    await pool.query(
+      `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved) VALUES ($1, $2, $3, 'curator', '{}'::jsonb)`,
+      [CATACOMBS, OSTIA, adminId],
+    );
+    // Each catacomb alone leaves the point an area: only the pin that ends the answer makes the group.
+    await expect(answer(CATACOMBS, { answer: 'series', members: MEMBERS }))
+      .rejects.toMatchObject({ statusCode: 409, body: expect.objectContaining({ code: 'merged-onto' }) });
+    expect(await parts(CATACOMBS)).toEqual([]);
+    expect(await ground(CATACOMBS)).toMatchObject({ shape: 'point', pinned: false });
   });
 
   it('takes no place the check did not offer', async () => {
