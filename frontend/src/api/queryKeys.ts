@@ -198,8 +198,6 @@ export const queryKeys = {
     /** A place's standing periods, for the curate dialog's Dates section (#2649). A standing answer invalidates the place's. */
     placeStanding: (experienceId: Id) => ['curation', 'placeStanding', experienceId] as const,
     placeClosures: (experienceId: Id) => ['curation', 'placeClosures', experienceId] as const,
-    /** A place's countries and what a curator may set them to, for the curate dialog (#2135). Any write about the place invalidates it. */
-    placeCountries: (experienceId: Id) => ['curation', 'placeCountries', experienceId] as const,
     /** A place's parts and the wholes it is a part of (#2118). A word on a pair invalidates every place's, since it moves two cards. */
     placePartsAll: ['curation', 'placeParts'] as const,
     placeParts: (experienceId: Id) => ['curation', 'placeParts', experienceId] as const,

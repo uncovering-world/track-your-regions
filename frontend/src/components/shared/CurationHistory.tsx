@@ -27,7 +27,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import {
-  fetchCurationLog, takeBackBorderCountries, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge, undoSeparation,
+  fetchCurationLog, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge, undoSeparation,
   type CurationLogEntry,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
@@ -37,7 +37,7 @@ import { displayNameOf } from '../../utils/displayName';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
 import {
-  catalogueActor, takeableCountries, takeableItems, takeablePair, takeableSeriesAnswer, undoableMerge, undoableSeparation,
+  catalogueActor, takeableItems, takeablePair, takeableSeriesAnswer, undoableMerge, undoableSeparation,
   type TakeableItem,
 } from './curationLog';
 
@@ -177,18 +177,8 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
     onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
   });
 
-  // The place is placed by its sources again, and asked again in the queue.
-  const takeBackCountries = (answerLogId: number) => answer.press({
-    send: () => takeBackBorderCountries(experienceId, answerLogId),
-    outcome: (data) => (data.placementFailed
-      ? `It could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
-      : undefined),
-    onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
-  });
-
-  const takeBackAnswerOf = (pair: number | null, series: number | null, countries: number | null) => {
+  const takeBackAnswerOf = (pair: number | null, series: number | null) => {
     if (pair !== null) return () => takeBackPair(pair);
-    if (countries !== null) return () => takeBackCountries(countries);
     return series === null ? undefined : () => takeBackSeries(series);
   };
 
@@ -240,14 +230,13 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
                 const act = own ? undoableAct(entry, log, experienceId) : null;
                 const pair = own ? takeablePair(entry, log) : null;
                 const series = own && takeableSeriesAnswer(entry, log) ? entry.id : null;
-                const countries = own && takeableCountries(entry, log) ? entry.id : null;
                 return (
                   <HistoryActions
                     onUndo={act === null ? undefined : () => startUndo(act)}
                     undoLabel={act !== null && 'separation' in act ? 'Undo this separation' : 'Undo this merge'}
                     takeBacks={own ? takeableItems(entry, log) : []}
                     onTakeBack={takeBack}
-                    onTakeBackAnswer={takeBackAnswerOf(pair, series, countries)}
+                    onTakeBackAnswer={takeBackAnswerOf(pair, series)}
                     busy={answer.busy}
                   />
                 );

@@ -63,7 +63,6 @@ import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PictureWithCredit } from './PictureWithCredit';
 import { DescriptionCreditLine } from './DescriptionText';
 import { CurationPlaces } from './CurationPlaces';
-import { PlaceCountriesField } from '../curation/border/PlaceCountriesField';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
 import { MakersField, makerValues, tidyMakers } from './MakersField';
@@ -381,10 +380,6 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             regionNames={experience.leaf_region_names}
             objectMissingSince={experience.missing_since}
           />
-          {/* The countries it is in, under where it is (#2135): set here for a place its pin
-              alone places, and said with what placed it otherwise. Keyed by the place, as
-              the Location is: the next one opens with its own ticks. */}
-          <PlaceCountriesField key={`countries-${experience.id}`} experienceId={experience.id} regionId={regionId} />
           {/* Two texts, each with its own meaning (#1795): the line under the
               name, and the paragraph a reader opens. */}
           <TextField
