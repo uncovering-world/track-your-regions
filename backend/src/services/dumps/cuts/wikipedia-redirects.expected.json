@@ -1,0 +1,13 @@
+[
+  { "site": "dewiki", "title": "Der Wanderer 4.0", "target": "Der Wanderer über dem Nebelmeer" },
+  { "site": "dewiki", "title": "Wanderer über dem Nebelmeer", "target": "Der Wanderer über dem Nebelmeer" },
+  { "site": "enwiki", "title": "Der Wanderer über dem Nebelmeer", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Mountaineer in a Misty Landscape", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Sea of Fog", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "The Wanderer above the Mist", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "The Wanderer above the Sea of Fog", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Wanderer above the Mist", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Wanderer above the Sea of Clouds", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Wanderer above the Sea of Fog", "target": "Wanderer Above the Sea of Fog" },
+  { "site": "enwiki", "title": "Wanderer über dem Nebelmeer", "target": "Wanderer Above the Sea of Fog" }
+]
