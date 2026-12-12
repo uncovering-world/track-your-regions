@@ -1,0 +1,12 @@
+{
+  "usage": [
+    { "item": "Q181189", "site": "enwikivoyage" },
+    { "item": "Q2540426", "site": "dewikivoyage" },
+    { "item": "Q2540426", "site": "enwikivoyage" }
+  ],
+  "articles": [
+    { "item": "Q181189", "site": "enwikivoyage", "page_id": 1565, "title": "Arles" },
+    { "item": "Q2540426", "site": "dewikivoyage", "page_id": 8825, "title": "Bath" },
+    { "item": "Q2540426", "site": "enwikivoyage", "page_id": 2940, "title": "Bath" }
+  ]
+}
