@@ -652,6 +652,12 @@ describe('a curator\'s countries of a place by a border (#2135)', () => {
     expect(formatLogDetails(entry('countries_answered', { countries: ['Lebanon'], regions: [], note: 'The 1949 line' })))
       .toBe('Lebanon — “The 1949 line”');
     expect(formatLogDetails(entry('countries_taken_back', { countries: ['Israel'] }))).toBe('Israel, taken back: asked again');
+    // Set from the curate dialog on a place never asked: what it was in, and no question to ask again.
+    expect(formatLogDetails(entry('countries_answered', {
+      countries: ['Cyprus'], regions: ['Nicosia'], was: ['Cyprus', 'Northern Cyprus'], asked: false, note: null,
+    }))).toBe('Cyprus, in Nicosia (was Cyprus, Northern Cyprus)');
+    expect(formatLogDetails(entry('countries_taken_back', { countries: ['Cyprus'], asked: false }))).toBe('Cyprus, taken back');
+    expect(formatLogDetails(entry('countries_taken_back', { countries: ['Israel'], asked: true }))).toBe('Israel, taken back: asked again');
     const answered = { id: 30, action: 'countries_answered', folded_id: null };
     expect(takeableCountries(answered, [answered])).toBe(true);
     expect(takeableCountries(answered, [{ id: 31, action: 'countries_taken_back', folded_id: null }, answered])).toBe(false);
