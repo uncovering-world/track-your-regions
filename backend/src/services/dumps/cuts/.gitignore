@@ -1,0 +1,2 @@
+# A cut being written (cutDump.ts), left behind only when the cutter is killed midway.
+*.partial

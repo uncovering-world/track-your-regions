@@ -1,0 +1,8 @@
+[
+  { "dir": "wikivoyage", "file": "enwikivoyage-20261201-wbc_entity_usage.sql.gz", "holds": [",'Q2540426',", ",'Q181189',"] },
+  { "dir": "wikivoyage", "file": "dewikivoyage-20261201-wbc_entity_usage.sql.gz", "holds": [",'Q2540426',", ",'Q181189',"] },
+  { "dir": "wikivoyage", "file": "enwikivoyage-20261201-page.sql.gz", "starts": ["(1565,", "(2940,"] },
+  { "dir": "wikivoyage", "file": "dewikivoyage-20261201-page.sql.gz", "starts": ["(8825,"] },
+  { "dir": "wikivoyage", "file": "eswikivoyage-20261201-wbc_entity_usage.sql.gz" },
+  { "dir": "wikivoyage", "file": "eswikivoyage-20261201-page.sql.gz" }
+]
