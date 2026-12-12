@@ -16,5 +16,6 @@ The pull request that changes one says why, and changes the expected rows with i
 |---|---|---|---|
 | `wikivoyage/enwikivoyage-20261201-*.sql.gz`, `wikivoyage/dewikivoyage-20261201-*.sql.gz` | English and German Wikivoyage's `wbc_entity_usage` and `page` tables of 2026-12-01 | the usage rows of the Roman Baths (Q2540426) and the Arles Amphitheatre (Q181189), and the rows of the pages that use them | CC BY-SA 4.0, Wikivoyage contributors |
 | `wikivoyage/eswikivoyage-20261201-*.sql.gz` | Spanish Wikivoyage's two tables of 2026-12-01 | the tables' definitions and no row, read as every edition with no cut of its own | CC BY-SA 4.0, Wikivoyage contributors |
+| `wikipedia/enwiki-20261201-*.sql.gz`, `wikipedia/dewiki-20261201-*.sql.gz` | English and German Wikipedia's `redirect` and `page` tables of 2026-12-01 | the redirects to Wanderer above the Sea of Fog (Q311243), and the pages of those redirects and of the two articles | CC BY-SA 4.0, Wikipedia contributors |
 
 GADM may not be redistributed, so no cut of it is ever committed: its builder's spec keeps a fixture of its own.
