@@ -167,6 +167,17 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect(await placedByLines()).not.toContain(BRIDGE);
   });
 
+  it('names a place a line put only in its nearest leaf, once the line is gone, until it is placed again', async () => {
+    // As the Hong Kong–Zhuhai–Macau Bridge, in Hong Kong only by an end's nearest leaf.
+    await pool.query(
+      `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'nearest')`, [BRIDGE, LEAF_B],
+    );
+    expect(await placedByLines()).toContain(BRIDGE);
+    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
+    expect(await regions()).toEqual([ROOT, LEAF_A]);
+    expect(await placedByLines()).not.toContain(BRIDGE);
+  });
+
   it('answers a line only when it changed, and stamps the layer it was read from', async () => {
     await layer(BRIDGE);
     await written();

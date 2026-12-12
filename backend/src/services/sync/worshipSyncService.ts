@@ -373,7 +373,6 @@ async function processPlace(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: WORSHIP_SOURCE_ID,
     externalId: place.qid,
-    reportedCountries: context.countries?.get(place.qid),
     name: place.label,
     nameLocal: { en: place.label },
     subtitle: place.description,
@@ -479,7 +478,6 @@ export function worshipSource(
     processItem: processPlace,
     // Each place's lifetime, from its own item, with the end a building's rule reads (#1719, #2649).
     lifetimeItem: (p) => p.qid,
-    countriesItem: (p) => p.qid,
     lifetimeReading: { end: buildingEnd },
     getItemName: (p) => p.label,
     getItemId: (p) => p.qid,

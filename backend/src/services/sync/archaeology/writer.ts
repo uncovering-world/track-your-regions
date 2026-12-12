@@ -227,7 +227,6 @@ async function processMuseum(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     externalId: item.qid,
-    reportedCountries: context.countries?.get(item.qid),
     name: item.label,
     nameLocal: { en: item.label },
     subtitle: item.description,
@@ -338,7 +337,6 @@ async function processSite(
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: ARCHAEOLOGY_SOURCE_ID,
     externalId: item.qid,
-    reportedCountries: context.countries?.get(item.qid),
     name: item.label,
     nameLocal: { en: item.label },
     subtitle: item.description,

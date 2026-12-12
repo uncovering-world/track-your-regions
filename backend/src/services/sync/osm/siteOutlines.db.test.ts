@@ -165,6 +165,10 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
     await pool.query(`DELETE FROM record_geometries WHERE experience_id = $1`, [SITE]);
     expect((await pool.query('SELECT boundary FROM experiences WHERE id = $1', [SITE])).rows).toEqual([{ boundary: null }]);
     expect(await placedByOutlines()).toContain(SITE);
+
+    // An outline that touched no leaf placed it in its nearest leaf alone: named all the same.
+    await pool.query(`UPDATE experience_shape_regions SET basis = 'nearest' WHERE experience_id = $1`, [SITE]);
+    expect(await placedByOutlines()).toContain(SITE);
   });
 });
 

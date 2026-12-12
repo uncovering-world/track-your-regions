@@ -207,8 +207,6 @@ export interface UnescoApiRecord {
     lat: number;
     lon: number;
   };
-  /** The states parties' ISO alpha-2 codes, a list as JSON text: `'["FR", "BE"]'` (`parseDelimitedField`). */
-  iso_codes?: string | string[];
   /** The year, as a string: `"2003"`. Every scalar this portal sends is one. */
   date_inscribed?: string | number;
   /** `"True"` / `"False"` — the portal's booleans are strings. See `isSet`. */
