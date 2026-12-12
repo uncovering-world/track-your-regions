@@ -1635,6 +1635,7 @@ only when the manifest changes and `cutDump.ts` is run again on the copies in
 | Builder | Cut | Named places |
 |---|---|---|
 | The items Wikivoyage uses (`buildUsage`) | English and German Wikivoyage's `wbc_entity_usage` and `page` of 2026-12-01; Spanish Wikivoyage's two tables, with no row, for every other edition | the Roman Baths, used by English and German Wikivoyage's Bath, and the Arles Amphitheatre, used by English Wikivoyage's Arles and by no German article |
+| Wikipedia's redirects (`buildRedirects`) | English and German Wikipedia's `redirect` and `page` of 2026-12-01, the editions a year of readership counts | Wanderer above the Sea of Fog, with nine English redirects (*Wanderer above the Sea of Fog*, one capital apart, among them) and two German |
 
 A cut checks the builder's code on the format as it was cut. Whether a source
 has changed its format since is not what a cut can tell.
