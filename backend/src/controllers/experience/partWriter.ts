@@ -12,6 +12,7 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
+import { ownPartSql } from '../../db/placeWholes.js';
 
 /**
  * Whether places `a` and `b` (SQL expressions) are parts of one whole, or each
@@ -27,16 +28,21 @@ export function sharesAWholeSql(a: string, b: string): string {
 }
 
 /**
- * Why the parts of two places keep them from being one place (ADR-0203), or
- * null where they do not:
+ * Why the parts of two places keep them from being one place (ADR-0203,
+ * narrowed by ADR-0218 decision 13), or null where they do not:
  *
- * - `whole`: either is made of parts. A whole is never merged with anything,
- *   its own parts included; what is one place with another kind's place is
- *   one of its parts, the Temple of Karnak rather than Ancient Thebes. The
- *   one exception is a *same group* merge (`sameGroup`, ADR-0218 decision
- *   14), a curator's answer or a separation's undo: the kind's place folds
- *   into the place made of parts, which stays, and only the folded place is
- *   held to having none.
+ * - `whole`: either is a serial object (`place_is_whole()`: parts and no shape
+ *   of its own). A serial object is never merged with anything; what is one
+ *   place with another kind's place is one of its parts, the Temple of Karnak
+ *   rather than Ancient Thebes. The one exception is a *same group* merge
+ *   (`sameGroup`, ADR-0218 decision 14), a curator's answer or a separation's
+ *   undo: the kind's place folds into the serial object, which stays, and only
+ *   the folded place is held to being none. An area or a line with parts, an
+ *   extended object, may be one place with another kind's record of it: the
+ *   Canal du Midi with its locks is still Q202494.
+ * - `own-part`: one is a part of the other, at any level. A place and its own
+ *   part are two places on the ground, whatever the whole's shape: the
+ *   Fonserannes locks are not the Canal du Midi.
  * - `one-whole`: both are parts of one whole, or each holds a record of one
  *   source in one whole. Two lines of one list are two places on the ground,
  *   and a source holds one record of a place in a whole.
@@ -52,13 +58,15 @@ export async function partsBarMerge(
   survivor: LockedExperience,
   folded: LockedExperience,
   sameGroup = false,
-): Promise<'whole' | 'one-whole' | null> {
-  const found = await client.query<{ whole: boolean; one_whole: boolean }>(
-    `SELECT EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $2 OR (whole_id = $1 AND NOT $3::boolean)) AS whole,
+): Promise<'whole' | 'own-part' | 'one-whole' | null> {
+  const found = await client.query<{ whole: boolean; own_part: boolean; one_whole: boolean }>(
+    `SELECT place_is_whole($2) OR (place_is_whole($1) AND NOT $3::boolean) AS whole,
+            ${ownPartSql('$1', '$2')} AS own_part,
             ${sharesAWholeSql('$1', '$2')} AS one_whole`,
     [survivor.id, folded.id, sameGroup],
   );
-  const { whole, one_whole: oneWhole } = found.rows[0];
+  const { whole, own_part: ownPart, one_whole: oneWhole } = found.rows[0];
   if (whole) return 'whole';
+  if (ownPart) return 'own-part';
   return oneWhole ? 'one-whole' : null;
 }

@@ -47,7 +47,7 @@ import type { partCandidatesQuerySchema } from '../../types/partSchemas.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { sharesAWholeSql } from './partWriter.js';
-import { shownNameSql, standingMergeOntoSql } from '../../db/placeWholes.js';
+import { ownPartSql, shownNameSql, standingMergeOntoSql } from '../../db/placeWholes.js';
 import { likeParam } from './reviewQueueKeys.js';
 
 /** How far, in metres, the search offers a place near a whole's parts with no name asked. */
@@ -177,8 +177,9 @@ export async function listPlaceParts(
 ): Promise<PlaceParts> {
   const name = await requirePlaceScope(id, caller);
   const facts = await pool.query<{ in_kind: boolean; merged_onto: boolean; series: boolean }>(
-    `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS in_kind,
-            ${standingMergeOntoSql('$1')} AS merged_onto,
+    `SELECT ${shownByPartsSql('e')}
+              AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS in_kind,
+            ${shownByPartsSql('e')} AND ${standingMergeOntoSql('$1')} AS merged_onto,
             ${confirmedSeriesSql('e')} AS series
        FROM experiences e WHERE e.id = $1`,
     [id],
@@ -339,12 +340,14 @@ export async function findPartCandidates(
   // $4 is the caller, $6 whether the caller is an admin.
   const asked: CallerParams = { user: '$4', admin: '$6::boolean' };
   // The place the series answer merges with (#2126): what the merge refuses is
-  // said before it is chosen (`mergePlaces`, `partsBarMerge`): a place made of
-  // parts, a part of a whole the place is a part of too, and one in a kind the
-  // place stands in, which one place cannot hold twice.
+  // said before it is chosen (`mergePlaces`, `partsBarMerge`): a serial object
+  // (`place_is_whole()`), a whole or a part of the place at some level, a part
+  // of a whole the place is a part of too, and one in a kind the place stands
+  // in, which one place cannot hold twice.
   const taken = role === 'same'
     ? `CASE WHEN c.id = $1 THEN 'self'
-            WHEN EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = c.id) THEN 'whole'
+            WHEN place_is_whole(c.id) THEN 'whole'
+            WHEN ${ownPartSql('$1', 'c.id')} THEN 'loop'
             WHEN ${sharesAWholeSql('$1', 'c.id')} THEN 'one-whole'
             WHEN EXISTS (SELECT 1 FROM ${MEMBERSHIPS} theirs JOIN ${MEMBERSHIPS} own ON own.kind_id = theirs.kind_id
                           WHERE theirs.experience_id = c.id AND own.experience_id = $1) THEN 'kind'

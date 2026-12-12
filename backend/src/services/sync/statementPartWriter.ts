@@ -13,6 +13,7 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, STATEMENT_SOURCE_ID } from '../../db/membership.js';
+import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { standingMergeOntoSql } from '../../db/placeWholes.js';
 
 /** A pair the near-places pass answered part of from Wikidata, with the statement it rests on. */
@@ -25,16 +26,20 @@ export interface StatementPart {
 
 /**
  * Whether the curator rules keep `whole` and `part` apart, as the card's
- * *Add a part* does (`addRefusal`): a loop or a chain of wholes too deep
- * (`part_chain_refusal()`), or a whole another place stands merged into,
- * since a place made of parts is never merged (ADR-0203), save a *same
- * group* answer's (`standingMergeOntoSql`, ADR-0218 decision 14). The drain asks it
- * before it answers a pair *part of* and this writer before it writes the
- * pair's record, so a pair is never answered for a part that cannot stand.
+ * *Add a part* does (`addRefusal`, `serialRefusal`): a loop or a chain of
+ * wholes too deep (`part_chain_refusal()`), or a whole another place stands
+ * merged into that a part makes a serial object, which is never merged
+ * (ADR-0203, ADR-0218 decision 13): one of shape none, save a *same group*
+ * answer's (`standingMergeOntoSql`, ADR-0218 decision 14). A point takes a
+ * statement's part as an area, and an area or a line keeps its shape, so
+ * neither becomes one. The drain asks it before it answers a pair *part of*
+ * and this writer before it writes the pair's record, so a pair is never
+ * answered for a part that cannot stand.
  */
 export const keptApartSql = (whole: string, part: string): string =>
   `((SELECT walk.refusal FROM part_chain_refusal(${whole}, ${part}) AS walk) IS NOT NULL
-    OR ${standingMergeOntoSql(whole)})`;
+    OR (${standingMergeOntoSql(whole)}
+        AND EXISTS (SELECT 1 FROM experiences kept WHERE kept.id = ${whole} AND ${shownByPartsSql('kept')})))`;
 
 /** What a batch of statements wrote: the pairs it made parts, and the pairs the rules keep apart. */
 export interface StatementPartsWritten {

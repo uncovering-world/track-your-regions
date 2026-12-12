@@ -27,12 +27,16 @@
  * Wikidata statement's record is held to as well (#2126); a place folded into
  * another. Curators' words take one key in turn
  * (`holdPartWords`), so two words on disjoint pairs cannot make a chain too
- * deep together: with B over Z over C standing, B put under A and D under C. The first part of a place makes it a
- * place made of parts (ADR-0203), which is never merged and claims no item:
- * so a place a standing merge sits on is refused until the merge is undone,
- * and a place standing in a kind of its own takes its first part only when the
- * request says it knows (`makesWhole`), or when the part is one it had, put
- * back.
+ * deep together: with B over Z over C standing, B put under A and D under C. A
+ * part that makes its whole a serial object (`place_is_whole()`: parts and
+ * shape none, ADR-0203 narrowed by ADR-0218 decision 13), which is never
+ * merged and claims no item, is refused once it is written, in the same
+ * transaction, when the shape has followed the parts (`serialRefusal`): on a
+ * place a standing merge sits on, until the merge is undone, and on a place
+ * standing in a kind of its own unless the request says it knows
+ * (`makesWhole`), or the part is one it had, put back. An area or a line that
+ * takes a part, the Canal du Midi its locks, stays found by its item and
+ * merges as it did.
  *
  * The scope is both places': the edit changes the whole's places and the
  * part's card, so the caller's scope reaches each as a place
@@ -75,6 +79,8 @@ export interface PairState {
   curator: 'admitted' | 'refused' | null;
   other_claims: number;
   whole_has_parts: boolean;
+  /** The whole is a serial object already (`place_is_whole()`), before the word is written. */
+  whole_serial: boolean;
   whole_in_kind: boolean;
   whole_merged_onto: boolean;
   /** What `part_chain_refusal()` answers of the new relation: a loop, a chain too deep, or nothing. */
@@ -215,6 +221,7 @@ export async function readPair(
               WHERE rec.source_id <> ${CURATOR_SOURCE_ID} AND rec.whole_id = $1 AND rec.experience_id = $2
                 AND (rec.part_role IS DISTINCT FROM 'copy' OR rec.missing_since IS NULL)) AS other_claims,
             EXISTS (SELECT 1 FROM experience_parts WHERE whole_id = $1) AS whole_has_parts,
+            place_is_whole($1) AS whole_serial,
             EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS whole_in_kind,
             -- A same group answer's merge holds a place made of parts already (ADR-0218 decision 14).
             ${standingMergeOntoSql('$1')} AS whole_merged_onto,
@@ -239,8 +246,8 @@ function hiddenInChain(chain: readonly (string | null)[]): string {
   return ` The chain passes through ${hidden} unpublished ${hidden === 1 ? 'place' : 'places'} you do not curate.`;
 }
 
-/** The refusals an add meets before it writes, or null where none does. */
-export function addRefusal(state: PairState, makesWhole: boolean): AnswerRefusal | null {
+/** The refusals an add meets before it writes, or null where none does: a loop or a chain too deep. */
+export function addRefusal(state: PairState): AnswerRefusal | null {
   if (state.chain_refusal === 'loop') {
     return {
       status: 409, code: 'loop',
@@ -255,21 +262,38 @@ export function addRefusal(state: PairState, makesWhole: boolean): AnswerRefusal
         + hiddenInChain(chain),
     };
   }
-  if (!state.whole_has_parts && state.whole_merged_onto) {
+  return null;
+}
+
+/**
+ * The refusals an add meets once its record is written, or null where none
+ * does (ADR-0218 decision 13): whether the word made the whole a serial object
+ * is known only when `place_shape_follows_new_parts()` has set its shape from its parts,
+ * in the same transaction, so the caller rolls the write back on a refusal.
+ * A place a standing merge sits on that is not a *same group* answer is
+ * refused, since a serial object is never merged; a place standing in a kind
+ * of its own is refused unless the curator was told (`makesWhole`). A whole
+ * that was one already, or that stays an area or a line, meets neither.
+ */
+export async function serialRefusal(
+  client: PoolClient, wholeId: number, state: PairState, makesWhole: boolean,
+): Promise<AnswerRefusal | null> {
+  const asks = state.whole_merged_onto || (state.whole_in_kind && !makesWhole);
+  if (state.whole_serial || !asks) return null;
+  const now = await client.query<{ serial: boolean }>('SELECT place_is_whole($1) AS serial', [wholeId]);
+  if (!now.rows[0].serial) return null;
+  if (state.whole_merged_onto) {
     return {
       status: 409, code: 'merged-onto',
-      error: `Another place was merged into ${state.whole_name}, and a place made of parts is never merged. `
+      error: `Another place was merged into ${state.whole_name}, and a place shown only by its parts is never merged. `
         + 'Undo that merge from its history first.',
     };
   }
-  if (!state.whole_has_parts && state.whole_in_kind && !makesWhole) {
-    return {
-      status: 409, code: 'makes-whole',
-      error: `Its first part makes ${state.whole_name} a place made of parts. It is then never merged, and its `
-        + 'Wikidata item no longer finds it.',
-    };
-  }
-  return null;
+  return {
+    status: 409, code: 'makes-whole',
+    error: `Its first part makes ${state.whole_name} a place shown only by its parts. It is then never merged, and its `
+      + 'Wikidata item no longer finds it.',
+  };
 }
 
 export async function addWithin(
@@ -279,8 +303,7 @@ export async function addWithin(
     return { refusal: { status: 409, error: `${state.part_name} is a part of ${state.whole_name} already` } };
   }
   const puttingBack = state.curator === 'refused';
-  // Putting back a part the whole had asks nothing: the curator emptied it.
-  const refusal = addRefusal(state, body.makesWhole === true || puttingBack);
+  const refusal = addRefusal(state);
   if (refusal) return { refusal };
   // A refusal of a place a source names is withdrawn, so the sources decide
   // the pair again; with no source left to name it, the word becomes an
@@ -288,6 +311,9 @@ export async function addWithin(
   let recordId: number | null = null;
   if (puttingBack && state.other_claims > 0) await withdrawCuratorPartRecord(client, locks.whole, locks.part);
   else recordId = await setCuratorPartRecord(client, locks.whole, locks.part, 'admitted', authority.userId);
+  // Putting back a part the whole had asks nothing: the curator emptied it.
+  const madeSerial = await serialRefusal(client, locks.whole.id, state, body.makesWhole === true || puttingBack);
+  if (madeSerial) return { refusal: madeSerial };
   const becameWhole = !state.whole_has_parts;
   await logOnBoth(client, puttingBack ? 'part_put_back' : 'part_added', locks, authority, {
     wholeName: state.whole_name, partName: state.part_name, recordId, note: body.note ?? null, becameWhole,

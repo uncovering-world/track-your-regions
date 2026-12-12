@@ -74,7 +74,7 @@ function sharedItemsSql(onlyParam: string): string {
                JOIN experiences e ON e.id = pi.experience_id
               WHERE pi.scheme = 'wikidata' AND pi.claims_identity AND NOT pi.identifies
                 AND (${onlyParam}::text[] IS NULL OR pi.value = ANY(${onlyParam}::text[]))
-                -- ADR-0203: a place made of parts is never merged.
+                -- ADR-0203, ADR-0218 decision 13: a serial object is never merged.
                 AND NOT place_is_whole(e.id)
            ) held
           GROUP BY held.qid

@@ -6,8 +6,11 @@ import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
 import { mergePlaces, ONE_WHOLE_REFUSAL, undoMerge, WHOLE_REFUSAL } from './placeMerge.js';
 
 /**
- * A place made of parts is never merged with anything, and claims no Wikidata
- * item (ADR-0203, #2119), against PostgreSQL.
+ * A serial object (`place_is_whole()`: parts and shape none) is never merged
+ * with anything by a curator's merge, the case read here (a *same group*
+ * answer folds a kind's place into one, ADR-0218 decision 14), and claims no
+ * Wikidata item (ADR-0203, narrowed by ADR-0218 decision 13, #2119), against
+ * PostgreSQL.
  *
  * The fixture is Baalbek as the catalogue held it: a World Heritage site at a
  * coordinate of its own, its one item recorded on its membership, and an

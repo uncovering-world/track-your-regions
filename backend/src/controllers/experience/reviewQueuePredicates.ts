@@ -396,12 +396,12 @@ export function mergeGroupCardsSql(): string {
  * is to the serial object: Places of worship's Khajuraho Group of Monuments,
  * 13685, beside the World Heritage site, 170. Such a pair is asked on its
  * anchor's card, and a near pair on its group's (`pairCardSql`, #2829). An
- * answer's history row is written on the anchor; the answer and the take-back
- * read it alike, and `pairOtherSql` the other place.
+ * answer's history row is written on the anchor; the answer reads it alike,
+ * and `pairOtherSql` the other place. The take-back reads either place of a
+ * shared-item pair, since a pin of the serial object moves its anchor.
  */
 export function pairAnchorSql(p = 'p'): string {
-  return `CASE WHEN ${p}.found_by = 'shared_item'
-                AND EXISTS (SELECT 1 FROM experience_parts anchor_parts WHERE anchor_parts.whole_id = ${p}.place_a)
+  return `CASE WHEN ${p}.found_by = 'shared_item' AND place_is_whole(${p}.place_a)
                THEN ${p}.place_b ELSE ${p}.place_a END`;
 }
 

@@ -46,11 +46,13 @@ function oneClusters(answers: readonly AnswerRead[], pairs: ReadonlyMap<number, 
 
 /**
  * A place the answer makes one with another and also the whole of a part, or
- * a part of a place it makes one with. A place made of parts is never merged,
- * and a place another was merged into takes no first part (`partsBarMerge`,
- * `addRefusal`), so neither order of the writes would carry the answer
- * through: Old Riga the same place as the Historic Centre of Riga and the
- * Town Hall Square a part of Old Riga would stop halfway, either way.
+ * a part of a place it makes one with. A place shown only by its parts is
+ * never merged, and a place another was merged into takes no first part that
+ * makes it one (`partsBarMerge`, `serialRefusal`), so where the part would
+ * make the whole a serial object neither order of the writes would carry the
+ * answer through: Old Riga the same place as the Historic Centre of Riga and
+ * the Town Hall Square a part of Old Riga. Read before anything is written,
+ * the answer is refused whatever the whole's shape.
  */
 async function partAndOneRefusal(
   answers: readonly AnswerRead[], pairs: ReadonlyMap<number, PairPlaces>, clusters: OneClusters,
@@ -64,8 +66,7 @@ async function partAndOneRefusal(
     if (!clusters.places.has(whole) && clusters.find(whole) !== clusters.find(answer.partId)) continue;
     const named = await pool.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [whole]);
     const name = named.rows[0]?.name ?? 'A place';
-    return `${name} cannot be one place with another and have a part in the same answer: a place made of parts is never merged. `
-      + 'Save one of the two first.';
+    return `${name} cannot be one place with another and have a part in the same answer. Save one of the two first.`;
   }
   return null;
 }

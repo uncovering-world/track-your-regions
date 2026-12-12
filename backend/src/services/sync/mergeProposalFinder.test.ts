@@ -13,10 +13,12 @@ const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 describe('the pairs the rule finds', () => {
   const sql = collapse(candidatePairsSql());
 
-  it('is made of places readers see, a part through its site, not folded and no whole of parts (#1250)', () => {
+  it('is made of places readers see, a part through its site, not folded and no serial object (#1250, ADR-0218 decision 13)', () => {
     expect(sql).toContain('e.merged_into_id IS NULL');
     expect(sql).toContain(collapse(placeOrPartOfferedSql('e')));
-    expect(sql).toContain('NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = e.id)');
+    expect(sql).toContain('NOT place_is_whole(e.id)');
+    // An area or a line with parts pairs as any place: nothing asks whether a place has a part.
+    expect(sql).not.toContain('prt.whole_id = e.id');
     expect(sql).not.toContain('prt.part_id = e.id');
   });
 

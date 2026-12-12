@@ -21,7 +21,7 @@ export const partWordBodySchema = z.object({
   partId: bodyRowIdSchema,
   note: z.string().max(1000).optional(),
   makesWhole: z.boolean().optional()
-    .describe('The curator was told that this first part makes the whole a place made of parts, never merged and found by no item.'),
+    .describe('The curator was told that this first part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item.'),
 });
 
 /**

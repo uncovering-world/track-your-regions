@@ -50,12 +50,14 @@
  * worship row of the same name; the merge moves the part's relations onto the
  * place that stays. A cast is such a part too, compared by its work's names,
  * since its own name says where it stands (`foldedNamesSql`, #2940). Left
- * out, on purpose: a place that has parts — a serial
- * site is never merged as a whole with one of its parts' twins (ADR-0100
- * decision 6); a pair in one kind, which one place cannot hold twice (ADR-0086
- * decision 4), found and not proposed, two parts among them, since each holds
- * its record in World Heritage components (ADR-0156); and a place no reader
- * sees yet, which has an arrival card of its own.
+ * out, on purpose: a serial object (`place_is_whole()`) — a serial site is
+ * never merged as a whole with one of its parts' twins (ADR-0100 decision 6),
+ * while an area or a line with parts is paired as any place is (ADR-0218
+ * decision 13); a place and its own part (`ownPartSql`); a pair in one kind,
+ * which one place cannot hold twice (ADR-0086 decision 4), found and not
+ * proposed, two parts among them, since each holds its record in World
+ * Heritage components (ADR-0156); and a place no reader sees yet, which has
+ * an arrival card of its own.
  *
  * Nobody runs the pass (#1950). A trigger on every table the rule reads marks
  * a place whose inputs change (`mark_pairing_due()`), and the backend drains
@@ -80,7 +82,7 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { partOfNameSql } from '../../db/placeWholes.js';
+import { ownPartSql, partOfNameSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
 import { keptApartSql, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
@@ -219,11 +221,17 @@ export function foldedNamesSql(e = 'e'): string {
              AND named.n IS NOT NULL AND btrim(named.n) <> '')`;
 }
 
-/** Whether `e` may be one of a pair: offered to readers, a serial site's part through its site, standing, not folded into another and no whole of parts (ADR-0100). */
+/**
+ * Whether `e` may be one of a pair: offered to readers, a serial site's part
+ * through its site, standing, not folded into another and no serial object
+ * (ADR-0100, `place_is_whole()`, ADR-0218 decision 13). An area or a line with
+ * parts pairs as a place without parts does: it may be one place with
+ * another kind's record of it.
+ */
 function pairableSql(e: string): string {
   return `${e}.merged_into_id IS NULL
      AND ${placeOrPartOfferedSql(e)} AND ${hideLostSql(e)}
-     AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = ${e}.id)`;
+     AND NOT place_is_whole(${e}.id)`;
 }
 
 /**
@@ -330,18 +338,22 @@ export function candidatePairsSql(among: string | null = null): string {
    WHERE NOT EXISTS (SELECT 1 FROM experience_separations sep
                       WHERE sep.undone_at IS NULL
                         AND ((sep.original_id = f.place_a AND sep.separated_id = f.place_b)
-                          OR (sep.original_id = f.place_b AND sep.separated_id = f.place_a)))`;
+                          OR (sep.original_id = f.place_b AND sep.separated_id = f.place_a)))
+     -- Nor a place and its own part (ADR-0203): an area with parts pairs as any place does
+     -- (ADR-0218 decision 13), and its outline holds its parts'.
+     AND NOT ${ownPartSql('f.place_a', 'f.place_b')}`;
 }
 
 /**
- * Every pair of a kind's place and a place made of parts that holds the item
+ * Every pair of a kind's place and a serial object that holds the item
  * of the kind's place (ADR-0218 decision 14, #2126), holding one of the places
  * `among` names, in the columns `candidatePairsSql` answers, with the item as
  * `shared_item`. Places of worship's Khajuraho Group of Monuments carries
  * Q167298 on its admitted record, and the World Heritage site of that name
  * holds it as referring: the item proposes the question and never answers it,
  * whatever the two are named and however far apart they stand. The kind's
- * place is pairable (`pairableSql`), so it has no part; the whole is offered,
+ * place is pairable (`pairableSql`), so it is no serial object; the whole is
+ * one (`place_is_whole()`) and is offered,
  * standing and not folded; a place already a part of the whole, or that a
  * curator separated from it, is not asked. Measured from the kind's pin to
  * the nearest part's, which the card does not show; `shared_kind` is false,
@@ -365,8 +377,8 @@ function sharedItemPairsSql(among: string): string {
    WHERE (k.id = ANY(${among}) OR w.id = ANY(${among}))
      AND ${pairableSql('k')}
      AND w.merged_into_id IS NULL AND ${placeOrPartOfferedSql('w')} AND ${hideLostSql('w')}
-     AND EXISTS (SELECT 1 FROM experience_parts wp WHERE wp.whole_id = w.id)
-     AND NOT EXISTS (SELECT 1 FROM experience_parts kp WHERE kp.whole_id = w.id AND kp.part_id = k.id)
+     AND place_is_whole(w.id)
+     AND NOT ${ownPartSql('k.id', 'w.id')}
      AND NOT EXISTS (SELECT 1 FROM experience_separations sep
                       WHERE sep.undone_at IS NULL
                         AND ((sep.original_id = k.id AND sep.separated_id = w.id)
@@ -583,9 +595,12 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * places whose outlines hold each other, writes the part each answer from
  * Wikidata names, and derives what lies within what (#2125); 8 asks a kind's
  * place and the place made of parts that holds its item (#2126); 9 compares a
- * cast by its work's names rather than the name of where it stands (#2940).
+ * cast by its work's names rather than the name of where it stands (#2940);
+ * 10 pairs an area or a line with parts as any place, never with its own part,
+ * and asks the shared item only of a serial object (ADR-0218 decision 13,
+ * #2934).
  */
-export const PAIRING_RULE_VERSION = 9;
+export const PAIRING_RULE_VERSION = 10;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran

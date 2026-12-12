@@ -157,12 +157,16 @@ describe('the same place as … (#2126)', () => {
     expect(await card(MEDINET_HABU)).toBeDefined();
   });
 
-  it('refuses a place made of parts, a part of the same whole and a place of its own kind, as the merge does, and writes nothing', async () => {
+  it('refuses its own whole, a place shown only by its parts, a part of the same whole and a place of its own kind, as the merge does, and writes nothing', async () => {
     await askSeriesQuestions(ALL);
     await place(NECROPOLIS, 'Theban Necropolis (fixture)', 'Monuments & memorials', 32.6050, 25.7300);
     await place(DEIR, 'Deir el-Medina (fixture)', 'Towers', 32.6017, 25.7280);
     await curatorPart(NECROPOLIS, MEDINET_HABU);
     await curatorPart(NECROPOLIS, DEIR);
+    // The necropolis, an area with its parts, is a place like any other, and Medinet Habu its own part (ADR-0218 decision 13).
+    await expect(sameAs(MEDINET_HABU, NECROPOLIS)).rejects.toMatchObject({ statusCode: 409, body: { error: expect.stringContaining('its own part') } });
+    // A curator who calls it a group, shape none, makes it a place shown only by its parts.
+    await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [NECROPOLIS, adminId]);
     await expect(sameAs(MEDINET_HABU, NECROPOLIS)).rejects.toMatchObject({ statusCode: 409, body: { error: expect.stringContaining('Merge the part') } });
     await expect(sameAs(MEDINET_HABU, DEIR)).rejects.toMatchObject({ statusCode: 409, body: { error: expect.stringContaining('one place made of parts') } });
     await expect(sameAs(MEDINET_HABU, THEBES)).rejects.toMatchObject({ statusCode: 409, body: { error: expect.stringContaining('same kind') } });
@@ -207,7 +211,8 @@ describe('the search for the same place (#2126)', () => {
     expect(found.candidates.map(c => [c.place.id, c.taken, c.named_part, c.kept_out, c.also_part_of])).toEqual([
       [RAMESSES, null, true, false, null],
       [DEIR, 'one-whole', false, false, null],
-      [NECROPOLIS, 'whole', false, false, null],
+      // Its own whole, an area of two parts 300 m apart: no serial object, and never one place with its part.
+      [NECROPOLIS, 'loop', false, false, null],
       [AMENHOTEP, null, false, false, null],
       [THEBES, 'kind', false, false, null],
     ]);

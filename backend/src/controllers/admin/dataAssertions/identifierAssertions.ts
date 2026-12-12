@@ -35,14 +35,10 @@ const identifiersOnSeveralPlaces: CatalogueAssertion = {
   title: 'An identifier that two places claim',
   kind: 'invariant',
   meaning:
-    'Two places each say they are the same Wikidata item or World Heritage reference, so one thing '
-    + 'is most likely shown twice: two pins on one spot, two cards that each tell half of it. Until '
-    + 'it is settled, a run reading that identifier finds neither place. Two places claiming one Wikidata '
-    + 'item are joined by the catalogue after a run and after a component-items answer, so a Wikidata row '
-    + 'here is a pair that join refused, such as two places in one kind, or one a curator took apart, which '
-    + 'the join never touches again. Merging the two settles it; so does taking the identifier off the place '
-    + 'it does not name. A place made of parts, or two parts of one place, is never merged, so only taking '
-    + 'it off settles that pair.',
+    'Two places claim one Wikidata item or World Heritage reference, so a run reading it finds neither '
+    + 'until a curator merges them. A Wikidata pair here is one the catalogue\'s join refused, such as two '
+    + 'places in one kind, or two a curator took apart. Where one is shown only by its parts, is the '
+    + 'other\'s part, or shares a whole with it, take the identifier off the wrong one.',
   sql: `SELECT pi.scheme, pi.value,
                array_agg(pi.experience_id ORDER BY pi.experience_id) AS place_ids,
                array_agg(e.name ORDER BY pi.experience_id) AS names
@@ -143,11 +139,14 @@ const identifiersRedirected: CatalogueAssertion = {
 };
 
 /**
- * A merge standing on a place made of parts.
+ * A merge standing on a serial object (`place_is_whole()`: parts and shape
+ * none, ADR-0218 decision 13).
  *
- * A whole is never merged with anything (ADR-0203): a serial site is its parts
- * on the ground, and what is one place with another kind's place is one of
- * them. The merge refuses a whole and the registry gives it no item, so a row
+ * A serial object is never merged with anything (ADR-0203): a serial site is
+ * its parts on the ground, and what is one place with another kind's place is
+ * one of them. An area or a line with parts is no serial object, and a merge
+ * with another kind's record of it stands. The merge refuses a serial object
+ * and the registry gives it no item, so a row
  * here is a merge the catalogue holds from before that rule, which only a
  * curator's undo settles: the merge records what it moved, so the undo from
  * the place's history gives the other place back its kind and its point, and
@@ -161,10 +160,10 @@ const identifiersRedirected: CatalogueAssertion = {
 const mergeOntoAWhole: CatalogueAssertion = {
   id: 'merge-onto-a-whole',
   area: 'objects',
-  title: 'A place made of parts that another place was merged into',
+  title: 'A place shown only by its parts that another place was merged into',
   kind: 'invariant',
   meaning:
-    'A place made of parts is never merged, since its parts are what a traveller stands at. '
+    'A place shown only by its parts is never merged, since its parts are what a traveller stands at. '
     + 'A merge of the same group is not listed: a curator\'s answer that the two are one group, or a separation\'s undo. '
     + 'Otherwise a curator undoes the merge from its history, and the other place gets its kind and pin back.',
   sql: `SELECT m.id AS merge_id, m.survivor_id, s.name AS survivor_name, m.folded_id, f.name AS folded_name,

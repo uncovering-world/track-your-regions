@@ -182,9 +182,22 @@ export const SAME_GROUP = 'same_group';
 /**
  * Whether a merge into the place `survivor` (an SQL expression) stands that
  * is not a *same group* answer: the place another place was folded into,
- * which a first part would make a place made of parts (ADR-0203).
+ * which a first part may make a serial object (ADR-0203, ADR-0218 decision
+ * 13).
  */
 export function standingMergeOntoSql(survivor: string): string {
   return `EXISTS (SELECT 1 FROM experience_merges m
                    WHERE m.survivor_id = ${survivor} AND m.undone_at IS NULL AND m.reason <> '${SAME_GROUP}')`;
+}
+
+/**
+ * Whether one of places `a` and `b` (SQL expressions over integers) is a
+ * part of the other at some level (`place_ancestors()`): two places on the
+ * ground whatever the whole's shape, the Fonserannes locks and the Canal du
+ * Midi. The merge refuses the pair (`partsBarMerge`), the same-place search
+ * says so before a curator chooses, and the near-places pass never asks it.
+ */
+export function ownPartSql(a: string, b: string): string {
+  return `((${a})::int IN (SELECT place_ancestors(ARRAY[(${b})::int]))
+           OR (${b})::int IN (SELECT place_ancestors(ARRAY[(${a})::int])))`;
 }

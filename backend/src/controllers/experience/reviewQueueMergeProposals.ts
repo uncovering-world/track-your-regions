@@ -66,9 +66,9 @@ export function kindNamesSql(place: string): string {
  * The Wikidata item a membership makes its place, or NULL: a Wikidata source's
  * own id, or, for a source that knows the place by another id, the one item
  * that id resolves to (`wikidata_items`, a World Heritage site's through P757,
- * #1248, ADR-0088) — and only for a place that is no whole (`place_is_whole()`,
- * ADR-0203), since a serial site's items name its parts, its ensemble or the
- * site. The registry's `site-items` claim states the same rule (`place_identifier_claims()`),
+ * #1248, ADR-0088) — and only for a place that is no serial object
+ * (`place_is_whole()`, ADR-0203, ADR-0218 decision 13), since a serial site's
+ * items name its parts, its ensemble or the site. The registry's `site-items` claim states the same rule (`place_identifier_claims()`),
  * over a kind's memberships. A part's record in its whole
  * (ADR-0156) is the registry's `component-item`, read by `itemSql` for a part
  * no kind gives an item.
