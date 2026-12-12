@@ -154,7 +154,9 @@ check now asserts against (`docs/tech/data-assertions.md`, boundaries).
 No division stores a country (#2135, ADR-0232 decision 5). A country is a row of the registry of
 countries (`countries`, `db/init/13-countries.sql`): an ISO 3166-1 entry keyed by its alpha-2 code
 (`ZM`, `JE`), or a country ISO does not list under a key of its own (`XK` for Kosovo,
-`x-northern-cyprus`), each with its Wikidata item. A region's country is an attribution under a point
+`x-northern-cyprus`), each with its Wikidata item. A de facto state and a historical state are
+entries of their own kind (`countries.kind`), as a canon release, a past or a backfill one,
+attributes regions to them. A region's country is an attribution under a point
 of view (`attributions`), and GADM's reading of its own codes is one point of view, of kind `provider`
 (`points_of_view` row `gadm`). Until the canon brings points of view it is the one reading, and every
 reader passes it as the default (`neutralPovSql` in `backend/src/db/placeRegionNames.ts`: the canon's
