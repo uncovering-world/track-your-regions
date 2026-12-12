@@ -131,17 +131,20 @@ its own ground or a part's, in a leaf of a country none of them names. The leaf'
 attribution under the neutral point of view every reader passes by default (`neutralPovSql`,
 GADM's until the canon brings points of view), and a leaf with no answer, none written yet or one
 that names no country, lists nothing. The row says
-what put it there: its pin, a share of its outline or line,
-a source's point, the leaf nearest its pin, or a part. It names only what placement lists the place by:
+what put it there: its pin, a lesser share of its outline or line,
+a source's point, the leaf nearest its pin, or a part. The country holding the largest share of an
+outline or a line (`place_drawn_shares()`) is not listed by that share: the place is where it is, and
+no curator sets the countries of a place its outline or line places. So Kourion, most of whose
+outline lies in the British base of Akrotiri while its sources name Cyprus, is not listed. It names only what placement lists the place by:
 a part a reader is shown, and a source's point only where neither such a part nor a curator's hand places
 the place in that view. By the development catalogue's measurement of 2026-12-09 on #2135, it
 is to hold the Armenian Monastic Ensembles of Iran, listed in Azerbaijan through
 the Chupan and Darresham chapels, whose pins lie inside GADM's Nakhchivan while UNESCO names Iran;
-Kourion, which stands mostly in the British base of Akrotiri while its sources name Cyprus; Tel Dan,
+Tel Dan,
 whose pin lies 84 m inside GADM's Lebanon; and Visoki Dečani, in Kosovo, whose item names Serbia. A
 place on a line two points of view dispute is not a curator's question: which country such a line
 shows is the canon's, under each point of view (#786), and the check's text says so. A curator answers
-the others once a place's countries can be set from its card (#2135's later slices).
+the others on the review queue's card or from the place's curate dialog (its *Countries* field).
 
 **A work no place a reader is offered holds** (`workAssertions.ts`, #1444) is
 what a refusal by one kind can take from every kind. A work is shown only on the
