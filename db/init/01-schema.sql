@@ -6446,7 +6446,6 @@ ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS shared_item char
 ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS with_part_id integer;
 
 ALTER TABLE experience_parts ADD COLUMN IF NOT EXISTS ordinal integer;
-ALTER TABLE experience_parts ADD COLUMN IF NOT EXISTS role character varying(10) DEFAULT 'part'::character varying NOT NULL;
 
 ALTER TABLE experience_rejections ADD COLUMN IF NOT EXISTS rejected_at timestamp with time zone DEFAULT now() NOT NULL;
 
@@ -6626,9 +6625,6 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sync_logs_quota_remaining_check' AND conrelid = 'experience_sync_logs'::regclass) THEN
     ALTER TABLE experience_sync_logs ADD CONSTRAINT experience_sync_logs_quota_remaining_check CHECK ((quota_remaining >= 0));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_parts_role_check' AND conrelid = 'experience_parts'::regclass) THEN
-    ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_role_check CHECK ((role IN ('part', 'copy', 'section')));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_parts_ordinal_check' AND conrelid = 'experience_parts'::regclass) THEN
     ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_ordinal_check CHECK ((ordinal > 0));
