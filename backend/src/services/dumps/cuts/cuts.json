@@ -4,5 +4,9 @@
   { "dir": "wikivoyage", "file": "enwikivoyage-20261201-page.sql.gz", "starts": ["(1565,", "(2940,"] },
   { "dir": "wikivoyage", "file": "dewikivoyage-20261201-page.sql.gz", "starts": ["(8825,"] },
   { "dir": "wikivoyage", "file": "eswikivoyage-20261201-wbc_entity_usage.sql.gz" },
-  { "dir": "wikivoyage", "file": "eswikivoyage-20261201-page.sql.gz" }
+  { "dir": "wikivoyage", "file": "eswikivoyage-20261201-page.sql.gz" },
+  { "dir": "wikipedia", "file": "enwiki-20261201-redirect.sql.gz", "holds": [",0,'Wanderer_Above_the_Sea_of_Fog',"] },
+  { "dir": "wikipedia", "file": "dewiki-20261201-redirect.sql.gz", "holds": [",0,'Der_Wanderer_über_dem_Nebelmeer',"] },
+  { "dir": "wikipedia", "file": "enwiki-20261201-page.sql.gz", "starts": ["(19765843,", "(20462189,", "(24173161,", "(29274157,", "(29274582,", "(32353529,", "(33198244,", "(70387644,", "(75549887,"], "holds": [",0,'Wanderer_Above_the_Sea_of_Fog',"] },
+  { "dir": "wikipedia", "file": "dewiki-20261201-page.sql.gz", "starts": ["(4393745,", "(13288362,"], "holds": [",0,'Der_Wanderer_über_dem_Nebelmeer',"] }
 ]
