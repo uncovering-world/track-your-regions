@@ -158,7 +158,7 @@ describe('an empty whole and a part', () => {
     });
     mockedAdd.mockResolvedValue({ ...answer('added'), becameWhole: true });
     show(1145);
-    expect(await screen.findByText(/Its first part makes Brâncuși Monumental Ensemble of Târgu Jiu a place made of parts/)).toBeInTheDocument();
+    expect(await screen.findByText(/Its first part makes Brâncuși Monumental Ensemble of Târgu Jiu a place shown only by its parts/)).toBeInTheDocument();
     expect(await screen.findByText('972 m from it')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith(1145, { partId: 42802, note: undefined, makesWhole: true }));

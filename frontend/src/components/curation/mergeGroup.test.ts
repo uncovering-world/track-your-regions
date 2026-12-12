@@ -144,7 +144,7 @@ describe('two parts of one whole (#2829)', () => {
 });
 
 describe('picks the catalogue cannot hold together (#2829)', () => {
-  // A place made of parts is never merged, and a place another was merged into takes no first part.
+  // The backend refuses a place both one with another and the whole of a part, read before anything is written.
   const triangle = [pair(71, 1, 2), pair(72, 1, 3), pair(73, 2, 3)];
   const places = [place(1, 'Place 1'), place(2, 'Place 2'), place(3, 'Place 3')];
   const shown = (next: ReadonlyMap<number, PlacePick>) => [1, 2, 3].map(id => shownPick(id, next));
