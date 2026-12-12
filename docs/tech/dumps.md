@@ -1608,6 +1608,37 @@ Adding `landuse=cemetery` would have found one point in sixty at the cost of eve
 on the planet, so the selection is unchanged. The miss is asked live from the card instead, one
 point at a time (`experiences.md` § Review Queue, `pointNamesakes.ts`, #2243).
 
+## A builder read on a cut of its real dump
+
+A builder's own specs feed it lines written to look like the dump's. A builder
+is also read on a cut of the dump itself (#2077): the file as the host wrote
+it, with only the rows of a few named places kept, committed under
+`backend/src/services/dumps/cuts/` with the rows the build must write
+(`<builder>.expected.json`) and the source and licence of each cut
+(`cuts/README.md`). The real reader reads the cut, gzip and checksum included,
+from a copy in a temporary directory (`held` in `ReadOptions`), since a read
+that fails deletes its copy; only what the host would be asked, such as an
+edition's run status, is stood in. The check runs in the database lane with
+every other spec, and takes seconds.
+
+A cut keeps the dump's own lines (`cutDump.ts`): every line that is no row (the
+header, the `CREATE TABLE`, the comments), and the rows the cut keeps. Each kept
+row is ended again by where it now stands, and a statement that keeps no row is
+left out. Wikimedia's SQL dumps write one row a line since 2026, which is what
+lets a line be a row. What each cut keeps is the manifest beside the cuts
+(`cuts/cuts.json`): the rows that start with one of its `starts` (a page's id)
+or hold one of its `holds` (an item or a title between its commas), plain text
+and never a pattern. The same copy always cuts the same bytes, and a cut changes
+only when the manifest changes and `cutDump.ts` is run again on the copies in
+`DUMPS_DIR`.
+
+| Builder | Cut | Named places |
+|---|---|---|
+| The items Wikivoyage uses (`buildUsage`) | English and German Wikivoyage's `wbc_entity_usage` and `page` of 2026-12-01; Spanish Wikivoyage's two tables, with no row, for every other edition | the Roman Baths, used by English and German Wikivoyage's Bath, and the Arles Amphitheatre, used by English Wikivoyage's Arles and by no German article |
+
+A cut checks the builder's code on the format as it was cut. Whether a source
+has changed its format since is not what a cut can tell.
+
 ## Trying a change on a sample
 
 A build of the subset reads the whole entities dump twice, about ten hours on
