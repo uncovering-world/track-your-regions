@@ -100,6 +100,18 @@
       "state": "retired"
     },
     {
+      "id": "part-relation-role",
+      "what": "a part relation's own role column, which nothing wrote; a record's role in its whole is source_records.part_role and the relation's strongest claim is experience_parts.reason",
+      "names": [
+        "experience_parts.role",
+        "experience_parts_role_check"
+      ],
+      "pattern": "\\bALTER\\s+TABLE\\s+(?:IF\\s+EXISTS\\s+)?(?:ONLY\\s+)?experience_parts\\b.*\\brole\\b",
+      "slice": "pre-S1",
+      "issue": 2871,
+      "state": "retired"
+    },
+    {
       "id": "world-heritage-facts",
       "what": "World Heritage's keys of a membership's facts (dateInscribed, inDanger, dangerList, criteria, transboundary, areaHectares); the inscription in a table of its own and the danger stays as dated periods (world_heritage_inscriptions in the reference model)",
       "pattern": "\\b(?:facts|metadata)\\s*(?:->>?\\s*'|\\??\\.)(?:dateInscribed|inDanger|dangerList|criteria|transboundary|areaHectares)\\b",
@@ -647,6 +659,11 @@
       "entry": "listing-writes",
       "path": "backend/src/db/listingWriter.db.test.ts",
       "why": "the negative cases of the derivation: a write of source_records.source_membership that disagrees with the listings is refused, in every kind"
+    },
+    {
+      "entry": "part-relation-role",
+      "path": "backend/src/db/partRelationRole.db.test.ts",
+      "why": "the spec of migration 313: it holds that the column and its check left experience_parts, and that the schema file does not add them again"
     },
     {
       "entry": "listing-writes",
