@@ -66,8 +66,6 @@ export const CURATION_LOG_ACTIONS = [
   'admission_changed',
   'series_question_answered',
   'series_question_taken_back',
-  'countries_answered',
-  'countries_taken_back',
 ] as const;
 
 /** One act of the curation log. */
@@ -185,9 +183,6 @@ export const CURATION_REASON_CODES = [
   'never-closed',
   'no-longer-seasonal',
   'never-seasonal',
-  'source-says-so',
-  'official-map',
-  'been-there',
   'other',
 ] as const;
 
@@ -219,9 +214,6 @@ export const CURATION_REASON_WORDS = {
   'never-closed': 'It was never closed',
   'no-longer-seasonal': 'It is no longer seasonal',
   'never-seasonal': 'It was never seasonal',
-  'source-says-so': "The source's own page says so",
-  'official-map': 'An official map shows it',
-  'been-there': 'I have been there',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -316,22 +308,6 @@ export const PERIOD_CORRECTION_REASON_CODES = [
   'official-notice',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
-
-/**
- * The reasons a curator gives for the countries a place on a border is in
- * (#2135): the source's own page names the country (Wikidata's item names
- * Israel for Tel Dan), an official map draws the line, or the curator has
- * stood there.
- */
-export const COUNTRY_REASON_CODES = [
-  'source-says-so',
-  'official-map',
-  'been-there',
-  'other',
-] as const satisfies readonly CurationReasonCode[];
-
-/** One reason a curator gives for a border place's countries. */
-export type CountryReasonCode = (typeof COUNTRY_REASON_CODES)[number];
 
 /**
  * The reasons a curator gives for agreeing that a place is closed, or for

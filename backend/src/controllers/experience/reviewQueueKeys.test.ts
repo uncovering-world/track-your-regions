@@ -135,13 +135,12 @@ describe('queryQueueKeys', () => {
     // (#1249), pin questions (#1367), visit questions (#1770), and roughly
     // placed components with a hint (#1853) and with none (#1903), and sites a run
     // proposed finds for (#2304), places whose dates a run held back (#2649), closures and seasons
-    // OpenStreetMap proposes (#2649), places the series check asks about (#2126), and places by a
-    // border whose country is asked (#2135). The scope
+    // OpenStreetMap proposes (#2649), and places the series check asks about (#2126). The scope
     // CTE's own join reads `r.parent_region_id = s.id`, so it is not counted here, and dropping the
     // predicate from one branch fails this. Hand placements are scoped by
     // each asked row (#2652), below.
     expect(lastCall()[0].match(/JOIN curator_scoped_regions s ON s\.id = er\.region_id/g))
-      .toHaveLength(20);
+      .toHaveLength(19);
   });
 
   it('dates near places by the newest proposal, files a group on one card and scopes it by either place of a pair (#1249, #2829)', async () => {
@@ -237,21 +236,11 @@ describe('queryQueueKeys', () => {
   it('files the series questions last of all, open ones on places a kind offers, under no run (#2126)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
-    const questions = between(sql, "SELECT 'series-questions'", "SELECT 'border-countries'");
+    const questions = between(sql, "SELECT 'series-questions'", ', searched AS (');
     expect(questions).toContain(`'series-questions', ${KIND_RANK['series-questions']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(q.proposed_at)`);
     expect(questions).toContain(seriesQuestionOpenSql('q', 'e'));
     expect(questions).toContain(membershipOfferedSql('m'));
-    expect(KIND_RANK['series-questions']).toBe(KIND_RANK['border-countries'] - 1);
-  });
-
-  it('files the country questions of places by a border last of all, on places a kind offers, in scope by their regions (#2135)', async () => {
-    await queryQueueKeys(base);
-    const [sql] = lastCall();
-    const questions = between(sql, "SELECT 'border-countries'", ', searched AS (');
-    expect(questions).toContain(`'border-countries', ${KIND_RANK['border-countries']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(q.raised_at)`);
-    expect(questions).toContain("JOIN placement_asks q ON q.experience_id = e.id AND q.ask = 'country'");
-    expect(questions).toContain(membershipOfferedSql('m'));
-    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['border-countries']);
+    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['series-questions']);
   });
 
   it('dates a site\'s candidate items by the newest proposal and files them under no run (#1272)', async () => {
