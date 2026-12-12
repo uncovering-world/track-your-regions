@@ -15,17 +15,21 @@ import { countryAssertions } from './countryAssertions.js';
  * pins lie inside GADM's Nakhchivan, as on the development catalogue on
  * 2026-12-09; Darresham's record waits for a curator, and UNESCO's own point
  * of the site lies in Nakhchivan too. Victoria Falls (UNESCO: Zambia and Zimbabwe) stands on the
- * Zambian bank. Kourion (its item: Cyprus) stands in Akrotiri, a leaf with no
- * attribution yet, as before `npm run db:gadm-attributions` has run.
+ * Zambian bank. The Monastery of Saint Nicholas of the Cats (its item: Cyprus)
+ * stands in Akrotiri, a leaf with no attribution yet, as before
+ * `npm run db:gadm-attributions` has run. Kourion (its item: Cyprus) is drawn by
+ * its outline, most of it in Episkopi, the British base's, and the rest in
+ * Limassol, Cyprus's.
  * A site of no pin whose UNESCO point lies in Nakhchivan is placed there by a
- * curator's hand in another view as well. The places are 9270–9276, the divisions' GADM row ids 927000 on; all are
+ * curator's hand in another view as well. The places are 9270–9277, the divisions' GADM row ids 927000 on; all are
  * deleted before and after.
  */
 
 const assertion = countryAssertions[0];
 const VIEW = 'Country check fixture (#2135)';
 const UID_FROM = 927000;
-const PLACE = { ensembles: 9270, saintStepanos: 9271, chupan: 9272, darresham: 9273, victoriaFalls: 9274, kourion: 9275, handPlaced: 9276,
+const PLACE = { ensembles: 9270, saintStepanos: 9271, chupan: 9272, darresham: 9273, victoriaFalls: 9274, saintNicholas: 9275, handPlaced: 9276,
+  kourion: 9277,
 } as const;
 const PLACES: number[] = Object.values(PLACE);
 let view = 0;
@@ -98,7 +102,9 @@ beforeAll(async () => {
   await province(root, 'Iran', 'IR', 'East Azerbaijan', [45.3, 38.80, 45.6, 38.97]);
   await province(root, 'Zambia', 'ZM', 'Southern', [25.0, -17.9285, 26.5, -16.5]);
   await province(root, 'Zimbabwe', 'ZW', 'Matabeleland North', [25.0, -19.0, 26.5, -17.9285]);
-  await province(root, 'Akrotiri and Dhekelia', null, 'Akrotiri', [32.85, 34.60, 32.8864, 34.70]);
+  await province(root, 'Akrotiri and Dhekelia', null, 'Akrotiri', [32.85, 34.55, 33.05, 34.60]);
+  await province(root, 'United Kingdom', 'GB', 'Episkopi', [32.85, 34.60, 32.8864, 34.70]);
+  await province(root, 'Cyprus', 'CY', 'Limassol', [32.8864, 34.60, 33.05, 34.70]);
 
   // A serial site with no pin of its own, shown by its three parts.
   await place(PLACE.ensembles, 'Armenian Monastic Ensembles of Iran', null, null);
@@ -123,8 +129,17 @@ beforeAll(async () => {
 
   await place(PLACE.victoriaFalls, 'Mosi-oa-Tunya / Victoria Falls', 25.857, -17.9278);
   await inscribed(PLACE.victoriaFalls, ['ZM', 'ZW']);
-  await place(PLACE.kourion, 'Kourion', 32.875, 34.665);
+  await place(PLACE.saintNicholas, 'Monastery of Saint Nicholas of the Cats', 32.95, 34.58);
+  await inscribed(PLACE.saintNicholas, ['CY']);
+  // Kourion's outline: four fifths in Episkopi, a fifth in Limassol; its coordinate inside it.
+  await place(PLACE.kourion, 'Kourion', 32.879, 34.665);
   await inscribed(PLACE.kourion, ['CY']);
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_MakeEnvelope(32.8764, 34.66, 32.8889, 34.67, 4326)), '{way/1}', 'local', NOW()
+       FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
+    [PLACE.kourion],
+  );
 
   await place(PLACE.handPlaced, 'Border fixture placed by hand', null, null);
   await pool.query(`UPDATE experiences SET shape = 'none' WHERE id = $1`, [PLACE.handPlaced]);
@@ -187,12 +202,24 @@ describe('a place listed in a country none of its sources names (#2135)', () => 
     expect((await rowsOf()).filter(row => Number(row.experience_id) === PLACE.handPlaced)).toEqual([]);
   });
 
-  it('lists nothing of a place whose leaves have no country yet, as Kourion in an Akrotiri with no attribution', async () => {
+  it('lists nothing of a place whose leaves have no country yet, as a monastery in an Akrotiri with no attribution', async () => {
     const listed = await pool.query<{ name: string }>(
       `SELECT r.name FROM experience_regions er JOIN regions r ON r.id = er.region_id AND r.is_leaf AND r.world_view_id = $2
-        WHERE er.experience_id = $1 AND er.listing = 'offered' ORDER BY r.name`, [PLACE.kourion, view],
+        WHERE er.experience_id = $1 AND er.listing = 'offered' ORDER BY r.name`, [PLACE.saintNicholas, view],
     );
     expect(listed.rows.map(row => row.name)).toEqual(['Akrotiri']);
+    expect((await rowsOf()).filter(row => Number(row.experience_id) === PLACE.saintNicholas)).toEqual([]);
+  });
+
+  it('lists nothing of a place by the largest share of its outline, as Kourion in the British base', async () => {
+    const listed = await pool.query<{ name: string; basis: string }>(
+      `SELECT r.name, esr.basis FROM experience_regions er
+         JOIN regions r ON r.id = er.region_id AND r.is_leaf AND r.world_view_id = $2
+         JOIN experience_shape_regions esr ON esr.experience_id = er.experience_id AND esr.region_id = r.id
+        WHERE er.experience_id = $1 AND er.listing = 'offered' ORDER BY r.name`, [PLACE.kourion, view],
+    );
+    // Placement puts it in both by its outline; the United Kingdom holds the most of it, so it is where it is.
+    expect(listed.rows).toEqual([{ name: 'Episkopi', basis: 'area' }, { name: 'Limassol', basis: 'area' }]);
     expect((await rowsOf()).filter(row => Number(row.experience_id) === PLACE.kourion)).toEqual([]);
   });
 });
