@@ -25,7 +25,7 @@ import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { arrivalWaitingSql } from '../../experience/waitingCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
 import { placePinsSql } from '../../../db/placePins.js';
-import { WORLD_HERITAGE_KIND_ID } from '../../../db/inscription.js';
+import { neutralPovSql } from '../../../db/placeRegionNames.js';
 import { PLACE_KIND_SOURCES } from '../../../services/sync/passes.js';
 import { readClassReach, type ClassReach } from '../../../services/catalogueCoverage/classReach.js';
 
@@ -283,30 +283,6 @@ const JUDGEMENTS_SQL = `
    ORDER BY j.region_slug, j.entry_slug NULLS LAST, j.kind_slug, j.row_wikidata_id`;
 
 /**
- * The countries a place reached stands in, by the ISO 3166-1 codes its items name (#2406):
- * each item's `P17` at any rank but deprecated, off the claims copy's index, and each
- * country's `P297` read once. Read off the copy of Wikidata; without one, a place's
- * countries are the states parties its World Heritage record names.
- */
-const ITEM_COUNTRIES_SQL = `
-  ), item_countries AS (
-    SELECT DISTINCT k.experience_id, wc.value_item AS country
-      FROM known_as k
-      JOIN wikidata_claims wc ON wc.subject = k.id AND wc.property = 'P17' AND wc.rank >= 0 AND wc.value_item IS NOT NULL
-  ), country_iso AS (
-    SELECT c.country, w.entity->'claims'->'P297'->0->>'value' AS code
-      FROM (SELECT DISTINCT country FROM item_countries) c
-      JOIN wikidata_entities w ON w.id = c.country`;
-
-/** The countries a place is put in by its items, joined to `countries` where the copy holds them. */
-const ITEM_COUNTRIES_UNION = `
-    UNION
-    SELECT ic.experience_id, ci.code
-      FROM item_countries ic
-      JOIN country_iso ci ON ci.country = ic.country
-     WHERE ci.code IS NOT NULL`;
-
-/**
  * The other direction (#1601): what a region offers that no guide names. Every
  * offered place with an offered, published point within the region's reach,
  * none of whose identifiers (`KNOWN_AS_SQL`) matches an identifier an entry of
@@ -322,13 +298,12 @@ const ITEM_COUNTRIES_UNION = `
  * A place that stands only in other countries than the region's is marked `abroad` (#2406):
  * the circle takes it in, and the region's guides may not name it, since a border lies
  * between. Seoul's 60 km take in Kaesong, in North Korea across the closed border. Its
- * countries are the states parties its World Heritage record names (`reported_countries`,
- * UNESCO's own list as rows of the registry of countries, read by their alpha-2 keys, ADR-0232
- * decision 5) and the countries its items name
- * (`ITEM_COUNTRIES_SQL`); a place none of whose countries is known is not abroad, and
- * neither is the Bridge of No Return, which Wikidata places in both Koreas.
+ * countries are those of the leaves it is placed in, under the neutral point of view
+ * (`place_countries()`, `neutralPovSql`, ADR-0232 decision 5), never a country a source names
+ * (ADR-0252): a place placed in leaves of both countries, or in no leaf with a country, is not
+ * abroad.
  */
-const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
+const UNNAMED_SQL = `
   WITH named AS (
     SELECT x.region_slug, x.wikidata_id AS id
       FROM coverage_expectations x
@@ -387,12 +362,11 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
       JOIN experiences e ON e.id = m.experience_id
      WHERE m.experience_id IN (SELECT experience_id FROM reached)
        AND ${countedMembershipSql('m')}
-     GROUP BY m.experience_id${itemCountries}
+     GROUP BY m.experience_id
   ), place_codes AS (
-    SELECT wh.experience_id, reg.key AS code
-      FROM ${MEMBERSHIPS} wh
-      JOIN countries reg ON reg.id = ANY (wh.reported_countries)
-     WHERE wh.kind_id = ${WORLD_HERITAGE_KIND_ID} AND wh.experience_id IN (SELECT experience_id FROM reached)${itemCountriesUnion}
+    SELECT pc.experience_id, reg.key AS code
+      FROM place_countries(ARRAY(SELECT DISTINCT experience_id FROM reached), ${neutralPovSql}) pc
+      JOIN countries reg ON reg.id = pc.country_id
   ), abroad AS (
     SELECT rd.region_slug, rd.experience_id
       FROM reached rd
@@ -409,9 +383,6 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
     JOIN offering o ON o.experience_id = rd.experience_id
    WHERE np.experience_id IS NULL
    ORDER BY rd.region_slug, sitelinks NULLS LAST, rd.name`;
-
-const UNNAMED_SQL = unnamedSql(ITEM_COUNTRIES_SQL, ITEM_COUNTRIES_UNION);
-const UNNAMED_WITHOUT_COPY_SQL = unnamedSql('', '');
 
 /**
  * The places that hold a calibration entry's item (#2151): what Wikidata says
@@ -544,12 +515,8 @@ export const SAME_SPOT_METRES = 250;
 export async function readCoverageFacts(regionSlugs?: string[]): Promise<CoverageFacts> {
   const only = regionSlugs ?? null;
   // The places that hold an entry are read off the copy of Wikidata, where there is one.
-  const copy = await pool.query<{ claims: boolean; entities: boolean }>(
-    `SELECT to_regclass('workbench.wikidata_claims') IS NOT NULL AS claims, to_regclass('workbench.wikidata_entities') IS NOT NULL AS entities`,
-  );
-  const calibrationStatement = copy.rows[0]?.claims ? CALIBRATION_SQL : CALIBRATION_WITHOUT_CLAIMS_SQL;
-  // A place's countries are read off its items too where the copy holds them (#2406).
-  const unnamedStatement = copy.rows[0]?.claims && copy.rows[0]?.entities ? UNNAMED_SQL : UNNAMED_WITHOUT_COPY_SQL;
+  const claims = await pool.query<{ present: boolean }>(`SELECT to_regclass('workbench.wikidata_claims') IS NOT NULL AS present`);
+  const calibrationStatement = claims.rows[0]?.present ? CALIBRATION_SQL : CALIBRATION_WITHOUT_CLAIMS_SQL;
   const [kinds, regions, expectations, matches, nearby, judgements, unnamed, calibration, calibrationSources] = await Promise.all([
     pool.query<KindRow>(KINDS_SQL, [PLACE_KIND_SOURCES]),
     pool.query<RegionRow>(REGIONS_SQL, [only]),
@@ -557,7 +524,7 @@ export async function readCoverageFacts(regionSlugs?: string[]): Promise<Coverag
     pool.query<MatchRow>(MATCHES_SQL, [only]),
     pool.query<NearbyRow>(NEARBY_SQL, [only, SAME_SPOT_METRES]),
     pool.query<JudgementRow>(JUDGEMENTS_SQL, [only]),
-    pool.query<UnnamedRow>(unnamedStatement, [only]),
+    pool.query<UnnamedRow>(UNNAMED_SQL, [only]),
     // A kind's list is the whole world's, so a region never narrows it.
     pool.query<CalibrationRow>(calibrationStatement),
     pool.query<CalibrationSourceRow>(CALIBRATION_SOURCES_SQL),

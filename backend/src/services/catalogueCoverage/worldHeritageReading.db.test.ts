@@ -5,37 +5,47 @@ import { worldHeritageReading } from './worldHeritageReading.js';
 /**
  * The World Heritage List as a survey reads it (#1981), against PostgreSQL: a
  * serial property of the fixture's own (id 9981) in a country no other
- * fixture names (Antarctica: AQ as a survey names it, ATA as the record keeps
- * it), with its list lines as its parts' records in it (a line, a renumbered
- * one, one a part that holds a kind of its own answers for, and one the
- * source withdrew), a site of one line holding its line as its record of
- * itself, and a property the source no longer lists. Ids are the fixture's
- * own, deleted before and after.
+ * fixture names (Antarctica, AQ), placed in a leaf of a base-layer view of its
+ * own that GADM's point of view reads as Antarctica (`place_countries()`,
+ * ADR-0232 decision 5), with its list lines as its parts' records in it (a
+ * line, a renumbered one, one a part that holds a kind of its own answers for,
+ * and one the source withdrew), a site of one line holding its line as its
+ * record of itself, a property the source no longer lists, and a property
+ * placed in no leaf. Ids are the fixture's own, deleted before and after.
  */
 
 const SITE = 9981;
 const PARTS = [9982, 9984, 9985, 9986];
 const DELISTED = 9983;
 const SINGLE = 9987;
+const UNPLACED = 9988;
 const COUNTRY = 'AQ';
+const VIEW = 'World Heritage reading fixture (base layer)';
+let leaf: number;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, ...PARTS, DELISTED, SINGLE]]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, ...PARTS, DELISTED, SINGLE, UNPLACED]]);
+  await pool.query('DELETE FROM regions WHERE world_view_id IN (SELECT id FROM world_views WHERE name = $1)', [VIEW]);
+  await pool.query('DELETE FROM world_views WHERE name = $1', [VIEW]);
 }
 
-async function place(id: number, externalId: string, name: string, missing = false): Promise<void> {
+/** A property the list gives, placed in the fixture's Antarctic leaf unless `placed` is false. */
+async function place(id: number, externalId: string, name: string, missing = false, placed = true): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(10, 10), 4326))`,
     [id, name],
   );
-  // The states parties the list gives, as registry rows on the site's World Heritage record (ADR-0232 decision 5).
   await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since, reported_countries)
-     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END,
-            ARRAY[(SELECT id FROM countries WHERE key = 'AQ')]
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since)
+     SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), CASE WHEN $3::boolean THEN NOW() END
        FROM experience_sources s WHERE s.id = 1`,
     [id, externalId, missing],
   );
+  if (placed) {
+    await pool.query(
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`, [id, leaf],
+    );
+  }
 }
 
 /** A line of `whole` under `ref`: a part `partId` and its record in the whole, or the whole's own line where the two are one. */
@@ -55,6 +65,16 @@ async function line(whole: number, partId: number, ref: string, name: string, wi
 
 beforeEach(async () => {
   await clear();
+  const view = (await pool.query<{ id: number }>(
+    `INSERT INTO world_views (name, is_default, source_type) VALUES ($1, false, 'base_layer') RETURNING id`, [VIEW],
+  )).rows[0].id;
+  leaf = (await pool.query<{ id: number }>(
+    'INSERT INTO regions (world_view_id, name) VALUES ($1, $2) RETURNING id', [view, 'Antarctica'],
+  )).rows[0].id;
+  await pool.query(
+    `INSERT INTO attributions (pov_id, region_id, country_id)
+     SELECT p.id, $1, c.id FROM points_of_view p, countries c WHERE p.key = 'gadm' AND c.key = $2`, [leaf, COUNTRY],
+  );
   await place(SITE, '9981', 'Fixture Road System');
   await line(SITE, PARTS[0], '9981-001', 'Segment One');
   await line(SITE, PARTS[1], '9981-002', 'Segment Two', true);
@@ -64,6 +84,7 @@ beforeEach(async () => {
   await place(SINGLE, '9987', 'A fixture property of one line');
   await line(SINGLE, SINGLE, '9987-001', 'The one line');
   await place(DELISTED, '9983', 'A delisted property', true);
+  await place(UNPLACED, '9988', 'A property placed nowhere', false, false);
 });
 
 afterAll(async () => {
@@ -96,5 +117,12 @@ describe('the World Heritage List a survey reads (#1981)', () => {
 
   it('reads nothing of a property the source no longer lists', async () => {
     expect(await worldHeritageReading(pool, { ids: ['9983'] })).toEqual([]);
+  });
+
+  it('names no country of a property placed in no leaf, and lists it under none', async () => {
+    expect(await worldHeritageReading(pool, { ids: ['9988'] })).toEqual([
+      { id: '9988', name: 'A property placed nowhere', countries: [], components: [] },
+    ]);
+    expect((await worldHeritageReading(pool, { countries: [COUNTRY] })).map((property) => property.id)).not.toContain('9988');
   });
 });
