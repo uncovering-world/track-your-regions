@@ -13,9 +13,11 @@
  * Catacombs of Rome its four catacombs, "Wikidata names 3 more in the
  * catalogue" once one is added. Its first part asks nothing more, since the
  * curator chose the group. The first part of a
- * place in a kind of its own makes it a place made of parts, never merged and
- * found by no item, so the card says so before the search, and the add says
- * it knew (`makesWhole`). Every word is a record of the Curators source that
+ * place in a kind of its own that has no shape of its own makes it a place
+ * shown only by its parts, a serial object never merged and found by no item
+ * (ADR-0218 decision 13), so the card says so before the search, and the add
+ * says it knew (`makesWhole`); a point, an area or a line keeps its item, and
+ * the card says nothing (`in_kind` says which). Every word is a record of the Curators source that
  * no run undoes (`partRecordController.ts`). A part that holds a list line can
  * hand it to the place it names in one act, *Replace with…* (#2527,
  * `partLineController.ts`), and the Undo moves it back.
@@ -97,8 +99,8 @@ function partsCaption(standing: number, series: boolean, offered: number): { cap
 function FirstPartNote({ name }: { name: string }) {
   return (
     <Alert severity="warning" sx={{ py: 0, mb: 1 }}>
-      Its first part makes {name} a place made of parts. Visitors then tick its parts, and it is never merged with
-      another place. A run of another kind that lists its Wikidata item brings that place again for review.
+      Its first part makes {name} a place shown only by its parts. Visitors then tick its parts, and it is never merged
+      with another place. A run of another kind that lists its Wikidata item brings that place again for review.
     </Alert>
   );
 }
@@ -220,8 +222,8 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
     <Box sx={{ p: 1.25 }}>
       {data.merged_onto && standing.length === 0 ? (
         <Alert severity="info" sx={{ py: 0 }}>
-          Another place was merged into {data.name}. A place made of parts is never merged, so undo that merge from its
-          history first.
+          Another place was merged into {data.name}. Its first part makes it a place shown only by its parts, which is
+          never merged, so undo that merge from its history first.
         </Alert>
       ) : (
         <>

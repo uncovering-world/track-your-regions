@@ -10568,7 +10568,7 @@ export type PlacePartsWholesItem = {
 };
 
 /**
- * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already.
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already.
  */
 export type PlacePartsOfferedItemTaken = typeof PlacePartsOfferedItemTaken[keyof typeof PlacePartsOfferedItemTaken] | null;
 
@@ -10595,7 +10595,7 @@ export type PlacePartsOfferedItem = {
      * @nullable
      */
   near_name: string | null;
-  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already. */
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. */
   taken: PlacePartsOfferedItemTaken;
   /** A curator keeps it out of the whole: choosing it puts it back. */
   kept_out: boolean;
@@ -10618,9 +10618,9 @@ export interface PlaceParts {
      */
   experienceId: number;
   name: string;
-  /** The place stands in a kind of its own, so its first part makes it a place made of parts. */
+  /** The place stands in a kind of its own and its first part makes it a place shown only by its parts: its shape is none already. A point takes the shape of an area with one part, and keeps its item, as an area or a line does. */
   in_kind: boolean;
-  /** Another place stands merged into it, so it takes no first part until the merge is undone. */
+  /** Another place stands merged into it and its first part makes it a place shown only by its parts, so it takes no first part until the merge is undone. */
   merged_onto: boolean;
   /** Its parts, standing first, then the places a curator keeps out. */
   parts: PlacePartsPartsItem[];
@@ -10640,7 +10640,7 @@ export interface PartWordBody {
   partId: number;
   /** @maxLength 1000 */
   note?: string;
-  /** The curator was told that this first part makes the whole a place made of parts, never merged and found by no item. */
+  /** The curator was told that this first part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item. */
   makesWhole?: boolean;
 }
 
@@ -10693,7 +10693,7 @@ export const PartCandidatesRole = {
 } as const;
 
 /**
- * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already.
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already.
  */
 export type PartCandidatesCandidatesItemTaken = typeof PartCandidatesCandidatesItemTaken[keyof typeof PartCandidatesCandidatesItemTaken] | null;
 
@@ -10720,7 +10720,7 @@ export type PartCandidatesCandidatesItem = {
      * @nullable
      */
   near_name: string | null;
-  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place made of parts, which is never merged, a part of a whole the place is a part of too, or one in a kind the place stands in already. */
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. */
   taken: PartCandidatesCandidatesItemTaken;
   /** A curator keeps it out of the whole: choosing it puts it back. */
   kept_out: boolean;

@@ -177,6 +177,8 @@ describe('the same place as … (#2126)', () => {
   const AMENHOTEP = near(14133, 'Mortuary Temple of Amenhotep III', 'Places of worship', 'temple of Egyptian pharaoh Amenhotep III', 771);
   const THEBES = near(15330, 'Thebes', 'Archaeology', 'ancient Egyptian city', 919, { taken: 'kind' });
   const DEIR = near(56200, 'Deir el-Medina', 'Towers', 'ancient village of workers', 1200, { taken: 'one-whole' });
+  // Medinet Habu's own whole, an area: a place and its own part are two places (ADR-0218 decision 13).
+  const NECROPOLIS = near(15331, 'Theban Necropolis', 'Monuments & memorials', 'necropolis on the west bank', 1500, { taken: 'loop' });
   const MEDINET_HABU = item(15323, 'Medinet Habu', {
     item: 'Q932622', askedAt: '2026-12-09T08:00:00Z', readAt: '2026-12-09T08:00:00Z', parts: 3, partsNamed: [],
     partsSpreadM: 263, nearestPartM: 70, ownSpreadM: null, groupClass: null,
@@ -185,7 +187,7 @@ describe('the same place as … (#2126)', () => {
 
   beforeEach(() => {
     mockedAnswer.mockReset();
-    mockedFind.mockResolvedValue({ experienceId: 15323, role: 'same', near: true, candidates: [RAMESSES, AMENHOTEP, THEBES, DEIR] });
+    mockedFind.mockResolvedValue({ experienceId: 15323, role: 'same', near: true, candidates: [RAMESSES, AMENHOTEP, THEBES, DEIR, NECROPOLIS] });
   });
 
   it('offers the places near it, says which Wikidata names a part and which cannot be the same place', async () => {
@@ -198,6 +200,7 @@ describe('the same place as … (#2126)', () => {
     expect(screen.getByText('771 m from it')).toBeTruthy();
     expect(screen.getByText('It stands in a kind Medinet Habu stands in too. One place holds one record of a kind.')).toBeTruthy();
     expect(screen.getByText('It is a part of a whole Medinet Habu is a part of too. Two parts of one whole are two places.')).toBeTruthy();
+    expect(screen.getByText('It is a whole or a part of Medinet Habu. A place and its own part are two places.')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Choose' })).toHaveLength(2);
     expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(true);
   });
