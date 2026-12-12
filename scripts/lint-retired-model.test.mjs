@@ -196,6 +196,19 @@ describe('the ledger', () => {
     }
   });
 
+  it('fails a source\'s country read in living code, and lets the country a place\'s leaves are read as pass (ADR-0252)', () => {
+    const sourceCountries = ledger.entries.find((e) => e.id === 'source-countries');
+    const borderCountries = ledger.entries.find((e) => e.id === 'border-countries');
+    expect([sourceCountries.state, borderCountries.state]).toEqual(['retired', 'retired']);
+    const entries = [sourceCountries, borderCountries];
+    const named = mentionsOf('backend/src/a.ts', 'SELECT m.reported_countries FROM source_records m', entries);
+    expect(judge(named, { entries, allow: [] }).failures).toMatchObject([{ entry: { id: 'source-countries' } }]);
+    const asked = mentionsOf('frontend/src/b.ts', "if (row.kind === 'border-countries') return null;", entries);
+    expect(judge(asked, { entries, allow: [] }).failures).toMatchObject([{ entry: { id: 'border-countries' } }]);
+    const read = 'FROM place_countries(ARRAY[e.id], ${neutralPovSql}) pc JOIN countries reg ON reg.id = pc.country_id';
+    expect(mentionsOf('backend/src/c.ts', read, entries)).toEqual([]);
+  });
+
   it('gives every allow line a reason of its own', () => {
     for (const allow of ledger.allow) expect(allow.why, allow.path).toMatch(/\S+ \S+ \S+/);
   });

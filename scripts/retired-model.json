@@ -481,7 +481,7 @@
     },
     {
       "id": "division-country-code",
-      "what": "a division's stored GADM country code and the codes a source's countries were read into; a region's country is an attribution under a point of view, and a source names rows of the registry of countries",
+      "what": "a division's stored GADM country code and the codes a source's countries were read into; a region's country is an attribution under a point of view, a row of the registry of countries",
       "names": [
         "gadm_country",
         "idx_admin_divisions_gadm_country",
@@ -631,6 +631,66 @@
       "slice": "S5",
       "issue": 2652,
       "state": "retired"
+    },
+    {
+      "id": "source-countries",
+      "what": "a source's countries of a place, stored on its record and read by placement: the record's column and the runs that wrote it, the countries the sources agree on, the nearest leaf of a named country, a minority share held to a source's word, and the coverage report's states parties; a place is placed by its point, outline or line alone, and its country is read off its leaves (place_countries(), ADR-0252)",
+      "names": [
+        "reported_countries",
+        "reportedCountries",
+        "reportedCountriesOf",
+        "countriesMoved",
+        "sourceCountries",
+        "runCountries",
+        "countriesItem",
+        "countryKeys",
+        "statesPartiesOf",
+        "place_named_countries",
+        "country_leaf_nearest",
+        "place_source_regions",
+        "place_drawn_shares"
+      ],
+      "slice": "S5",
+      "issue": 2973,
+      "state": "retired"
+    },
+    {
+      "id": "border-countries",
+      "what": "a curator's answer to which country a place by a border is in: the asks, the claims, the border card, the curate dialog's Countries field and its endpoint, the history's country answers and their reasons, and the check of a place in a country no source names; a curator places by a region only ground that places nowhere and a record with no ground (ADR-0252)",
+      "names": [
+        "placement_asks",
+        "place_country_asks",
+        "askPlaceCountries",
+        "countries_disputed",
+        "place_curator_regions",
+        "place_pin_leaf",
+        "place_country_options",
+        "place_country_choices",
+        "curator_claims",
+        "curatorClaimWriter",
+        "borderAnswers",
+        "borderQuestion",
+        "BorderQuestion",
+        "BorderCountriesCard",
+        "LazyBorderCountriesCard",
+        "PlaceCountriesField",
+        "countryChoices",
+        "fetchPlaceCountries",
+        "answerBorderCountries",
+        "takeBackBorderCountries",
+        "takeableCountries",
+        "countries_answered",
+        "countries_taken_back",
+        "COUNTRY_REASON_CODES",
+        "CountryReasonCode",
+        "countryAssertions",
+        "experienceCountryRoutes",
+        "countrySchemas"
+      ],
+      "pattern": "'border-countries'|\\bborderCountries\\b|/:id/countries\\b|/:id/border-countries\\b",
+      "slice": "S5",
+      "issue": 2973,
+      "state": "retired"
     }
   ],
   "allow": [
@@ -669,6 +729,11 @@
       "entry": "listing-writes",
       "path": "backend/src/db/listingsMigration.db.test.ts",
       "why": "the spec of migration 272: it writes a former on the column as the old writer did, to show the migration restates it as a listing"
+    },
+    {
+      "entry": "source-countries",
+      "path": "backend/src/db/placeRegionsSchema.test.ts",
+      "why": "the guard that no placement function reads a country a source names: it names the retired column and functions it refuses"
     }
   ]
 }
