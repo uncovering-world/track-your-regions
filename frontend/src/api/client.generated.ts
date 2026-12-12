@@ -11045,6 +11045,185 @@ export interface SeriesAnswerTakenBack {
 }
 
 /**
+ * What places it: its pin alone, its outline, its line, its parts, or nothing (no pin).
+ */
+export type PlaceCountriesGround = typeof PlaceCountriesGround[keyof typeof PlaceCountriesGround];
+
+
+export const PlaceCountriesGround = {
+  pin: 'pin',
+  outline: 'outline',
+  line: 'line',
+  parts: 'parts',
+  none: 'none',
+} as const;
+
+/**
+ * A country of the registry.
+ */
+export type PlaceCountriesCountriesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type PlaceCountriesPinCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * The leaf its pin is in.
+ */
+export type PlaceCountriesPin = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  country: PlaceCountriesPinCountry;
+} | null;
+
+export type PlaceCountriesNowItemCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * A leaf region of the world view asked in, with its country, or null where it is in none (the Caspian Sea).
+ */
+export type PlaceCountriesNowItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  country: PlaceCountriesNowItemCountry;
+};
+
+export type PlaceCountriesSourcesItemScheme = typeof PlaceCountriesSourcesItemScheme[keyof typeof PlaceCountriesSourcesItemScheme];
+
+
+export const PlaceCountriesSourcesItemScheme = {
+  'whc-site': 'whc-site',
+  'whc-component': 'whc-component',
+  wikidata: 'wikidata',
+  'wikidata-statement': 'wikidata-statement',
+  curator: 'curator',
+} as const;
+
+/**
+ * A country of the registry.
+ */
+export type PlaceCountriesSourcesItemCountriesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type PlaceCountriesSourcesItem = {
+  scheme: PlaceCountriesSourcesItemScheme;
+  /** The id the source knows the place by: "1090", "Q1346856". */
+  externalId: string;
+  countries: PlaceCountriesSourcesItemCountriesItem[];
+};
+
+/**
+ * A country of the registry.
+ */
+export type PlaceCountriesChoicesItemCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+export type PlaceCountriesChoicesItemLeavesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  metres: number;
+};
+
+export type PlaceCountriesChoicesItem = {
+  /** A country of the registry. */
+  country: PlaceCountriesChoicesItemCountry;
+  /** Its pin's own leaf is in this country, and keeps it there. */
+  pinned: boolean;
+  /** The leaves it would stand in, nearest first: those within 25 km of its pin, else the nearest. */
+  leaves: PlaceCountriesChoicesItemLeavesItem[];
+};
+
+export type PlaceCountriesLargestCountry = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * For an outline or a line: the leaf of the country holding the most of it that holds the most.
+ */
+export type PlaceCountriesLargest = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  country: PlaceCountriesLargestCountry;
+} | null;
+
+/**
+ * A place's countries, what placed it in them, and what a curator may set them to (#2135).
+ */
+export interface PlaceCountries {
+  /** The base-layer world view whose leaves it names; null where there is none. */
+  worldViewId: number | null;
+  /** What places it: its pin alone, its outline, its line, its parts, or nothing (no pin). */
+  ground: PlaceCountriesGround;
+  /** The countries it is in now, in name order. */
+  countries: PlaceCountriesCountriesItem[];
+  /** The leaf its pin is in. */
+  pin: PlaceCountriesPin;
+  /** The leaves it counts in now, until a curator answers. */
+  now: PlaceCountriesNowItem[];
+  /** Each source record that names countries, once per record read. */
+  sources: PlaceCountriesSourcesItem[];
+  /** The countries a curator may set it to, by name; empty unless its pin alone places it. */
+  choices: PlaceCountriesChoicesItem[];
+  /** For an outline or a line: the leaf of the country holding the most of it that holds the most. */
+  largest: PlaceCountriesLargest;
+  /** Two of the countries offered meet on a line two points of view dispute. */
+  disputed: boolean;
+  /** A curator stated its countries, and the statement stands. */
+  stated: boolean;
+}
+
+/**
  * How the curator knows.
  */
 export type BorderCountriesBodyReasonCode = typeof BorderCountriesBodyReasonCode[keyof typeof BorderCountriesBodyReasonCode];
@@ -11059,7 +11238,7 @@ export const BorderCountriesBodyReasonCode = {
 
 export interface BorderCountriesBody {
   /**
-     * The countries of the registry it is in, among those its card offered.
+     * The countries of the registry it is in, among those it may be set to.
      * @minItems 1
      * @maxItems 8
      * @items.maximum 32767
@@ -19410,6 +19589,31 @@ return apiFetch<SeriesAnswerTakenBack>(getPostExperiencesByIdSeriesQuestionTakeB
 
 
 
+export const getGetExperiencesByIdCountriesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/countries`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary A place's countries, what placed it in them, and what a curator may set them to, for the curate dialog
+ */
+export const getExperiencesByIdCountries = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCountries> => {
+
+  return apiFetch<PlaceCountries>(getGetExperiencesByIdCountriesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
 export const getPostExperiencesByIdBorderCountriesUrl = (id: number,) => {
 
 
@@ -19420,7 +19624,7 @@ export const getPostExperiencesByIdBorderCountriesUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary State the countries a place on a border is in, and the region where a country has several near it
+ * @summary State the countries a place its pin alone places is in, and the region where a country has several near it
  */
 export const postExperiencesByIdBorderCountries = async (id: number,
     borderCountriesBody: BorderCountriesBody, options?: Parameters<typeof apiFetch>[1]): Promise<BorderCountriesAnswered> => {
@@ -19460,7 +19664,7 @@ export const getPostExperiencesByIdBorderCountriesTakeBackUrl = (id: number,) =>
 
 /**
  * Requires a curator or an admin.
- * @summary Take back the countries a curator stated for a place, which placement asks again
+ * @summary Take back the countries a curator stated for a place, which placement asks again where it asked
  */
 export const postExperiencesByIdBorderCountriesTakeBack = async (id: number,
     borderCountriesTakeBackBody: BorderCountriesTakeBackBody, options?: Parameters<typeof apiFetch>[1]): Promise<BorderCountriesTakenBack> => {

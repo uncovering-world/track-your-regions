@@ -18,10 +18,10 @@
 
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Card, CardContent, Link, Stack, Typography } from '@mui/material';
 import { COUNTRY_REASON_CODES } from '@tyr/shared/curationLog';
 
-import { answerBorderCountries, type BorderQuestion, type BorderQuestionChoicesItem } from '../../../api/curation';
+import { answerBorderCountries, type BorderQuestion } from '../../../api/curation';
 import type { ReviewQueueItem } from '../../../api/reviewQueue';
 import { ApiError } from '../../../api/fetchUtils';
 import { useReviewAnswer } from '../../../hooks/useReviewAnswer';
@@ -36,18 +36,11 @@ import { AnswerChoice, NotSure, ReasonPick, saveLabel, type PickedReason } from 
 import { ReadFold } from '../ReadFold';
 import { ItemHeader } from '../queueCard';
 import { SAID } from '../selection/answerWords';
+import { asksRegion, listed, pinPlace, regionOf, RegionPick, savedWords, type Choice } from './countryChoices';
 
 type OnDone = (message?: string) => void;
 type Reason = (typeof COUNTRY_REASON_CODES)[number];
-type Choice = BorderQuestionChoicesItem;
 type Source = BorderQuestion['sources'][number];
-type Leaf = Choice['leaves'][number];
-
-/** Names as a sentence lists them: "Italy", "Lebanon and Israel", "Italy, Switzerland and France". */
-function listed(names: readonly string[]): string {
-  if (names.length < 2) return names[0] ?? '';
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-}
 
 /** A source's record by its own name and page: "UNESCO ↗", "Wikidata ↗". */
 function SourceLink({ source }: { source: Source }) {
@@ -60,9 +53,7 @@ function SourceLink({ source }: { source: Source }) {
 
 /** Where its pin is, in words: "In Italy", "In the Caspian Sea". */
 function pinWords(pin: BorderQuestion['pin']): string {
-  if (!pin) return 'In no region';
-  if (pin.country) return `In ${pin.country.name}`;
-  return /\b(Sea|Ocean|Gulf|Bay)$/.test(pin.name) ? `In the ${pin.name}` : `In ${pin.name}`;
+  return `In ${pinPlace(pin) ?? 'no region'}`;
 }
 
 /** The countries it counts in now, its pin's first, from the regions it is in. */
@@ -120,19 +111,6 @@ function chosenOf(question: BorderQuestion, answer: string): Choice[] {
   return question.choices.filter(choice => String(choice.country.id) === answer);
 }
 
-/** A country chosen whose region the curator picks: it has several near its pin, and its pin is in none of them. */
-const asksRegion = (choice: Choice) => !choice.pinned && choice.leaves.length > 1;
-
-/** The region a chosen country puts it in: its pin's, the one picked, or the nearest. */
-function regionOf(choice: Choice, picked: Record<number, number>): Leaf | undefined {
-  return choice.leaves.find(leaf => leaf.id === picked[choice.country.id]) ?? choice.leaves[0];
-}
-
-/** "Italy and Switzerland", "Israel, in HaZafon": what Save records. */
-function savedWords(chosen: readonly Choice[], picked: Record<number, number>): string {
-  return listed(chosen.map(choice => (asksRegion(choice) ? `${choice.country.name}, in ${regionOf(choice, picked)?.name}` : choice.country.name)));
-}
-
 /** What is now and what is after the save, as a table under the answer. */
 function NowAfter({ question, chosen, picked }: { question: BorderQuestion; chosen: readonly Choice[]; picked: Record<number, number> }) {
   const nowCountries = countsIn(question);
@@ -150,28 +128,6 @@ function NowAfter({ question, chosen, picked }: { question: BorderQuestion; chos
         { label: word('Region', 'Regions', nowRegions, afterRegions), cells: [nowRegions.join(', '), afterRegions.join(', ')] },
       ]}
     />
-  );
-}
-
-/** A chosen country's regions near its pin, to pick the one it stands in. */
-function RegionPick({ choice, value, onChange, disabled }: {
-  choice: Choice; value: number | undefined; onChange: (id: number) => void; disabled: boolean;
-}) {
-  const label = `${choice.country.name}’s region`;
-  return (
-    <Stack spacing={0.75}>
-      <TextField
-        select size="small" label={label} value={value ?? ''} disabled={disabled} sx={{ maxWidth: 360 }}
-        onChange={(event) => onChange(Number(event.target.value))}
-      >
-        {choice.leaves.map(leaf => (
-          <MenuItem key={leaf.id} value={leaf.id}>{leaf.name} · {distanceLabel(leaf.metres)} from its pin</MenuItem>
-        ))}
-      </TextField>
-      <Typography variant="body2" color="text.secondary">
-        Choose which of {choice.country.name}’s regions near its pin it stands in.
-      </Typography>
-    </Stack>
   );
 }
 

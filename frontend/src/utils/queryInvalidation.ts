@@ -60,6 +60,8 @@ export function invalidateExperiences(
     // visible and then shown the list from before on the object's own screens.
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.locations(opts.experienceId) });
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.contents(opts.experienceId) });
+    // Its countries follow its placement, which a curator's countries, a moved pin or a taken-back answer change (#2135).
+    queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeCountries(opts.experienceId) });
     // The region batch holds the same points, keyed by region instead of by
     // object — and the curation queue that publishes them is not region-scoped,
     // so it cannot name the region to invalidate. Stopping at the prefix is

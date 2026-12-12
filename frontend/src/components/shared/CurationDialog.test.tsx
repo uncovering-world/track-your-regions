@@ -40,6 +40,10 @@ vi.mock('../../api/curation', () => ({
   undoSeparation: vi.fn(),
   takeBackPointItem: vi.fn(),
   searchCommemorationSubjects: vi.fn(async () => []),
+  // The Countries field has its own test (PlaceCountriesField.test.tsx); here a place has none named, unless a case says otherwise.
+  fetchPlaceCountries: vi.fn(async () => ({
+    worldViewId: null, ground: 'none', countries: [], pin: null, now: [], sources: [], choices: [], largest: null, disputed: false, stated: false,
+  })),
 }));
 vi.mock('../../api/experiences', () => ({
   fetchExperience: vi.fn(),
@@ -83,7 +87,7 @@ vi.mock('./PointPreviewDialog', () => ({
 
 import { fetchExperience, type Experience, type ExperienceLocationsResponse } from '../../api/experiences';
 import {
-  editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
+  editExperience, fetchExperienceStanding, fetchPlaceCountries, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
   unrejectExperience,
 } from '../../api/curation';
 import { ApiError } from '../../api/fetchUtils';
@@ -765,5 +769,30 @@ describe('CurationDialog and who made a place (#2651)', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Add a maker' }));
     expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
+  });
+});
+
+describe('the Countries field (#2135)', () => {
+  it('stands under the Location, with the countries a place its pin alone places may be set to', async () => {
+    const zambia = { id: 250, name: 'Zambia' };
+    const zimbabwe = { id: 251, name: 'Zimbabwe' };
+    vi.mocked(fetchPlaceCountries).mockResolvedValueOnce({
+      worldViewId: 5, ground: 'pin', countries: [zambia, zimbabwe],
+      sources: [{ scheme: 'whc-site', externalId: '509', countries: [zambia, zimbabwe] }],
+      pin: { id: 801, name: 'Southern', country: zambia },
+      now: [{ id: 801, name: 'Southern', country: zambia }, { id: 802, name: 'Matabeleland North', country: zimbabwe }],
+      choices: [
+        { country: zambia, pinned: true, leaves: [{ id: 801, name: 'Southern', metres: 0 }] },
+        { country: zimbabwe, pinned: false, leaves: [{ id: 802, name: 'Matabeleland North', metres: 80 }] },
+      ],
+      largest: null, disputed: false, stated: false,
+    });
+    renderDialog();
+    const countries = await screen.findByRole('combobox', { name: 'Countries' });
+    expect(countries.textContent).toBe('Zambia, Zimbabwe');
+    expect(vi.mocked(fetchPlaceCountries)).toHaveBeenCalledWith(bamiyan.id);
+    // After the place's Location and before its Subtitle, as the mock has it.
+    const subtitle = screen.getByRole('textbox', { name: 'Subtitle' });
+    expect(countries.compareDocumentPosition(subtitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

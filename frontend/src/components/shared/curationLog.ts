@@ -824,19 +824,28 @@ function wordsIn(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((name): name is string => typeof name === 'string') : [];
 }
 
-/** "Italy, Switzerland"; "Israel, in HaZafon"; with the curator's note where they wrote one. */
+/**
+ * "Italy, Switzerland"; "Israel, in HaZafon"; "Cyprus, in Nicosia (was Cyprus, Northern Cyprus)"
+ * where the answer recorded what it was in before; with the curator's note where they wrote one.
+ */
 function formatCountriesAnswered(d: Record<string, unknown>): string | null {
   const countries = wordsIn(d.countries);
   if (countries.length === 0) return null;
   const regions = wordsIn(d.regions);
+  const was = wordsIn(d.was);
   const said = regions.length > 0 ? `${countries.join(', ')}, in ${regions.join(', ')}` : countries.join(', ');
-  return d.note ? `${said} — “${d.note}”` : said;
+  const before = was.length > 0 ? `${said} (was ${was.join(', ')})` : said;
+  return d.note ? `${before} — “${d.note}”` : before;
 }
 
-/** "Israel, taken back: asked again". */
+/**
+ * "Israel, taken back: asked again"; "Cyprus, taken back" where no question was open when it was
+ * set, from the curate dialog. A take-back logged before it said so was of a card's answer.
+ */
 function formatCountriesTakenBack(d: Record<string, unknown>): string | null {
   const countries = wordsIn(d.countries);
-  return countries.length > 0 ? `${countries.join(', ')}, taken back: asked again` : null;
+  if (countries.length === 0) return null;
+  return d.asked === false ? `${countries.join(', ')}, taken back` : `${countries.join(', ')}, taken back: asked again`;
 }
 
 const SERIES_ANSWER_WORDS: Record<string, string> = { series: 'A group of places', not_series: 'One place' };
