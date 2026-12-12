@@ -228,15 +228,6 @@ export interface ExperienceUpsertParams {
    * sends none.
    */
   wikidataItems?: string[] | null;
-  /**
-   * The countries the source names for the place, as ids of the registry of
-   * countries (`sourceCountries.ts`, #2135): the UNESCO run's states parties, a
-   * Wikidata run's item's `P17`. Recorded on the membership as its view every pass,
-   * whatever the gate holds, and never the place's country (ADR-0232 decision
-   * 5); null or empty names none. Absent keeps what the membership holds, so a
-   * run that read no countries clears none.
-   */
-  reportedCountries?: readonly number[] | null;
 }
 
 export interface UpsertOutcome {
@@ -376,7 +367,7 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
-         sm.reported_countries, ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
+         ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
    WHERE e.id = ${place}`;
@@ -597,11 +588,9 @@ async function shortMovePasses(
 /**
  * Whether a write moved what a place is placed by (`UpsertOutcome.groundMoved`):
  * a new place, or one joined by its identifier, whose run's record held no
- * coordinate yet; a coordinate the place took; the coordinate the record
- * reports, which is all a record of shape none is placed by; or the countries
- * the record names, which place a place in the countries its sources agree on
- * (ADR-0251): Victoria Falls is in Zimbabwe once UNESCO names it. Compared
- * exactly: a region's edge is a line, so no move is too short to cross one.
+ * coordinate yet; a coordinate the place took; or the coordinate the record
+ * reports, which is all a record of shape none is placed by. Compared exactly:
+ * a region's edge is a line, so no move is too short to cross one.
  */
 function groundMoved(
   stored: Record<string, unknown> | null,
@@ -614,15 +603,7 @@ function groundMoved(
     ? Number(lon) === Number(toLon) && Number(lat) === Number(toLat)
     : held(lon) === held(toLon));
   return !same(stored.lon, stored.lat, written.lon, written.lat)
-    || !same(stored.reported_lon, stored.reported_lat, params.lon, params.lat)
-    || countriesMoved(stored.reported_countries, params.reportedCountries);
-}
-
-/** Whether a run that read the countries its source names wrote other ones than its record held. */
-function countriesMoved(stored: unknown, sent: readonly number[] | null | undefined): boolean {
-  if (sent === undefined) return false;
-  const inOrder = (ids: readonly unknown[]) => ids.map(Number).sort((x, y) => x - y).join();
-  return inOrder(Array.isArray(stored) ? stored : []) !== inOrder(sent ?? []);
+    || !same(stored.reported_lon, stored.reported_lat, params.lon, params.lat);
 }
 
 /** What a record is named from (#1967). */
@@ -950,10 +931,6 @@ function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata |
   return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl);
 }
 
-/** The countries the run's view keeps (#2135): the source's list, or null where it names none. */
-const reportedCountriesOf = (countries: readonly number[] | null | undefined): number[] | null =>
-  (countries?.length ? [...countries] : null);
-
 async function writeUnderLock(
   client: PoolClient,
   sent: ExperienceUpsertParams,
@@ -1147,8 +1124,7 @@ async function writeUnderLock(
         experience_id, kind_id, source_id, external_id, type, tier, curation_state, published_at,
         first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
         reported_name, reported_subtitle, reported_image_url, reported_location, reported_image_credit,
-        reported_wikipedia_url, wikidata_items, reported_label, reported_makers, admission_code, admission_evidence,
-        reported_countries
+        reported_wikipedia_url, wikidata_items, reported_label, reported_makers, admission_code, admission_evidence
       )
       SELECT ins.id,
              (SELECT kind_id FROM experience_sources WHERE id = $1),
@@ -1160,7 +1136,7 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $13, $13, NOW(),
              $18, $19, $20, ST_SetSRID(ST_MakePoint($21, $22), 4326), $23::jsonb, $30::text, $24::text[], $31::text,
-             $32::jsonb, $34::text, $35::jsonb, $37::smallint[]
+             $32::jsonb, $34::text, $35::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
@@ -1189,7 +1165,6 @@ async function writeUnderLock(
         reported_wikipedia_url = EXCLUDED.reported_wikipedia_url,
         reported_label = EXCLUDED.reported_label,
         reported_makers = EXCLUDED.reported_makers,
-        reported_countries = CASE WHEN $38::boolean THEN EXCLUDED.reported_countries ELSE ${MEMBERSHIPS}.reported_countries END,
         -- Why the run admits it (#2650): the door that alone let it in, or none
         -- for the line. Not over a curator's refusal, whose code is the
         -- curator's; a refusal of the run's own is given back by the admission
@@ -1256,9 +1231,6 @@ async function writeUnderLock(
       admittedWhy?.code ?? null,
       admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
       goneSince !== null,
-      // The countries the source names (#2135), and whether the run read them at all.
-      reportedCountriesOf(params.reportedCountries),
-      params.reportedCountries !== undefined,
     ]
   );
 

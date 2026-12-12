@@ -175,8 +175,10 @@ export async function surfacedItems(): Promise<string[]> {
  * The places an outline decides the regions of, placed on every build whether
  * or not their outline changed, as `placedByLines` does for the lines: every
  * place showing an outline, whichever source's it is, and every place an
- * outline placed before (an `experience_shape_regions` row of basis `area`)
- * that shows none now. A place whose shown outline passes from one source to
+ * outline may have placed before that shows none now: an
+ * `experience_shape_regions` row of basis `area`, or of basis `nearest`, which
+ * an outline touching no leaf writes (ADR-0252); a coordinate's `nearest` row
+ * named with it is placed where it stands. A place whose shown outline passes from one source to
  * another is among them: Mount Carmel, its caves gone from the layer, shows
  * Archaeology's outline. The outlines commit before they are placed, and a
  * world view is placed after another, so a build stopped anywhere in between
@@ -186,7 +188,7 @@ export async function placedByOutlines(): Promise<number[]> {
   const result = await pool.query<{ id: number }>(
     `SELECT e.id FROM experiences e WHERE e.boundary IS NOT NULL
      UNION
-     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis = 'area'
+     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis IN ('area', 'nearest')
      ORDER BY 1`,
   );
   return result.rows.map(row => row.id);

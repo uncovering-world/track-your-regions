@@ -8,18 +8,18 @@
  * centre, which no GADM division of Ireland reaches. The place then vanishes
  * from every region page while search and the map still have it.
  *
- * Placement now takes the nearest leaf itself where it is plain: within 25 km,
- * with no other leaf within 1.5 times that distance (`place_shape_regions_expected()`,
- * ADR-0207), so Gorée is in Dakar and the Golden Gate Bridge in California.
- * What is left here is what that rule leaves: a point between two leaves
- * nearly as near, which is usually a place on both sides (the Øresund Bridge,
- * 3.1 km from Copenhagen and 4.5 km from Skåne, until its line places it), and
- * the open sea, the Phoenix Islands at 86 km to Malpelo at 355 km, whose
- * nearest leaf names nothing a traveller would recognise as theirs (#470).
- * A place in no region whose sources agree on a country is placed in that
- * country's nearest leaf at any distance (`place_source_regions()`,
- * ADR-0251), so Malpelo, named Colombian, leaves the list. The rest a curator
- * decides, as a place near a border is decided (#1054): the
+ * Placement now takes the nearest leaf itself where it is plain: within 25 km
+ * of the place's ground, its coordinate, outline or line, with no other leaf
+ * within 1.5 times that distance (`place_nearest_regions()`, ADR-0207,
+ * ADR-0252), so Gorée is in Dakar; an outline mostly at sea is placed by the
+ * land it covers and a line by its ends as well (`place_drawn_regions()`,
+ * `place_line_end_regions()`). What is left here is what those rules leave:
+ * ground between two leaves nearly as near, which is usually a place on both
+ * sides (the Øresund Bridge's coordinate, 3.1 km from Copenhagen and 4.5 km
+ * from Skåne, until its line places it; the Pylons of Messina), and the open
+ * sea, Malpelo at 355 km, whose nearest leaf names nothing a traveller would
+ * recognise as theirs (#470).
+ * Those a curator decides, as a place near a border is decided (#1054): the
  * curator adds the object to the region by hand, and that row is told apart
  * from a containment by its `assignment_type`. The next region and its
  * distance are what say which of the two a row is.
@@ -121,8 +121,8 @@ const heldByNoRegion: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'The object cannot be found by browsing: no region page lists it, though search and the map '
-    + 'still have it. Placement takes the nearest region of a point within 25 km when no other region is '
-    + 'nearly as near, so what is left is a point between two regions nearly as near, or far out at sea '
+    + 'still have it. Placement takes the region nearest its point, outline or line within 25 km when no other '
+    + 'region is nearly as near, so what is left lies between two regions nearly as near, or far out at sea '
     + `(#470). Where a region lies within ${SUGGEST_WITHIN_M / 1000} km the row names the nearest and the next: a curator `
     + 'adds the object to the right one by hand.',
   sql: `SELECT e.id AS experience_id,

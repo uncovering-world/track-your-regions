@@ -143,9 +143,12 @@ export function writeLines(sourceId: number, layerInstant: Date): Promise<ViewsW
 
 /**
  * The places whose regions a line decides, which each build places again
- * (ADR-0212): every place that holds a line, and every place a line placed
- * before (an `experience_shape_regions` row of basis `line`). The second set
- * holds a place whose line is gone and whose regions still carry it. A build
+ * (ADR-0212): every place that holds a line, and every place a line may have
+ * placed before: an `experience_shape_regions` row of basis `line`, or of
+ * basis `nearest`, which a line's end on no leaf and a line no leaf holds
+ * write (ADR-0252). The second set holds a place whose line is gone and whose
+ * regions still carry it; a coordinate's `nearest` row named with it is placed
+ * where it stands. A build
  * stopped between writing the lines and placing them leaves both sets as
  * they were, so the next build places what the stopped one did not, though
  * no line changes then.
@@ -154,7 +157,7 @@ export async function placedByLines(): Promise<number[]> {
   const result = await pool.query<{ id: number }>(
     `SELECT e.id FROM experiences e WHERE e.path IS NOT NULL
      UNION
-     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis = 'line'
+     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis IN ('line', 'nearest')
      ORDER BY 1`,
   );
   return result.rows.map(row => row.id);
