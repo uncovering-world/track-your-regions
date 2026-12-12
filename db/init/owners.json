@@ -315,6 +315,13 @@
    "adr": "ADR-0218 d3"
   },
   {
+   "trigger": "trg_place_identifiers_place_change",
+   "table": "experiences",
+   "function": "place_identifiers_follow_place",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d13"
+  },
+  {
    "trigger": "trg_place_shape_record_insert",
    "table": "source_records",
    "function": "place_shape_follows_records",
