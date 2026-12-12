@@ -2275,8 +2275,6 @@ export const CuratorActivityEntryAction = {
   admission_changed: 'admission_changed',
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
-  countries_answered: 'countries_answered',
-  countries_taken_back: 'countries_taken_back',
 } as const;
 
 /**
@@ -6462,8 +6460,6 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   admission_changed: 'admission_changed',
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
-  countries_answered: 'countries_answered',
-  countries_taken_back: 'countries_taken_back',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6557,8 +6553,6 @@ export const GetAdminCurationActivityAction = {
   admission_changed: 'admission_changed',
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
-  countries_answered: 'countries_answered',
-  countries_taken_back: 'countries_taken_back',
 } as const;
 
 export type GetAdminUsersSearchParams = {
