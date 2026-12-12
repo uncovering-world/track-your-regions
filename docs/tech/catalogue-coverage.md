@@ -390,7 +390,7 @@ for `unesco`:
 ./scripts/catalogue-coverage.sh lookup wikivoyage "Yerevan" --save <dir>   # what the article names, by section, and the articles it links
 ./scripts/catalogue-coverage.sh lookup search "Zvartnots Cathedral"        # the Wikidata items a name could be
 ./scripts/catalogue-coverage.sh lookup facts 40.18 44.51 Q17054090         # label, sitelinks, distance from that centre, coordinates, classes, World Heritage id
-./scripts/catalogue-coverage.sh lookup unesco PE 1459                       # the World Heritage properties of a country or an id, with their components
+./scripts/catalogue-coverage.sh lookup unesco PE 1459                       # the World Heritage properties placed in a country, or by id, with their components
 ```
 
 It is `backend/src/scripts/catalogueCoverageLookup.ts`, and it names itself to Wikimedia through
@@ -401,8 +401,12 @@ program under ADR-0148, and the survey's agent may not read whc.unesco.org, whos
 run holds instead of fetching the dataset a second time. A property is a place holding a standing World Heritage membership,
 and its components are the points it shows under the property's number, whatever extension
 renumbered it (`1459-113` of 1459, `91quater-001` of 91), and the points a merge folded into one it
-shows while the property still places that one (`worldHeritageReading.ts` holds the rule). It
-runs where the catalogue's database answers.
+shows while the property still places that one (`worldHeritageReading.ts` holds the rule). A
+property's countries are those of the leaves it is placed in under the neutral point of view
+(`place_countries()`), never UNESCO's states parties (ADR-0252): `unesco ZW` names no property its
+ground does not place in Zimbabwe, and a property at sea that no region holds is under no country
+until a curator places it, so a survey looks such a property up by its id. It runs where the
+catalogue's database answers.
 
 ## The two skills
 
@@ -615,14 +619,12 @@ offered, published point within the region's `radius_km` of its centre none of w
 identifiers (`KNOWN_AS_SQL`, the same ids `MATCHES_SQL` matches by) matches an identifier an
 entry of the region names. A place that stands only in other countries than the region's lies outside its
 reach though the circle takes it in (#2406): Seoul's 60 km take in Kaesong, 58 km away in North
-Korea across the closed border, which no guide of Seoul can name. A place's countries are the
-states parties its World Heritage record holds (`source_records.reported_countries`, UNESCO's
-own list on its record as rows of the registry of countries, ADR-0232 decision 5, #2135; compared
-by the registry's keys, their ISO alpha-2 codes) and the ISO codes of the countries its items name
-(`P17` off the claims copy, through each country's `P297`, read where the copy of Wikidata is,
-`ITEM_COUNTRIES_SQL`), held against the region's `country_code`. A place none of whose
-countries is known stays, and so does one in the region's country and another: the Bridge of
-No Return, which Wikidata places in both Koreas, stays in Seoul's. No list of closed borders is
+Korea across the closed border, which no guide of Seoul can name. A place's countries are those
+of the base-layer leaves it is placed in, under the neutral point of view (`place_countries()`,
+`neutralPovSql`, ADR-0232 decision 5), compared by the registry's keys against the region's
+`country_code`; no country a source names counts (ADR-0252). A place none of whose leaves has a
+country stays, and so does one placed in the region's country and another. The Bridge of No
+Return, whose pin lies in GADM's North Korea, is left out of Seoul's reach with Kaesong. No list of closed borders is
 kept, since the catalogue holds a place's country and not whether a border is open. So the
 rule leaves out a place across an open border too, a walk away from a border city such as
 Geneva or Strasbourg: such a place is not dropped silently but listed apart per region (*left
