@@ -26,21 +26,23 @@ const FAR_EAST = { slug: 'db-lane-far-east', lat: -17, lon: 179.8 };
 const POLE = { slug: 'db-lane-pole', lat: 89.9, lon: 0 };
 const PLACES = {
   offered: 9601, pending: 9602, refused: 9603, lost: 9604, otherItem: 9605, heritage: 9606, unnamed: 9607, north: 9608, acrossTheLine: 9609,
-  byThePole: 9610, pendingMissing: 9611, crowded: 9612, abroad: 9613, astride: 9614, abroadByItem: 9615,
+  byThePole: 9610, pendingMissing: 9611, crowded: 9612, abroad: 9613, astride: 9614, namedAbroad: 9615,
 } as const;
 const WORKS = { shown: 'Q96000010', hidden: 'Q96000011' } as const;
 const QID = {
   offered: 'Q9601096', pending: 'Q9602096', refused: 'Q9603096', lost: 'Q9604096', otherItem: 'Q9605096', unnamed: 'Q9607096',
   north: 'Q9608096', acrossTheLine: 'Q9609096', byThePole: 'Q9610096', crowded: 'Q9612096',
-  abroad: 'Q9613096', astride: 'Q9614096', abroadByItem: 'Q9615096',
+  abroad: 'Q9613096', astride: 'Q9614096', namedAbroad: 'Q9615096',
 } as const;
 
 /**
- * The fixture region's country is South Korea, KR (#2406), as Seoul's is. A place its World
- * Heritage record names in North Korea alone (PRK, Kaesong's) lies outside the reach, one in both
- * Koreas stands on the border and stays, and one whose item names a country with the code XB (P17,
- * then P297) lies outside too.
+ * The fixture region's country is South Korea, KR (#2406), as Seoul's is. A place placed in a leaf
+ * GADM's point of view reads as North Korea alone (Kaesong's) lies outside the reach, one placed in
+ * leaves of both Koreas stands on the border and stays, and one placed in South Korea's leaf stays
+ * though its item names a country with the code XB (P17, then P297): a country a source names
+ * decides nothing (ADR-0252).
  */
+const VIEW = 'Coverage report fixture (base layer)';
 const COUNTRY_XB = 'Q96000070';
 const ENTITIES: Record<string, unknown> = {
   [COUNTRY_XB]: { claims: { P297: [{ id: `${COUNTRY_XB}$db-lane-p297`, value: 'XB' }] } },
@@ -60,8 +62,8 @@ const TOPS = {
 
 /** What the copy of Wikidata says holds what (#2151): the temple and the hall are in the dig, the dig is in the whole; and where a place abroad stands (#2406). */
 const CLAIMS = [
-  // The item of a place abroad names its country (#2406).
-  { subject: QID.abroadByItem, property: 'P17', value: COUNTRY_XB },
+  // The item of a place in South Korea names another country, which decides nothing (ADR-0252).
+  { subject: QID.namedAbroad, property: 'P17', value: COUNTRY_XB },
   { subject: TOPS.partOfDig, property: 'P361', value: QID.offered },
   { subject: QID.offered, property: 'P527', value: TOPS.digHasIt },
   { subject: QID.offered, property: 'P361', value: TOPS.wholeOfDig },
@@ -82,6 +84,8 @@ const SLUGS: Record<number, string> = {
 async function clearCatalogue(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [Object.values(PLACES)]);
   await pool.query('DELETE FROM treasures WHERE external_id = ANY($1::text[])', [Object.values(WORKS)]);
+  await pool.query('DELETE FROM regions WHERE world_view_id IN (SELECT id FROM world_views WHERE name = $1)', [VIEW]);
+  await pool.query('DELETE FROM world_views WHERE name = $1', [VIEW]);
 }
 
 async function clearExpectations(): Promise<void> {
@@ -113,15 +117,31 @@ async function place(
 }
 
 /**
- * A World Heritage record naming the place's states parties as rows of the registry of countries,
- * by their keys (ADR-0232 decision 5, #2135), refused so it counts in no kind and offers the place
- * nowhere else.
+ * The fixture's base-layer leaves, one for each Korea, each read as its country under GADM's point
+ * of view (`attributions`), and a place put in some of them (`experience_regions`), which is what
+ * `place_countries()` reads (ADR-0232 decision 5).
  */
-async function statesParties(id: number, keys: string[]): Promise<void> {
+async function koreanLeaves(): Promise<Record<'KR' | 'KP', number>> {
+  const view = (await pool.query<{ id: number }>(
+    `INSERT INTO world_views (name, is_default, source_type) VALUES ($1, false, 'base_layer') RETURNING id`, [VIEW],
+  )).rows[0].id;
+  const leaves = { KR: 0, KP: 0 };
+  for (const key of ['KR', 'KP'] as const) {
+    leaves[key] = (await pool.query<{ id: number }>(
+      'INSERT INTO regions (world_view_id, name) VALUES ($1, $2) RETURNING id', [view, key],
+    )).rows[0].id;
+    await pool.query(
+      `INSERT INTO attributions (pov_id, region_id, country_id)
+       SELECT p.id, $1, c.id FROM points_of_view p, countries c WHERE p.key = 'gadm' AND c.key = $2`, [leaves[key], key],
+    );
+  }
+  return leaves;
+}
+
+async function placedIn(id: number, regions: number[]): Promise<void> {
   await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, reported_countries)
-     VALUES ($1, 1, 1, $2, 'refused', 'verified', (SELECT array_agg(id ORDER BY id) FROM countries WHERE key = ANY ($3::text[])))`,
-    [id, String(id), keys],
+    `INSERT INTO experience_regions (experience_id, region_id, assignment_type) SELECT $1, unnest($2::int[]), 'manual'`,
+    [id, regions],
   );
 }
 
@@ -273,9 +293,11 @@ beforeAll(async () => {
   // Within reach and named by no entry, in other countries than the region's or on the border (#2406).
   await place(PLACES.abroad, QID.abroad, AT.lon + 0.25, dig, 'admitted', 'verified');
   await place(PLACES.astride, QID.astride, AT.lon + 0.3, dig, 'admitted', 'verified');
-  await place(PLACES.abroadByItem, QID.abroadByItem, AT.lon + 0.35, dig, 'admitted', 'verified');
-  await statesParties(PLACES.abroad, ['KP']);
-  await statesParties(PLACES.astride, ['KR', 'KP']);
+  await place(PLACES.namedAbroad, QID.namedAbroad, AT.lon + 0.35, dig, 'admitted', 'verified');
+  const korea = await koreanLeaves();
+  await placedIn(PLACES.abroad, [korea.KP]);
+  await placedIn(PLACES.astride, [korea.KR, korea.KP]);
+  await placedIn(PLACES.namedAbroad, [korea.KR]);
   await clearEntities();
   for (const [id, entity] of Object.entries(ENTITIES)) {
     await pool.query('INSERT INTO workbench.wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)', [id, JSON.stringify(entity)]);
@@ -402,13 +424,18 @@ describe('the coverage report on a real database', () => {
     expect([...region.unjudged, ...region.standing].map(place => place.wikidataId)).not.toContain(QID.offered);
   });
 
-  it('leaves out of the reach a place standing only in other countries than the region\'s, by its World Heritage record\'s states parties or its item\'s, and keeps one on the border (#2406)', () => {
+  it('leaves out of the reach a place standing only in other countries than the region\'s, by the leaves it is placed in, and keeps one on the border (#2406)', () => {
     const [region] = report.unnamed;
     const listed = [...region.unjudged, ...region.standing].map(place => place.wikidataId);
     expect(listed).toContain(QID.astride);
     expect(listed).not.toContain(QID.abroad);
-    expect(listed).not.toContain(QID.abroadByItem);
-    expect(region.abroad.map(place => place.wikidataId)).toEqual([QID.abroad, QID.abroadByItem]);
+    expect(region.abroad.map(place => place.wikidataId)).toEqual([QID.abroad]);
+  });
+
+  it('keeps in the reach a place its leaf puts in the region\'s country, whatever country its item names (ADR-0252)', () => {
+    const [region] = report.unnamed;
+    expect([...region.unjudged, ...region.standing].map(place => place.wikidataId)).toContain(QID.namedAbroad);
+    expect(region.abroad.map(place => place.wikidataId)).not.toContain(QID.namedAbroad);
   });
 
   it('stands each top of the calibration list: offered, admitted and waiting for a curator, refused by the latest run with its reason, under the line, out of reach (#1864)', () => {
