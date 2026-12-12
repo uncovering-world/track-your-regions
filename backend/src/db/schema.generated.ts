@@ -515,7 +515,6 @@ export interface ExperiencePartsRow {
   reason: string;
   created_at: Date;
   ordinal: number | null;
-  role: string;
 }
 
 /** The table `experience_planned_kind_answers`. */
@@ -2268,7 +2267,6 @@ export const COLUMN_WIDTHS = {
   },
   experience_parts: {
     reason: 20,
-    role: 10,
   },
   experience_planned_kind_answers: {
     planned_kind: 80,
@@ -2653,7 +2651,6 @@ export const CHECK_VALUES = {
   },
   experience_parts: {
     reason: ["component", "copy", "wikidata_part_of", "curator"],
-    role: ["part", "copy", "section"],
   },
   experience_point_hint_suggestions: {
     judgement: ["same", "other"],
