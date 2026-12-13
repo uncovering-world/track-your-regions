@@ -107,7 +107,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // reacted to in an effect where it moves the list (`useListScrollAnchor`).
   const { store: hoverStore, setHoveredFromList } = useHoverActions();
   const { isAuthenticated, isCurator, user } = useAuth();
-  const { selectedRegion } = useNavigation();
+  const { selectedRegion, selectedWorldView, isCustomWorldView } = useNavigation();
   const queryClient = useQueryClient();
   const { visitedStatusOf, progressOf, markVisited, unmarkVisited } = useVisitedExperiences();
   // Any visit write of this traveller on its way, a seen work's venue included:
@@ -580,6 +580,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       locationRefs={locationRefs}
       itemRefs={echo ? echoRefs : itemRefs}
       showCheckbox={isAuthenticated}
+      sidesIn={isCustomWorldView ? selectedWorldView?.id : undefined}
       isLoading={isMutating}
       onHover={handleHover}
       onLeave={handleLeave}

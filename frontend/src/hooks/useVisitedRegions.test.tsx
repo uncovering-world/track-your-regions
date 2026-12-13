@@ -19,6 +19,7 @@ vi.mock('../components/shared/visitRemovals', async (importOriginal) => ({
 vi.mock('./useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: { id: 7 } }) }));
 
 import { useVisitedRegions } from './useVisitedRegions';
+import { queryKeys } from '../api/queryKeys';
 
 const EUROPE = 6737;
 const ITALY = 6959;
@@ -84,6 +85,25 @@ describe("useVisitedRegions — a region's tick beside how it reads (#2653)", ()
     expect(result.current.howOf(TOSCANA)).toBeNull();
     expect(result.current.visitStates.has(TOSCANA)).toBe(false);
     expect(result.current.waits(TOSCANA)).toBe(false);
+  });
+
+  it("reads every view again once a tick settles, so another view's sides and states follow it (#2892)", async () => {
+    // Skåne taken back in the Administrative view: the Wikivoyage view's question about the Øresund Bridge comes back.
+    mockFetchStates.mockResolvedValue([
+      { region_id: 7313, how: 'counted', tick: { marked_at: '2026-12-01T10:00:00.000Z', notes: null } },
+    ]);
+    mockUnmark.mockResolvedValue({ success: true, regionId: 7313, removed: [] });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const elsewhere = queryKeys.visited.placeSides(7, 8);
+    client.setQueryData(elsewhere, []);
+    const { result } = renderHook(() => useVisitedRegions(5), {
+      wrapper: ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>,
+    });
+    await waitFor(() => expect(result.current.isVisited(7313)).toBe(true));
+
+    act(() => result.current.toggleVisited(7313));
+
+    await waitFor(() => expect(client.getQueryState(elsewhere)?.isInvalidated).toBe(true));
   });
 
   it('keeps how a region reads while its tick is taken back, until the refetch says otherwise', async () => {

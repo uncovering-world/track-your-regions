@@ -87,6 +87,8 @@ export interface ExperienceListItemProps {
    */
   itemRefs: React.MutableRefObject<Map<number, HTMLDivElement>>;
   showCheckbox: boolean;
+  /** The world view whose regions the card asks which side of a place in two of them (#2892); undefined for none. */
+  sidesIn?: number;
   isLoading: boolean;
   // Every callback takes the experience it concerns rather than closing over it.
   // A closure would be a new function on each parent render, and this component
@@ -170,6 +172,7 @@ function ExperienceListItemComponent({
   locationRefs,
   itemRefs,
   showCheckbox,
+  sidesIn,
   isLoading,
   onHover,
   onLeave,
@@ -514,6 +517,7 @@ function ExperienceListItemComponent({
             disabled: isLoading,
           } : null}
           onHeightChange={reportHeightChange}
+          sidesIn={sidesIn}
         />
       )}
       {cardOpen && selectedPointId == null && (
@@ -525,6 +529,7 @@ function ExperienceListItemComponent({
           isLocationVisited={isLocationVisited}
           locationRefs={locationRefs}
           showCheckbox={showCheckbox}
+          sidesIn={sidesIn}
           onTogglePlace={onTogglePlace}
           onToggleAllLocations={onToggleAllLocations}
           visitWritePending={isLoading}

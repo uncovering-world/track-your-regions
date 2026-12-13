@@ -68,6 +68,7 @@ import { CastGroupLine } from '../shared/CastGroupNote';
 import { WholeVisitButton } from '../shared/WholeVisitButton';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
+import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
 import type { VisitedStatus } from '@tyr/shared/visits';
 
 interface ExperienceDetailPanelProps {
@@ -77,9 +78,11 @@ interface ExperienceDetailPanelProps {
   onCurate?: () => void;
   /** Open one of the object's places on a card of its own (#1271). */
   onOpenPoint?: (pointId: number, pointName: string) => void;
+  /** The world view whose regions the panel asks which side of a place in two of them (#2892). */
+  sidesIn?: number;
 }
 
-export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoint }: ExperienceDetailPanelProps) {
+export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoint, sidesIn }: ExperienceDetailPanelProps) {
   const { isAuthenticated } = useAuth();
   // The place a curator opened from the list below, held as the place; and what
   // the last correction did, said here because the panel has no other line for it.
@@ -358,7 +361,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           </Box>
         )}
 
-        {/* The trips of the traveller's own visit, as on Map mode's card (#2120). */}
+        {/* Which side of a place in two regions, and the trips of the traveller's own visit, as on Map mode's card. */}
+        {isAuthenticated && <PlaceSidesOnCard placeId={experience.id} worldViewId={sidesIn} />}
         {isAuthenticated && <LazyTripsSection visitOf={{ of: 'place', id: experience.id }} />}
 
         {/* Locations section */}

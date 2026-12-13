@@ -1461,6 +1461,39 @@ export interface RegionVisitState {
  */
 export type RegionVisitStates = RegionVisitState[];
 
+export type PlaceSidesItemSidesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** A region tick of the reader's own stands on it or on a region under it: this side is said. */
+  ticked: boolean;
+};
+
+export type PlaceSidesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  name: string;
+  /**
+     * The smallest regions of the view that hold all of its sides, whose rows ask which side: Europe for the Øresund Bridge in the Administrative view. Empty where the view has no region above all of them.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  askedOn: number[];
+  /** The regions of the view its ground lies on, the lowest of each branch, in name order: Hovedstaden and Skåne. */
+  sides: PlaceSidesItemSidesItem[];
+};
+
+/**
+ * The places the reader ticked whose ground lies on two or more regions of one world view, each with the regions it lies on (ADR-0219 decision 5). The answer to "which side" is a region tick of its own, so a side is said by any tick that holds it, and both sides by two ticks. Read from the reader's ticks, never stored.
+ */
+export type PlaceSides = PlaceSidesItem[];
+
 export type MovedRegionVisitChangeAct = typeof MovedRegionVisitChangeAct[keyof typeof MovedRegionVisitChangeAct];
 
 
@@ -1757,6 +1790,15 @@ export interface ExperienceVisitUnmarked {
      */
   experienceId: number;
   removed: RemovedVisit[];
+}
+
+export interface PlaceSideBody {
+  /**
+     * One of the regions the place lies on.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId: number;
 }
 
 /**
@@ -15266,6 +15308,31 @@ export const getUsersMeVisitedRegionsByWorldViewByWorldViewId = async (worldView
 
 
 
+export const getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdSidesUrl = (worldViewId: number,) => {
+
+
+
+
+  return `/api/users/me/visited-regions/by-world-view/${encodeURIComponent(String(worldViewId))}/sides`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary List the caller's places whose ground lies on two or more regions of one world view, with those regions and whether a side is said
+ */
+export const getUsersMeVisitedRegionsByWorldViewByWorldViewIdSides = async (worldViewId: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceSides> => {
+
+  return apiFetch<PlaceSides>(getGetUsersMeVisitedRegionsByWorldViewByWorldViewIdSidesUrl(worldViewId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
 export const getGetUsersMeVisitedRegionsMovedUrl = () => {
 
 
@@ -15488,6 +15555,46 @@ export const deleteUsersMeVisitedExperiencesByExperienceId = async (experienceId
     method: 'DELETE'
 
 
+  }
+);}
+
+
+
+export const getPostUsersMeVisitedExperiencesByExperienceIdSideUrl = (experienceId: number,) => {
+
+
+
+
+  return `/api/users/me/visited-experiences/${encodeURIComponent(String(experienceId))}/side`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Say which side of a visited place in two or more regions the caller was on: a tick on that region, refused for a region the place does not lie in
+ */
+export const postUsersMeVisitedExperiencesByExperienceIdSide = async (experienceId: number,
+    placeSideBody: PlaceSideBody, options?: Parameters<typeof apiFetch>[1]): Promise<RegionVisitMarked> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<RegionVisitMarked>(getPostUsersMeVisitedExperiencesByExperienceIdSideUrl(experienceId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(placeSideBody)
   }
 );}
 

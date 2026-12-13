@@ -23,6 +23,12 @@ vi.mock('./lazyVisitTrips', () => ({
   LazyVisitDateLine: () => null,
 }));
 
+vi.mock('./PlaceSidesOnCard', () => ({
+  PlaceSidesOnCard: ({ placeId, worldViewId }: { placeId: number; worldViewId?: number }) => (
+    <div>Sides of place {placeId} in view {String(worldViewId)}</div>
+  ),
+}));
+
 import { PointCard } from './PointCard';
 import { fetchExperienceLocations } from '../../api/experiences';
 
@@ -200,6 +206,19 @@ describe('PointCard', () => {
     renderCard(9999, { visited: { isVisited: false, onToggle: vi.fn() } });
     await screen.findByText('Unread');
     expect(screen.queryByText(/^Trips of place/)).not.toBeInTheDocument();
+  });
+
+  it("asks which side of the part's own place the traveller was on, in the world view on screen (#2892)", async () => {
+    renderCard(8189, { visited: { isVisited: true, onToggle: vi.fn() }, sidesIn: 5 });
+    expect(await screen.findByText('Sides of place 8189 in view 5')).toBeInTheDocument();
+  });
+
+  it('asks no side of a visitor who is not signed in, nor on an unread part', async () => {
+    renderCard(8189, { sidesIn: 5 });
+    await screen.findByText('Riesi');
+    renderCard(9999, { visited: { isVisited: false, onToggle: vi.fn() }, sidesIn: 5 });
+    await screen.findByText('Unread');
+    expect(screen.queryByText(/^Sides of place/)).not.toBeInTheDocument();
   });
 
   it('holds the visit while a visit write of the traveller is on its way (#2120)', async () => {

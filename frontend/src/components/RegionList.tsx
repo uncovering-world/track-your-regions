@@ -25,6 +25,8 @@ import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
 import { regionVisitCount, regionVisitWords } from './shared/visitWords';
 import { RegionNarrowLine } from './RegionNarrowLine';
+import { PlaceSideLine } from './shared/PlaceSideLine';
+import { usePlaceSides } from '../hooks/usePlaceSides';
 import { useVisitWritePending } from '../hooks/useVisitedExperiences';
 import type { RegionVisitHow } from '@tyr/shared/visits';
 import type { AdministrativeDivision, Region } from '../types';
@@ -145,7 +147,11 @@ interface RegionRowProps {
   visited: boolean;
   /** How the traveller's visits paint it, ticked or not: counted, somewhere in it, or null. */
   how: RegionVisitHow | null;
-  /** Their tick waits to be narrowed, and the row asks where (`RegionNarrowLine`); null where it does not. */
+  /**
+   * What the row asks: where in it the traveller's waiting tick was
+   * (`RegionNarrowLine`), and which side of each place lying in two of its
+   * regions (`PlaceSideLine`); null where it asks nothing.
+   */
   narrow: React.ReactNode;
   /** The traveller's trips in the region are open under its row. */
   tripsOpen: boolean;
@@ -285,6 +291,8 @@ export function RegionList() {
   const { isVisited, howOf, waits, toggleVisited, narrowTo, canToggle } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
+  // Which side of a place lying in two regions the traveller was on (#2892).
+  const { askedOn, answerSide } = usePlaceSides(isCustomWorldView ? selectedWorldView?.id : undefined);
   const visitWritePending = useVisitWritePending();
   // The one region whose trips are open under its row.
   const [tripsOf, setTripsOf] = useState<number | null>(null);
@@ -417,13 +425,26 @@ export function RegionList() {
                   placement={virtualRow}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}
-                  narrow={waits(region.id) && (
-                    <RegionNarrowLine
-                      region={region}
-                      readsVisited={id => howOf(id) !== null}
-                      disabled={visitWritePending}
-                      onPick={(regionId) => narrowTo(region.id, regionId)}
-                    />
+                  narrow={(
+                    <>
+                      {waits(region.id) && (
+                        <RegionNarrowLine
+                          region={region}
+                          readsVisited={id => howOf(id) !== null}
+                          disabled={visitWritePending}
+                          onPick={(regionId) => narrowTo(region.id, regionId)}
+                        />
+                      )}
+                      {askedOn(region.id).map(place => (
+                        <PlaceSideLine
+                          key={place.experienceId}
+                          place={place}
+                          named
+                          disabled={visitWritePending}
+                          onPick={(regionId) => answerSide(place.experienceId, regionId)}
+                        />
+                      ))}
+                    </>
                   )}
                   tripsOpen={tripsOf === region.id}
                   onClick={handleRegionClick}

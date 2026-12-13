@@ -52,6 +52,20 @@ vi.mock('../hooks/useVisitedRegions', () => ({
     canToggle: true,
   }),
 }));
+// The Great Belt Bridge lies in Sjælland and Syddanmark, so Denmark's row asks which side (#2892).
+const answerSide = vi.fn();
+let askedOnDenmark = false;
+const GREAT_BELT = {
+  experienceId: 41001, name: 'Great Belt Bridge', askedOn: [DENMARK.id],
+  sides: [{ id: 6861, name: 'Sjælland', ticked: false }, { id: 6862, name: 'Syddanmark', ticked: false }],
+};
+vi.mock('../hooks/usePlaceSides', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../hooks/usePlaceSides')>()),
+  usePlaceSides: () => ({
+    askedOn: (id: number) => (askedOnDenmark && id === DENMARK.id ? [GREAT_BELT] : []),
+    answerSide,
+  }),
+}));
 vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => false }));
 // The date line and the trips are the offer's own, specced beside it.
 vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyTripsSection: () => null }));
@@ -78,6 +92,8 @@ function wrapper({ children }: { children: ReactNode }) {
 describe('the region list reads the visit state (#2653)', () => {
   beforeEach(() => {
     narrowTo.mockReset();
+    answerSide.mockReset();
+    askedOnDenmark = false;
     // Toscana ticked counts Italy; France ticked as a whole.
     states = new Map<number, RegionVisitHow>([[ITALY.id, 'counted'], [FRANCE.id, 'somewhere']]);
     ticked = new Set([FRANCE.id]);
@@ -123,5 +139,18 @@ describe('the region list reads the visit state (#2653)', () => {
     await waitFor(() => expect(screen.getByText('France')).toBeInTheDocument());
     expect(screen.queryByText('Where in France were you?')).not.toBeInTheDocument();
     expect(screen.getByText('Visited 2 of 3')).toBeInTheDocument();
+  });
+
+  it('asks on Denmark\'s row which side of the Great Belt Bridge, and ticks the side picked (#2892)', async () => {
+    askedOnDenmark = true;
+    render(<RegionList />, { wrapper });
+
+    await waitFor(() => expect(screen.getByText('Great Belt Bridge: Sjælland or Syddanmark?')).toBeInTheDocument());
+    const asks = within(screen.getByText('Great Belt Bridge: Sjælland or Syddanmark?').parentElement!);
+    fireEvent.click(asks.getByRole('button', { name: 'Choose a region' }));
+    const list = screen.getByRole('menu', { name: 'Great Belt Bridge: Sjælland or Syddanmark?' });
+    expect(within(list).getAllByRole('menuitemcheckbox').map(item => item.textContent)).toEqual(['Sjælland', 'Syddanmark']);
+    fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Syddanmark' }));
+    expect(answerSide).toHaveBeenCalledWith(GREAT_BELT.experienceId, 6862);
   });
 });

@@ -333,6 +333,7 @@ export function DiscoverPage() {
             onBack={closePoint}
             onOpenPoint={openPoint}
             onPointGone={dropPoint}
+            sidesIn={selectedWorldView?.id}
           />
         )}
         {selectedExperience && selectedPointId === null && (
@@ -348,6 +349,7 @@ export function DiscoverPage() {
             experience={selectedExperience}
             onClose={() => setSelectedExperienceId(null)}
             onOpenPoint={openPoint}
+            sidesIn={selectedWorldView?.id}
             onCurate={selectedExperience.can_curate
               ? () => setDetailCurationTarget(placeRowOf(selectedExperience))
               : undefined}

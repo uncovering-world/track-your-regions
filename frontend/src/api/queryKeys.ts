@@ -239,6 +239,12 @@ export const queryKeys = {
      * a tick on a region that answers one reads them again (ADR-0219 decision 6).
      */
     movedRegions: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId, 'moved'] as const,
+    /**
+     * The reader's places in two or more regions of the view and their sides
+     * (ADR-0219 decision 5), under the view's key, so a region tick or untick
+     * there reads them again.
+     */
+    placeSides: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId, 'sides'] as const,
     tripsAll: ['visit-trips'] as const,
     /** A visit's trips, by its key (`visitKey`): a place's, a work's or a region's. */
     trips: (userId: Caller, visit: string) => ['visit-trips', caller(userId), visit] as const,
