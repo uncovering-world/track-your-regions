@@ -1136,6 +1136,7 @@ export interface OsmObjectsRow {
   wikipedia: string | null;
   geom: string | null;
   street_item: string | null;
+  site_relations: string[] | null;
 }
 
 /** The table `place_identifier_verdicts`. */
