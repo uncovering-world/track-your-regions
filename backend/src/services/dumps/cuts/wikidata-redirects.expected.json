@@ -1,0 +1,10 @@
+{
+  "summary": "kept 5 items Wikidata redirected to another, from the 2026-12-01 dump; read 2 files, ",
+  "redirects": [
+    { "source": "Q120291928", "target": "Q181189" },
+    { "source": "Q17524601", "target": "Q2540426" },
+    { "source": "Q17525653", "target": "Q2540426" },
+    { "source": "Q25487647", "target": "Q4176" },
+    { "source": "Q9757810", "target": "Q4115349" }
+  ]
+}
