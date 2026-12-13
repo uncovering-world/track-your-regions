@@ -55,10 +55,15 @@ interface DiscoverRegionListProps {
   howOf?: (regionId: number) => RegionVisitHow | null;
 }
 
-/** A counted region's row is tinted as Map mode's is, one visited somewhere in lighter. */
+/**
+ * A counted region's row is tinted as Map mode's is, one visited somewhere in
+ * lighter, and a closed region's tick, which counts toward no region of
+ * today, not at all (#2891).
+ */
 const VISIT_TINT: Record<RegionVisitHow, string> = {
   counted: 'rgba(76, 175, 80, 0.14)',
   somewhere: 'rgba(76, 175, 80, 0.05)',
+  closed: 'transparent',
 };
 
 export function DiscoverRegionList({

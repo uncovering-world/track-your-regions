@@ -1,4 +1,5 @@
 import type { RegionVisitHow, VisitedStatus, WholeProgress } from '@tyr/shared/visits';
+import { formatApproximateDate, type ApproximateDay } from '../../utils/dateFormat';
 
 /**
  * What a place's own visit button reads, in Map mode's card and Discover's
@@ -135,6 +136,17 @@ export function regionVisitWords(how: RegionVisitHow | null, name: string): stri
   if (how === 'counted') return 'Visited';
   if (how === 'somewhere') return `Somewhere in ${name}`;
   return null;
+}
+
+/**
+ * What a closed region's row says, under "No longer exist" (#2891, ADR-0219
+ * decision 6): when it ended, and the traveller's visit kept there. Artsakh
+ * ticked: "Visited · existed until 1 Jan 2024"; not ticked: "Existed until 1
+ * Jan 2024". The end carries its year, since it is rarely this one.
+ */
+export function closedRegionWords(until: ApproximateDay, visited: boolean): string {
+  const end = formatApproximateDate(until, true);
+  return visited ? `Visited · existed until ${end}` : `Existed until ${end}`;
 }
 
 /**

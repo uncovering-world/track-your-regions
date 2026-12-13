@@ -5,8 +5,9 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  cardVisitCount, offersWholeTick, regionVisitCount, regionVisitWords, seenWorkWords, standsInWords, wholeCountLabel,
+  cardVisitCount, closedRegionWords, offersWholeTick, regionVisitCount, regionVisitWords, seenWorkWords, standsInWords, wholeCountLabel,
 } from './visitWords';
+import { formatApproximateDate } from '../../utils/dateFormat';
 
 const NOT_BEEN = { ticked: false, progress: undefined };
 const STRUVE = { has_parts: true };
@@ -115,5 +116,15 @@ describe('a region visited (#2653)', () => {
     expect(regionVisitCount([...europe])).toBe('Visited 2 of 48 · 1 not yet placed');
     expect(regionVisitCount(['counted', ...Array(19).fill(null)])).toBe('Visited 1 of 20');
     expect(regionVisitCount(Array(5).fill(null))).toBe('Visited 0 of 5');
+  });
+});
+
+describe('a closed region (#2891)', () => {
+  it('says when it ended, with its year, and the visit kept there', () => {
+    const artsakh = { year: 2024, month: 1, day: 1 };
+    expect(closedRegionWords(artsakh, true)).toBe(`Visited · existed until ${formatApproximateDate(artsakh, true)}`);
+    expect(closedRegionWords(artsakh, true)).toContain('2024');
+    const estonianSsr = { year: 1991, month: 8, day: null };
+    expect(closedRegionWords(estonianSsr, false)).toBe(`Existed until ${formatApproximateDate(estonianSsr)}`);
   });
 });

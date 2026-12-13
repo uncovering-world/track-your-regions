@@ -13,6 +13,7 @@ import {
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import EventNoteIcon from '@mui/icons-material/EventNote';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useNavigation } from '../hooks/useNavigation';
@@ -23,7 +24,7 @@ import { LoadingSpinner } from './shared/LoadingSpinner';
 import { MovedVisitCards } from './MovedVisitCards';
 import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
-import { regionVisitCount, regionVisitWords } from './shared/visitWords';
+import { closedRegionWords, regionVisitCount, regionVisitWords } from './shared/visitWords';
 import { RegionNarrowLine } from './RegionNarrowLine';
 import { PlaceSideLine } from './shared/PlaceSideLine';
 import { usePlaceSides } from '../hooks/usePlaceSides';
@@ -205,8 +206,11 @@ function RegionRow({
         <ListItemText
           primary={region.name}
           // Where the traveller was, in words, so the tint needs no legend:
-          // "Visited", or "Somewhere in France" while they have not said where.
-          secondary={regionVisitWords(how, region.name)}
+          // "Visited", or "Somewhere in France" while they have not said where;
+          // on a closed region, when it ended (#2891).
+          secondary={region.closed && region.period?.until
+            ? closedRegionWords(region.period.until, visited)
+            : regionVisitWords(how, region.name)}
           primaryTypographyProps={{
             noWrap: true,
             sx: { fontSize: '0.9rem' },
@@ -214,6 +218,11 @@ function RegionRow({
           secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
           sx={{ my: 0 }}
         />
+        {visited && region.closed && (
+          <Tooltip title="This visit counts toward no region of today.">
+            <InfoOutlinedIcon fontSize="small" sx={{ ml: 1, color: 'action.active' }} aria-label="Counts toward no region" />
+          </Tooltip>
+        )}
         {visited && (
           <Tooltip title="Your trips">
             <IconButton
@@ -261,6 +270,22 @@ function RegionRow({
 
 /** A row's height while nothing is open under it. */
 const ROW_HEIGHT = 48;
+
+/** A line of the region list: a region, or the heading the closed ones stand under. */
+type ListLine = { region: Region } | { heading: string };
+
+/**
+ * The regions of the list, those of today first and the closed ones under
+ * "No longer exist" (#2891): Armenia, Azerbaijan and Georgia, then Artsakh,
+ * kept with the traveller's visit and counted toward no region of today.
+ */
+function listLines(regions: Region[]): ListLine[] {
+  const open = regions.filter(region => !region.closed);
+  const closed = regions.filter(region => region.closed);
+  const lines: ListLine[] = open.map(region => ({ region }));
+  if (closed.length > 0) lines.push({ heading: 'No longer exist' }, ...closed.map(region => ({ region })));
+  return lines;
+}
 
 /**
  * The regions whose moved ticks ask above the list: the selected region and
@@ -346,8 +371,9 @@ export function RegionList() {
     siblings,
   });
 
+  const lines = listLines(regions);
   // Virtual list for performance
-  const itemCount = isCustomWorldView ? regions.length : divisions.length;
+  const itemCount = isCustomWorldView ? lines.length : divisions.length;
   const virtualizer = useVirtualizer({
     count: itemCount,
     getScrollElement: () => parentRef.current,
@@ -396,7 +422,7 @@ export function RegionList() {
           decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
       {isCustomWorldView && canToggle && (
         <Typography variant="body2" color="text.secondary" sx={{ px: 0.5, pb: 0.5 }}>
-          {regionVisitCount(regions.map(region => howOf(region.id)))}
+          {regionVisitCount(regions.filter(region => !region.closed).map(region => howOf(region.id)))}
         </Typography>
       )}
       <Paper
@@ -417,7 +443,23 @@ export function RegionList() {
         >
           {virtualizer.getVirtualItems().map((virtualRow) => {
             if (isCustomWorldView) {
-              const region = regions[virtualRow.index];
+              const line = lines[virtualRow.index];
+              if ('heading' in line) {
+                return (
+                  <Box
+                    key="heading"
+                    ref={virtualizer.measureElement}
+                    data-region-index={virtualRow.index}
+                    sx={{
+                      position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${virtualRow.start}px)`,
+                      px: 2, pt: 1.5, pb: 0.5, borderTop: 1, borderColor: 'divider',
+                    }}
+                  >
+                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>{line.heading}</Typography>
+                  </Box>
+                );
+              }
+              const { region } = line;
               return (
                 <RegionRow
                   key={region.id}

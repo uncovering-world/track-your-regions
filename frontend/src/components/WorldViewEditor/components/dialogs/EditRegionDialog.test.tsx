@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { AppThemeProvider } from '../../../../theme';
 import { ApiError } from '../../../../api/fetchUtils';
 import type { UpdateRegionBody } from '../../../../api/regions';
@@ -11,11 +11,18 @@ const iberia = {
   id: 2, worldViewId: 5, name: 'Iberia', description: null, parentRegionId: 1, color: '#cc6633', usesHull: false,
 } as Region;
 
-function renderDialog(onSave: (changes: UpdateRegionBody) => Promise<unknown>) {
+/** Artsakh as the editor reads it once closed (#2891): its period, and when its closing was recorded. */
+const artsakh = {
+  id: 3, worldViewId: 5, name: 'Artsakh', description: null, parentRegionId: 1, color: '#996633', usesHull: false,
+  period: { from: { year: 1991, month: null, day: null }, until: { year: 2024, month: 1, day: 1 } },
+  closed: true, closingRecordedAt: '2026-12-13T10:00:00Z',
+} as Region;
+
+function renderDialog(onSave: (changes: UpdateRegionBody) => Promise<unknown>, region: Region = iberia) {
   const onClose = vi.fn();
   render(
     <AppThemeProvider>
-      <EditRegionDialog region={iberia} regions={[europe, iberia]} onClose={onClose} onSave={onSave} />
+      <EditRegionDialog region={region} regions={[europe, region]} onClose={onClose} onSave={onSave} />
     </AppThemeProvider>,
   );
   return onClose;
@@ -73,4 +80,51 @@ describe('the edit region dialog', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Region 2 not found');
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it('closes a region with an end, saying first what follows, behind a button that says so (#2891)', async () => {
+    const onSave = vi.fn().mockResolvedValue({});
+    const onClose = renderDialog(onSave);
+
+    pick(1, 'Month', 'January');
+    pick(1, 'Day', '1');
+    fireEvent.change(screen.getByLabelText('Until year'), { target: { value: '2024' } });
+
+    expect(screen.getByText('Saving closes Iberia.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Close Iberia' }));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(onSave).toHaveBeenCalledWith({ period: { from: null, until: { year: 2024, month: 1, day: 1 } } });
+  });
+
+  it('dates a beginning with a plain Save, and waits for the year of a month picked alone', () => {
+    renderDialog(vi.fn());
+
+    pick(0, 'Month', 'July');
+    expect(screen.getByText('A month or a day needs a year.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('From year'), { target: { value: '2011' } });
+    expect(screen.queryByText('Saving closes Iberia.')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
+  });
+
+  it('says why a closed region is closed, and opens it again when its end is emptied', async () => {
+    const onSave = vi.fn().mockResolvedValue({});
+    renderDialog(onSave, artsakh);
+
+    expect(screen.getByText(/^Closed on .*2024\. It was replaced as an entity, by a change of country or power\. Recorded on /))
+      .toBeInTheDocument();
+    expect(screen.getByText('Empty the end to open it again.')).toBeInTheDocument();
+    pick(1, 'Month', 'Any month');
+    fireEvent.change(screen.getByLabelText('Until year'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(onSave).toHaveBeenCalledWith({
+      period: { from: { year: 1991, month: null, day: null }, until: null },
+    }));
+  });
 });
+
+/** Pick `option` in the `label` list of the period's `row`th end: 0 the beginning, 1 the end. */
+function pick(row: number, label: string, option: string) {
+  fireEvent.mouseDown(screen.getAllByRole('combobox', { name: label })[row]);
+  fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: option }));
+}

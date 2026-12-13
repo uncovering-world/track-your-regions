@@ -106,6 +106,9 @@ function DraggableRegionItem({
   isDropTarget, onSelect, onEdit, onDelete, onToggleExpand,
 }: DraggableRegionItemProps) {
   const { P, sx: sxTokens } = useAppTheme();
+  // A closed region's name reads muted, as its badge says (#2891).
+  let nameColor = region.closed ? P.dark.textMuted : P.dark.text;
+  if (isSelected) nameColor = P.dark.textBright;
   const {
     attributes, listeners, setNodeRef, transform, transition, isDragging,
   } = useSortable({
@@ -182,11 +185,17 @@ function DraggableRegionItem({
                 fontFamily: P.font.ui,
                 fontSize: '0.82rem',
                 fontWeight: isSelected ? 600 : 400,
-                color: isSelected ? P.dark.textBright : P.dark.text,
+                color: nameColor,
                 lineHeight: 1.3,
               }}>
                 {region.name}
               </Typography>
+              {/* A region closed as an entity, kept with its visits and drawn on no map of today (#2891). */}
+              {region.closed && (
+                <Box component="span" sx={{ ...sxTokens.darkBadge, bgcolor: 'rgba(255, 255, 255, 0.08)', color: P.dark.textMuted }}>
+                  closed
+                </Box>
+              )}
               {region.isCustomBoundary && (
                 <Box component="span" sx={{ ...sxTokens.darkBadge, bgcolor: 'rgba(78, 205, 196, 0.15)', color: P.accent.primary }}>
                   <DrawIcon sx={{ fontSize: 9 }} /> custom
