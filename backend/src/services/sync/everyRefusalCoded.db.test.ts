@@ -4,7 +4,7 @@ import { why } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
 import { markNotAdmitted, markRefused } from './admission.js';
-import { recordFilteredEntities } from './itemOutcome.js';
+import { recordFilteredEntities, withStandingRefusals } from './itemOutcome.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { createSyncLog } from './syncUtils.js';
 import { readWorldMemory } from './places/worldMemory.js';
@@ -38,7 +38,8 @@ const HERMITAGE = 'Q9870113';
 const PARISH_CHURCH = 'Q9870114';
 const CATHEDRAL = 'Q9870115';
 const MONASTERY = 'Q9870116';
-const FIXTURE_IDS = [CHAPEL, SHRINE, HERMITAGE, PARISH_CHURCH, CATHEDRAL, MONASTERY];
+const ABBEY = 'Q9870117';
+const FIXTURE_IDS = [CHAPEL, SHRINE, HERMITAGE, PARISH_CHURCH, CATHEDRAL, MONASTERY, ABBEY];
 
 // Places of worship's bars as the review read them on 2026-11-02.
 const BARS: WorldBars = { editions: 16, readers: 49_634, guidedReaders: 10_577, pool: 56_962 };
@@ -189,3 +190,44 @@ describe('a run of a kind that recomputes its membership', () => {
     expect(await version()).toBe(before);
   });
 });
+
+describe('a rule refusal on the next pass (#2688)', () => {
+  /** One pass of the run's refusal step, as `syncOrchestrator` takes it: the rows' rows in the changeset. */
+  async function pass(filtered: FilteredEntity[]): Promise<number> {
+    const logId = await createSyncLog(sourceId, null, false);
+    const rows = await markRefused(sourceId, filtered, false, logId);
+    const progress = { logId, filtered: 0 } as SyncProgress;
+    const changes: ChangeRecord[] = [];
+    recordFilteredEntities(withStandingRefusals(filtered, rows), progress, changes, rows);
+    await recordSyncChanges(changes);
+    const written = await client.query<{ count: number }>(
+      `SELECT count(*)::int AS count FROM experience_sync_changes
+        WHERE sync_log_id = $1 AND external_id = $2 AND change_type = 'filtered'`,
+      [logId, ABBEY],
+    );
+    return written.rows[0].count;
+  }
+  const refusal = (groupSize: number): FilteredEntity => ({
+    externalId: ABBEY, name: 'An abbey outside the town', why: why('below-surroundings-cut', { radius: 150, groupSize }),
+  });
+
+  it('writes a refusal once, and again only when its reason changes', async () => {
+    await upsertExperienceRecord({ ...params(ABBEY, 'An abbey outside the town'), tier: 'surroundings' });
+
+    // The first refusal of an admitted membership is a change.
+    expect(await pass([refusal(0)])).toBe(1);
+    // The same code and figures on the next pass stand: the membership is rewritten, and nothing is logged.
+    expect(await pass([refusal(0)])).toBe(0);
+    expect((await codes()).get(ABBEY)).toEqual({ admission: 'refused', code: 'below-surroundings-cut', evidence: { radius: 150, groupSize: 0 } });
+    // New figures are a new reason, and are written.
+    expect(await pass([refusal(1)])).toBe(1);
+    expect((await codes()).get(ABBEY)?.evidence).toEqual({ radius: 150, groupSize: 1 });
+  });
+
+  it('keeps writing the refusal of a membership a curator pinned, which the run does not rewrite', async () => {
+    await refusedWithNoCode(ABBEY, 'An abbey outside the town', 'surroundings', true);
+    expect(await pass([refusal(0)])).toBe(1);
+    expect(await pass([refusal(0)])).toBe(1);
+  });
+});
+

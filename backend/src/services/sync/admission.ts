@@ -226,22 +226,29 @@ function rowsFrom(result: { rows: { id: number; external_id: string; name: strin
   return result.rows.map((row) => ({ id: row.id, externalId: row.external_id, name: row.name }));
 }
 
-/** A refused row with what the log needs of it: its membership, and whether the run had admitted it. */
-interface RefusedRow { id: number; external_id: string; name: string; membership_id: number; kind_id: number | null; changed: boolean }
+/**
+ * A refused row with what the log needs of it: its membership, whether the run
+ * had admitted it, and whether it stood refused already for the same reason.
+ */
+interface RefusedRow {
+  id: number; external_id: string; name: string; membership_id: number; kind_id: number | null; changed: boolean; stood: boolean;
+}
 
 /** What a refusing `UPDATE` returns, over the membership `m` and its admission before the write, `old` (`lockedBefore`). */
-const RETURNING_REFUSED = `${RETURNING}, m.id AS membership_id, m.kind_id, old.was_admitted AS changed`;
+const RETURNING_REFUSED = `${RETURNING}, m.id AS membership_id, m.kind_id, old.was_admitted AS changed, old.stood`;
 
 /**
  * The rows a refusing `UPDATE` reaches, locked, with whether each was admitted
- * as it stands under the lock (#2650). A self-join of the table would read the
- * statement's snapshot, so a put-back committed while the write waited for the
- * row would read as a refusal that stands and log no change; `FOR UPDATE`
- * waits for that put-back and reads the row it left. `from` and `predicate`
- * are the statement's own, over `m` and `e`.
+ * as it stands under the lock (#2650), and whether its refusal already stood
+ * (`stood`, an expression of the caller's over `m` and its own `from`, false
+ * where it has none). A self-join of the table would read the statement's
+ * snapshot, so a put-back committed while the write waited for the row would
+ * read as a refusal that stands and log no change; `FOR UPDATE` waits for that
+ * put-back and reads the row it left. `from` and `predicate` are the
+ * statement's own, over `m` and `e`.
  */
-function lockedBefore(from: string, predicate: string): string {
-  return `WITH old AS (SELECT m.id, m.admission = 'admitted' AS was_admitted
+function lockedBefore(from: string, predicate: string, stood = 'false'): string {
+  return `WITH old AS (SELECT m.id, m.admission = 'admitted' AS was_admitted, ${stood} AS stood
                        FROM ${from} WHERE ${predicate} FOR UPDATE OF m)`;
 }
 
@@ -272,13 +279,19 @@ async function refuseAndLog(syncLogId: number | null, sql: string, params: unkno
  * Both land on the membership rather than only in `experience_sync_changes`,
  * because a changeset entry is keyed by the external id the run named and the
  * curator reads why from the row.
+ *
+ * Each row says whether its refusal already stood: refused before this run
+ * with the same code and the same figures (#2688). Such a refusal is no
+ * change, and the run's changeset leaves it out, as it does a tier's refusal
+ * that stands (`FilteredEntity.standing`). A new code or new figures are a
+ * change, and are written as one.
  */
 export async function markRefused(
   sourceId: number,
   refusals: Refusal[],
   dryRun: boolean,
   syncLogId: number | null,
-): Promise<AdmissionRow[]> {
+): Promise<RuleRefusedRow[]> {
   if (refusals.length === 0) return [];
 
   const externalIds = refusals.map((r) => r.externalId);
@@ -289,14 +302,16 @@ export async function markRefused(
       AND m.external_id = v.external_id
       AND ${UNPROTECTED}`;
   const sourceAndNamed = `${SOURCE_MEMBERSHIPS}, ${named}`;
+  const stood = `(m.admission = 'refused'
+                  AND (m.admission_code, m.admission_evidence) IS NOT DISTINCT FROM (v.code, v.evidence))`;
 
   const result = dryRun
-    ? await pool.query(
-        `SELECT ${RETURNING} FROM ${sourceAndNamed} WHERE ${predicate}`,
+    ? await pool.query<Pick<RefusedRow, 'id' | 'external_id' | 'name' | 'stood'>>(
+        `SELECT ${RETURNING}, ${stood} AS stood FROM ${sourceAndNamed} WHERE ${predicate}`,
         [sourceId, externalIds, codes, evidence]
       )
     : await refuseAndLog(syncLogId,
-        `${lockedBefore(sourceAndNamed, predicate)}
+        `${lockedBefore(sourceAndNamed, predicate, stood)}
          UPDATE ${MEMBERSHIPS} m
             SET admission = 'refused', admission_code = v.code, admission_evidence = v.evidence, updated_at = NOW()
            FROM experiences e, ${named}, old
@@ -306,7 +321,12 @@ export async function markRefused(
         [sourceId, externalIds, codes, evidence]
       );
 
-  return rowsFrom(result);
+  return result.rows.map((row) => ({ id: row.id, externalId: row.external_id, name: row.name, stood: row.stood }));
+}
+
+/** A row the rule refused, and whether its refusal already stood (`markRefused`). */
+export interface RuleRefusedRow extends AdmissionRow {
+  stood: boolean;
 }
 
 /** A put-back's type the run filed: the row, and the type it held before. */

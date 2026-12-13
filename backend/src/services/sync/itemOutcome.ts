@@ -10,7 +10,7 @@
 import { why } from '@tyr/shared/admission';
 import type { ChangeRecord } from './changeRecorder.js';
 import { typePass } from './changeSet.js';
-import type { AdmissionRow, PutBackType } from './admission.js';
+import type { AdmissionRow, PutBackType, Refusal, RuleRefusedRow } from './admission.js';
 import { whyLine } from './whyLine.js';
 import type { FilteredEntity, ProcessItemResult, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, ErrorDetail, ContentsByKind } from './types.js';
@@ -265,6 +265,18 @@ export function recordItemFailure<T>(
   }
 
   console.error('%s Error processing %s:', config.logPrefix, config.getItemId(item), errorMsg);
+}
+
+/**
+ * The run's refusals as its changeset reads them: one whose row stood refused
+ * for the same reason is marked `standing`, so it writes no row (#2688).
+ */
+export function withStandingRefusals<T extends Refusal & { standing?: boolean }>(
+  refusals: readonly T[],
+  rows: readonly RuleRefusedRow[],
+): T[] {
+  const stood = new Set(rows.filter((row) => row.stood).map((row) => row.externalId));
+  return refusals.map((refusal) => (!refusal.standing && stood.has(refusal.externalId) ? { ...refusal, standing: true } : refusal));
 }
 
 /**

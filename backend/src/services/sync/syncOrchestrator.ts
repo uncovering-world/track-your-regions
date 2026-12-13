@@ -22,7 +22,7 @@ import {
   countActiveExperiences,
   countSeenAmongActive,
 } from './missingDetection.js';
-import { recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes } from './itemOutcome.js';
+import { recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes, withStandingRefusals } from './itemOutcome.js';
 import { applyAdmissionSweep, questionPins } from './admissionStep.js';
 import { askVisitQuestions } from './visit/visitQuestions.js';
 import { proposeOpeningTimes } from './timeProposals.js';
@@ -307,14 +307,18 @@ export async function orchestrateSync<T>(
     // also holds, for the kind that holds that place (ADR-0102): the fetch
     // answered whole, so the set is replaced.
     await recordHandOvers(sourceId, [...(filtered ?? []), ...(fetched.handOvers ?? [])], progress.logId, dryRun);
-    recordFilteredEntities(filtered ?? [], progress, changes, refusedRows);
+    // A refusal whose row stood refused for the same reason is no change (#2688).
+    const refusals = withStandingRefusals(filtered ?? [], refusedRows);
+    recordFilteredEntities(refusals, progress, changes, refusedRows);
     // An object a row holds is reported the same way and marked nowhere: it
     // is not a row of this source, whatever id it shares with one. And named
     // once: a chapel the fame door refused that an admitted basilica's `P276`
     // names is in both lists, and two rows for one entity would count it
     // twice — every producer keeps that rule inside its own list, and this is
-    // where the two lists meet. A refusal that stands is no row of its own, so
-    // it shadows none (#2650).
+    // where the two lists meet. A tier's refusal that stands is no row of its
+    // own, so it shadows none (#2650); a rule's refusal shadows the object
+    // whether it was written or stood (#2688), or the repeat it no longer
+    // writes would come back as the object's line.
     const named = new Set((filtered ?? []).filter((entity) => !entity.standing).map((entity) => entity.externalId));
     recordFilteredEntities(
       (fetched.refusedContents ?? []).filter((entity) => !named.has(entity.externalId)),
