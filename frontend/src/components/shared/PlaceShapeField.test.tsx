@@ -38,6 +38,11 @@ describe('the line under the menu', () => {
       .toBe('Now: an area, since its outline covers a hectare or more. Your choice will replace it.');
   });
 
+  it('says a line of its own beside its parts as what set it: the Canal du Midi and its sections (ADR-0255)', () => {
+    expect(shapeNowLine('line', 'line', [{ kind_id: HERITAGE, type: 'cultural' }]))
+      .toBe('Now: a line, since it holds a line of its own beside its parts. Your choice will replace it.');
+  });
+
   it('says why a World Heritage site with components is fixed', () => {
     expect(shapeNowLine('none', 'components', [{ kind_id: HERITAGE, type: 'cultural' }]))
       .toBe('A World Heritage site with components is always shown by its parts.');

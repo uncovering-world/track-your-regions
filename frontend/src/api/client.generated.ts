@@ -3750,7 +3750,7 @@ export const ExperienceDetailSourceMembership = {
 } as const;
 
 /**
- * What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses.
+ * What set the shape (ADR-0218 decision 3, ADR-0255): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `line`, a line of its own on a place with parts (the Canal du Midi and its sections); `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses.
  */
 export type ExperienceDetailShapeBy = typeof ExperienceDetailShapeBy[keyof typeof ExperienceDetailShapeBy];
 
@@ -3758,6 +3758,7 @@ export type ExperienceDetailShapeBy = typeof ExperienceDetailShapeBy[keyof typeo
 export const ExperienceDetailShapeBy = {
   kinds: 'kinds',
   parts: 'parts',
+  line: 'line',
   outline: 'outline',
   curator: 'curator',
   components: 'components',
@@ -4227,7 +4228,7 @@ export interface ExperienceDetail {
   extent: FocusBbox | null;
   /** The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place. */
   shape_min_zoom: number | null;
-  /** What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses. */
+  /** What set the shape (ADR-0218 decision 3, ADR-0255): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `line`, a line of its own on a place with parts (the Canal du Midi and its sections); `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses. */
   shape_by: ExperienceDetailShapeBy;
   /** Whether the place holds a line, such as a bridge's deck. */
   holds_line: boolean;
