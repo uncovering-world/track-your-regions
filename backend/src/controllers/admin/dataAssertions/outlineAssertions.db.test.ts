@@ -81,7 +81,7 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
-  await pool.query(`DELETE FROM osm_objects WHERE osm_type = 'R' AND osm_id = $1`, [GROUP]);
+  await pool.query(`DELETE FROM osm_objects WHERE (osm_type, osm_id) IN (('R', $1::bigint), ('W', $1::bigint + 1), ('W', $1::bigint + 2))`, [GROUP]);
   await pool.end();
 });
 
@@ -130,13 +130,27 @@ describe('an outline away from its place', () => {
 
 describe('a site OpenStreetMap only groups', () => {
   it('names the site whose number only a site relation carries while it holds no outline, and not once it holds one', async () => {
-    await pool.query(`DELETE FROM osm_objects WHERE osm_type = 'R' AND osm_id = $1`, [GROUP]);
+    await pool.query(`DELETE FROM osm_objects WHERE (osm_type, osm_id) IN (('R', $1::bigint), ('W', $1::bigint + 1), ('W', $1::bigint + 2))`, [GROUP]);
     await pool.query(
       `INSERT INTO osm_objects (osm_type, osm_id, tags, geom)
        VALUES ('R', $1, '{"type": "site", "ref:whc": "1393"}', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
       [GROUP],
     );
     expect(await rows('outline-only-in-a-site-relation')).toEqual([expect.objectContaining({ relation_id: String(GROUP) })]);
+    // A member that is a line, kept as a point, outlines nothing; a member that is an area does (#2742).
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, geom, site_relations)
+       VALUES ('W', $1, '{"barrier": "wall"}', ST_SetSRID(ST_MakePoint(34.964, 32.668), 4326), $2)`,
+      [GROUP + 1, [`relation/${GROUP}`]],
+    );
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([expect.objectContaining({ relation_id: String(GROUP) })]);
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, geom, site_relations)
+       VALUES ('W', $1, '{"historic": "archaeological_site"}', ST_GeomFromText('POLYGON((34.96 32.66, 34.97 32.66, 34.97 32.67, 34.96 32.67, 34.96 32.66))', 4326), $2)`,
+      [GROUP + 2, [`relation/${GROUP}`]],
+    );
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([]);
+    await pool.query(`DELETE FROM osm_objects WHERE osm_type = 'W' AND osm_id = $1`, [GROUP + 2]);
     await outline(site, CAVES);
     expect(await rows('outline-only-in-a-site-relation')).toEqual([]);
   });

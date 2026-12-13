@@ -64,9 +64,10 @@ describe('two outlines that disagree', () => {
 describe('a site OpenStreetMap only groups', () => {
   const assertion = byId('outline-only-in-a-site-relation');
 
-  it('is a number to watch until the layer keeps a site relation\'s members whole (ADR-0233 decision 2)', () => {
+  it('is a number to watch, of the site relations none of whose members is an area (ADR-0233 decision 2, #2742)', () => {
     expect(assertion.kind).toBe('watch');
     expect(collapse(assertion.sql)).toContain("o.osm_type = 'R' AND o.tags->>'type' = 'site'");
+    expect(collapse(assertion.sql)).toContain("member.site_relations @> ARRAY['relation/' || o.osm_id]");
   });
 
   it('names the relation the number is on', () => {

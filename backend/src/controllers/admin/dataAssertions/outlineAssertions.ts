@@ -145,16 +145,16 @@ const outlinesDisagree: CatalogueAssertion = {
 
 /**
  * A World Heritage site whose number OpenStreetMap carries only on a site
- * relation, and that holds no outline.
+ * relation none of whose members is an area, and that holds no outline.
  *
- * A site relation groups objects and draws nothing itself; its members that
- * are areas are the site's ground, but the layer keeps each member object as a
- * point and the relation as its member ways' lines. A serial site's parts read
- * the closed ones (ADR-0243); a site's own outline reads only area objects, so
- * the site stays a pin (ADR-0233 decision 2, #2742). Bremen's Town Hall and Roland
- * is one: relation 16138006 groups the Roland and the Town Hall. 180 sites on
- * the development layer on 2026-12-02. A number to watch until the layer keeps
- * a site relation's members whole.
+ * A site relation groups objects and draws nothing itself; the layer keeps its
+ * members that are areas whole, and a site with no area of its own is
+ * outlined by them (ADR-0233 decision 2, #2742): Bremen's Town Hall and
+ * Roland by the Town Hall's multipolygon and the Roland's way. A relation whose
+ * members are only lines and points outlines nothing, and the site stays a
+ * pin: the Old Town of Galle's two ways, Vieux-Québec's walls drawn as 36
+ * ways, the Bernina line's tracks. 8 of the 49 sites the check named on the
+ * development layer on 2026-12-13 are such; the other 41 have an area member.
  */
 const outlineOnlyInASiteRelation: CatalogueAssertion = {
   id: 'outline-only-in-a-site-relation',
@@ -162,8 +162,8 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
   title: 'A World Heritage site OpenStreetMap only groups, with no outline',
   kind: 'watch',
   meaning:
-    'OpenStreetMap carries this site\'s number only on a site relation, which groups its buildings and draws '
-    + 'no area itself. The site\'s outline is not read from the relation\'s members yet, so the site shows as a pin.',
+    'OpenStreetMap carries this site\'s number only on a site relation, which groups its objects and draws no area. '
+    + 'None of its members is an area, only lines and points, so the site shows as a pin.',
   sql: `SELECT DISTINCT ON (e.id) e.id AS experience_id,
                e.name AS experience_name,
                o.osm_id AS relation_id
@@ -176,10 +176,13 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
            -- A serial site holds no outline; its parts do (ADR-0242), and part-outline-held names theirs.
            AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = e.id)
            AND NOT EXISTS (SELECT 1 FROM record_geometries g WHERE g.experience_id = e.id AND g.role = 'outline')
-           -- An area carrying the number is an outline the next layer read writes, not this case.
+           -- An area carrying the number, or a member of the relation that is an area, is an
+           -- outline the next layer read writes, not this case.
            AND NOT EXISTS (SELECT 1 FROM osm_objects a
                             WHERE a.tags ? 'ref:whc' AND a.tags->>'ref:whc' IN (r.external_id, r.external_id || 'rev')
                               AND ${isAreaSql('a')})
+           AND NOT EXISTS (SELECT 1 FROM osm_objects member
+                            WHERE member.site_relations @> ARRAY['relation/' || o.osm_id] AND ${isAreaSql('member')})
          ORDER BY e.id, o.osm_id`,
   describe: row => `${text(row, 'experience_name')}: OpenStreetMap carries its number only on relation/`
     + `${count(row, 'relation_id')}, a site relation (experience ${count(row, 'experience_id')})`,

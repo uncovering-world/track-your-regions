@@ -114,10 +114,10 @@ async function part(id: number, whole: number, reference: string, lon: number, l
   );
 }
 
-async function object(type: 'W' | 'R', id: number, tags: Record<string, string>, wkt: string): Promise<void> {
+async function object(type: 'W' | 'R', id: number, tags: Record<string, string>, wkt: string, siteRelations?: string[]): Promise<void> {
   await pool.query(
-    'INSERT INTO osm_objects (osm_type, osm_id, tags, wikidata, geom) VALUES ($1, $2, $3, $4, ST_GeomFromText($5, 4326))',
-    [type, id, tags, tags.wikidata ?? null, wkt],
+    'INSERT INTO osm_objects (osm_type, osm_id, tags, wikidata, geom, site_relations) VALUES ($1, $2, $3, $4, ST_GeomFromText($5, 4326), $6)',
+    [type, id, tags, tags.wikidata ?? null, wkt, siteRelations ?? null],
   );
 }
 
@@ -482,7 +482,10 @@ describe('a part named by its reference and its item stands on its object (ADR-0
 });
 
 describe("a part takes the ring of its site's relation that holds its pin alone (ADR-0242 decision 2, #2804)", () => {
-  // The relation as the layer keeps it: its member ways as lines, a member node as its point.
+  // The relation as the layer keeps it, a collection of its member ways'
+  // lines, and its members that are areas kept whole and naming it (#2742):
+  // closed ways, a multipolygon around the two great houses, and an open way
+  // kept as a point.
   const RELATION = 96500071;
   const relationRef = `relation/${RELATION}`;
 
@@ -499,13 +502,19 @@ describe("a part takes the ring of its site's relation that holds its pin alone 
     await object('W', 96500073, { wikidata: 'Q96575', historic: 'archaeological_site' }, square(-107.99, 36.035, 15));
     await object('R', RELATION, { type: 'site', 'ref:whc': '96570', name: 'Chaco Culture' }, `GEOMETRYCOLLECTION(${[
       loop(-108.11, 36.03, 600),
-      loop(-107.9205, 36.07, 300),
       loop(-107.96, 36.06, 400),
       loop(-107.99, 35.99, 300),
       loop(13.0, 50.6, 40),
       'LINESTRING(-108.0 36.0, -108.1 36.1)',
       'POINT(-107.95 36.05)',
     ].join(', ')})`);
+    const members = [relationRef];
+    await object('W', 96500081, { historic: 'archaeological_site' }, square(-108.11, 36.03, 600), members);
+    await object('R', 96500082, { type: 'multipolygon', historic: 'archaeological_site' }, `MULTIPOLYGON((${ring(-107.9205, 36.07, 300)}))`, members);
+    await object('W', 96500083, {}, square(-107.96, 36.06, 400), members);
+    await object('W', 96500084, {}, square(-107.99, 35.99, 300), members);
+    await object('W', 96500085, { building: 'yes' }, square(13.0, 50.6, 40), members);
+    await object('W', 96500086, { highway: 'track' }, 'POINT(-108.05 36.05)', members);
   });
 
   it('outlines Kin Bineola by the ring holding its pin alone, crediting the relation and its tag', async () => {
@@ -523,7 +532,7 @@ describe("a part takes the ring of its site's relation that holds its pin alone 
     expect(ring.rows).toEqual([{ same: true }]);
   });
 
-  it('holds a ring holding two parts\' pins for a person, and attaches the ring 8,940 km away to no part', async () => {
+  it('holds a ring holding two parts\' pins for a person, a member multipolygon\'s, and attaches the ring 8,940 km away to no part', async () => {
     await readPartOutlines(AT);
     expect(await outlineOf(PUEBLO_ALTO)).toBeUndefined();
     expect(await outlineOf(NEW_ALTO)).toBeUndefined();
