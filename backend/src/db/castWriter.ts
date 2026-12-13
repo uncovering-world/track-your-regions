@@ -153,20 +153,24 @@ async function endListings(client: PoolClient, leaving: readonly StoredCast[]): 
 /**
  * A new cast of the work: its record in the work, of the role `copy`, which
  * makes it a part (`refresh_part_relation()`), on the cast's place. The place
- * is the one a record of the source already names by the key, where the source
- * states the cast under another work too, as a cast of *The Thinker* can be
- * stated part of *The Gates of Hell* as well: one cast, standing in one place,
- * in both. Otherwise it is a new place, named for where it stands and standing
- * at its coordinate; a cast whose place the source names nothing is called by
- * its work. `created` says which of the two it was.
+ * is the one a cast's record already names by the key, the coordinate
+ * statement every Wikidata kind reads the cast from: another kind's record of
+ * it in this work, as Public art's and Monuments & memorials' records of the
+ * Burghers of Calais in Calais name one cast (ADR-0253), or a record of it
+ * under another work, as a cast of *The Thinker* can be stated part of *The
+ * Gates of Hell* as well: one cast, standing in one place, in both. Otherwise
+ * it is a new place, named for where it stands and standing at its
+ * coordinate; a cast whose place the source names nothing is called by its
+ * work. `created` says which of the two it was.
  */
 async function insertCast(
   client: PoolClient, workId: number, cast: CastWrite, run: { sourceId: number; syncLogId: number | null },
 ): Promise<{ placeId: number; created: boolean }> {
-  // A cast is known by its record in its work, under the source's key.
+  // A cast is known by its key, whichever kind's record names it.
   const known = await client.query<{ id: number }>(
-    `SELECT experience_id AS id FROM ${MEMBERSHIPS} WHERE source_id = $1 AND external_id = $2 LIMIT 1`,
-    [run.sourceId, cast.key],
+    `SELECT experience_id AS id FROM ${MEMBERSHIPS} WHERE external_id = $1 AND part_role = 'copy'
+      ORDER BY experience_id LIMIT 1`,
+    [cast.key],
   );
   const created = known.rows.length === 0;
   const placeId = known.rows[0]?.id ?? (await client.query<{ id: number }>(
