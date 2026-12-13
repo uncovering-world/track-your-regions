@@ -1628,13 +1628,17 @@ left out. Wikimedia's SQL dumps write one row a line since 2026, which is what
 lets a line be a row. What each cut keeps is the manifest beside the cuts
 (`cuts/cuts.json`): the rows that start with one of its `starts` (a page's id)
 or hold one of its `holds` (an item or a title between its commas), plain text
-and never a pattern. The same copy always cuts the same bytes, and a cut changes
+and never a pattern. Wikidata's entities dump is one JSON array, an entity a
+line, and a cut of it names its `items`: it keeps the array's brackets and the
+lines of those entities, the last of them without its comma, as the dump's own
+last line is written. The same copy always cuts the same bytes, and a cut changes
 only when the manifest changes and `cutDump.ts` is run again on the copies in
 `DUMPS_DIR`.
 
 | Builder | Cut | Named places |
 |---|---|---|
 | The items Wikivoyage uses (`buildUsage`) | English and German Wikivoyage's `wbc_entity_usage` and `page` of 2026-12-01; Spanish Wikivoyage's two tables, with no row, for every other edition | the Roman Baths, used by English and German Wikivoyage's Bath, and the Arles Amphitheatre, used by English Wikivoyage's Arles and by no German article |
+| The local Wikidata subset (`buildSubset`) | Wikidata's entities dump of 2026-12-07: four places, the classes they are an instance of, and the five properties whose datatypes the build reads | the Ancient City of Aleppo, Cologne Cathedral, the Roman Baths and the Arles Amphitheatre: their coordinates, World Heritage ids (Cologne's 292 and its 292bis extension), countries, labels and articles; every entity of the cut is kept, so no term is spooled |
 | Wikipedia's redirects (`buildRedirects`) | English and German Wikipedia's `redirect` and `page` of 2026-12-01, the editions a year of readership counts | Wanderer above the Sea of Fog, with nine English redirects (*Wanderer above the Sea of Fog*, one capital apart, among them) and two German |
 
 A cut checks the builder's code on the format as it was cut. Whether a source

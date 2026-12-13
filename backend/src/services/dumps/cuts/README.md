@@ -8,7 +8,8 @@ format since is not what a cut can tell.
 
 Every cut is made by `backend/src/scripts/cutDump.ts` from the local copies in `DUMPS_DIR`, and only from there,
 as the manifest `cuts.json` says: the dump file each cut is made from, the directory it goes in, and the rows it
-keeps, those that start with one of its `starts` or hold one of its `holds`, as plain text. A cut changes only
+keeps, those that start with one of its `starts` or hold one of its `holds`, as plain text; a cut of the Wikidata
+entities dump names its `items` instead, and keeps the lines of those entities. A cut changes only
 when the manifest changes and the cut is made again (`DUMPS_DIR=… npx tsx src/scripts/cutDump.ts`, in `backend/`).
 The pull request that changes one says why, and changes the expected rows with it.
 
@@ -17,5 +18,6 @@ The pull request that changes one says why, and changes the expected rows with i
 | `wikivoyage/enwikivoyage-20261201-*.sql.gz`, `wikivoyage/dewikivoyage-20261201-*.sql.gz` | English and German Wikivoyage's `wbc_entity_usage` and `page` tables of 2026-12-01 | the usage rows of the Roman Baths (Q2540426) and the Arles Amphitheatre (Q181189), and the rows of the pages that use them | CC BY-SA 4.0, Wikivoyage contributors |
 | `wikivoyage/eswikivoyage-20261201-*.sql.gz` | Spanish Wikivoyage's two tables of 2026-12-01 | the tables' definitions and no row, read as every edition with no cut of its own | CC BY-SA 4.0, Wikivoyage contributors |
 | `wikipedia/enwiki-20261201-*.sql.gz`, `wikipedia/dewiki-20261201-*.sql.gz` | English and German Wikipedia's `redirect` and `page` tables of 2026-12-01 | the redirects to Wanderer above the Sea of Fog (Q311243), and the pages of those redirects and of the two articles | CC BY-SA 4.0, Wikipedia contributors |
+| `wikidata/wikidata-20261207-all.json.gz` | Wikidata's entities dump of 2026-12-07 | the Ancient City of Aleppo (Q4115349), Cologne Cathedral (Q4176), the Roman Baths (Q2540426) and the Arles Amphitheatre (Q181189), the classes they are an instance of, and the properties P17, P31, P279, P625 and P757, whose datatypes tell the build an item from a string | CC0, Wikidata |
 
 GADM may not be redistributed, so no cut of it is ever committed: its builder's spec keeps a fixture of its own.
