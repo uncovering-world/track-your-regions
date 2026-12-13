@@ -1299,6 +1299,25 @@ command line.
    goes on, counting them in its record (`pinned_gone`) and naming up to 20 of
    them in its notes (`goneObjects`). An exit 1 that does not say an object is
    gone fails the build.
+   - **The site relations' members** (`layerSites.ts`, #2742, ADR-0233
+     decision 2). A `type=site` relation carrying a World Heritage number
+     groups the site's objects and draws nothing itself: Bremen's Town Hall
+     and Roland carries `ref:whc=1087` only on relation 16138006, whose
+     members are the Roland (way 111389011) and the Town Hall (relation
+     2190791, a building multipolygon). `osmium tags-filter` passes a kept
+     relation's members but not a member relation's own members, so the
+     Town Hall would come without the ways it is drawn from. The site
+     relations the layer in place holds (`heldSiteRelations`, 312 on the
+     development layer on 2026-12-13) are therefore cut with the named
+     objects through the same `osmium getid -r`, at every level, and one
+     the planet no longer holds is noted apart from the catalogue's (it is
+     not counted in `pinned_gone`). A site relation new in this planet is cut
+     one level deep until the next build. Once the cuts are merged, one pass
+     over the cut (`osmium tags-filter -R r/ref:whc -f opl`,
+     `SITE_RELATIONS_FILTER`, `listSiteMembers`) lists the members of every
+     such relation (`siteMembersOf`), written as `site-members.txt` for the
+     style; the summary says how many relations were cut whole and how many
+     members were listed.
 4. **The street lines** (`layerStreets.ts`, ADR-0194). The build reads
    Squares & streets' candidates from the local Wikidata subset
    (`streetItems`). These are the candidates its surroundings tier judges:
@@ -1342,8 +1361,9 @@ command line.
    failed one too, through the flex style
    `layer.lua`. The style reads the same expression file and the same list of
    named objects, so a row is written for a selected or named object, or a street item's
-   line, and never for a node or member that only draws one: the cut and the rows
-   cannot disagree. **The full geometry** is kept only for an object a kind's
+   line, or a member of a World Heritage site's site relation, and never for
+   a node or member that only draws one: the cut and the rows cannot
+   disagree. **The full geometry** is kept only for an object a kind's
    keep rule draws (`LAYER_DRAWN`, written as `drawn.txt`; today
    Archaeology's: a ruin, a dig, a protected area; and any object carrying
    `ref:whc`, a World Heritage site's outline), and for an object whose
@@ -1370,7 +1390,12 @@ command line.
    `administrative.txt`, the tags tier 4 refuses an area by: Pingyao's
    county carries Pingyao's item and stays a point), and only an area: a
    closed way's polygon or an area relation's multipolygon, never a part's
-   route, open way or closed way tagged `area=no`, which no tier reads; and for a way that is a street
+   route, open way or closed way tagged `area=no`, which no tier reads; for
+   an area that is a member of a World Heritage site's site relation (step
+   3), a closed way's area or a multipolygon, which names the relations it
+   is a member of in `site_relations` (`relation/16138006`, migration 321),
+   NULL on every other row, and which step 9 reads as the site's outline,
+   a member that is a line or a point keeping its point; and for a way that is a street
    item's line (step 4, ADR-0194): a point for a node; a
    closed way's area, or its line where the area is not valid; an open way's
    line; an area relation's multipolygon; any other relation's collection of
@@ -1389,8 +1414,8 @@ command line.
    no editor field (`user`, `uid`, `changeset`), and its record of the import
    (`osm2pgsql_properties`) is dropped.
 6. **The swap.** The `_next` copy is given the live table's key and indexes
-   (by `wikidata`, by `wikipedia`, by `street_item`, and a GiST index on the
-   geometry) and
+   (by `wikidata`, by `wikipedia`, by `street_item`, a GIN index on
+   `site_relations`, and a GiST index on the geometry) and
    swapped in with its row in `osm_layer_builds` in one transaction
    (`swapIn`, `layerTables.ts`). The row records the weekly planet the
    current one started from, the objects kept, how many objects the catalogue
@@ -1491,11 +1516,15 @@ command line.
    square another kind admits is not read (ADR-0236) and keeps the outline
    last read until it is admitted again. Only area geometry is an outline, never a hull
    (ADR-0233): a closed way, as Museum Island's way 330840129, or a
-   multipolygon or boundary relation. A site relation groups objects: the
-   layer keeps each member object as a point and the relation as its member
-   ways' lines, which a serial site's parts read (ADR-0243) and a site's own
-   outline does not, so Bremen's Town Hall and Roland, whose
-   number only its site relation carries, stays a pin (#2742). A record the
+   multipolygon or boundary relation. A site with no area tagged with its
+   number takes the union of the areas among its site relation's members
+   (step 5, #2742): Bremen's Town Hall and Roland, whose number only its site
+   relation carries, is outlined by the Town Hall's multipolygon and the
+   Roland's way, credited to those objects and `type=site ref:whc=1087`.
+   Its own area wins where it has one, since a relation also groups what
+   stands inside the site. A relation whose members are only lines and
+   points outlines nothing, and the site stays a pin. A serial site's parts
+   read the same members as their fifth tier (ADR-0243). A record the
    kind refuses holds none, unless another kind admits its place: then it is
    left out of the statement and keeps the outline last read (ADR-0236). A
    serial site holds none: its areas are its parts'. A second statement
@@ -1794,8 +1823,9 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   (`selectionFile`, `drawnFile`), the street lines' reach and highway types
   (`STREET_REACH_M`, `STREET_HIGHWAYS`), and the cut's own choices: the cell
   of the street lines' polygon, the strategy and filter their ways are cut
-  with, and what `osmium getid` cuts beside a named object (`STREET_CELL`,
-  `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
+  with, what `osmium getid` cuts beside a named object and how the site
+  relations' members are listed (`STREET_CELL`, `STREET_WAYS_CUT`,
+  `PINNED_CUT`, `SITE_RELATIONS_FILTER`), and the statements that choose which
   records' items are kept whole for a line, a surface or a part's outline
   (`LINED_ITEMS_SQL`, `SURFACED_ITEMS_SQL`, ADR-0235, `STREET_LINED_ITEMS_SQL`,
   ADR-0240, and `PART_ITEMS_SQL`, ADR-0242), with the administrative tags that

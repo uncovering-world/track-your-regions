@@ -5672,18 +5672,23 @@ ADR-0232 decision 2), as a bridge's line is:
 
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's
-monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself: the
-layer keeps each member object as a point and the relation as its member ways' lines, which a
-serial site's parts read (tier 5 below, ADR-0243) and a site's own outline does not, so a site
-that carries its number only on one, as Bremen's
-Town Hall and Roland do on relation 16138006, holds no outline from the layer and stays a pin:
-180 sites on the development layer, named by `outline-only-in-a-site-relation` until the layer
-keeps a site relation's members whole (#2742). The
+monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself, so
+the layer keeps its members that are areas whole and names the relation on each
+(`site_relations`, `docs/tech/dumps.md` § The OpenStreetMap layer, #2742). A site that carries its
+number only on one, as Bremen's Town Hall and Roland do on relation 16138006, takes the union of
+those members as its outline: the Town Hall's multipolygon (relation 2190791) and the Roland's way
+(111389011), never a hull around them. A site's own area wins where it has one, since a relation
+also groups what stands inside it. A relation whose members are only lines and points outlines
+nothing, and the site stays a pin, named by `outline-only-in-a-site-relation`: the Old Town of
+Galle's two ways, Vieux-Québec's walls drawn as 36 ways. Of the 49 sites that check named on the
+development layer on 2026-12-13, read against their relations' members in OpenStreetMap, 41 have
+an area member (national parks for the Canadian Rocky Mountain Parks and Laponia, windmills for
+Kinderdijk, buildings and a park for Schwerin's residence ensemble) and 8 none. The
 layer keeps these areas whole: `ref:whc` is in its selection and in the drawn rule, and the
 squares' items are among the items it keeps whole (`surfaced`, `layerSelection.ts`). Whether a
 place then gives its coordinate up for its outline is `place_ground()`'s (ADR-0218 decision 6). The
 view names the objects it was read from (`way/818709474`) and, for a site, the tag
-(`ref:whc=233`), for the line under the outline the reader sees ("© OpenStreetMap contributors",
+(`ref:whc=233`, or `type=site ref:whc=1087` for one read from its relation's members), for the line under the outline the reader sees ("© OpenStreetMap contributors",
 ADR-0059 decision 3).
 
 **A serial site's parts' outlines** ([ADR-0242](../decisions/0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md))
@@ -5725,8 +5730,9 @@ of that tier joined:
    in the layer.
 5. a ring of the site's own `type=site` relation, the relation tagged with the site's number
    ([ADR-0243](../decisions/0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md)):
-   a closed member way, as the layer keeps the relation (the collection of its members' lines; a
-   member relation is not there), made an area, that holds the part's pin and no other part's,
+   a polygon of one of its members that is an area, a closed way's or a multipolygon's, which the
+   layer keeps whole and names the relation on (`site_relations`, #2742), that holds the part's pin
+   and no other part's,
    under tier 3's bound for a polygon holding a pin (`PART_OVER_ITS_ITEM`) and the property's. A
    ring carries no tag and no role, so holding the pin alone is the only evidence: a ring holding
    no pin is no part's, however near, and one holding several parts' pins is held (`several`).
