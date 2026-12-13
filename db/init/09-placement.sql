@@ -134,6 +134,35 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION place_point_regions(integer[], integer) IS 'The regions of one world view holding these places'' coordinates (NULL: every place), as point_regions() places a point (ADR-0232 decision 5).';
 
+-- Class (c): the regions of one world view each place's past positions that meet the days lie in
+-- (#2893, ADR-0225 decision 19), every region above them included, by point_regions(), as
+-- placement places a coordinate: the Arch of Neutrality's old site in central Ashgabat as of 2005,
+-- the Temple of Taffeh's in Nubia as of 1960. Asked by a read as of a past date
+-- (backend/src/db/pastPositions.ts), which takes the places at today's site from experience_regions
+-- on the days no past position covers. Few places hold one, so it reads no stored placement.
+CREATE OR REPLACE FUNCTION past_position_regions(world_view integer, first_day integer, last_day integer)
+RETURNS TABLE (experience_id integer, region_id integer)
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE meeting AS MATERIALIZED (
+    SELECT p.id, p.experience_id, p.location
+      FROM place_periods p
+     WHERE p.says = 'sited' AND public.period_meets(p.from_first, p.ended, p.until_last, first_day, last_day)),
+  sited AS MATERIALIZED (
+    -- Each point by its period's own id: point_regions() decides a point's fallback by its id, so
+    -- two sites of one place that meet the days are placed each on its own.
+    SELECT array_agg(m.id) AS ids, array_agg(m.location) AS points FROM meeting m),
+  above AS (
+    SELECT m.experience_id, pr.region_id
+      FROM sited s CROSS JOIN LATERAL point_regions(s.ids, s.points, world_view) pr
+      JOIN meeting m ON m.id = pr.point_id
+    UNION
+    SELECT a.experience_id, r.parent_region_id
+      FROM above a JOIN regions r ON r.id = a.region_id
+     WHERE r.parent_region_id IS NOT NULL)
+  SELECT a.experience_id, a.region_id FROM above a
+$$;
+COMMENT ON FUNCTION past_position_regions(integer, integer, integer) IS 'The regions of one world view each place''s past positions that meet the days lie in, with every region above them (#2893, ADR-0225 decision 19): what a read as of a past date places a moved place by.';
+
 -- Class (c): the leaves of one world view the places' own outlines (area) and lines (line) lie in,
 -- by the leaf's pieces (ADR-0207): a line in each leaf holding 1 % of its length, an outline in each
 -- leaf holding 1 % of it. An outline no leaf holds 1 % of, mostly at sea, is placed by the land it

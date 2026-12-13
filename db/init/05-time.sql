@@ -107,9 +107,10 @@ CREATE TABLE IF NOT EXISTS place_periods (
     -- NULL: the period holds for the place in every kind. Set: for its membership in that kind only.
     kind_id integer CONSTRAINT place_periods_kind_id_fkey REFERENCES experience_kinds(id),
     -- stood (the place itself stood), used (what it housed or was used for), closed (it could not be
-    -- visited), held (an event took place there). Only a stood period that ends takes the place, or
-    -- its membership in the period's kind, off today's lists.
-    says varchar(8) NOT NULL CONSTRAINT place_periods_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
+    -- visited), held (an event took place there), sited (it stood at a point it has since left, a
+    -- past position). Only a stood period that ends takes the place, or its membership in the
+    -- period's kind, off today's lists. Its CHECK is place_periods_says_check, below.
+    says varchar(8) NOT NULL,
     -- Time order among the place's periods of the same kind (or none) that say the same, from 1.
     ordinal smallint NOT NULL CONSTRAINT place_periods_ordinal_check CHECK (ordinal > 0),
     from_year integer, from_month smallint, from_day smallint,
@@ -178,6 +179,30 @@ ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_proposal_of_cl
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_proposal_of_closure CHECK (proposal_id IS NULL OR says = 'closed');
 CREATE INDEX IF NOT EXISTS idx_place_periods_proposal ON place_periods (proposal_id) WHERE proposal_id IS NOT NULL;
 
+-- A past position (#2893, ADR-0217 decision 11, ADR-0225 decision 19): a period saying the place
+-- stood at a point it has since left (sited), with that point. The Arch of Neutrality stood in the
+-- centre of Ashgabat, at about 37.9369, 58.3800, from 12 December 1998 until 2010, and stands 7 km
+-- south today. The place's coordinate today stays where it stands now; a read as of a past date
+-- draws and places it at a past position on the days that position covers (past_position_regions(),
+-- 09-placement.sql). A past position names no kind and has ended, on a known date; no two of a
+-- place's overlap and each lies within its standing, which the rule both sides apply holds
+-- (positionsFault in @tyr/shared/lifetime). A run proposes one and only a curator's word writes it.
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_says_check;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_says_check
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited'));
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS location geometry(Point,4326);
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_sited_holds_a_point;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_sited_holds_a_point CHECK ((says = 'sited') = (location IS NOT NULL));
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_sited_has_ended;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_sited_has_ended CHECK (says <> 'sited' OR (ended AND until_year IS NOT NULL));
+-- Null Island is where a coordinate read from nothing lands (experiences_pin_off_null_island).
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_location_off_null_island;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_location_off_null_island
+    CHECK (location IS NULL OR public.ST_X(location) <> 0 OR public.ST_Y(location) <> 0);
+-- A read as of a past date finds the past positions that meet its days, and a place's own.
+CREATE INDEX IF NOT EXISTS idx_place_periods_sited ON place_periods (experience_id, from_first, until_last)
+    INCLUDE (location) WHERE says = 'sited';
+
 COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, ADR-0217): one row per period, saying that the place stood, was used, was closed or was held from one date until another. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
@@ -189,7 +214,8 @@ CREATE TABLE IF NOT EXISTS record_periods (
     -- true: the period is the membership's own standing in the record's kind (the Art Museums record
     -- of the Rodin Gallery reporting the museum closed on 31 August 2016); false: the place's.
     of_membership boolean NOT NULL DEFAULT false,
-    says varchar(8) NOT NULL CONSTRAINT record_periods_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
+    -- What it says: its CHECK is record_periods_says_check, below.
+    says varchar(8) NOT NULL,
     ordinal smallint NOT NULL CONSTRAINT record_periods_ordinal_check CHECK (ordinal > 0),
     from_year integer, from_month smallint, from_day smallint,
     from_span varchar(10) CONSTRAINT record_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
@@ -217,6 +243,21 @@ CREATE TABLE IF NOT EXISTS record_periods (
     CONSTRAINT record_periods_membership_of_standing CHECK (NOT of_membership OR says IN ('stood', 'closed'))
 );
 
+-- A source's view of the place's past positions (#2893), as place_periods holds them: a Wikidata
+-- item's coordinate dated with an end time (P625 with P582).
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_says_check;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_says_check
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited'));
+ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS location geometry(Point,4326);
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_sited_holds_a_point;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_sited_holds_a_point CHECK ((says = 'sited') = (location IS NOT NULL));
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_sited_has_ended;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_sited_has_ended
+    CHECK (says <> 'sited' OR (ended AND until_year IS NOT NULL AND NOT of_membership));
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_location_off_null_island;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_location_off_null_island
+    CHECK (location IS NULL OR public.ST_X(location) <> 0 OR public.ST_Y(location) <> 0);
+
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 
 -- The question a run raised about one list of a record's view (#2865, ADR-0217 decision 3): the view
@@ -229,7 +270,8 @@ CREATE TABLE IF NOT EXISTS record_period_questions (
     record_id integer NOT NULL CONSTRAINT record_period_questions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
     -- Whose standing the list reports, and what it says, as in record_periods.
     of_membership boolean NOT NULL,
-    says varchar(8) NOT NULL CONSTRAINT record_period_questions_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
+    -- What it says: its CHECK is record_period_questions_says_check, below.
+    says varchar(8) NOT NULL,
     -- When the run first held the list back; NULL once it no longer does while a curator's no stands.
     asked_at timestamptz,
     -- A curator's no to the list, so the same view is not asked again.
@@ -240,6 +282,10 @@ CREATE TABLE IF NOT EXISTS record_period_questions (
     CONSTRAINT record_period_questions_refused_pair CHECK (refused_by IS NULL OR refused_at IS NOT NULL),
     CONSTRAINT record_period_questions_asked_or_refused CHECK (asked_at IS NOT NULL OR refused_at IS NOT NULL)
 );
+
+ALTER TABLE record_period_questions DROP CONSTRAINT IF EXISTS record_period_questions_says_check;
+ALTER TABLE record_period_questions ADD CONSTRAINT record_period_questions_says_check
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited'));
 
 COMMENT ON TABLE record_period_questions IS 'The question a run raised about one list of a record''s view of a place''s periods, and a curator''s no to it (#2865, ADR-0217 decision 3). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 
