@@ -16,10 +16,11 @@
  * their ensemble, nor one a curator said only refers to the place (#1896); the
  * catalogue check `identifiers-on-several-places` lists the same rows.
  *
- * A place made of parts claims no item (ADR-0203), so the registry never
- * offers one here, and the join also leaves out a pair of two parts of one
- * whole, which the merge refuses: the rule is stated where the join reads it,
- * so a curator's word that a whole is an item does not make it join.
+ * The join leaves out every serial object (`place_is_whole()`, ADR-0203
+ * decision 3, ADR-0218 decision 13), and a pair of two parts of one whole,
+ * which the merge refuses: the rule is stated where the join reads it, so
+ * neither a curator's word that a whole is an item nor a cast group's claim
+ * of its work's item (ADR-0253) makes it join.
  *
  * Each such item is joined into one place, one place at a time. The place
  * some kind offers, with the lowest id, keeps its id and its address: the

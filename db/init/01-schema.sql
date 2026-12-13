@@ -3908,7 +3908,21 @@ RETURNS BOOLEAN LANGUAGE sql STABLE AS $$
                     AND EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = p_place))
 $$;
 RESET check_function_bodies;
-COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is a serial object: it has a part and its shape is none (ADR-0203, narrowed by ADR-0218 decision 13). Read by place_identifier_claims(), so a serial object claims no Wikidata item, and by the merge and its checks; followed by trg_whole_identifiers_part_* and trg_place_identifiers_place_change when a place becomes one or stops being one.';
+COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is a serial object: it has a part and its shape is none (ADR-0203, narrowed by ADR-0218 decision 13). Read by place_identifier_claims(), so a serial object claims no Wikidata item but a cast group''s (place_is_cast_group(), ADR-0253), and by the merge and its checks; followed by trg_whole_identifiers_part_* and trg_place_identifiers_place_change when a place becomes one or stops being one.';
+
+-- Whether a place is a cast group, a work cast more than once whose casts are its parts of the
+-- reason copy (ADR-0225 decision 24, ADR-0232 decision 4). It is a serial object, and one object
+-- with its work: every cast is the work, so a kind's own id on it is the work's item and still
+-- names it (ADR-0253, which narrows ADR-0203 decision 1). The Burghers of Calais is Q978987 with
+-- its casts at Calais, Westminster and Stanford, and a second kind reading the item finds it; the
+-- Catacombs of Rome, met at their catacombs, are still not their item. The readers that show a
+-- cast group with no count spell the same test inline (castGroupSql, backend/src/db/visits.ts),
+-- since PostgreSQL does not inline a SQL function whose body holds a subquery.
+CREATE OR REPLACE FUNCTION place_is_cast_group(p_place INTEGER)
+RETURNS BOOLEAN LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (SELECT 1 FROM experience_parts cast_of WHERE cast_of.whole_id = p_place AND cast_of.reason = 'copy')
+$$;
+COMMENT ON FUNCTION place_is_cast_group(INTEGER) IS 'Whether the place is a cast group: it has a part of the reason copy (ADR-0225 decision 24, ADR-0232 decision 4). Read by place_identifier_claims(), so a cast group claims a kind''s own Wikidata id though it is a serial object (ADR-0253), the readers spelling the same test inline (castGroupSql, backend/src/db/visits.ts); followed by trg_whole_identifiers_part_* and refresh_part_relation() when a place takes its first cast or loses its last.';
 
 -- Which live places carry each value, and whether each says the value is the
 -- place. The one statement of the rules (ADR-0143 decision 2), which the
@@ -3925,13 +3939,15 @@ COMMENT ON FUNCTION place_is_whole(INTEGER) IS 'Whether the place is a serial ob
 -- by ADR-0218 decision 13): a serial site is its parts on the ground, so an
 -- item it carries names the site, one of its parts or its ensemble, and is
 -- never followed to it or joined with another place. An area or a line with
--- parts claims its items as a place without parts does. A curator's word
--- still stands over the columns.
+-- parts claims its items as a place without parts does, and a cast group
+-- claims a kind's own id, which is its work's item (place_is_cast_group(),
+-- ADR-0253). A curator's word still stands over the columns.
 -- The Wikidata arms of place_identifier_claims(), below.
 CREATE OR REPLACE FUNCTION wikidata_identifier_claims(p_values TEXT[])
 RETURNS TABLE (experience_id INTEGER, value TEXT, basis TEXT, claims BOOLEAN)
 LANGUAGE sql STABLE AS $$
-  SELECT m.experience_id, m.external_id::text, 'membership', NOT place_is_whole(m.experience_id)
+  SELECT m.experience_id, m.external_id::text, 'membership',
+         NOT place_is_whole(m.experience_id) OR place_is_cast_group(m.experience_id)
     FROM source_records m
     JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
    WHERE m.external_id = ANY(p_values) AND m.external_id ~ '^Q[0-9]+$'
@@ -4634,6 +4650,11 @@ BEGIN
     PERFORM settle_place_shapes(ARRAY[p_whole],
                                 CASE WHEN held = 'component' AND wanted <> 'component'
                                      THEN ARRAY[p_whole] ELSE '{}'::integer[] END);
+    -- A cast makes its whole a cast group, which claims its item (place_is_cast_group(),
+    -- ADR-0253), and the part triggers follow a first or a last cast on an insert or a delete only.
+    IF (held = 'copy') <> (wanted = 'copy') THEN
+      PERFORM refresh_place_identifiers_of(ARRAY[p_whole]);
+    END IF;
   END IF;
 END;
 $$ LANGUAGE plpgsql;
@@ -4688,7 +4709,11 @@ COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an out
 -- refreshes the site once, with its first part, and never again while it
 -- keeps one. A place whose shape stays none, a series a curator confirmed,
 -- becomes a serial object here; one whose shape the parts move to none or from
--- it is refreshed by trg_place_identifiers_place_change as well. Named to fire after
+-- it is refreshed by trg_place_identifiers_place_change as well. A place that
+-- takes its first cast, or loses its last, becomes a cast group or stops being
+-- one (place_is_cast_group, ADR-0253), and is refreshed the same way, whatever
+-- other parts it keeps; a part whose reason turns to copy or from it is
+-- followed by refresh_part_relation(). Named to fire after
 -- trg_place_leaves_part_*, whose write of whole_leaves refreshes the wholes'
 -- regions: a writer takes a place's region keys before the registry's, as the
 -- membership trigger after a part's record does.
@@ -4698,14 +4723,18 @@ DECLARE
   changed INTEGER[];
 BEGIN
   IF TG_OP = 'INSERT' THEN
-    -- A whole all of whose parts this statement wrote was none before it.
+    -- A whole all of whose parts, or all of whose casts, this statement wrote
+    -- had none before it.
     changed := ARRAY(SELECT DISTINCT n.whole_id FROM new_parts n
                       WHERE NOT EXISTS (SELECT 1 FROM experience_parts held
                                          WHERE held.whole_id = n.whole_id
-                                           AND held.id NOT IN (SELECT again.id FROM new_parts again)));
+                                           AND held.id NOT IN (SELECT again.id FROM new_parts again)
+                                           AND (n.reason <> 'copy' OR held.reason = 'copy')));
   END IF;
   IF TG_OP = 'DELETE' THEN
-    changed := ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o WHERE NOT place_is_whole(o.whole_id));
+    changed := ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o
+                      WHERE NOT place_is_whole(o.whole_id)
+                         OR (o.reason = 'copy' AND NOT place_is_cast_group(o.whole_id)));
   END IF;
   IF cardinality(changed) > 0 THEN
     PERFORM refresh_place_identifiers_of(changed);

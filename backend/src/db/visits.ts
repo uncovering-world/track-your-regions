@@ -118,7 +118,11 @@ export function listedWholeSql(place: string): string {
  * are its casts, parts of the reason `copy` (ADR-0225 decision 24, ADR-0232
  * decision 4). Every cast is the work, so a visit to any one is the work seen
  * and no "k of N" is shown (ADR-0206 decision 6): *Maman* in Bilbao is *Maman*
- * seen, never "1 of 4".
+ * seen, never "1 of 4". The same test as the schema's `place_is_cast_group()`,
+ * which the identifier registry asks (ADR-0253), spelled here because
+ * PostgreSQL does not inline a SQL function whose body holds a subquery: called
+ * per row it costs about twenty times the subquery, and the region list asks
+ * this of every row.
  */
 export function castGroupSql(place: string): string {
   return `EXISTS (SELECT 1 FROM experience_parts cg_p WHERE cg_p.whole_id = ${place} AND cg_p.reason = 'copy')`;
