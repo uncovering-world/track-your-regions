@@ -6,6 +6,19 @@ We target ASVS Level 2 (standard security for apps handling personal data).
 Level 1 requirements are mandatory. Level 2 requirements are expected.
 Level 3 requirements are tracked but optional for now.
 
+### The other standards adopted beside ASVS
+
+The product and its delivery are also held to these. The [standards register](standards-register.md) gives each one's verdict, edition, level and reason, and lists the candidates not adopted (#1058):
+
+- the OWASP Top 10 for LLM Applications 2026, for the product's model calls ([`llm-checklist.yaml`](llm-checklist.yaml));
+- the OWASP Top 10 for Agentic Applications 2026, for the agents that work on the repository ([`agentic-checklist.yaml`](agentic-checklist.yaml), ADR-0249);
+- the OWASP API Security Top 10 2023, for the REST API and the tile server (#3011);
+- the OWASP Top 10 CI/CD Security Risks, for the delivery pipeline (#3012);
+- the OWASP Docker Security Cheat Sheet, for every image the stack builds (#3013);
+- OWASP SCVS 1.0 Level 2, with a CycloneDX SBOM, for third-party components (#3014);
+- OWASP SAMM 2.0, for the development process (#3015);
+- OWASP MASVS 2.1, profile MAS-L1 with MASVS-PRIVACY, for the planned native apps (#1182).
+
 ## Application Profile
 
 - **Type**: Web application (travel/region tracking with user accounts)
