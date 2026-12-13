@@ -44444,6 +44444,56 @@
               "string",
               "null"
             ]
+          },
+          "period": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RegionPeriodEnd"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When it began; null where no beginning is said."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RegionPeriodEnd"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When it ended; null on a region that exists today."
+              }
+            },
+            "required": [
+              "from",
+              "until"
+            ],
+            "additionalProperties": false,
+            "description": "When the region existed. A dated trip outside it is refused."
+          },
+          "closed": {
+            "type": "boolean",
+            "description": "Closed as an entity, replaced by a change of country or power: kept with its visits, drawn on no map of today and counted nowhere."
+          },
+          "closingRecordedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the closing was recorded in the editor; null on an open region."
           }
         },
         "required": [
@@ -44461,7 +44511,10 @@
           "hasHullChildren",
           "tickable",
           "sourceUrl",
-          "regionMapUrl"
+          "regionMapUrl",
+          "period",
+          "closed",
+          "closingRecordedAt"
         ],
         "additionalProperties": false,
         "description": "A region of a world view: a named grouping of divisions, or of other regions."
@@ -45158,6 +45211,46 @@
         "additionalProperties": false,
         "description": "What rejecting, unrejecting, assigning, unassigning or removing an object in a region did: it is done."
       },
+      "RegionPeriodEnd": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day"
+        ],
+        "additionalProperties": false
+      },
       "RegionPreview": {
         "type": "object",
         "properties": {
@@ -45720,7 +45813,8 @@
             "type": "string",
             "enum": [
               "counted",
-              "somewhere"
+              "somewhere",
+              "closed"
             ],
             "description": "counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them)."
           },
@@ -52203,6 +52297,110 @@
           },
           "usesHull": {
             "type": "boolean"
+          },
+          "period": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When the region began; null where no beginning is said."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When it ended, which closes it as an entity (a change of country or power); null keeps it open, or opens it again."
+              }
+            },
+            "required": [
+              "from",
+              "until"
+            ],
+            "description": "When the region existed: sent whole, both ends, or not at all."
           }
         }
       },

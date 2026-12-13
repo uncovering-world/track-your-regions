@@ -49,6 +49,15 @@ export function unplaceableRegion(name: string): string {
   return `${name} holds no division and no outline yet. Choose a region that holds one.`;
 }
 
+/**
+ * Why a place cannot be placed by hand in a closed region (#2891): placement
+ * lists a hand placement on none (`place_named_regions()`), so the place
+ * would be in no region of today.
+ */
+export function closedRegion(name: string): string {
+  return `${name} is closed, so nothing can be put in it by hand. Choose a region of today.`;
+}
+
 /** Where a place stood in one region: how it was assigned there (`auto`, `manual` or none), and whether it was rejected. */
 interface RegionStanding {
   assignment: string | null;
@@ -206,10 +215,11 @@ export async function assignExperienceToRegion(
     // moves it, or this one finds the region gone. Read once held, it must
     // hold ground, a division or an outline: a hand placement on a region with
     // neither would list the place on no ground (ADR-0219 decision 7).
-    const held = await client.query<{ name: string; placeable: boolean }>(
-      'SELECT name, region_placeable(id) AS placeable FROM regions WHERE id = $1 FOR KEY SHARE', [regionId],
+    const held = await client.query<{ name: string; placeable: boolean; ended: boolean }>(
+      'SELECT name, region_placeable(id) AS placeable, ended FROM regions WHERE id = $1 FOR KEY SHARE', [regionId],
     );
     if (held.rows.length === 0) throw notFound('Region not found');
+    if (held.rows[0].ended) throw createError(closedRegion(held.rows[0].name), 409);
     if (!held.rows[0].placeable) throw createError(unplaceableRegion(held.rows[0].name), 409);
     const before = await standingIn(client, experienceId, regionId);
     // Insert manual assignment (or update to manual if auto already exists).

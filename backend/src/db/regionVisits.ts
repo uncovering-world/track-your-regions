@@ -60,17 +60,21 @@ export interface RegionVisitStateRow {
  * so a lighter tick on France is satisfied, and stays, once Provence is
  * counted (ADR-0219 decision 3). A view's own tree is ground in that view
  * (ADR-0225 decision 35); between views only bricks compare.
+ *
+ * A closed region is ground of nothing (ADR-0219 decision 6, #2891): a tick
+ * on Artsakh, here or in another view, paints and counts no region of today,
+ * and a place put on it by hand, still asked where it goes, stands nowhere.
  */
 const VISIT_GROUND_CTES = `
   ticks AS MATERIALIZED (
-    SELECT v.region_id, v.marked_at, v.notes, r.world_view_id = $2 AS here
+    SELECT v.region_id, v.marked_at, v.notes, r.world_view_id = $2 AS here, r.ended
       FROM user_visits v JOIN regions r ON r.id = v.region_id
      WHERE v.user_id = $1),
   tick_ground AS MATERIALIZED (
-    SELECT t.region_id FROM ticks t WHERE t.here
+    SELECT t.region_id FROM ticks t WHERE t.here AND NOT t.ended
     UNION
     SELECT c.cover
-      FROM (SELECT array_agg(t.region_id) AS ids FROM ticks t WHERE NOT t.here) elsewhere
+      FROM (SELECT array_agg(t.region_id) AS ids FROM ticks t WHERE NOT t.here AND NOT t.ended) elsewhere
      CROSS JOIN LATERAL covering_regions(elsewhere.ids, $2) c
      WHERE elsewhere.ids IS NOT NULL),
   place_ground AS MATERIALIZED (
@@ -83,7 +87,7 @@ const VISIT_GROUND_CTES = `
        UNION ALL
        SELECT er.region_id FROM experience_regions er
         WHERE er.experience_id = e.id AND er.assignment_type = 'manual') g
-      JOIN regions r ON r.id = g.region_id AND r.world_view_id = $2),
+      JOIN regions r ON r.id = g.region_id AND r.world_view_id = $2 AND NOT r.ended),
   up (region_id, ancestor) AS (
     SELECT x.region_id, x.region_id FROM (SELECT region_id FROM tick_ground UNION SELECT region_id FROM place_ground) x
     UNION
@@ -122,11 +126,14 @@ const REGION_VISIT_STATES_SQL = `
          t.marked_at, t.notes, t.region_id IS NOT NULL AS ticked
     FROM painted p LEFT JOIN ticks t ON t.region_id = p.region_id
    GROUP BY p.region_id, t.region_id, t.marked_at, t.notes
-   ORDER BY p.region_id`;
+  UNION ALL
+  SELECT t.region_id, 'closed', t.marked_at, t.notes, true FROM ticks t WHERE t.here AND t.ended
+   ORDER BY 1`;
 
 /**
  * How each region of the world view `worldViewId` reads visited for the
- * traveller `userId` (ADR-0219 decision 9): `counted` or `somewhere`, from
+ * traveller `userId` (ADR-0219 decision 9): `counted` or `somewhere`, or
+ * `closed` for a tick kept on a region of the view that no longer exists, from
  * their ticks on regions of any view and the places they ticked, read in one
  * statement and never stored (`REGION_VISIT_STATES_SQL`). A region the
  * traveller has not visited is not listed. The traveller's own data: the

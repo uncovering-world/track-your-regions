@@ -34,14 +34,19 @@ export const REGION_SELECT_SQL = `
     EXISTS (SELECT 1 FROM regions c WHERE c.parent_region_id = cg.id) AS has_subregions,
     EXISTS (SELECT 1 FROM regions c WHERE c.parent_region_id = cg.id AND c.uses_hull) AS has_hull_children,
     region_placeable(cg.id) AS tickable,
-    ris.source_url, ris.region_map_url
+    ris.source_url, ris.region_map_url,
+    cg.from_year, cg.from_month, cg.from_day, cg.ended, cg.until_year, cg.until_month, cg.until_day,
+    CASE WHEN cg.ended THEN (SELECT max(rc.decided_at) FROM region_changes rc
+                              WHERE rc.region_id = cg.id AND rc.act = 'closed') END AS closing_recorded_at
   FROM regions cg
   LEFT JOIN region_import_state ris ON ris.region_id = cg.id`;
 
 /** The import's two columns are null for every region no import brought (the LEFT JOIN). */
 export type RegionRow = Pick<
   RegionsRow, 'id' | 'world_view_id' | 'name' | 'description' | 'parent_region_id' | 'color' | 'is_custom_boundary' | 'uses_hull'
+  | 'from_year' | 'from_month' | 'from_day' | 'ended' | 'until_year' | 'until_month' | 'until_day'
 > & Pick<RegionImportStateRow, 'source_url' | 'region_map_url'> & {
+  closing_recorded_at: Date | null;
   focus_bbox: FocusBbox | null;
   anchor_point: AnchorPoint | null;
   has_subregions: boolean;
@@ -67,6 +72,12 @@ export function regionOf(row: RegionRow): Region {
     tickable: row.tickable,
     sourceUrl: row.source_url,
     regionMapUrl: row.region_map_url,
+    period: {
+      from: row.from_year === null ? null : { year: row.from_year, month: row.from_month, day: row.from_day },
+      until: row.until_year === null ? null : { year: row.until_year, month: row.until_month, day: row.until_day },
+    },
+    closed: row.ended,
+    closingRecordedAt: row.closing_recorded_at?.toISOString() ?? null,
   };
 }
 

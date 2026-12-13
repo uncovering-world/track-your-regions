@@ -180,6 +180,23 @@ const REGION_WRITE_RULES = [
 ];
 
 /**
+ * A region's period and whether it is closed (#2891, ADR-0219 decision 6):
+ * written by `setRegionPeriod` in `src/db/regionWriter.ts` alone, since a
+ * closing records its change and places again what the region held. Every
+ * other writer of `regions`, the geometry computations among them, writes
+ * none of these columns.
+ */
+const REGION_PERIOD_WRITE = 'a region\'s period and its closing are written by setRegionPeriod only (#2891): call it from '
+  + 'src/db/regionWriter.ts, which records the change and places the region\'s places again.';
+const REGION_PERIOD_COLUMNS = '(ended|(from|until)_(year|month|day|span|circa|property|statement)|from_first|until_last)';
+const REGION_PERIOD_WRITE_TEXT = `/(\\bUPDATE\\s+regions(?!\\w)[^;]*\\b${REGION_PERIOD_COLUMNS}\\s*=|`
+  + `\\bINSERT\\s+INTO\\s+regions\\s*\\([^)]*\\b${REGION_PERIOD_COLUMNS}\\b)/i`;
+const REGION_PERIOD_WRITE_RULES = [
+  { selector: `TemplateElement[value.raw=${REGION_PERIOD_WRITE_TEXT}]`, message: REGION_PERIOD_WRITE },
+  { selector: `Literal[value=${REGION_PERIOD_WRITE_TEXT}]`, message: REGION_PERIOD_WRITE },
+];
+
+/**
  * The curation gate's tables, on the same closed lists (ADR-0077 decision 4,
  * #1148): the answers a curator gives a run's proposals, the run's own record
  * of what it proposed, and the membership that says whether a place is in a
@@ -614,7 +631,7 @@ const ERROR_TEXT_RULES = ANSWER_CONTEXTS.flatMap(context => [
  */
 const SOURCE_RULE_FAMILIES = [
   TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
-  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
+  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES, REGION_PERIOD_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, SERIES_QUESTION_WRITE_RULES, BORDER_ANSWER_WRITE_RULES, BORDER_LEAVES_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
@@ -628,7 +645,7 @@ const SOURCE_RULE_FAMILIES = [
 
 /** Every family that closes a table's list of writers, for the seed, which writes them all. */
 const TABLE_WRITE_FAMILIES = [
-  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
+  EXPERIENCE_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES, REGION_PERIOD_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
   PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, SERIES_QUESTION_WRITE_RULES, BORDER_ANSWER_WRITE_RULES, BORDER_LEAVES_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
@@ -824,10 +841,16 @@ export default [
       'no-restricted-syntax': restrictedSyntaxWithout(WORK_WRITE_RULES),
     },
   },
-  // The modules that write `regions` (ADR-0069, #1073), the same way.
+  // The modules that write `regions` (ADR-0069, #1073), the same way; the
+  // writer alone writes a region's period (#2891).
+  {
+    files: ['src/db/regionWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(REGION_WRITE_RULES, REGION_PERIOD_WRITE_RULES),
+    },
+  },
   {
     files: [
-      'src/db/regionWriter.ts',
       'src/controllers/worldView/geometryCompute.ts',
       'src/controllers/worldView/geometryComputeSSE.ts',
       'src/controllers/worldView/geometryComputeSingle.ts',

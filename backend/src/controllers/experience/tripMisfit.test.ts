@@ -90,4 +90,20 @@ describe('why a date does not fit (#2653)', () => {
       .toBe('Pergamon Museum closes on 1 January 2027 and reopens on 31 January 2027.');
     expect(closed({ year: null }, true, day(2027, 1, 1), true)).toBe('Pergamon Museum closes on 1 January 2027.');
   });
+
+  it('words a region from its period alone, and asks again (#2891)', () => {
+    const southSudan = facts({ cause: 'region', place: 'South Sudan', begins: { from: day(2011, 7, 9), ahead: false } });
+    expect(refusalOf({ refused: southSudan, tick: false }).body)
+      .toEqual({ error: 'South Sudan has existed since 9 July 2011. When were you there?' });
+    expect(noLongerFitsWords(southSudan)).toBe('South Sudan has existed since 9 July 2011. Change the date or remove this trip.');
+    const artsakh = facts({ cause: 'region', place: 'Artsakh', ended: { until: day(2024, 1, 1), ending: null } });
+    expect(refusalOf({ refused: artsakh, tick: false }).body)
+      .toEqual({ error: 'Artsakh existed until 1 January 2024. When were you there?' });
+    expect(misfitWords(facts({ cause: 'region', place: 'Estonian SSR', ended: { until: day(1991, 8), ending: null } })))
+      .toBe('Estonian SSR existed until August 1991.');
+    expect(refusedTick(facts({ cause: 'region', place: 'Kingdom of Sardinia', ended: { until: day(1861, 3, 17), ending: null } })).body)
+      .toEqual({ error: 'Kingdom of Sardinia existed until 17 March 1861. No visit can be recorded before 1900.' });
+    expect(misfitWords(facts({ cause: 'region', place: 'A new province', begins: { from: day(2027, 1, 1), ahead: true } })))
+      .toBe('A new province does not exist yet. It begins on 1 January 2027.');
+  });
 });

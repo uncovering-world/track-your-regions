@@ -1,13 +1,16 @@
 /**
  * What a traveller reads when a date does not fit what stood then (#2653,
- * ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44): a trip refused, a
- * tick refused, and a trip whose place's dates changed after it was written.
+ * #2891, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44): a trip
+ * refused, a tick refused, and a trip whose place's or region's dates changed
+ * after it was written.
  * Whether it fits is `trip_misfit()`'s (`tripMisfitSql`, `db/visits.ts`);
  * this module only words the facts that read gives (`misfitFactsSql`), so
  * the web app shows the sentence as it stands and decides nothing.
  *
  * Nelson's Pillar, a trip of 1970: "Nelson's Pillar was destroyed on 8 March
- * 1966. When were you there?". Written in English, a date to its precision.
+ * 1966. When were you there?". South Sudan, a trip of 2005: "South Sudan has
+ * existed since 9 July 2011. When were you there?". Written in English, a
+ * date to its precision.
  */
 
 import { readsAbout, spanWords, yearWords } from '@tyr/shared/dateWords';
@@ -108,8 +111,22 @@ function closedWords(facts: MisfitFacts): string {
     : `${venue} has been closed since ${from}.`;
 }
 
+/**
+ * Why the region did not exist on the trip's days, from its period alone,
+ * since a region's period says when and not how (#2891): "South Sudan has
+ * existed since 9 July 2011.", "Artsakh existed until 1 January 2024."
+ */
+function regionWords(facts: MisfitFacts): string {
+  const { place: region, ended, begins } = facts;
+  if (ended) return `${region} existed until ${bareWords(ended.until)}.`;
+  if (begins?.ahead) return `${region} does not exist yet. It begins ${whenWords(begins.from)}.`;
+  if (begins) return `${region} has existed since ${bareWords(begins.from)}.`;
+  return `${region} did not exist then.`;
+}
+
 /** Why a trip, or a tick, does not fit what stood then: one or two sentences, with no question. */
 export function misfitWords(facts: MisfitFacts): string {
+  if (facts.cause === 'region') return regionWords(facts);
   if (facts.cause === 'link') return linkWords(facts);
   if (facts.cause === 'closed') return closedWords(facts);
   return placeWords(facts);
@@ -145,7 +162,7 @@ export function refusedTick(facts: MisfitFacts): Refusal {
   });
 }
 
-/** A trip whose place's dates changed after it was written (ADR-0225 decision 41): flagged on its line, never deleted. */
+/** A trip whose place's or region's dates changed after it was written (ADR-0225 decision 41): flagged on its line, never deleted. */
 export function noLongerFitsWords(facts: MisfitFacts): string {
   return `${misfitWords(facts)} Change the date or remove this trip.`;
 }

@@ -89,7 +89,6 @@ import {
   createWorldViewBodySchema,
   updateWorldViewBodySchema,
   createRegionBodySchema,
-  updateRegionBodySchema,
   deleteRegionQuerySchema,
   regionSearchQuerySchema,
   addDivisionsToRegionBodySchema,
@@ -108,6 +107,7 @@ import {
   regionImageOverlayBodySchema,
   regionSubdivisionGroupsBodySchema,
 } from '../types/index.js';
+import { updateRegionBodySchema } from '../types/regionUpdateBody.js';
 
 export const worldViewRoutes = [
   // ===========================================================================

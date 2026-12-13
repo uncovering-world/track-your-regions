@@ -132,7 +132,7 @@ const place = (id: number, regionId: number) => assignExperienceToRegion({
 
 /** The World View Editor's move of a region under another parent. */
 const reparent = (regionId: number, parentRegionId: number | null) => updateRegion({
-  params: { regionId }, body: { parentRegionId },
+  params: { regionId }, body: { parentRegionId }, caller,
 });
 
 /** How much of each brick of `region` the region `holder` holds: 1 where whole. */

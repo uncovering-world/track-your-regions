@@ -21,9 +21,9 @@ import { pool, rollbackQuietly } from './index.js';
 import { badRequest, notFound } from '../middleware/errorHandler.js';
 import { RESTORE_LIMITS, TOO_MANY_TRIPS, TOO_MUCH_TO_UNDO, TRIPS_PER_VISIT } from '../types/trips.js';
 import {
-  VISIT_COLUMNS, misfitFactsSql, ownTripAtWriteSql, ownVisitsAtWriteSql, placeAtWriteSql, seenAtLinkSql, tickableSql,
-  tickMisfitFactsSql, tripDaysOf, tripOrderSql, visitOfRow, visitTargetSql, type MisfitFacts, type TripDate,
-  type VisitOf,
+  VISIT_COLUMNS, misfitFactsSql, ownTripAtWriteSql, ownVisitsAtWriteSql, placeAtWriteSql, regionTickableSql,
+  regionTickMisfitFactsSql, seenAtLinkSql, tickableSql, tickMisfitFactsSql, tripDaysOf, tripOrderSql, visitOfRow,
+  visitTargetSql, type MisfitFacts, type TripDate, type VisitOf,
 } from './visits.js';
 
 /** The three referent columns of a visit, as a statement returns them. */
@@ -147,30 +147,42 @@ export async function tickWork(
  * given (ADR-0219 decision 3): only on a region with ground to read the tick
  * from (`visitTargetSql`), held by a key-share lock so a delete waits. Answers
  * `found` false for no such region, `placeable` false for a region with
- * neither a division nor an outline, and otherwise the visit. A tick on a
- * region a moved tick was offered answers it: that tick stays where it is,
- * asked no more (ADR-0219 decision 6).
+ * neither a division nor an outline, `untickable` with why for a new tick on
+ * a region that did not exist since 1900 (`regionTickableSql`, ADR-0225
+ * decisions 41 and 44), and otherwise the visit. A closed region takes a tick:
+ * Artsakh, ended on 1 January 2024, was there to be visited (#2891). A tick
+ * on a region a moved tick was offered answers it: that tick stays where it
+ * is, asked no more (ADR-0219 decision 6).
  */
 export async function tickRegion(user: number, region: number, notes: string | null): Promise<{
-  found: boolean; placeable: boolean; marked_at: Date | null; notes: string | null; inserted: boolean | null;
+  found: boolean; placeable: boolean; untickable: MisfitFacts | null;
+  marked_at: Date | null; notes: string | null; inserted: boolean | null;
 }> {
   const result = await pool.query<{
-    found: boolean; placeable: boolean; marked_at: Date | null; notes: string | null; inserted: boolean | null;
+    found: boolean; placeable: boolean; untickable: MisfitFacts | null;
+    marked_at: Date | null; notes: string | null; inserted: boolean | null;
   }>(`
     WITH region AS (SELECT r.id FROM regions r WHERE r.id = $2 FOR KEY SHARE OF r),
     target AS (${visitTargetSql('region', '$2')}),
+    fit AS (
+      SELECT target.id,
+             CASE WHEN NOT EXISTS (SELECT 1 FROM user_visits had WHERE had.user_id = $1 AND had.region_id = target.id)
+                   AND NOT (${regionTickableSql('target.id')}) THEN ${regionTickMisfitFactsSql('target.id')} END AS untickable
+        FROM target),
     visit AS (
       INSERT INTO user_visits (user_id, region_id, notes, marked_at)
-      SELECT $1, target.id, $3, NOW() FROM target
+      SELECT $1, fit.id, $3, NOW() FROM fit WHERE fit.untickable IS NULL
       ON CONFLICT ${oneVisitSql('region')} DO UPDATE SET
         marked_at = NOW(), notes = COALESCE($3, user_visits.notes)
       RETURNING marked_at, notes, (xmax = 0) AS inserted),
     answered AS (
       UPDATE user_visits asked
          SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL
-        FROM target
-       WHERE asked.user_id = $1 AND asked.region_id <> target.id AND target.id = ANY(asked.offered_region_ids))
-    SELECT EXISTS (SELECT 1 FROM region) AS found, EXISTS (SELECT 1 FROM target) AS placeable, visit.*
+        FROM fit
+       WHERE fit.untickable IS NULL
+         AND asked.user_id = $1 AND asked.region_id <> fit.id AND fit.id = ANY(asked.offered_region_ids))
+    SELECT EXISTS (SELECT 1 FROM region) AS found, EXISTS (SELECT 1 FROM target) AS placeable,
+           (SELECT fit.untickable FROM fit) AS untickable, visit.*
       FROM (SELECT 1) one LEFT JOIN visit ON true
   `, [user, region, notes]);
   return result.rows[0];
@@ -370,6 +382,7 @@ export async function addTrip(
 ): Promise<{ trip: TripRow } | Refused> {
   const days = tripDaysOf(date);
   const link = visitOf.of === 'work' ? seenAtLinkSql('$2', '$9::int') : 'NULL';
+  const region = visitOf.of === 'region' ? '$2::int' : 'NULL';
   const visit = visitOf.of === 'place'
     ? `pl AS (${visitTargetSql('place', '$2')}),
     fit AS (
@@ -384,7 +397,8 @@ export async function addTrip(
       RETURNING id)`
     : `wanted AS (SELECT '${visitOf.of}'::text AS referent, $2::int AS id),
     held AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id')}),
-    fit AS (SELECT held.id, ${misfitFactsSql('NULL', link, '$7', '$8')} AS misfit, NULL::json AS untickable FROM held),
+    fit AS (SELECT held.id, ${misfitFactsSql('NULL', link, '$7', '$8', region)} AS misfit,
+                   NULL::json AS untickable FROM held),
     visit AS (SELECT fit.id FROM fit WHERE fit.misfit IS NULL)`;
   const result = await pool.query<Omit<TripRow, 'id'> & {
     found: boolean; id: number | null; misfit: MisfitFacts | null; untickable: MisfitFacts | null;
@@ -442,7 +456,7 @@ export async function addTrips(user: number, targets: TripTarget[], date: TripDa
        ORDER BY w.referent, w.id, w.venue_id NULLS LAST),
     v AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id, ov.experience_id, ov.treasure_id, ov.region_id, wanted.venue_id')}),
     fit AS (
-      SELECT vl.*, ${misfitFactsSql('vl.experience_id', 'vl.link', '$7', '$8')} AS misfit
+      SELECT vl.*, ${misfitFactsSql('vl.experience_id', 'vl.link', '$7', '$8', 'vl.region_id')} AS misfit
         FROM (SELECT v.*, CASE WHEN v.treasure_id IS NOT NULL THEN ${seenAtLinkSql('v.treasure_id', 'v.venue_id')} END AS link
                 FROM v
                -- A visit that holds its last trip takes none, so it refuses none of the others either.
@@ -488,7 +502,7 @@ export async function changeTrips(user: number, moves: TripMove[]): Promise<Date
     moving AS (
       SELECT own.*, d.year AS to_year, d.month AS to_month, d.day AS to_day, d.first_day, d.last_day,
              d.guarded, d.from_year, d.from_month, d.from_day,
-             ${misfitFactsSql('own.experience_id', 'own.at_link_id', 'd.first_day', 'd.last_day')} AS misfit
+             ${misfitFactsSql('own.experience_id', 'own.at_link_id', 'd.first_day', 'd.last_day', 'own.region_id')} AS misfit
         FROM own
         JOIN jsonb_to_recordset($3::jsonb)
                AS d(id int, year int, month int, day int, first_day int, last_day int,
@@ -522,7 +536,7 @@ export async function changeTrip(
   const days = tripDaysOf(date);
   const result = await pool.query<Partial<TripRow & ReferentRow> & { misfit: MisfitFacts | null }>(`
     WITH own AS (${ownTripAtWriteSql('$1', '$2', 'ot.id, ot.at_link_id, ov.experience_id, ov.treasure_id, ov.region_id')}),
-    fit AS (SELECT own.*, ${misfitFactsSql('own.experience_id', 'own.at_link_id', '$6', '$7')} AS misfit FROM own),
+    fit AS (SELECT own.*, ${misfitFactsSql('own.experience_id', 'own.at_link_id', '$6', '$7', 'own.region_id')} AS misfit FROM own),
     changed AS (
       UPDATE user_visit_trips t SET year = $3, month = $4, day = $5, first_day = $6, last_day = $7
         FROM fit
@@ -572,7 +586,7 @@ export async function restoreTrip(
   const link = visitOf.of === 'work' ? seenAtLinkSql('$2', '$9::int') : 'NULL';
   const result = await pool.query<Omit<TripRow, 'id'> & { found: boolean; id: number | null; misfit: MisfitFacts | null }>(`
     WITH wanted AS (SELECT '${visitOf.of}'::text AS referent, $2::int AS id),
-    held AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id, ov.experience_id')}),
+    held AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id, ov.experience_id, ov.region_id')}),
     trip AS (
       INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, at_link_id)
       SELECT held.id, $3, $4, $5, $7, $8, ${link}
@@ -580,7 +594,7 @@ export async function restoreTrip(
        WHERE (SELECT count(*) FROM user_visit_trips held_trip WHERE held_trip.visit_id = held.id) < $6
       RETURNING id, visit_id, at_link_id, year, month, day, first_day, last_day, created_at)
     SELECT EXISTS (SELECT 1 FROM held) AS found, trip.id, trip.year, trip.month, trip.day, trip.created_at,
-           ${misfitFactsSql('held.experience_id', 'trip.at_link_id', 'trip.first_day', 'trip.last_day')} AS misfit
+           ${misfitFactsSql('held.experience_id', 'trip.at_link_id', 'trip.first_day', 'trip.last_day', 'held.region_id')} AS misfit
       FROM (SELECT 1) one LEFT JOIN trip ON true LEFT JOIN held ON held.id = trip.visit_id
   `, [user, visitOf.id, date.year, date.month, date.day, TRIPS_PER_VISIT, days.first_day, days.last_day,
      ...(visitOf.of === 'work' ? [venue] : [])]);

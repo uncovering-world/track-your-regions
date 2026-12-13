@@ -10,15 +10,16 @@ import type { RegionsRow } from '../../db/schema.generated.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import {
   deleteRegions, inRegionTransaction, insertDrawnRegion, insertRegion, invalidateRegionGeometry,
-  lockRegion, lockSubtree, moveChildRegions, relistAfterReparent, retireRegions, type RegionTx, updateRegionFields,
+  lockRegion, lockSubtree, moveChildRegions, relistAfterReparent, retireRegions, setRegionPeriod, type RegionTx,
+  updateRegionFields,
 } from '../../db/regionWriter.js';
 import { moveMembersToRegion } from './helpers.js';
 import { REGION_SELECT_SQL, regionOf, regionSearchResultOf, type RegionRow, type RegionSearchRow } from './regionAnswerRows.js';
 import { runRegionSearch } from './regionSearchSql.js';
 import type {
-  createRegionBodySchema, deleteRegionQuerySchema, regionIdParamSchema, regionSearchQuerySchema,
-  updateRegionBodySchema, worldViewIdParamSchema,
+  createRegionBodySchema, deleteRegionQuerySchema, regionIdParamSchema, regionSearchQuerySchema, worldViewIdParamSchema,
 } from '../../types/index.js';
+import type { updateRegionBodySchema } from '../../types/regionUpdateBody.js';
 
 type WorldViewParams = z.output<typeof worldViewIdParamSchema>;
 type RegionParams = z.output<typeof regionIdParamSchema>;
@@ -198,12 +199,13 @@ async function moveDivisionMembershipsForParentChange(
 }
 
 /**
- * Update a region
+ * Update a region: its fields, its parent, and its period, an end of which
+ * closes it as an entity (`setRegionPeriod`, #2891).
  */
 export async function updateRegion(
-  { params: { regionId }, body }: { params: RegionParams; body: UpdateRegionBody },
+  { params: { regionId }, body, caller }: { params: RegionParams; body: UpdateRegionBody; caller: Express.User },
 ): Promise<Region> {
-  const { name, description, parentRegionId: newParentId, color, usesHull } = body;
+  const { name, description, parentRegionId: newParentId, color, usesHull, period } = body;
 
   // One transaction, the region locked first (#689): what the reparent
   // compares against is what it will write over, and the move lands with the
@@ -239,6 +241,9 @@ export async function updateRegion(
       if (oldParentId) await invalidateRegionGeometry(tx, oldParentId);
       if (newParentId) await invalidateRegionGeometry(tx, newParentId);
     }
+
+    // Last, so a closing places again on the tree this edit leaves (#2891).
+    if (period) await setRegionPeriod(tx, regionId, period, caller.id);
   });
 
   return readRegion(regionId);

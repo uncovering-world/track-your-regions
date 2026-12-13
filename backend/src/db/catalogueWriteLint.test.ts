@@ -2,8 +2,8 @@
  * The lint rules that hold the catalogue's reads and writes to their one
  * spelling (#791, ADR-0069): a reader predicate is composed from
  * `db/readerPredicates.ts` or `db/membership.ts`, and `experiences`,
- * a venue's works, `regions` and a place's periods are
- * written only by their writer modules.
+ * a venue's works, `regions` and a place's periods are written only by
+ * their writer modules, a region's period by its one writer (#2891).
  *
  * Asserted against the repo's own `eslint.config.mjs`, as
  * `api/routeRegistryLint.test.ts` asserts its rule, and in both directions: the code
@@ -30,6 +30,7 @@ const PREDICATE = /reader predicate is composed/;
 const WRITE = /^experiences is written by its writer modules only/;
 const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_placements are written by their writer modules only/;
 const REGION_WRITE = /^regions is written by its writer modules only/;
+const REGION_PERIOD_WRITE = /^a region's period and its closing are written by setRegionPeriod only/;
 const PERIOD_WRITE = /^place_periods, record_periods and record_period_questions are written by their writer module only/;
 const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
 const SUBJECT_WRITE = /^experience_subject_lines and experience_subjects are written by their writer module only/;
@@ -130,6 +131,23 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO regions (name) VALUES ($1)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a region write stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => REGION_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a closing in a geometry computation', 'export const q = `UPDATE regions SET geom = $2, ended = true WHERE id = $1`;\n', 'src/controllers/worldView/geometryCompute.ts'],
+    ['a period in the hull generator', "export const q = 'UPDATE regions SET until_year = $2 WHERE id = $1';\n", 'src/services/hull/generator.ts'],
+    ['a beginning in a controller', 'export const q = `update regions r set from_first = $2 where r.id = $1`;\n', 'src/controllers/worldView/lint-fixture.ts'],
+    ['an insert of a closed region', 'export const q = `INSERT INTO regions (name, ended, until_year) VALUES ($1, true, 2024)`;\n', 'src/controllers/worldView/geometryComputeSSE.ts'],
+  ])('refuses a region\'s period written outside setRegionPeriod (#2891): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => REGION_PERIOD_WRITE.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['the writer module', 'export const q = `UPDATE regions SET ended = $2::int IS NOT NULL, until_year = $2 WHERE id = $1`;\n', 'src/db/regionWriter.ts'],
+    ['a geometry computation that reads a closing', 'export const q = `UPDATE regions SET geom = $2 WHERE id = $1 AND NOT ended`;\n', 'src/controllers/worldView/geometryCompute.ts'],
+    ['a read of the period', 'export const q = `SELECT ended, until_year FROM regions WHERE id = $1`;\n', 'src/controllers/lint-fixture.ts'],
+  ])('lets a region\'s period be written by its writer, or read: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => REGION_PERIOD_WRITE.test(m))).toBe(false);
   });
 
   it.each([

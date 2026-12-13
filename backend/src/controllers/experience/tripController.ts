@@ -71,7 +71,7 @@ async function tripsOn(caller: Express.User, visitOf: VisitOf): Promise<VisitTri
     SELECT EXISTS (SELECT 1 FROM ${ownVisitSql(visitOf.of)}) AS visited,
            COALESCE((SELECT json_agg(json_build_object('id', tr.id, 'year', tr.year, 'month', tr.month,
                                                        'day', tr.day, 'created_at', tr.created_at,
-                                                       'misfit', ${misfitFactsSql('tv.experience_id', 'tr.at_link_id', 'tr.first_day', 'tr.last_day')})
+                                                       'misfit', ${misfitFactsSql('tv.experience_id', 'tr.at_link_id', 'tr.first_day', 'tr.last_day', 'tv.region_id')})
                                      ORDER BY ${tripOrderSql('tr')})
                        FROM user_visit_trips tr JOIN user_visits tv ON tv.id = tr.visit_id
                       WHERE tr.visit_id IN (SELECT lv.id FROM ${ownVisitSql(visitOf.of)})), '[]'::json) AS trips

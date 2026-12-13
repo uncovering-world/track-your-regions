@@ -14,6 +14,14 @@
 import { z } from 'zod/v4';
 import { AnchorPoint, FocusBbox, MultiPolygon } from './experiences.js';
 
+/** One end of a region's period, to the precision it was given: a year, and a month and a day where known. */
+export const RegionPeriodEnd = z.strictObject({
+  year: z.number().int(),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+});
+export type RegionPeriodEnd = z.infer<typeof RegionPeriodEnd>;
+
 export const Region = z.strictObject({
   id: z.number().int(),
   worldViewId: z.number().int(),
@@ -32,6 +40,15 @@ export const Region = z.strictObject({
   ),
   sourceUrl: z.string().nullable().describe('The page the region was imported from, where it was imported.'),
   regionMapUrl: z.string().nullable().describe('The map image that import read, where it read one.'),
+  period: z.strictObject({
+    from: RegionPeriodEnd.nullable().describe('When it began; null where no beginning is said.'),
+    until: RegionPeriodEnd.nullable().describe('When it ended; null on a region that exists today.'),
+  }).describe('When the region existed. A dated trip outside it is refused.'),
+  closed: z.boolean().describe(
+    'Closed as an entity, replaced by a change of country or power: kept with its visits, drawn on no map of today and counted nowhere.',
+  ),
+  closingRecordedAt: z.iso.datetime({ offset: true }).nullable()
+    .describe('When the closing was recorded in the editor; null on an open region.'),
 }).describe('A region of a world view: a named grouping of divisions, or of other regions.');
 export type Region = z.infer<typeof Region>;
 
