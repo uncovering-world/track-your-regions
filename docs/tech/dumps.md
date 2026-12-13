@@ -1615,7 +1615,7 @@ is also read on a cut of the dump itself (#2077): the file as the host wrote
 it, with only the rows of a few named places kept, committed under
 `backend/src/services/dumps/cuts/` with the rows the build must write
 (`<builder>.expected.json`) and the source and licence of each cut
-(`cuts/README.md`). The real reader reads the cut, gzip and checksum included,
+(`cuts/README.md`). The real reader reads the cut, its compression and checksum included,
 from a copy in a temporary directory (`held` in `ReadOptions`), since a read
 that fails deletes its copy; only what the host would be asked, such as an
 edition's run status, is stood in. The check runs in the database lane with
@@ -1631,7 +1631,10 @@ or hold one of its `holds` (an item or a title between its commas), plain text
 and never a pattern. Wikidata's entities dump is one JSON array, an entity a
 line, and a cut of it names its `items`: it keeps the array's brackets and the
 lines of those entities, the last of them without its comma, as the dump's own
-last line is written. The same copy always cuts the same bytes, and a cut changes
+last line is written. A month of page views has no statements: every line is a
+row, and a cut keeps those that start with an edition and a title it names
+(`en.wikipedia Cologne_Cathedral` and the space after it, so a longer title is not kept). A cut is compressed as its dump is, gzip
+or bzip2 through `/usr/bin/bzip2`, as the reader reads it. The same copy always cuts the same bytes, and a cut changes
 only when the manifest changes and `cutDump.ts` is run again on the copies in
 `DUMPS_DIR`.
 
@@ -1640,6 +1643,7 @@ only when the manifest changes and `cutDump.ts` is run again on the copies in
 | The items Wikivoyage uses (`buildUsage`) | English and German Wikivoyage's `wbc_entity_usage` and `page` of 2026-12-01; Spanish Wikivoyage's two tables, with no row, for every other edition | the Roman Baths, used by English and German Wikivoyage's Bath, and the Arles Amphitheatre, used by English Wikivoyage's Arles and by no German article |
 | The local Wikidata subset (`buildSubset`) | Wikidata's entities dump of 2026-12-07: four places, the classes they are an instance of, and the five properties whose datatypes the build reads | the Ancient City of Aleppo, Cologne Cathedral, the Roman Baths and the Arles Amphitheatre: their coordinates, World Heritage ids (Cologne's 292 and its 292bis extension), countries, labels and articles; every entity of the cut is kept, so no term is spooled |
 | Wikipedia's redirects (`buildRedirects`) | English and German Wikipedia's `redirect` and `page` of 2026-12-01, the editions a year of readership counts | Wanderer above the Sea of Fog, with nine English redirects (*Wanderer above the Sea of Fog*, one capital apart, among them) and two German |
+| Readership (`buildReadership`) | Wikimedia's user page views of November 2026: the lines of the English and German articles of the Wikidata cut's four places, and of six redirects to them; the eleven months before stand recorded as kept | Cologne Cathedral, 46,614 English views that month, 51 of them through *Kölner Dom* and 58 through *Cologne cathedral*; the German articles of Arles and Aleppo, under the daily floor, keep their month and no daily series |
 
 A cut checks the builder's code on the format as it was cut. Whether a source
 has changed its format since is not what a cut can tell.
