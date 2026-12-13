@@ -291,7 +291,7 @@ export async function serialRefusal(
   }
   return {
     status: 409, code: 'makes-whole',
-    error: `Its first part makes ${state.whole_name} a place shown only by its parts. It is then never merged, and its `
+    error: `This part makes ${state.whole_name} a place shown only by its parts. It is then never merged, and its `
       + 'Wikidata item no longer finds it.',
   };
 }

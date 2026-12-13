@@ -175,7 +175,7 @@ describe("a record's default shape at the 1 km rule (ADR-0218)", () => {
   });
 });
 
-describe('a World Heritage site whose last listed component leaves (ADR-0246 decision 3, #2847)', () => {
+describe('a World Heritage site whose last listed component leaves (ADR-0246 decision 3, ADR-0255, #2847)', () => {
   const SITE = 923500;
   const OTHER_SITE = 923501;
   const COMPONENT = 923502;
@@ -253,7 +253,7 @@ describe('a World Heritage site whose last listed component leaves (ADR-0246 dec
     expect(await groundOf(SITE)).toMatchObject({ shape: 'none', location: null, pin: null });
   });
 
-  it('leaves a whole of no list none when a curator takes the part that lay apart away', async () => {
+  it('makes a whole of no list an area again when a curator takes the part that lay apart away (ADR-0255)', async () => {
     // A memorial complex whose two parts, claimed by Wikidata statements, lie 1.5 km apart.
     const COMPLEX = 923505;
     await place(COMPLEX, 'A memorial complex (fixture)', 'Monuments & memorials', null, [CENTRE.lon, CENTRE.lat]);
@@ -264,9 +264,12 @@ describe('a World Heritage site whose last listed component leaves (ADR-0246 dec
       [COMPLEX, [923506, 923507]],
     );
     expect(await groundOf(COMPLEX)).toMatchObject({ shape: 'none', location: null, pin: null });
-    // The near part alone stands within a walk, and a whole already none keeps that shape.
+    // The near part alone stands within a walk: the shape follows what the whole holds now, an
+    // area at the point its record reports, never the none it held.
     await pool.query('DELETE FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [COMPLEX, 923507]);
-    expect(await groundOf(COMPLEX)).toMatchObject({ shape: 'none', location: null, pin: null });
+    const ground = await groundOf(COMPLEX);
+    expect(ground).toMatchObject({ shape: 'area', location: `POINT(${CENTRE.lon} ${CENTRE.lat})` });
+    expect(ground.pin).toBe(ground.location);
   });
 });
 
@@ -468,7 +471,8 @@ describe('a serial object holds no ground of its own (ADR-0242)', () => {
                             FROM experiences WHERE id BETWEEN ${WHOLE + 1} AND ${WHOLE + 99})`;
 
   it('is drawn by its parts alone, with no zoom, pin or frame, whatever outline a source still gives it', async () => {
-    expect(await shapeOf([[0, 0], [3000, 0], [3000, 90]])).toBe('none');
+    // The list's components, as the six estates are the Berlin Modernism Housing Estates' own.
+    expect(await shapeOf([[0, 0], [3000, 0], [3000, 90]], 'component')).toBe('none');
     await onTheList(WHOLE);
     await view(WHOLE, 'outline', roundTheParts);
 

@@ -438,7 +438,7 @@ describe("a whole's shape and point follow its parts (ADR-0210)", () => {
                 ($2, $3, ${CURATOR_SOURCE_ID}, 'curator-1-99963', 'admitted')`,
         [north, south, karnak.part_id],
       );
-      // Shaped by its first part, a container; dispersed, as the check whole-shape-drift asks of parts 2 km apart.
+      // None, as its parts 2 km apart make it (ADR-0255), whatever shape it held before they came.
       await pool.query(`UPDATE experiences SET shape = 'none', location = NULL WHERE id = $1`, [karnak.part_id]);
 
       await writeComponentLines(THEBES, [KARNAK, LUXOR], run);

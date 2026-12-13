@@ -14,14 +14,14 @@ import { bodyRowIdSchema } from './rowId.js';
 /**
  * A curator's word that a place is a part of the whole `:id` (#2118), from
  * either place's card: the place, the curator's words, and whether the
- * curator was told that the whole's first part makes it a place made of
+ * curator was told that the part makes the whole a place made of
  * parts.
  */
 export const partWordBodySchema = z.object({
   partId: bodyRowIdSchema,
   note: z.string().max(1000).optional(),
   makesWhole: z.boolean().optional()
-    .describe('The curator was told that this first part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item.'),
+    .describe('The curator was told that this part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item.'),
 });
 
 /**

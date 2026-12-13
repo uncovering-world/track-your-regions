@@ -27,18 +27,18 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
 }
 
-/** A place with its kind record from `source` (by name), offered. */
+/** A place with its kind record from `source` (by name), offered, the record reporting its point. */
 async function place(id: number, name: string, source: string, lon: number, lat: number): Promise<void> {
   await pool.query(
     'INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))',
     [id, name, lon, lat],
   );
   await pool.query(
-    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
      SELECT $1::int, s.kind_id, s.id, CASE WHEN s.id_scheme = 'whc-site' THEN $1::int::text ELSE 'Q' || $1::int END,
-            'auto', NOW()
+            'auto', NOW(), ST_SetSRID(ST_MakePoint($3, $4), 4326)
        FROM experience_sources s WHERE s.name = $2`,
-    [id, source],
+    [id, source, lon, lat],
   );
 }
 

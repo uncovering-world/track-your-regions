@@ -202,8 +202,47 @@ $$;
 -- One default_shape(): CREATE OR REPLACE with other arguments would leave a second beside it.
 DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
 
--- Class (b): the shape place_ground() keeps (ADR-0218 decision 3, ADR-0232 decision 1, ADR-0239), in
--- this order. A place with components and a World Heritage record is none, whatever a curator
+-- Class (b): what the place's kinds say of its type, a line over an area over a point (ADR-0218
+-- decision 3, ADR-0232 decision 1): a street or a promenade is a line (Nevsky Prospect); a bridge, a
+-- tunnel, a dam or an aqueduct is a line where its own line spans 1 km or more end to end, never its
+-- summed length (the Øresund Bridge spans 8,335 m; Charles Bridge, 503 m, is a point drawn with its
+-- line); a square is an area (Palace Square). NULL where no type decides.
+CREATE OR REPLACE FUNCTION kinds_shape(place integer, line geometry) RETURNS text
+LANGUAGE sql STABLE AS $$
+  WITH said AS (
+    SELECT coalesce(array_agg(r.type) FILTER (WHERE r.type IS NOT NULL), '{}')::text[] AS types
+      FROM source_records r WHERE r.experience_id = place AND r.kind_id IS NOT NULL
+  )
+  SELECT CASE
+    WHEN said.types && ARRAY['street', 'promenade'] THEN 'line'
+    WHEN said.types && ARRAY['bridge', 'tunnel', 'dam', 'aqueduct'] AND line IS NOT NULL
+         AND ST_Length(ST_LongestLine(line, line)::geography) >= 1000 THEN 'line'
+    WHEN said.types && ARRAY['square'] THEN 'area' END
+    FROM said
+$$;
+
+-- Class (c): the shape a rule of shape_rule() gives on its own: none for listed components and
+-- casts, the curator's stated shape, the kinds' shape, a line, an area, a point where no rule
+-- decided. Not asked of the parts, whose shape is where they lie (parts_shape()).
+CREATE OR REPLACE FUNCTION ruled_shape(rule text, stated text, by_type text) RETURNS text
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT CASE rule
+    WHEN 'components' THEN 'none' WHEN 'casts' THEN 'none' WHEN 'curator' THEN stated
+    WHEN 'kinds' THEN by_type WHEN 'line' THEN 'line' WHEN 'outline' THEN 'area'
+    ELSE 'point' END
+$$;
+
+-- Class (c): geometry. The shape a place's parts give it: none where they lie more than 1 km apart
+-- (parts_lie_apart()), an area otherwise.
+CREATE OR REPLACE FUNCTION parts_shape(place integer) RETURNS text
+LANGUAGE sql STABLE AS $$
+  SELECT CASE WHEN parts_lie_apart(place) THEN 'none' ELSE 'area' END
+$$;
+
+-- Class (b): the shape place_ground() keeps and the rule that gave it (ADR-0218 decision 3, ADR-0232
+-- decision 1, ADR-0239, ADR-0255), a function of what the place holds as it stands and never of what
+-- it held before: its records, parts, outline and line give the same shape in whatever order they
+-- arrived. In this order. A place with components and a World Heritage record is none, whatever a curator
 -- pinned: a serial site is its components (Würzburg's two, 159 m apart). A part a Wikidata statement
 -- or a curator claims does not make it one: the Town Hall and Roland on the Marketplace of Bremen,
 -- which holds the Roland as a part, is still the marketplace (#2125). Its components are its own
@@ -218,40 +257,50 @@ DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
 -- or a promenade is a line (Nevsky Prospect); a bridge, a tunnel, a dam or an aqueduct is a line where
 -- its own line spans 1 km or more end to end, never its summed length (the Øresund Bridge spans
 -- 8,335 m; Charles Bridge, 503 m, is a point drawn with its line); a square is an area (Palace
--- Square). Then the parts: a place with parts keeps the area or the none it holds (ADR-0246 decision
--- 3: an outlier part 44 km off does not take a valley's coordinate away; settle_place_shapes() asks
--- a none again as a point only where its last listed component has just left), and a point that
--- gains them is none where they lie more than 1 km apart and an area otherwise. Then the outline: a place holding an outline
--- of its own of 1 ha or more is an area (outline_makes_an_area(): the Palaces and Parks of Potsdam,
--- Pompeii's amphitheatre). Every other place is a point. The type words are the type vocabularies of
--- @tyr/shared/placeTypes. `outline` and `line` are what the write holds, which may be new; `point` is
--- the place's coordinate, else its reference point.
+-- Square). Then a place with parts that holds a line of its own, passing within 5 km of its point or
+-- held where it has none (line_reaches_place()), is a line: the Canal du Midi with its sections,
+-- whichever arrived first. Then the outline: a place holding an outline of its own of 1 ha or more is
+-- an area (outline_makes_an_area(): the Palaces and Parks of Potsdam, Pompeii's amphitheatre, Museum
+-- Island with its museums). Then the parts: a place with parts is none where they lie more than 1 km
+-- apart and an area otherwise, so a whole of points that gains a part 44 km off is none and an area
+-- again once the part goes. Every other place is a point. `decided_by` names the rule, as the card
+-- reads it: components, casts, curator, kinds, line, outline or parts, and kinds where no rule
+-- decided. The type words are the type vocabularies of @tyr/shared/placeTypes. `outline` and `line`
+-- are what the write holds, which may be new; `point` is the place's coordinate, else its reference
+-- point.
+CREATE OR REPLACE FUNCTION shape_rule(place integer, outline geometry, line geometry, point geometry,
+                                      stated text, pinned boolean, OUT shape text, OUT decided_by text)
+LANGUAGE sql STABLE AS $$
+  WITH made AS MATERIALIZED (
+    SELECT count(*) > 0 AS of_parts, coalesce(bool_or(p.reason = 'copy'), false) AS copies,
+           coalesce(bool_or(p.reason = 'component'), false)
+             AND EXISTS (SELECT 1 FROM source_records r
+                          WHERE r.experience_id = place AND r.kind_id IS NOT NULL AND r.source_id = 1) AS listed
+      FROM experience_parts p WHERE p.whole_id = place
+  ),
+  typed AS MATERIALIZED (SELECT kinds_shape(place, line) AS by_type),
+  ruled AS (
+    SELECT CASE
+      WHEN made.listed THEN 'components'
+      WHEN made.copies THEN 'casts'
+      WHEN pinned THEN 'curator'
+      WHEN typed.by_type IS NOT NULL THEN 'kinds'
+      WHEN made.of_parts AND line_reaches_place(line, coalesce(point, ST_StartPoint(ST_GeometryN(line, 1)))) THEN 'line'
+      WHEN outline_makes_an_area(place, outline, point) THEN 'outline'
+      WHEN made.of_parts THEN 'parts' END AS rule
+      FROM made, typed
+  )
+  SELECT CASE WHEN ruled.rule = 'parts' THEN parts_shape(place) ELSE ruled_shape(ruled.rule, stated, typed.by_type) END,
+         coalesce(ruled.rule, 'kinds')
+    FROM ruled, typed
+$$;
+
+-- Class (b): the shape shape_rule() gives, which place_ground(), settle_place_shapes() and the
+-- catalogue check whole-shape-drift compare a place's shape with.
 CREATE OR REPLACE FUNCTION default_shape(place integer, outline geometry, line geometry, point geometry,
                                          stated text, pinned boolean) RETURNS text
 LANGUAGE sql STABLE AS $$
-  WITH said AS MATERIALIZED (
-    SELECT coalesce(array_agg(r.type) FILTER (WHERE r.type IS NOT NULL), '{}')::text[] AS types,
-           coalesce(bool_or(r.source_id = 1), false) AS heritage
-      FROM source_records r WHERE r.experience_id = place AND r.kind_id IS NOT NULL
-  ),
-  made AS MATERIALIZED (
-    SELECT count(*) > 0 AS of_parts, coalesce(bool_or(p.reason = 'copy'), false) AS copies,
-           coalesce(bool_or(p.reason = 'component'), false) AS listed
-      FROM experience_parts p WHERE p.whole_id = place
-  )
-  SELECT CASE
-    WHEN made.listed AND said.heritage THEN 'none'
-    WHEN made.copies THEN 'none'
-    WHEN pinned THEN stated
-    WHEN said.types && ARRAY['street', 'promenade'] THEN 'line'
-    WHEN said.types && ARRAY['bridge', 'tunnel', 'dam', 'aqueduct'] AND line IS NOT NULL
-         AND ST_Length(ST_LongestLine(line, line)::geography) >= 1000 THEN 'line'
-    WHEN said.types && ARRAY['square'] THEN 'area'
-    WHEN made.of_parts AND stated IN ('area', 'none') THEN stated
-    WHEN made.of_parts THEN CASE WHEN parts_lie_apart(place) THEN 'none' ELSE 'area' END
-    WHEN outline_makes_an_area(place, outline, point) THEN 'area'
-    ELSE 'point' END
-    FROM said, made
+  SELECT r.shape FROM shape_rule(place, outline, line, point, stated, pinned) r
 $$;
 
 -- Class (b): the outline a part of a serial site holds of its own (ADR-0242 decision 2), read on its
@@ -522,41 +571,37 @@ CREATE TRIGGER trg_place_pin_marks_pairing
                        OR (OLD.path IS NULL) <> (NEW.path IS NULL) OR NOT ST_OrderingEquals(OLD.path, NEW.path))
     EXECUTE FUNCTION place_pin_marks_pairing();
 
--- The wholes a component left are a second argument (ADR-0246 decision 3).
-DROP FUNCTION IF EXISTS settle_place_shapes(integer[]);
+-- The form that took the wholes a component left, whose none it asked again as a point (ADR-0255).
+DROP FUNCTION IF EXISTS settle_place_shapes(integer[], integer[]);
 
 -- Class (b): the shape of the places `places` follows what its default reads from other tables, a
 -- part gained or lost, a kind record's type and a World Heritage record's inscribed area (ADR-0218
--- decision 3, ADR-0239): only where the default differs, rewritten through place_ground(), which
--- settles the shape, the coordinate and the zoom in the same write. A curator's pinned shape is read
--- by default_shape() and stands, and a whole already an area or none keeps that shape (ADR-0246
--- decision 3). The wholes `unlisted` have just lost a listed component, and the listed components
--- are the one rule that took a World Heritage site's pin for its record alone (ADR-0246 decision 3),
--- so an unpinned none among them is asked again as the point it was. One that still holds a listed
--- component stays none; one that lost its last is shaped by the parts a Wikidata statement or a
--- curator claims as any whole is, an area where they stand within a walk and none only where they
--- lie more than 1 km apart.
-CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[], unlisted integer[] DEFAULT '{}')
+-- decision 3, ADR-0239, ADR-0255): only where the shape place_ground() would settle differs from the
+-- one held, rewritten through place_ground(), which settles the shape, the coordinate and the zoom in
+-- the same write. A whole that loses its last listed component is shaped by the parts a Wikidata
+-- statement or a curator claims as any whole is, and takes its reference point back where it is
+-- not none.
+CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[])
 RETURNS void
 LANGUAGE sql AS $$
   UPDATE experiences e
-     SET shape = a.asked, updated_at = now()
+     SET shape = e.shape, updated_at = now()
     FROM (SELECT x.id,
-                 CASE WHEN x.shape = 'none' AND x.shape_pinned_by IS NULL AND x.id = ANY (unlisted)
-                      THEN 'point' ELSE x.shape END AS asked
-            FROM experiences x WHERE x.id = ANY (places || unlisted)) a
-   WHERE e.id = a.id
-     AND e.shape IS DISTINCT FROM default_shape(e.id, e.boundary, e.path,
-                                                coalesce(e.location, place_reference_point(e.id, e.claimed_location)),
-                                                a.asked, e.shape_pinned_by IS NOT NULL)
+                 CASE WHEN here.point IS NULL AND d.shape <> 'none' AND x.shape_pinned_by IS NULL
+                      THEN unlocated_shape(d.shape, x.boundary, x.path) ELSE d.shape END AS settled
+            FROM experiences x
+           CROSS JOIN LATERAL (SELECT coalesce(x.location, place_reference_point(x.id, x.claimed_location)) AS point) here
+           CROSS JOIN LATERAL shape_rule(x.id, x.boundary, x.path, here.point, x.shape, x.shape_pinned_by IS NOT NULL) d
+           WHERE x.id = ANY (places)) a
+   WHERE e.id = a.id AND e.shape IS DISTINCT FROM a.settled
 $$;
 
 -- A serial whole holds no outline and no zoom of its own (ADR-0242): the zoom its outline was drawn
 -- from goes, once place_ground() and settle_place_shapes() above no longer call it.
 DROP FUNCTION IF EXISTS whole_outline_zoom(integer, geometry);
 
--- Class (b): a whole's shape follows its parts (ADR-0218 decision 3): a point that gains its first
--- part takes the shape its parts give it, an area whose parts spread past 1 km stays the area it was.
+-- Class (b): a whole's shape follows its parts (ADR-0218 decision 3, ADR-0255): a place that gains a
+-- part takes the shape what it now holds gives it.
 CREATE OR REPLACE FUNCTION place_shape_follows_new_parts() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -565,14 +610,13 @@ BEGIN
 END;
 $$;
 
--- Class (b): a whole's shape follows its parts (ADR-0218 decision 3): a record that loses its last
--- part takes its default again, a point where it holds a coordinate to take back; a whole that loses
--- a listed component is asked again as a point, which only a whole that lost its last one takes.
+-- Class (b): a whole's shape follows its parts (ADR-0218 decision 3, ADR-0255): a place that loses a
+-- part takes the shape what it still holds gives it, a point where it holds a coordinate to take back
+-- once its last part goes.
 CREATE OR REPLACE FUNCTION place_shape_follows_old_parts() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM settle_place_shapes(ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o),
-                              ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o WHERE o.reason = 'component'));
+  PERFORM settle_place_shapes(ARRAY(SELECT DISTINCT o.whole_id FROM old_parts o));
   RETURN NULL;
 END;
 $$;

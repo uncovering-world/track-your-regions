@@ -527,7 +527,8 @@ describe('what the sections read', () => {
     await place(north, 'The part to the north (fixture)', 5, 5, 0, 60.012);
     await place(candidate, 'A place between them (fixture)', 4, 4, 0, 60);
     await add(whole, east, { makesWhole: true });
-    await add(whole, north);
+    // The two parts lie 1.6 km apart, which makes the whole shown by its parts (ADR-0255).
+    await add(whole, north, { makesWhole: true });
 
     const near = await findPartCandidates({ params: { id: whole }, query: { role: 'part' }, caller: admin() });
     const found = near.candidates.find(row => row.place.id === candidate);

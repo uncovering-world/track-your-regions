@@ -10853,7 +10853,7 @@ export interface PartWordBody {
   partId: number;
   /** @maxLength 1000 */
   note?: string;
-  /** The curator was told that this first part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item. */
+  /** The curator was told that this part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item. */
   makesWhole?: boolean;
 }
 
