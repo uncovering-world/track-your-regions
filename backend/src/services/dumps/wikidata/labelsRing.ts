@@ -14,7 +14,7 @@
  */
 
 import { createReadStream } from 'node:fs';
-import { type FileHandle, open, rm, truncate } from 'node:fs/promises';
+import { type FileHandle, open, rm, stat, truncate } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { createGunzip, gzipSync } from 'node:zlib';
 import { storableText, SUBSET_LANGUAGES } from './compactEntity.js';
@@ -96,6 +96,8 @@ export class TermsSpool {
   /** Read the spool back; `onBytes` hears how many of its compressed bytes have been read so far. */
   async *read(onBytes?: (read: number) => void): AsyncGenerator<Terms> {
     await this.close();
+    // A build that keeps every entity it reads spools no terms, and an empty file is no gzip stream.
+    if ((await stat(this.path)).size === 0) return;
     const file = createReadStream(this.path);
     if (onBytes) file.on('data', () => onBytes(file.bytesRead));
     const lines = createInterface({ input: file.pipe(createGunzip()), crlfDelay: Infinity });
