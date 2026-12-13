@@ -8716,6 +8716,8 @@ Every call the web makes here lives in `frontend/src/api/visited.ts` and `fronte
 | DELETE | `/api/users/me/visited-regions/:regionId` |
 | GET | `/api/users/me/visited-regions/moved` |
 | POST | `/api/users/me/visited-regions/:regionId/moved-answer` |
+| GET | `/api/users/me/visited-regions/by-world-view/:worldViewId/sides` |
+| POST | `/api/users/me/visited-experiences/:experienceId/side` |
 
 **One table holds every visit** (#2653, [ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 1 to 3). `user_visits` (`db/init/12-visits.sql`) is one row per traveller and thing met,
@@ -8774,6 +8776,26 @@ statement and never stored (`regionVisitStates`, `db/regionVisits.ts`). A view c
 - a region counted by anything is counted, so a tick above the layer stays and stops reading
   lighter once a counted region below it is visited; a region visited only through its parts' or
   container's visits is not listed, and nothing is partly visited.
+
+**Which side of a place in two regions** (#2892, ADR-0219 decision 5, ADR-0224 decision 1 rule 4,
+ADR-0225 decision 40). A place ticked whose ground lies on two or more regions of a view is asked
+which side the traveller was on, and the answer is a region tick of its own on the side named, so no
+table or column holds it. `GET /api/users/me/visited-regions/by-world-view/:worldViewId/sides` reads,
+from the same ground as the visited state (`placeSides`, which shares `VISIT_GROUND_CTES` with
+`regionVisitStates` in `db/regionVisits.ts`), each such place of the caller's with its sides, the
+lowest regions its ground lies on, in name order and one per ground (a view that lists Armenia
+twice offers it once), and the smallest regions holding all of them, whose rows ask (`askedOn`). A
+side is said where any region tick of the caller's stands on a region of its ground or under one,
+a tick in another view by the region here that holds its bricks, so a side said once is said in
+every view, and the question goes once one is. `POST /api/users/me/visited-experiences/:experienceId/side`
+with `{ regionId }` ticks the region as `POST /api/users/me/visited-regions/:regionId` does and
+answers the same body, only where the caller holds a visit on the place (404 otherwise, whoever else
+holds one) and the region is one of its sides in the region's view (`placeSideOf`, 409 with a sentence
+for the traveller and nothing written otherwise; a region of a hidden world view is 404 to anyone but an
+admin, through the route's `scope`): the Øresund Bridge takes Hovedstaden or Skåne and refuses Sjælland, Sweden and
+any region of another place. Both shores are two ticks. A side is taken back by unticking its
+region, which is an ordinary region untick with its Undo. Unticking the place leaves the sides'
+ticks, which are visits of their own.
 
 The read is the traveller's own: the route takes the caller's id and no other, and a hidden world
 view answers 404 to anyone but an admin, since the state names regions of the view the traveller
