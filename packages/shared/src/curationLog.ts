@@ -66,6 +66,7 @@ export const CURATION_LOG_ACTIONS = [
   'admission_changed',
   'series_question_answered',
   'series_question_taken_back',
+  'border_answered',
 ] as const;
 
 /** One act of the curation log. */

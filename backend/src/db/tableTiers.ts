@@ -53,6 +53,8 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   enwiki_page_items: 'workbench',
   enwiki_pages: 'workbench',
   enwiki_structure_builds: 'workbench',
+  experience_border_answers: 'serving',
+  experience_border_leaves: 'serving',
   experience_component_item_proposals: 'serving',
   experience_component_item_suggestions: 'serving',
   experience_conflict_decisions: 'serving',
