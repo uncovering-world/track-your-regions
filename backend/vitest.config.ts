@@ -23,7 +23,10 @@ export default defineConfig({
     // fail, or skip and report green having run nothing. Spread over the
     // defaults: `exclude` replaces vitest's list, and that list is what keeps
     // node_modules out.
-    exclude: [...configDefaults.exclude, 'src/**/*.db.test.ts'],
+    // The live specs (`*.live.test.ts`, #1200) ask real outside services and
+    // belong to `vitest.live.config.ts`, which runs by hand and weekly, never
+    // as a gate.
+    exclude: [...configDefaults.exclude, 'src/**/*.db.test.ts', 'src/**/*.live.test.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

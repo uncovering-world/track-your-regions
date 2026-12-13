@@ -1,0 +1,41 @@
+name: Live questions
+
+# Each question a source run asks an outside service, asked once for real
+# (#1200, `npm run test:live`). Weekly and by hand, never on a pull request:
+# the answer is the services', and a service having a bad day must not hold a
+# merge. A red run is the signal, and its step summary names each question with
+# its service and its result. `docs/tech/gates.md` § The live questions.
+#
+# Its own workflow rather than a job of ci.yml, whose every job is a job of the
+# gate map (scripts/ci-failsafe.test.mjs): this lane reads no change.
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '41 5 * * 2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-questions
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Live questions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+
+      - name: Ask each question once
+        run: npm run test:live
