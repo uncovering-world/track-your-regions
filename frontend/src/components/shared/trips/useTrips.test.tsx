@@ -10,13 +10,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTrips } from './useTrips';
 import { FRESH_SESSION, forgetSession, readSession, writeSession } from './dateOffer';
 
-const api = vi.hoisted(() => ({ add: vi.fn(), change: vi.fn(), remove: vi.fn() }));
+const api = vi.hoisted(() => ({ add: vi.fn(), change: vi.fn(), remove: vi.fn(), restore: vi.fn() }));
 vi.mock('../../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: { id: 7 } }) }));
 vi.mock('../../../api/trips', () => ({
   fetchTrips: async (visitOf: { of: 'place'; id: number }) => ({ visitOf, visited: true, trips: [] }),
   addTrip: api.add,
   changeTrip: api.change,
   removeTrip: api.remove,
+  restoreTrip: api.restore,
   restoreVisits: vi.fn(),
 }));
 
@@ -51,5 +52,17 @@ describe("a place's trip writes", () => {
     act(() => result.current.remove(2));
     await waitFor(() => expect(readSession(7).guesses.map(g => g.trip)).toEqual([3]));
     forgetSession();
+  });
+
+  it("put a removed trip back with the removal's answer, a work's venue included, never as a new date (#2890)", async () => {
+    const MONA_LISA = { of: 'work' as const, id: 31 };
+    const removed = {
+      success: true as const, visitOf: MONA_LISA, venueId: 12,
+      trip: { id: 5, year: 2015, month: null, day: null, createdAt: null, doesNotFit: null },
+    };
+    api.restore.mockResolvedValue({ success: true, visitOf: MONA_LISA, trip: removed.trip });
+    const { result } = renderHook(() => useTrips(MONA_LISA, 40), { wrapper });
+    act(() => result.current.restore(removed));
+    await waitFor(() => expect(api.restore).toHaveBeenCalledWith(MONA_LISA, removed));
   });
 });

@@ -1815,7 +1815,7 @@ export interface Trip {
   day: number | null;
   createdAt: string | null;
   /**
-     * Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip." Null where nothing says it does not fit: a trip with no date is never compared, a trip just written fits or was refused, and the answer of a removal does not compare the trips it took away. Such a trip is kept, never deleted (ADR-0225 decision 41).
+     * Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip." Null where nothing says it does not fit: a trip with no date is never compared, a trip just added or changed fits or was refused, and the answer of a removal does not compare the trips it took away. A trip a removal's Undo puts back is compared, and comes back flagged where it no longer fits. Such a trip is kept, never deleted (ADR-0225 decision 41).
      * @nullable
      */
   doesNotFit: string | null;
@@ -1839,7 +1839,7 @@ export interface TripDateBody {
 }
 
 /**
- * A trip added, or its date changed.
+ * A trip added, its date changed, or a removed trip put back.
  */
 export interface TripSaved {
   success: true;
@@ -1865,8 +1865,10 @@ export interface WorkTripBody {
 export interface TripRemoved {
   success: true;
   visitOf: VisitOf;
-  /** The trip as it stood, for its Undo, which adds it again. */
+  /** The trip as it stood, for its Undo, which puts it back (`POST /api/users/me/trips/restore`). */
   trip: Trip;
+  /** On a trip of a work seen, the venue it was seen at; null otherwise. */
+  venueId: number | null;
 }
 
 export type AddTripsBodyVisitsItemOf = typeof AddTripsBodyVisitsItemOf[keyof typeof AddTripsBodyVisitsItemOf];
@@ -1928,6 +1930,33 @@ export interface ChangeTripsBody {
      * @maxItems 10000
      */
   trips: ChangeTripsBodyTripsItem[];
+}
+
+export type RestoreTripBodyVisitOfOf = typeof RestoreTripBodyVisitOfOf[keyof typeof RestoreTripBodyVisitOfOf];
+
+
+export const RestoreTripBodyVisitOfOf = {
+  place: 'place',
+  work: 'work',
+  region: 'region',
+} as const;
+
+export type RestoreTripBodyVisitOf = {
+  of: RestoreTripBodyVisitOfOf;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  id: number;
+};
+
+export interface RestoreTripBody {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+  visitOf: RestoreTripBodyVisitOf;
+  /** For a work, the venue it was seen at. */
+  venueId?: number | null;
 }
 
 export type RestoreVisitsBodyVisitsItemVisitOfOf = typeof RestoreVisitsBodyVisitsItemVisitOfOf[keyof typeof RestoreVisitsBodyVisitsItemVisitOfOf];
@@ -15865,6 +15894,45 @@ return apiFetch<TripsDated>(getPutUsersMeTripsUrl(),
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(changeTripsBody)
+  }
+);}
+
+
+
+export const getPostUsersMeTripsRestoreUrl = () => {
+
+
+
+
+  return `/api/users/me/trips/restore`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Put back one trip a removal took, with the date it held, under the caller's visit: the removal's Undo, flagged where the date no longer fits
+ */
+export const postUsersMeTripsRestore = async (restoreTripBody: RestoreTripBody, options?: Parameters<typeof apiFetch>[1]): Promise<TripSaved> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<TripSaved>(getPostUsersMeTripsRestoreUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(restoreTripBody)
   }
 );}
 
