@@ -143,24 +143,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
       e.extent,
       e.shape_min_zoom,
-      -- What set the shape. The places default_shape() answers anything but a pinned point
-      -- are a World Heritage site with components and a work cast more than once, which stay
-      -- shown by their parts whatever a curator chooses: read from the rule rather than
-      -- restated, and told apart by the casts (ADR-0232 decision 4).
-      CASE WHEN default_shape(e.id, e.boundary, e.path, here.point, 'point', true) IS DISTINCT FROM 'point'
-             THEN CASE WHEN ${castGroupSql('e.id')} THEN 'casts' ELSE 'components' END
-           WHEN e.shape_pinned_by IS NOT NULL THEN 'curator'
-           -- The parts decide exactly where the answer follows the shape asked about: a
-           -- square's or a street's type answers the same either way, parts or none.
-           WHEN default_shape(e.id, e.boundary, e.path, here.point, 'area', false)
-                IS DISTINCT FROM default_shape(e.id, e.boundary, e.path, here.point, 'none', false)
-             THEN 'parts'
-           -- The outline decides exactly where the answer changes without it (ADR-0239): the
-           -- Palaces and Parks of Potsdam are an area by their 644 ha, a square by its type.
-           WHEN default_shape(e.id, e.boundary, e.path, here.point, 'point', false)
-                IS DISTINCT FROM default_shape(e.id, NULL, e.path, here.point, 'point', false)
-             THEN 'outline'
-           ELSE 'kinds' END AS shape_by,
+      -- What set the shape, the rule shape_rule() says decided it (ADR-0218 decision 3, ADR-0255).
+      ruled.decided_by AS shape_by,
       e.path IS NOT NULL AS holds_line,
       -- Stored whole, cut on the way out. An OSM relation traced finely enough
       -- can carry tens of thousands of vertices, which is a megabyte of JSON
@@ -224,8 +208,9 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       s.name as source_name,
       s.description as source_description
     FROM experiences e
-    -- The point default_shape() tests an outline against: the coordinate, else the reference point.
+    -- The point shape_rule() tests an outline and a line against: the coordinate, else the reference point.
     CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
+    CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_by IS NOT NULL) ruled
     ${rowKindJoinSql('e')}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
     ${rowKindJoinSql('pw', 'wm', 'wk')}
