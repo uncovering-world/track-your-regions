@@ -129,6 +129,23 @@ describe('the items the local Wikidata subset keeps (#1434)', () => {
     expect(makers.kept.has(LEONARDO)).toBe(false);
   });
 
+  it('keeps the events a seed names, one hop, and not an event a work with no point names (#2691)', () => {
+    // The St. Francis Dam names the St. Francis Dam disaster as a significant
+    // event; the disaster has no coordinate, and its own line says it is a dam
+    // failure, the class id the subset reader reads off it.
+    const DAM = 381648, DISASTER = 37775802, DAM_FAILURE = 1033074, CAMPAIGN = 9873001;
+    const events = scopeOf([
+      dumpLine(`Q${DAM}`, 'St. Francis Dam', [
+        { property: 625, value: at(34.5469, -118.5122) }, { property: 793, value: item(DISASTER) },
+      ]),
+      dumpLine(`Q${DISASTER}`, 'St. Francis Dam disaster', [{ property: 31, value: item(DAM_FAILURE) }]),
+      dumpLine(`Q${MONA_LISA}`, 'Mona Lisa', [{ property: 793, value: item(CAMPAIGN) }]),
+      dumpLine(`Q${CAMPAIGN}`, 'a restoration campaign (the spec\'s own id)', [{ property: 31, value: item(4) }]),
+    ]);
+    expect(events.kept.has(DISASTER)).toBe(true);
+    expect(events.kept.has(CAMPAIGN)).toBe(false);
+  });
+
   it('gives up a chain that never reaches a coordinate', () => {
     const lost = scopeOf([
       dumpLine('Q1', 'a', [{ property: 361, value: item(2) }]),
