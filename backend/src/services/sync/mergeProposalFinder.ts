@@ -84,7 +84,7 @@ import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { ownPartSql, partOfNameSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
-import { keptApartSql, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
+import { keptApartSql, partsMakingWholes, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
 
 /** The reach every place has. */
@@ -497,24 +497,39 @@ const statementKeySql = (c: string) => `regexp_replace(${c}.statement_id, '^q', 
 /** A pair `p` holding one of the batch's places, `$1`. */
 const HOLDS_ONE = '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
 
+/** The whole of a pair `p` whose part is `d.part_id`. */
+const WHOLE_OF_D = '(CASE WHEN d.part_id = p.place_a THEN p.place_b ELSE p.place_a END)';
+
 /**
  * Answer "part of" every open pair Wikidata answers (`wikidataPartsSql`),
  * inside the drain's transaction, naming no curator, where the curator rules
  * let its part stand on the parts as they stand (`keptApartSql`). The
  * answer's row in the curation history is written with its part
- * (`writeCatalogueParts`). A pair a curator is answering at that moment holds
- * its advisory lock (`answerMergeProposalsOneByOne`) and is left for the curator.
+ * (`writeCatalogueParts`). Nor is a pair whose part would make its whole a
+ * serial object, a place a kind finds by its item or one another place is
+ * merged into (`partsMakingWholes`, ADR-0255): it waits for a curator. A pair
+ * a curator is answering at that moment holds its advisory lock
+ * (`answerMergeProposalsOneByOne`) and is left for the curator.
  */
 async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<void> {
+  const answerable = await client.query<{ id: number; whole_id: number; part_id: number }>(
+    `SELECT p.id, ${WHOLE_OF_D} AS whole_id, d.part_id
+       FROM experience_merge_proposals p JOIN (${wikidataPartsSql(HOLDS_ONE)}) d ON d.id = p.id
+      WHERE p.answer IS NULL AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')}`,
+    [among],
+  );
+  const making = new Set((await partsMakingWholes(client, answerable.rows.map(row => ({ wholeId: row.whole_id, partId: row.part_id }))))
+    .map(pair => `${pair.wholeId}>${pair.partId}`));
+  const ids = answerable.rows.filter(row => !making.has(`${row.whole_id}>${row.part_id}`)).map(row => row.id);
   await client.query(
     `UPDATE experience_merge_proposals p
         SET answer = 'part_of', part_id = d.part_id, answered_by = NULL, answered_at = NOW(),
             answered_by_catalogue = true, answer_statement = d.statement
        FROM (${wikidataPartsSql(HOLDS_ONE)}) d
-      WHERE p.id = d.id AND p.answer IS NULL
-        AND NOT ${keptApartSql('(CASE WHEN d.part_id = p.place_a THEN p.place_b ELSE p.place_a END)', 'd.part_id')}
+      WHERE p.id = d.id AND p.id = ANY($2::int[]) AND p.answer IS NULL
+        AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')}
         AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
-    [among],
+    [among, ids],
   );
 }
 

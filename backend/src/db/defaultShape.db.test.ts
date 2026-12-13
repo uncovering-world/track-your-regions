@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { drawnGroundsOf, groundsOf } from '../controllers/experience/placeGrounds.js';
-import { pool } from './index.js';
+import { inTransaction, pool } from './index.js';
 import { writeStatementPartRecords } from '../services/sync/statementPartWriter.js';
 
 /**
@@ -194,13 +194,9 @@ describe('a World Heritage site whose last listed component leaves (ADR-0246 dec
 
   /** A part a Wikidata statement claims, by its record in the whole. */
   async function claimed(whole: number, part: number): Promise<void> {
-    const client = await pool.connect();
-    try {
-      const outcome = await writeStatementPartRecords(client, [{ wholeId: whole, partId: part, statementId: `Q${whole}$${part}` }]);
-      expect(outcome.written).toHaveLength(1);
-    } finally {
-      client.release();
-    }
+    const outcome = await inTransaction(client =>
+      writeStatementPartRecords(client, [{ wholeId: whole, partId: part, statementId: `Q${whole}$${part}` }]));
+    expect(outcome.written).toHaveLength(1);
   }
 
   /** A curator moves the component's line to the other site's list. */

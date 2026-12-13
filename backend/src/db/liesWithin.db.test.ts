@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { pool } from './index.js';
+import { inTransaction, pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { lockTwoExperiences } from './experienceWriter.js';
 import { getVisitedIds } from '../controllers/experience/experienceVisitController.js';
@@ -513,15 +513,10 @@ describe('a part a Wikidata statement claims', () => {
   const statement = 'Q19665$ac9cc338-4cca-52b7-70cf-4c0ff22ae6fb';
 
   it('makes the Roland a part of the marketplace, which stays an area of its own and reads no count', async () => {
-    const client = await pool.connect();
-    try {
-      const pair = { wholeId: BREMEN, partId: ROLAND, statementId: statement };
-      expect((await writeStatementPartRecords(client, [pair])).written).toEqual([pair]);
-      // Written once: a second write of the same pair writes nothing, and refuses nothing.
-      expect(await writeStatementPartRecords(client, [pair])).toEqual({ written: [], refused: [] });
-    } finally {
-      client.release();
-    }
+    const pair = { wholeId: BREMEN, partId: ROLAND, statementId: statement };
+    expect((await inTransaction(client => writeStatementPartRecords(client, [pair]))).written).toEqual([pair]);
+    // Written once: a second write of the same pair writes nothing, and refuses nothing.
+    expect(await inTransaction(client => writeStatementPartRecords(client, [pair]))).toEqual({ written: [], refused: [] });
     const part = await pool.query('SELECT reason FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [BREMEN, ROLAND]);
     expect(part.rows).toEqual([{ reason: 'wikidata_part_of' }]);
     const ground = await pool.query<{ shape: string; count: number | null }>(
@@ -550,17 +545,14 @@ describe('a part a Wikidata statement claims', () => {
     // the Roland the marketplace, the marketplace the hall. Each passes against
     // the graph before the batch; the third closes the loop once the first two stand.
     await place(MARKETPLACE, 'Bremen Marketplace', 'Squares & streets', { location: point(8.8072, 53.0757) });
-    const client = await pool.connect();
-    try {
-      const outcome = await writeStatementPartRecords(client, [
+    {
+      const outcome = await inTransaction(client => writeStatementPartRecords(client, [
         { wholeId: BREMEN, partId: ROLAND, statementId: 'Q19665$00000000-0000-0000-0000-000000000001' },
         { wholeId: ROLAND, partId: MARKETPLACE, statementId: 'Q19665$00000000-0000-0000-0000-000000000002' },
         { wholeId: MARKETPLACE, partId: BREMEN, statementId: 'Q19665$00000000-0000-0000-0000-000000000003' },
-      ]);
+      ]));
       expect(outcome.written).toHaveLength(2);
       expect(outcome.refused).toMatchObject([{ wholeId: MARKETPLACE, partId: BREMEN }]);
-    } finally {
-      client.release();
     }
     const parts = await pool.query<{ pair: string }>(
       `SELECT whole_id || '>' || part_id AS pair FROM experience_parts WHERE whole_id = ANY($1::int[]) ORDER BY whole_id`,
@@ -571,16 +563,10 @@ describe('a part a Wikidata statement claims', () => {
 
   it('writes no record that would make a loop, nor one onto a place another was merged into', async () => {
     await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [ROLAND, BREMEN]);
-    const client = await pool.connect();
-    try {
-      expect((await writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId: statement }])).refused)
-        .toHaveLength(1);
-      expect((await writeStatementPartRecords(client, [
-        { wholeId: BREMEN, partId: ROLAND, statementId: 'q19665$not-a-statement' },
-      ])).refused).toHaveLength(1);
-    } finally {
-      client.release();
-    }
+    const refusedOf = (statementId: string) =>
+      inTransaction(client => writeStatementPartRecords(client, [{ wholeId: BREMEN, partId: ROLAND, statementId }]));
+    expect((await refusedOf(statement)).refused).toHaveLength(1);
+    expect((await refusedOf('q19665$not-a-statement')).refused).toHaveLength(1);
   });
 });
 

@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { pool } from '../../db/index.js';
+import { inTransaction, pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import { writeStatementPartRecords, type StatementPart, type StatementPartsWritten } from './statementPartWriter.js';
 
@@ -12,8 +12,8 @@ import { writeStatementPartRecords, type StatementPart, type StatementPartsWritt
  * Modelled on the Frontiers of the Roman Empire, the World Heritage site whose
  * item has Hadrian's Wall as a part, the wall's central sector along the Whin
  * Sill, Milecastle 39 at Steel Rigg in that sector, and the milecastle's north
- * gateway. Ids, items and statements are the fixture's own, deleted before and
- * after.
+ * gateway, and Segedunum, the fort at the wall's east end at Wallsend. Ids,
+ * items and statements are the fixture's own, deleted before and after.
  */
 
 const FRONTIERS = 927101;
@@ -21,7 +21,8 @@ const WALL = 927102;
 const SECTOR = 927103;
 const MILECASTLE = 927104;
 const GATEWAY = 927105;
-const ALL = [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY];
+const SEGEDUNUM = 927106;
+const ALL = [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY, SEGEDUNUM];
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
@@ -47,14 +48,9 @@ const statement = (whole: number, part: number): StatementPart => ({
   wholeId: whole, partId: part, statementId: `Q${part}$00000000-0000-0000-0000-${String(whole).padStart(12, '0')}`,
 });
 
-async function write(pairs: StatementPart[]): Promise<StatementPartsWritten> {
-  const client = await pool.connect();
-  try {
-    return await writeStatementPartRecords(client, pairs);
-  } finally {
-    client.release();
-  }
-}
+/** One batch of statements, in its own transaction as the drain's batch is. */
+const write = (pairs: StatementPart[]): Promise<StatementPartsWritten> =>
+  inTransaction(client => writeStatementPartRecords(client, pairs));
 
 /** The part relations among the fixture's places, as whole>part, in order. */
 async function parts(): Promise<string[]> {
@@ -81,6 +77,7 @@ beforeEach(async () => {
   await place(SECTOR, "Hadrian's Wall, the Whin Sill sector (fixture)", 'Archaeology', -2.3700, 55.0030);
   await place(MILECASTLE, 'Milecastle 39 (fixture)', 'Archaeology', -2.3741, 55.0036);
   await place(GATEWAY, 'Milecastle 39, its north gateway (fixture)', 'Archaeology', -2.3741, 55.0037);
+  await place(SEGEDUNUM, 'Segedunum (fixture)', 'Archaeology', -1.5335, 54.9882);
 });
 
 afterAll(async () => {
@@ -114,5 +111,27 @@ describe("a Wikidata statement's part, held to the chain rule (#2126)", () => {
     expect(await chainRule(MILECASTLE, WALL)).toMatchObject({ refusal: 'loop' });
     expect(await write([statement(MILECASTLE, WALL)])).toEqual({ written: [], refused: [statement(MILECASTLE, WALL)] });
     expect(await parts()).toEqual([`${WALL}>${MILECASTLE}`]);
+  });
+});
+
+describe("a Wikidata statement's part that would make its whole shown by its parts (ADR-0255)", () => {
+  const shape = async (id: number) =>
+    (await pool.query<{ shape: string }>('SELECT shape FROM experiences WHERE id = $1', [id])).rows[0].shape;
+
+  it("writes the wall's sector, and leaves Segedunum, 50 km east of it, for a curator: the wall stays an area", async () => {
+    const sector = statement(WALL, SECTOR);
+    const fort = statement(WALL, SEGEDUNUM);
+    expect(await write([sector, fort])).toEqual({ written: [sector], refused: [fort] });
+    expect(await parts()).toEqual([`${WALL}>${SECTOR}`]);
+    const records = await pool.query(`SELECT 1 FROM ${MEMBERSHIPS} WHERE whole_id = $1 AND experience_id = $2`, [WALL, SEGEDUNUM]);
+    expect(records.rowCount).toBe(0);
+    expect(await shape(WALL)).toBe('area');
+  });
+
+  it('writes Segedunum when its statement comes first, and refuses the sector: which part stands follows the batch, the shape does not', async () => {
+    const fort = statement(WALL, SEGEDUNUM);
+    const sector = statement(WALL, SECTOR);
+    expect(await write([fort, sector])).toEqual({ written: [fort], refused: [sector] });
+    expect(await shape(WALL)).toBe('area');
   });
 });

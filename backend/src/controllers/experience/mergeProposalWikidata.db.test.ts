@@ -25,6 +25,7 @@ const P = {
   frontiers: 928434, wall: 928435, sector: 928436, milecastle: 928437, gateway: 928438,
   frontiers2: 928439, wall2: 928440, milecastle42: 928441, gate42: 928442, pivot42: 928443,
   turret: 928444, turretStair: 928445,
+  vallum: 928446, vallumFort: 928447, vallumMilecastle: 928448,
 } as const;
 const ALL = Object.values(P);
 const ITEM: Record<number, string> = {
@@ -34,6 +35,7 @@ const ITEM: Record<number, string> = {
   [P.frontiers]: 'Q928434003', [P.wall]: 'Q928435003', [P.sector]: 'Q928436003', [P.milecastle]: 'Q928437003',
   [P.gateway]: 'Q928438003', [P.frontiers2]: 'Q928439003', [P.wall2]: 'Q928440003', [P.milecastle42]: 'Q928441003',
   [P.gate42]: 'Q928442003', [P.pivot42]: 'Q928443003', [P.turret]: 'Q928444003', [P.turretStair]: 'Q928445003',
+  [P.vallum]: 'Q928446003', [P.vallumFort]: 'Q928447003', [P.vallumMilecastle]: 'Q928448003',
 };
 const ITEMS = Object.values(ITEM);
 const ADMIN = '00000000-0000-4000-8000-000000009750';
@@ -294,6 +296,40 @@ describe('a near pair whose part the chain rule refuses (#2126)', () => {
       answer: null, part_id: null, answered_by_catalogue: false, answer_statement: null,
     });
     expect(await recordsIn(P.turret)).toBe(0);
+  });
+});
+
+describe("a near pair whose part would make a kind's place shown by its parts (ADR-0255)", () => {
+  it('stays open for a curator, the drain ends, and the place keeps its shape and its own point', async () => {
+    // The Vallum, an earthwork a kind offers, holds a fort 900 m east as a curator's part. A milecastle
+    // 200 m west states P361 "part of" the Vallum's item: with it the parts would lie 1.1 km apart and
+    // make the Vallum shown by them, which no item finds. Its point is its own, no record's.
+    await place(P.vallum, 'Fixture Vallum', 'Archaeology', east(90000));
+    await place(P.vallumFort, 'Fixture Vallum Fort', 'Archaeology', east(90900));
+    await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [P.vallum, P.vallumFort]);
+    await place(P.vallumMilecastle, 'Fixture Vallum Milecastle', 'Places of worship', east(89800));
+    await statement(P.vallumMilecastle, 'P361', P.vallum);
+    const before = await pool.query<{ shape: string; location: string }>(
+      'SELECT shape, ST_AsText(location) AS location FROM experiences WHERE id = $1', [P.vallum],
+    );
+    expect(before.rows[0].shape).toBe('area');
+
+    expect(await drainPairing()).not.toBeNull();
+
+    const pair = await pool.query<PairRow>(
+      `SELECT id, place_a, answer, part_id, answered_by, answered_by_catalogue, answer_statement, taken_back_at
+         FROM experience_merge_proposals WHERE place_a = $1 AND place_b = $2`,
+      [P.vallum, P.vallumMilecastle],
+    );
+    expect(pair.rows[0]).toMatchObject({ answer: null, part_id: null, answered_by_catalogue: false, answer_statement: null });
+    const records = await pool.query('SELECT 1 FROM source_records WHERE whole_id = $1 AND source_id = $2', [P.vallum, STATEMENT_SOURCE_ID]);
+    expect(records.rowCount).toBe(0);
+    const after = await pool.query<{ shape: string; location: string }>(
+      'SELECT shape, ST_AsText(location) AS location FROM experiences WHERE id = $1', [P.vallum],
+    );
+    expect(after.rows[0]).toEqual(before.rows[0]);
+    const due = await pool.query('SELECT 1 FROM experience_pairing_due WHERE experience_id = $1', [P.vallum]);
+    expect(due.rowCount).toBe(0);
   });
 });
 

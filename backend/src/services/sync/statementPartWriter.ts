@@ -12,7 +12,7 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { MEMBERSHIPS, STATEMENT_SOURCE_ID } from '../../db/membership.js';
+import { MEMBERSHIPS, STATEMENT_SOURCE_ID, kindRecordSql } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { standingMergeOntoSql } from '../../db/placeWholes.js';
 
@@ -30,11 +30,12 @@ export interface StatementPart {
  * wholes too deep (`part_chain_refusal()`), or a whole another place stands
  * merged into that a part makes a serial object, which is never merged
  * (ADR-0203, ADR-0218 decision 13): one of shape none, save a *same group*
- * answer's (`standingMergeOntoSql`, ADR-0218 decision 14). A point takes a
- * statement's part as an area, and an area or a line keeps its shape, so
- * neither becomes one. The drain asks it before it answers a pair *part of*
- * and this writer before it writes the pair's record, so a pair is never
- * answered for a part that cannot stand.
+ * answer's (`standingMergeOntoSql`, ADR-0218 decision 14). The drain asks it
+ * before it answers a pair *part of* and this writer before it writes the
+ * pair's record, so a pair is never answered for a part that cannot stand. A
+ * part that would make the whole one is asked by writing it
+ * (`partsMakingWholes`, `writeStatementPartRecords`), since the shape follows
+ * every part the whole holds (ADR-0255).
  */
 export const keptApartSql = (whole: string, part: string): string =>
   `((SELECT walk.refusal FROM part_chain_refusal(${whole}, ${part}) AS walk) IS NOT NULL
@@ -62,35 +63,117 @@ export interface StatementPartsWritten {
  * wrote it ends, so three statements that close a loop between them (A holds
  * B, B holds C, C holds A) write the first two and not the third (#2842), and
  * four that would nest five places write the first three. A statement id that
- * does not fit the record's scheme gets none either. Answers the pairs whose
- * record it wrote and the pairs it refused; a pair whose record stands already
- * is in neither.
+ * does not fit the record's scheme gets none either. Nor does a part that
+ * makes a whole shown by its parts, its parts then lying more than 1 km apart
+ * (ADR-0255), where the whole stands in a kind of its own or another place is
+ * merged into it: its record is rolled back once written, and the pair waits
+ * for a curator, who is asked the same on the card (`serialRefusal`). A
+ * serial object is never merged, and its kind's item no longer finds it.
+ * Answers the pairs whose record it wrote and the pairs it refused; a pair
+ * whose record stands already is in neither. Inside a transaction, which the
+ * rollback of such a record needs.
  */
 export async function writeStatementPartRecords(
   client: PoolClient, pairs: readonly StatementPart[],
 ): Promise<StatementPartsWritten> {
   const outcome: StatementPartsWritten = { written: [], refused: [] };
   for (const pair of pairs) {
-    const one = await client.query<{ held: boolean; may: boolean; wrote: boolean }>(
-      `WITH asked AS (
-         SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} rec
-                         WHERE rec.source_id = ${STATEMENT_SOURCE_ID} AND rec.whole_id = $1::int AND rec.experience_id = $2::int)
-                AS held,
-                source_id_fits_scheme('wikidata-statement', $3::text) AND NOT ${keptApartSql('$1::int', '$2::int')} AS may
-       ), wrote AS (
-         INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
-         SELECT $2::int, $1::int, ${STATEMENT_SOURCE_ID}, $3::text FROM asked WHERE asked.may AND NOT asked.held
-         ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING
-         RETURNING 1
-       )
-       SELECT asked.held, asked.may, EXISTS (SELECT 1 FROM wrote) AS wrote FROM asked`,
-      [pair.wholeId, pair.partId, pair.statementId],
-    );
-    const { held, may, wrote } = one.rows[0];
-    if (wrote) outcome.written.push(pair);
-    else if (!held && !may) outcome.refused.push(pair);
+    const wrote = await writeOne(client, pair);
+    if (wrote !== null) outcome[wrote].push(pair);
   }
   return outcome;
+}
+
+/**
+ * Whether a part may make `whole` a serial object, which is then asked after
+ * its record is written: a whole that is none yet, standing in a kind of its
+ * own or with another place merged into it (ADR-0255).
+ */
+const mayMakeWholeSql = (whole: string): string =>
+  `(NOT place_is_whole(${whole})
+    AND (${standingMergeOntoSql(whole)}
+         OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = ${whole} AND ${kindRecordSql('own')})))`;
+
+/**
+ * Write one statement's record: `written`, `refused`, or null where its
+ * record stands already. A record that may make its whole a serial object is
+ * written under a savepoint (`underSavepoint`) and rolled back to it when it
+ * did.
+ */
+async function writeOne(client: PoolClient, pair: StatementPart): Promise<keyof StatementPartsWritten | null> {
+  const asked = await client.query<{ held: boolean; may: boolean; asks: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} rec
+                     WHERE rec.source_id = ${STATEMENT_SOURCE_ID} AND rec.whole_id = $1::int AND rec.experience_id = $2::int)
+            AS held,
+            source_id_fits_scheme('wikidata-statement', $3::text) AND NOT ${keptApartSql('$1::int', '$2::int')} AS may,
+            ${mayMakeWholeSql('$1::int')} AS asks`,
+    [pair.wholeId, pair.partId, pair.statementId],
+  );
+  const { held, may, asks } = asked.rows[0];
+  if (held) return null;
+  if (!may) return 'refused';
+  if (!asks) return await insertRecord(client, pair) ? 'written' : null;
+  const tried = await underSavepoint(client, pair, true);
+  if (tried.serial) return 'refused';
+  return tried.wrote ? 'written' : null;
+}
+
+/** Insert the pair's record; whether it wrote one. */
+async function insertRecord(client: PoolClient, pair: StatementPart): Promise<boolean> {
+  const wrote = await client.query(
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id)
+     VALUES ($2::int, $1::int, ${STATEMENT_SOURCE_ID}, $3::text)
+     ON CONFLICT (source_id, whole_id, experience_id) DO NOTHING`,
+    [pair.wholeId, pair.partId, pair.statementId],
+  );
+  return (wrote.rowCount ?? 0) > 0;
+}
+
+/**
+ * Write the pair's record under a savepoint and ask whether its whole is a
+ * serial object then; the part follows its record once the statement that
+ * wrote it ends, so the whole is asked after it. Rolled back to the
+ * savepoint where it is, or where `keep` is false, so the whole keeps its
+ * shape, its coordinate and its pairing mark as they were: the shape's round
+ * trip would mark the whole due again and drop a coordinate no kind record
+ * reports.
+ */
+async function underSavepoint(
+  client: PoolClient, pair: StatementPart, keep: boolean,
+): Promise<{ wrote: boolean; serial: boolean }> {
+  await client.query('SAVEPOINT statement_part');
+  const wrote = await insertRecord(client, pair);
+  const whole = await client.query<{ serial: boolean }>('SELECT place_is_whole($1::int) AS serial', [pair.wholeId]);
+  const serial = whole.rows[0].serial;
+  if (serial || !keep) await client.query('ROLLBACK TO SAVEPOINT statement_part');
+  await client.query('RELEASE SAVEPOINT statement_part');
+  return { wrote, serial };
+}
+
+/** The key a probe's record carries: a statement id of the scheme, rolled back before anything reads it. */
+const PROBE_STATEMENT = 'Q1$0';
+
+/**
+ * The open pairs among `pairs` whose part would make its whole a serial
+ * object as the parts stand (ADR-0255), each asked by writing its record
+ * under a savepoint and rolling it back, which leaves nothing written and
+ * nothing marked. The near-places drain answers none of them *part of*, so
+ * the pair waits for a curator: an answer marks both places for pairing
+ * again (`lies_within_answer_mark()`), and an answer the writer then refuses
+ * would be given again in every round of the drain. A pair the parts its
+ * round writes make so is refused by the writer and asked here the next
+ * round. Inside a transaction.
+ */
+export async function partsMakingWholes(
+  client: PoolClient, pairs: readonly Omit<StatementPart, 'statementId'>[],
+): Promise<Omit<StatementPart, 'statementId'>[]> {
+  const making: Omit<StatementPart, 'statementId'>[] = [];
+  for (const pair of pairs) {
+    const asked = await client.query<{ asks: boolean }>(`SELECT ${mayMakeWholeSql('$1::int')} AS asks`, [pair.wholeId]);
+    if (!asked.rows[0].asks) continue;
+    if ((await underSavepoint(client, { ...pair, statementId: PROBE_STATEMENT }, false)).serial) making.push(pair);
+  }
+  return making;
 }
 
 /**
