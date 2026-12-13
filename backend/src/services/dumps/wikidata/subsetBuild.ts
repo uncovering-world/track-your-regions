@@ -20,6 +20,7 @@ import type { DumpFile } from '../catalog.js';
 import { isDamagedRead, PIECE_BYTES, readDump, type ReadOptions } from '../read.js';
 import { sampleOf } from '../samples.js';
 import { assertRoomForCopies, assertRoomToWrite } from './diskRoom.js';
+import { ENTITY_SHAPE } from './entityShape.js';
 import { IdSet } from './idSets.js';
 import { WRITE_VERSION } from './lineWork.js';
 import { TermsSpool } from './labelsRing.js';
@@ -34,6 +35,7 @@ import {
   type LabelRow, type ResumeState, swapIn,
 } from './subsetTables.js';
 import { currentRules, DERIVE_VERSION } from './buildRules.js';
+import { shapeChecked } from '../shapeCheck.js';
 import { swapWhenNoRunReads, type RunsWait } from '../swapGuard.js';
 
 export interface SubsetBuildOptions extends ReadOptions {
@@ -118,7 +120,8 @@ async function scopeOf(file: DumpFile, options: SubsetBuildOptions): Promise<Sco
   }
   options.onPhase('Pass 1 of 2: finding what the subset keeps...');
   const reader = new ScopeReader();
-  await readDump(file, reader, options);
+  // The first pass judges the dump's shape (#2077); the second reads the same file, so it is not judged again.
+  await readDump(file, shapeChecked(reader, file, ENTITY_SHAPE, { writesAsItReads: false }), options);
   const scope = reader.collector.finish();
   if (path) await saveScope(path, file, scope);
   return scope;

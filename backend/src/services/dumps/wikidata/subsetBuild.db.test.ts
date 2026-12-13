@@ -392,6 +392,18 @@ describe('a build of the local Wikidata subset (#1434)', () => {
     expect(rows).toEqual([{ language: 'en', label: 'Leonardo da Vinci' }, { language: 'fr', label: 'Léonard de Vinci' }]);
   });
 
+  it('refuses a dump whose layout changed before writing anything, naming the dump, its date and what changed (#2077)', async () => {
+    await build();
+    const before = await ids('wikidata_entities');
+    // A dump that wrote the id before the type, which the first pass's scan would read as no entity at all.
+    lines = DUMP.map(line => line.replace(/^\{"type":"(item|property)",("datatype":"[^"]*",)?("id":"[QP]\d+"),/, '{$3,"type":"$1",$2'));
+    await expect(build()).rejects.toThrow(
+      new RegExp(`^wikidata-entities 2026-10-05: the first pass's scan does not read the entity's type and id first in ${DUMP.length} of ${DUMP.length} records$`),
+    );
+    expect(await nextTables()).toEqual([]);
+    expect(await ids('wikidata_entities')).toEqual(before);
+  });
+
   it('keeps nothing of a read the file did not pass, so no build picks up after it (#1493)', async () => {
     lines = DUMP;
     failOnPass = 2;
