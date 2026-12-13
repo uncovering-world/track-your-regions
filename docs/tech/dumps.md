@@ -1229,10 +1229,11 @@ build.
 Code: `backend/src/services/dumps/osm/`. A keeping build of `osm-planet`
 (`buildLayer`, `layerBuild.ts`) cuts the objects of the planet the
 catalogue asks about into `osm_objects`, with every tag, the full geometry
-of what a kind draws, of the objects that carry an item `drawnItems`
-lists, of the areas carrying a serial site's part's item and of the lines of
-Squares & streets' candidates, and a point for everything else (ADR-0134,
-ADR-0136, ADR-0157, ADR-0194, ADR-0212, ADR-0242), refills the store of region shapes from it,
+of what `keep()` in `layer.lua` keeps whole (a street's line or area, and
+whatever `whole()` admits: what a kind draws, the objects that carry an
+item `drawnItems` lists, the areas carrying a serial site's part's item and
+a site relation's area members) and a point for everything else (ADR-0134,
+ADR-0136, ADR-0157, ADR-0194, ADR-0212, ADR-0233, ADR-0242), refills the store of region shapes from it,
 and reads from it the line of each bridge, tunnel and dam and of each street and promenade that
 places it, and the outline of each World Heritage site and square. It runs in the dump worker, whose image carries osmium
 and osm2pgsql (`tools.ts`: each runs as a child process with its arguments as
