@@ -605,7 +605,10 @@ which reads the file twice through `readDump`, each pass verified:
    2.5 GB, 1.35% of the kept bytes), the people a seed names as its creator
    or architect (P170, P84, `MAKER_PROPERTIES`, the same way: the card links
    Bernini, Saint Peter's Square's architect, to his English article, #2712;
-   kept apart from `SUBJECT_PROPERTIES`, which `keepsSubjects` reads), every item that
+   kept apart from `SUBJECT_PROPERTIES`, which `keepsSubjects` reads), the events a seed
+   names as significant (P793, `EVENT_PROPERTIES`, the same way: the St. Francis Dam names the
+   St. Francis Dam disaster, which has no coordinate and whose class, a dam failure, dates the
+   dam's end, #2691), every item that
    names a seed through one of those place properties, every item whose chain of P276, P361 and
    P195 reaches a coordinate within `CHAIN_DEPTH` steps with every item on the
    way, and every property. A cast with a coordinate keeps the group it is based on through
