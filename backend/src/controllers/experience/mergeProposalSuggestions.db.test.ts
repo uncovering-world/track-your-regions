@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * Jev's judgement of two near places with similar names (#1249), against
@@ -25,6 +25,7 @@ vi.mock('./mergeProposalController.js', async (importOriginal) => ({
 
 import { pool } from '../../db/index.js';
 import { askJevChoices } from '../../services/jev/jevClient.js';
+import { holdPairingDrain, type PairingDrainHold } from '../../testSupport/pairingDrain.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerMergeProposalsOneByOne, type AdmittedPairs } from './mergeProposalController.js';
 import { suggestMergeProposals } from './mergeProposalSuggestionController.js';
@@ -45,6 +46,12 @@ const PAIRS = { cathedral: 0, plaque: 0 };
 const VIEW = 'Merge suggestion fixture (base layer)';
 /** The GADM row id of the fixture's division of England, by which it is found and deleted. */
 const UK_UID = 979750;
+/** The stack's pairing drain, held off the fixture's places for the file (#3004). */
+let drainHold: PairingDrainHold;
+
+beforeAll(async () => {
+  drainHold = await holdPairingDrain();
+});
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1) OR place_b = ANY($1)', [PLACES]);
@@ -147,7 +154,11 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await clear();
-  await pool.end();
+  try {
+    await drainHold.release();
+  } finally {
+    await pool.end();
+  }
 });
 
 describe("Jev's judgement of a place's pairs of near places (#1249)", () => {

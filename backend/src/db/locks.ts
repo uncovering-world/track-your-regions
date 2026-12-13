@@ -314,6 +314,8 @@ export const VIEW_TREE_LOCK = 2833;
  *
  * A batch holds it for one batch only (`PAIRING_BATCH`), never across the
  * drain, so a curator's answer waits at most one batch. One drain at a time
- * is the drain's own session key, `(PAIRING_LOCK, 1)`, which nothing else takes.
+ * is the drain's own session key, `(PAIRING_LOCK, 1)`, which no writer takes;
+ * a database spec holds it to keep the test stack's drain off its places
+ * (`holdPairingDrain` in `testSupport/pairingDrain.ts`).
  */
 export const PAIRING_LOCK = 2842;
