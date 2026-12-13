@@ -1017,7 +1017,11 @@ backend's port included:
   configuration file sets (`outsideConfig`): a real place, the Brandenburg Gate at its point, or the
   fixture's place and point. It runs with valid data only, one request a second, and waits 30 s,
   longer than the backend's own timeouts toward Nominatim, Wikidata, Commons' API and a place's
-  website, so a service that fails there is read as the route's declared error. A route answers a
+  website, so a service that fails there is read as the route's declared error. The part waits
+  61 s before them (`OUTSIDE_WAIT_MS`), past `authenticatedLimiter`'s minute, so they start on a
+  bucket its earlier runs did not spend: the geocode reads sit behind that limiter, and a probe
+  with an invalid sign-in that meets a spent bucket answers 429 where 401 or 403 is checked
+  (#2993). A route answers a
   service that failed it with 502, or 504 where its own deadline ran out, and never with its own
   500 (`services/outsideStatus.ts`); the outside runs read 502, 503 and 504 as answers, and a 500
   still fails the lane (`OUTSIDE_FAILURES`). How fast the outside service answers is not checked. The image proxy's

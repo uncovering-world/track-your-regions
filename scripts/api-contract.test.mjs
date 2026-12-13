@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import {
   argumentsFor, assertTestStack, configFor, CREDENTIAL_VARIABLES, EXCLUDED, FIXTURE_PLACE_ID, operationsFor, OUTSIDE,
   outsideArgumentsFor,
-  outsideConfig, PARTS, planFor, reportFailure, RUNS, SCHEMATHESIS, shardsOf, SHARED_PART,
+  outsideConfig, OUTSIDE_WAIT_MS, PARTS, planFor, reportFailure, RUNS, SCHEMATHESIS, shardsOf, SHARED_PART,
 } from './api-contract.mjs';
 import { repoFile } from './repo-root.mjs';
 
@@ -173,6 +173,10 @@ describe('the API contract lane', () => {
       const config = outsideConfig('curator');
       expect(config).toContain('not_a_server_error.expected-statuses = ["2xx", "3xx", "4xx", 502, 503, 504]');
       expect(config).not.toMatch(/\b500\b/);
+    });
+
+    it("start past authenticatedLimiter's one-minute window, on a bucket the part's earlier runs did not spend (#2993)", () => {
+      expect(OUTSIDE_WAIT_MS).toBeGreaterThan(60 * 1000);
     });
 
     it('are requested once each, valid data only, with no phase that varies a request', () => {
