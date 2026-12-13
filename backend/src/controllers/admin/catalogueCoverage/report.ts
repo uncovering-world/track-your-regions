@@ -147,16 +147,17 @@ export interface JudgedCause {
 
 /**
  * Where one top of a kind's calibration list stands (#1864), first match wins:
- * offered by the kind; refused by the kind's latest real run, with the run's
- * reason — before held, since a rule change knocks a top the catalogue already
+ * offered by the kind; refused by the kind, with the reason its membership's
+ * code gives, or the reason its latest real run gave where the kind holds no
+ * coded refusal of it — before held, since a rule change knocks a top the catalogue already
  * holds out through that very refusal, and the reason is what the list is there
  * to surface; admitted, the kind's rule and line let it through and its arrival
  * waits in the review queue, so the line holds it; crowded, admitted and in a
  * crowded city's tail, ten better-known places of its type within 10 km
  * (ADR-0172) or a curator's shadow (ADR-0180), which the display decides and no line does; held, in the catalogue and
- * neither offered by this kind nor waiting for a curator in it (refused by name
- * earlier, offered by another kind alone, passed and no longer standing, or
- * marked missing before anyone read it); unreached, no kind's class question
+ * neither offered by this kind nor waiting for a curator in it (offered by
+ * another kind alone, passed and no longer standing, or marked missing before
+ * anyone read it); unreached, no kind's class question
  * names its item, so it is a candidate nowhere, and the item's own classes are
  * named (#2146); other_classes, its kind's classes do not reach the item and
  * another kind's do, which are named; absent, which is under the kind's

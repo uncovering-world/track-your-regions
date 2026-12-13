@@ -15,7 +15,7 @@ import { placePinsSql } from '../../../db/placePins.js';
 import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
 import { buildCoverageReport } from './report.js';
-import { coverageSql, type CalibrationRow, type CoverageFacts, type ExpectationRow, type JudgementRow, type KindRow } from './reportQueries.js';
+import { calibrationRow, coverageSql, type CalibrationRow, type CoverageFacts, type ExpectationRow, type JudgementRow, type KindRow } from './reportQueries.js';
 import { renderCoverageReport } from './reportText.js';
 
 const kind = (over: Partial<KindRow>): KindRow => ({
@@ -850,3 +850,27 @@ describe('the report as text', () => {
     expect(text).toContain('On-site activities [on-site-activities; holds: activity, inside a place; no issue]');
   });
 });
+
+describe('why a calibration top is refused (#2688)', () => {
+  const row = (over: Partial<CalibrationRow>): CalibrationRow => ({
+    kind_slug: 'archaeology', slug: 'dome-of-the-rock', name: 'Dome of the Rock', wikidata_id: 'Q9872001', sitelinks: 120, sources: [],
+    offered: false, admitted: false, crowded: false, held_as: 'Dome of the Rock', offered_as: null, refused_for: null, ...over,
+  });
+
+  it('reads the membership\'s own code and figures, worded as the run words them', () => {
+    expect(calibrationRow({ ...row({}), refused_why: { code: 'in-use-today', evidence: {} } }).refused_for).toBe('in-use-today');
+    expect(calibrationRow({ ...row({}), refused_why: { code: 'below-surroundings-cut', evidence: { radius: 150, groupSize: 0 } } }).refused_for)
+      .toBe('below-surroundings-cut: radius 150, groupSize 0');
+  });
+
+  it('falls back to the latest run\'s line where the kind holds no coded refusal of the item', () => {
+    expect(calibrationRow({ ...row({ refused_for: 'no-class' }), refused_why: null })).toEqual(row({ refused_for: 'no-class' }));
+  });
+
+  it('asks the membership through the composed predicates, beside the run\'s changeset', () => {
+    const sql = coverageSql.CALIBRATION_SQL.replace(/\s+/g, ' ');
+    expect(sql).toContain(`${kindRecordSql('m')} AND NOT ${membershipAdmittedSql('m')} AND m.admission_code IS NOT NULL`);
+    expect(sql).toContain('LEFT JOIN refused_memberships rm ON rm.kind_slug = c.kind_slug AND rm.external_id = c.wikidata_id');
+  });
+});
+
