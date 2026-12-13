@@ -288,8 +288,9 @@ Two readings keep a dated end's year (#2683). An event whose item names one even
 word for it is read as the destruction or failure its item is an instance of (`eventWordOf`,
 `FAILURE_EVENTS`: *dam failure*, *bridge failure*): the St. Francis Dam states the *St. Francis Dam
 disaster*, a dam failure, on 12 March 1928, and ends then; the subset's reader looks the event's
-item up for its classes where the subset keeps the item (`dumps.md` § The local Wikidata subset:
-a coordinate or a place link keeps it, being named by `P793` does not), and the live query binds
+item up for its classes, since the subset's scope keeps every event a seed names by `P793`
+(`EVENT_PROPERTIES`, `dumps.md` § The local Wikidata subset, #2691; a copy built before keeps
+only an event that has a coordinate or a place link, and is rebuilt), and the live query binds
 them beside the event. An end of existence or
 an official closure whose value is unknown is dated by its point in time (`P585`,
 `END_DATED_BY_QUALIFIER`): Donetsk International Airport ends in 2014. And the end rule is given
