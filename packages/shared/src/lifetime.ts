@@ -272,13 +272,24 @@ export function statedAfter(a: PlaceDate, b: PlaceDate): boolean {
 /**
  * What a period of a place says was so (ADR-0217 decision 2), in the order a
  * card reads them: the place itself stood, it was used for something, it was
- * closed, or an event was held there.
+ * closed, an event was held there, or it stood at a site it has since left
+ * (`sited`, a past position, #2893): the Arch of Neutrality stood in the
+ * centre of Ashgabat from 1998 until 2010 and was set up again 7 km south.
  */
-export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held'] as const;
+export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held', 'sited'] as const;
 export type PeriodSays = (typeof PERIOD_SAYS)[number];
 
 /** The one thing a place is gone by: it has periods that say it stood, and none is open. */
 export const PLACE_STOOD: PeriodSays = 'stood';
+
+/**
+ * A past position (#2893, ADR-0217 decision 11, ADR-0225 decision 19): the
+ * place stood at a point it has since left, from one date until another. Its
+ * coordinate today is where it stands now; a read as of a past date draws and
+ * places it at a past position on the days that position covers. London Bridge
+ * stood in London from 1831 until 1968.
+ */
+export const PLACE_SITED: PeriodSays = 'sited';
 
 /**
  * What a run reports of a place: the periods in which it stood, and the end of
@@ -398,19 +409,121 @@ function periodFault(period: PlacePeriod, says: PeriodSays, today: CalendarDay):
  *   schema's `stands_on_day`). It never ends ahead. A use lies wholly in the
  *   past or holds today; a closure and an occurrence may lie ahead (ADR-0217
  *   decision 2).
+ * - Past positions are a set, in whatever order they are given
+ *   (`positionsFault`).
  */
 export function periodsFault(says: PeriodSays, periods: readonly PlacePeriod[], today: CalendarDay): string | null {
+  // Past positions are a set whose verdict no order decides; the order they are held in is `positionOrder`'s.
+  if (says === PLACE_SITED) return positionsFault(periods, [], today);
   for (const [index, period] of periods.entries()) {
-    const fault = periodFault(period, says, today);
+    const fault = periodFault(period, says, today)
+      ?? followerFault(says, period, periods[index + 1]);
     if (fault) return fault;
-    const next = periods[index + 1];
-    if (!next) continue;
-    if (period.from && next.from && statedAfter(period.from, next.from)) return 'the periods are not in time order';
-    if (says !== PLACE_STOOD) continue;
-    if (!period.ended) return 'a period that has not ended is followed by another';
-    if (period.until && next.from && statedAfter(period.until, next.from)) return 'two periods overlap';
   }
   return null;
+}
+
+/** What is wrong with the period that follows `period` in a list of `says`, or null: its order, and an overlap where none may be. */
+function followerFault(says: PeriodSays, period: PlacePeriod, next: PlacePeriod | undefined): string | null {
+  if (!next) return null;
+  if (period.from && next.from && statedAfter(period.from, next.from)) return 'the periods are not in time order';
+  if (says !== PLACE_STOOD) return null;
+  if (!period.ended) return 'a period that has not ended is followed by another';
+  return period.until && next.from && statedAfter(period.until, next.from) ? 'two periods overlap' : null;
+}
+
+/**
+ * Whether a period lies within one of the place's standing periods: it starts
+ * no earlier than that period and ends no later, as the dates are stated
+ * (`statedAfter`). An end that is not known, or a start, leaves its side open.
+ */
+function withinStanding(period: PlacePeriod, stood: PlacePeriod): boolean {
+  if (stood.from && period.from && statedAfter(stood.from, period.from)) return false;
+  // A position whose start is not known lies within a standing that has a start only where it ends inside it.
+  if (stood.from && !period.from && period.until && statedAfter(stood.from, period.until)) return false;
+  if (stood.ended && stood.until && period.until && statedAfter(period.until, stood.until)) return false;
+  if (stood.ended && stood.until && period.from && statedAfter(period.from, stood.until)) return false;
+  return true;
+}
+
+/** Whether a date is one day, known to the day: 1 January 2010, never 2010 or January 2010. */
+function oneDay(date: PlaceDate): number | null {
+  const { first, last } = periodOf(date);
+  return first === last ? first : null;
+}
+
+/**
+ * Whether the place may have stood at `earlier`'s site before `later`'s, as
+ * the dates are stated (`statedAfter`): `earlier` ends no later than `later`
+ * starts, on the day of the move at the latest, which is in both, and starts
+ * no later than it. Two sites from the same day never follow each other: the
+ * first would be a site of that one day, the day it was left. A position whose
+ * start is not known may have begun any time before its end, so none precedes it.
+ */
+function mayPrecede(earlier: PlacePeriod, later: PlacePeriod): boolean {
+  if (!earlier.until || !later.from || statedAfter(earlier.until, later.from)) return false;
+  if (!earlier.from) return true;
+  const day = oneDay(earlier.from);
+  return !statedAfter(earlier.from, later.from) && (day === null || day !== oneDay(later.from));
+}
+
+/**
+ * What is wrong with a place's past positions (#2893), given its standing
+ * periods that name no kind, or null. Every writer of a position and the
+ * curator's forms ask this, so both sides refuse the same list, and the order
+ * the positions come in never changes the answer:
+ *
+ * - each is a period the tables hold: it has ended, on a known date, and not
+ *   in the future;
+ * - no two overlap for certain: of every two, one may have come first
+ *   (`mayPrecede`), whichever order a source states them in;
+ * - each lies within one of the place's standing periods, where it has any:
+ *   the Arch of Neutrality stood from 1998, so a position from 1990 is
+ *   refused. A place that moved keeps one standing period: it was moved, not
+ *   lost.
+ */
+export function positionsFault(
+  positions: readonly PlacePeriod[], stood: readonly PlacePeriod[], today: CalendarDay,
+): string | null {
+  // In the order they are held in, so two positions at fault for different reasons name the same one.
+  const held = [...positions].sort(positionOrder);
+  for (const position of held) {
+    const fault = periodFault(position, PLACE_SITED, today)
+      ?? (!position.ended || !position.until ? 'a past position ends on a known date' : null);
+    if (fault) return fault;
+  }
+  const overlapping = held.some((one, i) => held.slice(i + 1).some((other) => !mayPrecede(one, other) && !mayPrecede(other, one)));
+  if (overlapping) return 'two periods overlap';
+  if (stood.length === 0) return null;
+  const outside = held.some((position) => !stood.some((period) => withinStanding(position, period)));
+  return outside ? 'it lies outside the time the place stood' : null;
+}
+
+/** A position as a writer holds it: its period, and the site where it has one. */
+type SitedPeriod = PlacePeriod & { at?: { lat: number; lon: number } | null };
+
+/** The keys a position is held in order by, each a number, compared in turn. */
+function positionKeys(position: SitedPeriod): number[] {
+  const { from, until, at } = position;
+  const days = (date: PlaceDate | null) => (date ? periodOf(date) : { first: Infinity, last: Infinity });
+  return [
+    from ? 1 : 0, days(until).first, days(until).last, days(from).first, days(from).last,
+    until?.circa ? 1 : 0, from?.circa ? 1 : 0, at?.lat ?? Infinity, at?.lon ?? Infinity,
+  ];
+}
+
+/**
+ * The order a place's past positions are held in (#2893): the one whose start
+ * is not known first, as nothing may precede it, then by the days each may
+ * have ended on, then by the days it may have started on, and last by its
+ * site. Every key is a number, so the order is total and the same whatever
+ * order a source states them in: two positions are left as given only where
+ * they are the same in every key, and either order then reads the same.
+ */
+export function positionOrder(a: SitedPeriod, b: SitedPeriod): number {
+  const [left, right] = [positionKeys(a), positionKeys(b)];
+  const at = left.findIndex((key, i) => key !== right[i]);
+  return at === -1 ? 0 : Math.sign(left[at] - right[at]);
 }
 
 /** Whether two dates are the same date, every field compared. */

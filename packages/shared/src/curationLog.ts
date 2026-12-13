@@ -67,6 +67,7 @@ export const CURATION_LOG_ACTIONS = [
   'series_question_answered',
   'series_question_taken_back',
   'border_answered',
+  'past_position_changed',
 ] as const;
 
 /** One act of the curation log. */
@@ -184,6 +185,8 @@ export const CURATION_REASON_CODES = [
   'never-closed',
   'no-longer-seasonal',
   'never-seasonal',
+  'same-spot',
+  'never-there',
   'other',
 ] as const;
 
@@ -215,6 +218,8 @@ export const CURATION_REASON_WORDS = {
   'never-closed': 'It was never closed',
   'no-longer-seasonal': 'It is no longer seasonal',
   'never-seasonal': 'It was never seasonal',
+  'same-spot': 'It is the same spot',
+  'never-there': 'It never stood there',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -299,6 +304,29 @@ export const PERIOD_REFUSE_REASON_CODES = [
   'source-page',
   'place-history',
   'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for agreeing that a place stood at a site it has
+ * since left (#2893): the Arch of Neutrality stood in the centre of Ashgabat
+ * from 1998 until 2010. Its history or a notice says so; a curator who adds
+ * one by hand gives the same.
+ */
+export const PAST_POSITION_CONFIRM_REASON_CODES = [
+  'place-history',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for answering no to a site a source says a
+ * place stood at before (#2893): the old site is the same spot as today's,
+ * St. Nicholas in New York rebuilt across the street, or it never stood there.
+ */
+export const PAST_POSITION_REFUSE_REASON_CODES = [
+  'same-spot',
+  'never-there',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 

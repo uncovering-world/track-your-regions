@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf, periodsFault, samePlaceDate, standsBy,
+  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf, periodsFault, positionOrder, positionsFault, samePlaceDate, standsBy,
   type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
@@ -213,5 +213,105 @@ describe('a period of a place (#2578, ADR-0217)', () => {
     expect(periodsFault('stood', [ended(date(2030), null)], TODAY)).toBe('it begins on a day still ahead and has ended');
     expect(periodsFault('stood', [open(date(2026 + FURTHEST_YEARS_AHEAD + 1))], TODAY)).toBe('its start is not a date');
     expect(periodsFault('used', [open(date(2026, { month: 11, day: 17 }))], TODAY)).toBe('it lies in the future');
+  });
+
+  describe('a past position (#2893)', () => {
+    // The Arch of Neutrality stood in the centre of Ashgabat from 12 December 1998 until 2010, and stands since 1998.
+    const ARCH_STOOD = [open(date(1998))];
+    const OLD_SITE = ended(date(1998, { month: 12, day: 12 }), date(2010));
+
+    it('holds a past position within the standing', () => {
+      expect(positionsFault([OLD_SITE], ARCH_STOOD, TODAY)).toBeNull();
+      // Kiruna Church stood at its old site until 19 August 2025, its start not stated.
+      expect(positionsFault([ended(null, date(2025, { month: 8, day: 19 }))], [open(date(1912))], TODAY)).toBeNull();
+      // A place with no standing period stood at every date.
+      expect(positionsFault([OLD_SITE], [], TODAY)).toBeNull();
+      // London Bridge: London from 1831 until 1968, within a standing since 1831.
+      expect(positionsFault([ended(date(1831), date(1968))], [open(date(1831))], TODAY)).toBeNull();
+    });
+
+    it('refuses a position that starts before the place stood or ends after it stopped', () => {
+      expect(positionsFault([ended(date(1990), date(2010))], ARCH_STOOD, TODAY)).toBe('it lies outside the time the place stood');
+      expect(positionsFault([ended(null, date(1995))], ARCH_STOOD, TODAY)).toBe('it lies outside the time the place stood');
+      // Nelson's Pillar stood until 1966: no site of it until 1970.
+      expect(positionsFault([ended(date(1809), date(1970))], PILLAR, TODAY)).toBe('it lies outside the time the place stood');
+      // Within neither of the cathedral's two standings: across its gap.
+      expect(positionsFault([ended(date(1920), date(2005))], CATHEDRAL, TODAY)).toBe('it lies outside the time the place stood');
+      expect(positionsFault([ended(date(2001), date(2005))], CATHEDRAL, TODAY)).toBeNull();
+    });
+
+    it('refuses two positions that overlap, and one whose start is not known after another', () => {
+      expect(positionsFault([ended(date(1998), date(2005)), ended(date(2003), date(2010))], ARCH_STOOD, TODAY)).toBe('two periods overlap');
+      expect(positionsFault([ended(date(1998), date(2003)), ended(null, date(2010))], ARCH_STOOD, TODAY)).toBe('two periods overlap');
+      expect(positionsFault([ended(date(1998), date(2003)), ended(date(2004), date(2010))], ARCH_STOOD, TODAY)).toBeNull();
+    });
+
+    it('holds two positions whose ends may be either in one order, whichever order they came in', () => {
+      // The Arch at a site of unknown start until 2010, then somewhere from 1 June to 31 December 2010.
+      const before = ended(null, date(2010));
+      const during = ended(date(2010, { month: 6, day: 1 }), date(2010, { month: 12, day: 31 }));
+      for (const given of [[before, during], [during, before]]) {
+        const held = [...given].sort(positionOrder);
+        expect(held).toEqual([before, during]);
+        expect(positionsFault(held, [], TODAY)).toBeNull();
+      }
+    });
+
+    it('holds two positions whose starts and ends may both be either in one order, whichever order they came in', () => {
+      const short = ended(date(2010), date(2010, { month: 3, day: 1 }));
+      const year = ended(date(2010, { month: 1, day: 1 }), date(2010));
+      for (const given of [[short, year], [year, short]]) {
+        const held = [...given].sort(positionOrder);
+        expect(held).toEqual([year, short]);
+        expect(positionsFault(held, [], TODAY)).toBeNull();
+      }
+    });
+
+    it('refuses two sites from the same day in either order, whatever their ends', () => {
+      // Both from 1 January 2010: the first would be a site of that one day, the day it was left.
+      const year = ended(date(2010, { month: 1, day: 1 }), date(2010));
+      const sameStart = ended(date(2010, { month: 1, day: 1 }), date(2010, { month: 12, day: 31 }));
+      expect(positionsFault([year, sameStart], [], TODAY)).toBe('two periods overlap');
+      expect(positionsFault([sameStart, year], [], TODAY)).toBe('two periods overlap');
+      // From 2010 and from 1 January 2010 may be different days, and stand.
+      expect(positionsFault([ended(date(2010), date(2011)), year], [], TODAY)).toBeNull();
+    });
+
+    it('gives every order of the same positions the same verdict and the same held order', () => {
+      const permutations = <T,>(items: readonly T[]): T[][] => (items.length <= 1 ? [[...items]]
+        : items.flatMap((item, i) => permutations([...items.slice(0, i), ...items.slice(i + 1)]).map((rest) => [item, ...rest])));
+      const sets: [PlacePeriod[], string | null][] = [
+        // A site of unknown start until 1999, then three more, the middle ones known to the year alone.
+        [[ended(null, date(1999)), ended(date(1999), date(2000)), ended(date(2000), date(2000, { month: 3, day: 1 })),
+          ended(date(2000, { month: 6, day: 1 }), date(2010))], null],
+        [[ended(null, date(2009)), ended(date(2010, { month: 1, day: 1 }), date(2010)),
+          ended(date(2010, { month: 1, day: 1 }), date(2010, { month: 12, day: 31 }))], 'two periods overlap'],
+        [[ended(date(1999), date(2000, { month: 12, day: 31 })), ended(date(2000), date(2000)),
+          ended(date(2000, { month: 1, day: 1 }), date(2010))], 'two periods overlap'],
+        [[ended(null, date(2003)), ended(null, date(2010)), ended(date(2011), date(2012))], 'two periods overlap'],
+      ];
+      for (const [positions, verdict] of sets) {
+        const held = [...positions].sort(positionOrder);
+        for (const given of permutations(positions)) {
+          expect(positionsFault(given, [], TODAY)).toBe(verdict);
+          expect([...given].sort(positionOrder)).toEqual(held);
+        }
+      }
+    });
+
+    it('refuses an overlap that a position dated to a year alone sits between', () => {
+      // The middle one sits beside both ends of 2000, so only the first and the last show the overlap.
+      const first = ended(date(1999), date(2000, { month: 12, day: 31 }));
+      const middle = ended(date(2000), date(2000));
+      const last = ended(date(2000, { month: 1, day: 1 }), date(2010));
+      expect(positionsFault([first, middle, last], ARCH_STOOD, TODAY)).toBe('two periods overlap');
+    });
+
+    it('refuses a position that has not ended, ends on no known date or ends ahead', () => {
+      expect(positionsFault([open(date(1998))], ARCH_STOOD, TODAY)).toBe('a past position ends on a known date');
+      expect(positionsFault([ended(date(1998), null)], ARCH_STOOD, TODAY)).toBe('a past position ends on a known date');
+      expect(positionsFault([ended(date(1998), date(2027))], ARCH_STOOD, TODAY)).toBe('its end is not a date');
+      expect(positionsFault([ended(date(1998), date(2026, { month: 12, day: 1 }))], ARCH_STOOD, TODAY)).toBe('it lies in the future');
+    });
   });
 });
