@@ -44,6 +44,8 @@ import { fetchText, sizeOf } from '../fetch.js';
 import { copyOf, removeCopies } from '../localCopies.js';
 import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { readDump, type ReadOptions } from '../read.js';
+import { shapeChecked } from '../shapeCheck.js';
+import { PAGEVIEW_SHAPE } from './pageviewShape.js';
 import type { FoldTitles } from './foldTitles.js';
 import { DAILY_FLOOR, MONTH_FLOOR, MonthSummer } from './monthSummer.js';
 import {
@@ -152,7 +154,7 @@ async function keepOneMonth(
     onBatch: rows => stageRows(buildId, rows),
   });
   let kept = 0;
-  const read = await readDump(file, {
+  const read = await readDump(file, shapeChecked({
     line: text => summer.line(text),
     commit: async () => {
       await summer.finish();
@@ -163,7 +165,7 @@ async function keepOneMonth(
       kept = await swapWhenNoRunReads(options, () => keepMonth(monthRead));
     },
     abort: () => emptyStaging(),
-  }, options);
+  }, file, PAGEVIEW_SHAPE, { writesAsItReads: true }), options);
   return { bytes: read.bytes, lines: read.lines, kept };
 }
 

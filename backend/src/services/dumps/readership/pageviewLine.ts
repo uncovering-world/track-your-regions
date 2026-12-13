@@ -105,20 +105,28 @@ export interface PageviewRow {
 const ACCESS = new Set<string>(['desktop', 'mobile-web', 'mobile-app']);
 
 /**
- * A line of a Wikipedia edition, or null for anything else: another project
- * (Wiktionary, Commons), or a line too short or malformed to read. Read from
- * the end, since a row with no page id lacks that column.
+ * A line's columns as readership reads them, from the end, since a row with
+ * no page id lacks that column; null for a line too short or malformed to
+ * read. Every project's line has them, so the intake check reads them on
+ * any line (`pageviewShape.ts`).
  */
-export function parsePageviewLine(line: string): PageviewRow | null {
+export function pageviewColumns(line: string): PageviewRow | null {
   const parts = line.split(' ');
   if (parts.length < 5) return null;
-  const wiki = parts[0];
-  if (!wiki.endsWith('.wikipedia')) return null;
   const daily = parts[parts.length - 1];
   const views = Number(parts[parts.length - 2]);
   const access = parts[parts.length - 3];
   if (!Number.isInteger(views) || views < 0 || !ACCESS.has(access)) return null;
-  return { wiki, rawTitle: parts[1], access: access as Access, views, daily };
+  return { wiki: parts[0], rawTitle: parts[1], access: access as Access, views, daily };
+}
+
+/**
+ * A line of a Wikipedia edition, or null for anything else: another project
+ * (Wiktionary, Commons), or a line too short or malformed to read.
+ */
+export function parsePageviewLine(line: string): PageviewRow | null {
+  const row = pageviewColumns(line);
+  return row && row.wiki.endsWith('.wikipedia') ? row : null;
 }
 
 /**
