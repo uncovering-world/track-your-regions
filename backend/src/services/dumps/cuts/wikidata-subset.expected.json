@@ -1,0 +1,533 @@
+{
+  "summary": "kept 77 of 16 items (16 seeds), wrote 21, labelled 0 of the 237 entities they name, refused 0",
+  "entities": [
+    "P17",
+    "P279",
+    "P31",
+    "P625",
+    "P757",
+    "Q1076486",
+    "Q1193438",
+    "Q130313562",
+    "Q14752696",
+    "Q181189",
+    "Q24699794",
+    "Q2540426",
+    "Q33506",
+    "Q4115349",
+    "Q4176",
+    "Q56242215",
+    "Q6581615",
+    "Q676050",
+    "Q7362268",
+    "Q839954",
+    "Q88291"
+  ],
+  "claims": [
+    {
+      "subject": "Q181189",
+      "property": "P17",
+      "value_item": "Q142",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q1076486",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q1193438",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q130313562",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q14752696",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q7362268",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P31",
+      "value_item": "Q839954",
+      "value": null
+    },
+    {
+      "subject": "Q181189",
+      "property": "P625",
+      "value_item": null,
+      "value": {
+        "globe": "http://www.wikidata.org/entity/Q2",
+        "altitude": null,
+        "latitude": 43.677746,
+        "longitude": 4.630924,
+        "precision": 2.777777777777778e-06
+      }
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P17",
+      "value_item": "Q145",
+      "value": null
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P31",
+      "value_item": "Q14752696",
+      "value": null
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P31",
+      "value_item": "Q24699794",
+      "value": null
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P31",
+      "value_item": "Q33506",
+      "value": null
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P31",
+      "value_item": "Q6581615",
+      "value": null
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P625",
+      "value_item": null,
+      "value": {
+        "globe": "http://www.wikidata.org/entity/Q2",
+        "altitude": null,
+        "latitude": 51.3809,
+        "longitude": -2.3595,
+        "precision": 0.0001
+      }
+    },
+    {
+      "subject": "Q2540426",
+      "property": "P625",
+      "value_item": null,
+      "value": {
+        "globe": "http://www.wikidata.org/entity/Q2",
+        "altitude": null,
+        "latitude": 51.381,
+        "longitude": -2.35949,
+        "precision": 1e-06
+      }
+    },
+    {
+      "subject": "Q4115349",
+      "property": "P17",
+      "value_item": "Q858",
+      "value": null
+    },
+    {
+      "subject": "Q4115349",
+      "property": "P31",
+      "value_item": "Q676050",
+      "value": null
+    },
+    {
+      "subject": "Q4115349",
+      "property": "P31",
+      "value_item": "Q88291",
+      "value": null
+    },
+    {
+      "subject": "Q4115349",
+      "property": "P625",
+      "value_item": null,
+      "value": {
+        "globe": "http://www.wikidata.org/entity/Q2",
+        "altitude": null,
+        "latitude": 36.18333333,
+        "longitude": 37.15,
+        "precision": 0.016666666666667
+      }
+    },
+    {
+      "subject": "Q4115349",
+      "property": "P757",
+      "value_item": null,
+      "value": "21"
+    },
+    {
+      "subject": "Q4176",
+      "property": "P17",
+      "value_item": "Q183",
+      "value": null
+    },
+    {
+      "subject": "Q4176",
+      "property": "P31",
+      "value_item": "Q56242215",
+      "value": null
+    },
+    {
+      "subject": "Q4176",
+      "property": "P625",
+      "value_item": null,
+      "value": {
+        "globe": "http://www.wikidata.org/entity/Q2",
+        "altitude": null,
+        "latitude": 50.94138888888889,
+        "longitude": 6.958333333333333,
+        "precision": 0.0002777777777777778
+      }
+    },
+    {
+      "subject": "Q4176",
+      "property": "P757",
+      "value_item": null,
+      "value": "292"
+    },
+    {
+      "subject": "Q4176",
+      "property": "P757",
+      "value_item": null,
+      "value": "292bis"
+    }
+  ],
+  "labels": [
+    {
+      "id": "Q181189",
+      "language": "de",
+      "label": "Amphitheater von Arles"
+    },
+    {
+      "id": "Q181189",
+      "language": "en",
+      "label": "Arles Amphitheatre"
+    },
+    {
+      "id": "Q2540426",
+      "language": "de",
+      "label": "roman bath"
+    },
+    {
+      "id": "Q2540426",
+      "language": "en",
+      "label": "Roman Baths"
+    },
+    {
+      "id": "Q4115349",
+      "language": "de",
+      "label": "Altstadt von Aleppo"
+    },
+    {
+      "id": "Q4115349",
+      "language": "en",
+      "label": "Ancient City of Aleppo"
+    },
+    {
+      "id": "Q4176",
+      "language": "de",
+      "label": "Kölner Dom"
+    },
+    {
+      "id": "Q4176",
+      "language": "en",
+      "label": "Cologne Cathedral"
+    }
+  ],
+  "sitelinks": [
+    {
+      "id": "Q181189",
+      "site": "dewiki",
+      "title": "Amphitheater von Arles"
+    },
+    {
+      "id": "Q181189",
+      "site": "enwiki",
+      "title": "Arles Amphitheatre"
+    },
+    {
+      "id": "Q2540426",
+      "site": "enwiki",
+      "title": "Roman Baths (Bath)"
+    },
+    {
+      "id": "Q4115349",
+      "site": "dewiki",
+      "title": "Altstadt von Aleppo"
+    },
+    {
+      "id": "Q4115349",
+      "site": "enwiki",
+      "title": "Ancient Aleppo"
+    },
+    {
+      "id": "Q4176",
+      "site": "dewiki",
+      "title": "Kölner Dom"
+    },
+    {
+      "id": "Q4176",
+      "site": "enwiki",
+      "title": "Cologne Cathedral"
+    }
+  ],
+  "closure": [
+    {
+      "class": "Q1076486",
+      "ancestor": "Q1076486"
+    },
+    {
+      "class": "Q1076486",
+      "ancestor": "Q134497005"
+    },
+    {
+      "class": "Q1076486",
+      "ancestor": "Q17350442"
+    },
+    {
+      "class": "Q1076486",
+      "ancestor": "Q23764314"
+    },
+    {
+      "class": "Q1076486",
+      "ancestor": "Q811979"
+    },
+    {
+      "class": "Q117023459",
+      "ancestor": "Q117023459"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q1193438"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q174782"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q47012103"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q483110"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q54831"
+    },
+    {
+      "class": "Q1193438",
+      "ancestor": "Q56827005"
+    },
+    {
+      "class": "Q122754124",
+      "ancestor": "Q122754124"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q1193438"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q130313562"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q174782"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q47012103"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q483110"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q54831"
+    },
+    {
+      "class": "Q130313562",
+      "ancestor": "Q56827005"
+    },
+    {
+      "class": "Q137018865",
+      "ancestor": "Q137018865"
+    },
+    {
+      "class": "Q14752696",
+      "ancestor": "Q14752696"
+    },
+    {
+      "class": "Q14752696",
+      "ancestor": "Q21752084"
+    },
+    {
+      "class": "Q14752696",
+      "ancestor": "Q811979"
+    },
+    {
+      "class": "Q24699794",
+      "ancestor": "Q13226383"
+    },
+    {
+      "class": "Q24699794",
+      "ancestor": "Q135703109"
+    },
+    {
+      "class": "Q24699794",
+      "ancestor": "Q24699794"
+    },
+    {
+      "class": "Q24699794",
+      "ancestor": "Q3364296"
+    },
+    {
+      "class": "Q24699794",
+      "ancestor": "Q41176"
+    },
+    {
+      "class": "Q33506",
+      "ancestor": "Q1030034"
+    },
+    {
+      "class": "Q33506",
+      "ancestor": "Q1554231"
+    },
+    {
+      "class": "Q33506",
+      "ancestor": "Q17350442"
+    },
+    {
+      "class": "Q33506",
+      "ancestor": "Q178706"
+    },
+    {
+      "class": "Q33506",
+      "ancestor": "Q33506"
+    },
+    {
+      "class": "Q56242215",
+      "ancestor": "Q1088552"
+    },
+    {
+      "class": "Q56242215",
+      "ancestor": "Q2977"
+    },
+    {
+      "class": "Q56242215",
+      "ancestor": "Q470540"
+    },
+    {
+      "class": "Q56242215",
+      "ancestor": "Q56242215"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q14752696"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q20983805"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q21752084"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q6581615"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q785952"
+    },
+    {
+      "class": "Q6581615",
+      "ancestor": "Q811979"
+    },
+    {
+      "class": "Q676050",
+      "ancestor": "Q1497375"
+    },
+    {
+      "class": "Q676050",
+      "ancestor": "Q2983893"
+    },
+    {
+      "class": "Q676050",
+      "ancestor": "Q676050"
+    },
+    {
+      "class": "Q676050",
+      "ancestor": "Q82794"
+    },
+    {
+      "class": "Q7362268",
+      "ancestor": "Q14752696"
+    },
+    {
+      "class": "Q7362268",
+      "ancestor": "Q21752084"
+    },
+    {
+      "class": "Q7362268",
+      "ancestor": "Q54831"
+    },
+    {
+      "class": "Q7362268",
+      "ancestor": "Q7362268"
+    },
+    {
+      "class": "Q7362268",
+      "ancestor": "Q811979"
+    },
+    {
+      "class": "Q811102",
+      "ancestor": "Q811102"
+    },
+    {
+      "class": "Q839954",
+      "ancestor": "Q115385481"
+    },
+    {
+      "class": "Q839954",
+      "ancestor": "Q1291195"
+    },
+    {
+      "class": "Q839954",
+      "ancestor": "Q839954"
+    },
+    {
+      "class": "Q88291",
+      "ancestor": "Q14601169"
+    },
+    {
+      "class": "Q88291",
+      "ancestor": "Q18691599"
+    },
+    {
+      "class": "Q88291",
+      "ancestor": "Q57821"
+    },
+    {
+      "class": "Q88291",
+      "ancestor": "Q88291"
+    }
+  ]
+}
