@@ -428,17 +428,46 @@ hold_gadm_copy() {
         backend npx tsx src/scripts/holdGadmCopy.ts | tail -n 1
 }
 
-# GADM's GeoPackage, extracted from the copy in the dumps directory, which
-# never leaves it: GADM's terms (https://gadm.org/license.html) forbid
-# redistributing the file, so it is read where it is kept and extracted beside
-# it for the one command alone. Sets GADM_GPKG to its path and GADM_DATA_MOUNT
-# to the mount that reaches it, as the loader container sees them, and removes
-# the extract when the script exits. Called in the script's own shell, never in
-# a $(...), whose exit would fire the trap at once.
+# GADM's GeoPackage as the loader container reads it. Sets GADM_LOADER_GPKG to
+# its path and GADM_DATA_MOUNT to the mount that reaches it, as the container
+# sees them. Called in the script's own shell, never in a $(...), whose exit
+# would fire the trap at once.
+#
+# A GeoPackage of the release already on this machine is read first (#2961):
+# the file GADM_GPKG names, else deployment/gadm_410.gpkg, else gadm_410.gpkg
+# in the dumps directory, each checked to be the release by its size and its
+# layer (scripts/gadm-gpkg.mjs) and mounted read-only. A file that is not the
+# release stops the command; only where none is there is the zip held,
+# downloaded first if missing. GADM's terms (https://gadm.org/license.html)
+# forbid redistributing the file, so either is read where it is kept: the zip
+# is extracted beside it for the one command alone.
 extract_gadm_gpkg() {
-    local active="$1" dumps zip
+    local active="$1" dumps zip local_gpkg
     dumps=$(gadm_dumps_dir) || exit 1
-    mkdir -p "$(host_data_dir)/${dumps#/app/data/}"
+    local host_dumps
+    host_dumps="$(host_data_dir)/${dumps#/app/data/}"
+    mkdir -p "$host_dumps"
+
+    cd "$PROJECT_ROOT"
+    local rc=0
+    local_gpkg=$(node "$SCRIPT_DIR/gadm-gpkg.mjs" "$PROJECT_ROOT" "$host_dumps") || rc=$?
+    if [[ $rc -eq 3 ]]; then
+        echo -e "${RED}Error: the GeoPackage above is not GADM's release; move it aside or name the right one with GADM_GPKG.${NC}"
+        exit 1
+    elif [[ $rc -ne 0 ]]; then
+        echo -e "${RED}Error: looking for a GeoPackage on this machine failed (exit $rc); the message above says why.${NC}"
+        exit 1
+    fi
+    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
+    docker compose build db-loader
+
+    if [[ -n "$local_gpkg" ]]; then
+        echo -e "${BLUE}Using the GeoPackage on this machine: $local_gpkg${NC}"
+        GADM_LOADER_GPKG=/app/gadm/gadm_410.gpkg
+        GADM_DATA_MOUNT="$local_gpkg:$GADM_LOADER_GPKG:ro,z"
+        return
+    fi
+
     echo -e "${BLUE}Holding the GADM copy in $dumps (downloaded first if missing)...${NC}"
     zip=$(set -o pipefail; hold_gadm_copy "$dumps" "$active") || {
         echo -e "${RED}Error: the GADM copy could not be held; the message above says why.${NC}"
@@ -449,10 +478,6 @@ extract_gadm_gpkg() {
         exit 1
     fi
     echo -e "${BLUE}Using GADM copy: $zip${NC}"
-
-    cd "$PROJECT_ROOT"
-    echo -e "${BLUE}Building the loader image (first run only)...${NC}"
-    docker compose build db-loader
 
     # Extracted into a directory of its own beside the zip, on the same disk
     # and inside the dumps directory, and removed when the command ends.
@@ -466,7 +491,7 @@ extract_gadm_gpkg() {
     # shellcheck disable=SC2064
     trap "$cleanup" EXIT
     echo -e "${BLUE}Extracting the GeoPackage...${NC}"
-    GADM_GPKG=$(set -o pipefail; docker compose run --rm -T --no-deps -v "$GADM_DATA_MOUNT" db-loader python3 -c \
+    GADM_LOADER_GPKG=$(set -o pipefail; docker compose run --rm -T --no-deps -v "$GADM_DATA_MOUNT" db-loader python3 -c \
         'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [g] = [n for n in z.namelist() if n.endswith(".gpkg")]; print(z.extract(g, sys.argv[2]))' \
         "$zip" "$work" | tail -n 1) || {
         echo -e "${RED}Error: the GeoPackage could not be extracted from $zip.${NC}"
@@ -516,7 +541,7 @@ cmd_load_gadm() {
     echo -e "${BLUE}Loading GADM data into: $active${NC}"
 
     extract_gadm_gpkg "$active"
-    local gpkg="$GADM_GPKG" data_mount="$GADM_DATA_MOUNT"
+    local gpkg="$GADM_LOADER_GPKG" data_mount="$GADM_DATA_MOUNT"
 
     local loader_args=(-s "$gpkg" -g --skip-schema)
     if [[ -n "$continent" ]]; then
@@ -590,7 +615,7 @@ cmd_gadm_attributions() {
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
         -v "$GADM_DATA_MOUNT" \
-        db-loader python3 /app/db/init-db.py -s "$GADM_GPKG" --attributions
+        db-loader python3 /app/db/init-db.py -s "$GADM_LOADER_GPKG" --attributions
     echo -e "${GREEN}Countries written.${NC}"
 }
 
