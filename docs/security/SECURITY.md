@@ -19,6 +19,30 @@ The product and its delivery are also held to these. The [standards register](st
 - OWASP SAMM 2.0, for the development process (#3015);
 - OWASP MASVS 2.1, profile MAS-L1 with MASVS-PRIVACY, for the planned native apps (#1182).
 
+### The checklists, and the paths each covers
+
+This table is the one place that says which checklist a change reaches. `/security-audit`, `/security-check` and `/security-review` read it, and none of them spells a checklist's paths itself (#1061). A change reaches a checklist when a file it touches lies under one of the paths in the **Covers** column. The **Name** is what `/security-audit` takes as its argument.
+
+A checklist **owed** is one its issue has not written yet. The commands name it as owed and do not invent its rows. The issue that writes it puts its paths here and marks it written.
+
+| Name | Checklist | Standard | Covers | State |
+|---|---|---|---|---|
+| `asvs` | [`asvs-checklist.yaml`](asvs-checklist.yaml) | ASVS 5.0, Level 2 | every file, for its language-agnostic checks (a secret, sensitive data in a log, a file path, an unvalidated input); its stack checks under `backend/`, `frontend/`, `packages/shared/`, `cv-python/`, `db/`, `martin/` | written |
+| `llm` | [`llm-checklist.yaml`](llm-checklist.yaml) | Top 10 for LLM Applications 2026 | the `inputs` of each surface in the checklist's `surfaces` block, which holds them beside the rows they decide | written |
+| `agentic` | [`agentic-checklist.yaml`](agentic-checklist.yaml) | Top 10 for Agentic Applications 2026 | the `inputs` of each agent in the checklist's `agents` block, and any workflow under `.github/workflows/` that runs a model, since a new one matches no agent's `inputs` yet | written |
+| `api` | `api-checklist.yaml` | API Security Top 10 2023 | `backend/src/routes/`, `backend/src/api/`, `backend/src/middleware/`, `backend/src/controllers/`, `packages/shared/src/openapi.generated.json`, `martin/` | owed, #3011 |
+| `cicd` | `cicd-checklist.yaml` | Top 10 CI/CD Security Risks | `.github/` | owed, #3012 |
+| `container` | `container-checklist.yaml` | Docker Security Cheat Sheet | every `Dockerfile`, `docker-compose*.yml`, `.dockerignore` | owed, #3013 |
+| `scvs` | `scvs-checklist.yaml` | SCVS 1.0, Level 2 | every `package.json` and `package-lock.json`, `cv-python/requirements*.txt`, `db/requirements.txt`, every `Dockerfile`, `.github/dependabot.yml`, `.github/workflows/` | owed, #3014 |
+| `samm` | `samm-assessment-YYYY-MM.md` | SAMM 2.0 | no path: it assesses the process, and only `/security-audit` reads it | owed, #3015 |
+| `masvs` | `masvs-checklist.yaml` | MASVS 2.1, MAS-L1 with MASVS-PRIVACY | the native apps, which hold no path in this repository yet | owed, #1182's first slice |
+
+A checklist is a YAML file:
+- a `meta` block with its `last_audit` and `result`, and its `target_level` where the standard has levels;
+- then its rows, each with an id, `desc`, its `level` where the standard has levels, `status` (`pass | partial | fail | n/a | not-checked`) and `notes`.
+
+The standard and its edition are named in the file's header comment or its `meta`. A row's `fail` or `partial` names the issue that owns it. The LLM and agentic checklists also group their rows by surface or by agent, each with its `inputs`. SAMM's is the exception: it scores a process, not rows, so it is a dated assessment in Markdown, as an audit report is. The ASVS file stays as it is.
+
 ## Application Profile
 
 - **Type**: Web application (travel/region tracking with user accounts)

@@ -102,8 +102,9 @@ Project maps its lists to.
 
 Each adopted standard's checklist lives in this folder beside `asvs-checklist.yaml`. Its status
 values are `pass | partial | fail | n/a | not-checked`, and a `fail` or `partial` names the
-issue that owns it. #1061 makes `/security-audit` and `/security-check` read every adopted
-checklist, not only ASVS's.
+issue that owns it. [SECURITY.md § The checklists, and the paths each covers](SECURITY.md#the-checklists-and-the-paths-each-covers)
+says which checklist a change reaches and which are still owed. `/security-audit`,
+`/security-check` and `/security-review` read every checklist from that table (#1061).
 
 A new edition of a standard, or a new standard OWASP publishes, is a new row here, with its
 verdict under the same rule.

@@ -104,7 +104,7 @@ decided. § Where things live says what goes where.
 | [llm-checklist.yaml](security/llm-checklist.yaml) | OWASP Top 10 for LLM Applications 2026 checklist of those calls (machine-readable, #1059) |
 
 Security audits are run via Claude Code slash commands (`/security-audit`, `/security-check`, `/security-review`).
-Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`.
+Audit reports are saved to `docs/security/audit-YYYY-MM-DD.md`, or `audit-YYYY-MM-DD-<name>.md` for an audit of one checklist (`/security-audit` step 4).
 
 Local security scanning:
 - `npm run security:scan` — Semgrep SAST (OWASP Top 10, Node.js, React, secrets detection)
