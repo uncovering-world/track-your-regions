@@ -28,6 +28,13 @@ const BY_REGION = `
   WHERE r.id = $1 AND wv.is_active = true
 `;
 
+const REGIONS_VISIBLE = `
+  SELECT r.id
+  FROM regions r
+  JOIN world_views wv ON wv.id = r.world_view_id
+  WHERE r.id = ANY($1::int[]) AND wv.is_active = true AND wv.is_public = true
+`;
+
 /** A world view, or a region whose world view decides. */
 export type VisibleScope = { readonly worldViewId: number } | { readonly regionId: number };
 
@@ -40,4 +47,16 @@ export async function isVisibleToReaders(scope: VisibleScope): Promise<boolean> 
   const [sql, id] = 'regionId' in scope ? [BY_REGION, scope.regionId] : [BY_WORLD_VIEW, scope.worldViewId];
   const result = await pool.query<{ is_public: boolean }>(sql, [id]);
   return result.rows.length > 0 && result.rows[0].is_public === true;
+}
+
+/**
+ * Which of `regionIds` a reader who is not an admin may see, by the rule
+ * `isVisibleToReaders` applies to one, in one statement: a body that names
+ * many regions (an untick's Undo, up to `RESTORE_LIMITS.visits`) is asked
+ * once rather than once a region.
+ */
+export async function regionsVisibleToReaders(regionIds: readonly number[]): Promise<Set<number>> {
+  if (regionIds.length === 0) return new Set();
+  const result = await pool.query<{ id: number }>(REGIONS_VISIBLE, [regionIds]);
+  return new Set(result.rows.map(row => row.id));
 }

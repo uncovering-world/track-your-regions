@@ -74,7 +74,7 @@ beforeEach(async () => {
     [LOUVRE, monaLisa],
   )).rows[0].id;
 
-  view = (await pool.query<{ id: number }>('INSERT INTO world_views (name) VALUES ($1) RETURNING id', [VIEW])).rows[0].id;
+  view = (await pool.query<{ id: number }>('INSERT INTO world_views (name, is_public) VALUES ($1, true) RETURNING id', [VIEW])).rows[0].id;
   // Toscana with an outline; a region of the same view with neither an outline nor a division.
   toscana = (await pool.query<{ id: number }>(
     `INSERT INTO regions (world_view_id, name, geom)
@@ -110,6 +110,18 @@ describe('a tick on a region (ADR-0219 decision 3)', () => {
     expect(await visitsOf(travellerId)).toEqual([]);
     await restoreVisits({ body: { visits: removed }, caller: caller(travellerId) });
     expect(await visitsOf(travellerId)).toEqual([{ referent: 'region', id: toscana, trips: '2015' }]);
+  });
+
+  it("puts back no tick on a region of a hidden world view for a traveller, and an admin's as it was (#2997)", async () => {
+    await markRegionVisited({ params: { regionId: toscana }, body: {}, caller: caller(travellerId) });
+    const { removed } = await unmarkRegionVisited({ params: { regionId: toscana }, caller: caller(travellerId) });
+    await pool.query('UPDATE world_views SET is_public = false WHERE id = $1', [view]);
+
+    expect(await restoreVisits({ body: { visits: removed }, caller: caller(travellerId) })).toEqual({ success: true, restored: 0 });
+    expect(await visitsOf(travellerId)).toEqual([]);
+    const admin = { ...caller(travellerId), role: 'admin' } as Express.User;
+    expect(await restoreVisits({ body: { visits: removed }, caller: admin })).toEqual({ success: true, restored: 1 });
+    expect(await visitsOf(travellerId)).toEqual([{ referent: 'region', id: toscana, trips: null }]);
   });
 
   it('refuses a region with neither a division nor an outline, in words, and writes nothing', async () => {

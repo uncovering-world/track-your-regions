@@ -149,6 +149,8 @@ export const userRoutes = [
     summary: 'Mark a region visited, or refresh the mark and replace its notes when given; a region not on the map yet is refused',
     params: regionIdParamSchema,
     body: visitedRegionBodySchema,
+    // A first tick answers the region's name and anchor: a hidden view's region is ticked and named to an admin only.
+    scope: ({ params }) => ({ regionId: params.regionId }),
     response: RegionVisitMarked,
     handler: markRegionVisited,
   }),
