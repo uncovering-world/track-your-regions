@@ -10,6 +10,23 @@ The import pipeline expects GADM GeoPackage input (for example `gadm_410.gpkg`),
 
 The script reads hierarchical columns (`GID_0..GID_n`, `NAME_0..NAME_n`) and materializes explicit parent-child rows.
 
+**Where the GADM commands find the file** (`extract_gadm_gpkg` in `scripts/db-cli.sh`, #2961).
+`npm run db:load-gadm` and `npm run db:gadm-attributions` look, in this order:
+
+1. at the file `GADM_GPKG` names (`GADM_GPKG=/path/to/gadm_410.gpkg npm run db:gadm-attributions`);
+2. at `deployment/gadm_410.gpkg`;
+3. at `gadm_410.gpkg` in the dumps directory on this machine;
+4. where none is there, at the copy of GADM's zip in the dumps directory, downloaded first when it
+   is missing (`docs/tech/dumps.md` § GADM and UNESCO's list).
+
+A file found in steps 1 to 3 is used only when it is GADM 4.1's release: its exact size
+(2,759,749,632 bytes) and its one feature layer, `gadm_410`, read from `gpkg_contents` with the
+file opened read-only (`scripts/gadm-gpkg.mjs`). A name alone is not enough. A file that is not
+the release stops the command, with a message naming it, and nothing is downloaded in its place. A
+file named by `GADM_GPKG` that does not exist is refused the same way. The file is read where it
+lies, mounted read-only into the loader's container, and never copied: GADM's terms forbid
+passing it on.
+
 ## Target Schema
 
 Imported rows land in `administrative_divisions`:
@@ -195,8 +212,9 @@ database's base layer (GADM 4.1, 3,594 leaves), 3,592 leaves read an answer and 
 
 The pass runs after the base-layer world view is built (the admin panel's base-layer import), since it
 writes the view's leaves, and again after the view is rebuilt: an attribution goes with its region.
-`npm run db:gadm-attributions` runs it on the active database. It reads the GeoPackage copy the load
-reads (fetched into the dumps directory where it is missing, then held there), since the database
+`npm run db:gadm-attributions` runs it on the active database. It reads the GeoPackage the load
+reads (§ Source Format: a release already on the machine first, else the copy fetched into the dumps
+directory where it is missing, then held there), since the database
 holds each leaf's GADM row id (`gadm_uid`) but not its code, and no migration can derive it: a
 reading by name fails on Georgia, which GADM holds as a country and as a state of the United States.
 The pass replaces every attribution GADM's point of view held on base-layer views in one transaction,

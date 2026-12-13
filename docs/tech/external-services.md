@@ -448,7 +448,8 @@ development server prints the verification link instead.
   robots check, one connection (`CONNECTIONS_OF` in `dumps/fetch.ts`: the host states no allowance),
   a cut download resumed by range. GADM publishes no checksum, so the sha256 of the first verified
   download is recorded on its ledger row, and a copy that has one is never downloaded again: no
-  request is sent while it is in place. From this machine on 2026-12-08 the host did not answer a
+  request is sent while it is in place. Nor is one sent where a GeoPackage of the release is already on the
+  machine (`deployment/gadm_410.gpkg`, `GADM_GPKG`: `docs/tech/gadm-mapping.md` § Source Format, #2961). From this machine on 2026-12-08 the host did not answer a
   `HEAD` within 90 s, so its size and `Last-Modified` are not recorded here; a first download's
   row records the size.
 - *Rules:* the [licence](https://gadm.org/license.html) allows non-commercial use and bars

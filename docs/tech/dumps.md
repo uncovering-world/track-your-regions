@@ -278,7 +278,8 @@ by ranges over the host's one connection where the host names its size, and
 in order with a `Range` from what is on disk where it names none; either way a
 cut download resumes. **The file is never redistributed**: GADM's terms bar it,
 so it stays in `DUMPS_DIR`, is never served (nothing serves that directory),
-never copied out and never part of a public dump. `npm run db:load-gadm`
+never copied out and never part of a public dump. Where no GeoPackage of the
+release is already on the machine (`docs/tech/gadm-mapping.md` § Source Format), `npm run db:load-gadm`
 (`cmd_load_gadm` in `scripts/db-cli.sh`) runs `backend/src/scripts/holdGadmCopy.ts`
 in a one-off backend container, with or without a terminal: it takes the copy
 in place, or fetches it through the pipeline's code where it is missing

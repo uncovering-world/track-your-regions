@@ -47,8 +47,11 @@ Which database is active depends on who is asking:
 `npm run db:mark-golden` protects the active database: `db:drop` refuses it until
 `db:unmark-golden`.
 
-`npm run db:load-gadm` takes GADM's file from the dumps directory (`DUMPS_DIR`, or
-`/app/data/dumps` where it is empty), downloading it there first when it is missing, with or
+`npm run db:load-gadm` reads a GeoPackage of GADM's release already on the machine first (the file
+`GADM_GPKG` names, `deployment/gadm_410.gpkg`, or one in the dumps directory, each checked to be
+the release: `docs/tech/gadm-mapping.md` § Source Format). Else it takes GADM's file from the
+dumps directory (`DUMPS_DIR`, or `/app/data/dumps` where it is empty), downloading it there first
+when it is missing, with or
 without a terminal (`docs/tech/dumps.md` § GADM and UNESCO's list), then runs
 the importer in the `db-loader` container (built from `db/Dockerfile`, `tools` profile),
 so the host needs Docker and no Python or GDAL.

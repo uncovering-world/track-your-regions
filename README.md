@@ -49,8 +49,9 @@ created in `setup`.
 The map is empty on first run. Load world boundaries once with:
 
 ```bash
-npm run db:load-gadm   # downloads the data into the dumps directory if
-                       # missing, then loads it in Docker (no local Python/GDAL needed)
+npm run db:load-gadm   # reads deployment/gadm_410.gpkg (or GADM_GPKG) if it is there,
+                       # else downloads the data into the dumps directory if missing,
+                       # then loads it in Docker (no local Python/GDAL needed)
 ```
 
 This is a one-time step and is slow — expect tens of minutes to a
