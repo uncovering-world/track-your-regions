@@ -12,7 +12,7 @@ import {
   deleteUsersMeTripsByTripId, getUsersMeViewedTreasuresByTreasureIdTrips, getUsersMeVisitedExperiencesByExperienceIdTrips,
   getUsersMeVisitedRegionsByRegionIdTrips, patchUsersMeTripsByTripId, postUsersMeTrips,
   postUsersMeViewedTreasuresByTreasureIdTrips, postUsersMeVisitedExperiencesByExperienceIdTrips,
-  postUsersMeVisitedRegionsByRegionIdTrips, postUsersMeVisitsRestore, putUsersMeTrips,
+  postUsersMeTripsRestore, postUsersMeVisitedRegionsByRegionIdTrips, postUsersMeVisitsRestore, putUsersMeTrips,
 } from './client.generated';
 
 export type {
@@ -42,6 +42,16 @@ export async function changeTrip(tripId: number, date: TripDateBody): Promise<Tr
 
 export async function removeTrip(tripId: number): Promise<TripRemoved> {
   return deleteUsersMeTripsByTripId(tripId);
+}
+
+/**
+ * A removed trip's Undo (#2890): the trip put back under the visit on `visitOf`
+ * with the date it held, and for a work's, the venue the removal named; never
+ * refused for a date that no longer fits, which its answer flags.
+ */
+export async function restoreTrip(visitOf: VisitOf, removed: TripRemoved): Promise<TripSaved> {
+  const { year, month, day } = removed.trip;
+  return postUsersMeTripsRestore({ visitOf, year, month, day, venueId: removed.venueId });
 }
 
 /** An untick's Undo: the visits it removed, each with its trips, put back in one request. */

@@ -6,7 +6,8 @@ import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
 import { clearRemovedVisits, removedVisitsOf, UNDOES_REMOVAL, visitKey } from '../visitRemovals';
 import { dropHeldGuesses, refusedDate } from './dateOffer';
 import {
-  addTrip, changeTrip, fetchTrips, removeTrip, restoreVisits, type TripDateBody, type VisitOf,
+  addTrip, changeTrip, fetchTrips, removeTrip, restoreTrip, restoreVisits, type TripDateBody, type TripRemoved,
+  type VisitOf,
 } from '../../../api/trips';
 
 /**
@@ -53,7 +54,15 @@ export function useTrips(visitOf: VisitOf, venueId?: number) {
     ...written,
     onSuccess: (_answer, tripId) => settled(tripId),
   });
-  return { trips: trips.data, add: add.mutate, change: change.mutate, remove: remove.mutate, failed };
+  // A removal's Undo puts the trip back as it was, a date that no longer fits included (#2890).
+  const restore = useMutation({
+    mutationKey: queryKeys.visited.write,
+    mutationFn: (removed: TripRemoved) => restoreTrip(visitOf, removed),
+    ...written,
+  });
+  return {
+    trips: trips.data, add: add.mutate, change: change.mutate, remove: remove.mutate, restore: restore.mutate, failed,
+  };
 }
 
 /**

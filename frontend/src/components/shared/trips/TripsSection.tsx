@@ -4,7 +4,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import { useVisitWritePending } from '../../../hooks/useVisitedExperiences';
 import { formatApproximateDate } from '../../../utils/dateFormat';
-import type { Trip, TripDateBody, VisitOf } from '../../../api/trips';
+import type { Trip, TripDateBody, TripRemoved, VisitOf } from '../../../api/trips';
 import { TripDateEditor } from './TripDateEditor';
 import { useTrips } from './useTrips';
 
@@ -34,7 +34,8 @@ function removedTripLabel(trip: Trip): string {
  * The trips of the traveller's own visit, on a place's card, a ticked
  * region's row or a seen work's (#2120, #2653, ADR-0202): newest first, each with its approximate date, changed in its own
  * line; a trip added from quick choices; a trip removed with an Undo in its
- * place once the removal is written. A date's line or the choices close once
+ * place once the removal is written, which puts it back as it was, a date
+ * that no longer fits included, flagged (#2890). A date's line or the choices close once
  * the write is done, and the Undo goes once the trip is back, so a write that
  * fails loses nothing typed or removed, and the section says it failed.
  * Removing the last one keeps the visit, with no date. A date refused, or a
@@ -45,13 +46,13 @@ function removedTripLabel(trip: Trip): string {
  * (`LazyTripsSection` keys it).
  */
 export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?: number }) {
-  const { trips, add, change, remove, failed } = useTrips(visitOf, venueId);
+  const { trips, add, change, remove, restore, failed } = useTrips(visitOf, venueId);
   const pending = useVisitWritePending();
   const [editing, setEditing] = useState<number | 'adding' | 'year' | 'pick' | null>(null);
   // The last trip removed, offered back once its removal is written, and the
   // trip being changed, for as long as the visit they belong to lasts: an
   // untick ends that visit.
-  const [removed, setRemoved] = useState<Trip | null>(null);
+  const [removed, setRemoved] = useState<TripRemoved | null>(null);
   if (!trips?.visited) {
     if (removed) setRemoved(null);
     if (editing !== null) setEditing(null);
@@ -68,8 +69,8 @@ export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?:
       )}
       {removed && (
         <Box role="status" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-          <Typography variant="body2" color="text.secondary">{removedTripLabel(removed)}</Typography>
-          <Button size="small" disabled={pending} onClick={() => add(removed, { onSuccess: () => setRemoved(null) })}>Undo</Button>
+          <Typography variant="body2" color="text.secondary">{removedTripLabel(removed.trip)}</Typography>
+          <Button size="small" disabled={pending} onClick={() => restore(removed, { onSuccess: () => setRemoved(null) })}>Undo</Button>
         </Box>
       )}
       {trips.trips.map(trip => (editing === trip.id
@@ -90,7 +91,7 @@ export function TripsSection({ visitOf, venueId }: { visitOf: VisitOf; venueId?:
             </Tooltip>
             <Tooltip title="Remove this trip">
               <IconButton size="small" aria-label={`Remove the trip of ${formatApproximateDate(trip)}`}
-                disabled={pending} onClick={() => remove(trip.id, { onSuccess: () => setRemoved(trip) })}>
+                disabled={pending} onClick={() => remove(trip.id, { onSuccess: answer => setRemoved(answer) })}>
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Tooltip>

@@ -1,7 +1,8 @@
 /**
  * A place's trips on its card (#2120), as the mock's scenario E on the
  * Uffizi: newest first, a date changed in its own line, a trip added from
- * quick choices, a trip removed with an Undo in its place, every control
+ * quick choices, a trip removed with an Undo in its place that puts it back
+ * as it was, a date that no longer fits included (#2890), every control
  * held while a visit write is on its way; nothing typed or removed lost to a
  * write that fails, and nothing of one place or traveller on the next.
  */
@@ -14,6 +15,7 @@ const UFFIZI = { of: 'place' as const, id: 9461 };
 const add = vi.fn();
 const change = vi.fn();
 const remove = vi.fn();
+const restore = vi.fn();
 let visited = true;
 let pending = false;
 let failed: string | boolean = false;
@@ -23,21 +25,26 @@ let trips = [trip(2, 2022, 3), trip(1, 2015), trip(3, null)];
 
 const who = vi.hoisted(() => ({ user: { id: 7 } }));
 vi.mock('./useTrips', () => ({
-  useTrips: (visitOf: { of: 'place'; id: number }) => ({ trips: { visitOf, visited, trips }, add, change, remove, failed }),
+  useTrips: (visitOf: { of: 'place'; id: number }) => ({ trips: { visitOf, visited, trips }, add, change, remove, restore, failed }),
   useRestoreVisits: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 vi.mock('../../../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => pending }));
 vi.mock('../../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: who.user }) }));
 
-type Done = { onSuccess?: () => void; onError?: () => void };
+type Done = { onSuccess?: (answer?: unknown) => void; onError?: () => void };
 /** A write the server takes: its answer arrives, and the caller's onSuccess runs. */
 const succeeds = (_body: unknown, options?: Done) => options?.onSuccess?.();
+/** A removal the server takes, answering the trip as it stood, for its Undo. */
+const removes = (tripId: number, options?: Done) => options?.onSuccess?.({
+  success: true, visitOf: UFFIZI, trip: trips.find(t => t.id === tripId), venueId: null,
+});
 /** A write the server refuses. */
 const fails = (_body: unknown, options?: Done) => options?.onError?.();
 
 beforeEach(() => {
-  add.mockReset(); change.mockReset(); remove.mockReset();
-  add.mockImplementation(succeeds); change.mockImplementation(succeeds); remove.mockImplementation(succeeds);
+  add.mockReset(); change.mockReset(); remove.mockReset(); restore.mockReset();
+  add.mockImplementation(succeeds); change.mockImplementation(succeeds); remove.mockImplementation(removes);
+  restore.mockImplementation(succeeds);
   visited = true; pending = false; failed = false; who.user = { id: 7 };
   trips = [trip(2, 2022, 3), trip(1, 2015), trip(3, null)];
 });
@@ -73,13 +80,30 @@ describe("a place's trips on its card", () => {
     expect(change).toHaveBeenCalledWith({ tripId: 1, date: { year: 2015, month: null, day: null } }, expect.anything());
   });
 
-  it('removes a trip with an Undo in its place, which adds it again', () => {
+  it('removes a trip with an Undo in its place, which puts back the trip the removal answered', () => {
     render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
     expect(remove).toHaveBeenCalledWith(2, expect.anything());
     expect(screen.getByRole('status').textContent).toContain(`The ${march2022} trip is removed`);
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(add).toHaveBeenCalledWith(expect.objectContaining({ year: 2022, month: 3, day: null }), expect.anything());
+    expect(restore).toHaveBeenCalledWith(
+      expect.objectContaining({ trip: expect.objectContaining({ year: 2022, month: 3, day: null }) }), expect.anything(),
+    );
+    expect(add).not.toHaveBeenCalled();
+  });
+
+  it("puts back a trip that no longer fits by its Undo, never adding it as a new date the rule would refuse (#2890)", () => {
+    const pillar = "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip.";
+    trips = [trip(4, 1970, null, null, pillar)];
+    render(<TripsSection visitOf={UFFIZI} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove the trip of 1970' }));
+    expect(screen.getByRole('status').textContent).toContain('The 1970 trip is removed');
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(restore).toHaveBeenCalledWith(
+      expect.objectContaining({ trip: expect.objectContaining({ id: 4, year: 1970 }) }), expect.anything(),
+    );
+    expect(add).not.toHaveBeenCalled();
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('offers no Undo for a removal that failed', () => {
@@ -106,12 +130,12 @@ describe("a place's trips on its card", () => {
     expect(screen.getByRole('button', { name: 'Add a trip' })).toBeTruthy();
   });
 
-  it("keeps a removed trip's Undo, and the trip, when adding it back fails", () => {
+  it("keeps a removed trip's Undo, and the trip, when putting it back fails", () => {
     render(<TripsSection visitOf={UFFIZI} />);
     fireEvent.click(screen.getByRole('button', { name: `Remove the trip of ${march2022}` }));
-    add.mockImplementation(fails);
+    restore.mockImplementation(fails);
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(add).toHaveBeenCalledTimes(1);
+    expect(restore).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('status').textContent).toContain(`The ${march2022} trip is removed`);
     expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled();
   });
