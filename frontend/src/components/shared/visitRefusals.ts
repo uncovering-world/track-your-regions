@@ -11,14 +11,23 @@ import { isCurrentOrigin, type WriteOrigin } from './visitRemovals';
  * write it was, in the sign-in that made it (`isCurrentOrigin`). `VisitRefusedSnackbar` draws it, once, in the shell.
  */
 
-/** What the refused write was on: what its words name where the server's are not a traveller's. */
-export type VisitTarget = 'place' | 'work' | 'region';
+/**
+ * What the refused write was on: what its words name where the server's are
+ * not a traveller's. A `side` is the answer to which region of a place the
+ * traveller was in, whose place stays offered when its 404 comes.
+ */
+export type VisitTarget = 'place' | 'work' | 'region' | 'side';
 
-/** A 404: what was ticked is no longer one a reader is offered, by the time the write arrived. */
+/**
+ * A 404: what was ticked is no longer one a reader is offered, by the time the
+ * write arrived; for a side, the traveller's visit on the place or the region
+ * chosen is gone.
+ */
 const GONE: Record<VisitTarget, string> = {
   place: 'This place is no longer offered, so your visits were not changed. Reload the page to see the list as it is now.',
   work: 'This work is no longer offered, so your visits were not changed. Reload the page to see the list as it is now.',
   region: 'This region is no longer in this world view, so your visits were not changed. Reload the page to see it as it is now.',
+  side: 'Your visit to this place, or the region you chose, is gone, so nothing was saved. Reload the page to see your visits as they are now.',
 };
 
 /**

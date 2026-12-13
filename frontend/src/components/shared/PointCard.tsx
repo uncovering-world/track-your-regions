@@ -47,6 +47,7 @@ import { ImageCreditLine } from './ImageCreditLine';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { useReaderEdition } from './WikipediaArticleLink';
+import { PlaceSidesOnCard } from './PlaceSidesOnCard';
 
 /** The object the part belongs to, as the surface that opened the card knows it. */
 export interface PointCardObject {
@@ -81,10 +82,12 @@ export interface PointCardProps {
   } | null;
   /** Said in the layout phase whenever the card's height may have changed, for a list that measures its rows. */
   onHeightChange?: () => void;
+  /** The world view on screen, where a visited part on two of its regions asks which side (#2892); undefined where it holds no visits. */
+  sidesIn?: number;
 }
 
 export function PointCard({
-  object, pointId, onBack, onOpenPoint, onPointGone, visited, onHeightChange, steps,
+  object, pointId, onBack, onOpenPoint, onPointGone, visited, onHeightChange, steps, sidesIn,
 }: PointCardProps) {
   // Held as *which* picture failed, so a step to the next part tries its own.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -294,6 +297,9 @@ export function PointCard({
             label={<Typography variant="body2">I have been to {label}</Typography>}
           />
         )}
+        {/* A part is a place of its own: one whose ground lies on two regions asks
+            which side the traveller was on, as a place's card does (#2892). */}
+        {visited && !unread && <PlaceSidesOnCard placeId={point.id} worldViewId={sidesIn} />}
         {/* The trips are the part's own place's, where the traveller was: Sanahin
             Monastery's, not the site's (#2120). */}
         {visited && !unread && <LazyVisitDateLine at={pinRowKey(pointId)} />}

@@ -7,15 +7,16 @@
  */
 
 import type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisitAnswered, MovedRegionVisits, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitStates,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisitAnswered, MovedRegionVisits, PlaceSides, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitStates,
   RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 import {
   deleteUsersMeViewedTreasuresByTreasureId, deleteUsersMeVisitedExperiencesByExperienceId,
   deleteUsersMeVisitedExperiencesByExperienceIdPlaces, deleteUsersMeVisitedRegionsByRegionId,
   getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegionsByWorldViewByWorldViewId,
-  getUsersMeVisitedRegionsMoved, postUsersMeViewedTreasuresByTreasureId, postUsersMeVisitedRegionsByRegionIdMovedAnswer,
-  postUsersMeVisitedExperiencesByExperienceId, postUsersMeVisitedExperiencesByExperienceIdPlaces,
+  getUsersMeVisitedRegionsByWorldViewByWorldViewIdSides, getUsersMeVisitedRegionsMoved, postUsersMeViewedTreasuresByTreasureId,
+  postUsersMeVisitedRegionsByRegionIdMovedAnswer, postUsersMeVisitedExperiencesByExperienceId,
+  postUsersMeVisitedExperiencesByExperienceIdPlaces, postUsersMeVisitedExperiencesByExperienceIdSide,
   postUsersMeVisitedRegionsByRegionId,
 } from './client.generated';
 
@@ -23,7 +24,7 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisit, MovedRegionVisitAnswered, MovedRegionVisits, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitState,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, MovedRegionVisit, MovedRegionVisitAnswered, MovedRegionVisits, PlaceSidesItem, PlacesMarked, PlacesUnmarked, RegionVisitMarked, RegionVisitState,
   RegionVisitStates, RegionVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds,
 } from './client.generated';
 
@@ -64,6 +65,24 @@ export async function fetchMovedRegionVisits(): Promise<MovedRegionVisits> {
  */
 export async function answerMovedRegionVisit(regionId: number, regionIds: number[]): Promise<MovedRegionVisitAnswered> {
   return postUsersMeVisitedRegionsByRegionIdMovedAnswer(regionId, { regionIds });
+}
+
+/**
+ * The reader's places whose ground lies on two or more regions of one world
+ * view, each with those regions, its sides, and whether one is said:
+ * "Øresund Bridge: Hovedstaden or Skåne?" (ADR-0219 decision 5).
+ */
+export async function fetchPlaceSides(worldViewId: number): Promise<PlaceSides> {
+  return getUsersMeVisitedRegionsByWorldViewByWorldViewIdSides(worldViewId);
+}
+
+/**
+ * Say which side of the place `experienceId` the reader was on: a tick on the
+ * region `regionId`, answered as a region's tick is. Refused, in words, for a
+ * region the place does not lie in.
+ */
+export async function answerPlaceSide(experienceId: number, regionId: number): Promise<RegionVisitMarked> {
+  return postUsersMeVisitedExperiencesByExperienceIdSide(experienceId, { regionId });
 }
 
 // =============================================================================

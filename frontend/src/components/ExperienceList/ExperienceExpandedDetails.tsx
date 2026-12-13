@@ -63,6 +63,7 @@ import { VisitedStatusButton } from './VisitedStatusButton';
 import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick, visitedLabel } from '../shared/visitWords';
 import { CastGroupLine } from '../shared/CastGroupNote';
 import { WholeVisitButton } from '../shared/WholeVisitButton';
+import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
 import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
 import { CardLocationList } from './CardLocationList';
@@ -89,6 +90,8 @@ export interface ExperienceExpandedDetailsProps {
   isLocationVisited: (locationId: number) => boolean;
   locationRefs: React.MutableRefObject<Map<number, HTMLElement>>;
   showCheckbox: boolean;
+  /** The world view whose regions the card asks which side of a place in two of them (#2892); undefined for none. */
+  sidesIn?: number;
   /** Tick the place itself, or take its own tick back (#2120). */
   onTogglePlace: (experienceId: number, tick: boolean) => void;
   /** Mark or unmark a whole's places in the region (#2120). */
@@ -126,6 +129,7 @@ function ExperienceExpandedDetailsComponent({
   isLocationVisited,
   locationRefs,
   showCheckbox,
+  sidesIn,
   onTogglePlace,
   onToggleAllLocations,
   visitWritePending = false,
@@ -571,6 +575,8 @@ function ExperienceExpandedDetailsComponent({
         )}
       </Box>
 
+      {/* Which side of a place in two regions the traveller was on (#2892), above its trips. */}
+      {isAuthenticated && showCheckbox && <PlaceSidesOnCard placeId={experience.id} worldViewId={sidesIn} />}
       {/* The trips of the traveller's own visit, newest first, each with its date (#2120). */}
       {isAuthenticated && showCheckbox && <LazyTripsSection visitOf={{ of: 'place', id: experience.id }} />}
     </Box>

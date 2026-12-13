@@ -121,9 +121,10 @@ export function useVisitedRegions(worldViewId: number | undefined) {
       }
       noteRefusedVisit(error, 'region', context?.origin);
     },
-    // Always refetch after error or success
+    // Always refetch after error or success, in every view: a tick reads in
+    // another view through its cover, and says the side of a place there.
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey: queryKeys.visited.regionsAll });
     },
   });
 
