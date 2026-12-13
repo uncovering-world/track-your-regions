@@ -288,6 +288,13 @@ export const VIEW_TREE_LOCK = 2833;
  * mark the place and take its region keys, and a run that lost an item to a
  * deadlock would leave the place as it was until its next run, a month on.
  *
+ * So does `npm run db:migrate`, exclusive, as the first statement of each
+ * domain file it re-applies (`reapply_domain_file`, `scripts/db-migrate.sh`,
+ * #2995): a file drops and re-creates triggers on the tables a batch reads and
+ * writes, and under the key it waits for the batch rather than deadlocking with
+ * it. The runner reads the key from the declaration below, so it stays one line
+ * of that shape.
+ *
  * Who does not: a curator's edit and a publish, whose region keys come only
  * from the triggers of the statement that marks, which marks first and holds
  * no key across statements before it; placement and the region acts, which

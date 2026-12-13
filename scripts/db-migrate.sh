@@ -390,13 +390,17 @@ cmd_apply() {
 # ledger: what was re-applied is printed, and the slice's migration is its
 # record.
 reapply_domain_files() {
-    local path base reapplied=0
+    local path base reapplied=0 key
+    # Read before the first file, so a key that cannot be read stops the run
+    # before any file is re-applied without it.
+    key="$(pairing_key)"
+    [[ -n "$key" ]] || die "No PAIRING_LOCK key in $PAIRING_KEY_FILE: the re-apply takes the near-places pairing drain's key, and reads it from there."
     for path in "$INIT_DIR"/*.sql; do
         [[ -e "$path" ]] || continue
         base="$(basename "$path")"
         [[ "$base" == "$LEGACY_SCHEMA" ]] && continue
         echo -e "${BLUE}--> re-applying ${base}${NC}"
-        reapply_domain_file "$path"
+        reapply_domain_file "$path" "$key"
         reapplied=$((reapplied + 1))
     done
     if [[ $reapplied -gt 0 ]]; then
@@ -405,9 +409,18 @@ reapply_domain_files() {
 }
 
 # How many times a domain file's re-apply is tried when it loses a lock race,
-# and the pause before each try after the first, in seconds.
+# and the pause before the first retry, in seconds, doubled before each
+# retry after it.
 REAPPLY_ATTEMPTS=3
 REAPPLY_PAUSE=2
+
+# The near-places pairing drain's advisory key, read from the one place it is
+# declared (backend/src/db/locks.ts, PAIRING_LOCK) rather than copied here;
+# empty when that file no longer declares it in this shape.
+PAIRING_KEY_FILE="$PROJECT_ROOT/backend/src/db/locks.ts"
+pairing_key() {
+    sed -nE 's/^export const PAIRING_LOCK = ([0-9]+);$/\1/p' "$PAIRING_KEY_FILE" 2> /dev/null || true
+}
 
 # The SQLSTATE of the error a psql run stopped on, read from its stderr; empty
 # when it stopped on none, as when the connection was lost.
@@ -427,20 +440,35 @@ error_sqlstate() {
 # Re-apply one domain file in a transaction of its own, and stop the run when
 # it fails.
 #
-# A deadlock (40P01) or a lock timeout (55P03) is retried, up to
-# REAPPLY_ATTEMPTS tries: a backend left running during the migrate reads the
-# tables a domain file re-creates the triggers of, and Postgres ends a cycle
-# between them by rolling one transaction back (#2923). Retrying is safe
-# because the transaction was rolled back whole and the file is written to load
-# on a database that already holds it (ADR-0227). Every other failure is the
-# file's own and stops the run at once.
+# The transaction's first statement takes the near-places pairing drain's key,
+# exclusive, as a drain's batch takes it (key, 0), so the file waits for the
+# batch open when it starts and the next batch waits for the file (#2995). A
+# backend left running during the migrate drains in back-to-back batches, each
+# a transaction that reads and writes the tables a domain file re-creates the
+# triggers of, so a retry alone can meet the next batch in the same cycle. The
+# file holds no lock while it waits, and a writer that takes the key shared
+# holds none a domain file asks for when it does (a merge holds only its view
+# trees, having read world_views), so none of them waits on the file in a
+# cycle. Per file, not across the run: a batch waits one file at most. That
+# file can itself wait on a table a session outside the key holds, as
+# 09-placement.sql waits out a placement rebuild that writes experience_regions
+# for minutes; the drain and every writer that shares the key wait with it,
+# stalled, never in a cycle, since the rebuild takes no lock they hold.
+#
+# A deadlock (40P01) or a lock timeout (55P03) with any other session is still
+# retried, up to REAPPLY_ATTEMPTS tries, after a pause that doubles each time:
+# Postgres ends such a cycle by rolling one transaction back (#2923). Retrying
+# is safe because the transaction was rolled back whole and the file is written
+# to load on a database that already holds it (ADR-0227). Every other failure
+# is the file's own and stops the run at once.
 reapply_domain_file() {
-    local path="$1" base attempt=1 state why
+    local path="$1" key="$2" base attempt=1 pause="$REAPPLY_PAUSE" state why
     base="$(basename "$path")"
     TMP_SQL="$(mktemp)"
     TMP_ERR="$(mktemp)"
     {
-        printf '%s\n' '\set VERBOSITY verbose' 'SET client_min_messages = error;' 'BEGIN;'
+        printf '%s\n' '\set VERBOSITY verbose' 'SET client_min_messages = error;' 'BEGIN;' \
+            "SELECT pg_advisory_xact_lock($key, 0);"
         cat "$path"
         printf '\nCOMMIT;\n'
     } > "$TMP_SQL"
@@ -459,8 +487,9 @@ reapply_domain_file() {
         esac
         if [[ -n "$why" && $attempt -lt $REAPPLY_ATTEMPTS ]]; then
             attempt=$((attempt + 1))
-            echo -e "${YELLOW}    $base $why ($state) and was rolled back; retrying, attempt $attempt of $REAPPLY_ATTEMPTS${NC}"
-            sleep "$REAPPLY_PAUSE"
+            echo -e "${YELLOW}    $base $why ($state) and was rolled back; retrying in $pause s, attempt $attempt of $REAPPLY_ATTEMPTS${NC}"
+            sleep "$pause"
+            pause=$((pause * 2))
             continue
         fi
         cleanup
