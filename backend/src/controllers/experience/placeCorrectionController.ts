@@ -19,6 +19,7 @@
 
 import type { z } from 'zod/v4';
 import type { PlaceCorrected } from '../../api/responses/curation.js';
+import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
 import type { correctPlaceBodySchema, idParamSchema } from '../../types/index.js';
@@ -74,6 +75,59 @@ const BEFORE_SQL = `SELECT e.name, ST_X(e.location) AS lon, ST_Y(e.location) AS 
                       FROM experiences e WHERE e.id = $1`;
 
 /**
+ * The place a correction of `placeId` answers under and the region its history
+ * row names, refusing what the place cannot take and a caller who may not
+ * correct it. A part with no kind of its own answers under its whole, as every
+ * question about it does (`answeringPlaceOfSql`): its scope and its trail.
+ */
+export async function correctionScope(
+  placeId: number, edit: PlaceCorrection, caller: Express.User,
+): Promise<{ answeringId: number; logRegionId: number | null }> {
+  const found = await pool.query<{ answering_id: number; is_part: boolean; shown_by_parts: boolean }>(
+    `SELECT ${answeringPlaceOfSql('e.id')} AS answering_id, ${pinOfPartSql('e')} AS is_part,
+            ${shownByPartsSql('e')} AS shown_by_parts
+       FROM experiences e WHERE e.id = $1`,
+    [placeId],
+  );
+  const place = found.rows[0];
+  if (!place) throw notFound('Experience not found');
+  refuseWhatItHoldsNot(place, edit);
+  const { permitted, logRegionId } = await resolveExperienceScope(caller.id, caller.role, place.answering_id, 'place');
+  if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
+  return { answeringId: place.answering_id, logRegionId };
+}
+
+/**
+ * The correction's writes, on the caller's open transaction: the place's lock
+ * (and its whole's, before it, as the whole's run takes them), what it held
+ * before, the write and its history row. Also what the border ask's answer
+ * "the point is off" moves a point with (`answerBorderAsk`,
+ * `borderAskAnswers.ts`), so a point moved there is the same claim, in the
+ * same words of the history, as one moved from the place's dialog.
+ */
+export async function correctUnderLock(
+  client: PoolClient,
+  { placeId, answeringId, edit, curatorId, logRegionId }: {
+    placeId: number; answeringId: number; edit: PlaceCorrection; curatorId: number; logRegionId: number | null;
+  },
+): Promise<void> {
+  // The whole before its part (`placeLockOrderSql`), as the whole's run
+  // takes them: a part is written under its own lock, taken after its
+  // whole's.
+  const locks = await lockPlaces(client, [answeringId, placeId]);
+  const locked = locks?.get(placeId);
+  if (!locks || !locked) throw notFound('Experience not found');
+  const before = (await client.query<Before>(BEFORE_SQL, [placeId])).rows[0];
+  // Asked again under the lock: a part can stop being one in between.
+  refuseWhatItHoldsNot(before, edit);
+  await writeCorrection(client, locked.lock, edit);
+  await logCurationAct(client, {
+    experienceId: answeringId, curatorId, action: 'location_edited', regionId: logRegionId,
+    details: { placeId, ...correctionDetails(before, edit) },
+  });
+}
+
+/**
  * Correct one place.
  * PATCH /api/experiences/:id/place
  */
@@ -91,21 +145,7 @@ export async function correctPlace(
     subtitle: description === undefined ? undefined : (description || null),
   };
 
-  // A part with no kind of its own answers under its whole, as every
-  // question about it does (`answeringPlaceOfSql`): its scope and its trail.
-  const found = await pool.query<{ answering_id: number; is_part: boolean; shown_by_parts: boolean }>(
-    `SELECT ${answeringPlaceOfSql('e.id')} AS answering_id, ${pinOfPartSql('e')} AS is_part,
-            ${shownByPartsSql('e')} AS shown_by_parts
-       FROM experiences e WHERE e.id = $1`,
-    [placeId],
-  );
-  const place = found.rows[0];
-  if (!place) throw notFound('Experience not found');
-  refuseWhatItHoldsNot(place, edit);
-  const answeringId = place.answering_id;
-
-  const { permitted, logRegionId } = await resolveExperienceScope(caller.id, caller.role, answeringId, 'place');
-  if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
+  const { answeringId, logRegionId } = await correctionScope(placeId, edit, caller);
 
   // Whose photograph the new one is, asked before the transaction opens: a
   // request to Commons is not something to hold a lock across. A curator's
@@ -116,20 +156,7 @@ export async function correctPlace(
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
-    // The whole before its part (`placeLockOrderSql`), as the whole's run
-    // takes them: a part is written under its own lock, taken after its
-    // whole's.
-    const locks = await lockPlaces(client, [answeringId, placeId]);
-    const locked = locks?.get(placeId);
-    if (!locks || !locked) throw notFound('Experience not found');
-    const before = (await client.query<Before>(BEFORE_SQL, [placeId])).rows[0];
-    // Asked again under the lock: a part can stop being one in between.
-    refuseWhatItHoldsNot(before, edit);
-    await writeCorrection(client, locked.lock, { ...edit, credit });
-    await logCurationAct(client, {
-      experienceId: answeringId, curatorId: caller.id, action: 'location_edited', regionId: logRegionId,
-      details: { placeId, ...correctionDetails(before, edit) },
-    });
+    await correctUnderLock(client, { placeId, answeringId, edit: { ...edit, credit }, curatorId: caller.id, logRegionId });
     await client.query('COMMIT');
   } catch (error) {
     unusable = await rollbackQuietly(client);
