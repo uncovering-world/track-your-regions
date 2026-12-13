@@ -25,6 +25,7 @@ import {
   stoodPeriodSql, yearDaysSql, type ReadDays,
 } from '../../db/readerPredicates.js';
 import { tickableSql } from '../../db/visits.js';
+import { placementsOnDaysSql } from '../../db/pastPositions.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
 /**
@@ -123,13 +124,15 @@ export function noLongerQuery(opts: {
         SELECT r.id FROM regions r JOIN descendant_regions dr ON r.parent_region_id = dr.id
       )`
     : '';
+  // As of a past year a place that moved is where it stood then (#2893), as the list and its counts place it.
+  const placed = days ? placementsOnDaysSql(regions, '(SELECT world_view_id FROM regions WHERE id = $1)', days) : 'experience_regions';
   const query = `
       ${descendants}
-      ${rowColumnsSql('NULL', '', canCurateSelect, true)},
+      ${rowColumnsSql('NULL', '', canCurateSelect, true, undefined, days)},
         ${sectionMarkSql(read.section, days)}
       FROM (
         SELECT DISTINCT sm.id
-          FROM experience_regions er
+          FROM ${placed} er
           JOIN experiences se ON se.id = er.experience_id
           JOIN ${MEMBERSHIPS} sm ON sm.experience_id = se.id
          WHERE er.region_id IN (${regions}) AND ${readerRegionMembershipSql('er')}

@@ -33,6 +33,7 @@ import { findsOnViewCountSql } from './siteFinds.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
+import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql } from '../../db/pastPositions.js';
 
 /**
  * Not rejected by a curator from any of the regions `regionsSql` selects
@@ -73,7 +74,7 @@ function groupedRejectionColumns(showRejected: boolean): { rejectionAggregate: s
  */
 export function rowColumnsSql(
   readerParam: NewBadgeReaderParam, rejectionSelect: string, canCurateSelect: string, everyKind = false,
-  shownSql?: ShownSql,
+  shownSql?: ShownSql, days?: ReadDays,
 ): string {
   return `
       SELECT
@@ -108,6 +109,8 @@ export function rowColumnsSql(
         e.metadata->'imageCredit' as image_credit,
         e.created_at,
       ${readerPositionSql('e')},
+        -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
+        ${days ? stoodAtOnDaysSql('e', days) : 'NULL::jsonb'} AS stood_at,
         ${dangerSelectSql('e')},
         -- The places a reader finds it at: its own pin and its offered
         -- leaves' (ADR-0232 decision 3). With no curator relaxation, unlike
@@ -164,14 +167,22 @@ function regionQueryParams({ regionId, limit, offset, userId, year }: {
  */
 function placementsSql(listDays: ReadDays | undefined, membershipFilter: string): { cte: string; from: string } {
   if (!listDays) return { cte: '', from: 'experiences e JOIN experience_regions er ON e.id = er.experience_id' };
+  // A place that moved is where it stood then (#2893, `placementsOnDaysSql`).
   return {
     cte: `region_rows AS MATERIALIZED (
-        SELECT er.* FROM experience_regions er
-        WHERE er.region_id IN (SELECT id FROM descendant_regions) ${membershipFilter}
+        SELECT er.* FROM ${placementsOnDaysSql('SELECT id FROM descendant_regions', REGION_WORLD_VIEW, listDays)} er
+        WHERE TRUE ${membershipFilter}
       ),`,
     from: 'region_rows er JOIN experiences e ON e.id = er.experience_id',
   };
 }
+
+/** The world view of the region bound as `$1`, which every region read binds first. */
+const REGION_WORLD_VIEW = '(SELECT world_view_id FROM regions WHERE id = $1)';
+
+/** The placements a one-region read joins: today's, or those of the past `days` (`placementsOnDaysSql`). */
+const regionPlacementsSql = (days: ReadDays | undefined): string =>
+  (days ? placementsOnDaysSql('$1', REGION_WORLD_VIEW, days) : 'experience_regions');
 
 /**
  * The two statements a region read needs, and their parameters.
@@ -279,7 +290,7 @@ export function buildRegionQueries(opts: {
         ${lifecycleFilter}
         GROUP BY e.id
       )
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql)}
+      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql, listDays)}
       FROM places p
       JOIN experiences e ON e.id = p.id
       ${rowKindJoinSql('e', 'm', 'k', shownSql)}
@@ -303,7 +314,7 @@ export function buildRegionQueries(opts: {
       SELECT
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e
-      WHERE ${placedInReaderRegionsSql(regions)}
+      WHERE ${countDays ? placedOnDaysInReaderRegionsSql(regions, REGION_WORLD_VIEW, countDays) : placedInReaderRegionsSql(regions)}
       ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}
     `;
   } else {
@@ -311,9 +322,9 @@ export function buildRegionQueries(opts: {
       ? `, rej.id IS NOT NULL as is_rejected, rej.reason as rejection_reason`
       : '';
     query = `
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql)}
+      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, shownSql, listDays)}
       FROM experiences e
-      JOIN experience_regions er ON e.id = er.experience_id
+      JOIN ${regionPlacementsSql(listDays)} er ON e.id = er.experience_id
       ${rowKindJoinSql('e', 'm', 'k', shownSql)}
       ${simpleRejectionJoin}
       WHERE er.region_id = $1
@@ -329,7 +340,7 @@ export function buildRegionQueries(opts: {
       SELECT
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e
-      JOIN experience_regions er ON e.id = er.experience_id
+      JOIN ${regionPlacementsSql(countDays)} er ON e.id = er.experience_id
       ${simpleRejectionJoin}
       WHERE er.region_id = $1
       ${rejectionFilter}
