@@ -39725,7 +39725,7 @@
             "maxLength": 1000
           },
           "makesWhole": {
-            "description": "The curator was told that this first part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item.",
+            "description": "The curator was told that this part makes the whole, a place of shape none, a place shown only by its parts: never merged and found by no item.",
             "type": "boolean"
           }
         },

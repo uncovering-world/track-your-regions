@@ -165,9 +165,10 @@ export async function mergePlaces(
     const pastLimitBefore = await relationsPastLimit(client, [survivorId, foldedId], survivorId);
     const record = await moveEverything(client, folded.lock, survivor.lock);
     // ADR-0218 decision 13: an area or a line with parts may be folded, and its
-    // parts' records move with it, one part at a time, so a point takes them
-    // as an area. A place a curator pinned none, which has no part yet, takes
-    // them as a serial object this merge would stand on. Asked once they have
+    // parts' records move with it. The place that stays takes the shape what it
+    // then holds gives it (ADR-0255): its own outline or line keeps it an area
+    // or a line, and parts more than 1 km apart with neither make it a serial
+    // object this merge would stand on, as does a curator's pinned none. Asked once they have
     // moved, as a first part's word is (`serialRefusal`), and refused but for
     // a same group answer, which is the one merge onto a serial object.
     if (reason !== SAME_GROUP) {

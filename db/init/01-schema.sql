@@ -4635,11 +4635,9 @@ BEGIN
     UPDATE experience_parts SET reason = wanted WHERE whole_id = p_whole AND part_id = p_part;
     -- A component or a cast decides the whole's shape (default_shape(), 08-ground.sql), which the
     -- part triggers settle on an insert or a delete only: a component's record moved to another
-    -- site leaves the pair a Wikidata statement's, and the whole is asked again as a point, as a
-    -- whole is that loses a component's pair (settle_place_shapes()).
-    PERFORM settle_place_shapes(ARRAY[p_whole],
-                                CASE WHEN held = 'component' AND wanted <> 'component'
-                                     THEN ARRAY[p_whole] ELSE '{}'::integer[] END);
+    -- site leaves the pair a Wikidata statement's, and the whole is settled again by what it still
+    -- holds (settle_place_shapes()).
+    PERFORM settle_place_shapes(ARRAY[p_whole]);
     -- A cast makes its whole a cast group, which claims its item (place_is_cast_group(),
     -- ADR-0253), and the part triggers follow a first or a last cast on an insert or a delete only.
     IF (held = 'copy') <> (wanted = 'copy') THEN

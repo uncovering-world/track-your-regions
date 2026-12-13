@@ -349,7 +349,7 @@ describe("a curator's answer to the series question (#2126)", () => {
       `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved) VALUES ($1, $2, $3, 'curator', '{}'::jsonb)`,
       [CATACOMBS, OSTIA, adminId],
     );
-    // Each catacomb alone leaves the point an area: only the pin that ends the answer makes the group.
+    // The pin and the first catacomb make it a group, which the standing merge refuses.
     await expect(answer(CATACOMBS, { answer: 'series', members: MEMBERS }))
       .rejects.toMatchObject({ statusCode: 409, body: expect.objectContaining({ code: 'merged-onto' }) });
     expect(await parts(CATACOMBS)).toEqual([]);

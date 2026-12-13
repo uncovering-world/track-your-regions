@@ -228,13 +228,11 @@ async function answerSamePlace(placeId: number, sameAs: number, caller: Express.
   return { experienceId: placeId, answer: 'same_place', members: [], mergeId: merged.result!.mergeId };
 }
 
-const MERGED_ONTO_GROUP = 'Another place was merged into this place, and a group of places is never merged. Undo that merge from its history first.';
-
 /**
- * The members offered, the parts written one by one under the chain rule, then
- * the shape pinned: the refusal of the first member that may not be a part, or
- * of a group another place's merge would stand on, or null once the place is a
- * group.
+ * The members offered, the shape pinned, then the parts written one by one
+ * under the chain rule: the refusal of the first member that may not be a
+ * part, a group another place's merge would stand on among them
+ * (`serialRefusal`), or null once the place is a group.
  */
 async function makeGroup(
   client: PoolClient, { placeId, offered }: { placeId: number; offered: readonly number[] },
@@ -245,6 +243,10 @@ async function makeGroup(
     return { status: 409, error: 'A place ticked is not one of the parts Wikidata names. Reload to see the places offered.' };
   }
   const whole = locks.get(placeId)!;
+  // The pin goes first: a place shown by its parts gives its coordinate up, and the pin keeps one no
+  // record reports as the curator's (`pinShape`), which the take-back gives back. Its parts would
+  // make it none first wherever they lie more than 1 km apart, with no such point kept (ADR-0255).
+  await pinShape(client, whole, 'none', caller.id);
   for (const memberId of members) {
     const state = await readPair(client, placeId, memberId, caller);
     // Adding it would put it back, which the take-back could not undo: that is its card's act.
@@ -255,10 +257,6 @@ async function makeGroup(
     // The step says a group's first part makes it a place made of parts; a loop or a fifth level is refused with its chain.
     const added = await addWithin(client, { whole, part: locks.get(memberId)! }, state, authority, { partId: memberId, makesWhole: true });
     if ('refusal' in added) return added.refusal;
-  }
-  // A point takes its members as an area; the pin makes it a group, which no standing merge may stand on.
-  if ((await pinShape(client, whole, 'none', caller.id)).mergedOnto) {
-    return { status: 409, code: 'merged-onto', error: MERGED_ONTO_GROUP };
   }
   return null;
 }

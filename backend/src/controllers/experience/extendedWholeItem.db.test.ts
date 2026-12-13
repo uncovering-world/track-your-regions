@@ -151,6 +151,20 @@ async function pairs(among: number[]): Promise<string[]> {
     .rows.map(row => `${row.place_a}-${row.place_b}`).sort();
 }
 
+/**
+ * The Historic Centre of Vienna's own outline on its World Heritage record, the Innere Stadt and the
+ * Belvedere's gardens within it, which makes it an area whatever its parts (ADR-0255).
+ */
+async function viennaOutline(): Promise<void> {
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_MakeEnvelope(16.355, 48.185, 16.39, 48.218, 4326)),
+            '{relation/1}', 'local', NOW()
+       FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
+    [VIENNA],
+  );
+}
+
 beforeEach(async () => {
   await clear();
   adminId = (await pool.query<{ id: number }>(
@@ -294,8 +308,9 @@ describe('a merge, as decision 13 narrows ADR-0203', () => {
     expect(lock.rowCount).toBe(1);
   });
 
-  it('folds the Historic Centre of Vienna, with parts 2 km apart, into a point of it, which takes them one at a time and stays an area', async () => {
-    // The Belvedere, 2 km south-east of the cathedral, a second part of the centre.
+  it('folds the Historic Centre of Vienna, with parts 2 km apart within its outline, into a point of it, which stays an area by the outline', async () => {
+    // The Belvedere, 2 km south-east of the cathedral, a second part of the centre, both within its outline.
+    await viennaOutline();
     await place(BELVEDERE, 'Belvedere (fixture)', MONUMENTS, 16.3809, 48.1915);
     await curatorPart(VIENNA, BELVEDERE);
     await place(VIENNA_TWIN, 'Historic Centre of Vienna', ARCHAEOLOGY, 16.3728, 48.2083, item(VIENNA));
@@ -355,6 +370,8 @@ describe('a merge, as decision 13 narrows ADR-0203', () => {
     await curatorPart(LOCK_CHAMBER, RING);
     await curatorPart(RING, BELVEDERE);
     // Folded into Vienna, the Ringstrasse's place under the chamber puts Vienna's cathedral five deep too.
+    // Its outline keeps Vienna an area with the Belvedere 2 km off, so the chain is what refuses it.
+    await viennaOutline();
     const refused = await mergePlaces({ survivorId: VIENNA, foldedId: RING, mergedBy: adminId, reason: 'curator' });
     expect(refused.refusal).toEqual({ status: 409, error: TOO_DEEP_REFUSAL });
     expect(await foldedInto(RING)).toBeNull();
