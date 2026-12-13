@@ -1193,6 +1193,7 @@ export interface PlacePeriodsRow {
   created_at: Date;
   updated_at: Date;
   proposal_id: number | null;
+  location: string | null;
 }
 
 /** The table `place_seasons`. */
@@ -1378,6 +1379,7 @@ export interface RecordPeriodsRow {
   from_first: number | null;
   until_last: number | null;
   read_at: Date;
+  location: string | null;
 }
 
 /** The table `record_rule_reads`. */
@@ -2609,9 +2611,9 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "border_answered"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "border_answered", "past_position_changed"],
     actor: ["curator", "catalogue"],
-    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
+    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "same-spot", "never-there", "other"],
   },
   experience_held_decisions: {
     answer: ["published", "refused"],
@@ -2762,7 +2764,7 @@ export const CHECK_VALUES = {
   place_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held"],
+    says: ["stood", "used", "closed", "held", "sited"],
     until_span: ["decade", "century", "millennium"],
   },
   points_of_view: {
@@ -2782,12 +2784,12 @@ export const CHECK_VALUES = {
     until_span: ["decade", "century", "millennium"],
   },
   record_period_questions: {
-    says: ["stood", "used", "closed", "held"],
+    says: ["stood", "used", "closed", "held", "sited"],
   },
   record_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held"],
+    says: ["stood", "used", "closed", "held", "sited"],
     until_span: ["decade", "century", "millennium"],
   },
   record_rule_reads: {

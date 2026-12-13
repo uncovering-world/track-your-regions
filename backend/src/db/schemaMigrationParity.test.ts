@@ -476,6 +476,9 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A curator's answer to the border ask: where its point is, its point
     // moved, or the line reported as drawn off (#2999).
     'border_answered',
+    // A site the place stood at before, added by hand or taken off from the
+    // curate dialog (#2893).
+    'past_position_changed',
   ];
   const quoted = ACTIONS.map(action => `'${action}'`).join(', ');
   const actionCheck = `CHECK (action IN (${quoted}))`;
