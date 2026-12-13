@@ -235,10 +235,13 @@ which shrinks area by area, and each new area goes into a domain file beside it,
 gated by the SQL gates (§ SQL in the database, ADR-0227). A fresh database gets every file of
 `db/init/` automatically, in name order; `01-schema.sql` is re-applied by hand
 as it changes, and `npm run db:migrate` re-applies the domain files after the
-pending migrations (`db/migrations/README.md` § Applying them). A re-apply that
-a running backend deadlocks with, or that times out on a lock, is tried again,
-up to three tries: it was rolled back whole, and a domain file re-applies by
-rule (ADR-0227); any other failure stops the run at once. The numbered files in
+pending migrations (`db/migrations/README.md` § Applying them). Each file's
+re-apply first takes the near-places pairing drain's key (`PAIRING_LOCK`), so it
+waits for a running backend's drain batch instead of deadlocking with it. A
+re-apply that another session deadlocks with, or that times out on a lock, is
+tried again, up to three tries with a pause that doubles: it was rolled back
+whole, and a domain file re-applies by rule (ADR-0227); any other failure stops
+the run at once. The numbered files in
 `db/migrations/` carry what a database already holding data cannot get from
 re-applying it: one-shot cleanups, backfills, and DDL that fails while the old
 rows are still there.
