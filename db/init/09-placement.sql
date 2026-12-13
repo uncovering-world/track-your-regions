@@ -96,14 +96,14 @@ LANGUAGE sql STABLE AS $$
     SELECT DISTINCT a.id AS point_id, p.region_id
       FROM asked a
       JOIN region_geom_pieces p ON p.geom && a.location AND ST_Intersects(p.geom, a.location)
-      JOIN regions leaf ON leaf.id = p.region_id AND leaf.world_view_id = world_view AND leaf.is_leaf
+      JOIN regions leaf ON leaf.id = p.region_id AND leaf.world_view_id = world_view AND leaf.is_leaf AND NOT leaf.ended
      WHERE ST_Contains(p.geom, a.location)
         OR (SELECT ST_Contains(whole.geom, a.location) FROM regions whole WHERE whole.id = p.region_id)),
   candidates AS MATERIALIZED (
     SELECT r.id AS region_id, array_agg(a.id) AS point_ids, array_agg(a.location) AS locations
       FROM asked a
       JOIN regions r ON r.geom && a.location
-     WHERE r.world_view_id = world_view
+     WHERE r.world_view_id = world_view AND NOT r.ended
        AND a.id NOT IN (SELECT h.point_id FROM leaf_hits h)
        AND NOT (r.is_leaf AND EXISTS (SELECT 1 FROM region_geom_pieces cut WHERE cut.region_id = r.id))
      GROUP BY r.id),
@@ -158,7 +158,7 @@ LANGUAGE sql STABLE AS $$
       FROM experiences e
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.merged_into_id IS NULL
        AND (e.boundary IS NOT NULL OR e.path IS NOT NULL)),
-  leaves AS (SELECT r.id FROM regions r WHERE r.world_view_id = world_view AND r.is_leaf),
+  leaves AS (SELECT r.id FROM regions r WHERE r.world_view_id = world_view AND r.is_leaf AND NOT r.ended),
   held AS (
     SELECT s.id, p.region_id, sum(ST_Area(ST_Intersection(p.geom, s.boundary))) AS area, max(s.outline_area) AS whole
       FROM scope s
@@ -207,7 +207,7 @@ LANGUAGE sql STABLE AS $$
       FROM ends
       JOIN region_geom_pieces p
         ON ST_DWithin(p.geom, ends.geom, 37500 / 110000.0 / greatest(cos(radians(ST_Y(ends.geom))), 0.05))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
      GROUP BY ends.id, ends.n, p.region_id),
   ranked AS (
     SELECT reach.id, reach.region_id, reach.metres,
@@ -259,7 +259,7 @@ LANGUAGE sql STABLE AS $$
       JOIN region_geom_pieces p
         ON ST_DWithin(p.geom, ground.geom,
                       37500 / 110000.0 / greatest(cos(radians(ST_Y(ST_PointOnSurface(ground.geom)))), 0.05))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
      GROUP BY ground.id, p.region_id),
   ranked AS (
     SELECT reach.id, reach.region_id, reach.metres,
@@ -283,7 +283,7 @@ LANGUAGE sql STABLE AS $$
     FROM experiences e
     JOIN source_records m ON m.experience_id = e.id AND m.kind_id IS NOT NULL AND m.admission <> 'refused'
     JOIN region_geom_pieces p ON p.geom && m.reported_location AND ST_Intersects(p.geom, m.reported_location)
-    JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf
+    JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
    WHERE (places IS NULL OR e.id = ANY(places)) AND e.pin IS NULL AND e.merged_into_id IS NULL
 $$;
 COMMENT ON FUNCTION place_record_regions(integer[], integer) IS 'The leaves of one world view holding the points a record of shape none''s kind records report (ADR-0207).';
@@ -832,7 +832,8 @@ LANGUAGE sql STABLE AS $$
       JOIN region_geom_pieces p
         ON ST_DWithin(p.geom, own.location,
                       near_border_m('approximate') / 110000.0 / greatest(cos(radians(ST_Y(own.location))), 0.05))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND l.id <> h.leaf
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
+                     AND l.id <> h.leaf
      GROUP BY h.id, p.region_id
     HAVING min(ST_Distance(own.location::geography, p.geom::geography)) <= near_border_m('approximate'))
   SELECT n.id, n.region_id, round(n.m)::integer, false FROM near n

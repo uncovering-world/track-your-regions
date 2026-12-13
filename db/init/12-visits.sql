@@ -117,15 +117,16 @@ CREATE TABLE IF NOT EXISTS separated_visit_questions (
 COMMENT ON TABLE separated_visit_questions IS 'A traveller''s question which of two places they visited, raised when a curator separated the place they ticked (ADR-0144, #1887): the visit stays on the original place until they answer. Written by db/visitWriter.ts alone.';
 CREATE INDEX IF NOT EXISTS separated_visit_questions_user ON separated_visit_questions (user_id) WHERE answer IS NULL;
 
--- A trip is held to what stood (#2653, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44): a
--- dated trip on a place is taken only where the place may have stood on one of its days, a dated
+-- A trip is held to what stood (#2653, #2891, ADR-0224 decision 6, ADR-0225 decisions 41, 43 and 44):
+-- a dated trip on a place is taken only where the place may have stood on one of its days, a dated
 -- sighting of a work only where the work may have been at its venue then, the venue standing and not
--- surely closed. Each date is compared by its outer days, so a date that does not settle the
+-- surely closed, and a dated trip on a region only where the region may have existed then, its
+-- beginning included. Each date is compared by its outer days, so a date that does not settle the
 -- question is taken (ADR-0217 decision 6): Nelson's Pillar, destroyed on 8 March 1966, takes a trip of
 -- 1966 and refuses one of 1970. A trip with no date is never compared. Asked by db/visitWriter.ts
 -- inside the statement that writes a traveller's date, and by the trips read, which marks a trip whose
--- place's dates changed after it was written; a merge's copy and an untick's Undo carry a trip as it
--- was, and are never refused by it.
+-- place's or region's dates changed after it was written; a merge's copy and an untick's Undo carry a
+-- trip as it was, and are never refused by it.
 
 -- Class (a): the rule a traveller's dated trip is held to, asked inside the writing statement. Whether
 -- the place may have stood on a day from day_from to day_until, by the outer days of its stood periods
@@ -190,20 +191,40 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION work_seen_within(integer, integer, integer, integer, boolean) IS 'Whether one day of the range may have had the venue standing, the work at it and, where asked, the venue open (#2653, ADR-0225 decision 43).';
 
+-- Class (a): the rule a traveller's dated trip on a region is held to, asked inside the writing
+-- statement. Whether the region may have existed on a day from day_from to day_until, by the outer days
+-- of its period; a region with none existed at every date (ADR-0225 decision 41). South Sudan, from
+-- 9 July 2011: false for 2005, true for 2011, since the year does not settle it.
+CREATE OR REPLACE FUNCTION region_existed_within(region integer, day_from integer, day_until integer) RETURNS boolean
+LANGUAGE sql STABLE AS $$
+  SELECT NOT EXISTS (SELECT 1 FROM regions r WHERE r.id = region)
+      OR EXISTS (SELECT 1 FROM regions r
+                  WHERE r.id = region AND period_meets(r.from_first, r.ended, r.until_last, day_from, day_until))
+$$;
+COMMENT ON FUNCTION region_existed_within(integer, integer, integer) IS 'Whether the region may have existed on a day of the range, by its period (#2891, ADR-0225 decision 41).';
+
+-- The form before a trip on a region was held to its region's period (#2891).
+DROP FUNCTION IF EXISTS trip_misfit(integer, integer, integer, integer);
+
 -- Class (a): the rule a traveller's dated trip is held to, asked inside the writing statement and by
 -- the trips read. Why a trip from day_from to day_until does not fit, or NULL where it does or has no
 -- date: place where the place, or the venue of the link, did not stand on any of its days (the Sydney
 -- Opera House, built in 1973, for a trip of 1965); link where the work was not at the venue while it
 -- stood (The Concert at the Gardner in 2005); closed where the venue was surely closed whenever the
--- work was there (the Pergamon Altar in 2025). A trip on a work names its venue by its link; one that
--- names none, and a trip on a region, is never refused.
-CREATE OR REPLACE FUNCTION trip_misfit(place integer, link integer, day_from integer, day_until integer) RETURNS text
+-- work was there (the Pergamon Altar in 2025); region where the region did not exist on any of its
+-- days (South Sudan in 2005, Artsakh in 2025). A trip on a work names its venue by its link; one that
+-- names none is never refused.
+CREATE OR REPLACE FUNCTION trip_misfit(place integer, link integer, region integer, day_from integer, day_until integer)
+RETURNS text
 LANGUAGE plpgsql STABLE AS $$
 DECLARE
   venue integer;
 BEGIN
   IF day_from IS NULL THEN
     RETURN NULL;
+  END IF;
+  IF region IS NOT NULL THEN
+    RETURN CASE WHEN region_existed_within(region, day_from, day_until) THEN NULL ELSE 'region' END;
   END IF;
   IF link IS NULL THEN
     RETURN CASE WHEN place IS NULL OR place_stood_within(place, day_from, day_until) THEN NULL ELSE 'place' END;
@@ -221,7 +242,7 @@ BEGIN
   RETURN NULL;
 END;
 $$;
-COMMENT ON FUNCTION trip_misfit(integer, integer, integer, integer) IS 'Why a trip on the place, or on a work at the venue of the link, does not fit what stood on its days: place, link or closed; NULL where it fits (#2653, ADR-0225 decisions 41 and 43).';
+COMMENT ON FUNCTION trip_misfit(integer, integer, integer, integer, integer) IS 'Why a trip on the place, on a work at the venue of the link, or on the region, does not fit what stood or existed on its days: place, link, closed or region; NULL where it fits (#2653, #2891, ADR-0225 decisions 41 and 43).';
 
 -- Where a tick goes when its region does (ADR-0219 decisions 4 and 6, #2653). The region writer moves
 -- every tick on a region an edit deletes to S, the region that takes its place in the view; where S
@@ -238,13 +259,15 @@ COMMENT ON FUNCTION trip_misfit(integer, integer, integer, integer) IS 'Why a tr
 -- Toscana, same; a Greater London drawn over the division London to the Administrative London, a
 -- leaf; a Tuscany no view holds but in a Central Italy and an Italy to the Central Italy; a
 -- Wikivoyage Oceania whose Australia the Administrative view holds apart from its Oceania nowhere.
+-- A closed region's tick goes nowhere, and a closed region is no haven (covering_regions()): Artsakh's
+-- tick of 2019 is never carried to the region that holds its ground today (#2891).
 CREATE OR REPLACE FUNCTION tick_havens(regions integer[], leaving_view integer)
 RETURNS TABLE (region_id integer, haven integer, same boolean, counted boolean)
 LANGUAGE sql STABLE AS $$
   WITH covers AS MATERIALIZED (
     SELECT c.region_id, c.cover, w.id AS view_id, h.is_leaf
       FROM world_views w
-     CROSS JOIN LATERAL covering_regions(regions, w.id) c
+     CROSS JOIN LATERAL covering_regions(ARRAY(SELECT o.id FROM regions o WHERE o.id = ANY(regions) AND NOT o.ended), w.id) c
       JOIN regions h ON h.id = c.cover
      WHERE w.id <> leaving_view AND w.is_public),
   ground AS MATERIALIZED (
@@ -265,15 +288,15 @@ COMMENT ON FUNCTION tick_havens(integer[], integer) IS 'For each region given, t
 -- into Metropolitan Florence, Siena and Maremma under Central Italy offers the three, and Umbria
 -- beside them none; a Tuscany whose land went with it offers nothing ("Tuscany is no longer on this
 -- map"). A region it was on that held no division offers every region under `region` a tick may be
--- made on, as they stand. None of `leaving`, the regions the same edit deletes.
+-- made on, as they stand. None of `leaving`, the regions the same edit deletes, and no closed region.
 CREATE OR REPLACE FUNCTION tick_offers(region integer, divisions integer[], leaving integer[])
 RETURNS integer[]
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE below (id, depth) AS (
-    SELECT c.id, 1 FROM regions c WHERE c.parent_region_id = region AND NOT c.id = ANY(leaving)
+    SELECT c.id, 1 FROM regions c WHERE c.parent_region_id = region AND NOT c.id = ANY(leaving) AND NOT c.ended
     UNION ALL
     SELECT c.id, below.depth + 1 FROM below JOIN regions c ON c.parent_region_id = below.id
-     WHERE NOT c.id = ANY(leaving) AND below.depth < 32),
+     WHERE NOT c.id = ANY(leaving) AND NOT c.ended AND below.depth < 32),
   bricks AS MATERIALIZED (
     SELECT b.region_id, b.division_id FROM region_bricks(ARRAY(SELECT below.id FROM below)) b),
   brick_up (region_id, division_id, ancestor, depth) AS (
@@ -294,7 +317,7 @@ LANGUAGE sql STABLE AS $$
     UNION
     SELECT c.id FROM regions c
      WHERE cardinality(divisions) = 0 AND c.parent_region_id = region AND NOT c.id = ANY(leaving)
-       AND region_placeable(c.id))
+       AND NOT c.ended AND region_placeable(c.id))
   SELECT ARRAY(SELECT o.id FROM offered o JOIN regions r ON r.id = o.id ORDER BY r.name, r.id)
 $$;
 COMMENT ON FUNCTION tick_offers(integer, integer[], integer[]) IS 'The regions a tick moved onto the region given is offered: the highest ones under it lying on its old ground, or, where that ground held no division, every region under it that takes a tick (ADR-0219 decision 6).';

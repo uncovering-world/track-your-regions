@@ -164,13 +164,16 @@ COMMENT ON FUNCTION regions_holding(integer[], integer) IS 'For each region give
 -- smallest region holding all of its bricks, which is one region, or one on each branch where a view
 -- lists the same ground twice (the Wikivoyage view's two Caucasus branches), or none where no region
 -- holds all of it (a whole Turkey against the Administrative view, whose Europe and Asia each hold a
--- part). The view's members are walked once for all the regions given: the visited state of a
--- traveller's regions (backend/src/db/regionVisits.ts) reads the covers of all their ticks made in
--- other views in one call.
+-- part). A closed region covers nothing (ADR-0219 decision 6, #2891): Artsakh, closed on 1 January
+-- 2024, is never the region a tick or a placement of another view is read in. The view's members are
+-- walked once for all the regions given: the visited state of a traveller's regions
+-- (backend/src/db/regionVisits.ts) reads the covers of all their ticks made in other views in one call.
 CREATE OR REPLACE FUNCTION covering_regions(regions integer[], world_view integer)
 RETURNS TABLE (region_id integer, cover integer)
 LANGUAGE sql STABLE AS $$
-  WITH holding AS MATERIALIZED (SELECT h.region_id, h.holder FROM regions_holding(regions, world_view) h)
+  WITH holding AS MATERIALIZED (
+    SELECT h.region_id, h.holder FROM regions_holding(regions, world_view) h
+      JOIN regions held_by ON held_by.id = h.holder AND NOT held_by.ended)
   SELECT h.region_id, h.holder FROM holding h
    WHERE NOT EXISTS (SELECT 1 FROM holding below JOIN regions r ON r.id = below.holder
                       WHERE below.region_id = h.region_id AND r.parent_region_id = h.holder)
@@ -221,7 +224,8 @@ COMMENT ON FUNCTION region_placeable(integer) IS 'Whether a record may be placed
 -- Class (c): the regions a curator is offered for a hand placement whose region went into `region`
 -- (ADR-0219 decision 6): the regions under it as they stand, then the regions above it, nearest
 -- first, each one a record may be placed in, and none of `leaving`, the regions the same edit
--- deletes. Senegal merged into Senegambia offers Senegambia's regions, then West Africa and Africa.
+-- deletes, nor a closed region (#2891). Senegal merged into Senegambia offers Senegambia's regions,
+-- then West Africa and Africa.
 CREATE OR REPLACE FUNCTION region_offers(region integer, leaving integer[]) RETURNS integer[]
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE up (id, depth) AS (
@@ -235,7 +239,7 @@ LANGUAGE sql STABLE AS $$
        WHERE c.parent_region_id = region AND NOT c.id = ANY(leaving)
       UNION ALL
       SELECT up.id, up.depth, NULL FROM up) o
-     WHERE region_placeable(o.id)
+     WHERE region_placeable(o.id) AND NOT EXISTS (SELECT 1 FROM regions c WHERE c.id = o.id AND c.ended)
      ORDER BY o.depth, o.name, o.id)
 $$;
 COMMENT ON FUNCTION region_offers(integer, integer[]) IS 'The regions a curator is offered for a hand placement moved into the region given: those under it, then those above it, each placeable (ADR-0219 decision 6).';
@@ -250,7 +254,7 @@ RETURNS TABLE (experience_id integer, region_id integer, basis text)
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE placed AS MATERIALIZED (
     SELECT er.experience_id, er.region_id, r.world_view_id
-      FROM experience_regions er JOIN regions r ON r.id = er.region_id
+      FROM experience_regions er JOIN regions r ON r.id = er.region_id AND NOT r.ended
      WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(places)),
   named (experience_id, region_id) AS (
     SELECT p.experience_id, c.region_id

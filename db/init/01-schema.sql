@@ -2023,20 +2023,7 @@ CREATE CONSTRAINT TRIGGER trg_regions_tile_version_geometry
     FOR EACH ROW
     EXECUTE FUNCTION bump_region_tile_version();
 
--- The drawn attributes are compared, so a form saved unchanged, or a
--- find-or-create that lands on its conflict arm, busts no URL.
-DROP TRIGGER IF EXISTS trg_regions_tile_version_attributes ON regions;
-CREATE CONSTRAINT TRIGGER trg_regions_tile_version_attributes
-    AFTER UPDATE OF name, color, parent_region_id, world_view_id, uses_hull, is_leaf ON regions
-    DEFERRABLE INITIALLY DEFERRED
-    FOR EACH ROW
-    WHEN (OLD.name IS DISTINCT FROM NEW.name
-        OR OLD.color IS DISTINCT FROM NEW.color
-        OR OLD.parent_region_id IS DISTINCT FROM NEW.parent_region_id
-        OR OLD.world_view_id IS DISTINCT FROM NEW.world_view_id
-        OR OLD.uses_hull IS DISTINCT FROM NEW.uses_hull
-        OR OLD.is_leaf IS DISTINCT FROM NEW.is_leaf)
-    EXECUTE FUNCTION bump_region_tile_version();
+-- The drawn attributes' trigger is created once regions.ended is added, below (#2891).
 COMMENT ON COLUMN regions.hull_geom_3857 IS 'Pre-computed hull in SRID 3857 for fast MVT generation';
 COMMENT ON COLUMN administrative_divisions.geom_3857 IS 'Pre-computed geometry in SRID 3857 for fast MVT generation';
 
@@ -2176,6 +2163,7 @@ BEGIN
         FROM regions r
         WHERE r.parent_region_id IS NULL
           AND r.world_view_id = p_world_view_id
+          AND NOT r.ended
           AND r.geom_3857 IS NOT NULL
           AND r.geom_3857 && bounds
     ) AS tile
@@ -2254,6 +2242,7 @@ BEGIN
             ) AS geom
         FROM regions r
         WHERE r.parent_region_id = p_parent_id
+          AND NOT r.ended
           AND r.geom_3857 IS NOT NULL
           AND r.geom_3857 && bounds
     ) AS tile
@@ -2472,6 +2461,7 @@ BEGIN
         FROM regions r
         WHERE r.world_view_id = p_world_view_id
           AND r.uses_hull = true
+          AND NOT r.ended
           AND r.hull_geom IS NOT NULL
           AND r.geom_3857 IS NOT NULL
           AND (p_parent_id IS NULL OR r.parent_region_id = p_parent_id)
@@ -6531,6 +6521,26 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_property character varying(12
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_span character varying(10);
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_statement text;
 ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_year integer;
+COMMENT ON COLUMN regions.ended IS 'The region is closed as an entity, replaced by a change of country or power (ADR-0219 decision 6, ADR-0225 decision 36): kept with its ticks, drawn on no map of today, holding no derived placement and covering nothing. True exactly where its period has an end (until_*). Written with the period by db/regionWriter.ts alone (setRegionPeriod, #2891).';
+COMMENT ON COLUMN regions.from_year IS 'When the region began, with from_month and from_day, to the precision an admin gave it: South Sudan from 9 July 2011. A dated trip before it is refused (trip_misfit(), ADR-0225 decision 41). Written by db/regionWriter.ts alone (setRegionPeriod, #2891).';
+COMMENT ON COLUMN regions.until_year IS 'When the region ended, with until_month and until_day: Artsakh until 1 January 2024. An end closes the region (ended), and is entered only once its day has come (regions_end_come). Written by db/regionWriter.ts alone (setRegionPeriod, #2891).';
+
+-- The drawn attributes are compared, so a form saved unchanged, or a
+-- find-or-create that lands on its conflict arm, busts no URL. A region
+-- closed or opened again is drawn or not (#2891).
+DROP TRIGGER IF EXISTS trg_regions_tile_version_attributes ON regions;
+CREATE CONSTRAINT TRIGGER trg_regions_tile_version_attributes
+    AFTER UPDATE OF name, color, parent_region_id, world_view_id, uses_hull, is_leaf, ended ON regions
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW
+    WHEN (OLD.name IS DISTINCT FROM NEW.name
+        OR OLD.color IS DISTINCT FROM NEW.color
+        OR OLD.parent_region_id IS DISTINCT FROM NEW.parent_region_id
+        OR OLD.world_view_id IS DISTINCT FROM NEW.world_view_id
+        OR OLD.uses_hull IS DISTINCT FROM NEW.uses_hull
+        OR OLD.is_leaf IS DISTINCT FROM NEW.is_leaf
+        OR OLD.ended IS DISTINCT FROM NEW.ended)
+    EXECUTE FUNCTION bump_region_tile_version();
 
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_by integer;
@@ -6597,6 +6607,12 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'regions_closed_says_when' AND conrelid = 'regions'::regclass) THEN
     ALTER TABLE regions ADD CONSTRAINT regions_closed_says_when CHECK (((NOT ended) OR (until_year IS NOT NULL)));
+  END IF;
+  -- A region's end is entered once its day has come (#2891): Artsakh's 1 January 2024, decreed in
+  -- September 2023, is entered from that day, so a region never reads closed before it ends. It stays
+  -- true as days pass, so no row once accepted is refused later.
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'regions_end_come' AND conrelid = 'regions'::regclass) THEN
+    ALTER TABLE regions ADD CONSTRAINT regions_end_come CHECK (((NOT ended) OR (date_first(until_year, until_month, until_day, (until_span)::text) <= current_day_index())));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'regions_id_view' AND conrelid = 'regions'::regclass) THEN
     ALTER TABLE regions ADD CONSTRAINT regions_id_view UNIQUE (id, world_view_id);
