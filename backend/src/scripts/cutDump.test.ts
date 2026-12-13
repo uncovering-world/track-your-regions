@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutEntities, cutLines, keeps } from './cutDump.js';
+import { cutEntities, cutLines, cutPlain, keeps } from './cutDump.js';
 
 /** A dump's lines as Wikimedia writes them since 2026: one row a line, a statement's last ended by a semicolon. */
 const DUMP = [
@@ -81,5 +81,20 @@ describe('cutEntities (#2077)', () => {
 
   it('keeps an empty array where no entity is named', () => {
     expect(cutEntities(ENTITIES, [])).toEqual(['[', ']']);
+  });
+});
+
+describe('cutPlain (#2077)', () => {
+  /** A month of page views: an edition, a title, a page id, a way of reading, the month's total and the days. */
+  const MONTH = [
+    'de.wikipedia Kölner_Dom 2862 desktop 30211 A1004B977',
+    'en.wikipedia Cologne_Cathedral 6127 mobile-web 41267 A1328B1290',
+    'en.wikipedia Cologne_Cathedral_Chapter 51234 desktop 12 A1',
+    'en.wikipedia Cologne_cathedral null desktop 40 A2B1',
+  ];
+
+  it('keeps each line that starts with an edition and a whole title the cut names, in the dump\'s order', () => {
+    // The space after the title is what keeps "Cologne_Cathedral_Chapter" out.
+    expect(cutPlain(MONTH, keeps({ starts: ['en.wikipedia Cologne_cathedral ', 'en.wikipedia Cologne_Cathedral '] }))).toEqual([MONTH[1], MONTH[3]]);
   });
 });

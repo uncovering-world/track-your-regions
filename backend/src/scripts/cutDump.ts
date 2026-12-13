@@ -16,9 +16,16 @@
  * A cut of the Wikidata entities dump names its `items` instead: the dump is
  * one JSON array, an entity a line, each line ended by a comma but the last,
  * and the cut keeps the array's brackets and the lines of the entities it
- * names, the last of them written without its comma. The output is gzip, as the dump is, and the
- * same copy always cuts the same bytes, since Node writes no time into a gzip
- * header.
+ * names, the last of them written without its comma.
+ *
+ * A month of page views (`pageviews-YYYYMM-user.bz2`) has no statements: every
+ * line is a row, one article's month in one way of reading it, and a line is
+ * kept where it starts with one of the cut's `starts` (an edition and a title,
+ * `en.wikipedia Cologne_Cathedral `).
+ *
+ * The output is compressed as the dump is, gzip or bzip2, and the same copy
+ * always cuts the same bytes, since neither Node's gzip nor bzip2 writes a
+ * time into what it writes.
  *
  *   DUMPS_DIR=/path/to/dumps npx tsx src/scripts/cutDump.ts [dump file name …]
  *
@@ -26,11 +33,12 @@
  * that dump, for a machine that holds some of the dumps.
  */
 
+import { spawn } from 'node:child_process';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { readFile, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { pipeline as connect, Readable } from 'node:stream';
+import { pipeline as connect, Duplex, Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
 
@@ -136,6 +144,53 @@ function entityCutter(ids: ReadonlySet<string>): LineCutter {
   };
 }
 
+/** A dump of plain lines, such as a month of page views: every line is a row, and kept or not on its own. */
+function plainCutter(keep: (row: string) => boolean): LineCutter {
+  return { line: (text) => (keep(text) ? [text] : []), end: () => [], isRow: () => true };
+}
+
+/** The lines of a cut of a dump of plain lines: those `keep` keeps, in the dump's order. */
+export function cutPlain(lines: readonly string[], keep: (row: string) => boolean): string[] {
+  const cut = plainCutter(keep);
+  return [...lines.flatMap((line) => cut.line(line)), ...cut.end()];
+}
+
+/** How a cut reads its dump's lines: the entities it names, a SQL dump's rows, or plain lines. */
+function cutterOf(cut: Cut): LineCutter {
+  if (cut.items) return entityCutter(new Set(cut.items));
+  return cut.file.endsWith('.sql.gz') ? cutter(keeps(cut)) : plainCutter(keeps(cut));
+}
+
+/** A codec as a stream, and its verdict: a bzip2 child's exit code says whether it read or wrote the whole stream. */
+interface Codec {
+  stream: Duplex;
+  done: Promise<void>;
+}
+
+/**
+ * bzip2 through its child process, by its absolute path, as `read.ts` reads
+ * it: Node has no bzip2 of its own.
+ */
+function bzip2(args: string[]): Codec {
+  const child = spawn('/usr/bin/bzip2', args, { stdio: ['pipe', 'pipe', 'pipe'] });
+  let stderr = '';
+  child.stderr.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
+  const done = new Promise<void>((resolve, reject) => {
+    child.on('error', reject);
+    child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`bzip2 ${args.join(' ')} failed (${code}): ${stderr.trim()}`))));
+  });
+  // The child may fail while the pipeline still runs, before the cut awaits its verdict: handled here, so that
+  // failure cannot end the process before the cut removes its partial file, and still rejects where it is awaited.
+  done.catch(() => undefined);
+  return { stream: Duplex.from({ writable: child.stdin, readable: child.stdout }), done };
+}
+
+/** The codecs of a dump's compression, its name's last extension: bzip2 for `.bz2`, gzip for the rest. */
+function codecsOf(file: string): { decode: Codec; encode: Codec } {
+  if (file.endsWith('.bz2')) return { decode: bzip2(['-dc']), encode: bzip2(['-9c']) };
+  return { decode: { stream: createGunzip(), done: Promise.resolve() }, encode: { stream: createGzip({ level: 9 }), done: Promise.resolve() } };
+}
+
 /** The lines of a cut of the entities dump: the brackets, and the lines of `ids`, the last of them with no comma. */
 export function cutEntities(lines: readonly string[], ids: readonly string[]): string[] {
   const cut = entityCutter(new Set(ids));
@@ -155,13 +210,14 @@ export function cutLines(lines: readonly string[], keep: (row: string) => boolea
 
 /** Cut one dump of `dumpsDir` into its place among the cuts, and say how many rows it kept. */
 async function cutOne(dumpsDir: string, cut: Cut): Promise<string> {
-  const lines = cut.items ? entityCutter(new Set(cut.items)) : cutter(keeps(cut));
+  const lines = cutterOf(cut);
+  const { decode, encode } = codecsOf(cut.file);
   let read = 0;
   let kept = 0;
   const rows = (out: string[]) => out.filter((text) => lines.isRow(text)).length;
   async function* cutText(): AsyncGenerator<string> {
     // Joined by a pipeline rather than `.pipe()`, so a missing dump fails the read instead of the process.
-    const input = connect(createReadStream(join(dumpsDir, cut.file)), createGunzip(), () => {});
+    const input = connect(createReadStream(join(dumpsDir, cut.file)), decode.stream, () => {});
     const reader = createInterface({ input, crlfDelay: Infinity });
     for await (const line of reader) {
       if (lines.isRow(line)) read += 1;
@@ -177,7 +233,8 @@ async function cutOne(dumpsDir: string, cut: Cut): Promise<string> {
   const target = join(CUTS, cut.dir, cut.file);
   const partial = `${target}.partial`;
   try {
-    await pipeline(Readable.from(cutText()), createGzip({ level: 9 }), createWriteStream(partial));
+    await pipeline(Readable.from(cutText()), encode.stream, createWriteStream(partial));
+    await Promise.all([decode.done, encode.done]);
   } catch (error) {
     await rm(partial, { force: true });
     throw error;
