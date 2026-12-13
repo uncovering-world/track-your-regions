@@ -42,9 +42,9 @@
  *    The layer keeps whole every area carrying a part's item that is no
  *    such boundary (`partItems`), where it would otherwise keep a point:
  *    Sint-Romboutskathedraal's church, the Big Wild Goose Pagoda.
- * 5. **A ring of its site's relation** (ADR-0243): a closed member way of the
- *    `type=site` relation tagged with the site's number, as the layer keeps
- *    it (the relation's members as lines, its member relations left out),
+ * 5. **A ring of its site's relation** (ADR-0243): a polygon of a member of
+ *    the `type=site` relation tagged with the site's number that is an area,
+ *    a closed way or a multipolygon the layer keeps whole for it (#2742),
  *    that holds the part's pin and no other part's, under the bounds tier 3
  *    puts on a polygon holding the pin. A ring carries no tag and no role, so
  *    holding the pin alone is all that makes it the part's: a ring holding no
@@ -236,17 +236,15 @@ const PART_AREAS_SQL = `
       FROM measured m
      GROUP BY m.whole_id, m.ref, m.tag, m.geom),
   rings AS MATERIALIZED (
-    -- The layer keeps a site relation as the collection of its members'
-    -- geometries: a member way as its line, a member relation not at all. A
-    -- closed member way that encloses a valid area is a ring.
-    SELECT s.whole_id, ${objectRefSql('o')} AS ref, 'type=site ref:whc=' || (o.tags->>'ref:whc') AS tag, ring.geom
+    -- Each polygon of the members of the site's site relation that are
+    -- areas, which the layer keeps whole and names the relation on (#2742):
+    -- a closed member way's area, a member multipolygon's pieces. The
+    -- relation is credited (ADR-0243).
+    SELECT s.whole_id, ${objectRefSql('o')} AS ref, 'type=site ref:whc=' || (o.tags->>'ref:whc') AS tag, piece.geom
       FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
-     CROSS JOIN LATERAL ST_Dump(o.geom) member
-     CROSS JOIN LATERAL (
-       SELECT CASE WHEN ST_GeometryType(member.geom) = 'ST_LineString' AND ST_IsClosed(member.geom)
-                        AND ST_NPoints(member.geom) >= 4
-                   THEN ST_MakePolygon(member.geom) END AS geom) ring
-     WHERE o.osm_type = 'R' AND o.tags->>'type' = 'site' AND ring.geom IS NOT NULL AND ST_IsValid(ring.geom)),
+      JOIN osm_objects member ON member.site_relations @> ARRAY['relation/' || o.osm_id]
+     CROSS JOIN LATERAL ST_Dump(member.geom) piece
+     WHERE o.osm_type = 'R' AND o.tags->>'type' = 'site' AND ${isAreaSql('member')} AND ST_Dimension(piece.geom) = 2),
   ringed AS MATERIALIZED (
     SELECT g.whole_id, g.ref, g.tag, g.geom, ST_Area(g.geom::geography) AS m2,
            array_agg(x.part_id ORDER BY x.part_id) FILTER (WHERE ${holdsPinOfSql('g.geom', 'x')}) AS holding

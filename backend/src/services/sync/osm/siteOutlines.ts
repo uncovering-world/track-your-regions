@@ -6,7 +6,8 @@
  *
  * - **A World Heritage site** is outlined by the areas tagged with its number
  *   (`ref:whc=233`, or `233rev` for an extension of the same property), joined
- *   into one outline: the Qutb complex's way 818709474. A component's own
+ *   into one outline: the Qutb complex's way 818709474; a site with no such
+ *   area, by the areas among its site relation's members. A component's own
  *   reference (`1360-063K`) is the component's, not the site's, and is not
  *   read; nor is an area that only carries one of the site's items, which is
  *   as often the park or the town around it. A serial site, one the list gives
@@ -20,12 +21,13 @@
  *
  * Only area geometry is an outline, never a hull (ADR-0233): a closed way, as
  * Museum Island's way 330840129, or a multipolygon or boundary relation. A
- * site relation groups objects: the layer keeps each member object as a point
- * and the relation as its member ways' lines, which a serial site's parts read
- * (`partOutlines.ts`, ADR-0243) and a site's own outline does not, so
- * Bremen's Town Hall and Roland, whose number only relation 16138006 carries,
- * holds none from it yet (#2742). The layer keeps
- * these areas whole (`layerSelection.ts`). The views are written by
+ * site relation groups objects and draws nothing itself: the layer keeps each
+ * of its members that is an area whole and names the relation on it
+ * (`site_relations`, `dumps/osm/layerSites.ts`), so Bremen's Town Hall and
+ * Roland, whose number only relation 16138006 carries, is outlined by the
+ * Town Hall's multipolygon and the Roland's way (#2742). A site relation whose
+ * members are only lines and points, as the Old Town of Galle's two ways,
+ * outlines nothing. The layer keeps these areas whole (`layerSelection.ts`). The views are written by
  * `db/recordGeometryWriter.ts`; whether a place then gives up its coordinate
  * for its outline is `place_ground()`'s.
  *
@@ -61,9 +63,12 @@ export function objectRefSql(o: string): string {
 /**
  * The World Heritage sites the layer outlines, by record: `$1` is the World
  * Heritage source. The areas tagged with the site's number are found through
- * the layer's index on `ref:whc`. A serial site is left out: its areas are its
- * parts' (ADR-0242), and the Berlin Modernism Housing Estates' eight are seven
- * estates, never one place's outline.
+ * the layer's index on `ref:whc`; a site with none takes the areas among the
+ * members of its site relation, found through the index on `site_relations`
+ * (#2742): Bremen's Town Hall and the Roland. Its own area wins where it has
+ * one, since a site relation also groups what stands inside it. A serial site
+ * is left out: its areas are its parts' (ADR-0242), and the Berlin Modernism
+ * Housing Estates' eight are seven estates, never one place's outline.
  */
 const SITE_AREAS_SQL = `
   sites AS MATERIALIZED (
@@ -71,10 +76,19 @@ const SITE_AREAS_SQL = `
       FROM ${MEMBERSHIPS} m
      WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
        AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)),
-  site_areas AS (
+  own_areas AS MATERIALIZED (
     SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
-     WHERE ${isAreaSql('o')})`;
+     WHERE ${isAreaSql('o')}),
+  member_areas AS (
+    SELECT sites.record_id, ${objectRefSql('member')} AS ref, member.geom, 'type=site ref:whc=' || (r.tags->>'ref:whc') AS tag
+      FROM sites
+      JOIN osm_objects r ON r.tags ? 'ref:whc' AND r.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
+       AND r.osm_type = 'R' AND r.tags->>'type' = 'site'
+      JOIN osm_objects member ON member.site_relations @> ARRAY['relation/' || r.osm_id]
+     WHERE ${isAreaSql('member')}
+       AND NOT EXISTS (SELECT 1 FROM own_areas own WHERE own.record_id = sites.record_id)),
+  site_areas AS (SELECT * FROM own_areas UNION ALL SELECT * FROM member_areas)`;
 
 /** The districts of a town an area may be drawn as (`place=…`), as a SQL list: never a square's own ground. */
 const DISTRICTS_SQL = `('neighbourhood', 'quarter', 'suburb', 'city_block', 'borough')`;
