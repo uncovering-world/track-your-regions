@@ -33,7 +33,7 @@ export type {
   AnchorPoint, AreaGeometry, ChildDivisionsAdded, CreatedSubregion, DescendantMemberGeometries, DescendantMemberGeometry,
   DivisionsAdded, DivisionsRemoved, DivisionUsageCounts, FocusBbox, MemberGeometries, MemberGeometry, MemberMoved,
   RegionGeometry, RegionGeometryProperties, RegionImageOverlay, RegionImageOverlayBody, RegionMember, RegionMembers,
-  RegionSubdivisionGroups, RegionSubdivisionGroupsBody,
+  RegionPeriod, RegionPeriodEnd, RegionSubdivisionGroups, RegionSubdivisionGroupsBody,
   RegionMemberType, Regions, RegionSearchResult,
   RegionSearchResults, SubregionFlattened, SubregionsExpanded, UpdateRegionBody,
 } from './client.generated';

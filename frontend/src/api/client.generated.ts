@@ -365,6 +365,26 @@ export interface DeleteImpact {
   isDefault: boolean;
 }
 
+export interface RegionPeriodEnd {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+}
+
+/**
+ * When the region existed. A dated trip outside it is refused.
+ */
+export type RegionPeriod = {
+  /** When it began; null where no beginning is said. */
+  from: RegionPeriodEnd | null;
+  /** When it ended; null on a region that exists today. */
+  until: RegionPeriodEnd | null;
+};
+
 /**
  * A region of a world view: a named grouping of divisions, or of other regions.
  */
@@ -407,6 +427,12 @@ export interface Region {
      * @nullable
      */
   regionMapUrl: string | null;
+  /** When the region existed. A dated trip outside it is refused. */
+  period: RegionPeriod;
+  /** Closed as an entity, replaced by a change of country or power: kept with its visits, drawn on no map of today and counted nowhere. */
+  closed: boolean;
+  /** When the closing was recorded in the editor; null on an open region. */
+  closingRecordedAt: string | null;
 }
 
 /**
@@ -669,6 +695,42 @@ export interface RegenerateDisplayGeometriesResult {
   message: string;
 }
 
+/**
+ * When the region began; null where no beginning is said.
+ */
+export type UpdateRegionBodyPeriodFrom = {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * When it ended, which closes it as an entity (a change of country or power); null keeps it open, or opens it again.
+ */
+export type UpdateRegionBodyPeriodUntil = {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * When the region existed: sent whole, both ends, or not at all.
+ */
+export type UpdateRegionBodyPeriod = {
+  /** When the region began; null where no beginning is said. */
+  from: UpdateRegionBodyPeriodFrom;
+  /** When it ended, which closes it as an entity (a change of country or power); null keeps it open, or opens it again. */
+  until: UpdateRegionBodyPeriodUntil;
+};
+
 export interface UpdateRegionBody {
   /**
      * @minLength 1
@@ -680,6 +742,8 @@ export interface UpdateRegionBody {
   parentRegionId?: number | null;
   color?: string | null;
   usesHull?: boolean;
+  /** When the region existed: sent whole, both ends, or not at all. */
+  period?: UpdateRegionBodyPeriod;
 }
 
 /**
@@ -1429,6 +1493,7 @@ export type RegionVisitStateHow = typeof RegionVisitStateHow[keyof typeof Region
 export const RegionVisitStateHow = {
   counted: 'counted',
   somewhere: 'somewhere',
+  closed: 'closed',
 } as const;
 
 /**
