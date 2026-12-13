@@ -154,9 +154,17 @@ When modifying code, always clean up leftovers from the change:
 
 ## Security Standards
 
-This project follows OWASP ASVS 5.0 Level 2.
-Security profile: `docs/security/SECURITY.md`
-Current audit status: `docs/security/asvs-checklist.yaml`; the agents that work on the repository (the review workflows, the coding sessions) are held to the OWASP Top 10 for Agentic Applications in `docs/security/agentic-checklist.yaml` (ADR-0249), and the product's own model calls to the OWASP Top 10 for LLM Applications in `docs/security/llm-checklist.yaml` (#1059)
+This project follows OWASP ASVS 5.0 Level 2, and the other OWASP standards `docs/security/standards-register.md` adopts (#1058):
+- the Top 10 for LLM Applications, for the product's model calls;
+- the Top 10 for Agentic Applications, for the agents that work on the repository (ADR-0249);
+- the API Security Top 10;
+- the Top 10 CI/CD Security Risks;
+- the Docker Security Cheat Sheet;
+- SCVS Level 2;
+- SAMM;
+- MASVS, for the planned apps.
+
+Security profile: `docs/security/SECURITY.md`. Each standard's audit status is its checklist in `docs/security/`, and the table in `SECURITY.md` § The checklists, and the paths each covers says which checklist a change reaches and which are still owed
 
 ### Security Rules (Always Apply)
 
@@ -172,9 +180,9 @@ Current audit status: `docs/security/asvs-checklist.yaml`; the agents that work 
 
 ### Security Slash Commands
 
-- `/security-audit` — Full OWASP ASVS 5.0 audit with report generation
-- `/security-check` — Quick pre-commit check on changed files
-- `/security-review [file]` — Deep review of a specific file or module
+- `/security-audit [checklist]` — Audit against every adopted standard's checklist, or the one named, with report generation
+- `/security-check` — Quick pre-commit check on changed files, against every checklist they reach
+- `/security-review [file]` — Deep review of a specific file or module, against every checklist it reaches
 
 ## Documentation
 
@@ -284,7 +292,7 @@ When executing **any** skill workflow (brainstorming, writing-plans, debugging, 
 2. **Reuse before creating** — search `frontend/src/components/shared/`, `frontend/src/utils/`, and existing services before writing new code
 3. **Docs alongside code** — update `docs/tech/` for implementation details and `docs/vision/vision.md` for any user-facing change, in the same step as the code change (never as a follow-up)
 4. **ADRs for architecture** — check `docs/decisions/` before proposing architectural choices; create a new ADR if one is needed
-5. **Security standards** — follow OWASP ASVS 5.0 Level 2 rules (see Security Standards section above)
+5. **Security standards** — follow OWASP ASVS 5.0 Level 2 and the other adopted standards (see Security Standards section above)
 6. **Pre-commit checks** — a gate runs when, and only when, the inputs it checks have changed. Follow § Mandatory Pre-Commit Checks above for the commands and the tiers, and `docs/tech/gates.md` for the map they read.
 7. **Design docs path** — save design documents and plans to `docs/local/plans/<N>-slug.md` (not `docs/plans/`, not `docs/superpowers/`), named by the issue's number, and leave them **uncommitted**: plans are local working documents (`docs/README.md` § Where things live). What gets committed when the work lands is documentation of what exists, in `docs/tech/`. Guideline edits a plan calls for (this file, `.claude/skills/*`) ship with the implementation, never ahead of it
 8. **Development guide** — follow all conventions in `docs/tech/development-guide.md` (file size limits, commit format, refactoring hygiene)

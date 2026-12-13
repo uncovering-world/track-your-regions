@@ -1,23 +1,31 @@
 ---
 name: security-audit
-description: "Security Audit (OWASP ASVS 5.0): Run a security audit of the codebase against OWASP ASVS 5.0 requirements, and of the agents that work on it against the OWASP Top 10 for Agentic Applications."
+description: "Security Audit (OWASP): Audit the product and its delivery against every OWASP standard the project adopted (ASVS 5.0, the LLM and agentic Top 10s and the others in the standards register), or against one checklist named by its argument."
 ---
 
-# Security Audit (OWASP ASVS 5.0)
+# Security Audit (OWASP)
 
-Run a security audit of the codebase against OWASP ASVS 5.0 requirements, and of the agents that work on it against the OWASP Top 10 for Agentic Applications (ADR-0249).
+Audit the product and its delivery against every OWASP standard the project adopted, each through its checklist, or against one checklist named by the argument. The standards and why they were adopted are in `docs/security/standards-register.md`. Which checklist covers which paths, and which are still owed, is the table in `docs/security/SECURITY.md` § The checklists, and the paths each covers (#1061).
+
+## Arguments
+
+$ARGUMENTS — optional: one checklist, by its **Name** in that table (`asvs`, `llm`, `agentic`, …). With no argument, every written checklist is audited.
 
 ## Instructions
 
-1. Read `/docs/security/SECURITY.md` for the application security profile
-2. Read `/docs/security/asvs-checklist.yaml` for current verification status
-3. Scan the codebase systematically by ASVS chapter (focus on chapters listed in SECURITY.md)
-4. For each requirement, check if the codebase satisfies it
-5. Update `asvs-checklist.yaml` with findings
-6. Read `/docs/security/agentic-checklist.yaml` and check every row again: each of the three agents against each item of the OWASP Top 10 for Agentic Applications (ADR-0249), as § Agents below says
-7. Update `agentic-checklist.yaml` with findings, its `meta` with the date and the counts
-8. Read `/docs/security/llm-checklist.yaml` and check every row again against the model calls in `llm-threat-model.md` (OWASP Top 10 for LLM Applications 2026, #1059); a model call the code makes with no row there is a finding. Update its rows and its `meta` as step 7 does
-9. Generate a report at `/docs/security/audit-YYYY-MM-DD.md`, with the agents' results as a chapter of their own
+1. Read `docs/security/SECURITY.md` for the application security profile, and its table of checklists for what to audit. A checklist the table marks **owed** is not audited: the report names it, with the issue that owes it. An argument that names no checklist in the table, or names an owed one, stops the audit with that answer.
+2. For each checklist to audit, in the table's order:
+   - read the checklist for its current status;
+   - check every row again against what the paths it covers hold today: the code, the settings, the workflows, whatever the row names;
+   - write each row's `status` and `notes` back, with the evidence;
+   - write the checklist's `meta`: `last_audit`, and its `result` with the counts;
+   - a `partial` or `fail` names its issue, and a row whose issue closed is checked against what that issue delivered.
+3. Each checklist also has an audit of its own kind:
+   - **ASVS** (`asvs-checklist.yaml`): scan the codebase by ASVS chapter, focusing on the chapters SECURITY.md lists. § Audit Focus Areas below holds the checks.
+   - **Agentic** (`agentic-checklist.yaml`): each agent against each item of the OWASP Top 10 for Agentic Applications (ADR-0249), as § Agents below says.
+   - **LLM** (`llm-checklist.yaml`): every row against the model calls in `llm-threat-model.md` (#1059). A model call the code makes with no row there is a finding.
+   - **Any other**: its rows are the list. A surface it covers that no row speaks of is a finding.
+4. Generate a report, with one chapter per checklist audited and a line per checklist owed. A full run writes `docs/security/audit-YYYY-MM-DD.md`, and a run of one checklist writes `docs/security/audit-YYYY-MM-DD-<name>.md`, so two runs on one day keep each other's report. A section of the format below whose checklist this run did not audit is left out.
 
 ## Audit Focus Areas
 
@@ -113,20 +121,27 @@ The Python toolchain must be wired up in CI on par with the Node side:
 # Security Audit Report — [DATE]
 
 ## Summary
+- Checklists audited: [names]; owed: [names, with their issues]
 - Total requirements checked: X
 - Pass: X | Fail: X | Partial: X | N/A: X
 - Critical findings: X
-- Level 1 compliance: X%
-- Level 2 compliance: X%
+- ASVS Level 1 compliance: X% (when ASVS was audited)
+- ASVS Level 2 compliance: X% (when ASVS was audited)
 
 ## Critical Findings
 [List with code references, severity, and remediation]
 
 ## Chapter Results
-[Per-chapter breakdown]
+[ASVS, when audited: per-chapter breakdown]
 
 ## Agents
-[OWASP Top 10 for Agentic Applications: each agent's pass / partial / fail / n/a counts, and every row that changed since the last audit]
+[When the agentic checklist was audited. OWASP Top 10 for Agentic Applications: each agent's pass / partial / fail / n/a counts, and every row that changed since the last audit]
+
+## [Each other checklist audited, one chapter each]
+[Its pass / partial / fail / n/a counts, and every row that changed since the last audit]
+
+## Owed
+[Each checklist the table marks owed, with the issue that owes it]
 
 ## Recommendations
 [Prioritized action items]
