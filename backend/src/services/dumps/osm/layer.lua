@@ -2,20 +2,22 @@
 -- become rows of the layer, with every tag, and the full geometry of the
 -- objects a kind draws, of the objects that carry an item `drawnItems`
 -- lists, of the areas carrying a serial site's part's item that are no
--- administrative boundary and of the lines of Squares & streets'
--- candidates, and a point for the rest (ADR-0136, ADR-0157, ADR-0194,
--- ADR-0242).
+-- administrative boundary, of the areas that are members of a World Heritage
+-- site's site relation and of the lines of Squares & streets' candidates,
+-- and a point for the rest (ADR-0136, ADR-0157, ADR-0194, ADR-0242, #2742).
 --
 -- The cut osm2pgsql reads holds the selected objects, the objects the
--- catalogue names, the highway and place ways and relations near a street
--- item's point, and what those are drawn from: a kept way's nodes and a kept
--- relation's members. Only the first two, and the ways and multipolygons that
--- are a street item's line or area, become rows. The selection is
--- the same expression file `osmium tags-filter` cut with (layerSelection.ts),
--- and the named objects are the file `osmium getid` read, so the rows and the
--- cut cannot disagree. The drawn rule, the drawn items, the parts' items and
--- the administrative tags are layerSelection.ts's too, and the street items
--- layerStreets.ts's. layerBuild.ts names them all through the environment.
+-- catalogue names and the World Heritage sites' site relations, the highway
+-- and place ways and relations near a street item's point, and what those
+-- are drawn from: a kept way's nodes and a kept relation's members. Only the
+-- first two, the members of those site relations, and the ways and
+-- multipolygons that are a street item's line or area, become rows. The
+-- selection is the same expression file `osmium tags-filter` cut with
+-- (layerSelection.ts), and the named objects are the file `osmium getid`
+-- read, so the rows and the cut cannot disagree. The drawn rule, the drawn
+-- items, the parts' items and the administrative tags are layerSelection.ts's
+-- too, the street items layerStreets.ts's and the site relations' members
+-- layerSites.ts's. layerBuild.ts names them all through the environment.
 
 local function required(name)
   local value = os.getenv(name)
@@ -113,6 +115,16 @@ for line in io.lines(required('OSM_LAYER_STREETS')) do
   end
 end
 
+-- 'w111389011' -> '{relation/16138006}': the members of the site relations
+-- carrying a World Heritage number (layerSites.ts), kept whole where they are
+-- an area and named with the relations they belong to (#2742, ADR-0233
+-- decision 2), as a PostgreSQL array literal.
+local siteMembers = {}
+for line in io.lines(required('OSM_LAYER_SITE_MEMBERS')) do
+  local member, relations = line:match('^([nwr]%d+)\t(.+)$')
+  if member then siteMembers[member] = '{' .. relations .. '}' end
+end
+
 local objects = osm2pgsql.define_table({
   name = required('OSM_LAYER_TABLE'),
   schema = 'workbench',
@@ -125,6 +137,9 @@ local objects = osm2pgsql.define_table({
     -- The Squares & streets item a highway or a place way, or such an area
     -- relation, is the line or the area of.
     { column = 'street_item', type = 'text' },
+    -- The site relations carrying a World Heritage number the object is a
+    -- member of (#2742).
+    { column = 'site_relations', type = 'text', sql_type = 'text[]' },
   },
   -- The build gives the table the live table's indexes once it is loaded.
   indexes = {},
@@ -176,13 +191,16 @@ end
 
 -- Whether the object is kept whole: a kind draws it, it carries an item
 -- drawn for a region, a line or a surface, or it is an area carrying a part's
--- item and no administrative boundary, which is never a part's ground. A
--- part's route, open way or closed way its mapper says is a line (`area=no`)
--- stays a point: only an area is a part's outline.
-local function whole(tags, geometry)
+-- item and no administrative boundary, which is never a part's ground, or an
+-- area that is a member of a World Heritage site's site relation. A part's
+-- route, open way or closed way its mapper says is a line (`area=no`) stays a
+-- point: only an area is a part's or a site's outline.
+local function whole(tags, geometry, member)
   local item = tags.wikidata
+  local area = isArea(geometry) and tags.area ~= 'no'
   return draws(tags) or drawnItems[item]
-    or (partItems[item] and isArea(geometry) and tags.area ~= 'no' and not isAdministrative(tags))
+    or (partItems[item] and area and not isAdministrative(tags))
+    or (member and area)
 end
 
 -- Where an object no kind draws is: a point inside its largest area, which
@@ -236,13 +254,15 @@ local function streetOf(object)
 end
 
 local function keep(object, kind, geometry, street)
-  if not (street or selects(object.tags) or pinned[kind .. object.id]) then return end
+  local member = siteMembers[kind .. object.id]
+  if not (street or member or selects(object.tags) or pinned[kind .. object.id]) then return end
   objects:insert({
     tags = object.tags,
     wikidata = object.tags.wikidata,
     wikipedia = object.tags.wikipedia,
-    geom = (street or whole(object.tags, geometry)) and geometry or locator(geometry),
+    geom = (street or whole(object.tags, geometry, member ~= nil)) and geometry or locator(geometry),
     street_item = street,
+    site_relations = member,
   })
 end
 

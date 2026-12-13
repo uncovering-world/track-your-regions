@@ -10,15 +10,17 @@
  * `drawnFile`, `administrativeFile`), the reach and highway types of
  * the street lines (`STREET_REACH_M`, `STREET_HIGHWAYS`), and the cut's own
  * choices: the cell of the street lines' polygon, how their ways are cut from
- * it, and what is cut beside a named object (`STREET_CELL`,
- * `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
+ * it, what is cut beside a named object and how the site relations'
+ * members are listed (`STREET_CELL`, `STREET_WAYS_CUT`, `PINNED_CUT`,
+ * `SITE_RELATIONS_FILTER`), and the statements that choose which
  * records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
  * `SURFACED_ITEMS_SQL`, `STREET_LINED_ITEMS_SQL`: an arrival still waiting
  * for a curator is among them since ADR-0235) or for a part's outline
  * (`PART_ITEMS_SQL`, ADR-0242). It is derived from them, so no version is raised by
  * hand: a changed selection, style, cut or choice of records is a changed
  * digest. The lists of items and objects a build reads from the catalogue
- * (`drawnItems`, `pinnedObjects`, `streetItems`) are not in it: they follow
+ * (`drawnItems`, `pinnedObjects`, `streetItems`), and the site relations of
+ * the layer in place it cuts whole (`heldSiteRelations`), are not in it: they follow
  * the catalogue, and the next build reads them as they are then.
  */
 
@@ -32,6 +34,7 @@ import { STREET_LINED_ITEMS_SQL } from '../../sync/osm/streetLines.js';
 import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { administrativeFile, drawnFile, PINNED_CUT, selectionFile } from './layerSelection.js';
 import { STREET_CELL, STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT } from './layerStreets.js';
+import { SITE_RELATIONS_FILTER } from './layerSites.js';
 import { latestLayer } from './layerTables.js';
 
 /** The flex style osm2pgsql loads the cut through. */
@@ -47,7 +50,7 @@ export interface LayerInputs {
   streetHighways: readonly string[];
   streetReachM: number;
   /** The cut's own choices, as the tools are handed them. */
-  cut: { streetCell: number; streetWays: { strategy: string; filter: readonly string[] }; pinned: readonly string[] };
+  cut: { streetCell: number; streetWays: { strategy: string; filter: readonly string[] }; pinned: readonly string[]; siteRelations: readonly string[] };
   /** The statements that choose the records whose items are kept whole for a line, for a surface and for a part's outline. */
   drawnRecords: { lined: string; surfaced: string; streetLined: string; parts: string };
 }
@@ -65,7 +68,7 @@ export async function layerInputs(): Promise<LayerInputs> {
   return {
     style: await readFile(LAYER_STYLE, 'utf8'), selection: selectionFile(), drawn: drawnFile(), administrative: administrativeFile(),
     streetHighways: STREET_HIGHWAYS, streetReachM: STREET_REACH_M,
-    cut: { streetCell: STREET_CELL, streetWays: STREET_WAYS_CUT, pinned: PINNED_CUT },
+    cut: { streetCell: STREET_CELL, streetWays: STREET_WAYS_CUT, pinned: PINNED_CUT, siteRelations: SITE_RELATIONS_FILTER },
     drawnRecords: { lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL },
   };
 }

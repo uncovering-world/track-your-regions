@@ -32,7 +32,14 @@ const calls: string[][] = [];
 let loadFails = false;
 /** What `osmium getid` answers: every named object found, or some gone, or an error it does not explain. */
 let getid: { code: number; stderr: string } = { code: 0, stderr: '' };
-let rowsLoaded: Array<[string, number, string, string | null, string] | [string, number, string, string | null, string, string]> = [];
+/** A row the style writes: type, id, tags, wikidata, geometry, and the street item and the site relations where it has them. */
+type LoadedRow = [string, number, string, string | null, string] | [string, number, string, string | null, string, string | null, string?];
+let rowsLoaded: LoadedRow[] = [];
+/** What the pass over the cut answers: the OPL of the relations carrying a World Heritage number (#2742). */
+let siteRelationsOpl = '';
+/** The objects `osmium getid` was handed, and the site relations' members the style was handed. */
+let getidFile = '';
+let siteMembersFile = '';
 /** Squares & streets' candidates the build looks for the lines of (fixture QIDs, not real ones). */
 let streets: Array<{ qid: string; lat: number; lon: number; names: string[] }> = [];
 /** The items files the flex style was handed, and its administrative tags. */
@@ -103,7 +110,11 @@ vi.mock('./tools.js', async (importOriginal) => {
       const answer = { stdout: '', stderr: '', code: 0 };
       if (args[0] === 'fileinfo') return { ...answer, stdout: '2026-10-12T00:00:02Z\n' };
       if (args[0] === 'apply-changes') writeFileSync(args[args.indexOf('-o') + 1], 'current planet');
-      if (args[0] === 'getid') return { ...answer, ...getid };
+      if (args[0] === 'getid') {
+        getidFile = readFileSync(args[args.indexOf('-i') + 1], 'utf8');
+        return { ...answer, ...getid };
+      }
+      if (args[0] === 'tags-filter' && args.includes('-R')) return { ...answer, stdout: siteRelationsOpl };
       if (command === real.OSM2PGSQL) {
         const { pool: db } = await import('../../../db/index.js');
         if (loadFails) {
@@ -113,12 +124,13 @@ vi.mock('./tools.js', async (importOriginal) => {
         drawnItemsFile = readFileSync(options.env!.OSM_LAYER_DRAWN_ITEMS!, 'utf8');
         partItemsFile = readFileSync(options.env!.OSM_LAYER_PART_ITEMS!, 'utf8');
         administrativeFile = readFileSync(options.env!.OSM_LAYER_ADMINISTRATIVE!, 'utf8');
+        siteMembersFile = readFileSync(options.env!.OSM_LAYER_SITE_MEMBERS!, 'utf8');
         await db.query(`CREATE TABLE workbench.${options.env!.OSM_LAYER_TABLE} (osm_type char(1) NOT NULL, osm_id bigint NOT NULL,
-          tags jsonb NOT NULL, wikidata text, wikipedia text, geom geometry(Geometry, 4326), street_item text)`);
+          tags jsonb NOT NULL, wikidata text, wikipedia text, geom geometry(Geometry, 4326), street_item text, site_relations text[])`);
         await db.query('CREATE TABLE workbench.osm2pgsql_properties (property text, value text)');
-        for (const [type, id, tags, wikidata, wkt, street] of rowsLoaded) {
-          await db.query(`INSERT INTO workbench.${options.env!.OSM_LAYER_TABLE} VALUES ($1, $2, $3, $4, NULL, ST_GeomFromText($5, 4326), $6)`,
-            [type, id, tags, wikidata, wkt, street ?? null]);
+        for (const [type, id, tags, wikidata, wkt, street, sites] of rowsLoaded) {
+          await db.query(`INSERT INTO workbench.${options.env!.OSM_LAYER_TABLE} VALUES ($1, $2, $3, $4, NULL, ST_GeomFromText($5, 4326), $6, $7)`,
+            [type, id, tags, wikidata, wkt, street ?? null, sites ?? null]);
         }
       }
       return answer;
@@ -185,6 +197,9 @@ beforeEach(async () => {
   notes.length = 0;
   loadFails = false;
   getid = { code: 0, stderr: '' };
+  siteRelationsOpl = '';
+  getidFile = '';
+  siteMembersFile = '';
   rowsLoaded = [STONEHENGE, POMPEII, BAKERY];
   drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] };
   streets = [];
@@ -207,7 +222,8 @@ describe('buildLayer (#1437)', () => {
   it('brings the weekly planet forward with the daily diffs since, cuts the layer from it, and swaps it in current to the newest diff', async () => {
     const result = await build();
     expect(calls.map(call => call.slice(0, 2))).toEqual([
-      ['osmium', 'fileinfo'], ['osmium', 'apply-changes'], ['osmium', 'tags-filter'], ['osmium', 'getid'], ['osmium', 'merge'], ['osm2pgsql', '--create'],
+      ['osmium', 'fileinfo'], ['osmium', 'apply-changes'], ['osmium', 'tags-filter'], ['osmium', 'getid'], ['osmium', 'merge'],
+      ['osmium', 'tags-filter'], ['osm2pgsql', '--create'],
     ]);
     expect(diffsDownloaded).toHaveLength(10);
     expect(diffsDownloaded[0]).toBe('https://planet.openstreetmap.org/replication/day/000/005/144.osc.gz');
@@ -215,7 +231,9 @@ describe('buildLayer (#1437)', () => {
     // osmium writes lz4 for itself, and the cut osm2pgsql reads uncompressed, which its Debian build needs.
     expect(calls[1]).toContain('--output-format=pbf,pbf_compression=lz4');
     expect(calls[4]).toContain('--output-format=pbf,pbf_compression=none');
-    expect(calls[5].join(' ')).not.toMatch(/PGPASSWORD|password/i);
+    // The relations carrying a number are read from the merged cut, never from the planet (#2742).
+    expect(calls[5]).toEqual(['osmium', 'tags-filter', join(dir, 'osm-layer-cut', 'layer.osm.pbf'), '-R', 'r/ref:whc', '-f', 'opl', '-o', '-']);
+    expect(calls[6].join(' ')).not.toMatch(/PGPASSWORD|password/i);
     expect(await rows("SELECT osm_type, osm_id, wikidata, GeometryType(geom) AS geom FROM osm_objects ORDER BY osm_type, osm_id")).toEqual([
       { osm_type: 'N', osm_id: '1', wikidata: 'Q39671', geom: 'POINT' },
       { osm_type: 'N', osm_id: '20', wikidata: null, geom: 'POINT' },
@@ -224,7 +242,7 @@ describe('buildLayer (#1437)', () => {
     expect(await rows("SELECT indexname FROM pg_indexes WHERE schemaname = 'workbench' AND tablename = 'osm_objects' ORDER BY 1")).toEqual([
       // The reference index the review card's hints are found by (#1853), copied like the rest.
       { indexname: 'osm_objects_geom' }, { indexname: 'osm_objects_pkey' }, { indexname: 'osm_objects_ref_whc' },
-      { indexname: 'osm_objects_street_item' }, { indexname: 'osm_objects_wikidata' }, { indexname: 'osm_objects_wikipedia' },
+      { indexname: 'osm_objects_site_relations' }, { indexname: 'osm_objects_street_item' }, { indexname: 'osm_objects_wikidata' }, { indexname: 'osm_objects_wikipedia' },
     ]);
     const [record] = await rows("SELECT planet_file, dump_date::text AS date, replicated_at, objects::int, pinned, pinned_gone, drawn, selection, streets, streets_lined, rules FROM osm_layer_builds");
     expect(record).toMatchObject({ planet_file: planet.fileName, date: '2026-10-22', objects: 3, pinned: 1, pinned_gone: 0, streets: 0, streets_lined: 0 });
@@ -259,7 +277,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
     expect(calls.map(call => call.slice(0, 2))).toEqual([
       ['osmium', 'fileinfo'], ['osmium', 'apply-changes'], ['osmium', 'tags-filter'], ['osmium', 'getid'], ['osmium', 'extract'],
-      ['osmium', 'tags-filter'], ['osmium', 'merge'], ['osm2pgsql', '--create'],
+      ['osmium', 'tags-filter'], ['osmium', 'merge'], ['osmium', 'tags-filter'], ['osm2pgsql', '--create'],
     ]);
     const work = join(dir, 'osm-layer-cut');
     // One extract of the polygon around the items' points, its ways whole, then its highways and places: never a list of names in tags-filter.
@@ -273,6 +291,26 @@ describe('buildLayer (#1437)', () => {
     ]);
     expect(await rows('SELECT streets, streets_lined FROM osm_layer_builds')).toEqual([{ streets: 2, streets_lined: 1 }]);
     expect(result.summary).toMatch(/and 2 lines of 1 of the 2 streets and squares looked for/);
+  });
+
+  it("cuts the site relations of the layer in place with every level of their members, and hands the style their members (#2742)", async () => {
+    // Bremen's Town Hall and Roland: its number only on site relation 16138006, whose members are the Roland's way and the Town Hall's multipolygon.
+    await pool.query(`INSERT INTO osm_objects (osm_type, osm_id, tags, geom)
+      VALUES ('R', 16138006, '{"type":"site","ref:whc":"1087"}', ST_GeomFromText('GEOMETRYCOLLECTION(LINESTRING(8.807 53.076, 8.808 53.076))', 4326))`);
+    siteRelationsOpl = [
+      'r16138006 v4 dV c0 t2024-03-01T00:00:00Z i0 u Ttype=site,ref:whc=1087,name=Rathaus%20%und%20%Roland Mw111389011@,r2190791@,n4@',
+      // A multipolygon carrying a number is an area of its own, and lists nothing.
+      'r2190791 v9 dV c0 t2024-03-01T00:00:00Z i0 u Ttype=multipolygon,amenity=townhall Mw1@outer',
+      '',
+    ].join('\n');
+
+    const result = await build();
+
+    expect(getidFile.split('\n')).toContain('r16138006');
+    expect(siteMembersFile).toBe('r2190791\trelation/16138006\nw111389011\trelation/16138006\n');
+    expect(result.summary).toMatch(/the 1 site relations of World Heritage sites the layer held cut with every level of their members, 2 members of such relations listed, /);
+    // A site relation is the layer's, so it is not counted among the objects the catalogue names.
+    expect(await rows('SELECT pinned FROM osm_layer_builds')).toEqual([{ pinned: 1 }]);
   });
 
   it('cuts no ways near streets where no street item is read, as before ADR-0194', async () => {
@@ -477,14 +515,21 @@ describe('buildLayer (#1437)', () => {
     )).toEqual([{ object_refs: ['relation/44'], read_at: new Date('2026-10-22T00:00:00Z'), line: 'MULTILINESTRING((15 55.6,15.01 55.6,15.02 55.6))' }]);
   });
 
-  it("keeps whole a World Heritage site's area tagged with its number and a square's area, and reads them as their outlines (ADR-0232 decision 2)", async () => {
-    // Fixture objects: an area tagged with the site's number, a site relation grouping its buildings,
-    // which draws no outline, and the square's own area.
+  it("keeps whole a World Heritage site's area tagged with its number, the areas among a site relation's members and a square's area, and reads them as their outlines (ADR-0232 decision 2, #2742)", async () => {
+    // Fixture objects: an area tagged with the site's number, a site relation grouping a site's buildings,
+    // whose members that are areas outline it, and the square's own area.
     drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'], streetLined: [], parts: [] };
     rowsLoaded = [
       STONEHENGE,
       ['W', 41, '{"ref:whc":"9820","historic":"yes"}', null, 'POLYGON((12.0 55.6, 12.01 55.6, 12.01 55.61, 12.0 55.61, 12.0 55.6))'],
       ['R', 42, '{"type":"site","ref:whc":"9821"}', null, 'GEOMETRYCOLLECTION(LINESTRING(13.0 55.6, 13.01 55.6))'],
+      // The grouped site's members that are areas, kept whole and naming the relation (#2742), and one that is a line, kept as a point.
+      ['W', 44, '{"building":"yes"}', null, 'POLYGON((13.0 55.6, 13.002 55.6, 13.002 55.601, 13.0 55.601, 13.0 55.6))', null, '{relation/42}'],
+      ['R', 45, '{"type":"multipolygon","building":"yes"}', null, 'MULTIPOLYGON(((13.004 55.6, 13.006 55.6, 13.006 55.601, 13.004 55.601, 13.004 55.6)))', null, '{relation/42}'],
+      ['W', 46, '{"barrier":"fence"}', null, 'POINT(13.003 55.602)', null, '{relation/42}'],
+      // The site with an area of its own is also grouped by a relation, whose member it does not take.
+      ['R', 47, '{"type":"site","ref:whc":"9820"}', null, 'GEOMETRYCOLLECTION(LINESTRING(12.0 55.6, 12.01 55.6))'],
+      ['W', 48, '{"building":"yes"}', null, 'POLYGON((12.02 55.6, 12.03 55.6, 12.03 55.61, 12.02 55.61, 12.02 55.6))', null, '{relation/47}'],
       ['R', 43, '{"type":"multipolygon","place":"square","wikidata":"Q1000010"}', 'Q1000010', 'MULTIPOLYGON(((14.0 55.6, 14.002 55.6, 14.002 55.601, 14.0 55.601, 14.0 55.6)))'],
     ];
     await pool.query(
@@ -505,12 +550,13 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000010\n');
-    expect(result.summary).toMatch(/\. 2 World Heritage sites and squares hold an outline, and 2 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed\. \d+ places were placed by their outlines$/);
-    expect(placed.flat()).toEqual(expect.arrayContaining([SITE, SQUARE]));
+    expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed\. \d+ places were placed by their outlines$/);
+    expect(placed.flat()).toEqual(expect.arrayContaining([SITE, GROUPED, SQUARE]));
     expect(await rows(
       `SELECT experience_id, object_refs, tag_read FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
     )).toEqual([
       { experience_id: SITE, object_refs: ['way/41'], tag_read: 'ref:whc=9820' },
+      { experience_id: GROUPED, object_refs: ['relation/45', 'way/44'], tag_read: 'type=site ref:whc=9821' },
       { experience_id: SQUARE, object_refs: ['relation/43'], tag_read: null },
     ]);
   });
