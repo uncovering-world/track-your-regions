@@ -298,14 +298,16 @@ happens once the outlines are refilled decides whether they need one.
 
 `outline-only-in-a-site-relation` (`outlineAssertions.ts`) is a number to watch
 too: the World Heritage sites that hold no outline while OpenStreetMap carries
-their number only on a `type=site` relation, which groups the site's buildings
-and draws no area itself (ADR-0233 decision 2). Its members that are areas are
-the site's ground, but the layer keeps each member object as a point and the
-relation as its member ways' lines. A serial site's parts read the closed ones
-(ADR-0243), while a site's own outline reads only area objects, so the site
-stays a pin until the layer keeps the members whole (#2742): Bremen's Town Hall and Roland, whose relation
-16138006 groups the Roland and the Town Hall, among 180 sites on the development
-layer on 2026-12-02.
+their number only on a `type=site` relation, which groups the site's objects
+and draws no area itself (ADR-0233 decision 2), and none of whose members is an
+area. The layer keeps a site relation's area members whole, and a site with no
+area of its own is outlined by them (#2742): Bremen's Town Hall and Roland by
+the Town Hall's multipolygon and the Roland's way. What the check names is a
+relation of lines and points only, as the Old Town of Galle's two ways or
+Vieux-Québec's walls drawn as 36 ways: a mapper's to draw, not a rule's to
+read. It named 180 sites on the development layer on 2026-12-02 and 49 on
+2026-12-13, before the members were kept whole; of those 49, 8 have no area
+member when read against OpenStreetMap.
 
 `part-outline-held` (`outlineAssertions.ts`) is a number to watch as well: the
 parts of serial World Heritage sites that hold no outline because the area that
