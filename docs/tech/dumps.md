@@ -1647,7 +1647,59 @@ only when the manifest changes and `cutDump.ts` is run again on the copies in
 | Wikidata's item redirects (`buildWikidataRedirects`) | Wikidata's `redirect` and `page` of 2026-12-01: the redirects to the four places of the Wikidata cut, and their pages | five items merged into the four: two into the Roman Baths, one each into Cologne Cathedral, the Ancient City of Aleppo and the Arles Amphitheatre, each kept with the item it now points to |
 
 A cut checks the builder's code on the format as it was cut. Whether a source
-has changed its format since is not what a cut can tell.
+has changed its format since is not what a cut can tell: the check at intake
+below does.
+
+## A source that changed its format, caught at intake
+
+Two builders read a dump through code that leans on how the source writes it.
+The subset's first pass scans a line's text instead of parsing it
+(`entityLine.ts`): an entity's `type` and `id` first, a statement's main snak
+written whole, with no `hash`. Readership reads a page views line from its end
+(`pageviewColumns` in `pageviewLine.ts`). A source that changed that layout
+would not fail either read. The subset would scan no entity and keep nothing,
+and a month would read as no Wikipedia line. The build would then end as if
+the world had changed: without the check, the subset's spec of a dump that
+writes the id before the type builds with no error.
+
+So each of the two builds first judges the file's first `SAMPLE_RECORDS`
+(5,000) records against the shape its reader relies on (#2077). The shape is
+declared beside the builder:
+- `ENTITY_SHAPE` (`wikidata/entityShape.ts`) compares the first pass's scan
+  with the parse of the same line, for the entity's type and id, each statement
+  with a value and each item value. It also reads where the compact form takes
+  them: a statement's id, rank and main snak, a label's or a description's
+  `value`, and a sitelink's `title`.
+- `PAGEVIEW_SHAPE` (`readership/pageviewShape.ts`) reads every project's line
+  for the access method, the month's total and the daily counts, from its
+  end. The file is sorted by project, so its first lines are mostly other
+  projects', which have the same columns.
+
+`shapeChecked` (`shapeCheck.ts`) wraps the build's consumer. A rule that fails
+on more than `SHAPE_TOLERANCE` (one in a hundred) of the records it applies to
+stops the build with `ShapeChanged`. The error names the dump, its date and
+every rule that failed, as "wikidata-entities 2026-12-07: the first pass's scan
+does not read the entity's type and id first in 4,999 of 4,999 records". A
+format change fails nearly every record, and the tolerance lets an odd record
+through rather than stop a build of hours. A file shorter than the sample is
+judged on all of it before its commit.
+
+Nothing is written before the verdict:
+- Readership stages its rows as it reads (`writesAsItReads`), so its first
+  lines are held back until they are judged. They are some 300 kB.
+- The subset's first pass writes nothing before its end, so its records are
+  handed on as they come. The 2026-12-07 dump's first 5,000 entities weigh
+  271 MB, more than is worth holding back for nothing.
+- The second pass reads the same file, so it is not judged again. A first
+  pass read back from beside the copy was judged when it was made.
+
+The 2026-12-07 entities dump, read on the development box, passed in 4.5 s, as
+did the first 5,000 lines of the November and December 2026 page views files.
+
+The SQL dumps need no such check: `InsertReader` (`wikipedia/sqlInsert.ts`)
+already refuses a table whose `CREATE TABLE` changed the columns a build reads,
+before the first row. Wikivoyage's pages are read from XML, and their build
+refuses a file that ends inside a page or keeps no article.
 
 ## Trying a change on a sample
 
