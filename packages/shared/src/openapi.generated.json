@@ -4385,6 +4385,55 @@
         }
       }
     },
+    "/api/users/me/trips/restore": {
+      "post": {
+        "operationId": "postUsersMeTripsRestore",
+        "summary": "Put back one trip a removal took, with the date it held, under the caller's visit: the removal's Undo, flagged where the date no longer fits",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreTripBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripSaved"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users/me/visits/restore": {
       "post": {
         "operationId": "postUsersMeVisitsRestore",
@@ -45632,6 +45681,88 @@
           "email"
         ]
       },
+      "RestoreTripBody": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visitOf": {
+            "type": "object",
+            "properties": {
+              "of": {
+                "type": "string",
+                "enum": [
+                  "place",
+                  "work",
+                  "region"
+                ]
+              },
+              "id": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "of",
+              "id"
+            ]
+          },
+          "venueId": {
+            "description": "For a work, the venue it was seen at.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day",
+          "visitOf"
+        ]
+      },
       "RestoreVisitsBody": {
         "type": "object",
         "properties": {
@@ -51261,7 +51392,7 @@
             ]
           },
           "doesNotFit": {
-            "description": "Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: \"Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip.\" Null where nothing says it does not fit: a trip with no date is never compared, a trip just written fits or was refused, and the answer of a removal does not compare the trips it took away. Such a trip is kept, never deleted (ADR-0225 decision 41).",
+            "description": "Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed after it was written, as its traveller reads it: \"Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip.\" Null where nothing says it does not fit: a trip with no date is never compared, a trip just added or changed fits or was refused, and the answer of a removal does not compare the trips it took away. A trip a removal's Undo puts back is compared, and comes back flagged where it no longer fits. Such a trip is kept, never deleted (ADR-0225 decision 41).",
             "type": [
               "string",
               "null"
@@ -51336,14 +51467,28 @@
             "$ref": "#/components/schemas/VisitOf"
           },
           "trip": {
-            "description": "The trip as it stood, for its Undo, which adds it again.",
+            "description": "The trip as it stood, for its Undo, which puts it back (`POST /api/users/me/trips/restore`).",
             "$ref": "#/components/schemas/Trip"
+          },
+          "venueId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a trip of a work seen, the venue it was seen at; null otherwise."
           }
         },
         "required": [
           "success",
           "visitOf",
-          "trip"
+          "trip",
+          "venueId"
         ],
         "additionalProperties": false,
         "description": "A trip removed; the visit stays, with no date if it was the last."
@@ -51368,7 +51513,7 @@
           "trip"
         ],
         "additionalProperties": false,
-        "description": "A trip added, or its date changed."
+        "description": "A trip added, its date changed, or a removed trip put back."
       },
       "TripsDated": {
         "type": "object",

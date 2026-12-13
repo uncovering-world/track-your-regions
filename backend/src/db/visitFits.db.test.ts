@@ -7,8 +7,9 @@
  * Concert* is refused at the Gardner in 2005 and the Pergamon Altar in 2025;
  * the Jeddah Tower and Old St. Peter's Basilica take no tick. A refusal says
  * why and asks again, and writes nothing. A trip written before its place's
- * dates were read is kept and flagged, and an untick's Undo puts it back as it
- * was. Ids and names are the fixture's own, deleted before and after.
+ * dates were read is kept and flagged, and an untick's Undo, or a removed
+ * trip's (#2890), puts it back as it was. Ids and names are the fixture's own,
+ * deleted before and after.
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { inTransaction, pool } from './index.js';
@@ -20,7 +21,7 @@ import { markVisited, unmarkVisited } from '../controllers/experience/experience
 import { markTreasureViewed } from '../controllers/experience/experienceTreasureController.js';
 import { noLongerMarkSql } from '../controllers/experience/noLongerSection.js';
 import {
-  addTrip, addTrips, addWorkTrip, changeTrip, changeTrips, getTrips, getWorkTrips, restoreVisits,
+  addTrip, addTrips, addWorkTrip, changeTrip, changeTrips, getTrips, getWorkTrips, removeTrip, restoreTrip, restoreVisits,
 } from '../controllers/experience/tripController.js';
 import { TRIPS_PER_VISIT } from '../types/trips.js';
 
@@ -294,5 +295,71 @@ describe('a trip that no longer fits is flagged, never deleted (ADR-0225 decisio
     const { removed } = await unmarkVisited({ params: { experienceId: NELSON }, caller: caller() });
     await restoreVisits({ body: { visits: removed }, caller: caller() });
     expect(await read()).toEqual(flagged);
+  });
+
+  it("puts back a removed 1970 trip to Nelson's Pillar by its Undo, flagged, which adding it again refuses (#2890)", async () => {
+    await standing(NELSON, []);
+    const { trip } = await tripOn(NELSON, date(1970));
+    await standing(NELSON, [stood(on(1809), on(1966, 3, 8), 'destroyed')]);
+
+    const removed = await removeTrip({ params: { tripId: trip.id }, caller: caller() });
+    expect(removed).toMatchObject({ visitOf: { of: 'place', id: NELSON }, trip: { year: 1970 }, venueId: null });
+    await expect(tripOn(NELSON, date(1970))).rejects.toMatchObject(refusal(
+      "Nelson's Pillar was destroyed on 8 March 1966. When were you there?",
+    ));
+
+    const flagged = "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip.";
+    const back = await restoreTrip({ body: { visitOf: removed.visitOf, ...date(1970) }, caller: caller() });
+    expect(back).toMatchObject({ visitOf: { of: 'place', id: NELSON }, trip: { year: 1970, doesNotFit: flagged } });
+    expect((await getTrips({ params: { experienceId: NELSON }, caller: caller() })).trips
+      .map(({ year, doesNotFit }) => ({ year, doesNotFit }))).toEqual([{ year: 1970, doesNotFit: flagged }]);
+  });
+
+  it('puts back The Concert seen at the Gardner in 2005, written before its loss, at the venue its removal named (#2890)', async () => {
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, GARDNER);
+      await writeLinkPeriods(client, locked!.lock, concertLink, [{ from: on(1903), ended: false, until: null, ending: null }],
+        { sourceId: CURATOR_SOURCE_ID, decidedBy: travellerId });
+    });
+    await markTreasureViewed({ params: { treasureId: concert }, body: { experienceId: GARDNER }, caller: caller() });
+    const { trip } = await seenOn(concert, GARDNER, date(2005));
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, GARDNER);
+      await writeLinkPeriods(client, locked!.lock, concertLink, [{ from: on(1903), ended: true, until: on(1990, 3, 18), ending: 'lost' }],
+        { sourceId: CURATOR_SOURCE_ID, decidedBy: travellerId });
+    });
+
+    const removed = await removeTrip({ params: { tripId: trip.id }, caller: caller() });
+    expect(removed.venueId).toBe(GARDNER);
+    const back = await restoreTrip({
+      body: { visitOf: removed.visitOf, ...date(2005), venueId: removed.venueId }, caller: caller(),
+    });
+    expect(back.trip.doesNotFit).toBe(
+      'The Concert has been missing from Isabella Stewart Gardner Museum since 18 March 1990. Change the date or remove this trip.',
+    );
+    const trips = await pool.query(
+      'SELECT t.year, t.at_link_id FROM user_visit_trips t JOIN user_visits v ON v.id = t.visit_id WHERE v.treasure_id = $1',
+      [concert],
+    );
+    expect(trips.rows).toEqual([{ year: 2005, at_link_id: concertLink }]);
+  });
+
+  it('puts back the Pergamon Altar seen in 2019, before a closure that year was written (#2890)', async () => {
+    await markTreasureViewed({ params: { treasureId: altar }, body: { experienceId: PERGAMON }, caller: caller() });
+    const { trip } = await seenOn(altar, PERGAMON, date(2019));
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, PERGAMON);
+      await writeClosure(client, locked!.lock, null, {
+        from: on(2019, 1, 1), ended: true, until: on(2019, 12, 31), ending: null, what: 'repair',
+      }, travellerId);
+    });
+
+    const removed = await removeTrip({ params: { tripId: trip.id }, caller: caller() });
+    await expect(seenOn(altar, PERGAMON, date(2019))).rejects.toMatchObject({ statusCode: 409 });
+    const back = await restoreTrip({
+      body: { visitOf: removed.visitOf, ...date(2019), venueId: removed.venueId }, caller: caller(),
+    });
+    expect(back.trip).toMatchObject({ year: 2019, doesNotFit: expect.stringMatching(/^Pergamon Museum was closed .*Change the date or remove this trip\.$/) });
+    expect((await getWorkTrips({ params: { treasureId: altar }, caller: caller() })).trips.map(t => t.year)).toEqual([2019]);
   });
 });

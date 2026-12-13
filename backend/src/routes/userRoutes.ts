@@ -68,11 +68,11 @@ import {
 } from '../controllers/experience/index.js';
 import {
   addRegionTrip, addTrip, addTrips, addWorkTrip, changeTrip, changeTrips, getRegionTrips, getTrips, getWorkTrips,
-  removeTrip, restoreVisits,
+  removeTrip, restoreTrip, restoreVisits,
 } from '../controllers/experience/tripController.js';
 import {
-  addTripsBodySchema, changeTripsBodySchema, restoreVisitsBodySchema, tripDateBodySchema, tripIdParamSchema,
-  workTripBodySchema,
+  addTripsBodySchema, changeTripsBodySchema, restoreTripBodySchema, restoreVisitsBodySchema, tripDateBodySchema,
+  tripIdParamSchema, workTripBodySchema,
 } from '../types/trips.js';
 import { pastRegionCountsBodySchema, pastRegionListBodySchema } from '../types/pastLists.js';
 import { getPastRegionCounts, getPastRegionList } from '../controllers/experience/pastListController.js';
@@ -271,6 +271,13 @@ export const userRoutes = [
     body: changeTripsBodySchema,
     response: TripsDated,
     handler: changeTrips,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/trips/restore',
+    summary: 'Put back one trip a removal took, with the date it held, under the caller\'s visit: the removal\'s Undo, flagged where the date no longer fits',
+    body: restoreTripBodySchema,
+    response: TripSaved,
+    handler: restoreTrip,
   }),
   defineRoute({
     ...OWN, method: 'post', path: '/me/visits/restore',

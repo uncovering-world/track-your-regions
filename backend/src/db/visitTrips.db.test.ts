@@ -4,7 +4,8 @@
  * place's card lists them. A trip is its traveller's alone: another
  * traveller's id answers 404. Unticking the place takes its trips with it,
  * and the untick's Undo puts both back, a trip added while the untick waited
- * for the visit among them. Ids are the fixture's own, deleted before and
+ * for the visit among them. A removed trip's Undo puts it back under the
+ * traveller's own visit only, never ticking (#2890). Ids are the fixture's own, deleted before and
  * after; the dependants cascade.
  */
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,7 +13,7 @@ import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { unmarkVisited } from '../controllers/experience/experienceVisitController.js';
 import {
-  addTrip, addTrips, changeTrip, changeTrips, getTrips, removeTrip, restoreVisits,
+  addTrip, addTrips, changeTrip, changeTrips, getTrips, removeTrip, restoreTrip, restoreVisits,
 } from '../controllers/experience/tripController.js';
 import {
   RESTORE_LIMITS, TOO_MANY_TRIPS, TOO_MUCH_TO_UNDO, TRIPS_PER_VISIT, restoreVisitsBodySchema,
@@ -256,5 +257,40 @@ describe("a visit's trips (#2120)", () => {
     await expect(unmarkVisited({ params: { experienceId: UFFIZI }, caller: caller(travellerId) }))
       .rejects.toMatchObject({ statusCode: 400, message: TOO_MUCH_TO_UNDO });
     expect(await dates(travellerId)).toHaveLength(RESTORE_LIMITS.trips + 1);
+  });
+
+  it("puts a removed trip back by its Undo, under the traveller's own visit only and never ticking (#2890)", async () => {
+    const { trip } = await add(travellerId, date(2022, 3));
+    await add(travellerId, date(2015));
+    const restore = (who: number) => restoreTrip({ body: { visitOf: PLACE, ...date(2022, 3) }, caller: caller(who) });
+
+    await removeTrip({ params: { tripId: trip.id }, caller: caller(travellerId) });
+    // Another traveller with no visit on the Uffizi is answered as for a missing one, and ticks nothing.
+    await expect(restore(otherId)).rejects.toMatchObject({ statusCode: 404 });
+    expect(await getTrips({ params: { experienceId: UFFIZI }, caller: caller(otherId) }))
+      .toMatchObject({ visited: false, trips: [] });
+    // One with a visit of their own takes the trip on theirs, never on the traveller's.
+    await add(otherId, date(1999));
+    await restore(otherId);
+    expect(await dates(otherId)).toEqual([[2022, 3, null], [1999, null, null]]);
+    expect(await dates(travellerId)).toEqual([[2015, null, null]]);
+
+    const back = await restore(travellerId);
+    expect(back).toMatchObject({ visitOf: PLACE, trip: { year: 2022, month: 3, day: null, doesNotFit: null } });
+    expect(await dates(travellerId)).toEqual([[2022, 3, null], [2015, null, null]]);
+
+    // Once the place is unticked, the Undo of a trip removed before has no visit to go under.
+    await unmarkVisited({ params: { experienceId: UFFIZI }, caller: caller(travellerId) });
+    await expect(restore(travellerId)).rejects.toMatchObject({ statusCode: 404 });
+    expect((await getTrips({ params: { experienceId: UFFIZI }, caller: caller(travellerId) })).visited).toBe(false);
+  });
+
+  it("refuses a removed trip's Undo in words on a visit that holds 365 trips since", async () => {
+    const { trip } = await add(travellerId, date(2000));
+    await fill(trip.id, TRIPS_PER_VISIT - 1);
+
+    await expect(restoreTrip({ body: { visitOf: PLACE, ...date(2003) }, caller: caller(travellerId) }))
+      .rejects.toMatchObject({ statusCode: 400, message: TOO_MANY_TRIPS });
+    expect(await dates(travellerId)).toHaveLength(TRIPS_PER_VISIT);
   });
 });

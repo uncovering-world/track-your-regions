@@ -136,7 +136,8 @@ export const Trip = z.strictObject({
     'Why the trip no longer fits what stood on its days, where the dates of its place, its work or the venue changed'
     + ' after it was written, as its traveller reads it: "Nelson\'s Pillar was destroyed on 8 March 1966. Change the'
     + ' date or remove this trip." Null where nothing says it does not fit: a trip with no date is never compared, a trip'
-    + ' just written fits or was refused, and the answer of a removal does not compare the trips it took away.'
+    + ' just added or changed fits or was refused, and the answer of a removal does not compare the trips it took away.'
+    + ' A trip a removal\'s Undo puts back is compared, and comes back flagged where it no longer fits.'
     + ' Such a trip is kept, never deleted (ADR-0225 decision 41).',
   ),
 }).describe('One trip to a place, with its approximate date: all three parts null is a trip whose date the traveller does not remember (#2120). Only its traveller reads it.');
@@ -153,7 +154,7 @@ export const TripSaved = z.strictObject({
   success: z.literal(true),
   visitOf: VisitOf,
   trip: Trip,
-}).describe('A trip added, or its date changed.');
+}).describe('A trip added, its date changed, or a removed trip put back.');
 export type TripSaved = z.infer<typeof TripSaved>;
 
 export const TripsDated = z.strictObject({
@@ -165,7 +166,8 @@ export type TripsDated = z.infer<typeof TripsDated>;
 export const TripRemoved = z.strictObject({
   success: z.literal(true),
   visitOf: VisitOf,
-  trip: Trip.describe('The trip as it stood, for its Undo, which adds it again.'),
+  trip: Trip.describe('The trip as it stood, for its Undo, which puts it back (`POST /api/users/me/trips/restore`).'),
+  venueId: z.number().int().nullable().describe('On a trip of a work seen, the venue it was seen at; null otherwise.'),
 }).describe('A trip removed; the visit stays, with no date if it was the last.');
 export type TripRemoved = z.infer<typeof TripRemoved>;
 

@@ -23,8 +23,8 @@ import { notFound } from '../../middleware/errorHandler.js';
 import { noLongerFitsWords, refusalOf } from './tripMisfit.js';
 import type { experienceIdParamSchema, regionIdParamSchema, treasureIdParamSchema } from '../../types/index.js';
 import type {
-  addTripsBodySchema, changeTripsBodySchema, restoreVisitsBodySchema, tripDateBodySchema, tripIdParamSchema,
-  workTripBodySchema,
+  addTripsBodySchema, changeTripsBodySchema, restoreTripBodySchema, restoreVisitsBodySchema, tripDateBodySchema,
+  tripIdParamSchema, workTripBodySchema,
 } from '../../types/trips.js';
 import type { Trip, TripRemoved, TripSaved, TripsDated, VisitsRestored, VisitTrips } from '../../api/responses/visited.js';
 
@@ -216,7 +216,19 @@ export async function removeTrip(
 ): Promise<TripRemoved> {
   const row = await visitWriter.removeTrip(caller.id, tripId);
   if (!row) throw notFound('Trip not found');
-  return { success: true, visitOf: visitOfRow(row), trip: tripOf(row) };
+  return { success: true, visitOf: visitOfRow(row), trip: tripOf(row), venueId: row.venue_id };
+}
+
+/**
+ * Put back one trip a removal took, with the date it held: its Undo, never
+ * refused for a date that no longer fits, which it answers flagged (#2890)
+ * POST /api/users/me/trips/restore
+ */
+export async function restoreTrip(
+  { body: { visitOf, venueId, ...date }, caller }: { body: z.output<typeof restoreTripBodySchema>; caller: Express.User },
+): Promise<TripSaved> {
+  const { trip, misfit } = await visitWriter.restoreTrip(caller.id, visitOf, date, venueId ?? null);
+  return { success: true, visitOf, trip: tripOf(trip, misfit) };
 }
 
 /**
