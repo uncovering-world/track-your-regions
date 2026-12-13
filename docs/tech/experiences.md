@@ -8736,7 +8736,10 @@ Toscana tick of a traveller who was "somewhere in Tuscany, around 2015" is one r
 one trip of 2015, and no place or other region reads it. Only a region with ground to read a tick
 from, a division or an outline (`region_placeable()`), takes one (`tickRegion`): another answers
 409, "This region is not on the map yet, so it cannot be marked visited" (`UNMAPPED_REGION`), and
-4,000 of the Wikivoyage view's 4,301 regions are such. Seeing a work writes the work's visit and,
+4,000 of the Wikivoyage view's 4,301 regions are such. A region whose period misses every year from
+1900 to today takes none either, as a place does (`regionTickableSql`, #2891): "Kingdom of Sardinia
+existed until 17 March 1861. No visit can be recorded before 1900." A closed region within those
+years takes one: a traveller who was in Artsakh in 2019 ticks it under *No longer exist*. Seeing a work writes the work's visit and,
 where the call names the venue it was seen at and the venue's list shows the work
 (`linkSeenOnVisitSql`), the venue's (`tickWork`, ADR-0199 decision 6): the Mona Lisa seen at the
 Louvre is a visit on the Mona Lisa and one on the Louvre, and unticking the work leaves the Louvre
@@ -8781,6 +8784,11 @@ statement and never stored (`regionVisitStates`, `db/regionVisits.ts`). A view c
 - a region counted by anything is counted, so a tick above the layer stays and stops reading
   lighter once a counted region below it is visited; a region visited only through its parts' or
   container's visits is not listed, and nothing is partly visited.
+- a closed region is ground of nothing (#2891, ADR-0219 decision 6): a tick on Artsakh, closed on
+  1 January 2024, paints and counts no region of today, in its view or another, and reads `closed`,
+  listed under *No longer exist* in its parent's list with its dates ("Visited · existed until 1 Jan
+  2024") and left out of the count ("Visited 1 of 3"). A place left on it by hand, still asked where
+  it goes, stands nowhere (`world-views.md` § A region's period, and an end that closes it).
 
 **Which side of a place in two regions** (#2892, ADR-0219 decision 5, ADR-0224 decision 1 rule 4,
 ADR-0225 decision 40). A place ticked whose ground lies on two or more regions of a view is asked
@@ -8971,7 +8979,8 @@ days in that year all fall inside it. A closure whose start is
 not known closes no day: the Pergamon Museum's, held with only its end, 2027, refuses nothing until a
 curator gives it its start, 23 October 2023, as the table below has it. The rule is one function,
 `trip_misfit()` (`db/init/12-visits.sql`, `tripMisfitSql` in `db/visits.ts`), which answers why a
-trip does not fit (`place`, `link`, `closed`) or NULL. Every trip a traveller adds or dates is held to
+trip does not fit (`place`, `link`, `closed`, and `region` for a trip on a region outside its period,
+#2891) or NULL. Every trip a traveller adds or dates is held to
 it in the statement that writes it, under the visit's lock (`addTrip`, `addTrips`, `changeTrip`,
 `changeTrips` in `db/visitWriter.ts`). A trip refused writes nothing, the tick it would have made
 included, and a batch with one trip refused writes none; a visit that already holds its 365th trip
@@ -8990,6 +8999,9 @@ reads), and never holds the traveller's date:
 | *The Concert* at the Gardner, 2005 | "The Concert has been missing from Isabella Stewart Gardner Museum since 18 March 1990. When did you see it?" |
 | Pergamon Altar, 2025 | "Pergamon Museum has been closed since 23 October 2023 and reopens in 2027. When did you see it?" |
 | Pergamon Museum, 2025 | written: a closure refuses only what was seen inside |
+| South Sudan, June 2011 | "South Sudan has existed since 9 July 2011. When were you there?" |
+| South Sudan, 2011 | written: a year does not settle it |
+| Artsakh, 2025 | "Artsakh existed until 1 January 2024. When were you there?" |
 
 The same function holds the tick: a place takes one only where it stood on a day from 1 January 1900
 to today (`tickableSql`). The Jeddah Tower, whose opening is ahead, answers "Jeddah Tower has not
