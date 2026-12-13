@@ -53,6 +53,13 @@ the policy page is the authority.
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
 
+**The live lane's traffic** (#1200). Once a week, and by hand, `npm run test:live` asks each question a source run asks:
+- the services: the Wikidata Query Service, the Action API of Wikidata, Commons and English and Turkish Wikipedia, `data.unesco.org`, QLever and Overpass;
+- the size: about a dozen requests and one export of `whc001`, the size of a run's first questions;
+- the rules: through the run's own senders, under the run's User-Agent with the `bot` marker (`userAgent({ bot: true })`), its pauses, its one turn per host and its robots check.
+
+A case waits out a busy service for two minutes at most, then reports that it could not ask (`docs/tech/gates.md` § The live questions).
+
 ## Wikimedia
 
 **For every Wikimedia host.**
