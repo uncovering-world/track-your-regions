@@ -5,7 +5,7 @@ vi.mock('../db/index.js', () => ({
 }));
 
 import { pool } from '../db/index.js';
-import { isVisibleToReaders } from './worldViewVisibility.js';
+import { isVisibleToReaders, regionsVisibleToReaders } from './worldViewVisibility.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 
@@ -45,5 +45,26 @@ describe('isVisibleToReaders', () => {
     expect(sql).toMatch(/FROM regions r/);
     expect(sql).toMatch(/JOIN world_views wv ON wv\.id = r\.world_view_id/);
     expect(params).toEqual([42]);
+  });
+});
+
+describe('regionsVisibleToReaders (#2997)', () => {
+  beforeEach(() => {
+    mockedQuery.mockReset();
+  });
+
+  it('asks every region in one statement, by the rule of the one-region check, and answers the visible ones', async () => {
+    mockedQuery.mockResolvedValue({ rows: [{ id: 7385 }] });
+    expect(await regionsVisibleToReaders([7385, 928290])).toEqual(new Set([7385]));
+    expect(mockedQuery).toHaveBeenCalledTimes(1);
+    const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
+    expect(sql).toMatch(/JOIN world_views wv ON wv\.id = r\.world_view_id/);
+    expect(sql).toMatch(/wv\.is_active = true AND wv\.is_public = true/);
+    expect(params).toEqual([[7385, 928290]]);
+  });
+
+  it('asks nothing for no region', async () => {
+    expect(await regionsVisibleToReaders([])).toEqual(new Set());
+    expect(mockedQuery).not.toHaveBeenCalled();
   });
 });

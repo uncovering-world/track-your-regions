@@ -20,6 +20,7 @@ import {
 import * as visitWriter from '../../db/visitWriter.js';
 import type { DatedTrips, Refused, TripRow } from '../../db/visitWriter.js';
 import { notFound } from '../../middleware/errorHandler.js';
+import { regionsVisibleToReaders } from '../../middleware/worldViewVisibility.js';
 import { noLongerFitsWords, refusalOf } from './tripMisfit.js';
 import type { experienceIdParamSchema, regionIdParamSchema, treasureIdParamSchema } from '../../types/index.js';
 import type {
@@ -238,5 +239,12 @@ export async function restoreTrip(
 export async function restoreVisits(
   { body, caller }: { body: z.output<typeof restoreVisitsBodySchema>; caller: Express.User },
 ): Promise<VisitsRestored> {
-  return { success: true, restored: await visitWriter.restoreVisits(caller.id, body.visits) };
+  // A region of a hidden world view is put back by an admin only, as a tick on one is made (#2997): anyone
+  // else's is left out as a region that is gone is, so the count says nothing about which hidden ids exist.
+  let visits = body.visits;
+  if (caller.role !== 'admin') {
+    const visible = await regionsVisibleToReaders(visits.filter(visit => visit.visitOf.of === 'region').map(visit => visit.visitOf.id));
+    visits = visits.filter(visit => visit.visitOf.of !== 'region' || visible.has(visit.visitOf.id));
+  }
+  return { success: true, restored: await visitWriter.restoreVisits(caller.id, visits) };
 }

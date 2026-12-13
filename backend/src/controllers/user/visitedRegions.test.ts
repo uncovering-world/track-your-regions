@@ -119,6 +119,11 @@ describe('marking a region visited', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Failed to mark region as visited' });
   });
+
+  it('names its region as its scope, so a hidden world view\'s region is ticked and named to an admin only (#2997)', () => {
+    // The registry asks `scope` after the body and answers a hidden view's region the 404 of a missing one (`route.ts`).
+    expect(postVisitedRegion.scope?.({ params: { regionId: 7385 }, query: undefined, body: {} })).toEqual({ regionId: 7385 });
+  });
 });
 
 describe('taking a region visited mark away', () => {
