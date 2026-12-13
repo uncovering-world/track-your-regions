@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutLines, keeps } from './cutDump.js';
+import { cutEntities, cutLines, keeps } from './cutDump.js';
 
 /** A dump's lines as Wikimedia writes them since 2026: one row a line, a statement's last ended by a semicolon. */
 const DUMP = [
@@ -53,5 +53,33 @@ describe('keeps (#2077)', () => {
 
   it('keeps no row for a cut that names neither', () => {
     expect(keeps({})(usage)).toBe(false);
+  });
+});
+
+describe('cutEntities (#2077)', () => {
+  /** The entities dump as Wikidata writes it: one array, an entity a line, every line but the last ended by a comma. */
+  const ENTITIES = [
+    '[',
+    '{"type":"item","id":"Q4176","labels":{}},',
+    '{"type":"property","datatype":"wikibase-item","id":"P31","labels":{}},',
+    '{"type":"item","id":"Q41760","labels":{}},',
+    '{"type":"item","id":"Q2540426","labels":{}}',
+    ']',
+  ];
+
+  it('keeps the brackets and the named entities by their whole id, the last with no comma', () => {
+    expect(cutEntities(ENTITIES, ['Q4176', 'P31'])).toEqual([
+      '[', '{"type":"item","id":"Q4176","labels":{}},', '{"type":"property","datatype":"wikibase-item","id":"P31","labels":{}}', ']',
+    ]);
+  });
+
+  it("keeps the dump's own last line as it is", () => {
+    expect(cutEntities(ENTITIES, ['Q41760', 'Q2540426'])).toEqual([
+      '[', '{"type":"item","id":"Q41760","labels":{}},', '{"type":"item","id":"Q2540426","labels":{}}', ']',
+    ]);
+  });
+
+  it('keeps an empty array where no entity is named', () => {
+    expect(cutEntities(ENTITIES, [])).toEqual(['[', ']']);
   });
 });
