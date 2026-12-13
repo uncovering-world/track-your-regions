@@ -43,6 +43,7 @@ describe('the digest of what the layer is cut by', () => {
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, strategy: 'simple' } } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, filter: ['w/highway'] } } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, pinned: [] } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, siteRelations: ['r/ref:whc'] } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, lined: offeredOnly(inputs.drawnRecords.lined) } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, surfaced: offeredOnly(inputs.drawnRecords.surfaced) } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, streetLined: offeredOnly(inputs.drawnRecords.streetLined) } })).not.toBe(current);

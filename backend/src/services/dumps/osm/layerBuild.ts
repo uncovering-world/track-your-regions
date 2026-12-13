@@ -68,6 +68,7 @@ import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
 import { STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, streetItems, streetsFile } from './layerStreets.js';
+import { heldSiteRelations, SITE_MEMBERS_FILE, SITE_RELATIONS_FILTER, siteMembersFile, siteMembersOf } from './layerSites.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
 import { bringForward, CURRENT_PLANET, dailyState, dropCurrent, firstDiffAfter, readCurrent, type BroughtForward } from './planetCurrent.js';
 import { databaseEnv, OSM2PGSQL, OSM2PGSQL_INPUT, OSMIUM, OSMIUM_OUTPUT, runTool, sideBySide, type ToolResult } from './tools.js';
@@ -127,6 +128,9 @@ interface Cut {
   /** How many objects the catalogue names, and how many of them the planet no longer holds. */
   pinned: number;
   gone: number;
+  /** How many site relations of the layer in place were cut with every level of their members, and how many members the style keeps whole (#2742). */
+  siteRelations: number;
+  siteMembers: number;
   /** How many of Squares & streets' candidates the cut looked for the lines of (ADR-0194). */
   streets: number;
 }
@@ -147,9 +151,15 @@ function streetWaysCut(planet: string, polygon: string, work: string): CutPart {
 }
 
 /** How many objects the catalogue names `osmium getid` did not find, named in a note; an exit 1 it does not explain fails the build. */
-function goneCount(found: ToolResult, options: LayerBuildOptions): number {
-  const missing = found.code === 0 ? { count: 0, ids: [] } : goneObjects(found.stderr);
-  if (!missing) throw new Error(`osmium getid failed (1): ${found.stderr.slice(-2000).trim()}`);
+function goneCount(found: ToolResult, sites: ReadonlySet<string>, options: LayerBuildOptions): number {
+  const answer = found.code === 0 ? { count: 0, ids: [] } : goneObjects(found.stderr);
+  if (!answer) throw new Error(`osmium getid failed (1): ${found.stderr.slice(-2000).trim()}`);
+  // A site relation the layer in place held and the planet no longer does is the layer's, not the catalogue's.
+  const sitesGone = answer.ids.filter(id => sites.has(id));
+  if (sitesGone.length > 0) {
+    options.onNote?.(`${sitesGone.length.toLocaleString('en')} site relations of the layer in place are no longer in the planet: ${sitesGone.slice(0, GONE_NAMED).join(', ')}${sitesGone.length > GONE_NAMED ? ', ...' : ''}`);
+  }
+  const missing = { count: answer.count - sitesGone.length, ids: answer.ids.filter(id => !sites.has(id)) };
   if (missing.count > 0) {
     const listed = missing.ids.slice(0, GONE_NAMED).join(', ') + (missing.ids.length > GONE_NAMED ? ', ...' : '');
     const which = listed ? ': ' + listed : '';
@@ -159,21 +169,40 @@ function goneCount(found: ToolResult, options: LayerBuildOptions): number {
 }
 
 /**
+ * List the members of the site relations carrying a World Heritage number in
+ * `cut`, for the style to keep whole (#2742, `layerSites.ts`): one pass over
+ * the cut, which holds a few million objects rather than the planet's
+ * billions. Answers how many members it listed.
+ */
+async function listSiteMembers(cut: string, work: string, options: LayerBuildOptions): Promise<number> {
+  options.onPhase('Listing the members of the World Heritage sites\' site relations...');
+  const opl = await runTool(OSMIUM, ['tags-filter', cut, ...SITE_RELATIONS_FILTER, '-o', '-'], { signal: options.signal });
+  const members = siteMembersOf(opl.stdout);
+  await writeFile(join(work, SITE_MEMBERS_FILE), siteMembersFile(members));
+  return members.size;
+}
+
+/**
  * Cut the layer's objects from `planet` into `work`: the selected objects
- * (`osmium tags-filter`), the objects the catalogue names (`osmium getid -r`,
- * with what they are drawn from) and the highway and place ways and
+ * (`osmium tags-filter`), the objects the catalogue names and the site
+ * relations of World Heritage sites the layer in place holds (`osmium getid
+ * -r`, with what they are drawn from, at every level) and the highway and place ways and
  * relations near a street item's point (`osmium extract -s smart` of
  * `streetArea`, which reads the planet three times, then a `tags-filter` of
  * that small cut),
  * merged into one file. The parts run side by side, so their reads overlap
  * rather than add up (10.8 and 6 minutes one after the other on the first
- * build for the first two).
+ * build for the first two). The site relations' members are then listed
+ * from the merged cut for the style (`listSiteMembers`).
  */
 async function cutLayer(planet: string, work: string, options: LayerBuildOptions): Promise<Cut> {
   const { signal } = options;
   const selection = join(work, 'selection.txt');
   const pins = join(work, 'pins.txt');
   const named = await pinnedObjects();
+  // Cut whole with the catalogue's: `tags-filter` stops at a member relation's members (#2742).
+  const sites = new Set((await heldSiteRelations()).filter(ref => !named.includes(ref)));
+  const getids = [...named, ...sites];
   const items = await drawnItems();
   const streets = await streetItems();
   const area = streetArea(streets);
@@ -183,17 +212,18 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   await writeFile(join(work, 'drawn-items.txt'), drawn.length > 0 ? `${drawn.join('\n')}\n` : '');
   await writeFile(join(work, 'part-items.txt'), items.parts.length > 0 ? `${items.parts.join('\n')}\n` : '');
   await writeFile(join(work, 'administrative.txt'), administrativeFile());
-  await writeFile(pins, named.length > 0 ? `${named.join('\n')}\n` : '');
+  await writeFile(pins, getids.length > 0 ? `${getids.join('\n')}\n` : '');
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
 
   const selected = join(work, 'selected.osm.pbf');
-  const alone = named.length === 0 && area === null;
+  const alone = getids.length === 0 && area === null;
   // Read by osm2pgsql itself where nothing is merged into it.
   const tagsFilter = ['tags-filter', planet, '-e', selection, '-o', selected, alone ? OSM2PGSQL_INPUT : OSMIUM_OUTPUT, '--overwrite'];
   if (alone) {
     options.onPhase('Cutting the selected objects from the planet...');
     await runTool(OSMIUM, tagsFilter, { signal });
-    return { cut: selected, pins, items, pinned: 0, gone: 0, streets: 0 };
+    const members = await listSiteMembers(selected, work, options);
+    return { cut: selected, pins, items, pinned: 0, gone: 0, siteRelations: 0, siteMembers: members, streets: 0 };
   }
 
   const linked = join(work, 'linked.osm.pbf');
@@ -201,13 +231,14 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   const said = [
     'the selected objects',
     ...(named.length ? [`the ${named.length.toLocaleString('en')} objects the catalogue names`] : []),
+    ...(sites.size ? [`the ${sites.size.toLocaleString('en')} site relations of World Heritage sites with their members`] : []),
     ...(area ? [`the ways near ${streets.length.toLocaleString('en')} streets and squares`] : []),
   ];
   options.onPhase(`Cutting ${said.join(', ')} from the planet...`);
   const parts: CutPart[] = [async (each) => { await runTool(OSMIUM, tagsFilter, { signal: each }); return null; }];
   // Exit 1 is also osmium's answer to an error reading the data: it is taken
   // as "some objects are gone" only where osmium says so.
-  if (named.length) {
+  if (getids.length) {
     parts.push((each) => runTool(OSMIUM, ['getid', ...PINNED_CUT, '--verbose-ids', planet, '-i', pins, '-o', linked, OSMIUM_OUTPUT, '--overwrite'], { signal: each, exitCodes: [0, 1] }));
   }
   if (area) {
@@ -216,10 +247,11 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
     parts.push(streetWaysCut(planet, polygon, work));
   }
   const [, found] = await sideBySide(signal, parts);
-  const gone = named.length ? goneCount(found!, options) : 0;
-  const merged = [selected, ...(named.length ? [linked] : []), ...(area ? [join(work, STREET_WAYS)] : [])];
+  const gone = getids.length ? goneCount(found!, sites, options) : 0;
+  const merged = [selected, ...(getids.length ? [linked] : []), ...(area ? [join(work, STREET_WAYS)] : [])];
   await runTool(OSMIUM, ['merge', ...merged, '-o', cut, OSM2PGSQL_INPUT, '--overwrite'], { signal });
-  return { cut, pins, items, pinned: named.length, gone, streets: streets.length };
+  const members = await listSiteMembers(cut, work, options);
+  return { cut, pins, items, pinned: named.length, gone, siteRelations: sites.size, siteMembers: members, streets: streets.length };
 }
 
 /** Load the cut through the flex style into the `_next` copy. */
@@ -235,7 +267,7 @@ async function loadLayer(cut: string, work: string, pins: string, signal: AbortS
       OSM_LAYER_DRAWN: join(work, 'drawn.txt'), OSM_LAYER_DRAWN_ITEMS: join(work, 'drawn-items.txt'), OSM_LAYER_PINS: pins,
       OSM_LAYER_PART_ITEMS: join(work, 'part-items.txt'), OSM_LAYER_ADMINISTRATIVE: join(work, 'administrative.txt'),
       OSM_LAYER_STREETS: join(work, STREETS_FILE), OSM_LAYER_STREET_REACH_M: String(STREET_REACH_M),
-      OSM_LAYER_STREET_HIGHWAYS: STREET_HIGHWAYS.join(','),
+      OSM_LAYER_STREET_HIGHWAYS: STREET_HIGHWAYS.join(','), OSM_LAYER_SITE_MEMBERS: join(work, SITE_MEMBERS_FILE),
     },
   });
   await dropImportProperties();
@@ -404,7 +436,7 @@ async function cutAndSwap(
   try {
     const planet = await planetOf(options.dumpsDir, work);
     const current = planet.state.timestamp;
-    const { cut, pins, items, pinned, gone, streets } = await cutLayer(planet.path, work, options);
+    const { cut, pins, items, pinned, gone, siteRelations, siteMembers, streets } = await cutLayer(planet.path, work, options);
     // Read beside the load: the style on disk is the one osm2pgsql reads.
     const rules = await currentLayerRules();
     options.onPhase('Loading the layer into the database...');
@@ -429,6 +461,8 @@ async function cutAndSwap(
       summary: `kept ${objects.toLocaleString('en')} OpenStreetMap objects from ${planet.state.base} brought forward with `
         + `${planet.applied} daily diffs to diff ${planet.state.sequence}, current to ${current}, `
         + `with the ${pinned.toLocaleString('en')} objects the catalogue names cut in whatever their tags${goneSaid}, `
+        + `the ${siteRelations.toLocaleString('en')} site relations of World Heritage sites the layer held cut with every level of their members, `
+        + `${siteMembers.toLocaleString('en')} members of such relations listed, `
         + `and ${lined.lines.toLocaleString('en')} lines of ${lined.items.toLocaleString('en')} of the ${streets.toLocaleString('en')} streets and squares looked for${shapesSaid}${linesSaid}${outlinesSaid}`,
     };
   } catch (error) {
