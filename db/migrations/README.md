@@ -33,15 +33,29 @@ transaction statement and a new enum value in it (the value goes into the
 does, which refuses a statement PostgreSQL runs in no transaction block. No ledger keeps them; the run
 prints each file it re-applied.
 
-**A re-apply that loses a lock race is tried again.** A backend left running
+**A re-apply waits for the near-places pairing drain.** A backend left running
 during the migrate reads the tables whose triggers a domain file drops and
-re-creates, and the two can deadlock, as the re-apply of `09-placement.sql`
-and the near-places pairing drain do (#2923).
+re-creates. Its pairing drain does so in back-to-back batches, each a
+transaction under the pairing key (`PAIRING_LOCK`, `backend/src/db/locks.ts`),
+and the re-apply of `09-placement.sql` deadlocked with them (#2923, #2995). So
+each domain file's transaction takes that key first, exclusive, as a batch
+does: the file waits for the batch open when it starts, and the next batch
+waits for the file. The file holds no lock while it waits, so the two never
+meet in a cycle, and the writers that share the key wait for it as they wait
+for a batch. A file that waits on a table a session outside the key holds keeps
+them waiting too: `09-placement.sql` waits out a placement rebuild that writes
+`experience_regions` for minutes, and the drain and those writers stall behind
+it for as long, never in a cycle. `scripts/db-migrate.sh` reads the key from
+`locks.ts` and stops before the first file when it cannot.
+
+**A re-apply that loses a lock race is tried again.** Any other session can
+still deadlock with a re-apply, or hold a lock past a lock timeout.
 Postgres ends a deadlock by rolling one transaction back, and a lock timeout
 rolls back the one that waited. So a domain file whose re-apply fails with
 `40P01` (deadlock detected) or `55P03` (lock not available) is tried again,
-up to three tries with a pause of two seconds before each, and every retry is
-printed with the file's name and the try. That is safe because the failed
+up to three tries, after a pause of two seconds before the first retry and
+four before the second, and every retry is printed with the file's name, the
+pause and the try. That is safe because the failed
 transaction was rolled back whole and a domain file is written to load on a
 database that already holds it (ADR-0227). Any other failure — a syntax error,
 a check the file raises — is the file's own and stops the run at once, as
