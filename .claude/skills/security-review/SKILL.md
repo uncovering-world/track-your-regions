@@ -1,17 +1,18 @@
 ---
 name: security-review
-description: "Deep Security Review: Perform an in-depth OWASP ASVS security review of the specified file or module."
+description: "Deep Security Review: Perform an in-depth security review of the specified file or module against every OWASP checklist it reaches."
 ---
 
 # Deep Security Review
 
-Perform an in-depth OWASP ASVS security review of the specified file or module.
+Perform an in-depth security review of the specified file or module, against ASVS and every other OWASP checklist its paths reach.
 
 ## Instructions
 
 1. Read the file(s) specified: $ARGUMENTS
-2. Map the code to relevant ASVS requirements
-3. Check for:
+2. Read the table in `docs/security/SECURITY.md` § The checklists, and the paths each covers, and list every written checklist whose paths hold the files reviewed. Name any the table marks **owed** for them. A file that makes a new agent, such as a workflow that runs a model, reaches the agentic checklist with no block of its own there: that missing block is a finding, and the new agent is reviewed against the Top 10 for Agentic Applications item by item, as `/security-check` § Agents asks.
+3. Map the code to the rows of each of those checklists: ASVS's requirements, and the rows of every other one. The sections below are ASVS's. For each other checklist, its own rows are the list to check.
+4. Check for:
 
 ### Injection (V1)
 - SQL/NoSQL queries: are they parameterized?
@@ -73,4 +74,4 @@ Perform an in-depth OWASP ASVS security review of the specified file or module.
 - Raw exception messages in streaming responses (`{"type":"error","message": str(e)}`) — sanitise
 - Worker threads / `threading.Thread(daemon=True)` without bounds — DoS via thread exhaustion
 
-4. Output: findings with line numbers, severity, and specific fix recommendations
+5. Output: findings with line numbers, severity, the checklist row each is about, and specific fix recommendations

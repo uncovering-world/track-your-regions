@@ -10,9 +10,11 @@ Run a focused security check on recently changed files.
 ## Instructions
 
 1. Identify files changed in the current branch (use `git diff --name-only main`)
-2. For each changed file, apply the **language-agnostic** checks below, then the **language-specific** checks for whichever stack the file belongs to (Node/TS in `backend/` `frontend/`; Python in `cv-python/`). Apply the **agent** checks below too when a changed file is one an agent is made of (an `inputs` path of an agent in `docs/security/agentic-checklist.yaml`), or is any workflow under `.github/workflows/` that runs a model: a new one matches no agent's `inputs` yet, and is the agent the last check below asks a block for.
-3. Report findings inline with `file:line` references.
-4. Classify as CRITICAL / HIGH / MEDIUM / LOW.
+2. Read the table in `docs/security/SECURITY.md` § The checklists, and the paths each covers. It is the one statement of which checklist a change reaches, so take the paths from there and never from this skill. List the checklists the changed files reach, and name each one the table marks **owed** without inventing its rows.
+3. ASVS reaches every file: apply its **language-agnostic** checks below to each changed file, then its **language-specific** checks, Node/TS or Python, to a file under a path the table's ASVS row names for its stack checks.
+4. For each other written checklist the change reaches, apply its section below, or § Any other checklist when it has none.
+5. Report findings inline with `file:line` references, naming the checklist row a finding is about.
+6. Classify as CRITICAL / HIGH / MEDIUM / LOW. A change that turns a row of any checklist from `pass` to `partial` or `fail` is HIGH. A change that closes a row's issue updates the row to the status it now holds, with its evidence.
 
 ### Language-agnostic checks (apply to every changed file)
 
@@ -48,7 +50,7 @@ Run a focused security check on recently changed files.
 - `requests.get/post(..., verify=False)` — TLS verification disabled
 - Bare `except Exception: pass` without logging (mask real errors); if intentional, suppress with `# noqa: S110  # nosec B110 -- <reason>`
 
-### Agents (`.github/workflows/claude-*.yml`, `.github/dependabot.yml`, `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`)
+### Agents (`agentic-checklist.yaml`)
 
 Read the rows of every agent whose `inputs` the change touches in `docs/security/agentic-checklist.yaml` (OWASP Top 10 for Agentic Applications, ADR-0249), and check that the change keeps each one where it stands:
 
@@ -59,10 +61,12 @@ Read the rows of every agent whose `inputs` the change touches in `docs/security
 - **A skill or a rule that widens what a session does without the maintainer** (merging, pushing to `main`, writing to the memory store, changing settings or secrets) is named in the report (ASI06, ASI08)
 - **A new agent** (a workflow that runs a model, a new kind of session) has its block in `agentic-checklist.yaml` in the same change
 
-### The product's model calls (the paths of every surface's `inputs` in `docs/security/llm-checklist.yaml`)
+### The product's model calls (`llm-checklist.yaml`)
 
 Read the rows of every surface whose `inputs` the change touches (OWASP Top 10 for LLM Applications 2026, #1059), and check that the change keeps each one where it stands. A new or changed call also changes its row in `docs/security/llm-threat-model.md`: what enters the prompt and who controls it, the tools, where the answer goes and who acts on it. Text another party controls (Wikivoyage, Wikidata, a web page, a stored world view's text) goes in as fenced data, and an answer is read field by field and held to what was offered before anything is written.
 
-A change that turns a row from `pass` to `partial` or `fail` is HIGH. A change that closes a row's issue updates the row to the status it now holds, with its evidence.
+### Any other checklist
+
+For a written checklist with no section above, read the rows the change can affect and check that it keeps each one where it stands. A row that names a file, a setting or a command the change touches is the place to start.
 
 Keep the output concise. Only report actual issues, not theoretical concerns.

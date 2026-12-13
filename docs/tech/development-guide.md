@@ -1380,7 +1380,7 @@ The project's workflows are skills, one `SKILL.md` each in `.claude/skills/<name
 | `/pr-changes-amend` | Fold review fixes into original commits for clean history |
 | `/security-check` | Quick pre-commit security scan of changed files |
 | `/security-review [file]` | Deep security review of a specific file or module |
-| `/security-audit` | Full OWASP ASVS 5.0 audit with report generation |
+| `/security-audit [checklist]` | Audit against every adopted OWASP standard's checklist, or the one named, with report generation |
 | `/security-alerts` | Triage GitHub code scanning alerts (CodeQL, etc.) |
 | `/quality-alerts` | Triage code quality alerts |
 | `/refactor-check` | Post-refactoring check — a change that gave a rule a new owner deletes the guard the owner made obsolete (or links the issue that owns it), and the dev guide has rules preventing the old pattern from recurring |
