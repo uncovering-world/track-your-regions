@@ -275,8 +275,8 @@ DO $$ BEGIN
 END $$;
 SQL
 out="$(run_migrate apply)" || fail "a domain file that deadlocks once is re-applied on its second try" "$out"
-check_contains "$out" "30-deadlocks-once.sql deadlocked with another session (40P01) and was rolled back; retrying, attempt 2 of 3" \
-    "the retry is printed, naming the file and the try"
+check_contains "$out" "30-deadlocks-once.sql deadlocked with another session (40P01) and was rolled back; retrying in 2 s, attempt 2 of 3" \
+    "the retry is printed, naming the file, the pause and the try"
 check_eq "2" "$(q "SELECT last_value FROM domain_test_deadlock_tries")" "it was tried twice"
 check_eq "t" "$(q "SELECT to_regclass('public.domain_test_after_deadlock') IS NOT NULL")" \
     "and its second try committed"
@@ -294,8 +294,10 @@ else
     check_contains "$out" "40-always-locked.sql failed to re-apply (55P03) on attempt 3" \
         "a domain file that keeps timing out on a lock stops the run after three tries"
 fi
-check_contains "$out" "40-always-locked.sql timed out waiting for a lock (55P03) and was rolled back; retrying, attempt 3 of 3" \
+check_contains "$out" "40-always-locked.sql timed out waiting for a lock (55P03) and was rolled back; retrying in 2 s, attempt 2 of 3" \
     "a lock timeout is retried too"
+check_contains "$out" "40-always-locked.sql timed out waiting for a lock (55P03) and was rolled back; retrying in 4 s, attempt 3 of 3" \
+    "and the pause doubles before each retry after the first"
 check_eq "3" "$(q "SELECT last_value FROM domain_test_locked_tries")" "it was tried three times, no more"
 rm "$DOMAIN/40-always-locked.sql"
 
@@ -341,6 +343,63 @@ fi
 check_eq "1" "$(q "SELECT last_value FROM domain_test_lost_tries")" "it was tried once"
 rm "$FIXTURES/004-drop-old-things.sql" "$DOMAIN/10-things.sql" "$DOMAIN/30-deadlocks-once.sql" \
     "$DOMAIN/60-lost-connection.sql" "$DOMAIN/01-schema.sql"
+
+echo ""
+echo "a domain file waits for the pairing drain's batch instead of racing it"
+# The cycle #2995 met on 09-placement.sql, on real locks: a drain's batch holds
+# the pairing key (backend/src/db/locks.ts, PAIRING_LOCK) and has read
+# source_records, whose triggers the file drops and re-creates; once the
+# re-apply waits on something, the batch reads whole_leaves, whose triggers the
+# file drops earlier. A re-apply that took whole_leaves first would wait on the
+# batch while the batch waits on it. One that takes the key waits before it
+# takes anything, and the batch commits.
+cp "$PROJECT_ROOT/db/init/09-placement.sql" "$DOMAIN/"
+# The key read as the runner reads it, so the stand-in batch takes the drain's
+# key whatever its number.
+PAIRING_KEY="$(sed -nE 's/^export const PAIRING_LOCK = ([0-9]+);$/\1/p' "$PROJECT_ROOT/backend/src/db/locks.ts")"
+if [[ "$PAIRING_KEY" =~ ^[0-9]+$ ]]; then
+    pass "the drain's key is read from backend/src/db/locks.ts"
+else
+    fail "the drain's key is read from backend/src/db/locks.ts" "read [$PAIRING_KEY]"
+fi
+BATCH_OUT="$FIXTURES/batch.out"
+psql_cmd -d "$TEST_DB" -qtA -v ON_ERROR_STOP=1 -v key="$PAIRING_KEY" > "$BATCH_OUT" 2>&1 <<'SQL' &
+BEGIN;
+SELECT pg_advisory_xact_lock(:key, 0);
+SELECT count(*) > 0 FROM source_records;
+DO $$ BEGIN
+    FOR i IN 1..600 LOOP
+        EXIT WHEN EXISTS (SELECT 1 FROM pg_locks l
+                           WHERE l.database = (SELECT oid FROM pg_database WHERE datname = current_database())
+                             AND NOT l.granted AND l.pid <> pg_backend_pid());
+        PERFORM pg_sleep(0.05);
+    END LOOP;
+END $$;
+SELECT 'waited on: ' || string_agg(l.locktype || coalesce(':' || l.classid || ':' || l.objid, ''), ',')
+  FROM pg_locks l
+ WHERE l.database = (SELECT oid FROM pg_database WHERE datname = current_database())
+   AND NOT l.granted AND l.pid <> pg_backend_pid();
+CREATE TEMP TABLE found ON COMMIT DROP AS SELECT * FROM whole_leaves;
+COMMIT;
+SQL
+batch_pid=$!
+for _ in $(seq 1 100); do
+    [[ "$(q "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND classid = $PAIRING_KEY AND objid = 0 AND granted")" == "1" ]] && break
+    sleep 0.1
+done
+out="$(run_migrate apply)" || fail "the re-apply succeeds once the batch has committed" "$out"
+batch_state=0
+wait "$batch_pid" || batch_state=$?
+check_eq "0" "$batch_state" "the batch committed, and was not the one rolled back"
+check_contains "$(cat "$BATCH_OUT")" "waited on: advisory:$PAIRING_KEY:0" \
+    "the re-apply waited on the drain's key while the batch held it"
+if [[ "$out" == *"retrying"* ]]; then
+    fail "the re-apply never deadlocked with the batch" "$out"
+else
+    pass "the re-apply never deadlocked with the batch"
+fi
+check_contains "$out" "Re-applied 1 domain file(s)" "and 09-placement.sql was re-applied"
+rm "$BATCH_OUT" "$DOMAIN/09-placement.sql"
 
 echo ""
 echo "a migration that fails is not recorded"
