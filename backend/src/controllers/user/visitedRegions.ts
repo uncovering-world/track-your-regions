@@ -19,6 +19,7 @@ import type { UserVisitsRow } from '../../db/schema.generated.js';
 import { tickedJsonSql } from '../../db/visits.js';
 import { answerMovedTick, removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
 import { badRequest, failure, notFound } from '../../middleware/errorHandler.js';
+import { refusedTick } from '../experience/tripMisfit.js';
 import type {
   experienceIdParamSchema, movedRegionVisitAnswerBodySchema, placeSideBodySchema, regionIdParamSchema,
   visitedRegionBodySchema, worldViewIdParamSchema,
@@ -88,7 +89,9 @@ async function tickRegionAnswer(caller: Express.User, regionId: number, notes: s
     throw failure('Failed to mark region as visited', 500);
   }
   if (!written.found) throw notFound('Region not found');
-  if (!written.placeable || written.marked_at === null) throw failure(UNMAPPED_REGION, 409);
+  if (!written.placeable) throw failure(UNMAPPED_REGION, 409);
+  if (written.untickable) throw refusedTick(written.untickable);
+  if (written.marked_at === null) throw failure(UNMAPPED_REGION, 409);
 
   // Only a visit the tick made offers a date, at the region's anchor; a
   // region with none yet (its outline waits to be computed) offers none.

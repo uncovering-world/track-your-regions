@@ -71,6 +71,9 @@ export type VisitReferent = typeof VISIT_REFERENTS[number];
  * it and has not said where on the layer, a tick above the layer (France) or a
  * place in two counted regions whose side is not said (the Øresund Bridge,
  * painting the region that holds both), drawn lighter and counting no region.
+ * `closed`: the traveller's own tick on a region that no longer exists
+ * (Artsakh, until 1 January 2024), kept and listed, painting and counting
+ * nothing (ADR-0219 decision 6, #2891).
  */
-export const REGION_VISIT_HOWS = ['counted', 'somewhere'] as const;
+export const REGION_VISIT_HOWS = ['counted', 'somewhere', 'closed'] as const;
 export type RegionVisitHow = typeof REGION_VISIT_HOWS[number];

@@ -23,6 +23,7 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SCOPED_REGIONS_CTE, checkCuratorScope, curatorPlaceScopeExists } from '../../middleware/auth.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { handPlacementAnswerBodySchema, idParamSchema } from '../../types/index.js';
+import { closedRegion } from './curationRegionController.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { objectContextSelectSql, visibleViewSql } from './reviewQueueContext.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
@@ -175,7 +176,7 @@ export async function queryHandPlacements(
                                   ORDER BY u.ord)
                    FROM unnest(er.offered_region_ids) WITH ORDINALITY AS u(id, ord)
                    JOIN regions o ON o.id = u.id
-                  WHERE region_placeable(o.id) AND ${curator.isAdmin ? 'TRUE' : curatesSql('o.id')}), '[]'::jsonb),
+                  WHERE region_placeable(o.id) AND NOT o.ended AND ${curator.isAdmin ? 'TRUE' : curatesSql('o.id')}), '[]'::jsonb),
              'otherViews', ${otherViewsSql('e', curator.isAdmin, 'r.world_view_id')}
            ) AS hand_placement
       FROM experience_regions er
@@ -247,7 +248,7 @@ export async function answerHandPlacement(
     let now: number | null = body.regionId;
     let leftOut = false;
     if (body.answer === 'keep') {
-      await refuseUnplaceable(client, body.regionId);
+      await refuseUnplaceable(client, body.regionId, 'keep');
       await client.query(
         'UPDATE experience_regions SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL, assigned_by = $2 WHERE id = $1',
         [row.id, caller.id],
@@ -292,9 +293,23 @@ export async function answerHandPlacement(
   return { experienceId, regionId };
 }
 
-/** A region with neither a division nor an outline holds no hand placement (`region_placeable()`). */
-async function refuseUnplaceable(client: Parameters<Parameters<typeof inTransaction>[0]>[0], regionId: number): Promise<void> {
-  const placeable = await client.query<{ ok: boolean }>('SELECT region_placeable($1) AS ok', [regionId]);
+/**
+ * A region with neither a division nor an outline holds no hand placement
+ * (`region_placeable()`), and neither does a closed one (#2891): placement
+ * lists a hand placement on a closed region nowhere, so Keep on closed
+ * Artsakh would leave the place in no region of today.
+ */
+async function refuseUnplaceable(
+  client: Parameters<Parameters<typeof inTransaction>[0]>[0], regionId: number, answer: 'keep' | 'move',
+): Promise<void> {
+  const placeable = await client.query<{ ok: boolean; name: string; ended: boolean }>(
+    'SELECT region_placeable(id) AS ok, name, ended FROM regions WHERE id = $1', [regionId],
+  );
+  if (placeable.rows[0]?.ended) {
+    throw createError(answer === 'keep'
+      ? `${placeable.rows[0].name} is closed, so the place cannot stay in it. Choose a region of today, or leave it out.`
+      : closedRegion(placeable.rows[0].name), 409);
+  }
   if (!placeable.rows[0]?.ok) {
     throw createError('That region no longer holds a division or an outline. Choose another, or leave it out.', 409);
   }
@@ -316,7 +331,7 @@ async function moveTo(
   if (!row.offered.includes(toRegionId)) {
     throw createError('That region is not one this placement was offered. Reload to see the regions offered.', 409);
   }
-  await refuseUnplaceable(client, toRegionId);
+  await refuseUnplaceable(client, toRegionId, 'move');
   // A curator's word that it is there, as a placement from the card clears a
   // refusal of the place in that region.
   await client.query('DELETE FROM experience_rejections WHERE experience_id = $1 AND region_id = $2', [experienceId, toRegionId]);

@@ -1343,14 +1343,6 @@ export const createRegionBodySchema = z.object({
   customGeometry: z.any().optional(),
 });
 
-export const updateRegionBodySchema = z.object({
-  name: z.string().min(1).max(COLUMN_WIDTHS.regions.name).optional(),
-  description: z.string().max(COLUMN_WIDTHS.regions.description).optional(),
-  parentRegionId: bodyRowIdSchema.nullable().optional(),
-  color: z.string().max(COLUMN_WIDTHS.regions.color).nullable().optional(),
-  usesHull: z.boolean().optional(),
-});
-
 export const deleteRegionQuerySchema = z.object({
   moveChildrenToParent: booleanStringSchema.default('false'),
 });

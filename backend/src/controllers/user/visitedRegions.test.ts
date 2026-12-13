@@ -69,7 +69,7 @@ describe("reading how a view's regions read visited", () => {
 
 describe('marking a region visited', () => {
   it('answers the visit it renewed, offering no date for a visit the traveller already had', async () => {
-    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, marked_at: AT, notes: 'Kazan', inserted: false });
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, untickable: null, marked_at: AT, notes: 'Kazan', inserted: false });
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '12' }, body: { notes: 'Kazan' }, user: READER }, res);
@@ -81,7 +81,7 @@ describe('marking a region visited', () => {
 
   it('answers a new tick with the region at its anchor, for the offer of a date: Toscana', async () => {
     const toscana = { visitOf: { of: 'region', id: 12 }, venueId: null, name: 'Toscana', longitude: 11.1, latitude: 43.4 };
-    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, marked_at: AT, notes: null, inserted: true });
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: true, untickable: null, marked_at: AT, notes: null, inserted: true });
     mockedQuery.mockResolvedValueOnce({ rows: [{ ticked: toscana }] });
     const res = makeRes();
 
@@ -91,7 +91,7 @@ describe('marking a region visited', () => {
   });
 
   it('answers 404 for a region that is not there, not the failure sentence', async () => {
-    mockedTick.mockResolvedValueOnce({ found: false, placeable: false, marked_at: null, notes: null, inserted: null });
+    mockedTick.mockResolvedValueOnce({ found: false, placeable: false, untickable: null, marked_at: null, notes: null, inserted: null });
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '999' }, body: {}, user: READER }, res);
@@ -101,7 +101,7 @@ describe('marking a region visited', () => {
   });
 
   it('refuses, in words, a region with neither a division nor an outline (ADR-0219 decision 3)', async () => {
-    mockedTick.mockResolvedValueOnce({ found: true, placeable: false, marked_at: null, notes: null, inserted: null });
+    mockedTick.mockResolvedValueOnce({ found: true, placeable: false, untickable: null, marked_at: null, notes: null, inserted: null });
     const res = makeRes();
 
     await answer(postVisitedRegion, { params: { regionId: '40' }, body: {}, user: READER }, res);

@@ -165,8 +165,21 @@ export interface NewRegion {
   description?: string | null;
 }
 
+/**
+ * Refuse, with 409 in words, an open region under the closed region
+ * `parentId` (#2891): a closed region holds only closed ones, so nothing of
+ * today is drawn or counted under it. "Artsakh is closed, so no open region
+ * can be put under it."
+ */
+async function refuseClosedParent(tx: RegionTx, parentId: number | null | undefined): Promise<void> {
+  if (parentId === null || parentId === undefined) return;
+  const { rows: [parent] } = await tx.query<{ name: string }>('SELECT name FROM regions WHERE id = $1 AND ended', [parentId]);
+  if (parent) throw createError(`${parent.name} is closed, so no open region can be put under it.`, 409);
+}
+
 /** Create a region with no outline. */
 export async function insertRegion(tx: RegionTx, region: NewRegion): Promise<{ id: number; name: string }> {
+  await refuseClosedParent(tx, region.parentRegionId);
   const result = await tx.query<{ id: number; name: string }>(
     `INSERT INTO regions (world_view_id, name, description, parent_region_id, color)
      VALUES ($1, $2, $3, $4, $5)
@@ -184,6 +197,7 @@ export async function insertDrawnRegion(
   tx: RegionTx,
   region: NewRegion & { geometryJson: string },
 ): Promise<{ id: number; hasGeom: boolean; geomPoints: number | null }> {
+  await refuseClosedParent(tx, region.parentRegionId);
   const result = await tx.query<{ id: number; has_geom: boolean; geom_points: number | null }>(`
     INSERT INTO regions (world_view_id, name, description, parent_region_id, color, geom, is_custom_boundary)
     VALUES ($1, $2, $3, $4, $5, validate_multipolygon(ST_GeomFromGeoJSON($6)), true)
@@ -204,12 +218,15 @@ export async function insertDrawnRegion(
  * The `DO UPDATE SET name = regions.name` is a no-op write whose only purpose
  * is to make Postgres return the conflicting row via `RETURNING`: `DO NOTHING`
  * would leave it empty on a conflict, and cost a round trip to fetch the id.
- * Writing a name to itself busts no tile (ADR-0075 compares).
+ * Writing a name to itself busts no tile (ADR-0075 compares). Refused under a
+ * closed parent, as `insertRegion` is: adding a division as a subregion of
+ * Artsakh, closed, creates nothing.
  */
 export async function ensureChildRegion(
   tx: RegionTx,
   child: { worldViewId: number; parentRegionId: number | null; name: string; color: string | null },
 ): Promise<{ id: number; name: string; inserted: boolean }> {
+  await refuseClosedParent(tx, child.parentRegionId);
   const result = await tx.query<{ id: number; name: string; inserted: boolean }>(
     `INSERT INTO regions (world_view_id, name, parent_region_id, color)
      VALUES ($1, $2, $3, $4)
@@ -322,6 +339,7 @@ const FIELD_COLUMNS: ReadonlyArray<[keyof RegionFields, string]> = [
  * with the region first, then lists the places again (`relistAfterReparent`).
  */
 export async function updateRegionFields(tx: RegionTx, regionId: number, fields: RegionFields): Promise<boolean> {
+  await refuseClosedParent(tx, fields.parentRegionId);
   const setClauses: string[] = [];
   const values: unknown[] = [];
   for (const [key, column] of FIELD_COLUMNS) {
@@ -354,6 +372,7 @@ export async function setRegionParent(tx: RegionTx, regionId: number, parentRegi
   const before = await tx.query<{ parent_region_id: number | null }>(
     'SELECT parent_region_id FROM regions WHERE id = $1 FOR UPDATE', [regionId],
   );
+  await refuseClosedParent(tx, parentRegionId);
   await tx.query('UPDATE regions SET parent_region_id = $1 WHERE id = $2', [parentRegionId, regionId]);
   await relistAfterReparent(tx, regionId, [before.rows[0]?.parent_region_id ?? null, parentRegionId]);
 }
@@ -422,6 +441,210 @@ export async function moveChildRegions(
       [toParentId, fromParentId, worldViewId],
     );
   return result.rowCount ?? 0;
+}
+
+/** One end of a region's period as an admin gives it: a year, and a month and a day where known. */
+export interface RegionPeriodEnd { year: number; month: number | null; day: number | null }
+
+/** A region's period: when it began and when it ended, each null where none is said (#2891). */
+export interface RegionPeriod { from: RegionPeriodEnd | null; until: RegionPeriodEnd | null }
+
+/** What a period's write did: closed the region, opened it again, or only dated it. */
+export type PeriodWritten = 'closed' | 'reopened' | 'dated';
+
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** An end's date in a refusal, to its precision: "1 Jan 2027", "Jan 2027", "2027". */
+function endWords(end: RegionPeriodEnd): string {
+  if (end.month === null) return String(end.year);
+  const month = `${SHORT_MONTHS[end.month - 1]} ${end.year}`;
+  return end.day === null ? month : `${end.day} ${month}`;
+}
+
+/**
+ * Give the region `regionId` its period, the one writer of its columns
+ * (#2891, ADR-0219 decision 6, ADR-0225 decisions 36 and 41): South Sudan
+ * from 9 July 2011, open; Artsakh until 1 January 2024. An end closes the
+ * region as an entity, replaced by a change of country or power: it is kept
+ * with its ticks, and none is moved to the region that holds its ground
+ * today (`moveViewTicks`, `retireRegions`, `tick_havens()`). Closing records
+ * the change (`region_changes`, replaced and closed, by `decidedBy`), places
+ * again in the view the places it held by their ground, since a closed region
+ * holds no derived placement, and asks a curator where each place put in it
+ * by hand goes now, offering the open region of the view that holds its divisions
+ * (ADR-0219 decision 7). An end emptied opens the region again: the places it
+ * held are placed again, the question its closing asked about a hand
+ * placement is withdrawn, and its change stays as the history of the closing. Refused with 409, in words, having written nothing: an end whose
+ * day has not come (`regions_end_come`), an end before the beginning, a
+ * closing of a region that still holds an open region, and an opening of one
+ * under a closed region.
+ */
+export async function setRegionPeriod(
+  tx: RegionTx, regionId: number, period: RegionPeriod, decidedBy: number | null,
+): Promise<PeriodWritten> {
+  const region = await lockRegion<{ name: string; world_view_id: number; parent_region_id: number | null; ended: boolean }>(
+    tx, regionId, 'name, world_view_id, parent_region_id, ended',
+  );
+  if (!region) throw createError(`Region ${regionId} not found`, 404);
+  const { from, until } = period;
+  const { rows: [dates] } = await tx.query<{ from_first: number | null; until_first: number | null; until_last: number | null; today: number }>(`
+    SELECT date_first($1::int, $2::smallint, $3::smallint, NULL) AS from_first,
+           date_first($4::int, $5::smallint, $6::smallint, NULL) AS until_first,
+           date_last($4::int, $5::smallint, $6::smallint, NULL) AS until_last,
+           current_day_index() AS today
+  `, [from?.year ?? null, from?.month ?? null, from?.day ?? null, until?.year ?? null, until?.month ?? null, until?.day ?? null]);
+  if (until && dates.until_first! > dates.today) {
+    throw createError(`An end can be entered once its day has come. ${region.name}'s end, ${endWords(until)}, is still ahead.`, 409);
+  }
+  if (dates.from_first !== null && dates.until_last !== null && dates.from_first > dates.until_last) {
+    throw createError(`${region.name} cannot end before it begins.`, 409);
+  }
+  const closing = until !== null && !region.ended;
+  if (closing) {
+    const open = await tx.query<{ name: string }>(
+      'SELECT c.name FROM regions c WHERE c.parent_region_id = $1 AND NOT c.ended ORDER BY c.name, c.id', [regionId],
+    );
+    if (open.rows.length > 0) {
+      throw createError(
+        `${region.name} holds regions that are still open: ${open.rows.slice(0, 5).map((row) => row.name).join(', ')}. `
+        + 'Close them or move them out first.',
+        409,
+      );
+    }
+  }
+  await tx.query(`
+    UPDATE regions
+       SET from_year = $2, from_month = $3, from_day = $4, from_span = NULL, from_circa = false,
+           from_property = NULL, from_statement = NULL, from_first = date_first($2::int, $3::smallint, $4::smallint, NULL),
+           ended = $5::int IS NOT NULL,
+           until_year = $5, until_month = $6, until_day = $7, until_span = NULL, until_circa = false,
+           until_property = NULL, until_statement = NULL, until_last = date_last($5::int, $6::smallint, $7::smallint, NULL)
+     WHERE id = $1
+  `, [regionId, from?.year ?? null, from?.month ?? null, from?.day ?? null, until?.year ?? null, until?.month ?? null, until?.day ?? null]);
+  if (closing) {
+    await closeRegionPlacements(tx, regionId, region, decidedBy);
+    return 'closed';
+  }
+  if (until === null && region.ended) {
+    await refuseClosedParent(tx, region.parent_region_id);
+    await placeAgainOnGround(tx, regionId, region.world_view_id);
+    return 'reopened';
+  }
+  return 'dated';
+}
+
+/**
+ * The placements of the region `regionId` as it closes (`setRegionPeriod`):
+ * the change recorded with the divisions it held; each place put in it by
+ * hand asked where it goes now (one an earlier edit asked keeps that
+ * question, its name and change, and offers the closing's regions in place
+ * of the closed one, which can hold it no more), kept on it meanwhile with the listings it
+ * had in the other views, which follow nothing until the answer
+ * (`refresh_place_named_regions()`), with the open region of the view that
+ * holds all of its divisions offered (`covering_regions()`, Azerbaijan for
+ * Artsakh), or, where none holds them, the regions above it
+ * (`region_offers()`); and each place it held by its ground, or listed
+ * through another view's hand placement, placed again, now that placement
+ * and covers leave it out.
+ */
+async function closeRegionPlacements(
+  tx: RegionTx, regionId: number, region: { name: string; world_view_id: number }, decidedBy: number | null,
+): Promise<void> {
+  const { rows: [change] } = await tx.query<{ id: number }>(`
+    INSERT INTO region_changes (world_view_id, region_id, region_name, kind, act, successor_region_id, decided_by, decided_at, division_ids)
+    SELECT r.world_view_id, r.id, r.name, 'replaced', 'closed', NULL, $2, clock_timestamp(),
+           ARRAY(SELECT DISTINCT b.division_id FROM region_bricks(ARRAY[r.id]) b ORDER BY 1)
+      FROM regions r WHERE r.id = $1
+    RETURNING id
+  `, [regionId, decidedBy]);
+  const { rows: [held] } = await tx.query<{ placed: number[]; derived: number[] }>(`
+    SELECT ARRAY(SELECT er.experience_id FROM experience_regions er
+                  WHERE er.region_id = $1 AND er.assignment_type = 'manual' ORDER BY 1) AS placed,
+           ARRAY(SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.region_id = $1
+                 UNION SELECT er.experience_id FROM experience_regions er
+                        WHERE er.region_id = $1 AND er.assignment_type <> 'manual'
+                 ORDER BY 1) AS derived
+  `, [regionId]);
+  const places = [...new Set([...held.placed, ...held.derived])].sort((a, b) => a - b);
+  if (places.length === 0) return;
+  await tx.query('SELECT lock_place_regions($1::int[])', [places]);
+  if (held.placed.length > 0) {
+    await tx.query(`
+      WITH holders AS (
+        SELECT ARRAY(SELECT c.cover FROM covering_regions(ARRAY[$1::int], $2) c ORDER BY c.cover) AS ids),
+      offers AS (
+        SELECT CASE WHEN cardinality(h.ids) > 0 THEN h.ids ELSE region_offers($1, '{}') END AS ids FROM holders h)
+      UPDATE experience_regions er
+         SET former_region_name = CASE WHEN er.offered_region_ids IS NULL THEN $3 ELSE er.former_region_name END,
+             former_change_id = CASE WHEN er.offered_region_ids IS NULL THEN $4 ELSE er.former_change_id END,
+             offered_region_ids = CASE WHEN er.offered_region_ids IS NULL THEN offers.ids
+               ELSE ARRAY(SELECT u.id FROM unnest(er.offered_region_ids || offers.ids) WITH ORDINALITY AS u(id, ord)
+                           WHERE u.id <> $1 GROUP BY u.id ORDER BY min(u.ord)) END
+        FROM offers
+       WHERE er.region_id = $1 AND er.assignment_type = 'manual'
+    `, [regionId, region.world_view_id, region.name, change.id]);
+  }
+  await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [places, region.world_view_id]);
+  await tx.query('SELECT refresh_place_regions($1::int[], $2)', [places, region.world_view_id]);
+  await tx.query('SELECT refresh_place_named_regions($1::int[])', [places]);
+}
+
+/**
+ * The places of the region `regionId`, opened again, placed again as they
+ * would have been had it never closed: each place put in it by hand, whose
+ * question its closing asked is withdrawn, so that its listings in the other
+ * views follow its placement again; each place whose point, outline or line, or whose kind record's
+ * point, meets its outline; and each place another view's hand placement puts
+ * on its divisions (`hand_placed_over()`), which the closing placed again too.
+ */
+async function placeAgainOnGround(tx: RegionTx, regionId: number, worldViewId: number): Promise<void> {
+  const { rows: [held] } = await tx.query<{ places: number[] }>(`
+    SELECT ARRAY(
+      SELECT er.experience_id FROM experience_regions er WHERE er.region_id = $1 AND er.assignment_type = 'manual'
+      UNION
+      SELECT e.id FROM experiences e JOIN regions r ON r.id = $1
+       WHERE r.geom IS NOT NULL AND e.merged_into_id IS NULL
+         AND (ST_Intersects(r.geom, e.location) OR ST_Intersects(r.geom, e.boundary) OR ST_Intersects(r.geom, e.path))
+      UNION
+      SELECT m.experience_id FROM source_records m JOIN regions r ON r.id = $1
+       WHERE r.geom IS NOT NULL AND m.kind_id IS NOT NULL AND m.admission <> 'refused'
+         AND ST_Intersects(r.geom, m.reported_location)
+      UNION
+      SELECT unnest(hand_placed_over(ARRAY(SELECT DISTINCT b.division_id FROM region_bricks(ARRAY[$1::int]) b), $2))
+      ORDER BY 1) AS places
+  `, [regionId, worldViewId]);
+  if (held.places.length === 0) return;
+  await tx.query('SELECT lock_place_regions($1::int[])', [held.places]);
+  // Only the question a closing of this region asked: one an earlier edit
+  // asked, kept through the closing, still waits for its answer.
+  await tx.query(`
+    UPDATE experience_regions er
+       SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL
+     WHERE er.region_id = $1 AND er.assignment_type = 'manual'
+       AND er.former_change_id IN (SELECT c.id FROM region_changes c WHERE c.region_id = $1 AND c.act = 'closed')
+  `, [regionId]);
+  await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [held.places, worldViewId]);
+  await tx.query('SELECT refresh_place_regions($1::int[], $2)', [held.places, worldViewId]);
+  await tx.query('SELECT refresh_place_named_regions($1::int[])', [held.places]);
+}
+
+/**
+ * Why an edit that would move the ticks on closed regions was refused
+ * (ADR-0219 decision 6, #2891): a closed region keeps its visits, and none is
+ * carried to the region that holds its ground today. A region's delete (or a
+ * merge, a flatten, a prune that deletes it): "Travellers marked Artsakh
+ * visited, and it is closed. A closed region keeps its visits, so it cannot
+ * be deleted." Its world view's deletion: "… Deleting this world view would
+ * lose those visits, so it was not deleted."
+ */
+function closedKeepsItsVisits(names: readonly string[], deleting: 'region' | 'view'): string {
+  const one = names.length === 1;
+  const more = names.length > 5 ? ` and ${(names.length - 5).toLocaleString('en')} more` : '';
+  const pronoun = one ? 'it' : 'they';
+  const why = deleting === 'view'
+    ? 'Deleting this world view would lose those visits, so it was not deleted.'
+    : `A closed region keeps its visits, so ${pronoun} cannot be deleted.`;
+  return `Travellers marked ${names.slice(0, 5).join(', ')}${more} visited, and ${one ? 'it is' : 'they are'} closed. ${why}`;
 }
 
 declare const retiringRegions: unique symbol;
@@ -501,7 +724,8 @@ export interface RegionChange {
  * ground is read here, while the region still holds its members. Refused,
  * before any write of the edit, where a placement or a tick would have
  * nowhere to go: a placement on a root region no edit hands its land to, and
- * a tick on one that no other view holds either (`tick_havens()`).
+ * a tick on one that no other view holds either (`tick_havens()`); and where
+ * a tick would leave a closed region, which keeps its visits (#2891).
  */
 export async function retireRegions(
   tx: RegionTx,
@@ -519,14 +743,14 @@ export async function retireRegions(
   // loops among the regions going (one stored as its own parent) leaves them
   // no S, and a hand placement there is refused below.
   const gone = await tx.query<{
-    id: number; name: string; world_view_id: number; successor: number | null; placed: number[]; listed: number[];
+    id: number; name: string; world_view_id: number; ended: boolean; successor: number | null; placed: number[]; listed: number[];
   }>(`
     WITH RECURSIVE up (id, ancestor, depth) AS (
       SELECT r.id, r.parent_region_id, 1 FROM regions r WHERE r.id = ANY($1) AND r.parent_region_id IS NOT NULL
       UNION ALL
       SELECT up.id, r.parent_region_id, up.depth + 1 FROM up JOIN regions r ON r.id = up.ancestor
        WHERE up.ancestor = ANY($1) AND r.parent_region_id IS NOT NULL AND up.depth < 32)
-    SELECT r.id, r.name, r.world_view_id,
+    SELECT r.id, r.name, r.world_view_id, r.ended,
            (SELECT up.ancestor FROM up WHERE up.id = r.id AND NOT up.ancestor = ANY($1)
              ORDER BY up.depth LIMIT 1) AS successor,
            ARRAY(SELECT er.experience_id FROM experience_regions er
@@ -549,6 +773,8 @@ export async function retireRegions(
   // Whether each region S takes the land of holds the same bricks, read
   // before anything moves, for the hand placements and the ticks on it.
   const ticked = new Set(await tickedRegions(tx, ids));
+  const closed = gone.rows.filter((row) => row.ended && ticked.has(row.id)).map((row) => row.name);
+  if (closed.length > 0) throw createError(closedKeepsItsVisits(closed, 'region'), 409);
   const sameOf = new Map<number, boolean>();
   for (const row of gone.rows) {
     if ((row.placed.length === 0 && !ticked.has(row.id)) || row.successor === null || !change.landHanded) continue;
@@ -730,7 +956,7 @@ async function tickMovesOf(tx: RegionTx, ticked: readonly TickedRetiring[], ids:
 }
 
 /** A ticked region of a world view about to be deleted, and the region of another view its ticks go to. */
-interface ViewTick { regionId: number; name: string; haven: TickHaven | null }
+interface ViewTick { regionId: number; name: string; closed: boolean; haven: TickHaven | null }
 
 /**
  * The regions of the world view `worldViewId` that travellers ticked, each
@@ -743,14 +969,14 @@ interface ViewTick { regionId: number; name: string; haven: TickHaven | null }
 export async function viewTickHavens(
   client: Pick<PoolClient, 'query'>, worldViewId: number, hold: boolean,
 ): Promise<ViewTick[]> {
-  const regions = await client.query<{ id: number; name: string }>(
-    `SELECT r.id, r.name FROM regions r WHERE r.world_view_id = $1 ORDER BY r.id${hold ? ' FOR UPDATE OF r' : ''}`,
+  const regions = await client.query<{ id: number; name: string; ended: boolean }>(
+    `SELECT r.id, r.name, r.ended FROM regions r WHERE r.world_view_id = $1 ORDER BY r.id${hold ? ' FOR UPDATE OF r' : ''}`,
     [worldViewId],
   );
   const ticked = new Set(await tickedRegions(client, regions.rows.map((row) => row.id), hold));
   const rows = regions.rows.filter((row) => ticked.has(row.id));
   const havens = await tickHavens(client, rows.map((row) => row.id), worldViewId);
-  return rows.map((row) => ({ regionId: row.id, name: row.name, haven: havens.get(row.id) ?? null }));
+  return rows.map((row) => ({ regionId: row.id, name: row.name, closed: row.ended, haven: havens.get(row.id) ?? null }));
 }
 
 /**
@@ -762,11 +988,17 @@ export async function viewTickHavens(
  * region's name and is offered the regions under its new one on that ground
  * (the view's own changes go with it). Refused with 409, having moved
  * nothing, where a ticked region has no such region: the Wikivoyage Caucasus,
- * which the Administrative view splits between Europe and Asia.
+ * which the Administrative view splits between Europe and Asia; and where a
+ * ticked region is closed, whose tick is never carried to the region that
+ * holds its ground today (#2891).
  */
 export async function moveViewTicks(tx: RegionTx, worldViewId: number): Promise<void> {
   await holdWorldViewTree(tx, worldViewId);
   const ticks = await viewTickHavens(tx, worldViewId, true);
+  const closed = ticks.filter((tick) => tick.closed).map((tick) => tick.name);
+  if (closed.length > 0) {
+    throw createError(closedKeepsItsVisits(closed, 'view'), 409);
+  }
   const homeless = ticks.filter((tick) => tick.haven === null);
   if (homeless.length > 0) {
     const named = homeless.slice(0, 5).map((tick) => tick.name).join(', ');

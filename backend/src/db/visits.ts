@@ -371,16 +371,17 @@ export function tickedPlaceJsonSql(e: string, at = placeStandsAtSql(e)): string 
 /**
  * Why a trip from the day `firstDay` to the day `lastDay` (int expressions,
  * the trip's outer days, `tripDaysOf`) does not fit what stood then
- * (#2653, ADR-0224 decision 6, ADR-0225 decisions 41 and 43), as a text
- * expression: `place` where the place `place`, or the venue of the link
+ * (#2653, #2891, ADR-0224 decision 6, ADR-0225 decisions 41 and 43), as a
+ * text expression: `place` where the place `place`, or the venue of the link
  * `link`, did not stand on any of its days, `link` where the work was not at
  * the venue while it stood, `closed` where the venue was surely closed
- * whenever the work was there; NULL where it fits, or the trip has no date.
+ * whenever the work was there, `region` where the region `region` did not
+ * exist on any of its days; NULL where it fits, or the trip has no date.
  * The rule is `trip_misfit()`'s (`db/init/12-visits.sql`), and read nowhere
  * else.
  */
-export function tripMisfitSql(place: string, link: string, firstDay: string, lastDay: string): string {
-  return `trip_misfit(${place}, ${link}, ${firstDay}, ${lastDay})`;
+export function tripMisfitSql(place: string, link: string, firstDay: string, lastDay: string, region = 'NULL'): string {
+  return `trip_misfit(${place}, ${link}, ${region}, ${firstDay}, ${lastDay})`;
 }
 
 /** The days a tick is held to: from 1 January `FIRST_VISIT_YEAR` to today. */
@@ -396,10 +397,37 @@ export function tickableSql(place: string): string {
   return `${tripMisfitSql(place, 'NULL', TICK_DAYS.first, TICK_DAYS.last)} IS NULL`;
 }
 
+/**
+ * Whether the region `region` (an int expression) takes a tick, as a place
+ * does (`tickableSql`, ADR-0225 decisions 41 and 44): it existed on a day
+ * from 1 January 1900 to today. A region of a historical view that ended in
+ * 1861 takes none; Artsakh, which ended on 1 January 2024, takes one.
+ */
+export function regionTickableSql(region: string): string {
+  return `${tripMisfitSql('NULL', 'NULL', TICK_DAYS.first, TICK_DAYS.last, region)} IS NULL`;
+}
+
 /** One end of a period as JSON, from the columns of `alias` whose names start with `end` (`from` or `until`). */
 function periodEndJsonSql(alias: string, end: 'from' | 'until'): string {
   return `json_build_object('year', ${alias}.${end}_year, 'month', ${alias}.${end}_month, 'day', ${alias}.${end}_day,
                             'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa)`;
+}
+
+/**
+ * What a trip on the region `region` that does not fit is told by: the
+ * region's name as `place`, and its end before the trip (`ended`) or its
+ * beginning after it (`begins`), in the shape a place's facts carry them,
+ * with no ending: a region's period says when and not how (#2891).
+ */
+function regionMisfitFactsSql(region: string, firstDay: string, lastDay: string): string {
+  return `(SELECT json_build_object(
+      'cause', 'region', 'place', mf_r.name, 'work', NULL, 'left', NULL, 'came', NULL, 'closure', NULL,
+      'ended', CASE WHEN mf_r.ended AND mf_r.until_last < ${firstDay}
+                    THEN json_build_object('until', ${periodEndJsonSql('mf_r', 'until')}, 'ending', NULL) END,
+      'begins', CASE WHEN mf_r.from_first > ${lastDay}
+                     THEN json_build_object('from', ${periodEndJsonSql('mf_r', 'from')},
+                                            'ahead', mf_r.from_first > current_day_index()) END)
+     FROM regions mf_r WHERE mf_r.id = ${region})`;
 }
 
 /**
@@ -410,12 +438,14 @@ function periodEndJsonSql(alias: string, end: 'from' | 'until'): string {
  * begins after today (`ahead`); the work's time at the venue that it `left`
  * before the trip and the one it `came` for after it; and the venue's
  * `closure` over the trip, with whether it lasts past today (`ongoing`).
- * Each is the nearest to the trip, and absent where there is none. Read
+ * Each is the nearest to the trip, and absent where there is none. A trip on
+ * the region `region` is told by the region's own facts
+ * (`regionMisfitFactsSql`). Read
  * where a trip is refused and where one no longer fits (`TripsSection`),
  * which word it (`controllers/experience/tripMisfit.ts`).
  */
-export function misfitFactsSql(place: string, link: string, firstDay: string, lastDay: string): string {
-  return `(SELECT json_build_object(
+export function misfitFactsSql(place: string, link: string, firstDay: string, lastDay: string, region = 'NULL'): string {
+  return `(SELECT CASE WHEN mf.cause = 'region' THEN ${regionMisfitFactsSql(region, firstDay, lastDay)} ELSE json_build_object(
       'cause', mf.cause,
       'place', (SELECT mf_at.name FROM experiences mf_at WHERE mf_at.id = mf.at),
       'work', (SELECT mf_work.name FROM experience_treasures mf_l JOIN treasures mf_work ON mf_work.id = mf_l.treasure_id
@@ -449,8 +479,8 @@ export function misfitFactsSql(place: string, link: string, firstDay: string, la
                      AND NOT EXISTS (SELECT 1 FROM place_periods po
                                       WHERE po.experience_id = pc.experience_id AND po.says = 'closed' AND po.id <> pc.id
                                         AND po.from_year IS NOT NULL
-                                        AND period_meets(po.from_first, po.ended, po.until_last, ${firstDay}, ${lastDay}))))
-    FROM (SELECT ${tripMisfitSql(place, link, firstDay, lastDay)} AS cause,
+                                        AND period_meets(po.from_first, po.ended, po.until_last, ${firstDay}, ${lastDay})))) END
+    FROM (SELECT ${tripMisfitSql(place, link, firstDay, lastDay, region)} AS cause,
                  COALESCE(${place}, (SELECT mf_link.experience_id FROM experience_treasures mf_link WHERE mf_link.id = ${link})) AS at
          ) mf
    WHERE mf.cause IS NOT NULL)`;
@@ -471,7 +501,7 @@ export interface EndDate {
 
 /** What a trip that does not fit is told by, as `misfitFactsSql` reads it. */
 export interface MisfitFacts {
-  cause: 'place' | 'link' | 'closed';
+  cause: 'place' | 'link' | 'closed' | 'region';
   place: string;
   work: string | null;
   ended: { until: EndDate; ending: PlaceEnding | null } | null;
@@ -484,4 +514,9 @@ export interface MisfitFacts {
 /** `misfitFactsSql` over the days a tick is held to (`tickableSql`): why the place takes no tick. */
 export function tickMisfitFactsSql(place: string): string {
   return misfitFactsSql(place, 'NULL', TICK_DAYS.first, TICK_DAYS.last);
+}
+
+/** `misfitFactsSql` over the days a tick is held to (`regionTickableSql`): why the region takes no tick. */
+export function regionTickMisfitFactsSql(region: string): string {
+  return misfitFactsSql('NULL', 'NULL', TICK_DAYS.first, TICK_DAYS.last, region);
 }

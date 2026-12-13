@@ -8,6 +8,8 @@ const ZURICH: RegionRow = {
   is_custom_boundary: false, uses_hull: false,
   focus_bbox: [8.358933449, 47.163570405, 8.986018181, 47.698986054], anchor_point: [8.672475815, 47.431278229],
   has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null,
+  from_year: null, from_month: null, from_day: null, ended: false, until_year: null, until_month: null, until_day: null,
+  closing_recorded_at: null,
 };
 
 describe('regionOf', () => {
@@ -19,6 +21,18 @@ describe('regionOf', () => {
     const region = regionOf({ ...ZURICH, is_custom_boundary: null, uses_hull: null });
     expect(region.isCustomBoundary).toBe(false);
     expect(region.usesHull).toBe(false);
+  });
+
+  it('answers a closed region with its period and when its closing was recorded: Artsakh (#2891)', () => {
+    const artsakh = regionOf({
+      ...ZURICH, name: 'Artsakh', from_year: 1991, from_month: 9, from_day: 2, ended: true,
+      until_year: 2024, until_month: 1, until_day: 1, closing_recorded_at: new Date('2026-12-13T10:00:00Z'),
+    });
+    expect(Region.safeParse(artsakh).success).toBe(true);
+    expect(artsakh.period).toEqual({ from: { year: 1991, month: 9, day: 2 }, until: { year: 2024, month: 1, day: 1 } });
+    expect(artsakh.closed).toBe(true);
+    expect(artsakh.closingRecordedAt).toBe('2026-12-13T10:00:00.000Z');
+    expect(regionOf(ZURICH)).toMatchObject({ period: { from: null, until: null }, closed: false, closingRecordedAt: null });
   });
 
   it('does not serve a column the schema does not name', () => {

@@ -52,7 +52,9 @@ function regionRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 42, world_view_id: 5, name: 'Chile', description: null, parent_region_id: 9, color: '#3388ff',
     is_custom_boundary: false, uses_hull: false, focus_bbox: [-109.5, -56, -66.4, -17.5], anchor_point: [-71.5, -35.7],
-    has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null, ...overrides,
+    has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null,
+    from_year: null, from_month: null, from_day: null, ended: false, until_year: null, until_month: null, until_day: null,
+    closing_recorded_at: null, ...overrides,
   };
 }
 
