@@ -1,7 +1,8 @@
 /**
  * A traveller's visits on the regions of a world view: how each region reads
- * visited (`regionVisitStates`, ADR-0219 decision 9), and the ticks a region
- * edit moved and asks about (`movedTicks`, decision 6).
+ * visited (`regionVisitStates`, ADR-0219 decision 9), which side of a place in
+ * two regions the traveller was on (`placeSides`, decision 5), and the ticks a
+ * region edit moved and asks about (`movedTicks`, decision 6).
  *
  * A tick is never lost when its region goes: the region writer moves it, in
  * the edit's transaction (`retireRegions`, `deleteRegions` and
@@ -26,8 +27,9 @@ export interface RegionVisitStateRow {
 }
 
 /**
- * The statement of `regionVisitStates`, `$1` the traveller and `$2` the world
- * view. Each thing the traveller met stands somewhere in the view, its ground:
+ * The lists of a `WITH RECURSIVE` that `regionVisitStates` and `placeSides`
+ * share, `$1` the traveller and `$2` the world view. Each thing the traveller
+ * met stands somewhere in the view, its ground:
  *
  * - a tick on a region of the view stands on that region; a tick in another
  *   view on the region here that holds all of its bricks, one per branch, or
@@ -59,8 +61,8 @@ export interface RegionVisitStateRow {
  * counted (ADR-0219 decision 3). A view's own tree is ground in that view
  * (ADR-0225 decision 35); between views only bricks compare.
  */
-const REGION_VISIT_STATES_SQL = `
-  WITH RECURSIVE ticks AS MATERIALIZED (
+const VISIT_GROUND_CTES = `
+  ticks AS MATERIALIZED (
     SELECT v.region_id, v.marked_at, v.notes, r.world_view_id = $2 AS here
       FROM user_visits v JOIN regions r ON r.id = v.region_id
      WHERE v.user_id = $1),
@@ -105,7 +107,11 @@ const REGION_VISIT_STATES_SQL = `
   holds AS MATERIALIZED (
     SELECT l.place_id, up.ancestor, count(DISTINCT k.ground) AS grounds
       FROM lowest l JOIN keyed k ON k.region_id = l.region_id JOIN up ON up.region_id = l.region_id
-     GROUP BY l.place_id, up.ancestor),
+     GROUP BY l.place_id, up.ancestor)`;
+
+/** The statement of `regionVisitStates`: the ground of `VISIT_GROUND_CTES`, and what it paints. */
+const REGION_VISIT_STATES_SQL = `
+  WITH RECURSIVE ${VISIT_GROUND_CTES},
   painted (region_id, counted) AS (
     SELECT up.ancestor, ${countedRegionSql('g')}
       FROM tick_ground tg JOIN regions g ON g.id = tg.region_id JOIN up ON up.region_id = tg.region_id
@@ -132,6 +138,89 @@ export async function regionVisitStates(
   db: Pick<PoolClient, 'query'> = pool,
 ): Promise<RegionVisitStateRow[]> {
   return (await db.query<RegionVisitStateRow>(REGION_VISIT_STATES_SQL, [userId, worldViewId])).rows;
+}
+
+/** A region a place's ground lies on, one side of it, and whether a region tick of the traveller's says it. */
+export interface PlaceSideRow {
+  id: number;
+  name: string;
+  ticked: boolean;
+}
+
+/** A place the traveller ticked whose ground lies on two or more regions of the view, as `placeSides` reads it. */
+export interface PlaceSidesRow {
+  place_id: number;
+  name: string;
+  asked_on: number[];
+  sides: PlaceSideRow[];
+}
+
+/**
+ * The statement of `placeSides`: each place of `VISIT_GROUND_CTES` whose
+ * lowest grounds are two or more, with its sides in name order: one region
+ * per ground, since `reach` counts grounds, and a view that lists Armenia
+ * twice, under Eastern Europe and under Western Asia, offers it once, by its
+ * lower id. A side is said where a region tick of the traveller's stands on
+ * a region of its ground or under one (`tick_ground`, which reads a tick in
+ * another view as the region here that holds its bricks), so either Armenia
+ * ticked says it. The question is asked on the smallest regions
+ * holding all of the place's grounds, those no other such region lies under:
+ * Europe for the Øresund Bridge in the Administrative view, and none in a view
+ * with no region above both shores.
+ */
+const PLACE_SIDES_SQL = `
+  WITH RECURSIVE ${VISIT_GROUND_CTES}
+  SELECT reach.place_id, e.name,
+         ARRAY(SELECT h.ancestor FROM holds h
+                WHERE h.place_id = reach.place_id AND h.grounds = reach.grounds
+                  AND NOT EXISTS (SELECT 1 FROM holds below JOIN regions b ON b.id = below.ancestor
+                                   WHERE below.place_id = h.place_id AND below.grounds = reach.grounds
+                                     AND b.parent_region_id = h.ancestor)
+                ORDER BY h.ancestor) AS asked_on,
+         (SELECT json_agg(json_build_object('id', s.id, 'name', s.name, 'ticked', s.ticked) ORDER BY s.name, s.id)
+            FROM (SELECT DISTINCT ON (k.ground) r.id, r.name,
+                         bool_or(EXISTS (SELECT 1 FROM tick_ground tg JOIN up ON up.region_id = tg.region_id
+                                          WHERE up.ancestor = r.id)) OVER (PARTITION BY k.ground) AS ticked
+                    FROM lowest l JOIN keyed k ON k.region_id = l.region_id JOIN regions r ON r.id = l.region_id
+                   WHERE l.place_id = reach.place_id
+                   ORDER BY k.ground, r.id) s) AS sides
+    FROM reach JOIN experiences e ON e.id = reach.place_id
+   WHERE reach.grounds > 1
+   ORDER BY e.name, reach.place_id`;
+
+/**
+ * The places the traveller `userId` ticked whose ground lies on two or more
+ * regions of the world view `worldViewId`, each with its sides and whether
+ * the traveller said one (ADR-0219 decision 5, ADR-0224 decision 1 rule 4).
+ * The answer is a region tick of its own on the side named, so a side is said
+ * by any tick that holds it, and two sides are two ticks. Read from the same
+ * ground as `regionVisitStates`, never stored. The traveller's own data: the
+ * caller asks it of its own caller only.
+ */
+export async function placeSides(userId: number, worldViewId: number): Promise<PlaceSidesRow[]> {
+  return (await pool.query<PlaceSidesRow>(PLACE_SIDES_SQL, [userId, worldViewId])).rows;
+}
+
+/**
+ * Whether the region `regionId` is a side of the place `placeId` for the
+ * traveller `userId`: `no visit` where they hold no visit on the place, which
+ * another traveller's visit does not change; `a side` where the place's
+ * ground lies on two or more regions of the region's view and this is one of
+ * them, as `placeSides` offers it; `not a side` otherwise. Skåne is a side of
+ * the Øresund Bridge, Sjælland is not.
+ */
+export async function placeSideOf(
+  userId: number, placeId: number, regionId: number,
+): Promise<'no visit' | 'not a side' | 'a side'> {
+  const { rows: [held] } = await pool.query<{ visited: boolean; world_view_id: number | null }>(
+    `SELECT EXISTS (SELECT 1 FROM ${liveVisitsSql('$1')} tv WHERE tv.experience_id = $2) AS visited,
+            (SELECT r.world_view_id FROM regions r WHERE r.id = $3) AS world_view_id`,
+    [userId, placeId, regionId],
+  );
+  if (!held.visited) return 'no visit';
+  if (held.world_view_id === null) return 'not a side';
+  const place = (await placeSides(userId, held.world_view_id)).find(row => row.place_id === placeId);
+  return place?.sides.some(side => side.id === regionId) ? 'a side' : 'not a side';
 }
 
 /** A tick a region edit moved and asks about, as `movedTicks` reads it. */

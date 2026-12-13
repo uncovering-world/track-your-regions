@@ -5,7 +5,9 @@ import { regionVisitStates } from './regionVisits.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getVisitedIds, markVisited } from '../controllers/experience/experienceVisitController.js';
 import { addRegionTrip, addTrip } from '../controllers/experience/tripController.js';
-import { getRegionVisitStates, markRegionVisited } from '../controllers/user/visitedRegions.js';
+import {
+  answerPlaceSide, getPlaceSides, getRegionVisitStates, markRegionVisited,
+} from '../controllers/user/visitedRegions.js';
 
 /**
  * How the regions of a world view read visited (#2653, ADR-0219 decisions 3
@@ -17,22 +19,23 @@ import { getRegionVisitStates, markRegionVisited } from '../controllers/user/vis
  * views are. The divisions: Denmark over Hovedstaden, Jylland and Sjælland;
  * Sweden over Skåne; Italy over Toscana and Umbria; France over Provence and
  * Bretagne; Turkey over East Thrace and Anatolia; Finland over Lappi and
- * Uusimaa; Moldova; Armenia. The Administrative view (8300) holds Europe over the
+ * Uusimaa; Moldova; Armenia; Georgia. The Administrative view (8300) holds Europe over the
  * countries, each the division of its name with its regions under it, and
  * Turkey split as that view splits it: East Thrace under Europe, Anatolia under
  * Asia. The other view (8330) holds Scandinavia over Denmark and Sweden, each a
  * leaf; Italy over Tuscany (Toscana's division); a whole Turkey; France as one
  * leaf; and a region drawn over both shores of the Great Belt, Jylland and
  * Sjælland. It lists Armenia twice, as the Wikivoyage view does, a leaf under
- * Eastern Europe and one under Western Asia. Its leaves hold no outline but
- * Denmark's, Sweden's and the two Armenias', which the places there are placed
- * by.
+ * Eastern Europe and one under Western Asia, and Georgia under Eastern Europe.
+ * Its leaves hold no outline but Denmark's, Sweden's, the two Armenias' and
+ * Georgia's, which the places there are placed by.
  *
  * The places: the Struve Geodetic Arc (8340), a whole with no ground of its
  * own, of two stations, Aavasaksa in Lappi (8341) and Rudi in Moldova (8342);
  * the Uffizi in Toscana (8343); the Øresund Bridge (8344), on its line, in
  * Hovedstaden and Skåne; a lavender field in Provence (8345); the Matenadaran
- * in Yerevan (8346). Everything is
+ * in Yerevan (8346); the Bagratashen–Sadakhlo crossing of the Debed (8347), on
+ * its line, in Armenia and Georgia. Everything is
  * deleted before and after; the dependants cascade.
  */
 
@@ -41,7 +44,7 @@ const OTHER = 8330;
 const D = {
   DK: 99860, HOVEDSTADEN: 99861, JYLLAND: 99862, SJAELLAND: 99863, SE: 99864, SKANE: 99865,
   IT: 99866, TOSCANA: 99867, UMBRIA: 99868, FR: 99869, PROVENCE: 99870, BRETAGNE: 99871,
-  TR: 99872, THRACE: 99873, ANATOLIA: 99874, FI: 99875, LAPPI: 99876, UUSIMAA: 99877, MD: 99878, AM: 99879,
+  TR: 99872, THRACE: 99873, ANATOLIA: 99874, FI: 99875, LAPPI: 99876, UUSIMAA: 99877, MD: 99878, AM: 99879, GE: 99880,
 };
 const A = {
   EUROPE: 8301, DENMARK: 8302, HOVEDSTADEN: 8303, JYLLAND: 8304, SJAELLAND: 8305, SWEDEN: 8306, SKANE: 8307,
@@ -50,7 +53,7 @@ const A = {
 };
 const W = {
   SCANDINAVIA: 8331, DENMARK: 8332, SWEDEN: 8333, ITALY: 8334, TUSCANY: 8335, TURKEY: 8336, BELT: 8337, FRANCE: 8338,
-  EASTERN_EUROPE: 8321, ARMENIA_IN_EUROPE: 8322, WESTERN_ASIA: 8323, ARMENIA_IN_ASIA: 8324,
+  EASTERN_EUROPE: 8321, ARMENIA_IN_EUROPE: 8322, WESTERN_ASIA: 8323, ARMENIA_IN_ASIA: 8324, GEORGIA: 8325,
 };
 const STRUVE = 8340;
 const AAVASAKSA = 8341;
@@ -59,7 +62,8 @@ const UFFIZI = 8343;
 const ORESUND = 8344;
 const LAVENDER = 8345;
 const MATENADARAN = 8346;
-const PLACES = [STRUVE, AAVASAKSA, RUDI, UFFIZI, ORESUND, LAVENDER, MATENADARAN];
+const BAGRATASHEN = 8347;
+const PLACES = [STRUVE, AAVASAKSA, RUDI, UFFIZI, ORESUND, LAVENDER, MATENADARAN, BAGRATASHEN];
 const TRAVELLER = '00000000-0000-4000-8000-000000008300';
 const OTHER_TRAVELLER = '00000000-0000-4000-8000-000000008301';
 
@@ -106,6 +110,18 @@ async function place(id: number, name: string, at: [number, number] | null): Pro
   );
 }
 
+/** A place's line, from its record, which places it in every region the line reaches. */
+async function line(placeId: number, [[w, s], [e, n]]: [[number, number], [number, number]]): Promise<void> {
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, 'line',
+            ST_Multi(ST_SetSRID(ST_MakeLine(ST_MakePoint($2, $3), ST_MakePoint($4, $5)), 4326)),
+            ARRAY[$6::text], 'local', NOW()
+       FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
+    [placeId, w, s, e, n, `way/${placeId}`],
+  );
+}
+
 beforeEach(async () => {
   await clear();
   const users = await pool.query<{ id: number }>(
@@ -137,7 +153,8 @@ beforeEach(async () => {
       (${D.LAPPI}, 'Lappi', ${D.FI}, ${box(20.5, 65.7, 29.5, 70.1)}),
       (${D.UUSIMAA}, 'Uusimaa', ${D.FI}, ${box(23.0, 59.8, 26.0, 60.8)}),
       (${D.MD}, 'Moldova', NULL, ${box(26.6, 45.4, 30.2, 48.5)}),
-      (${D.AM}, 'Armenia', NULL, ${box(43.4, 38.8, 46.6, 41.3)})
+      (${D.AM}, 'Armenia', NULL, ${box(43.4, 38.8, 46.6, 41.3)}),
+      (${D.GE}, 'Georgia', NULL, ${box(40.0, 41.3, 46.7, 43.6)})
   `);
   await pool.query(
     `INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Administrative (visit states fixture)', false),
@@ -173,6 +190,7 @@ beforeEach(async () => {
     [W.ARMENIA_IN_EUROPE, 'Armenia', W.EASTERN_EUROPE, [D.AM], box(43.4, 38.8, 46.6, 41.3)],
     [W.WESTERN_ASIA, 'Western Asia', null, []],
     [W.ARMENIA_IN_ASIA, 'Armenia', W.WESTERN_ASIA, [D.AM], box(43.4, 38.8, 46.6, 41.3)],
+    [W.GEORGIA, 'Georgia', W.EASTERN_EUROPE, [D.GE], box(40.0, 41.3, 46.7, 43.6)],
   ]);
 
   await place(STRUVE, 'Struve Geodetic Arc (visit states fixture)', null);
@@ -187,14 +205,10 @@ beforeEach(async () => {
   await place(MATENADARAN, 'Matenadaran (visit states fixture)', [44.521, 40.192]);
   // The bridge's coordinate stands in the strait, nearly as near both shores; its line reaches into each.
   await place(ORESUND, 'Øresund Bridge (visit states fixture)', [12.775, 55.6]);
-  await pool.query(
-    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
-     SELECT r.id, r.experience_id, 'line',
-            ST_Multi(ST_SetSRID(ST_MakeLine(ST_MakePoint(12.6, 55.62), ST_MakePoint(12.95, 55.57)), 4326)),
-            '{way/1}', 'local', NOW()
-       FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
-    [ORESUND],
-  );
+  await line(ORESUND, [[12.6, 55.62], [12.95, 55.57]]);
+  // The crossing stands on the Armenian bank; its line reaches over the Debed into Georgia.
+  await place(BAGRATASHEN, 'Bagratashen–Sadakhlo crossing (visit states fixture)', [44.81, 41.25]);
+  await line(BAGRATASHEN, [[44.81, 41.22], [44.81, 41.36]]);
   for (const view of [ADMIN, OTHER]) await assignRegionsForExperiences(PLACES, view);
 });
 
@@ -325,5 +339,94 @@ describe("a region's visited state, read (ADR-0219 decision 9)", () => {
       { region_id: A.ITALY, how: 'counted', tick: null },
       { region_id: A.UMBRIA, how: 'counted', tick: { marked_at: expect.any(String), notes: null } },
     ]);
+  });
+});
+
+describe('which side of a place in two counted regions the traveller was on (#2892, ADR-0219 decision 5)', () => {
+  const answer = (experienceId: number, regionId: number, caller = traveller) =>
+    answerPlaceSide({ params: { experienceId }, body: { regionId }, caller });
+  const sidesIn = (worldViewId: number, caller = traveller) => getPlaceSides({ params: { worldViewId }, caller });
+  const regionTicks = async (caller = traveller) => (await pool.query<{ region_id: number }>(
+    'SELECT region_id FROM user_visits WHERE user_id = $1 AND region_id IS NOT NULL ORDER BY region_id', [caller.id],
+  )).rows.map(row => row.region_id);
+  const BRIDGE = 'Øresund Bridge (visit states fixture)';
+
+  it('asks the side of the Øresund Bridge on the region holding both shores, offering the two shores alone', async () => {
+    await tickPlace(ORESUND);
+    await tickPlace(UFFIZI);
+
+    expect(await sidesIn(ADMIN)).toEqual([{
+      experienceId: ORESUND, name: BRIDGE, askedOn: [A.EUROPE],
+      sides: [{ id: A.HOVEDSTADEN, name: 'Hovedstaden', ticked: false }, { id: A.SKANE, name: 'Skåne', ticked: false }],
+    }]);
+    expect(await sidesIn(OTHER)).toEqual([{
+      experienceId: ORESUND, name: BRIDGE, askedOn: [W.SCANDINAVIA],
+      sides: [{ id: W.DENMARK, name: 'Denmark', ticked: false }, { id: W.SWEDEN, name: 'Sweden', ticked: false }],
+    }]);
+  });
+
+  it('counts Skåne and Sweden once the side is answered as Skåne, a tick of its own, and asks no more', async () => {
+    await tickPlace(ORESUND);
+
+    const answered = await answer(ORESUND, A.SKANE);
+
+    expect(answered).toMatchObject({ region_id: A.SKANE, notes: null });
+    expect(await regionTicks()).toEqual([A.SKANE]);
+    expect(await states(ADMIN)).toEqual({ Skåne: 'counted, ticked', Sweden: 'counted', Europe: 'counted' });
+    expect((await sidesIn(ADMIN))[0].sides).toEqual([
+      { id: A.HOVEDSTADEN, name: 'Hovedstaden', ticked: false }, { id: A.SKANE, name: 'Skåne', ticked: true },
+    ]);
+  });
+
+  it('counts both shores for a traveller who answers both, as two ticks', async () => {
+    await tickPlace(ORESUND);
+
+    await answer(ORESUND, A.HOVEDSTADEN);
+    await answer(ORESUND, A.SKANE);
+
+    expect(await regionTicks()).toEqual([A.HOVEDSTADEN, A.SKANE]);
+    expect(await states(ADMIN)).toEqual({
+      Hovedstaden: 'counted, ticked', Denmark: 'counted', Skåne: 'counted, ticked', Sweden: 'counted', Europe: 'counted',
+    });
+    expect((await sidesIn(ADMIN))[0].sides.map(side => side.ticked)).toEqual([true, true]);
+  });
+
+  it('refuses a region the bridge does not lie in, and a place in one region, writing nothing', async () => {
+    await tickPlace(ORESUND);
+    await tickPlace(UFFIZI);
+
+    // Sjælland is Danish and on no shore of the bridge; Sweden holds a shore but is not one; Toscana is the Uffizi's alone.
+    await expect(answer(ORESUND, A.SJAELLAND)).rejects.toMatchObject({ statusCode: 409 });
+    await expect(answer(ORESUND, A.SWEDEN)).rejects.toMatchObject({ statusCode: 409 });
+    await expect(answer(UFFIZI, A.TOSCANA)).rejects.toMatchObject({ statusCode: 409 });
+
+    expect(await regionTicks()).toEqual([]);
+    expect(await states(ADMIN)).toEqual({ Toscana: 'counted', Italy: 'counted', Europe: 'counted' });
+  });
+
+  it('offers Armenia once for a crossing into Georgia, in a view that lists Armenia twice, and says it by either', async () => {
+    await tickPlace(BAGRATASHEN);
+
+    const georgia = { id: W.GEORGIA, name: 'Georgia', ticked: false };
+    expect(await sidesIn(OTHER)).toEqual([{
+      experienceId: BAGRATASHEN, name: 'Bagratashen–Sadakhlo crossing (visit states fixture)', askedOn: [W.EASTERN_EUROPE],
+      sides: [{ id: W.ARMENIA_IN_EUROPE, name: 'Armenia', ticked: false }, georgia],
+    }]);
+    // The Armenia offered is the one taken; its twin, not offered, is refused.
+    await expect(answer(BAGRATASHEN, W.ARMENIA_IN_ASIA)).rejects.toMatchObject({ statusCode: 409 });
+
+    await tickRegion(W.ARMENIA_IN_ASIA);
+    expect((await sidesIn(OTHER))[0].sides).toEqual([{ id: W.ARMENIA_IN_EUROPE, name: 'Armenia', ticked: true }, georgia]);
+  });
+
+  it("answers 404 for a place the caller has not ticked, whoever else has, and lists no other traveller's places", async () => {
+    await tickPlace(ORESUND, otherTraveller);
+
+    await expect(answer(ORESUND, A.SKANE)).rejects.toMatchObject({ statusCode: 404 });
+
+    expect(await regionTicks()).toEqual([]);
+    expect(await regionTicks(otherTraveller)).toEqual([]);
+    expect(await sidesIn(ADMIN)).toEqual([]);
+    expect((await sidesIn(ADMIN, otherTraveller)).map(place => place.experienceId)).toEqual([ORESUND]);
   });
 });

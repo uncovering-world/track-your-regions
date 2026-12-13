@@ -433,6 +433,9 @@ export const movedRegionVisitAnswerBodySchema = z.object({
   regionIds: z.array(bodyRowIdSchema).max(500).describe('The offered regions chosen; empty leaves the tick where it is.'),
 });
 
+/** A traveller's answer to which side of a place in two regions they were on: one of the regions it lies on. */
+export const placeSideBodySchema = z.object({ regionId: bodyRowIdSchema.describe('One of the regions the place lies on.') });
+
 export const visitedRegionBodySchema = z.object({
   notes: z.string().max(2000).optional(),
 });

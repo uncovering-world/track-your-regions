@@ -56,6 +56,25 @@ export const RegionVisitStates = z.array(RegionVisitState).describe(
 );
 export type RegionVisitStates = z.infer<typeof RegionVisitStates>;
 
+export const PlaceSides = z.array(z.strictObject({
+  experienceId: z.number().int(),
+  name: z.string(),
+  askedOn: z.array(z.number().int()).describe(
+    'The smallest regions of the view that hold all of its sides, whose rows ask which side: Europe for the Øresund'
+    + ' Bridge in the Administrative view. Empty where the view has no region above all of them.',
+  ),
+  sides: z.array(z.strictObject({
+    id: z.number().int(),
+    name: z.string(),
+    ticked: z.boolean().describe('A region tick of the reader\'s own stands on it or on a region under it: this side is said.'),
+  })).describe('The regions of the view its ground lies on, the lowest of each branch, in name order: Hovedstaden and Skåne.'),
+})).describe(
+  'The places the reader ticked whose ground lies on two or more regions of one world view, each with the regions it'
+  + ' lies on (ADR-0219 decision 5). The answer to "which side" is a region tick of its own, so a side is said by any'
+  + ' tick that holds it, and both sides by two ticks. Read from the reader\'s ticks, never stored.',
+);
+export type PlaceSides = z.infer<typeof PlaceSides>;
+
 export const VisitedExperienceIds = z.strictObject({
   visitedIds: z.array(z.number().int()).describe(
     'The objects the reader has visited: those they ticked, every place one of them lies within (#2125), and every'
