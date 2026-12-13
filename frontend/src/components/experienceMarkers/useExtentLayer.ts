@@ -141,16 +141,25 @@ export function useExtentLayer({
   const drawnRef = useRef(drawnAsItself);
   drawnRef.current = drawnAsItself;
 
+  /**
+   * The place `show` last answered for and whether it was then drawn as itself,
+   * whoever called it: what is on screen, which the effect below compares a new
+   * answer of `drawnAsItself` with.
+   */
+  const drawnAnswer = useRef<{ target: number | null; drawn: boolean } | null>(null);
+
   const show = useCallback(async (experienceId: number | null) => {
     showing.current = experienceId;
-    if (experienceId == null || drawnRef.current(experienceId)) {
+    drawnAnswer.current = { target: experienceId, drawn: experienceId != null && drawnRef.current(experienceId) };
+    if (experienceId == null || drawnAnswer.current.drawn) {
       write(EMPTY_FC);
       return;
     }
     try {
       const detail = await queryClient.fetchQuery(experienceDetailsQuery(experienceId));
-      // The reader has moved on; this answer is about the previous place.
-      if (showing.current !== experienceId) return;
+      // The reader has moved on, or the place has come to be drawn as itself meanwhile, a year read
+      // putting it at a past site: this answer is no outline to draw.
+      if (showing.current !== experienceId || drawnRef.current(experienceId)) return;
       // A serial site holds no ground: its parts' outlines are drawn, never
       // an outline another source left on the whole (ADR-0242).
       write(buildExtentData(
@@ -181,6 +190,24 @@ export function useExtentLayer({
       : undefined;
     return hasExtent(hovered?.kind_id, hovered?.type) ? hoveredExperienceId : selectedRef.current;
   }, []);
+
+  // Whenever the place on screen flips between drawn as itself and not, what is
+  // drawn is asked again, both ways: an outline up for a place now read at a
+  // past site, where its outline of today did not stand (#2893), is taken down,
+  // and it is drawn again once the reader is back at today. Only a flip counts:
+  // the callback is rebuilt on every grounds read, every pan, and a new callback
+  // with the same answer must neither read again nor cancel a hover still
+  // settling. `show` records what it answered for, so a hovered place it drew
+  // is the one compared, and keeps the guard against an answer that lands after
+  // the place came to be read at its past site. A target `show` has not yet
+  // answered for, a hover still settling, is the hover's to draw.
+  useEffect(() => {
+    const target = targetOf(hoverStore.getState().hoveredExperienceId);
+    const before = drawnAnswer.current;
+    if (before?.target !== target || before.drawn === (target != null && drawnAsItself(target))) return;
+    clearTimeout(settling.current);
+    void show(target);
+  }, [drawnAsItself, hoverStore, show, targetOf]);
 
   // The selected place, whenever the hover is not answering for one.
   useEffect(() => {

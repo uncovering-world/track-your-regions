@@ -8,6 +8,7 @@
  */
 
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { drawnWhereTheyStood } from '../utils/pastSites';
 import type {
   ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture, ExperienceSearch, ExperiencesByRegionResponse,
   ExperienceTreasuresResponse, GroundShape, NewBadgesSeen, PastRegionListResponse, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
@@ -118,7 +119,14 @@ export async function fetchExperiencesByRegion(
 export async function fetchPastRegionList(
   regionId: number, options: { includeChildren: boolean; limit: number }, year: number,
 ): Promise<PastRegionListResponse> {
-  return postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
+  const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
+  // A place that moved since is drawn where it stood then (#2893), in the list and in its sections.
+  return {
+    ...list,
+    experiences: drawnWhereTheyStood(list.experiences),
+    noLonger: drawnWhereTheyStood(list.noLonger),
+    notYet: drawnWhereTheyStood(list.notYet),
+  };
 }
 
 /**

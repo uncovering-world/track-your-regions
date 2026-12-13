@@ -27,6 +27,11 @@ import { endingWord, periodDateWords, standingRows, type PeriodDate } from '../s
 import { heldShape, type HeldShape } from './heldPeriodShape';
 import { ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
+import { lazyChunk } from '../../utils/lazyChunk';
+import { ChunkBoundary } from '../shared/ChunkBoundary';
+
+// Its own chunk: the review page's stays within its budget, and only a curator with a moved place to answer loads it.
+const PastPositionQuestion = lazyChunk(() => import('./PastPositionQuestion').then(m => ({ default: m.PastPositionQuestion })));
 
 type OnDone = (message?: string) => void;
 
@@ -257,8 +262,12 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
   );
 }
 
-/** One card per place: a question for each list its sources' runs held back. */
-export function HeldPeriodCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {
+/**
+ * One card per place: a question for each list its sources' runs held back.
+ * A list of past positions asks its own question (`PastPositionQuestion`,
+ * #2893), whose "Not sure" opens the next place (`onSkip`).
+ */
+export function HeldPeriodCard({ items, onDone, onSkip }: { items: ReviewQueueItem[]; onDone: OnDone; onSkip?: () => void }) {
   const first = items[0];
   // One answer for the card, whichever question sends it: they are one place's, and an
   // answer in flight holds the others. Its refusal is drawn by the question that sent it.
@@ -266,7 +275,8 @@ export function HeldPeriodCard({ items, onDone }: { items: ReviewQueueItem[]; on
   const [sentBy, setSentBy] = useState<string | null>(null);
   if (!first) return null;
   const asked = items.flatMap((item) => (item.held_period
-    ? [{ item, held: item.held_period, key: `${item.held_period.recordId}-${item.held_period.ofMembership}-${item.held_period.says}` }]
+    // Keyed by the day it was asked too: a list a run asks anew is a new question, with no answer begun.
+    ? [{ item, held: item.held_period, key: `${item.held_period.recordId}-${item.held_period.ofMembership}-${item.held_period.says}-${item.held_period.askedAt}` }]
     : []));
   // A card of one question steps aside on its answer, and a refusal comes back to it with no sender named.
   const settles = asked.length === 1;
@@ -275,13 +285,23 @@ export function HeldPeriodCard({ items, onDone }: { items: ReviewQueueItem[]; on
       <CardContent>
         <ItemHeader item={first} />
         <Stack spacing={3}>
-          {asked.map(({ item, held, key }) => (
-            <HeldPeriodQuestion
-              key={key} item={item} held={held} answering={answering} settles={settles}
-              refusal={sentBy === key || settles ? answering.refusal : null}
-              onSend={() => setSentBy(key)}
-            />
-          ))}
+          {asked.map(({ item, held, key }) => (held.says === 'sited'
+            ? (
+              <ChunkBoundary key={key}>
+                <PastPositionQuestion
+                  item={item} held={held} answering={answering} settles={settles}
+                  refusal={sentBy === key || settles ? answering.refusal : null}
+                  onSend={() => setSentBy(key)} onSkip={onSkip}
+                />
+              </ChunkBoundary>
+            )
+            : (
+              <HeldPeriodQuestion
+                key={key} item={item} held={held} answering={answering} settles={settles}
+                refusal={sentBy === key || settles ? answering.refusal : null}
+                onSend={() => setSentBy(key)}
+              />
+            )))}
         </Stack>
       </CardContent>
     </Card>
