@@ -12,8 +12,9 @@
  */
 
 import { pool } from '../../../db/index.js';
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import {
-  MEMBERSHIPS, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql, siteLineRecordSql,
+  MEMBERSHIPS, admissionWhySql, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql, siteLineRecordSql,
 } from '../../../db/membership.js';
 import { hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import type {
@@ -28,6 +29,7 @@ import { placePinsSql } from '../../../db/placePins.js';
 import { neutralPovSql } from '../../../db/placeRegionNames.js';
 import { PLACE_KIND_SOURCES } from '../../../services/sync/passes.js';
 import { readClassReach, type ClassReach } from '../../../services/catalogueCoverage/classReach.js';
+import { whyLine } from '../../../services/sync/whyLine.js';
 
 export type KindRow = Pick<CoverageKindsRow, 'slug' | 'name' | 'form' | 'status' | 'experience_kind_id' | 'issue_number' | 'in_venue'> & {
   /** The sitelinks a place needs to enter this kind's world tier, where its source states one. */
@@ -107,8 +109,9 @@ export interface UnnamedRow {
 
 /**
  * One top of a kind's calibration list (#1864) with where it stands to the kind: offered
- * by it, held in the catalogue and not offered, refused by the kind's latest real run with
- * the reason it recorded, or absent, nothing holding it and no run naming it.
+ * by it, held in the catalogue and not offered, refused by the kind with the reason its
+ * membership's code or its latest real run gives, or absent, nothing holding it and no run
+ * naming it.
  */
 export type CalibrationRow = Pick<CoverageCalibrationEntriesRow, 'kind_slug' | 'slug' | 'name' | 'wikidata_id' | 'sitelinks'> & {
   sources: string[];
@@ -128,9 +131,17 @@ export type CalibrationRow = Pick<CoverageCalibrationEntriesRow, 'kind_slug' | '
    * that place, the J. Paul Getty Museum for the Getty Center; null where the item is offered as itself.
    */
   offered_as: string | null;
-  /** What the latest real, closed run of one of the kind's sources said when it refused the item; null where none did. */
+  /**
+   * Why the kind refuses the item: its membership's own code and figures, which a run rewrites
+   * on each pass and logs only when they change (#2688); for an item the kind holds no
+   * coded refusal of, what the latest real, closed run of one of its sources said when it
+   * refused it; null where neither does.
+   */
   refused_for: string | null;
 };
+
+/** A calibration row as the statement answers it: the membership's reason, still to be worded. */
+type CalibrationStatementRow = CalibrationRow & { refused_why: AdmissionWhy | null };
 
 export type CalibrationSourceRow = Pick<CoverageCalibrationSourcesRow, 'slug' | 'name' | 'url' | 'note'> & { read: string };
 
@@ -419,9 +430,11 @@ const NO_WHOLES_SQL = `SELECT NULL::text AS entry_item, NULL::text AS whole WHER
  * line let it through and a curator will see it; a place a curator passed that no longer
  * stands, or an arrival the next run marked missing, waits for nobody and stays held); held when
  * such a place exists and the kind neither offers nor admits it, named by the
- * place's own id before a membership's; refused when the latest real, closed run of one of the
- * kind's active sources filtered the item, with the reason the run recorded
- * (`experience_sync_changes`, a refusal is never a membership row); absent otherwise. A kind of
+ * place's own id before a membership's; refused when the kind's membership of the item is
+ * refused with a code (`refused_memberships`, worded by `calibrationRow`), or else when the
+ * latest real, closed run of one of the kind's active sources filtered the item, with the
+ * reason the run recorded (`experience_sync_changes`): a refusal that stands writes no
+ * changeset row (#2688); absent otherwise. A kind of
  * place is joined by its `experience_kind_id`. A kind of work has no catalogue kind (#1988): a work
  * is offered where a treasure the item names is shown by a venue a reader may go to
  * (`venuesShowingSql`, the survey matches' own fragment), and held where such a treasure exists
@@ -478,6 +491,13 @@ const calibrationSql = (wholes: string) => `
       JOIN coverage_kinds ck ON ck.slug = c.kind_slug AND ck.form = 'work'
       JOIN treasures t ON t.external_id = c.wikidata_id
      GROUP BY c.kind_slug, c.slug
+  ), refused_memberships AS (
+    -- A refusal that stands is rewritten on the membership and written to no changeset (#2688).
+    SELECT ck.slug AS kind_slug, m.external_id, (array_agg(${admissionWhySql('m', 'admission')} ORDER BY m.source_id))[1] AS why
+      FROM coverage_kinds ck
+      JOIN ${MEMBERSHIPS} m ON m.kind_id = ck.experience_kind_id
+     WHERE ${kindRecordSql('m')} AND NOT ${membershipAdmittedSql('m')} AND m.admission_code IS NOT NULL
+     GROUP BY ck.slug, m.external_id
   ), refusals AS (
     SELECT ck.slug AS kind_slug, ch.external_id, (array_agg(ch.error ORDER BY ch.id DESC))[1] AS error
       FROM latest_run lr
@@ -493,10 +513,12 @@ const calibrationSql = (wholes: string) => `
          COALESCE(h.crowded, false) AS crowded,
          COALESCE(h.held_as, w.held_as) AS held_as,
          h.offered_as,
+         rm.why AS refused_why,
          r.error AS refused_for
     FROM coverage_calibration_entries c
     LEFT JOIN holding h ON (h.kind_slug, h.slug) = (c.kind_slug, c.slug)
     LEFT JOIN works w ON (w.kind_slug, w.slug) = (c.kind_slug, c.slug)
+    LEFT JOIN refused_memberships rm ON rm.kind_slug = c.kind_slug AND rm.external_id = c.wikidata_id
     LEFT JOIN refusals r ON r.kind_slug = c.kind_slug AND r.external_id = c.wikidata_id
    ORDER BY c.kind_slug, c.slug`;
 
@@ -510,6 +532,11 @@ const CALIBRATION_SOURCES_SQL = `
 
 /** How near a catalogue point must be to count as standing at an expectation's spot. */
 export const SAME_SPOT_METRES = 250;
+
+/** A calibration row with the membership's reason worded as the run's changeset words it (`whyLine`). */
+export function calibrationRow({ refused_why, ...row }: CalibrationStatementRow): CalibrationRow {
+  return refused_why ? { ...row, refused_for: whyLine(refused_why) } : row;
+}
 
 /** Read everything the report is built from, for every region or for `regionSlugs`. */
 export async function readCoverageFacts(regionSlugs?: string[]): Promise<CoverageFacts> {
@@ -526,7 +553,7 @@ export async function readCoverageFacts(regionSlugs?: string[]): Promise<Coverag
     pool.query<JudgementRow>(JUDGEMENTS_SQL, [only]),
     pool.query<UnnamedRow>(UNNAMED_SQL, [only]),
     // A kind's list is the whole world's, so a region never narrows it.
-    pool.query<CalibrationRow>(calibrationStatement),
+    pool.query<CalibrationStatementRow>(calibrationStatement),
     pool.query<CalibrationSourceRow>(CALIBRATION_SOURCES_SQL),
   ]);
   // A top's class reach is read once the tops are known, off the subset's copy of the kinds' trees.
@@ -539,7 +566,7 @@ export async function readCoverageFacts(regionSlugs?: string[]): Promise<Coverag
     nearby: nearby.rows,
     judgements: judgements.rows,
     unnamed: unnamed.rows,
-    calibration: calibration.rows,
+    calibration: calibration.rows.map(calibrationRow),
     calibrationSources: calibrationSources.rows,
     classReach,
   };
