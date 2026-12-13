@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { closedStanding, standingTakenBack, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
+import type { PoolClient } from 'pg';
+import type { LockedExperience } from './experienceWriter.js';
+import {
+  closedStanding, standingTakenBack, writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod,
+} from './placePeriodsWriter.js';
 
 /**
  * A curator's *lost*, and taking it back, as standing periods (ADR-0217
@@ -59,5 +63,31 @@ describe('standingTakenBack', () => {
   it('keeps an open period of the curator\'s where only an undated end was held, so a run cannot undo it', () => {
     expect(standingTakenBack([UNDATED_END])).toEqual([open(null)]);
     expect(standingTakenBack([])).toEqual([open(null)]);
+  });
+});
+
+describe('a past position through the writer (#2893)', () => {
+  // No write is reached: each refusal comes before the client is asked for one; the record is the place's.
+  const client = {
+    query: async (sql: string) => {
+      if (sql.startsWith('SELECT 1 FROM source_records')) return { rowCount: 1, rows: [{}] };
+      throw new Error('no write expected');
+    },
+  } as unknown as PoolClient;
+  const lock = { id: 1 } as unknown as LockedExperience;
+  const by = { sourceId: 11, decidedBy: 7 };
+  const ARCH = { lat: 37.9369, lon: 58.38 };
+
+  it('writes a place\'s past positions only through writePastPositions, which asks the rule both sides apply', async () => {
+    await expect(writePlacePeriods(client, lock, 'sited', [{ ...ended(on(1998), on(2010)), ending: null, at: ARCH }], by))
+      .rejects.toThrow(/writePastPositions/);
+  });
+
+  it('refuses a point on any other period, and a past position with none or on Null Island', async () => {
+    await expect(writePlacePeriods(client, lock, 'stood', [{ ...open(on(1998)), at: ARCH }], by)).rejects.toThrow(/point on the planet/);
+    await expect(writeRecordPeriods(client, lock, 1, { sited: [{ ...ended(on(1998), on(2010)), ending: null }] }))
+      .rejects.toThrow(/point on the planet/);
+    await expect(writeRecordPeriods(client, lock, 1, { sited: [{ ...ended(on(1998), on(2010)), ending: null, at: { lat: 0, lon: 0 } }] }))
+      .rejects.toThrow(/point on the planet/);
   });
 });

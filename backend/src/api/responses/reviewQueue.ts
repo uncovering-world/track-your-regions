@@ -24,7 +24,7 @@ import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
 import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
-import { Period } from './periods.js';
+import { PastSite, Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { WITNESSES } from '../../services/sync/visit/witnesses.js';
 import {
@@ -422,9 +422,10 @@ export type VisitQuestion = z.infer<typeof VisitQuestion>;
 export const HeldPeriod = z.strictObject({
   recordId: z.number().int().describe('The membership whose source reported the list, answered by id.'),
   ofMembership: z.boolean().describe('The membership\'s own standing in its kind (a museum\'s closing), or the place\'s.'),
-  says: z.enum(PERIOD_SAYS).describe('What the periods say: that the place stood, or was used.'),
+  says: z.enum(PERIOD_SAYS).describe('What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893).'),
   source: z.string().describe('The source that reported the list.'),
   askedAt: timestamp.describe('When the run held it back; sent back as `expected.askedAt` with the answer.'),
+  today: PastSite.nullable().describe('On past positions: where the place stands today, beside the sites proposed; null on any other list.'),
   current: z.array(Period).describe('What the place holds of it now, in time order: what readers see.'),
   proposed: z.array(Period).describe('What the source says, in time order.'),
 }).describe("A list of a place's periods a run held back for a curator (#2649, ADR-0217 decision 3).");

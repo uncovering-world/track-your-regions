@@ -18,11 +18,20 @@ export const PeriodDate = z.strictObject({
 });
 export type PeriodDate = z.infer<typeof PeriodDate>;
 
+/** A point a place stood at, with the region a reader would find it in there. */
+export const PastSite = z.strictObject({
+  latitude: z.number(),
+  longitude: z.number(),
+  region: z.string().nullable().describe('The smallest region of the first public world view that holds it; null where none does.'),
+});
+export type PastSite = z.infer<typeof PastSite>;
+
 export const Period = z.strictObject({
   from: PeriodDate.nullable().describe('When it began; null where that is not known.'),
   ended: z.boolean(),
   until: PeriodDate.nullable().describe('When it ended; null on an open period and on one that ended on a day not known.'),
   ending: z.enum(PLACE_ENDINGS).nullable().describe('How the place stopped standing, on a standing period that ended.'),
+  at: PastSite.optional().describe('On a past position (#2893): where the place stood in it.'),
 });
 export type Period = z.infer<typeof Period>;
 
@@ -34,6 +43,19 @@ export const PlaceStanding = z.strictObject({
   byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
 }).describe("A place's standing as the curate dialog shows it (#2649).");
 export type PlaceStanding = z.infer<typeof PlaceStanding>;
+
+export const PastPosition = z.strictObject({
+  id: z.number().int().describe('The row that holds it, which a curator takes it off by.'),
+  period: Period,
+  source: z.string().describe('Whose word it is: the source a curator confirmed it from, or Curators.'),
+}).describe("One of a place's past positions as the Dates section lists it (#2893).");
+export type PastPosition = z.infer<typeof PastPosition>;
+
+export const PlacePastPositions = z.strictObject({
+  positions: z.array(PastPosition).describe('In time order.'),
+  today: PastSite.nullable().describe('Where the place stands today, which the form to add one draws beside the map\'s pin; null on a whole.'),
+}).describe("The sites a place stood at before, for the curate dialog (#2893).");
+export type PlacePastPositions = z.infer<typeof PlacePastPositions>;
 
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */
 const ReadFrom = z.strictObject({

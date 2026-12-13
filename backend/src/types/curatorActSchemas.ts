@@ -17,7 +17,7 @@
 import { z } from 'zod/v4';
 import {
   ADDITION_REASON_CODES, GONE_REASON_CODES, REFUSAL_REASON_CODES, REGION_REFUSAL_REASON_CODES,
-  PERIOD_CONFIRM_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
+  PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
   STANDS_REASON_CODES, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
@@ -314,7 +314,7 @@ export const workMadeDaySchema = z.strictObject({
 }).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
 
 /** A day a curator gives for a held list, a year before the common era negative. */
-const heldDaySchema = z.object({
+export const heldDaySchema = z.object({
   year: z.number().int(),
   month: z.number().int().min(1).max(12).nullable(),
   day: z.number().int().min(1).max(31).nullable(),
@@ -338,8 +338,10 @@ export const heldPeriodAnswerBodySchema = z.object({
   ending: z.enum(PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]])
     .nullable().optional().describe('With yes, on the place\'s standing: how it ended instead of the source\'s word; null where not known.'),
   from: heldDaySchema.nullable().optional().describe('With yes: the day it opened instead of the source\'s; null where not known.'),
-  reasonCode: z.enum(reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES))
-    .describe(`${ALWAYS} A confirmation's reasons with yes, a refusal's with no.`),
+  reasonCode: z.enum(reasonsOf(
+    reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES),
+    reasonsOf(PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES),
+  )).describe(`${ALWAYS} A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893).`),
   note: NOTE,
   regionId: openRegionSchema,
   expected: z.object({ askedAt: instantSchema }),

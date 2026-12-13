@@ -37,6 +37,8 @@ export * from './reviewQueueMapNamesSchema.js';
 export * from './curatorActSchemas.js';
 // A curator's word on a place's closures and seasons (#2649).
 export * from './closureSchemas.js';
+// A curator's word on where a place stood before (#2893).
+export * from './pastPositionSchemas.js';
 // A learned rule's words, wherever a request sends them (#2926).
 export * from './learnedRuleSchemas.js';
 import {

@@ -139,3 +139,25 @@ export async function attachRegionCrossings(items: readonly ReviewQueueItem[]): 
     move.holder.proposedNear = named(2 * k + 2);
   });
 }
+
+/**
+ * Names the region of each site a held list of past positions holds, and of
+ * where the place stands today (#2893): the Arch of Neutrality's old site and
+ * its site today both in Ashgabat, the Temple of Taffeh's in Egypt and in the
+ * Netherlands. The smallest region of the first public world view that holds
+ * the point, as a coordinate move names its regions.
+ */
+export async function attachPastSiteRegions(items: readonly ReviewQueueItem[]): Promise<void> {
+  const sites = items.flatMap((item) => {
+    const held = item.held_period;
+    if (!held) return [];
+    return [...(held.today ? [held.today] : []), ...held.proposed.flatMap((period) => (period.at ? [period.at] : [])),
+      ...held.current.flatMap((period) => (period.at ? [period.at] : []))];
+  });
+  if (sites.length === 0) return;
+  const placed = await regionsHoldingPoints(sites.map((site, k) => ({ id: k + 1, lon: site.longitude, lat: site.latitude })));
+  // The hits come view by view in view order, each point's smallest region first.
+  sites.forEach((site, k) => {
+    site.region = placed.find((hit) => hit.pointId === k + 1)?.region ?? null;
+  });
+}

@@ -149,6 +149,12 @@ describe('what a past position may not say (#2893)', () => {
     expect(await pastPositionsOf(pool, ARCH)).toEqual([]);
   });
 
+  it('holds the positions in time order whatever order they are given in', async () => {
+    const second = site(on(2005), on(2010), { lat: 37.95, lon: 58.39 });
+    expect(await writeSites([second, site(on(1998, 12, 12), on(2005))])).toBeNull();
+    expect((await pastPositionsOf(pool, ARCH)).map((one) => one.period.from?.year)).toEqual([1998, 2005]);
+  });
+
   it('refuses one outside the time the place stood: the Arch did not stand in 1990', async () => {
     expect(await writeSites([site(on(1990), on(1995))])).toBe('it lies outside the time the place stood');
     expect(await pastPositionsOf(pool, ARCH)).toEqual([]);

@@ -13,26 +13,34 @@
  * and decided by the curator, or, where the curator gives another day or says
  * otherwise how it ended, as the curator's own. No keeps what the place holds
  * and refuses the view, which the run asks again only once it reports another.
+ *
+ * A place's past positions are asked the same way (#2893): the Arch of
+ * Neutrality's central Ashgabat site until 2010, beside where it stands today.
+ * Yes writes them through `writePastPositions`, which refuses a site that
+ * overlaps another or lies outside the time the place stood; the curator may
+ * give both of its days instead of the source's.
  */
 
-import type { QueryResult } from 'pg';
+import type { PoolClient, QueryResult } from 'pg';
 import type { z } from 'zod/v4';
 import type { HeldPeriodAnswered } from '../../api/responses/reviewQueue.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, loggedRegion } from '../../middleware/auth.js';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
-import { lifecycleSelectSql } from '../../db/readerPredicates.js';
-import { lockExperience } from '../../db/experienceWriter.js';
+import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  recordListOf, refuseRecordPeriods, setRecordAsked, writePlacePeriods,
-  type RecordList, type SourcedPeriod,
+  pastPositionsOf, recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, strandedPosition,
+  strandedPositionWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { heldPeriodAnswerBodySchema, idParamSchema } from '../../types/index.js';
-import { PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, periodsFault } from '@tyr/shared/lifetime';
+import {
+  PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
+} from '@tyr/shared/curationLog';
+import { latestDayOnEarth, periodsFault, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
@@ -44,7 +52,9 @@ function periodJsonSql(alias: string): string {
       'year', ${alias}.${end}_year, 'month', ${alias}.${end}_month, 'day', ${alias}.${end}_day,
       'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa,
       'property', ${alias}.${end}_property, 'statement', ${alias}.${end}_statement) END`;
-  return `jsonb_build_object('from', ${date('from')}, 'ended', ${alias}.ended, 'until', ${date('until')}, 'ending', ${alias}.ending)`;
+  return `jsonb_build_object('from', ${date('from')}, 'ended', ${alias}.ended, 'until', ${date('until')}, 'ending', ${alias}.ending)
+    || CASE WHEN ${alias}.says = '${PLACE_SITED}' THEN jsonb_build_object('at', jsonb_build_object(
+         'latitude', ST_Y(${alias}.location), 'longitude', ST_X(${alias}.location), 'region', NULL)) ELSE '{}'::jsonb END`;
 }
 
 /** The filters every card statement of the page carries, and the parameters they bind. */
@@ -66,6 +76,8 @@ export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): 
            jsonb_build_object(
              'recordId', l.record_id, 'ofMembership', l.of_membership, 'says', l.says,
              'source', src.name, 'askedAt', l.asked_at,
+             'today', CASE WHEN l.says = '${PLACE_SITED}' AND ${hasPinSql('e')} THEN jsonb_build_object(
+                 'latitude', ST_Y(e.pin), 'longitude', ST_X(e.pin), 'region', NULL) END,
              'proposed', l.proposed,
              'current', COALESCE((SELECT jsonb_agg(${periodJsonSql('pp')} ORDER BY pp.ordinal)
                  FROM place_periods pp
@@ -100,12 +112,15 @@ type HeldPeriodAnswer = z.output<typeof heldPeriodAnswerBodySchema>;
  * Null where what the curator gave does not fit the list.
  */
 export function answeredList(
-  proposed: readonly SourcedPeriod[], answer: Pick<HeldPeriodAnswer, 'until' | 'ending' | 'from'>,
+  proposed: readonly SourcedPeriod[], answer: Pick<HeldPeriodAnswer, 'until' | 'ending' | 'from'>, says?: PeriodSays,
 ): { periods: readonly SourcedPeriod[]; changed: boolean } | null {
   const last = proposed.at(-1);
   const endGiven = answer.until !== undefined || answer.ending !== undefined;
   if (!endGiven && answer.from === undefined) return { periods: proposed, changed: false };
-  if (!last || (endGiven && !last.ended) || (answer.from !== undefined && last.ended)) return null;
+  // A past position has ended, and its curator gives either of its days: never how it ended, never no end.
+  const sited = says === PLACE_SITED;
+  if (sited && (answer.ending !== undefined || answer.until === null)) return null;
+  if (!last || (endGiven && !last.ended) || (answer.from !== undefined && last.ended && !sited)) return null;
   const next: SourcedPeriod = {
     ...last,
     ...(answer.until !== undefined ? { until: sourcedDay(answer.until) } : {}),
@@ -113,6 +128,17 @@ export function answeredList(
     ...(answer.from !== undefined ? { from: sourcedDay(answer.from) } : {}),
   };
   return { periods: [...proposed.slice(0, -1), next], changed: JSON.stringify(next) !== JSON.stringify(last) };
+}
+
+/** What a curator reads where a past position would overlap another or lie outside the time the place stood. */
+export const PAST_POSITION_REFUSED = 'Those dates overlap another site, or fall outside the time the place stood. Choose other dates';
+
+/** The reasons an answer offers: a past position's own, or a list's of dates. */
+function reasonsOffered(answer: Pick<HeldPeriodAnswer, 'answer' | 'says'>): readonly string[] {
+  if (answer.says === PLACE_SITED) {
+    return answer.answer === 'yes' ? PAST_POSITION_CONFIRM_REASON_CODES : PAST_POSITION_REFUSE_REASON_CODES;
+  }
+  return answer.answer === 'yes' ? PERIOD_CONFIRM_REASON_CODES : PERIOD_REFUSE_REASON_CODES;
 }
 
 /**
@@ -138,11 +164,41 @@ export async function answerHeldPeriod(
   return outcome.result!;
 }
 
+/**
+ * A yes written onto the place: the source's list, decided by the curator,
+ * which its runs keep, or, changed, the curator's own. What the curator reads
+ * where it does not fit, or null once written.
+ */
+async function writeYes(
+  client: PoolClient, lock: LockedExperience, list: RecordList, answer: HeldPeriodAnswer,
+  record: { kind_id: number; source_id: number; userId: number },
+): Promise<string | null> {
+  const written = answeredList(await recordListOf(client, list), answer, list.says);
+  if (!written) return 'That day or ending does not fit what the source says';
+  const by = { sourceId: written.changed ? CURATOR_SOURCE_ID : record.source_id, decidedBy: record.userId };
+  if (list.says === PLACE_SITED) {
+    if (await writePastPositions(client, lock, written.periods, by)) return PAST_POSITION_REFUSED;
+    // The list is now the curator's: another source's view asked beside it is settled with it.
+    await refuseRecordedPositions(client, lock, record.userId);
+    return null;
+  }
+  const today = latestDayOnEarth(new Date());
+  if (periodsFault(list.says, written.periods, today)) {
+    return "That day does not fit the place's other dates. Choose another day";
+  }
+  if (list.says === PLACE_STOOD && !list.ofMembership) {
+    const stranded = strandedPosition((await pastPositionsOf(client, lock.id)).map((one) => one.period), written.periods, today);
+    if (stranded) return strandedPositionWords(stranded);
+  }
+  await writePlacePeriods(client, lock, list.says, written.periods, by, list.ofMembership ? record.kind_id : null);
+  return null;
+}
+
 /** The answer under the place's lock, in one transaction. */
 export async function answerHeldPeriodUnderLock(
   experienceId: number, userId: number, logRegionId: number | null, answer: HeldPeriodAnswer,
 ): Promise<{ result?: HeldPeriodAnswered; refusal?: AnswerRefusal }> {
-  const offered: readonly string[] = answer.answer === 'yes' ? PERIOD_CONFIRM_REASON_CODES : PERIOD_REFUSE_REASON_CODES;
+  const offered = reasonsOffered(answer);
   if (!offered.includes(answer.reasonCode)) {
     return { refusal: { status: 400, error: 'Choose a reason this answer offers' } };
   }
@@ -170,18 +226,11 @@ export async function answerHeldPeriodUnderLock(
     const record = open.rows[0];
     if (!record) return await refuse({ status: 409, error: 'Already answered, or the source has said something else since. Reload to see it' });
 
-    const kindId = list.ofMembership ? record.kind_id : null;
     if (answer.answer === 'no') {
       await refuseRecordPeriods(client, locked.lock, list, userId);
     } else {
-      const written = answeredList(await recordListOf(client, list), answer);
-      if (!written) return await refuse({ status: 400, error: 'That day or ending does not fit what the source says' });
-      if (periodsFault(list.says, written.periods, latestDayOnEarth(new Date()))) {
-        return await refuse({ status: 400, error: "That day does not fit the place's other dates. Choose another day" });
-      }
-      // As it stands, the source's list, decided by the curator, which its runs keep; changed, the curator's own.
-      const by = written.changed ? { sourceId: CURATOR_SOURCE_ID, decidedBy: userId } : { sourceId: record.source_id, decidedBy: userId };
-      await writePlacePeriods(client, locked.lock, list.says, written.periods, by, kindId);
+      const fault = await writeYes(client, locked.lock, list, answer, { ...record, userId });
+      if (fault) return await refuse({ status: 400, error: fault });
       await setRecordAsked(client, locked.lock, list, false);
     }
     const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);

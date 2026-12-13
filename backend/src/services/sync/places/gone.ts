@@ -66,7 +66,8 @@ import { readsSubset } from '../subset/reader.js';
 import {
   APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES,
   MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
-  type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
+  type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type QualifierTime, type StandingFacts,
+  type StatedCoordinate, type StatedTime,
 } from '../subset/standing.js';
 import { liveTimeOf } from '../wikidataYears.js';
 
@@ -339,6 +340,8 @@ interface LiveFacts {
   dated: Map<string, DatedStatement>;
   /** By statement, qualifier, time and precision, so a date the answer names twice counts once. */
   datedEvents: Map<string, DatedEvent>;
+  /** By statement, so a coordinate the answer names twice counts once (#2893). */
+  coordinates: Map<string, StatedCoordinate>;
 }
 
 /** The lifetime property a row's statement was read under, or null. */
@@ -391,6 +394,38 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
   if (row.maker?.value) facts.made = true;
   addDatedRow(facts, row);
   addEventRow(facts, row);
+  addCoordinateRow(facts, row);
+}
+
+/** The globe the service names for a coordinate on this planet. */
+const EARTH_GLOBE = 'http://www.wikidata.org/entity/Q2';
+
+/**
+ * What one row of the live answer adds to its item's coordinates: one
+ * statement not deprecated, with the times it held. The service writes a
+ * Julian date as the Gregorian day it is, so no time read here is Julian. A
+ * statement with two start or end times comes back as a row for each; it is
+ * read as stating neither, as the subset reads it (`onlyTime`), whatever order
+ * the rows come in.
+ */
+function addCoordinateRow(facts: LiveFacts, row: SparqlBinding): void {
+  if (!row.coordStatement?.value || row.coordGlobe?.value !== EARTH_GLOBE) return;
+  const lat = Number(row.coordLat?.value);
+  const lon = Number(row.coordLon?.value);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const statement = statementIdOf(row.coordStatement.value);
+  const timed = (time: StatedTime | null) => (time ? { time, julian: false } : null);
+  const read = {
+    lat, lon, statement,
+    from: timed(liveTimeOf(row.coordFrom, row.coordFromPrecision)),
+    ended: row.coordEnded?.value !== undefined,
+    until: timed(liveTimeOf(row.coordUntil, row.coordUntilPrecision)),
+  };
+  const before = facts.coordinates.get(statement);
+  const one = (a: QualifierTime | null, b: QualifierTime | null) => (JSON.stringify(a) === JSON.stringify(b) ? a : null);
+  facts.coordinates.set(statement, before
+    ? { ...read, ended: read.ended || before.ended, from: one(before.from, read.from), until: one(before.until, read.until) }
+    : read);
 }
 
 /** What one row of the live answer adds to a lifetime statement: its time, circa, and an inception's earliest date. */
@@ -451,7 +486,9 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
            ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event ?maker
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
-           ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
+           ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca
+           ?coordStatement ?coordLat ?coordLon ?coordGlobe ?coordFrom ?coordFromPrecision ?coordEnded
+           ?coordUntil ?coordUntilPrecision WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
@@ -476,6 +513,11 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
           pqv:P585 [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
         FILTER(wikibase:isSomeValue(?unknownEnd))
         OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) } }${EVENT_BRANCHES}
+      UNION { ?e p:P625 ?coordStatement . ?coordStatement wikibase:rank ?coordRank . FILTER(?coordRank != wikibase:DeprecatedRank)
+        ?coordStatement psv:P625 [ wikibase:geoLatitude ?coordLat ; wikibase:geoLongitude ?coordLon ; wikibase:geoGlobe ?coordGlobe ] .
+        OPTIONAL { ?coordStatement pqv:P580 [ wikibase:timeValue ?coordFrom ; wikibase:timePrecision ?coordFromPrecision ] }
+        OPTIONAL { ?coordStatement pq:P582 ?coordEnded }
+        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }
     }`, { kind: 'entities', label: `whether ${qids.length} places still stand` });
   const out = new Map<string, LiveFacts>();
   for (const row of rows) {
@@ -485,14 +527,15 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
       designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(), made: false,
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
+      coordinates: new Map<string, StatedCoordinate>(),
     };
     addRow(facts, row);
     out.set(qid, facts);
   }
-  return new Map([...out].map(([qid, { designations, dated, datedEvents, ...f }]) => [qid, {
+  return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, ...f }]) => [qid, {
     ...f, classes: [...f.classes], use: [...f.use], conservation: [...f.conservation], events: [...f.events],
     heritage: designations.size > 0, designatedSince: [...designations.values()], dated: [...dated.values()],
-    datedEvents: [...datedEvents.values()],
+    datedEvents: [...datedEvents.values()], coordinates: [...coordinates.values()],
   }]));
 }
 

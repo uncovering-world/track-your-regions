@@ -44,19 +44,24 @@
  * - Periods the source no longer reports are taken off the place only where
  *   the source wrote them, by the same gate as any other difference.
  *
+ * - **A past position is never written by a run** (#2893): the item's
+ *   coordinate dated with an end time is the record's view, asked on a place
+ *   readers see where the place holds no past position yet, and only a
+ *   curator's yes writes it. A list a curator set is kept, as any other.
+ *
  * A list the gate holds back is marked asked on the record (`setRecordAsked`),
  * which the held-period card reads; one it no longer holds back is unmarked.
  */
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, periodOf, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, setRecordAsked, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
   type HeldPeriods, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
@@ -74,6 +79,8 @@ export interface LifetimeView {
   asked?: readonly SourcedPeriod[];
   /** The membership's own standing in the run's kind, where the kind reads one: a museum's closing. */
   membership?: readonly SourcedPeriod[];
+  /** The sites the place stood at before, which the record holds and a curator is asked about (#2893). */
+  positions?: readonly SourcedPeriod[];
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -215,6 +222,21 @@ function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods 
 }
 
 /**
+ * What the gate does with one of the place's own lists the run reads
+ * (`listAction`), less a standing that would leave one of the place's
+ * earlier sites outside it, which is the curator's to settle (#2893): held,
+ * never written.
+ */
+function placeListAction(
+  says: PeriodSays, next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>,
+  gate: LifetimeGate, today: CalendarDay,
+): ListAction {
+  const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today);
+  if (says !== PLACE_STOOD || (action !== 'fill' && action !== 'write')) return action;
+  return strandedPosition(stored[PLACE_SITED]?.periods ?? [], next, today) ? 'hold' : action;
+}
+
+/**
  * The gate over one place: what of the run's view it writes and holds back,
  * with the place's standing read on `today`, the day the schema derives it on.
  * `stored` is what the place holds for every kind, `storedMembership` what its
@@ -237,12 +259,16 @@ export function decideLifetime(
   for (const says of REPORTED_SAYS) {
     const next = view.place[says] ?? [];
     const held = stored[says];
-    const action = listAction(says === PLACE_STOOD, next, held, gate, today);
+    const action = placeListAction(says, next, stored, gate, today);
     const asked = action === 'hold' || (says === PLACE_STOOD && askedOf(view.asked, held, gate));
     if (asked) decision.asked.push({ says, ofMembership: false });
     if (action !== 'fill' && action !== 'write') continue;
     decision.write[says] = next;
     file(says, held, next, action);
+  }
+  // A past position is asked, never written: on a place readers see that holds none yet.
+  if (gate.held && (view.positions?.length ?? 0) > 0 && stored[PLACE_SITED] === undefined) {
+    decision.asked.push({ says: PLACE_SITED, ofMembership: false });
   }
   if (view.membership) {
     const action = listAction(true, view.membership, storedMembership, gate, today);
@@ -309,7 +335,8 @@ export async function writeLifetime(
   view: LifetimeView,
   gate: LifetimeGate,
 ): Promise<LifetimeDecision> {
-  await writeRecordPeriods(client, lock, record.id, view.asked ? { ...view.place, stood: view.asked } : view.place);
+  const place = { ...view.place, [PLACE_SITED]: view.positions ?? [] };
+  await writeRecordPeriods(client, lock, record.id, view.asked ? { ...place, stood: view.asked } : place);
   if (view.membership) await writeRecordPeriods(client, lock, record.id, { stood: view.membership }, true);
   const storedMembership = view.membership ? (await heldPeriodsOf(client, lock.id, record.kindId))[PLACE_STOOD] : undefined;
   const decision = decideLifetime(await heldPeriodsOf(client, lock.id), view, gate, undefined, storedMembership);
@@ -320,7 +347,7 @@ export async function writeLifetime(
   }
   if (decision.writeMembership) await writePlacePeriods(client, lock, PLACE_STOOD, decision.writeMembership, by, record.kindId);
   const lists: ViewList[] = [
-    ...REPORTED_SAYS.map((says) => ({ says, ofMembership: false })),
+    ...[...REPORTED_SAYS, PLACE_SITED].map((says) => ({ says, ofMembership: false })),
     ...(view.membership ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
   ];
   for (const list of lists) {
