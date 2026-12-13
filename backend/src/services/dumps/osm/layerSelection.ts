@@ -76,8 +76,10 @@ export function selectsVenues(selection: readonly string[] | null): boolean {
  * The objects whose full geometry the layer keeps (ADR-0136): those a kind's
  * keep rule draws, which today is Archaeology's alone — a ruin, a dig, or the
  * protected area drawn around one. The objects that carry an item
- * `drawnItems` lists are kept whole too (ADR-0157, ADR-0212, ADR-0242). Every
- * other object keeps a point.
+ * `drawnItems` lists are kept whole too (ADR-0157, ADR-0212, ADR-0242). The
+ * whole rule is `keep()` in `layer.lua`: a street's line or area
+ * (`streetOf()`) and whatever `whole()` admits, the site relations' area
+ * members among them. Every other object keeps a point.
  */
 export const LAYER_DRAWN: KeepWkt = OSM_KEEP_WKT;
 
