@@ -30,7 +30,9 @@
  * visitor is, so the world view has to be public for the run (a world view
  * that is not answers 404 through requireVisibleWorldView, which the probe
  * reports as a failure rather than a number); override both flags when the
- * database differs. Only the origin of --api and --martin is used, so
+ * database differs. The four grounds-in-view rows are the exception: each
+ * box belongs to its region, so they name Europe (6737) and Asia (5212) of
+ * world view 5 whatever the flags, and fail on another database. Only the origin of --api and --martin is used, so
  * nothing else typed into them reaches the output.
  *
  * The backend limits each read per address: the public reads under
@@ -120,6 +122,29 @@ const BACKEND_TARGETS = [
   {
     name: 'world points: markers, Europe at the fade band',
     url: `${API}/api/experiences/points?detail=markers&bbox=-10,35,30,60`,
+  },
+  // A region's outlines and lines in view (ADR-0241), asked on every pan or
+  // zoom that leaves the held view, at four views of world view 5. Europe's
+  // frame at the zoom it opens at is the widest read a region asks. Asia's
+  // frame is the box that crosses the antimeridian, which the read splits in
+  // two. Potsdam at 12 is a city where outlines draw, and Barcelona's centre
+  // at 15 is a dense view. The regions are fixed rather than --region, since
+  // each box belongs to its region.
+  {
+    name: 'grounds in view: Europe\'s frame, zoom 3',
+    url: `${API}/api/experiences/by-region/6737/grounds?bbox=-31.27,32.40,69.07,82.54&zoom=3`,
+  },
+  {
+    name: 'grounds in view: Asia\'s frame across the antimeridian, zoom 3',
+    url: `${API}/api/experiences/by-region/5212/grounds?bbox=25.96,-12.21,-166.04,81.28&zoom=3`,
+  },
+  {
+    name: 'grounds in view: Potsdam, zoom 12',
+    url: `${API}/api/experiences/by-region/6737/grounds?bbox=12.84,52.32,13.28,52.48&zoom=12`,
+  },
+  {
+    name: 'grounds in view: Barcelona\'s centre, zoom 15',
+    url: `${API}/api/experiences/by-region/6737/grounds?bbox=2.143,41.374,2.197,41.406&zoom=15`,
   },
 ].map((target) => ({ ...target, paceMs: BACKEND_PACE_MS }));
 
