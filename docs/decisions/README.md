@@ -340,6 +340,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0251](0251-a-point-only-place-is-in-every-country-its-sources-agree-on-and-a-minority-share-is-held-to-its-sources.md) | A point-only place is in every country its sources agree on, and a minority share is held to its sources | Superseded by [0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md) | 2026-12-09 |
 | [0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md) | A record with ground is placed by its ground alone, and no source's country places, asks about or checks it | Accepted | 2026-12-12 |
 | [0253](0253-a-cast-group-is-found-by-its-works-item.md) | A cast group is found by its work's item | Accepted | 2026-12-13 |
+| [0254](0254-a-place-near-a-border-is-asked-and-its-answer-corrects-ground.md) | A place near a border is asked which side it is on, and its answer corrects ground, never stores a region | Accepted | 2026-12-13 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

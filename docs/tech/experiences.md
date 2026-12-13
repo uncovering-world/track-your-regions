@@ -7762,6 +7762,11 @@ at its Bahraini end, so it stays in Bahrain. The checks `held-by-no-region` (wha
 rule leaves: the open sea and the points between two leaves) and `outline-away-from-its-place`
 (every source's outline that places nothing, shown or not) follow it.
 
+A point within reach of another leaf of a base-layer view is asked which side it is on (§ Review
+Queue, **Which side of a border?**): placement writes the leaves near each point
+(`experience_border_leaves`) as it places it, and a curator's answer moves the point or reports
+the line, never places the place.
+
 On a copy of the development catalogue (2026-11-15) the first placement wrote 7,681 rows (area 4,955
 on 1,645 places, nearest 1,367 on 456, record 1,359 on 453) in 5.3 s and changed the rows of 483
 places, removing none: 202 places are findable in a region they were not, 280 waiting for a curator
@@ -9155,6 +9160,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/parts` | `{ partId, note?, makesWhole? }` — make `partId` a part of the place `:id`, or put back a part a curator kept out (#2118, `partRecordController.ts`). The scope is both places' (`resolveExperienceScope(…, 'place')` on each; 403 unless both). 400 for a place in itself; 404 for a missing place; 409 with nothing written for a part already, a place folded into another, a loop (`code: 'loop'`), a chain over four places (`code: 'too-deep'`, with the `chain` of names, null for a place no reader is offered outside the caller's scope, which the message counts and never names), a first part for a place another place stands merged into (`merged-onto`), and a first part for a place in a kind of its own without `makesWhole` (`makes-whole`). Under both places' locks and the region keys: `setCuratorPartRecord` admitted, or, putting back a part a source names, `withdrawCuratorPartRecord`; one `part_added` or `part_put_back` log row on each place. Answers `PartWordAnswered`: `{ wholeId, partId, act, standing, keptOut, recordId, becameWhole }`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/series-question` | `{ answer: 'series' \| 'not_series' \| 'same_place', members?: number[], sameAs?: number }` (#2126, `seriesAnswers.ts`) — a curator's answer to the series check's open question of the place (§ Review Queue, **One place, or a group of places?**); `members` only with `series`, at most 500, each among the catalogue places the check offered and none a curator kept out of the place (409 otherwise). The scope is every place's (`resolveExperienceScope(…, 'place')`; 403 unless all). 400 for the place among its members; 404 for a missing place; 409 with nothing written for a question answered or no longer open, a place folded into another, a member already a part, a loop (`code: 'loop'`) and a chain over four places (`code: 'too-deep'`, with the `chain` of names). *Series* writes a curator's record in the whole per member and pins the shape `none`, then places the place after the commit; *not_series* writes the answer alone. *same_place* takes `sameAs` (and only it takes it) and folds the higher id into the lower through `mergePlaces`, scoped over both, with the merge's refusals (409, its own words) and the answer written in the merge's transaction with its `merge_id`; 400 for the place itself. Logged as `series_question_answered`, beside the merge's `merged`. Answers `SeriesQuestionAnswered`: `{ experienceId, answer, members, mergeId }`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/series-question/take-back` | `{ answerLogId }`, the `series_question_answered` history row it was offered on (#2126, `seriesAnswers.ts`) — take back the curator's answer to the place's series question: the curator's records its group wrote that still stand are withdrawn, and the pin where it is still the answer's; the question is asked again unless a later word (a part, a pinned shape) answers it. Scope is the place's and every remaining member's (403 unless all); 409 for a question with no answer, a *same_place* answer (undone by its merge's Undo, which asks the question again), or a row that is no longer its answer's act (another place's, or an answer given again since). Logged as `series_question_taken_back`, with a `part_taken_out` per member on both places. Answers `SeriesAnswerTakenBack`: `{ experienceId, withdrawn, shapeRestored }`, with `placementFailed` where the place could not be re-placed, as the answer does. `authenticatedLimiter` |
+| POST | `/api/experiences/:id/border-ask` | `{ answer: 'stands' \| 'moved' \| 'line', regionId, sideRegionId?, latitude?, longitude? }` (#2999, `borderAskAnswers.ts`) — a curator's answer to the border ask of a point place (§ Review Queue, **Which side of a border?**): `regionId` is the leaf the card showed the point in; `sideRegionId` only with `line`, one of the leaves the card offered; the coordinate only with `moved`, not 0°, 0°. Scoped as the coordinate correction is (`correctionScope`; 403). 404 for a missing place; 409 with nothing written for an ask no longer open, a card that showed another leaf, a side not offered or a place folded into another; 400 for a moved point that stands where it stood. `stands` and `line` write the answer alone; `moved` corrects the coordinate (claimed, `location_edited`), writes the leaves near the new point and the answer, then places the place after the commit. Logged as `border_answered`. Answers `BorderAnswered`: `{ experienceId, answer, placementFailed?, placementFailedWorldViews? }`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/parts/replace` | `{ partId, withId, reference, undoes?, note? }` — move the list line `reference` that `partId` holds in the place's list to `withId`, the place it names (#2527, `partLineController.ts`), in the scope of all three places, under their locks: the line's record moves (`movePartLineRecord`), the place it reaches follows it as every part does (`followTheirRecords`) unless it holds a kind of its own, and `partId` leaves the place's parts, kept out by a refused curator record where another source still names it (`keptOut`). With `undoes` (a move's `logId`), the move is that move's Undo: it moves the record back and sets both places' curator words back to what they were before it. 409 where `partId` holds no line or another line than `reference`, `withId` holds one already or may not be a part, or `undoes` is not the line's latest move. One `part_replaced` log row on each of the three places, recording both places' prior words. Answers `PartLineMoved` (`{ wholeId, fromId, toId, reference, keptOut, logId }`; `logId` is the move's row on the whole, for its Undo). `authenticatedLimiter` |
 | POST | `/api/experiences/:id/parts/take-out` | `{ partId, note? }` — take `partId` out of the place's parts (#2118), in the same scope, under the same locks. 409 where it is no part. A part a source names gets a refused curator's record and stays out whatever later runs write (`keptOut`); one only a curator named loses the record. One `part_taken_out` log row on each place with the note. Answers `PartWordAnswered`. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/arrival-kind` | `{ membershipId?, kindId, type?, stays, note? }` — an arrival answered with the kind it belongs in instead, from the arrival's card (#2213, `arrivalKindController.ts`): the Monument to Peter I before St Michael's Castle arrived in Public art as a `sculpture`, and a traveller looks for it under Monuments & memorials, which never read it. One act: under the place's lock, the open arrival is read by the terms its own refusal reads, the place is added to the chosen kind as a curator's add is (`addKindWithin`, shared with `/:id/kinds`: admitted, published, pinned on its admission and type, so that kind's run leaves it there), and, unless the place `stays`, the arrival is refused and pinned as a curator's no to an arrival is (`refuseOnMembership`, the code `curator`), so the arriving kind's runs do not bring it back — one transaction. Where the place stays, the arrival's own publish (`publishUnderLock`) runs after the commit; the add stands whatever it answers, and a refused publish is reported (`arrivalWaits`). Recorded as each half always is — `kind_added` with `fromArrival` (the arriving kind and whether the place stayed), `arrival_refused` with `movedTo` (the chosen kind and type) — so every reader of those rows reads it as before and the rule review (#2069, #2177) lists the moves by the pair of kinds each names. Refused: World Heritage Sites (400), the arriving kind itself (400), a kind the place is in already and a row that is no open arrival (409). The scope is both kinds' sources: the arrival's, as its answer's is, and the chosen kind's, as the add's is. |
@@ -11306,6 +11312,60 @@ whole: the series check asks and a curator answers.
   nothing, since the curator chose the group. Once one is added the section reads "Parts (1)" and
   "Wikidata names 3 more in the catalogue", with the snackbar's Undo. A place the check never asked
   has no row, and so no offer.
+
+**Which side of a border?** (#2999, ADR-0252) — the `border-asks` row, after every other kind: a
+place of shape `point` whose coordinate lies in one leaf of a base-layer world view, which readers
+find somewhere, and within reach of another leaf. A point placed by a line drawn off, or a point
+given off, puts the place in the wrong region, and nothing stored corrects it: the place is
+placed by its point alone (ADR-0252), so the card asks what is wrong.
+
+- **The leaves near a point** (`experience_border_leaves`) are placement's: `refresh_place_shape_regions()`
+  ends by calling `refresh_place_border_leaves()` (`db/init/09-placement.sql`), which writes, in
+  the view the ask reads alone (`border_ask_world_view()`, the oldest base-layer view: a second
+  import of the base layer would otherwise ask "in Nakhchivan, or in Nakhchivan?"), the leaf
+  holding each point and every other leaf within the widest reach
+  (`place_border_leaves_expected()`), measured on the ground against the leaves' pieces, and
+  changes only the rows that differ. A point no leaf holds, or two do, has no rows: the nearest rule
+  and `held-by-no-region` answer it. Measured live, the same reading over the catalogue costs
+  590 ms, too slow for every read of the queue, which is why placement keeps it.
+- **The reach** is `near_border_m()`: 400 m, and 1,400 m where the point is approximate
+  (`pinRoughSql`, the list's whole minute or a point given for several places). The Darresham
+  chapel, on the Iranian bank of the Aras, lies 262 m inside GADM's Nakhchivan, and Drobeta, on the
+  point the list gives Trajan's Bridge too, 258 m inside Serbia: both are asked. Castel
+  Sant'Angelo, 657 m from the Vatican's wall, is not. A leaf of the same country is asked as well:
+  the leaf is the region readers find the place in. On the development catalogue of 2026-12-13
+  the rule asks 492 places, 445 of them within 400 m.
+- **Open** is `borderAskOpenSql` (`borderAskPredicates.ts`), read by the keys phase, the card and
+  the answer alike: not folded, not missing, offered in some region, near another leaf, and no
+  answer that still holds. An answer holds while the place stands on the point it was given on and
+  the leaves near it are as they were (`borderLeavesNowSql`, the rows as one value, which the
+  answer keeps): a moved point or a redrawn line asks again. One card per place, in scope by the
+  offered memberships of the place it is answered under (its site, for a part with no kind of its
+  own, as the coordinate correction is), undated.
+- **The card** (`borderAsks.ts`, `BorderAskCard`) sets what was read, open: its point, with why it
+  is approximate and the places it is given for too; the region it is in; the nearest other
+  region; their border, in metres; each with its country and where it was read. Under it, where
+  readers find the place meanwhile. Then "Is Darresham Chapel in Nakhchivan, or in West
+  Azarbaijan?" with three answers and *Not sure*.
+- **The answer** (`borderAskAnswers.ts`, `POST /api/experiences/:id/border-ask`) runs under the
+  view trees' share lock, the place's and the place it is answered under's locks and the place's
+  region keys, in that order (`db/locks.ts`), and refuses an ask no longer open or a card that
+  showed another leaf (409). No answer stores a region or a country (ADR-0252):
+  - *In Nakhchivan, where its point is* records the answer, and the place is asked again only when
+    its point or the line moves.
+  - *In West Azarbaijan: the border is drawn off* is the line report: the place stays where its
+    point lies, and the answer row names the leaf it is in (`side_region_id`, one the card
+    offered) and the leaf whose line is off (`region_id`). The canon (Epic #587) reads these rows.
+  - *The point is off* moves the point with the coordinate correction's own writes
+    (`correctUnderLock`, `placeCorrectionController.ts`), which claims the coordinate, writes the
+    leaves near the new point again in the same transaction and records the answer there, so the
+    place is not asked again for the point just placed; placement follows after the commit, as
+    after any correction (`placeAfterRelease`). Drobeta, moved 804 m north onto the castrum, is in
+    Mehedinți.
+
+  One history row, `border_answered`, names the answer, the leaf and, for a line, the side; a
+  moved point also writes the correction's `location_edited`. The answers are written by
+  `db/borderAnswerWriter.ts` alone (`experience_border_answers`); the batch answers refuse the kind.
 
 **Pinned answers** (#1369) — every admission pin in the caller's scope, read by
 `GET /api/experiences/review/pins` (`admissionPinController.ts`, `listAdmissionPins`) and shown in
