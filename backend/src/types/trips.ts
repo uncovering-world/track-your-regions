@@ -96,6 +96,15 @@ export const restoreVisitsBodySchema = z.object({
 });
 
 /**
+ * One trip a removal took, given back for its Undo (#2890): the visit it was
+ * under, its date as it was, and for a work's, the venue it was seen at.
+ */
+export const restoreTripBodySchema = dated({
+  visitOf: visitOfBodySchema,
+  venueId: bodyRowIdSchema.nullable().optional().describe('For a work, the venue it was seen at.'),
+});
+
+/**
  * One date for several things the traveller has just ticked, places, works
  * and regions: the offer's answer (#2120, #2653). They are a set: each takes
  * one trip, so one named twice still takes one. A work names the venue it

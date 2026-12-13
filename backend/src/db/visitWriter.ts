@@ -538,15 +538,56 @@ export async function changeTrip(
   return changed.id ? { trip: changed as TripRow & ReferentRow } : undefined;
 }
 
+/** A removed trip with its visit's referent, and on a work's, the venue it was seen at (`venue_id`), for its Undo. */
+export type RemovedTripRow = TripRow & ReferentRow & { venue_id: number | null };
+
 /** Remove one trip; the visit stays. Undefined where the traveller holds no such trip. */
-export async function removeTrip(user: number, trip: number): Promise<(TripRow & ReferentRow) | undefined> {
-  const result = await pool.query<TripRow & ReferentRow>(`
+export async function removeTrip(user: number, trip: number): Promise<RemovedTripRow | undefined> {
+  const result = await pool.query<RemovedTripRow>(`
     DELETE FROM user_visit_trips t
      USING (${ownTripAtWriteSql('$1', '$2', 'ot.id, ov.experience_id, ov.treasure_id, ov.region_id')}) own
      WHERE t.id = own.id
-     RETURNING t.id, t.year, t.month, t.day, t.created_at, own.experience_id, own.treasure_id, own.region_id
+     RETURNING t.id, t.year, t.month, t.day, t.created_at, own.experience_id, own.treasure_id, own.region_id,
+               (SELECT rl.experience_id FROM experience_treasures rl WHERE rl.id = t.at_link_id) AS venue_id
   `, [user, trip]);
   return result.rows[0];
+}
+
+/**
+ * Put back one trip a removal took, with the date it held: its Undo (#2890).
+ * Only under a visit the traveller holds on `visitOf` (`ownVisitsAtWriteSql`),
+ * never ticking: 404 otherwise, so another traveller's visit says nothing. A
+ * work's trip names the venue `venue` again where the venue's list still
+ * shows the work (`seenAtLinkSql`). The date is not held to what stood on its
+ * days, as `restoreVisits` holds none: the trip was written before, and a
+ * removal must not delete what its Undo would refuse. One that no longer fits
+ * comes back with why (`misfit`), as the trips read flags it (ADR-0225
+ * decision 41). A visit holding TRIPS_PER_VISIT already takes no more: 400 in
+ * words.
+ */
+export async function restoreTrip(
+  user: number, visitOf: VisitOf, date: TripDate, venue: number | null,
+): Promise<{ trip: TripRow; misfit: MisfitFacts | null }> {
+  const days = tripDaysOf(date);
+  const link = visitOf.of === 'work' ? seenAtLinkSql('$2', '$9::int') : 'NULL';
+  const result = await pool.query<Omit<TripRow, 'id'> & { found: boolean; id: number | null; misfit: MisfitFacts | null }>(`
+    WITH wanted AS (SELECT '${visitOf.of}'::text AS referent, $2::int AS id),
+    held AS (${ownVisitsAtWriteSql('$1', 'wanted', 'ov.id, ov.experience_id')}),
+    trip AS (
+      INSERT INTO user_visit_trips (visit_id, year, month, day, first_day, last_day, at_link_id)
+      SELECT held.id, $3, $4, $5, $7, $8, ${link}
+        FROM held
+       WHERE (SELECT count(*) FROM user_visit_trips held_trip WHERE held_trip.visit_id = held.id) < $6
+      RETURNING id, visit_id, at_link_id, year, month, day, first_day, last_day, created_at)
+    SELECT EXISTS (SELECT 1 FROM held) AS found, trip.id, trip.year, trip.month, trip.day, trip.created_at,
+           ${misfitFactsSql('held.experience_id', 'trip.at_link_id', 'trip.first_day', 'trip.last_day')} AS misfit
+      FROM (SELECT 1) one LEFT JOIN trip ON true LEFT JOIN held ON held.id = trip.visit_id
+  `, [user, visitOf.id, date.year, date.month, date.day, TRIPS_PER_VISIT, days.first_day, days.last_day,
+     ...(visitOf.of === 'work' ? [venue] : [])]);
+  const { found, misfit, ...row } = result.rows[0];
+  if (!found) throw notFound('Visit record not found');
+  if (row.id === null) throw badRequest(TOO_MANY_TRIPS);
+  return { trip: { ...row, id: row.id }, misfit };
 }
 
 // =============================================================================
