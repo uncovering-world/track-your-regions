@@ -16,7 +16,7 @@ import type {
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
-  SeriesQuestionAnswered, SeriesAnswerTakenBack,
+  SeriesQuestionAnswered, SeriesAnswerTakenBack, BorderAnswered,
 } from './client.generated';
 import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
@@ -30,6 +30,7 @@ import {
   getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
   type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
   postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
+  postExperiencesByIdBorderAsk, type BorderAnswerBody,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
@@ -71,6 +72,7 @@ export type {
   PlaceStanding, PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
   SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
+  BorderAsk, BorderAnswerBody, BorderAnswered,
 } from './client.generated';
 
 /**
@@ -756,4 +758,12 @@ export async function settlePlaceIdentifier(
 /** A place's standing periods for the curate dialog's Dates section (#2649). */
 export async function fetchExperienceStanding(experienceId: number): Promise<PlaceStanding> {
   return getExperiencesByIdStanding(experienceId);
+}
+
+/**
+ * Answer which side of a border a point place near one is on (#2999): where
+ * its point is, its point moved, or the border reported as drawn off there.
+ */
+export async function answerBorderAsk(experienceId: number, body: BorderAnswerBody): Promise<BorderAnswered> {
+  return postExperiencesByIdBorderAsk(experienceId, body);
 }

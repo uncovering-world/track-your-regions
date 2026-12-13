@@ -4814,43 +4814,6 @@ export interface AssignExperienceBody {
   note?: string;
 }
 
-export type HandPlacementAnswerBodyAnswer = typeof HandPlacementAnswerBodyAnswer[keyof typeof HandPlacementAnswerBodyAnswer];
-
-
-export const HandPlacementAnswerBodyAnswer = {
-  keep: 'keep',
-  move: 'move',
-  leave_out: 'leave_out',
-} as const;
-
-export interface HandPlacementAnswerBody {
-  /**
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId: number;
-  answer: HandPlacementAnswerBodyAnswer;
-  /**
-     * The region offered, for `move` only.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  toRegionId?: number;
-}
-
-/**
- * A hand placement answered.
- */
-export interface HandPlacementAnswered {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** Where readers find the record in the asked view after the answer: the region kept or moved to; on Leave out, the asked region where its own ground still puts it there, else null. */
-  regionId: number | null;
-}
-
 export type EditExperienceBodyCommemoratesItem = {
   /**
      * @maxLength 16
@@ -5145,6 +5108,7 @@ export const CurationLogEntryAction = {
   admission_changed: 'admission_changed',
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
+  border_answered: 'border_answered',
 } as const;
 
 /**
@@ -5483,6 +5447,7 @@ export const ReviewQueueItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-asks': 'border-asks',
 } as const;
 
 /**
@@ -7249,6 +7214,90 @@ export interface SeriesQuestion {
 }
 
 /**
+ * Why the point is approximate, which widens its reach by 1,000 m: given to the whole minute, or given for several places. Null for a point given finer.
+ */
+export type BorderAskApproximate = typeof BorderAskApproximate[keyof typeof BorderAskApproximate] | null;
+
+
+export const BorderAskApproximate = {
+  'whole-minute': 'whole-minute',
+  shared: 'shared',
+} as const;
+
+/**
+ * The source whose record gives the place this point, whose next run would move a point no curator claimed; null where a curator claimed it.
+ */
+export type BorderAskPointSource = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * The leaf the point lies in.
+ */
+export type BorderAskLeaf = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  name: string;
+  /**
+     * The leaf's country under the neutral point of view; null where the point of view names none.
+     * @nullable
+     */
+  country: string | null;
+  /** The world view the leaf is read from, the base layer's. */
+  layer: string;
+} | null;
+
+export type BorderAskNearItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  name: string;
+  /**
+     * The leaf's country under the neutral point of view; null where the point of view names none.
+     * @nullable
+     */
+  country: string | null;
+  /** The world view the leaf is read from, the base layer's. */
+  layer: string;
+  /**
+     * From the point to the leaf, in whole metres.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  metres: number;
+};
+
+/**
+ * A point place near another leaf of the base-layer world view, asked which side it is on (#2999).
+ */
+export interface BorderAsk {
+  latitude: number;
+  longitude: number;
+  /** Why the point is approximate, which widens its reach by 1,000 m: given to the whole minute, or given for several places. Null for a point given finer. */
+  approximate: BorderAskApproximate;
+  /** The other places standing on the same point, where it is one given for several: Drobeta's and Trajan's Bridge's. */
+  sharedWith: string[];
+  /** The source whose record gives the place this point, whose next run would move a point no curator claimed; null where a curator claimed it. */
+  pointSource: BorderAskPointSource;
+  /** How near another leaf the point may lie before it is asked: 400 m, or 1,400 m for an approximate point. */
+  reachM: number;
+  /** The leaf the point lies in. */
+  leaf: BorderAskLeaf;
+  /** Every other leaf within reach, nearest first. */
+  near: BorderAskNearItem[];
+}
+
+/**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
 export interface CardCrowding {
@@ -7510,6 +7559,8 @@ export interface ReviewQueueItem {
   hand_placement?: HandPlacement | null;
   /** `series-questions` items only (#2126): one card per place asked. */
   series_question?: SeriesQuestion | null;
+  /** `border-asks` items only (#2999): one card per place asked which side of a border it is on. */
+  border_ask?: BorderAsk | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -7538,6 +7589,7 @@ export const QueueKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-asks': 'border-asks',
 } as const;
 
 /**
@@ -7590,6 +7642,7 @@ export const QueueFacetsKindItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-asks': 'border-asks',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -7725,6 +7778,8 @@ export interface ReviewQueue {
   handPlacements: ReviewQueueItem[];
   /** Places the series check asks about: one place, or a group of places (#2126). */
   seriesQuestions: ReviewQueueItem[];
+  /** Point places near another leaf of the base-layer world view, asked which side they are on (#2999). */
+  borderAsks: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -7852,6 +7907,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
+  'border-asks': 'border-asks',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -12468,6 +12524,108 @@ export type SeasonChangeBody = {
      */
   regionId?: number;
 };
+
+export type HandPlacementAnswerBodyAnswer = typeof HandPlacementAnswerBodyAnswer[keyof typeof HandPlacementAnswerBodyAnswer];
+
+
+export const HandPlacementAnswerBodyAnswer = {
+  keep: 'keep',
+  move: 'move',
+  leave_out: 'leave_out',
+} as const;
+
+export interface HandPlacementAnswerBody {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId: number;
+  answer: HandPlacementAnswerBodyAnswer;
+  /**
+     * The region offered, for `move` only.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  toRegionId?: number;
+}
+
+/**
+ * A hand placement answered.
+ */
+export interface HandPlacementAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Where readers find the record in the asked view after the answer: the region kept or moved to; on Leave out, the asked region where its own ground still puts it there, else null. */
+  regionId: number | null;
+}
+
+export type BorderAnswerBodyAnswer = typeof BorderAnswerBodyAnswer[keyof typeof BorderAnswerBodyAnswer];
+
+
+export const BorderAnswerBodyAnswer = {
+  stands: 'stands',
+  moved: 'moved',
+  line: 'line',
+} as const;
+
+export interface BorderAnswerBody {
+  /**
+     * The leaf the card showed the point in.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId: number;
+  answer: BorderAnswerBodyAnswer;
+  /**
+     * For `line` only: the leaf the place is in, one the card offered.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  sideRegionId?: number;
+  /**
+     * For `moved` only: where the place stands.
+     * @minimum -90
+     * @maximum 90
+     */
+  latitude?: number;
+  /**
+     * For `moved` only: where the place stands.
+     * @minimum -180
+     * @maximum 180
+     */
+  longitude?: number;
+}
+
+export type BorderAnsweredAnswer = typeof BorderAnsweredAnswer[keyof typeof BorderAnsweredAnswer];
+
+
+export const BorderAnsweredAnswer = {
+  stands: 'stands',
+  moved: 'moved',
+  line: 'line',
+} as const;
+
+/**
+ * A border ask answered: the place stands where its point is, its point was moved, or the line is reported as drawn off. No answer places the place in a region.
+ */
+export interface BorderAnswered {
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  answer: BorderAnsweredAnswer;
+}
 
 /**
  * One place found by name.
@@ -17132,46 +17290,6 @@ return apiFetch<RegionMembershipResult>(getPostExperiencesByIdAssignUrl(id),
 
 
 
-export const getPostExperiencesByIdHandPlacementsUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/hand-placements`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view
- */
-export const postExperiencesByIdHandPlacements = async (id: number,
-    handPlacementAnswerBody: HandPlacementAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HandPlacementAnswered> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<HandPlacementAnswered>(getPostExperiencesByIdHandPlacementsUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(handPlacementAnswerBody)
-  }
-);}
-
-
-
 export const getPatchExperiencesByIdEditUrl = (id: number,) => {
 
 
@@ -19967,6 +20085,86 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdSeasonsUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(seasonChangeBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdHandPlacementsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/hand-placements`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view
+ */
+export const postExperiencesByIdHandPlacements = async (id: number,
+    handPlacementAnswerBody: HandPlacementAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HandPlacementAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<HandPlacementAnswered>(getPostExperiencesByIdHandPlacementsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(handPlacementAnswerBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdBorderAskUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/border-ask`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer which side of a border a point place near one is on: where its point is, its point moved, or the line drawn off
+ */
+export const postExperiencesByIdBorderAsk = async (id: number,
+    borderAnswerBody: BorderAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<BorderAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<BorderAnswered>(getPostExperiencesByIdBorderAskUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(borderAnswerBody)
   }
 );}
 
