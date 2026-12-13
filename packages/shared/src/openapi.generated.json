@@ -3377,6 +3377,56 @@
         }
       }
     },
+    "/api/users/me/visited-regions/by-world-view/{worldViewId}/sides": {
+      "get": {
+        "operationId": "getUsersMeVisitedRegionsByWorldViewByWorldViewIdSides",
+        "summary": "List the caller's places whose ground lies on two or more regions of one world view, with those regions and whether a side is said",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "worldViewId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceSides"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users/me/visited-regions/moved": {
       "get": {
         "operationId": "getUsersMeVisitedRegionsMoved",
@@ -3724,6 +3774,66 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ExperienceVisitUnmarked"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me/visited-experiences/{experienceId}/side": {
+      "post": {
+        "operationId": "postUsersMeVisitedExperiencesByExperienceIdSide",
+        "summary": "Say which side of a visited place in two or more regions the caller was on: a tick on that region, refused for a region the place does not lie in",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experienceId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceSideBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionVisitMarked"
                 }
               }
             }
@@ -41285,6 +41395,80 @@
           "none"
         ],
         "description": "What the place is on the ground (ADR-0218): a point a traveller goes to, an area a traveller is inside, a line a traveller is on, or none, a record met at its parts (the Struve Geodetic Arc)."
+      },
+      "PlaceSideBody": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647,
+            "description": "One of the regions the place lies on."
+          }
+        },
+        "required": [
+          "regionId"
+        ]
+      },
+      "PlaceSides": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "experienceId": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "name": {
+              "type": "string"
+            },
+            "askedOn": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "description": "The smallest regions of the view that hold all of its sides, whose rows ask which side: Europe for the Øresund Bridge in the Administrative view. Empty where the view has no region above all of them."
+            },
+            "sides": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "ticked": {
+                    "type": "boolean",
+                    "description": "A region tick of the reader's own stands on it or on a region under it: this side is said."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "ticked"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The regions of the view its ground lies on, the lowest of each branch, in name order: Hovedstaden and Skåne."
+            }
+          },
+          "required": [
+            "experienceId",
+            "name",
+            "askedOn",
+            "sides"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The places the reader ticked whose ground lies on two or more regions of one world view, each with the regions it lies on (ADR-0219 decision 5). The answer to \"which side\" is a region tick of its own, so a side is said by any tick that holds it, and both sides by two ticks. Read from the reader's ticks, never stored."
       },
       "PlaceStanding": {
         "type": "object",

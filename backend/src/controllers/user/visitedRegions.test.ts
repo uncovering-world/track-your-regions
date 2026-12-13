@@ -149,3 +149,13 @@ describe('taking a region visited mark away', () => {
     expect(mockedRemoved).not.toHaveBeenCalled();
   });
 });
+
+describe('which side of a place in two regions the traveller was on (#2892)', () => {
+  const SIDES = routeAt(userRoutes, '/me/visited-regions/by-world-view/:worldViewId/sides', 'get');
+  const SIDE = routeAt(userRoutes, '/me/visited-experiences/:experienceId/side', 'post');
+
+  it('name the world view or the region they read, so a hidden world view answers 404 before any of it is read', () => {
+    expect(SIDES.scope?.({ params: { worldViewId: 5 }, query: undefined, body: undefined })).toEqual({ worldViewId: 5 });
+    expect(SIDE.scope?.({ params: { experienceId: 40698 }, query: undefined, body: { regionId: 7313 } })).toEqual({ regionId: 7313 });
+  });
+});

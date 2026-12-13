@@ -19,6 +19,7 @@ import {
   MovedRegionVisits,
   PlacesMarked,
   PlacesUnmarked,
+  PlaceSides,
   RegionVisitMarked,
   RegionVisitStates,
   RegionVisitUnmarked,
@@ -36,6 +37,7 @@ import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import {
   regionIdParamSchema,
   movedRegionVisitAnswerBodySchema,
+  placeSideBodySchema,
   worldViewIdParamSchema,
   experienceIdParamSchema,
   treasureIdParamSchema,
@@ -51,7 +53,9 @@ import { getMyAccount } from '../controllers/user/myAccount.js';
 import { getMyPreferences, setMyPreferences } from '../controllers/user/myPreferences.js';
 import {
   answerMovedRegionVisit,
+  answerPlaceSide,
   getMovedRegionVisits,
+  getPlaceSides,
   getRegionVisitStates,
   markRegionVisited,
   unmarkRegionVisited,
@@ -118,6 +122,15 @@ export const userRoutes = [
     handler: getRegionVisitStates,
   }),
   defineRoute({
+    ...OWN, method: 'get', path: '/me/visited-regions/by-world-view/:worldViewId/sides',
+    summary: 'List the caller\'s places whose ground lies on two or more regions of one world view, with those regions and whether a side is said',
+    params: worldViewIdParamSchema,
+    // Read from the same ground as the visited state, ticks in other views included: a hidden view is named to an admin only.
+    scope: ({ params }) => ({ worldViewId: params.worldViewId }),
+    response: PlaceSides,
+    handler: getPlaceSides,
+  }),
+  defineRoute({
     ...OWN, method: 'get', path: '/me/visited-regions/moved',
     summary: 'List the caller\'s region ticks that an edit of a world view moved and asks about, with the regions offered',
     response: MovedRegionVisits,
@@ -166,6 +179,16 @@ export const userRoutes = [
     body: markVisitedBodySchema,
     response: ExperienceVisitMarked,
     handler: markVisited,
+  }),
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/visited-experiences/:experienceId/side',
+    summary: 'Say which side of a visited place in two or more regions the caller was on: a tick on that region, refused for a region the place does not lie in',
+    params: experienceIdParamSchema,
+    body: placeSideBodySchema,
+    // Whether a region is a side reads its view's placement: a hidden view's region answers 404, as the read does.
+    scope: ({ body }) => ({ regionId: body.regionId }),
+    response: RegionVisitMarked,
+    handler: answerPlaceSide,
   }),
   defineRoute({
     ...OWN, method: 'delete', path: '/me/visited-experiences/:experienceId',

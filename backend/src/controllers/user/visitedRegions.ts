@@ -10,17 +10,18 @@
 
 import type { z } from 'zod/v4';
 import type {
-  MovedRegionVisitAnswered, MovedRegionVisits, RegionVisitMarked, RegionVisitStates, RegionVisitUnmarked, Ticked,
-  VisitedRegion,
+  MovedRegionVisitAnswered, MovedRegionVisits, PlaceSides, RegionVisitMarked, RegionVisitStates, RegionVisitUnmarked,
+  Ticked, VisitedRegion,
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
-import { movedTicks, regionVisitStates } from '../../db/regionVisits.js';
+import { movedTicks, placeSideOf, placeSides, regionVisitStates } from '../../db/regionVisits.js';
 import type { UserVisitsRow } from '../../db/schema.generated.js';
 import { tickedJsonSql } from '../../db/visits.js';
 import { answerMovedTick, removedVisitsOf, removeVisits, tickRegion } from '../../db/visitWriter.js';
 import { badRequest, failure, notFound } from '../../middleware/errorHandler.js';
 import type {
-  movedRegionVisitAnswerBodySchema, regionIdParamSchema, visitedRegionBodySchema, worldViewIdParamSchema,
+  experienceIdParamSchema, movedRegionVisitAnswerBodySchema, placeSideBodySchema, regionIdParamSchema,
+  visitedRegionBodySchema, worldViewIdParamSchema,
 } from '../../types/index.js';
 
 /**
@@ -74,9 +75,14 @@ export async function markRegionVisited(
     caller: Express.User;
   },
 ): Promise<RegionVisitMarked> {
+  return tickRegionAnswer(caller, regionId, body.notes || null);
+}
+
+/** The tick of `markRegionVisited`, and of a place's side, with its answer. */
+async function tickRegionAnswer(caller: Express.User, regionId: number, notes: string | null): Promise<RegionVisitMarked> {
   let written: Awaited<ReturnType<typeof tickRegion>>;
   try {
-    written = await tickRegion(caller.id, regionId, body.notes || null);
+    written = await tickRegion(caller.id, regionId, notes);
   } catch (error) {
     console.error('Error marking region as visited:', error);
     throw failure('Failed to mark region as visited', 500);
@@ -96,6 +102,43 @@ export async function markRegionVisited(
     ...visitedRegionOf({ region_id: regionId, marked_at: written.marked_at, notes: written.notes }),
     ticked: ticked ? [ticked] : [],
   };
+}
+
+/**
+ * The caller's places whose ground lies on two or more regions of one world
+ * view, each with its sides and whether one is said (ADR-0219 decision 5):
+ * "Øresund Bridge: Hovedstaden or Skåne?" on Europe's row and on the
+ * bridge's card. Read for the caller alone (`placeSides`).
+ */
+export async function getPlaceSides(
+  { params: { worldViewId }, caller }: { params: z.output<typeof worldViewIdParamSchema>; caller: Express.User },
+): Promise<PlaceSides> {
+  const rows = await placeSides(caller.id, worldViewId);
+  return rows.map(row => ({ experienceId: row.place_id, name: row.name, askedOn: row.asked_on, sides: row.sides }));
+}
+
+/** Why a side is refused: a region the place does not lie on, answered as 409 so the traveller reads it. */
+export const NOT_A_SIDE = 'This place does not lie in that region. Pick one of the regions shown.';
+
+/**
+ * The caller's answer to which side of the place `experienceId` they were on:
+ * a region tick of its own on the region named, as `markRegionVisited`
+ * makes, answered the same way. Only a region the place's ground lies on is
+ * taken (`placeSideOf`), so the Øresund Bridge takes Hovedstaden or Skåne and
+ * refuses Sjælland with 409, having written nothing. 404 where the caller has
+ * no visit on the place, whoever else has one.
+ */
+export async function answerPlaceSide(
+  { params: { experienceId }, body: { regionId }, caller }: {
+    params: z.output<typeof experienceIdParamSchema>;
+    body: z.output<typeof placeSideBodySchema>;
+    caller: Express.User;
+  },
+): Promise<RegionVisitMarked> {
+  const side = await placeSideOf(caller.id, experienceId, regionId);
+  if (side === 'no visit') throw notFound('No visit on this place');
+  if (side === 'not a side') throw failure(NOT_A_SIDE, 409);
+  return tickRegionAnswer(caller, regionId, null);
 }
 
 /**
