@@ -109,6 +109,21 @@ describe('orchestrateSync changeset recording', () => {
     expect(recorded.filter((c) => c.changeType === 'filtered').map((c) => c.externalId)).toEqual(['Q9870117']);
   });
 
+  it('names an object once where the rule refused it as a row and that refusal stood (#2688)', async () => {
+    // A chapel the rule refused before for the same reason, which an admitted basilica also holds.
+    const chapel = { externalId: 'Q9870119', name: 'A chapel', why: why('not-this-kind', { class: 'Q108325' }) };
+    const held = { externalId: 'Q9870119', name: 'A chapel', why: why('inside-a-venue', { container: 'Q9870118' }) };
+    vi.mocked(markRefused).mockResolvedValueOnce([{ id: 7, externalId: 'Q9870119', name: 'A chapel', stood: true }]);
+    const config = makeConfig({
+      fetchItems: vi.fn().mockResolvedValue({ items: [{ id: '1', name: 'Item 1' }], fetchedCount: 1, filtered: [chapel], refusedContents: [held] }),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0] as { externalId: string; changeType: string }[];
+    expect(recorded.filter((c) => c.changeType === 'filtered')).toEqual([]);
+  });
+
   it('counts unchanged rows separately from updated ones', async () => {
     const config = makeConfig({
       processItem: vi.fn()
