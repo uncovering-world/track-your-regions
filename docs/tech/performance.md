@@ -1322,6 +1322,39 @@ cut it no longer runs on any outline. The grounds read pays the cut for the few 
 inside the snapped box asks nothing. `perf:local` and `perf:api` on the development stack measure
 the card page and the read after the merge.
 
+### The grounds read in the probe — 2026-12-13
+
+`npm run perf:api` times the read of a region's outlines and lines in view,
+`GET /api/experiences/by-region/:regionId/grounds?bbox&zoom` (ADR-0241, #2793), at four views.
+The map asks it on each pan or zoom that leaves the held view.
+
+| Row | Region | Zoom | Why this view |
+|---|---|---:|---|
+| Europe's frame | Europe (6737) | 3 | the zoom the region opens at: the widest read a region asks |
+| Asia's frame | Asia (5212) | 3 | its box (`25.96,…,-166.04,…`) crosses the antimeridian, so the read splits it in two; Europe's does not cross it |
+| Potsdam | Europe (6737) | 12 | a city where outlines draw |
+| Barcelona's centre | Europe (6737) | 15 | a dense view |
+
+These rows name their regions of world view 5, rather than taking `--region`, since each box
+belongs to its region. Against another database their ids answer 404 and the rows report
+failures, whatever the flags. The function-level readings of the subsection above are where the
+read started. The probe's own rows on the development stack are its baseline from here on.
+
+**The first readings** (development stack at 1ac3dab94, after `VACUUM (ANALYZE)`, on an idle box,
+30 runs, the probe of cd2892a22, whose targets are this branch's). Bytes are the answer as
+sent, compressed with Brotli:
+
+| Row | Bytes | p50 | p95 | max |
+|---|---:|---:|---:|---:|
+| Europe's frame, z3 | 8,768 | 65 ms | 70 ms | 80 ms |
+| Asia's frame across the antimeridian, z3 | 16,240 | 173 ms | 177 ms | 179 ms |
+| Potsdam, z12 | 3,988 | 45 ms | 47 ms | 53 ms |
+| Barcelona's centre, z15 | 4,275 | 47 ms | 48 ms | 49 ms |
+
+Asia's frame is the slowest grounds read: about 2.7 times Europe's for about 1.9 times the bytes.
+The same run read the region's experiences at 254 ms and 292 ms (p50 and p95) and Europe's markers
+at 102 ms and 108 ms. No budget names the grounds read.
+
 ### Search — 2026-12-10
 
 `GET /api/experiences/search` is the search box's read: a visitor sends it on every query typed.
