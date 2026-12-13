@@ -214,6 +214,17 @@ export function outsideArgumentsFor(caller, url) {
 }
 
 /**
+ * How long a part waits before its outside runs: past `authenticatedLimiter`'s
+ * one-minute window (`middleware/rateLimiter.ts`, sixty a minute per address),
+ * so they start on a bucket the part's earlier runs did not spend. The
+ * geocode reads sit behind it, and a probe with an invalid sign-in that
+ * meets a spent bucket answers 429 where the check asks for 401 or 403
+ * (#2993). Every window an earlier request opened has closed a minute after
+ * it, so the wait holds however full the traveller's paced run left it.
+ */
+export const OUTSIDE_WAIT_MS = 61_000;
+
+/**
  * Checks left out, and why. `unsupported_method` expects 405 for a method a
  * path does not declare; Express answers 404, as every route here always has,
  * and a 405 with its Allow header is a behaviour to decide on its own.
@@ -388,7 +399,9 @@ async function runPart(plan, { url, accounts, scratch }) {
     scratch,
   }));
   if (plan.outside) {
-    // The routes that call a service outside the stack, read once each with fixed values.
+    // The routes that call a service outside the stack, read once each with fixed values, on a limiter window of their own.
+    console.log(`\nWaiting ${OUTSIDE_WAIT_MS / 1000} s for authenticatedLimiter's window before the outside runs`);
+    await new Promise((resolve) => { setTimeout(resolve, OUTSIDE_WAIT_MS); });
     for (const caller of [...new Set(Object.values(OUTSIDE).map((route) => route.caller))]) {
       failed.push(runSchemathesis({
         label: `${caller}: the routes that call a service outside the stack, once each`,
