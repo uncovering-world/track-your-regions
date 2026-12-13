@@ -15,9 +15,9 @@ import type { DumpFile } from '../catalog.js';
  * reads the cut, gzip and checksum included, from a copy, and everything after
  * it is the real build: both passes, the compact entities, the labels, the
  * derived tables and the swap. Every entity of the cut is kept, so the build
- * spools no term; its summary counts as kept the 77 ids its scope holds, the
- * classes and countries the four name among them, of the 16 items the cut
- * holds.
+ * spools no term; its summary counts as kept every id its scope holds: the
+ * classes, countries and significant events the four name, beside the items
+ * the cut holds.
  */
 
 const CUT = join(import.meta.dirname, '..', 'cuts', 'wikidata', 'wikidata-20261207-all.json.gz');

@@ -15,6 +15,10 @@
  *   the card links a maker's name to their English Wikipedia article, and
  *   Gian Lorenzo Bernini, St. Peter's Square's architect, has no coordinate
  *   either (#2712);
+ * - the events a seed names as significant (P793): the St. Francis Dam names
+ *   the St. Francis Dam disaster, an item with no coordinate whose own line
+ *   says it is a dam failure, and the place's end is read off that class id
+ *   (`subset/standing.ts` `eventWordOf`, #2691);
  * - every item whose containment chain (P276, P361, P195) reaches an item with
  *   a coordinate, with every item on the way: the Dendera zodiac lies in Room
  *   325, which is part of the Louvre Palace, and neither the zodiac nor the
@@ -45,6 +49,13 @@ export const SUBJECT_PROPERTIES = [180, 547] as const;
  * `SUBJECT_PROPERTIES`, which says whether a copy keeps a depicted item.
  */
 export const MAKER_PROPERTIES = [170, 84] as const;
+/**
+ * The property naming a seed's significant events, brought in the same way,
+ * one way and one hop: an event item says by its class whether the place
+ * failed or was destroyed (#2691). The words themselves (a destruction, a
+ * demolition) are classes, kept already.
+ */
+export const EVENT_PROPERTIES = [793] as const;
 /** The properties a containment chain follows: location, part of, collection. */
 export const CHAIN_PROPERTIES = [276, 361, 195] as const;
 /** How far a chain is followed before it is given up as never reaching a coordinate. */
@@ -60,12 +71,12 @@ export const CHAIN_DEPTH = 8;
 export const SCOPE_RULES = JSON.stringify({
   coordinate: COORDINATE, subclassOf: SUBCLASS_OF, instanceOf: INSTANCE_OF,
   place: PLACE_PROPERTIES, chain: CHAIN_PROPERTIES, chainDepth: CHAIN_DEPTH, subject: SUBJECT_PROPERTIES,
-  maker: MAKER_PROPERTIES,
+  maker: MAKER_PROPERTIES, event: EVENT_PROPERTIES,
 });
 
 const PLACE_TAG = new Map<number, number>(PLACE_PROPERTIES.map((property, index) => [property, index]));
 const CHAIN_TAGS = new Set<number>(CHAIN_PROPERTIES.map(property => PLACE_TAG.get(property)!));
-const SUBJECT = new Set<number>([...SUBJECT_PROPERTIES, ...MAKER_PROPERTIES]);
+const SUBJECT = new Set<number>([...SUBJECT_PROPERTIES, ...MAKER_PROPERTIES, ...EVENT_PROPERTIES]);
 
 export interface ScopeCounts {
   items: number;
@@ -73,7 +84,7 @@ export interface ScopeCounts {
   coordinates: number;
   classes: number;
   seeds: number;
-  /** Items kept as a seed's class, its place, part or collection, or what it depicts or commemorates. */
+  /** Items kept as a seed's class, its place, part or collection, or a value of `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES` or `EVENT_PROPERTIES`. */
   seedNeighbours: number;
   /** Items kept because they name a seed through a place, part or collection property. */
   namingSeeds: number;
@@ -104,7 +115,7 @@ export interface ScopeFacts {
   sizes: Uint32Array;
   coordinates: Uint32Array;
   classes: Uint32Array;
-  /** Items a seed names as its class, through a place property, or as what it depicts or commemorates. */
+  /** Items a seed names as its class, through a place property, or through `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES` or `EVENT_PROPERTIES`. */
   neighbours: Uint32Array;
   /** From, to, place tag; in threes. */
   edges: Uint32Array;
