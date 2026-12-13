@@ -687,6 +687,18 @@ The case that made the lane: the World Heritage run's deferred-withdrawal pairin
 
 **Running it.** `npm run test:db` runs the lane inside the isolated test stack, against `track_regions_test` by default — `TEST_DB_NAME` names another database in that stack, and `scripts/test-stack.sh` refuses the golden one while the guard below refuses any name that does not say `test` — and only there: `TEST_REPORT_LOCAL=1` is refused for it, because on the host `db/index.ts` defaults to the dev catalogue. `TEST_REPORT_KEEP_ENV=1` keeps the stack up between runs while a spec is being written. The lane **fails rather than skips** without a database: `backend/src/testSupport/dbLane.globalSetup.ts` asks the server `SELECT current_database()` and throws unless the answer matches `TEST_DB_NAME_PATTERN` (`backend/src/db/testDbName.ts`, the same guard the e2e seed applies), and `dbLane.db.test.ts` is one permanent spec, so a green run always executed something. The unit lane never selects these files, which is how `npm test` stays a command a laptop without Docker can run. In CI the lane is a step of the E2E job, the one job with a database (`docs/tech/gates.md`).
 
+### Questions to an outside service
+
+A spec of a source's transport replaces `fetch`, and its mock says what its author believed the service does. It holds the retry and refusal rules, which no live service shows on demand: a 429 with `Retry-After`, a redirect, an answer with no `query`, a timeout. It cannot say that the request lacks a parameter, that a host now redirects, or that the answer changed shape. On 2026-10-01 Archaeology run 145 failed because the site matrix was asked without `format=json`, while its spec, whose mock answered JSON to any question, was green (#1199).
+
+So a new question a source run asks an outside service arrives with its **live case**, in `backend/src/services/sync/sourceQuestions.live.test.ts`, and a question whose parameters change keeps its case asking what the run asks. A live case:
+- asks the question once, through the run's own sender, with the smallest input that answers (one item, one title, one category);
+- reads the answer with the run's own reader, never a parser of the spec's;
+- asserts on a real place, such as Cologne Cathedral, World Heritage site 292;
+- goes through `askLive` (`backend/src/testSupport/liveQuestion.ts`), which tells *could not ask* from *not what the reader expects*.
+
+The lane runs by hand and weekly and is never a gate (`docs/tech/gates.md` § The live questions). The unit config excludes the `*.live.test.ts` files.
+
 ### How NOT to split
 
 - Don't create a file for a single 10-line function.

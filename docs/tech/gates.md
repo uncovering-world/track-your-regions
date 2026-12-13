@@ -1223,6 +1223,31 @@ build on every migration a change adds, and prints what differed before the re-a
 file being re-applied after it (`db/migrations/README.md`); the migrations alone are held to a
 fresh build at the end of the move.
 
+## The live questions
+
+`npm run test:live` asks each distinct question a source run asks an outside service, once, for real, and reads the answer through the run's own reader (#1200). It covers:
+- the Wikidata Query Service and Wikidata's `wbgetentities`;
+- Commons' `extmetadata`;
+- Wikipedia's site matrix, `pageprops` on two language editions, categories, the category walk and article leads;
+- UNESCO's `whc001` export;
+- QLever and Overpass.
+
+The cases are in `backend/src/services/sync/sourceQuestions.live.test.ts`, and `backend/vitest.live.config.ts` runs them with the robots check on, as a run has it. `docs/tech/development-guide.md` § Questions to an outside service says what a case is.
+
+**It is not a gate, and the map does not name it.** Its answer is the services', not the change's. A service having a bad afternoon must not hold a merge, and no file of a pull request decides whether Wikipedia still answers a question as the reader expects. It runs:
+- by hand, before or after a change to how a run asks;
+- weekly, Tuesdays at 05:41 UTC, from `.github/workflows/live-questions.yml`, which also runs from the Actions tab.
+
+That workflow is its own file and not a job of `ci.yml`, whose every job is a job of the map (`scripts/ci-failsafe.test.mjs`). It holds `contents: read` and writes nothing to GitHub.
+
+A run's step summary lists each question with its service and one of four results:
+- **asked**: the reader read what the case expects;
+- **could not ask**: the last request the case sent was turned away, with a 429, a 5xx or no answer at all, once the reader stopped retrying (a case waits two minutes at most). The case is skipped, since that says nothing about the question. This is read off the requests the case sent, not off the reader's words, so an answer a reader retries because it cannot read it still fails;
+- **not what the reader expects**: the case fails, naming the service and the question. This is what the lane exists to find;
+- **not asked**: the case needed an answer an earlier case did not get.
+
+A red run is the signal, and it fails no merge.
+
 ## What the map does not reach
 
 - **The calendar.** Trivy, `npm audit` and `pip-audit` answer from vulnerability
