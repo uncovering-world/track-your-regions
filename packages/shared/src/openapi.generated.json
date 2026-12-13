@@ -7206,7 +7206,8 @@
                 "season_changed",
                 "admission_changed",
                 "series_question_answered",
-                "series_question_taken_back"
+                "series_question_taken_back",
+                "border_answered"
               ]
             }
           },
@@ -7386,7 +7387,8 @@
                 "season_changed",
                 "admission_changed",
                 "series_question_answered",
-                "series_question_taken_back"
+                "series_question_taken_back",
+                "border_answered"
               ]
             }
           },
@@ -13973,66 +13975,6 @@
         }
       }
     },
-    "/api/experiences/{id}/hand-placements": {
-      "post": {
-        "operationId": "postExperiencesByIdHandPlacements",
-        "summary": "Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HandPlacementAnswerBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HandPlacementAnswered"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/{id}/edit": {
       "patch": {
         "operationId": "patchExperiencesByIdEdit",
@@ -18975,6 +18917,126 @@
         }
       }
     },
+    "/api/experiences/{id}/hand-placements": {
+      "post": {
+        "operationId": "postExperiencesByIdHandPlacements",
+        "summary": "Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandPlacementAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HandPlacementAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/border-ask": {
+      "post": {
+        "operationId": "postExperiencesByIdBorderAsk",
+        "summary": "Answer which side of a border a point place near one is on: where its point is, its point moved, or the line drawn off",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BorderAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BorderAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/geocode/search": {
       "get": {
         "operationId": "getGeocodeSearch",
@@ -22182,6 +22244,240 @@
         ],
         "additionalProperties": false,
         "description": "Group suggestions for a batch of regions, and what they cost, summed over every request the batch made."
+      },
+      "BorderAnswerBody": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647,
+            "description": "The leaf the card showed the point in."
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "stands",
+              "moved",
+              "line"
+            ]
+          },
+          "sideRegionId": {
+            "description": "For `line` only: the leaf the place is in, one the card offered.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "latitude": {
+            "description": "For `moved` only: where the place stands.",
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "description": "For `moved` only: where the place stands.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "regionId",
+          "answer"
+        ]
+      },
+      "BorderAnswered": {
+        "type": "object",
+        "properties": {
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          },
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "stands",
+              "moved",
+              "line"
+            ]
+          }
+        },
+        "required": [
+          "experienceId",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "description": "A border ask answered: the place stands where its point is, its point was moved, or the line is reported as drawn off. No answer places the place in a region."
+      },
+      "BorderAsk": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "approximate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "whole-minute",
+                  "shared"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the point is approximate, which widens its reach by 1,000 m: given to the whole minute, or given for several places. Null for a point given finer."
+          },
+          "sharedWith": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The other places standing on the same point, where it is one given for several: Drobeta's and Trajan's Bridge's."
+          },
+          "pointSource": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The source whose record gives the place this point, whose next run would move a point no curator claimed; null where a curator claimed it."
+          },
+          "reachM": {
+            "type": "number",
+            "description": "How near another leaf the point may lie before it is asked: 400 m, or 1,400 m for an approximate point."
+          },
+          "leaf": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "regionId": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "description": "The leaf's country under the neutral point of view; null where the point of view names none.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "layer": {
+                    "type": "string",
+                    "description": "The world view the leaf is read from, the base layer's."
+                  }
+                },
+                "required": [
+                  "regionId",
+                  "name",
+                  "country",
+                  "layer"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The leaf the point lies in."
+          },
+          "near": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "regionId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "country": {
+                  "description": "The leaf's country under the neutral point of view; null where the point of view names none.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "layer": {
+                  "type": "string",
+                  "description": "The world view the leaf is read from, the base layer's."
+                },
+                "metres": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "From the point to the leaf, in whole metres."
+                }
+              },
+              "required": [
+                "regionId",
+                "name",
+                "country",
+                "layer",
+                "metres"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Every other leaf within reach, nearest first."
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "approximate",
+          "sharedWith",
+          "pointSource",
+          "reachM",
+          "leaf",
+          "near"
+        ],
+        "additionalProperties": false,
+        "description": "A point place near another leaf of the base-layer world view, asked which side it is on (#2999)."
       },
       "BorderPath": {
         "type": "object",
@@ -26241,7 +26537,8 @@
               "season_changed",
               "admission_changed",
               "series_question_answered",
-              "series_question_taken_back"
+              "series_question_taken_back",
+              "border_answered"
             ]
           },
           "region_id": {
@@ -26525,7 +26822,8 @@
               "season_changed",
               "admission_changed",
               "series_question_answered",
-              "series_question_taken_back"
+              "series_question_taken_back",
+              "border_answered"
             ]
           },
           "created_at": {
@@ -43252,6 +43550,7 @@
                     "time-proposals",
                     "hand-placements",
                     "series-questions",
+                    "border-asks",
                     "arrival",
                     "held",
                     "contents"
@@ -43470,7 +43769,8 @@
           "held-periods",
           "time-proposals",
           "hand-placements",
-          "series-questions"
+          "series-questions",
+          "border-asks"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -46135,7 +46435,8 @@
                     "held-periods",
                     "time-proposals",
                     "hand-placements",
-                    "series-questions"
+                    "series-questions",
+                    "border-asks"
                   ]
                 },
                 "id": {
@@ -46555,6 +46856,13 @@
             },
             "description": "Places the series check asks about: one place, or a group of places (#2126)."
           },
+          "borderAsks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Point places near another leaf of the base-layer world view, asked which side they are on (#2999)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -46736,6 +47044,7 @@
           "timeProposals",
           "handPlacements",
           "seriesQuestions",
+          "borderAsks",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -46830,7 +47139,8 @@
               "held-periods",
               "time-proposals",
               "hand-placements",
-              "series-questions"
+              "series-questions",
+              "border-asks"
             ]
           },
           "membership_id": {
@@ -47541,6 +47851,17 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/SeriesQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "border_ask": {
+            "description": "`border-asks` items only (#2999): one card per place asked which side of a border it is on.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BorderAsk"
               },
               {
                 "type": "null"

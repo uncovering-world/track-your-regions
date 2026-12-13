@@ -80,6 +80,7 @@ import { heldPeriodsKeysSql } from './heldPeriodPredicates.js';
 import { handPlacementScopeSql, handPlacementsKeysSql } from './handPlacements.js';
 import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { seriesQuestionsKeysSql } from './seriesQuestionPredicates.js';
+import { borderAsksKeysSql } from './borderAskPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 
 /**
@@ -101,13 +102,15 @@ import { placeViewSourcesSql } from '../../db/sourceViews.js';
  * until a curator says yes. Then a hand placement an edit of a world view
  * moved (#2652): readers find the place where the edit put it meanwhile. Last,
  * whether a place is one place or a group of places (#2126): readers see it as
- * one place with one pin until a curator answers.
+ * one place with one pin until a curator answers. Last of all, a point near a
+ * border (#2999): readers find it where its point lies meanwhile, which is
+ * right for most of them.
  */
 export const KIND_RANK: Record<QueueKind, number> = {
   conflict: 1, sources: 2, waiting: 3, withdrawn: 4, refused: 5, missing: 6, 'component-items': 7,
   'merge-proposals': 8, 'pin-question': 9, 'visit-question': 10, 'approximate-points': 11, 'approximate-unhinted': 12,
   'find-sites': 13, 'held-periods': 14, 'time-proposals': 15, 'hand-placements': 16,
-  'series-questions': 17,
+  'series-questions': 17, 'border-asks': 18,
 };
 
 // The words a `kind` chip may carry, and the only ones, are `QUEUE_KINDS` and
@@ -986,6 +989,7 @@ export function scopedQuestionsSql(
     UNION ALL${timeProposalsKeysSql(KIND_RANK['time-proposals'], membershipScopeFilter)}
     UNION ALL${handPlacementsKeysSql(KIND_RANK['hand-placements'], handPlacementScopeSql(isAdmin))}
     UNION ALL${seriesQuestionsKeysSql(KIND_RANK['series-questions'], membershipScopeFilter)}
+    UNION ALL${borderAsksKeysSql(KIND_RANK['border-asks'], membershipScopeFilter)}
   )
 , searched AS (
     SELECT k.kind, k.rank, k.id, k.name, k.source_ids, k.run_id, k.asked_at, k.subs

@@ -26,6 +26,7 @@ import {
   PLACE_ENDINGS, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
+import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { instantSchema } from './instants.js';
 
 const REASON_CODE = 'Why the curator acted, kept in the log entry the act writes.';
@@ -148,6 +149,28 @@ export const handPlacementAnswerBodySchema = z.object({
   message: 'A region is named for a move, and only for a move',
   path: ['toRegionId'],
 });
+
+/**
+ * A curator's answer to the border ask (#2999): the place stands where its
+ * point is (`stands`), its point is off and stands at the coordinate given
+ * (`moved`), or the line is drawn off here and the place is in the leaf
+ * named (`line`, the line report). `regionId` is the leaf the card showed the
+ * point in. No answer stores a region the place is placed in (ADR-0252).
+ */
+export const borderAnswerBodySchema = z.object({
+  regionId: bodyRowIdSchema.describe('The leaf the card showed the point in.'),
+  answer: z.enum(CHECK_VALUES.experience_border_answers.answer),
+  sideRegionId: bodyRowIdSchema.optional().describe('For `line` only: the leaf the place is in, one the card offered.'),
+  latitude: z.number().min(-90).max(90).optional().describe('For `moved` only: where the place stands.'),
+  longitude: z.number().min(-180).max(180).optional().describe('For `moved` only: where the place stands.'),
+}).refine((body) => (body.answer === 'line') === (body.sideRegionId !== undefined), {
+  message: 'A leaf is named for a line drawn off, and only for one',
+  path: ['sideRegionId'],
+}).refine((body) => (body.answer === 'moved') === (body.latitude !== undefined && body.longitude !== undefined)
+  && (body.latitude === undefined) === (body.longitude === undefined), {
+  message: 'A coordinate is given for a point that is off, and only for one',
+  path: ['latitude'],
+}).refine(offNullIsland, NULL_ISLAND_REFUSAL);
 
 /**
  * A curator takes a published place out of one of its kinds from the place's
