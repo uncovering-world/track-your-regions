@@ -8891,7 +8891,8 @@ caller has no visit on, out of its answer:
 | `POST /visited-experiences/:experienceId/trips` | adds a trip, ticking the place where it was not; a visit takes at most 365 this way (`TRIPS_PER_VISIT`) |
 | `GET /viewed-treasures/:treasureId/trips`, `GET /visited-regions/:regionId/trips` | a work's or a region's trips, as a place's |
 | `POST /viewed-treasures/:treasureId/trips`, `POST /visited-regions/:regionId/trips` | adds a trip under the caller's visit on the work or the region, 404 where they hold none (it ticks nothing); a work's names the venue (`experienceId`, `workTripBodySchema`) |
-| `PATCH /trips/:tripId`, `DELETE /trips/:tripId` | changes a trip's date; removes a trip, answering it for an Undo that adds it again; the visit stays |
+| `PATCH /trips/:tripId`, `DELETE /trips/:tripId` | changes a trip's date; removes a trip, answering it, and on a work's the venue it was seen at (`venueId`), for its Undo; the visit stays |
+| `POST /trips/restore` | a removed trip's Undo (#2890): puts the trip back with the date it held under the caller's visit on its referent (`ownVisitsAtWriteSql`), a work's at the venue its removal named where the venue's list still shows the work (`seenAtLinkSql`); never ticks, 404 where the caller holds no such visit; not held to what stood on its days, and answered flagged (`doesNotFit`) where it no longer fits; a visit holding 365 trips takes no more (`TRIPS_PER_VISIT`). Like `POST /visits/restore`, it takes the date from the request on the client's word that a removal took it: the database keeps no record of a removed trip to check it against, so a client can write a date the rule at entry refuses under a visit it holds, and that trip is its own and read flagged |
 | `POST /visits/restore` | puts back visits an untick removed, each with its trips, in one transaction; at most 1,000 visits and 10,000 trips (`RESTORE_LIMITS`), any of them on one visit |
 | `POST /trips` | adds one trip with one date under each of several of the caller's visits (`visits`, each a `VisitOf`, a work with its `venueId`), one named twice taking one; a referent unticked meanwhile, or whose visit holds 365 trips, is left out of the answer and never ticked (`ownVisitsAtWriteSql`) |
 | `PUT /trips` | gives several of the caller's trips new dates in one statement, each trip named once or the request answers 400; another traveller's trip, or one removed meanwhile, is left out of the answer (`ownTripAtWriteSql`), and so is a trip named with a `from` that no longer holds that date, compared on the row being written, so a date changed in another tab meanwhile stays |
@@ -8953,8 +8954,9 @@ demolished in 1505. No visit can be recorded before 1900." (`markVisited`, `refu
 all* leaves such a place out (`tickPlaces`), a work seen there ticks the work and not its venue
 (`tickWork`), and a "No longer here" row reads its `tickable` from
 the same rule (`noLongerSection.ts`). The rule is not a trigger: a merge's copy of a folded visit's
-trips (`foldVisits`) and an untick's Undo (`restoreVisits`) carry the trips as they were, so a
-curator's act or a traveller's Undo never fails on a date written earlier. A trip whose place's
+trips (`foldVisits`), an untick's Undo (`restoreVisits`) and a removed trip's Undo (`restoreTrip`,
+#2890) carry the trips as they were, so a curator's act or a traveller's Undo never fails on a date
+written earlier. A trip whose place's
 dates changed after it was written is kept, and the trips read flags it (`doesNotFit`, the same
 facts worded by `noLongerFitsWords`): a 1970 trip to Nelson's Pillar written before its end was
 read says "Nelson's Pillar was destroyed on 8 March 1966. Change the date or remove this trip." A
@@ -8968,7 +8970,7 @@ so nothing of one place reaches the next a card steps to), shown while the place
 not remembered"); a date changed in its own line (`TripDateEditor`: a year, then a month and a day,
 *Any month* and *Any day* leaving them out, *I don't remember* saving no date); *Add a trip* opening
 quick choices (Today, Yesterday, This month, A year…, Pick a date, I don't remember); a removed trip
-answered, once the removal is written, by "The March 2022 trip is removed · Undo", which adds it again,
+answered, once the removal is written, by "The March 2022 trip is removed · Undo", which puts it back as it was (`restore` from `useTrips`, never a new date the rule would refuse), a work's at the venue its removal named and a 1970 trip to Nelson's Pillar flagged again,
 and forgotten, with any date being changed, when the place is unticked. A date's line and the choices close once their write is done,
 and a removed trip's Undo goes once the trip is back, so a write that fails loses neither, and the section says "Your trips were not changed. Try again." until the next write starts (`failed` from `useTrips`), or, for a date refused because the place did not stand then, the server's sentence as it stands (`refusedDate` in `dateOffer.ts`, which re-derives nothing). A trip the read flags carries its `doesNotFit` sentence under its date. The line under a tick asks again with the refusal's sentence in place of its question, and takes back the year it carried and the date it followed, each where nothing since replaced it, so the refused year is carried to no later place while a tick made meanwhile keeps what it made (`failedOn` in `offerRuntime.ts`). A year refused for the dates it guessed as today asks about them again with the refusal's sentence (`answerGuessedDates`). An untick
 whose answer removed a trip leaves "Visit removed, with its 2 trips · Undo" at the top of the list it
