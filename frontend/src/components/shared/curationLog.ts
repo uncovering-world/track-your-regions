@@ -34,6 +34,7 @@ import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
+import { formatCoordinates } from '../../utils/coordinateParser';
 import { dayWords } from './DayChoice';
 import { madeWords } from './periodWords';
 import type { MadeDate } from '../../api/experiences';
@@ -151,6 +152,9 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // from that answer, green like the other take-backs: it is asked again.
   series_question_answered: { label: 'One place or a group answered', color: BLUE },
   series_question_taken_back: { label: 'Answer taken back', color: GREEN },
+  // Which side of a border a place near one is on (#2999): where its point is,
+  // its point moved, or the border reported as drawn off.
+  border_answered: { label: 'Border answered', color: BLUE },
   closure_changed: { label: 'Closure changed', color: BLUE },
   season_changed: { label: 'Season changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
@@ -604,6 +608,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   time_proposal_answered: d => formatTimeProposalAnswered(d),
   series_question_answered: d => formatSeriesAnswered(d),
   series_question_taken_back: d => formatSeriesTakenBack(d),
+  border_answered: d => formatBorderAnswered(d),
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   kept_out: d => formatKeptOut(d),
@@ -814,6 +819,26 @@ function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   if (d.answer !== 'series') return null;
   const members = namesIn(d.members);
   return members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+}
+
+/**
+ * "In Borski, where its point is"; "The point was off: moved to 44.6250°N,
+ * 22.6667°E"; "The border is drawn off: it is in West Azarbaijan, not
+ * Nakhchivan" (#2999).
+ */
+function formatBorderAnswered(d: Record<string, unknown>): string | null {
+  const region = typeof d.regionName === 'string' ? d.regionName : null;
+  if (d.answer === 'stands') return region ? `In ${region}, where its point is` : 'Where its point is';
+  if (d.answer === 'line') {
+    const side = typeof d.sideRegionName === 'string' ? d.sideRegionName : null;
+    if (!side) return 'The border is drawn off';
+    return region ? `The border is drawn off: it is in ${side}, not ${region}` : `The border is drawn off: it is in ${side}`;
+  }
+  if (d.answer !== 'moved') return null;
+  const to = (d.location as { new?: { lat?: unknown; lon?: unknown } } | undefined)?.new;
+  return to && typeof to.lat === 'number' && typeof to.lon === 'number'
+    ? `The point was off: moved to ${formatCoordinates(to.lat, to.lon)}`
+    : 'The point was off: moved';
 }
 
 const SERIES_ANSWER_WORDS: Record<string, string> = { series: 'A group of places', not_series: 'One place' };

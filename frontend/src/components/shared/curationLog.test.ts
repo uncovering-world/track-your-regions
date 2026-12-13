@@ -651,6 +651,21 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
   });
 });
 
+describe('a curator\'s answer to the border ask (#2999)', () => {
+  it('says which side, the border reported, or where the point moved', () => {
+    expect(formatLogDetails(entry('border_answered', { placeId: 39585, answer: 'stands', regionId: 1, regionName: 'Borski' })))
+      .toBe('In Borski, where its point is');
+    expect(formatLogDetails(entry('border_answered', {
+      placeId: 37657, answer: 'line', regionId: 1, regionName: 'Nakhchivan', sideRegionId: 2, sideRegionName: 'West Azarbaijan',
+    }))).toBe('The border is drawn off: it is in West Azarbaijan, not Nakhchivan');
+    expect(formatLogDetails(entry('border_answered', {
+      placeId: 39585, answer: 'moved', regionId: 1, regionName: 'Borski',
+      location: { old: { lon: 22.6666667, lat: 44.6166667 }, new: { lon: 22.6667, lat: 44.625 } },
+    }))).toBe('The point was off: moved to 44.6250°N, 22.6667°E');
+    expect(formatLogDetails(entry('border_answered', { answer: 'nonsense' }))).toBeNull();
+  });
+});
+
 describe("a site's curator's answer on where a find comes from (#2242)", () => {
   it('names the find and the answer, and a no that takes a link back', () => {
     expect(formatLogDetails(entry('find_site_answered', {

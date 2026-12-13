@@ -140,6 +140,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'a group of places?',
     swatch: KIND_COLOR['series-questions'],
   },
+  {
+    key: 'border-asks',
+    label: 'Near a border: which side is it on?',
+    short: 'which side of the border?',
+    swatch: KIND_COLOR['border-asks'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */
