@@ -235,6 +235,13 @@
    "adr": "ADR-0054"
   },
   {
+   "trigger": "trg_regions_tile_version_attributes",
+   "table": "regions",
+   "function": "bump_region_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
    "trigger": "crowding_follows_place_change",
    "table": "experiences",
    "function": "crowding_follows_place",
@@ -725,7 +732,7 @@
    "table": "experience_regions",
    "writer": "refresh_place_regions",
    "reader": "db/readerPredicates.ts",
-   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place, keeping the name of the region it was made on and the change that moved it (db/regionWriter.ts), and a curator's answer about it, which empties both, is written by handPlacements.ts"
+   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place, keeping the name of the region it was made on and the change that moved it, and a region's closing asks where each manual row on it goes, keeping it there meanwhile (db/regionWriter.ts), and a curator's answer about it, which empties both, is written by handPlacements.ts"
   },
   {
    "table": "experience_shape_regions",

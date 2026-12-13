@@ -186,14 +186,14 @@ COMMENT ON TABLE attributions IS 'A base-layer leaf region''s country under a po
 -- Falls, placed by its point, Zambia, and a country GADM files under two continents (Turkey) once.
 -- Old Baku's Maiden Tower, in GADM's Caspian Sea, reads no country, for several holders (#2938). A
 -- point of view that states no row for a leaf reads nothing there, and a region that is no longer a
--- leaf (a region was moved under it) reads nothing of its own. The caller names the point of
--- view; neutralPovSql (db/placeRegionNames.ts) is the default every reader passes.
+-- leaf (a region was moved under it), or one closed (#2891), reads nothing of its own. The caller
+-- names the point of view; neutralPovSql (db/placeRegionNames.ts) is the default every reader passes.
 CREATE OR REPLACE FUNCTION place_countries(p_places integer[], p_pov smallint)
 RETURNS TABLE (experience_id integer, country_id smallint, no_country_basis text)
 LANGUAGE sql STABLE AS $$
   SELECT DISTINCT er.experience_id, a.country_id, a.no_country_basis::text
     FROM experience_regions er
-    JOIN regions leaf ON leaf.id = er.region_id AND leaf.is_leaf
+    JOIN regions leaf ON leaf.id = er.region_id AND leaf.is_leaf AND NOT leaf.ended
     JOIN attributions a ON a.region_id = leaf.id AND a.pov_id = p_pov
    WHERE er.experience_id = ANY (p_places)
 $$;
