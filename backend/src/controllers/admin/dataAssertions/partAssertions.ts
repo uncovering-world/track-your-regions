@@ -10,7 +10,7 @@ import {
   MEMBERSHIPS, membershipAdmittedSql, partRecordSql, placeOfferedSql,
 } from '../../../db/membership.js';
 import {
-  hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql, shownByPartsSql,
+  hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql,
 } from '../../../db/readerPredicates.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -213,11 +213,9 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
  * part and record triggers on every write of what the default reads
  * (`default_shape()`, `db/init/08-ground.sql`), so a row here is a writer that
  * went around them: a serial World Heritage site that is not `none`, a square
- * that is not an area. An area is not shaped again as parts come, so one whose
- * parts now lie more than a kilometre apart is listed too: it may be `none`,
- * and a curator's pinned shape is what will settle it. The reverse, a record
- * of shape `none` whose parts came within a walk, keeps its shape and is not
- * listed. A place left with no point to take back stands on its own line or
+ * that is not an area, a whole of points whose parts lie over a kilometre apart
+ * that is not `none` (ADR-0255: the shape follows what the place holds, never
+ * what it held). A place left with no point to take back stands on its own line or
  * outline (`unlocated_shape()`), as the trigger settles it; one that holds
  * neither is `none` and is listed as well, and a curator gives it a point or a
  * part. Only a place some kind offers, or a part of one, is read: a place every
@@ -232,7 +230,7 @@ const wholeShapeDrift: CatalogueAssertion = {
   meaning:
     'A serial World Heritage site is "none", a street a "line", and a square or a place with an outline over 1 ha '
     + 'an "area". '
-    + 'A place whose parts lie within a walk is an "area", and is listed once they lie over a kilometre apart. '
+    + 'A place with parts is a "line" on its own line, else an "area" while they lie within a walk, "none" past a kilometre. '
     + 'Any other row means a writer went around the database\'s rule, so tell the admin who runs it.',
   sql: `SELECT e.id, e.name, e.shape, expected.by_default AS expected
           FROM experiences e
@@ -242,17 +240,14 @@ const wholeShapeDrift: CatalogueAssertion = {
                   e.shape_pinned_by IS NULL AND here.point IS NULL AS unlocated) d
          CROSS JOIN LATERAL (
            SELECT CASE WHEN d.unlocated AND d.settled <> 'none' AND unlocated_shape(d.settled, e.boundary, e.path) <> 'none'
-                       THEN unlocated_shape(d.settled, e.boundary, e.path) ELSE d.settled END AS by_default,
-                  NOT ${shownByPartsSql('e')} AND e.shape_pinned_by IS NULL
-                    AND EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
-                    AND default_shape(e.id, e.boundary, e.path, here.point, 'point', false) = 'none' AS spread) expected
+                       THEN unlocated_shape(d.settled, e.boundary, e.path) ELSE d.settled END AS by_default) expected
          WHERE e.merged_into_id IS NULL
            AND ${placeOrPartOfferedSql('e')}
-           AND (e.shape IS DISTINCT FROM expected.by_default OR expected.spread)
+           AND e.shape IS DISTINCT FROM expected.by_default
          ORDER BY e.id`,
   describe: (row: AssertionRow) =>
     `${text(row, 'name')} (#${count(row, 'id')}) is ${text(row, 'shape')}, `
-    + `and its parts, kinds and outline make it ${row.expected === row.shape ? 'none' : text(row, 'expected')}`,
+    + `and its parts, kinds and outline make it ${text(row, 'expected')}`,
 };
 
 /**

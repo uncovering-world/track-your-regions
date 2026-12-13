@@ -321,7 +321,7 @@ export async function takeBackSeriesAnswer(
     const withdrawn = row.answer === 'series'
       ? await withdrawMembers(client, placeId, locks, members, caller, regions)
       : [];
-    // The parts go first: a place with parts keeps the none it holds (`default_shape()`).
+    // The parts go first, so the unpinned place is shaped by what it still holds (`default_shape()`).
     if (row.pin_is_answer) await unpinShape(client, place);
     await reopenSeriesQuestion(client, place);
     // A part or a pinned shape left standing answers the question, which the queue then does not ask.
