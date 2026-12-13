@@ -372,6 +372,10 @@ export const Experience = z.strictObject({
   kind_priority: z.number().int().describe("The kind's display order, which the list orders by."),
   kinds: placeKinds,
   location_count: z.number().int(),
+  stood_at: z.strictObject({ longitude: z.number(), latitude: z.number() }).optional().describe(
+    'Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it'
+    + ' stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.',
+  ),
   cast_group: CastGroup,
   has_parts: z.boolean().describe(
     'A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one,'

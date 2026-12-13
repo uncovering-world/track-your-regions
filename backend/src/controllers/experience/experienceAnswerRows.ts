@@ -114,6 +114,8 @@ export interface ExperienceListRow extends PlacePosition {
   in_danger: boolean;
   danger_since: number | null;
   location_count: number;
+  /** As of a past year, where a place that moved since stood then (`stoodAtOnDaysSql`, #2893); null otherwise. */
+  stood_at?: { longitude: number; latitude: number } | null;
   /** A work cast more than once, a whole of its casts, seen at any one (ADR-0232 decision 4). */
   cast_group: boolean;
   /** A whole shown by its parts (#2120). */
@@ -154,6 +156,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     kind_priority: row.kind_priority,
     kinds: kindsOf(row.kinds),
     location_count: row.location_count,
+    ...(row.stood_at ? { stood_at: row.stood_at } : {}),
     cast_group: row.cast_group,
     has_parts: row.has_parts,
     leaf_count: row.leaf_count,

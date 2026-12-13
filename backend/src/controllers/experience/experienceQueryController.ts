@@ -21,6 +21,7 @@ import {
   readerRegionMembershipSql,
   yearDaysSql,
 } from '../../db/readerPredicates.js';
+import { placementsOnDaysSql } from '../../db/pastPositions.js';
 import { readerPositionSql } from '../../db/placePins.js';
 import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
@@ -578,6 +579,8 @@ export async function readRegionCounts(
 ): Promise<RegionExperienceCounts> {
   const params: number[] = parentRegionId ? [worldViewId, parentRegionId] : [worldViewId];
   const days = year === undefined ? undefined : yearDaysSql(`$${params.length + 1}`);
+  // As of a past year, a place that moved is counted where it stood then (#2893).
+  const levelSql = `SELECT id FROM regions WHERE world_view_id = $1 AND ${parentRegionId ? 'parent_region_id = $2' : 'parent_region_id IS NULL'}`;
   // Get counts broken down by kind for regions at the requested level.
   // Rejected and lost are both excluded: these counts say how much there is to
   // go and see in a region, and neither is. A `lost` object someone already
@@ -597,7 +600,7 @@ export async function readRegionCounts(
       m.kind_id,
       ${countedMembershipsSql('m')} as count
     FROM regions r
-    JOIN experience_regions er ON r.id = er.region_id
+    JOIN ${days ? placementsOnDaysSql(levelSql, '$1', days) : 'experience_regions'} er ON r.id = er.region_id
     JOIN experiences e ON er.experience_id = e.id
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
     LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id = r.id
