@@ -52,6 +52,7 @@ the policy page is the authority.
 | SMTP provider | per deployment | not chosen | — |
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
+| IPHAN GeoServer (geoserver.iphan.gov.br) | none yet: the adoption slice #3023 reads its listings paged, a few requests, under ADR-0101's threshold | yes, by its terms (ADR-0256) | #3023 |
 
 **The live lane's traffic** (#1200). Once a week, and by hand, `npm run test:live` asks each question a source run asks:
 - the services: the Wikidata Query Service, the Action API of Wikidata, Commons and English and Turkish Wikipedia, `data.unesco.org`, QLever and Overpass;
@@ -342,6 +343,19 @@ by `services/sync/unescoApi.ts`, #2075).
 - *Complies* under ADR-0148: the run rests on the licence, and the maintainer's decision on #2000 is
   that it continues. Its source record is `docs/sources/global/unesco-world-heritage-list.md`.
   Descriptions are credited (ADR-0149).
+
+**IPHAN's GeoServer** (`geoserver.iphan.gov.br/geoserver/wfs`, Brazil's protected assets,
+ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil.
+- *Planned:* the layer `SICG:Bem_Protecao`, read as GeoJSON, paged, one request at a time, under
+  the run's User-Agent with the `bot` marker and the robots check.
+- *Rules:*
+  - the service's capabilities state no access constraint and no fee;
+  - IPHAN is a federal autarquia, so Decreto 8.777/2016 makes its published open data free to reuse,
+    "permissão irrestrita de reuso" (art. 3 IV), crediting the source (art. 2 III);
+  - no rate is stated.
+- *robots.txt* is none (404).
+- *Complies:* yes, on the terms read on 2026-12-13. The source record is
+  `docs/sources/heritage/br-iphan-sicg.md`.
 
 **Jev** (`api.typesafe.ai/v1/systemone`, `services/jev/jevClient.ts`, keyed).
 - *Sent:* catalogue data — names, countries, kinds, each source's values, a picture's file name and

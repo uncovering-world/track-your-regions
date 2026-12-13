@@ -548,6 +548,15 @@ directory is the next candidate, then a curator's list.
 holds the addresses and collection areas of some 6,300 museums for the annual statistics; no
 open dataset of it was found. Berlin's *Museumsportal* is § 7.3.
 
+**National heritage registers — one connector shape (ADR-0256).** A heritage register adopted
+for a kind is a source of its regional tier: its protection is the cut, a row finds its place by
+the register's Wikidata property or arrives at the gate, and its movable goods and the
+archaeological sites it does not say are open stay out. Adopting one is its record under
+`docs/sources/heritage/` and a configuration, not a connector. The first chosen outside Europe is
+Brazil's IPHAN register (`br-iphan-sicg`, 2026-12-13): 4,053 listed immovables, of which at least
+1,181 are not on Wikidata as listed. The runner-up, Mexico's archaeological zones open to the public
+(`mx-sic-zonas-arqueologicas`), has 195 rows.
+
 ### 7.2 Museum associations and umbrella institutions
 
 A national committee of ICOM, a museums association (Deutscher Museumsbund, the Estonian
