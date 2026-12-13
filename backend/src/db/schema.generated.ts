@@ -292,6 +292,26 @@ export interface EnwikiStructureBuildsRow {
   swapped_at: Date;
 }
 
+/** The table `experience_border_answers`. */
+export interface ExperienceBorderAnswersRow {
+  experience_id: number;
+  answer: string;
+  location: string;
+  leaves: unknown;
+  region_id: number | null;
+  side_region_id: number | null;
+  answered_by: number | null;
+  answered_at: Date;
+}
+
+/** The table `experience_border_leaves`. */
+export interface ExperienceBorderLeavesRow {
+  experience_id: number;
+  region_id: number;
+  metres: number;
+  holds: boolean;
+}
+
 /** The table `experience_component_item_proposals`. */
 export interface ExperienceComponentItemProposalsRow {
   id: number;
@@ -1966,6 +1986,8 @@ export const RELATION_SCHEMAS = {
   enwiki_page_items: "workbench",
   enwiki_pages: "workbench",
   enwiki_structure_builds: "workbench",
+  experience_border_answers: "public",
+  experience_border_leaves: "public",
   experience_component_item_proposals: "public",
   experience_component_item_suggestions: "public",
   experience_conflict_decisions: "public",
@@ -2177,6 +2199,9 @@ export const COLUMN_WIDTHS = {
   },
   email_verification_tokens: {
     token_hash: 255,
+  },
+  experience_border_answers: {
+    answer: 6,
   },
   experience_component_item_proposals: {
     wikidata_item: 20,
@@ -2572,6 +2597,9 @@ export const CHECK_VALUES = {
     mode: ["stream", "local"],
     status: ["queued", "running", "success", "failed", "cancelled"],
   },
+  experience_border_answers: {
+    answer: ["stands", "moved", "line"],
+  },
   experience_component_item_proposals: {
     answer: ["accepted", "refused"],
     basis: ["part_of", "near", "numbered", "toponym"],
@@ -2580,7 +2608,7 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "border_answered"],
     actor: ["curator", "catalogue"],
     reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
   },

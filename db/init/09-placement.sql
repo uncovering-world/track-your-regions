@@ -536,10 +536,11 @@ BEGIN
     RETURNING 1
   )
   SELECT count(*)::integer INTO written FROM (SELECT 1 FROM removed UNION ALL SELECT 1 FROM put) AS w;
-  RETURN written;
+  -- the leaves near each point, which the border ask reads, under the same keys (#2999)
+  RETURN written + refresh_place_border_leaves(places, world_view);
 END;
 $$;
-COMMENT ON FUNCTION refresh_place_shape_regions(integer[], integer) IS 'Rewrites the experience_shape_regions rows of these places (NULL: every place) in one world view, as place_shape_regions_expected() makes them, under their region keys (ADR-0207). Called by placement before refresh_place_regions().';
+COMMENT ON FUNCTION refresh_place_shape_regions(integer[], integer) IS 'Rewrites the experience_shape_regions rows of these places (NULL: every place) in one world view, as place_shape_regions_expected() makes them, and in the world view the border ask reads their experience_border_leaves rows, under their region keys (ADR-0207, #2999). Called by placement before refresh_place_regions().';
 
 -- Class (c): the rows the wholes `wholes` are expected to hold in whole_leaves (ADR-0206); NULL names
 -- every whole. The walk down is place_ancestors()'s mirror, with the same path guard and depth. A leaf
@@ -724,3 +725,161 @@ CREATE TRIGGER trg_place_regions_record_delete
   REFERENCING OLD TABLE AS old_records
   FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_old_records();
 
+
+-- The border ask (#2999, ADR-0252): a point within a few hundred metres of another leaf of the
+-- base-layer world view may stand on the wrong side of a line, because its point or the provider's
+-- line is off, and a curator is asked which side it is on. Its answers store no region and no
+-- country: the place stays where its point lies, its point is corrected, or the line is reported to
+-- the canon. The Darresham chapel on the Iranian bank of the Aras lies 262 m inside GADM's
+-- Nakhchivan, and Drobeta's castrum, given by the list on a whole minute shared with Trajan's
+-- Bridge, 258 m inside Serbia; Castel Sant'Angelo, 657 m from the Vatican's wall, is not asked.
+
+-- Class (c): how near another leaf a point may lie before it is asked: the line's doubt, 400 m, the
+-- deepest GADM's line has been found to misfile a place (the Darresham church, 375 m inside its
+-- Nakhchivan), plus 1,000 m where the point is approximate, a whole-minute cell of about 1.8 by 1.5 km
+-- or one point given for several places (pinRoughSql, backend/src/db/placePins.ts, gives why). The
+-- reference model's near_border_m(). A line known to be off is the canon's to fix, never a wider
+-- reach. Declared here alone: placement keeps the leaves within the widest reach, and the ask reads
+-- the reach of each point.
+CREATE OR REPLACE FUNCTION near_border_m(approximate varchar DEFAULT NULL) RETURNS double precision
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT (400 + CASE WHEN approximate IS NULL THEN 0 ELSE 1000 END)::double precision $$;
+COMMENT ON FUNCTION near_border_m(varchar) IS 'How near another leaf a point may lie before a curator is asked which side it is on: 400 m, plus 1,000 m where the point is approximate (the reason, as pinRoughSql gives it), #2999.';
+
+-- Class (c): the world view the border ask reads, the oldest base-layer view (source_type base_layer
+-- or base_layer_done, the view a place's country is read in); NULL where there is none. An admin may
+-- import the base layer again beside it, at another depth, and two views' leaves near one point would
+-- be two answers to one question ("in Nakhchivan, or in Nakhchivan?"), so one view is asked, and the
+-- oldest stays the one asked until it is deleted. Declared here alone: placement writes the leaves of
+-- this view only, and a curator's moved point refreshes them in it (borderAnswerWriter.ts).
+CREATE OR REPLACE FUNCTION border_ask_world_view() RETURNS integer
+LANGUAGE sql STABLE AS $$
+  SELECT min(w.id) FROM world_views w WHERE w.source_type IN ('base_layer', 'base_layer_done')
+$$;
+COMMENT ON FUNCTION border_ask_world_view() IS 'The world view the border ask reads: the oldest base-layer view, NULL where there is none (#2999).';
+
+-- The leaves near each point place of the world view the border ask reads (#2999): the leaf its coordinate lies
+-- in (holds, at 0 m) and every other leaf of the view within near_border_m('approximate') of it, with
+-- the distance in whole metres, for a place whose coordinate lies in one leaf and that has such a
+-- neighbour. Derived by placement, which reads the geometry, so the review queue reads no distance:
+-- the Darresham chapel holds Nakhchivan at 0 m and West Azarbaijan at 262 m. No reader takes a
+-- region from it: a place is in the regions its ground places it in (experience_shape_regions).
+CREATE TABLE IF NOT EXISTS experience_border_leaves (
+    experience_id integer NOT NULL
+        CONSTRAINT experience_border_leaves_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    region_id integer NOT NULL
+        CONSTRAINT experience_border_leaves_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
+    metres integer NOT NULL CONSTRAINT experience_border_leaves_metres_check CHECK (metres >= 0),
+    holds boolean NOT NULL,
+    CONSTRAINT experience_border_leaves_pkey PRIMARY KEY (experience_id, region_id),
+    CONSTRAINT experience_border_leaves_holds_check CHECK (NOT holds OR metres = 0)
+);
+COMMENT ON TABLE experience_border_leaves IS 'The leaves of the world view the border ask reads (border_ask_world_view()) near a point place: the one its coordinate lies in (holds) and each other within near_border_m(''approximate''), with the distance in whole metres (#2999). Written by refresh_place_border_leaves(), which placement calls; read by the border ask (backend/src/controllers/experience/borderAsks.ts).';
+CREATE INDEX IF NOT EXISTS idx_experience_border_leaves_region ON experience_border_leaves USING btree (region_id);
+
+-- A curator's answer to the border ask (#2999), one row per place, and the line report the canon reads:
+-- stands, the place is where its point lies; moved, the curator corrected its point, which the row
+-- holds; line, the provider's line is drawn off here, and the place is in side_region_id while its
+-- point lies in region_id, the leaf whose line is off. The row stores no region a place is placed in:
+-- the place stays where its point lies until the line is redrawn. An answer closes the ask while the
+-- place stands on the point it was given on and the leaves near it (leaves, the experience_border_leaves
+-- rows then, region and metres in region order) are as they were: a moved point or a redrawn line asks
+-- again. Written by backend/src/db/borderAnswerWriter.ts, under the place's lock.
+CREATE TABLE IF NOT EXISTS experience_border_answers (
+    experience_id integer NOT NULL
+        CONSTRAINT experience_border_answers_pkey PRIMARY KEY
+        CONSTRAINT experience_border_answers_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    answer varchar(6) NOT NULL CONSTRAINT experience_border_answers_answer_check CHECK (answer IN ('stands', 'moved', 'line')),
+    location geometry(Point, 4326) NOT NULL,
+    leaves jsonb NOT NULL,
+    region_id integer
+        CONSTRAINT experience_border_answers_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
+    side_region_id integer
+        CONSTRAINT experience_border_answers_side_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
+    answered_by integer
+        CONSTRAINT experience_border_answers_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    answered_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT experience_border_answers_line_check
+        CHECK ((answer = 'line') = (side_region_id IS NOT NULL) AND (answer <> 'line' OR region_id IS NOT NULL)),
+    CONSTRAINT experience_border_answers_side_check CHECK (side_region_id IS DISTINCT FROM region_id)
+);
+COMMENT ON TABLE experience_border_answers IS 'A curator''s answer to the border ask, and the line report the canon reads (#2999): stands, moved (its point corrected) or line (the line is drawn off: the place is in side_region_id, its point lies in region_id). Stores no placement. Closes the ask while the place stands on location and its experience_border_leaves rows equal leaves. Written by backend/src/db/borderAnswerWriter.ts; read by backend/src/controllers/experience/borderAsks.ts and the canon queue.';
+CREATE INDEX IF NOT EXISTS idx_experience_border_answers_line ON experience_border_answers USING btree (region_id) WHERE answer = 'line';
+
+-- Class (c): the leaves near the point places `places` (NULL: every place) in the world view
+-- `world_view`, as experience_border_leaves holds them, geometry over many points. The leaf a
+-- coordinate lies in is read by point_regions(), as placement reads it, so the rows hold for a point
+-- moved within a curator's transaction before placement runs; a point in two leaves or in none is not
+-- asked (no leaf, or a strait, is the held-by-no-region check's). Distances are on the sphere, to the
+-- leaf's pieces, in whole metres.
+CREATE OR REPLACE FUNCTION place_border_leaves_expected(places integer[], world_view integer)
+RETURNS TABLE (experience_id integer, region_id integer, metres integer, holds boolean)
+LANGUAGE sql STABLE AS $$
+  WITH own AS MATERIALIZED (
+    SELECT e.id, e.location FROM experiences e
+     WHERE (places IS NULL OR e.id = ANY(places)) AND e.shape = 'point' AND e.location IS NOT NULL
+       AND e.merged_into_id IS NULL),
+  home AS MATERIALIZED (
+    SELECT pr.point_id AS id, min(pr.region_id) AS leaf
+      FROM (SELECT array_agg(own.id) AS ids, array_agg(own.location) AS points FROM own) asked
+     CROSS JOIN LATERAL point_regions(asked.ids, asked.points, world_view) pr
+      JOIN regions l ON l.id = pr.region_id AND l.is_leaf
+     GROUP BY pr.point_id
+    HAVING count(*) = 1),
+  near AS MATERIALIZED (
+    SELECT h.id, p.region_id, min(ST_Distance(own.location::geography, p.geom::geography)) AS m
+      FROM home h
+      JOIN own ON own.id = h.id
+      JOIN region_geom_pieces p
+        ON ST_DWithin(p.geom, own.location,
+                      near_border_m('approximate') / 110000.0 / greatest(cos(radians(ST_Y(own.location))), 0.05))
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND l.id <> h.leaf
+     GROUP BY h.id, p.region_id
+    HAVING min(ST_Distance(own.location::geography, p.geom::geography)) <= near_border_m('approximate'))
+  SELECT n.id, n.region_id, round(n.m)::integer, false FROM near n
+  UNION ALL
+  SELECT h.id, h.leaf, 0, true FROM home h WHERE h.id IN (SELECT n.id FROM near n)
+$$;
+COMMENT ON FUNCTION place_border_leaves_expected(integer[], integer) IS 'The leaf each of these point places (NULL: every place) lies in and every other leaf of the world view within near_border_m(''approximate''), with the distance in whole metres: what refresh_place_border_leaves() writes (#2999).';
+
+-- Class (c): rewrites the experience_border_leaves rows of the places `places` (NULL: every place) in
+-- the world view `world_view` when it is the view the border ask reads (border_ask_world_view()),
+-- writing only what differs, and returns how many rows it wrote or removed; in any other view, a
+-- second base-layer view included, it writes nothing. Called by
+-- refresh_place_shape_regions() under the places' region keys, and by a curator's corrected point
+-- before its answer is recorded (borderAnswerWriter.ts), so the answer holds the rows placement
+-- will find.
+CREATE OR REPLACE FUNCTION refresh_place_border_leaves(places integer[], world_view integer)
+RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+  written integer;
+BEGIN
+  IF world_view IS NULL OR world_view IS DISTINCT FROM border_ask_world_view() THEN
+    RETURN 0;
+  END IF;
+  WITH expected AS MATERIALIZED (
+    SELECT x.experience_id, x.region_id, x.metres, x.holds FROM place_border_leaves_expected(places, world_view) x
+  ),
+  removed AS (
+    DELETE FROM experience_border_leaves bl
+     USING regions r
+     WHERE r.id = bl.region_id AND r.world_view_id = world_view
+       AND (places IS NULL OR bl.experience_id = ANY(places))
+       AND NOT EXISTS (SELECT 1 FROM expected x
+                        WHERE x.experience_id = bl.experience_id AND x.region_id = bl.region_id
+                          AND x.metres = bl.metres AND x.holds = bl.holds)
+    RETURNING 1
+  ),
+  put AS (
+    INSERT INTO experience_border_leaves (experience_id, region_id, metres, holds)
+    SELECT x.experience_id, x.region_id, x.metres, x.holds FROM expected x
+     ORDER BY x.experience_id, x.region_id
+    ON CONFLICT ON CONSTRAINT experience_border_leaves_pkey
+      DO UPDATE SET metres = EXCLUDED.metres, holds = EXCLUDED.holds
+      WHERE (experience_border_leaves.metres, experience_border_leaves.holds) IS DISTINCT FROM (EXCLUDED.metres, EXCLUDED.holds)
+    RETURNING 1
+  )
+  SELECT count(*)::integer INTO written FROM (SELECT 1 FROM removed UNION ALL SELECT 1 FROM put) AS w;
+  RETURN written;
+END;
+$$;
+COMMENT ON FUNCTION refresh_place_border_leaves(integer[], integer) IS 'Rewrites the experience_border_leaves rows of these places (NULL: every place) in the world view the border ask reads (border_ask_world_view()), as place_border_leaves_expected() makes them; writes nothing in any other view (#2999). Called by refresh_place_shape_regions() and by a curator''s corrected point.';
