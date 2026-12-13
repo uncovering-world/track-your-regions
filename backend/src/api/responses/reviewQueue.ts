@@ -22,6 +22,7 @@ import { z } from 'zod/v4';
 import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
+import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
 import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -647,6 +648,7 @@ export const ReviewQueueItem = z.strictObject({
   time_proposal: TimeProposal.nullable().optional().describe('`time-proposals` items only (#2649): one card per proposal.'),
   hand_placement: HandPlacement.nullable().optional().describe('`hand-placements` items only (#2652): one card per placement asked about.'),
   series_question: SeriesQuestion.nullable().optional().describe('`series-questions` items only (#2126): one card per place asked.'),
+  border_ask: BorderAsk.nullable().optional().describe('`border-asks` items only (#2999): one card per place asked which side of a border it is on.'),
   crowding: CardCrowding.nullable().optional().describe(
     'How crowded the city of the membership this card asks about is (#2282), so the card offers the window over'
     + ' its type and says whether it is shadowed without reading the window. Null for a kind with no display rule,'
@@ -728,6 +730,7 @@ export const ReviewQueue = z.strictObject({
   timeProposals: z.array(ReviewQueueItem).describe("Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649)."),
   handPlacements: z.array(ReviewQueueItem).describe('Hand placements whose region an edit of a world view changed, asked where they go (#2652).'),
   seriesQuestions: z.array(ReviewQueueItem).describe('Places the series check asks about: one place, or a group of places (#2126).'),
+  borderAsks: z.array(ReviewQueueItem).describe('Point places near another leaf of the base-layer world view, asked which side they are on (#2999).'),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),

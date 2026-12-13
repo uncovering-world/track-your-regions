@@ -38,6 +38,8 @@ const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
 const SERIES_WRITE = /^experience_series_proposals is written by its writer module only/;
+const BORDER_ANSWER_WRITE = /^experience_border_answers is written by its writer module only/;
+const BORDER_LEAVES_WRITE = /^experience_border_leaves is written by placement only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
@@ -234,6 +236,23 @@ describe('the catalogue lint rules', () => {
     ['the question writer', 'export const q = `DELETE FROM experience_series_proposals WHERE id = $1`;\n', 'src/db/seriesQuestionWriter.ts', false],
   ])('holds a write to the series check\'s questions to its writer (#2126): %s', async (_, code, file, refused) => {
     expect((await reported(code, file)).some(m => SERIES_WRITE.test(m))).toBe(refused);
+  });
+
+  it.each([
+    ['an answer written in a controller', 'export const q = `INSERT INTO experience_border_answers (experience_id) VALUES ($1)`;\n', 'src/controllers/experience/lint-fixture.ts', true],
+    ['an answer cleared in a sync service', 'export const q = `DELETE FROM experience_border_answers WHERE experience_id = $1`;\n', 'src/services/sync/lint-fixture.ts', true],
+    ['a read', 'export const q = `SELECT answer FROM experience_border_answers WHERE experience_id = $1`;\n', 'src/controllers/lint-fixture.ts', false],
+    ['the answer writer', 'export const q = `UPDATE experience_border_answers SET answer = $2 WHERE experience_id = $1`;\n', 'src/db/borderAnswerWriter.ts', false],
+  ])('holds a write to the border answers to its writer (#2999): %s', async (_, code, file, refused) => {
+    expect((await reported(code, file)).some(m => BORDER_ANSWER_WRITE.test(m))).toBe(refused);
+  });
+
+  it.each([
+    ['the leaves written in a controller', 'export const q = `INSERT INTO experience_border_leaves (experience_id) VALUES ($1)`;\n', 'src/controllers/experience/lint-fixture.ts', true],
+    ['the leaves written by the answer writer', 'export const q = `DELETE FROM experience_border_leaves WHERE experience_id = $1`;\n', 'src/db/borderAnswerWriter.ts', true],
+    ['a read', 'export const q = `SELECT metres FROM experience_border_leaves WHERE experience_id = $1`;\n', 'src/db/borderAnswerWriter.ts', false],
+  ])('leaves the leaves near a point to placement (#2999): %s', async (_, code, file, refused) => {
+    expect((await reported(code, file)).some(m => BORDER_LEAVES_WRITE.test(m))).toBe(refused);
   });
 
   it.each([

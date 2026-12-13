@@ -9,7 +9,7 @@
  * and the module's own doc comment records what it measured.
  */
 
-import { itemHeldSql } from '../../db/placeWholes.js';
+import { answeringPlaceOfSql, itemHeldSql } from '../../db/placeWholes.js';
 import { recordRoughSql } from '../../db/placePins.js';
 import { claimedSql } from '../../db/claims.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -30,6 +30,7 @@ import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 import { handPlacementAskedSql, handPlacementScopeSql } from './handPlacements.js';
 import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
+import { borderAskOpenSql } from './borderAskPredicates.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
 const getReviewQueue = routeAt(experienceCurationRoutes, '/review/queue', 'get');
@@ -135,12 +136,13 @@ describe('queryQueueKeys', () => {
     // (#1249), pin questions (#1367), visit questions (#1770), and roughly
     // placed components with a hint (#1853) and with none (#1903), and sites a run
     // proposed finds for (#2304), places whose dates a run held back (#2649), closures and seasons
-    // OpenStreetMap proposes (#2649), and places the series check asks about (#2126). The scope
+    // OpenStreetMap proposes (#2649), places the series check asks about (#2126) and points near a
+    // border (#2999). The scope
     // CTE's own join reads `r.parent_region_id = s.id`, so it is not counted here, and dropping the
     // predicate from one branch fails this. Hand placements are scoped by
     // each asked row (#2652), below.
     expect(lastCall()[0].match(/JOIN curator_scoped_regions s ON s\.id = er\.region_id/g))
-      .toHaveLength(19);
+      .toHaveLength(20);
   });
 
   it('dates near places by the newest proposal, files a group on one card and scopes it by either place of a pair (#1249, #2829)', async () => {
@@ -236,11 +238,22 @@ describe('queryQueueKeys', () => {
   it('files the series questions last of all, open ones on places a kind offers, under no run (#2126)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
-    const questions = between(sql, "SELECT 'series-questions'", ', searched AS (');
+    const questions = between(sql, "SELECT 'series-questions'", "SELECT 'border-asks'");
     expect(questions).toContain(`'series-questions', ${KIND_RANK['series-questions']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(q.proposed_at)`);
     expect(questions).toContain(seriesQuestionOpenSql('q', 'e'));
     expect(questions).toContain(membershipOfferedSql('m'));
-    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['series-questions']);
+    expect(KIND_RANK['series-questions']).toBe(KIND_RANK['border-asks'] - 1);
+  });
+
+  it('files the points near a border last of all, open ones under the place they are answered under, undated (#2999)', async () => {
+    await queryQueueKeys(base);
+    const [sql] = lastCall();
+    const asks = between(sql, "SELECT 'border-asks'", ', searched AS (');
+    expect(asks).toContain(`'border-asks', ${KIND_RANK['border-asks']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,`);
+    expect(asks).toContain(borderAskOpenSql('e'));
+    expect(asks).toContain(`m.experience_id = ${answeringPlaceOfSql('e.id')}`);
+    expect(asks).toContain(membershipOfferedSql('m'));
+    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['border-asks']);
   });
 
   it('dates a site\'s candidate items by the newest proposal and files them under no run (#1272)', async () => {

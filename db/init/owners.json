@@ -420,6 +420,13 @@
    ]
   },
   {
+   "function": "refresh_place_border_leaves",
+   "does": "writes the leaves of a base-layer world view near each point place, which the border ask reads (#2999)",
+   "called_by": [
+    "backend/src/db/borderAnswerWriter.ts (a curator's corrected point, before its answer is recorded)"
+   ]
+  },
+  {
    "function": "refresh_place_regions",
    "does": "rewrites the automatic experience_regions rows of the places given and every whole above them from where their ground lies, reading no geometry",
    "called_by": [
@@ -725,6 +732,18 @@
    "writer": "refresh_place_shape_regions",
    "reader": "refresh_place_regions",
    "when": "placement, for the places whose ground moved or for every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
+  },
+  {
+   "table": "experience_border_leaves",
+   "writer": "refresh_place_border_leaves",
+   "reader": "backend/src/controllers/experience/borderAsks.ts",
+   "when": "placement of a base-layer world view, for the places whose ground moved or for every place (refresh_place_shape_regions); a curator's corrected point from the border ask, before its answer is recorded"
+  },
+  {
+   "table": "experience_border_answers",
+   "writer": "backend/src/db/borderAnswerWriter.ts",
+   "reader": "backend/src/controllers/experience/borderAsks.ts",
+   "when": "a curator's answer to the border ask, under the place's lock"
   },
   {
    "table": "experience_lies_within",
