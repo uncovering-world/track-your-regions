@@ -341,6 +341,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0252](0252-a-record-with-ground-is-placed-by-its-ground-alone.md) | A record with ground is placed by its ground alone, and no source's country places, asks about or checks it | Accepted | 2026-12-12 |
 | [0253](0253-a-cast-group-is-found-by-its-works-item.md) | A cast group is found by its work's item | Accepted | 2026-12-13 |
 | [0254](0254-a-place-near-a-border-is-asked-and-its-answer-corrects-ground.md) | A place near a border is asked which side it is on, and its answer corrects ground, never stores a region | Accepted | 2026-12-13 |
+| [0256](0256-a-national-register-is-read-through-one-connector-shape-into-a-kinds-regional-tier.md) | A national register is read through one connector shape, into a kind's regional tier | Accepted | 2026-12-13 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
