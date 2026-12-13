@@ -53,6 +53,21 @@ describe('answeredList', () => {
     expect(answeredList(FRICK, { from: { year: 2021, month: null, day: null } })).toBeNull();
     expect(answeredList([], { ending: 'destroyed' })).toBeNull();
   });
+
+  it('takes both days a curator gives a past position, and no ending, nor an end not known (#2893)', () => {
+    // The Arch of Neutrality's old site: from 12 December 1998 until 2010, which a curator reads as 2011.
+    const arch: SourcedPeriod[] = [{ from: on(1998, 12, 12), ended: true, until: on(2010), ending: null, what: null, at: { lat: 37.9369, lon: 58.38 } }];
+    const answered = answeredList(arch, { from: { year: 1998, month: 12, day: null }, until: { year: 2011, month: null, day: null } }, 'sited');
+    expect(answered?.changed).toBe(true);
+    expect(answered?.periods).toEqual([expect.objectContaining({
+      from: expect.objectContaining({ year: 1998, month: 12, day: null }), until: expect.objectContaining({ year: 2011 }),
+      at: { lat: 37.9369, lon: 58.38 },
+    })]);
+    expect(answeredList(arch, { ending: 'demolished' }, 'sited')).toBeNull();
+    expect(answeredList(arch, { until: null }, 'sited')).toBeNull();
+    // Any other ended list still takes no opening.
+    expect(answeredList(arch, { from: { year: 1999, month: null, day: null } }, 'stood')).toBeNull();
+  });
 });
 
 function makeClient(open: boolean) {
@@ -134,6 +149,15 @@ describe('answerHeldPeriodUnderLock', () => {
   it('refuses a reason the answer does not offer, before anything is read', async () => {
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, { ...ANSWER, answer: 'yes', reasonCode: 'never-gone' });
     expect(outcome.refusal).toMatchObject({ status: 400 });
+    expect(mockedConnect).not.toHaveBeenCalled();
+  });
+
+  it('offers a past position its own reasons, and a list of dates none of them (#2893)', async () => {
+    const sited = { ...ANSWER, ofMembership: false, says: 'sited' } as const;
+    expect((await answerHeldPeriodUnderLock(5, CURATOR, null, { ...sited, answer: 'no', reasonCode: 'never-gone' })).refusal)
+      .toMatchObject({ status: 400 });
+    expect((await answerHeldPeriodUnderLock(5, CURATOR, null, { ...ANSWER, answer: 'no', reasonCode: 'same-spot' })).refusal)
+      .toMatchObject({ status: 400 });
     expect(mockedConnect).not.toHaveBeenCalled();
   });
 });

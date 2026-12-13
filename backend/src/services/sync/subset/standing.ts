@@ -6,12 +6,13 @@
  * (`P793`), the start time of each coordinate (`P625`) that still holds, and
  * each heritage designation (`P1435`) that still holds, with its start time,
  * and whether the item names who made it (`MAKER_PROPERTIES`); and every dated statement and dated event a place's lifetime is read from
- * (#1719, #2578, `places/lifetime.ts`).
+ * (#1719, #2578, `places/lifetime.ts`), and every coordinate with the times it
+ * held (#2893, `places/pastPositions.ts`).
  */
 
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import { entitiesOf } from './entities.js';
-import { bestStatements, isNoValue, itemOf, itemsOf, standingStatements, yearOf } from './values.js';
+import { bestStatements, hasEnded, isNoValue, itemOf, itemsOf, standingStatements, yearOf } from './values.js';
 
 /**
  * A time a statement gives, as precisely as Wikidata states it: `precision` is
@@ -54,6 +55,30 @@ export interface StandingFacts {
   dated: readonly DatedStatement[];
   /** The dated significant events that say the place was destroyed or stands again (#2578). */
   datedEvents: readonly DatedEvent[];
+  /**
+   * Every coordinate (`P625`) the item states at a rank not deprecated, with
+   * the times it held (#2893): the Arch of Neutrality's central Ashgabat site,
+   * normal rank, until 2010, beside its preferred site today.
+   */
+  coordinates: readonly StatedCoordinate[];
+}
+
+/** A time a coordinate's qualifier states, and whether it is a day of the Julian calendar. */
+export interface QualifierTime {
+  time: StatedTime;
+  julian: boolean;
+}
+
+/** One coordinate statement on Earth, with its start time (`P580`) and end time (`P582`). */
+export interface StatedCoordinate {
+  lat: number;
+  lon: number;
+  /** The statement's id (`Q2564552$…`), as Wikidata's JSON gives it. */
+  statement: string;
+  from: QualifierTime | null;
+  /** It carries an end time, dated or not: no longer where the place stands. */
+  ended: boolean;
+  until: QualifierTime | null;
 }
 
 /**
@@ -290,6 +315,39 @@ function datedEventsOf(claims: Record<string, CompactStatement[]>, eventClasses:
   });
 }
 
+/** The globe Wikidata names for a coordinate on this planet. */
+const EARTH = 'http://www.wikidata.org/entity/Q2';
+
+/** A qualifier's first time with its calendar, or null where it states none. */
+function qualifierTime(values: readonly CompactValue[] | undefined): QualifierTime | null {
+  const value = (values ?? []).find((one) => timeOf(one) !== null);
+  return value ? { time: timeOf(value) as StatedTime, julian: isJulian(value) } : null;
+}
+
+/**
+ * A coordinate's start or end time, where the statement gives exactly one: a
+ * statement that gives two ends is not read as ending on either, so the period
+ * read does not hang on which of them comes first.
+ */
+function onlyTime(values: readonly CompactValue[] | undefined): QualifierTime | null {
+  const times = (values ?? []).filter((one) => timeOf(one) !== null);
+  return times.length === 1 ? qualifierTime(times) : null;
+}
+
+/** Every coordinate on Earth the item states at a rank not deprecated, with its times. */
+function coordinatesOf(statements: CompactStatement[] | undefined): StatedCoordinate[] {
+  return (statements ?? []).flatMap((statement) => {
+    const value = statement.value as { latitude?: unknown; longitude?: unknown; globe?: unknown } | null;
+    if (statement.rank === 'deprecated' || !value || typeof value !== 'object' || Array.isArray(value)) return [];
+    const { latitude, longitude, globe } = value;
+    if (typeof latitude !== 'number' || typeof longitude !== 'number' || (globe !== undefined && globe !== EARTH)) return [];
+    return [{
+      lat: latitude, lon: longitude, statement: statement.id,
+      from: onlyTime(statement.qualifiers?.P580), ended: hasEnded(statement), until: onlyTime(statement.qualifiers?.P582),
+    }];
+  });
+}
+
 /** What one item's statements say of whether it still stands, given the classes of the events it names. */
 export function standingFactsOf(
   claims: Record<string, CompactStatement[]>,
@@ -316,6 +374,7 @@ export function standingFactsOf(
     made: MAKER_PROPERTIES.some((property) => bestStatements(claims[property]).some((statement) => !isNoValue(statement.value))),
     dated: datedStatementsOf(claims),
     datedEvents: datedEventsOf(claims, eventClasses),
+    coordinates: coordinatesOf(claims.P625),
   };
 }
 

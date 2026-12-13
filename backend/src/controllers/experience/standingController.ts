@@ -105,7 +105,10 @@ export async function answerStandingUnderLock(
     }
 
     const fault = await setPlaceStanding(client, locked.lock, verdict.answer === 'gone' ? { gone: true, end } : { gone: false }, userId);
-    if (fault) return await refuse({ status: 400, error: "That day does not fit the place's dates. Choose a day after it began, or none" });
+    if (fault) {
+      const error = 'stranded' in fault ? fault.stranded : "That day does not fit the place's dates. Choose a day after it began, or none";
+      return await refuse({ status: 400, error });
+    }
     await refuseAskedStanding(client, locked.lock, userId);
     const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);
     await logCurationAct(client, {

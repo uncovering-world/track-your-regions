@@ -11,7 +11,7 @@
 
 import type { z } from 'zod/v4';
 import type { ReviewQueue, ReviewQueueItem } from '../../api/responses/reviewQueue.js';
-import { attachRegionCrossings } from './reviewQueueRegionCrossings.js';
+import { attachPastSiteRegions, attachRegionCrossings } from './reviewQueueRegionCrossings.js';
 import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
@@ -752,6 +752,7 @@ export async function getReviewQueue(
   await Promise.all([
     attachRegionCrossings([...response.held, ...response.conflicts, ...response.contents]),
     attachCrowding(QUEUE_CARD_LISTS.flatMap(list => response[list]), { userId, isAdmin }),
+    attachPastSiteRegions(response.heldPeriods),
   ]);
   return response;
 }

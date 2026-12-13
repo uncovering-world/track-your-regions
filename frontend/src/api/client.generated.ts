@@ -2377,6 +2377,14 @@ export interface SeasonMark {
 }
 
 /**
+ * Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.
+ */
+export type ExperienceStoodAt = {
+  longitude: number;
+  latitude: number;
+};
+
+/**
  * One object in a region's list.
  */
 export interface Experience {
@@ -2443,6 +2451,8 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   location_count: number;
+  /** Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005. */
+  stood_at?: ExperienceStoodAt;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
@@ -2563,6 +2573,14 @@ export interface NoLongerMark {
 }
 
 /**
+ * Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.
+ */
+export type NoLongerExperienceStoodAt = {
+  longitude: number;
+  latitude: number;
+};
+
+/**
  * One place in a kind's section at the end of a region's list: the row's kind is the section's, and `kinds` names every kind the place is offered in.
  */
 export interface NoLongerExperience {
@@ -2629,6 +2647,8 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   location_count: number;
+  /** Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005. */
+  stood_at?: NoLongerExperienceStoodAt;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
@@ -2687,6 +2707,14 @@ export const NotYetExperienceNotYetFromSpan = {
   century: 'century',
   millennium: 'millennium',
 } as const;
+
+/**
+ * Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.
+ */
+export type NotYetExperienceStoodAt = {
+  longitude: number;
+  latitude: number;
+};
 
 /**
  * When the list first named it after the year read, to its precision: Machu Picchu, 1983.
@@ -2777,6 +2805,8 @@ export interface NotYetExperience {
      * @maximum 9007199254740991
      */
   location_count: number;
+  /** Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005. */
+  stood_at?: NotYetExperienceStoodAt;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
@@ -5174,6 +5204,7 @@ export const CurationLogEntryAction = {
   series_question_answered: 'series_question_answered',
   series_question_taken_back: 'series_question_taken_back',
   border_answered: 'border_answered',
+  past_position_changed: 'past_position_changed',
 } as const;
 
 /**
@@ -5684,6 +5715,8 @@ export const ReviewQueueItemAnswerReasonCode = {
   'never-closed': 'never-closed',
   'no-longer-seasonal': 'no-longer-seasonal',
   'never-seasonal': 'never-seasonal',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
   other: 'other',
 } as const;
 
@@ -6861,7 +6894,7 @@ export interface VisitQuestion {
 }
 
 /**
- * What the periods say: that the place stood, or was used.
+ * What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893).
  */
 export type HeldPeriodSays = typeof HeldPeriodSays[keyof typeof HeldPeriodSays];
 
@@ -6871,7 +6904,18 @@ export const HeldPeriodSays = {
   used: 'used',
   closed: 'closed',
   held: 'held',
+  sited: 'sited',
 } as const;
+
+export interface PastSite {
+  latitude: number;
+  longitude: number;
+  /**
+     * The smallest region of the first public world view that holds it; null where none does.
+     * @nullable
+     */
+  region: string | null;
+}
 
 /**
  * A decade, century or millennium stated by one of its years.
@@ -6931,6 +6975,8 @@ export interface Period {
   until: PeriodDate | null;
   /** How the place stopped standing, on a standing period that ended. */
   ending: PeriodEnding;
+  /** On a past position (#2893): where the place stood in it. */
+  at?: PastSite;
 }
 
 /**
@@ -6945,7 +6991,7 @@ export interface HeldPeriod {
   recordId: number;
   /** The membership's own standing in its kind (a museum's closing), or the place's. */
   ofMembership: boolean;
-  /** What the periods say: that the place stood, or was used. */
+  /** What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893). */
   says: HeldPeriodSays;
   /** The source that reported the list. */
   source: string;
@@ -6954,6 +7000,8 @@ export interface HeldPeriod {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
      */
   askedAt: string;
+  /** On past positions: where the place stands today, beside the sites proposed; null on any other list. */
+  today: PastSite | null;
   /** What the place holds of it now, in time order: what readers see. */
   current: Period[];
   /** What the source says, in time order. */
@@ -9482,6 +9530,8 @@ export const PlaceKindStandingAnswerReasonCode = {
   'never-closed': 'never-closed',
   'no-longer-seasonal': 'no-longer-seasonal',
   'never-seasonal': 'never-seasonal',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
   other: 'other',
 } as const;
 
@@ -12170,6 +12220,7 @@ export const HeldPeriodAnswerBodySays = {
   used: 'used',
   closed: 'closed',
   held: 'held',
+  sited: 'sited',
 } as const;
 
 export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
@@ -12220,7 +12271,7 @@ export type HeldPeriodAnswerBodyFrom = {
 } | null;
 
 /**
- * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no.
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893).
  */
 export type HeldPeriodAnswerBodyReasonCode = typeof HeldPeriodAnswerBodyReasonCode[keyof typeof HeldPeriodAnswerBodyReasonCode];
 
@@ -12233,6 +12284,8 @@ export const HeldPeriodAnswerBodyReasonCode = {
   'never-gone': 'never-gone',
   rebuilt: 'rebuilt',
   'source-page': 'source-page',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
 } as const;
 
 export type HeldPeriodAnswerBodyExpected = {
@@ -12254,7 +12307,7 @@ export interface HeldPeriodAnswerBody {
   ending?: HeldPeriodAnswerBodyEnding;
   /** With yes: the day it opened instead of the source's; null where not known. */
   from?: HeldPeriodAnswerBodyFrom;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no. */
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893). */
   reasonCode: HeldPeriodAnswerBodyReasonCode;
   /** @maxLength 1000 */
   note?: string;
@@ -12580,6 +12633,93 @@ export type SeasonChangeBody = {
   seasonId: number;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
   reasonCode: 'no-longer-seasonal' | 'never-seasonal' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
+
+/**
+ * One of a place's past positions as the Dates section lists it (#2893).
+ */
+export interface PastPosition {
+  /**
+     * The row that holds it, which a curator takes it off by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  period: Period;
+  /** Whose word it is: the source a curator confirmed it from, or Curators. */
+  source: string;
+}
+
+/**
+ * The sites a place stood at before, for the curate dialog (#2893).
+ */
+export interface PlacePastPositions {
+  /** In time order. */
+  positions: PastPosition[];
+  /** Where the place stands today, which the form to add one draws beside the map's pin; null on a whole. */
+  today: PastSite | null;
+}
+
+export type PastPositionChangeBody = {
+  act: 'add';
+  /**
+     * @minimum -90
+     * @maximum 90
+     */
+  latitude: number;
+  /**
+     * @minimum -180
+     * @maximum 180
+     */
+  longitude: number;
+  /** The first day it stood there, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day it stood there: a past position has ended. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+};
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'remove';
+  /**
+     * The past position, as the past positions read names it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  positionId: number;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'same-spot' | 'never-there' | 'other';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -20150,6 +20290,71 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdSeasonsUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(seasonChangeBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdPastPositionsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/past-positions`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary The sites a place stood at before, where each lies and whose word it is, for the curate dialog
+ */
+export const getExperiencesByIdPastPositions = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlacePastPositions> => {
+
+  return apiFetch<PlacePastPositions>(getGetExperiencesByIdPastPositionsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdPastPositionsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/past-positions`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Add a site a place stood at before, with its days, or take one off
+ */
+export const postExperiencesByIdPastPositions = async (id: number,
+    pastPositionChangeBody: PastPositionChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdPastPositionsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pastPositionChangeBody)
   }
 );}
 

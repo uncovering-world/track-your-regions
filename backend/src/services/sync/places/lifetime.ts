@@ -135,6 +135,7 @@ import { LOST_CLASSES } from '../publicArt/classes.js';
 import { LOST_WORK_ROOT } from '../museum/worksGather.js';
 import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
 import { fetchStandingFacts, type EndFacts, type EndReading, type EndRule } from './gone.js';
+import { pastPositionsOf } from './pastPositions.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
 const ENDS: readonly string[] = ['P576', 'P3999'];
@@ -463,6 +464,8 @@ export function lifetimeOf(
     view.place = { ...view.place, stood: undefined };
   }
   if (membership) view.membership = membershipOf(dates, membership === 'house', today);
+  const positions = pastPositionsOf(facts.coordinates, today);
+  if (positions.length > 0) view.positions = positions;
   return view;
 }
 

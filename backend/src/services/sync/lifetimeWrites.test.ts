@@ -286,3 +286,36 @@ describe('the dated end of a gone arrival, which enters unasked (#2682, ADR-0228
     expect(holdsTheView(seen, view, decideLifetime(seen, view, gate()))).toBe(false);
   });
 });
+
+describe('a past position the run reads (#2893)', () => {
+  const ASHGABAT = { lat: 37.9369, lon: 58.38 };
+  const OLD_SITE: SourcedPeriod = { ...until(on(1998, { month: 12, day: 12 }), on(2010, { property: 'P582' })), at: ASHGABAT };
+  const sited = (decision: ReturnType<typeof decideLifetime>) => decision.asked.filter((list) => list.says === 'sited');
+
+  it('asks the Arch of Neutrality\'s old site on a place readers see, and writes nothing', () => {
+    const decision = decideLifetime({}, { place: {}, positions: [OLD_SITE] }, gate());
+    expect(sited(decision)).toEqual([{ says: 'sited', ofMembership: false }]);
+    expect(decision.write).toEqual({});
+    expect(decision.changes).toEqual([]);
+  });
+
+  it('asks nothing on a place readers do not see yet, nor of an item that states no old site', () => {
+    expect(sited(decideLifetime({}, { place: {}, positions: [OLD_SITE] }, gate({ held: false })))).toEqual([]);
+    expect(sited(decideLifetime({}, { place: {} }, gate()))).toEqual([]);
+  });
+
+  it('keeps the positions a curator wrote, and asks nothing of them again', () => {
+    const decision = decideLifetime({ sited: held([OLD_SITE], CURATOR, 7) }, { place: {}, positions: [OLD_SITE] }, gate());
+    expect(sited(decision)).toEqual([]);
+    expect(decision.write).toEqual({});
+  });
+  it('holds a standing that would leave the curator\'s old site outside it, and writes one that keeps it inside', () => {
+    const positions = { sited: held([OLD_SITE], CURATOR, 7) };
+    // A source reading the Arch as built in 2005 would strand its central site of 1998 to 2010.
+    const late = decide(positions, { stood: [open(on(2005))] }, gate());
+    expect(late.write).toEqual({});
+    expect(late.asked).toEqual(askedList('stood'));
+    const early = decide(positions, { stood: [open(on(1998))] }, gate());
+    expect(early.write).toEqual({ stood: [open(on(1998))] });
+  });
+});

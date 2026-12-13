@@ -31,7 +31,7 @@ const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [],
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [],
   destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
 const RULES: readonly [string, EndRule][] = [
@@ -168,7 +168,7 @@ describe('neverBuiltReason', () => {
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], ...over,
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], ...over,
 });
 
 describe('fetchStandingFacts on the live service', () => {
@@ -216,6 +216,33 @@ describe('fetchStandingFacts on the live service', () => {
     expect(answer.get('Q15272827')).toEqual(standing({
       heritage: true, designatedSince: [{ year: 1997, month: 5, day: 16, precision: 11 }], events: ['Q331483'],
     }));
+  });
+});
+
+describe('a coordinate stated with two end times (#2893)', () => {
+  const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+  const lit = (value: string) => ({ type: 'literal', value });
+  // The Arch of Neutrality's central Ashgabat coordinate, were its statement to end in 2010 and in 2011.
+  const row = (until: string): SparqlBinding => ({
+    e: e('Q2564552'), coordStatement: lit('http://www.wikidata.org/entity/statement/Q2564552-A'),
+    coordLat: lit('37.9369'), coordLon: lit('58.38'), coordGlobe: e('Q2'), coordEnded: lit('true'),
+    coordUntil: lit(`${until}-01-01T00:00:00Z`), coordUntilPrecision: lit('9'),
+  }) as SparqlBinding;
+
+  it('reads it as ending on neither, whichever row the live service sends first', async () => {
+    for (const rows of [[row('2010'), row('2011')], [row('2011'), row('2010')]]) {
+      const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q2564552']);
+      expect(answer.get('Q2564552')?.coordinates).toMatchObject([{ lat: 37.9369, ended: true, until: null }]);
+    }
+  });
+
+  it('reads it as ending on neither in the subset too', () => {
+    const time = (year: number) => ({ time: `+${year}-00-00T00:00:00Z`, precision: 9, calendarmodel: 'http://www.wikidata.org/entity/Q1985727' });
+    const statement = [{
+      id: 'Q2564552$A', value: { latitude: 37.9369, longitude: 58.38, globe: 'http://www.wikidata.org/entity/Q2' },
+      qualifiers: { P582: [time(2010), time(2011)] },
+    }] as unknown as CompactStatement[];
+    expect(standingFactsOf({ P625: statement }).coordinates).toMatchObject([{ lat: 37.9369, until: null }]);
   });
 });
 

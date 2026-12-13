@@ -7207,7 +7207,8 @@
                 "admission_changed",
                 "series_question_answered",
                 "series_question_taken_back",
-                "border_answered"
+                "border_answered",
+                "past_position_changed"
               ]
             }
           },
@@ -7388,7 +7389,8 @@
                 "admission_changed",
                 "series_question_answered",
                 "series_question_taken_back",
-                "border_answered"
+                "border_answered",
+                "past_position_changed"
               ]
             }
           },
@@ -18917,6 +18919,114 @@
         }
       }
     },
+    "/api/experiences/{id}/past-positions": {
+      "get": {
+        "operationId": "getExperiencesByIdPastPositions",
+        "summary": "The sites a place stood at before, where each lies and whose word it is, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacePastPositions"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdPastPositions",
+        "summary": "Add a site a place stood at before, with its days, or take one off",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PastPositionChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosuresChanged"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/hand-placements": {
       "post": {
         "operationId": "postExperiencesByIdHandPlacements",
@@ -26538,7 +26648,8 @@
               "admission_changed",
               "series_question_answered",
               "series_question_taken_back",
-              "border_answered"
+              "border_answered",
+              "past_position_changed"
             ]
           },
           "region_id": {
@@ -26823,7 +26934,8 @@
               "admission_changed",
               "series_question_answered",
               "series_question_taken_back",
-              "border_answered"
+              "border_answered",
+              "past_position_changed"
             ]
           },
           "created_at": {
@@ -29560,6 +29672,23 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
+          },
+          "stood_at": {
+            "description": "Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.",
+            "type": "object",
+            "properties": {
+              "longitude": {
+                "type": "number"
+              },
+              "latitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "longitude",
+              "latitude"
+            ],
+            "additionalProperties": false
           },
           "cast_group": {
             "type": "boolean",
@@ -33335,9 +33464,10 @@
               "stood",
               "used",
               "closed",
-              "held"
+              "held",
+              "sited"
             ],
-            "description": "What the periods say: that the place stood, or was used."
+            "description": "What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893)."
           },
           "source": {
             "type": "string",
@@ -33348,6 +33478,17 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
             "description": "When the run held it back; sent back as `expected.askedAt` with the answer."
+          },
+          "today": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PastSite"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On past positions: where the place stands today, beside the sites proposed; null on any other list."
           },
           "current": {
             "type": "array",
@@ -33370,6 +33511,7 @@
           "says",
           "source",
           "askedAt",
+          "today",
           "current",
           "proposed"
         ],
@@ -33393,7 +33535,8 @@
               "stood",
               "used",
               "closed",
-              "held"
+              "held",
+              "sited"
             ]
           },
           "answer": {
@@ -33523,9 +33666,11 @@
               "other",
               "never-gone",
               "rebuilt",
-              "source-page"
+              "source-page",
+              "same-spot",
+              "never-there"
             ],
-            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no."
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893)."
           },
           "note": {
             "type": "string",
@@ -38108,6 +38253,23 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "stood_at": {
+            "description": "Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.",
+            "type": "object",
+            "properties": {
+              "longitude": {
+                "type": "number"
+              },
+              "latitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "longitude",
+              "latitude"
+            ],
+            "additionalProperties": false
+          },
           "cast_group": {
             "type": "boolean",
             "description": "A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown."
@@ -38668,6 +38830,23 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
+          },
+          "stood_at": {
+            "description": "Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.",
+            "type": "object",
+            "properties": {
+              "longitude": {
+                "type": "number"
+              },
+              "latitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "longitude",
+              "latitude"
+            ],
+            "additionalProperties": false
           },
           "cast_group": {
             "type": "boolean",
@@ -39573,6 +39752,208 @@
         "additionalProperties": false,
         "description": "A password changed: every refresh token revoked, and a new session for this device."
       },
+      "PastPosition": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The row that holds it, which a curator takes it off by."
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "source": {
+            "type": "string",
+            "description": "Whose word it is: the source a curator confirmed it from, or Curators."
+          }
+        },
+        "required": [
+          "id",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false,
+        "description": "One of a place's past positions as the Dates section lists it (#2893)."
+      },
+      "PastPositionChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The first day it stood there, or null where that is not known."
+              },
+              "until": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "description": "The last day it stood there: a past position has ended."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "latitude",
+              "longitude",
+              "from",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "remove"
+              },
+              "positionId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The past position, as the past positions read names it."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "same-spot",
+                  "never-there",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "positionId",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
+      },
       "PastRegionCountsBody": {
         "type": "object",
         "properties": {
@@ -39738,6 +40119,30 @@
         ],
         "additionalProperties": false,
         "description": "A page of a region's objects as they stood and were listed in a past year, read by the traveller alone."
+      },
+      "PastSite": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "region": {
+            "description": "The smallest region of the first public world view that holds it; null where none does.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "region"
+        ],
+        "additionalProperties": false
       },
       "PendingPoint": {
         "type": "object",
@@ -40036,6 +40441,10 @@
               }
             ],
             "description": "How the place stopped standing, on a standing period that ended."
+          },
+          "at": {
+            "description": "On a past position (#2893): where the place stood in it.",
+            "$ref": "#/components/schemas/PastSite"
           }
         },
         "required": [
@@ -41054,6 +41463,8 @@
                   "never-closed",
                   "no-longer-seasonal",
                   "never-seasonal",
+                  "same-spot",
+                  "never-there",
                   "other"
                 ]
               },
@@ -41542,6 +41953,35 @@
         ],
         "additionalProperties": false,
         "description": "A place's parts and the wholes it is a part of, with whose word makes each one, for the curator's card (#2118)."
+      },
+      "PlacePastPositions": {
+        "type": "object",
+        "properties": {
+          "positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PastPosition"
+            },
+            "description": "In time order."
+          },
+          "today": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PastSite"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the place stands today, which the form to add one draws beside the map's pin; null on a whole."
+          }
+        },
+        "required": [
+          "positions",
+          "today"
+        ],
+        "additionalProperties": false,
+        "description": "The sites a place stood at before, for the curate dialog (#2893)."
       },
       "PlaceResult": {
         "type": "object",
@@ -47529,6 +47969,8 @@
                   "never-closed",
                   "no-longer-seasonal",
                   "never-seasonal",
+                  "same-spot",
+                  "never-there",
                   "other"
                 ]
               },

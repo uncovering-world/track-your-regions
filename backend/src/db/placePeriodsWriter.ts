@@ -54,7 +54,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_STOOD, standsBy,
+  CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault, standsBy,
   type CalendarDay, type PeriodSays, type PlaceDate, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from './experienceWriter.js';
@@ -88,7 +88,23 @@ export interface SourcedPeriod {
    * elsewhere. Held on the place's periods only.
    */
   proposalId?: number | null;
+  /**
+   * Where the place stood, on a past position (`sited`, #2893) and on nothing
+   * else: the Arch of Neutrality's old site in central Ashgabat.
+   */
+  at?: PastSite | null;
 }
+
+/** The point a past position holds, in degrees. */
+export interface PastSite {
+  lat: number;
+  lon: number;
+}
+
+/** Whether a point is one on the planet, and not Null Island, where a coordinate read from nothing lands. */
+/** A point on the planet a past position may hold: within its bounds, and not Null Island, where a coordinate read from nothing lands. */
+export const isSite = (at: PastSite): boolean => Number.isFinite(at.lat) && Number.isFinite(at.lon)
+  && Math.abs(at.lat) <= 90 && Math.abs(at.lon) <= 180 && !(at.lat === 0 && at.lon === 0);
 
 /** Whose view a place's periods were taken from. */
 export interface PeriodsBy {
@@ -122,15 +138,20 @@ const PERIOD_COLUMNS = [
   ['ending', 'text'], ['what', 'text'],
 ] as const;
 const COLUMN_NAMES = PERIOD_COLUMNS.map(([name]) => name);
-const COLUMN_TYPES = PERIOD_COLUMNS.map(([name, type]) => `${name} ${type}`).join(', ');
+/** The columns of a period's JSON row: its ends and words, then a past position's point in degrees. */
+const COLUMN_TYPES = [...PERIOD_COLUMNS, ['lat', 'float8'], ['lon', 'float8']].map(([name, type]) => `${name} ${type}`).join(', ');
+/** A JSON row's point as the tables hold it, or NULL on a period that is no past position. */
+const pointOf = (prefix: string): string =>
+  `CASE WHEN ${prefix}.lat IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(${prefix}.lon, ${prefix}.lat), 4326) END`;
 /** The columns of a period as `prefix` holds them. */
 const columnsOf = (prefix: string): string => COLUMN_NAMES.map((name) => `${prefix}.${name}`).join(', ');
-const SET_FROM_EXCLUDED = COLUMN_NAMES.map((name) => `${name} = EXCLUDED.${name}`).join(', ');
+const SET_FROM_EXCLUDED = [...COLUMN_NAMES, 'location'].map((name) => `${name} = EXCLUDED.${name}`).join(', ');
 /** The rows of a statement's one JSON parameter, as a row set: what each says, its number, and the period. */
 const recordset = (parameter: string): string =>
   `jsonb_to_recordset(${parameter}::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES})`;
 /** A row the statement would leave as it is, so a run that reports what it reported writes nothing. */
-const differs = (table: string): string => `(${columnsOf(table)}) IS DISTINCT FROM (${columnsOf('EXCLUDED')})`;
+const differs = (table: string): string =>
+  `(${columnsOf(table)}, ${table}.location) IS DISTINCT FROM (${columnsOf('EXCLUDED')}, EXCLUDED.location)`;
 
 /** Refuse a list the rule refuses, naming what it says, so a caller's bug never reaches the table as a CHECK error. */
 function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] {
@@ -149,8 +170,17 @@ function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly 
     if ((period.proposalId ?? null) !== null && says !== 'closed') {
       throw new RangeError('placePeriodsWriter: only a closure names the proposal it was confirmed from');
     }
+    checkedSite(says, period);
   }
   return periods;
+}
+
+/** Refuse a past position with no point on the planet, and a point on any other period. */
+function checkedSite(says: PeriodSays, period: SourcedPeriod): void {
+  const at = period.at ?? null;
+  if ((says === PLACE_SITED) !== (at !== null) || (at !== null && !isSite(at))) {
+    throw new RangeError('placePeriodsWriter: a past position, and only one, holds a point on the planet');
+  }
 }
 
 /** The periods as the rows the statements read, numbered in the order given. */
@@ -168,6 +198,7 @@ function rowsOf(says: PeriodSays, periods: readonly SourcedPeriod[]): Record<str
       until_span: until?.span ?? null, until_circa: until?.circa ?? false,
       until_property: until?.property ?? null, until_statement: until?.statement ?? null,
       ending: period.ending, what: period.what, proposal_id: period.proposalId ?? null,
+      lat: period.at?.lat ?? null, lon: period.at?.lon ?? null,
     };
   });
 }
@@ -191,6 +222,74 @@ export async function writePlacePeriods(
   if (kindId !== null && !OF_A_KIND.includes(says)) {
     throw new RangeError(`placePeriodsWriter: only a standing period or a closure holds for one kind, not one a place ${says}`);
   }
+  if (says === PLACE_SITED) throw new RangeError('placePeriodsWriter: a past position is written by writePastPositions');
+  await writeList(client, lock, says, periods, by, kindId);
+}
+
+/**
+ * Write the place's past positions whole, in time order (#2893): a curator's
+ * yes to a source's view, or their own list once they add or take one off.
+ * The rule both sides apply is asked against the standing periods the place
+ * holds (`positionsFault`): a position that overlaps another, or lies outside
+ * the time the place stood, writes nothing and comes back as what is wrong.
+ * Only a curator's word writes one, so the list is always a decided one.
+ * The list's rows are replaced rather than rewritten by ordinal, so a row's
+ * id names one site for as long as it stands and is never handed to another:
+ * a curator who takes a site off names it by that id (`pastPositionsOf`).
+ */
+export async function writePastPositions(
+  client: PoolClient, lock: LockedExperience, positions: readonly SourcedPeriod[], by: PeriodsBy & { decidedBy: number },
+): Promise<string | null> {
+  const stood = (await heldPeriodsOf(client, lock.id))[PLACE_STOOD]?.periods ?? [];
+  const held = [...positions].sort(positionOrder);
+  const fault = positionsFault(held, stood, latestDayOnEarth(new Date()));
+  if (fault) return fault;
+  await client.query('DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2', [lock.id, PLACE_SITED]);
+  await writeList(client, lock, PLACE_SITED, held, by, null);
+  return null;
+}
+
+/**
+ * The past position a standing list would leave outside the time the place
+ * stood (#2893), or null: the Arch of Neutrality, at its first site until
+ * 2010, marked gone in 2005. Positions at fault among themselves are their
+ * own list's to settle, never a standing change's.
+ */
+export function strandedPosition(
+  positions: readonly SourcedPeriod[], stood: readonly SourcedPeriod[], today: CalendarDay,
+): SourcedPeriod | null {
+  if (positions.length === 0 || positionsFault(positions, [], today)) return null;
+  return positions.find((position) => positionsFault([position], stood, today) !== null) ?? null;
+}
+
+/** What a curator reads where a change of the place's standing would leave one of its earlier sites outside it. */
+export function strandedPositionWords(position: SourcedPeriod): string {
+  const at = position.at ? ` at ${position.at.lat.toFixed(4)}, ${position.at.lon.toFixed(4)}` : '';
+  return `The earlier site${at} lies outside those dates. Remove it or change its dates under Dates first`;
+}
+
+/** One of the place's past positions as its Dates section lists it, by the row that holds it. */
+export interface HeldPastPosition {
+  id: number;
+  period: SourcedPeriod;
+  /** Whose word it is: the source a curator confirmed it from, or Curators (11). */
+  sourceId: number;
+}
+
+/** The place's past positions in time order, each with its row's id, which a curator takes one off by. */
+export async function pastPositionsOf(client: Pick<PoolClient, 'query'>, placeId: number): Promise<HeldPastPosition[]> {
+  const { rows } = await client.query<PeriodRow & { id: number }>(
+    `SELECT id, ${PERIOD_SELECT}, source_id, decided_by
+       FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2 ORDER BY ordinal`,
+    [placeId, PLACE_SITED],
+  );
+  return rows.map((row) => ({ id: row.id, period: periodOfRow(row), sourceId: row.source_id }));
+}
+
+/** Write one list whole, as `writePlacePeriods` says, a place's past positions among them. */
+async function writeList(
+  client: PoolClient, lock: LockedExperience, says: PeriodSays, periods: readonly SourcedPeriod[], by: PeriodsBy, kindId: number | null,
+): Promise<void> {
   const rows = rowsOf(says, checked(says, periods));
   await client.query(
     'DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NOT DISTINCT FROM $2 AND says = $3 AND ordinal > $4',
@@ -199,9 +298,10 @@ export async function writePlacePeriods(
   if (rows.length === 0) return;
   const decided = by.decidedBy !== null || by.sourceId === CURATOR_SOURCE_ID;
   await client.query(
-    `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, proposal_id,
+    `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, location, proposal_id,
                                 source_id, decided_by, decided_at)
-     SELECT $1, $5::int, p.says, p.ordinal, ${columnsOf('p')}, p.proposal_id, $3, $4, CASE WHEN $6::boolean THEN clock_timestamp() END
+     SELECT $1, $5::int, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}, p.proposal_id, $3, $4,
+            CASE WHEN $6::boolean THEN clock_timestamp() END
        FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer)
       ORDER BY p.ordinal
      ON CONFLICT (experience_id, kind_id, says, ordinal) DO UPDATE
@@ -226,7 +326,9 @@ export async function writePlacePeriods(
  * the record's old view as it stood; a view written as it stands rewrites no
  * row, as on every run that reads what the last one read. A view that changes
  * is a new one: the question about the old one and a curator's no to it are
- * cleared, so the run asks again where it holds the new one back.
+ * cleared, so the run asks again where it holds the new one back. Only the
+ * lists that changed are: a new inception leaves a curator's no to the
+ * record's past positions standing.
  */
 export async function writeRecordPeriods(
   client: PoolClient,
@@ -241,23 +343,29 @@ export async function writeRecordPeriods(
     throw new RangeError('placePeriodsWriter: a membership\'s own view holds only standing periods and closures');
   }
   const lists = PERIOD_SAYS.map((says) => ({ says, rows: rowsOf(says, checked(says, view[says] ?? [])) }));
-  const dropped = await client.query(
+  const dropped = await client.query<{ says: PeriodSays }>(
     `DELETE FROM record_periods r
-      WHERE r.record_id = $1 AND r.of_membership = $3 AND r.ordinal > COALESCE(($2::jsonb ->> r.says)::int, 0)`,
+      WHERE r.record_id = $1 AND r.of_membership = $3 AND r.ordinal > COALESCE(($2::jsonb ->> r.says)::int, 0)
+     RETURNING r.says`,
     [recordId, JSON.stringify(Object.fromEntries(lists.map(({ says, rows }) => [says, rows.length]))), ofMembership],
   );
   const rows = lists.flatMap((list) => list.rows);
-  const written = rows.length === 0 ? null : await client.query(
-    `INSERT INTO record_periods (record_id, of_membership, says, ordinal, ${COLUMN_NAMES.join(', ')})
-     SELECT $1, $3, p.says, p.ordinal, ${columnsOf('p')}
+  const written = rows.length === 0 ? null : await client.query<{ says: PeriodSays }>(
+    `INSERT INTO record_periods (record_id, of_membership, says, ordinal, ${COLUMN_NAMES.join(', ')}, location)
+     SELECT $1, $3, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}
        FROM ${recordset('$2')}
      ON CONFLICT (record_id, of_membership, says, ordinal) DO UPDATE
         SET ${SET_FROM_EXCLUDED}, read_at = NOW()
-      WHERE ${differs('record_periods')}`,
+      WHERE ${differs('record_periods')}
+     RETURNING says`,
     [recordId, JSON.stringify(rows), ofMembership],
   );
-  if ((dropped.rowCount ?? 0) + (written?.rowCount ?? 0) === 0) return;
-  await client.query('DELETE FROM record_period_questions WHERE record_id = $1 AND of_membership = $2', [recordId, ofMembership]);
+  const changed = [...new Set([...dropped.rows, ...(written?.rows ?? [])].map((row) => row.says))];
+  if (changed.length === 0) return;
+  await client.query(
+    'DELETE FROM record_period_questions WHERE record_id = $1 AND of_membership = $2 AND says = ANY($3::varchar[])',
+    [recordId, ofMembership, changed],
+  );
 }
 
 /** Where a record's view of one list is: the record, whose standing it reports, and what it says. */
@@ -320,6 +428,27 @@ export async function refuseRecordPeriods(
 
 
 /**
+ * A curator's own list of the place's past positions settles every source's
+ * view of them (#2893): each is refused, as a no on its card would be, until
+ * its run reports another, so taking the last site off is not undone by the
+ * next run asking about it again. A view not asked yet is refused too, since
+ * an empty list leaves nothing else to hold the curator's word.
+ */
+export async function refuseRecordedPositions(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number,
+): Promise<void> {
+  await client.query(
+    `INSERT INTO record_period_questions (record_id, of_membership, says, refused_at, refused_by)
+     SELECT DISTINCT r.record_id, false, $3::varchar, clock_timestamp(), $2::int
+       FROM record_periods r JOIN source_records s ON s.id = r.record_id
+      WHERE s.experience_id = $1 AND NOT r.of_membership AND r.says = $3
+     ON CONFLICT (record_id, of_membership, says) DO UPDATE
+        SET refused_at = clock_timestamp(), refused_by = EXCLUDED.refused_by`,
+    [lock.id, decidedBy, PLACE_SITED],
+  );
+}
+
+/**
  * A curator's own word on whether the place stands settles every source's
  * held view of its standing: each is refused, as a no on its card would be,
  * until its run reports another (`standingController.ts`).
@@ -343,6 +472,7 @@ interface PeriodRow {
   until_year: number | null; until_month: number | null; until_day: number | null; until_span: SourcedDate['span']; until_circa: boolean;
   until_property: string | null; until_statement: string | null;
   ending: SourcedPeriod['ending']; what: string | null;
+  lat: number | null; lon: number | null;
   source_id: number; decided_by: number | null; proposal_id?: number | null;
 }
 
@@ -352,7 +482,8 @@ const endOf = (
 ): SourcedDate | null => (year === null ? null : { year, month, day, span, circa, property, statement });
 
 const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_circa, from_property, from_statement, ended,
-  until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what`;
+  until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what,
+  ST_Y(location) AS lat, ST_X(location) AS lon`;
 
 /** A row as the period it holds. */
 const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
@@ -362,6 +493,7 @@ const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
   ending: row.ending,
   what: row.what,
   ...(row.proposal_id != null ? { proposalId: row.proposal_id } : {}),
+  ...(row.lat != null && row.lon != null ? { at: { lat: row.lat, lon: row.lon } } : {}),
 });
 
 /**
@@ -451,6 +583,9 @@ export function standingTakenBack(stood: readonly SourcedPeriod[]): readonly Sou
 /** A curator's word on whether a place stands: gone, on a day or none and told how, or standing. */
 export type StandingAnswer = { gone: true; end: PeriodEnd } | { gone: false };
 
+/** Why a standing answer wrote nothing: its day does not fit the place's dates, or it strands an earlier site. */
+export type StandingFault = { day: string } | { stranded: string };
+
 /**
  * A curator's word on whether the place still stands (ADR-0217 decision 5,
  * ADR-0225 slice B2): *lost* closes its standing (`closedStanding`) on the day
@@ -458,21 +593,25 @@ export type StandingAnswer = { gone: true; end: PeriodEnd } | { gone: false };
  * list is written whole as the curator's, with who decided and when, so a run
  * that reports another view keeps it (`lifetimeWrites.ts`). Nelson's Pillar,
  * read as gone by its run, stands again only on a curator's word; the Kakhovka
- * Dam ends on one. Returns what is wrong with the list the answer makes
- * (`periodsFault`), writing nothing, where the day the curator gave does not
- * fit the place's dates: an end of 1931 on a place standing since 2000.
+ * Dam ends on one. Returns what is wrong with the list the answer makes,
+ * writing nothing, where the day the curator gave does not fit the place's
+ * dates (`periodsFault`: an end of 1931 on a place standing since 2000), or
+ * where it would leave an earlier site outside them (`strandedPosition`).
  */
 export async function setPlaceStanding(
   client: PoolClient,
   lock: LockedExperience,
   answer: StandingAnswer,
   decidedBy: number,
-): Promise<string | null> {
-  const stood = (await heldPeriodsOf(client, lock.id))[PLACE_STOOD]?.periods ?? [];
+): Promise<StandingFault | null> {
+  const held = await heldPeriodsOf(client, lock.id);
+  const stood = held[PLACE_STOOD]?.periods ?? [];
   const today = latestDayOnEarth(new Date());
   const next = answer.gone ? closedStanding(stood, today, answer.end) : standingTakenBack(stood);
   const fault = periodsFault(PLACE_STOOD, next, today);
-  if (fault) return fault;
+  if (fault) return { day: fault };
+  const stranded = strandedPosition(held[PLACE_SITED]?.periods ?? [], next, today);
+  if (stranded) return { stranded: strandedPositionWords(stranded) };
   await writePlacePeriods(client, lock, PLACE_STOOD, next, { sourceId: CURATOR_SOURCE_ID, decidedBy });
   return null;
 }
