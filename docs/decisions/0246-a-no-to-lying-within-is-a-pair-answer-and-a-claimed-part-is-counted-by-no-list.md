@@ -1,7 +1,7 @@
 # ADR-0246: A no to lying within is a pair's answer, and a claimed part is counted by no list
 
 **Date:** 2026-12-07
-**Status:** Accepted
+**Status:** Accepted — decision 3 narrowed by [ADR-0255](0255-a-places-shape-follows-what-it-holds-never-the-order-it-arrived-in.md): a whole already an area or none no longer keeps that shape; its shape follows the parts, outline and line it holds
 **Built by:** #2652, #2842, #2847
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
 decision 6 (where a curator's no is kept, and which places are an area type); decision 3 says what
