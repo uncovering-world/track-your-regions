@@ -128,6 +128,7 @@ order:
 | `used` | what it housed or was used for | Göbekli Tepe: in use until about 7000 BC; Bath Abbey's monastery, dissolved in 1539 |
 | `closed` | it could not be visited | the Pergamon Museum: October 2023 → 2027 |
 | `held` | an event took place there | Holy Week in Seville: 21 → 28 March 2027 |
+| `sited` | it stood at another site, held in `location` | the Arch of Neutrality in central Ashgabat: 12 December 1998 → 2010 |
 
 Only the end of the place's standing says the place is gone; the end of a use never does. Each
 source's view of the same periods is in `record_periods`, keyed by its record, as its view of the
@@ -585,7 +586,7 @@ gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experience
 list as it stands, as the source's and decided by the curator, or, with the curator's own day or
 word, as the curator's, and unmarks it (a day that leaves the list out of order is a 400, as on
 `/:id/standing`); a no keeps what readers see and marks the list refused
-(`record_period_questions.refused_at`), which a run clears once the source reports another view. Each answer gives its
+(`record_period_questions.refused_at`), which a run clears once the source reports another view of that list, and only of that list (`writeRecordPeriods`). Each answer gives its
 reason from its own list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`) and is
 logged as `held_period_answered`. A batch answer is refused: the day and the word are read off
 each card.
@@ -593,6 +594,59 @@ each card.
 A list written onto the place is filed on the run's change set beside its other fields, the list
 the place held and the list written, so an object whose only write is a period reads as updated;
 a preview files the same without writing.
+
+**A place's past positions** (#2893, ADR-0217 decision 11, ADR-0225 decision 19). A place that
+was moved holds each site it stood at before as a period that says `sited`, with its point in
+`location`, a period that has ended on a known date: the Arch of Neutrality stood in central
+Ashgabat from 12 December 1998 until 2010 and stands 7 km south since; the Temple of Taffeh stood
+in Nubia until 1960 and in Leiden since 1979. Where it stands today is the place's own coordinate,
+as before, and no position is ever today's. The table holds the rule's half
+(`place_periods_sited_holds_a_point`, `place_periods_sited_has_ended`,
+`place_periods_location_off_null_island`, and the same on `record_periods`); the rest is
+`positionsFault` in `@tyr/shared/lifetime`, which both sides ask: no two positions overlap, any
+two of them and not only neighbours (a site dated to a year alone sits beside both ends of it), so
+of every two one may have come first, whichever order they are given in; two from the same day
+never follow each other, one whose start is not known follows none, and each lies within a time
+the place stood (a position of 1990 on the Arch, which stood from 1998, is refused). `writePastPositions`
+(`db/placePeriodsWriter.ts`) is the one writer, under the place's lock, and only on a curator's
+word; `writePlacePeriods` refuses a `sited` list. Positions are held in one total order
+(`positionOrder`: a start not known first, then by the days each may have ended and started on,
+then by its site), which the writer sorts by, and the rule reads them as a set, so the order a
+source states them in decides neither whether its list stands nor how it is held. The rule holds the other way too
+(`strandedPosition`): a curator's change of the place's standing that would leave a site outside
+it, the Arch marked gone in 2005, is refused with the site named, from the standing card and from
+a held list's yes alike, and a run's standing that would is held for a curator (`decideLifetime`)
+rather than written. The run's reader asks `positionsFault` too, without the standing, so a list
+the writer would refuse is never proposed.
+
+A run reads a past position from Wikidata (`places/pastPositions.ts`, over the coordinates the
+subset's `standingFactsOf` and the live `liveStandingFacts` both read, every one not deprecated
+with its start and end times, a time stated twice on one statement read as none): a coordinate
+with an end time (`P582`) that has a date, where the item also states a coordinate that still
+holds, more than `LOCATION_UNCHANGED_METERS` from it, and none a position may not hold (`isSite`:
+on the planet, off Null Island).
+Nelson's Pillar states only the spot it stood at until 1966, and the Temple of Ellesyia only its
+Nubian site, so neither reads one. The record's view holds the positions; the run never writes
+one onto the place, and asks it (`decideLifetime`) on a place readers see that holds none. The
+held-period card asks it in its own words (`PastPositionQuestion`, a chunk of its own, so the
+review page's stays within its budget): the old site and today's side
+by side (a place that no longer stands has a *Last site*, which *No longer stands*), their regions
+and how far apart, a way onto the map, then *Did Arch of Neutrality stand
+at the old site from 12 Dec 1998 until 2010?* with *No, never there*, *Yes, it stood there*,
+*Other dates…* (both days, from a pop-up list each, a year before the common era among them) and
+*Not sure*, which opens the next place on a card of several questions too; the reasons are
+`PAST_POSITION_CONFIRM_REASON_CODES` and `PAST_POSITION_REFUSE_REASON_CODES`. A yes that
+`positionsFault` refuses is a 400 that says so. A curator adds one by hand, or takes one off, in
+the curate dialog's Dates section (`PastPositionsRows`): `GET /api/experiences/:id/past-positions`
+lists them with the region each site lies in, `POST /:id/past-positions` adds or removes one
+(`pastPositionsController.ts`), logged as `past_position_changed` with the site and its days,
+a span and a circa kept (*until 1960s*). A refused change reads the list again. A
+list a curator changed, or said yes to from one source's card, is the curator's, which a run
+keeps, and it settles every source's view of the positions (`refuseRecordedPositions`): each is refused as a no on its card would be, so taking
+the last site off is not asked again until a source reports another view of them: a new inception
+leaves it standing. The list's rows are
+replaced on each write, so a row's id names one site for as long as it stands, and a *Remove* from
+a stale screen is a 409 rather than taking another site off.
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 
@@ -8634,12 +8688,29 @@ United Kingdom's list as of 2015 took 245 ms through it against 54 ms spelled. A
 with its subregions (Discover) reads the region's placements first, materialized
 (`region_rows`), so the per-row predicate runs over the region's rows and not the catalogue's.
 
+A place that moved is where it stood then (#2893, `db/pastPositions.ts`). A past read's
+placements (`placementsOnDaysSql`) are today's, less the places a past position held on every day
+read, and the regions of each past position that meets the days, every region above them
+included, which `past_position_regions()` places by `point_regions()` at the time of asking:
+placement writes today's site only, since a handful of places hold a position. The list, its
+count, the tree's counts and the sections of what was no longer there or not yet listed then
+(`noLongerQuery`) read them, and a row drawn at an old site carries it as `stood_at`, a
+section's row too, which the map draws in place of today's pin: the row's point, its pins in the
+region's batch, under its own row and under a whole that shows it, and in Discover the selected
+place's highlight and flight (`drawnWhereTheyStood`, `pinsWhereTheyStood`, `withoutMovedPlaces`,
+`frontend/src/utils/pastSites.ts`). No outline is drawn for it, its outline of today having stood
+elsewhere (`movedPlaceIds`, read by `useExtentLayer`). The Arch of Neutrality is in central Ashgabat as of 2005,
+drawn there, and in the south as of 2015 and today; as of 2010, the year it moved, it is in both,
+drawn at its site today. A year between two positions, or between the last and today's site,
+reads today's site, since no position covers it. `db/pastPositions.db.test.ts` holds those.
+
 What a past read leaves as today's: the tail of a crowded city (ADR-0172), whose counts and
 places say how a screen is drawn rather than what stood; the location batch, which already holds
 every past screen's pins, since a place offered on a past day is offered today or in today's
 sections, a place not yet listed is in today's list or its section, and the past sections, as
 the past list, leave out what a crowded city crowds out today (`membershipCrowdedSql`), whose
-pins the batch leaves to its tail; and every visit, which a
+pins the batch leaves to its tail, save a place drawn at a past site, whose row carries it; and
+every visit, which a
 year read changes nothing of. The year is the traveller's own data (`docs/security/SECURITY.md`
 § Personal data): it travels in the body only, the answer is `private, no-store`, and it is in no
 address, log line or error message.
@@ -9151,6 +9222,8 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands', until?, ending?, reasonCode, note?, regionId?, expected: { gone } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). Answers `{ experienceId, gone }`. Records `marked_lost` or `state_restored`. Curator scope as `/state`; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, source, item, byCurator }` — the periods as the place holds them, the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them. Curator scope as `/state` |
 | POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone }`. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
+| GET | `/api/experiences/:id/past-positions` | The sites the place stood at before, for the curate dialog's Dates section (#2893, `pastPositionsController.ts`): `{ positions: [{ id, period, source }], today }`, each period's `at` with the region its site lies in, and where the place stands today. Curator scope as `/state` |
+| POST | `/api/experiences/:id/past-positions` | `{ act: 'add', latitude, longitude, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', positionId, reasonCode, note?, regionId? }` (#2893) — add a site the place stood at before, with its days, or take one off. The list is written whole through `writePastPositions`, as the curator's; one that overlaps another or lies outside the time the place stood is a 400, a position already gone a 409. Reasons from `PAST_POSITION_CONFIRM_REASON_CODES` or `PAST_POSITION_REFUSE_REASON_CODES`. Records `past_position_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
 | PATCH | `/api/experiences/:id/place` | `{ name?, latitude?, longitude?, imageUrl?, description? }` — a curator's *correction* of one place, the object itself or one of its parts, keyed on the place its pin names (ADR-0232 decision 3: a place holds one coordinate; #2652, `placeCorrectionController.ts`, `correctPlace` in `db/experienceWriter.ts`). The coordinate arrives as a pair or not at all: half a move is not a place. Each value written is written on the place and claimed there (`experiences.curated_fields`), which is what makes the correction survive the next run; and a part whose coordinate is claimed is not moved when its record is followed (`partFollowsSql`). The picture and the description (the line under the name) only on a part of a whole — a place that is no part holds them in its own curation dialog, and a correction naming them is 400 — and a move of a place shown by its parts, which holds no coordinate (ADR-0218), is 400. A picture is held to `isDisplayablePictureUrl` and its credit read from Commons before the lock, as a curator's edit reads it. Scope and the trail are the place that answers for it (`answeringPlaceOfSql`: a part's site, or the part where it holds a kind of its own), and the act is one `location_edited` row naming `placeId` and only the keys it changed. A move re-places the place after the commit — answering `placementFailed`/`placementFailedWorldViews` where that failed. Answers `PlaceCorrected`: `{ success, placeId, imageCredit? }`. The *Where is it?* card's three answers are this correction too. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/part-records/:recordId/state` | `{ membership?: 'present' \| 'former', gone?: boolean, note?, expected: { membership, gone, flagged } }`, a verdict that asks no reason — whether a serial site's part whose line the list stopped giving is off the list, gone, or was never gone (ADR-0216, ADR-0026, #2652, `partRecordStateController.ts`), written on the part's record in its whole: *former* on the record's listing (`answerListings`), which keeps the part off the map; the false alarm (`present`, not gone) opens the listing again and clears its mark until the site's next run finds the line missing again; *gone* on the part's standing periods (`setPlaceStanding`), and taking it back says the part still stands, not that the list gives it, so the record keeps its mark and the card asks again. `:id` is the place that answers for the record (`recordAnswererSql`: the site, or the part where it holds a kind of its own); any other is 404, and scope is that place's (`resolveExperienceScope`). Under the whole's lock and then the part's, the record is compared with `expected`, and a card drawn before someone else answered, or a repeated verdict, is 409. Logged under the answering place as `location_marked_former`, `location_marked_lost`, `location_state_restored` or `location_missing_dismissed`, naming `recordId` and `placeId`, so a site's seven parts cannot record seven indistinguishable verdicts; who answered is the log's. A verdict that shows or hides the part re-places the answering place after the commit. Answers `PartRecordStateResult`: `{ recordId, experienceId, sourceMembership, gone, offeredToReaders }`, with `placementFailed`/`placementFailedWorldViews` where placement failed. `authenticatedLimiter` |
 | GET | `/api/experiences/:id/nearby-pictures` | The Commons files geotagged near one place, offered to a curator picking a part's own picture in the place's correction (#1341, `nearbyPicturesController.ts`): asked about the place's own pin, never a coordinate the client names, in the scope of the place's correction (`answeringPlaceOfSql`). Read only; the pick is the correction. `authenticatedLimiter` |
@@ -11360,7 +11433,7 @@ placed by its point alone (ADR-0252), so the card asks what is wrong.
   answer keeps): a moved point or a redrawn line asks again. One card per place, in scope by the
   offered memberships of the place it is answered under (its site, for a part with no kind of its
   own, as the coordinate correction is), undated.
-- **The card** (`borderAsks.ts`, `BorderAskCard`) sets what was read, open: its point, with why it
+- **The card** (`borderAsks.ts`, `BorderAskCard`, loaded as a chunk of its own by `ReviewBench`) sets what was read, open: its point, with why it
   is approximate and the places it is given for too; the region it is in; the nearest other
   region; their border, in metres; each with its country and where it was read. Under it, where
   readers find the place meanwhile. Then "Is Darresham Chapel in Nakhchivan, or in West
