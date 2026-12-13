@@ -40,7 +40,9 @@ export interface ApproximateDay {
 export function formatApproximateDate({ year, month, day }: ApproximateDay, alwaysYear = false): string {
   if (year === null) return 'Date not remembered';
   if (month === null) return String(year);
-  const date = new Date(year, month - 1, day ?? 1);
+  // Set apart from the constructor, which reads a year from 0 to 99 as 1900 and after: 1 June AD 98 stays 98.
+  const date = new Date(2000, month - 1, day ?? 1);
+  date.setFullYear(year);
   if (day === null) return date.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   return date.toLocaleDateString(undefined, dayOf(date, alwaysYear));
 }

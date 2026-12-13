@@ -61,6 +61,12 @@ describe("a trip's date as precisely as it is known (#2120)", () => {
     expect(formatApproximateDate({ year: 2015, month: 5, day: 12 })).toContain('2015');
   });
 
+  it('keeps a year of the first century as it is, never read as 1998 (#2893)', () => {
+    expect(formatApproximateDate({ year: 98, month: 6, day: 1 })).toContain('98');
+    expect(formatApproximateDate({ year: 98, month: 6, day: 1 })).not.toContain('1998');
+    expect(formatApproximateDate({ year: 98, month: 6, day: null })).not.toContain('1998');
+  });
+
   it('says a trip with no date in words', () => {
     expect(formatApproximateDate({ year: null, month: null, day: null })).toBe('Date not remembered');
   });

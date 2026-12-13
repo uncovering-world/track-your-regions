@@ -18,10 +18,11 @@ import { VisitQuestionCard } from './VisitQuestionCard';
 import { ApproximatePointsCard } from './ApproximatePointsCard';
 import { FindSitesCard } from './FindSitesCard';
 import { HeldPeriodCard } from './HeldPeriodCard';
+import { lazyChunk } from '../../utils/lazyChunk';
+import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { TimeProposalCard } from './TimeProposalCard';
 import { HandPlacementCard } from './HandPlacementCard';
 import { SeriesQuestionCard } from './SeriesQuestionCard';
-import { BorderAskCard } from './BorderAskCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -32,6 +33,9 @@ import { WithdrawnCard } from './WithdrawnPoints';
 import { SteppedAside } from './SteppedAside';
 import { JevIntroProvider } from './JevReading';
 import { AnswerBenchContext, type AnswerStage, type AsideLine } from '../../hooks/useReviewAnswer';
+
+// Its own chunk, loaded when a border ask comes up: the review page's chunk stays within its budget.
+const BorderAskCard = lazyChunk(() => import('./BorderAskCard').then(m => ({ default: m.BorderAskCard })));
 
 /**
  * What this kind of question means, above the card that answers it.
@@ -179,11 +183,13 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'pin-question' && row.items && <PinQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'find-sites' && row.item && <FindSitesCard item={row.item} onDone={onDone} />}
-      {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} />}
+      {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'hand-placements' && row.items && <HandPlacementCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'series-questions' && row.item && <SeriesQuestionCard item={row.item} onDone={onDone} onSkip={onSkip} />}
-      {row.kind === 'border-asks' && row.item && <BorderAskCard item={row.item} onDone={onDone} onSkip={onSkip} />}
+      {row.kind === 'border-asks' && row.item && (
+        <ChunkBoundary><BorderAskCard item={row.item} onDone={onDone} onSkip={onSkip} /></ChunkBoundary>
+      )}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}

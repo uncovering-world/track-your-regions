@@ -19,6 +19,7 @@ import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
 import { withShapes } from '../../api/experiences';
+import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../../utils/pastSites';
 import type { DrawnGround, Experience, HeldGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { useGroundsInView } from '../../hooks/useGroundsInView';
@@ -119,11 +120,21 @@ export function DiscoverExperienceView({
   onOpenPoint,
   onOpenPart,
   selectedExperienceId,
-  selectedExperienceLocations,
-  selectedExperienceGround,
+  selectedExperienceLocations: selectedLocationsRead,
+  selectedExperienceGround: selectedGroundRead,
   selectedPartGrounds,
   selectedLocationsResolved,
 }: DiscoverExperienceViewProps) {
+  // As of a past year, a selected place that moved since is where it stood then (#2893): the open card's own
+  // read gives where it stands today, so its row's site stands in for its places, and it has no ground there.
+  const stoodAt = selectedExperienceId == null ? undefined : findExperience(selectedExperienceId)?.stood_at;
+  const stoodLng = stoodAt?.longitude;
+  const stoodLat = stoodAt?.latitude;
+  const selectedExperienceLocations = useMemo<SelectedPlace[] | null>(
+    () => (stoodLng !== undefined && stoodLat !== undefined ? [{ lng: stoodLng, lat: stoodLat }] : selectedLocationsRead),
+    [stoodLng, stoodLat, selectedLocationsRead],
+  );
+  const selectedExperienceGround = stoodAt ? undefined : selectedGroundRead;
   // A batch of its own, and deliberately: `includeChildren` is part of the query
   // key, and Map mode passes `false`, so this is a second, larger answer rather
   // than the one already in cache. It has to be — Discover reads a region *and
@@ -131,11 +142,16 @@ export function DiscoverExperienceView({
   // leaves every object assigned to a descendant region, which is what a curator's
   // hand assignment writes, with no places at all: drawn as the single stand-in
   // pin this whole change exists to remove.
-  const { locationsByExperience, groundsByExperience: regionGrounds, locationsResolved } =
+  const { locationsByExperience: todaysPoints, groundsByExperience: todaysGrounds, locationsResolved } =
     // A section's points come with the batch whether or not it is open: the
     // markers are built for the rows on show, so they draw nothing until the
     // section opens, and opening it asks for nothing new.
     useRegionLocations(activeView?.regionId ?? null, true);
+  // As of a past year, a place that moved since is drawn at its row's point, where it stood then (#2893).
+  const rowsRead = useMemo(() => [...experiences, ...noLonger.shown], [experiences, noLonger.shown]);
+  const locationsByExperience = useMemo(() => pinsWhereTheyStood(todaysPoints, rowsRead), [todaysPoints, rowsRead]);
+  const regionGrounds = useMemo(() => withoutMovedPlaces(todaysGrounds, rowsRead), [todaysGrounds, rowsRead]);
+  const movedIds = useMemo(() => movedPlaceIds(rowsRead), [rowsRead]);
   // The map instance as state too, for the ground's credit, which is a control
   // of the map and has to render once the map exists, and for the outlines and
   // lines in its view: read over the same places as the batch, descendants
@@ -145,13 +161,14 @@ export function DiscoverExperienceView({
   const groundsByExperience = useMemo(() => {
     const held = withShapes(regionGrounds, shapesInView);
     if (!selectedPartGrounds) return held;
-    // The open card's own read draws a part the view has not read, or the batch left out.
+    // The open card's own read draws a part the view has not read, or the batch left out; never a part drawn at a
+    // past site, since that read is today's ground (#2893).
     const merged: Record<number, HeldGround> = { ...held };
     for (const [placeId, part] of Object.entries(selectedPartGrounds)) {
-      if (!merged[Number(placeId)]?.geometry) merged[Number(placeId)] = part;
+      if (!merged[Number(placeId)]?.geometry && !movedIds.has(Number(placeId))) merged[Number(placeId)] = part;
     }
     return merged;
-  }, [regionGrounds, shapesInView, selectedPartGrounds]);
+  }, [regionGrounds, shapesInView, selectedPartGrounds, movedIds]);
   // The places the grounds are read over: the open card's own read's for it (ADR-0242).
   const groundPlaces = useMemo(
     () => groundLocations(locationsByExperience, selectedExperienceId, selectedExperienceLocations),

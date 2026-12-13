@@ -29,11 +29,11 @@ const open = (from: PeriodDate | null): Period => ({ from, ended: false, until: 
 const ended = (from: PeriodDate | null, until: PeriodDate | null, ending: Period['ending'] = null): Period =>
   ({ from, ended: true, until, ending });
 
-function heldItem(id: number, name: string, held: Omit<HeldPeriod, 'recordId' | 'askedAt' | 'source'>): ReviewQueueItem {
+function heldItem(id: number, name: string, held: Omit<HeldPeriod, 'recordId' | 'askedAt' | 'source' | 'today'> & Partial<Pick<HeldPeriod, 'today'>>): ReviewQueueItem {
   return {
     id, external_id: 'Q1', name, kind_id: 8, kind_name: 'Bridges & engineering marvels', kind_type: null,
     missing_since: null, source_membership: 'present', gone: false, kind: 'held-periods', proposed: null,
-    held_period: { recordId: id * 10, askedAt: '2026-11-20T00:00:00Z', source: 'Wikidata', ...held },
+    held_period: { recordId: id * 10, askedAt: '2026-11-20T00:00:00Z', source: 'Wikidata', today: null, ...held },
   } as unknown as ReviewQueueItem;
 }
 

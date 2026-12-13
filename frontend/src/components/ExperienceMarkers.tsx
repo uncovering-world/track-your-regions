@@ -59,6 +59,7 @@ import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
+import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../utils/pastSites';
 import { useGroundsInView } from '../hooks/useGroundsInView';
 import { withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
@@ -139,7 +140,12 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // with the points of the tail's cards the reader opened, which the batch leaves
   // out: the list reads the same answer (`useTailLocations`), and a tail's place
   // made of parts is drawn by them, having no point of its own (#2122).
-  const { locationsByExperience: regionPoints, groundsByExperience: regionGrounds } = useRegionLocations(regionId);
+  const { locationsByExperience: todaysPoints, groundsByExperience: todaysGrounds } = useRegionLocations(regionId);
+  // As of a past year, a place that moved since is drawn at its row's point, where it stood then (#2893).
+  const rowsRead = useMemo(() => [...experiences, ...noLonger.shown], [experiences, noLonger.shown]);
+  const regionPoints = useMemo(() => pinsWhereTheyStood(todaysPoints, rowsRead), [todaysPoints, rowsRead]);
+  const regionGrounds = useMemo(() => withoutMovedPlaces(todaysGrounds, rowsRead), [todaysGrounds, rowsRead]);
+  const movedIds = useMemo(() => movedPlaceIds(rowsRead), [rowsRead]);
   const locationsByExperience = useMemo(
     () => ({ ...tailPoints, ...regionPoints }),
     [tailPoints, regionPoints],
@@ -151,6 +157,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   const groundsByExperience = useMemo(
     () => ({ ...tailGrounds, ...withShapes(regionGrounds, shapesInView) }),
     [tailGrounds, regionGrounds, shapesInView],
+  );
+  // A place drawn at a past site is drawn by its pin alone: the outline its detail holds is today's (#2893).
+  const drawnAsItself = useCallback(
+    (experienceId: number) => experienceId in groundsByExperience || movedIds.has(experienceId),
+    [groundsByExperience, movedIds],
   );
 
   /**
@@ -224,7 +235,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     hoverStore,
     selectedExperienceId,
     placeOf: getExperienceById,
-    drawnAsItself: experienceId => experienceId in groundsByExperience,
+    drawnAsItself,
   });
 
   // Keep a ref so map callbacks can access the latest markers

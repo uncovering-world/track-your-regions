@@ -23,6 +23,7 @@ import { HelpHint } from '../curation/HelpHint';
 import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from './DayChoice';
 import { standingRows } from './periodWords';
+import { PastPositionsRows } from './PastPositionsRows';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -120,6 +121,8 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
       {!data.source && data.byCurator && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>Set by a curator</Typography>
       )}
+      {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
+      <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {answer.isError && !editing && (
         <Alert severity="error" sx={{ mt: 1 }}>Could not change it: {(answer.error as Error).message}</Alert>
       )}

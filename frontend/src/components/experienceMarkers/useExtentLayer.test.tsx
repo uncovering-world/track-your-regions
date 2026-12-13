@@ -11,7 +11,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { useExtentLayer } from './useExtentLayer';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceDetail } from '../../api/experiences';
@@ -218,6 +218,79 @@ describe('useExtentLayer', () => {
     await waitFor(() => expect(setData).toHaveBeenCalled());
     expect(lastWrite(setData).features).toEqual([]);
   });
+
+  it('takes the outline down once the place is read at a past site, where today\'s did not stand (#2893)', async () => {
+    const { setData, mapRef, wrapper } = harness((client) => {
+      client.setQueryData(['experience', 7], detail(7, POLYGON));
+    });
+    const { rerender } = renderHook(
+      ({ moved }: { moved: boolean }) => useExtentLayer({
+        mapRef, hoverStore: useHoverActions().store, selectedExperienceId: 7, placeOf,
+        drawnAsItself: useCallback(() => moved, [moved]),
+      }),
+      { wrapper, initialProps: { moved: false } },
+    );
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+    rerender({ moved: true });
+    await waitFor(() => expect(lastWrite(setData).features).toEqual([]));
+  });
+
+  it('draws the outline again once the reader is back at today from a past year (#2893)', async () => {
+    const { setData, mapRef, wrapper } = harness((client) => {
+      client.setQueryData(['experience', 7], detail(7, POLYGON));
+    });
+    const { rerender } = renderHook(
+      ({ moved }: { moved: boolean }) => useExtentLayer({
+        mapRef, hoverStore: useHoverActions().store, selectedExperienceId: 7, placeOf,
+        drawnAsItself: useCallback(() => moved, [moved]),
+      }),
+      { wrapper, initialProps: { moved: false } },
+    );
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+    rerender({ moved: true });
+    await waitFor(() => expect(lastWrite(setData).features).toEqual([]));
+    rerender({ moved: false });
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+  });
+
+  it('reads nothing again when a pan rebuilds the callback but its answer stays the same (#2893)', async () => {
+    const { setData, mapRef, wrapper } = harness((client) => {
+      client.setQueryData(['experience', 7], detail(7, POLYGON));
+    });
+    // A new callback on every pan, as a grounds read makes one, with the same answer.
+    const pans = [() => false, () => false, () => false];
+    const { rerender } = renderHook(
+      ({ pan }: { pan: number }) => useExtentLayer({
+        mapRef, hoverStore: useHoverActions().store, selectedExperienceId: 7, placeOf, drawnAsItself: pans[pan],
+      }),
+      { wrapper, initialProps: { pan: 0 } },
+    );
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+    const writes = setData.mock.calls.length;
+    rerender({ pan: 1 });
+    rerender({ pan: 2 });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(setData.mock.calls).toHaveLength(writes);
+  });
+
+  it('draws no outline whose read lands after the place came to be read at a past site (#2893)', async () => {
+    let answer: (detail: ExperienceDetail) => void = () => {};
+    fetchExperience.mockClear();
+    fetchExperience.mockReturnValue(new Promise<ExperienceDetail>((resolve) => { answer = resolve; }));
+    const { setData, mapRef, wrapper } = harness(() => {});
+    const { rerender } = renderHook(
+      ({ moved }: { moved: boolean }) => useExtentLayer({
+        mapRef, hoverStore: useHoverActions().store, selectedExperienceId: 7, placeOf,
+        drawnAsItself: useCallback(() => moved, [moved]),
+      }),
+      { wrapper, initialProps: { moved: false } },
+    );
+    await waitFor(() => expect(fetchExperience).toHaveBeenCalledWith(7));
+    rerender({ moved: true });
+    answer(detail(7, POLYGON));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(setData.mock.calls.every(([data]) => (data as GeoJSON.FeatureCollection).features.length === 0)).toBe(true);
+  });
 });
 
 describe('what a hover costs', () => {
@@ -278,6 +351,33 @@ describe('what a hover costs', () => {
     await waitFor(() => expect(fetchExperience).toHaveBeenCalledWith(8));
     await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
     expect(fetchExperience).not.toHaveBeenCalledWith(20);
+  });
+
+  it('takes down a hovered place\'s outline once a grounds read draws it as itself (#2893)', async () => {
+    // Troy selected, Pompeii hovered and drawn; then a grounds read draws Pompeii as itself,
+    // and its outline here would be a second wash over its own.
+    fetchExperience.mockClear();
+    fetchExperience.mockImplementation((id: number) => Promise.resolve(detail(id, POLYGON)));
+    const { setData, mapRef, wrapper } = harness(() => {});
+    const { result, rerender } = renderHook(
+      ({ drawn }: { drawn: readonly number[] }) => {
+        const actions = useHoverActions();
+        useExtentLayer({
+          mapRef, hoverStore: actions.store, selectedExperienceId: 7, placeOf,
+          drawnAsItself: useCallback((id: number) => drawn.includes(id), [drawn]),
+        });
+        return actions;
+      },
+      { wrapper, initialProps: { drawn: [] as readonly number[] } },
+    );
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+    act(() => result.current.setHoveredFromList(8));
+    await waitFor(() => expect(fetchExperience).toHaveBeenCalledWith(8));
+    await waitFor(() => expect(lastWrite(setData).features).toHaveLength(1));
+
+    rerender({ drawn: [8] });
+
+    await waitFor(() => expect(lastWrite(setData).features).toEqual([]));
   });
 
   it('reads once for a list of sites swept by the cursor, and only the row rested on', async () => {
