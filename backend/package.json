@@ -16,6 +16,7 @@
     "test": "node ../scripts/test-report.mjs backend-unit",
     "test:watch": "vitest",
     "test:coverage": "node ../scripts/test-report.mjs backend-coverage",
+    "test:live": "vitest run --config vitest.live.config.ts",
     "seed:e2e": "tsx src/db/seed/runE2eFixture.ts",
     "catalogue:coverage:load": "tsx src/scripts/loadCatalogueCoverage.ts",
     "catalogue:coverage": "tsx src/scripts/catalogueCoverageReport.ts",
