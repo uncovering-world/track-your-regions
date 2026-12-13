@@ -5317,6 +5317,10 @@ CREATE INDEX IF NOT EXISTS osm_objects_ref_whc ON workbench.osm_objects ((tags->
 ALTER TABLE workbench.osm_objects ADD COLUMN IF NOT EXISTS street_item TEXT;
 CREATE INDEX IF NOT EXISTS osm_objects_street_item ON workbench.osm_objects (street_item) WHERE street_item IS NOT NULL;
 COMMENT ON COLUMN workbench.osm_objects.street_item IS 'The Squares & streets item this highway or place way, or multipolygon of either, is the line or area of (ADR-0194): its wikidata tag, or the item one of its names belongs to within 1 km of the item''s point. Such an object keeps its whole line or area. NULL for every other object.';
+-- The site relations an object is a member of (#2742, ADR-0233 decision 2, migration 321).
+ALTER TABLE workbench.osm_objects ADD COLUMN IF NOT EXISTS site_relations TEXT[];
+CREATE INDEX IF NOT EXISTS osm_objects_site_relations ON workbench.osm_objects USING GIN (site_relations) WHERE site_relations IS NOT NULL;
+COMMENT ON COLUMN workbench.osm_objects.site_relations IS 'The site relations carrying a World Heritage number (ref:whc) this object is a member of, as relation/16138006 (#2742, ADR-0233 decision 2). Such an object keeps its whole area. NULL for every other object.';
 COMMENT ON TABLE workbench.osm_objects IS 'An OpenStreetMap object of the layer (#1437, ADR-0134): its type as osm2pgsql writes it (N, W, R) and id, every tag, the wikidata and wikipedia tags for lookup, and its geometry in WGS 84: the full shape where a kind draws the object (a ruin, a dig, a protected area) or the object carries an item the world-view match reads a shape for, a region''s own or one its Wikivoyage page''s mapshapes list (ADR-0157, ADR-0158): a way''s line or the area it encloses, an area relation''s multipolygon, another relation''s collection of members; one point for every other object (ADR-0136), which locates it and never places anything. ODbL: what the catalogue takes from it keeps its provenance (ADR-0059). Never written but by the layer''s build, which swaps a new copy in whole.';
 
 -- When each copy built from a dump updates itself (#2415, ADR-0195; the
