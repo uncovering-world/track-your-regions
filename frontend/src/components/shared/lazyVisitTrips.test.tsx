@@ -137,7 +137,7 @@ describe("a tick's answer", () => {
   it('opens nothing when it arrives after the traveller who ticked was forgotten', () => {
     const opened = vi.fn();
     handleTicks(opened, () => {}, () => {});
-    const place = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
+    const place = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26, stood: null };
     const origin = writeOrigin(7);
     noteTicked(9461, [place], client, origin);
     expect(opened).toHaveBeenCalledTimes(1);

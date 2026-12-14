@@ -4,7 +4,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useVisitWritePending } from '../../../hooks/useVisitedExperiences';
 import type { TripDateBody } from '../../../api/trips';
 import {
-  askSentence, askYears, dayOf, guessedToday, guessesSentence, movedSentence, savedSentence, type OfferLine,
+  askSentence, askYears, dayOf, earlierYear, guessedToday, guessesSentence, movedSentence, savedSentence, type OfferLine,
 } from './dateOffer';
 import {
   answerDate, answerGuessedDates, closeOffer, keepGuessedDates, silenceOffer, undoGuessedDates, useCurrentOffer,
@@ -25,11 +25,14 @@ type Choice = { label: string; act: () => void };
  */
 function askChoices(
   line: Extract<OfferLine, { kind: 'ask' }>, now: number, answer: (date: TripDateBody) => void,
-  earlier: () => void, keep: Choice | null,
+  earlier: (year: number) => void, keep: Choice | null,
 ): Choice[] {
+  // The question about the guessed dates opens the field four years back; the tick's own at the years its place fits.
+  const from = keep ? new Date(now).getFullYear() - 4 : earlierYear(line, now);
   return [
-    ...askYears(keep ? { ...line, first: null } : line, now).map(({ year, label }) => ({ label, act: () => answer(yearOnly(year)) })),
-    { label: 'Earlier…', act: earlier },
+    // The question about the guessed dates asks of other places than the tick's own.
+    ...askYears(keep ? { ...line, first: null, stood: undefined } : line, now).map(({ year, label }) => ({ label, act: () => answer(yearOnly(year)) })),
+    { label: 'Earlier…', act: () => earlier(from) },
     { label: "I don't remember", act: () => answer(NO_DATE) },
     ...(keep ? [keep] : []),
   ];
@@ -94,12 +97,12 @@ export function VisitDateLine() {
     else answer(date);
   };
   // "Change" asks the question in the line's own place, as an unanswered line does.
-  const own = line.kind === 'ask' ? line : { kind: 'ask' as const, count: line.count, first: null, seen: line.seen };
+  const own = line.kind === 'ask' ? line : { kind: 'ask' as const, count: line.count, first: null, seen: line.seen, stood: line.stood };
   let choices: Choice[] = [];
   if (shown?.what === 'choices') {
     choices = quickDates(new Date(now)).map(({ label, date }) => ({ label, act: () => pick(date) }));
   } else if (!shown && (asking || line.kind === 'ask')) {
-    choices = askChoices(own, now, answer, () => choose('editor', yearOnly(thisYear - 4)), asking && keepChoice(asking, now));
+    choices = askChoices(own, now, answer, year => choose('editor', yearOnly(year)), asking && keepChoice(asking, now));
   }
 
   const question = asking ? asking.why ?? guessesSentence(asking.guesses, now) : askSentence(own);
