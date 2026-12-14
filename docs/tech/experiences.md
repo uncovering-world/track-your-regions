@@ -9193,7 +9193,22 @@ at the point), `MANY_TICKS` within `MANY_TICKS_MINUTES`, or the account's first 
 travels until the traveller answers *Today* (decided on #773, 2026-11-14), and the line asks for a year,
 saves nothing until it is answered, and carries the answer to the next ticks within
 `CARRIED_YEAR_KM` of the place that set it; a tick farther away asks again with that year first. On a
-trip, a tick within `NEARBY_KM` of the last answered place follows that answer. *Today* in past travels
+trip, a tick within `NEARBY_KM` of the last answered place follows that answer. Every offer keeps to the
+ticked place's own time (#3042): each `ticked` carries `stood`, the years of its standing periods and
+whether today is one of their days (`stoodJsonSql` in `db/visits.ts`: a place's stood periods that name
+no kind, a work's venue's, a region's own period, as `trip_misfit()` holds a dated trip to them; null
+where none is held). For a work they are its venue's alone: when the work hung there and when the venue
+was closed are left to the save's refusal, so *The Concert*, gone from the Gardner since 1990, is still
+dated today on a trip and refused. A place that does not stand today is never dated today: the line asks
+instead, whatever the mode. A year is carried, and an answer followed, only to a place it fits, and the years a
+question offers, and the year *Earlier…* opens the field at, are the latest it fits from this year
+down, never before 1900 (`fitsYear`, `askYears`, `earlierYear`). Nelson's Pillar, gone since 1966,
+offers 1966 to 1963; the Cathedral of Christ the Saviour, down from 1931 to 2000, offers no year in
+between. A question that covers several places offers only the years all of them fit, and a place that never
+stood in a year with the places asked about before it is not added to their question: they stay undated
+and the line asks about it alone (`yearsMeet`). A day followed from nearby is checked against the years
+around it, since a day in the year a place was built or ended cannot be told from years: such a day is
+asked about. The question a refusal or *Change* opens keeps to the same years. *Today* in past travels
 makes the session a trip again from the tick it answers (`answerOffer`): the ticks counted so far are
 dropped but that one, so the jump and the burst are measured from it, the carried year goes, and the
 account's first hours no longer count (`saidToday`), the traveller having said outright where they are.
