@@ -22,6 +22,8 @@ import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl
 import { Paper, Box, CircularProgress, Typography, IconButton, Tooltip } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { useNavigation } from '../hooks/useNavigation';
+import { useAppAddress } from '../hooks/useAppAddress';
+import { useAfterPaint } from '../hooks/useAfterPaint';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { HoverPreviewCard } from './regionMap/HoverPreviewCard';
@@ -59,6 +61,13 @@ import {
  * as the browser's bars slide in and out.
  */
 const MAP_HEIGHT = { xs: '45svh', sm: 500 } as const;
+
+/**
+ * How long the map waits for the addressed region's header before it is built
+ * anyway (#2795): a region that never arrives (hidden, missing) still gets its
+ * map. The region arrives in about 150 ms on the dev stack.
+ */
+const MAP_START_DEADLINE_MS = 1000;
 
 /**
  * Which level the map is drawing: the selected thing's own children where it
@@ -99,6 +108,13 @@ export function RegionMapVT() {
     selectedRegion,
     regionBreadcrumbs,
   } = useNavigation();
+  const { address } = useAppAddress();
+  // The map is built only once the region's header has painted (#2795): MapLibre's start is a long
+  // task, and where it ran first the hint under the region's name painted 130 ms later. The header is
+  // the addressed region's, never a selection kept from before: a map mounted again on a return to
+  // another region waits for that region, not the one still selected.
+  const addressedId = address?.regionId ?? null;
+  const mapMayStart = useAfterPaint(addressedId === null || selectedRegion?.id === addressedId, MAP_START_DEADLINE_MS);
 
   // How the reader's visits paint the view's regions (only views of regions)
   const { visitStates } = useVisitedRegions(
@@ -323,7 +339,7 @@ export function RegionMapVT() {
         </Box>
       )}
 
-      <Map
+      {mapMayStart && <Map
         ref={mapRef}
         initialViewState={{
           longitude: 0,
@@ -462,7 +478,7 @@ export function RegionMapVT() {
             kindNameOf={world.kindNameOf}
           />
         )}
-      </Map>
+      </Map>}
 
       {/* Hovered region tooltip - hidden when exploring. Its own subscriber to
           the region hover store, so a mouse move re-renders it and not the map. */}
