@@ -132,28 +132,54 @@ export async function worldView(ctx) {
   return `world view ${ended.worldViewId} (${BASE_LAYER_NAME}): ${ended.createdRegions} regions, ${ended.matchedRegions} matched`;
 }
 
+/**
+ * What the build asks the computation for. No snap: over GADM's outlines it moves vertices by at most 0.001° and the gaps
+ * it would close end as holes the cleaning step removes, while it takes nearly all of a parent's time (India 636 s of
+ * 647). Every region again: a resume computes the whole view one way, never beside an interrupted run's snapped regions.
+ */
+const GEOMETRY_QUERY = { skipSnapping: 'true', force: 'true' };
+
+const regions = (count) => `${count} region${count === 1 ? '' : 's'}`;
+
+/** Wait for the world view's computation, queued or running, to end, and answer its status. */
+function computationEnd(ctx, params) {
+  return waitUntil(ctx, 'geometry computation', async () => {
+    const status = await ctx.api.call('computationStatus', { params });
+    return status.running ? { progress: `${status.progress ?? 0} of ${status.total ?? '?'}: ${status.status ?? ''}` } : { done: status };
+  }, { everyMs: 5000, reportEveryMs: 60 * 1000 });
+}
+
+/**
+ * Start the build's own computation. One already running was asked by someone else, or by an earlier build, with a snap
+ * or without, and its status does not say which: the build waits for it to end and starts its own after it.
+ */
+async function startComputation(ctx, worldViewId, params) {
+  for (;;) {
+    try {
+      return await ctx.api.call('computeGeometries', { params, query: GEOMETRY_QUERY });
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 409) throw error;
+    }
+    ctx.note(`a computation of world view ${worldViewId} was already running; the build waited for it to end and started its own`);
+    await computationEnd(ctx, params);
+  }
+}
+
 /** The base-layer world view's region geometries, computed by the dump worker (ADR-0122), and checked complete. */
 export async function geometry(ctx) {
   const worldViewId = await baseLayerViewId(ctx);
   const params = { worldViewId };
-  let computing = true;
-  try {
-    const started = await ctx.api.call('computeGeometries', { params });
-    // Nothing left to compute: a status the backend still holds is an earlier computation's, never this one's.
-    if (!started.started) {
-      ctx.note(started.message);
-      computing = false;
-    }
-  } catch (error) {
-    if (!(error instanceof ApiError) || error.status !== 409) throw error;
-    ctx.note(`a computation of world view ${worldViewId} was already running; the build waited for it`);
-  }
-  if (computing) {
-    const ended = await waitUntil(ctx, 'geometry computation', async () => {
-      const status = await ctx.api.call('computationStatus', { params });
-      return status.running ? { progress: `${status.progress ?? 0} of ${status.total ?? '?'}: ${status.status ?? ''}` } : { done: status };
-    }, { everyMs: 5000, reportEveryMs: 60 * 1000 });
+  const started = await startComputation(ctx, worldViewId, params);
+  // Nothing to compute: a status the backend still holds is an earlier computation's, never this one's.
+  if (!started.started) {
+    ctx.note(started.message);
+  } else {
+    const ended = await computationEnd(ctx, params);
     if (ended.status && ended.status !== 'Complete') throw new Error(`The computation of world view ${worldViewId} ended: ${ended.status}`);
+    // A region whose computation failed keeps the geometry it held before, which the check below would take for this one's.
+    if (ended.errors) {
+      throw new Error(`The computation of world view ${worldViewId} failed on ${regions(ended.errors)}; the dump worker's log names them. Run the stage again.`);
+    }
   }
   const held = await ctx.api.call('geometryStatus', { params });
   if (held.withGeom < held.total) {

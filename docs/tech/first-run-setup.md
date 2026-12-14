@@ -87,12 +87,28 @@ reimplemented in the command.
 | `schema` | The database, created from `db/init/` by Compose, then `db-migrate.sh baseline --only-if-empty` (§ What `npm run setup` does, step 3) |
 | `gadm` | `npm run db:load-gadm`: GADM's divisions, then the geometry of every level above the leaves. It reads a GeoPackage of the release already on the machine (`GADM_GPKG` when exported, else the checkout's `deployment/gadm_410.gpkg`, read in place), and downloads GADM's zip into the build's own `dumps/` only where there is none (`docs/tech/gadm-mapping.md` § Source Format, `docs/tech/dumps.md` § GADM and UNESCO's list) |
 | `world-view` | The panel's base-layer import (`POST /api/admin/wv-import/base-layer`), named *Administrative*, depth 2, matched under its policy (`docs/tech/world-views.md` § Base Layer Import) |
-| `geometry` | The world view's geometry computation in the dump worker (`POST /api/world-views/:id/compute-geometries`), then a check that every region holds a geometry |
+| `geometry` | The world view's geometry computation in the dump worker (`POST /api/world-views/:id/compute-geometries?skipSnapping=true&force=true`), then a check that every region holds a geometry; why it skips the snap is below the table |
 | `attributions` | `npm run db:gadm-attributions`: each base-layer leaf's country under GADM's point of view (`docs/tech/gadm-mapping.md`) |
 | `dumps` | Keeping builds, one after another, in the order each needs (`DUMP_ORDER` in `scripts/project-build/runs.mjs`): the Wikidata subset; readership; the edition redirects, read for the editions readership counts; readership again, folded with them; Wikidata's item redirects; English Wikipedia's structure; Wikivoyage's item usage; the OpenStreetMap layer |
 | `readers` | Every source the subset answers (`subsetReady`) switched to read it; refused while no subset is in place |
 | `syncs` | Each source's run: World Heritage first, then the pass of the place kinds, started through its first source, which runs Art Museums and its works last (ADR-0132). The steps a run takes after its items are written (`afterRun.ts`) run with it |
 | `after-run` | The OpenStreetMap layer cut again, now that the catalogue holds the items whose lines and outlines it draws, and those places placed again (`docs/tech/dumps.md` § The OpenStreetMap layer); then *Fix pictures* for each source that repairs them |
+
+**The geometry stage skips the snap.** The snap step
+(`snapChildRegionsForGroup.ts`) moves a child's vertices by at most 0.001°,
+about 100 m, and the gaps it would close end as small interior holes the cleaning
+step removes (`unionWork.ts`), so over GADM's outlines it buys nothing, and
+the panel's computations skip it by default (`frontend/src/api/geometry.ts`).
+On a build of 3,831 regions (2026-12-14) it took 98 % of each parent's time:
+India 636 s against 11 s for the union, Austria 584 s with nine children, New
+South Wales 707 s, and after four hours 108 parents, every continent among
+them, were still waiting. The stage asks for every region as well (`force`),
+so a stage run again after an interruption computes the whole view one way,
+never beside an earlier run's snapped regions, and it fails when the
+computation failed on any region, since that region keeps the geometry it
+held before. A computation already running when the stage starts, the
+panel's or an earlier build's, snapped or not, is waited for and never taken
+as the stage's own: the stage starts its own once it has ended.
 
 English Wikivoyage's articles (`wikivoyage-pages`) are not built, since no run
 reads them: the Wikivoyage world-view extraction does. The dumps stage notes
