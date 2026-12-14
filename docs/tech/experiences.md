@@ -5752,7 +5752,13 @@ the layer keeps its members that are areas whole and names the relation on each
 number only on one, as Bremen's Town Hall and Roland do on relation 16138006, takes the union of
 those members as its outline: the Town Hall's multipolygon (relation 2190791) and the Roland's way
 (111389011), never a hull around them. A site's own area wins where it has one, since a relation
-also groups what stands inside it. A relation whose members are only lines and points outlines
+also groups what stands inside it. Only a site the list gives components to is serial and left to
+its parts (ADR-0242 decision 1, `reason = 'component'`, the line `shape_rule()` draws): the Roland
+is also a place of its own, a part of the site by a Wikidata statement, and the site keeps its
+outline. Measured read-only on build 105, 12 of the 20 World Heritage sites whose parts are all of
+another reason would take one this way, the Old Town of Regensburg among them; the Routes of Santiago de Compostela in
+France, serial on the List but holding none of its components yet, takes the four objects tagged
+with its number until they arrive (#1731). A relation whose members are only lines and points outlines
 nothing, and the site stays a pin, named by `outline-only-in-a-site-relation`: the Old Town of
 Galle's two ways, Vieux-Québec's walls drawn as 36 ways. Of the 49 sites that check named on the
 development layer on 2026-12-13, read against their relations' members in OpenStreetMap, 41 have
