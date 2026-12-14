@@ -66,16 +66,20 @@ export function objectRefSql(o: string): string {
  * the layer's index on `ref:whc`; a site with none takes the areas among the
  * members of its site relation, found through the index on `site_relations`
  * (#2742): Bremen's Town Hall and the Roland. Its own area wins where it has
- * one, since a site relation also groups what stands inside it. A serial site
- * is left out: its areas are its parts' (ADR-0242), and the Berlin Modernism
- * Housing Estates' eight are seven estates, never one place's outline.
+ * one, since a site relation also groups what stands inside it. A serial site,
+ * one the list gives components to, is left out: its areas are its parts'
+ * (ADR-0242 decision 1), and the Berlin Modernism Housing Estates' eight are
+ * seven estates, never one place's outline. A part by a Wikidata statement or
+ * a curator's word does not make a site serial, as `shape_rule()` reads it:
+ * Bremen's Roland is a place of its own and the site keeps its outline.
  */
 const SITE_AREAS_SQL = `
   sites AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS whc
       FROM ${MEMBERSHIPS} m
      WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
-       AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)),
+       AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts
+                        WHERE its_parts.whole_id = m.experience_id AND its_parts.reason = 'component')),
   own_areas AS MATERIALIZED (
     SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')

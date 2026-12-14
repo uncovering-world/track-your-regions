@@ -174,7 +174,9 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
          WHERE r.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND r.kind_id IS NOT NULL AND ${membershipOfferedSql('r')}
            AND e.merged_into_id IS NULL
            -- A serial site holds no outline; its parts do (ADR-0242), and part-outline-held names theirs.
-           AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = e.id)
+           -- Only a component the list gives makes it serial: Bremen's Roland, a part by a Wikidata
+           -- statement, leaves the site its own outline.
+           AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = e.id AND its_parts.reason = 'component')
            AND NOT EXISTS (SELECT 1 FROM record_geometries g WHERE g.experience_id = e.id AND g.role = 'outline')
            -- An area carrying the number, or a member of the relation that is an area, is an
            -- outline the next layer read writes, not this case.
