@@ -3207,7 +3207,12 @@ path needs.
   are still learned from the whole catalogue. It reads the listed components with no item and no claim on one, and
   reads Wikidata by these rules, each a reason the curator reads on the card:
   - **part of the site** (`part_of`) — an item that says it is part of one of the site's own items
-    (P361), with or without a World Heritage reference of its own — one the reader matched is a
+    (P361), in a statement of its own or as the P361 qualifier of its World Heritage designation
+    (P1435 *part of UNESCO World Heritage Site* or *World Heritage Site*, any rank but deprecated
+    and with no end time, since a component that left its property is no part of it,
+    #1944): Raigad Fort and the eleven other Maratha forts state their property only there, and
+    that statement's component name (P1448, "Raigad") is matched as one of the item's names, never
+    a name from another statement — with or without a World Heritage reference of its own — one the reader matched is a
     point's item already and is left as taken; one naming this property under another variant of
     the inscription (Kyiv's Lavra, `527-002` on Wikidata, `527ter-002` on the list) stays a
     candidate; one naming another property is left out (`claimsAnotherSite`, #1344) — within 2 km of the point with a
