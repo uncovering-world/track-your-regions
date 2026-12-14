@@ -18,7 +18,7 @@ const planet = (schedule: NonNullable<DumpsDumpsItem['keeps']>['schedule']): Dum
   progress: null, builds: [], localCopy: null, sample: null,
   keeps: {
     title: 'The OpenStreetMap layer', feeds: '', built: { dumpDate: '2026-10-22', swappedAt: '2026-10-22T14:00:00Z' }, needs: 'nothing',
-    newestDumpDate: '2026-10-19', newestChecked: 'answered', rederives: false, samples: false, fromCopy: true, schedule, currentTo: true, followsInputs: false, inputsMoved: false, archives: [],
+    newestDumpDate: '2026-10-19', newestChecked: 'answered', newestCheckedAt: null, writingDumpDate: null, rederives: false, samples: false, fromCopy: true, schedule, currentTo: true, followsInputs: false, inputsMoved: false, archives: [],
   },
 });
 
@@ -49,6 +49,27 @@ describe('the schedule line', () => {
     fireEvent.mouseDown(screen.getByRole('combobox'));
     fireEvent.click(within(screen.getByRole('listbox')).getByText('never (started by hand)'));
     await waitFor(() => expect(setDumpSchedule).toHaveBeenCalledWith('osm-planet', null));
+  });
+
+  it("says a copy built from a dump updates within its interval of a newer dump, not every interval: English Wikipedia's tables (#2716)", () => {
+    const item = planet({ everyDays: 7, chosen: false, defaultEveryDays: 7 });
+    const { container } = show({ ...item, key: 'enwiki-page', keeps: { ...item.keeps!, title: 'English Wikipedia structure', currentTo: false } });
+    expect(screen.getByRole('combobox').textContent).toBe('within 7 days (default)');
+    expect(container.textContent).toBe('Updates itselfwithin 7 days (default)of a newer dump');
+    fireEvent.mouseDown(screen.getByRole('combobox'));
+    expect(within(screen.getByRole('listbox')).getByText('within a day')).toBeTruthy();
+  });
+
+  it('says a copy that follows another is also rebuilt when that copy moves: readership and the redirects (#2716)', () => {
+    const item = planet({ everyDays: 7, chosen: false, defaultEveryDays: 7 });
+    const { container } = show({ ...item, key: 'pageviews-user', keeps: { ...item.keeps!, title: 'Readership', currentTo: false, followsInputs: true } });
+    expect(container.textContent).toBe('Updates itselfwithin 7 days (default)of a newer dump, and at once when a copy it reads is updated');
+  });
+
+  it('says nothing of a newer dump where the schedule is off', () => {
+    const item = planet({ everyDays: null, chosen: true, defaultEveryDays: 7 });
+    const { container } = show({ ...item, keeps: { ...item.keeps!, currentTo: false } });
+    expect(container.textContent).toBe('Updates itselfnever (started by hand)');
   });
 
   it('shows nothing for a dump no copy is kept from', () => {

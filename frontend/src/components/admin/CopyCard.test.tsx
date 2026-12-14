@@ -28,6 +28,8 @@ const dump = (keeps: Partial<Keeps>, progress: DumpsDumpsItem['progress'] = null
     needs: 'nothing',
     newestDumpDate: '2026-10-05',
     newestChecked: 'answered',
+    newestCheckedAt: null,
+    writingDumpDate: null,
     rederives: true,
     samples: true,
     fromCopy: true,
@@ -50,16 +52,34 @@ beforeEach(() => vi.clearAllMocks());
 describe('the card of a copy built from a dump', () => {
   it('says the copy is up to date, and offers nothing to press', () => {
     show(dump({}));
-    expect(screen.getByText('Up to date')).toBeTruthy();
+    expect(screen.getByText('Up to date: no newer finished dump is out.')).toBeTruthy();
     expect(screen.getByText(/Built from the dump of 5 Oct 2026/)).toBeTruthy();
     // The only button is the info mark, which a keyboard reaches and a screen reader names.
     expect(screen.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['About the Wikidata copy']);
   });
 
+  it("says when the host was asked, and that a newer run is still being written: English Wikipedia's of 1 December (#2716)", () => {
+    vi.useFakeTimers({ now: new Date('2026-12-01T20:00:00Z'), toFake: ['Date'] });
+    try {
+      const { unmount } = show(dump({ newestCheckedAt: '2026-12-01T00:00:00Z' }));
+      expect(screen.getByText('Checked 20h ago.')).toBeTruthy();
+      unmount();
+      show(dump({
+        title: 'English Wikipedia structure', built: { dumpDate: '2026-11-01', swappedAt: '2026-11-04T10:00:00Z' }, newestDumpDate: '2026-11-01',
+        newestCheckedAt: '2026-12-01T00:00:00Z', writingDumpDate: '2026-12-01',
+      }));
+      expect(screen.getByText('Up to date: no newer finished dump is out.')).toBeTruthy();
+      expect(screen.getByText('Checked 20h ago. The dump of 1 Dec 2026 is still being written.')).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('claims nothing about a newer dump before the host was asked, or when it did not answer', () => {
     const { unmount } = show(dump({ newestChecked: 'not-yet', newestDumpDate: null }));
     expect(screen.getByText(/Checking whether a newer dump is out/)).toBeTruthy();
-    expect(screen.queryByText('Up to date')).toBeNull();
+    expect(screen.queryByText(/Up to date/)).toBeNull();
+    expect(screen.queryByText(/Checked/)).toBeNull();
     unmount();
     show(dump({ newestChecked: 'unreachable' }));
     expect(screen.getByText(/did not answer, so a newer dump may be out/)).toBeTruthy();

@@ -72,9 +72,13 @@ function rebuildNotice(built: boolean, kind: CopyKind, meanwhile: string) {
   return { says: 'The app was updated, and the copy needs a full update.', action: 'Update', costs: meanwhile };
 }
 
-/** What "up to date" can honestly claim: the host asked and answered, not yet asked, or not answering. */
+/**
+ * What "up to date" can honestly claim: the host asked and answered, not yet
+ * asked, or not answering. Up to date names what it compared: a copy a month
+ * old is current where the host has no newer finished dump (#2716).
+ */
 const CHECKED: Record<NonNullable<DumpsDumpsItem['keeps']>['newestChecked'], { says: string; sure: boolean }> = {
-  answered: { says: 'Up to date', sure: true },
+  answered: { says: 'Up to date: no newer finished dump is out.', sure: true },
   'not-yet': { says: 'Checking whether a newer dump is out…', sure: false },
   unreachable: { says: 'The dumps site did not answer, so a newer dump may be out. It is asked again within a day.', sure: false },
 };
@@ -105,12 +109,28 @@ function CardState({ dump, notice, built, press, pressing, stop, stopping }: {
     );
   }
   const checked = CHECKED[dump.keeps?.newestChecked ?? 'not-yet'];
+  const asked = checkedWords(dump);
   return (
-    <Box sx={{ mt: 1.5, display: 'flex', alignItems: 'center', gap: 0.5, color: checked.sure ? 'success.main' : 'text.secondary' }}>
-      {checked.sure && <CheckCircleOutlineIcon fontSize="small" />}
-      <Typography variant="body2">{checked.says}</Typography>
+    <Box sx={{ mt: 1.5 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: checked.sure ? 'success.main' : 'text.secondary' }}>
+        {checked.sure && <CheckCircleOutlineIcon fontSize="small" />}
+        <Typography variant="body2">{checked.says}</Typography>
+      </Box>
+      {asked && <Typography variant="caption" display="block" color="text.secondary">{asked}</Typography>}
     </Box>
   );
+}
+
+/**
+ * When the host was last asked, and a newer run it is still writing, for the
+ * copy that is up to date: English Wikipedia's run of 1 December with its
+ * table jobs waiting, while the copy is built from that of 1 November (#2716).
+ */
+export function checkedWords(dump: DumpsDumpsItem): string | null {
+  const keeps = dump.keeps;
+  if (keeps?.newestChecked !== 'answered' || !keeps.newestCheckedAt) return null;
+  const checked = `Checked ${formatRelativeTime(keeps.newestCheckedAt)}.`;
+  return keeps.writingDumpDate ? `${checked} The dump of ${dumpDate(keeps.writingDumpDate, dump.datedBy)} is still being written.` : checked;
 }
 
 /** Where the copy in place came from: the dump it was built from, or the day it is current to, and when it was swapped in. */
