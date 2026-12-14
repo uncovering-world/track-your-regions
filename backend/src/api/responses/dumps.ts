@@ -98,6 +98,10 @@ export const Dumps = z.strictObject({
         .describe('The newest complete dump the host lists, YYYY-MM-DD, as the dump worker last learnt it (asked at most once a day); null while not known.'),
       newestChecked: z.enum(['not-yet', 'answered', 'unreachable'])
         .describe('Whether the dump worker has asked the host for its newest dump, and whether it answered the last time.'),
+      newestCheckedAt: timestamp.nullable()
+        .describe('When the dump worker last asked the host for its newest dump, answered or not (#2716); null while it never has.'),
+      writingDumpDate: z.string().nullable()
+        .describe('The date, YYYY-MM-DD, of a run newer than the newest complete dump that the host is still writing (#2716), as the dump worker last learnt it; null where none is known.'),
       rederives: z.boolean().describe('Whether what is kept can be derived again without the dump, which decides whether "Derive again" is offered.'),
       samples: z.boolean().describe('Whether a sample of the local copy can be cut and the build tried on it, which decides whether "Cut a sample" and "Try the build" are offered.'),
       fromCopy: z.boolean().describe('Whether a keeping build may start from the local copy rather than the newest file, which decides whether "Build <date> copy" is offered.'),
