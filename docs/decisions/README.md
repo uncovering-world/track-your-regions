@@ -343,6 +343,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0254](0254-a-place-near-a-border-is-asked-and-its-answer-corrects-ground.md) | A place near a border is asked which side it is on, and its answer corrects ground, never stores a region | Accepted | 2026-12-13 |
 | [0255](0255-a-places-shape-follows-what-it-holds-never-the-order-it-arrived-in.md) | A place's shape follows what it holds, never the order it arrived in | Accepted | 2026-12-13 |
 | [0256](0256-a-national-register-is-read-through-one-connector-shape-into-a-kinds-regional-tier.md) | A national register is read through one connector shape, into a kind's regional tier | Accepted | 2026-12-13 |
+| [0257](0257-a-build-from-an-empty-database-drives-the-admin-api-stage-by-stage.md) | A build from an empty database drives the admin API stage by stage, in a stack of its own | Accepted | 2026-12-13 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

@@ -1,0 +1,446 @@
+/**
+ * The stages from the dumps on (#2076, ADR-0257): the dump builds in the order
+ * each needs, every source's run, and what follows the runs. Each queues or
+ * starts what the admin panel does, through the admin API, and waits for it
+ * on the same reads the panel polls.
+ *
+ * A stage saves each build or run it starts before it waits, so a rerun after
+ * a stop finds it again: it waits for one still going, takes one that ended
+ * well, and starts again one that failed.
+ */
+
+import { ApiError } from './api.mjs';
+import { waitUntil } from './steps.mjs';
+
+/**
+ * The copies the runs read, in the order each needs the one before
+ * (`docs/tech/dumps.md`). Readership names the editions whose redirects are
+ * read, and folds each month with the redirects in place, so it is built
+ * again once they are. The OpenStreetMap layer is cut here for the runs that
+ * read it, and again after them (`AFTER_RUN_LAYER`), when the catalogue holds
+ * the items whose lines and outlines it draws.
+ */
+export const DUMP_ORDER = [
+  { dump: 'wikidata-entities', why: 'the local Wikidata subset every run reads' },
+  { dump: 'pageviews-user', why: 'readership, which names the editions whose redirects are read' },
+  { dump: 'wikipedia-redirects', why: "those editions' redirects" },
+  { dump: 'pageviews-user', why: 'readership again, its months folded with the redirects now in place' },
+  { dump: 'wikidata-redirects', why: "Wikidata's item redirects" },
+  { dump: 'enwiki-page', why: "English Wikipedia's structure" },
+  { dump: 'wikivoyage-usage', why: 'the Wikivoyage item usage in every fame score' },
+  { dump: 'osm-planet', why: 'the OpenStreetMap layer the runs read' },
+];
+
+const CLOSED = ['success', 'failed', 'cancelled'];
+
+async function dumpEntry(ctx, dump) {
+  const { dumps } = await ctx.api.call('dumps');
+  const entry = dumps.find((item) => item.key === dump);
+  if (!entry) throw new Error(`The backend lists no dump ${dump}.`);
+  return entry;
+}
+
+/** Wait until `dump` has no build under way. */
+async function untilIdle(ctx, dump) {
+  await waitUntil(ctx, `${dump}'s build under way`, async () => {
+    const active = (await dumpEntry(ctx, dump)).progress;
+    return active ? { progress: `${active.kind} ${active.status}: ${active.message}` } : { done: true };
+  }, { everyMs: 30 * 1000 });
+}
+
+/**
+ * Queue a keeping build of `dump` from its newest file; answers its id and
+ * whether it was taken rather than queued. A keeping build the worker's
+ * schedule queued gives way, and one running is waited for and taken unless
+ * `adopt` is false; a build of another kind (a verify, a sample) keeps
+ * nothing, so it is let finish and the keeping build queued after it.
+ */
+async function queueKeep(ctx, dump, { adopt = true } = {}, tries = 0) {
+  const again = () => queueKeep(ctx, dump, { adopt }, tries + 1);
+  try {
+    return { buildId: (await ctx.api.call('keepDump', { params: { dump }, body: { from: 'newest' } })).progress.buildId, adopted: false };
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 409 || tries >= 3) throw error;
+    const active = (await dumpEntry(ctx, dump)).progress;
+    if (!active) return again();
+    if (active.kind === 'keep' && active.status === 'queued') {
+      await ctx.api.call('cancelDump', { params: { dump } });
+      ctx.note(`build ${active.buildId} of ${dump}, queued before the build asked for its own, was cancelled for it`);
+      // The worker may have claimed it a moment before, and then stops it at its next step rather than at once.
+      await untilIdle(ctx, dump);
+      return again();
+    }
+    if (active.kind !== 'keep' || !adopt) {
+      ctx.note(`a ${active.kind} build of ${dump} (${active.buildId}) was under way; the build let it finish and queued its own keeping build after it`);
+      await untilIdle(ctx, dump);
+      return again();
+    }
+    ctx.note(`build ${active.buildId} of ${dump} was already under way; the build waited for it`);
+    return { buildId: active.buildId, adopted: true };
+  }
+}
+
+/**
+ * A keeping build of `dump`, recorded under `key`, queued and waited for to
+ * its end; throws unless it succeeded. A build taken rather than queued was
+ * asked for by someone else, with inputs the progress does not show (a past
+ * year of readership, a build from the local copy), so it counts only if the
+ * copy then needs nothing; otherwise the build queues its own after it.
+ */
+export async function keepDump(ctx, dump, key, { adopt = true } = {}) {
+  const saved = ctx.step(key);
+  if (saved?.status === 'success') return saved;
+  let buildId = saved?.buildId;
+  let adopted = Boolean(saved?.adopted);
+  if (buildId) {
+    const entry = await dumpEntry(ctx, dump);
+    const row = entry.builds.find((build) => build.id === buildId);
+    if (entry.progress?.buildId !== buildId && (!row || row.status !== 'success')) buildId = undefined;
+  }
+  if (!buildId) {
+    ({ buildId, adopted } = await queueKeep(ctx, dump, { adopt }));
+    ctx.saveStep(key, { dump, buildId, adopted });
+  }
+  let unseen = 0;
+  const row = await waitUntil(ctx, `${dump} build ${buildId}`, async () => {
+    const entry = await dumpEntry(ctx, dump);
+    const closed = entry.builds.find((build) => build.id === buildId && CLOSED.includes(build.status));
+    if (closed) return { done: closed };
+    if (entry.progress?.buildId !== buildId) {
+      // The answer reads the recent builds before the one under way, so a build that closes between the two is in
+      // neither once: it is looked for again before it is called lost.
+      if (++unseen < 3) return { progress: `build ${buildId} between under way and closed` };
+      throw new Error(`Build ${buildId} of ${dump} is neither under way nor among its recent builds.`);
+    }
+    unseen = 0;
+    const eta = entry.progress.etaSeconds ? `, about ${Math.round(entry.progress.etaSeconds / 60)} min left in this step` : '';
+    return { progress: `${entry.progress.status}: ${entry.progress.message}${eta}` };
+  }, { everyMs: 30 * 1000 });
+  if (row.status !== 'success') throw new Error(`Build ${buildId} of ${dump} ended ${row.status}: ${row.error ?? 'no error recorded'}`);
+  if (adopted) {
+    const { keeps } = await dumpEntry(ctx, dump);
+    // Taken only where the host answered for its newest dump and the copy is built from it and needs nothing more.
+    const current = keeps?.needs === 'nothing' && keeps.newestChecked === 'answered' && keeps.built?.dumpDate === keeps.newestDumpDate;
+    if (!current) {
+      ctx.note(`build ${buildId} of ${dump}, which the build took rather than queued, did not leave the copy built from the host's newest dump; the build queued its own`);
+      ctx.saveStep(key, null);
+      return keepDump(ctx, dump, key, { adopt: false });
+    }
+  }
+  const kept = { dump, buildId, status: 'success', dumpDate: row.dumpDate, outcome: row.outcome ?? null };
+  ctx.saveStep(key, kept);
+  return kept;
+}
+
+/** The dump builds, in `DUMP_ORDER`. */
+export async function dumps(ctx) {
+  const kept = [];
+  for (const [index, { dump, why }] of DUMP_ORDER.entries()) {
+    ctx.log(`  ${dump}: ${why}`);
+    const build = await keepDump(ctx, dump, `${index + 1}:${dump}`);
+    kept.push(`${dump} ${build.dumpDate ?? ''}`.trim());
+  }
+  const unbuilt = (await ctx.api.call('dumps')).dumps.filter((entry) => entry.keeps && !entry.keeps.built).map((entry) => entry.keeps.title);
+  if (unbuilt.length) ctx.note(`not built, since no run reads them: ${unbuilt.join(', ')}`);
+  return `built: ${kept.join(', ')}`;
+}
+
+/**
+ * The runs in the order they go: each source that runs alone, in display
+ * order (World Heritage), then each pass once, started through its first
+ * source (ADR-0132), whose kinds run before Art Museums and its works.
+ */
+export function runOrder(sources) {
+  const shown = [...sources].sort((a, b) => a.display_priority - b.display_priority);
+  const alone = shown.filter((source) => source.pass.length === 0).map((source) => [source.id]);
+  const passes = [];
+  for (const source of shown) {
+    if (source.pass.length && !passes.some((pass) => pass.join() === source.pass.join())) passes.push(source.pass);
+  }
+  return [...alone, ...passes];
+}
+
+const lastLogId = (status) => status.logId ?? status.lastRun?.logId ?? 0;
+/** The log a run must be newer than to be this attempt's: a run going now is the one a 409 makes the build wait for. */
+const baselineOf = (status) => (status.running && status.logId ? status.logId - 1 : lastLogId(status));
+const RAN = ['success', 'partial'];
+/** Polls with no member running and none ended before the group's runs are taken as lost (a restart before any log). */
+const LOST_AFTER_IDLE_POLLS = 3;
+const statuses = (ctx, ids) => Promise.all(ids.map((sourceId) => ctx.api.call('syncStatus', { params: { sourceId } })));
+
+/** How a run ended, in the log's words: the server holds `complete` for what its log row calls `success`. */
+function endOf(status) {
+  const ended = status.status ?? status.lastRun?.status ?? 'unknown';
+  return ended === 'complete' ? 'success' : ended;
+}
+
+/** A run's log in words: a pass's member stopped before its turn has none. */
+const logOf = (run) => (run.log ? `log ${run.log}` : 'no log');
+
+/** A run's progress in a few words. */
+function progressOf(status) {
+  const percent = status.percent ? ` (${status.percent} %)` : '';
+  return `${status.statusMessage ?? status.status ?? 'starting'}${percent}`;
+}
+
+/**
+ * Whether a member's run of this attempt is over: closed at a log newer than
+ * `before`, or ended without one, as a pass's member is when the pass stops
+ * before its turn (`syncPass.ts`).
+ */
+function hasEnded(status, before) {
+  if (status.running) return false;
+  // A preview writes nothing to the catalogue, so a newer log of one is not the run waited for.
+  if (status.dryRun || (status.lastRun?.dryRun && !status.logId)) return false;
+  if (lastLogId(status) > before) return true;
+  return status.kind === 'sync' && ['cancelled', 'failed'].includes(status.status) && !status.logId;
+}
+
+/**
+ * Whether the steps the backend runs after a run or a pass (`afterRun.ts`)
+ * have yet to start: a run held in memory that wrote a log is closed a moment
+ * before they start, and only once they start does a run of the group carry
+ * their `operation`. Statuses no longer held say the steps ended.
+ */
+function afterStepsDue(statuses) {
+  const held = statuses.filter((status) => status.kind === 'sync' && status.logId && !status.running && !status.dryRun);
+  return held.length > 0 && !held.some((status) => status.operation);
+}
+
+/** Whether a status is a real run of the catalogue, which the build may take for its own, rather than a preview or a picture repair. */
+const isRealSync = (status) => status.kind === 'sync' && !status.dryRun;
+
+/**
+ * Whether `status` holds the source against a baseline being read. A baseline
+ * is read only from the idle status, where a missing last run means the
+ * source has none, or from a real run going that names its log, which the
+ * build takes for its own. Every other status the backend holds is let end
+ * first: a preview, a repair or a part job writes no run of the catalogue, and
+ * one held after its end (a repair's for a moment after it, with no log) has
+ * no last run beside it, so the source would read as never run.
+ */
+function holds(status) {
+  if (!status.kind) return false;
+  return !(status.running && isRealSync(status) && status.logId);
+}
+
+/** What holds the source, in a word. */
+function whatHolds(status) {
+  if (status.kind !== 'sync') return status.kind;
+  if (status.dryRun) return 'preview';
+  return status.logId ? 'run' : 'pass';
+}
+
+/**
+ * Start the run of `members` and answer each member's baseline. A real run
+ * already going is taken; a preview or a picture repair holding a member
+ * writes no run of the catalogue, so it is let finish and the run started
+ * after it.
+ */
+async function startGroup(ctx, members, byId, key) {
+  for (let tries = 0; ; tries++) {
+    const now = await statuses(ctx, members);
+    const holder = now.find(holds);
+    if (holder) {
+      const what = whatHolds(holder);
+      ctx.note(`a ${what} of ${byId[members[now.indexOf(holder)]].name} held the source; the build let it finish before its run`);
+      await waitUntil(ctx, `${byId[members[now.indexOf(holder)]].name}'s ${what}`, async () => {
+        const again = await statuses(ctx, members);
+        return again.some((status) => status.running || holds(status)) ? { progress: again.map(progressOf).join('; ') } : { done: true };
+      }, { everyMs: 15 * 1000 });
+      continue;
+    }
+    const before = Object.fromEntries(now.map((status, index) => [members[index], baselineOf(status)]));
+    ctx.saveStep(key, { before, started: false });
+    try {
+      await ctx.api.call('startSync', { params: { sourceId: members[0] }, body: {} });
+      return before;
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 409 || tries >= 3) throw error;
+    }
+    const going = (await statuses(ctx, members)).find((status) => status.running);
+    if (going && isRealSync(going)) {
+      ctx.note(`a run of ${byId[members[0]].name} was already going; the build waited for it`);
+      return before;
+    }
+  }
+}
+
+/** Start the run of `members` (one source, or a pass) and wait until each has closed a run newer than the ones before it. */
+async function runGroup(ctx, members, byId) {
+  const key = `run:${members.join(',')}`;
+  let saved = ctx.step(key);
+  if (saved?.ended) {
+    if (members.every((id) => RAN.includes(saved.ended[id]?.ended))) return saved.ended;
+    saved = null; // a run that failed is started again
+  }
+  let before = saved?.before;
+  if (!saved?.started) {
+    before = await startGroup(ctx, members, byId, key);
+    ctx.saveStep(key, { before, started: true });
+  }
+  let idlePolls = 0;
+  const ended = await waitUntil(ctx, members.map((id) => byId[id].name).join(', '), async () => {
+    const now = await statuses(ctx, members);
+    const over = now.map((status, index) => hasEnded(status, before[members[index]]));
+    if (over.every(Boolean) && afterStepsDue(now)) {
+      idlePolls = 0;
+      return { progress: 'the runs closed; the steps after them are starting' };
+    }
+    if (over.every(Boolean)) return { done: { now, lost: [] } };
+    // Every member of a pass reads as running from its start to its end, so none running is a pass that is over:
+    // a member left at its baseline never ran, as when a restart cut the pass, and is not waited for.
+    idlePolls = now.some((status) => status.running) ? 0 : idlePolls + 1;
+    if (idlePolls >= LOST_AFTER_IDLE_POLLS || (idlePolls && over.some(Boolean))) {
+      return { done: { now, lost: members.filter((_, index) => !over[index]) } };
+    }
+    return { progress: now.filter((_, index) => !over[index]).map(progressOf).join('; ') };
+  }, { everyMs: 15 * 1000 });
+  for (const id of ended.lost) ctx.note(`${byId[id].name} closed no run: the pass stopped before its turn, or the backend restarted under it`);
+  const outcome = Object.fromEntries(ended.now.map((status, index) => [members[index], ended.lost.includes(members[index]) ? {
+    log: null, ended: 'cancelled', created: null, updated: null, held: null, errors: null,
+  } : {
+    log: lastLogId(status) > before[members[index]] ? lastLogId(status) : null, ended: endOf(status),
+    created: status.created ?? status.lastRun?.created ?? null, updated: status.updated ?? status.lastRun?.updated ?? null,
+    held: status.held ?? status.lastRun?.held ?? null, errors: status.errors ?? status.lastRun?.errors ?? null,
+  }]));
+  ctx.saveStep(key, { before, started: true, ended: outcome });
+  return outcome;
+}
+
+async function setGates(ctx, gates, requiresCuration) {
+  for (const { id } of gates) await ctx.api.call('setGate', { params: { sourceId: id }, body: { requiresCuration } });
+}
+
+/**
+ * Every source's run. A build in a database of its own has no curator, so with
+ * `BUILD_GATE=off` each gated source's gate is cleared for the runs and set
+ * back after them, as the keeper's refill does (`docs/tech/model-transition.md`);
+ * `keep`, a deployment's, leaves the gates as they are configured.
+ */
+export async function syncs(ctx) {
+  const sources = await ctx.api.call('sources');
+  const byId = Object.fromEntries(sources.map((source) => [source.id, source]));
+  const gated = sources.filter((source) => source.requires_curation).map(({ id, name }) => ({ id, name }));
+  const saved = ctx.step('gates');
+  // Gates an earlier attempt cleared and did not set back are set back whatever this attempt's mode.
+  const owed = saved && !saved.restored ? saved.cleared : [];
+  let cleared = owed;
+  const lines = [];
+  try {
+    if (ctx.target.gate === 'off') {
+      cleared = [...owed, ...gated.filter((gate) => !owed.some((held) => held.id === gate.id))];
+      ctx.saveStep('gates', { cleared, restored: false });
+      await setGates(ctx, cleared, false);
+      ctx.note(`curation gate cleared for the runs, since a build in a database of its own has no curator, and set back after them: ${cleared.map((g) => g.name).join(', ') || 'none was gated'}`);
+    } else {
+      if (owed.length) {
+        await setGates(ctx, owed, true);
+        ctx.saveStep('gates', { cleared: owed, restored: true });
+        ctx.note(`curation gates an earlier attempt cleared were set back: ${owed.map((g) => g.name).join(', ')}`);
+      }
+      cleared = [];
+      ctx.note(`curation gates kept as configured (BUILD_GATE=keep): ${gated.map((g) => g.name).join(', ') || 'none'} hold their arrivals for a curator`);
+    }
+    for (const members of runOrder(sources)) {
+      const outcome = await runGroup(ctx, members, byId);
+      for (const id of members) {
+        const run = outcome[id];
+        lines.push(`${byId[id].name} ${run.ended} (log ${run.log}: ${run.created ?? 0} created, ${run.updated ?? 0} updated, ${run.held ?? 0} held, ${run.errors ?? 0} errors)`);
+        if (run.ended === 'partial') ctx.note(`${byId[id].name}'s run ${run.log} closed partial: placing what it moved did not finish, and its next run places it`);
+      }
+      const failed = members.filter((id) => ['failed', 'cancelled', 'unknown'].includes(outcome[id].ended));
+      if (failed.length) {
+        const which = failed.map((id) => `${byId[id].name} (${logOf(outcome[id])}) ended ${outcome[id].ended}`);
+        throw new Error(`Run ${which.join(', ')}.`);
+      }
+    }
+  } finally {
+    if (cleared.length) {
+      await setGates(ctx, cleared, true);
+      ctx.saveStep('gates', { cleared, restored: true });
+    }
+  }
+  return lines.join('; ');
+}
+
+/**
+ * Start a picture repair of `source`. A repair already going is taken; a run
+ * that holds the source (the start answers 409 for either) is let finish
+ * first, since it repairs nothing.
+ */
+async function startRepair(ctx, source) {
+  for (let tries = 0; ; tries++) {
+    try {
+      await ctx.api.call('fixImages', { params: { sourceId: source.id } });
+      return;
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 409 || tries >= 2) throw error;
+    }
+    const status = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
+    if (status.running && status.kind === 'repair') {
+      ctx.note(`a picture repair of ${source.name} was already running; the build waited for it`);
+      return;
+    }
+    ctx.note(`a ${status.kind ?? 'run'} of ${source.name} held the source; the build let it finish before repairing its pictures`);
+    await waitUntil(ctx, `${source.name}'s ${status.kind ?? 'run'}`, async () => {
+      const now = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
+      return now.running ? { progress: progressOf(now) } : { done: true };
+    }, { everyMs: 15 * 1000 });
+  }
+}
+
+/**
+ * A picture repair of one source (ADR-0043), started and waited for on the
+ * source's status. A repair writes no log, so one whose end the status no
+ * longer holds (a restart cut it, or its figures were released while the build
+ * was away) is started again rather than taken for done.
+ */
+async function repairPictures(ctx, source) {
+  const key = `pictures:${source.id}`;
+  const saved = ctx.step(key);
+  if (saved?.ended && !['failed', 'cancelled'].includes(saved.ended)) return saved.ended;
+  let resumed = Boolean(saved?.started && !saved.ended);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (!resumed) {
+      await startRepair(ctx, source);
+      ctx.saveStep(key, { started: true });
+    }
+    resumed = false;
+    const ended = await waitUntil(ctx, `${source.name} pictures`, async () => {
+      const status = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
+      if (status.running) return { progress: status.statusMessage ?? status.status };
+      return { done: status.kind === 'repair' ? endOf(status) : null };
+    }, { everyMs: 5000, reportEveryMs: 60 * 1000 });
+    if (ended === null) {
+      ctx.note(`the picture repair of ${source.name} left no end to read: it is started again`);
+      continue;
+    }
+    ctx.saveStep(key, { started: true, ended });
+    if (['failed', 'cancelled'].includes(ended)) throw new Error(`The picture repair of ${source.name} ended ${ended}.`);
+    return ended;
+  }
+  throw new Error(`No end of a picture repair of ${source.name} could be read in three attempts.`);
+}
+
+/**
+ * What the runs leave to do: the OpenStreetMap layer cut again, now that the
+ * catalogue holds the items it keeps whole, which draws each bridge's and
+ * street's line and each site's and square's outline and places them again
+ * (`docs/tech/dumps.md` § The OpenStreetMap layer); then *Fix pictures* for
+ * each source that repairs them. The steps a run takes itself once its items
+ * are written (`afterRun.ts`) ran with it.
+ */
+export async function afterRun(ctx) {
+  // A cut already under way read the catalogue before the runs wrote it, so this one is the build's own.
+  const layer = await keepDump(ctx, 'osm-planet', 'layer', { adopt: false });
+  // A placement the cut could not finish is left by the worker to its next build and said in the outcome (layerBuild.ts).
+  if (layer.outcome && /not placed again|were not read from this layer/.test(layer.outcome)) {
+    ctx.note(`the layer's build ${layer.buildId} left part of its work to the next one: ${layer.outcome}`);
+  }
+  const repaired = [];
+  for (const source of (await ctx.api.call('sources')).filter((item) => item.repairsPictures)) {
+    repaired.push(`${source.name} ${await repairPictures(ctx, source)}`);
+  }
+  return `OpenStreetMap layer cut again (build ${layer.buildId}, ${layer.dumpDate ?? 'current'}); pictures: ${repaired.join(', ') || 'no source repairs them'}`;
+}

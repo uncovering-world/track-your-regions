@@ -66,7 +66,11 @@ in the database — no manual SQL or email-verification step needed.
 The admin can log in immediately after `npm run dev`. Ordinary
 (non-admin) local sign-ups use the standard email-verification flow;
 in development the verification link is printed to the backend Docker
-logs, so no SMTP configuration is required.
+logs, so no SMTP configuration is required. `npm run build:project`
+builds the whole project from an empty database with no clicks — the
+world's boundaries, the base-layer world view, the dumps, the runs and
+what follows them — in a stack of its own, and a stopped build picks up
+where it stopped; a deployment names the stages its first start runs.
 
 The visitor experience is designed to inspire curiosity and make the case for signing up — "look at all the things you could track."
 
