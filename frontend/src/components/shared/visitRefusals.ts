@@ -20,14 +20,14 @@ export type VisitTarget = 'place' | 'work' | 'region' | 'side';
 
 /**
  * A 404: what was ticked is no longer one a reader is offered, by the time the
- * write arrived; for a side, the traveller's visit on the place or the region
- * chosen is gone.
+ * write arrived; for a side, the traveller's visit on the place or a region
+ * chosen is gone: under *Both* the sides before it stand, and it and the rest are not saved.
  */
 const GONE: Record<VisitTarget, string> = {
   place: 'This place is no longer offered, so your visits were not changed. Reload the page to see the list as it is now.',
   work: 'This work is no longer offered, so your visits were not changed. Reload the page to see the list as it is now.',
   region: 'This region is no longer in this world view, so your visits were not changed. Reload the page to see it as it is now.',
-  side: 'Your visit to this place, or the region you chose, is gone, so nothing was saved. Reload the page to see your visits as they are now.',
+  side: 'Your visit to this place, or a region you chose, is gone, so nothing from that region on was saved. Reload the page to see your visits as they are now.',
 };
 
 /**
@@ -35,6 +35,9 @@ const GONE: Record<VisitTarget, string> = {
  * been made before its answer was lost, so nothing is said of the visits.
  */
 const NOT_CONFIRMED = 'Saving this could not be confirmed. Reload the page to see your visits as they are now.';
+
+/** A side's session that could not be renewed: under *Both* the sides before it stand, so the call's "nothing was done" would be false. */
+const SIDE_SESSION_UNREACHABLE = 'Your session could not be renewed just now, so nothing from that region on was saved. Try again in a moment.';
 
 /**
  * What the traveller reads of a refused visit write: the server's sentence
@@ -47,7 +50,7 @@ export function refusalWords(error: unknown, target: VisitTarget): string {
   if (error instanceof ApiError) {
     if (error.status === 404) return GONE[target];
     if (error.status === 409 && error.sentence) return error.sentence;
-    if (error.code === 'SESSION_UNREACHABLE') return error.message;
+    if (error.code === 'SESSION_UNREACHABLE') return target === 'side' ? SIDE_SESSION_UNREACHABLE : error.message;
   }
   return NOT_CONFIRMED;
 }

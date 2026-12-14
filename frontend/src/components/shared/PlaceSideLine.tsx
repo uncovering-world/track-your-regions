@@ -10,14 +10,16 @@
  * card it asks the same without the name, and once answered says where the
  * traveller was, "You were in Skåne.", with *Change*: its list marks the sides
  * said, and picking one takes it back (`onTakeBack`). Picking a side ticks
- * its region; two sides are two ticks.
+ * its region; two sides are two ticks. The list ends with *Both*, or *All
+ * 10* for the reef, which ticks every side not yet said in one step: having
+ * driven across, a traveller chooses both (#3041).
  *
  * A place in more regions than a sentence can name, the Great Barrier Reef in
  * ten, asks "which of its 10 regions" and lists them all.
  */
 
 import { useState } from 'react';
-import { Box, Button, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { Box, Button, Divider, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import CheckIcon from '@mui/icons-material/Check';
 import { sideSaid, type PlaceWithSides } from '../../hooks/usePlaceSides';
@@ -48,6 +50,11 @@ export function sideAnswer(place: PlaceWithSides): string {
     : `You were in ${joined(said, 'and')}.`;
 }
 
+/** The list's last choice, every side at once: "Both" of two, "All 10" of the reef's ten. */
+export function allSidesLabel(place: PlaceWithSides): string {
+  return place.sides.length === 2 ? 'Both' : `All ${place.sides.length}`;
+}
+
 export function PlaceSideLine({ place, named, disabled, onPick, onTakeBack, canTakeBack }: {
   /** The place and the regions it lies in, each said or not. */
   place: PlaceWithSides;
@@ -55,8 +62,8 @@ export function PlaceSideLine({ place, named, disabled, onPick, onTakeBack, canT
   named: boolean;
   /** A visit write is on its way. */
   disabled: boolean;
-  /** Tick the region picked: the side the traveller was on. */
-  onPick: (regionId: number) => void;
+  /** Tick the regions picked: the side the traveller was on, or every side not yet said. */
+  onPick: (regionIds: number[]) => void;
   /** Untick a side said, from the place's card. */
   onTakeBack?: (regionId: number) => void;
   /**
@@ -68,9 +75,10 @@ export function PlaceSideLine({ place, named, disabled, onPick, onTakeBack, canT
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const said = sideSaid(place);
   const question = sideQuestion(place, named);
+  const unsaid = place.sides.filter(side => !side.ticked).map(side => side.id);
   const pick = (regionId: number, ticked: boolean) => {
     setAnchor(null);
-    if (!ticked) onPick(regionId);
+    if (!ticked) onPick([regionId]);
     else onTakeBack?.(regionId);
   };
 
@@ -109,6 +117,12 @@ export function PlaceSideLine({ place, named, disabled, onPick, onTakeBack, canT
             <ListItemText inset={!side.ticked && said}>{side.name}</ListItemText>
           </MenuItem>
         ))}
+        {unsaid.length > 1 && <Divider />}
+        {unsaid.length > 1 && (
+          <MenuItem onClick={() => { setAnchor(null); onPick(unsaid); }}>
+            <ListItemText inset={said}>{allSidesLabel(place)}</ListItemText>
+          </MenuItem>
+        )}
       </Menu>
     </Box>
   );

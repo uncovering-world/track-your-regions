@@ -53,7 +53,7 @@ vi.mock('../hooks/useVisitedRegions', () => ({
   }),
 }));
 // The Great Belt Bridge lies in Sjælland and Syddanmark, so Denmark's row asks which side (#2892).
-const answerSide = vi.fn();
+const answerSides = vi.fn();
 let askedOnDenmark = false;
 const GREAT_BELT = {
   experienceId: 41001, name: 'Great Belt Bridge', askedOn: [DENMARK.id],
@@ -63,7 +63,7 @@ vi.mock('../hooks/usePlaceSides', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/usePlaceSides')>()),
   usePlaceSides: () => ({
     askedOn: (id: number) => (askedOnDenmark && id === DENMARK.id ? [GREAT_BELT] : []),
-    answerSide,
+    answerSides,
   }),
 }));
 vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => false }));
@@ -92,7 +92,7 @@ function wrapper({ children }: { children: ReactNode }) {
 describe('the region list reads the visit state (#2653)', () => {
   beforeEach(() => {
     narrowTo.mockReset();
-    answerSide.mockReset();
+    answerSides.mockReset();
     askedOnDenmark = false;
     // Toscana ticked counts Italy; France ticked as a whole.
     states = new Map<number, RegionVisitHow>([[ITALY.id, 'counted'], [FRANCE.id, 'somewhere']]);
@@ -151,6 +151,6 @@ describe('the region list reads the visit state (#2653)', () => {
     const list = screen.getByRole('menu', { name: 'Great Belt Bridge: Sjælland or Syddanmark?' });
     expect(within(list).getAllByRole('menuitemcheckbox').map(item => item.textContent)).toEqual(['Sjælland', 'Syddanmark']);
     fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Syddanmark' }));
-    expect(answerSide).toHaveBeenCalledWith(GREAT_BELT.experienceId, 6862);
+    expect(answerSides).toHaveBeenCalledWith(GREAT_BELT.experienceId, [6862]);
   });
 });

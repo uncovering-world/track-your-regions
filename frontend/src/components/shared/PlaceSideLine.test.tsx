@@ -40,7 +40,29 @@ describe('the question which side of a place the traveller was on (#2892)', () =
     expect(list).toHaveAccessibleName('Øresund Bridge: Hovedstaden or Skåne?');
     expect(within(list).getAllByRole('menuitemcheckbox').map(item => item.textContent)).toEqual(['Hovedstaden', 'Skåne']);
     fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Skåne' }));
-    expect(onPick).toHaveBeenCalledWith(SKANE);
+    expect(onPick).toHaveBeenCalledWith([SKANE]);
+  });
+
+  it('ends the list with Both, which ticks the two shores at once for a traveller who drove across (#3041)', () => {
+    const onPick = vi.fn();
+    render(<PlaceSideLine place={bridge()} named disabled={false} onPick={onPick} />);
+
+    fireEvent.click(within(open('Choose a region')).getByRole('menuitem', { name: 'Both' }));
+    expect(onPick).toHaveBeenCalledWith([HOVEDSTADEN, SKANE]);
+  });
+
+  it('offers All 10 for the reef, ticking only the regions not yet said', () => {
+    const onPick = vi.fn();
+    render(<PlaceSideLine place={reef(['Cook'])} named={false} disabled={false} onPick={onPick} canTakeBack={() => false} onTakeBack={vi.fn()} />);
+
+    fireEvent.click(within(open('Change')).getByRole('menuitem', { name: 'All 10' }));
+    expect(onPick).toHaveBeenCalledWith(REEF_REGIONS.map((_, i) => 6349 + i).filter(id => id !== 6351));
+  });
+
+  it('offers no all-sides choice once one side is left', () => {
+    render(<PlaceSideLine place={bridge([SKANE])} named={false} disabled={false} onPick={vi.fn()} />);
+
+    expect(within(open('Change')).queryByRole('menuitem', { name: 'Both' })).toBeNull();
   });
 
   it('counts the regions of a place in more than three, and lists them all', () => {
@@ -70,7 +92,7 @@ describe('the question which side of a place the traveller was on (#2892)', () =
     expect(within(list).getByRole('menuitemcheckbox', { name: 'Skåne' })).toHaveAttribute('aria-checked', 'true');
     expect(within(list).getByRole('menuitemcheckbox', { name: 'Hovedstaden' })).toHaveAttribute('aria-checked', 'false');
     fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Hovedstaden' }));
-    expect(onPick).toHaveBeenCalledWith(HOVEDSTADEN);
+    expect(onPick).toHaveBeenCalledWith([HOVEDSTADEN]);
 
     list = open('Change');
     fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Skåne' }));

@@ -317,7 +317,7 @@ export function RegionList() {
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
   // Which side of a place lying in two regions the traveller was on (#2892).
-  const { askedOn, answerSide } = usePlaceSides(isCustomWorldView ? selectedWorldView?.id : undefined);
+  const { askedOn, answerSides } = usePlaceSides(isCustomWorldView ? selectedWorldView?.id : undefined);
   const visitWritePending = useVisitWritePending();
   // The one region whose trips are open under its row.
   const [tripsOf, setTripsOf] = useState<number | null>(null);
@@ -483,7 +483,7 @@ export function RegionList() {
                           place={place}
                           named
                           disabled={visitWritePending}
-                          onPick={(regionId) => answerSide(place.experienceId, regionId)}
+                          onPick={(regionIds) => answerSides(place.experienceId, regionIds)}
                         />
                       ))}
                     </>
