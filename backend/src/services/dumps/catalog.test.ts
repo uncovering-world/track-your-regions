@@ -58,6 +58,24 @@ describe('the dump catalog', () => {
     expect(await dumpNamed('enwiki-page-props')!.resolve(running, noSize)).toBeNull();
   });
 
+  it("says a newer run is being written where its dumpstatus has the job waiting or running: English Wikipedia's of 1 December (#2716)", async () => {
+    const base = 'https://dumps.wikimedia.org/enwiki';
+    const run = (state: string) => pages({
+      [`${base}/`]: '<a href="20261101/">a</a><a href="20261201/">b</a>',
+      [`${base}/20261201/dumpstatus.json`]: JSON.stringify({ jobs: { pagepropstable: { status: state } } }),
+    });
+    const props = dumpNamed('enwiki-page-props')!;
+    expect(await props.writing!(run('waiting'))).toBe('2026-12-01');
+    expect(await props.writing!(run('in-progress'))).toBe('2026-12-01');
+    // A run that wrote the job, or failed it, is not being written.
+    expect(await props.writing!(run('done'))).toBeNull();
+    expect(await props.writing!(run('failed'))).toBeNull();
+    // A status file not yet out says nothing.
+    expect(await props.writing!(pages({ [`${base}/`]: '<a href="20261201/">b</a>' }))).toBeNull();
+    // Wikidata's weekly directories state no job, so its card says nothing of a run.
+    expect(dumpNamed('wikidata-entities')!.writing).toBeUndefined();
+  });
+
   it("takes English Wikivoyage's item usage from the newest run that has finished it (#1768)", async () => {
     const base = 'https://dumps.wikimedia.org/enwikivoyage';
     const status = (state: string) => JSON.stringify({ jobs: { wbcentityusagetable: { status: state, files: {

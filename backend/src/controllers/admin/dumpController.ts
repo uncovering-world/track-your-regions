@@ -54,6 +54,8 @@ async function keepsOf(key: Dumps['dumps'][number]['key'], newest: Newest): Prom
     needs,
     newestDumpDate: newest.date,
     newestChecked: checkedOf(newest),
+    newestCheckedAt: newest.askedAt?.toISOString() ?? null,
+    writingDumpDate: newest.writing,
     rederives: Boolean(keeper.rederive),
     samples: keeper.samples,
     fromCopy: keeper.fromCopy,

@@ -133,6 +133,13 @@ export interface DumpDescriptor {
    * copy's own file, so its checksum and size are still the host's.
    */
   resolve(read: TextReader, size: SizeReader, only?: (fileName: string) => boolean): Promise<DumpFile | null>;
+  /**
+   * The date (`YYYY-MM-DD`) of the newest run the host lists whose job for
+   * this dump is still waiting or running, or null where it lists none: the
+   * run of 1 December with English Wikipedia's table jobs waiting (#2716).
+   * Only a host that states a run's jobs says it; another dump has none.
+   */
+  writing?(read: TextReader): Promise<string | null>;
 }
 
 /** A dump as its resolver knows it, before the panel's words are put to it (`DUMP_WORDS`). */
@@ -240,6 +247,27 @@ export async function wikiRunFile(
   };
 }
 
+/** The states a run's status file gives a job it has not finished: not started, or started. */
+const UNFINISHED_JOB = new Set(['waiting', 'in-progress']);
+
+/**
+ * The date of a wiki's newest run, where its status file says the job is not
+ * finished yet (`waiting`, `in-progress`), or null: a newest run that wrote the
+ * job, or one that failed it, is no run being written.
+ */
+export async function wikiRunWriting(read: TextReader, wiki: string, job: string): Promise<string | null> {
+  const base = `${WIKIMEDIA_DUMPS}/${wiki}`;
+  const [dir] = datedDirectories(await read(`${base}/`));
+  if (!dir) return null;
+  let status: DumpStatus;
+  try {
+    status = JSON.parse(await read(`${base}/${dir}/dumpstatus.json`)) as DumpStatus;
+  } catch {
+    return null;
+  }
+  return UNFINISHED_JOB.has(status.jobs?.[job]?.status ?? '') ? isoDate(dir) : null;
+}
+
 /** The file of one table in a Wikipedia edition's dump directory, as `wikiRunFile` finds it. */
 export async function wikipediaTableFile(
   read: TextReader, key: DumpKey, wiki: string, dir: string, job: string, table: string,
@@ -272,6 +300,7 @@ const wikivoyageUsage: DumpSource = {
     }
     return null;
   },
+  writing: read => wikiRunWriting(read, 'enwikivoyage', USAGE_JOB),
 };
 
 /** The job that writes a wiki's page properties, among them each page's Wikidata item. */
@@ -357,6 +386,7 @@ function wikiTable(
       }
       return null;
     },
+    writing: read => wikiRunWriting(read, wiki, job),
   };
 }
 

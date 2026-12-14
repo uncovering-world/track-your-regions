@@ -682,6 +682,13 @@ export type DumpsDumpsItemKeeps = {
   newestDumpDate: string | null;
   /** Whether the dump worker has asked the host for its newest dump, and whether it answered the last time. */
   newestChecked: DumpsDumpsItemKeepsNewestChecked;
+  /** When the dump worker last asked the host for its newest dump, answered or not (#2716); null while it never has. */
+  newestCheckedAt: string | null;
+  /**
+     * The date, YYYY-MM-DD, of a run newer than the newest complete dump that the host is still writing (#2716), as the dump worker last learnt it; null where none is known.
+     * @nullable
+     */
+  writingDumpDate: string | null;
   /** Whether what is kept can be derived again without the dump, which decides whether "Derive again" is offered. */
   rederives: boolean;
   /** Whether a sample of the local copy can be cut and the build tried on it, which decides whether "Cut a sample" and "Try the build" are offered. */
