@@ -32,7 +32,7 @@ import { forgetPastYear, noteLineOffer, useGivenYears, useLineYear, usePastYear 
 import { PastYearOffer } from '../PastYearOffer';
 import { dateLineAt, forgetTraveller, handleTicks, OFFER_SESSION_KEY, OFFER_SILENCE_KEY, writeOrigin } from '../visitRemovals';
 
-const PANTHEON = { visitOf: { of: 'place' as const, id: 9001 }, venueId: null, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769 };
+const PANTHEON = { visitOf: { of: 'place' as const, id: 9001 }, venueId: null, name: 'Pantheon', latitude: 41.8986, longitude: 12.4769, stood: null };
 const savedTrip = (id: number, year: number | null, month: number | null, day: number | null) =>
   ({ visitOf: PANTHEON.visitOf, trip: { id, year, month, day, createdAt: null } });
 
@@ -167,6 +167,18 @@ describe('the line under the newest tick', () => {
     expect(readSession(7).ticks).toHaveLength(ticks);
   });
 
+  it('asks again within the years the place stood after the server refuses one (#3042)', async () => {
+    const why = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
+    addTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
+    const pillar = { ...PANTHEON, name: "Nelson's Pillar", stood: { spans: [{ from: 1809, until: 1966 }], today: false } };
+    act(() => offerDate(pillar.visitOf.id, [pillar], new QueryClient(), writeOrigin(7, new Date().toISOString())));
+    render(<VisitDateLine />);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '1966' })); });
+    expect(screen.getByRole('status').textContent).toBe(why);
+    expect(screen.getByRole('button', { name: '1965' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: String(new Date().getFullYear()) })).toBeNull();
+  });
+
   it('keeps a past session past when "today" is refused, so the next tick is not saved as today (#2653)', async () => {
     const why = "Nelson's Pillar was destroyed on 8 March 1966. When were you there?";
     addTrips.mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); });
@@ -273,7 +285,7 @@ describe('the line under the newest tick', () => {
 
   it('offers Liverpool, ticked under No longer listed, the ordinary line and no question of its own (R16)', async () => {
     // As the tick on the section's row answers it: the place, as any place's tick does (`pastLists.db.test.ts`).
-    const liverpool = { visitOf: { of: 'place' as const, id: 1043 }, venueId: null, name: 'Liverpool – Maritime Mercantile City', latitude: 53.4058, longitude: -2.9969 };
+    const liverpool = { visitOf: { of: 'place' as const, id: 1043 }, venueId: null, name: 'Liverpool – Maritime Mercantile City', latitude: 53.4058, longitude: -2.9969, stood: null };
     addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) =>
       ({ success: true, trips: [{ visitOf: liverpool.visitOf, trip: { id: 72, year: d.year, month: d.month, day: d.day, createdAt: null } }] }));
     await act(async () => offerDate(liverpool.visitOf.id, [liverpool], new QueryClient(), writeOrigin(7)));
@@ -287,8 +299,8 @@ describe('the line under the newest tick', () => {
 
   it('names a work seen and its venue, never "these 2 places" (#2856)', async () => {
     // The Venus de Milo ticked at the Louvre: the tick gave the work its visit and the Louvre its own.
-    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
-    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376, stood: null };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376, stood: null };
     addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) => ({
       success: true, trips: [venus, louvre].map((t, i) => ({ visitOf: t.visitOf, trip: { id: 80 + i, year: d.year, month: d.month, day: d.day, createdAt: null } })),
     }));
@@ -300,8 +312,8 @@ describe('the line under the newest tick', () => {
   });
 
   it('still names the work seen once a refused year is answered with one the server takes (#2653)', async () => {
-    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
-    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376, stood: null };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376, stood: null };
     const why = 'The Louvre Museum opened on 10 August 1793. When were you there?';
     addTrips
       .mockImplementationOnce(async () => { throw new ApiError(why, 409, why, undefined); })
@@ -322,8 +334,8 @@ describe('the line under the newest tick', () => {
 
   it('names no work seen once the work was unticked before its date was written', async () => {
     // Another tab took the Venus de Milo back: only the Louvre's trip was saved.
-    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376 };
-    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376 };
+    const venus = { visitOf: { of: 'work' as const, id: 437 }, venueId: 6184, name: 'Venus de Milo', latitude: 48.8606, longitude: 2.3376, stood: null };
+    const louvre = { visitOf: { of: 'place' as const, id: 6184 }, venueId: null, name: 'Louvre Museum', latitude: 48.8606, longitude: 2.3376, stood: null };
     addTrips.mockImplementationOnce(async (_ids: unknown, d: { year: number; month: number; day: number }) => ({
       success: true, trips: [{ visitOf: louvre.visitOf, trip: { id: 81, year: d.year, month: d.month, day: d.day, createdAt: null } }],
     }));
@@ -387,9 +399,9 @@ describe('the line under the newest tick', () => {
 });
 
 describe('a wrong guess of today, asked about once', () => {
-  const PRADO = { visitOf: { of: 'place' as const, id: 9101 }, venueId: null, name: 'Museo del Prado', latitude: 40.4138, longitude: -3.6921 };
-  const THYSSEN = { visitOf: { of: 'place' as const, id: 9102 }, venueId: null, name: 'Museo Thyssen-Bornemisza', latitude: 40.4160, longitude: -3.6949 };
-  const KINKAKUJI = { visitOf: { of: 'place' as const, id: 9103 }, venueId: null, name: 'Kinkaku-ji', latitude: 35.0394, longitude: 135.7292 };
+  const PRADO = { visitOf: { of: 'place' as const, id: 9101 }, venueId: null, name: 'Museo del Prado', latitude: 40.4138, longitude: -3.6921, stood: null };
+  const THYSSEN = { visitOf: { of: 'place' as const, id: 9102 }, venueId: null, name: 'Museo Thyssen-Bornemisza', latitude: 40.4160, longitude: -3.6949, stood: null };
+  const KINKAKUJI = { visitOf: { of: 'place' as const, id: 9103 }, venueId: null, name: 'Kinkaku-ji', latitude: 35.0394, longitude: 135.7292, stood: null };
   const START = new Date(2026, 10, 14, 21, 0).getTime();
   const TODAY = { year: 2026, month: 11, day: 14 };
   const Y2019 = { year: 2019, month: null, day: null };
@@ -408,7 +420,7 @@ describe('a wrong guess of today, asked about once', () => {
   });
 
   /** A tick `minutes` after nine in the evening, its today-trip written. */
-  async function tickAt(place: typeof PRADO, minutes: number) {
+  async function tickAt(place: Parameters<typeof offerDate>[1][number], minutes: number) {
     vi.spyOn(Date, 'now').mockReturnValue(START + minutes * 60_000);
     await act(async () => offerDate(place.visitOf.id, [place], new QueryClient(), writeOrigin(7)));
   }
@@ -450,6 +462,23 @@ describe('a wrong guess of today, asked about once', () => {
     ]);
     await waitFor(() => expect(status()).toEqual(['When were you here?']));
     expect(screen.queryByRole('button', { name: '2019, like Museo del Prado' })).toBeNull();
+  });
+
+  it('keeps the question about the guesses when a place that never stood with the asked one is ticked (#3042)', async () => {
+    const OPERA = {
+      visitOf: { of: 'place' as const, id: 9104 }, venueId: null, name: 'Sydney Opera House', latitude: -33.8568, longitude: 151.2153,
+      stood: { spans: [{ from: 1973, until: null }], today: true },
+    };
+    const PILLAR = {
+      visitOf: { of: 'place' as const, id: 9105 }, venueId: null, name: "Nelson's Pillar", latitude: 53.3498, longitude: -6.2603,
+      stood: { spans: [{ from: 1809, until: 1966 }], today: false },
+    };
+    await sofa();
+    await tickAt(OPERA, 12);
+    const asked = 'Museo del Prado and Museo Thyssen-Bornemisza were saved as today. When were you there?';
+    expect(status()[0]).toBe(asked);
+    await tickAt(PILLAR, 13);
+    expect(status()[0]).toBe(asked);
   });
 
   it('tells the lists the year the guesses moved to while the tick\'s own date is still asked, and none once undone (#2653)', async () => {

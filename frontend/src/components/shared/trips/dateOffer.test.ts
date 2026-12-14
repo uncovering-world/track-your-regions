@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatApproximateDate } from '../../../utils/dateFormat';
 import { OFFER_SESSION_KEY } from '../visitRemovals';
 import {
-  FRESH_SESSION, answerGuesses, answerOffer, askSentence, askYears, distanceKm, dropGuesses, guessedToday, guessesSentence,
+  FRESH_SESSION, answerGuesses, answerOffer, askSentence, askYears, distanceKm, dropGuesses, earlierYear, yearsMeet, fitsYear, guessedToday, guessesSentence,
   movedSentence, noteGuesses, offerForTick, savedSentence, signalsPast, silence,
   type Guess, type OfferLine, type OfferSession, type Tick,
 } from './dateOffer';
@@ -323,5 +323,75 @@ describe('a work seen (#2856)', () => {
     const tick = { time: 0, lat: 48.86, lon: 2.34, count: 1, label: 'Musée d\'Orsay' };
     const { line } = offerForTick(FRESH_SESSION, tick, null, { kind: 'ask', count: 1, first: null, seen });
     expect(line).toMatchObject({ kind: 'ask', count: 2, seen: undefined });
+  });
+});
+
+describe("the offer keeps to the place's own time (#3042)", () => {
+  // Nelson's Pillar, Dublin: 1809 until blown up on 8 March 1966.
+  const PILLAR = place("Nelson's Pillar", 53.3498, -6.2603);
+  const PILLAR_STOOD = { spans: [{ from: 1809, until: 1966 }], today: false };
+  // The Cathedral of Christ the Saviour, Moscow: 1883 to 1931, then rebuilt from 2000.
+  const CATHEDRAL = place('Cathedral of Christ the Saviour', 55.7446, 37.6055);
+  const CATHEDRAL_STOOD = { spans: [{ from: 1883, until: 1931 }, { from: 2000, until: null }], today: true };
+  const DEC_14 = new Date(2026, 11, 14, 12, 0).getTime();
+
+  it('never dates a place gone since 1966 today, and offers the years up to 1966', () => {
+    const pillar = offerForTick(FRESH_SESSION, { ...tick(PILLAR, DEC_14), stood: [PILLAR_STOOD] }, null, null);
+    expect(pillar.save).toBeNull();
+    expect(says(pillar.line, DEC_14)).toBe('When were you here? | 1966 | 1965 | 1964 | 1963');
+    expect(earlierYear(pillar.line as Extract<OfferLine, { kind: 'ask' }>, DEC_14)).toBe(1962);
+  });
+
+  it('carries no year the place did not stand in, and no answer followed from nearby', () => {
+    const carried: OfferSession = { ...FRESH_SESSION, mode: 'past', carried: { ...PILLAR, year: 2015, label: 'Trinity College' } };
+    const pillar = offerForTick(carried, { ...tick(PILLAR, DEC_14), stood: [PILLAR_STOOD] }, null, null);
+    expect(pillar.save).toBeNull();
+    expect(says(pillar.line, DEC_14)).toBe('When were you here? | 1966 | 1965 | 1964 | 1963');
+
+    const following: OfferSession = { ...FRESH_SESSION, follow: { ...PILLAR, date: day(2026, 12, 13) } };
+    expect(offerForTick(following, { ...tick(PILLAR, DEC_14), stood: [PILLAR_STOOD] }, null, null).save).toBeNull();
+  });
+
+  it('dates a place standing again today as today, and never offers a year it was down', () => {
+    const cathedral = offerForTick(FRESH_SESSION, { ...tick(CATHEDRAL, DEC_14), stood: [CATHEDRAL_STOOD] }, null, null);
+    expect(cathedral.save).toEqual(day(2026, 12, 14));
+
+    const line = { kind: 'ask' as const, count: 1, first: null, stood: [CATHEDRAL_STOOD] };
+    expect(askYears(line, new Date(2002, 0, 1).getTime()).map(y => y.year)).toEqual([2002, 2001, 2000, 1931]);
+    expect(fitsYear(1950, [CATHEDRAL_STOOD])).toBe(false);
+    expect(fitsYear(1931, [CATHEDRAL_STOOD])).toBe(true);
+  });
+
+  it('offers only the years every place a question covers stood in, and any year where none is held', () => {
+    const asked = offerForTick(FRESH_SESSION, { ...tick(PILLAR, DEC_14), stood: [PILLAR_STOOD] }, null, null).line;
+    const both = offerForTick(FRESH_SESSION, { ...tick(PILLAR, DEC_14), stood: [null] }, null, asked);
+    expect(says(both.line, DEC_14)).toBe('When were you at these 2 places? | 1966 | 1965 | 1964 | 1963');
+    expect(fitsYear(2026, [null])).toBe(true);
+  });
+
+  it('follows no day from nearby in the year a place ended, which the years held cannot tell', () => {
+    const ENDED = { spans: [{ from: 1900, until: 2026 }], today: false };
+    const following: OfferSession = { ...FRESH_SESSION, follow: { ...PILLAR, date: day(2026, 12, 13) } };
+    expect(offerForTick(following, { ...tick(PILLAR, DEC_14), stood: [ENDED] }, null, null).save).toBeNull();
+    const later: OfferSession = { ...FRESH_SESSION, follow: { ...PILLAR, date: day(2026, 12, 13) } };
+    expect(offerForTick(later, { ...tick(PILLAR, DEC_14), stood: [CATHEDRAL_STOOD] }, null, null).save).toEqual(day(2026, 12, 13));
+    // Opened in 2026 and standing: yesterday from nearby cannot be told from the years, and is asked about, never replaced by today.
+    const opened = offerForTick(following, { ...tick(PILLAR, DEC_14), stood: [{ spans: [{ from: 2026, until: null }], today: true }] }, null, null);
+    expect(opened.save).toBeNull();
+    expect(opened.line?.kind).toBe('ask');
+  });
+
+  it('opens Earlier… below the years shown beside a carried one', () => {
+    const carried: OfferSession = { ...FRESH_SESSION, mode: 'past', carried: { ...CATHEDRAL, year: 1905, label: 'the Kremlin' } };
+    const line = offerForTick(carried, { ...tick(PILLAR, DEC_14), stood: [PILLAR_STOOD] }, null, null).line as Extract<OfferLine, { kind: 'ask' }>;
+    expect(askYears(line, DEC_14).map(y => y.year)).toEqual([1905, 1966, 1965, 1964]);
+    expect(earlierYear(line, DEC_14)).toBe(1963);
+  });
+
+  it('tells places that never stood in one year apart from places that did', () => {
+    // The Sydney Opera House opened in 1973, seven years after the Pillar fell.
+    const OPERA_HOUSE = { spans: [{ from: 1973, until: null }], today: true };
+    expect(yearsMeet([PILLAR_STOOD, OPERA_HOUSE], DEC_14)).toBe(false);
+    expect(yearsMeet([PILLAR_STOOD, CATHEDRAL_STOOD], DEC_14)).toBe(true);
   });
 });

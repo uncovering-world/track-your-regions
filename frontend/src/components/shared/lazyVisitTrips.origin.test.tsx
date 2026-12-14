@@ -23,7 +23,7 @@ import './lazyVisitTrips';
 import { forgetTraveller, noteTicked, writeOrigin } from './visitRemovals';
 
 const client = new QueryClient();
-const UFFIZI = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26 };
+const UFFIZI = { visitOf: { of: 'place' as const, id: 9461 }, venueId: null, name: 'Uffizi', latitude: 43.77, longitude: 11.26, stood: null };
 const settle = async () => { await import('./trips/visitTrips'); await new Promise(resolve => setTimeout(resolve, 0)); };
 
 describe('the offer of a date once its chunk arrives', () => {

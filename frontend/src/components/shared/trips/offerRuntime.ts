@@ -14,7 +14,7 @@ import { invalidateVisitedStatus } from '../../../utils/queryInvalidation';
 import { dateLineAt, isCurrentOrigin, showDateLine, visitKey, type RowKey, type WriteOrigin } from '../visitRemovals';
 import {
   answerGuesses, answerOffer, dropGuesses, dropHeldGuesses, forgetSession, noteGuesses, offerForTick, readSession,
-  refusedDate, silence, writeSession, type Guess, type OfferLine, type OfferSession, type Spot,
+  refusedDate, silence, writeSession, yearsMeet, type Guess, type OfferLine, type OfferSession, type Spot,
 } from './dateOffer';
 
 /**
@@ -97,7 +97,7 @@ function failedOn(offer: CurrentOffer, error: unknown, before?: OfferSession, an
   }
   if (mine(offer)) {
     show(why && current
-      ? { ...current, line: { kind: 'ask', count: current.line.count, first: null, why, seen: current.line.seen } }
+      ? { ...current, line: { kind: 'ask', count: current.line.count, first: null, why, seen: current.line.seen, stood: current.line.stood } }
       : null);
   }
 }
@@ -161,6 +161,11 @@ async function saveOn(
   });
 }
 
+/** The question on screen about trips not yet saved, which the next tick moves down to itself; null where none is. */
+function openQuestion(): CurrentOffer | null {
+  return current && dateLineAt() !== null && current.line.kind === 'ask' && !current.trips.length ? current : null;
+}
+
 /**
  * A tick's answer, from the shell: what it saved and the line it opens, under
  * the row `at`, for the traveller who ticked. Nothing is stored or written for
@@ -177,17 +182,21 @@ export function offerDate(at: RowKey, ticked: Ticked[], client: QueryClient, ori
   const tick = {
     time: Date.now(), lat: place.latitude, lon: place.longitude, count: thingsIn(visits), label: place.name,
     seen: work && { work: work.name, at: venue?.name ?? null },
+    stood: ticked.map(t => t.stood),
   };
   // A question still on screen moves down to this tick; one closed is gone,
   // and so is one asked again about trips already saved, which a new trip
   // would not move (#2653).
-  const pending = current && dateLineAt() !== null && current.line.kind === 'ask' && !current.trips.length ? current : null;
+  const open = openQuestion();
+  // A question about places that never stood in one year is left undated
+  // rather than joined: no answer could date them all (#3042).
+  const pending = open && yearsMeet([...(open.line.stood ?? []), ...tick.stood], tick.time) ? open : null;
   // An account with no recorded sign-up time is read as not new.
   const created = createdAt ? Date.parse(createdAt) : null;
   const { session, save, guessed, line, today } = offerForTick(readSession(owner), tick, created, pending?.line ?? null);
   writeSession(session, owner);
   // The question about the guessed dates, still unanswered, moves down with the line's own.
-  const unanswered = pending?.guesses?.kind === 'ask' ? pending.guesses : null;
+  const unanswered = open?.guesses?.kind === 'ask' ? open.guesses : null;
   const guesses: GuessesLine | null = today ? { kind: 'ask', guesses: today } : unanswered;
   const offer: CurrentOffer = {
     at, client, owner, origin, visits: pending && line ? [...pending.visits, ...visits] : visits, trips: [],

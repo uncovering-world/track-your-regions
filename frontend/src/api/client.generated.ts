@@ -1685,6 +1685,23 @@ export interface VisitOf {
   id: number;
 }
 
+export type TickedStoodSpansItem = {
+  /** The first year a trip may fall in; null where the period gives no start. */
+  from: number | null;
+  /** The last year a trip may fall in; null on an open period and one that ended on a day not known. */
+  until: number | null;
+};
+
+/**
+ * When a trip on it may be dated, as a dated trip is held to it (#2653, #3042): the place's standing periods, a work's venue's, a region's own; null where none is held, and any date fits. For a work these are its venue's alone: when the work hung there and when the venue was closed are left to the save, which refuses a date outside them.
+ */
+export type TickedStood = {
+  /** Each period, in time order: Nelson's Pillar 1809 to 1966; the Cathedral of Christ the Saviour 1883 to 1931, then from 2000. */
+  spans: TickedStoodSpansItem[];
+  /** Whether today is one of its days, so a trip of today fits. */
+  today: boolean;
+} | null;
+
 /**
  * A place, a work or a region a tick gave a visit it did not have.
  */
@@ -1696,6 +1713,8 @@ export interface Ticked {
   /** Where the tick was: the point ticked, or the place's own point for a tick on the place; for a serial site, which has none, the point its World Heritage record gives; for a work, its venue's; for a region, its anchor. */
   longitude: number;
   latitude: number;
+  /** When a trip on it may be dated, as a dated trip is held to it (#2653, #3042): the place's standing periods, a work's venue's, a region's own; null where none is held, and any date fits. For a work these are its venue's alone: when the work hung there and when the venue was closed are left to the save, which refuses a date outside them. */
+  stood: TickedStood;
 }
 
 /**

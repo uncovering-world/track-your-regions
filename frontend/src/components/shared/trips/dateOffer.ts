@@ -7,7 +7,8 @@
  * signal that ends a trip asks once a session about the dates it guessed in
  * the hours before (`today`), since those were likely past travels too.
  */
-import type { TripDateBody } from '../../../api/trips';
+import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
+import type { Ticked, TripDateBody } from '../../../api/trips';
 import { ApiError } from '../../../api/fetchUtils';
 import { formatApproximateDate } from '../../../utils/dateFormat';
 import { plural } from '../../../utils/plural';
@@ -25,8 +26,40 @@ export interface Spot { lat: number; lon: number }
  */
 export interface Seen { work: string; at: string | null }
 
-/** One tick as the offer reads it: when, where, how many places, the place's name, and the work seen where it was one. */
-export interface Tick extends Spot { time: number; count: number; label: string; seen?: Seen }
+/**
+ * When a trip on one thing ticked may be dated, as the server holds a dated
+ * trip to it (#2653, #3042): its periods' years and whether today is one of
+ * its days; null where none is held, and any date fits.
+ */
+export type Stood = Ticked['stood'];
+
+/**
+ * One tick as the offer reads it: when, where, how many places, the place's
+ * name, the work seen where it was one, and when each thing ticked stood.
+ */
+export interface Tick extends Spot { time: number; count: number; label: string; seen?: Seen; stood?: Stood[] }
+
+/** Whether a trip in `year` fits every thing `stood` holds: Nelson's Pillar fits 1966, never 1967. */
+export function fitsYear(year: number, stood: readonly Stood[] = []): boolean {
+  return stood.every(held => !held || held.spans.some(span =>
+    (span.from === null || span.from <= year) && (span.until === null || span.until >= year)));
+}
+
+/** Whether a trip of today fits every thing `stood` holds: a place gone since 1966 is never dated today. */
+const standsToday = (stood: readonly Stood[] = []): boolean => stood.every(held => !held || held.today);
+
+/**
+ * Whether a date fits: one not remembered always does, as the server never
+ * compares it; a year alone fits where the place stood in it; a day in the
+ * year a place was built or ended cannot be told from the years held, so it
+ * does not.
+ */
+const fitsDate = (date: TripDateBody, stood: readonly Stood[] = []): boolean => {
+  const year = date.year;
+  if (year === null || date.month === null) return year === null || fitsYear(year, stood);
+  return stood.every(held => !held || held.spans.some(span =>
+    (span.from === null || span.from < year) && (span.until === null || span.until > year)));
+};
 
 /**
  * A trip the offer dated today on its own guess, the traveller having said
@@ -70,8 +103,16 @@ export const FRESH_SESSION: OfferSession = {
 
 /** What the line under the newest tick says: a date it saved, or a question. */
 export type OfferLine =
-  | { kind: 'saved'; date: TripDateBody; count: number; carried: number | null; seen?: Seen }
-  | { kind: 'ask'; count: number; first: { year: number; label: string } | null; why?: string; seen?: Seen };
+  | {
+    kind: 'saved'; date: TripDateBody; count: number; carried: number | null; seen?: Seen;
+    /** When each thing the date covers stood, for the question a refusal or *Change* opens (#3042). */
+    stood?: Stood[];
+  }
+  | {
+    kind: 'ask'; count: number; first: { year: number; label: string } | null; why?: string; seen?: Seen;
+    /** When each thing the question covers stood: the years it offers fit them all (#3042). */
+    stood?: Stood[];
+  };
 
 /**
  * Why the server refused a date, in its words, or null for any other failure
@@ -154,22 +195,43 @@ export function offerForTick(
   };
   const base = { session: next, save: null, guessed: false, today };
   if (pending?.kind === 'ask' && !silenced) {
-    return { ...base, line: { ...pending, count: pending.count + tick.count, why: undefined, seen: undefined } };
+    const stood = [...(pending.stood ?? []), ...(tick.stood ?? [])];
+    return { ...base, line: { ...pending, count: pending.count + tick.count, why: undefined, seen: undefined, stood } };
   }
-  if (!past) {
-    const follow = session.follow && distanceKm(session.follow, tick) <= OFFER.NEARBY_KM ? session.follow.date : null;
-    const date = follow ?? dayOf(tick.time);
-    const line: OfferLine | null = silenced ? null : { kind: 'saved', date, count: tick.count, carried: null, seen: tick.seen };
-    return { ...base, save: date, guessed: !follow, line };
-  }
-  // In past travels a date nobody saw is a guess: a silenced line saves none.
-  if (silenced) return { ...base, line: null };
+  if (silenced && past) return { ...base, line: null };
+  return { ...base, ...(past ? pastOffer(session, tick) : tripOffer(session, tick, silenced)) };
+}
+
+/** The line a tick's question opens with: the year carried first, where the place fits it. */
+function askFor(session: OfferSession, tick: Tick): Extract<OfferLine, { kind: 'ask' }> {
+  const carried = session.carried && fitsYear(session.carried.year, tick.stood) ? session.carried : null;
+  return { kind: 'ask', count: tick.count, first: carried && { year: carried.year, label: carried.label }, seen: tick.seen, stood: tick.stood };
+}
+
+/**
+ * On a trip: today, or the last answer where the tick is near it and the
+ * place fits it; a place that does not stand today is never guessed as seen
+ * today, and the line asks (#3042). A silenced line saves the date unseen.
+ */
+function tripOffer(session: OfferSession, tick: Tick, silenced: boolean): { save: TripDateBody | null; guessed: boolean; line: OfferLine | null } {
+  const nearby = session.follow && distanceKm(session.follow, tick) <= OFFER.NEARBY_KM ? session.follow.date : null;
+  const follow = nearby && fitsDate(nearby, tick.stood) ? nearby : null;
+  // A nearby answer the place does not fit was the traveller's date, not today's: asked about, never replaced by today.
+  if ((nearby && !follow) || (!follow && !standsToday(tick.stood))) return { save: null, guessed: false, line: silenced ? null : askFor(session, tick) };
+  const date = follow ?? dayOf(tick.time);
+  const line: OfferLine | null = silenced ? null : { kind: 'saved', date, count: tick.count, carried: null, seen: tick.seen, stood: tick.stood };
+  return { save: date, guessed: !follow, line };
+}
+
+/** In past travels: the carried year where the tick is near the place that set it and the place fits it, else the question. */
+function pastOffer(session: OfferSession, tick: Tick): { save: TripDateBody | null; guessed: boolean; line: OfferLine } {
+  const ask = askFor(session, tick);
   const carried = session.carried;
-  if (carried && distanceKm(carried, tick) <= OFFER.CARRIED_YEAR_KM) {
+  if (ask.first && carried && distanceKm(carried, tick) <= OFFER.CARRIED_YEAR_KM) {
     const date = { year: carried.year, month: null, day: null };
-    return { ...base, save: date, line: { kind: 'saved', date, count: tick.count, carried: carried.year, seen: tick.seen } };
+    return { save: date, guessed: false, line: { kind: 'saved', date, count: tick.count, carried: carried.year, seen: tick.seen, stood: tick.stood } };
   }
-  return { ...base, line: { kind: 'ask', count: tick.count, first: carried && { year: carried.year, label: carried.label }, seen: tick.seen } };
+  return { save: null, guessed: false, line: ask };
 }
 
 /** The trips the offer has just saved on its own guess of today, kept to be asked about if past travels show. */
@@ -217,7 +279,7 @@ export function answerOffer(
     next = { ...session, follow };
   }
   const carried = !trip && date.year !== null ? date.year : null;
-  return { session: next, line: { kind: 'saved', date, count: line.count, carried, seen: line.seen } };
+  return { session: next, line: { kind: 'saved', date, count: line.count, carried, seen: line.seen, stood: line.stood } };
 }
 
 /** "Don't ask in this session": no line until the tab closes or SILENCE_HOURS pass. */
@@ -290,11 +352,44 @@ export function askSentence(line: Extract<OfferLine, { kind: 'ask' }>): string {
   return line.count > 1 ? `When were you at these ${line.count} places?` : 'When were you here?';
 }
 
-/** The years an asking line offers as buttons: the carried one first, "2015, like Rome", then the latest. */
+/**
+ * The latest years from `below` down that a trip on the line's places may
+ * fall in, at most `count`, none before FIRST_VISIT_YEAR: Nelson's Pillar,
+ * gone in 1966, offers 1966, 1965, 1964; a year the Cathedral of Christ the
+ * Saviour did not stand, 1931 to 2000, is passed over (#3042).
+ */
+function yearsFitting(stood: readonly Stood[] | undefined, below: number, count: number): number[] {
+  const years: number[] = [];
+  for (let year = below; year >= FIRST_VISIT_YEAR && years.length < count; year--) {
+    if (fitsYear(year, stood)) years.push(year);
+  }
+  return years;
+}
+
+/** The carried year the question opens with, where every place it covers fits it. */
+const firstOf = (line: Extract<OfferLine, { kind: 'ask' }>) => (line.first && fitsYear(line.first.year, line.stood) ? line.first : null);
+
+/** Whether some year since 1900 fits every place: a question about places that never stood together is never asked. */
+export const yearsMeet = (stood: readonly Stood[], now: number): boolean => yearsFitting(stood, new Date(now).getFullYear(), 1).length > 0;
+
+/** The years an asking line offers as buttons: the carried one first, "2015, like Rome", then the latest it fits. */
 export function askYears(line: Extract<OfferLine, { kind: 'ask' }>, now: number): { year: number; label: string }[] {
+  const first = firstOf(line);
+  const latest = yearsFitting(line.stood, new Date(now).getFullYear(), first ? 3 : 4)
+    .map(year => ({ year, label: String(year) }));
+  return first ? [{ year: first.year, label: `${first.year}, like ${first.label}` }, ...latest] : latest;
+}
+
+/**
+ * The year "Earlier…" opens the year field at: the first year below the
+ * latest ones offered that the line's places fit, else the earliest offered,
+ * else this year less four, as with nothing to fit.
+ */
+export function earlierYear(line: Extract<OfferLine, { kind: 'ask' }>, now: number): number {
   const thisYear = new Date(now).getFullYear();
-  const latest = Array.from({ length: line.first ? 3 : 4 }, (_, i) => ({ year: thisYear - i, label: String(thisYear - i) }));
-  return line.first ? [{ year: line.first.year, label: `${line.first.year}, like ${line.first.label}` }, ...latest] : latest;
+  const offered = yearsFitting(line.stood, thisYear, firstOf(line) ? 3 : 4);
+  if (offered.length === 0) return thisYear - 4;
+  return yearsFitting(line.stood, offered[offered.length - 1] - 1, 1)[0] ?? offered[offered.length - 1];
 }
 
 /** The session in this tab's memory, and in its `sessionStorage` so a reload keeps it (`storedSession`). */

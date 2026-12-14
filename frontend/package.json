@@ -73,7 +73,7 @@
       "name": "trips editor chunk (gzip)",
       "path": "dist/assets/visitTrips-*.js",
       "gzip": true,
-      "limit": "6.8 kB"
+      "limit": "7.4 kB"
     },
     {
       "name": "stylesheet (gzip)",
