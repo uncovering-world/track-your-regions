@@ -78,8 +78,9 @@ const partsOfOneWholeAtOneSpot: CatalogueAssertion = {
  * apart. The registry already holds such an item as referring on every part,
  * so nothing is joined by it; what is wrong is the picture and article each
  * part takes from it. Only parts a reader is shown are asked about, since a
- * part no reader sees still waits for a curator who can settle its item then,
- * and a part a curator has answered the item on (`place_identifier_verdicts`)
+ * part no reader sees still waits for a curator who can settle its item then.
+ * A part given its own item or none on its card (#1944) no longer carries this
+ * one, and a part a curator says it only refers to (`place_identifier_verdicts`)
  * is settled.
  */
 const itemOnFarParts: CatalogueAssertion = {
@@ -89,8 +90,8 @@ const itemOnFarParts: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'Parts this far apart are not one place, so the item names at most one of them. '
-    + 'Under Identifiers on each part\'s card, a curator says which part it names. '
-    + 'On the others it only refers to the place, or is taken off.',
+    + 'On each other part\'s card, a curator gives the part its own item or takes this one off. '
+    + 'Where the item rightly covers a part, Identifiers says it only refers to the place.',
   sql: `WITH carried AS (
           SELECT rec.whole_id, item, part.id AS part_id, part.name, part.pin AS location
             FROM ${MEMBERSHIPS} rec

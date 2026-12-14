@@ -552,6 +552,25 @@ function readCredit(page: CommonsPage): { name: string; credit: ImageCredit } | 
 }
 
 /**
+ * One Commons file's credit, read for a curator who names it: the credit,
+ * `missing` where Commons holds no such file (a deleted one an item's P18
+ * still names), or null where Commons did not answer, which `fetchCommonsCredits`
+ * cannot tell apart from a missing file.
+ */
+export async function fetchOneCommonsCredit(
+  url: string, options: CreditOptions,
+): Promise<ImageCredit | 'missing' | null> {
+  const [name] = groupByFile([url]).keys();
+  if (name === undefined) return null;
+  const pages = await creditBatch([name], options);
+  if (pages.length === 0) return null;
+  if (pages.some(page => page.missing)) return 'missing';
+  // One title asked, so the one page answered is its file, whatever spelling Commons gives its title.
+  const read = pages.map(readCredit).find(credit => credit !== null);
+  return read ? { ...read.credit, detailsUrl: commonsFilePage(url) } : null;
+}
+
+/**
  * Credits for a set of image URLs, keyed by the URL the caller passed in.
  *
  * A URL that is not a Commons file is skipped rather than asked about, and a

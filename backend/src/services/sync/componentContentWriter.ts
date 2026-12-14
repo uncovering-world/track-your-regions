@@ -32,10 +32,9 @@ import { jsonEquals } from '@tyr/shared/equality';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import {
-  COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipVisibleSql, partRecordSql, placeHoldsKindSql,
+  COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipVisibleSql, partChoiceSql, partRecordSql, placeHoldsKindSql,
 } from '../../db/membership.js';
 import { writePartPlaceFields, type PartField, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
-import { claimedSql } from '../../db/claims.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { FieldChange } from './changeSet.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
@@ -183,11 +182,13 @@ export async function writeComponentContents(
           AND rec.missing_since IS NULL
           AND EXISTS (SELECT 1 FROM experience_parts poc
                        WHERE poc.part_id = part.id AND poc.whole_id = rec.whole_id AND poc.reason = 'component')
-          -- A line whose item a curator chose (#1272) shows what that item
-          -- gives its part, written when it was chosen: the run's contents are
+          -- A part whose item a curator chose (#1272, #1944) shows what that
+          -- item gives it, written when it was chosen: the run's contents are
           -- read off the item its index resolves the reference to, which need
-          -- not be that one.
-          AND NOT ${claimedSql('rec', 'wikidata_items')}
+          -- not be that one. The part's picture, subtitle and article are one
+          -- set whichever of its records in its sites carries the choice, so a
+          -- choice on any of them keeps every site's run off them.
+          AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} chosen WHERE chosen.experience_id = part.id AND ${partChoiceSql('chosen')})
         ORDER BY part.id, rec.id`,
       [
         experienceId,
@@ -200,8 +201,12 @@ export async function writeComponentContents(
       ],
     );
     const decided = compared.rows.map(row => ({ row, ...decide(row) }));
-    await writePartPlaceFields(client, locked.lock, decided.map(({ row, write }) => ({ partId: row.part_id, fields: write })));
+    // A choice another site's curator made since the read keeps the part as they left it, and its change unrecorded.
+    const written = await writePartPlaceFields(
+      client, locked.lock, decided.map(({ row, write }) => ({ partId: row.part_id, fields: write })), { unlessChosen: true },
+    );
     const changed = decided
+      .filter(({ row, write }) => Object.keys(write).length === 0 || written.includes(row.part_id))
       .map(({ row, changes }) => ({ item: { name: row.name, ref: row.external_ref }, fields: changes }))
       .filter(entry => entry.fields.length > 0);
     // A held field is a proposal the card finds through the object's pointer

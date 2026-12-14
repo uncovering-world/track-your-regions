@@ -86,6 +86,8 @@ export interface ClientOptions {
    * could not tell apart (#833).
    */
   parts?: { location?: Record<string, unknown> | null; treasure?: Record<string, unknown> | null };
+  /** The part writer writes no part: a curator's choice of the part's item keeps a held picture, subtitle or article out. */
+  partKeptOut?: boolean;
   /**
    * Held rows a curator has already answered (#722), as `answeredHeldRows`
    * returns them: the object's own field carries three nulls, a part's the kind
@@ -168,9 +170,10 @@ function partStatement(sql: string, opts: ClientOptions): { rows: unknown[] } | 
   if (sql.includes('FROM treasures t') && sql.includes('FOR UPDATE')) {
     return { rows: opts.parts?.treasure ? [opts.parts.treasure] : [] };
   }
-  // A held line's view written on its record, which answers its part (`writeHeldLineFields`).
-  if (sql.includes('RETURNING rec.experience_id AS part_id')) {
-    return { rows: opts.parts?.location ? [{ part_id: 600 }] : [] };
+  // A held line's view written on its record, which answers its part (`writeHeldLineFields`), and
+  // the part written by the part writer, which answers the parts it wrote (`writePartPlaceFields`).
+  if (/RETURNING (rec\.experience_id|e\.id) AS part_id/.test(sql)) {
+    return { rows: opts.parts?.location && !(opts.partKeptOut && sql.includes('RETURNING e.id')) ? [{ part_id: 600 }] : [] };
   }
   return null;
 }

@@ -114,7 +114,7 @@ describe('a confirmed component item taken back (#1317)', () => {
     const outcome = await takeBackRecordItemUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT);
 
     expect(outcome.result).toEqual({
-      recordId: bologa, item: BOLOGA_FORT, cleared: ['image_url', 'description', 'metadata.wikipediaUrl'],
+      recordId: bologa, item: BOLOGA_FORT, cleared: ['image_url', 'description', 'metadata.wikipediaUrl'], followed: [],
     });
     expect(await stored(bologa)).toEqual({
       wikidata_item: null, claimed: false, image_url: null, credit: null, description: null, article: null, part_claims: [],
@@ -133,7 +133,7 @@ describe('a confirmed component item taken back (#1317)', () => {
     expect(log.rows.map(row => row.action)).toEqual(['component_items_answered', 'component_item_taken_back']);
     expect(log.rows[1].details).toEqual({
       recordId: bologa, point: 'Bologa', item: BOLOGA_FORT, label: 'Castrul Bologa',
-      cleared: ['image_url', 'description', 'metadata.wikipediaUrl'],
+      cleared: ['image_url', 'description', 'metadata.wikipediaUrl'], followed: [],
     });
   });
 
@@ -209,7 +209,7 @@ describe('a confirmed component item taken back (#1317)', () => {
     expect(await stored(line)).toMatchObject({ wikidata_item: 'Q98700', claimed: true, image_url: null, description: null });
 
     const outcome = await takeBackRecordItemUnderLock(line, SITE, curatorId, null, 'Q98700');
-    expect(outcome.result).toEqual({ recordId: line, item: 'Q98700', cleared: [] });
+    expect(outcome.result).toEqual({ recordId: line, item: 'Q98700', cleared: [], followed: [] });
     expect(await stored(line)).toMatchObject({ wikidata_item: null, claimed: false });
     expect(await openCandidates(SITE, 'all')).toEqual(expect.arrayContaining([{ recordId: line, item: 'Q98700' }]));
   });

@@ -30,13 +30,18 @@ import type { z } from 'zod/v4';
 import type { PointItemTakenBack } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
+import { lockPartRows } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
 import type { componentRecordParamsSchema, takeBackPointItemBodySchema } from '../../types/index.js';
 import { releaseRecordItem, reopenConfirmed } from './componentItemAnswers.js';
+import { readRemainingChoice, refuseChangedChoice } from './partItemContent.js';
 import { resolveExperienceScope } from './experienceScope.js';
+
+/** What a release hands a part to, where another site's record of it holds a curator's choice. */
+type RemainingChoice = Awaited<ReturnType<typeof readRemainingChoice>>;
 
 interface TakeBackRefusal {
   status: number;
@@ -49,6 +54,7 @@ interface ConfirmedRecord {
   wikidata_item: string | null;
   claimed: boolean;
   label: string | null;
+  part_id: number;
 }
 
 /**
@@ -63,6 +69,7 @@ export async function takeBackRecordItemUnderLock(
   userId: number,
   logRegionId: number | null,
   expectedItem: string,
+  remaining?: RemainingChoice,
 ): Promise<{ result?: PointItemTakenBack; refusal?: TakeBackRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -77,7 +84,7 @@ export async function takeBackRecordItemUnderLock(
     const { lock } = locked;
 
     const found = await client.query<ConfirmedRecord>(
-      `SELECT pl.name, rec.wikidata_items[1] AS wikidata_item, ${claimedSql('rec', 'wikidata_items')} AS claimed,
+      `SELECT pl.name, rec.experience_id AS part_id, rec.wikidata_items[1] AS wikidata_item, ${claimedSql('rec', 'wikidata_items')} AS claimed,
               (SELECT p.item_label FROM experience_component_item_proposals p
                 WHERE p.record_id = rec.id AND p.wikidata_item = rec.wikidata_items[1]
                 ORDER BY p.id DESC LIMIT 1) AS label
@@ -95,15 +102,21 @@ export async function takeBackRecordItemUnderLock(
       return await refuse(409, 'This component now holds a different item than the one shown — reload the history');
     }
 
+    // The part's row after the site's, as a save takes them, so the other site's choice read next is settled.
+    await lockPartRows(client, [record.part_id]);
+    await refuseChangedChoice(client, recordId, remaining?.choice);
     const item = record.wikidata_item;
-    const cleared = await releaseRecordItem(client, lock, recordId);
+    const changed = await releaseRecordItem(client, lock, recordId, remaining?.content);
+    // With another site's choice standing (checked above), the part's fields changed to that
+    // choice's item rather than coming off: named apart, so the history says which.
+    const [cleared, followed] = remaining ? [[], changed] : [changed, []];
     await reopenConfirmed(client, lock, { recordId, item });
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'component_item_taken_back', regionId: logRegionId,
-      details: { recordId, point: record.name, item, label: record.label, cleared },
+      details: { recordId, point: record.name, item, label: record.label, cleared, followed },
     });
     await client.query('COMMIT');
-    return { result: { recordId, item, cleared } };
+    return { result: { recordId, item, cleared, followed } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
@@ -112,30 +125,50 @@ export async function takeBackRecordItemUnderLock(
   }
 }
 
-export async function takeBackPointItem(
-  { params: { id, recordId }, body, caller }: {
-    params: z.output<typeof componentRecordParamsSchema>; body: z.output<typeof takeBackPointItemBodySchema>; caller: Express.User;
-  },
-): Promise<PointItemTakenBack> {
-  // The source of the site's World Heritage membership, as the confirmation
-  // was scoped; the place as a whole where there is none.
+/**
+ * Whether the caller may write on a component's record, and the region the act
+ * is logged under: in the scope of the source of its site's World Heritage
+ * membership, as a confirmation was scoped, else of the place as a whole,
+ * read on the place the record answers under. Throws a 404 for a record that
+ * place does not answer for.
+ */
+export async function componentRecordPermission(
+  caller: Express.User, recordId: number, answerer: number,
+): Promise<{ permitted: boolean; logRegionId: number | null }> {
   const found = await pool.query<{ source_ids: number[] | null }>(
     `SELECT (SELECT array_agg(DISTINCT m.source_id) FROM ${MEMBERSHIPS} m
               WHERE ${siteMembershipSql('m', 'rec')}) AS source_ids
        FROM ${MEMBERSHIPS} rec
       WHERE rec.id = $1 AND ${componentRecordSql('rec')} AND ${recordAnswererSql('rec')} = $2`,
-    [recordId, id],
+    [recordId, answerer],
   );
   const row = found.rows[0];
   if (!row) throw notFound('No component of this place has that record');
-  let logRegionId: number | null = null;
-  let permitted = false;
   for (const sourceId of row.source_ids?.length ? row.source_ids : ['place' as const]) {
-    const scope = await resolveExperienceScope(caller.id, caller.role, id, sourceId);
-    if (scope.permitted) { ({ permitted, logRegionId } = scope); break; }
+    const scope = await resolveExperienceScope(caller.id, caller.role, answerer, sourceId);
+    if (scope.permitted) return scope;
   }
+  return { permitted: false, logRegionId: null };
+}
+
+/** The scope of a write on a component's record (`componentRecordPermission`), or a 403. */
+export async function componentRecordScope(
+  caller: Express.User, recordId: number, answerer: number,
+): Promise<{ logRegionId: number | null }> {
+  const { permitted, logRegionId } = await componentRecordPermission(caller, recordId, answerer);
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
-  const outcome = await takeBackRecordItemUnderLock(recordId, id, caller.id, logRegionId, body.item);
+  return { logRegionId };
+}
+
+export async function takeBackPointItem(
+  { params: { id, recordId }, body, caller }: {
+    params: z.output<typeof componentRecordParamsSchema>; body: z.output<typeof takeBackPointItemBodySchema>; caller: Express.User;
+  },
+): Promise<PointItemTakenBack> {
+  const { logRegionId } = await componentRecordScope(caller, recordId, id);
+  // A part whose record in another site holds a curator's choice takes that item's fields: read before the lock (#1944).
+  const remaining = await readRemainingChoice(recordId, pool);
+  const outcome = await takeBackRecordItemUnderLock(recordId, id, caller.id, logRegionId, body.item, remaining);
   if (outcome.refusal) {
     const { status, ...rest } = outcome.refusal;
     throw new Refusal(status, rest);

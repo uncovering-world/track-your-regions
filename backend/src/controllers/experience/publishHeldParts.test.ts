@@ -162,6 +162,49 @@ describe('publishing the held fields of an object\'s parts', () => {
     }));
   });
 
+  it("records no answer for a kept-out subtitle of a part the changeset names by its reference alone", async () => {
+    grantScope();
+    const { client, queries } = makeClient({
+      row: HELD_ROW,
+      contents: { locations: { changed: [{
+        item: { name: null, ref: '1363-002' },
+        fields: [{ field: 'subtitle', old: null, new: 'prehistoric pile dwelling in Switzerland', held: true }],
+      }] } },
+      parts: { location: { ...MONTSEGUR_ROW, id: 9203, name: 'Riesi' } },
+      partKeptOut: true,
+    });
+
+    await publish({ expectedSyncLogId: 64 }, client);
+
+    expect(queries.find(q => q.sql.includes('INSERT INTO experience_held_decisions'))?.params ?? [])
+      .not.toContain(JSON.stringify('prehistoric pile dwelling in Switzerland'));
+  });
+
+  it("names a held subtitle a curator's choice of the part's item kept out as skipped, and records no answer for it", async () => {
+    grantScope();
+    const { client, queries } = makeClient({
+      row: HELD_ROW,
+      contents: { locations: { changed: [{
+        item: { name: 'Riesi', ref: '1363-002' },
+        fields: [
+          { field: 'name', old: 'Riesi', new: 'Riesi pile dwelling', held: true },
+          { field: 'subtitle', old: null, new: 'prehistoric pile dwelling in Switzerland', held: true },
+        ],
+      }] } },
+      parts: { location: { ...MONTSEGUR_ROW, id: 9203, name: 'Riesi' } },
+      partKeptOut: true,
+    });
+
+    const res = await publish({ expectedSyncLogId: 64 }, client);
+
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+      appliedParts: [{ kind: 'locations', name: 'Riesi', fields: ['name'], claimedFieldsSkipped: ['subtitle'] }],
+    }));
+    const insert = only(queries, 'INSERT INTO experience_held_decisions');
+    expect(insert.params).toContain(JSON.stringify('Riesi pile dwelling'));
+    expect(insert.params).not.toContain(JSON.stringify('prehistoric pile dwelling in Switzerland'));
+  });
+
   it('writes a held work\'s title and makers as a person would type them', async () => {
     grantScope();
     // A record written by a backend that did not tidy (#835): the title and
