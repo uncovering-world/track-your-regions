@@ -38,8 +38,22 @@ ACTIVE_DB_FILE="$PROJECT_ROOT/.active-db"
 ENV_FILE="$PROJECT_ROOT/.env"
 ENV_EXAMPLE="$PROJECT_ROOT/.env.example"
 
+# A command that brings up a stack of its own names that stack's environment
+# file (scripts/build-project.mjs, #2076): the checkout's .env and .active-db
+# describe another stack, and a value read from them would point these scripts
+# at it. With TYR_ENV_FILE set, that file is the environment and its DB_NAME
+# the active database.
+if [[ -n "${TYR_ENV_FILE:-}" ]]; then
+    ENV_FILE="$TYR_ENV_FILE"
+    ACTIVE_DB_FILE=""
+fi
+
 # Load environment variables
 load_env() {
+    if [[ -n "${TYR_ENV_FILE:-}" && ! -f "$ENV_FILE" ]]; then
+        echo -e "${RED}TYR_ENV_FILE names $ENV_FILE, which does not exist.${NC}" >&2
+        exit 1
+    fi
     if [[ -f "$ENV_FILE" ]]; then
         set -a
         # Reason: $ENV_FILE is resolved at runtime, so there is no fixed file
@@ -67,7 +81,7 @@ load_env() {
 # Falls back to DB_NAME from .env (the single source of truth when there is no
 # .active-db pointer, e.g. a Docker-Compose-provisioned DB on a fresh clone).
 get_active_db() {
-    if [[ -f "$ACTIVE_DB_FILE" ]]; then
+    if [[ -n "$ACTIVE_DB_FILE" && -f "$ACTIVE_DB_FILE" ]]; then
         cat "$ACTIVE_DB_FILE"
     else
         echo "${DB_NAME:-track_regions}"

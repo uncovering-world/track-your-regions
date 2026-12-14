@@ -76,7 +76,8 @@ The keeper is the session that keeps the development stack. After each slice mer
 - records the refill and its result in the journal of queue #2458.
 
 At the end of the move, a database built from the schema file alone and refilled by every run is
-the acceptance (#2129).
+the acceptance (#2129). `npm run build:project` builds one, stage by stage, in a stack of its own
+(`docs/tech/first-run-setup.md` § Building the project in one command).
 
 A session outside queue #2458 that would change the catalogue's tables, migrations or writers asks
 that queue's owner first (`/queue status` names the owner).
