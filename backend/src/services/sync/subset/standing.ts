@@ -10,6 +10,7 @@
  * held (#2893, `places/pastPositions.ts`).
  */
 
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import { entitiesOf } from './entities.js';
 import { bestStatements, hasEnded, isNoValue, itemOf, itemsOf, standingStatements, yearOf } from './values.js';
@@ -149,30 +150,52 @@ export const REBUILT_EVENTS: Readonly<Record<string, string>> = {
 };
 
 /**
- * The failures an event item can be an instance of, read as a destruction
- * where the item names the event itself rather than a word for it: the St.
- * Francis Dam states the *St. Francis Dam disaster*, a *dam failure*, on
- * 12 March 1928. Only its date is read (`eventWordOf`): an undated event of the
- * place says nothing to the gone rules, which read the words alone.
+ * The failures that end a place: the word the item states (the I-35W
+ * Mississippi River bridge a *bridge failure* on 1 August 2007, the KATV tower
+ * a *structural failure* on 11 January 2008), or the class of an event the item
+ * names (the St. Francis Dam the *St. Francis Dam disaster*, a *dam failure*, on
+ * 12 March 1928; the Francis Scott Key Bridge its *collapse*, a *bridge failure*,
+ * on 26 March 2024).
  */
 export const FAILURE_EVENTS: Readonly<Record<string, string>> = {
   Q1033074: 'dam failure',
   Q11620651: 'bridge failure',
+  Q1309431: 'structural failure',
 };
 
 /**
+ * How an event that ends a place says it ended (#2666): a destruction
+ * *destroyed* it, a demolition or a building implosion *demolished* it, and a
+ * failure *collapsed* it. Every event that ends a place is here, so the
+ * events that end one are this map's words.
+ */
+export type EventEnding = Extract<PlaceEnding, 'destroyed' | 'demolished' | 'collapsed'>;
+export const EVENT_ENDINGS: Readonly<Record<string, EventEnding>> = {
+  Q17781833: 'destroyed',
+  Q331483: 'demolished',
+  Q1650581: 'demolished',
+  ...Object.fromEntries(Object.keys(FAILURE_EVENTS).map((event) => [event, 'collapsed' as const])),
+};
+
+/** The order an event item's classes are read in where it has two: a destruction before a failure. */
+const EVENT_PREFERENCE: readonly string[] = [...Object.keys(DESTROYED_EVENTS), ...Object.keys(FAILURE_EVENTS)];
+
+/**
  * The word a dated event is read as: the event itself where it is one of the
- * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`), the destruction or failure its
- * item is an instance of (`classes`, the event item's own `P31`) where it names
- * one event, or null for any other event.
+ * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`, `FAILURE_EVENTS`), the
+ * destruction or failure its item is an instance of (`classes`, the event
+ * item's own `P31`) where it names one event, or null for any other event.
  */
 export function eventWordOf(event: string, classes: readonly string[]): string | null {
-  if (DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event]) return event;
-  return classes.find((cls) => DESTROYED_EVENTS[cls] ?? FAILURE_EVENTS[cls]) ?? null;
+  if (DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event]) return event;
+  // An event item of two such classes reads the one first in `EVENT_PREFERENCE`, whatever order the
+  // subset's P31 or the live service's rows give them, so both doors read it alike.
+  const mapped = classes.filter((cls) => DESTROYED_EVENTS[cls] ?? FAILURE_EVENTS[cls]);
+  return mapped.sort((a, b) => EVENT_PREFERENCE.indexOf(a) - EVENT_PREFERENCE.indexOf(b))[0] ?? null;
 }
 
-/** The qualifiers an event's date is read from: its point in time, then its end time. */
-export const EVENT_DATE_QUALIFIERS = ['P585', 'P582'] as const;
+/** The qualifiers an event's date is read from: its point in time, its end time, its start time. */
+export const EVENT_DATE_QUALIFIERS = ['P585', 'P582', 'P580'] as const;
 export type EventDateQualifier = (typeof EVENT_DATE_QUALIFIERS)[number];
 
 /** The qualifier that says an event happened to a part of the place (`P518` applies to part). */
@@ -387,7 +410,7 @@ export async function subsetStandingFacts(ids: string[]): Promise<Map<string, St
   const entities = await entitiesOf(ids);
   const named = [...new Set([...entities.values()].flatMap(({ entity }) => datedEventStatements(entity.claims)
     .map((statement) => itemOf(statement.value) as string)
-    .filter((event) => !(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event]))))];
+    .filter((event) => !(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event] ?? FAILURE_EVENTS[event]))))];
   const eventClasses = new Map([...await entitiesOf(named)].map(([id, { entity }]) => [id, itemsOf(bestStatements(entity.claims.P31))]));
   const out = new Map<string, StandingFacts>();
   for (const [id, { entity }] of entities) out.set(id, standingFactsOf(entity.claims, eventClasses));

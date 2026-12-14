@@ -19,7 +19,7 @@ vi.mock('../subset/entities.js', () => ({
   }]))),
 }));
 
-import { subsetStandingFacts } from '../subset/standing.js';
+import { eventWordOf, subsetStandingFacts } from '../subset/standing.js';
 import { buildingEnd, siteEnd, structureEnd, venueEnd, workEnd, type EndReading, type EndRule, type StandingFacts } from './gone.js';
 import { endsSinceItBegan, lifetimeOf, readLifetimes } from './lifetime.js';
 
@@ -124,6 +124,10 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   // still ahead of the day the tests read on; a work ended in 1940 whose item states a later destruction and a rebuilding after that.
   Q9719017: {"P571": [{"id": "Q9719017$aa43", "value": {"time": "+1800-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719017$aa44", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+1940-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719017$aa45", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1945-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719017$aa46", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+2026-12-25T00:00:00Z", "precision": 11}]}}]},
   Q9719018: {"P571": [{"id": "Q9719018$aa47", "value": {"time": "+1900-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q9719018$aa48", "value": {"time": "+1940-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719018$aa49", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1945-03-02T00:00:00Z", "precision": 11}]}}, {"id": "Q9719018$aa50", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+1960-00-00T00:00:00Z", "precision": 9}]}}]},
+  // Not items: begun 1800, destroyed with only an end time of 1944 and reconstructed by 1950; begun 1800,
+  // ended 1900, reconstructed by 1950 and destroyed in 1993 (#2666).
+  Q9719031: {"P571": [{"id": "Q9719031$aa60", "value": {"time": "+1800-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719031$aa61", "value": "Q17781833", "qualifiers": {"P582": [{"time": "+1944-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719031$aa62", "value": "Q1370468", "qualifiers": {"P582": [{"time": "+1950-00-00T00:00:00Z", "precision": 9}]}}]},
+  Q9719032: {"P571": [{"id": "Q9719032$aa63", "value": {"time": "+1800-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q9719032$aa64", "value": {"time": "+1900-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719032$aa65", "value": "Q1370468", "qualifiers": {"P582": [{"time": "+1950-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719032$aa66", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1993-00-00T00:00:00Z", "precision": 9}]}}]},
   // St. Francis Dam, and the St. Francis Dam disaster, a dam failure (#2683)
   Q381648: {"P31": [{"id": "Q381648$CEB2AA8B-0A58-4F9A-8F51-FE2F333166C7", "value": "Q3497167"}], "P793": [{"id": "Q381648$1796dc6b-452b-c376-de8e-e90f799754bf", "value": "Q37775802", "qualifiers": {"P585": [{"time": "+1928-03-12T00:00:00Z", "precision": 11}]}}], "P5817": [{"id": "Q381648$3d76ce59-4572-e2cf-73c4-ebeba6788e3b", "value": "Q56556915"}]},
   Q37775802: {"P31": [{"id": "Q37775802$d87eba7f-4e7c-8e34-8a90-996647ca1301", "value": "Q1033074"}]},
@@ -141,6 +145,14 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   Q11235: {"P31": [{"id": "Q11235$26a20f86-4cb8-2aa9-97ee-936dca01841d", "value": "Q1497364"}, {"id": "Q11235$ca6d93d1-4d16-fd0e-2ebc-5126e6a6f200", "value": "Q19860854"}], "P571": [{"id": "Q11235$e44b06e4-40b9-1458-2beb-32eee7263087", "value": {"time": "+1966-08-25T00:00:00Z", "precision": 11}}], "P576": [{"id": "Q11235$d167935a-4740-15cc-2ed6-45eb05de48e0", "value": {"time": "+2001-09-11T00:00:00Z", "precision": 11}}], "P5816": [{"id": "Q11235$108FDE20-3662-49AC-9F31-A5895FCA06BF", "value": "Q56556915"}], "P793": [{"id": "Q11235$535f0ec1-401e-c946-0324-f7fdcc4d1e4c", "value": "Q1068633", "qualifiers": {"P585": [{"time": "+1966-08-25T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$4131942a-4969-a275-8ce5-407deada6439", "value": "Q385378", "qualifiers": {"P580": [{"time": "+1968-08-01T00:00:00Z", "precision": 10}], "P582": [{"time": "+1987-05-01T00:00:00Z", "precision": 10}]}}, {"id": "Q11235$cb793761-4f1c-2240-caba-81d16e2ae86f", "value": "Q15051339", "qualifiers": {"P585": [{"time": "+1973-04-04T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$3e15d173-4bb5-e296-57a2-e4775bd7b4ab", "value": "Q2223653", "qualifiers": {"P585": [{"time": "+1993-02-26T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$cd081e00-404e-f96b-0470-59d35ee86736", "value": "Q2223653", "qualifiers": {"P585": [{"time": "+2001-09-11T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$83edf30f-44e6-9309-7b51-d065ebf02bd0", "value": "Q331483", "qualifiers": {"P580": [{"time": "+2001-09-11T00:00:00Z", "precision": 11}], "P582": [{"time": "+2002-05-31T00:00:00Z", "precision": 11}]}}]},
   // Berlin Palace
   Q170119: {"P31": [{"id": "Q170119$CACE2AF5-27E1-450F-BA6C-C4286538C2B6", "value": "Q15848826"}, {"id": "Q170119$ebaf3b65-4268-d4e8-c056-118bd6a0fa99", "value": "Q751876"}, {"id": "Q170119$F2D8CD10-3187-40A8-86B6-4737210D3CE6", "value": "Q2519340"}, {"id": "Q170119$8bf79aa0-41c5-2581-f43e-6bd2b11d9287", "value": "Q19860854"}], "P571": [{"id": "Q170119$ED74BF08-D3CA-4691-9362-D9EBE2B7561B", "value": {"time": "+1451-00-00T00:00:00Z", "precision": 9, "calendarmodel": "http://www.wikidata.org/entity/Q1985786"}}], "P576": [{"id": "Q170119$7e9f6e2a-4153-e2b1-9985-12baf3eb3e05", "value": {"time": "+1950-00-00T00:00:00Z", "precision": 9}}], "P5816": [{"id": "Q170119$F774694C-9B8A-4883-B926-F6E4EB83E21D", "value": "Q56556915"}], "P793": [{"id": "Q170119$16847f02-4120-1906-fd6d-ab6edd75d653", "value": "Q27136782", "qualifiers": {"P585": [{"time": "+1443-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$dbbaa17e-4950-0871-61c7-767f02bbbf44", "value": "Q18752057", "qualifiers": {"P585": [{"time": "+1443-07-31T00:00:00Z", "precision": 11}]}}, {"id": "Q170119$181f4a37-430c-38cb-94c4-040e4b4a2c1b", "value": "Q821839", "qualifiers": {"P580": [{"time": "+1440-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$1e7365bf-464c-64c5-c4ac-81fedf29528d", "value": "Q385378", "qualifiers": {"P580": [{"time": "+1443-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1451-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$b5611b52-4b11-3a06-1cba-b8efb332bc49", "value": "Q19841649", "qualifiers": {"P518": ["Q50333422"], "P585": [{"time": "+1465-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$ebcdf430-4c55-8fee-0d6c-e75bba44eb13", "value": "Q2238935", "qualifiers": {"P585": [{"time": "+1537-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$e66a0415-4d2e-a8b2-5686-2d4518401ab2", "value": "Q3875186", "qualifiers": {"P585": [{"time": "+1600-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$c419c287-4fea-ed3f-dc73-66101e0f87a7", "value": "Q19841649", "qualifiers": {"P518": ["Q1125776", "Q1622859"], "P585": [{"time": "+1600-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$51dedd77-4729-4d92-8163-c0144bbe6437", "value": "Q2144402"}, {"id": "Q170119$bd3d700d-4e99-1001-5912-5e2ae25231d5", "value": "Q106334491", "qualifiers": {"P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$c6e0e940-42c5-a09b-1d43-6a27028e5ec6", "value": "Q3875186", "qualifiers": {"P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$4ab9b91d-45e7-6275-e315-2784f1d74451", "value": "Q19841649", "qualifiers": {"P518": ["Q12518"], "P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$ecd06459-476a-d2ad-05cd-1097bec0f628", "value": "Q19841649", "qualifiers": {"P518": ["Q12493"], "P580": [{"time": "+1845-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1853-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$5ddf0c6f-4e5b-2304-095c-a20766274d53", "value": "Q19841649", "qualifiers": {"P518": ["Q641406"], "P580": [{"time": "+1844-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1846-00-00T00:00:00Z", "precision": 9}]}}]},
+  // Francis Scott Key Bridge
+  Q5482413: {"P31": [{"id": "Q5482413$50EAAFC1-1DBC-4736-8563-58DF3FDB7A92", "value": "Q158218"}, {"id": "Q5482413$09F6809F-7209-4C30-83E4-F685EA54F6BE", "value": "Q7814330"}], "P571": [{"id": "Q5482413$5AE53C9D-8924-4852-A133-D65AF50E9972", "value": {"time": "+1977-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q5482413$d177370e-40be-cbcd-13b7-c814733dd938", "value": {"time": "+2024-03-26T00:00:00Z", "precision": 11}, "qualifiers": {"P1534": ["Q171558"]}}], "P793": [{"id": "Q5482413$ad751c6d-4e07-ed38-752a-3595faef4546", "value": "Q2235325", "qualifiers": {"P585": [{"time": "+2024-03-26T00:00:00Z", "precision": 11}], "P805": ["Q125145943"], "P1706": ["Q83641522"]}}, {"id": "Q5482413$bbe40b76-419a-d0e1-50d4-748279ada2b4", "value": "Q125145943", "qualifiers": {"P585": [{"time": "+2024-03-26T00:00:00Z", "precision": 11}]}}], "P1619": [{"id": "Q5482413$0dfb358e-47f3-3bcb-63a3-ba821c4651e4", "value": {"time": "+1977-03-23T00:00:00Z", "precision": 11}}], "P5817": [{"id": "Q5482413$acc8a705-4fef-7a22-75d4-d63e754e1d3b", "value": "Q55653430"}]},
+  // Francis Scott Key Bridge collapse, a bridge failure (#2666)
+  Q125145943: {"P31": [{"id": "Q125145943$5ac57ba5-4b7c-9815-c049-007d70ea2f24", "value": "Q2192508"}, {"id": "Q125145943$2a00d37b-44db-4852-2cf3-4f210010e332", "value": "Q11620651"}]},
+  // Polcevera Viaduct
+  Q3907993: {"P31": [{"id": "Q3907993$670B16A6-8EDF-4B10-8FBA-E83D29DD68E4", "value": "Q3397516"}, {"id": "Q3907993$BF861135-27E6-4A8F-BCD1-B8B37FE6DA62", "value": "Q158555"}, {"id": "Q3907993$43a0b370-4db6-0643-db38-5ed214079da0", "value": "Q43514341"}, {"id": "Q3907993$F3E33D0A-2AC1-4604-BB44-321B3A7C3A00", "value": "Q181348"}, {"id": "Q3907993$1a212567-466d-a7f8-8590-5a72f3863c0b", "value": "Q19860854"}], "P571": [{"id": "Q3907993$c72b0ab7-4103-85e2-8dd5-7a37e94755c3", "value": {"time": "+1963-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q3907993$e8a652ff-4f7b-a3bc-02d5-0a7f5b33bed4", "value": {"time": "+2019-06-28T00:00:00Z", "precision": 11}}], "P793": [{"id": "Q3907993$45a4f55e-4420-6ce6-84a9-27c0b7b5975c", "value": "Q56085201", "qualifiers": {"P585": [{"time": "+2018-08-14T00:00:00Z", "precision": 11}]}}, {"id": "Q3907993$abfad9f5-4dff-eb9d-64ec-52da37b4cbc5", "value": "Q385378", "qualifiers": {"P176": ["Q2992325"], "P580": [{"time": "+1963-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1967-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q3907993$2bbebba3-4eef-e77b-78ba-cfa216ba8b31", "value": "Q331483", "qualifiers": {"P580": [{"time": "+2019-02-08T00:00:00Z", "precision": 11}], "P582": [{"time": "+2019-06-28T00:00:00Z", "precision": 11}]}}, {"id": "Q3907993$30287a25-40ff-8c1b-2af1-8bdbf25a0c0f", "value": "Q1650581", "qualifiers": {"P585": [{"time": "+2019-06-28T00:00:00Z", "precision": 11}]}}], "P1619": [{"id": "Q3907993$d78add65-4ce3-8b7c-4e99-4608cc7a2d96", "value": {"time": "+1967-09-04T00:00:00Z", "precision": 11}, "qualifiers": {"P967": ["Q1238"]}}]},
+  // 2018 Genoa bridge collapse, a bridge failure
+  Q56085201: {"P31": [{"id": "Q56085201$3e9825b8-4f06-c100-42a0-425001c93217", "value": "Q11620651"}]},
 };
 
 beforeEach(() => {
@@ -209,7 +221,7 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
   it('reads the Cathedral of Christ the Saviour as standing from 1883 until 5 December 1931, and again from 2000', async () => {
     expect((await lifetimes(['Q194474'])).Q194474).toEqual({
       stood: [
-        until(on(1883, { property: 'P1619' }), on(1931, { month: 12, day: 5, property: 'P576', statement: 'Q194474$cb21ee04-40c9-437a-d682-4cc31e439511' })),
+        until(on(1883, { property: 'P1619' }), on(1931, { month: 12, day: 5, property: 'P576', statement: 'Q194474$cb21ee04-40c9-437a-d682-4cc31e439511' }), 'demolished'),
         open(on(2000, { month: 8, day: 19, property: 'P571' })),
       ],
     });
@@ -379,10 +391,11 @@ describe('a museum venue\'s periods, the building\'s and the museum\'s apart (#2
   });
 
   it('reads the World Trade Center and the Berlin Palace gone, destroyed buildings, with no museum closing', async () => {
-    // The World Trade Center's item states its demolition from 11 September 2001 to 31 May 2002, and a
-    // destruction event ends a place at its end, in every kind.
+    // The World Trade Center's item states its end of existence on 11 September 2001 and its demolition
+    // from then to 31 May 2002, the clean-up that followed: a stated end is the place's end, and the
+    // demolition, dated by its end, is not that day's, so the rule's word stands (#2666).
     const wtc = await venue('Q11235');
-    expect(wtc.place.stood).toEqual([until(on(1966, { month: 8, day: 25, property: 'P571' }), on(2002, { month: 5, day: 31, property: 'P793' }), 'destroyed')]);
+    expect(wtc.place.stood).toEqual([until(on(1966, { month: 8, day: 25, property: 'P571' }), on(2001, { month: 9, day: 11, property: 'P576', statement: 'Q11235$d167935a-4740-15cc-2ed6-45eb05de48e0' }), 'destroyed')]);
     expect(wtc.membership).toEqual([]);
     const palace = await venue('Q170119');
     expect(palace.place.stood).toEqual([until(on(1451, { property: 'P571' }), on(1950, { property: 'P576' }), 'destroyed')]);
@@ -392,6 +405,8 @@ describe('a museum venue\'s periods, the building\'s and the museum\'s apart (#2
 
 describe('every gap of a place\'s standing (#2578)', () => {
   const destroyed = (from: unknown, end: unknown) => until(from, end, 'destroyed');
+  /** An end its item states as a demolition or an implosion (`EVENT_ENDINGS`, #2666). */
+  const demolished = (from: unknown, end: unknown) => until(from, end, 'demolished');
   const event = { property: 'P793' };
 
   it('reads Ponte Santa Trinita\'s three standing periods from its two ends and its two openings', async () => {
@@ -415,14 +430,14 @@ describe('every gap of a place\'s standing (#2578)', () => {
 
   it('reads the Kintai Bridge\'s gap of 1950 to 1953, and none from its rebuilding of 1674, which no destruction precedes', async () => {
     expect((await lifetimes(['Q1196460'])).Q1196460).toEqual({
-      stood: [destroyed(on(1673, { property: 'P571' }), on(1950, { month: 9, day: 14, ...event })), open(on(1953, event))],
+      stood: [demolished(on(1673, { property: 'P571' }), on(1950, { month: 9, day: 14, ...event })), open(on(1953, event))],
     });
   });
 
   it('pairs an event with a statement either way round: Ponte Pietra\'s implosion and opening, the Frauenkirche\'s end and reconstruction', async () => {
     const read = await lifetimes(['Q540546', 'Q157229']);
     expect(read.Q540546).toEqual({
-      stood: [destroyed(on(-100, { circa: true, property: 'P571' }), on(1945, { month: 4, day: 24, ...event })), open(on(1959, { property: 'P1619' }))],
+      stood: [demolished(on(-100, { circa: true, property: 'P571' }), on(1945, { month: 4, day: 24, ...event })), open(on(1959, { property: 'P1619' }))],
     });
     // Its end of 1945 was read as the end of a use while nothing said it was rebuilt.
     expect(read.Q157229).toEqual({
@@ -449,8 +464,8 @@ describe('every gap of a place\'s standing (#2578)', () => {
   it('dates a rebuilding by the day it ended where it states one: the Malinowski Bridge, rebuilt in 1947 and done on 26 August 1951', async () => {
     expect((await lifetimes(['Q11785886'])).Q11785886).toEqual({
       stood: [
-        destroyed(on(1879, { property: 'P571' }), on(1939, { month: 9, day: 2, ...event })),
-        destroyed(on(1940, event), on(1945, event)),
+        demolished(on(1879, { property: 'P571' }), on(1939, { month: 9, day: 2, ...event })),
+        demolished(on(1940, event), on(1945, event)),
         // The opening of that day, a statement, is read before the event that ended then; 1947 is neither.
         open(on(1951, { month: 8, day: 26, property: 'P1619' })),
       ],
@@ -464,9 +479,31 @@ describe('every gap of a place\'s standing (#2578)', () => {
   it('keeps the Cathedral of Christ the Saviour\'s end as its end statement\'s beside the implosion event of that day', async () => {
     const { stood } = (await lifetimes(['Q194474'])).Q194474 as { stood: unknown[] };
     expect(stood).toEqual([
-      until(on(1883, { property: 'P1619' }), on(1931, { month: 12, day: 5, property: 'P576', statement: 'Q194474$cb21ee04-40c9-437a-d682-4cc31e439511' })),
+      until(on(1883, { property: 'P1619' }), on(1931, { month: 12, day: 5, property: 'P576', statement: 'Q194474$cb21ee04-40c9-437a-d682-4cc31e439511' }), 'demolished'),
       open(on(2000, { month: 8, day: 19, property: 'P571' })),
     ]);
+  });
+
+  it('reads an event item of two classes by the same one whatever order they come in, on both doors (#2666)', () => {
+    // A destruction (Q17781833) before a bridge failure (Q11620651): an item typed as both ends destroyed.
+    expect(eventWordOf('Q9719033', ['Q11620651', 'Q17781833'])).toBe('Q17781833');
+    expect(eventWordOf('Q9719033', ['Q17781833', 'Q11620651'])).toBe('Q17781833');
+    expect(eventWordOf('Q9719033', ['Q5'])).toBeNull();
+  });
+
+  it('dates a destruction that states only its end time by it, as before a failure or a demolition is (#2666)', async () => {
+    expect((await lifetimes(['Q9719031'])).Q9719031).toEqual({
+      stood: [destroyed(on(1800, { property: 'P571' }), on(1944, event)), open(on(1950, event))],
+    });
+  });
+
+  it('reads a stated end a rebuilding outlived as a gap, and the later destruction as the end (#2666)', async () => {
+    expect((await lifetimes(['Q9719032'], structureEnd)).Q9719032).toEqual({
+      stood: [
+        until(on(1800, { property: 'P571' }), on(1900, { property: 'P576', statement: 'Q9719032$aa64' })),
+        destroyed(on(1950, event), on(1993, event)),
+      ],
+    });
   });
 
   it('opens no gap for work on a building that never fell: Berlin Cathedral\'s bombardment, Kinkaku-ji\'s fire, Pembroke Castle\'s slighting', async () => {
@@ -554,6 +591,8 @@ describe('every gap of a place\'s standing (#2578)', () => {
     expect(facts.get('Q188528')?.datedEvents).toEqual([
       expect.objectContaining({ event: 'Q17781833', qualifier: 'P585', time: { year: 1993, month: 11, day: 9, precision: 11 } }),
       expect.objectContaining({ event: 'Q1370468', qualifier: 'P582', time: { year: 2004, month: 7, day: 23, precision: 11 } }),
+      // Its start is read too, which a rebuilding is never dated by (`REBUILT_DATES`).
+      expect.objectContaining({ event: 'Q1370468', qualifier: 'P580', time: { year: 2001, month: 6, day: 7, precision: 11 } }),
     ]);
     expect(facts.get('Q738971')?.datedEvents).toEqual([]);
     expect(facts.get('Q699504')?.datedEvents).toHaveLength(2);
@@ -563,8 +602,17 @@ describe('every gap of a place\'s standing (#2578)', () => {
 describe('a dated end keeps its year, and an end before the beginning ends nothing (#2683)', () => {
   it('dates the St. Francis Dam\'s end by its disaster, an event that is a dam failure: 12 March 1928', async () => {
     expect((await lifetimes(['Q381648'], structureEnd)).Q381648).toEqual({
-      stood: [until(null, on(1928, { month: 3, day: 12, property: 'P793', statement: 'Q381648$1796dc6b-452b-c376-de8e-e90f799754bf' }))],
+      stood: [until(null, on(1928, { month: 3, day: 12, property: 'P793', statement: 'Q381648$1796dc6b-452b-c376-de8e-e90f799754bf' }), 'collapsed')],
     });
+  });
+
+  it('names how a place ended by the event dated on its stated end: the Francis Scott Key Bridge collapsed, the Polcevera Viaduct demolished (#2666)', async () => {
+    const read = await lifetimes(['Q5482413', 'Q3907993'], structureEnd);
+    // Its end of existence of 26 March 2024 is the day of its collapse, an event whose class is a bridge failure.
+    expect(read.Q5482413.stood?.at(-1)).toMatchObject({ ended: true, until: { year: 2024, month: 3, day: 26, property: 'P576' }, ending: 'collapsed' });
+    // It collapsed on 14 August 2018, and what was left was demolished from 8 February to 28 June 2019,
+    // its end of existence: a demolition is dated by its end, and so is that end's word.
+    expect(read.Q3907993.stood?.at(-1)).toMatchObject({ ended: true, until: { year: 2019, month: 6, day: 28, property: 'P576' }, ending: 'demolished' });
   });
 
   it('dates an end of existence whose value is unknown by its point in time: Donetsk International Airport, 2014', async () => {
@@ -656,7 +704,14 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
       if (options?.kind === 'classes') return (trees[/wd:(Q\d+)/.exec(query)?.[1] as string] ?? []).map((qid) => ({ c: e(qid) }));
       const disaster = { e: e('Q381648'), datedEvent: e('Q37775802'), eventStatement: node('Q381648-1796dc6b-452b-c376-de8e-e90f799754bf'),
         eventQualifier: lit('P585'), eventAt: lit('1928-03-12T00:00:00Z'), eventAtPrecision: lit('11') };
+      // Constructed: a demolished bridge whose collapse item is typed both a bridge failure and a destruction, in either row order.
+      const typedTwice = (qid: string) => ({ e: e(qid), datedEvent: e('Q100000009'), eventStatement: node(`${qid}-1`),
+        eventQualifier: lit('P585'), eventAt: lit('1990-05-01T00:00:00Z'), eventAtPrecision: lit('11') });
       return [
+        { e: e('Q100000002'), known: lit('1') }, { e: e('Q100000002'), use: e('Q56556915') }, { e: e('Q100000002'), event: e('Q100000009') },
+        { ...typedTwice('Q100000002'), eventClass: e('Q11620651') }, { ...typedTwice('Q100000002'), eventClass: e('Q17781833') },
+        { e: e('Q100000003'), known: lit('1') }, { e: e('Q100000003'), use: e('Q56556915') }, { e: e('Q100000003'), event: e('Q100000009') },
+        { ...typedTwice('Q100000003'), eventClass: e('Q17781833') }, { ...typedTwice('Q100000003'), eventClass: e('Q11620651') },
         // The Church of Hvalsey, a church ruin; Al-Mujahidi Mosque, a destroyed mosque.
         { e: e('Q1703519'), known: lit('20') }, { e: e('Q1703519'), class: e('Q17485079') },
         { e: e('Q12204228'), known: lit('5') }, { e: e('Q12204228'), class: e('Q96382832') },
@@ -679,7 +734,7 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
         { e: e('Q1431229'), datedProperty: lit('P576'), datedStatement: node('Q1431229-6ff8e0c1'), dated: lit('2014-01-01T00:00:00Z'), datedPrecision: lit('9') },
       ];
     });
-    const items = ['Q1703519', 'Q12204228', 'Q334303', 'Q100000001', 'Q1111481', 'Q381648', 'Q1431229'].map((qid) => ({ key: qid, qid }));
+    const items = ['Q1703519', 'Q12204228', 'Q334303', 'Q100000001', 'Q1111481', 'Q381648', 'Q1431229', 'Q100000002', 'Q100000003'].map((qid) => ({ key: qid, qid }));
     const worship = await readLifetimes(sparql, items.slice(0, 5), { end: buildingEnd });
     expect(worship.get('Q1703519')).toEqual({ place: {} });
     expect(worship.get('Q12204228')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
@@ -687,8 +742,11 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     expect(worship.get('Q100000001')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
     expect(worship.get('Q1111481')).toEqual({ place: { stood: [open(on(1633, { property: 'P571' }))] } });
     const bridges = await readLifetimes(sparql, items.slice(5), { end: structureEnd });
-    expect(bridges.get('Q381648')?.place.stood).toEqual([until(null, on(1928, { month: 3, day: 12, property: 'P793' }))]);
+    expect(bridges.get('Q381648')?.place.stood).toEqual([until(null, on(1928, { month: 3, day: 12, property: 'P793' }), 'collapsed')]);
     expect(bridges.get('Q1431229')?.place.stood).toEqual([until(on(1933, { property: 'P1619' }), on(2014, { property: 'P576' }), 'destroyed')]);
+    // An event item of two classes reads the same word whichever row comes first (#2666).
+    expect(bridges.get('Q100000002')?.place.stood?.at(-1)).toMatchObject({ ending: 'destroyed' });
+    expect(bridges.get('Q100000003')?.place.stood?.at(-1)).toMatchObject({ ending: 'destroyed' });
     const query = (sparql.mock.calls.find(([, options]) => options?.kind === 'entities') as [string])[0].replace(/\s+/g, ' ');
     expect(query).toContain('OPTIONAL { ?datedEvent wdt:P31 ?eventClass }');
     expect(query).toContain('FILTER(wikibase:isSomeValue(?unknownEnd))');

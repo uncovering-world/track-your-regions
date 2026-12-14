@@ -45,7 +45,7 @@
  *   and stands from 2000; Ponte Santa Trinita in Florence, with ends in 1557
  *   and 1944 and openings in 1569 and on 16 March 1958, stood in three.
  * - **A dated significant event** (`P793`) is an end or a start beside the
- *   statements (`DESTROYED_EVENTS`, `REBUILT_EVENTS`): the Old Bridge in
+ *   statements (`EVENT_ENDINGS`, `REBUILT_EVENTS`): the Old Bridge in
  *   Mostar states no end of existence, a destruction on 9 November 1993 and a
  *   reconstruction that ended on 23 July 2004. A rebuilding is a start only
  *   after an end, since the same word is used of work on a building that never
@@ -54,8 +54,10 @@
  *   neither the place, which the gone rules decide, nor a use.
  * - **The end of the place**: only where the kind's rule reads the place as
  *   ended (`EndRule`, `places/gone.ts`): its last standing period ends at the
- *   latest end (`P576` dissolved or demolished, `P3999` official closure, or a
- *   destruction event), or at no date, told the way the rule tells it. An end
+ *   latest stated end no start outlived (`P576` dissolved or demolished, `P3999`
+ *   official closure), at the latest ending event where none stands, or at no
+ *   date (#2666). An event dated on that end says how it ended (`endingAt`):
+ *   the Francis Scott Key Bridge *collapsed*; otherwise the rule tells it. An end
  *   that a start follows wholly after it is not the end of the place: the
  *   Old Bridge in Mostar, destroyed in 1993 and rebuilt by 2004, stands. An
  *   end the rule cannot settle (a place of worship whose item ends its
@@ -125,7 +127,7 @@ import {
 import { dateOfStatement } from '../statedDate.js';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import {
-  DESTROYED_EVENTS, FAILURE_EVENTS, LIFETIME_PROPERTIES, REBUILT_EVENTS,
+  EVENT_ENDINGS, LIFETIME_PROPERTIES, REBUILT_EVENTS, type EventEnding,
   type DatedEvent, type DatedStatement, type LifetimeProperty, type StandingFacts,
 } from '../subset/standing.js';
 import { fetchClassTree, type SparqlFn } from '../wikidataQueries.js';
@@ -140,8 +142,22 @@ import { pastPositionsOf } from './pastPositions.js';
 const STARTS: readonly string[] = ['P571', 'P1619'];
 const ENDS: readonly string[] = ['P576', 'P3999'];
 
-/** The words of an event that ends what stood: a destruction, or a failure (the St. Francis Dam, 12 March 1928). */
-const ENDING_EVENTS: Readonly<Record<string, string>> = { ...DESTROYED_EVENTS, ...FAILURE_EVENTS };
+/**
+ * The qualifier an event that ends a place is dated by, by how it ended
+ * (#2666), each read only where the one before it is not stated. A
+ * destruction or a collapse ends the place when it happens, so its start
+ * time dates it before its end time, which is when what followed it ended. A
+ * demolition ends it when the building is gone: the Polcevera Viaduct's,
+ * from 8 February to 28 June 2019, on its last day.
+ */
+const ENDING_EVENT_DATES: Readonly<Record<EventEnding, readonly DatedEvent['qualifier'][]>> = {
+  destroyed: ['P585', 'P580', 'P582'],
+  collapsed: ['P585', 'P580', 'P582'],
+  demolished: ['P585', 'P582', 'P580'],
+};
+
+/** A rebuilding is over at its end time, or at its point in time. */
+const REBUILT_DATES: readonly DatedEvent['qualifier'][] = ['P582', 'P585'];
 
 /** The property a significant event is stated under. */
 const EVENT_PROPERTY = 'P793';
@@ -152,6 +168,8 @@ interface Read {
   property: LifetimeProperty | typeof EVENT_PROPERTY;
   first: number;
   last: number;
+  /** How the place ended, where the read is an event that ends it (`EVENT_ENDINGS`). */
+  ending?: PlaceEnding;
 }
 
 /** What is read as a date: a statement of a lifetime property, or an event's dated qualifier. */
@@ -214,26 +232,29 @@ function readDated(facts: StandingFacts, today: CalendarDay): { reads: Read[]; a
 }
 
 /**
- * The dates of the item's events of `kind`, those whose day has come. An event
- * is dated by one qualifier, the one named first in `by` that it carries, so
- * its day is told once: a destruction happened at its point in time, or was
- * over at its end time; a rebuilding was over at its end time, and the Old
+ * The dates of the item's events of `kind`, those whose day has come, each
+ * with the ending its word says. An event is dated by one qualifier, the one
+ * named first in `by` that it carries, so its day is told once: a destruction
+ * happened at its point in time, or began at its start time
+ * (`ENDING_EVENT_DATES`); a rebuilding was over at its end time, and the Old
  * Bridge in Mostar, rebuilt from 7 June 2001 to 23 July 2004, stands again
- * from the second. An event that states only when it started gives no date.
+ * from the second. An event whose qualifiers `by` names none of gives no date.
  */
 function readEvents(
   facts: StandingFacts,
   kind: Readonly<Record<string, string>>,
-  by: readonly DatedEvent['qualifier'][],
+  by: (event: string) => readonly DatedEvent['qualifier'][],
   today: CalendarDay,
 ): Read[] {
   const now = periodOf({ ...today, span: null, circa: false }).first;
   const events = facts.datedEvents.filter((event) => kind[event.event]);
   return events.flatMap((event) => {
-    const carried = by.find((qualifier) => events.some((other) => other.statement === event.statement && other.qualifier === qualifier));
+    const carried = by(event.event).find((qualifier) => events.some((other) => other.statement === event.statement && other.qualifier === qualifier));
     if (event.qualifier !== carried) return [];
     const read = readStatement({ ...event, property: EVENT_PROPERTY }, today.year);
-    return read && read.first <= now ? [read] : [];
+    if (!read || read.first > now) return [];
+    const ending = EVENT_ENDINGS[event.event];
+    return [ending ? { ...read, ending } : read];
   });
 }
 
@@ -281,8 +302,22 @@ function settled(gaps: readonly Gap[], finalEnd: Read | null): Gap[] {
   return kept;
 }
 
-/** How a period before a gap ended, where an event says so: a destruction, a demolition or an implosion is *destroyed*. */
-const gapEnding = (end: Read): PlaceEnding | null => (end.property === EVENT_PROPERTY ? 'destroyed' : null);
+
+/**
+ * How the place ended where an event dated with its end says so (#2666): the
+ * end itself where it is an event, or else the first event that ends the place
+ * whose own date, read by its word's order (`ENDING_EVENT_DATES`), falls in the
+ * end's period. The Francis Scott Key Bridge's end of existence of 26 March
+ * 2024 is the day of its collapse, so it *collapsed*; the World Trade Center's
+ * demolition is dated by its end, 31 May 2002, not by its end of existence of
+ * 11 September 2001, so the rule's word stands, *destroyed*.
+ */
+function endingAt(finalEnd: Read | null, ends: readonly Read[]): PlaceEnding | null {
+  // A period before a gap ends the same way: the Cathedral of Christ the Saviour's end of existence of
+  // 5 December 1931 is the day of its implosion, so it was *demolished*.
+  if (!finalEnd) return null;
+  return finalEnd.ending ?? ends.find((end) => end.ending && compare(end, finalEnd) === 0)?.ending ?? null;
+}
 
 /**
  * The periods in which a place stood: one more than its gaps, one from its
@@ -301,6 +336,7 @@ function standingOf(
   gaps: readonly Gap[],
   last: Pick<SourcedPeriod, 'ended' | 'until' | 'ending' | 'what'>,
   gone: boolean,
+  ends: readonly Read[],
 ): SourcedPeriod[] {
   // A beginning stated later than the first end is the beginning of something else:
   // what stood until that end began at a date the item does not give.
@@ -310,7 +346,7 @@ function standingOf(
   const froms = [first, ...gaps.map((gap) => gap.rebuilt.date)];
   return froms.map((from, index) => {
     const gap = gaps.at(index);
-    return gap ? { from, ended: true, until: gap.outlived.date, ending: gapEnding(gap.outlived), what: null } : { from, ...last };
+    return gap ? { from, ended: true, until: gap.outlived.date, ending: endingAt(gap.outlived, ends), what: null } : { from, ...last };
   });
 }
 
@@ -350,12 +386,12 @@ function datesOf(facts: StandingFacts, today: CalendarDay, designation = false):
   const stated = reads.filter((read) => startProperties.includes(read.property));
   // A rebuilding is no beginning: the place stood before what it says was rebuilt.
   const began = earliest(stated);
-  const starts = [...stated, ...readEvents(facts, REBUILT_EVENTS, ['P582', 'P585'], today)];
+  const starts = [...stated, ...readEvents(facts, REBUILT_EVENTS, () => REBUILT_DATES, today)];
   // An end before the beginning ends an earlier building, not this place; one
   // in the same period may be either, and stays.
   const sinceItBegan = (end: Read) => !began || compare(end, began) >= 0;
   const statedEnds = reads.filter((read) => endProperties.includes(read.property)).filter(sinceItBegan);
-  const ends = [...statedEnds, ...readEvents(facts, ENDING_EVENTS, ['P585', 'P582'], today).filter(sinceItBegan)];
+  const ends = [...statedEnds, ...readEvents(facts, EVENT_ENDINGS, (event) => ENDING_EVENT_DATES[EVENT_ENDINGS[event]], today).filter(sinceItBegan)];
   return {
     began, from: designation ? null : began, starts, statedEnds, ends,
     onlyEndAhead: ends.length === 0 && ahead.some((read) => endProperties.includes(read.property)),
@@ -394,8 +430,15 @@ export function endsSinceItBegan(facts: StandingFacts, today: CalendarDay = late
 function listsOf(dates: ItemDates, end: EndReading | null, today: CalendarDay): RecordPeriods {
   const { began, starts, statedEnds, ends } = dates;
   const gone = end !== null;
-  // A place read as ended ended at the latest end, a destruction among them.
-  const finalEnd = gone ? latest(ends) : null;
+  // A place read as ended ended at its latest stated end (#2666): an event
+  // after it is what followed, the World Trade Center's clean-up after its end
+  // of existence on 11 September 2001. Where the item states none, at the
+  // latest event that ends it.
+  // A stated end a start follows wholly after was outlived, as `lifetimeOf` reads it: an item ended in
+  // 1900, rebuilt in 1950 and destroyed in 1993 ended in 1993.
+  const standingEnds = statedEnds.filter((stated) => !starts.some((start) => compare(start, stated) > 0));
+  const endsOfThePlace = standingEnds.length > 0 ? standingEnds : ends;
+  const finalEnd = gone ? latest(endsOfThePlace) : null;
   // A gap follows an end the place outlived, which a start follows wholly
   // after it: for a place that ended, an end before its last, and a start not
   // wholly after its last. An end whose order with a start is unsaid is
@@ -404,9 +447,9 @@ function listsOf(dates: ItemDates, end: EndReading | null, today: CalendarDay): 
     ? gapsOf(ends.filter((one) => compare(one, finalEnd) < 0), starts.filter((start) => compare(start, finalEnd) <= 0))
     : gapsOf(ends, starts), finalEnd);
   const last = gone
-    ? { ended: true, until: finalEnd?.date ?? null, ending: end.ending, what: null }
+    ? { ended: true, until: finalEnd?.date ?? null, ending: endingAt(finalEnd, ends) ?? end.ending, what: null }
     : { ended: false, until: null, ending: null, what: null };
-  const stood = standingOf(dates.from, gaps, last, gone);
+  const stood = standingOf(dates.from, gaps, last, gone, ends);
   if (!gone && stood.length === 0 && dates.opensAhead) {
     stood.push({ from: dates.opensAhead.date, ended: false, until: null, ending: null, what: null });
   }
