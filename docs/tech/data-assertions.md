@@ -65,6 +65,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 | places | Visits recorded against a place no reader-facing read offers | watch |
 | places | A place closed with no end that nobody has checked for six months | invariant |
 | places | A World Heritage site with an outline far larger than the property | invariant |
+| places | A World Heritage site with an outline far smaller than the property | watch |
 | places | Two sources whose outlines of one place disagree | watch |
 | places | A World Heritage site OpenStreetMap only groups, with no outline | watch |
 | regions | An object offered to readers that no region holds | invariant |
@@ -287,6 +288,18 @@ Bet She'arim's 6.2 times and Copan's 4.1 times: 3 of the 94 sites with an
 outline then; the area OpenStreetMap tags with Mount Carmel's number is the
 caves' 1.6 ha, which the site shows once the layer is read. A developer looks at
 the object the outline was read from; no source gives a buffer zone apart yet.
+
+`outline-under-the-inscribed-area` (`outlineAssertions.ts`) is its mirror and a
+number to watch. It lists every source's outline of a World Heritage site, shown
+or not, that covers under a tenth of the inscribed area (`UNDER_THE_PROPERTY`).
+The outline is then most likely one object of the property that carries the
+property's number. The Saint Catherine Area, inscribed with 60,100 ha and Mount
+Sinai, is outlined by its monastery's 0.3 ha. Pontcysyllte's aqueduct and 18 km
+of canal are outlined by 0.1 ha. The outline stays the site's, since it is still
+ground the property holds. A floor in the area rule would turn the historic
+centre of Venice (45 ha of its lagoon's 70,176) into one arbitrary point (#3036).
+The fix is the property's own boundary (#2814) or its parts. On the development
+catalogue on 2026-12-14 the check lists 100 outlines of 81 sites.
 
 `outlines-disagree` (`outlineAssertions.ts`) is a number to watch: the pairs of
 two sources' outlines of one place that share less than half of the land they
