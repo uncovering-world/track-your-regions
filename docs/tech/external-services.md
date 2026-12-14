@@ -100,7 +100,8 @@ A case waits out a busy service for two minutes at most, then reports that it co
   - a read sent as POST carries `Promise-Non-Write-API-Action: true`;
   - wait at least 5 s after a 429 that names no `Retry-After`.
 - *Code:*
-  - Wikidata: `sync/componentItemQueries.ts` (`wbgetentities`, 50 ids, through `askWikipediaOnce`),
+  - Wikidata: `sync/componentItemQueries.ts` (`wbgetentities`, 50 ids, through `askWikipediaOnce`;
+    one id on a part's card, a curator's typing, `controllers/experience/partItemController.ts`),
     `worldViewImport/pointMatcher.ts` `fetchWikidataP625Batch`, `geocodeController.ts`
     (`wbsearchentities`, a curator's click), `controllers/experience/commemorationSearch.ts`
     (`wbsearchentities` + `wbgetentities`, a curator's typing) and
