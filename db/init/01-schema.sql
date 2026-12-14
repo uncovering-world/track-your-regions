@@ -4994,8 +4994,10 @@ CREATE TABLE IF NOT EXISTS workbench.dump_newest_on_host (
     asked_at TIMESTAMPTZ NOT NULL,
     answered BOOLEAN NOT NULL
 );
+ALTER TABLE workbench.dump_newest_on_host ADD COLUMN IF NOT EXISTS writing_date DATE;
 
 COMMENT ON TABLE workbench.dump_newest_on_host IS 'The newest complete file the host lists for each dump, as the dump worker last learnt it (#1583, #2353): its date (null while none was found), when the host was asked, and whether it answered; asked at most once a day, and a host that did not answer keeps the date it gave before. The admin panel reads it; only the worker asks the host, so every request to dumps.wikimedia.org shares one process''s connection cap.';
+COMMENT ON COLUMN workbench.dump_newest_on_host.writing_date IS 'The date of a run newer than the newest finished dump that the host is still writing, as the worker last learnt it (#2716): the run of 1 December with its table jobs waiting. Null where none is, or where the dump''s host says nothing of a run in progress.';
 
 -- A world view's geometry computation, queued for the dump worker (#1658,
 -- ADR-0122) through a ledger of its own, as a dump build is (ADR-0106).

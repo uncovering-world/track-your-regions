@@ -239,6 +239,7 @@ export interface DumpNewestOnHostRow {
   newest_date: Date | null;
   asked_at: Date;
   answered: boolean;
+  writing_date: Date | null;
 }
 
 /** The table `dump_schedules`. */
