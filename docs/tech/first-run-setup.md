@@ -124,6 +124,7 @@ exported.
 | `BUILD_DATA_DIR` | `.build/<project>/data` | The data directory; the dumps are kept in its `dumps/` |
 | `BUILD_DB_NAME`, `BUILD_DB_PASSWORD` | `track_regions`, `postgres` | The database |
 | `BUILD_GATE` | `off` | `off` for a build with no curator, `keep` for a deployment (below) |
+| `BUILD_DUMPS_FROM` | `newest` | `newest` keeps each copy from the host's newest dump, `local` from the copies on disk, meant to download nothing; a keep still downloads in the cases below |
 | `BUILD_GADM_CONTINENT` | none | One continent of GADM, a sample (`db:load-gadm --continent`) |
 | `BUILD_STAGES` | every stage | The stages to run, comma-separated |
 
@@ -134,9 +135,28 @@ first one that is not, where the builds and runs that stage already finished
 are kept: one still going is waited for, one that failed is started again.
 A build or an import the command did not start, such as a verify build an
 admin queued, is let finish and never taken for the command's own; a keeping
-build already under way is taken, and counts only if the copy is then built
-from the newest dump the host answered for and needs nothing, since its inputs
-(a past year, the local copy) are not shown. A source's run reads the log it
+build already under way is taken, and counts only if the copy it left is the
+one the command would have asked for, since its inputs (a past year, the local
+copy) are not shown: built from the newest dump the host answered for and
+needing nothing, or, with `BUILD_DUMPS_FROM=local`, built from the copy on disk
+and needing at most a newer dump (`keptAsAsked` in
+`scripts/project-build/runs.mjs`). A copy kept in place rather than built
+(below) is recorded as such and planned again whenever the stage runs again.
+A rerun skips a finished stage, so once `dumps` has finished, that copy is
+built alone with *Build newest* on its card in the admin panel, where the stack
+serves one, or, on the build's own stack, which serves none and whose admin
+cannot sign in, by the call that button makes, `POST /api/admin/dumps/:dump/keep`
+with `{"from": "newest"}` (`keepDump` in `scripts/project-build/api.mjs`), sent
+to the backend on `BUILD_BACKEND_PORT` with `Authorization: Bearer` and a token
+of the build's account. That token is the last line
+`docker compose -p tyr-build exec -T backend npx tsx src/scripts/buildToken.ts`
+prints, run from the checkout with the `BUILD_PROJECT` the build ran under in
+place of `tyr-build`, as the command runs it (`mintToken` in
+`scripts/project-build/stack.mjs`). It lasts 15 minutes and acts as an
+admin, so keep it out of files and the shell's history. `--from dumps`
+starts the stage afresh, so with `BUILD_DUMPS_FROM=newest` it queues a keeping
+build of every copy from the host's newest dump, the subset and the layer
+included. A source's run reads the log it
 starts after only from the source at rest, or from a real run already going,
 which is taken: a preview, a picture repair, or a status the backend still
 holds a moment after anything ended is let finish first, since a status held
@@ -172,6 +192,42 @@ until the stage runs again, `--from` included, which sets back the ones the
 record names. A deployment sets `BUILD_GATE=keep`, and its gates
 stay as configured.
 
+**Building from the copies on disk.** By default each keeping build reads the
+host's newest dump: the subset downloads a newer weekly entities dump (about
+150 GB) whenever the host has one, and the OpenStreetMap layer brings its
+current planet forward with every daily diff since its state. With
+`BUILD_DUMPS_FROM=local` the `dumps` and `after-run` stages keep every copy
+from the files already in the build's `dumps/` directory (`keepFrom` in
+`scripts/project-build/runs.mjs`):
+
+| Copy | What a keep from the disk reads |
+|---|---|
+| The Wikidata subset | Its newest entities dump on disk (`from: 'local'`), verified against the host's checksum, though the host lists a newer one. The host must still list that dump (`docs/tech/dumps.md` § Stream or local copy) |
+| The OpenStreetMap layer | The current planet (`planet-current.osm.pbf` and its state) as it stands, with no daily diff applied, so the layer is current to the day the planet was brought to. A weekly planet on disk would start the current planet again and download every daily diff since it, so the stage refuses one: link only the current planet |
+| Readership, the edition and item redirects, English Wikipedia's structure, Wikivoyage's item usage | The newest file, only where the dump worker learnt from the host that its newest dump is the one on disk: the keep then finds it whole and downloads nothing, unless a file of that dump is missing from the disk or the host published a newer dump after its answer (below) |
+
+A dump of the last row whose newest on the host is not the copy on disk (the
+host published it anew since, or answered with an older one, as it does where
+it could not read a newer status file), or of which no copy is on disk, or
+whose newest the host did not answer for, is not built: where a copy of it is in place, the stage keeps it as current and
+notes the dump and the two dates; where none is, so the runs would read no copy
+at all, the stage stops and names the way out, which is to link that dump's
+files or to run the stage again with `BUILD_DUMPS_FROM=newest`. The stage
+waits for the dump worker's first answer from the host, which it asks for as it
+starts. The comparison reads that answer, which is at most a day old, and the
+newest dump's date alone: a dump the host published within that day, or a
+file of the same dump that the disk lacks (a month of readership's twelve,
+another edition's table), is still downloaded by the keep, so link the whole
+directory. Both stages also turn off the schedule of every copy that has one
+(`PUT /api/admin/dumps/:dump/schedule`) and cancel a keeping build already
+queued, as one the schedule queued before the stage is, and note both, since
+a build the dump worker queues by itself reads the host's newest. The dump worker reads a schedule again as it takes a scheduled build, so a
+build the schedule queued while the stage turned it off does not run either
+(`docs/tech/dumps.md` § Every copy updates itself). A build
+already running is let finish. The schedules are not turned on again: an
+admin turns them on in the panel once the stack may download, or, with no
+panel, by `PUT /api/admin/dumps/:dump/schedule` with `{"everyDays": N}`.
+
 **A deployment's first start.** The command acts as the build's own admin
 account, an admin with no password: a script in the backend's container
 (`backend/src/scripts/buildToken.ts`) creates it on the first call and mints a
@@ -186,7 +242,9 @@ Wikipedia and OpenStreetMap dumps under `BUILD_DATA_DIR`, and the subset's
 build alone reads the entities dump twice, about ten hours (`docs/tech/dumps.md`
 § Trying a change on a sample). Copies already downloaded can be hard-linked
 into the build's `dumps/` directory before it starts: a build reads a copy in
-place and never touches the development stack's directory. #2129 puts a refill
+place and never touches the development stack's directory, and with
+`BUILD_DUMPS_FROM=local` is meant to download none of them, save in the cases
+named above under *Building from the copies on disk*. #2129 puts a refill
 that keeps the downloaded dumps at 5 to 7 hours of machine time; a build in a
 stack of its own also builds the subset and the layer again, since its database
 records none, and #2129 measures it.
