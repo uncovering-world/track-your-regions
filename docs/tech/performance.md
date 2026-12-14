@@ -603,6 +603,31 @@ reads are the largest things on the wire after the map library. The pages
 hold steady within 38 kB, so their byte lines carry the usual 5 %. The
 card's layout shift is 0.233–0.240 here, as on the fixture (#1639).
 
+### A region's header paints before its map starts — 2026-12-14
+
+`perf:local` measured Europe (`/wv/5/r/6737`) in two modes over the same
+bytes, about 1.05 s and 1.45 s LCP (#2795). The LCP element is the hint under
+the region's name, "Select a subregion from the list or click on the map."
+The three runs of 2026-12-13, read from their reports (times observed,
+unthrottled):
+
+| Run | LCP (simulated) | the hint painted | the region's list of places (373 kB) | requests before the hint |
+|-----|-----------------|------------------|--------------------------------------|--------------------------|
+| 1 | 1 447 ms | 344 ms | 258 → 561 ms | 36 |
+| 2 | 1 006 ms | 211 ms | 187 → 528 ms | 18 |
+| 3 | 1 009 ms | 237 ms | 210 → 544 ms | 18 |
+
+The hint painted before the list arrived in every run, so the list was not
+what the slow mode waited for. The slow run's 18 extra requests were the
+map's: MapLibre had built its map and asked for its base-layer tiles (from
+274 ms) before the header painted, and Lighthouse's simulation charges the
+LCP for the CPU work it finds ahead of it. So `RegionMapVT` builds its map
+one painted frame after the addressed region's header has rendered
+(`useAfterPaint`). The library itself is in the startup graph (`main.tsx`
+imports `setWorkerUrl` from it), so the construction is the only thing left
+to defer. An address whose region never
+arrives gets its map after a second (`MAP_START_DEADLINE_MS`).
+
 ### Backend latency — 2026-08-25
 
 `npm run perf:api` against the dev stack (the same i7-6600U laptop,

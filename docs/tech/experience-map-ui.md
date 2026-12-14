@@ -346,7 +346,11 @@ returns no tile URL, so a link to the Prado's card reads no point of the catalog
 world tile on its way. A departure passes through the flag for the one commit before the
 address catches up, which draws no world either. An addressed region that never resolves is
 written out of the address (`useAddressedRegion`), which ends the wait and brings the world
-back.
+back. The map itself is built only once the addressed region is the one selected and that
+frame has painted, or a second after it mounts where it never is (`useAfterPaint`,
+`docs/tech/performance.md` § A region's header paints before its map starts): the identity, not
+the flag, since a return to another region through the history keeps the region selected before
+until the addressed one arrives. On a region's link the flag stands only on the deadline's path.
 
 **It is a read of pins, not of objects.** The catalogue's objects stand at more than twice as
 many places a traveller can be sent to (3 766 objects at 8 842 places on 2026-09-22), and a serial World Heritage site is one row and
