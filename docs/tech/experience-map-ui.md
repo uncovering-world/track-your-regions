@@ -139,10 +139,13 @@ site never shares one, and a region's row and a work's row hold their own line),
 each row subscribed to its own boolean (`LazyVisitDateLine`); the line itself is `VisitDateLine` in the
 trips chunk, fetched on the first tick.
 
-- On a trip: "Visited today, 12 Nov · Change", today already saved. *Change* turns the line into "When
+- On a trip: "Visited today, 12 Nov · Change", today already saved, for a place that stands today; one
+  that does not, Nelson's Pillar, is asked about with the years it stood (#3042, `docs/tech/experiences.md`
+  § User visits). *Change* turns the line into "When
   were you here?" with the quick choices of the card's *Add a trip* (Today, Yesterday, This month, A
   year…, Pick a date, I don't remember), and Escape closes them.
-- In past travels: "When were you here?" with this year and the three before it, *Earlier…* (the date
+- In past travels: "When were you here?" with the four latest years the place stood in, this year
+  and the three before it for most, *Earlier…* (the date
   editor) and *I don't remember*; after a year, "Visited in 2015. Using 2015 for the next places ·
   Change". A tick far from the place that set the year asks again with "2015, like Pantheon" first.
   *Today* there makes the session a trip again: the next ticks say "Visited today" with no question,
