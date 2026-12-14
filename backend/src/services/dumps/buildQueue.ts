@@ -42,7 +42,9 @@ export interface DumpBuildProgress {
 /**
  * Which file a build reads: the newest the host has finished publishing, or
  * the one the local copy holds (#1456), so a copy downloaded for hours is
- * built from even when a newer dump has appeared since.
+ * built from even when a newer dump has appeared since; for the
+ * OpenStreetMap layer with no weekly planet on disk, the current planet as
+ * it stands (`readsAsKept`).
  */
 export type BuildFrom = 'newest' | 'local';
 
@@ -52,6 +54,19 @@ async function localCopyName(descriptor: DumpDescriptor): Promise<string> {
   const copy = dir ? await newestLocalCopy(dir, descriptor.isFileName, descriptor.datedBy) : null;
   if (!copy) throw new Error(`There is no local copy of ${descriptor.key} to build from`);
   return copy.fileName;
+}
+
+/**
+ * Whether a keep from the local copy reads the copy the keeper holds as it
+ * stands (#2129): the OpenStreetMap layer's current planet, where no weekly
+ * planet is on disk. A weekly planet on disk is read as before, starting the
+ * current planet again from it.
+ */
+async function readsAsKept(descriptor: DumpDescriptor, keeper: Keeper | null): Promise<boolean> {
+  if (!keeper?.update || !keeper.canUpdate) return false;
+  const dir = dumpsDir();
+  if (dir && await newestLocalCopy(dir, descriptor.isFileName, descriptor.datedBy)) return false;
+  return keeper.canUpdate();
 }
 
 /** The file name of the dump's newest sample (#1527); refuses where there is none. */
@@ -87,8 +102,16 @@ async function fileToFind(descriptor: DumpDescriptor, keeper: Keeper | null, kin
   return pageviewsFileName(`${windowEnd}-01`);
 }
 
-/** What the worker reads when it takes the build: its kind, and the file and the year's end where they were asked for. */
-function requestOf(kind: BuildKind, only: string | undefined, windowEnd: string | undefined): BuildRequestRecord {
+/**
+ * What the worker reads when it takes the build: its kind, and the file and
+ * the year's end where they were asked for, or, for a keep from the local
+ * copy that reads what is kept as it stands, no file but that (`asKept`).
+ */
+async function requestOf(
+  descriptor: DumpDescriptor, keeper: Keeper | null, kind: BuildKind, from: BuildFrom, windowEnd: string | undefined,
+): Promise<BuildRequestRecord> {
+  if (kind === 'keep' && from === 'local' && windowEnd === undefined && await readsAsKept(descriptor, keeper)) return { kind, asKept: true };
+  const only = await fileToFind(descriptor, keeper, kind, from, windowEnd);
   return { kind, ...(only ? { only } : {}), ...(windowEnd !== undefined ? { windowEnd } : {}) };
 }
 
@@ -197,9 +220,9 @@ export async function startBuild(key: DumpKey, { startedBy, kind = 'verify', fro
     if (!keeper?.rederive) throw new Error(`Nothing built from ${key} can be derived again`);
     if (!await keeper.latest()) throw new Error(`Nothing is built from ${key} yet: build it from the dump first`);
   }
-  const only = await fileToFind(descriptor, keeper, kind, from, windowEnd);
+  const request = await requestOf(descriptor, keeper, kind, from, windowEnd);
   await closeOrphanedBuilds();
-  await enqueueBuild(key, dumpsDir() ? 'local' : 'stream', requestOf(kind, only, windowEnd), startedBy);
+  await enqueueBuild(key, dumpsDir() ? 'local' : 'stream', request, startedBy);
   const progress = await buildProgress(key);
   if (!progress) throw new Error(`The build of ${key} was queued and has already ended`);
   return progress;

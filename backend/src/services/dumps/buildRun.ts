@@ -283,14 +283,32 @@ export async function runBuild(claimed: ClaimedBuild, stop: AbortSignal, pauses:
 const noBuilder = (key: string) => `This dump worker has no builder for ${key}; restart it to run the current code`;
 
 /**
- * The layer's scheduled update only brings forward what is kept: where that
- * can no longer be done, it downloads no weekly planet (ADR-0134 decision 6).
- * Every other copy's scheduled build reads its newest dump (ADR-0195).
+ * The layer's scheduled update only brings forward what is kept, and a keep
+ * from the local copy with no weekly planet on disk only cuts what is kept:
+ * where that can no longer be done, either downloads no weekly planet
+ * (ADR-0134 decision 6, #2129). Every other copy's scheduled build reads its
+ * newest dump (ADR-0195).
  */
-function refuseScheduledDownload(claimed: ClaimedBuild, keeper: Keeper | null): void {
-  if (claimed.request.scheduled && keeper?.update) {
+function refuseUnaskedDownload(claimed: ClaimedBuild, keeper: Keeper | null): void {
+  if (!keeper?.update) return;
+  if (claimed.request.scheduled) {
     throw new Error('What is kept can no longer be brought forward, and a scheduled update downloads nothing: start a build by hand');
   }
+  if (claimed.request.asKept) {
+    throw new Error('No current planet is kept any more, and a keep from the local copy downloads nothing. Build from a weekly planet on disk, or from the newest');
+  }
+}
+
+/**
+ * A scheduled build runs only while its copy's schedule is on. The scheduler
+ * reads the schedule and queues the build apart, so a schedule turned off
+ * between the two leaves one queued, and an admin or a project build that
+ * turned it off so as to download nothing would find it downloading (#2129).
+ */
+async function refuseScheduleTurnedOff(claimed: ClaimedBuild, keeper: Keeper | null): Promise<void> {
+  if (!claimed.request.scheduled || !keeper) return;
+  if ((await keeper.schedule.read()).everyDays !== null) return;
+  throw new Error('This copy\'s schedule was turned off after the build was queued, so it does not run: start a build by hand');
 }
 
 /**
@@ -318,8 +336,9 @@ async function readTheDump(
   const keeper = kind === 'keep' ? keeperOf(descriptor.key) : null;
   // Counting the file as a verify would end green with nothing kept.
   if (kind === 'keep' && !keeper) throw new Error(noBuilder(descriptor.key));
+  await refuseScheduleTurnedOff(claimed, keeper);
   if (keeper?.update && !only && await keeper.canUpdate?.()) return updateKept(claimed, keeper, descriptor, progress, signal, notes, clock, onPhase, figures);
-  refuseScheduledDownload(claimed, keeper);
+  refuseUnaskedDownload(claimed, keeper);
   onPhase(only ? `Finding ${only} on the host...` : 'Finding the newest complete file...');
   await beat(claimed.id, progress);
   const file = await resolveFile(descriptor, signal, only, windowEnd);
@@ -349,23 +368,27 @@ async function readTheDump(
 
 /**
  * Bring what the keeper holds forward from its own source (the OpenStreetMap
- * layer's current planet, #1437): no file of the host's is resolved, recorded
- * or said to be verified, since none is read.
+ * layer's current planet, #1437), or, for a keep from the local copy
+ * (`asKept`, #2129), build from it as it stands: no file of the host's is
+ * resolved, recorded or said to be verified, since none is read.
  */
 async function updateKept(
   claimed: ClaimedBuild, keeper: Keeper, descriptor: DumpDescriptor, progress: BuildProgressRecord, signal: AbortSignal, notes: string[],
   clock: PassClock, onPhase: (message: string) => boolean, figures: Figures,
 ): Promise<{ result: { bytes: number; lines: number; checksumActual: string | null }; said: string[] }> {
+  const asKept = claimed.request.asKept === true;
   progress.phase = 'reading';
-  onPhase('Bringing what is kept forward...');
+  onPhase(asKept ? 'Building from what is kept, as it stands...' : 'Bringing what is kept forward...');
   await recordUpdate(claimed.id);
   await beat(claimed.id, progress);
   const built = await keeper.update!({
     ...readOptions(descriptor, progress, signal, notes, clock, null, figures),
     buildId: claimed.id,
+    ...(asKept ? { asKept } : {}),
     onPhase: message => { if (onPhase(message)) { progress.etaSeconds = null; clock.reset(); } },
   });
-  return { result: built, said: ['brought forward and swapped in', ...(built.summary ? [built.summary] : [])] };
+  const said = asKept ? 'built from what is kept, brought forward by nothing, and swapped in' : 'brought forward and swapped in';
+  return { result: built, said: [said, ...(built.summary ? [built.summary] : [])] };
 }
 
 /** Derive the kept build's tables again from what it holds (#1526): there is no file to verify. */

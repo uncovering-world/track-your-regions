@@ -338,6 +338,26 @@ describe('buildLayer (#1437)', () => {
     expect(await latestLayer()).toMatchObject({ dumpDate: '2026-10-24' });
   });
 
+  it('cuts the current planet as it stands for a keep from the local copy, asking the host nothing (#2129)', async () => {
+    await build();
+    await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);
+    buildId = await newBuild();
+    calls.length = 0;
+    diffsDownloaded.length = 0;
+    newestDiff = 5155;
+    const { fetchText } = await import('../fetch.js');
+    vi.mocked(fetchText).mockClear();
+    const result = await updateLayer({ ...options(), asKept: true });
+    expect(calls.map(call => call.slice(0, 2))).not.toContainEqual(['osmium', 'apply-changes']);
+    expect(calls).toContainEqual(expect.arrayContaining(['osmium', 'tags-filter', join(dir, 'planet-current.osm.pbf')]));
+    expect(diffsDownloaded).toEqual([]);
+    expect(fetchText).not.toHaveBeenCalled();
+    // Current to the diff the planet was brought to before, not to the newest the host publishes.
+    expect(await latestLayer()).toMatchObject({ dumpDate: '2026-10-22' });
+    expect(result.summary).toMatch(/brought forward with 0 daily diffs to diff 5153/);
+    expect(readdirSync(dir).sort()).toEqual(CURRENT);
+  });
+
   it('starts the current planet again from a weekly planet the admin names, dropping the one kept', async () => {
     await build();
     await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);

@@ -33,11 +33,12 @@ const keepers = vi.hoisted(() => ({
   update: vi.fn(),
   canUpdate: vi.fn(async () => true),
   latest: vi.fn(async () => ({ dumpDate: '2026-10-05', swappedAt: new Date(), needs: 'nothing' })),
+  schedule: { read: vi.fn(async (): Promise<{ everyDays: number | null; chosen: boolean }> => ({ everyDays: 7, chosen: false })) },
 }));
 vi.mock('./keepers.js', () => ({
   keeperOf: (key: string) => {
-    if (key === 'wikidata-entities') return { rederive: keepers.rederive, build: keepers.build, latest: keepers.latest };
-    if (key === 'osm-planet') return { build: keepers.build, update: keepers.update, canUpdate: keepers.canUpdate };
+    if (key === 'wikidata-entities') return { rederive: keepers.rederive, build: keepers.build, latest: keepers.latest, schedule: keepers.schedule };
+    if (key === 'osm-planet') return { build: keepers.build, update: keepers.update, canUpdate: keepers.canUpdate, schedule: keepers.schedule };
     if (key === 'pageviews-user') return { build: keepers.build, latest: keepers.latest, keepsAsItGoes: true };
     return null;
   },
@@ -112,6 +113,41 @@ describe('a build in the dump worker (ADR-0106)', () => {
     expect(ledger.recordFile).not.toHaveBeenCalled();
     expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
       status: 'failed', error: expect.stringMatching(/a scheduled update downloads nothing/),
+    }));
+  });
+
+  it('builds a keep from the local copy from what is kept as it stands, finding no file of the host\'s (#2129)', async () => {
+    keepers.update.mockResolvedValue({ bytes: 0, lines: 0, checksumActual: null, summary: 'kept 3 OpenStreetMap objects' });
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'keep', asKept: true } }, new AbortController().signal);
+    expect(keepers.update).toHaveBeenCalledWith(expect.objectContaining({ buildId: 9, asKept: true }));
+    expect(ledger.recordFile).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
+      status: 'success', outcome: expect.stringMatching(/^built from what is kept, brought forward by nothing, and swapped in; kept 3/),
+    }));
+  });
+
+  it('downloads nothing for a keep from the local copy when no current planet is kept any more (#2129)', async () => {
+    keepers.canUpdate.mockResolvedValueOnce(false);
+    await runBuild({ id: 9, dump: 'osm-planet', request: { kind: 'keep', asKept: true } }, new AbortController().signal);
+    expect(keepers.update).not.toHaveBeenCalled();
+    expect(keepers.build).not.toHaveBeenCalled();
+    expect(ledger.recordFile).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
+      status: 'failed', error: expect.stringMatching(/a keep from the local copy downloads nothing/),
+    }));
+  });
+
+  it.each([
+    ['a copy\'s keep, which would read the host\'s newest', 'wikidata-entities'],
+    ['the layer\'s update, which would download the daily diffs', 'osm-planet'],
+  ])('does not run %s, queued on a schedule turned off since (#2129)', async (_, dump) => {
+    keepers.schedule.read.mockResolvedValueOnce({ everyDays: null, chosen: true });
+    await runBuild({ id: 9, dump, request: { kind: 'keep', scheduled: true, notBefore: '2026-12-14T09:30:00.000Z' } }, new AbortController().signal);
+    expect(keepers.update).not.toHaveBeenCalled();
+    expect(keepers.build).not.toHaveBeenCalled();
+    expect(ledger.recordFile).not.toHaveBeenCalled();
+    expect(ledger.closeBuild).toHaveBeenCalledWith(9, expect.objectContaining({
+      status: 'failed', error: expect.stringMatching(/schedule was turned off after the build was queued, so it does not run/),
     }));
   });
 
