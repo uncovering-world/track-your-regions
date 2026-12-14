@@ -22,6 +22,7 @@ vi.mock('../../utils/queryInvalidation', () => ({
 
 vi.mock('../../api/curation', () => ({
   fetchPlaceIdentifiers: vi.fn(async () => ({ experienceId: 0, identifiers: [] })),
+  fetchPartItems: vi.fn(async () => ({ experienceId: 0, keeps: [], records: [] })),
   settlePlaceIdentifier: vi.fn(),
   separateKind: vi.fn(),
   fetchPlaceKinds: vi.fn(async () => ({ kinds: [] })),

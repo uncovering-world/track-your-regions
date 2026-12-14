@@ -29,6 +29,7 @@ vi.mock('../../api/reviewQueue', () => ({
 }));
 vi.mock('../../api/curation', () => ({
   fetchPlaceIdentifiers: vi.fn(async () => ({ experienceId: 0, identifiers: [] })),
+  fetchPartItems: vi.fn(async () => ({ experienceId: 0, keeps: [], records: [] })),
   settlePlaceIdentifier: vi.fn(),
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
