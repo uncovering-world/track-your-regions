@@ -136,7 +136,7 @@ describe('computeRegionGeometryCore answers a failed pipeline softly', () => {
     });
 
     const result = await computeRegionGeometryCore(42);
-    expect(result).toMatchObject({ computed: false });
+    expect(result).toMatchObject({ computed: false, failed: true });
     expect(result.timedOut).toBeUndefined();
     expect(result.error).toContain('Connection terminated');
   });
