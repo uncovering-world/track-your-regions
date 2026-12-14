@@ -540,6 +540,12 @@ Each copy's interval defaults to 7 days, and the Wikidata subset's to 30 (`sched
 `keepers.ts`). The subset's dump is weekly and its build takes the worker most of a day, while
 the others' dumps are published monthly. An admin sets 1 to 30 days, or off, on the copy's row
 (`PUT /api/admin/dumps/:dump/schedule`, a row of `dump_schedules`; no row means the default).
+The card words it as what it is, "Updates itself within 7 days of a newer dump"
+(`DumpScheduleLine`, #2716): a copy built from a dump alone is never built again before a
+newer dump is out, so "every 7 days" read as a promise of a weekly copy beside a monthly dump.
+A copy that follows another (`followsInputs`) is also rebuilt at once when that copy moves, so
+readership's line adds "and at once when a copy it reads is updated". The layer's line still
+reads "every 7 days", since it takes the daily changes past it.
 The build then swaps in only once no run reads the copy (below).
 
 ### A copy is never swapped in under a run
@@ -1812,7 +1818,7 @@ card gives:
 | `rebuild`: the code now keeps or writes the copy differently, or no copy is in place | The app was updated, and the copy needs a full update | *Update* (*Build* where there is none) |
 | `rebuild` of a copy that follows another, its input moved and every part held (`inputsMoved`): readership after the redirects moved | The redirects were updated, so the copy is counted again with them; its schedule starts this (or, with the schedule off, it waits for *Update*), and the runs read the copy as it stood meanwhile | *Update* |
 | `rebuild` of a copy that follows another, a part missing: a month a stopped build never kept | Part of the copy is missing, so the runs cannot read it; its schedule starts the build (or, with the schedule off, it waits for *Update*), which reads what is missing and counts again any month the redirects moved under | *Update* |
-| `nothing` | "Up to date" | none |
+| `nothing` | "Up to date: no newer finished dump is out.", with when the host was last asked, and a newer run it is still writing | none |
 
 While a build runs, the card shows its progress and *Stop*. What the copy needs
 is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
@@ -1853,7 +1859,18 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   reads that and never waits on the host. Until the worker has asked
   (`newestChecked: 'not-yet'`) the card says it is checking rather than
   "Up to date", and the page asks again every ten seconds. When the host did not answer (`unreachable`), the card says a
-  newer dump may be out.
+  newer dump may be out. An up-to-date card says what it compared and when
+  (#2716): "Up to date: no newer finished dump is out. Checked 20h ago."
+  (`newestCheckedAt`, the row's `asked_at`). A copy a month old is current
+  where the host has finished no newer dump: English Wikipedia publishes its
+  tables once a month, and on 1 December its run had started with the table
+  jobs still waiting. Where a dump's host states a run's jobs (a wiki's run,
+  `dumpstatus.json`), the worker also keeps the date of the newest run whose
+  job for the dump is still `waiting` or `in-progress`, if it is newer than
+  the newest finished dump (`writing` in `catalog.ts`, `wikiRunWriting`;
+  `writing_date`, migration 324), and the card adds "The dump of 1 Dec 2026
+  is still being written." Wikidata's weekly directories state no job, so its
+  card says nothing of a run.
 
 Everything else sits in the collapsed section *For developers*: every dump,
 every build button, the sample and the trial, and the build history. A dump
