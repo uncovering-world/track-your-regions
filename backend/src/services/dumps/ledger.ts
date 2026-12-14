@@ -41,6 +41,12 @@ export interface BuildRequestRecord {
    * host's (the OpenStreetMap layer's current planet, #1437).
    */
   update?: true;
+  /**
+   * A keeping build from the local copy of a dump whose keeper keeps a copy of
+   * its own and finds no file of the dump on disk: the OpenStreetMap layer cut
+   * from the current planet as it stands, with no daily diff read (#2129).
+   */
+  asKept?: true;
   /** Queued by the dump worker on the copy's schedule, not by an admin (ADR-0195, `scheduledCopies.ts`; the layer's since #1437). */
   scheduled?: true;
   /** An ISO instant before which the worker does not take the build: a self-queued update waits visibly first. */

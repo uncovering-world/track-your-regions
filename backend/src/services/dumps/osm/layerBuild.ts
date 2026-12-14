@@ -77,6 +77,8 @@ import { swapWhenNoRunReads } from '../swapGuard.js';
 export type LayerBuildOptions = ReadOptions & {
   buildId: number; onPhase: (message: string) => void; trial?: boolean;
   onMeasure?: (read: number, total: number) => void;
+  /** Cut the kept current planet as it stands, applying no daily diff (a keep from the local copy, #2129). */
+  asKept?: boolean;
 };
 
 /** The megabytes of node locations osm2pgsql keeps in memory while it loads; the rest go to its node table. */
@@ -296,11 +298,15 @@ async function planetFromWeekly(file: DumpFile, dir: string, work: string, optio
   return { ...current, held };
 }
 
-/** The current planet kept under `dir`, brought forward with the daily diffs since its state. */
+/**
+ * The current planet kept under `dir`, brought forward with the daily diffs
+ * since its state, or as it stands where `asKept` asks the host nothing.
+ */
 async function planetKept(dir: string, work: string, options: LayerBuildOptions): Promise<Planet> {
   const { signal } = options;
   const kept = await readCurrent(dir);
   if (!kept) throw new Error('No current planet is kept to bring forward: build the layer from a weekly planet first');
+  if (options.asKept) return { path: join(dir, CURRENT_PLANET), state: kept, applied: 0, bytes: 0, held: null };
   const newest = await dailyState(url => fetchText(url, signal));
   const current = await bringForward(join(dir, CURRENT_PLANET), kept.sequence + 1, kept.base, newest, { dir, work, signal, onPhase: options.onPhase });
   return { ...current, held: null };
@@ -478,7 +484,11 @@ export function buildLayer(file: DumpFile, options: LayerBuildOptions): Promise<
   return cutAndSwap(options, (dir, work) => planetFromWeekly(file, dir, work, options));
 }
 
-/** Bring the kept current planet forward with the daily diffs since, cut the layer from it, and swap it in; reads no weekly planet. */
+/**
+ * Bring the kept current planet forward with the daily diffs since, or take
+ * it as it stands (`asKept`), cut the layer from it, and swap it in; reads no
+ * weekly planet.
+ */
 export function updateLayer(options: LayerBuildOptions): Promise<LayerResult> {
   return cutAndSwap(options, (dir, work) => planetKept(dir, work, options));
 }

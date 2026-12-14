@@ -23,10 +23,13 @@ vi.mock('./samples.js', () => ({ newestSample: async () => samples.newest }));
 const kept = vi.hoisted(() => ({
   latest: vi.fn(async () => null as null | { dumpDate: string }),
   refuseYearEnd: vi.fn(async (_windowEnd: string, _newestOnHost: string | null) => undefined),
+  /** Whether the layer keeps a current planet to bring forward. */
+  canUpdate: vi.fn(async () => true),
 }));
 vi.mock('./keepers.js', () => ({
   keeperOf: (key: string) => {
     if (key === 'wikidata-entities') return { title: 'subset', rederive: vi.fn(), latest: kept.latest, samples: true, fromCopy: true };
+    if (key === 'osm-planet') return { title: 'layer', update: vi.fn(), canUpdate: kept.canUpdate, latest: kept.latest, samples: false, fromCopy: true };
     if (key === 'pageviews-user') return { title: 'readership', latest: kept.latest, refuseYearEnd: kept.refuseYearEnd, samples: false, fromCopy: false };
     return null;
   },
@@ -129,6 +132,26 @@ describe('queuing a dump build (ADR-0106)', () => {
     const progress = await startBuild('wikidata-entities', { startedBy: 7, kind: 'keep', from: 'local' });
     expect(ledger.enqueueBuild).toHaveBeenCalledWith('wikidata-entities', 'local', { kind: 'keep', only: 'wikidata-20261005-all.json.gz' }, 7);
     expect(progress).toMatchObject({ status: 'queued', kind: 'keep', message: 'Waiting for the dump worker...', heartbeatAt: null });
+  });
+
+  it('queues a keep of the layer from the local copy as a cut of the current planet as it stands, where no weekly planet is on disk (#2129)', async () => {
+    ledger.activeBuildOf.mockResolvedValue(queuedRow({ kind: 'keep', asKept: true }));
+    await startBuild('osm-planet', { startedBy: 7, kind: 'keep', from: 'local' });
+    expect(ledger.enqueueBuild).toHaveBeenCalledWith('osm-planet', 'local', { kind: 'keep', asKept: true }, 7);
+    // From the newest, the worker brings the current planet forward as before.
+    await startBuild('osm-planet', { startedBy: 7, kind: 'keep' });
+    expect(ledger.enqueueBuild).toHaveBeenLastCalledWith('osm-planet', 'local', { kind: 'keep' }, 7);
+  });
+
+  it('reads a weekly planet on disk for a keep of the layer from the local copy, and refuses where there is neither (#2129)', async () => {
+    copies.newest = { fileName: 'planet-261207.osm.pbf' };
+    ledger.activeBuildOf.mockResolvedValue(queuedRow({ kind: 'keep', only: 'planet-261207.osm.pbf' }));
+    await startBuild('osm-planet', { startedBy: 7, kind: 'keep', from: 'local' });
+    expect(ledger.enqueueBuild).toHaveBeenCalledWith('osm-planet', 'local', { kind: 'keep', only: 'planet-261207.osm.pbf' }, 7);
+    copies.newest = null;
+    kept.canUpdate.mockResolvedValueOnce(false);
+    await expect(startBuild('osm-planet', { startedBy: 7, kind: 'keep', from: 'local' })).rejects.toThrow(/no local copy of osm-planet/);
+    expect(ledger.enqueueBuild).toHaveBeenCalledTimes(1);
   });
 
   it('says when the worker takes a scheduled update of the layer (#1437)', async () => {

@@ -91,9 +91,13 @@ export interface Keeper {
    * no file of the host's: the OpenStreetMap layer's current planet, brought
    * forward with the daily diffs (#1437). A keeping build from the newest
    * takes this path where `canUpdate` says so, and records no host file,
-   * since it read none.
+   * since it read none. So does a keep from the local copy where no file of
+   * the dump is on disk, with `asKept`: it builds from what is kept as it
+   * stands, bringing nothing forward and asking the host nothing (#2129).
    */
-  update?(options: ReadOptions & { buildId: number; onPhase: (message: string) => void; onMeasure?: (read: number, total: number) => void }):
+  update?(options: ReadOptions & {
+    buildId: number; onPhase: (message: string) => void; onMeasure?: (read: number, total: number) => void; asKept?: boolean;
+  }):
     Promise<{ bytes: number; lines: number; checksumActual: string | null; summary?: string }>;
   canUpdate?(): Promise<boolean>;
   /**
@@ -180,7 +184,8 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     schedule: scheduled('wikivoyage-pages', WEEKLY),
   },
   // A build from the newest brings the kept current planet forward; a build
-  // from a weekly copy on disk starts the current planet again from it.
+  // from a weekly copy on disk starts the current planet again from it, and
+  // one from the local copy with no weekly copy cuts the current planet as it stands.
   'osm-planet': {
     title: 'OpenStreetMap layer', feeds: 'The syncs read OpenStreetMap from this layer: a site\'s outline, the named ruins near it, the food and drink around a place.', build: buildLayer, update: updateLayer, canUpdate: hasCurrentPlanet, latest: keptLayer,
     schedule: scheduled('osm-planet', DEFAULT_EVERY_DAYS),
