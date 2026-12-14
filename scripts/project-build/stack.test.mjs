@@ -25,7 +25,7 @@ describe('buildTarget', () => {
     const target = buildTarget({}, ROOT);
     expect(target).toMatchObject({
       project: 'tyr-build', database: 'track_regions', dbPort: 55532, backendPort: 5401,
-      stateDir: '/checkout/.build/tyr-build', dataDir: '/checkout/.build/tyr-build/data', gate: 'off', continent: null,
+      stateDir: '/checkout/.build/tyr-build', dataDir: '/checkout/.build/tyr-build/data', gate: 'off', dumpsFrom: 'newest', continent: null,
     });
   });
 
@@ -49,6 +49,7 @@ describe('buildTarget', () => {
     [{ BUILD_DB_NAME: 'x; DROP' }, /database name/],
     [{ BUILD_DB_PASSWORD: "it's" }, /quote/],
     [{ BUILD_GATE: 'open' }, /off .* or keep/],
+    [{ BUILD_DUMPS_FROM: 'disk' }, /newest .* or local/],
     [{ BUILD_GADM_CONTINENT: 'Oceania; rm' }, /a continent's name/],
   ])('refuses %o', (env, message) => {
     expect(() => buildTarget(env, ROOT)).toThrow(message);
@@ -96,9 +97,9 @@ describe('buildTarget', () => {
     });
   });
 
-  it('takes a data directory elsewhere, a sample continent and the kept gates of a deployment', () => {
-    expect(buildTarget({ BUILD_DATA_DIR: '/srv/build-data', BUILD_GADM_CONTINENT: 'Oceania', BUILD_GATE: 'keep' }, ROOT))
-      .toMatchObject({ dataDir: '/srv/build-data', continent: 'Oceania', gate: 'keep' });
+  it('takes a data directory elsewhere, a sample continent, the kept gates of a deployment and the copies on disk', () => {
+    expect(buildTarget({ BUILD_DATA_DIR: '/srv/build-data', BUILD_GADM_CONTINENT: 'Oceania', BUILD_GATE: 'keep', BUILD_DUMPS_FROM: 'local' }, ROOT))
+      .toMatchObject({ dataDir: '/srv/build-data', continent: 'Oceania', gate: 'keep', dumpsFrom: 'local' });
   });
 });
 

@@ -1,37 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from './api.mjs';
+import { ctxOf, fakeApi, sequence } from './fakeApi.mjs';
 import { DUMP_ORDER, afterRun, keepDump, runOrder, syncs } from './runs.mjs';
 import { gadm, geometry, readers, worldView } from './steps.mjs';
-
-/** An admin API answering each operation from `handlers`, recording every call as `name params body`. */
-function fakeApi(handlers) {
-  const calls = [];
-  return {
-    calls,
-    async call(name, { params, body } = {}) {
-      calls.push([name, params, body]);
-      if (!handlers[name]) throw new Error(`no handler for ${name}`);
-      return handlers[name]({ params, body });
-    },
-  };
-}
-
-/** A handler answering through each of `answers` in turn, then the last one again. */
-function sequence(...answers) {
-  let index = 0;
-  return (request) => answers[Math.min(index++, answers.length - 1)](request);
-}
-
-function ctxOf(api, target = {}) {
-  const steps = {};
-  const notes = [];
-  let clock = 0;
-  return {
-    api, steps, notes, target: { gate: 'off', continent: null, ...target },
-    log: () => {}, sleep: async () => {}, clock: () => (clock += 1000),
-    step: (key) => steps[key], saveStep: (key, data) => { steps[key] = data; }, note: (text) => notes.push(text),
-  };
-}
 
 const source = (id, name, extra = {}) => ({
   id, name, display_priority: id, requires_curation: false, pass: [], subsetReady: false, wikidataReader: 'live', repairsPictures: false, ...extra,

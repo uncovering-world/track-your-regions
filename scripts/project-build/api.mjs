@@ -23,6 +23,7 @@ export const OPERATIONS = {
   dumps: ['get', '/api/admin/dumps'],
   keepDump: ['post', '/api/admin/dumps/{dump}/keep'],
   cancelDump: ['post', '/api/admin/dumps/{dump}/cancel'],
+  setSchedule: ['put', '/api/admin/dumps/{dump}/schedule'],
   baseLayerImport: ['post', '/api/admin/wv-import/base-layer'],
   importStatus: ['get', '/api/admin/wv-import/import/status'],
   computeGeometries: ['post', '/api/world-views/{worldViewId}/compute-geometries'],
