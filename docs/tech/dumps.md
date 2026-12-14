@@ -197,7 +197,9 @@ dated directories and keeps to that file name (`only`), so the copy is still
 verified against the host's checksum and size. A copy downloaded for hours is
 built from even after the host has published a newer dump. A copy whose
 directory the host no longer lists among its recent ones cannot be verified,
-and the build says so.
+and the build says so. A keep of the OpenStreetMap layer from the local copy
+with no weekly planet on disk reads the current planet as it stands instead
+(`readsAsKept` in `buildQueue.ts`, § The OpenStreetMap layer).
 
 ## The host's rules
 
@@ -535,6 +537,10 @@ the newest file it resolves can be older than the copy in place, and then the bu
 before recording it (`refuseOlderScheduled` in `buildRun.ts`). *Update* on the card asks the host
 again at once. The schedule asks again only after its interval, since `copyDue` counts it from the
 refused build. The same date is allowed, since a follower's refold rebuilds the dump it was built from.
+Nor does a scheduled build run once its copy's schedule is off: the worker reads the schedule
+again as it takes the build, the layer's update included, and fails it with no file read
+(`refuseScheduleTurnedOff` in `buildRun.ts`, #2129), since the look that queued it read the
+schedule before it queued, and a schedule turned off between the two would leave it to download.
 
 Each copy's interval defaults to 7 days, and the Wikidata subset's to 30 (`scheduled` in
 `keepers.ts`). The subset's dump is weekly and its build takes the worker most of a day, while
@@ -1280,6 +1286,20 @@ command line.
      diff, then checked against that diff's state and the one before; 5144
      for that planet). The weekly file is removed once the current planet
      replaces it.
+   - **Cutting it as it stands** (`asKept`, #2129). A keeping build from the
+     local copy where no weekly planet is on disk and a current planet is
+     kept (`readsAsKept` in `buildQueue.ts`, `asKept` in its request) takes
+     the update path with nothing to bring forward: it asks the host for no
+     daily diff, nor for the newest diff's state, and cuts the current planet
+     as it stands, so the layer is current to the day the planet was brought
+     to. Its row closes as *built from what is kept, brought forward by
+     nothing, and swapped in*, an update like the one above. Where the
+     current planet is gone by the time the worker takes the build, it fails
+     and downloads nothing (`refuseUnaskedDownload` in `buildRun.ts`). This
+     is how a build from the copies on disk keeps the layer
+     (`BUILD_DUMPS_FROM=local`, `docs/tech/first-run-setup.md` § Building the
+     project in one command); the panel offers *Build \<date\> copy* only for
+     a weekly planet, which it still starts again from.
    - The diffs publish no checksum: each is downloaded to the host's size
      (`downloadTo`), and osmium refuses a gzip stream cut short. A change the
      planet already holds is applied again harmlessly.
