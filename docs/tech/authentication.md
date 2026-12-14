@@ -207,6 +207,22 @@ docker exec -i tyr-ng-db psql -U postgres -d track_regions \
         AND email_verified = true;"
 ```
 
+### The build's own account
+
+`npm run build:project` (`docs/tech/first-run-setup.md` § Building the
+project in one command, ADR-0257) drives the admin API as an account of
+its own, `build@track-your-regions.invalid`: an admin with no password
+and no sign-in provider: the password login refuses it (the local
+strategy refuses an account with no hash), and no mail, a reset link
+included, reaches its `.invalid` address. It is
+created on the first call of `backend/src/scripts/buildToken.ts`, run
+inside the backend's container, which prints one 15-minute access token
+for it to stdout and nothing else. The command keeps the token in memory,
+renews it before it ends or on a 401, and never prints or stores it. A
+shell in that container already holds the database and the JWT secret, so
+the script opens no way in that was not open. It refuses an existing
+account of that address that has a provider or is not an admin.
+
 ### The curator role follows the assignments
 
 Nobody sets `role = 'curator'` by hand. An admin granting the first
