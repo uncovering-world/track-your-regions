@@ -85,7 +85,7 @@ describe('markVisited — #520', () => {
     mockedQuery
       .mockResolvedValueOnce({ rows: [{
         id: 281, name: 'Published Site',
-        ticked: { visitOf: { of: 'place', id: 281 }, venueId: null, name: 'Published Site', longitude: 12.4768, latitude: 41.8986 },
+        ticked: { visitOf: { of: 'place', id: 281 }, venueId: null, name: 'Published Site', longitude: 12.4768, latitude: 41.8986, stood: null },
       }] })
       .mockResolvedValueOnce({ rows: [{ id: 9, marked_at: new Date('2026-01-01T00:00:00.000Z'), notes: null, rating: null, inserted: true }] });
     const res = makeRes();

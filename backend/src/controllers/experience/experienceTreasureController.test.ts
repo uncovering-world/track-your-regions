@@ -415,8 +415,8 @@ describe('markTreasureViewed auto-mark — #520', () => {
   });
 
   it('writes the work\'s visit and the venue\'s and nothing else: the Mona Lisa at the Louvre (#2120, #2653)', async () => {
-    const work = { visitOf: { of: 'work', id: 3 }, venueId: 2, name: 'Mona Lisa', longitude: 2.3376, latitude: 48.8606 };
-    const venue = { visitOf: { of: 'place', id: 2 }, venueId: null, name: 'Louvre', longitude: 2.3376, latitude: 48.8606 };
+    const work = { visitOf: { of: 'work', id: 3 }, venueId: 2, name: 'Mona Lisa', longitude: 2.3376, latitude: 48.8606, stood: null };
+    const venue = { visitOf: { of: 'place', id: 2 }, venueId: null, name: 'Louvre', longitude: 2.3376, latitude: 48.8606, stood: null };
     mockedQuery
       .mockResolvedValueOnce({ rows: [{ id: 3, name: 'Mona Lisa' }] }) // treasure lookup
       .mockResolvedValueOnce({ rows: [{ name: 'Louvre', work, place: venue }] }) // the link: the Louvre shows it

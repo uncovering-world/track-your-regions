@@ -80,7 +80,7 @@ describe('marking a region visited', () => {
   });
 
   it('answers a new tick with the region at its anchor, for the offer of a date: Toscana', async () => {
-    const toscana = { visitOf: { of: 'region', id: 12 }, venueId: null, name: 'Toscana', longitude: 11.1, latitude: 43.4 };
+    const toscana = { visitOf: { of: 'region', id: 12 }, venueId: null, name: 'Toscana', longitude: 11.1, latitude: 43.4, stood: null };
     mockedTick.mockResolvedValueOnce({ found: true, placeable: true, untickable: null, marked_at: AT, notes: null, inserted: true });
     mockedQuery.mockResolvedValueOnce({ rows: [{ ticked: toscana }] });
     const res = makeRes();

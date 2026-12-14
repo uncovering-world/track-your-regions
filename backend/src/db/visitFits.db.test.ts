@@ -191,6 +191,15 @@ describe('a trip on a place is held to what stood (ADR-0224 decision 6, ADR-0225
   });
 });
 
+describe("a tick's answer says when a trip on it may be dated (#3042)", () => {
+  it("names Nelson's Pillar's years, not today, the cathedral's two periods, today, and nothing for a place with none", async () => {
+    const ticked = async (id: number) => (await markVisited({ params: { experienceId: id }, body: {}, caller: caller() })).ticked[0].stood;
+    expect(await ticked(NELSON)).toEqual({ spans: [{ from: 1809, until: 1966 }], today: false });
+    expect(await ticked(CATHEDRAL)).toEqual({ spans: [{ from: 1883, until: 1931 }, { from: 2000, until: null }], today: true });
+    expect(await ticked(GARDNER)).toBeNull();
+  });
+});
+
 describe('a place that did not stand since 1900 takes no tick (ADR-0225 decision 44)', () => {
   it('refuses the Jeddah Tower, which has not opened, and Old St. Peter\'s Basilica, demolished in 1505', async () => {
     await expect(markVisited({ params: { experienceId: JEDDAH }, body: {}, caller: caller() })).rejects.toMatchObject(refusal(
