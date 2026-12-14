@@ -498,7 +498,7 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     for (const [item, names] of await labelsOf(wanted, counted)) labels.set(item, names);
   };
   const named = (candidates: CandidateItem[]) => candidates.map(c => ({
-    ...c, labels: labels.get(c.item)?.all ?? [], englishLabel: labels.get(c.item)?.english ?? null,
+    ...c, labels: [...(labels.get(c.item)?.all ?? []), ...(c.officialNames ?? [])], englishLabel: labels.get(c.item)?.english ?? null,
   }));
 
   const siteItems = [...new Set(points.flatMap(p => p.siteItems))];

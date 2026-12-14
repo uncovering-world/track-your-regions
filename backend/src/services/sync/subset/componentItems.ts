@@ -19,7 +19,8 @@ import { pool } from '../../../db/index.js';
 import { cancellable } from '../../dumps/wikidata/subsetTables.js';
 import { FIND_RECORD_CLASSES, type CandidateItem } from '../componentItemMatching.js';
 import { REGISTER_CODES, type ItemCode } from '../componentItemRegisters.js';
-import { BEST } from './entities.js';
+import { PART_OF_SITE_ITEM, WORLD_HERITAGE_SITE_ITEM } from '../heritageStatements.js';
+import { BEST, STANDING } from './entities.js';
 import { onEarthSql } from './kit.js';
 
 /** What a step is told of its progress: how many of the asked-about items an answer covered; and whether the pass was cancelled. */
@@ -112,24 +113,55 @@ export async function registerCodesOf(items: readonly string[], progress: Progre
 }
 
 /**
- * The items each site item names as its part (P361), with their coordinates
- * and their World Heritage references: one the reference reader matched
- * (#1269) is a point's item already and the finder leaves it as taken; one it
- * could not match stays a candidate for a curator, with its references
- * carried so the finder leaves out a part that claims another site (#1344).
+ * The heritage designations (P1435) under which an item states the World
+ * Heritage property it is part of, as a P361 qualifier of the statement:
+ * *part of UNESCO World Heritage Site*, which Raigad Fort states with the
+ * Maratha Military Landscapes and its component name "Raigad", and *World
+ * Heritage Site*. A national designation's P361 names a national ensemble,
+ * never a World Heritage property's part (#1944).
+ */
+const WORLD_HERITAGE_DESIGNATIONS = [PART_OF_SITE_ITEM, WORLD_HERITAGE_SITE_ITEM];
+
+/**
+ * The items each site item names as its part, with their coordinates and
+ * their World Heritage references: one the reference reader matched (#1269)
+ * is a point's item already and the finder leaves it as taken; one it could
+ * not match stays a candidate for a curator, with its references carried so
+ * the finder leaves out a part that claims another site (#1344).
+ *
+ * A part is read from its own best P361 statement, or from a World Heritage
+ * designation statement whose P361 qualifier names the site, of any rank but
+ * deprecated and with no end time, as the heritage reader counts a component
+ * part of its site (`partOfSite`): one that ended left the property. 609 such statements on the subset of
+ * 2026-12-07 have no main P361 to their site, Raigad Fort's among them
+ * (#1944). Such a statement's component name (its P1448 qualifiers) is kept
+ * with it, never with another statement's parent, as `officialNames`.
  */
 export async function partsOfSites(siteItems: readonly string[], progress: Progress): Promise<Map<string, CandidateItem[]>> {
-  const result = await pool.query<{ site: string; part: string; coords: Coord[]; refs: string[] }>(
-    `SELECT DISTINCT c.value_item AS site, c.subject AS part, ${coordsSql('c.subject')} AS coords, ${referencesSql('c.subject')} AS refs
-       FROM wikidata_claims c
-      WHERE c.property = 'P361' AND c.value_item = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}
+  const result = await pool.query<{ site: string; part: string; coords: Coord[]; refs: string[]; names: string[] }>(
+    `WITH named AS (
+       SELECT c.value_item AS site, c.subject AS part, NULL::text AS name
+         FROM wikidata_claims c
+        WHERE c.property = 'P361' AND c.value_item = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}
+       UNION ALL
+       SELECT parent.site, c.subject, official.name
+         FROM wikidata_claims c
+        CROSS JOIN LATERAL jsonb_array_elements_text(c.qualifiers->'P361') AS parent(site)
+         LEFT JOIN LATERAL (SELECT q->>'text' AS name FROM jsonb_array_elements(c.qualifiers->'P1448') AS q) AS official ON true
+        WHERE c.property = 'P1435' AND c.value_item = ANY($2::text[]) AND ${STANDING('c')}
+          AND jsonb_typeof(c.qualifiers->'P361') = 'array' AND parent.site = ANY($1::text[]))
+     SELECT site, part, ${coordsSql('part')} AS coords, ${referencesSql('part')} AS refs,
+            COALESCE(array_agg(DISTINCT name ORDER BY name) FILTER (WHERE name IS NOT NULL), '{}'::text[]) AS names
+       FROM named
+      GROUP BY site, part
       ORDER BY site, part`,
-    [siteItems],
+    [siteItems, WORLD_HERITAGE_DESIGNATIONS],
   );
   const parts = new Map<string, CandidateItem[]>();
   for (const row of result.rows) {
     const part: CandidateItem = { item: row.part, labels: [], coords: distinctCoords(row.coords), classes: [] };
     if (row.refs.length) part.references = row.refs;
+    if (row.names.length) part.officialNames = row.names;
     parts.set(row.site, [...(parts.get(row.site) ?? []), part]);
   }
   progress.onAnswered?.(siteItems.length);

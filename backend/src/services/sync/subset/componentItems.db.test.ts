@@ -24,6 +24,12 @@ const VILLAGE = 'Q98481';
 const SITE = 'Q98400';
 const PART = 'Q98401';
 const OTHER_PART = 'Q98402';
+const DESIGNATED_PART = 'Q98403';
+const NATIONAL_PART = 'Q98404';
+const ENDED_PART = 'Q98405';
+/** Part of UNESCO World Heritage Site, the designation a component states its property under; a national designation is a fixture. */
+const PART_OF_WORLD_HERITAGE = 'Q43113623';
+const NATIONAL_DESIGNATION = 'Q98498';
 const FORT = 'Q98410';
 const VILLAGE_ITEM = 'Q98411';
 const RECORD = 'Q98412';
@@ -43,6 +49,14 @@ async function claim(subject: string, property: string, value: string | object, 
     [subject, property, `${subject}$ci-${n}`, rank, item, item ? null : JSON.stringify(value)],
   );
 }
+/** A heritage designation statement with its qualifiers, as the subset keeps them. */
+async function designation(subject: string, value: string, qualifiers: object, rank: -1 | 0 | 1 = 0): Promise<void> {
+  n += 1;
+  await pool.query(
+    `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers) VALUES ($1, 'P1435', $2, $3, $4, NULL, $5)`,
+    [subject, `${subject}$ci-${n}`, rank, value, JSON.stringify(qualifiers)],
+  );
+}
 const at = (latitude: number, longitude: number) => ({ latitude, longitude, globe: 'http://www.wikidata.org/entity/Q2' });
 
 beforeAll(async () => {
@@ -52,6 +66,16 @@ beforeAll(async () => {
   await claim(PART, 'P625', at(46.8851, 22.8754));
   await claim(PART, 'P757', '9840-002');
   await claim(OTHER_PART, 'P361', SITE, -1);
+  // A part stated only by its World Heritage designation's qualifiers, with its component name, as Raigad Fort is (#1944);
+  // a national designation naming the site, and a deprecated World Heritage one, are not read.
+  await designation(DESIGNATED_PART, NATIONAL_DESIGNATION, { P361: [SITE] }, 1);
+  await designation(DESIGNATED_PART, PART_OF_WORLD_HERITAGE, { P361: [SITE], P1448: [{ text: 'Castrul Bologa', language: 'ro' }] });
+  await claim(DESIGNATED_PART, 'P625', at(46.8855, 22.876));
+  await designation(NATIONAL_PART, NATIONAL_DESIGNATION, { P361: [SITE] });
+  await designation(NATIONAL_PART, PART_OF_WORLD_HERITAGE, { P361: [SITE] }, -1);
+  // A component the property no longer holds: its designation ended; one ended with no value still stands.
+  await designation(ENDED_PART, PART_OF_WORLD_HERITAGE, { P361: [SITE], P582: [{ time: '+2019-07-06T00:00:00Z', precision: 11 }] });
+  await designation(DESIGNATED_PART, PART_OF_WORLD_HERITAGE, { P361: [SITE], P582: [{ novalue: true }] });
   // Classes, read by best rank: the preferred one outranks the normal one beside it.
   await claim(FORT, 'P31', CASTRUM, 1);
   await claim(FORT, 'P31', VILLAGE);
@@ -115,9 +139,10 @@ describe('the component-item search, read from the subset (#1435)', () => {
     expect((await registerCodesOf([FORT, VILLAGE_ITEM], progress)).get(FORT)).toEqual([{ property: 'P1770', code: 'CJ-I-s-A-07104' }]);
   });
 
-  it("reads the parts a site's item names, with their coordinates and references, never a deprecated statement", async () => {
+  it("reads the parts a site's item names and the parts a World Heritage designation states with its component name, never a deprecated statement, an ended designation or a national designation", async () => {
     expect((await partsOfSites([SITE], progress)).get(SITE)).toEqual([
       { item: PART, labels: [], coords: [[46.8851, 22.8754]], classes: [], references: ['9840-002'] },
+      { item: DESIGNATED_PART, labels: [], coords: [[46.8855, 22.876]], classes: [], officialNames: ['Castrul Bologa'] },
     ]);
   });
 

@@ -21,6 +21,8 @@ const RESOLVED_ITEM = 'Q98409';
 const CASTRUM = 'Q88205';
 /** The castrum at Gresia, whose label holds the component's place name and little else of its (#1340). */
 const GRESIA_ITEM = 'Q98405';
+/** A fort whose World Heritage designation names the site and the component, under labels that name it otherwise (#1944). */
+const DESIGNATED_ITEM = 'Q98419';
 
 const OTHER_SITES_PART = 'Q98410';
 const parts: CandidateItem[] = [
@@ -211,6 +213,19 @@ describe('findComponentItems', () => {
       { record_id: points.mairea, wikidata_item: MAIREA_ITEM, basis: 'part_of', exact: true, answer: null },
       { record_id: points.bologa, wikidata_item: BOLOGA_ITEM, basis: 'near', exact: false, answer: null },
       { record_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
+    ]);
+  });
+
+  it("proposes a part its World Heritage designation names, by the component name that statement states, as Raigad Fort's (#1944)", async () => {
+    // Its labels name it otherwise; its designation statement names the site as its parent and the component "Bologa".
+    vi.mocked(queries.partsOfSites).mockImplementationOnce(async () => new Map([[SITE_ITEM, [
+      ...parts.map(c => ({ ...c, labels: [] })),
+      { item: DESIGNATED_ITEM, labels: [], coords: [[46.8852, 22.8753]], classes: [], officialNames: ['Bologa'] },
+    ]]]));
+    await run();
+
+    expect((await proposals()).filter(p => p.record_id === points.bologa)).toEqual([
+      { record_id: points.bologa, wikidata_item: DESIGNATED_ITEM, basis: 'part_of', exact: true, answer: null },
     ]);
   });
 
