@@ -352,8 +352,35 @@ export function tickedJsonSql(visitOf: { of: VisitReferent; id: string }, name: 
   return `(SELECT CASE WHEN ticked_at.at IS NOT NULL
                        THEN json_build_object('visitOf', json_build_object('of', '${visitOf.of}', 'id', ${visitOf.id}),
                                               'venueId', ${venue}, 'name', ${name},
-                                              'longitude', ST_X(ticked_at.at), 'latitude', ST_Y(ticked_at.at)) END
+                                              'longitude', ST_X(ticked_at.at), 'latitude', ST_Y(ticked_at.at),
+                                              'stood', ${stoodJsonSql(visitOf, venue)}) END
              FROM (SELECT ${at} AS at) ticked_at)`;
+}
+
+/** A day index (`day_index()`) as its year: 372 days to a year, as the index counts them. */
+const yearOfDaySql = (day: string): string => `floor(${day} / 372.0)::int`;
+
+/**
+ * When a trip on the ticked referent may be dated, as the answer's `stood`
+ * (#3042): the years of each of its periods, the first and the last a trip
+ * may fall in (null where the period gives no bound), and whether today is
+ * one of its days, all as `trip_misfit()` reads them (`period_meets()`, a
+ * period that ended on a day not known meeting every day after it began).
+ * A place's and a work's venue's stood periods that name no kind
+ * (`place_stood_within()`), a region's own period (`region_existed_within()`).
+ * NULL where none is held, and a trip of any date fits. Nelson's Pillar,
+ * 1809 to 1966: one span, not today.
+ */
+function stoodJsonSql(visitOf: { of: VisitReferent; id: string }, venue: string): string {
+  const spans = (rows: string, p: string) => `(SELECT CASE WHEN count(*) > 0 THEN json_build_object(
+       'spans', json_agg(json_build_object(
+         'from', ${yearOfDaySql(`${p}.from_first`)},
+         'until', CASE WHEN ${p}.ended THEN ${yearOfDaySql(`${p}.until_last`)} END) ORDER BY ${p}.from_first NULLS FIRST),
+       'today', bool_or(period_meets(${p}.from_first, ${p}.ended, ${p}.until_last, current_day_index(), current_day_index()))) END
+     FROM ${rows})`;
+  if (visitOf.of === 'region') return spans(`regions stood_r WHERE stood_r.id = ${visitOf.id} AND (stood_r.from_first IS NOT NULL OR stood_r.ended)`, 'stood_r');
+  const place = visitOf.of === 'work' ? venue : visitOf.id;
+  return spans(`place_periods stood_p WHERE stood_p.experience_id = ${place} AND stood_p.kind_id IS NULL AND ${stoodPeriodSql('stood_p')}`, 'stood_p');
 }
 
 /**

@@ -566,7 +566,7 @@ describe('a part reads as a place (ADR-0100, #1425)', () => {
     expect(marked.ticked).toEqual([
       {
         visitOf: { of: 'place', id: KARNAK }, venueId: null, name: 'Temple of Karnak (parts fixture)',
-        longitude: 32.6573, latitude: 25.7188,
+        longitude: 32.6573, latitude: 25.7188, stood: null,
       },
     ]);
     expect((await pool.query(HELD, [userId])).rows).toEqual([{ experience_id: SITE }, { experience_id: KARNAK }]);

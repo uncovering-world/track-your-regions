@@ -125,6 +125,17 @@ export const Ticked = z.strictObject({
     + ' which has none, the point its World Heritage record gives; for a work, its venue\'s; for a region, its anchor.',
   ),
   latitude: z.number(),
+  stood: z.strictObject({
+    spans: z.array(z.strictObject({
+      from: z.number().int().nullable().describe('The first year a trip may fall in; null where the period gives no start.'),
+      until: z.number().int().nullable().describe('The last year a trip may fall in; null on an open period and one that ended on a day not known.'),
+    })).describe('Each period, in time order: Nelson\'s Pillar 1809 to 1966; the Cathedral of Christ the Saviour 1883 to 1931, then from 2000.'),
+    today: z.boolean().describe('Whether today is one of its days, so a trip of today fits.'),
+  }).nullable().describe(
+    'When a trip on it may be dated, as a dated trip is held to it (#2653, #3042): the place\'s standing periods, a work\'s'
+    + ' venue\'s, a region\'s own; null where none is held, and any date fits. For a work these are its venue\'s alone:'
+    + ' when the work hung there and when the venue was closed are left to the save, which refuses a date outside them.',
+  ),
 }).describe('A place, a work or a region a tick gave a visit it did not have.');
 export type Ticked = z.infer<typeof Ticked>;
 

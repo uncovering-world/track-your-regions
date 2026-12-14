@@ -51830,6 +51830,68 @@
           },
           "latitude": {
             "type": "number"
+          },
+          "stood": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "spans": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The first year a trip may fall in; null where the period gives no start."
+                        },
+                        "until": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The last year a trip may fall in; null on an open period and one that ended on a day not known."
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "until"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Each period, in time order: Nelson's Pillar 1809 to 1966; the Cathedral of Christ the Saviour 1883 to 1931, then from 2000."
+                  },
+                  "today": {
+                    "type": "boolean",
+                    "description": "Whether today is one of its days, so a trip of today fits."
+                  }
+                },
+                "required": [
+                  "spans",
+                  "today"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a trip on it may be dated, as a dated trip is held to it (#2653, #3042): the place's standing periods, a work's venue's, a region's own; null where none is held, and any date fits. For a work these are its venue's alone: when the work hung there and when the venue was closed are left to the save, which refuses a date outside them."
           }
         },
         "required": [
@@ -51837,7 +51899,8 @@
           "venueId",
           "name",
           "longitude",
-          "latitude"
+          "latitude",
+          "stood"
         ],
         "additionalProperties": false,
         "description": "A place, a work or a region a tick gave a visit it did not have."
