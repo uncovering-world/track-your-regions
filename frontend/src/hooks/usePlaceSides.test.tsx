@@ -14,6 +14,7 @@ vi.mock('./useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, user: { i
 import { usePlaceSides } from './usePlaceSides';
 import { ApiError } from '../api/fetchUtils';
 import { useRefusedVisit } from '../components/shared/visitRefusals';
+import { forgetTraveller } from '../components/shared/visitRemovals';
 
 const EUROPE = 6737;
 const QUEENSLAND = 6338;
@@ -50,9 +51,55 @@ describe('usePlaceSides — which side of a place in two regions (#2892)', () =>
     mockAnswer.mockResolvedValue({ region_id: 7313, marked_at: '2026-12-13T10:00:00.000Z', notes: null, ticked: [] });
 
     const { result } = renderHook(() => usePlaceSides(5), { wrapper });
-    act(() => result.current.answerSide(ORESUND, 7313));
+    act(() => result.current.answerSides(ORESUND, [7313]));
 
     await waitFor(() => expect(mockAnswer).toHaveBeenCalledWith(ORESUND, 7313));
+  });
+
+  it('answers both sides of the bridge in one step, one after the other (#3041)', async () => {
+    mockFetchSides.mockResolvedValue([]);
+    mockAnswer.mockClear().mockResolvedValue({ region_id: 7313, marked_at: '2026-12-14T10:00:00.000Z', notes: null, ticked: [] });
+
+    const { result } = renderHook(() => usePlaceSides(5), { wrapper });
+    act(() => result.current.answerSides(ORESUND, [6855, 7313]));
+
+    await waitFor(() => expect(mockAnswer.mock.calls).toEqual([[ORESUND, 6855], [ORESUND, 7313]]));
+  });
+
+  it('sends the second side only once the first is answered, and none after a refused one', async () => {
+    mockFetchSides.mockResolvedValue([]);
+    let answerFirst: (value: unknown) => void = () => {};
+    mockAnswer.mockReset()
+      .mockImplementationOnce(() => new Promise(resolve => { answerFirst = resolve; }))
+      .mockRejectedValueOnce(new ApiError('No visit on this place', 404, 'No visit on this place', undefined))
+      .mockResolvedValue({ region_id: 6857, marked_at: '2026-12-15T10:00:00.000Z', notes: null, ticked: [] });
+
+    const { result } = renderHook(() => usePlaceSides(5), { wrapper });
+    act(() => result.current.answerSides(ORESUND, [6855, 7313, 6857]));
+
+    await waitFor(() => expect(mockAnswer).toHaveBeenCalledTimes(1));
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(mockAnswer).toHaveBeenCalledTimes(1);
+    answerFirst({ region_id: 6855, marked_at: '2026-12-15T10:00:00.000Z', notes: null, ticked: [] });
+    await waitFor(() => expect(mockAnswer).toHaveBeenCalledTimes(2));
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(mockAnswer.mock.calls).toEqual([[ORESUND, 6855], [ORESUND, 7313]]);
+  });
+
+  it('stops the remaining sides once another account signs in, keeping the ones written', async () => {
+    mockFetchSides.mockResolvedValue([]);
+    // The first side's answer arrives after the traveller signed out.
+    mockAnswer.mockClear().mockImplementationOnce(async () => {
+      forgetTraveller();
+      return { region_id: 6855, marked_at: '2026-12-15T10:00:00.000Z', notes: null, ticked: [] };
+    });
+
+    const { result } = renderHook(() => usePlaceSides(5), { wrapper });
+    act(() => result.current.answerSides(ORESUND, [6855, 7313]));
+
+    await waitFor(() => expect(mockAnswer).toHaveBeenCalledTimes(1));
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(mockAnswer.mock.calls).toEqual([[ORESUND, 6855]]);
   });
 
   it('says the visit or the region is gone on a 404, never that the place is no longer offered', async () => {
@@ -60,10 +107,26 @@ describe('usePlaceSides — which side of a place in two regions (#2892)', () =>
     mockAnswer.mockRejectedValue(new ApiError('No visit on this place', 404, 'No visit on this place', undefined));
 
     const { result } = renderHook(() => ({ sides: usePlaceSides(5), refused: useRefusedVisit(7) }), { wrapper });
-    act(() => result.current.sides.answerSide(ORESUND, 7313));
+    act(() => result.current.sides.answerSides(ORESUND, [7313]));
 
     await waitFor(() => expect(result.current.refused?.message).toBe(
-      'Your visit to this place, or the region you chose, is gone, so nothing was saved. Reload the page to see your visits as they are now.',
+      'Your visit to this place, or a region you chose, is gone, so nothing from that region on was saved. Reload the page to see your visits as they are now.',
+    ));
+  });
+
+  it('says only the sides from the refused one on went unsaved when the session could not be renewed', async () => {
+    mockFetchSides.mockResolvedValue([]);
+    mockAnswer.mockReset()
+      .mockResolvedValueOnce({ region_id: 6855, marked_at: '2026-12-15T10:00:00.000Z', notes: null, ticked: [] })
+      .mockRejectedValueOnce(new ApiError(
+        'Your session could not be renewed just now, so nothing was done. Try again in a moment.', 503, undefined, 'SESSION_UNREACHABLE',
+      ));
+
+    const { result } = renderHook(() => ({ sides: usePlaceSides(5), refused: useRefusedVisit(7) }), { wrapper });
+    act(() => result.current.sides.answerSides(ORESUND, [6855, 7313]));
+
+    await waitFor(() => expect(result.current.refused?.message).toBe(
+      'Your session could not be renewed just now, so nothing from that region on was saved. Try again in a moment.',
     ));
   });
 

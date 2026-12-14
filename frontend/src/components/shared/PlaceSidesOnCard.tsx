@@ -18,7 +18,7 @@ export function PlaceSidesOnCard({ placeId, worldViewId }: {
   /** The world view on screen; undefined where it holds no visits, as the default view's divisions do. */
   worldViewId: number | undefined;
 }) {
-  const { placeOf, answerSide } = usePlaceSides(worldViewId);
+  const { placeOf, answerSides } = usePlaceSides(worldViewId);
   const { isVisited, toggleVisited } = useVisitedRegions(worldViewId);
   const pending = useVisitWritePending();
   const place = placeOf(placeId);
@@ -28,7 +28,7 @@ export function PlaceSidesOnCard({ placeId, worldViewId }: {
       place={place}
       named={false}
       disabled={pending}
-      onPick={(regionId) => answerSide(placeId, regionId)}
+      onPick={(regionIds) => answerSides(placeId, regionIds)}
       onTakeBack={toggleVisited}
       canTakeBack={isVisited}
     />
