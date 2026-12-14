@@ -69,6 +69,12 @@ export interface CandidateItem {
   classes?: string[];
   /** The World Heritage references it carries (P757), where the part-of door read them: a part claiming another site is not this site's. */
   references?: string[];
+  /**
+   * The component names its World Heritage designation states (P1448 under the
+   * P1435 statement whose P361 names the site), where the part-of door read
+   * one: "Raigad" for Raigad Fort. Matched as a label of the item (#1944).
+   */
+  officialNames?: string[];
 }
 
 export interface ComponentMatch {
