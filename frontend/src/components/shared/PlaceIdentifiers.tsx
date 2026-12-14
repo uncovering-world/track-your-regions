@@ -15,12 +15,13 @@ import {
 } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  fetchPlaceIdentifiers, settlePlaceIdentifier, type IdentifierVerdict, type PlaceIdentifier,
+  fetchPartItems, fetchPlaceIdentifiers, settlePlaceIdentifier, type IdentifierVerdict, type PlaceIdentifier,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { IDENTIFIER_SHAPES } from '@tyr/shared/identifiers';
+import { PartItemEditor, type PartShown } from './PartItemEditor';
 
 const SCHEME_EXAMPLE: Record<PlaceIdentifier['scheme'], string> = { wikidata: 'Q12345', whc: '1739-005', osm: 'way/12345' };
 
@@ -55,10 +56,16 @@ const WORDS: { verdict: IdentifierVerdict; label: string; when: (row: PlaceIdent
   { verdict: 'derived', label: 'Let the sources decide', when: row => row.verdict !== null },
 ];
 
-function IdentifierRow({ row, onSettle, pending }: {
+function IdentifierRow({ row, onSettle, pending, partItem }: {
   row: PlaceIdentifier;
   onSettle: (verdict: IdentifierVerdict, note: string) => void;
   pending: boolean;
+  /**
+   * The part's item, which gives it its picture: named or taken off above,
+   * where the picture follows it, so this row keeps only the words that leave
+   * the item on the part (it only refers to it) and their take-back.
+   */
+  partItem: boolean;
 }) {
   const [note, setNote] = useState('');
   const href = safeHref(identifierHref(row.scheme, row.value));
@@ -82,9 +89,14 @@ function IdentifierRow({ row, onSettle, pending }: {
       {row.note && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>“{row.note}”</Typography>
       )}
+      {partItem && (
+        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+          This part’s item. Give it another or take it off above, where its picture follows.
+        </Typography>
+      )}
       <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
         <TextField size="small" label="Note" value={note} onChange={e => setNote(e.target.value)} sx={{ minWidth: 200 }} />
-        {WORDS.filter(w => w.when(row)).map(w => (
+        {WORDS.filter(w => w.when(row) && !(partItem && (w.verdict === 'removed' || w.verdict === 'identifies'))).map(w => (
           <Button key={w.verdict} size="small" variant="outlined" disabled={pending} onClick={() => onSettle(w.verdict, note)}>
             {w.label}
           </Button>
@@ -127,8 +139,18 @@ function AddIdentifier({ onAdd, pending }: { onAdd: (scheme: PlaceIdentifier['sc
   );
 }
 
-/** One place's identifiers, in its curation dialog. */
-export function PlaceIdentifiers({ experienceId }: { experienceId: number }) {
+/**
+ * One place's identifiers, in its curation dialog. A serial site's part also
+ * shows the item that gives it its picture, with the acts that correct it
+ * (#1944): `shown` is what the part shows now, as the place's own read
+ * gives it, and null until that read is in, which holds the editor back.
+ */
+export function PlaceIdentifiers({ experienceId, shown, retryShown }: {
+  experienceId: number;
+  shown: PartShown | null;
+  /** Read the place again, where its own read failed and `shown` is therefore null. */
+  retryShown?: () => void;
+}) {
   const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: queryKeys.experience.identifiers(experienceId),
@@ -146,6 +168,20 @@ export function PlaceIdentifiers({ experienceId }: { experienceId: number }) {
   const settle = (scheme: PlaceIdentifier['scheme'], value: string, verdict: IdentifierVerdict, note: string) =>
     mutation.mutate({ scheme, value, verdict, note: note === '' ? undefined : note });
   const rows = query.data?.identifiers ?? [];
+  // A part's item as its own record carries it: the editor above names or takes
+  // it off with its picture, which a word here would leave in place.
+  const partItems = useQuery({
+    queryKey: queryKeys.experience.partItems(experienceId),
+    queryFn: () => fetchPartItems(experienceId),
+    staleTime: 30_000,
+  });
+  const recordItems = new Set((partItems.data?.records ?? []).map(record => record.item));
+  // Until the records are read, and while they are read again after a change, an item only a part's
+  // record gives is taken for one: the words stay off rather than flash on.
+  const isPartItem = (row: PlaceIdentifier) =>
+    row.scheme === 'wikidata' && (!partItems.isSuccess || partItems.isFetching || recordItems.has(row.value))
+    // A curator's verdict on the row adds `curator` to its basis without being a source of the item.
+    && row.basis.includes('component-item') && row.basis.every(basis => basis === 'component-item' || basis === 'curator');
   return (
     <Box sx={{ mt: 2 }}>
       <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Identifiers</Typography>
@@ -153,6 +189,15 @@ export function PlaceIdentifiers({ experienceId }: { experienceId: number }) {
         What the sources know this place by. A run finds the place through an identifier that names it, so an
         identifier that names another thing is taken off here, and one the sources missed is named here.
       </Typography>
+      {shown && <PartItemEditor experienceId={experienceId} shown={shown} />}
+      {!shown && retryShown && rows.some(isPartItem) && (
+        <Alert
+          severity="error" sx={{ mb: 1 }}
+          action={<Button color="inherit" size="small" onClick={retryShown}>Try again</Button>}
+        >
+          This place could not be read, so its part&apos;s item cannot be changed here.
+        </Alert>
+      )}
       {mutation.isError && <Alert severity="error" sx={{ mb: 1 }}>{(mutation.error as Error).message}</Alert>}
       <Stack spacing={1}>
         {rows.map(row => (
@@ -160,6 +205,7 @@ export function PlaceIdentifiers({ experienceId }: { experienceId: number }) {
             key={`${row.scheme}:${row.value}`}
             row={row}
             pending={mutation.isPending}
+            partItem={isPartItem(row)}
             onSettle={(verdict, note) => settle(row.scheme, row.value, verdict, note)}
           />
         ))}

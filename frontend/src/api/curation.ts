@@ -8,7 +8,7 @@
  */
 
 import type {
-  IdentifierSettled, IdentifierVerdictBody, PlaceIdentifiers,
+  IdentifierSettled, IdentifierVerdictBody, PlaceIdentifiers, PartItems, PartItemPreview, PartItemSet,
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
   DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
@@ -36,6 +36,8 @@ import {
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
   postExperiencesByIdAdmission, postExperiencesByIdAdmissionPin, type PinQuestionAnswerBody,
   getExperiencesByIdIdentifiers, postExperiencesByIdIdentifiers,
+  getExperiencesByIdPartItems, getExperiencesByIdPartItemsByRecordIdPreview,
+  postExperiencesByIdPartItemsByRecordId, postExperiencesByIdPartItemsByRecordIdRelease,
   getExperiencesReviewPins, postExperiencesByIdAdmissionPinHandBack, type HandBackPinBody, postExperiencesByIdAssign, postExperiencesByIdDeclineHeld,
   postExperiencesByIdDeclineSource, postExperiencesByIdPublish, postExperiencesByIdRefuseArrival,
   postExperiencesByIdRefuseContents, postExperiencesByIdReject, postExperiencesByIdState,
@@ -62,7 +64,7 @@ export type {
   ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
-  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PointItemTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
+  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
   RefuseContentsResult,
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
@@ -753,6 +755,28 @@ export async function settlePlaceIdentifier(
   body: IdentifierVerdictBody,
 ): Promise<IdentifierSettled> {
   return postExperiencesByIdIdentifiers(experienceId, body);
+}
+
+/** A part's records in its sites, each with the Wikidata item that gives the part its picture (#1944). */
+export async function fetchPartItems(experienceId: number): Promise<PartItems> {
+  return getExperiencesByIdPartItems(experienceId);
+}
+
+/** What a Wikidata item would give a part, before a curator names it as the part's item. */
+export async function previewPartItem(experienceId: number, recordId: number, item: string): Promise<PartItemPreview> {
+  return getExperiencesByIdPartItemsByRecordIdPreview(experienceId, recordId, { item });
+}
+
+/** Name a part's Wikidata item, or take it off with `item` null, as the curator's choice. */
+export async function setPartItem(
+  experienceId: number, recordId: number, body: { item: string | null; shown: string | null },
+): Promise<PartItemSet> {
+  return postExperiencesByIdPartItemsByRecordId(experienceId, recordId, body);
+}
+
+/** Hand a part's Wikidata item back to the run. */
+export async function releasePartItem(experienceId: number, recordId: number, shown: string | null): Promise<PartItemSet> {
+  return postExperiencesByIdPartItemsByRecordIdRelease(experienceId, recordId, { shown });
 }
 
 /** A place's standing periods for the curate dialog's Dates section (#2649). */

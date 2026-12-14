@@ -8890,6 +8890,15 @@ export const PointItemTakenBackClearedItem = {
   metadatawikipediaUrl: 'metadata.wikipediaUrl',
 } as const;
 
+export type PointItemTakenBackFollowedItem = typeof PointItemTakenBackFollowedItem[keyof typeof PointItemTakenBackFollowedItem];
+
+
+export const PointItemTakenBackFollowedItem = {
+  image_url: 'image_url',
+  description: 'description',
+  metadatawikipediaUrl: 'metadata.wikipediaUrl',
+} as const;
+
 /**
  * A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).
  */
@@ -8904,6 +8913,8 @@ export interface PointItemTakenBack {
   item: string;
   /** What the confirmation had written with the item and came off with it; a field a curator claimed since stays. */
   cleared: PointItemTakenBackClearedItem[];
+  /** What changed to the item another site's curator chose for the same part, which the part shows now (#1944); empty where no such choice stands. */
+  followed: PointItemTakenBackFollowedItem[];
 }
 
 export type EditWorkBodyMade = {
@@ -11170,6 +11181,176 @@ export interface SeriesAnswerTakenBack {
      * @minItems 1
      */
   placementFailedWorldViews?: PlacementFailure[];
+}
+
+export type PartItemsKeepsItemField = typeof PartItemsKeepsItemField[keyof typeof PartItemsKeepsItemField];
+
+
+export const PartItemsKeepsItemField = {
+  image_url: 'image_url',
+  subtitle: 'subtitle',
+  metadatawikipediaUrl: 'metadata.wikipediaUrl',
+} as const;
+
+/**
+ * `curator`: a curator edited it; `kind`: the part has a kind of its own, which filled it.
+ */
+export type PartItemsKeepsItemBecause = typeof PartItemsKeepsItemBecause[keyof typeof PartItemsKeepsItemBecause];
+
+
+export const PartItemsKeepsItemBecause = {
+  curator: 'curator',
+  kind: 'kind',
+} as const;
+
+export type PartItemsKeepsItem = {
+  field: PartItemsKeepsItemField;
+  /** `curator`: a curator edited it; `kind`: the part has a kind of its own, which filled it. */
+  because: PartItemsKeepsItemBecause;
+};
+
+/**
+ * The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead.
+ */
+export type PartItemsRecordsItemOtherChoice = {
+  /** The other site. */
+  siteName: string;
+  /**
+     * The item a curator chose there, or null where they chose none.
+     * @nullable
+     */
+  item: string | null;
+} | null;
+
+export type PartItemsRecordsItem = {
+  /**
+     * The part's record in one of its sites.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
+  /**
+     * The site the record is in.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  siteId: number;
+  /** The site's name. */
+  siteName: string;
+  /** The component's reference on the World Heritage List. */
+  ref: string;
+  /**
+     * The record's Wikidata item, or null where it has none.
+     * @nullable
+     */
+  item: string | null;
+  /** Whether a curator chose the item, or chose none: no run changes it. */
+  chosen: boolean;
+  /** The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead. */
+  otherChoice: PartItemsRecordsItemOtherChoice;
+};
+
+/**
+ * A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle and article (#1944).
+ */
+export interface PartItems {
+  /**
+     * The part.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** The part's fields a new item leaves as they are, and why. */
+  keeps: PartItemsKeepsItem[];
+  records: PartItemsRecordsItem[];
+}
+
+/**
+ * The part or place the item already is, which refuses it here; null where none is.
+ */
+export type PartItemPreviewHeldBy = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * What a Wikidata item would give a part, read before a curator names it as the part's item (#1944).
+ */
+export interface PartItemPreview {
+  /** The Wikidata item previewed. */
+  item: string;
+  /**
+     * The item's English label, else its label for every language.
+     * @nullable
+     */
+  label: string | null;
+  /**
+     * The item's English description: the subtitle it would give the part.
+     * @nullable
+     */
+  description: string | null;
+  /**
+     * The item's picture, a Commons file address.
+     * @nullable
+     */
+  imageUrl: string | null;
+  /** The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview. */
+  imageCredit: ImageCredit | null;
+  /**
+     * The item's English Wikipedia article.
+     * @nullable
+     */
+  articleUrl: string | null;
+  /** How far the item's coordinate is from the part's point on the World Heritage List. */
+  metres: number | null;
+  /** The part or place the item already is, which refuses it here; null where none is. */
+  heldBy: PartItemPreviewHeldBy;
+}
+
+export interface PartItemBody {
+  item: string | null;
+  shown: string | null;
+}
+
+export type PartItemSetFieldsItem = typeof PartItemSetFieldsItem[keyof typeof PartItemSetFieldsItem];
+
+
+export const PartItemSetFieldsItem = {
+  image_url: 'image_url',
+  subtitle: 'subtitle',
+  metadatawikipediaUrl: 'metadata.wikipediaUrl',
+} as const;
+
+/**
+ * A part's item named, taken off or handed back to the run on its own card (#1944).
+ */
+export interface PartItemSet {
+  /**
+     * The part's record written.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
+  /**
+     * The record's item now, or null.
+     * @nullable
+     */
+  item: string | null;
+  /**
+     * The item the card showed before.
+     * @nullable
+     */
+  was: string | null;
+  /** The part's fields written or cleared with the item; one a curator claimed stays. */
+  fields: PartItemSetFieldsItem[];
+}
+
+export interface PartItemReleaseBody {
+  shown: string | null;
 }
 
 export type ViewSuggestionsSuggestionsItemField = typeof ViewSuggestionsSuggestionsItemField[keyof typeof ViewSuggestionsSuggestionsItemField];
@@ -13588,6 +13769,11 @@ export const GetExperiencesByIdPartCandidatesRole = {
   line: 'line',
   same: 'same',
 } as const;
+
+export type GetExperiencesByIdPartItemsByRecordIdPreviewParams = {
+  /** @pattern ^Q[1-9]\d{0,11}$ */
+  item: string;
+};
 
 export type GetExperiencesReviewArticleLeadsParams = {
   /**
@@ -19698,6 +19884,151 @@ return apiFetch<SeriesAnswerTakenBack>(getPostExperiencesByIdSeriesQuestionTakeB
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(seriesTakeBackBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdPartItemsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/part-items`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary A part's records in its sites, each with its Wikidata item and whether a curator chose it
+ */
+export const getExperiencesByIdPartItems = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PartItems> => {
+
+  return apiFetch<PartItems>(getGetExperiencesByIdPartItemsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByIdPartItemsByRecordIdPreviewUrl = (id: number,
+    recordId: number,
+    params: GetExperiencesByIdPartItemsByRecordIdPreviewParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/${encodeURIComponent(String(id))}/part-items/${encodeURIComponent(String(recordId))}/preview?${stringifiedParams}` : `/api/experiences/${encodeURIComponent(String(id))}/part-items/${encodeURIComponent(String(recordId))}/preview`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary What a Wikidata item would give a part: its label, subtitle, picture with its credit, article and distance
+ */
+export const getExperiencesByIdPartItemsByRecordIdPreview = async (id: number,
+    recordId: number,
+    params: GetExperiencesByIdPartItemsByRecordIdPreviewParams, options?: Parameters<typeof apiFetch>[1]): Promise<PartItemPreview> => {
+
+  return apiFetch<PartItemPreview>(getGetExperiencesByIdPartItemsByRecordIdPreviewUrl(id,recordId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdPartItemsByRecordIdUrl = (id: number,
+    recordId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/part-items/${encodeURIComponent(String(recordId))}`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Name a part's Wikidata item, or take it off, as the curator's choice
+ */
+export const postExperiencesByIdPartItemsByRecordId = async (id: number,
+    recordId: number,
+    partItemBody: PartItemBody, options?: Parameters<typeof apiFetch>[1]): Promise<PartItemSet> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PartItemSet>(getPostExperiencesByIdPartItemsByRecordIdUrl(id,recordId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(partItemBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdPartItemsByRecordIdReleaseUrl = (id: number,
+    recordId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/part-items/${encodeURIComponent(String(recordId))}/release`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Hand a part's Wikidata item back to the run
+ */
+export const postExperiencesByIdPartItemsByRecordIdRelease = async (id: number,
+    recordId: number,
+    partItemReleaseBody: PartItemReleaseBody, options?: Parameters<typeof apiFetch>[1]): Promise<PartItemSet> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PartItemSet>(getPostExperiencesByIdPartItemsByRecordIdReleaseUrl(id,recordId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(partItemReleaseBody)
   }
 );}
 

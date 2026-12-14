@@ -514,6 +514,11 @@ describe('a confirmed component item taken back (#1317)', () => {
       .toBe('Bologa: Castrul Bologa (Q98501) taken back');
   });
 
+  it("says a field changed to another site's choice of the part's item, not that it came off", () => {
+    expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, cleared: [], followed: ['image_url'] })))
+      .toBe("Bologa: Castrul Bologa (Q98501) taken back; the picture now from the item another site's curator chose");
+  });
+
   it('names the component by its record where the line holds no name, and only the item where it holds neither', () => {
     expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, point: null, cleared: [] })))
       .toBe('Component #501: Castrul Bologa (Q98501) taken back');
@@ -727,5 +732,33 @@ describe('a pair one Wikidata item proposed (#2126)', () => {
     expect(takeablePair(row(2, 'two'), [])).toBe(81);
     expect(takeablePair(row(3, 'one'), [])).toBeNull();
     expect(takeablePair(row(4, 'one_with_part'), [])).toBeNull();
+  });
+});
+
+describe("a part's item named on its own card (#1944)", () => {
+  const part = (replaced: string | null) => ({ recordId: 118333, site: 'Frontiers of the Roman Empire – The Lower German Limes', ref: '1631-076', replaced, fields: [] });
+
+  it('says which item the part is now, and which one it replaced', () => {
+    expect(formatLogDetails(entry('identifier_settled', {
+      scheme: 'wikidata', value: 'Q111511952', verdict: 'identifies', part: part('Q23048'),
+    }))).toBe('This part is Q111511952, not Q23048');
+  });
+
+  it('says an item came off, and that the item went back to the run', () => {
+    expect(formatLogDetails(entry('identifier_settled', {
+      scheme: 'wikidata', value: 'Q23048', verdict: 'removed', part: part(null),
+    }))).toBe('Q23048 taken off this part');
+    expect(formatLogDetails(entry('identifier_settled', {
+      scheme: 'wikidata', value: null, verdict: 'derived', part: part(null),
+    }))).toBe('This part’s item left to the run again');
+  });
+
+  it("says the run's item, or no item, was kept as the curator's, never that an item replaced itself", () => {
+    expect(formatLogDetails(entry('identifier_settled', {
+      scheme: 'wikidata', value: 'Q23048', verdict: 'identifies', part: part('Q23048'),
+    }))).toBe('This part is Q23048, kept as a curator’s choice');
+    expect(formatLogDetails(entry('identifier_settled', {
+      scheme: 'wikidata', value: null, verdict: 'removed', part: part(null),
+    }))).toBe('This part has no item, kept as a curator’s choice');
   });
 });

@@ -614,7 +614,20 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         <KindSeparation experience={experience} regionId={regionId} onSeparated={onClose} />
         <PlacePins experienceId={experience.id} regionId={regionId} />
         {/* Keyed by the place, as the history is: the next one opens with its own identifiers. */}
-        <PlaceIdentifiers key={`identifiers-${experience.id}`} experienceId={experience.id} />
+        <PlaceIdentifiers
+          key={`identifiers-${experience.id}`}
+          experienceId={experience.id}
+          // The place's own read, which a correction refreshes: the list row
+          // the dialog opened from keeps the picture it was opened with.
+          shown={detailQuery.data ? {
+            name: detailQuery.data.name,
+            imageUrl: detailQuery.data.image_url,
+            imageCredit: detailQuery.data.image_credit,
+            subtitle: detailQuery.data.subtitle,
+            wikipediaUrl: text(metadata?.wikipediaUrl) || null,
+          } : null}
+          retryShown={detailQuery.isError ? () => { void detailQuery.refetch(); } : undefined}
+        />
         {/* Where a find comes from (#2242), for a place a find may come from:
             the run's proposals, the links confirmed, and a link made by hand. */}
         {mayBeFindOrigin(experience) && <SiteFindQuestions key={`finds-${experience.id}`} siteId={experience.id} />}

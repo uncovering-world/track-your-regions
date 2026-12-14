@@ -720,13 +720,21 @@ function formatComponentItemsAnswered(d: Record<string, unknown>): string | null
 
 /**
  * A confirmed item taken back off a component (#1317): "Bologa: Castra of
- * Bologa (Q12345) taken back; picture and description came off with it".
+ * Bologa (Q12345) taken back; picture and description came off with it", or,
+ * where another site's curator chose the part's item (#1944), "…; picture now
+ * from the item another site's curator chose".
  */
 function formatComponentItemTakenBack(d: Record<string, unknown>): string | null {
   if (typeof d.item !== 'string') return null;
-  const cleared = Array.isArray(d.cleared) ? d.cleared.filter((f): f is string => typeof f === 'string') : [];
-  const came = cleared.length === 0 ? '' : `; ${cleared.map(f => CLEARED_WORDS[f] ?? f).join(' and ')} came off with it`;
-  return `${candidateLine(d, 'taken back')}${came}`;
+  const words = (value: unknown) => (Array.isArray(value) ? value.filter((f): f is string => typeof f === 'string') : [])
+    .map(f => CLEARED_WORDS[f] ?? f).join(' and ');
+  const cleared = words(d.cleared);
+  const followed = words(d.followed);
+  const after = [
+    cleared === '' ? '' : `${cleared} came off with it`,
+    followed === '' ? '' : `${followed} now from the item another site's curator chose`,
+  ].filter(Boolean);
+  return [candidateLine(d, 'taken back'), ...after].join('; ');
 }
 
 /** What a take-back can clear beside the item, in the history's words. */
@@ -868,7 +876,25 @@ const IDENTIFIER_PHRASES: Record<string, string> = {
   derived: 'is left to the sources again',
 };
 
+/**
+ * A part's item named on its own card (#1944), which the word carries with
+ * its record (`part`): the item it is now and the one it replaced, taken off,
+ * or handed back to the run.
+ */
+function formatPartItem(d: Record<string, unknown>, part: Record<string, unknown>): string | null {
+  const value = typeof d.value === 'string' ? d.value : null;
+  const replaced = typeof part.replaced === 'string' ? part.replaced : null;
+  if (d.verdict === 'identifies' && value) {
+    if (replaced === value) return `This part is ${value}, kept as a curator’s choice`;
+    return replaced ? `This part is ${value}, not ${replaced}` : `This part is ${value}`;
+  }
+  if (d.verdict === 'removed') return value ? `${value} taken off this part` : 'This part has no item, kept as a curator’s choice';
+  if (d.verdict === 'derived') return value ? `${value} left to the run again` : 'This part’s item left to the run again';
+  return null;
+}
+
 function formatIdentifierSettled(d: Record<string, unknown>): string | null {
+  if (typeof d.part === 'object' && d.part !== null) return formatPartItem(d, d.part as Record<string, unknown>);
   const word = typeof d.verdict === 'string' ? IDENTIFIER_PHRASES[d.verdict] : undefined;
   if (!word || typeof d.value !== 'string') return null;
   return [
