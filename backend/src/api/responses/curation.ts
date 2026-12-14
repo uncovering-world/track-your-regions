@@ -639,8 +639,57 @@ export const PointItemTakenBack = z.strictObject({
   item: z.string().describe("The Wikidata item taken off the component's record."),
   cleared: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl']))
     .describe('What the confirmation had written with the item and came off with it; a field a curator claimed since stays.'),
+  followed: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl']))
+    .describe("What changed to the item another site's curator chose for the same part, which the part shows now (#1944); empty where no such choice stands."),
 }).describe("A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).");
 export type PointItemTakenBack = z.infer<typeof PointItemTakenBack>;
+
+const PartField = z.enum(['image_url', 'subtitle', 'metadata.wikipediaUrl']);
+
+export const PartItems = z.strictObject({
+  experienceId: z.number().int().describe('The part.'),
+  keeps: z.array(z.strictObject({
+    field: PartField,
+    because: z.enum(['curator', 'kind']).describe('`curator`: a curator edited it; `kind`: the part has a kind of its own, which filled it.'),
+  })).describe("The part's fields a new item leaves as they are, and why."),
+  records: z.array(z.strictObject({
+    recordId: z.number().int().describe("The part's record in one of its sites."),
+    siteId: z.number().int().describe('The site the record is in.'),
+    siteName: z.string().describe("The site's name."),
+    ref: z.string().describe("The component's reference on the World Heritage List."),
+    item: z.string().nullable().describe("The record's Wikidata item, or null where it has none."),
+    chosen: z.boolean().describe('Whether a curator chose the item, or chose none: no run changes it.'),
+    otherChoice: z.strictObject({
+      siteName: z.string().describe('The other site.'),
+      item: z.string().nullable().describe('The item a curator chose there, or null where they chose none.'),
+    }).nullable().describe(
+      "The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle"
+      + ' and article while it does, so handing this record back to the run gives the part that choice\'s instead.',
+    ),
+  })),
+}).describe("A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle and article (#1944).");
+export type PartItems = z.infer<typeof PartItems>;
+
+export const PartItemPreview = z.strictObject({
+  item: z.string().describe('The Wikidata item previewed.'),
+  label: z.string().nullable().describe("The item's English label, else its label for every language."),
+  description: z.string().nullable().describe("The item's English description: the subtitle it would give the part."),
+  imageUrl: z.string().nullable().describe("The item's picture, a Commons file address."),
+  imageCredit: ImageCredit.nullable().describe("The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview."),
+  articleUrl: z.string().nullable().describe("The item's English Wikipedia article."),
+  metres: z.number().int().nullable().describe("How far the item's coordinate is from the part's point on the World Heritage List."),
+  heldBy: z.strictObject({ id: z.number().int(), name: z.string() }).nullable()
+    .describe('The part or place the item already is, which refuses it here; null where none is.'),
+}).describe('What a Wikidata item would give a part, read before a curator names it as the part\'s item (#1944).');
+export type PartItemPreview = z.infer<typeof PartItemPreview>;
+
+export const PartItemSet = z.strictObject({
+  recordId: z.number().int().describe("The part's record written."),
+  item: z.string().nullable().describe("The record's item now, or null."),
+  was: z.string().nullable().describe('The item the card showed before.'),
+  fields: z.array(PartField).describe("The part's fields written or cleared with the item; one a curator claimed stays."),
+}).describe("A part's item named, taken off or handed back to the run on its own card (#1944).");
+export type PartItemSet = z.infer<typeof PartItemSet>;
 
 export const ComponentItemSuggestions = z.strictObject({
   configured: z.boolean().describe('Whether this deployment asks Jev at all. False: no judgement, nothing else changes.'),

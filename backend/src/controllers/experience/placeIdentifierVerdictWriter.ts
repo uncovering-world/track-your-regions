@@ -5,7 +5,8 @@
  * endpoint (`placeIdentifierController.ts`), by a separation, which writes
  * `refers` on the original for the identifier its new place is (ADR-0144),
  * and by the undo of the merge that undid a separation, which writes it
- * again. The registry follows by trigger.
+ * again, and by naming a part's item on its card, which takes back a word on
+ * that item there (`partItemController.ts`). The registry follows by trigger.
  */
 
 import type { PoolClient } from 'pg';

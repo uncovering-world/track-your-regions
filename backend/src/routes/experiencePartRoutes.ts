@@ -5,22 +5,25 @@
  * is a part of a whole or is taken out of it, a list line moved to the
  * place it names (#2527), and a curator's no to a place lying within another
  * (#2125), and a curator's answer to the series check, a group of places or
- * one place, and its take-back (#2126). In a module of its own because the curation routes'
+ * one place, and its take-back (#2126), and a part's Wikidata item named,
+ * taken off or handed back to the run (#1944). In a module of its own because the curation routes'
  * file is at the size the development guide allows.
  */
 
 import { defineRoute } from '../api/route.js';
 import { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
-import { LiesWithinRefused } from '../api/responses/curation.js';
+import { LiesWithinRefused, PartItemPreview, PartItemSet, PartItems } from '../api/responses/curation.js';
 import { SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
 import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
 import {
-  addPart, findPartCandidates, listPlaceParts, replacePartPlace, takeOutPart,
+  addPart, findPartCandidates, getPartItems, listPlaceParts, previewPartItem, releasePartItem, replacePartPlace, setPartItem,
+  takeOutPart,
 } from '../controllers/experience/index.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
-import { idParamSchema, liesWithinParamsSchema } from '../types/index.js';
+import { componentRecordParamsSchema, idParamSchema, liesWithinParamsSchema } from '../types/index.js';
 import {
+  partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema,
   partCandidatesQuerySchema, partWordBodySchema, replacePartBodySchema, seriesAnswerBodySchema, seriesTakeBackBodySchema, takeOutPartBodySchema,
 } from '../types/partSchemas.js';
 
@@ -103,5 +106,41 @@ export const experiencePartRoutes = [
     body: seriesTakeBackBodySchema,
     response: SeriesAnswerTakenBack,
     handler: takeBackSeriesAnswer,
+  }),
+  // A part's item corrected on the part's own card (#1944): any item, or none,
+  // as the curator's choice no run overrides, with what the item gives the
+  // part; or handed back to the run. Under the place the record answers under.
+  defineRoute({
+    method: 'get', path: '/:id/part-items', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "A part's records in its sites, each with its Wikidata item and whether a curator chose it",
+    params: idParamSchema,
+    response: PartItems,
+    handler: getPartItems,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/part-items/:recordId/preview', access: 'curator', cache: 'no-store',
+    limiter: authenticatedLimiter,
+    summary: 'What a Wikidata item would give a part: its label, subtitle, picture with its credit, article and distance',
+    params: componentRecordParamsSchema,
+    query: partItemPreviewQuerySchema,
+    response: PartItemPreview,
+    handler: previewPartItem,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/part-items/:recordId', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "Name a part's Wikidata item, or take it off, as the curator's choice",
+    params: componentRecordParamsSchema,
+    body: partItemBodySchema,
+    response: PartItemSet,
+    handler: setPartItem,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/part-items/:recordId/release', access: 'curator', cache: 'no-store',
+    limiter: authenticatedLimiter,
+    summary: "Hand a part's Wikidata item back to the run",
+    params: componentRecordParamsSchema,
+    body: partItemReleaseBodySchema,
+    response: PartItemSet,
+    handler: releasePartItem,
   }),
 ];

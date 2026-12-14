@@ -23,9 +23,10 @@ import type { PoolClient } from 'pg';
 import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import type { LockedExperience } from './experienceWriter.js';
 import {
-  MEMBERSHIPS, componentRecordSql, membershipVisibleSql, partRecordSql, placeHoldsKindSql, recordAnswererSql,
+  MEMBERSHIPS, componentRecordSql, membershipVisibleSql, partChoiceSql, partRecordSql, placeHoldsKindSql, recordAnswererSql,
 } from './membership.js';
 import { madeOfSql } from './placeWholes.js';
+import { OBJECT_LOCK } from './locks.js';
 import { shownByPartsSql, standsOnGroundSql } from './readerPredicates.js';
 
 /** A field of a part this module writes, named as a place's claim and a held proposal name it. */
@@ -93,20 +94,39 @@ function partRows<W extends PartFieldsWrite>(writes: readonly W[], idOf: (write:
 }
 
 /**
+ * Lock the rows of the parts `partIds`, in id order and in a statement of its
+ * own, so the statement after it reads what a holder of one committed
+ * (`db/locks.ts` § the snapshot): a curator's choice of a part's item, made
+ * under another site's lock, and the run's write of the part's fields
+ * serialise on the part's row.
+ */
+export async function lockPartRows(client: PoolClient, partIds: readonly number[]): Promise<void> {
+  if (partIds.length === 0) return;
+  await client.query(`SELECT id FROM experiences WHERE id = ANY($1::int[]) ORDER BY id ${OBJECT_LOCK}`, [partIds]);
+}
+
+/**
  * Write the fields of the parts named, each a place inside a whole the locked
  * place is or shows (`madeOfSql`), under that place's lock. A field left out
  * of `fields` is left as it is; a credit belongs to one photograph, so a
  * picture written without one drops the old one's. A part named for its
  * article is named anew once the article changes (`followTheirRecords`).
+ * With `unlessChosen`, the run's write, a part one of whose records holds a
+ * curator's choice by the time the statement runs is left alone (#1944): the
+ * choice was made under another site's lock, after the run read the part. The
+ * parts' rows are locked first (`lockPartRows`), so a choice whose save holds
+ * the row is committed before the write reads it.
  * Answers the parts written.
  */
 export async function writePartPlaceFields(
   client: PoolClient,
   lock: LockedExperience,
   writes: readonly PartPlaceWrite[],
+  { unlessChosen = false }: { unlessChosen?: boolean } = {},
 ): Promise<number[]> {
   const rows = partRows(writes, write => write.partId, 'part_id');
   if (rows.length === 0) return [];
+  if (unlessChosen) await lockPartRows(client, rows.map(row => row.part_id as number));
   const result = await client.query<{ part_id: number }>(
     `WITH w AS (
        SELECT * FROM jsonb_to_recordset($2::jsonb)
@@ -118,6 +138,7 @@ export async function writePartPlaceFields(
       WHERE e.id = w.part_id
         AND EXISTS (SELECT 1 FROM experience_parts of_whole WHERE of_whole.part_id = e.id)
         AND e.id = ANY(${madeOfSql('ARRAY[$1::int]')})
+        ${unlessChosen ? `AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} chosen WHERE chosen.experience_id = e.id AND ${partChoiceSql('chosen')})` : ''}
       RETURNING e.id AS part_id`,
     [lock.id, JSON.stringify(rows)],
   );
@@ -248,7 +269,7 @@ export async function writeHeldLineFields(
   lock: LockedExperience,
   recordId: number,
   fields: ReadonlyArray<{ field: HeldLineField; value: unknown }>,
-): Promise<void> {
+): Promise<{ keptOut: HeldLineField[] }> {
   const ofPart: PartFieldsWrite['fields'] = {};
   let name: string | null = null;
   let at: { lon: number; lat: number } | null = null;
@@ -269,9 +290,14 @@ export async function writeHeldLineFields(
     [recordId, lock.id, name, at?.lon ?? null, at?.lat ?? null],
   );
   const partId = written.rows[0]?.part_id;
-  if (partId === undefined) return;
-  if (Object.keys(ofPart).length > 0) await writePartPlaceFields(client, lock, [{ partId, fields: ofPart }]);
-  else await followTheirRecords(client, lock, [partId]);
+  if (partId === undefined) return { keptOut: [] };
+  // A held picture, subtitle or article is a run's write that waited: a curator's choice of the
+  // part's item, made since, keeps it out as it keeps out the run's next one.
+  const placed = Object.keys(ofPart).length > 0
+    ? await writePartPlaceFields(client, lock, [{ partId, fields: ofPart }], { unlessChosen: true })
+    : [];
+  if (!placed.includes(partId)) await followTheirRecords(client, lock, [partId]);
+  return { keptOut: placed.includes(partId) ? [] : Object.keys(ofPart) as HeldLineField[] };
 }
 
 function isCoordinate(value: unknown): value is { lon: number; lat: number } {

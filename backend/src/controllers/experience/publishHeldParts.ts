@@ -49,6 +49,9 @@ import { linkPeriodsOfValue, writeLinkPeriods, type LinkPeriod } from '../../db/
  */
 interface PlannedWrite {
   part: AppliedPart;
+  /** The reference and name the held rows name the part by (`HeldRowRef`), which `part.name` may fill in. */
+  ref: string | null;
+  name: string | null;
   line?: { id: number; fields: Array<{ field: HeldLineField; value: unknown }> };
   work?: { id: number; fields: Array<{ field: HeldWorkField; value: unknown }> };
   /** A work's time at the place (#2622): the periods the card showed, written onto the link as the proposing source's. */
@@ -281,7 +284,7 @@ async function planOnePart(
     : undefined;
   if (link === null) return { notFound: { kind, name, reason: 'withdrawn' } };
   return {
-    write: { part, line: write?.line, work: write?.work, link },
+    write: { part, ref: entry.item.ref, name: entry.item.name, line: write?.line, work: write?.work, link },
     written: writable.map(field => ({ row: partRow(kind, entry, field.field), value: field.new })),
   };
 }
@@ -407,20 +410,34 @@ export async function planHeldPartWrites(
 
 /**
  * Make the plan's writes, under the object's lock, and say which parts were
- * written to.
+ * written to. A held field the part writer kept out for a curator's choice of
+ * the part's item is named as skipped, and taken off `plan.written`, so it is
+ * not recorded as published either.
  */
 export async function applyHeldPartWrites(
   client: PoolClient, lock: LockedExperience, plan: HeldPartPlan, decidedBy: number,
 ): Promise<AppliedPart[]> {
   const applied: AppliedPart[] = [];
   for (const write of plan.writes) {
-    if (write.line) await writeHeldLineFields(client, lock, write.line.id, write.line.fields);
+    let keptOut: string[] = [];
+    // A held picture, subtitle or article a curator's choice of the part's item kept out is skipped as a claimed field is.
+    if (write.line) ({ keptOut } = await writeHeldLineFields(client, lock, write.line.id, write.line.fields));
     else if (write.work) await writeHeldWorkFields(client, lock, write.work.id, write.work.fields);
     // The periods the curator was shown, decided by them, which the runs then keep (`linkPeriodWrites.ts`).
     if (write.link) {
       await writeLinkPeriods(client, lock, write.link.id, write.link.periods, { sourceId: write.link.sourceId, decidedBy });
     }
-    applied.push(write.part);
+    if (keptOut.length === 0) {
+      applied.push(write.part);
+      continue;
+    }
+    applied.push({
+      ...write.part,
+      fields: write.part.fields.filter(field => !keptOut.includes(field)),
+      claimedFieldsSkipped: [...write.part.claimedFieldsSkipped, ...keptOut],
+    });
+    plan.written = plan.written.filter(({ row }) => !(row.kind === write.part.kind && row.ref === write.ref
+      && row.name === write.name && keptOut.includes(row.field)));
   }
   return applied;
 }

@@ -18,14 +18,15 @@
  * The item itself, and what it gives a part — its picture with its credit,
  * its subtitle and its article — are written through `db/partFieldsWriter.ts`
  * (`writeRecordItems`, `writePartPlaceFields`), by `claimRecordItem` and
- * `releaseRecordItem` below.
+ * `releaseRecordItem` below, and by `setPartRecordItem`, a part's item named
+ * on its own card (#1944).
  */
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, recordAnswererSql } from '../../db/membership.js';
-import { writePartPlaceFields, writeRecordItems, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
+import { MEMBERSHIPS, componentRecordSql, partChoiceSql, placeHoldsKindSql, recordAnswererSql } from '../../db/membership.js';
+import { lockPartRows, writePartPlaceFields, writeRecordItems, type PartPlaceWrite } from '../../db/partFieldsWriter.js';
 import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 
@@ -101,7 +102,9 @@ export async function clearMootProposals(
  * curator has read, so a take-back is as often "not yet" as "not it"; the
  * "not it" costs one more click on the card. Marked taken back, so neither
  * batch confirmation takes it again: only a click on the candidate can.
- * Answers whether a row was found.
+ * Only an acceptance is reopened: a candidate a curator refused stays
+ * refused, whatever the card's item was meanwhile, so it never comes back to
+ * the queue. Answers whether a row was found.
  */
 export async function reopenConfirmed(
   client: PoolClient,
@@ -111,7 +114,7 @@ export async function reopenConfirmed(
   const result = await client.query(
     `UPDATE experience_component_item_proposals p
         SET answer = NULL, answered_by = NULL, answered_at = NULL, answered_by_catalogue = false, taken_back_at = NOW()
-      WHERE p.record_id = $2 AND p.wikidata_item = $3 AND ${answeredUnderLock('p')}`,
+      WHERE p.record_id = $2 AND p.wikidata_item = $3 AND p.answer = 'accepted' AND ${answeredUnderLock('p')}`,
     [lock.id, key.recordId, key.item],
   );
   return (result.rowCount ?? 0) > 0;
@@ -132,6 +135,8 @@ interface RecordHeld {
   /** A part's record in its site; false for a site's record of its own line, whose place holds its own content. */
   of_part: boolean;
   kinded: boolean;
+  /** Another of the part's records, in another site, holds a curator's item, whose content the part shows. */
+  other_chosen: boolean;
   part_claims: string[] | null;
   part_image: string | null;
   part_subtitle: string | null;
@@ -143,6 +148,8 @@ async function recordHeld(client: PoolClient, lock: LockedExperience, recordId: 
   const found = await client.query<RecordHeld>(
     `SELECT part.id AS part_id, rec.whole_id <> rec.experience_id AS of_part,
             ${placeHoldsKindSql('rec.experience_id')} AS kinded,
+            EXISTS (SELECT 1 FROM ${MEMBERSHIPS} other
+                     WHERE other.experience_id = rec.experience_id AND other.id <> rec.id AND ${partChoiceSql('other')}) AS other_chosen,
             part.curated_fields AS part_claims, NULLIF(part.image_url, '') AS part_image,
             NULLIF(part.subtitle, '') AS part_subtitle, NULLIF(part.metadata ->> 'wikipediaUrl', '') AS part_article
        FROM ${MEMBERSHIPS} rec JOIN experiences part ON part.id = rec.experience_id
@@ -169,6 +176,29 @@ function partFieldsOfItem(row: RecordHeld, content: ClaimedItemContent): PartPla
   }
   if (content.description !== null && open('subtitle', row.part_subtitle)) fields.subtitle = content.description;
   if (article !== null && open('metadata.wikipediaUrl', row.part_article)) fields['metadata.wikipediaUrl'] = article;
+  return fields;
+}
+
+/**
+ * The fields a part takes from a curator's named item, or none (#1944): each
+ * where the part holds no claim on it and it would change, an empty one
+ * included, and on a part with a kind of its own only where the kind
+ * brought nothing.
+ */
+function followedFields(row: RecordHeld, content: ClaimedItemContent): PartPlaceWrite['fields'] {
+  const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
+  const image = picture ? content.imageUrl : null;
+  const article = content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null;
+  const claims = new Set(row.part_claims ?? []);
+  const follows = (claim: string, held: string | null, next: string | null): boolean =>
+    !claims.has(claim) && held !== next && (!row.kinded || (held === null && next !== null));
+  const fields: PartPlaceWrite['fields'] = {};
+  if (follows('image_url', row.part_image, image)) {
+    fields.image_url = image;
+    fields['metadata.imageCredit'] = picture ? content.credit : null;
+  }
+  if (follows('subtitle', row.part_subtitle, content.description)) fields.subtitle = content.description;
+  if (follows('metadata.wikipediaUrl', row.part_article, article)) fields['metadata.wikipediaUrl'] = article;
   return fields;
 }
 
@@ -206,11 +236,61 @@ export async function claimRecordItem(
 }
 
 /**
+ * A part's item named on its own card (#1944): the item, or none, written on
+ * the part's record as the curator's choice, so no run puts back the item its
+ * reference resolves to. The part's picture with its credit, its subtitle and
+ * its article become the new item's, and one the new item does not give is
+ * cleared, since the old one described another thing. A field a curator
+ * claimed on the part is left alone, and a part that holds a kind of its own
+ * is only filled, since its kind writes those fields too. Answers whether the
+ * record was written and the fields written; a record the locked place does
+ * not answer for, a site's record of its own line, and a part whose fields the
+ * part writer did not write are not, and the caller rolls back.
+ */
+export async function setPartRecordItem(
+  client: PoolClient,
+  lock: LockedExperience,
+  recordId: number,
+  item: string | null,
+  content: ClaimedItemContent,
+): Promise<{ recorded: boolean; fields: PartPlaceWrite['fields'] }> {
+  // The part's row before its fields are read: a run writing the part from another site either
+  // committed before this read, or waits for this choice to commit.
+  const { rows: [record] } = await client.query<{ part_id: number }>(
+    `SELECT experience_id AS part_id FROM ${MEMBERSHIPS} WHERE id = $1`, [recordId],
+  );
+  if (record) await lockPartRows(client, [record.part_id]);
+  const row = await recordHeld(client, lock, recordId);
+  if (!row?.of_part) return { recorded: false, fields: {} };
+  const recorded = await writeRecordItems(client, lock, [{ recordId, item, claim: 'add' }]);
+  if (recorded.length === 0) return { recorded: false, fields: {} };
+  const fields = followedFields(row, content);
+  const placed = await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
+  // The part writer writes only a place that is a part of the locked site, so a
+  // part taken out of it keeps the old picture: not written, and the caller
+  // rolls the item back with it.
+  if (Object.keys(fields).length > 0 && !placed.includes(row.part_id)) return { recorded: false, fields: {} };
+  return { recorded: true, fields };
+}
+
+/**
  * A field a take-back clears beside the item: what the confirmation wrote with
  * it, named as the history names it — a part's subtitle is `description`
  * there.
  */
 export type ReleasedField = 'image_url' | 'description' | 'metadata.wikipediaUrl';
+
+/** A released part's fields taken from the item its other record's curator chose. */
+async function followRemaining(
+  client: PoolClient, lock: LockedExperience, row: RecordHeld, remaining: ClaimedItemContent,
+): Promise<ReleasedField[]> {
+  const fields = followedFields(row, remaining);
+  const placed = await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
+  if (!placed.includes(row.part_id)) return [];
+  return (['image_url', 'subtitle', 'metadata.wikipediaUrl'] as const)
+    .filter(field => field in fields)
+    .map((field): ReleasedField => (field === 'subtitle' ? 'description' : field));
+}
 
 /**
  * Take the confirmed item off a component's record (#1317): the item and the
@@ -219,18 +299,25 @@ export type ReleasedField = 'image_url' | 'description' | 'metadata.wikipediaUrl
  * the field — a part with no item has no run-written picture, subtitle or
  * article, so an unclaimed one is what the confirmation wrote (ADR-0156
  * decision 3). A part that holds a kind of its own keeps them, since its kind
- * writes them too, and a site's own line held nothing beside the item
- * (#2117). Answers which of them came off.
+ * writes them too. A part whose record in another site holds a curator's
+ * choice takes that choice's item's fields instead (`remaining`, read before
+ * the lock by the caller, #1944): no run writes the part while that choice
+ * stands, so clearing them would leave it bare and keeping them would show
+ * the released item's picture. A caller that read none leaves them as they
+ * are. A site's own line held nothing beside the item (#2117). Answers which
+ * of them changed.
  */
 export async function releaseRecordItem(
   client: PoolClient,
   lock: LockedExperience,
   recordId: number,
+  remaining?: ClaimedItemContent,
 ): Promise<ReleasedField[]> {
   const row = await recordHeld(client, lock, recordId);
   if (!row) return [];
   await writeRecordItems(client, lock, [{ recordId, item: null, claim: 'drop' }]);
   if (!row.of_part || row.kinded) return [];
+  if (row.other_chosen) return remaining ? followRemaining(client, lock, row, remaining) : [];
   const claims = new Set(row.part_claims ?? []);
   const fields: PartPlaceWrite['fields'] = {};
   const cleared: ReleasedField[] = [];
@@ -246,6 +333,7 @@ export async function releaseRecordItem(
     fields['metadata.wikipediaUrl'] = null;
     cleared.push('metadata.wikipediaUrl');
   }
-  await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
-  return cleared;
+  // The part writer writes only a part of the locked site: a part taken out of it keeps its fields.
+  const placed = await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
+  return placed.includes(row.part_id) ? cleared : [];
 }

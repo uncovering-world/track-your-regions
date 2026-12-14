@@ -84,3 +84,26 @@ export const seriesAnswerBodySchema = z.object({
   message: 'The same place names the other place, and only it does',
   path: ['sameAs'],
 });
+
+/** A Wikidata item id, as a part's card names one (#1944). */
+const wikidataItemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
+
+/**
+ * A part's item named on its own card (#1944): the item, or null to take it
+ * off, and the item the card showed, so a card read before another curator's
+ * change cannot overwrite it.
+ */
+export const partItemBodySchema = z.object({
+  item: wikidataItemSchema.nullable(),
+  shown: wikidataItemSchema.nullable(),
+});
+
+/** The part's item handed back to the run, naming the item the card showed. */
+export const partItemReleaseBodySchema = z.object({
+  shown: wikidataItemSchema.nullable(),
+});
+
+/** The item whose contents a part's card previews before it is saved. */
+export const partItemPreviewQuerySchema = z.object({
+  item: wikidataItemSchema,
+});

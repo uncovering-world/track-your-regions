@@ -122,6 +122,19 @@ export function componentRecordSql(alias = 'rec'): string {
 }
 
 /**
+ * The record `alias` holds a curator's choice of its part's item, in a site
+ * the part is still a part of (#1944): the part's picture, subtitle and
+ * article are that item's, and no run writes them while one stands. A record
+ * of a site the part was taken out of gives the part nothing, so its choice
+ * holds nothing either.
+ */
+export function partChoiceSql(alias: string): string {
+  return `${componentRecordSql(alias)} AND ${alias}.whole_id <> ${alias}.experience_id AND ${claimedSql(alias, 'wikidata_items')}
+     AND EXISTS (SELECT 1 FROM experience_parts ${alias}_poc
+                  WHERE ${alias}_poc.part_id = ${alias}.experience_id AND ${alias}_poc.whole_id = ${alias}.whole_id)`;
+}
+
+/**
  * The record `alias` is a site's record of its own list line, in itself
  * (ADR-0200): World Heritage components' record whose whole is its place. It
  * is in no kind and no whole another place is; a read of a place's records
