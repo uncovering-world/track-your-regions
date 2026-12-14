@@ -284,10 +284,11 @@ rebuilding, `datedEvents`, through the subset's reader `subset/standing.ts` or i
 place ended). It writes nothing itself. It reads the place's beginning, every end and every start
 after one, and reports them as the periods in which the place stood and the end of a use.
 
-Two readings keep a dated end's year (#2683). An event whose item names one event rather than a
-word for it is read as the destruction or failure its item is an instance of (`eventWordOf`,
-`FAILURE_EVENTS`: *dam failure*, *bridge failure*): the St. Francis Dam states the *St. Francis Dam
-disaster*, a dam failure, on 12 March 1928, and ends then; the subset's reader looks the event's
+Two readings keep a dated end's year (#2683). A failure the item states (`FAILURE_EVENTS`: *dam
+failure*, *bridge failure*, *structural failure*) ends the place as a destruction does, and an event
+whose item names one event rather than a word for it is read as the destruction or failure its item
+is an instance of (`eventWordOf`): the St. Francis Dam states the *St. Francis Dam disaster*, a dam
+failure, on 12 March 1928, and ends then, collapsed; the subset's reader looks the event's
 item up for its classes, since the subset's scope keeps every event a seed names by `P793`
 (`EVENT_PROPERTIES`, `dumps.md` § The local Wikidata subset, #2691; a copy built before keeps
 only an event that has a coordinate or a place link, and is rebuilt), and the live query binds
@@ -396,13 +397,21 @@ refusals or in the facts any verdict reads.
   in 1557 and 1944 and openings in 1569 and on 16 March 1958, stood in three periods. Ends with no
   start between them are one gap, which opens at the latest of them.
 - A dated significant event (`P793`) is an end or a start beside the statements
-  (`DESTROYED_EVENTS`, `REBUILT_EVENTS` in `subset/standing.ts`). A *destruction*, a *demolition*
-  or a *building implosion* is an end, dated by its point in time (`P585`), or by its end time
-  (`P582`) where it has none; an *architectural reconstruction*, a *reconstruction*, a
+  (`EVENT_ENDINGS`, `REBUILT_EVENTS` in `subset/standing.ts`). A *destruction*, a *demolition*, a
+  *building implosion* or a failure is an end, and says how the period ended (#2666): a destruction
+  *destroyed* it, a demolition or an implosion *demolished* it, a failure *collapsed* it. It is
+  dated by its point in time (`P585`), and where it has none by its word (`ENDING_EVENT_DATES` in
+  `places/lifetime.ts`): a destruction or a collapse by its start time (`P580`), since what follows
+  it is the clean-up, then its end time, and a demolition by its end time (`P582`), then its start
+  time, since the building is gone when it is over. An event item typed as two of these reads the
+  first in a fixed order, a destruction before a failure (`eventWordOf`), on the subset and the
+  live service alike. An *architectural reconstruction*, a *reconstruction*, a
   *rebuilding* or a *reopening* is a start, dated by its end time, or by its point in time. The
   Old Bridge in Mostar states no end of existence, and reads 1566 → 9 November 1993, destroyed,
-  and 23 July 2004 → open; the Kintai Bridge 1673 → 14 September 1950 and 1953 → open. A period
-  that an event ends is told as destroyed. What the events may not say:
+  and 23 July 2004 → open; the Kintai Bridge, whose item states a demolition, 1673 → 14 September
+  1950, demolished, and 1953 → open. A period before a gap says how it ended the same way as the
+  last one does (below): the Cathedral of Christ the Saviour's end of existence of 5 December 1931
+  is the day of its implosion, so it stood until then, demolished. What the events may not say:
   - An event with no date is no boundary (Nelson's Pillar's demolition), and neither is a
     rebuilding that states only when it started (Pembroke Castle).
   - A rebuilding opens a period only after an end. The same words describe work on a building
@@ -417,8 +426,15 @@ refusals or in the facts any verdict reads.
     nor a use: the Buddhas of Bamiyan are read as gone only once a kind's end rule reads the event
     (#2585).
 - The end of the place is read only where the kind's end rule reads the place as ended: its last
-  standing period ends at its latest end (`P576`, `P3999`, or a destruction event) or at no date,
-  and says how where the rule does. Nelson's Pillar stood until 8 March 1966, destroyed. An end
+  standing period ends at its latest stated end (`P576`, `P3999`) that no start outlived, at its
+  latest ending event where none stands, or at no date (#2666). An event dated after a stated end is what followed
+  it: the World Trade Center's end of existence is 11 September 2001, and its demolition, stated
+  until 31 May 2002, is the clean-up. The period says how it ended where an ending event's own date
+  falls on that end (`endingAt`): the Francis Scott Key Bridge, whose end of existence of 26 March
+  2024 is the day of its collapse, *collapsed*, and the Polcevera Viaduct, whose end is the last day
+  of its demolition, 28 June 2019, *demolished*. Otherwise the rule says how, or a curator is asked:
+  Nelson's Pillar stood until 8 March 1966, destroyed, and the World Trade Center is destroyed by its
+  rule. An end
   that a start wholly after it follows is outlived, and no end of the place whatever the rule
   reads, in every kind: the Cathedral of Christ the Saviour, rebuilt in 2000, stands.
 - The end of a use is the latest end no start follows on a place not read as ended, reported as a
