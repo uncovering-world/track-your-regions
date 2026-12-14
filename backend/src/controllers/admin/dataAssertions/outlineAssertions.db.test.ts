@@ -20,6 +20,8 @@ const ARCHAEOLOGY = 5;
 const CAVES = 'POLYGON((34.96 32.665, 34.9675 32.665, 34.9675 32.6714, 34.96 32.6714, 34.96 32.665))';
 /** A park ten times the caves, around the same point. */
 const PARK = 'POLYGON((34.94 32.65, 34.98 32.65, 34.98 32.685, 34.94 32.685, 34.94 32.65))';
+/** One cave's mouth, about 1 ha of the 54 inscribed: one object of the property carrying its number. */
+const ONE_CAVE = 'POLYGON((34.963 32.6675, 34.964 32.6675, 34.964 32.6684, 34.963 32.6684, 34.963 32.6675))';
 /** The same name 50 km away: another object the source matched by its item. */
 const ELSEWHERE = 'POLYGON((35.5 32.665, 35.51 32.665, 35.51 32.675, 35.5 32.675, 35.5 32.665))';
 
@@ -103,6 +105,24 @@ describe('an outline over the inscribed area', () => {
     expect(await shape()).toEqual({ shape: 'area', zoom: expect.any(Number) });
     await pool.query('DELETE FROM record_geometries WHERE record_id = $1', [dig]);
     expect(await rows('outline-over-the-inscribed-area')).toEqual([]);
+  });
+});
+
+describe('an outline under the inscribed area', () => {
+  it("names the site outlined by one object of its property, and not one outlined by the property's own area", async () => {
+    await outline(site, ONE_CAVE);
+    const [row] = await rows('outline-under-the-inscribed-area');
+    expect(row).toMatchObject({ source_name: 'UNESCO World Heritage Sites', inscribed_ha: '54.0000', objects: 'way/1' });
+    expect(Number(row.outline_ha)).toBeLessThan(0.1 * 54);
+    await pool.query('DELETE FROM record_geometries WHERE record_id = $1', [site]);
+    await outline(site, CAVES);
+    expect(await rows('outline-under-the-inscribed-area')).toEqual([]);
+  });
+
+  it('names no outline of a site the dataset gave no area', async () => {
+    await pool.query('UPDATE record_heritage_inscriptions SET area_ha = NULL WHERE record_id = $1', [site]);
+    await outline(site, ONE_CAVE);
+    expect(await rows('outline-under-the-inscribed-area')).toEqual([]);
   });
 });
 

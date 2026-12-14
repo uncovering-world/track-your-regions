@@ -55,14 +55,16 @@ describe('the catalogue assertions as a set', () => {
     // not a row that is wrong. The two outline watches are ADR-0232's and
     // ADR-0233's: two sources' outlines that disagree raise no question until
     // the refill measures them, and a site OpenStreetMap only groups, by a
-    // relation none of whose members is an area, stays a pin. A part's
+    // relation none of whose members is an area, stays a pin. An outline
+    // under a tenth of its site's inscribed area is #3036's: it is still ground
+    // the property holds, so it stays until the property's boundary arrives. A part's
     // outline held for a person is ADR-0242's: no rule tells which part an
     // area holding two is, and the card that asks is #2181's. A source's
     // coordinate far from the place's is #2652's: the place keeps the one it
     // holds (#1246), and which of two views is right differs place by place.
     const watches = everyAssertion.filter(a => a.kind === 'watch').map(a => a.id);
     expect(watches).toEqual([
-      'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
+      'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'outline-under-the-inscribed-area', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
       'anchor-far-from-its-region',
       'work-makers-unconfirmed', 'archaeology-site-twin-of-a-world-heritage-row',
       'rough-points-with-a-hint', 'rough-points-with-no-hint', 'work-no-offered-place-holds',
