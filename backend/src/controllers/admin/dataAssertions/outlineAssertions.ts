@@ -15,6 +15,9 @@ import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 /** How much of the land two outlines of one place hold between them they must share to agree. */
 export const OUTLINES_AGREE_AT = 0.5;
 
+/** The share of its inscribed area under which a World Heritage site's outline is one object of the property. */
+export const UNDER_THE_PROPERTY = 0.1;
+
 /** A distance the way a curator reads it: metres up close, kilometres past one. */
 const distance = (metres: number) =>
   metres < 1000 ? `${metres} m` : `${Number((metres / 1000).toFixed(1))} km`;
@@ -23,8 +26,11 @@ const distance = (metres: number) =>
 const latLonSql = (point: string) =>
   `round(ST_Y(${point})::numeric, 5) || ', ' || round(ST_X(${point})::numeric, 5)`;
 
-/** An area the way a curator reads it, in hectares. */
-const hectares = (row: AssertionRow, column: string) => `${Number(Number(row[column]).toFixed(1))} ha`;
+/** An area the way a curator reads it: hectares, and square metres under one, where a chapel's footprint is not 0 ha. */
+const hectares = (row: AssertionRow, column: string) => {
+  const ha = Number(row[column]);
+  return ha < 1 ? `${Math.round(ha * 10_000)} m²` : `${Number(ha.toFixed(1))} ha`;
+};
 
 /**
  * A source's outline of a place lying more than a kilometre from its point.
@@ -101,6 +107,50 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
          ORDER BY ST_Area(g.geom::geography) / 10000 / i.area_ha DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it covers `
     + `${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `
+    + `(experience ${count(row, 'experience_id')})`,
+};
+
+/**
+ * A source's outline of a World Heritage site covering under a tenth of the
+ * area the property was inscribed with, the one the site shows or not.
+ *
+ * The outline is then most likely one object of the property that carries the
+ * property's number: the Saint Catherine Area, inscribed with 60,100 ha and
+ * Mount Sinai, is outlined by its monastery's 0.3 ha, and Pontcysyllte's
+ * aqueduct and 18 km of canal by 0.1 ha. The outline is still ground the
+ * property holds, so it stays the site's: a floor in the area rule would turn
+ * the historic centre of Venice, 45 ha of its lagoon's 70,176, into one
+ * arbitrary point (#3036). The cure is the inscribed boundary (#2814) or the
+ * site's parts, and this is the number to watch until they arrive. 81 sites,
+ * 100 outlines, on the development catalogue on 2026-12-14.
+ */
+const outlineUnderTheInscribedArea: CatalogueAssertion = {
+  id: 'outline-under-the-inscribed-area',
+  area: 'places',
+  title: 'A World Heritage site with an outline far smaller than the property',
+  kind: 'watch',
+  meaning:
+    `An outline a source gives this site covers under ${UNDER_THE_PROPERTY * 100}% of its inscribed area. It is most `
+    + 'likely one building or square of the property, drawn as the whole while the site shows it. The property\'s '
+    + 'own boundary, or its parts, would draw it whole.',
+  sql: `SELECT e.id AS experience_id,
+               e.name AS experience_name,
+               s.name AS source_name,
+               ST_Area(g.geom::geography) / 10000 AS outline_ha,
+               i.area_ha AS inscribed_ha,
+               array_to_string(g.object_refs, ', ') AS objects
+          FROM record_geometries g
+          JOIN ${MEMBERSHIPS} r ON r.id = g.record_id
+          JOIN experience_sources s ON s.id = r.source_id
+          JOIN experiences e ON e.id = g.experience_id
+          JOIN ${MEMBERSHIPS} whs ON whs.experience_id = e.id
+           AND whs.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND whs.kind_id IS NOT NULL
+          JOIN record_heritage_inscriptions i ON i.record_id = whs.id
+         WHERE g.role = 'outline' AND i.area_ha IS NOT NULL
+           AND ST_Area(g.geom::geography) / 10000 < ${UNDER_THE_PROPERTY} * i.area_ha
+         ORDER BY i.area_ha / GREATEST(ST_Area(g.geom::geography) / 10000, 0.0001) DESC, e.name, s.name`,
+  describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it, `
+    + `${text(row, 'objects')}, covers ${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `
     + `(experience ${count(row, 'experience_id')})`,
 };
 
@@ -242,5 +292,5 @@ const partOutlineHeld: CatalogueAssertion = {
 };
 
 export const outlineAssertions: CatalogueAssertion[] = [
-  outlineAwayFromItsPlace, outlineOverTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation, partOutlineHeld,
+  outlineAwayFromItsPlace, outlineOverTheInscribedArea, outlineUnderTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation, partOutlineHeld,
 ];

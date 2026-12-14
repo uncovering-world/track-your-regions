@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { outlineAssertions } from './outlineAssertions.js';
+import { outlineAssertions, UNDER_THE_PROPERTY } from './outlineAssertions.js';
 
 const byId = (id: string) => {
   const assertion = outlineAssertions.find(a => a.id === id);
@@ -43,6 +43,23 @@ describe('an outline over the inscribed area', () => {
       outline_ha: '1978.04', inscribed_ha: '54.0000',
     })).toBe('Sites of Human Evolution at Mount Carmel: the outline Archaeology gives it covers 1978 ha, '
       + 'the property was inscribed with 54 ha (experience 177)');
+  });
+});
+
+describe('an outline under the inscribed area', () => {
+  const assertion = byId('outline-under-the-inscribed-area');
+
+  it('is a number to watch, since the outline is still ground the property holds (#3036)', () => {
+    expect(assertion.kind).toBe('watch');
+    expect(collapse(assertion.sql)).toContain(`ST_Area(g.geom::geography) / 10000 < ${UNDER_THE_PROPERTY} * i.area_ha`);
+  });
+
+  it('says both areas in hectares', () => {
+    expect(assertion.describe({
+      experience_id: 934, experience_name: 'Saint Catherine Area', source_name: 'UNESCO World Heritage Sites',
+      outline_ha: '0.2562', inscribed_ha: '60100.0000', objects: 'way/115392340, way/115392350',
+    })).toBe('Saint Catherine Area: the outline UNESCO World Heritage Sites gives it, way/115392340, way/115392350, covers 2562 m², '
+      + 'the property was inscribed with 60100 ha (experience 934)');
   });
 });
 
