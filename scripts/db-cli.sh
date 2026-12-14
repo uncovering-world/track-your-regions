@@ -79,7 +79,7 @@ table_exists() {
     local db_name="$1"
     local table_name="$2"
     local exists
-    exists=$(psql_cmd -d "$db_name" -tAc "SELECT to_regclass('public.${table_name}') IS NOT NULL" 2>/dev/null | tr -d '[:space:]')
+    exists=$(db_psql -d "$db_name" -tAc "SELECT to_regclass('public.${table_name}') IS NOT NULL" 2>/dev/null | tr -d '[:space:]')
     [[ "$exists" == "t" ]]
 }
 
@@ -87,7 +87,7 @@ table_count() {
     local db_name="$1"
     local table_name="$2"
     if table_exists "$db_name" "$table_name"; then
-        psql_cmd -d "$db_name" -tAc "SELECT COUNT(*) FROM ${table_name}" 2>/dev/null || echo "0"
+        db_psql -d "$db_name" -tAc "SELECT COUNT(*) FROM ${table_name}" 2>/dev/null || echo "0"
     else
         echo "n/a"
     fi
@@ -98,7 +98,7 @@ table_count_where() {
     local table_name="$2"
     local where_clause="$3"
     if table_exists "$db_name" "$table_name"; then
-        psql_cmd -d "$db_name" -tAc "SELECT COUNT(*) FROM ${table_name} WHERE ${where_clause}" 2>/dev/null || echo "0"
+        db_psql -d "$db_name" -tAc "SELECT COUNT(*) FROM ${table_name} WHERE ${where_clause}" 2>/dev/null || echo "0"
     else
         echo "n/a"
     fi
@@ -110,7 +110,7 @@ GADM_SAMPLE_PREFIX="GADM sample:"
 
 gadm_sample_label() {
     local db_name="$1"
-    psql_cmd -d "$db_name" -tAc \
+    db_psql -d "$db_name" -tAc \
         "SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = current_database()" \
         2>/dev/null | sed -n "s/^${GADM_SAMPLE_PREFIX} //p"
 }
@@ -150,7 +150,7 @@ verify_gadm_load() {
         echo -e "${RED}Check failed: $without_geom of $divisions divisions have no geometry.${NC}"
         echo "The divisions are there but their shapes are not: the parent merge"
         echo "(db/precalculate-geometries.py) did not finish. The first of them:"
-        psql_cmd -d "$db_name" -tAc \
+        db_psql -d "$db_name" -tAc \
             "SELECT '  ' || name || ' (' || id || ')' FROM administrative_divisions WHERE geom IS NULL ORDER BY id LIMIT 5"
         return 1
     fi
@@ -214,7 +214,7 @@ cmd_create() {
     # identifier, so any quote in it is doubled first -- the same care db_exists
     # and cmd_make_admin take with a string literal.
     local ident="${db_name//\"/\"\"}"
-    psql_admin -c "CREATE DATABASE \"$ident\"" || {
+    db_psql_admin -c "CREATE DATABASE \"$ident\"" || {
         echo -e "${RED}Error: Failed to create database.${NC}"
         exit 1
     }
@@ -225,7 +225,7 @@ cmd_create() {
     echo -e "${BLUE}Initializing schema...${NC}"
     local schema_file
     for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do
-        psql_cmd -d "$db_name" -v ON_ERROR_STOP=1 -f "$schema_file" > /dev/null || {
+        db_psql -d "$db_name" -v ON_ERROR_STOP=1 < "$schema_file" > /dev/null || {
             echo -e "${RED}Error: $(basename "$schema_file") failed.${NC}"
             exit 1
         }
@@ -258,7 +258,7 @@ cmd_list() {
     golden=$(get_golden_db)
 
     # List all non-system databases (exclude postgres, template0, template1)
-    psql_admin -tAc "SELECT datname FROM pg_database WHERE datname NOT IN ('postgres', 'template0', 'template1') ORDER BY datname" | while read -r db; do
+    db_psql_admin -tAc "SELECT datname FROM pg_database WHERE datname NOT IN ('postgres', 'template0', 'template1') ORDER BY datname" | while read -r db; do
         local marker=""
         if [[ "$db" == "$active" ]]; then
             marker="${GREEN}* (active)${NC}"
@@ -342,10 +342,10 @@ cmd_drop() {
 
     # Terminate connections
     local esc_name="${db_name//\'/\'\'}" ident="${db_name//\"/\"\"}"
-    psql_admin -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$esc_name'" > /dev/null 2>&1 || true
+    db_psql_admin -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$esc_name'" > /dev/null 2>&1 || true
 
     # Drop database
-    psql_admin -c "DROP DATABASE \"$ident\"" || {
+    db_psql_admin -c "DROP DATABASE \"$ident\"" || {
         echo -e "${RED}Error: Failed to drop database.${NC}"
         exit 1
     }
@@ -583,10 +583,10 @@ cmd_load_gadm() {
     # operator's argument, quoted the way cmd_create quotes it.
     local ident="${active//\"/\"\"}" label="NULL"
     if [[ -n "$continent" ]]; then
-        continent=$(psql_cmd -d "$active" -tAc "SELECT name FROM administrative_divisions WHERE parent_id IS NULL")
+        continent=$(db_psql -d "$active" -tAc "SELECT name FROM administrative_divisions WHERE parent_id IS NULL")
         label="'${GADM_SAMPLE_PREFIX} ${continent//\'/\'\'}'"
     fi
-    psql_cmd -d "$active" -qc "COMMENT ON DATABASE \"${ident}\" IS ${label}"
+    db_psql -d "$active" -qc "COMMENT ON DATABASE \"${ident}\" IS ${label}"
 
     echo ""
     if [[ -n "$continent" ]]; then
@@ -634,7 +634,13 @@ cmd_shell() {
     fi
 
     echo -e "${BLUE}Connecting to: $active${NC}"
-    psql_cmd -d "$active" "$@"
+    # A session at a terminal keeps it: db_psql's fallback runs the
+    # container's psql with -T, which reads stdin as a script and draws no prompt.
+    if command -v psql > /dev/null 2>&1 || [[ ! -t 0 ]]; then
+        db_psql -d "$active" "$@"
+    else
+        (cd "$PROJECT_ROOT" && docker compose exec db psql -U "$DB_USER" -d "$active" "$@")
+    fi
 }
 
 cmd_make_admin() {
@@ -863,7 +869,7 @@ cmd_status() {
             echo ""
             echo -e "${BLUE}Regions by world view:${NC}"
             local wv_breakdown
-            wv_breakdown=$(psql_cmd -d "$active" -tAc "
+            wv_breakdown=$(db_psql -d "$active" -tAc "
                 SELECT w.id, w.name, COUNT(r.id)
                 FROM world_views w
                 LEFT JOIN regions r ON r.world_view_id = w.id
@@ -897,7 +903,7 @@ cmd_status() {
 
         if table_exists "$active" "experience_sources" && table_exists "$active" "experiences"; then
             local source_breakdown
-            source_breakdown=$(psql_cmd -d "$active" -tAc "
+            source_breakdown=$(db_psql -d "$active" -tAc "
                 SELECT c.name, COUNT(DISTINCT r.experience_id)
                 FROM experience_sources c
                 LEFT JOIN source_records r ON r.source_id = c.id
@@ -929,7 +935,7 @@ cmd_status() {
 
         if table_exists "$active" "users"; then
             local role_breakdown
-            role_breakdown=$(psql_cmd -d "$active" -tAc "
+            role_breakdown=$(db_psql -d "$active" -tAc "
                 SELECT role::text, COUNT(*)
                 FROM users
                 GROUP BY role
