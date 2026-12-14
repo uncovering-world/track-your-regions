@@ -156,6 +156,30 @@ describe('a site OpenStreetMap only groups', () => {
   });
 });
 
+describe('a site OpenStreetMap only groups, with parts', () => {
+  it('still names a site whose only part a Wikidata statement names, and not one the list gives a component to (ADR-0242 decision 1)', async () => {
+    await pool.query(`DELETE FROM osm_objects WHERE (osm_type, osm_id) IN (('R', $1::bigint), ('W', $1::bigint + 1), ('W', $1::bigint + 2))`, [GROUP]);
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, geom)
+       VALUES ('R', $1, '{"type": "site", "ref:whc": "1393"}', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+      [GROUP],
+    );
+    await pool.query(`INSERT INTO experiences (id, name, location) VALUES ($1, 'Tabun Cave (fixture)', ST_SetSRID(ST_MakePoint(34.9655, 32.6703), 4326))`, [PART]);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id)
+       SELECT $1, $2, s.id, 'Q979100$0A1B2C3D' FROM experience_sources s WHERE s.id_scheme = 'wikidata-statement'`,
+      [PART, SITE],
+    );
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([expect.objectContaining({ relation_id: String(GROUP) })]);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location)
+       VALUES ($1, $2, 10, '1393-001', 'Tabun Cave (fixture)', ST_SetSRID(ST_MakePoint(34.9655, 32.6703), 4326))`,
+      [PART, SITE],
+    );
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([]);
+  });
+});
+
 describe('a part whose own outline is too far to stand on (#2816)', () => {
   it('names the part, the object, how far it lies and both points, and not once a curator placed the part', async () => {
     await pool.query(

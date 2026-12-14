@@ -29,7 +29,8 @@ const GRAND_PLACE = 9855;
 const GARDEN = 9856;
 const PIAZZA = 9857;
 const ZONED = 9858;
-const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED, GRAND_PLACE, GARDEN, PIAZZA, ZONED];
+const ROLAND = 9859;
+const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED, GRAND_PLACE, GARDEN, PIAZZA, ZONED, ROLAND];
 const WORLD_VIEW = 9850;
 const REGION = 985001;
 const AT = new Date('2026-11-30T00:00:00Z');
@@ -98,6 +99,37 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
       { experience_id: SITE, object_refs: ['way/98500001', 'way/98500002'], tag_read: 'ref:whc=9850' },
       { experience_id: SQUARE, object_refs: ['relation/98500005'], tag_read: null },
     ]);
+  });
+
+  it("reads a site relation's areas for a site whose only part a Wikidata statement names, and none once the list gives it a component (ADR-0242 decision 1)", async () => {
+    // Bremen: the Town Hall and the Roland grouped by a site relation, the Roland also a place of its own,
+    // part of the site by a Wikidata statement. That part does not make the site serial.
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, geom, site_relations)
+       VALUES ('W', 98500007, '{"historic": "memorial"}', ST_GeomFromText($1, 4326), '{relation/98500004}'),
+              ('R', 98500008, '{"type": "multipolygon", "amenity": "townhall"}', ST_GeomFromText($2, 4326), '{relation/98500004}')`,
+      [square(13.391, 52.5201, 0.0002), square(13.393, 52.5201, 0.001)],
+    );
+    await pool.query(`INSERT INTO experiences (id, name, location) VALUES ($1, 'Outline fixture Roland', ST_SetSRID(ST_MakePoint(13.3911, 52.5202), 4326))`, [ROLAND]);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id)
+       SELECT $1, $2, s.id, 'Q985900$0A1B2C3D' FROM experience_sources s WHERE s.id_scheme = 'wikidata-statement'`,
+      [ROLAND, GROUPED],
+    );
+    expect((await pool.query('SELECT reason FROM experience_parts WHERE whole_id = $1', [GROUPED])).rows).toEqual([{ reason: 'wikidata_part_of' }]);
+    await writeSiteOutlines(AT);
+    expect((await outlines()).find(row => row.experience_id === GROUPED)).toEqual(
+      { experience_id: GROUPED, object_refs: ['relation/98500008', 'way/98500007'], tag_read: 'type=site ref:whc=9851' },
+    );
+    // A component the list gives makes it serial: its areas are its parts', and the site's outline goes.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location)
+       VALUES ($1, $2, 10, '9851-001', 'Outline fixture Roland', ST_SetSRID(ST_MakePoint(13.3911, 52.5202), 4326))`,
+      [ROLAND, GROUPED],
+    );
+    expect((await pool.query('SELECT reason FROM experience_parts WHERE whole_id = $1', [GROUPED])).rows).toEqual([{ reason: 'component' }]);
+    await writeSiteOutlines(new Date('2026-12-01T00:00:00Z'));
+    expect((await outlines()).find(row => row.experience_id === GROUPED)).toBeUndefined();
   });
 
   it("reads a square's own area near its point, not an area of its item in another city", async () => {
