@@ -156,7 +156,13 @@ describe("the worker's run of a world view's geometry computation", () => {
     expect(closedWith()).toMatchObject({ status: 'failed', progress: { computed: 0, errors: 0, skipped: 8 } });
   });
 
-  it('counts a region whose pipeline failed as skipped, as the run reports it', async () => {
+  it('counts a region whose pipeline threw as an error, since it keeps what it held before', async () => {
+    vi.mocked(computeRegionGeometryCore).mockResolvedValueOnce({ computed: false, failed: true, error: 'Connection terminated unexpectedly' });
+    await runComputation(claimed, new AbortController().signal);
+    expect(closedWith()).toMatchObject({ status: 'success', outcome: '1 computed, 8 skipped, 1 errors' });
+  });
+
+  it('counts a region the pipeline turned away as skipped, as the run reports it', async () => {
     vi.mocked(computeRegionGeometryCore).mockResolvedValueOnce({ computed: false, error: 'No geometries to merge' });
     await runComputation(claimed, new AbortController().signal);
     expect(closedWith()).toMatchObject({ status: 'success', outcome: '1 computed, 9 skipped, 0 errors' });

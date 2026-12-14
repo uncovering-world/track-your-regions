@@ -22,15 +22,19 @@ interface PipelineResult {
   timedOut?: boolean;
   /** The worker stopped or an admin cancelled under it: its statement was cancelled, nothing was written. */
   stopped?: boolean;
+  /** The pipeline threw: nothing was written, the region keeps what it held, and the run counts an error. */
+  failed?: boolean;
 }
 
 /**
  * What a throw inside computeRegionGeometryCore means for the run, a timeout
  * aside (`clearedOnTimeout`).
  *
- * A failed pipeline wrote nothing, so the region stays NULL and the next run
- * takes it: a soft result is right, and computeOneGroup tallying it as skipped
- * while the run reports Complete is right with it.
+ * A failed pipeline wrote nothing, so the region keeps what it held and the
+ * next run takes it again: a soft result is right, and the run still reports
+ * Complete. It is a failure all the same, and computeOneGroup counts it as an
+ * error, never a skip: a forced run's region keeps the geometry an earlier run
+ * wrote, which a count of regions holding one would take for this run's.
  *
  * A failure of the write needs no other handling. Marking the
  * ancestors stale runs inside the UPDATE itself, as a trigger, so it fails
@@ -43,7 +47,7 @@ function coreFailure(err: unknown, regionId: number, logPrefix: string): Pipelin
   const errorMessage = err instanceof Error ? err.message : String(err);
   // nosemgrep: javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring -- regionId is a number, and logPrefix is either the '[Compute]' default or computationProgress.ts's `[Geometry <n>/<m>]` built from two numbers; neither can hold a specifier
   console.error(`${logPrefix} Error computing region ${regionId}:`, errorMessage);
-  return { computed: false, error: errorMessage };
+  return { computed: false, failed: true, error: errorMessage };
 }
 
 /**

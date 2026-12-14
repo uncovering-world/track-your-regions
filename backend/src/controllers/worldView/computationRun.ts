@@ -113,6 +113,10 @@ async function computeOneGroup(
     progressState.operation.note(`Failed ${group.name}: ${result.error}`);
     progressState.errors++;
     holdParent();
+  } else if (result.failed) {
+    // A failure that wrote nothing leaves the region as it was, an older geometry included: an error, never a skip.
+    progressState.operation.note(`Failed ${group.name}: ${result.error}`);
+    progressState.errors++;
   } else if (result.error) {
     progressState.operation.note(`Skipped ${group.name}: ${result.error}`);
     progressState.skipped++;
