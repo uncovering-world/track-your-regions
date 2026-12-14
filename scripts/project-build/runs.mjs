@@ -49,16 +49,114 @@ async function untilIdle(ctx, dump) {
 }
 
 /**
- * Queue a keeping build of `dump` from its newest file; answers its id and
- * whether it was taken rather than queued. A keeping build the worker's
- * schedule queued gives way, and one running is waited for and taken unless
- * `adopt` is false; a build of another kind (a verify, a sample) keeps
- * nothing, so it is let finish and the keeping build queued after it.
+ * What a keeping build of the dump `entry` lists reads under
+ * `BUILD_DUMPS_FROM` (`dumpsFrom`): `{ from }` to queue, or `{ inPlace }`, a
+ * copy in place kept as it stands, with the note that says why. With `local`,
+ * a keeper that builds from its copy (`keeps.fromCopy`: the subset, the layer)
+ * reads the copy on disk; any other reads the newest file only where the host
+ * answered that its newest is the copy on disk, so the keep finds it whole and
+ * downloads nothing. Where a keep would download, the copy in place stays
+ * (with its `dumpDate`), or, with none in place for the runs to read, the
+ * stage stops naming the way out.
  */
-async function queueKeep(ctx, dump, { adopt = true } = {}, tries = 0) {
-  const again = () => queueKeep(ctx, dump, { adopt }, tries + 1);
+export function keepFrom(entry, dumpsFrom) {
+  if (dumpsFrom !== 'local') return { from: 'newest' };
+  const { key, keeps, localCopy } = entry;
+  if (keeps.fromCopy) {
+    // The layer's copy from a weekly planet starts the current planet again from it, with every daily diff since.
+    if (keeps.currentTo && localCopy) {
+      throw new Error(`The weekly planet ${localCopy.fileName} is on disk, and a keep of the ${keeps.title} from the local copy starts the current planet `
+        + 'again from it, downloading every daily diff since: with BUILD_DUMPS_FROM=local the dumps directory holds the current planet '
+        + '(planet-current.osm.pbf and planet-current.state.json) and no weekly planet.');
+    }
+    return { from: 'local' };
+  }
+  const newest = keeps.newestChecked === 'answered' ? keeps.newestDumpDate : null;
+  // Equal, not merely no newer: a host answer older than the copy on disk names a file the keep would download.
+  if (localCopy && newest && newest === localCopy.date) return { from: 'newest' };
+  let why = `the host lists the dump of ${newest}, newer than the copy on disk, of ${localCopy?.date}`;
+  if (!localCopy) why = 'no copy of its dump is on disk';
+  else if (!newest) why = 'the host did not answer for its newest dump, so whether a keep downloads one cannot be told';
+  else if (newest < localCopy.date) why = `the host answered with the dump of ${newest}, older than the copy on disk, of ${localCopy.date}, which a keep would download`;
+  if (keeps.built) {
+    return {
+      dumpDate: keeps.built.dumpDate,
+      inPlace: `${keeps.title} (${key}) was not built, since ${why}, and BUILD_DUMPS_FROM=local downloads nothing: `
+        + `the copy in place, built from ${keeps.built.dumpDate}, is kept as current`,
+    };
+  }
+  throw new Error(`${keeps.title} (${key}) cannot be built from the disk, since ${why}, and no copy is in place for the runs to read. `
+    + "Link that dump's files into the build's dumps directory, or run the stage again with BUILD_DUMPS_FROM=newest, "
+    + 'which keeps the copies already built and downloads this one.');
+}
+
+/**
+ * Whether the copy a keeping build left is the one the build would have
+ * asked for itself, read `from` the host's newest (built from it, and needing
+ * nothing) or from the local copy (built from the copy on disk, and needing
+ * at most a newer dump).
+ */
+export function keptAsAsked({ keeps, localCopy }, from) {
+  if (from === 'local') return Boolean(localCopy) && keeps?.built?.dumpDate === localCopy.date && ['nothing', 'newer-dump'].includes(keeps.needs);
+  return keeps?.needs === 'nothing' && keeps.newestChecked === 'answered' && keeps.built?.dumpDate === keeps.newestDumpDate;
+}
+
+/**
+ * What a keeping build of `dump` reads (`keepFrom`). With `local`, a keep
+ * that reads the newest file waits until the dump worker has asked the host
+ * for it, which it does as it starts.
+ */
+async function planKeep(ctx, dump) {
+  if (ctx.target.dumpsFrom !== 'local') return { from: 'newest' };
+  const entry = await waitUntil(ctx, `${dump}'s newest dump on the host`, async () => {
+    const found = await dumpEntry(ctx, dump);
+    if (!found.keeps) throw new Error(`The backend builds nothing from ${dump}.`);
+    return found.keeps.fromCopy || found.keeps.newestChecked !== 'not-yet' ? { done: found } : { progress: 'the dump worker has not asked the host yet' };
+  }, { everyMs: 30 * 1000 });
+  return keepFrom(entry, 'local');
+}
+
+/**
+ * With `BUILD_DUMPS_FROM=local`, turn off the schedule of every copy that has
+ * one, and cancel a keeping build already queued: a build the dump worker
+ * queues by itself reads the host's newest, or brings the layer forward with
+ * the daily diffs, so it would download. A queued keep the record names is
+ * one that has not started, and its step queues it again.
+ */
+async function holdSchedules(ctx) {
+  if (ctx.target.dumpsFrom !== 'local') return;
+  const held = [];
+  for (const entry of (await ctx.api.call('dumps')).dumps) {
+    // Off before the cancel: while a cancelled build stops, an open schedule could queue the next one.
+    if (entry.keeps?.schedule?.everyDays != null) {
+      await ctx.api.call('setSchedule', { params: { dump: entry.key }, body: { everyDays: null } });
+      held.push(entry.keeps.title);
+    }
+    if (entry.progress?.kind === 'keep' && entry.progress.status === 'queued') {
+      await ctx.api.call('cancelDump', { params: { dump: entry.key } });
+      ctx.note(`build ${entry.progress.buildId} of ${entry.key}, queued before the stage, was cancelled: the worker's own builds read the host's newest, `
+        + 'and BUILD_DUMPS_FROM=local downloads nothing');
+      // The worker may have claimed it a moment before, and then stops it at its next step rather than at once.
+      await untilIdle(ctx, entry.key);
+    }
+  }
+  if (held.length) {
+    ctx.note(`schedules turned off, since the dump worker's own builds download and BUILD_DUMPS_FROM=local does not: ${held.join(', ')}; `
+      + 'an admin turns them on again in the admin panel');
+  }
+}
+
+/**
+ * Queue a keeping build of `dump` `from` the newest file or the local copy;
+ * answers its id and whether it was taken rather than queued. A keeping build
+ * the worker's schedule queued gives way, and one running is waited for and
+ * taken unless `adopt` is false; a build of another kind (a verify, a sample)
+ * keeps nothing, so it is let finish and the keeping build queued after it.
+ */
+async function queueKeep(ctx, dump, { adopt = true, from = 'newest' } = {}, tries = 0) {
+  const again = () => queueKeep(ctx, dump, { adopt, from }, tries + 1);
   try {
-    return { buildId: (await ctx.api.call('keepDump', { params: { dump }, body: { from: 'newest' } })).progress.buildId, adopted: false };
+    return { buildId: (await ctx.api.call('keepDump', { params: { dump }, body: { from } })).progress.buildId, adopted: false };
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 409 || tries >= 3) throw error;
     const active = (await dumpEntry(ctx, dump)).progress;
@@ -85,21 +183,32 @@ async function queueKeep(ctx, dump, { adopt = true } = {}, tries = 0) {
  * its end; throws unless it succeeded. A build taken rather than queued was
  * asked for by someone else, with inputs the progress does not show (a past
  * year of readership, a build from the local copy), so it counts only if the
- * copy then needs nothing; otherwise the build queues its own after it.
+ * copy it left is the one the build would have asked for (`keptAsAsked`);
+ * otherwise the build queues its own after it. A copy kept in place rather
+ * than built (`keepFrom`) is recorded as such, and planned again on a rerun.
  */
 export async function keepDump(ctx, dump, key, { adopt = true } = {}) {
   const saved = ctx.step(key);
   if (saved?.status === 'success') return saved;
   let buildId = saved?.buildId;
   let adopted = Boolean(saved?.adopted);
+  let from = saved?.from ?? 'newest';
   if (buildId) {
     const entry = await dumpEntry(ctx, dump);
     const row = entry.builds.find((build) => build.id === buildId);
     if (entry.progress?.buildId !== buildId && (!row || row.status !== 'success')) buildId = undefined;
   }
   if (!buildId) {
-    ({ buildId, adopted } = await queueKeep(ctx, dump, { adopt }));
-    ctx.saveStep(key, { dump, buildId, adopted });
+    const plan = await planKeep(ctx, dump);
+    if (plan.inPlace) {
+      ctx.note(plan.inPlace);
+      const inPlace = { dump, status: 'in-place', dumpDate: plan.dumpDate };
+      ctx.saveStep(key, inPlace);
+      return inPlace;
+    }
+    ({ from } = plan);
+    ({ buildId, adopted } = await queueKeep(ctx, dump, { adopt, from }));
+    ctx.saveStep(key, { dump, buildId, adopted, from });
   }
   let unseen = 0;
   const row = await waitUntil(ctx, `${dump} build ${buildId}`, async () => {
@@ -118,11 +227,9 @@ export async function keepDump(ctx, dump, key, { adopt = true } = {}) {
   }, { everyMs: 30 * 1000 });
   if (row.status !== 'success') throw new Error(`Build ${buildId} of ${dump} ended ${row.status}: ${row.error ?? 'no error recorded'}`);
   if (adopted) {
-    const { keeps } = await dumpEntry(ctx, dump);
-    // Taken only where the host answered for its newest dump and the copy is built from it and needs nothing more.
-    const current = keeps?.needs === 'nothing' && keeps.newestChecked === 'answered' && keeps.built?.dumpDate === keeps.newestDumpDate;
-    if (!current) {
-      ctx.note(`build ${buildId} of ${dump}, which the build took rather than queued, did not leave the copy built from the host's newest dump; the build queued its own`);
+    if (!keptAsAsked(await dumpEntry(ctx, dump), from)) {
+      const asked = from === 'local' ? 'the copy on disk' : "the host's newest dump";
+      ctx.note(`build ${buildId} of ${dump}, which the build took rather than queued, did not leave the copy built from ${asked}; the build queued its own`);
       ctx.saveStep(key, null);
       return keepDump(ctx, dump, key, { adopt: false });
     }
@@ -132,13 +239,14 @@ export async function keepDump(ctx, dump, key, { adopt = true } = {}) {
   return kept;
 }
 
-/** The dump builds, in `DUMP_ORDER`. */
+/** The dump builds, in `DUMP_ORDER`, from the host's newest dumps or the copies on disk (`BUILD_DUMPS_FROM`). */
 export async function dumps(ctx) {
+  await holdSchedules(ctx);
   const kept = [];
   for (const [index, { dump, why }] of DUMP_ORDER.entries()) {
     ctx.log(`  ${dump}: ${why}`);
     const build = await keepDump(ctx, dump, `${index + 1}:${dump}`);
-    kept.push(`${dump} ${build.dumpDate ?? ''}`.trim());
+    kept.push(`${dump} ${build.dumpDate ?? ''}${build.status === 'in-place' ? ' (the copy in place)' : ''}`.trim());
   }
   const unbuilt = (await ctx.api.call('dumps')).dumps.filter((entry) => entry.keeps && !entry.keeps.built).map((entry) => entry.keeps.title);
   if (unbuilt.length) ctx.note(`not built, since no run reads them: ${unbuilt.join(', ')}`);
@@ -427,11 +535,13 @@ async function repairPictures(ctx, source) {
  * What the runs leave to do: the OpenStreetMap layer cut again, now that the
  * catalogue holds the items it keeps whole, which draws each bridge's and
  * street's line and each site's and square's outline and places them again
- * (`docs/tech/dumps.md` § The OpenStreetMap layer); then *Fix pictures* for
+ * (`docs/tech/dumps.md` § The OpenStreetMap layer), from the current planet
+ * as it stands under `BUILD_DUMPS_FROM=local`; then *Fix pictures* for
  * each source that repairs them. The steps a run takes itself once its items
  * are written (`afterRun.ts`) ran with it.
  */
 export async function afterRun(ctx) {
+  await holdSchedules(ctx);
   // A cut already under way read the catalogue before the runs wrote it, so this one is the build's own.
   const layer = await keepDump(ctx, 'osm-planet', 'layer', { adopt: false });
   // A placement the cut could not finish is left by the worker to its next build and said in the outcome (layerBuild.ts).
