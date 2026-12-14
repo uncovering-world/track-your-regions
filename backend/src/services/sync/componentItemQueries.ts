@@ -89,13 +89,22 @@ export interface ItemContent {
   description: string | null;
   /** The item's English Wikipedia article (#1963), or null where it has none. */
   article: string | null;
+  /** The item's English label, else its label for every language, for a curator to see which item it is. */
+  label: string | null;
+  /** The item's coordinate (P625, the first not deprecated), for a curator to see how far it is from the part. */
+  point: { lon: number; lat: number } | null;
 }
+
+type Entity = NonNullable<EntityContents['entities']>[string];
 
 interface EntityContents {
   entities?: Record<string, {
+    labels?: Record<string, { value: string }>;
     descriptions?: Record<string, { value: string }>;
     sitelinks?: Record<string, { title?: string }>;
     claims?: Record<string, Array<{ rank?: string; mainsnak?: { datavalue?: { value?: unknown } } }>>;
+    /** Set on an id Wikidata does not have, which it answers as an empty entry rather than none. */
+    missing?: unknown;
   }>;
 }
 
@@ -111,9 +120,31 @@ export function commonsFilePath(name: string): string {
   return `http://commons.wikimedia.org/wiki/Special:FilePath/${encoded}`;
 }
 
+/** What one item gives a part, as `wbgetentities` states it. */
+function contentOf(entity: Entity): ItemContent {
+  const pictures = (entity.claims?.P18 ?? [])
+    .filter(claim => claim.rank !== 'deprecated')
+    .map(claim => claim.mainsnak?.datavalue?.value)
+    .filter((value): value is string => typeof value === 'string' && value !== '')
+    .map(commonsFilePath)
+    .sort();
+  const title = entity.sitelinks?.enwiki?.title;
+  const at = (entity.claims?.P625 ?? [])
+    .filter(claim => claim.rank !== 'deprecated')
+    .map(claim => claim.mainsnak?.datavalue?.value as { latitude?: unknown; longitude?: unknown } | undefined)
+    .find(value => typeof value?.latitude === 'number' && typeof value?.longitude === 'number');
+  return {
+    image: pictures[0] ?? null,
+    description: entity.descriptions?.en?.value ?? null,
+    article: typeof title === 'string' && title !== '' ? articleUrl(title) : null,
+    label: entity.labels?.en?.value ?? entity.labels?.mul?.value ?? null,
+    point: at ? { lon: at.longitude as number, lat: at.latitude as number } : null,
+  };
+}
+
 /**
- * The picture and the English description of each item, read when a curator
- * confirms a candidate: the run's index knows only the items that carry a
+ * The picture, the English description, the label and the coordinate of each
+ * item, read when a curator confirms a candidate or names a part's item: the run's index knows only the items that carry a
  * World Heritage reference the reader matched, and a candidate is read here
  * whatever it carries. One
  * picture per item, the first by its address (ADR-0085's rule), from the
@@ -128,7 +159,7 @@ export async function contentsOf(items: readonly string[], hooks: QueryHooks): P
     const ids = items.slice(i, i + ENTITY_BATCH);
     const answer = await askWikipediaOnce(
       {
-        action: 'wbgetentities', ids: ids.join('|'), props: 'claims|descriptions|sitelinks', languages: 'en', sitefilter: 'enwiki',
+        action: 'wbgetentities', ids: ids.join('|'), props: 'claims|descriptions|labels|sitelinks', languages: 'en|mul', sitefilter: 'enwiki',
         format: 'json', formatversion: '2',
       },
       {
@@ -140,18 +171,8 @@ export async function contentsOf(items: readonly string[], hooks: QueryHooks): P
     ) as unknown as EntityContents;
     hooks.onQuery?.();
     for (const [item, entity] of Object.entries(answer.entities ?? {})) {
-      const pictures = (entity.claims?.P18 ?? [])
-        .filter(claim => claim.rank !== 'deprecated')
-        .map(claim => claim.mainsnak?.datavalue?.value)
-        .filter((value): value is string => typeof value === 'string' && value !== '')
-        .map(commonsFilePath)
-        .sort();
-      const title = entity.sitelinks?.enwiki?.title;
-      contents.set(item, {
-        image: pictures[0] ?? null,
-        description: entity.descriptions?.en?.value ?? null,
-        article: typeof title === 'string' && title !== '' ? articleUrl(title) : null,
-      });
+      // An id Wikidata does not have comes back marked missing, not left out.
+      if (entity.missing === undefined) contents.set(item, contentOf(entity));
     }
   }
   return contents;

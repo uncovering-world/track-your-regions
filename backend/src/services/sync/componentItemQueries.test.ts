@@ -14,10 +14,11 @@ const { askWikipediaOnce } = await import('./wikipediaCategories.js');
 const hooks = () => ({ budget: new WaitBudget(1000) });
 
 describe('contentsOf', () => {
-  it("reads each confirmed item's first picture by its address, its English description and article, skipping a deprecated statement", async () => {
+  it("reads each confirmed item's first picture by its address, its English description, article, label and coordinate, skipping a deprecated statement", async () => {
     vi.mocked(askWikipediaOnce).mockResolvedValue({
       entities: {
         Q98501: {
+          labels: { mul: { value: 'Castra of Bologa' } },
           descriptions: { en: { value: 'Roman fort in Cluj County, Romania' } },
           sitelinks: { enwiki: { title: "Castra of Bologa (Cluj)" } },
           claims: {
@@ -26,16 +27,22 @@ describe('contentsOf', () => {
               { rank: 'deprecated', mainsnak: { datavalue: { value: 'A wrong file.jpg' } } },
               { rank: 'normal', mainsnak: { datavalue: { value: 'Castrul roman (Bologa) 1.jpg' } } },
             ],
+            P625: [
+              { rank: 'deprecated', mainsnak: { datavalue: { value: { latitude: 1, longitude: 2 } } } },
+              { rank: 'normal', mainsnak: { datavalue: { value: { latitude: 46.9, longitude: 23.0 } } } },
+            ],
           },
         },
         Q98502: { claims: {} },
+        // An id Wikidata does not have comes back as an entry marked missing, not as none.
+        Q98503: { id: 'Q98503', missing: '' },
       },
     } as never);
 
-    const contents = await contentsOf(['Q98501', 'Q98502'], hooks());
+    const contents = await contentsOf(['Q98501', 'Q98502', 'Q98503'], hooks());
 
     expect(vi.mocked(askWikipediaOnce).mock.calls[0][0]).toMatchObject({
-      action: 'wbgetentities', ids: 'Q98501|Q98502', props: 'claims|descriptions|sitelinks', languages: 'en', sitefilter: 'enwiki',
+      action: 'wbgetentities', ids: 'Q98501|Q98502|Q98503', props: 'claims|descriptions|labels|sitelinks', languages: 'en|mul', sitefilter: 'enwiki',
     });
     // The query service's spelling of a file: a space as %20, a parenthesis as %28,
     // so the picture is the same address the run stores for the same file.
@@ -44,8 +51,11 @@ describe('contentsOf', () => {
       description: 'Roman fort in Cluj County, Romania',
       // The title as an article address, parentheses kept as MediaWiki writes them.
       article: 'https://en.wikipedia.org/wiki/Castra_of_Bologa_(Cluj)',
+      label: 'Castra of Bologa',
+      point: { lon: 23.0, lat: 46.9 },
     });
-    expect(contents.get('Q98502')).toEqual({ image: null, description: null, article: null });
+    expect(contents.get('Q98502')).toEqual({ image: null, description: null, article: null, label: null, point: null });
+    expect(contents.has('Q98503')).toBe(false);
   });
 });
 
