@@ -306,8 +306,11 @@ the Town Hall's multipolygon and the Roland's way. What the check names is a
 relation of lines and points only, as the Old Town of Galle's two ways or
 Vieux-Québec's walls drawn as 36 ways: a mapper's to draw, not a rule's to
 read. It named 180 sites on the development layer on 2026-12-02 and 49 on
-2026-12-13, before the members were kept whole; of those 49, 8 have no area
-member when read against OpenStreetMap.
+2026-12-13, before the members were kept whole, and 8 on 2026-12-14 (layer
+build 105): Tyre, the Statue of Liberty, Kulangsu, Stevns Klint, Meknès,
+Vieux-Québec, Bat and Galle. Like the outline, it leaves out only a site the
+list gives components to: a part by a Wikidata statement does not make a site
+serial (ADR-0242 decision 1).
 
 `part-outline-held` (`outlineAssertions.ts`) is a number to watch as well: the
 parts of serial World Heritage sites that hold no outline because the area that
