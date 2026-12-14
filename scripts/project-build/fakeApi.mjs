@@ -3,15 +3,15 @@
  * handlers, and the context a stage reads its target, steps and notes from.
  */
 
-/** An admin API answering each operation from `handlers`, recording every call as `name params body`. */
+/** An admin API answering each operation from `handlers`, recording every call as `name params body query`. */
 export function fakeApi(handlers) {
   const calls = [];
   return {
     calls,
-    async call(name, { params, body } = {}) {
-      calls.push([name, params, body]);
+    async call(name, { params, body, query } = {}) {
+      calls.push([name, params, body, query]);
       if (!handlers[name]) throw new Error(`no handler for ${name}`);
-      return handlers[name]({ params, body });
+      return handlers[name]({ params, body, query });
     },
   };
 }

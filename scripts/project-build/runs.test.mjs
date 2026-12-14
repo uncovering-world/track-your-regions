@@ -570,7 +570,7 @@ describe('readers', () => {
       setReader: () => ({}),
     });
     expect(await readers(ctxOf(api))).toBe('switched to the subset of 2026-11-23: Art Museums');
-    expect(api.calls.filter(([name]) => name === 'setReader')).toEqual([['setReader', { sourceId: 2 }, { reader: 'subset' }]]);
+    expect(api.calls.filter(([name]) => name === 'setReader')).toEqual([['setReader', { sourceId: 2 }, { reader: 'subset' }, undefined]]);
   });
 });
 
@@ -677,6 +677,19 @@ describe('gadm', () => {
 });
 
 describe('geometry', () => {
+  it('asks for every region of the view, unsnapped', async () => {
+    const api = fakeApi({
+      importStatus: () => ({ importedWorldViews: [{ id: 9, sourceType: 'base_layer' }] }),
+      computeGeometries: () => ({ started: true }),
+      computationStatus: () => ({ running: false, status: 'Complete' }),
+      geometryStatus: () => ({ total: 40, withGeom: 40 }),
+    });
+    await geometry(ctxOf(api));
+    expect(api.calls.find(([name]) => name === 'computeGeometries')).toEqual(
+      ['computeGeometries', { worldViewId: 9 }, undefined, { skipSnapping: 'true', force: 'true' }],
+    );
+  });
+
   it('fails naming the regions the computation left without a geometry', async () => {
     const api = fakeApi({
       importStatus: () => ({ importedWorldViews: [{ id: 12, sourceType: 'base_layer' }, { id: 9, sourceType: 'base_layer' }] }),
@@ -685,6 +698,35 @@ describe('geometry', () => {
       geometryStatus: () => ({ total: 40, withGeom: 38 }),
     });
     await expect(geometry(ctxOf(api))).rejects.toThrow(/2 of 40 regions of world view 9 have no geometry/);
+  });
+
+  it("waits for a computation already running to end, then starts its own, never taking the other's end for its own", async () => {
+    const api = fakeApi({
+      importStatus: () => ({ importedWorldViews: [{ id: 9, sourceType: 'base_layer' }] }),
+      computeGeometries: sequence(() => { throw new ApiError(409, 'Computation already in progress'); }, () => ({ started: true })),
+      computationStatus: sequence(
+        () => ({ running: true, progress: 3, total: 40, status: 'Computing' }),
+        () => ({ running: false, status: 'Cancelled' }),
+        () => ({ running: true, progress: 0, total: 40, status: 'Queued' }),
+        () => ({ running: false, status: 'Complete', computed: 40, skipped: 0, errors: 0 }),
+      ),
+      geometryStatus: () => ({ total: 40, withGeom: 40 }),
+    });
+    expect(await geometry(ctxOf(api))).toBe('world view 9: 40 of 40 regions with geometry');
+    expect(api.calls.filter(([name]) => name !== 'importStatus').map(([name]) => name)).toEqual([
+      'computeGeometries', 'computationStatus', 'computationStatus',
+      'computeGeometries', 'computationStatus', 'computationStatus', 'geometryStatus',
+    ]);
+  });
+
+  it('fails on a region whose computation failed, though every region still holds a geometry', async () => {
+    const api = fakeApi({
+      importStatus: () => ({ importedWorldViews: [{ id: 9, sourceType: 'base_layer' }] }),
+      computeGeometries: () => ({ started: true }),
+      computationStatus: () => ({ running: false, status: 'Complete', computed: 38, skipped: 0, errors: 2 }),
+      geometryStatus: () => ({ total: 40, withGeom: 40 }),
+    });
+    await expect(geometry(ctxOf(api))).rejects.toThrow(/failed on 2 regions/);
   });
 
   it("reads no earlier computation's end when nothing is left to compute, only what the regions hold", async () => {
