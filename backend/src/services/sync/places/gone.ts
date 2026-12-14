@@ -362,11 +362,14 @@ function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = eventQualifierOf(row.eventQualifier?.value);
   const time = liveTimeOf(row.eventAt, row.eventAtPrecision);
   if (!qualifier || !time || !row.datedEvent?.value || !row.eventStatement?.value || row.eventPart?.value) return;
-  const event = eventWordOf(extractQid(row.datedEvent.value), row.eventClass?.value ? [extractQid(row.eventClass.value)] : []);
-  if (!event) return;
   const statement = statementIdOf(row.eventStatement.value);
   // The precision is part of what a date is: 1950 and 1 January 1950 are bound as one timestamp.
   const key = `${statement} ${qualifier} ${row.eventAt?.value ?? ''} ${row.eventAtPrecision?.value ?? ''}`;
+  // Each of an event item's classes comes on a row of its own: the word is read from all the rows seen so far.
+  const seen = facts.datedEvents.get(key)?.event;
+  const classes = [...(seen ? [seen] : []), ...(row.eventClass?.value ? [extractQid(row.eventClass.value)] : [])];
+  const event = eventWordOf(extractQid(row.datedEvent.value), classes);
+  if (!event) return;
   // A date read here is never Julian, as for a dated statement.
   facts.datedEvents.set(key, {
     event, qualifier, time, julian: false, statement,
