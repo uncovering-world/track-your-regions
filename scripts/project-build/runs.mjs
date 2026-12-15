@@ -473,24 +473,47 @@ export async function syncs(ctx) {
 }
 
 /**
- * Start a picture repair of `source`. A repair already going is taken; a run
- * that holds the source (the start answers 409 for either) is let finish
- * first, since it repairs nothing.
+ * The jobs a source's card starts beside its runs, which the stage after the
+ * runs starts in turn: each reports through the source's status under its
+ * `kind` and writes no log. `takes` says whether one already going when the
+ * stage asks for its own is taken for it: a picture repair is the same
+ * whoever started it, while a component-items search may have been asked for
+ * one site (#1429), which its status does not say.
  */
-async function startRepair(ctx, source) {
+const PICTURES = {
+  start: 'fixImages', kind: 'repair', key: 'pictures', label: 'pictures', what: 'picture repair', doing: 'repairing its pictures', takes: true,
+};
+const COMPONENT_ITEMS = {
+  start: 'findComponentItems', kind: 'components', key: 'components', label: 'component items',
+  what: 'component-items search', doing: "searching for its components' items", takes: false,
+};
+
+/**
+ * Start `job` for `source`. The start answers 409 while anything holds the
+ * source: a job of its kind going is taken where the job `takes` one, and
+ * anything else (a run, the other job, a search the build cannot read the
+ * scope of) is let finish first and the job started after it.
+ */
+async function startBeside(ctx, source, job) {
   for (let tries = 0; ; tries++) {
     try {
-      await ctx.api.call('fixImages', { params: { sourceId: source.id } });
+      await ctx.api.call(job.start, { params: { sourceId: source.id } });
       return;
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 409 || tries >= 2) throw error;
     }
     const status = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
-    if (status.running && status.kind === 'repair') {
-      ctx.note(`a picture repair of ${source.name} was already running; the build waited for it`);
+    const same = status.running && status.kind === job.kind;
+    if (same && job.takes) {
+      ctx.note(`a ${job.what} of ${source.name} was already running; the build waited for it`);
       return;
     }
-    ctx.note(`a ${status.kind ?? 'run'} of ${source.name} held the source; the build let it finish before repairing its pictures`);
+    if (same) {
+      ctx.note(`a ${job.what} of ${source.name} was already running, for every site or for one, which its status does not say; `
+        + 'the build let it finish and started its own');
+    } else {
+      ctx.note(`a ${status.kind ?? 'run'} of ${source.name} held the source; the build let it finish before ${job.doing}`);
+    }
     await waitUntil(ctx, `${source.name}'s ${status.kind ?? 'run'}`, async () => {
       const now = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
       return now.running ? { progress: progressOf(now) } : { done: true };
@@ -499,46 +522,57 @@ async function startRepair(ctx, source) {
 }
 
 /**
- * A picture repair of one source (ADR-0043), started and waited for on the
- * source's status. A repair writes no log, so one whose end the status no
- * longer holds (a restart cut it, or its figures were released while the build
- * was away) is started again rather than taken for done.
+ * `job` for one source, started and waited for on the source's status;
+ * answers how it ended and the closing sentence its status gave. A job writes
+ * no log, so one whose end the status no longer holds (a restart cut it, or
+ * its figures were released while the build was away) is started again
+ * rather than taken for done.
  */
-async function repairPictures(ctx, source) {
-  const key = `pictures:${source.id}`;
+async function runBeside(ctx, source, job) {
+  const key = `${job.key}:${source.id}`;
   const saved = ctx.step(key);
-  if (saved?.ended && !['failed', 'cancelled'].includes(saved.ended)) return saved.ended;
+  if (saved?.ended && !['failed', 'cancelled'].includes(saved.ended)) return saved;
   let resumed = Boolean(saved?.started && !saved.ended);
   for (let attempt = 0; attempt < 3; attempt++) {
     if (!resumed) {
-      await startRepair(ctx, source);
+      await startBeside(ctx, source, job);
       ctx.saveStep(key, { started: true });
     }
     resumed = false;
-    const ended = await waitUntil(ctx, `${source.name} pictures`, async () => {
+    const end = await waitUntil(ctx, `${source.name} ${job.label}`, async () => {
       const status = await ctx.api.call('syncStatus', { params: { sourceId: source.id } });
       if (status.running) return { progress: status.statusMessage ?? status.status };
-      return { done: status.kind === 'repair' ? endOf(status) : null };
+      return { done: status.kind === job.kind ? { ended: endOf(status), sentence: status.statusMessage ?? null } : null };
     }, { everyMs: 5000, reportEveryMs: 60 * 1000 });
-    if (ended === null) {
-      ctx.note(`the picture repair of ${source.name} left no end to read: it is started again`);
+    if (end === null) {
+      ctx.note(`the ${job.what} of ${source.name} left no end to read: it is started again`);
       continue;
     }
-    ctx.saveStep(key, { started: true, ended });
-    if (['failed', 'cancelled'].includes(ended)) throw new Error(`The picture repair of ${source.name} ended ${ended}.`);
-    return ended;
+    const record = { started: true, ...end };
+    ctx.saveStep(key, record);
+    if (['failed', 'cancelled'].includes(end.ended)) {
+      const why = end.sentence ? `: ${end.sentence}` : '.';
+      throw new Error(`The ${job.what} of ${source.name} ended ${end.ended}${why}`);
+    }
+    return record;
   }
-  throw new Error(`No end of a picture repair of ${source.name} could be read in three attempts.`);
+  throw new Error(`No end of a ${job.what} of ${source.name} could be read in three attempts.`);
 }
 
 /**
- * What the runs leave to do: the OpenStreetMap layer cut again, now that the
- * catalogue holds the items it keeps whole, which draws each bridge's and
- * street's line and each site's and square's outline and places them again
- * (`docs/tech/dumps.md` § The OpenStreetMap layer), from the current planet
- * as it stands under `BUILD_DUMPS_FROM=local`; then *Fix pictures* for
- * each source that repairs them. The steps a run takes itself once its items
- * are written (`afterRun.ts`) ran with it.
+ * What the runs leave to do. First the OpenStreetMap layer cut again, now
+ * that the catalogue holds the items it keeps whole, which draws each
+ * bridge's and street's line and each site's and square's outline and places
+ * them again (`docs/tech/dumps.md` § The OpenStreetMap layer), from the
+ * current planet as it stands under `BUILD_DUMPS_FROM=local`. Then *Find
+ * component items* for each source that searches them (#1272), right after
+ * the cut, since it ends with the hints of where a roughly placed component
+ * may stand (`pointHints.ts`), two of whose three sources read the layer the
+ * cut just wrote; the run's own step (`afterRun.ts`) searches only what the
+ * run created and writes no hint. It costs about eight minutes and three
+ * hundred requests to Wikidata's API. Then *Fix pictures* for each source
+ * that repairs them, which reads neither the layer nor what the search
+ * writes. The steps a run takes itself once its items are written ran with it.
  */
 export async function afterRun(ctx) {
   await holdSchedules(ctx);
@@ -548,9 +582,18 @@ export async function afterRun(ctx) {
   if (layer.outcome && /not placed again|were not read from this layer/.test(layer.outcome)) {
     ctx.note(`the layer's build ${layer.buildId} left part of its work to the next one: ${layer.outcome}`);
   }
-  const repaired = [];
-  for (const source of (await ctx.api.call('sources')).filter((item) => item.repairsPictures)) {
-    repaired.push(`${source.name} ${await repairPictures(ctx, source)}`);
+  const sources = await ctx.api.call('sources');
+  const searched = [];
+  for (const source of sources.filter((item) => item.findsComponentItems)) {
+    const { ended, sentence } = await runBeside(ctx, source, COMPONENT_ITEMS);
+    const found = sentence ? ` (${sentence})` : '';
+    searched.push(`${source.name} ${ended}${found}`);
   }
-  return `OpenStreetMap layer cut again (build ${layer.buildId}, ${layer.dumpDate ?? 'current'}); pictures: ${repaired.join(', ') || 'no source repairs them'}`;
+  const repaired = [];
+  for (const source of sources.filter((item) => item.repairsPictures)) {
+    repaired.push(`${source.name} ${(await runBeside(ctx, source, PICTURES)).ended}`);
+  }
+  return `OpenStreetMap layer cut again (build ${layer.buildId}, ${layer.dumpDate ?? 'current'}); `
+    + `component items: ${searched.join(', ') || 'no source searches them'}; `
+    + `pictures: ${repaired.join(', ') || 'no source repairs them'}`;
 }

@@ -29,7 +29,7 @@ export const STAGES = [
   { name: 'dumps', says: 'the copies the runs read, built from their dumps in the order each needs' },
   { name: 'readers', says: 'every source whose questions the local Wikidata subset answers, switched to read it' },
   { name: 'syncs', says: 'every source run: World Heritage first, then the pass of the place kinds and the museums' },
-  { name: 'after-run', says: "the OpenStreetMap layer cut again for the catalogue's items, and the pictures repaired" },
+  { name: 'after-run', says: "the OpenStreetMap layer cut again for the catalogue's items, the components' items searched, and the pictures repaired" },
 ];
 
 const NAMES = STAGES.map((stage) => stage.name);
