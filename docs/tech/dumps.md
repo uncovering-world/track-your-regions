@@ -1698,6 +1698,14 @@ or bzip2 through `/usr/bin/bzip2`, as the reader reads it. The same copy always 
 only when the manifest changes and `cutDump.ts` is run again on the copies in
 `DUMPS_DIR`.
 
+The OpenStreetMap layer's cut is the one `cutDump.ts` does not make: a planet is
+PBF, which has no lines, so it is cut with `osmium getid -r` on the current
+planet, which keeps the objects named and every node and member they are drawn
+from. Its spec runs the real osmium and osm2pgsql through the flex style, which
+the test stack's backend carries because it is built on the dump worker's base
+(`BASE=node-osm` in `docker-compose.test.yml`), and asks the host nothing, since
+the planet is taken as it is kept (`asKept`).
+
 | Builder | Cut | Named places |
 |---|---|---|
 | The items Wikivoyage uses (`buildUsage`) | English and German Wikivoyage's `wbc_entity_usage` and `page` of 2026-12-01; Spanish Wikivoyage's two tables, with no row, for every other edition | the Roman Baths, used by English and German Wikivoyage's Bath, and the Arles Amphitheatre, used by English Wikivoyage's Arles and by no German article |
@@ -1705,6 +1713,7 @@ only when the manifest changes and `cutDump.ts` is run again on the copies in
 | Wikipedia's redirects (`buildRedirects`) | English and German Wikipedia's `redirect` and `page` of 2026-12-01, the editions a year of readership counts | Wanderer above the Sea of Fog, with nine English redirects (*Wanderer above the Sea of Fog*, one capital apart, among them) and two German |
 | Readership (`buildReadership`) | Wikimedia's user page views of November 2026: the lines of the English and German articles of the Wikidata cut's four places, and of six redirects to them; the eleven months before stand recorded as kept | Cologne Cathedral, 46,614 English views that month, 51 of them through *Kölner Dom* and 58 through *Cologne cathedral*; the German articles of Arles and Aleppo, under the daily floor, keep their month and no daily series |
 | Wikidata's item redirects (`buildWikidataRedirects`) | Wikidata's `redirect` and `page` of 2026-12-01: the redirects to the four places of the Wikidata cut, and their pages | five items merged into the four: two into the Roman Baths, one each into Cologne Cathedral, the Ancient City of Aleppo and the Arles Amphitheatre, each kept with the item it now points to |
+| The OpenStreetMap layer (`updateLayer`, kept as it stands) | The current planet as kept on 2026-12-13, cut with `osmium getid -r` to five objects and every node and member they are drawn from | the four places named by the catalogue's links: Cologne Cathedral a polygon of 7,969 m², with the nodes on its outline the selection keeps: its two portals, a plaque and three unnamed nodes, the Arles Amphitheatre a polygon, the Roman Baths a point and the King's and Queen's Baths a polygon, and the Ancient City of Aleppo a point |
 
 A cut checks the builder's code on the format as it was cut. Whether a source
 has changed its format since is not what a cut can tell: the check at intake

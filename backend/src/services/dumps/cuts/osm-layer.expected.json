@@ -1,0 +1,16 @@
+{
+  "objects": [
+    { "osm_type": "N", "osm_id": "28121883", "wikidata": null, "name": null, "shape": "POINT", "lon": 6.9571, "lat": 50.9413, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "1075334426", "wikidata": null, "name": "Michaelsportal", "shape": "POINT", "lon": 6.9582, "lat": 50.9417, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "1075334438", "wikidata": null, "name": "Gereonsportal", "shape": "POINT", "lon": 6.9582, "lat": 50.941, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "1094776249", "wikidata": null, "name": "Gedenktafel für den XX. Weltjugendtag", "shape": "POINT", "lon": 6.9577, "lat": 50.9411, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "12496968180", "wikidata": null, "name": null, "shape": "POINT", "lon": 6.9584, "lat": 50.9417, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "12496968181", "wikidata": null, "name": null, "shape": "POINT", "lon": 6.958, "lat": 50.9417, "area_m2": 0 },
+    { "osm_type": "N", "osm_id": "13342469527", "wikidata": "Q4115349", "name": "مدينة حلب القديمة", "shape": "POINT", "lon": 37.1636, "lat": 36.1995, "area_m2": 0 },
+    { "osm_type": "R", "osm_id": "2617911", "wikidata": "Q2540426", "name": "The Roman Baths", "shape": "POINT", "lon": -2.3595, "lat": 51.3812, "area_m2": 0 },
+    { "osm_type": "R", "osm_id": "3371341", "wikidata": "Q181189", "name": "Arènes d'Arles", "shape": "POLYGON", "lon": 4.6314, "lat": 43.6778, "area_m2": 9536 },
+    { "osm_type": "W", "osm_id": "4532022", "wikidata": "Q4176", "name": "Kölner Dom", "shape": "POLYGON", "lon": 6.9581, "lat": 50.9413, "area_m2": 7969 },
+    { "osm_type": "W", "osm_id": "500279537", "wikidata": "Q2540426", "name": "The Roman Baths", "shape": "POLYGON", "lon": -2.3597, "lat": 51.381, "area_m2": 2411 }
+  ],
+  "notes": []
+}
