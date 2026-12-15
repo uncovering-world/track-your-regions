@@ -54,6 +54,7 @@ import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
+import { PastSitesLine } from '../shared/PastSitesLine';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
@@ -302,6 +303,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
         <OpeningMarksLine closure={details?.closure} season={details?.season} />
         <DatesLine details={details} />
+        <PastSitesLine details={details} />
         {/* Who made it, in what role (#2651). */}
         <MakersList details={details} />
 

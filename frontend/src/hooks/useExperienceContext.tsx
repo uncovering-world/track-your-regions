@@ -157,6 +157,21 @@ interface ExperienceProviderProps {
   children: ReactNode;
 }
 
+/**
+ * The region's list, today's or as of `year`: the one query the list reads and
+ * a card asks ahead of a year it offers (`useSeeInYear`), so the two share it.
+ */
+export function regionListQuery(regionId: number | null, year: number | null) {
+  return {
+    queryKey: queryKeys.experiences.byRegion(regionId, year),
+    queryFn: () => (year === null
+      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT })
+      : fetchPastRegionList(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT }, year)),
+    enabled: !!regionId,
+    staleTime: 300000, // 5 minutes
+  };
+}
+
 export function ExperienceProvider({ regionId, isExploring, children }: ExperienceProviderProps) {
   const { address, go } = useAppAddress();
   // The open card is what the address names — and only while this provider is
@@ -196,14 +211,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // today's, or as of the year the traveller set (#2653), whose sections add
   // what was not yet listed.
   const listYear = usePastYear();
-  const { data, isLoading } = useQuery({
-    queryKey: queryKeys.experiences.byRegion(regionId, listYear),
-    queryFn: () => (listYear === null
-      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT })
-      : fetchPastRegionList(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT }, listYear)),
-    enabled: !!regionId,
-    staleTime: 300000, // 5 minutes
-  });
+  const { data, isLoading } = useQuery(regionListQuery(regionId, listYear));
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
   const experiences = useMemo(() => data?.experiences || [], [data?.experiences]);

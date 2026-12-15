@@ -32,13 +32,13 @@ function dateWords(date: EndDate): string {
 }
 
 /** When something happened, with its preposition: "in 1966", "on 8 March 1966", "around 1505". */
-function whenWords(date: EndDate): string {
+export function whenWords(date: EndDate): string {
   if (date.circa) return `around ${dateWords(date)}`;
   return date.day !== null && date.span === null ? `on ${dateWords(date)}` : `in ${dateWords(date)}`;
 }
 
 /** Up to when something held: "until 1505", "until around 7000 BC". */
-function untilWords(date: EndDate): string {
+export function untilWords(date: EndDate): string {
   return date.circa ? `until around ${dateWords(date)}` : `until ${dateWords(date)}`;
 }
 

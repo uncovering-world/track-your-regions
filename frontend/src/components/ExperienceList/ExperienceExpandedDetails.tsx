@@ -42,6 +42,8 @@ import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
+import { PastSitesLine, seenYears } from '../shared/PastSitesLine';
+import { useSeeInYear } from './useSeeInYear';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
@@ -154,6 +156,7 @@ function ExperienceExpandedDetailsComponent({
   // why the definitions live in one place (`experienceCardQueries`). By the time
   // this renders they are in cache; issuing them here is what starts them.
   const { data: details } = useQuery(experienceDetailsQuery(experience.id));
+  const seeInYear = useSeeInYear(experience.id, seenYears(details));
   const description = descriptionBeyondSubtitle(experience);
   const { data: contentsData } = useQuery(experienceContentsQuery(experience.id));
   // The third, for a site (#894) or a place a curator linked finds to (#2242):
@@ -383,6 +386,7 @@ function ExperienceExpandedDetailsComponent({
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
       <OpeningMarksLine closure={details?.closure} season={details?.season} />
       <DatesLine details={details} />
+      <PastSitesLine details={details} onSeeIn={seeInYear.seeIn} canSeeIn={seeInYear.canSeeIn} />
       {/* Who made it, in what role (#2651). */}
       <MakersList details={details} />
       {/* A work cast more than once says where it stands, to every reader (ADR-0232 decision 4). */}
