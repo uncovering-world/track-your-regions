@@ -9826,7 +9826,10 @@ the place is asked of Jev, and paid for, only while it arrives (`suggestKind`).
 **An arrival's card is a table of what it was read as** (#2185, #2703). Under the card's head
 (`CardHead`: the picture with its © badge, the name, and the first two sentences of its English
 Wikipedia article as one clipped line, whole on hover, credited under it "Text: Wikipedia · CC BY-SA
-4.0" (`useArticleLead`, #2187), or the source's description where no sentence was read; the article is
+4.0" (`useArticleLead`, #2187), or the source's description where no sentence was read, labelled
+"Wikidata's description" where it is the item's Wikidata description a run wrote and no curator's line
+(`object_description_wikidata`: a subtitle the place's `curated_fields` does not claim), so "river in
+Turkey" under Aegospotami does not read as the catalogue's own word; the article is
 the *Wikipedia* entry of the links row, and every review card's head reads it, not only an arrival's) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
 `ReadFold` unfolded): *Kind*, the kind and type, read from the Wikidata item's *instance of*; *Why it
 is in*, the door's reason in words, else the first world test it passed with no figure ("Known
