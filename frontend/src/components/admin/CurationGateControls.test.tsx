@@ -166,7 +166,7 @@ describe('CurationGateControls', () => {
     // own wording for both halves, so a guard added to only one of the two would pass a
     // test that named just the gated spelling. This is the property `gateConsequence`'s
     // fallback exists for.
-    const copy = screen.getByText(/reaches readers as soon as a run writes it/);
+    const copy = screen.getByText(/reach readers at once, but a place let in for a widely read work waits for a curator/);
     // No number, and no count-dependent wording from this branch…
     expect(copy.textContent).not.toMatch(/\d/);
     expect(copy.textContent).not.toContain('What is already waiting to be published stays waiting');
@@ -306,7 +306,7 @@ describe('CurationGateControls', () => {
     renderControls(source({ requires_curation: false }));
 
     expect(screen.queryByText(/stays waiting/)).not.toBeInTheDocument();
-    expect(screen.getByText(/reaches readers as soon as a run writes it/)).toBeInTheDocument();
+    expect(screen.getByText(/reach readers at once, but a place let in for a widely read work waits for a curator/)).toBeInTheDocument();
   });
 
   it('agrees with the count when exactly one change is held', () => {
