@@ -15,7 +15,6 @@ import { repoFile } from '../../../testSupport/repoFile.js';
 import { SQL_WHITESPACE_ALTERNATION, tidyLabelSql } from '../../../services/sync/labelFold.js';
 import { hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
 import { objectAssertions } from './objectAssertions.js';
-import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js';
 
 const byId = (id: string) => {
   const assertion = objectAssertions.find(a => a.id === id);
@@ -323,23 +322,5 @@ describe('an archaeology site that is already a World Heritage row', () => {
     expect(assertion.describe({
       experience_name: 'Troy', world_heritage_name: 'Archaeological Site of Troy', metres: 12,
     })).toBe('Troy sits 12 m from the World Heritage row "Archaeological Site of Troy"');
-  });
-});
-
-describe('near places with similar names nobody has answered', () => {
-  const assertion = byId('near-places-with-similar-names-unanswered');
-
-  it("reads the pass's own rows, the open ones", () => {
-    // Composed, not spelled: the check and the review queue count one set of
-    // proposals, and an answered pair leaves both.
-    expect(assertion.sql).toContain(PROPOSAL_ROWS_SQL);
-    expect(collapse(assertion.sql)).toContain('WHERE p.answer IS NULL');
-  });
-
-  it('says both places with their kinds, the metres between them and how alike the names are', () => {
-    expect(assertion.describe({
-      a_name: 'Durham Castle and Cathedral', a_kinds: ['World Heritage Sites'],
-      b_name: 'Durham Cathedral', b_kinds: ['Places of worship'], distance_m: 139, name_similarity: 0.6486,
-    })).toBe('Durham Castle and Cathedral (World Heritage Sites) and Durham Cathedral (Places of worship): 139 m apart, names alike at 65 %');
   });
 });

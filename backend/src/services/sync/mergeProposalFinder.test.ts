@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { BASE_REACH_M, EXACT_DISTANCE_M, MIN_SIMILARITY, PROPOSAL_ROWS_SQL, WIDEST_REACH_M, candidatePairsSql, foldedNamesSql, reachSql, GENERIC_NAME_WORDS, MIN_WORD_LENGTH, pairingSentence } from './mergeProposalFinder.js';
+import { BASE_REACH_M, EXACT_DISTANCE_M, MIN_SIMILARITY, WIDEST_REACH_M, candidatePairsSql, foldedNamesSql, reachSql, GENERIC_NAME_WORDS, MIN_WORD_LENGTH, pairingSentence } from './mergeProposalFinder.js';
 
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
@@ -128,15 +128,6 @@ describe('a place\'s folded names', () => {
 
   it('leave out a missing or blank name rather than matching on it', () => {
     expect(sql).toContain("named.n IS NOT NULL AND btrim(named.n) <> ''");
-  });
-});
-
-describe('the rows the pass and the check read', () => {
-  it('name both places with their kinds in display order', () => {
-    const sql = collapse(PROPOSAL_ROWS_SQL);
-    expect(sql).toContain('JOIN experiences a ON a.id = p.place_a');
-    expect(sql).toContain('JOIN experiences b ON b.id = p.place_b');
-    expect(sql).toContain('ORDER BY k.display_priority, k.id');
   });
 });
 

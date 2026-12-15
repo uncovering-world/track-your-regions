@@ -79,10 +79,10 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
-import { KINDS, MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
+import { MEMBERSHIPS, membershipAdmittedInKindSql } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { ownPartSql, partOfNameSql } from '../../db/placeWholes.js';
+import { ownPartSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
 import { keptApartSql, partsMakingWholes, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
 import { BEST } from './subset/entities.js';
@@ -384,21 +384,6 @@ function sharedItemPairsSql(among: string): string {
                         AND ((sep.original_id = k.id AND sep.separated_id = w.id)
                           OR (sep.original_id = w.id AND sep.separated_id = k.id)))
    GROUP BY k.id, w.id`;
-}
-
-/** A proposal as the check lists it, with both places named; the drain writes these rows (`writeProposals`). */
-export const PROPOSAL_ROWS_SQL = `
-  SELECT p.id, p.distance_m, p.name_similarity, p.exact, p.reach_m, p.found_by, p.matched_words, p.proposed_at, p.answer,
-         a.id AS a_id, a.name AS a_name, ${kindNamesSql('a')} AS a_kinds, ${partOfNameSql('a.id')} AS a_part_of,
-         b.id AS b_id, b.name AS b_name, ${kindNamesSql('b')} AS b_kinds, ${partOfNameSql('b.id')} AS b_part_of
-    FROM experience_merge_proposals p
-    JOIN experiences a ON a.id = p.place_a
-    JOIN experiences b ON b.id = p.place_b`;
-
-/** The names of the kinds a place's memberships give it, in display order. */
-function kindNamesSql(e: string): string {
-  return `ARRAY(SELECT k.name FROM ${MEMBERSHIPS} km JOIN ${KINDS} k ON k.id = km.kind_id
-                 WHERE km.experience_id = ${e}.id ORDER BY k.display_priority, k.id)`;
 }
 
 /**
