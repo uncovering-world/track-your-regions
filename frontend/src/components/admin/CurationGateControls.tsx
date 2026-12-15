@@ -91,8 +91,10 @@ const GATE_ON_NOW = 'New objects from this source arrive invisible to readers, a
   + 'visible object is kept back, until a curator passes it. What was published before the '
   + 'switch stays visible.';
 
-const GATE_OFF_NOW = 'Everything this source finds from now on reaches readers as soon as a run '
-  + 'writes it.';
+// A place a readership door alone let in is held whatever the gate (`doorArrival` in the
+// backend's `readershipDoor.ts`), so the switch cannot promise it to readers.
+const GATE_OFF_NOW = "This source's finds reach readers at once, but a place let in for a widely "
+  + 'read work waits for a curator.';
 
 /** The switch is on: what it holds, and what switching it off would *not* undo. */
 function gatedConsequence(waiting: WaitingCounts): string {
