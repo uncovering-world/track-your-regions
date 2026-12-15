@@ -25,7 +25,7 @@ import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, recordsAnsweredUnderSql, rowKindJoinSql, siteMembershipSql } from '../../db/membership.js';
 import { pinNameSql, pinOfPartSql, pinReferenceSql, pinsShownSql } from '../../db/placePins.js';
-import { partsAnItemHoldsSql } from '../../db/placeWholes.js';
+import { candidateHoldsSql } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { componentItemsOpenSql, openProposalSql } from './reviewQueuePredicates.js';
@@ -49,10 +49,7 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
            'itemLongitude', ST_X(p.item_location),
            'registerCode', p.register_code,
            'registerDisagrees', p.register_disagrees,
-           -- A site's own line's item is the site's, which holds its parts by right.
-           'holds', CASE WHEN rec.whole_id <> rec.experience_id
-                         THEN ${partsAnItemHoldsSql('p.wikidata_item', 'rec.whole_id', 'rec.experience_id')}
-                         ELSE '[]'::jsonb END,
+           'holds', ${candidateHoldsSql('p.wikidata_item', 'rec')},
            'proposedAt', p.proposed_at)
          ORDER BY rec.listing_ordinal NULLS LAST, rec.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
        FROM ${recordsAnsweredUnderSql('e.id', 'rec')}

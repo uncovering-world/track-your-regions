@@ -17,7 +17,7 @@
  * | waiting, contents only | release the unread parts and works | refuse them | — |
  * | conflict | take the source's value for every open field | keep ours for every open field | — |
  * | sources | refused: which source is chosen on the card | keep what the place shows for every open field | — |
- * | component-items | confirm the exact candidates: the same name at the same spot | turn down every open candidate | — |
+ * | component-items | confirm the exact candidates: the same name at the same spot, save one taken back or holding another part of the site (`openCandidates`) | turn down every open candidate | — |
  * | merge-proposals | make the exact pairs one place: the same name within fifty metres | keep every open near pair two places | — |
  * | pin-question | refused: a pin is a person's answer, answered on its card | refused, the same | — |
  * | visit-question | refused: a refusal pins the place out of its kind, answered on its card | keep it in the kind | — |
@@ -321,8 +321,10 @@ async function answerSources(who: Answerer, answer: Answer): Promise<Outcome> {
 /**
  * The candidate Wikidata items of a serial site's components (#1272). A batch
  * confirms only the exact candidates — the same name at the same spot, which
- * is what the product review allowed a batch to take — and turns every open
- * one down; the rest is judged on the card, candidate by candidate. Through
+ * is what the product review allowed a batch to take — save one a curator took
+ * back or one that holds another part of the site (`openCandidates`, #1944),
+ * and turns every open one down; the rest is judged on the card, candidate by
+ * candidate. Through
  * the card's own writer, with the items' contents read first as the card
  * reads them.
  */
@@ -331,7 +333,7 @@ async function answerComponentItems(who: Answerer, answer: Answer): Promise<Outc
   const keys = await openCandidates(experienceId, answer === 'accept' ? 'exact' : 'all');
   if (keys.length === 0) {
     return answer === 'accept'
-      ? refused(409, 'No candidate here is the same name at the same spot — confirm on the site\'s card')
+      ? refused(409, 'No candidate here can be confirmed all at once — confirm them on the site\'s card')
       : refused(409, 'Already answered: this site has no candidate items waiting');
   }
   const verdict = answer === 'accept' ? 'accepted' : 'refused';

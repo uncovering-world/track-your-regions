@@ -339,6 +339,41 @@ describe("a site's candidate component items (#1272)", () => {
     ]);
   });
 
+  it('leaves to the card an exact candidate whose item holds another part of the site (#1944)', async () => {
+    // The resolved component's item names the fort its whole: the fort may name more than Bologa.
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, 'P361', $1 || '-P361-' || $2, 0, $2, to_jsonb($2::text))`, [RESOLVED, BOLOGA_FORT],
+    );
+    try {
+      expect(await openCandidates(SITE, 'exact')).toEqual([]);
+      expect(await openCandidates(SITE, 'all')).toContainEqual(key('bologa', BOLOGA_FORT));
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = $1', [RESOLVED]);
+    }
+  });
+
+  it("keeps in the batch an exact candidate for the site's own line, whose item holds the site's parts by right (#1944)", async () => {
+    // A site that became serial still holds the record of its own line until it leaves.
+    const ownLine = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at)
+       VALUES ($1, $1, 10, '9850', 'auto', NOW()) RETURNING id`, [SITE],
+    )).rows[0].id;
+    const siteItem = 'Q98510';
+    await proposal(ownLine, siteItem, 'Frontiers of Dacia', 0, 1, true);
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, 'P527', $1 || '-P527-' || $2, 0, $2, to_jsonb($2::text))`, [siteItem, RESOLVED],
+    );
+    try {
+      expect(await openCandidates(SITE, 'exact')).toContainEqual({ recordId: ownLine, item: siteItem });
+      const offered = (await card()).component_items as Array<{ recordId: number; holds: unknown[] }>;
+      expect(offered.find(candidate => candidate.recordId === ownLine)?.holds).toEqual([]);
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = $1', [siteItem]);
+    }
+  });
+
   it("leaves a component whose item a curator chose alone when the run's index knows nothing of it", async () => {
     await answerComponentItemsUnderLock(SITE, curatorId, null, [{ ...key('bologa', BOLOGA_FORT), answer: 'accepted' }],
       content(PICTURE, CREDIT));

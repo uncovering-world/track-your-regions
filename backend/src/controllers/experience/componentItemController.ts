@@ -29,7 +29,7 @@ import { lockExperience, type LockedExperience } from '../../db/experienceWriter
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql, siteMembershipSql } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
-import { itemHeldSql } from '../../db/placeWholes.js';
+import { candidateHoldsSql, itemHeldSql } from '../../db/placeWholes.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import { fetchCommonsCredits, type ImageCredit } from '../../services/sync/imageCredit.js';
@@ -267,7 +267,9 @@ export async function answerComponentItemsUnderLock(
  * The open candidates of the components a place answers for, for the batch
  * answer (`reviewAnswerDispatch.ts`): the exact ones — the same name at the
  * same spot — which a batch accept confirms, or all of them, which a batch
- * reject turns down.
+ * reject turns down. An exact candidate whose item holds another part of the
+ * site (`candidateHoldsSql`, #1944) is the card's to confirm, one by one,
+ * as the card's own buttons leave it: it may name more than the component.
  */
 export async function openCandidates(experienceId: number, only: 'exact' | 'all'): Promise<CandidateKey[]> {
   const result = await pool.query<{ record_id: number; wikidata_item: string }>(
@@ -276,7 +278,8 @@ export async function openCandidates(experienceId: number, only: 'exact' | 'all'
        JOIN experiences pl ON pl.id = rec.experience_id
        JOIN experience_component_item_proposals p ON p.record_id = rec.id
       WHERE ${openProposalSql('p', 'rec', 'pl')}
-        AND ($2::boolean OR (p.exact AND p.taken_back_at IS NULL))
+        AND ($2::boolean OR (p.exact AND p.taken_back_at IS NULL
+             AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb))
       ORDER BY p.id`,
     [experienceId, only === 'all'],
   );

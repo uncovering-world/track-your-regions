@@ -15,6 +15,7 @@
  *   judged and locked under;
  * - `itemHeldSql` asks whether a list line already is an item, and
  *   `partsAnItemHoldsSql` which other parts of a site an item holds (#1944),
+ *   and `candidateHoldsSql` those a candidate for a record holds,
  *   which `partItemSettledSql` says a curator already answered;
  * - `standingMergeOntoSql` asks whether a place stands merged into another,
  *   which keeps it from being made a whole, save a *same group* answer's
@@ -247,6 +248,18 @@ export function partsAnItemHoldsSql(item: string, whole: string, part: string): 
                                      WHERE numbered.subject = held_item.item AND numbered.property = 'P757'
                                        AND numbered.rank >= 0 AND numbered.value #>> '{}' = held_rec.external_id)))) held),
     '[]'::jsonb)`;
+}
+
+/**
+ * The other parts of its site that a candidate item for the record `rec`
+ * holds (`partsAnItemHoldsSql`), what the candidate card warns about and no
+ * batch confirms (#1944). A site's own line's item is the site's, which holds
+ * its parts by right, so it holds none here.
+ */
+export function candidateHoldsSql(item: string, rec: string): string {
+  return `CASE WHEN ${rec}.whole_id <> ${rec}.experience_id
+               THEN ${partsAnItemHoldsSql(item, `${rec}.whole_id`, `${rec}.experience_id`)}
+               ELSE '[]'::jsonb END`;
 }
 
 /**
