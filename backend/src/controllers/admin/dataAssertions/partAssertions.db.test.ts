@@ -102,6 +102,76 @@ describe('one Wikidata item on parts of one site far apart', () => {
   });
 });
 
+describe("a part whose item holds another part of its site (#1944)", () => {
+  const CITY = 'Q9680101';
+  const PRAETORIUM = 'Q9680102';
+  const NUMBERED = 'Q9680103';
+  const ITEMS = [CITY, PRAETORIUM, NUMBERED];
+
+  async function clearClaims(): Promise<void> {
+    await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = ANY($1::text[])', [ITEMS]);
+  }
+  async function claim(subject: string, property: string, valueItem: string | null, value?: string): Promise<void> {
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, $2, $1 || '-' || $2 || '-' || COALESCE($3, $4), 0, $3, to_jsonb($4::text))`,
+      [subject, property, valueItem, value ?? null],
+    );
+  }
+  async function itemOf(id: number, item: string | null): Promise<void> {
+    await pool.query('UPDATE source_records SET wikidata_items = $2::text[] WHERE experience_id = $1 AND whole_id = $3',
+      [id, item === null ? [] : [item], SITE]);
+  }
+
+  beforeEach(async () => {
+    await clearClaims();
+    // NORTH holds the whole city; SOUTH is the Praetorium, its own item held by the city.
+    await itemOf(NORTH, CITY);
+    await itemOf(SOUTH, PRAETORIUM);
+  });
+  afterAll(clearClaims);
+
+  it("lists a part whose item has another part's item as its part, or is named by it as its whole", async () => {
+    expect(await rowsOf('item-holding-another-part')).toEqual([]);
+
+    await claim(CITY, 'P527', PRAETORIUM);
+    const rows = await rowsOf('item-holding-another-part');
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ part_id: NORTH, reference: '9680-001', item: CITY, holds: ['9680-002'] });
+
+    await clearClaims();
+    await claim(PRAETORIUM, 'P361', CITY);
+    expect((await rowsOf('item-holding-another-part')).map(row => row.part_id)).toEqual([NORTH]);
+  });
+
+  it("finds the other part by an item carrying its number, where the part holds none", async () => {
+    await itemOf(SOUTH, null);
+    await claim(NUMBERED, 'P757', null, '9680-002');
+    await claim(CITY, 'P527', NUMBERED);
+
+    expect((await rowsOf('item-holding-another-part')).map(row => row.holds)).toEqual([['9680-002']]);
+  });
+
+  it("drops the part once a curator chose its item on its card, or said the item only refers to it", async () => {
+    await claim(CITY, 'P527', PRAETORIUM);
+    await pool.query(
+      `UPDATE source_records SET curated_fields = array_append(curated_fields, 'wikidata_items') WHERE experience_id = $1 AND whole_id = $2`,
+      [NORTH, SITE],
+    );
+    expect(await rowsOf('item-holding-another-part')).toEqual([]);
+
+    await pool.query(
+      `UPDATE source_records SET curated_fields = array_remove(curated_fields, 'wikidata_items') WHERE experience_id = $1 AND whole_id = $2`,
+      [NORTH, SITE],
+    );
+    await pool.query(
+      `INSERT INTO place_identifier_verdicts (experience_id, scheme, value, verdict) VALUES ($1, 'wikidata', $2, 'refers')`,
+      [NORTH, CITY],
+    );
+    expect(await rowsOf('item-holding-another-part')).toEqual([]);
+  });
+});
+
 describe('two parts of one site under one reference at one spot', () => {
   it('lists a copy of a line, hidden or not, and stops once its line is turned down', async () => {
     expect(await rowsOf('parts-of-one-whole-at-one-spot')).toEqual([]);
