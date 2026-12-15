@@ -644,11 +644,11 @@ above for art museums: at 1 or more it finds 171 candidate art museums, 168 of
 them in 47 countries once the reader-country check has run, and Wikivoyage's See listings in
 40 test cities name 40 % of them against 28 % of all candidates
 ([ADR-0057](../decisions/0057-a-work-famous-in-its-own-language-admits-its-museum-where-no-native-source-is-adopted.md),
-in draft, and not built). An admission through the world-tier door passes the curator's gate
-with its flags shown, so every arrival a run admits through the door waits for a person
-(decision 5 of ADR-0056). A fresh database seeds Art Museums gated (`requires_curation`, #2335);
-a database migrated from before #2335 keeps the `false` migration 018 set, and there an admin
-turns the gate on before a run opens the door. The bar sets itself per
+in draft, and not built). Every arrival a run admits through the world-tier door waits for a
+person, with its flags shown (decision 5 of ADR-0056). The door holds it itself, whatever the
+source's gate (`requires_curation`), so a database built with its gates off admits through the
+door what a gated one does
+([ADR-0258](../decisions/0258-the-readership-door-holds-what-it-admits-whatever-the-sources-gate.md)). The bar sets itself per
 edition: 48,983 views in English, 9,074 in Italian, 366 in Georgian. It reaches a museum through a famous work — the Art Museum of Georgia through the
 Khakhuli triptych — and not a museum famous as an institution, such as the Frida Kahlo Museum or
 the National Museum of Fine Arts in Buenos Aires. Of the 126 surveyed art museums the catalogue

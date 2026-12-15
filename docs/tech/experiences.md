@@ -2027,7 +2027,7 @@ and for Archaeology's sites, which ask two things more (ADR-0179, § Archaeology
 regional tier, which reads sources native to a region and no global analysis (ADR-0178).
 It runs after the world tier has decided, in every place source of the pass and in Places of worship's
 own run, and it is the second tier: its arrivals held for a curator where the source's gate
-is on, as every arrival is (the step itself does not ask the gate, unlike the readership doors), the same
+is on, as every arrival is but a readership door's, which waits whatever the gate (ADR-0258), the same
 place as the world tier's where both name it, and the tier on the row's membership
 (`source_records.tier = 'surroundings'`; a world-tier row says `world`).
 
@@ -4000,8 +4000,11 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   `workReadership.ts`: user views over the twelve kept months in every counted edition, with the
   pairs ADR-0055 decision 3 calls automated set aside, and a burst flagged by decision 4. A work
   another source already shows a reader opens nothing (`worksShownByOtherSources`). The door is
-  shut while the source's curator gate is off (`readershipDoorFor`), and while the year is not
-  folded with the redirects in place (#1650). A museum the door alone admits carries the curator's
+  shut only while the year is not folded with the redirects in place (#1650). The source's
+  curator gate does not open or shut it (`readershipDoorFor`, ADR-0258). A museum the door alone
+  admits arrives held for a curator whatever the gate: the pipeline marks it (`doorArrival`), and the
+  upsert inserts its membership `pending` (`arrivesHeld`). A museum the line admits follows the gate.
+  A museum the door alone admits carries the curator's
   question on its own membership (its `admission_code`, `held-work`, ADR-0153, #2650; Places of
   worship write theirs the same way): the work, its reading, the bar and the burst flag. Archaeology's
   question about the same place stays on Archaeology's membership, and the review card reads
@@ -4997,7 +5000,7 @@ as trees, since the Shroud of Turin is an instance of `relic associated with Jes
 about `relic` itself answers with one row. Placement, folds, `MAX_HOLDERS` and the edition rule are
 ADR-0023's, unchanged. A work below the line the world reads opens this door too, under the
 readership door Art Museums use (ADR-0056, `readershipDoor.ts`), and a place it alone admits
-carries the same curator's question. Three rules are this door's:
+carries the same curator's question and arrives held whatever the gate (ADR-0258). Three rules are this door's:
 
 - **A museum wins.** A work whose statements the *museum* rule places anywhere is the museum's,
   asked of the raw statements rather than of this run's placements: the *Creation of Adam* stays
@@ -6147,14 +6150,15 @@ placement through the venue graph, which already holds its row and classes. The 
 - **A find under the finds' line its readers carry counts as one at it** (ADR-0164,
   `ARCHAEOLOGY_FINDS_DOOR`, #1999).
   - The run opens the readership door over the whole finds pool (`openFindsDoor`, through
-    `readershipDoorFor`, shut while the source's gate is off). It enters at the 12th percentile of
+    `readershipDoorFor`, whatever the source's gate, ADR-0258). It enters at the 12th percentile of
     the finds at the line and stays at the 8th: 27,180 readers a year to enter and 20,576 to stay on
     the dump of 2026-10-19, which opens for 78 finds.
   - A find it opens for counts for the holders (`findHolders`), and for the museum's verdict, and the
     treasure writer badges it as a work by its readers (`readIconic`).
   - A museum such a find alone carries in names the find's reading to the curator in its admission
     note (`doorNote`): the Flying Horse of Gansu (44,327 a year, 10 editions) carries in the Gansu
-    Provincial Museum.
+    Provincial Museum. It arrives held for that curator whatever the gate (`admissionOf` in
+    `archaeology/museumVerdict.ts`, through `doorArrival`).
   - The door reads what the class pool holds, which is finds of 10 editions or more, and the finds
     under that floor the year reads at its bar (ADR-0165, `underFloorFinds`). Those are named by
     the readership dump (`readUnderFloor`, read over the same tier as the door), narrowed to the
