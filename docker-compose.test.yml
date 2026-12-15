@@ -9,6 +9,12 @@ services:
   # The backend defaults to the production values when these are unset; nothing
   # outside this file sets them.
   backend:
+    # The dump worker's base, which carries osmium-tool and osm2pgsql (ADR-0134):
+    # the database lane runs in this container, and the OpenStreetMap layer's
+    # spec on a cut of the real planet runs the real tools (#2077).
+    build:
+      args:
+        BASE: node-osm
     environment:
       RATE_LIMIT_PUBLIC_READ_MAX: "10000"
       RATE_LIMIT_SEARCH_MAX: "10000"

@@ -2,7 +2,8 @@
 # Alpine. The dump worker builds the same steps on a Debian base that carries
 # the OpenStreetMap tools its layer build runs (ADR-0134): Alpine packages
 # neither osmium-tool nor osm2pgsql. docker-compose.yml passes BASE=node-osm
-# for the dump-worker service.
+# for the dump-worker service, and docker-compose.test.yml for the test stack's
+# backend, whose database lane runs the layer's spec on a cut of the planet.
 ARG BASE=node-alpine
 
 FROM node:22-alpine AS node-alpine
