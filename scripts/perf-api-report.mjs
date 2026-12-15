@@ -42,11 +42,31 @@ export function failureReason(status) {
   return `answered ${status}`;
 }
 
-/** One line per endpoint that failed, naming its reason. */
+/** What a grounds row fails with when its answer decodes to no ground. */
+export const NO_GROUND = 'no ground in the box (the region asked is not the one the box lies in)';
+
+/**
+ * Why the read of a grounds row's answer fails the row, or null when the
+ * answer holds a ground. `read` is `{ status }`, with `answer` when the body
+ * was decoded. A region asked about a box it is not in answers 200 with no
+ * ground, and timing that times nothing; a read that went wrong says only
+ * that, since the region may be the right one.
+ */
+export function groundFailure(read) {
+  if (read.status !== 200) return `the read of its ground: ${failureReason(read.status)}`;
+  if (!('answer' in read)) return 'the read of its ground: an answer that is not JSON';
+  return Object.keys(read.answer?.shapesByExperience ?? {}).length > 0 ? null : NO_GROUND;
+}
+
+/**
+ * One line per endpoint that failed, naming its reason. A grounds row whose
+ * answer could not be judged to hold a ground failed too, whatever its
+ * samples timed.
+ */
 export function failureLines(results) {
   return results
-    .filter((result) => result.failures > 0)
-    .map((result) => `  ${result.name}: ${failureReason(result.status)}`);
+    .filter((result) => result.failures > 0 || result.groundFailure)
+    .map((result) => `  ${result.name}: ${result.failures > 0 ? failureReason(result.status) : result.groundFailure}`);
 }
 
 const OPTIONS_WITH_VALUE = new Set(['api', 'martin', 'world-view', 'region', 'runs']);

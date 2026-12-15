@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  failureLines, failureReason, originOf, parseArgs, percentile, rootsWithoutGeometry, rootsWithoutGeometrySentence,
+  NO_GROUND, failureLines, failureReason, groundFailure, originOf, parseArgs, percentile, rootsWithoutGeometry,
+  rootsWithoutGeometrySentence,
 } from './perf-api-report.mjs';
 
 /** Two roots of world view 5 as the root-regions read answers them, trimmed to what the check reads. */
@@ -38,6 +39,24 @@ describe('the probe\'s failures', () => {
       '  tile: world view root regions z5: an empty tile (204)',
       '  experience counts per region: answered 404',
     ]);
+  });
+
+  it('fails a grounds row whose ground failed, though every sample answered 200', () => {
+    const results = [
+      { name: 'grounds in view: Potsdam, zoom 12', status: 200, failures: 0, groundFailure: NO_GROUND },
+      { name: 'grounds in view: Barcelona\'s centre, zoom 15', status: 200, failures: 0, groundFailure: null },
+    ];
+    expect(failureLines(results)).toEqual([
+      '  grounds in view: Potsdam, zoom 12: no ground in the box (the region asked is not the one the box lies in)',
+    ]);
+  });
+
+  it('says no ground only of an answer that decoded to none, and why any other read failed', () => {
+    expect(groundFailure({ status: 200, answer: { shapesByExperience: { 21796: { type: 'Polygon' } } } })).toBeNull();
+    expect(groundFailure({ status: 200, answer: { shapesByExperience: {} } })).toBe(NO_GROUND);
+    expect(groundFailure({ status: 500 })).toBe('the read of its ground: answered 500');
+    expect(groundFailure({ status: 0 })).toBe('the read of its ground: no answer (timed out or refused)');
+    expect(groundFailure({ status: 200 })).toBe('the read of its ground: an answer that is not JSON');
   });
 });
 
