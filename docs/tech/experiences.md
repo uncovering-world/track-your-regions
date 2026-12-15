@@ -725,7 +725,8 @@ year and a month, or *No end date known*), *Why closed* and *How do you know?*; 
 whether the months shift, *Other months…* the months too, and a no asks only *How do you know?*.
 One button records it, naming what: *Save: closed until 2027*, *Save: open all year*. *Not sure*
 writes nothing: it passes over its question to the place's next one, and on the last opens
-the next place (`skipTarget`). `POST /api/experiences/:id/time-proposals` answers one proposal under the
+the next place: the list's next row (`skipTarget`), or on the map the nearest open question
+(`experience-map-ui.md` § The review queue on a map). `POST /api/experiences/:id/time-proposals` answers one proposal under the
 place's lock; a proposal no longer open is a 409. A yes to a closure writes it as the curator's
 (`writeClosure`), with the end OpenStreetMap stated or the curator's, refusing an end already
 past; a yes to a season replaces the place's season (`writeSeason`); a no marks the proposal

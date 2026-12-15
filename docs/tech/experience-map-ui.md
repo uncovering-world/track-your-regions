@@ -695,9 +695,9 @@ while the map is shown.
   (`fetchRegionAncestors`). Without a region chip, or for a region with no frame, the map frames
   every point with `frameGeoJson`, which measures across the antimeridian. It frames again when
   the chips change and never after an answer, so the camera stays on the quarter being worked.
-  After an answer it pans to the next question's place, at the same zoom (`easeTo`), only where
+  After an answer or a *Not sure* it pans to the next question's place, at the same zoom (`easeTo`), only where
   that place is out of view (`pointInView`, which reads MapLibre's bounds in their own frame).
-- **Under the map**, after an answer, one line says where the next question is: *Next: another
+- **Under the map**, after an answer or a *Not sure*, one line says where the next question is: *Next: another
   question about this place.*, *Next: the nearest open question, 115 m away.* or *Next: a question
   about another place at the same point.* (`stepLine`). The line goes once the selection leaves
   that question, and a later Back to it does not bring the line back.
@@ -717,6 +717,25 @@ map. The answered question is left out by its key, so a read the answer has not
 refreshed yet never sends the curator back to it. The move is a replace, as the list's is
 (`addresses.md` § The review page). A row the map never had open, such as a link to a question
 answered meanwhile, moves on by the list's order, and the list's own move-on is unchanged.
+
+**A card's *Not sure* walks the map the same way** (`notSure` in `useMapWalk`): the same place's
+next question first, else the nearest place's, with the same line under the map. It writes
+nothing, so it is a push, as a marker's click is, and Back returns to the question passed over.
+The questions passed over in this visit to the page are kept in memory and left out of the walk
+(`nextOnMap`'s `passedOver`), so two places near each other never send the curator from one to
+the other and back: *Not sure* on the Pantheon opens the church on the square behind it, and
+*Not sure* there opens the next place over, not the Pantheon again. The walk after an answer
+leaves them for last too, and comes back to them once no other question is left on the map. An
+answer still being saved has left the list at the press (`asideKeys`, #2718) while the map's read
+still holds its question until the re-read lands; neither walk opens it in that window, and it never
+comes back the way a question passed over does. Once
+every question the map holds has been passed over, *Not sure* opens the list's next row
+(`skipTarget`), a second round in the order the curator sorted by, rather than nothing: a card
+with no *Not sure* would read as a question that has to be answered now. A question with no point,
+or a map whose read has not arrived, takes the list's next row as well. In the list's view *Not
+sure* keeps the list's order. A card that walks through one place's several questions on its own
+(`TimeProposalCard`, `HandPlacementCard`, `MergeProposalsCard`'s set-aside) does so first, and hands
+over to the page only on its last.
 
 The ticks and the batch answers stay the list's: switching to the map clears the ticks, since a marker can open a
 question the list's loaded page does not hold, and on the map the bench always shows one card.
