@@ -18527,7 +18527,7 @@
     "/api/experiences/review/article-leads": {
       "get": {
         "operationId": "getExperiencesReviewArticleLeads",
-        "summary": "The first sentence of the English Wikipedia article of each asked place a page of review cards shows",
+        "summary": "The first two sentences of the English Wikipedia article of each asked place a page of review cards shows",
         "tags": [
           "experiences"
         ],
@@ -48073,13 +48073,21 @@
                 "sentence": {
                   "type": "string",
                   "description": "The first sentence of the article's lead, as Wikipedia's extract gives it in plain text."
+                },
+                "next": {
+                  "description": "The sentence after it, which the card shows with it (#2187); null where the lead holds one.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
                 "placeId",
                 "title",
                 "url",
-                "sentence"
+                "sentence",
+                "next"
               ],
               "additionalProperties": false
             },
@@ -48090,7 +48098,7 @@
           "leads"
         ],
         "additionalProperties": false,
-        "description": "The first sentence of the Wikipedia article of each place a page of review cards shows (#2185)."
+        "description": "The first two sentences of the Wikipedia article of each place a page of review cards shows (#2185, #2187)."
       },
       "ReviewFinalized": {
         "type": "object",
