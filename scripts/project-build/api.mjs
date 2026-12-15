@@ -20,6 +20,7 @@ export const OPERATIONS = {
   startSync: ['post', '/api/admin/sync/sources/{sourceId}/start'],
   syncStatus: ['get', '/api/admin/sync/sources/{sourceId}/status'],
   fixImages: ['post', '/api/admin/sync/sources/{sourceId}/fix-images'],
+  findComponentItems: ['post', '/api/admin/sync/sources/{sourceId}/find-component-items'],
   dumps: ['get', '/api/admin/dumps'],
   keepDump: ['post', '/api/admin/dumps/{dump}/keep'],
   cancelDump: ['post', '/api/admin/dumps/{dump}/cancel'],

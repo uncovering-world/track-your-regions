@@ -5,11 +5,11 @@ import { DUMP_ORDER, afterRun, keepDump, runOrder, syncs } from './runs.mjs';
 import { gadm, geometry, readers, worldView } from './steps.mjs';
 
 const source = (id, name, extra = {}) => ({
-  id, name, display_priority: id, requires_curation: false, pass: [], subsetReady: false, wikidataReader: 'live', repairsPictures: false, ...extra,
+  id, name, display_priority: id, requires_curation: false, pass: [], subsetReady: false, wikidataReader: 'live', repairsPictures: false, findsComponentItems: false, ...extra,
 });
 const PASS = [4, 2];
 const SOURCES = [
-  source(1, 'UNESCO World Heritage Sites', { repairsPictures: true }),
+  source(1, 'UNESCO World Heritage Sites', { repairsPictures: true, findsComponentItems: true }),
   source(2, 'Art Museums', { pass: PASS, subsetReady: true }),
   source(4, 'Places of worship', { pass: PASS, requires_curation: true, subsetReady: true }),
 ];
@@ -448,16 +448,100 @@ describe('DUMP_ORDER', () => {
   });
 });
 
+const SEARCHED = '12 of 870 components without an item have a candidate; 474 hints of where 425 roughly placed components may stand';
+const CLOSING = { repair: 'Repaired', components: SEARCHED };
+
+/**
+ * A source's status beside its runs: each job started holds it running for
+ * one poll, then closed as `ends` names for its kind, `complete` otherwise,
+ * with its closing sentence. No job started reads as a source at rest.
+ */
+function besideWorld(ends = {}) {
+  let held = null;
+  const start = (kind) => () => {
+    held = { kind, polls: 0 };
+    return { started: true };
+  };
+  return {
+    fixImages: start('repair'),
+    findComponentItems: start('components'),
+    syncStatus: () => {
+      if (!held) return { running: false };
+      if (held.polls++ === 0) return { running: true, kind: held.kind, status: 'processing', statusMessage: 'Working' };
+      const status = ends[held.kind] ?? 'complete';
+      return { running: false, kind: held.kind, status, statusMessage: status === 'complete' ? CLOSING[held.kind] : 'Wikidata did not answer' };
+    },
+  };
+}
+
+/** A stage's context past the cut, and past the search where `searched`, as a stopped build's record holds them. */
+function pastTheCut(api, { searched = false } = {}) {
+  const ctx = ctxOf(api);
+  ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+  if (searched) ctx.steps['components:1'] = { started: true, ended: 'success', sentence: SEARCHED };
+  return ctx;
+}
+
 describe('afterRun', () => {
-  it('cuts the layer again, then repairs the pictures of each source that repairs them', async () => {
+  it('cuts the layer again, then searches the components of each source that searches them, then repairs the pictures', async () => {
     const api = fakeApi({
       keepDump: () => ({ progress: { buildId: 30 } }),
       dumps: () => ({ dumps: [{ key: 'osm-planet', progress: null, builds: [{ id: 30, status: 'success', dumpDate: '2026-12-13' }] }] }),
       sources: () => SOURCES,
-      fixImages: () => ({ started: true }),
-      syncStatus: sequence(() => ({ running: true, kind: 'repair', status: 'processing' }), () => ({ running: false, kind: 'repair', status: 'complete' })),
+      ...besideWorld(),
     });
-    expect(await afterRun(ctxOf(api))).toBe('OpenStreetMap layer cut again (build 30, 2026-12-13); pictures: UNESCO World Heritage Sites success');
+    expect(await afterRun(ctxOf(api))).toBe('OpenStreetMap layer cut again (build 30, 2026-12-13); '
+      + `component items: UNESCO World Heritage Sites success (${SEARCHED}); pictures: UNESCO World Heritage Sites success`);
+    const started = api.calls.map(([name, params]) => name !== 'syncStatus' && name !== 'dumps' && `${name} ${params?.sourceId ?? ''}`.trim()).filter(Boolean);
+    expect(started).toEqual(['keepDump', 'sources', 'findComponentItems 1', 'fixImages 1']);
+  });
+
+  it('does not start a search again for a step that recorded starting one, and waits for it to end', async () => {
+    const world = besideWorld();
+    world.findComponentItems();
+    const api = fakeApi({ sources: () => SOURCES, ...world, findComponentItems: () => { throw new Error('started twice'); } });
+    const ctx = pastTheCut(api);
+    ctx.steps['components:1'] = { started: true };
+    expect(await afterRun(ctx)).toMatch(/component items: UNESCO World Heritage Sites success \(12 of 870/);
+    expect(ctx.steps['components:1']).toEqual({ started: true, ended: 'success', sentence: SEARCHED });
+  });
+
+  it('takes a finished search from the record without asking again', async () => {
+    const api = fakeApi({ sources: () => SOURCES, ...besideWorld() });
+    const ctx = pastTheCut(api, { searched: true });
+    expect(await afterRun(ctx)).toMatch(/component items: UNESCO World Heritage Sites success \(12 of 870.*pictures: UNESCO World Heritage Sites success$/);
+    expect(api.calls.some(([name]) => name === 'findComponentItems')).toBe(false);
+  });
+
+  it.each(['failed', 'cancelled'])('fails the stage on a search that ended %s, before any picture repair, and starts it again on a rerun', async (end) => {
+    const api = fakeApi({ sources: () => SOURCES, ...besideWorld({ components: end }) });
+    const ctx = pastTheCut(api);
+    await expect(afterRun(ctx)).rejects.toThrow(`The component-items search of UNESCO World Heritage Sites ended ${end}: Wikidata did not answer`);
+    expect(ctx.steps['components:1'].ended).toBe(end);
+    expect(api.calls.some(([name]) => name === 'fixImages')).toBe(false);
+
+    const again = fakeApi({ sources: () => SOURCES, ...besideWorld() });
+    ctx.api = again;
+    await afterRun(ctx);
+    expect(again.calls.filter(([name]) => name === 'findComponentItems')).toHaveLength(1);
+    expect(ctx.steps['components:1'].ended).toBe('success');
+  });
+
+  it('lets a search it did not start finish, since its status does not say for which sites, then starts its own', async () => {
+    const api = fakeApi({
+      sources: () => SOURCES,
+      findComponentItems: sequence(() => { throw new ApiError(409, 'Sync already in progress for this source'); }, () => ({ started: true })),
+      syncStatus: sequence(
+        () => ({ running: true, kind: 'components', status: 'fetching' }),
+        () => ({ running: false, kind: 'components', status: 'complete', statusMessage: 'Cathedral and Churches of Echmiatsin and the Archaeological Site of Zvartnots: 2 of 4 components without an item have a candidate' }),
+        () => ({ running: false, kind: 'components', status: 'complete', statusMessage: SEARCHED }),
+      ),
+    });
+    const ctx = pastTheCut(api);
+    ctx.steps['pictures:1'] = { started: true, ended: 'success' };
+    expect(await afterRun(ctx)).toMatch(`component items: UNESCO World Heritage Sites success (${SEARCHED})`);
+    expect(api.calls.filter(([name]) => name === 'findComponentItems')).toHaveLength(2);
+    expect(ctx.notes[0]).toMatch(/a component-items search of UNESCO World Heritage Sites was already running, for every site or for one.*started its own/);
   });
 
   it("lets a cut already under way finish rather than take it, since it read the catalogue before the runs, and names a placement its own cut left", async () => {
@@ -492,8 +576,7 @@ describe('afterRun', () => {
       fixImages: () => { throw new ApiError(409, 'A repair is already running'); },
       syncStatus: sequence(() => ({ running: true, kind: 'repair', status: 'processing' }), () => ({ running: false, kind: 'repair', status: 'complete' })),
     });
-    const ctx = ctxOf(api);
-    ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+    const ctx = pastTheCut(api, { searched: true });
     expect(await afterRun(ctx)).toMatch(/pictures: UNESCO World Heritage Sites success$/);
     expect(ctx.notes).toContain('a picture repair of UNESCO World Heritage Sites was already running; the build waited for it');
   });
@@ -504,8 +587,7 @@ describe('afterRun', () => {
       fixImages: () => ({ started: true }),
       syncStatus: () => ({ running: false, kind: 'repair', status: 'complete' }),
     });
-    const ctx = ctxOf(api);
-    ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+    const ctx = pastTheCut(api, { searched: true });
     ctx.steps['pictures:1'] = { started: true, ended: 'failed' };
     await afterRun(ctx);
     expect(api.calls.filter(([name]) => name === 'fixImages')).toHaveLength(1);
@@ -522,8 +604,7 @@ describe('afterRun', () => {
         () => ({ running: false, kind: 'repair', status: 'complete' }),
       ),
     });
-    const ctx = ctxOf(api);
-    ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+    const ctx = pastTheCut(api, { searched: true });
     await afterRun(ctx);
     expect(api.calls.filter(([name]) => name === 'fixImages')).toHaveLength(2);
     expect(ctx.notes[0]).toMatch(/a sync of UNESCO World Heritage Sites held the source/);
@@ -535,8 +616,7 @@ describe('afterRun', () => {
       fixImages: () => ({ started: true }),
       syncStatus: sequence(() => ({ running: false }), () => ({ running: false, kind: 'repair', status: 'complete' })),
     });
-    const ctx = ctxOf(api);
-    ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+    const ctx = pastTheCut(api, { searched: true });
     ctx.steps['pictures:1'] = { started: true };
     await afterRun(ctx);
     expect(api.calls.filter(([name]) => name === 'fixImages')).toHaveLength(1);
@@ -549,8 +629,7 @@ describe('afterRun', () => {
       sources: () => SOURCES,
       syncStatus: () => ({ running: false, kind: 'repair', status: 'complete' }),
     });
-    const ctx = ctxOf(api);
-    ctx.steps.layer = { buildId: 30, status: 'success', dumpDate: '2026-12-13' };
+    const ctx = pastTheCut(api, { searched: true });
     ctx.steps['pictures:1'] = { started: true };
     await afterRun(ctx);
     expect(api.calls.some(([name]) => name === 'fixImages')).toBe(false);
