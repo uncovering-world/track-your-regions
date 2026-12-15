@@ -135,13 +135,13 @@ async function fetchArchaeologyItems(
   // What the sites' world tier last read, for what this run cannot (ADR-0175 decision 6).
   const history = await worldHistory(ARCHAEOLOGY_SOURCE_ID, progress.logId);
 
-  // A find under the finds' line the world reads counts as one at it (ADR-0164).
-  const openFindsDoor = await readershipDoorFor(ARCHAEOLOGY_SOURCE_ID, findsLine.enterSitelinks, LOG_PREFIX, ARCHAEOLOGY_FINDS_DOOR);
+  // A find under the finds' line the world reads counts as one at it (ADR-0164),
+  // and a museum such a find alone carries in arrives held (ADR-0258).
+  const openFindsDoor = readershipDoorFor(ARCHAEOLOGY_SOURCE_ID, findsLine.enterSitelinks, LOG_PREFIX, ARCHAEOLOGY_FINDS_DOOR);
   // And asks about the finds under the works pool's floor the year reads at
-  // that door's bar, or at its exit for one Iconic now, only while the door is
-  // open (ADR-0165, ADR-0238).
-  const underFloorFinds: UnderFloorReader | undefined = openFindsDoor
-    && ((finds) => readUnderFloor(finds, findsLine.enterSitelinks, WORKS_POOL_FLOOR, ARCHAEOLOGY_FINDS_DOOR));
+  // that door's bar, or at its exit for one Iconic now; none where no year is
+  // read (ADR-0165, ADR-0238).
+  const underFloorFinds: UnderFloorReader = (finds) => readUnderFloor(finds, findsLine.enterSitelinks, WORKS_POOL_FLOOR, ARCHAEOLOGY_FINDS_DOOR);
 
   // The collection, read through the OpenStreetMap door the environment names
   // (`osm/oneDoorPerRun.ts`): unset, the layer while a fresh one is in place

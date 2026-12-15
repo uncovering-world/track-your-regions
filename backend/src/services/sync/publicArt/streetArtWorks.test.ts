@@ -71,7 +71,7 @@ beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
   mocks.readPreviousPlacements.mockResolvedValue({});
   mocks.readStoredTreasureCredits.mockResolvedValue(new Map());
-  mocks.readershipDoorFor.mockResolvedValue(undefined);
+  mocks.readershipDoorFor.mockReturnValue(async () => null);
   mocks.fetchStreetArtHoldings.mockResolvedValue([
     { place: ESG, work: NOVEMBER }, { place: ESG, work: KISS }, { place: ESG, work: NO_PICTURE },
     { place: ESG, work: GONE }, { place: ESG, work: STREET }, { place: ESG, work: STATUE },
@@ -135,7 +135,7 @@ describe('the works a run of Public art reads and writes (#2055)', () => {
   });
 
   it('marks a work the readership door opened for as Iconic below the line', async () => {
-    mocks.readershipDoorFor.mockResolvedValue(async () => ({
+    mocks.readershipDoorFor.mockReturnValue(async () => ({
       opened: new Map([[NOVEMBER, { views: 300_000, burst: false }]]), bar: 250_000, exit: 200_000,
     }));
     const contents = streetArtContents(3, '[Landmark Sync]');

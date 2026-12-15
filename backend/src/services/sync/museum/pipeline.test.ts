@@ -232,9 +232,12 @@ describe('collectTier1Museums', () => {
     expect(almost.admittedFor).toEqual({ qid: 'Q900402', label: 'Work Below the Threshold' });
     expect(almost.admissionWhy).toEqual(why('held-work', { item: 'Q900402', label: 'Work Below the Threshold', views: 276_677, burst: false }));
     expect(almost.artworks.find((a) => a.externalId === 'Q900402')?.readIconic).toBe(true);
-    // A museum the line admits is asked nothing, and its works are badged by the line.
+    // It arrives for a person whatever the source's gate (ADR-0258).
+    expect(almost.arrivesHeld).toBe(true);
+    // A museum the line admits is asked nothing, follows the gate, and its works are badged by the line.
     const louvre = out.items.find((i) => i.qid === 'Q19675')!;
     expect(louvre.admissionWhy).toBeUndefined();
+    expect(louvre.arrivesHeld).toBeUndefined();
     expect(louvre.artworks[0].readIconic).toBeUndefined();
   });
 

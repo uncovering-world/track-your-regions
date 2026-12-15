@@ -54,15 +54,8 @@ describe('the finds readership door (ADR-0164)', () => {
         views: 61204,
       },
     });
-    expect(delphi?.admissionWhy).toEqual({
-      code: 'held-work',
-      evidence: {
-        burst: false,
-        item: 'Q1230882',
-        label: 'Charioteer of Delphi',
-        views: 61204,
-      },
-    });
+    // It arrives for a person whatever the source's gate (ADR-0258).
+    expect(delphi?.arrivesHeld).toBe(true);
   });
 });
 

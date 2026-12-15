@@ -256,14 +256,17 @@ export interface ArchaeologyPipelineDeps {
   /** The ruin mapped near a place under its name (ADR-0188); the layer's where none is handed in. */
   namedRuins?: SurroundingsSitesInput['namedRuins'];
   /**
-   * The readership door over the finds pool (ADR-0164), or none: the source's
-   * curator gate is off, or a test asks no readership.
+   * The readership door over the finds pool (ADR-0164), which answers null
+   * where no year of readership is read. A run always passes it, whatever the
+   * source's gate (ADR-0258); it is absent only in a test that asks no
+   * readership.
    */
   openFindsDoor?: (works: DoorWork[]) => Promise<ReadershipDoor | null>;
   /**
    * The finds under the pool's floor the year reads at the finds door's bar
-   * (ADR-0165), or at its exit for one Iconic now (ADR-0238), or none: the
-   * door is shut, or a test asks no readership.
+   * (ADR-0165), or at its exit for one Iconic now (ADR-0238). It answers
+   * nothing where no year is read; it is absent only in a test that asks no
+   * readership.
    */
   underFloorFinds?: UnderFloorReader;
   onPhase?: (message: string) => void;

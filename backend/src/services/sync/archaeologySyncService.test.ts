@@ -859,6 +859,23 @@ describe('what the archaeology run writes', () => {
     expect(mockedUpsert.mock.calls[0][0].ruleReads.archaeologyNature).toBe('department');
   });
 
+  it('holds a museum a find the readership door opened for carried in, whatever the gate (ADR-0258)', async () => {
+    wrote();
+    const why = { code: 'held-work' as const, evidence: { item: 'Q1230882', label: 'Charioteer of Delphi', views: 61_204, burst: false } };
+
+    await (await afterFetch()).processItem(museum({
+      qid: 'Q636928',
+      label: 'Archaeological Museum of Delphi',
+      sitelinks: 15,
+      admittedFor: { qid: 'Q1230882', label: 'Charioteer of Delphi' },
+      admissionWhy: why,
+      arrivesHeld: true,
+    }), progress(), writing());
+
+    expect(mockedUpsert.mock.calls[0][0].admissionWhy).toEqual(why);
+    expect(mockedUpsert.mock.calls[0][1]).toMatchObject({ arrivesHeld: true });
+  });
+
   it('names the find that admitted a museum below the line', async () => {
     wrote();
 

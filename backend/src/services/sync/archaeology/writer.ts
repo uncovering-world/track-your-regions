@@ -258,7 +258,11 @@ async function processMuseum(
     // museum holds, where a find is what carried it over the line. A museum
     // known in its own right is admitted for its own fame and names nothing.
     admittedFor: item.admittedFor ?? null,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
+  }, {
+    dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt,
+    // A museum a find the readership door opened for carried in waits for a person whatever the gate (ADR-0258).
+    arrivesHeld: item.arrivesHeld,
+  });
 
   // Undefined on a preview, which writes no find and so has none to report — as
   // against an empty delta, which says the question was asked (ADR-0026).

@@ -16,7 +16,7 @@
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { heldBy, type WorksCollection } from '../museum/worksCollector.js';
-import { doorWhy, readContent, type ReadershipDoor } from '../readershipDoor.js';
+import { doorArrival, readContent, type ReadershipDoor } from '../readershipDoor.js';
 import type { PoolWork } from '../museum/queries.js';
 import { findJudged, findsHeldBy, placementOf, type MuseumRow } from './museums.js';
 import {
@@ -57,6 +57,8 @@ export interface CollectedArchaeologyMuseum {
   natureWhy: string;
   /** Present on a held row: why it is held, which the card words for a curator. */
   admissionWhy: AdmissionWhy | null;
+  /** True on a museum a find the readership door opened for carried in: it arrives held whatever the source's gate (`doorArrival`, ADR-0258). */
+  arrivesHeld?: boolean;
   /** What it holds that the world knows, with where each was dug up. */
   treasures: ProcessedContent[];
   /** The most famous find it holds, where a find is what carried it over the line. */
@@ -165,13 +167,13 @@ function itemOf(input: {
   at: { lat: number; lon: number };
   facts: MuseumFacts;
   nature: AdmittedNature;
-  why: AdmissionWhy | null;
+  admission: Admission;
   finds: PoolWork[];
   admittedFor: PoolWork | undefined;
   findFacts: Map<string, FindFacts>;
   findsDoor: ReadershipDoor | null;
 }): CollectedArchaeologyMuseum {
-  const { qid, row, at, facts, nature, why, finds, admittedFor, findFacts, findsDoor } = input;
+  const { qid, row, at, facts, nature, admission, finds, admittedFor, findFacts, findsDoor } = input;
   return {
     qid,
     label: row.label,
@@ -188,24 +190,30 @@ function itemOf(input: {
     categories: facts.categories,
     nature: nature.nature,
     natureWhy: nature.why,
-    admissionWhy: why,
+    ...admission,
     treasures: finds.map((find) => treasureOf(find, findFacts, findsDoor)),
     admittedFor: admittedFor ? { qid: admittedFor.qid, label: admittedFor.label } : undefined,
   };
 }
 
+/** What an arrival carries for the curator, and whether it waits for one whatever the source's gate. */
+type Admission = Pick<CollectedArchaeologyMuseum, 'admissionWhy' | 'arrivesHeld'>;
+
 /**
  * What the curator is told beside an arrival: the verdict's own question, and,
  * where a find its readers alone admit carried the museum in, that find's
- * reading, as a venue the works door admits says (ADR-0164). Both: the verdict's
- * code, with the find and its reading beside what it read.
+ * reading, as a venue the works door admits says (ADR-0164), with the door's
+ * hold (`doorArrival`, ADR-0258). Both: the verdict's code, with the find and
+ * its reading beside what it read.
  */
-function admissionWhyOf(held: AdmissionWhy | null, admittedFor: PoolWork | undefined, ctx: Judging): AdmissionWhy | null {
+function admissionOf(held: AdmissionWhy | null, admittedFor: PoolWork | undefined, ctx: Judging): Admission {
   const opened = admittedFor && admittedFor.sitelinks < ctx.findLine.enterSitelinks
     ? ctx.findsDoor?.opened.get(admittedFor.qid) : undefined;
-  const read = opened && admittedFor ? doorWhy(admittedFor, opened) : null;
-  if (!held || !read) return held ?? read;
-  return { code: held.code, evidence: { ...held.evidence, readItem: admittedFor!.qid, views: read.evidence.views, burst: read.evidence.burst } };
+  if (!opened || !admittedFor) return { admissionWhy: held };
+  const door = doorArrival(admittedFor, opened);
+  if (!held) return door;
+  const { views, burst } = door.admissionWhy.evidence;
+  return { ...door, admissionWhy: { code: held.code, evidence: { ...held.evidence, readItem: admittedFor.qid, views, burst } } };
 }
 
 /**
@@ -284,7 +292,7 @@ function judgeOne(
   // check is how the compiler learns what the verdict already decided.
   if (admittedNature === null) return null;
   const admittedFor = admittedForOf(byFind, row.sitelinks >= ctx.line.enterSitelinks, famous[0], unshown[0]);
-  const why = admissionWhyOf(verdict.held ? verdict.why : null, admittedFor, ctx);
+  const admission = admissionOf(verdict.held ? verdict.why : null, admittedFor, ctx);
 
   return {
     item: itemOf({
@@ -293,7 +301,7 @@ function judgeOne(
       at,
       facts,
       nature: admittedNature,
-      why,
+      admission,
       finds,
       // A find is what got it in only where the museum's own fame did not
       // (ADR-0058 decision 2), and then the card names the most famous of them.
