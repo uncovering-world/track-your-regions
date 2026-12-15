@@ -14,6 +14,11 @@ import type { Experience, RegionExperienceLocation } from '../../api/experiences
 import { HoverProvider } from '../../hooks/useHoverContext';
 import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
 
+// The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
+vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../hooks/useExperienceContext')>()),
+  useExperienceContext: () => ({ getExperienceById: () => undefined, triggerFlyTo: () => {} }),
+}));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
 
 const place = (id: number, name: string, inRegion: boolean) => ({

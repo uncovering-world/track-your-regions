@@ -3953,6 +3953,44 @@ export const PlaceTimeStoodItemEnding = {
 /**
  * A decade, century or millennium stated by one of its years.
  */
+export type PlaceTimeSitedItemPeriodFromSpan = typeof PlaceTimeSitedItemPeriodFromSpan[keyof typeof PlaceTimeSitedItemPeriodFromSpan] | null;
+
+
+export const PlaceTimeSitedItemPeriodFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeSitedItemPeriodUntilSpan = typeof PlaceTimeSitedItemPeriodUntilSpan[keyof typeof PlaceTimeSitedItemPeriodUntilSpan] | null;
+
+
+export const PlaceTimeSitedItemPeriodUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeSitedItemPeriodEnding = typeof PlaceTimeSitedItemPeriodEnding[keyof typeof PlaceTimeSitedItemPeriodEnding] | null;
+
+
+export const PlaceTimeSitedItemPeriodEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
 export type PlaceTimeUsedItemFromSpan = typeof PlaceTimeUsedItemFromSpan[keyof typeof PlaceTimeUsedItemFromSpan] | null;
 
 
@@ -4073,6 +4111,60 @@ export type PlaceTimeStoodItem = {
 /**
  * When it began, to its precision; null where that is not known.
  */
+export type PlaceTimeSitedItemPeriodFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeSitedItemPeriodFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeSitedItemPeriodUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeSitedItemPeriodUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeSitedItemPeriod = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeSitedItemPeriodFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeSitedItemPeriodUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeSitedItemPeriodEnding;
+};
+
+export type PlaceTimeSitedItemAt = {
+  longitude: number;
+  latitude: number;
+};
+
+export type PlaceTimeSitedItem = {
+  period: PlaceTimeSitedItemPeriod;
+  at: PlaceTimeSitedItemAt;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
 export type PlaceTimeUsedItemFrom = {
   /**
      * A year before the common era is negative.
@@ -4173,6 +4265,8 @@ export type PlaceTimeKindsItem = {
 export interface PlaceTime {
   /** The periods the place itself stood, in time order (ADR-0217 decision 5). */
   stood: PlaceTimeStoodItem[];
+  /** The sites it stood at before today's, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010. */
+  sited: PlaceTimeSitedItem[];
   /** What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC. */
   used: PlaceTimeUsedItem[];
   /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */

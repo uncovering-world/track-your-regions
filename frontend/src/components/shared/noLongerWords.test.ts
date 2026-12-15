@@ -9,7 +9,7 @@ const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
   ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
 const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
   ({ from, ended, until, ending });
-const noTime: PlaceTime = { stood: [], used: [], kinds: [] };
+const noTime: PlaceTime = { stood: [], sited: [], used: [], kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
 describe('noLongerWords', () => {
