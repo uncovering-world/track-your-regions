@@ -227,8 +227,9 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
 }
 
 /**
- * The question a card's "Not sure" opens (#2673): the one after the open one,
+ * The list's choice for a card's "Not sure" (#2673): the one after the open one,
  * or the first where it is the last; none where it is the only one, or none is open.
+ * On the map, `useMapWalk`'s `notSure` walks to the nearest question first.
  */
 export function skipTarget(rows: QueueRow[], openIndex: number): string | undefined {
   if (openIndex < 0 || rows.length < 2) return undefined;
