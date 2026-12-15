@@ -13,13 +13,17 @@
  *   work's cast by its work's name with where it stands;
  * - `answeringPlaceOfSql` is the place a curator's write about a place is
  *   judged and locked under;
- * - `itemHeldSql` asks whether a list line already is an item;
+ * - `itemHeldSql` asks whether a list line already is an item, and
+ *   `partsAnItemHoldsSql` which other parts of a site an item holds (#1944),
+ *   which `partItemSettledSql` says a curator already answered;
  * - `standingMergeOntoSql` asks whether a place stands merged into another,
  *   which keeps it from being made a whole, save a *same group* answer's
  *   (`SAME_GROUP`, ADR-0218 decision 14).
  */
 
-import { MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, siteMembershipSql } from './membership.js';
+import { MEMBERSHIPS, componentRecordSql, partRecordSql, placeHoldsKindSql, siteMembershipSql } from './membership.js';
+import { partRecordShownSql } from './readerPredicates.js';
+import { claimedSql } from './claims.js';
 
 /**
  * The places a place is made of, itself among them: the place, the places
@@ -200,4 +204,62 @@ export function standingMergeOntoSql(survivor: string): string {
 export function ownPartSql(a: string, b: string): string {
   return `((${a})::int IN (SELECT place_ancestors(ARRAY[(${b})::int]))
            OR (${b})::int IN (SELECT place_ancestors(ARRAY[(${a})::int])))`;
+}
+
+/**
+ * The other parts of the site `whole` that the Wikidata item `item` holds, as
+ * a jsonb array of `{ ref, name }` in reference order, empty where it holds
+ * none (#1944). `part` is the place the item is held by or offered to, left
+ * out with the site itself.
+ *
+ * An item holds a part when it has the part's item as its part (`P527`), or
+ * when the part's item names it as its whole (`P361`). The part's item is the
+ * one on its record, or any item that carries its number (`P757`), since
+ * Wikidata puts a line's number on the item it takes the line to be. Such an
+ * item may name something wider than one line: Köln's Praetorium (`1631-076`)
+ * bound to Q23048, the whole Roman city, which holds Köln-Deutz (`1631-077`).
+ * It may as well be right, a route holding its stages or an ensemble its
+ * buildings, so this is what a curator is shown, never a refusal (the
+ * maintainer's decision on #1944, 2026-12-14). Only a shown part of the site
+ * counts. It reads the local Wikidata subset, so it finds nothing before the
+ * subset's first build.
+ */
+export function partsAnItemHoldsSql(item: string, whole: string, part: string): string {
+  return `COALESCE((SELECT jsonb_agg(jsonb_build_object('ref', held.ref, 'name', held.name) ORDER BY held.ref, held.name)
+      FROM (SELECT DISTINCT held_rec.external_id AS ref, held_part.name
+              FROM ${MEMBERSHIPS} held_rec
+              JOIN experiences held_part ON held_part.id = held_rec.experience_id AND held_part.merged_into_id IS NULL
+             WHERE held_rec.whole_id = ${whole} AND held_rec.experience_id <> ${part}
+               AND ${partRecordSql('held_rec')} AND ${partRecordShownSql('held_rec', 'held_part')}
+               AND EXISTS (
+                 SELECT 1
+                   FROM (SELECT has_part.value_item AS item
+                           FROM workbench.wikidata_claims has_part
+                          WHERE has_part.subject = ${item} AND has_part.property = 'P527' AND has_part.rank >= 0
+                            AND has_part.value_item IS NOT NULL
+                         UNION ALL
+                         SELECT part_of.subject
+                           FROM workbench.wikidata_claims part_of
+                          WHERE part_of.property = 'P361' AND part_of.value_item = ${item} AND part_of.rank >= 0) held_item
+                  WHERE held_item.item <> ${item}
+                    AND (held_item.item = ANY(held_rec.wikidata_items)
+                         OR EXISTS (SELECT 1 FROM workbench.wikidata_claims numbered
+                                     WHERE numbered.subject = held_item.item AND numbered.property = 'P757'
+                                       AND numbered.rank >= 0 AND numbered.value #>> '{}' = held_rec.external_id)))) held),
+    '[]'::jsonb)`;
+}
+
+/**
+ * Whether a curator already answered for the item on the part's record `rec`
+ * (#1944): chose it, or chose none, on the part's card, or said under
+ * *Identifiers* that it only refers to the part or, before the part's own
+ * editor existed, that it is taken off. A wider item answered for is neither
+ * listed by the watch nor warned about on the card again: a route kept for
+ * its stage stays kept.
+ */
+export function partItemSettledSql(rec: string): string {
+  return `(${claimedSql(rec, 'wikidata_items')}
+    OR EXISTS (SELECT 1 FROM place_identifier_verdicts settled
+                WHERE settled.experience_id = ${rec}.experience_id AND settled.scheme = 'wikidata'
+                  AND settled.value = ${rec}.wikidata_items[1] AND settled.verdict IN ('refers', 'removed')))`;
 }

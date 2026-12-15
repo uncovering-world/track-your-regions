@@ -25,6 +25,7 @@ import { SeriesQuestion } from './seriesQuestion.js';
 import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
 import { PastSite, Period } from './periods.js';
+import { PartsAnItemHolds } from './parts.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { WITNESSES } from '../../services/sync/visit/witnesses.js';
 import {
@@ -348,6 +349,7 @@ export const ComponentItemProposal = z.strictObject({
   itemLongitude: z.number().nullable(),
   registerCode: z.string().nullable().describe('The item\'s national register code, the register named first ("LMI CJ-I-s-A-07208"); null where it carries none the finder reads (#1340).'),
   registerDisagrees: z.boolean().describe('Whether the code\'s group differs from the one most of the site\'s coded candidates carry: an architecture entry offered for a Roman fort.'),
+  holds: PartsAnItemHolds.describe('The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about.'),
   proposedAt: timestamp,
 }).describe('A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).');
 export type ComponentItemProposal = z.infer<typeof ComponentItemProposal>;

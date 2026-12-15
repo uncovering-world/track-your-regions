@@ -9,6 +9,16 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { ImageCredit } from './experiences.js';
 
+/**
+ * The other parts of a site a Wikidata item holds (`partsAnItemHoldsSql`,
+ * #1944): where an item offered to or held by a part has one, it may name
+ * something wider than the part, which the card warns about.
+ */
+export const PartsAnItemHolds = z.array(z.strictObject({
+  ref: z.string().describe("The other part's reference on the World Heritage List."),
+  name: z.string().describe("The other part's name."),
+})).describe('The other parts of the site the item holds, in reference order; empty where it holds none.');
+
 /** A place as a row of the section or of its search shows it. */
 export const PartPlace = z.strictObject({
   id: z.number().int(),

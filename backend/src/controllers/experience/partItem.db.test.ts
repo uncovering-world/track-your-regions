@@ -327,6 +327,33 @@ describe("a part's item named on its own card (#1944)", () => {
     expect((await shown())?.otherChoice).toBeNull();
   });
 
+  it('names the other part of the site its item holds, which the card warns about, until a curator answers for the item', async () => {
+    const holds = async () => (await getPartItems({ params: { id: part }, caller: caller() }))
+      .records.find(row => row.recordId === record)?.holds;
+    expect(await holds()).toEqual([]);
+    // The colony has the harbour's item as its part, as Q23048 the Roman city holds Köln-Deutz's.
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, 'P527', $1 || '-P527-' || $2, 0, $2, to_jsonb($2::text))`, [WIDER, NEIGHBOUR],
+    );
+    try {
+      expect(await holds()).toEqual([{ ref: '9944-002', name: 'Harbour' }]);
+      // A curator's word that the colony only refers to the part answers for it, and so does a choice of it.
+      await pool.query(
+        `INSERT INTO place_identifier_verdicts (experience_id, scheme, value, verdict, curator_id) VALUES ($1, 'wikidata', $2, 'refers', $3)`,
+        [part, WIDER, curatorId],
+      );
+      expect(await holds()).toEqual([]);
+      await pool.query('DELETE FROM place_identifier_verdicts WHERE experience_id = $1', [part]);
+      await pool.query(
+        `UPDATE source_records SET curated_fields = array_append(curated_fields, 'wikidata_items') WHERE id = $1`, [record],
+      );
+      expect(await holds()).toEqual([]);
+    } finally {
+      await pool.query(`DELETE FROM workbench.wikidata_claims WHERE subject = $1`, [WIDER]);
+    }
+  });
+
   it('writes no field on a release in a site the part was taken out of, and says it cleared none', async () => {
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, admission, curated_fields, curation_state, published_at)

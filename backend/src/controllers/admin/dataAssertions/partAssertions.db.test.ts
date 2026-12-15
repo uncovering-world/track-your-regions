@@ -137,7 +137,7 @@ describe("a part whose item holds another part of its site (#1944)", () => {
     await claim(CITY, 'P527', PRAETORIUM);
     const rows = await rowsOf('item-holding-another-part');
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ part_id: NORTH, reference: '9680-001', item: CITY, holds: ['9680-002'] });
+    expect(rows[0]).toMatchObject({ part_id: NORTH, reference: '9680-001', item: CITY, holds: [{ ref: '9680-002', name: `Parc National de Masoala (${SOUTH})` }] });
 
     await clearClaims();
     await claim(PRAETORIUM, 'P361', CITY);
@@ -149,7 +149,7 @@ describe("a part whose item holds another part of its site (#1944)", () => {
     await claim(NUMBERED, 'P757', null, '9680-002');
     await claim(CITY, 'P527', NUMBERED);
 
-    expect((await rowsOf('item-holding-another-part')).map(row => row.holds)).toEqual([['9680-002']]);
+    expect((await rowsOf('item-holding-another-part')).map(row => row.holds)).toEqual([[{ ref: '9680-002', name: `Parc National de Masoala (${SOUTH})` }]]);
   });
 
   it("drops the part once a curator chose its item on its card, or said the item only refers to it", async () => {
