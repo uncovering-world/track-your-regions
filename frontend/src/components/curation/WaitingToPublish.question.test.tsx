@@ -20,7 +20,8 @@ vi.mock('../../api/admissionFigures', () => ({ fetchAdmissionFigures: vi.fn() })
 import { fetchArticleLead } from '../../api/articleLeads';
 import { fetchKindRule } from '../../api/kindRule';
 import { fetchAdmissionFigures, type AdmissionFigures } from '../../api/admissionFigures';
-import { GatedCard, leadStaleTime } from './WaitingToPublish';
+import { GatedCard } from './WaitingToPublish';
+import { leadStaleTime } from './useArticleLead';
 import type { GatedGroup } from './gatedGroup';
 
 const mockedLead = vi.mocked(fetchArticleLead);
@@ -197,14 +198,20 @@ describe("an arrival's card is a table of what it was read as, its answers under
     expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
   });
 
-  it("shows the place in its article's first sentence, the article linked once from the head's links", async () => {
+  it("shows the place in its article's first two sentences, credited, the article linked once from the head's links", async () => {
     mockedLead.mockResolvedValue({
       placeId: DORMITION.id, title: 'Dormition Cathedral, Kharkiv', url: ARTICLE,
-      sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv, with a 90 m bell tower.',
+      sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.',
+      next: 'Its bell tower is 90 m high.',
     });
     renderCard(arrival());
 
-    expect(await screen.findByText(/The Dormition Cathedral is an Orthodox cathedral in Kharkiv/)).toBeInTheDocument();
+    expect(await screen.findByText(
+      'The Dormition Cathedral is an Orthodox cathedral in Kharkiv. Its bell tower is 90 m high.',
+    )).toBeInTheDocument();
+    // Wikipedia's text is CC BY-SA 4.0, and the credit says so beside it (#2187).
+    expect(screen.getByText(/Text: Wikipedia/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
     // The article is linked once, and the source's description gives way to the sentence.
     expect(screen.getAllByRole('link', { name: 'Wikipedia' })).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Wikipedia' })).toHaveAttribute('href', ARTICLE);
@@ -235,7 +242,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
   it("drops a sentence and its link once the place's article is cleared", async () => {
     mockedLead.mockResolvedValue({
       placeId: DORMITION.id, title: 'Dormition Cathedral, Kharkiv', url: ARTICLE,
-      sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.',
+      sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.', next: null,
     });
     const { rerender } = renderCard(arrival());
     expect(await screen.findByText(/The Dormition Cathedral is an Orthodox cathedral/)).toBeInTheDocument();
@@ -271,7 +278,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
       vi.setSystemTime(Date.now() + 61_000);
       mockedLead.mockResolvedValueOnce({
         placeId: DORMITION.id, title: 'Dormition Cathedral, Kharkiv', url: ARTICLE,
-        sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.',
+        sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.', next: null,
       });
       renderCard(arrival(), kept);
       expect(await screen.findByText(/The Dormition Cathedral is an Orthodox cathedral/)).toBeInTheDocument();

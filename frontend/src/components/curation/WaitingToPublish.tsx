@@ -28,9 +28,6 @@
  */
 
 import { Card, CardContent, Stack } from '@mui/material';
-import { useQuery } from '@tanstack/react-query';
-import { fetchArticleLead } from '../../api/articleLeads';
-import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { ItemHeader } from './queueCard';
 import { GatedSection } from './GatedSection';
@@ -71,15 +68,6 @@ export function groupGated(
 }
 
 /**
- * How long a card keeps its lead: a sentence for good, and no sentence a minute,
- * since none may only mean Wikipedia did not answer in time, and the card opened
- * again should ask again.
- */
-export function leadStaleTime(query: { state: { data: unknown } }): number {
-  return query.state.data ? Infinity : 60_000;
-}
-
-/**
  * One place's card: its header once, then a section per kind that asks. Each
  * section is keyed on its place and membership and starts afresh on the next row.
  */
@@ -90,15 +78,6 @@ export function GatedCard({ sections, onDone }: {
   const first = sections[0];
   const item = (first.arrival ?? first.held ?? first.contents)!;
   const several = sections.length > 1;
-  // An arrival's head says what the place is in its article's first sentence (#2185).
-  const arrival = sections.find(group => group.arrival)?.arrival;
-  // Keyed by the article too: a curator who corrects the place's Wikipedia URL reads the new article's sentence.
-  const lead = useQuery({
-    queryKey: queryKeys.curation.articleLead(item.id, item.wikipedia_url ?? null),
-    queryFn: () => fetchArticleLead(item.id),
-    enabled: arrival !== undefined && Boolean(item.wikipedia_url),
-    staleTime: leadStaleTime,
-  });
 
   return (
     <Card variant="outlined">
@@ -106,7 +85,6 @@ export function GatedCard({ sections, onDone }: {
         <ItemHeader
           item={item}
           kinds={several || first.sharedBy ? sectionsMemberships(sections) : undefined}
-          lead={lead.data ?? null}
         />
         <Stack spacing={2}>
           {sections.map(group => (
