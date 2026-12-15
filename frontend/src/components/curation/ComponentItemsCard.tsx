@@ -259,8 +259,11 @@ export function ComponentItemsCard({ item, onDone }: {
     .filter(candidate => answers[candidateKey(candidate)] !== undefined)
     .map(candidate => ({ recordId: candidate.recordId, item: candidate.item, answer: answers[candidateKey(candidate)] }));
   // A candidate a curator confirmed and took back (#1336) is neither button's:
-  // the batch that confirmed it in haste must not confirm it again.
-  const exactAll = candidates.filter(candidate => candidate.exact && !candidate.takenBack);
+  // the batch that confirmed it in haste must not confirm it again. Nor is one
+  // whose item holds another part of the site (#1944): it may name more than
+  // the component, so it is confirmed on its own row, after its warning.
+  const batchable = (candidate: Candidate) => !candidate.takenBack && candidate.holds.length === 0;
+  const exactAll = candidates.filter(candidate => candidate.exact && batchable(candidate));
   const points = byPoint(candidates);
   const sitePoints = useMemo(() => item.site_points ?? [], [item.site_points]);
   const pointOf = (placeId: number) => sitePoints.find(p => p.placeId === placeId);
@@ -308,7 +311,7 @@ export function ComponentItemsCard({ item, onDone }: {
   // The button's set: Jev very sure, at `JEV_SURE`, which is a part of the
   // rows' *sure* level only, so the button names it by its own words.
   const verySureAll = candidates.filter(candidate => {
-    if (candidate.takenBack) return false;
+    if (!batchable(candidate)) return false;
     const judgement = judgementOf(candidateKey(candidate));
     return judgement?.judgement === 'same' && judgement.confidence >= JEV_SURE;
   });

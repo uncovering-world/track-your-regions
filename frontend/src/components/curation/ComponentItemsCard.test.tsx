@@ -161,6 +161,15 @@ describe("a site's candidate component items", () => {
       .toBeInTheDocument();
   });
 
+  it('leaves an exact match that holds another part of the site out of the one-button confirmation (#1944)', () => {
+    const [fort, ...rest] = DACIA.component_items!;
+    const held = { ...DACIA, component_items: [{ ...fort, holds: [{ ref: '1591-001', name: 'Porolissum' }] }, ...rest] } as ReviewQueueItem;
+    render(<QueryClientProvider client={new QueryClient()}><ComponentItemsCard item={held} onDone={vi.fn()} /></QueryClientProvider>);
+    expect(screen.queryByRole('button', { name: 'Confirm the exact match' })).toBeNull();
+    // Still answered on its own row, after its warning.
+    expect(screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' })[0]).toBeInTheDocument();
+  });
+
   it('confirms every exact match at once and says what landed', async () => {
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 1 });
     const onDone = renderCard();
@@ -417,7 +426,9 @@ describe('candidates that compete for a point or an item (#1272)', () => {
       ],
     });
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
-    renderCard();
+    // Gilău's fort as one that holds no other part: one that does is no button's (#1944).
+    const unheld = { ...DACIA, component_items: DACIA.component_items!.map(c => ({ ...c, holds: [] })) } as ReviewQueueItem;
+    render(<QueryClientProvider client={new QueryClient()}><ComponentItemsCard item={unheld} onDone={vi.fn()} /></QueryClientProvider>);
 
     const button = await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is very sure of' });
     fireEvent.click(button);
