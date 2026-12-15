@@ -284,6 +284,72 @@ that keeps the downloaded dumps at 5 to 7 hours of machine time; a build in a
 stack of its own also builds the subset and the layer again, since its database
 records none, and #2129 measures it.
 
+## Switching a development stack to a rebuilt database
+
+A build run in a stack of its own leaves a database beside the development
+stack's. Moving the development stack onto it keeps the old database whole and
+carries the accounts' rows (`users`, `user_auth_providers`) and nothing else.
+The steps below run in order, and each one that fails stops the switch with the
+old data where step 3 put it, or untouched before that step. On the development
+host the switch took about half a minute.
+
+**Before.** The two clusters run the same PostGIS image, and both volumes sit
+on one filesystem that makes reflink copies (btrfs, XFS): without one, each
+copy below is a full copy, or a dump and restore, whose restore must keep
+`spatial_ref_sys` whole. The development checkout is pulled to the commit the
+build ran at, so the backend reads the schema the database was built from.
+Nothing may be running or queued on either stack: no source run
+(`experience_sync_logs.status`), no dump build (`dump_builds.status`) and no
+geometry computation (`geometry_computations.status`) in `running` or
+`queued`, since the dump worker takes a queued one as soon as it starts.
+
+1. **The accounts, out.** While the development database is up, `users` and
+   `user_auth_providers` are copied out with `\copy … to stdout`, into files
+   only the operator can read (`umask 077`). They hold password hashes and
+   tokens: only their row counts are printed, never their rows, and the files
+   are deleted at the end.
+2. **Stop.** `docker compose stop backend dump-worker martin db` on the
+   development stack, then the build stack's backend, dump worker and database.
+3. **The old database, aside.** A new volume named after the move (for
+   example `<project>_postgres_data_pre2129`, refused if it exists) receives a
+   reflink copy of the development volume (`cp -a --reflink=always`), and the
+   copy is checked by file count and apparent size before anything else
+   changes.
+4. **The built database, in.** The development volume is emptied and receives
+   a reflink copy of the build's volume, mounted read-only. The volume keeps
+   its name, so Compose is not changed. On a host with SELinux, the helper
+   container that copies runs with `--security-opt label=disable`.
+5. **The password.** The development database alone is started
+   (`docker compose start db`), and once it answers, its `postgres` password is
+   set to the one the development `.env` names, passed to `psql` as a variable
+   through the environment so that it appears in no argument list and no log.
+6. **The accounts, in,** in one transaction: the build's own admin moves from
+   id 1 to one past the highest carried id, with a new `uuid`
+   (`gen_random_uuid()`: a carried row may hold the same one, which `users`
+   refuses), and the rows that name it (`experience_sync_logs.triggered_by`,
+   `dump_builds.started_by`, `geometry_computations.started_by`) follow it;
+   the carried `users` and
+   `user_auth_providers` are copied in and their sequences set past them.
+   Then the user count, the admin ids and the 8 500 rows of `spatial_ref_sys`
+   are checked.
+7. **The dumps.** The copies the build downloaded go into the development
+   stack's `data/dumps` without overwriting one already there
+   (`cp -n --reflink=always`, relabelled for containers under SELinux).
+8. **Start.** `docker compose start backend dump-worker`, then `martin`; the
+   backend's `/health` answers 200 and `scripts/db-migrate.sh status` lists no
+   pending file.
+
+**After.** `VACUUM (ANALYZE)` over the whole database, before any performance
+lane reads it (`docs/tech/performance.md`). The rebuilt database comes with
+every dump schedule off and no world view public: an admin publishes one in
+the panel, without which a visitor's map is empty, and turns the schedules on
+once the stack may download (§ Building the project in one command). A carried
+curator keeps the role but none of the scopes (`curator_assignments`), so the
+admin grants each one again in the panel: a region scope could not be carried
+anyway, since the regions' ids are new. The old
+volume and the stopped build stack stay until the reconciliation of the two
+catalogues (#2130) is accepted; removing either is the maintainer's call.
+
 ## Resetting to a clean slate
 
 To exercise setup as if freshly cloned — this **wipes the database**, including
