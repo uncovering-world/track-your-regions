@@ -31,12 +31,16 @@ const DACIA = {
   id: 9850, external_id: '1591', name: 'Frontiers of the Roman Empire – Dacia', kind_id: 1, kind_name: 'World Heritage Sites',
   missing_since: null, source_membership: 'present', gone: false, kind: 'component-items', proposed: null,
   component_items: [
-    { ...BOLOGA, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false },
-    { ...BOLOGA, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true },
-    { ...BUCIUMI, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583 },
+    { ...BOLOGA, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false, holds: [] },
+    { ...BOLOGA, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true, holds: [] },
+    { ...BUCIUMI, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583, holds: [] },
     // The fort of Bologa proposed for Buciumi too, from an earlier pass.
-    { ...BUCIUMI, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
-    { ...GILAU, item: 'Q98504', label: 'Kastell Gilău', distanceM: 1334, similarity: 0.36, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
+    { ...BUCIUMI, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [] },
+    // An item that holds another part of the site, as the Roman city of Köln holds Köln-Deutz (#1944).
+    {
+      ...GILAU, item: 'Q98504', label: 'Kastell Gilău', distanceM: 1334, similarity: 0.36, exact: false, takenBack: false,
+      itemLatitude: null, itemLongitude: null, holds: [{ ref: '1591-001', name: 'Porolissum' }],
+    },
   ],
   // Every place the site is made of: the three asked about, and Porolissum, which no question names.
   site_points: [
@@ -134,7 +138,7 @@ describe("a site's candidate component items", () => {
     const client = new QueryClient();
     const MANDELA = {
       ...DACIA, id: 9851, external_id: '1676', name: 'Nelson Mandela Legacy Sites',
-      component_items: [{ ...BOLOGA, recordId: 601, placeId: 7601, pointName: 'Liliesleaf', pointRef: '1676-007', item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null }],
+      component_items: [{ ...BOLOGA, recordId: 601, placeId: 7601, pointName: 'Liliesleaf', pointRef: '1676-007', item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [] }],
     } as unknown as ReviewQueueItem;
     const { rerender } = render(
       <QueryClientProvider client={client}><ComponentItemsCard item={DACIA} onDone={vi.fn()} /></QueryClientProvider>,
@@ -148,6 +152,13 @@ describe("a site's candidate component items", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9851, [{ recordId: 601, item: 'Q6547813', answer: 'accepted' }]));
+  });
+
+  it('warns under a candidate that holds another part of the site, and under no other', () => {
+    renderCard();
+    expect(screen.getAllByText(/holds another part of this site/)).toHaveLength(1);
+    expect(screen.getByText('This item holds another part of this site, Porolissum (1591-001). It may name more than this component.'))
+      .toBeInTheDocument();
   });
 
   it('confirms every exact match at once and says what landed', async () => {

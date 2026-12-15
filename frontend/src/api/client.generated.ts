@@ -6398,6 +6398,18 @@ export const ComponentItemProposalBasis = {
   toponym: 'toponym',
 } as const;
 
+export type PartsAnItemHoldsItem = {
+  /** The other part's reference on the World Heritage List. */
+  ref: string;
+  /** The other part's name. */
+  name: string;
+};
+
+/**
+ * The other parts of the site the item holds, in reference order; empty where it holds none.
+ */
+export type PartsAnItemHolds = PartsAnItemHoldsItem[];
+
 /**
  * A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).
  */
@@ -6463,6 +6475,8 @@ export interface ComponentItemProposal {
   registerCode: string | null;
   /** Whether the code's group differs from the one most of the site's coded candidates carry: an architecture entry offered for a Roman fort. */
   registerDisagrees: boolean;
+  /** The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about. */
+  holds: PartsAnItemHolds;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
 }
@@ -11246,6 +11260,8 @@ export type PartItemsRecordsItem = {
   item: string | null;
   /** Whether a curator chose the item, or chose none: no run changes it. */
   chosen: boolean;
+  /** The other parts of the site the record's item holds: it may name more than this part. Empty once a curator answered for the item: chose it, or said it only refers to the part. */
+  holds: PartsAnItemHolds;
   /** The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead. */
   otherChoice: PartItemsRecordsItemOtherChoice;
 };
