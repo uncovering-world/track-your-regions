@@ -62,8 +62,12 @@ describe('the catalogue assertions as a set', () => {
     // area holding two is, and the card that asks is #2181's. A source's
     // coordinate far from the place's is #2652's: the place keeps the one it
     // holds (#1246), and which of two views is right differs place by place.
+    // A part whose item holds another part of its site is #1944's: most such
+    // items are a route holding its stages or an ensemble its buildings, so
+    // each row is a curator's look rather than a binding that is wrong.
     const watches = everyAssertion.filter(a => a.kind === 'watch').map(a => a.id);
     expect(watches).toEqual([
+      'item-holding-another-part',
       'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'outline-under-the-inscribed-area', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
       'anchor-far-from-its-region',
       'work-makers-unconfirmed', 'archaeology-site-twin-of-a-world-heritage-row',

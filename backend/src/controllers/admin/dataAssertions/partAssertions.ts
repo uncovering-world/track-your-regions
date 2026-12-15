@@ -12,6 +12,7 @@ import {
 import {
   hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql,
 } from '../../../db/readerPredicates.js';
+import { claimedSql } from '../../../db/claims.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -125,6 +126,79 @@ const itemOnFarParts: CatalogueAssertion = {
     const parts = Array.isArray(row.parts) ? (row.parts as unknown[]).map(one => text({ one }, 'one')) : [];
     return `${text(row, 'whole_name')} (#${count(row, 'whole_id')}): ${item} on parts up to `
       + `${(count(row, 'metres') / 1000).toFixed(1)} km apart, ${parts.join(', ')}`;
+  },
+};
+
+/**
+ * A part whose one Wikidata item holds another part of its own site (#1944).
+ *
+ * A list line's item is its part's (ADR-0200), and an item that has another
+ * line of the same site as its part (`P527`), or that another line's item
+ * names as its whole (`P361`), names something wider than this line: Köln's
+ * Praetorium (`1631-076`) bound to Q23048, the whole Roman city, which holds
+ * the Praetorium's neighbour `1631-077`. The other line is named by its item
+ * or by any item carrying its number (`P757`), since Wikidata puts a number on
+ * the item it thinks the line is. Measured on the development catalogue on
+ * 2026-12-14: 25 parts, of which one, Köln, was wrong; the others are routes
+ * holding their stages and ensembles holding their buildings, the Camino
+ * Primitivo and Pushkin's palaces among them. So it is a watch: each row is a
+ * curator's look, never a refusal (the maintainer's decision on #1944,
+ * 2026-12-14). A curator who chose the part's item on its card has looked, as
+ * has one who said the item only refers to the part or took it off.
+ */
+const itemHoldingAnotherPart: CatalogueAssertion = {
+  id: 'item-holding-another-part',
+  area: 'places',
+  title: 'A part whose Wikidata item holds another part of its own site',
+  kind: 'watch',
+  meaning:
+    'The item may name something wider than this part, such as a whole route, a town or an ensemble. '
+    + 'Where it does, a curator names the part\'s own item on the part\'s card, and its picture, subtitle and article follow. '
+    + 'Choosing the item already there settles the row too.',
+  sql: `WITH lines AS (
+          SELECT rec.whole_id, rec.experience_id AS part_id, rec.external_id AS reference, rec.wikidata_items,
+                 ${claimedSql('rec', 'wikidata_items')} AS chosen
+            FROM ${MEMBERSHIPS} rec
+            JOIN experiences part ON part.id = rec.experience_id AND part.merged_into_id IS NULL
+            JOIN experiences whole ON whole.id = rec.whole_id
+           WHERE ${partRecordSql('rec')} AND ${partRecordShownSql('rec', 'part')} AND ${placeOfferedSql('whole')}
+        ), named AS (
+          SELECT l.whole_id, l.part_id, item FROM lines l CROSS JOIN LATERAL unnest(l.wikidata_items) AS item
+          UNION
+          SELECT l.whole_id, l.part_id, number.subject
+            FROM lines l
+            JOIN workbench.wikidata_claims number
+              ON number.property = 'P757' AND number.rank >= 0 AND number.value #>> '{}' = l.reference
+        ), held AS (
+          SELECT l.whole_id, l.part_id, l.reference, l.wikidata_items[1] AS item, other.reference AS other_reference
+            FROM lines l
+            JOIN named n ON n.whole_id = l.whole_id AND n.part_id <> l.part_id AND n.item <> l.wikidata_items[1]
+            JOIN lines other ON other.part_id = n.part_id AND other.whole_id = l.whole_id
+           WHERE cardinality(l.wikidata_items) = 1 AND NOT l.chosen
+             AND (EXISTS (SELECT 1 FROM workbench.wikidata_claims c
+                           WHERE c.subject = l.wikidata_items[1] AND c.property = 'P527' AND c.rank >= 0
+                             AND c.value_item = n.item)
+                  OR EXISTS (SELECT 1 FROM workbench.wikidata_claims c
+                              WHERE c.subject = n.item AND c.property = 'P361' AND c.rank >= 0
+                                AND c.value_item = l.wikidata_items[1]))
+             AND NOT EXISTS (SELECT 1 FROM place_identifier_verdicts v
+                              WHERE v.experience_id = l.part_id AND v.scheme = 'wikidata' AND v.value = l.wikidata_items[1]
+                                AND v.verdict IN ('refers', 'removed'))
+        )
+        SELECT h.whole_id, w.name AS whole_name, h.part_id, p.name AS part_name, h.reference, h.item, label.label,
+               array_agg(DISTINCT h.other_reference ORDER BY h.other_reference) AS holds
+          FROM held h
+          JOIN experiences w ON w.id = h.whole_id
+          JOIN experiences p ON p.id = h.part_id
+          LEFT JOIN workbench.wikidata_labels label ON label.id = h.item AND label.language = 'en'
+         GROUP BY h.whole_id, w.name, h.part_id, p.name, h.reference, h.item, label.label
+         ORDER BY w.name, h.reference`,
+  describe: (row: AssertionRow) => {
+    const label = text(row, 'label');
+    const item = label ? `${text(row, 'item')} (${label})` : text(row, 'item');
+    const holds = Array.isArray(row.holds) ? (row.holds as unknown[]).map(one => text({ one }, 'one')) : [];
+    return `${text(row, 'whole_name')} (#${count(row, 'whole_id')}), ${text(row, 'reference')} `
+      + `${text(row, 'part_name')} (#${count(row, 'part_id')}): ${item} holds ${holds.join(', ')}`;
   },
 };
 
@@ -252,12 +326,14 @@ const wholeShapeDrift: CatalogueAssertion = {
 };
 
 /**
- * The parts' rules: one line, one part; one item, one place; no loop, four
- * places at most; and a whole's shape as its parts give it.
+ * The parts' rules: one line, one part; one item, one place, and no wider than
+ * its part; no loop, four places at most; and a whole's shape as its parts
+ * give it.
  */
 export const partAssertions: CatalogueAssertion[] = [
   partsOfOneWholeAtOneSpot,
   itemOnFarParts,
+  itemHoldingAnotherPart,
   partsInALoopOrTooDeep,
   wholeShapeDrift,
 ];
