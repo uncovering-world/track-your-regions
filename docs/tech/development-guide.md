@@ -287,6 +287,17 @@ guard over the schema file's text, and the executable SQL lane (#522) retires
 it: there a statement naming a dropped column is refused by the database
 itself.
 
+### Rebuilding the database
+
+A database is rebuilt from the schema files, not migrated into a new shape:
+`npm run build:project` builds one from an empty database and fills it from
+the sources, stage by stage, with no step that reads the old one
+(`docs/tech/first-run-setup.md` § Building the project in one command). A
+development stack then moves onto the built database and keeps its own as it
+was, which `docs/tech/first-run-setup.md` § Switching a development stack to a
+rebuilt database describes. Nothing a curator decided and no visit is carried:
+the accounts are, and the rebuilt catalogue is curated again.
+
 ### A new table chooses its tier
 
 Every relation is `serving` or `workbench` (ADR-0124), and
