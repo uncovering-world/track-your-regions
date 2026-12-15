@@ -762,6 +762,9 @@ CREATE TRIGGER trg_place_regions_record_delete
 -- the canon. The Darresham chapel on the Iranian bank of the Aras lies 262 m inside GADM's
 -- Nakhchivan, and Drobeta's castrum, given by the list on a whole minute shared with Trajan's
 -- Bridge, 258 m inside Serbia; Castel Sant'Angelo, 657 m from the Vatican's wall, is not asked.
+-- Nor is a place its own line or outline places (ADR-0252 decision 1): the ask is for a place whose
+-- only ground is a point, and Glienicke Bridge, on the line between Berlin and Brandenburg, is in
+-- both by its own line.
 
 -- Class (c): how near another leaf a point may lie before it is asked: the line's doubt, 400 m, the
 -- deepest GADM's line has been found to misfile a place (the Darresham church, 375 m inside its
@@ -788,8 +791,8 @@ COMMENT ON FUNCTION border_ask_world_view() IS 'The world view the border ask re
 
 -- The leaves near each point place of the world view the border ask reads (#2999): the leaf its coordinate lies
 -- in (holds, at 0 m) and every other leaf of the view within near_border_m('approximate') of it, with
--- the distance in whole metres, for a place whose coordinate lies in one leaf and that has such a
--- neighbour. Derived by placement, which reads the geometry, so the review queue reads no distance:
+-- the distance in whole metres, for a place whose coordinate lies in one leaf, that has such a
+-- neighbour, and whose own line or outline does not place it. Derived by placement, which reads the geometry, so the review queue reads no distance:
 -- the Darresham chapel holds Nakhchivan at 0 m and West Azarbaijan at 262 m. No reader takes a
 -- region from it: a place is in the regions its ground places it in (experience_shape_regions).
 CREATE TABLE IF NOT EXISTS experience_border_leaves (
@@ -802,7 +805,7 @@ CREATE TABLE IF NOT EXISTS experience_border_leaves (
     CONSTRAINT experience_border_leaves_pkey PRIMARY KEY (experience_id, region_id),
     CONSTRAINT experience_border_leaves_holds_check CHECK (NOT holds OR metres = 0)
 );
-COMMENT ON TABLE experience_border_leaves IS 'The leaves of the world view the border ask reads (border_ask_world_view()) near a point place: the one its coordinate lies in (holds) and each other within near_border_m(''approximate''), with the distance in whole metres (#2999). Written by refresh_place_border_leaves(), which placement calls; read by the border ask (backend/src/controllers/experience/borderAsks.ts).';
+COMMENT ON TABLE experience_border_leaves IS 'The leaves of the world view the border ask reads (border_ask_world_view()) near a point place its own line or outline does not place: the one its coordinate lies in (holds) and each other within near_border_m(''approximate''), with the distance in whole metres (#2999). Written by refresh_place_border_leaves(), which placement calls; read by the border ask (backend/src/controllers/experience/borderAsks.ts).';
 CREATE INDEX IF NOT EXISTS idx_experience_border_leaves_region ON experience_border_leaves USING btree (region_id);
 
 -- A curator's answer to the border ask (#2999), one row per place, and the line report the canon reads:
@@ -838,15 +841,25 @@ CREATE INDEX IF NOT EXISTS idx_experience_border_answers_line ON experience_bord
 -- `world_view`, as experience_border_leaves holds them, geometry over many points. The leaf a
 -- coordinate lies in is read by point_regions(), as placement reads it, so the rows hold for a point
 -- moved within a curator's transaction before placement runs; a point in two leaves or in none is not
--- asked (no leaf, or a strait, is the held-by-no-region check's). Distances are on the sphere, to the
--- leaf's pieces, in whole metres.
+-- asked (no leaf, or a strait, is the held-by-no-region check's). A point place whose own line or
+-- outline places it (an area or line row of experience_shape_regions in the view, which placement
+-- writes before it calls this) is not asked either: it is in every leaf its ground and its point place
+-- it in, and a line over the border puts it on both sides. Glienicke Bridge, whose 333 m line spans the
+-- Havel, is in Berlin and in Brandenburg by that line, so "Berlin or Brandenburg?" asks nothing a curator
+-- could settle; Sarasin Bridge is in Phuket by its point and in Phang Nga by its line. An outline that
+-- does not reach its point places nothing (outline_reaches_place()), and such a place is still asked by
+-- its point. Distances are on the sphere, to the leaf's pieces, in whole metres.
 CREATE OR REPLACE FUNCTION place_border_leaves_expected(places integer[], world_view integer)
 RETURNS TABLE (experience_id integer, region_id integer, metres integer, holds boolean)
 LANGUAGE sql STABLE AS $$
   WITH own AS MATERIALIZED (
     SELECT e.id, e.location FROM experiences e
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.shape = 'point' AND e.location IS NOT NULL
-       AND e.merged_into_id IS NULL),
+       AND e.merged_into_id IS NULL
+       AND NOT EXISTS (SELECT 1 FROM experience_shape_regions ground
+                         JOIN regions ground_leaf ON ground_leaf.id = ground.region_id
+                        WHERE ground.experience_id = e.id AND ground.basis IN ('area', 'line')
+                          AND ground_leaf.world_view_id = world_view)),
   home AS MATERIALIZED (
     SELECT pr.point_id AS id, min(pr.region_id) AS leaf
       FROM (SELECT array_agg(own.id) AS ids, array_agg(own.location) AS points FROM own) asked
@@ -869,7 +882,7 @@ LANGUAGE sql STABLE AS $$
   UNION ALL
   SELECT h.id, h.leaf, 0, true FROM home h WHERE h.id IN (SELECT n.id FROM near n)
 $$;
-COMMENT ON FUNCTION place_border_leaves_expected(integer[], integer) IS 'The leaf each of these point places (NULL: every place) lies in and every other leaf of the world view within near_border_m(''approximate''), with the distance in whole metres: what refresh_place_border_leaves() writes (#2999).';
+COMMENT ON FUNCTION place_border_leaves_expected(integer[], integer) IS 'The leaf each of these point places (NULL: every place) lies in and every other leaf of the world view within near_border_m(''approximate''), with the distance in whole metres, for a place its own line or outline does not place (no area or line row of experience_shape_regions in the view): what refresh_place_border_leaves() writes (#2999).';
 
 -- Class (c): rewrites the experience_border_leaves rows of the places `places` (NULL: every place) in
 -- the world view `world_view` when it is the view the border ask reads (border_ask_world_view()),

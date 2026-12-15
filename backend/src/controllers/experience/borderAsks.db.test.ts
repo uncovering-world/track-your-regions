@@ -24,8 +24,20 @@ import { getReviewQueue } from './reviewQueueController.js';
  *   not asked.
  * - The Marmore falls lie 222 m from the line between Terni and Rieti, two
  *   provinces of one country: a leaf of the same country is asked as well.
+ * - Glienicke Bridge spans the Havel between Berlin and Brandenburg. Its point
+ *   lies 48 m inside Berlin, and its own line, 332 m long, places it on both
+ *   banks: asked while it has only its point, never once it has its line.
+ * - The Church of the Redeemer at Sacrow stands 61 m inside Brandenburg, with
+ *   an outline 4 km off that does not reach it, as Fort Massac's and Ayla's
+ *   do on the development catalogue: the outline places nothing, so it is asked.
+ * - A footbridge drawn in Brandenburg whose point is given 200 m inside Berlin:
+ *   its line places it in Brandenburg and its point in Berlin, so it is in
+ *   both and not asked, as Sarasin Bridge is on the development catalogue
+ *   (its line in Phang Nga alone, GADM's coast short of Phuket, its point in
+ *   Phuket): a place with a ground of its own is in every leaf its ground and
+ *   its point give it.
  *
- * Places 92990–92995, divisions' GADM row ids 929900 on; all are deleted
+ * Places 92990–92997, divisions' GADM row ids 929900 on; all are deleted
  * before and after.
  */
 
@@ -35,7 +47,7 @@ const SECOND_BASE = 'Border ask fixture, the base layer imported again (#2999)';
 const UID_FROM = 929900;
 const CURATOR = '00000000-0000-4000-8000-000000002999';
 const SCOPED = '00000000-0000-4000-8000-000000002998';
-const PLACE = { darresham: 92990, drobeta: 92991, castel: 92992, marmore: 92993, folded: 92994 } as const;
+const PLACE = { darresham: 92990, drobeta: 92991, castel: 92992, marmore: 92993, folded: 92994, glienicke: 92995, sacrow: 92996, footbridge: 92997 } as const;
 
 type Leaf = [string, string, number, number, number, number];
 
@@ -53,6 +65,8 @@ const LEAVES: Leaf[] = [
   ['Roma', 'IT', 12.45838, 41.85, 12.6, 41.95],
   ['Terni', 'IT', 12.6, 42.45, 12.71, 42.65],
   ['Rieti', 'IT', 12.71, 42.45, 12.9, 42.65],
+  ['Brandenburg', 'DE', 13.0, 52.35, 13.0908, 52.45],
+  ['Berlin', 'DE', 13.0908, 52.35, 13.2, 52.45],
 ];
 
 let view = 0;
@@ -108,6 +122,21 @@ async function place(id: number, name: string, at: [number, number], rough: 'sha
 }
 
 const placeAgain = (ids: number[]) => assignRegionsForExperiences(ids, view);
+
+/** The place's own line or outline, read from OpenStreetMap onto its first kind record, as a run writes it; the place's copy follows by trigger. */
+async function ground(id: number, role: 'line' | 'outline', wkt: string): Promise<void> {
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, $2, ST_GeomFromText($3, 4326), '{way/1}', 'local', NOW()
+       FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL ORDER BY r.id LIMIT 1`,
+    [id, role, wkt],
+  );
+}
+
+/** The leaves near a place's point, as placement wrote them. */
+async function borderLeaves(id: number): Promise<number> {
+  return (await pool.query('SELECT 1 FROM experience_border_leaves WHERE experience_id = $1', [id])).rowCount ?? 0;
+}
 
 /** The card of a place, as the queue reads it for an admin, or undefined where it is not asked. */
 async function card(id: number): Promise<BorderAsk | undefined> {
@@ -198,6 +227,43 @@ describe('which places are asked which side of a border they are on', () => {
     expect(await card(PLACE.marmore)).toMatchObject({
       leaf: { name: 'Terni', country: 'Italy' }, near: [{ name: 'Rieti', country: 'Italy', metres: 222 }],
     });
+  });
+
+  it('asks Glienicke Bridge by its point, and no more once its own line places it on both banks', async () => {
+    await place(PLACE.glienicke, 'Glienicke Bridge', [13.0915, 52.4133]);
+    await placeAgain([PLACE.glienicke]);
+    expect(await card(PLACE.glienicke)).toMatchObject({
+      leaf: { name: 'Berlin' }, near: [{ name: 'Brandenburg', metres: 48 }],
+    });
+    await ground(PLACE.glienicke, 'line', 'MULTILINESTRING((13.0887 52.4138, 13.0933 52.4128))');
+    await placeAgain([PLACE.glienicke]);
+    // Still a point, drawn with its line, and placed by that line in both leaves.
+    const shape = await pool.query('SELECT shape, path IS NOT NULL AS lined FROM experiences WHERE id = $1', [PLACE.glienicke]);
+    expect(shape.rows).toEqual([{ shape: 'point', lined: true }]);
+    expect(await placedIn(PLACE.glienicke)).toEqual(['Berlin', 'Brandenburg']);
+    expect(await borderLeaves(PLACE.glienicke)).toBe(0);
+    expect(await card(PLACE.glienicke)).toBeUndefined();
+  });
+
+  it('asks the Sacrow church by its point, whose outline lies 4 km off and places nothing', async () => {
+    await place(PLACE.sacrow, 'Church of the Redeemer, Sacrow', [13.0899, 52.4300]);
+    await ground(PLACE.sacrow, 'outline', 'MULTIPOLYGON(((13.03 52.40, 13.04 52.40, 13.04 52.41, 13.03 52.41, 13.03 52.40)))');
+    await placeAgain([PLACE.sacrow]);
+    const shape = await pool.query('SELECT shape, boundary IS NOT NULL AS outlined FROM experiences WHERE id = $1', [PLACE.sacrow]);
+    expect(shape.rows).toEqual([{ shape: 'point', outlined: true }]);
+    expect(await placedIn(PLACE.sacrow)).toEqual(['Brandenburg']);
+    expect(await card(PLACE.sacrow)).toMatchObject({
+      leaf: { name: 'Brandenburg' }, near: [{ name: 'Berlin', metres: 61 }],
+    });
+  });
+
+  it('does not ask a footbridge whose line lies only across the border from its point: both place it', async () => {
+    await place(PLACE.footbridge, 'Footbridge given off', [13.0938, 52.42]);
+    await ground(PLACE.footbridge, 'line', 'MULTILINESTRING((13.086 52.42, 13.089 52.42))');
+    await placeAgain([PLACE.footbridge]);
+    expect(await placedIn(PLACE.footbridge)).toEqual(['Berlin', 'Brandenburg']);
+    expect(await borderLeaves(PLACE.footbridge)).toBe(0);
+    expect(await card(PLACE.footbridge)).toBeUndefined();
   });
 
   it('lists the asks in the review queue, in the kind of their own', async () => {
