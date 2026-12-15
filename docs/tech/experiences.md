@@ -9754,6 +9754,20 @@ offering the place (its membership refused, by a rule or a curator), the card co
 refusal then decides whether the place stays at all: Amber Fort, Prora, the Groeningemuseum and the
 Kelpies. Every count and the answer that checks a card is open compose the same predicate.
 
+**Every card's head names the place's other kinds** (#2187). Under the line of the kinds the card
+asks about, `OtherKindsLine` names every other kind that holds a record of the place, read through the
+curation dialog's own read of a place's kinds (`fetchPlaceKinds`, `GET /api/experiences/:id/kinds`,
+#2022), so an answer on either surface moves both: the kinds it is offered in and the ones it is
+arriving in on one line ("Also in Places of worship · Towers, waiting for a curator"), and each kind
+that kept it out on a line of its own, with why in the words its refusal's card uses (`admissionLine`):
+"Kept out of Public art. The last run of its source did not select it.", or a curator's no worded as
+theirs, "Kept out of Archaeology by a curator: there is nothing to see". Nothing is drawn where only the
+asked kinds hold the place, or where the read is refused because the place lies outside the curator's
+regions. An answer on a card re-reads it with the place's other caches (`invalidateExperiences`), so
+the next card about the same place says where it stands now. The serial site a part belongs to is
+named by `PartOfLine`, as before; Jev's reading of the kind stays on an arrival's card alone, since
+the place is asked of Jev, and paid for, only while it arrives (`suggestKind`).
+
 **An arrival's card is a table of what it was read as** (#2185, #2703). Under the card's head
 (`CardHead`: the picture with its © badge, the name, and the first sentence of its English Wikipedia
 article as one clipped line (`CardHead`'s `lead`), or the source's description where no sentence was
