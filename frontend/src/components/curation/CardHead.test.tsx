@@ -107,6 +107,17 @@ describe('CardHead', () => {
     expect(description).toHaveAttribute('title', line);
   });
 
+  it("labels Wikidata's line as Wikidata's, and leaves a curator's line unlabelled (#2187)", () => {
+    const { unmount } = render(<CardHead item={item({ name: 'Aegospotami', object_description: 'river in Turkey', object_description_wikidata: true })} />);
+    expect(screen.getByText('river in Turkey')).toBeInTheDocument();
+    expect(screen.getByText("Wikidata's description")).toBeInTheDocument();
+    unmount();
+
+    render(<CardHead item={item({ name: 'Aegospotami', object_description: 'Site of the battle of 405 BC', object_description_wikidata: false })} />);
+    expect(screen.getByText('Site of the battle of 405 BC')).toBeInTheDocument();
+    expect(screen.queryByText("Wikidata's description")).toBeNull();
+  });
+
   it('draws no description line for a blank one', () => {
     const { container } = render(<CardHead item={item({ object_description: '   ' })} />);
     expect(container.querySelector('p[title]')).toBeNull();
