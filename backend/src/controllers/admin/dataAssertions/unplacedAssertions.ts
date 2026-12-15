@@ -19,8 +19,8 @@
  * from Skåne, until its line places it; the Pylons of Messina), and the open
  * sea, Malpelo at 355 km, whose nearest leaf names nothing a traveller would
  * recognise as theirs (#470).
- * Those a curator decides, as a place near a border is decided (#1054): the
- * curator adds the object to the region by hand, and that row is told apart
+ * Those a curator decides: the curator adds the object to the region by
+ * hand, and that row is told apart
  * from a containment by its `assignment_type`. The next region and its
  * distance are what say which of the two a row is.
  */

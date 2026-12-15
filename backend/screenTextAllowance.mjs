@@ -34,7 +34,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   // #2447: the backend's other screen text
   'src/controllers/admin/afterRun.ts': { breaches: 1, slice: '#2447' },
   'src/controllers/admin/aiController.ts': { breaches: 2, slice: '#2447' },
-  'src/controllers/admin/dataAssertions/borderPlacementAssertions.ts': { breaches: 8, slice: '#2447' },
   'src/controllers/admin/dataAssertions/catalogueAssertions.ts': { breaches: 13, slice: '#2447' },
   'src/controllers/admin/dataAssertions/coverageAssertions.ts': { breaches: 19, slice: '#2447' },
   'src/controllers/admin/dataAssertions/divisionTreeAssertions.ts': { breaches: 5, slice: '#2447' },
