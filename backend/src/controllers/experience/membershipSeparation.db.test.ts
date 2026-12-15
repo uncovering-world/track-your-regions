@@ -424,6 +424,16 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(rows.find(row => row.id === result!.separatedId)).toMatchObject({ osm: null, drawn: true });
   });
 
+  it("keeps the curator's claim on a subtitle the new place copies, its view having recorded none (#2187)", async () => {
+    await pool.query(`UPDATE experiences SET subtitle = 'A curator''s line', curated_fields = '{subtitle}' WHERE id = $1`, [PANTHEON]);
+    await pool.query('UPDATE source_records SET reported_name = NULL WHERE id = $1', [worshipMembership]);
+    const { result } = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
+    const copy = (await pool.query<{ subtitle: string | null; claimed: boolean }>(
+      "SELECT subtitle, ('subtitle' = ANY(curated_fields)) AS claimed FROM experiences WHERE id = $1", [result!.separatedId],
+    )).rows[0];
+    expect(copy).toEqual({ subtitle: "A curator's line", claimed: true });
+  });
+
   it("gives the new place its view's article, even on a view that recorded no name (#1975)", async () => {
     await pool.query(`UPDATE experiences SET metadata = '{"wikipediaUrl": "https://en.wikipedia.org/wiki/Pantheon,_Rome"}'::jsonb WHERE id = $1`, [PANTHEON]);
     await pool.query(

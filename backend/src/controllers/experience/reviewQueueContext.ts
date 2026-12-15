@@ -103,6 +103,10 @@ export function objectContextSelectSql(alias = 'e'): string {
           CASE WHEN NULLIF(${alias}.subtitle, '') IS NULL AND NULLIF(${alias}.description, '') IS NOT NULL
                THEN ${descriptionSourceSql(alias)} END AS object_description_source,
           (NULLIF(${alias}.subtitle, '') IS NULL AND ${descriptionAdaptedSql(alias)}) AS object_description_adapted,
+          -- Whether that line is Wikidata's description of the item, as a run wrote it,
+          -- rather than a curator's line: the card labels it, so "river in Turkey" under
+          -- Aegospotami does not read as the catalogue's own word on the place (#2187).
+          (NULLIF(${alias}.subtitle, '') IS NOT NULL AND NOT ${claimedSql(alias, 'subtitle')}) AS object_description_wikidata,
           -- The run's own question about a row it could not settle by its rule
           -- (ADR-0058): an art museum with an antiquities department is a
           -- judgement about the exposition that no classes answer, so the run

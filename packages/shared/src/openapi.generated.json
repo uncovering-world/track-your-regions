@@ -48587,6 +48587,10 @@
           "object_description_adapted": {
             "type": "boolean"
           },
+          "object_description_wikidata": {
+            "description": "Whether that line is Wikidata's description of the item, as a run wrote it, rather than a line a curator wrote; the card labels it as Wikidata's (#2187).",
+            "type": "boolean"
+          },
           "region_names": {
             "description": "The regions the object counts in: in the world views readers may see for a curator who is not an admin, in every world view for an admin (#2830).",
             "anyOf": [

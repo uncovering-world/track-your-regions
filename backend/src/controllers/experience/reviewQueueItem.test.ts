@@ -39,6 +39,13 @@ describe('queueItemOf', () => {
     expect(ReviewQueueItem.parse(card).object_description).toBe('museum in Saint Petersburg, Russia');
   });
 
+  it("says whether that line is Wikidata's description, for the card to label it (#2187)", () => {
+    const wikidatas = queueItemOf(conflictRow({ object_description: 'river in Turkey', object_description_wikidata: true }));
+    expect(ReviewQueueItem.parse(wikidatas).object_description_wikidata).toBe(true);
+    const curators = queueItemOf(conflictRow({ object_description: 'Site of the battle of 405 BC', object_description_wikidata: false }));
+    expect(ReviewQueueItem.parse(curators).object_description_wikidata).toBe(false);
+  });
+
   it('names a curator the regions of the views readers see, and an admin every view\'s (#2830)', () => {
     const row = conflictRow({
       region_names: ['Bamyan Province'], top_region_names: ['Afghanistan'],

@@ -71,6 +71,8 @@ export interface QueueRow {
   /** Whose text that line is, where it is the description (ADR-0149). */
   object_description_source?: TextSource | null;
   object_description_adapted?: boolean;
+  /** That line is Wikidata's description of the item, not a curator's line (#2187). */
+  object_description_wikidata?: boolean;
   /** The regions the object counts in, in the world views a reader may see (#2830). */
   region_names?: string[] | null;
   /** The broadest of those regions: a world view's roots and their children (#2195). */
@@ -234,6 +236,7 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     object_description: row.object_description,
     object_description_source: row.object_description_source,
     object_description_adapted: row.object_description_adapted,
+    object_description_wikidata: row.object_description_wikidata,
     region_names: admin ? row.every_region_names : row.region_names,
     top_region_names: admin ? row.every_top_region_names : row.top_region_names,
     part_of: row.part_of,
