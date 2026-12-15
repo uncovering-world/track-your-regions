@@ -3412,7 +3412,12 @@ path needs.
   the pass. What a pass proposes is a curator's question, answered on
   the review queue's `component-items` card (§ Review Queue, **Component items**): a confirmed
   item is recorded on the point as the curator's choice, which the next pass reads as
-  answered, and a turned-down candidate is kept so it is never proposed again.
+  answered, and a turned-down candidate is kept so it is never proposed again. A candidate that
+  holds another part of the same site (`holds`, `partsAnItemHoldsSql`: the item has that part's
+  item as its part, or that part's item names it as its whole, the part's item read off its record
+  or off any item carrying its number) carries a warning line on the card, as a city offered for
+  one of its buildings would (#1944). The line warns and decides nothing: the exact-match batch
+  still takes such a candidate where it is the only one.
 - **A part's item is corrected on the part's own card** (#1944, `partItemController.ts`,
   `PartItemEditor`). The run resolves a part's reference to the item that carries it, and that
   item can be wider than the part: the Praetorium of Cologne (`1631-076`) resolved to the Roman
@@ -3422,7 +3427,12 @@ path needs.
   this part another item* names any item: the card reads its label, description, picture with its
   credit, article and distance from the part's point (`GET …/part-items/:recordId/preview`),
   refuses an item another part's record holds or another place is identified by, and shows the
-  part's picture, subtitle and article now and after. *Take it off this part* names none. Both
+  part's picture, subtitle and article now and after. Where the record's item holds another part
+  of the site, the editor warns that it may name more than this part (`holds` on each record,
+  `partsAnItemHoldsSql` in `placeWholes.ts`, the rule the watch `item-holding-another-part` reads,
+  § Catalogue Checks): Q23048 holds Köln-Deutz (`1631-077`). It is a warning and refuses nothing,
+  since a route holding its stages is right, and it is gone once a curator answered for the item
+  (`partItemSettledSql`, the watch's own test): chose it, or said it only refers to the part. *Take it off this part* names none. Both
   write the item, or none, on the record as the curator's choice (`setPartRecordItem`): the run's
   item and its contents leave the record alone from then on, and the part's three fields become the
   new item's. Since the run never repairs them after that, a save reads the item whole first and
