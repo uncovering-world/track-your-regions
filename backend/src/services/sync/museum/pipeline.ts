@@ -40,7 +40,7 @@ import type { ClosureOptions } from '../classClosure.js';
 import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
 import type { CollectedMuseum } from '../types.js';
-import { admittingWork, doorWhy, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from './articleHoldings.js';
 
 const LOG_PREFIX = '[Museum Sync]';
@@ -72,8 +72,9 @@ export interface PipelineDeps {
   articleHoldings?: ArticleHoldingsReader;
   /**
    * The readership door over the pool's works (ADR-0056, `openReadershipDoor`),
-   * or nothing while the source's gate is off or the year cannot be read. The
-   * test passes its own.
+   * which answers null where no year of readership is read. A run always passes
+   * it, whatever the source's gate (ADR-0258); it is absent only in a test that
+   * asks no readership.
    */
   openDoor?: (works: DoorWork[]) => Promise<ReadershipDoor | null>;
 }
@@ -188,7 +189,7 @@ function buildItems(
       qid: venue,
       label: row.label,
       admittedFor: admitting ? { qid: admitting.work.qid, label: admitting.work.label } : undefined,
-      ...(admitting?.read && door ? { admissionWhy: doorWhy(admitting.work, admitting.read) } : {}),
+      ...(admitting?.read && door ? doorArrival(admitting.work, admitting.read) : {}),
       // What hangs here with when it came, then what left on a stated day (#2622).
       artworks: [
         ...works.map((work) => ({ ...readContent(work, door), linkPeriods: times.at(work.qid, venue) })),

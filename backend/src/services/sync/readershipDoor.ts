@@ -8,11 +8,14 @@
  * the 12th and stays at the 8th (ADR-0162, `ART_MUSEUM_DOOR`). The bar is a
  * percentile of the tier, never a number.
  *
- * Two things keep it shut. A work another kind already shows a reader opens
- * nothing (#1574): the Uffizi's works never bring in a second venue. And the
- * door is the source's only while its curator gate is on (decision 5): every
- * venue it admits arrives for a person, with the work, its reading and its
- * burst flag named. The caller asks the gate; this module reads the year.
+ * A work another kind already shows a reader opens nothing (#1574): the
+ * Uffizi's works never bring in a second venue. Every venue the door alone
+ * admits arrives for a person, with the work, its reading and its burst flag
+ * named (ADR-0056 decision 5), and the door holds it itself, whatever the
+ * source's curator gate says (ADR-0258): `doorArrival` marks the arrival, and
+ * the run's upsert writes its membership `pending` (`arrivesHeld`). The gate
+ * decides nothing here, so a database built with its gates off admits what one
+ * built with them on does.
  *
  * ADR-0165 widens what the finds door reads to the finds under the pool's
  * floor the world reads at the bar, or at the exit for one Iconic now
@@ -119,9 +122,9 @@ export async function openReadershipDoor(
  * the exit read over `items` as the door reads them, then every item the year
  * reads in fewer than `floor` editions at the bar, or at the exit for an item
  * the catalogue marks Iconic now — the finds door's (ADR-0165), at the door's
- * own percentiles. None where the door is shut — no year to read, or an empty
- * tier — since it then opens for nothing. Each caller opens its door first and
- * passes this read only while it is open.
+ * own percentiles. The answer is empty where no year is read or the tier is
+ * empty, since the door then opens for nothing, so a run may ask it whatever
+ * its source's gate.
  *
  * ADR-0238: the exit is `doorOf`'s stay (ADR-0056 decision 2, ADR-0164
  * decision 1) and reaches what it reaches there: a work Iconic now, and no
@@ -166,42 +169,21 @@ async function readDoor(
   return { opened, bar: door.bar, exit: door.exit };
 }
 
-/**
- * Whether the source's curator gate is on (ADR-0056 decision 5): every door
- * that admits below a kind's line is the source's only while it is, since each
- * arrival through one is for a person to read.
- */
-async function curatorGateOn(sourceId: number): Promise<boolean> {
-  const gate = await pool.query<{ requires_curation: boolean }>(
-    'SELECT requires_curation FROM experience_sources WHERE id = $1',
-    [sourceId],
-  );
-  return gate.rows[0]?.requires_curation === true;
-}
-
-/** Whether the source's curator gate is on, saying so in the run's log when it is not. */
-async function gateIsOn(sourceId: number, logPrefix: string): Promise<boolean> {
-  if (await curatorGateOn(sourceId)) return true;
-  console.log(`${logPrefix} The readership door is shut: the source's curator gate is off (ADR-0056 decision 5)`);
-  return false;
-}
-
 const shutForYear = (logPrefix: string) => console.log(
   `${logPrefix} The readership door is shut: no year of readership is folded with the redirects in place`,
 );
 
 /**
- * The door a run of a source passes its pipeline, or nothing while the
- * source's curator gate is off: every venue the door admits arrives for a
- * person (ADR-0056 decision 5), and an ungated source would publish it unread.
+ * The door a run of a source passes its pipeline: it reads the year whatever
+ * the source's curator gate says, since the door holds what it admits itself
+ * (`doorArrival`, ADR-0258), and says in the run's log what it opened.
  */
-export async function readershipDoorFor(
+export function readershipDoorFor(
   sourceId: number,
   line: number,
   logPrefix: string,
   percentiles: DoorPercentiles = DOOR_PERCENTILES,
-): Promise<((works: DoorWork[]) => Promise<ReadershipDoor | null>) | undefined> {
-  if (!await gateIsOn(sourceId, logPrefix)) return undefined;
+): (works: DoorWork[]) => Promise<ReadershipDoor | null> {
   return async (works) => {
     const door = await openReadershipDoor(sourceId, works, line, percentiles);
     if (door) {
@@ -244,4 +226,17 @@ export function readContent(work: PoolWork, door: ReadershipDoor | null): Proces
  */
 export function doorWhy(work: { qid: string; label: string }, read: OpenedWork): AdmissionWhy {
   return why('held-work', { item: work.qid, label: work.label, views: Math.round(read.views), burst: read.burst });
+}
+
+/** What a venue the door alone admitted arrives with: the curator's question, and the hold. */
+export interface DoorArrival { admissionWhy: AdmissionWhy; arrivesHeld: true }
+
+/**
+ * A venue the door alone admitted waits for a person whatever its source's
+ * gate (ADR-0258): its membership arrives `pending`, through the upsert's
+ * `arrivesHeld`, and a curator reads it with the work and its flags (ADR-0056
+ * decision 5). A membership that exists keeps its state, as every run's does.
+ */
+export function doorArrival(work: { qid: string; label: string }, read: OpenedWork): DoorArrival {
+  return { admissionWhy: doorWhy(work, read), arrivesHeld: true };
 }

@@ -344,6 +344,8 @@ export interface CollectedMuseum {
    * (ADR-0056): the work and what it read, as a code and its evidence (#2650).
    */
   admissionWhy?: AdmissionWhy | null;
+  /** True on a museum only the readership door admitted: it arrives held whatever the source's gate (`doorArrival`, ADR-0258). */
+  arrivesHeld?: boolean;
 }
 
 // =============================================================================

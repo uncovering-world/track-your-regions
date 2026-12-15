@@ -355,13 +355,15 @@ describe('what the worship run writes', () => {
     };
     const why = { code: 'held-work' as const, evidence: { item: 'Q100003', label: 'Mary, Untier of Knots', views: 120_000, burst: false } };
 
-    await (await afterFetch()).processItem(place({ admissionWhy: why }), progress(), context);
+    await (await afterFetch()).processItem(place({ admissionWhy: why, arrivesHeld: true }), progress(), context);
 
     // On the run's membership (ADR-0153): a place Archaeology also holds keeps
     // Archaeology's question on Archaeology's (ADR-0056).
     const { admissionWhy, metadata } = mockedUpsert.mock.calls[0][0];
     expect(admissionWhy).toEqual(why);
     expect(metadata).not.toHaveProperty('worshipReadershipNote');
+    // And it arrives for a person whatever the source's gate (ADR-0258).
+    expect(mockedUpsert.mock.calls[0][1]).toMatchObject({ arrivesHeld: true });
   });
 
   it('tags a place its classes name no word for with the kind alone', async () => {

@@ -25,7 +25,7 @@ import { measureWorksCoverage, worksCoverageSkipReason } from '../museum/worksCo
 import { fetchWorksByIds, type WorkDetails } from '../museum/venueSideQueries.js';
 import { withArticles } from '../museum/workArticles.js';
 import { ICONIC_SITELINKS } from '../museum/tier1.js';
-import { readContent, readershipDoorFor, type ReadershipDoor } from '../readershipDoor.js';
+import { readContent, readershipDoorFor } from '../readershipDoor.js';
 import { readStoredTreasureCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { delay, SPARQL_DELAY_MS } from '../wikidataUtils.js';
@@ -126,10 +126,9 @@ export function streetArtContents(sourceId: number, logPrefix: string): PlaceCon
       const marks = await fetchStreetArtMarks(sparql, asked);
       const kept = [...details.values()].filter((d) => isShownWork(d, artClasses, marks.get(d.work.qid)?.ended ?? false));
 
-      const openDoor = await readershipDoorFor(sourceId, ICONIC_SITELINKS, logPrefix);
-      const door: ReadershipDoor | null = openDoor
-        ? await openDoor(kept.map((d) => ({ qid: d.work.qid, sitelinks: d.work.sitelinks })))
-        : null;
+      const door = await readershipDoorFor(sourceId, ICONIC_SITELINKS, logPrefix)(
+        kept.map((d) => ({ qid: d.work.qid, sitelinks: d.work.sitelinks })),
+      );
       const shown = new Map(kept.map((d) => [d.work.qid, readContent(d.work, door)]));
       byPlace = worksByPlace(holdings, shown);
       await withArticles(run, [...byPlace.values()].flat());

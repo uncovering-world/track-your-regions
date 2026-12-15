@@ -666,8 +666,11 @@ describe('collectPlacesOfWorship', () => {
       evidence: { burst: true, item: 'Q178331', label: 'Shroud of Turin', views: 300000 },
     });
     expect(turin?.artworks[0]?.readIconic).toBe(true);
-    // A place its own fame admits is asked nothing about a work.
+    // It arrives for a person whatever the source's gate (ADR-0258).
+    expect(turin?.arrivesHeld).toBe(true);
+    // A place its own fame admits is asked nothing about a work, and follows the gate.
     expect(item(out, 'Q12512')?.admissionWhy).toBeUndefined();
+    expect(item(out, 'Q12512')?.arrivesHeld).toBeUndefined();
   });
 
   it("refuses the Temple Mount and the Leaning Tower with the rule's own reasons", async () => {

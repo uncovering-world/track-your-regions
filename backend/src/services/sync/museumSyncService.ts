@@ -286,8 +286,8 @@ async function fetchMuseumItems(
     handOvers: await readHandOvers(MUSEUM_SOURCE_ID),
     // What English Wikipedia files in each admitted museum's collection (ADR-0166).
     articleHoldings: await articleHoldingsReader(LOG_PREFIX),
-    // A work below the line the world reads (ADR-0056), while the gate is on.
-    openDoor: await readershipDoorFor(MUSEUM_SOURCE_ID, ICONIC_SITELINKS, LOG_PREFIX, ART_MUSEUM_DOOR),
+    // A work below the line the world reads (ADR-0056); what it alone admits arrives held (ADR-0258).
+    openDoor: readershipDoorFor(MUSEUM_SOURCE_ID, ICONIC_SITELINKS, LOG_PREFIX, ART_MUSEUM_DOOR),
     onPhase: (message) => { progress.statusMessage = message; },
     checkCancel: () => {
       if (progress.cancel) throw new Error('Sync cancelled');
@@ -431,7 +431,11 @@ async function upsertMuseumExperience(
     // The reason this membership exists, nameable: the most famous iconic work
     // the museum holds — what the kind says about the place, not the place.
     admittedFor: museum.admittedFor ?? null,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
+  }, {
+    dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt,
+    // A museum only the readership door admitted waits for a person whatever the gate (ADR-0258).
+    arrivesHeld: museum.arrivesHeld,
+  });
 
   // The place holds the coordinate and the record its view of it (#1246);
   // registered here rather than returned: `upsertVenueTreasures` runs after

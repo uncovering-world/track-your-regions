@@ -247,8 +247,8 @@ async function fetchWorshipItems(
     // them goes through this source's own door.
     places: async () => shareOf((await gather(progress)).gathered, WORSHIP_KIND),
     works: sharedWorksOf(gather, progress),
-    // A work below the line the world reads (ADR-0056), while the gate is on.
-    openDoor: await readershipDoorFor(WORSHIP_SOURCE_ID, line.enterSitelinks, LOG_PREFIX),
+    // A work below the line the world reads (ADR-0056); what it alone admits arrives held (ADR-0258).
+    openDoor: readershipDoorFor(WORSHIP_SOURCE_ID, line.enterSitelinks, LOG_PREFIX),
     onPhase: (message) => { progress.statusMessage = message; },
     checkCancel: () => {
       if (progress.cancel) throw new Error('Sync cancelled');
@@ -401,7 +401,11 @@ async function processPlace(
     // place holds, where a treasure is what admitted it. A place through door
     // one is admitted for its own fame and names nothing.
     admittedFor: place.admittedFor ?? null,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
+  }, {
+    dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt,
+    // A place only the readership door admitted waits for a person whatever the gate (ADR-0258).
+    arrivesHeld: place.arrivesHeld,
+  });
 
   // Undefined on a preview, which writes no work and so has none to report — as
   // against an empty delta, which says the question was asked (ADR-0026).

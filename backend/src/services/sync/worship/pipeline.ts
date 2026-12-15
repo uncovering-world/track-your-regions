@@ -64,7 +64,7 @@ import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { nameOnce, refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { ProcessedContent } from '../types.js';
-import { admittingWork, doorWhy, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 import type { WorldOptions } from '../places/worldTier.js';
 
@@ -99,6 +99,8 @@ export interface CollectedPlaceOfWorship {
    * by a guide's mark (ADR-0175), the mark and its readers.
    */
   admissionWhy?: AdmissionWhy | null;
+  /** True on a place only the readership door admitted: it arrives held whatever the source's gate (`doorArrival`, ADR-0258). */
+  arrivesHeld?: boolean;
   /** The tier that admitted it where it is not the world's: ADR-0171's surroundings tier (#2178). */
   tier?: 'surroundings';
   /** Who made it and in what role, as the pass's gather read its item (`places/makers.ts`, #2651). */
@@ -156,7 +158,9 @@ export interface WorshipPipelineDeps {
   articleHoldings?: ArticleHoldingsReader;
   /**
    * The readership door over the pool's works (ADR-0056, `openReadershipDoor`),
-   * or nothing while the source's gate is off or the year cannot be read.
+   * which answers null where no year of readership is read. A run always passes
+   * it, whatever the source's gate (ADR-0258); it is absent only in a test that
+   * asks no readership.
    */
   openDoor?: (works: DoorWork[]) => Promise<ReadershipDoor | null>;
   /** The kind's share of the place gather its pass made (`places/gather.ts`, #1820). */
@@ -327,7 +331,7 @@ function itemOf(
     // guide's mark admitted carries the bars' note instead.
     ...(byFame?.why ? { admissionWhy: byFame.why } : {}),
     ...(admitting?.read && readership && !byFame
-      ? { admissionWhy: doorWhy(admitting.work, admitting.read) } : {}),
+      ? doorArrival(admitting.work, admitting.read) : {}),
   };
 }
 
