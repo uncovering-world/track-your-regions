@@ -39,6 +39,7 @@ import { lockPartRows, type PartField } from '../../db/partFieldsWriter.js';
 import {
   MEMBERSHIPS, componentRecordSql, partChoiceSql, partRecordSql, placeHoldsKindSql, recordAnswererSql,
 } from '../../db/membership.js';
+import { partItemSettledSql, partsAnItemHoldsSql } from '../../db/placeWholes.js';
 import { notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { componentRecordParamsSchema, idParamSchema } from '../../types/index.js';
 import type { partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema } from '../../types/partSchemas.js';
@@ -62,6 +63,8 @@ interface PartRecordRow {
   chosen: boolean;
   other_choice: { siteName: string; item: string | null } | null;
   answerer: number;
+  /** The other parts of the site the record's item holds (`partsAnItemHoldsSql`). */
+  holds: Array<{ ref: string; name: string }>;
 }
 
 /**
@@ -79,7 +82,10 @@ const PART_RECORDS_SQL = `
              -- A part with a kind of its own keeps its fields on a release, so no choice elsewhere fills them.
              AND NOT ${placeHoldsKindSql('rec.experience_id')}
            ORDER BY other.id LIMIT 1) AS other_choice,
-         ${recordAnswererSql('rec')} AS answerer
+         ${recordAnswererSql('rec')} AS answerer,
+         -- A wider item a curator already answered for is not warned about again.
+         CASE WHEN rec.wikidata_items[1] IS NULL OR ${partItemSettledSql('rec')} THEN '[]'::jsonb
+              ELSE ${partsAnItemHoldsSql('rec.wikidata_items[1]', 'rec.whole_id', 'rec.experience_id')} END AS holds
     FROM ${MEMBERSHIPS} rec JOIN experiences site ON site.id = rec.whole_id
    WHERE rec.experience_id = $1 AND ${componentRecordSql('rec')} AND ${partRecordSql('rec')}
      AND EXISTS (SELECT 1 FROM experience_parts poc
@@ -126,7 +132,8 @@ export async function getPartItems(
     experienceId: id,
     keeps,
     records: records.map(row => ({
-      recordId: row.record_id, siteId: row.site_id, siteName: row.site_name, ref: row.ref, item: row.item, chosen: row.chosen, otherChoice: row.other_choice,
+      recordId: row.record_id, siteId: row.site_id, siteName: row.site_name, ref: row.ref, item: row.item, chosen: row.chosen,
+      holds: row.holds, otherChoice: row.other_choice,
     })),
   };
 }

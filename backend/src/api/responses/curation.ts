@@ -23,6 +23,7 @@ import { WEBSITE_OUTCOMES, WEBSITE_REASONS } from '../../services/websiteCheck/c
 import { PICTURE_CLASSES } from '../../services/pictureClass/classifyPicture.js';
 import { placementTogether } from '../placementTogether.js';
 import { AdmissionWhy } from './admission.js';
+import { PartsAnItemHolds } from './parts.js';
 import { ImageCredit, LinkedPlace, MadeDate } from './experiences.js';
 import { CLAIM_FIELDS } from '@tyr/shared/placeFields';
 
@@ -659,6 +660,7 @@ export const PartItems = z.strictObject({
     ref: z.string().describe("The component's reference on the World Heritage List."),
     item: z.string().nullable().describe("The record's Wikidata item, or null where it has none."),
     chosen: z.boolean().describe('Whether a curator chose the item, or chose none: no run changes it.'),
+    holds: PartsAnItemHolds.describe('The other parts of the site the record\'s item holds: it may name more than this part. Empty once a curator answered for the item: chose it, or said it only refers to the part.'),
     otherChoice: z.strictObject({
       siteName: z.string().describe('The other site.'),
       item: z.string().nullable().describe('The item a curator chose there, or null where they chose none.'),

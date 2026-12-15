@@ -153,6 +153,30 @@ describe("a site's candidate component items (#1272)", () => {
     expect(await componentItemsSourceIds(SITE)).toEqual([1]);
   });
 
+  it('names the other parts of the site a candidate holds, by their item or by an item carrying their number (#1944)', async () => {
+    const holdsOf = async () => Object.fromEntries((await card()).component_items
+      .map((c: { item: string; holds: unknown }) => [c.item, c.holds]));
+    expect(Object.values(await holdsOf())).toEqual([[], [], []]);
+    const NUMBERED = 'Q98508';
+    const claim = (subject: string, property: string, valueItem: string | null, value: string) => pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, $2, $1 || '-' || $2 || '-' || $4, 0, $3, to_jsonb($4::text))`, [subject, property, valueItem, value],
+    );
+    try {
+      // The resolved component's item names the tower its whole; an item carrying Buciumi's number names the fort.
+      await claim(RESOLVED, 'P361', BOLOGA_TOWER, BOLOGA_TOWER);
+      await claim(NUMBERED, 'P757', null, '9850-002');
+      await claim(NUMBERED, 'P361', BOLOGA_FORT, BOLOGA_FORT);
+      expect(await holdsOf()).toEqual({
+        [BOLOGA_FORT]: [{ ref: '9850-002', name: 'Buciumi' }],
+        [BOLOGA_TOWER]: [{ ref: '9850-003', name: 'Resolved' }],
+        [BUCIUMI_FORT]: [],
+      });
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = ANY($1::text[])', [[RESOLVED, NUMBERED]]);
+    }
+  });
+
   it('carries every place the site is made of, each with its own picture (#1342)', async () => {
     await pool.query(
       `UPDATE experiences SET image_url = $2, metadata = jsonb_build_object('imageCredit', $3::jsonb) WHERE id = $1`,
