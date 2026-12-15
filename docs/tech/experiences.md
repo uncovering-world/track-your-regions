@@ -3413,11 +3413,14 @@ path needs.
   the review queue's `component-items` card (§ Review Queue, **Component items**): a confirmed
   item is recorded on the point as the curator's choice, which the next pass reads as
   answered, and a turned-down candidate is kept so it is never proposed again. A candidate that
-  holds another part of the same site (`holds`, `partsAnItemHoldsSql`: the item has that part's
-  item as its part, or that part's item names it as its whole, the part's item read off its record
-  or off any item carrying its number) carries a warning line on the card, as a city offered for
-  one of its buildings would (#1944). The line warns and decides nothing: the exact-match batch
-  still takes such a candidate where it is the only one.
+  holds another part of the same site (`holds`, `candidateHoldsSql` over `partsAnItemHoldsSql`: the
+  item has that part's item as its part, or that part's item names it as its whole, the part's item
+  read off its record or off any item carrying its number) carries a warning line on the card, as a
+  city offered for one of its buildings would (#1944). A candidate for the site's own line holds
+  none: the site's item holds its parts by right. Neither of the card's one-button confirmations, nor the
+  review page's batch accept (`openCandidates`), takes such a candidate: it is confirmed on its own
+  row, after its warning, or turned down. The catalogue's own exact acceptance (ADR-0141,
+  `exactCandidates.ts`) is not narrowed by it.
 - **A part's item is corrected on the part's own card** (#1944, `partItemController.ts`,
   `PartItemEditor`). The run resolves a part's reference to the item that carries it, and that
   item can be wider than the part: the Praetorium of Cologne (`1631-076`) resolved to the Roman
@@ -10794,8 +10797,11 @@ again on the finder's next pass, which rewrites a marked candidate it finds agai
 measures, mark kept, and drops one it no longer finds as it drops every open candidate it does not
 find. The batch
 answer confirms the exact candidates only — the same name within
-50 m, which the product review allowed a batch to take — and turns every open one down
-(`answerComponentItems` in `reviewAnswerDispatch.ts`); the rest is judged on the card.
+50 m, which the product review allowed a batch to take — save one a curator took back or one that
+holds another part of the site (`openCandidates`, #1944), and turns every open one down
+(`answerComponentItems` in `reviewAnswerDispatch.ts`); the rest is judged on the card. Where none
+is left to confirm, the batch accept says so: "No candidate here can be confirmed all at once —
+confirm them on the site's card".
 
 **An exact candidate nothing contradicts is the catalogue's own answer** (#1839,
 [ADR-0141](../decisions/0141-the-catalogue-accepts-a-component-candidate-of-the-points-own-name-at-the-point.md)).
