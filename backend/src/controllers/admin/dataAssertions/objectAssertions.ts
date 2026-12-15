@@ -21,7 +21,6 @@ import {
 } from '../../../services/sync/publicArt/classes.js';
 import { tidyLabelSql } from '../../../services/sync/labelFold.js';
 
-import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js';
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
 import { hasPinSql, hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
@@ -584,59 +583,17 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
 };
 
 /**
- * Two near places with similar names nobody has answered (#1249).
- *
- * The universal signals that propose rather than merge (ADR-0046 decision 2,
- * ADR-0120): names alike by trigrams, or one name's words all standing in the
- * other's. The pass (`drainPairing`) proposes every such pair, and the proposal
- * carries the answer a person gives it — one place, two places or one part of
- * the other. What is open is a question waiting for a person, which is why it
- * is listed here beside the pairs the item rule left apart; an answered pair
- * is kept and never listed again. The rows are the ones the drain writes
- * (`writeProposals`), read through `PROPOSAL_ROWS_SQL`.
- */
-const nearPlacesUnanswered: CatalogueAssertion = {
-  id: 'near-places-with-similar-names-unanswered',
-  area: 'objects',
-  title: 'Two near places with similar names nobody has answered',
-  kind: 'invariant',
-  meaning:
-    'Two places stand within reach of each other with names alike enough to be one place shown twice '
-    + '(the Statue of Liberty as a World Heritage site and as public art), a part inside a whole '
-    + '(Durham Cathedral within "Durham Castle and Cathedral") or two neighbours (the National Gallery '
-    + 'and the National Museum of Ireland). The near-places pass found them — it looks again at every place '
-    + 'whose name, points or standing changed, and over the whole catalogue once after its rule changes — '
-    + 'and they are listed until a person answers each; an answer takes the pair off this list for good.',
-  sql: `${PROPOSAL_ROWS_SQL}
-        WHERE p.answer IS NULL
-        ORDER BY p.name_similarity DESC, p.distance_m, a.name`,
-  describe: row => {
-    // A serial site's part is in no kind of its own, and is named by its site (#1250).
-    const what = (side: 'a' | 'b') => {
-      const kinds = Array.isArray(row[`${side}_kinds`]) ? (row[`${side}_kinds`] as unknown[]).map(String) : [];
-      const partOf = row[`${side}_part_of`];
-      return typeof partOf === 'string' ? [...kinds, `part of ${partOf}`] : kinds;
-    };
-    return `${text(row, 'a_name')} (${what('a').join(', ')}) and ${text(row, 'b_name')} `
-      + `(${what('b').join(', ')}): ${count(row, 'distance_m')} m apart, names alike at `
-      + `${Math.round(count(row, 'name_similarity') * 100)} %`;
-  },
-};
-
-/**
  * The object rules, in the order a person reads them: the fact stored twice,
  * the badge a refusal should have taken, the count of works whose makers
  * nobody has arranged, the public-art row the rule would refuse, the
  * archaeology site standing where a World Heritage row already stands, the
- * pairs that are one Wikidata item and the near pairs waiting for a person,
- * the facts every reader rests on since the place and its membership came
+ * pairs that are one Wikidata item, the facts every reader rests on since the place and its membership came
  * apart, then the name a filter cannot find.
  */
 export const objectAssertions: CatalogueAssertion[] = [
   workMakersUnconfirmed,
   publicArtRowTypedABuilding,
   archaeologySiteTwinOfWorldHeritage,
-  nearPlacesUnanswered,
   placeWithoutMembership,
   placeListingDisagreesWithMemberships,
   placementOfAnotherPlace,

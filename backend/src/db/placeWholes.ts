@@ -68,7 +68,7 @@ export function wholeOfSql(place: string): string {
 /**
  * The name of the serial site the place `place` (an id expression) is a part
  * of, or NULL: what a part is read by where it is in no kind of its own, on
- * the near-places card and its catalogue check (#1250). The same whole as
+ * the near-places card (#1250). The same whole as
  * `wholeOfSql`.
  */
 export function partOfNameSql(place: string): string {
