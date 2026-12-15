@@ -45,9 +45,9 @@
       }
     }
   ],
-  "worldView": 5,
-  "region": 6737,
-  "experience": 6185,
+  "worldView": 2,
+  "region": 2428,
+  "experience": 21796,
   "port": 5173,
   "expectRequestMatching": "/api/world-views/{worldView}/",
   "runs": 3,

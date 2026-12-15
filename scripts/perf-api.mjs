@@ -22,18 +22,21 @@
  *   node scripts/perf-api.mjs [--api URL] [--martin URL] [--world-view ID]
  *                             [--region ID] [--runs N] [--json]
  *
- * Defaults name the dev stack's ports and the targets the baseline in
- * docs/tech/performance.md was measured on - world view 5 ("Administrative",
- * the base-layer mirror every experience is placed in) and its region 6737
- * (Europe, the heaviest read a click on a continent makes) - so the bare
- * `npm run perf:api` reproduces that table. The probe is anonymous, as a
+ * Defaults name the dev stack's ports and the pages the baseline in
+ * docs/tech/performance.md was measured on, under the dev database's ids:
+ * world view 2 ("Administrative", the base-layer mirror every experience is
+ * placed in) and its region 2428 (Europe, the heaviest read a click on a
+ * continent makes). The probe is anonymous, as a
  * visitor is, so the world view has to be public for the run (a world view
  * that is not answers 404 through requireVisibleWorldView, which the probe
  * reports as a failure rather than a number); override both flags when the
- * database differs. The four grounds-in-view rows are the exception: each
- * box belongs to its region, so they name Europe (6737) and Asia (5212) of
- * world view 5 whatever the flags, and fail on another database. Only the origin of --api and --martin is used, so
- * nothing else typed into them reaches the output.
+ * database differs. The four grounds-in-view rows hold boxes on the ground:
+ * Europe's frame, Potsdam and Barcelona's centre are Europe's, so they read
+ * --region, which has to name the database's Europe: another region answers
+ * them 200 with no ground, and the probe fails such a row rather than time an
+ * empty answer. Asia's frame names Asia (903 of world view 2) whatever the
+ * flags, and fails on another database. Only the origin of --api and
+ * --martin is used, so nothing else typed into them reaches the output.
  *
  * The backend limits each read per address: the public reads under
  * publicReadLimiter's 60 a minute, search under searchLimiter's 30. Each
@@ -55,7 +58,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import http from 'node:http';
 import https from 'node:https';
 import {
-  failureLines, originOf, parseArgs, percentile, rootsWithoutGeometry, rootsWithoutGeometrySentence,
+  NO_GROUND, failureLines, groundFailure, originOf, parseArgs, percentile, rootsWithoutGeometry,
+  rootsWithoutGeometrySentence,
 } from './perf-api-report.mjs';
 
 /** The arguments, or the sentence that says which one is wrong, then out. */
@@ -70,8 +74,8 @@ function orFail(read) {
 const options = orFail(() => parseArgs(process.argv.slice(2)));
 const API = orFail(() => originOf(options.api ?? 'http://localhost:3001', '--api'));
 const MARTIN = orFail(() => originOf(options.martin ?? 'http://localhost:3000', '--martin'));
-const WORLD_VIEW = options['world-view'] ?? '5';
-const REGION = options.region ?? '6737';
+const WORLD_VIEW = options['world-view'] ?? '2';
+const REGION = options.region ?? '2428';
 const RUNS = Number(options.runs ?? 30);
 const RATE_LIMIT_PER_MINUTE = 60;
 // One request every 1.1 s keeps a rolling minute under the limiter with
@@ -124,27 +128,33 @@ const BACKEND_TARGETS = [
     url: `${API}/api/experiences/points?detail=markers&bbox=-10,35,30,60`,
   },
   // A region's outlines and lines in view (ADR-0241), asked on every pan or
-  // zoom that leaves the held view, at four views of world view 5. Europe's
-  // frame at the zoom it opens at is the widest read a region asks. Asia's
-  // frame is the box that crosses the antimeridian, which the read splits in
-  // two. Potsdam at 12 is a city where outlines draw, and Barcelona's centre
-  // at 15 is a dense view. The regions are fixed rather than --region, since
-  // each box belongs to its region.
+  // zoom that leaves the held view, at four views. Europe's frame at the zoom
+  // it opens at is the widest read a region asks. Asia's frame is the box that
+  // crosses the antimeridian, which the read splits in two. Potsdam at 12 is a
+  // city where outlines draw, and Barcelona's centre at 15 is a dense view.
+  // Each box belongs to its region: the three in Europe read --region, which
+  // defaults to Europe, and Asia's names Asia, which no flag carries. A region
+  // the box is not in answers 200 with no ground, which times nothing, so
+  // these rows expect a ground and fail without one.
   {
     name: 'grounds in view: Europe\'s frame, zoom 3',
-    url: `${API}/api/experiences/by-region/6737/grounds?bbox=-31.27,32.40,69.07,82.54&zoom=3`,
+    url: `${API}/api/experiences/by-region/${REGION}/grounds?bbox=-31.27,32.40,69.07,82.54&zoom=3`,
+    expectsGround: true,
   },
   {
     name: 'grounds in view: Asia\'s frame across the antimeridian, zoom 3',
-    url: `${API}/api/experiences/by-region/5212/grounds?bbox=25.96,-12.21,-166.04,81.28&zoom=3`,
+    url: `${API}/api/experiences/by-region/903/grounds?bbox=25.96,-12.21,-166.04,81.28&zoom=3`,
+    expectsGround: true,
   },
   {
     name: 'grounds in view: Potsdam, zoom 12',
-    url: `${API}/api/experiences/by-region/6737/grounds?bbox=12.84,52.32,13.28,52.48&zoom=12`,
+    url: `${API}/api/experiences/by-region/${REGION}/grounds?bbox=12.84,52.32,13.28,52.48&zoom=12`,
+    expectsGround: true,
   },
   {
     name: 'grounds in view: Barcelona\'s centre, zoom 15',
-    url: `${API}/api/experiences/by-region/6737/grounds?bbox=2.143,41.374,2.197,41.406&zoom=15`,
+    url: `${API}/api/experiences/by-region/${REGION}/grounds?bbox=2.143,41.374,2.197,41.406&zoom=15`,
+    expectsGround: true,
   },
 ].map((target) => ({ ...target, paceMs: BACKEND_PACE_MS }));
 
@@ -218,6 +228,32 @@ async function readRoots() {
   }
 }
 
+/**
+ * A grounds row's answer, read once and untimed after its warm-up, for
+ * groundFailure to judge: `{ status }`, with `answer` when the body decoded.
+ * fetch rather than fetchOnce, since this decodes the body rather than
+ * counting it; paced like the samples, since it spends the same limiter's
+ * budget.
+ */
+async function readGround(target) {
+  await sleep(target.paceMs);
+  let response;
+  try {
+    response = await fetch(target.url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  } catch {
+    return { status: 0 };
+  }
+  if (response.status !== 200) {
+    await response.body?.cancel();
+    return { status: response.status };
+  }
+  try {
+    return { status: 200, answer: await response.json() };
+  } catch {
+    return { status: 200 };
+  }
+}
+
 async function probe(target) {
   // One untimed request first: connection setup and any cold cache belong
   // to the first visitor, not to the endpoint's steady state. Untimed is
@@ -234,7 +270,12 @@ async function probe(target) {
     failures += 1;
     status = warmUp.status;
   }
-  for (let i = 0; i < RUNS; i += 1) {
+  // A row whose answer decoded to no ground is not timed at all: its samples
+  // would time an empty answer, and the table shows it as 0 of the runs, like
+  // a row that failed. A read that went wrong fails the row but leaves its
+  // samples, as a failed warm-up does.
+  const groundFailed = target.expectsGround && warmUp.status === 200 ? groundFailure(await readGround(target)) : null;
+  for (let i = 0; i < (groundFailed === NO_GROUND ? 0 : RUNS); i += 1) {
     if (target.paceMs) {
       await sleep(target.paceMs);
     }
@@ -257,6 +298,7 @@ async function probe(target) {
     status,
     samples: samples.length,
     failures,
+    groundFailure: groundFailed,
     bytes,
     encoding,
     p50: percentile(samples, 50),
