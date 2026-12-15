@@ -43,9 +43,11 @@ export function borderAnswerHoldsSql(e: string): string {
  * The place `e` is asked which side of a border it is on: not folded into
  * another, not missing, found by readers somewhere, near another leaf, and
  * with no answer that still holds. Placement writes leaves for a place of
- * shape `point` alone (`place_border_leaves_expected()`), so an area or a line
- * is never asked, nor a point no leaf holds, or two do (the held-by-no-region
- * check lists that one).
+ * shape `point` alone, and only where its own line or outline does not place
+ * it (`place_border_leaves_expected()`), so an area or a line is never asked,
+ * nor a point drawn with a line or an outline that places it (Glienicke
+ * Bridge, in Berlin and in Brandenburg by its line over the Havel), nor a
+ * point no leaf holds, or two do (the held-by-no-region check lists that one).
  */
 export function borderAskOpenSql(e = 'e'): string {
   return `${e}.merged_into_id IS NULL AND ${e}.missing_since IS NULL
