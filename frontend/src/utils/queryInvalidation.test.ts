@@ -37,6 +37,20 @@ describe('invalidateExperiences', () => {
     client.clear();
   });
 
+  it("re-reads the kinds a review card's head names for the place answered (#2187)", () => {
+    const client = new QueryClient();
+    const kinds = queryKeys.curation.placeKinds(42);
+    const other = queryKeys.curation.placeKinds(43);
+    client.setQueryData(kinds, { kinds: [], addable: [] });
+    client.setQueryData(other, { kinds: [], addable: [] });
+
+    invalidateExperiences(client, { experienceId: 42 });
+
+    expect(client.getQueryState(kinds)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(other)?.isInvalidated).toBe(false);
+    client.clear();
+  });
+
   it('reaches the location batch for the region', () => {
     const { client, keys } = makeClient();
 

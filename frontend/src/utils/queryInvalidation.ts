@@ -53,6 +53,10 @@ export function invalidateExperiences(
   if (opts?.experienceId) {
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(opts.experienceId) });
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLog(opts.experienceId) });
+    // Where the place stands in each of its kinds, which a review card's head names (#2187):
+    // the queue opens the same place's next question first, and its head must not say
+    // "waiting for a curator" of the arrival just let in.
+    queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeKinds(opts.experienceId) });
     // The object's own points and works, which are the two things a publication
     // actually releases (ADR-0025) and the two caches this helper did not reach.
     // `experience-contents` holds them for five minutes (`staleTime: 300000`), so

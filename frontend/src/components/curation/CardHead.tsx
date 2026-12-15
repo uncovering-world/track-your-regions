@@ -36,6 +36,7 @@ import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { proposedPoint } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
 import { CuratePlaceButton } from './CuratePlaceButton';
+import { OtherKindsLine } from './OtherKindsLine';
 import { PictureClassMark } from './PictureClassMark';
 import { SourceId, worldHeritagePartsHref } from './SourceId';
 
@@ -214,6 +215,8 @@ export function CardHead({ item, kinds = [item], lead = null }: {
             <DescriptionCreditLine source={item.object_description_source} adapted={item.object_description_adapted} />
           )}
           {kindWords && <Typography sx={{ ...QUIET, mt: 0.25 }}>{kindWords}</Typography>}
+          {/* Where else the catalogue has the place, and how it stands there (#2187). */}
+          <OtherKindsLine placeId={item.id} name={item.name} askedKindIds={kinds.map(kind => kind.kind_id)} />
           {/* What the picture is, where it is no photograph (#2192): Banqiao Dam's is a map. */}
           {image && <PictureClassMark experienceId={item.id} url={image} />}
           {item.part_of && <PartOfLine partOf={item.part_of} />}
