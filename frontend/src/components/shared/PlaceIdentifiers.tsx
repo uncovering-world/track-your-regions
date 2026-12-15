@@ -163,6 +163,8 @@ export function PlaceIdentifiers({ experienceId, shown, retryShown }: {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.experience.identifiers(experienceId) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLog(experienceId) });
+      // A word on a part's item settles or reopens the editor's warning that it holds another part (#1944).
+      await queryClient.invalidateQueries({ queryKey: queryKeys.experience.partItems(experienceId), exact: true });
     },
   });
   const settle = (scheme: PlaceIdentifier['scheme'], value: string, verdict: IdentifierVerdict, note: string) =>

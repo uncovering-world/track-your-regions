@@ -75,6 +75,8 @@ describe('PlaceIdentifiers', () => {
     await waitFor(() => expect(settlePlaceIdentifier).toHaveBeenCalledWith(BELEM_PART, {
       scheme: 'wikidata', value: 'Q215003', verdict: 'removed', note: 'Names the square, not the tower',
     }));
+    // The part's records are read again: a word on its item settles the editor's warning (#1944).
+    await waitFor(() => expect(fetchPartItems).toHaveBeenCalledTimes(2));
   });
 
   it("leaves naming or taking off a part's own item to the editor above, and keeps the word that it only refers", async () => {
@@ -83,7 +85,7 @@ describe('PlaceIdentifiers', () => {
     });
     vi.mocked(fetchPartItems).mockResolvedValue({
       experienceId: BELEM_PART, keeps: [],
-      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, otherChoice: null }],
+      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, holds: [], otherChoice: null }],
     });
     renderWith(<PlaceIdentifiers experienceId={BELEM_PART} shown={SHOWN} />);
 
@@ -100,7 +102,7 @@ describe('PlaceIdentifiers', () => {
     });
     vi.mocked(fetchPartItems).mockResolvedValue({
       experienceId: BELEM_PART, keeps: [],
-      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, otherChoice: null }],
+      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, holds: [], otherChoice: null }],
     });
     renderWith(<PlaceIdentifiers experienceId={BELEM_PART} shown={SHOWN} />);
 
@@ -114,7 +116,7 @@ describe('PlaceIdentifiers', () => {
     });
     vi.mocked(fetchPartItems).mockResolvedValue({
       experienceId: BELEM_PART, keeps: [],
-      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q1', chosen: true, otherChoice: null }],
+      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q1', chosen: true, holds: [], otherChoice: null }],
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={client}><PlaceIdentifiers experienceId={BELEM_PART} shown={SHOWN} /></QueryClientProvider>);
@@ -133,7 +135,7 @@ describe('PlaceIdentifiers', () => {
     });
     vi.mocked(fetchPartItems).mockResolvedValue({
       experienceId: BELEM_PART, keeps: [],
-      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, otherChoice: null }],
+      records: [{ recordId: 7, siteId: 263, siteName: 'Monastery of the Hieronymites', ref: '263-001', item: 'Q215003', chosen: false, holds: [], otherChoice: null }],
     });
     const retryShown = vi.fn();
     renderWith(<PlaceIdentifiers experienceId={BELEM_PART} shown={null} retryShown={retryShown} />);

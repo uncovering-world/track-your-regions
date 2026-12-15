@@ -36,6 +36,7 @@
 import { useMemo, useState } from 'react';
 import { Box, Button, Card, CardContent, Chip, IconButton, Link, Stack, Tooltip, Typography } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { useQuery } from '@tanstack/react-query';
 import {
   answerComponentItems, suggestComponentItems, type AnswerComponentItemsBody, type ComponentItemSuggestions,
@@ -49,6 +50,7 @@ import { plural } from '../../utils/plural';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
+import { heldPartsSentence } from '../shared/heldPartsWords';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
 import { ANSWERED_ROW, ItemHeader } from './queueCard';
 import { JEV_SURE, JevReading, placeReadingWords, readingLevel } from './JevReading';
@@ -189,6 +191,13 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
         <Typography variant="body2" color="text.secondary">
           {BASIS_WORDS[candidate.basis]} · {distanceWords(candidate.distanceM)} · {similarityWords(candidate)}
         </Typography>
+        {heldPartsSentence(candidate.holds) && (
+          // Shown, never refused (#1944): a route holding its stages is right, a city bound to one building is not.
+          <Typography variant="body2" sx={{ color: 'warning.dark', display: 'flex', gap: 0.5, alignItems: 'flex-start', mt: 0.25 }}>
+            <WarningAmberIcon sx={{ fontSize: 16, mt: '2px' }} aria-hidden />
+            {heldPartsSentence(candidate.holds)} It may name more than this component.
+          </Typography>
+        )}
         {candidate.registerCode && (
           <Typography variant="caption" color="text.secondary" display="block">
             {candidate.registerCode}

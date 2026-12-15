@@ -21,6 +21,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { heldPartsSentence } from './heldPartsWords';
 import { DenseThumbnail } from './DenseThumbnail';
 
 /** What the part shows now, off the dialog's own read. */
@@ -240,6 +241,10 @@ function RecordItem({ experienceId, record, shown, keeps }: { experienceId: numb
       <Typography variant="caption" color="text.secondary" display="block">
         Part {record.ref} of {record.siteName}. Its item gives it a picture, a subtitle and a Wikipedia article.
       </Typography>
+      {record.item && heldPartsSentence(record.holds) && (
+        // Shown, never refused (#1944): the curator corrects it with the buttons below.
+        <Alert severity="warning" sx={{ mt: 1 }}>{heldPartsSentence(record.holds)} It may name more than this part.</Alert>
+      )}
       {failure && <Alert severity="error" sx={{ mt: 1 }}>{(failure as Error).message}</Alert>}
       {step === null && (
         <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>

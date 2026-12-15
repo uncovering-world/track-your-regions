@@ -5,7 +5,7 @@
  * item (Q111511952) instead.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({
@@ -29,7 +29,7 @@ const SHOWN = {
 };
 const record = (over = {}) => ({
   recordId: RECORD, siteId: 1631, siteName: 'Frontiers of the Roman Empire – The Lower German Limes', ref: '1631-076',
-  item: 'Q23048', chosen: false, otherChoice: null, ...over,
+  item: 'Q23048', chosen: false, holds: [], otherChoice: null, ...over,
 });
 
 function renderEditor() {
@@ -45,6 +45,19 @@ beforeEach(() => {
 });
 
 describe('PartItemEditor', () => {
+  it("warns where the part's item holds another part of its site, and not where it holds none", async () => {
+    renderEditor();
+    expect(await screen.findByText('Wikidata item')).toBeInTheDocument();
+    expect(screen.queryByText(/holds another part of this site/)).toBeNull();
+    cleanup();
+    vi.mocked(fetchPartItems).mockResolvedValue({
+      experienceId: PRAETORIUM, keeps: [], records: [record({ holds: [{ ref: '1631-077', name: 'Köln-Deutz' }] })],
+    });
+    renderEditor();
+    expect(await screen.findByText('This item holds another part of this site, Köln-Deutz (1631-077). It may name more than this part.'))
+      .toBeInTheDocument();
+  });
+
   it('draws nothing for a place that is no part', async () => {
     vi.mocked(fetchPartItems).mockResolvedValue({ experienceId: PRAETORIUM, keeps: [], records: [] });
     renderEditor();
