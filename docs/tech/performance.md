@@ -194,8 +194,8 @@ things fail fastest:
 2. Lighthouse against the **dev stack's frontend in its production shape**
    — `scripts/frontend-mode.sh preview` switches the container to
    `FRONTEND_MODE=preview` and waits for the built page — on the pages of
-   the world view the database exposes (`/wv/5`, `/discover/wv/5`) and on
-   a region and a card in it (`/wv/5/r/6737`, Europe; `/wv/5/r/6737/e/6185`,
+   the world view the database exposes (`/wv/2`, `/discover/wv/2`) and on
+   a region and a card in it (`/wv/2/r/2428`, Europe; `/wv/2/r/2428/e/21796`,
    the Museo del Prado's card), driven
    by the machine's own Chrome and judged against
    `frontend/perf/lighthouse-budgets.local.json`;
@@ -218,10 +218,14 @@ machine (a 2016 laptop here) and the database (whatever the dev stack
 holds). Its **byte budgets are the gate** — they are deterministic — and its
 timings are set wide, at `warn`, to be read rather than to fail. The pages
 and the probe name one world view and one region, and the card page one
-experience the region lists; the budgets file carries the ones the baseline
-was measured on (`worldView: 5`, `region: 6737`, `experience: 6185`,
-substituted into `{worldView}`, `{region}` and `{experience}` in its URLs),
-and another database names its own:
+experience the region lists; the budgets file carries the dev database's
+(`worldView: 2`, `region: 2428`, `experience: 21796`, substituted into
+`{worldView}`, `{region}` and `{experience}` in its URLs). They are the pages
+the baseline was measured on, the mirror world view, Europe and the Prado's
+card, under the ids the database built fresh from the schema gave them on
+2026-12-15 (#2129); the baseline's tables name them by the ids they had on
+the database the tables were measured on (world view 5, region 6737,
+experience 6185). Another database names its own:
 `npm run perf:local -- --world-view 7 --region 42 --experience 1234` — the
 world view and the region reach both the probe and the runner, the
 experience the runner alone. The world view has to be public for the pages to load
@@ -269,7 +273,9 @@ hull, and with the hull its frame. Its tiles still fail, reported as an
 empty tile, just without a region's name. The probe still measures every row
 and prints the table, so the other endpoints' numbers stay readable. Below
 the table it lists each endpoint that failed with its reason — *an empty
-tile (204)*, *no answer* or *answered N*.
+tile (204)*, *no answer*, *answered N*, or, for a grounds row, *no ground in
+the box* or why the read of its ground went wrong (§ The grounds read in the
+probe).
 
 A selected region and an open card are addresses (#644), and both lanes
 load them as pages (#669): Europe and the Museo del Prado's card here, the
@@ -674,9 +680,13 @@ each success body against its response schema before sending it (ADR-0066). On
 rows (1.3 MB before compression) took 7.4 ms p50 over 30 runs. Production does
 not parse.
 
-The bare `npm run perf:api` names exactly these targets (its defaults are
-world view 5 and region 6737), so it reproduces this table; a different
-database needs `--world-view` and `--region`. The probe is anonymous, as a
+The bare `npm run perf:api` names these targets: world view 5 and region
+6737 were its defaults on the database of this table, and world view 2 and
+region 2428 are since the dev database was built fresh from the schema on
+2026-12-15 (#2129), the same mirror and the same Europe under new ids. It
+times the same reads over the catalogue the database holds now, not this
+table's 1 604 experiences; a different database needs `--world-view` and
+`--region`. The probe is anonymous, as a
 visitor is, so it can only read a world view that is public — the dev
 database's mirror world view is public for this reason; against a world
 view that is not, every backend row comes back as a 404 failure rather
@@ -1360,10 +1370,15 @@ The map asks it on each pan or zoom that leaves the held view.
 | Potsdam | Europe (6737) | 12 | a city where outlines draw |
 | Barcelona's centre | Europe (6737) | 15 | a dense view |
 
-These rows name their regions of world view 5, rather than taking `--region`, since each box
-belongs to its region. Against another database their ids answer 404 and the rows report
-failures, whatever the flags. The function-level readings of the subsection above are where the
-read started. The probe's own rows on the development stack are its baseline from here on.
+The table names the regions by their ids in world view 5, on the database of that day. Each box
+belongs to its region. Since the dev database was built fresh from the schema on 2026-12-15
+(#2129), the three rows in Europe read `--region`, whose default is Europe (2428 in world view
+2), so the flag has to name the database's Europe. Another region answers those boxes 200 with
+no ground, so each row reads its answer once, untimed, and fails as *no ground in the box*
+rather than time an empty answer. Asia's row names Asia (903 in world view 2) whatever the
+flags, and against another database its id answers 404 and the row reports a failure. The
+function-level readings of the subsection above are where the read started. The probe's own
+rows on the development stack are its baseline from here on.
 
 **The first readings** (development stack at 1ac3dab94, after `VACUUM (ANALYZE)`, on an idle box,
 30 runs, the probe of cd2892a22, whose targets are this branch's). Bytes are the answer as
@@ -1472,7 +1487,11 @@ places as the new kinds filled, and #2010 added about 3 kB to it, each
 place's description source and whether it is an adaptation),
 and every timing at `warn` set wide for a laptop (LCP 2.5 s,
 TBT 1.2 s, CLS 0.02, TTI 3.5 s, score 0.5): the local run's bytes gate, its
-timings inform.
+timings inform. Every one of these lines was set on the database the dev stack
+held before 2026-12-15. The database built fresh from the schema that day
+(#2129) holds another catalogue under the same pages, so its first run is
+read against these lines, and a line it crosses moves by the rule below, with
+what grew named.
 
 That total-size line has come down twice in a week — 2 350 000 B →
 1 440 000 B when the backend started compressing (#650), and → 1 180 000 B
