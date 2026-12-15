@@ -11556,9 +11556,26 @@ whole: the series check asks and a curator answers.
 
 **Which side of a border?** (#2999, ADR-0252) — the `border-asks` row, after every other kind: a
 place of shape `point` whose coordinate lies in one leaf of a base-layer world view, which readers
-find somewhere, and within reach of another leaf. A point placed by a line drawn off, or a point
-given off, puts the place in the wrong region, and nothing stored corrects it: the place is
-placed by its point alone (ADR-0252), so the card asks what is wrong.
+find somewhere, within reach of another leaf, and whose own line or outline does not place it. A
+point placed by a line drawn off, or a point given off, puts the place in the wrong region, and
+nothing stored corrects it: the place is placed by its point alone (ADR-0252), so the card asks
+what is wrong.
+
+- **A place its own ground places is not asked.** A point place drawn with a line or an outline of
+  its own is placed by that ground as well (ADR-0252 decision 1), so a line over the border puts it
+  on both sides and "which side?" asks nothing a curator could settle: Glienicke Bridge, whose 333 m
+  line spans the Havel, is in Berlin and in Brandenburg, and Sarasin Bridge in Phuket by its point
+  and in Phang Nga by its line. `place_border_leaves_expected()` leaves out a place with an `area`
+  or `line` row of `experience_shape_regions` in the view, which placement writes just before it,
+  so the ask reads placement's own answer rather than a second test of the ground. An outline that
+  does not reach its point places nothing (`outline_reaches_place()`), so such a place is still
+  asked by its point: Fort Massac, Ayla. Migration 325 rewrites the leaves on a database that holds
+  them: on the development catalogue of 2026-12-15, replayed read-only, 1,024 places had leaves near
+  their point and 886 keep them, 137 being placed by their own line (86) or outline (51) and the
+  Western Wall an area since its last placement; the open asks go from 380 to 308. A curator's answer given
+  before the place was placed by its ground stays in `experience_border_answers` as what it was: a
+  `line` row is still a report of the provider's line to the canon, and the answer holds again if
+  the place loses its ground and is asked with the same leaves near it.
 
 - **The leaves near a point** (`experience_border_leaves`) are placement's: `refresh_place_shape_regions()`
   ends by calling `refresh_place_border_leaves()` (`db/init/09-placement.sql`), which writes, in
