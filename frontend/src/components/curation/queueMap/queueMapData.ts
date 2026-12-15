@@ -120,7 +120,7 @@ export function spreadOf(places: readonly QueueMapPlace[]): GeoJSON.Feature<GeoJ
   };
 }
 
-/** The question just answered on the map, and where its place stands: where the walk starts. */
+/** The question just answered or passed over on the map, and where its place stands: where the walk starts. */
 export interface MapOrigin {
   row: string;
   placeId: number;
@@ -128,7 +128,7 @@ export interface MapOrigin {
   lat: number;
 }
 
-/** Where the map walks after an answer: the question it opens, its place's point and how far it is. */
+/** Where the map walks after an answer or a Not sure: the question it opens, its place's point and how far it is. */
 export interface MapStep {
   row: string;
   placeId: number;
@@ -140,15 +140,22 @@ export interface MapStep {
 }
 
 /**
- * The question the map opens after an answer: another question about the same place first,
- * in the order its questions are listed, else the first question of the nearest place, by
- * great-circle distance. Null when the map holds no other open question.
+ * The question the map opens after an answer or a "Not sure": another question about the same
+ * place first, in the order its questions are listed, else the first question of the nearest
+ * place, by great-circle distance. Null when the map holds no other open question.
  *
- * The answered question is left out by its key, so a read the answer has not refreshed yet,
- * which still holds it, never sends the curator back to it.
+ * The question the walk starts from is left out by its key, so a read the answer has not
+ * refreshed yet, which still holds it, never sends the curator back to it. So is every row in
+ * `passedOver`, the questions the curator said "Not sure" to, so two places near each other
+ * never send the curator from one to the other and back.
  */
-export function nextOnMap(places: readonly QueueMapPlace[], from: MapOrigin): MapStep | null {
-  const firstOpen = (place: QueueMapPlace) => place.questions.find(question => questionRow(place, question) !== from.row);
+export function nextOnMap(
+  places: readonly QueueMapPlace[], from: MapOrigin, passedOver: ReadonlySet<string> = new Set(),
+): MapStep | null {
+  const firstOpen = (place: QueueMapPlace) => place.questions.find((question) => {
+    const row = questionRow(place, question);
+    return row !== from.row && !passedOver.has(row);
+  });
   const stepTo = (place: QueueMapPlace, question: QueueMapQuestion, meters: number): MapStep => ({
     row: questionRow(place, question),
     placeId: place.placeId,

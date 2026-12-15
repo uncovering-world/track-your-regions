@@ -123,12 +123,6 @@ function TabLabel({ name, count }: { name: string; count: number | undefined }) 
   );
 }
 
-/** A card's "Not sure": the next question opened, or none where there is no other to open. */
-function skipHandler(rows: QueueRow[], openIndex: number, go: (patch: { row: string }) => void): (() => void) | undefined {
-  const to = skipTarget(rows, openIndex);
-  return to === undefined ? undefined : () => go({ row: to });
-}
-
 export function ReviewPage() {
   const queryClient = useQueryClient();
   const { address, go } = useReviewAddress();
@@ -214,8 +208,8 @@ export function ReviewPage() {
     if (selectedIndex >= 0) lastIndex.current = selectedIndex;
   }, [selectedIndex, queue.filterKey]);
 
-  // On the map, the question after an answer is the nearest open one the map holds.
-  const { step: mapStep, nextAfterAnswer } = useMapWalk(address, selected, mapOpen);
+  // On the map, the question after an answer or a "Not sure" is the nearest open one the map holds.
+  const { step: mapStep, nextAfterAnswer, notSure } = useMapWalk(address, selected, mapOpen, answers.asideKeys);
 
   const onBench = useBenchRow(
     selectedIndex >= 0 ? rows[selectedIndex] : undefined, address.row, queue.settling || queue.stale,
@@ -280,8 +274,10 @@ export function ReviewPage() {
     });
   }, [go]);
 
-  // "Not sure" on a card (#2673): nothing is written, and the next question opens.
-  const skip = skipHandler(rows, selectedIndex, go);
+  // "Not sure" on a card (#2673): nothing is written, and the next question opens: the list's
+  // next row in the list, the nearest one the curator has not passed over on the map (#2477).
+  // None where there is no other to open, and the card then offers no "Not sure".
+  const skip = notSure(skipTarget(rows, selectedIndex), row => go({ row }));
 
   // What an answer did beyond itself, in the notice line. The answer re-reads the queue and
   // the place's caches itself (`useReviewAnswer`), and says why it was refused on its card.

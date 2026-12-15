@@ -18,10 +18,11 @@
  *   frame (`smartFitBounds`); otherwise, or where the region has none, the map frames
  *   every point (`frameGeoJson`, which measures across the antimeridian). It frames again
  *   when the chips change, never after an answer, so the camera stays where the curator
- *   is working. After an answer the page opens the nearest open question (`nextOnMap`), and
- *   the map pans to its place, at the same zoom, only when the place is out of view.
- * - **Under it**, after an answer, where the next question is: this place's, or the nearest
- *   and how far. Then how many open questions the chips select, and that all are on the map
+ *   is working. After an answer or a "Not sure" the page opens the nearest open question
+ *   (`nextOnMap`), and the map pans to its place, at the same zoom, only when the place is
+ *   out of view.
+ * - **Under it**, after an answer or a "Not sure", where the next question is: this place's,
+ *   or the nearest and how far. Then how many open questions the chips select, and that all are on the map
  *   or how many have no point, with the way to the list. Then the legend.
  */
 

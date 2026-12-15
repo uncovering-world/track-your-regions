@@ -144,6 +144,28 @@ describe('where the map walks after an answer', () => {
     expect(nextOnMap([], answeredAtPantheon('waiting:4120'))).toBeNull();
   });
 
+  it('passes by the questions the curator said "Not sure" to, the same place’s included', () => {
+    const map = [SOPRA_MINERVA, PANTHEON, SANTA_PRASSEDE];
+    // Not sure on the Pantheon's conflict, with its held change passed over before.
+    const passed = new Set(['waiting:4120']);
+
+    expect(nextOnMap(map, answeredAtPantheon('conflicts:4120'), passed)?.row).toBe('missing:3307');
+  });
+
+  it('never sends the curator back between two places near each other', () => {
+    const minerva: MapOrigin = {
+      row: 'missing:3307', placeId: SOPRA_MINERVA.placeId, lon: SOPRA_MINERVA.lon, lat: SOPRA_MINERVA.lat,
+    };
+    const map = [{ ...PANTHEON, questions: [PANTHEON.questions[0]] }, SOPRA_MINERVA, SANTA_PRASSEDE];
+
+    // Not sure on the Pantheon opens the church behind it; Not sure there opens Santa Prassede,
+    // not the Pantheon again, though the Pantheon is nearer.
+    expect(nextOnMap(map, answeredAtPantheon('conflicts:4120'))?.row).toBe('missing:3307');
+    expect(nextOnMap(map, minerva, new Set(['conflicts:4120']))?.row).toBe('waiting:88213');
+    // Once every other question has been passed over, the map has none to walk to.
+    expect(nextOnMap(map, minerva, new Set(['conflicts:4120', 'waiting:88213']))).toBeNull();
+  });
+
   it('says where the next question is', () => {
     const at = (meters: number, samePlace = false) => ({
       row: 'missing:3307', placeId: 3307, lon: 0, lat: 0, samePlace, meters,
