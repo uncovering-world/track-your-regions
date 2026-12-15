@@ -594,9 +594,13 @@ export async function insertSeparatedExperience(
            e.status,
            -- A curator's edit of UNESCO's text stays theirs on the place it
            -- goes to; a description a curator wrote as their own stays behind.
-           CASE WHEN m.source_id = $3 AND ${claimedSql('e', 'description')}
-                     AND e.metadata->>'descriptionAdaptedFrom' IS NOT NULL
-                THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
+           (CASE WHEN m.source_id = $3 AND ${claimedSql('e', 'description')}
+                      AND e.metadata->>'descriptionAdaptedFrom' IS NOT NULL
+                 THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END)
+           -- A curator's subtitle copied where the view recorded none stays
+           -- theirs, so the card never calls it Wikidata's description.
+           || (CASE WHEN m.reported_name IS NULL AND ${claimedSql('e', 'subtitle')}
+                    THEN ARRAY['subtitle']::varchar[] ELSE '{}'::varchar[] END)
       FROM next, experiences e
       JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id AND m.id = $2
       -- The membership's view of the point, else where the original stands: a

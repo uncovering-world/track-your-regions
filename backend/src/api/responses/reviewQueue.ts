@@ -533,6 +533,7 @@ export const ReviewQueueItem = z.strictObject({
   object_description: z.string().nullable().optional().describe("What the object is, in a line: its subtitle (Wikidata's line) where it has one, else its description (UNESCO's paragraph, a curator's text) (#1780)."),
   object_description_source: DescriptionSource.optional(),
   object_description_adapted: z.boolean().optional(),
+  object_description_wikidata: z.boolean().optional().describe("Whether that line is Wikidata's description of the item, as a run wrote it, rather than a line a curator wrote; the card labels it as Wikidata's (#2187)."),
   region_names: z.array(z.string()).nullable().optional().describe("The regions the object counts in: in the world views readers may see for a curator who is not an admin, in every world view for an admin (#2830)."),
   top_region_names: z.array(z.string()).nullable().optional().describe(
     "The broadest of those regions, a world view's roots and their children, roots first: what the card shows of a list"
