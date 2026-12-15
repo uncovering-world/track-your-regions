@@ -19,6 +19,17 @@ admin starts runs in the panel and reads their outcome there, and asking them to
 open a terminal to learn what the catalogue holds would hand a product role a
 developer's tool.
 
+A check finds rows that contradict each other or the product's rules. A question
+the catalogue already puts to a curator is the review queue's, never a check's:
+a count of open questions would only repeat the queue, and on a database whose
+curation starts from nothing it would turn the panel red for work that is not a
+defect. So no check lists the near pairs nobody has answered, which the queue asks
+as one card per group (`reviewQueueMergeProposals.ts`), nor a point near another
+region, which the border ask asks (`borderAskPredicates.ts`, ADR-0254). A point
+farther from the line than the ask reaches stands where GADM's line puts it, and
+a line drawn off there is the canon's to redraw (ADR-0254 decision 6, #3045;
+#3064).
+
 ## A rule is absolute; the catalogue is not
 
 Each assertion is a claim that should hold — a place is not stored twice, an
@@ -77,7 +88,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 | regions | A region with no geometry, in a world view whose geometry has been computed | invariant |
 | regions | A world view visible to everyone holds a region with neither divisions nor an outline | invariant |
 | regions | A display rung drawing holes its source has not, or missing pieces its source has | invariant |
-| regions | A place within a kilometre of another region, its side not confirmed by its Wikidata item | invariant |
 | boundaries | A division stored as a leaf while divisions hang beneath it | invariant |
 | boundaries | A division holding a single source polygon while divisions hang beneath it | invariant |
 | objects | A work names several makers in an order nobody has confirmed | watch |
@@ -89,36 +99,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 | pictures | A picture shown with nobody credited | invariant |
 | coverage | A place or work travellers are sent to, well known by its kind's own rule, that the kind does not offer | invariant |
 | coverage | A place a kind offers in a surveyed region that no guide names and a person judged not worth a visit | invariant |
-
-**A place within a kilometre of another region, its side not confirmed by its
-Wikidata item** (`borderPlacementAssertions.ts`, #1054) is the question a border
-drawn too coarsely leaves open. Placement tests a point against a region's
-full-resolution geometry, which is as exact as GADM draws it, and GADM draws many
-internal borders with a vertex every kilometre or more: Ararat with 169 for a
-229 km outline, Damascus with 12. A point nearer another region than
-`NEAR_BORDER_M` (1 km), by its own point and placed automatically, is placed by
-that border's straight chord, not by where the border runs. The rule reads the
-item's administrative chain (`P131`, six steps in the local subset) as the second
-source, and a row is a placement the chain does not confirm: it names the
-neighbour, both regions, neither by name, nothing, or there is no item. The
-maintainer's decision on #1054 is that a curator decides such a placement, so
-the rule moves nothing. A curator moves it, by adding the place to the right
-region and removing it from the wrong one, or confirms it by adding it to the
-region it is in by hand; either way the place is no longer asked about, and a
-later placement run, which puts back the automatic row a curator removed, does
-not bring the question back: the rule skips a pair a curator rejected and a
-place a curator placed by hand in the same world view. A World Heritage row, known by UNESCO's number, is read through the
-item that number resolves to (`P757`), as the run stored it on the membership
-(`wikidata_items`): the claims table has no index on a claim's value, and a
-lookup there took about half a minute for each such row. Region and item are matched by
-English label, so a transliteration hides an agreement (GADM's *Al Uqsur*,
-Wikidata's *Luxor Governorate*) and the row is asked rather than confirmed. On
-the development catalogue on 2026-10-17, world view 5, the only one placed, held
-190 placements within a kilometre of another region by their own point; the
-chain confirmed 54, and the rule asked about 129 of the other 136, those a
-reader is offered. Geghard, Garni and the Umayyad Mosque are among them, where
-the chain names the neighbour; so are Kourion and Old St. Peter's, where the
-chain is wrong, and the sites of Jerusalem's Old City on a disputed line.
 
 **A work no place a reader is offered holds** (`workAssertions.ts`, #1444) is
 what a refusal by one kind can take from every kind. A work is shown only on the
@@ -252,9 +232,8 @@ is what that rule leaves, and it still says where a curator would put the object
 (`unplacedAssertions.ts`, #469). For every world view some placement has
 written into, its row names the nearest leaf within `SUGGEST_WITHIN_M` (30 km)
 and the next leaf within it, each with its distance on the sphere, and the rows
-come nearest first. The nearest region is a suggestion and decides nothing, as with a place
-near a border (#1054): a curator adds the object to the right region by hand,
-and the row leaves the list. The next region is what left the row here: the
+come nearest first. The nearest region is a suggestion and decides nothing: a curator adds the
+object to the right region by hand, and the row leaves the list. The next region is what left the row here: the
 Øresund Bridge is 3.1 km from Copenhagen and 4.5 km from Skåne, and belongs to
 both. Its line, read from OpenStreetMap at the next layer build, places it in
 both (ADR-0212); a place with no line, such as the sunken city of Heracleion,
@@ -636,22 +615,6 @@ own. A place a merge folded into another, and a part, which is offered through i
 **A source that puts a place far from where it stands** (`coordinate-disagrees-with-a-source`, `coordinateDisagreesWithASource` in `coordinateAssertions.ts`, #2652, #1246). A place holds one coordinate, and each source's view of it is its record's `reported_location`; where two sources disagree the place keeps the one it holds and no run asks about it. The check lists each record of a place in a kind (`kindRecordSql`, so never a serial site's part's record in its whole) whose source still lists the place (`viewStandsSql`) and whose kind admits it (`membershipAdmittedSql`), the views the sources card weighs (`placeViewsSql`, `db/sourceViews.ts`), when its coordinate stands more than `SHORT_MOVE_METERS` from the place's own, measured on the spheroid (`ST_DWithin` on geography, ADR-0140's line below which two views are one spot). A place merged into another, one whose coordinate a curator set (`claimedSql(e, 'location')`) and a dispersed whole, which holds no coordinate (ADR-0210), are not listed. Nor is a record whose coordinate, as it stands now, is among the views a curator's choice of the place's coordinate recorded (`experience_view_choices`, field `location`): the curator saw it and chose another view or kept the place's. A record whose view changed since is listed again, as the sources card asks again (`openViewFieldsSql`). Each row names the place, the kind whose record disagrees and the distance: Virunga National Park's two views stand 114 km apart, Ustyurt's 188 km, the Cave of Altamira's 752 m. A `watch`: which coordinate is right differs place by place, and the count says whether the sources card should ask about such a coordinate on its own. A curator settles a row by correcting the pin on the card.
 
 **The rough points** (`rough-points-with-a-hint`, `rough-points-with-no-hint`, `roughPointAssertions.ts`) count the World Heritage components the list placed only roughly and nobody has placed since (#1853, #1903), read off each line's record in its site (`recordRoughSql`, `db/placePins.ts`): those something says where they may stand, which the review page's *Where is it?* card asks about, and those nothing does, which it lists apart to be kept or placed by hand. Both are `watch`: the list gives these points, so the count is expected and its coming down is the news. On the development catalogue on 2026-10-23, after migration 162: 536 with a hint on 66 sites and 434 with none on 35.
-
-**The near-pairs rule** (`near-places-with-similar-names-unanswered`) lists every
-pair of near places with similar names nobody has answered (#1249). Those are
-the universal signals that propose rather than merge (ADR-0046 decision 2,
-ADR-0120): the pass (`services/sync/mergeProposalFinder.ts`) runs by itself for
-every place whose names, points or standing changed, after a run, a publish, at
-the backend's startup and every five minutes, and over the whole catalogue once
-after its rule changes (#1950); it writes each pair within
-reach with names alike at 0.5 or better, or with one name's significant words
-all standing in the other's (#1652), to `experience_merge_proposals`, and a person says
-whether they are one place, two places or one part of the other, an answer the
-proposal carries. What this lists is the open pairs — a question waiting for a person, as
-the merge rule's leftovers are — and an answered pair leaves it for good, since
-the pass keeps an answered row and never proposes the pair again (ADR-0046
-decision 4). The rows are the pass's own (`PROPOSAL_ROWS_SQL`), so the check and
-the pass count one set.
 
 **The listing rule** (`place-listing-disagrees-with-memberships`) states the
 derivation ADR-0084 put on a place's own `missing_since` and

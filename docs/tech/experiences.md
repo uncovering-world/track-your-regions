@@ -11062,9 +11062,8 @@ with a part's twin (ADR-0100 decision 6) — and so is a place no reader sees ye
 card. An area or a line with parts is paired as any place is (ADR-0218 decision 13, #2934), never with
 its own part at any level (`ownPartSql`), which its outline holds. Measured on the development
 catalogue on 2026-10-17, after the equal-item pass: 7 pairs proposed, 1 exact (the Statue of
-Liberty as a World Heritage site and as public art), 6 left apart in one kind. The check
-`near-places-with-similar-names-unanswered` lists what is open (`PROPOSAL_ROWS_SQL`, the pass's own
-rows, so the two count one set).
+Liberty as a World Heritage site and as public art), 6 left apart in one kind. What is open is
+asked on the review queue's near-places card, and no Catalogue Check counts it (#3064).
 
 **Nobody runs the pass** (#1950, migration 169). A place is paired again whenever anything the
 rule reads about it changes, and a change of the rule pairs the whole catalogue:
