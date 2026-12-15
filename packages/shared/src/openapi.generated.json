@@ -24625,7 +24625,7 @@
           },
           "exact": {
             "type": "boolean",
-            "description": "The same name, folded, at the same spot: what a batch accept takes."
+            "description": "The same name, folded, at the same spot: what a batch accept takes, save one taken back or holding another part of the site."
           },
           "takenBack": {
             "type": "boolean",
@@ -24666,7 +24666,7 @@
             "description": "Whether the code's group differs from the one most of the site's coded candidates carry: an architecture entry offered for a Roman fort."
           },
           "holds": {
-            "description": "The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about.",
+            "description": "The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about, and no batch confirms it.",
             "$ref": "#/components/schemas/PartsAnItemHolds"
           },
           "proposedAt": {
@@ -47929,7 +47929,7 @@
             "maximum": 9007199254740991
           },
           "items": {
-            "description": "Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones.",
+            "description": "Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save one taken back or holding another part of the site.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991

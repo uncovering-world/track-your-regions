@@ -6549,7 +6549,7 @@ export interface ComponentItemProposal {
   distanceM: number;
   /** How alike the names are, 0 to 1. */
   similarity: number;
-  /** The same name, folded, at the same spot: what a batch accept takes. */
+  /** The same name, folded, at the same spot: what a batch accept takes, save one taken back or holding another part of the site. */
   exact: boolean;
   /** A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does. */
   takenBack: boolean;
@@ -8264,7 +8264,7 @@ export interface ReviewAnswerDid {
      */
   pointsRefused?: number;
   /**
-     * Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones.
+     * Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save one taken back or holding another part of the site.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */

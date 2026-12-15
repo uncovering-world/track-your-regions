@@ -516,7 +516,7 @@ describe("a site's candidate component items", () => {
     }));
   });
 
-  it('refuses an accept where no candidate is the same name at the same spot, and writes nothing', async () => {
+  it('refuses an accept where no candidate can be confirmed all at once, and writes nothing', async () => {
     mockedOpenCandidates.mockResolvedValue([]);
     const res = makeRes();
 
@@ -524,7 +524,7 @@ describe("a site's candidate component items", () => {
 
     expect(mockedAnswerItems).not.toHaveBeenCalled();
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      refused: [expect.objectContaining({ id: 9850, error: expect.stringContaining('same name at the same spot') })],
+      refused: [expect.objectContaining({ id: 9850, error: expect.stringContaining('can be confirmed all at once') })],
     }));
   });
 
