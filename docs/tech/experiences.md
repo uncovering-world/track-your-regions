@@ -9774,9 +9774,10 @@ named by `PartOfLine`, as before; Jev's reading of the kind stays on an arrival'
 the place is asked of Jev, and paid for, only while it arrives (`suggestKind`).
 
 **An arrival's card is a table of what it was read as** (#2185, #2703). Under the card's head
-(`CardHead`: the picture with its © badge, the name, and the first sentence of its English Wikipedia
-article as one clipped line (`CardHead`'s `lead`), or the source's description where no sentence was
-read; the article is the *Wikipedia* entry of the links row) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
+(`CardHead`: the picture with its © badge, the name, and the first two sentences of its English
+Wikipedia article as one clipped line, whole on hover, credited under it "Text: Wikipedia · CC BY-SA
+4.0" (`useArticleLead`, #2187), or the source's description where no sentence was read; the article is
+the *Wikipedia* entry of the links row, and every review card's head reads it, not only an arrival's) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
 `ReadFold` unfolded): *Kind*, the kind and type, read from the Wikidata item's *instance of*; *Why it
 is in*, the door's reason in words, else the first world test it passed with no figure ("Known
 worldwide: written about in enough Wikipedia languages", `worldClaim`), else, in Art Museums, whose
@@ -9791,8 +9792,9 @@ a curator's pin. The article's sentence
 is read when the card opens, from `GET /api/experiences/review/article-leads?ids=`
 (`reviewArticleLeads.ts`), which answers only places the caller has an open question about
 (`scopedQuestionsSql`), asks Wikipedia's extracts API through `articleLeads` for articles not read in
-the last day, keeps each article's first sentence in the process (`Intl.Segmenter`, an abbreviation
-such as "St." not taken for a sentence's end, a bracket the extract emptied of its pronunciation
+the last day, keeps each article's first two sentences in the process (`Intl.Segmenter`, an abbreviation
+such as "St." not taken for a sentence's end, nor an initial where a name goes on ("J. Paul Getty", while
+"Zone B. It opened…" ends one), no sentence taken from where the reader cut a long lead at `LEAD_CHARS`, a bracket the extract emptied of its pronunciation
 dropped, "Buckingham Palace (UK: ) is…", and one holding a name in another script or a pronunciation
 in square brackets, as Kyaiktiyo Pagoda's Burmese, while "(German: Lötschberg-Basistunnel)" and
 "(1883)" stay), waits at most 5 s for Wikipedia in all, its turn behind another Wikimedia read
