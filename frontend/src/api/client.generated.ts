@@ -11821,10 +11821,15 @@ export type ReviewArticleLeadsLeadsItem = {
   url: string;
   /** The first sentence of the article's lead, as Wikipedia's extract gives it in plain text. */
   sentence: string;
+  /**
+     * The sentence after it, which the card shows with it (#2187); null where the lead holds one.
+     * @nullable
+     */
+  next: string | null;
 };
 
 /**
- * The first sentence of the Wikipedia article of each place a page of review cards shows (#2185).
+ * The first two sentences of the Wikipedia article of each place a page of review cards shows (#2185, #2187).
  */
 export interface ReviewArticleLeads {
   /** The asked places this curator has an open question about, with an English article whose lead was read. A place outside the scope, one with no English article, or one whose article Wikipedia did not answer for is left out. */
@@ -20408,7 +20413,7 @@ export const getGetExperiencesReviewArticleLeadsUrl = (params: GetExperiencesRev
 
 /**
  * Requires a curator or an admin.
- * @summary The first sentence of the English Wikipedia article of each asked place a page of review cards shows
+ * @summary The first two sentences of the English Wikipedia article of each asked place a page of review cards shows
  */
 export const getExperiencesReviewArticleLeads = async (params: GetExperiencesReviewArticleLeadsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ReviewArticleLeads> => {
 

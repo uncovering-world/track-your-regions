@@ -23,7 +23,6 @@
 import { useState, type ReactNode } from 'react';
 import { Box, Link, Typography } from '@mui/material';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
-import type { ArticleLead } from '../../api/articleLeads';
 import { extractImageUrl } from '../../utils/imageUrl';
 import { plural } from '../../utils/plural';
 import { safeHref } from '../../utils/safeHref';
@@ -37,6 +36,7 @@ import { proposedPoint } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { OtherKindsLine } from './OtherKindsLine';
+import { useArticleLead } from './useArticleLead';
 import { PictureClassMark } from './PictureClassMark';
 import { SourceId, worldHeritagePartsHref } from './SourceId';
 
@@ -143,6 +143,22 @@ function PartOfLine({ partOf }: { partOf: NonNullable<ReviewQueueItem['part_of']
   );
 }
 
+/** Wikipedia's text is CC BY-SA 4.0, which asks that a reader sees whose it is and under what licence. */
+const WIKIPEDIA_TEXT_LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/';
+
+/**
+ * The credit under the article's sentences: "Text: Wikipedia · CC BY-SA 4.0". The article itself
+ * is the head's *Wikipedia* link, one line below, so it is not linked twice.
+ */
+function LeadCreditLine() {
+  return (
+    <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+      {'Text: Wikipedia · '}
+      <Link href={WIKIPEDIA_TEXT_LICENCE} target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">CC BY-SA 4.0</Link>
+    </Typography>
+  );
+}
+
 /** The Curate button, set as a link of the row it stands in. */
 function QuietButton({ children }: { children: ReactNode }) {
   return (
@@ -152,16 +168,14 @@ function QuietButton({ children }: { children: ReactNode }) {
   );
 }
 
-export function CardHead({ item, kinds = [item], lead = null }: {
+export function CardHead({ item, kinds = [item] }: {
   item: ReviewQueueItem;
   /** Every membership the card asks about, the item's own when omitted (#1264). */
   kinds?: readonly KindOfCard[];
-  /**
-   * The first sentence of the place's English article, where the card has read it (#2185):
-   * the line of what the place is, in its article's words. Without it the source's description.
-   */
-  lead?: ArticleLead | null;
 }) {
+  // The first two sentences of the place's English article (#2185, #2187): the line of what
+  // the place is, in its article's words. Without them the source's description.
+  const lead = useArticleLead(item);
   const [showMap, setShowMap] = useState(false);
   // Keyed by the place: a click on one card's "+49 regions" must not unfold the next card's.
   const [regionsShownFor, setRegionsShownFor] = useState<number | null>(null);
@@ -186,7 +200,7 @@ export function CardHead({ item, kinds = [item], lead = null }: {
   // UNESCO's page given as the official website is no official site of the place (#1851).
   const officialSiteHref = safeHref(item.website_url && !isWorldHeritageCentreUrl(item.website_url) ? item.website_url : null);
   const madeOf = madeOfLabel(item.offered_locations, item.counted_works_total ?? undefined);
-  const description = lead?.sentence ?? (item.object_description?.trim() || null);
+  const description = lead ? [lead.sentence, lead.next].filter(Boolean).join(' ') : (item.object_description?.trim() || null);
   const kindWords = [kindsLine(kinds), madeOf].filter(Boolean).join(' · ');
 
   return (
@@ -210,7 +224,8 @@ export function CardHead({ item, kinds = [item], lead = null }: {
               {description}
             </Typography>
           )}
-          {/* UNESCO's text carries its credit wherever it is shown (ADR-0149). */}
+          {/* A text taken from elsewhere carries its credit wherever it is shown: UNESCO's (ADR-0149), Wikipedia's (#2187). */}
+          {lead && <LeadCreditLine />}
           {!lead && description && (
             <DescriptionCreditLine source={item.object_description_source} adapted={item.object_description_adapted} />
           )}
