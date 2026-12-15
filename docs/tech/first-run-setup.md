@@ -92,7 +92,26 @@ reimplemented in the command.
 | `dumps` | Keeping builds, one after another, in the order each needs (`DUMP_ORDER` in `scripts/project-build/runs.mjs`): the Wikidata subset; readership; the edition redirects, read for the editions readership counts; readership again, folded with them; Wikidata's item redirects; English Wikipedia's structure; Wikivoyage's item usage; the OpenStreetMap layer |
 | `readers` | Every source the subset answers (`subsetReady`) switched to read it; refused while no subset is in place |
 | `syncs` | Each source's run: World Heritage first, then the pass of the place kinds, started through its first source, which runs Art Museums and its works last (ADR-0132). The steps a run takes after its items are written (`afterRun.ts`) run with it |
-| `after-run` | The OpenStreetMap layer cut again, now that the catalogue holds the items whose lines and outlines it draws, and those places placed again (`docs/tech/dumps.md` § The OpenStreetMap layer); then *Fix pictures* for each source that repairs them |
+| `after-run` | The OpenStreetMap layer cut again, now that the catalogue holds the items whose lines and outlines it draws, and those places placed again (`docs/tech/dumps.md` § The OpenStreetMap layer); then *Find component items* for each source that searches them (`findsComponentItems`), why and at what cost below the table; then *Fix pictures* for each source that repairs them |
+
+**The after-run stage searches the components' items.** The hints the
+curator's card draws beside a World Heritage component the list placed only
+roughly, of where it may really stand (`experience_point_hints`,
+`backend/src/services/sync/pointHints.ts`), are written by the card's *Find
+component items* alone (`componentItemJob.ts`), and two of their three sources,
+an OpenStreetMap object carrying the component's reference and one named like
+it nearby, read the layer this stage has just cut for the catalogue's items.
+A run's own step after it (`afterRun.ts`) searches only the components the run
+created without an item and writes no hint, so a build that left the search
+out held none: on the build of 2026-12-15 the table was empty against 564 rows
+in the development database. The search goes after the cut and before the
+picture repairs, which read neither the layer nor what it writes, and costs
+about eight minutes and three hundred requests to Wikidata's API. One already
+running when the stage starts, an admin's for one site or for every one, is let
+finish and never taken as the stage's own, since its status does not say which;
+one the stage started is waited for again on a rerun rather than started twice,
+and one that ended failed or cancelled fails the stage, whose closing line
+carries the search's own.
 
 **The geometry stage skips the snap.** The snap step
 (`snapChildRegionsForGroup.ts`) moves a child's vertices by at most 0.001°,
