@@ -2,7 +2,7 @@
 
 **Date:** 2026-09-11
 **Status:** Draft
-**Built by:** #807, #628, #1910
+**Built by:** #807, #628, #1910, #3050
 
 ---
 
@@ -134,8 +134,8 @@ data cannot check — in an unpublished country, or with no rows of its own — 
 and carries the "unverified" flag.
 
 **5. Every admission through this door passes the curator's gate (ADR-0025), with its flags
-shown.** The gate is the source's and no run changes it, so an admin turns it on for Art Museums
-before the first run that opens this door (ADR-0056 decision 5 asks the same). The run raises
+shown.** The door holds what it admits itself, whatever the source's gate: each museum it admits
+arrives `pending` for a curator, as ADR-0258 decides for ADR-0056's door. The run raises
 three of the flags: a burst in the language that admitted the museum (ADR-0055
 decision 4), a home-language article under 3 kilobytes, and an unverified country. Two more it
 cannot raise, because Wikidata records neither whether a work is on display nor a closure that is
@@ -181,6 +181,14 @@ a museum may enter for its own standing, that the doors are looked for and each 
 regional or national registers, the readership of the museum's own article, being named in
 Wikivoyage — and that none is chosen yet. Local fame is one candidate beside them; the table's row
 on the museum's own article records why this ADR did not take it, not that #628 may not.
+
+**Amended while Draft (2026-12-15, #3050):** decision 5 and its consequence on the gate are
+restated to [ADR-0258](0258-the-readership-door-holds-what-it-admits-whatever-the-sources-gate.md).
+They said an admin turns the Art Museums gate on before the first run that opens this door, as
+ADR-0056 decision 5 did for its own door. ADR-0258 moves that hold from the source's gate to the
+door: a door holds each arrival itself, so a database built with its gates off admits what one
+built with them on does. What decision 5 asks stands: a curator reads every admission with its
+flags. Nothing else in this ADR changes, and it stays Draft until #628 adopts or drops it.
 
 ## Alternatives Considered
 
@@ -235,10 +243,9 @@ instead of local fame. The other rows are this ADR's own measurement.
   rows for the work — against 7 that the check confirms.
 - Placement errors surface as admissions (#868, and the import's rules on owners and
   locations); the curator's gate carries them until the import is fixed.
-- Adopting the door turns the Art Museums source's gate on (decision 5), and that gate holds the
-  source's whole output: `treasureWriter.ts` reads the same `requires_curation`, so every work a
-  run writes waits with its museum (ADR-0025 decision 2). The first gated run's queue is that
-  run's arrivals, works included, on top of the 168 below.
+- The door holds its own arrivals (decision 5, ADR-0258), and the works a held museum brings follow
+  the source's gate (`treasureWriter.ts`): under a gated source they wait with their museum
+  (ADR-0025 decision 2).
 - A curator's queue of 168 museums, each with its work and its flags.
 
 ## References
