@@ -8847,6 +8847,29 @@ read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`), one sente
 "Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000." It sits after the kind
 chips and before the description, and is drawn only where the place holds a period.
 
+A moved place's card says where it stood before (#3044, `PastSitesLine` in `components/shared/`),
+one line under the dates line per earlier site, the latest first and at most three, from the same
+read's `time.sited`: each past position with its days and its point. "Stood 7 km north of here
+until 2010." is measured from the card's pin to the old site (`offsetWords` in
+`utils/siteOffset.ts`: a great-circle distance in km, or, where it rounds to under 1 km, in
+metres to the nearest 100 m, and the nearest of eight directions); its end is in the dates line's words ("until the
+1960s", "until around 1505"). A signed-in traveller in Map mode also reads *See it in 2009*, the
+last year from 1900 the place stood there all year by its own dates, never from a trip (`seenInYear`: `standsThereIn` holds
+the site's dates to the year by `periodOf`, as `coversSql` does, so an end stated as "the 1960s"
+offers a year before the decade). It sets the lists' year (`showYear`). In Map mode the year is
+offered only where the open region's list as of it draws the place at its old site, read ahead
+with the list's own query (`regionListQuery`): London Bridge as of 1967 is in no region of
+Arizona, whose list would lose the card. The click then flies to the place once the year's list
+holds its row (`useSeeInYear`), a flight that outlives the card while a list not read yet
+swaps its rows for a spinner. Discover offers no year: its card says where the place stood, and
+its lists' year is set from their head. While the lists show a year the place stood at an earlier site,
+the line reads "Moved 7 km south in 2010." with *See it today*, measured to the next site it
+stood at, and to today's pin only after the last. *See it today* is offered the way a year is, where
+today's list of the open region holds the place: London Bridge's card in London as of 1967 says it
+moved and offers no way back from there, which the panel's *Back to today* still gives. A card
+with no year to offer reads no list ahead, today's included: a place that never moved costs its
+card no read.
+
 **Discover's type chips** (#589, `typeChoices`, `offeredType` and `narrowToType` in `frontend/src/utils/typeChoices.ts`, drawn by `DiscoverExperienceList`). A kind's list offers its rows' types (`type`, the membership's, #1253) as chips named by the kind's vocabulary (`typeLabelFor`, `experienceTypes.ts`), the most common first, each with how many of the list's rows it keeps, and *All* with the list's own count. A list whose rows are all of one type, or of none, offers none. The choice narrows the rows and the map's pins (`DiscoverExperienceView` builds the markers from the narrowed rows), like the kind, while the name filter narrows only the rows; the heading says how many rows the two leave of the list (`n of N`). It is held in the view and reset with the region or the kind; a choice the rows no longer offer — a type only lost places held, the lost places hidden again — narrows nothing (`offeredType`), since no chip would be left to take it back. The list is filtered on the client: the by-region read already answers the whole region (`WHOLE_REGION_LIMIT`), so the counts are the rows themselves and the read needs no parameter.
 
 **Map mode's type chips** (#589, drawn by `GroupHeader`, narrowed by `narrowGroups` in `frontend/src/components/ExperienceList/kindTypes.ts`). Map mode's list holds a group per kind, so the chips hang under an open group's header and narrow that group alone: *All* with the kind's count, then its types, each with its count. The experience context holds the choice per kind name for the region it was made in, so another region starts unnarrowed (`setKindType`). It reads what each kind offers off the region's whole list (`kindTypeIndex` in `frontend/src/utils/kindTypeIndex.ts`: the kind's id, which labels the chips for any visitor, its types and its size), not off the part the map's view leaves, so a pan never takes a chip away. The choice the list and the map narrow by is the chosen type while the kind still offers it (`effectiveKindTypes`, the `offeredType` rule Discover follows). A type that only hidden lost places held narrows nothing, since no chip would be left to take it back. `buildExperienceMarkers` reads the same map, so a place keeps its pin only where an open kind shows it in the chosen type, and a place in two kinds keeps the other kind's colour. The open card's row stays whatever its type, and its places stay drawn by the highlight layer, which is fed whatever the base markers hold. The header then counts `n of N`.

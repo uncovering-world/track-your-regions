@@ -221,7 +221,7 @@ asks for nothing new, and a row the list shows always has its pins rather than a
 `0/N in region`. See `docs/tech/experiences.md` § The section of what no longer stands for the
 rule itself.
 
-**As of a past year** (#2653, mock V4). A signed-in traveller sets *Places as of: Today ▾* at the
+**As of a past year** (#2653, mock V4). A moved place's card in Map mode offers a year of its own, the last year the place stood at its old site all year ("See it in 2009", `PastSitesLine`, #3044), which sets the same setting and flies to the old site; Map mode offers it only where the open region's list as of that year still draws the place (`useSeeInYear`), and Discover's card says where the place stood without the year. A signed-in traveller sets *Places as of: Today ▾* at the
 head of Map mode's Experiences panel (`RegionDescriptionSection`) or of Discover's kind list
 (`DiscoverExperienceList`), both one `PastYearControl` (`components/shared/`) over one setting for
 the tab (`pastYear.ts`, a module store read with `usePastYear`): both lists, their counts,
