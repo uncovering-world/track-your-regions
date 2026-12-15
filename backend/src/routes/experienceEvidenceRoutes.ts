@@ -2,7 +2,7 @@
  * What stands behind the evidence a curator's screens show (#2520), mounted
  * at /api/experiences with the curation routes (ADR-0071): the Wikivoyage
  * articles behind a guide's yes, read from the local copy when a curator opens
- * them, and the first sentence of each asked place's Wikipedia article a page of
+ * them, and the first two sentences of each asked place's Wikipedia article a page of
  * review cards shows, and the figures an arrival's kind's rule weighed it by
  * (#2650).
  * Under `review/`, so `/:id/…` cannot take them.
@@ -33,7 +33,7 @@ export const experienceEvidenceRoutes = [
   // caller's scope; Wikipedia is asked only for leads not read in the last day.
   defineRoute({
     method: 'get', path: '/review/article-leads', access: 'curator', cache: 'no-store',
-    summary: "The first sentence of the English Wikipedia article of each asked place a page of review cards shows",
+    summary: "The first two sentences of the English Wikipedia article of each asked place a page of review cards shows",
     query: reviewQueueMapNamesQuerySchema,
     response: ReviewArticleLeads,
     handler: getReviewArticleLeads,

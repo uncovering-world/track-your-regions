@@ -1,5 +1,5 @@
 /**
- * The first sentence of a place's English Wikipedia article (#2185): what a
+ * The first two sentences of a place's English Wikipedia article (#2185, #2187): what a
  * review card shows of the place itself, under its question, so a curator who
  * has never heard of it reads what it is before answering.
  *
@@ -18,6 +18,7 @@ const ArticleLead = z.strictObject({
   title: z.string().describe("The article's title as a reader reads it, spaces and not underscores."),
   url: z.string().describe('The article, as the place holds it.'),
   sentence: z.string().describe("The first sentence of the article's lead, as Wikipedia's extract gives it in plain text."),
+  next: z.string().nullable().describe('The sentence after it, which the card shows with it (#2187); null where the lead holds one.'),
 });
 
 export const ReviewArticleLeads = z.strictObject({
@@ -25,5 +26,5 @@ export const ReviewArticleLeads = z.strictObject({
     'The asked places this curator has an open question about, with an English article whose lead was read. A place '
     + 'outside the scope, one with no English article, or one whose article Wikipedia did not answer for is left out.',
   ),
-}).describe('The first sentence of the Wikipedia article of each place a page of review cards shows (#2185).');
+}).describe('The first two sentences of the Wikipedia article of each place a page of review cards shows (#2185, #2187).');
 export type ReviewArticleLeads = z.infer<typeof ReviewArticleLeads>;

@@ -1,5 +1,5 @@
 /**
- * The first sentence of each asked place's English Wikipedia article, for the
+ * The first two sentences of each asked place's English Wikipedia article, for the
  * review cards a page shows (#2185): a card opens with its question, then the
  * place itself, so a curator who does not know the Dormition Cathedral in
  * Kharkiv reads what it is before deciding whether it is a tower.
@@ -22,7 +22,7 @@ import type { ReviewArticleLeads } from '../../api/responses/articleLeads.js';
 import { userAgent } from '../../config/userAgent.js';
 import { pool } from '../../db/index.js';
 import { WaitBudget } from '../../services/sync/sourceRetry.js';
-import { articleLeads } from '../../services/sync/visit/visitReading.js';
+import { articleLeads, LEAD_CHARS } from '../../services/sync/visit/visitReading.js';
 import { enwikiTitleOf } from '../../services/sync/wikipediaCategories.js';
 import type { reviewQueueMapNamesQuerySchema } from '../../types/index.js';
 import { scopedQuestionsSql } from './reviewQueueKeys.js';
@@ -36,8 +36,8 @@ const CARD_WAIT_MS = 5_000;
 /** The most leads kept; the oldest goes first. */
 const MOST_KEPT = 5000;
 
-/** Each article's first sentence (null: it has none), by its URL, with when it was read. */
-const kept = new Map<string, { sentence: string | null; at: number }>();
+/** Each article's first sentence (null: it has none) and the one after it, by its URL, with when it was read. */
+const kept = new Map<string, { sentence: string | null; next: string | null; at: number }>();
 
 const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });
 
@@ -48,15 +48,31 @@ const ABBREVIATIONS = new Set([
 ]);
 
 /**
+ * Words that open an English sentence and never follow an initial inside a
+ * name: after "Zone B." the sentence "It opened in 1900." is a new one, while
+ * after "J." in "J. Paul Getty Museum" the name goes on.
+ */
+const SENTENCE_OPENERS = new Set([
+  'a', 'an', 'the', 'it', 'its', 'this', 'that', 'these', 'those', 'he', 'she', 'his', 'her', 'they', 'their',
+  'in', 'on', 'at', 'after', 'before', 'since', 'during', 'from', 'today', 'there', 'as', 'when', 'while',
+]);
+
+/**
  * Whether a segment ends on an abbreviation or an initial, which the segmenter
  * reads as a sentence's end: "St." in "St. Peter's Basilica", "c." in a date,
- * "J." in "J. S. Bach", "U.S." in a name.
+ * "J." in "J. S. Bach", "U.S." in a name. A capital letter is an initial only
+ * where the next segment goes on with a name: "Zone B. It opened…" ends a sentence.
  */
-function endsOnAbbreviation(text: string): boolean {
+function endsOnAbbreviation(text: string, next: string | undefined): boolean {
   if (!text.endsWith('.')) return false;
   const word = text.slice(text.lastIndexOf(' ') + 1, -1).replace(/^[("']/, '');
+  if (ABBREVIATIONS.has(word.toLowerCase())) return true;
   const initial = word.length === 1 && word >= 'A' && word <= 'Z';
-  return initial || ABBREVIATIONS.has(word.toLowerCase());
+  if (!initial) return false;
+  // Another initial goes on with the name: "H. A. Lorentz", whose "A." is no article.
+  if (next && /^\s*\p{Lu}\.(\s|$)/u.test(next)) return true;
+  const nextWord = next?.trim().split(/[^\p{L}]/u)[0]?.toLowerCase() ?? '';
+  return !SENTENCE_OPENERS.has(nextWord);
 }
 
 /**
@@ -86,31 +102,53 @@ function withoutNoisyBrackets(text: string): string {
   });
 }
 
+/**
+ * The first `count` sentences of a lead, in order: an abbreviation or an initial never ends one.
+ * A lead the reader cut at `LEAD_CHARS` ends mid-sentence, and that last piece is no sentence.
+ */
+function leadSentences(lead: string | null, count: number): string[] {
+  const found: string[] = [];
+  if (!lead) return found;
+  const cut = lead.length >= LEAD_CHARS;
+  const segments = Array.from(sentences.segment(withoutNoisyBrackets(lead.trim())), ({ segment }) => segment);
+  let sentence = '';
+  for (const [i, segment] of segments.entries()) {
+    const last = i === segments.length - 1;
+    sentence += segment;
+    if (last && cut) break;
+    if (!last && endsOnAbbreviation(sentence.trimEnd(), segments[i + 1])) continue;
+    if (sentence.trim()) found.push(sentence.trim());
+    sentence = '';
+    if (found.length === count) return found;
+  }
+  return found;
+}
+
 /** The first sentence of a lead, or null where it holds none. */
 export function firstSentence(lead: string | null): string | null {
-  if (!lead) return null;
-  let sentence = '';
-  for (const { segment } of sentences.segment(withoutNoisyBrackets(lead.trim()))) {
-    sentence += segment;
-    if (!endsOnAbbreviation(sentence.trimEnd())) break;
-  }
-  return sentence.trim() || null;
+  return leadSentences(lead, 1)[0] ?? null;
+}
+
+/** The sentence after the first, which the card shows with it (#2187); null where the lead holds one. */
+export function nextSentence(lead: string | null): string | null {
+  return leadSentences(lead, 2)[1] ?? null;
 }
 
 /** The reads under way, by article URL: a card asking for one already asked waits on it rather than asking again. */
 const reading = new Map<string, Promise<void>>();
 
-/** Keep the first sentence of each article Wikipedia answered for. */
+/** Keep the first two sentences of each article Wikipedia answered for. */
 function keep(urls: string[], read: Map<string | null, string | null>, now: number): void {
   for (const url of urls) {
     if (!read.has(url)) continue;
     kept.delete(url);
-    kept.set(url, { sentence: firstSentence(read.get(url) ?? null), at: now });
+    const lead = read.get(url) ?? null;
+    kept.set(url, { sentence: firstSentence(lead), next: nextSentence(lead), at: now });
   }
 }
 
 /**
- * Ask Wikipedia for the articles' leads and keep their first sentences when
+ * Ask Wikipedia for the articles' leads and keep their first two sentences when
  * the answer comes, however late; a failed ask keeps nothing and never rejects.
  */
 function askAndKeep(urls: string[], now: number): Promise<void> {
@@ -133,14 +171,14 @@ async function waitAtMost(reads: Promise<void>[]): Promise<void> {
   }
 }
 
-/** An article's first sentence while it is kept, and null once it is older than a day or was never read. */
-function keptSentence(url: string, now: number): string | null {
+/** An article's first sentences while they are kept, and null once older than a day or never read. */
+function keptSentences(url: string, now: number): { sentence: string; next: string | null } | null {
   const known = kept.get(url);
-  return known && now - known.at <= KEPT_MS ? known.sentence : null;
+  return known?.sentence && now - known.at <= KEPT_MS ? { sentence: known.sentence, next: known.next } : null;
 }
 
 /**
- * The first sentences of the articles not kept yet or kept too long, read and
+ * The first two sentences of the articles not kept yet or kept too long, read and
  * kept. A read stays under way until Wikipedia answers or fails, past the
  * card's deadline, so a card opened meanwhile waits on it rather than asking
  * Wikipedia again while it may be holding callers back.
@@ -199,8 +237,8 @@ ORDER BY k.id`,
   const now = Date.now();
   return {
     leads: titled.flatMap(({ placeId, url, title }) => {
-      const sentence = keptSentence(url, now);
-      return sentence ? [{ placeId, title, url, sentence }] : [];
+      const read = keptSentences(url, now);
+      return read ? [{ placeId, title, url, ...read }] : [];
     }),
   };
 }

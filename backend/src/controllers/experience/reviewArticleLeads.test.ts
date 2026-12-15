@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
-vi.mock('../../services/sync/visit/visitReading.js', () => ({ articleLeads: vi.fn() }));
+vi.mock('../../services/sync/visit/visitReading.js', () => ({ articleLeads: vi.fn(), LEAD_CHARS: 1500 }));
 
 import { pool } from '../../db/index.js';
-import { articleLeads } from '../../services/sync/visit/visitReading.js';
+import { articleLeads, LEAD_CHARS } from '../../services/sync/visit/visitReading.js';
 import { answer, routeAt } from '../../api/routeTesting.js';
 import { experienceEvidenceRoutes } from '../../routes/experienceEvidenceRoutes.js';
-import { firstSentence, forgetArticleLeads } from './reviewArticleLeads.js';
+import { firstSentence, forgetArticleLeads, nextSentence } from './reviewArticleLeads.js';
 
 const query = vi.mocked(pool.query);
 const leads = vi.mocked(articleLeads);
@@ -64,6 +64,34 @@ describe('the first sentence of a lead (#2185)', () => {
   });
 });
 
+describe('the sentence after the first (#2187)', () => {
+  it('takes the second sentence, an abbreviation inside either kept', () => {
+    expect(nextSentence('St. Peter\'s Basilica is a church in Vatican City. It was designed by Michelangelo, c. 1547. It is large.'))
+      .toBe('It was designed by Michelangelo, c. 1547.');
+  });
+
+  it('ends a sentence on a capital letter that a new sentence follows, and keeps an initial inside a name', () => {
+    expect(nextSentence('The site is a park. The entrance is in Zone B. It opened in 1900.'))
+      .toBe('The entrance is in Zone B.');
+    expect(nextSentence('The museum is in Los Angeles. It is named after J. Paul Getty. It opened in 1974.'))
+      .toBe('It is named after J. Paul Getty.');
+    expect(firstSentence('The statue honours H. A. Lorentz. It stands in Arnhem.'))
+      .toBe('The statue honours H. A. Lorentz.');
+  });
+
+  it('takes no sentence from where the reader cut a long lead', () => {
+    const first = 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.';
+    const cut = `${first} Its bell tower ${'rises over the city and '.repeat(80)}`.slice(0, LEAD_CHARS);
+    expect(firstSentence(cut)).toBe(first);
+    expect(nextSentence(cut)).toBeNull();
+  });
+
+  it('answers null for a lead of one sentence, or none', () => {
+    expect(nextSentence('The Boulevard Périphérique is a controlled-access ring road in Paris.')).toBeNull();
+    expect(nextSentence(null)).toBeNull();
+  });
+});
+
 describe('the article leads of a page of review cards (#2185)', () => {
   it('names each asked place\'s article by its title, with the first sentence of its lead', async () => {
     rows([15409, DORMITION], [44213, PERIPHERIQUE]);
@@ -77,9 +105,9 @@ describe('the article leads of a page of review cards (#2185)', () => {
     expect(status).toBe(200);
     expect(body.leads).toEqual([
       { placeId: 15409, title: 'Dormition Cathedral, Kharkiv', url: DORMITION,
-        sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.' },
+        sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv.', next: 'It has a bell tower.' },
       { placeId: 44213, title: 'Boulevard Périphérique', url: PERIPHERIQUE,
-        sentence: 'The Boulevard Périphérique is a controlled-access ring road in Paris.' },
+        sentence: 'The Boulevard Périphérique is a controlled-access ring road in Paris.', next: null },
     ]);
     // Only the caller's scoped questions are read, and the ids are bound, never spelled.
     const [sql, params] = query.mock.calls[0];
