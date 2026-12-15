@@ -546,6 +546,10 @@ const ReadPeriod = z.strictObject({
 
 export const PlaceTime = z.strictObject({
   stood: z.array(ReadPeriod).describe('The periods the place itself stood, in time order (ADR-0217 decision 5).'),
+  sited: z.array(z.strictObject({
+    period: ReadPeriod,
+    at: z.strictObject({ longitude: z.number(), latitude: z.number() }),
+  })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
   used: z.array(ReadPeriod).describe('What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC.'),
   kinds: z.array(z.strictObject({ kind_id: z.number().int(), periods: z.array(ReadPeriod) })).describe(
     'Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from'
