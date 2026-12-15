@@ -43277,6 +43277,209 @@
             },
             "description": "The periods the place itself stood, in time order (ADR-0217 decision 5)."
           },
+          "sited": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "year": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "A year before the common era is negative."
+                            },
+                            "month": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "day": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "span": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "decade",
+                                    "century",
+                                    "millennium"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "A decade, century or millennium stated by one of its years."
+                            },
+                            "circa": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day",
+                            "span",
+                            "circa"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When it began, to its precision; null where that is not known."
+                    },
+                    "ended": {
+                      "type": "boolean"
+                    },
+                    "until": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "year": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "description": "A year before the common era is negative."
+                            },
+                            "month": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "day": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "span": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "decade",
+                                    "century",
+                                    "millennium"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "A decade, century or millennium stated by one of its years."
+                            },
+                            "circa": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day",
+                            "span",
+                            "circa"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When it ended; null on an open period and on one that ended on a day not known."
+                    },
+                    "ending": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "destroyed",
+                            "demolished",
+                            "removed",
+                            "collapsed",
+                            "closed"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How a standing period ended, where its source says."
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "ended",
+                    "until",
+                    "ending"
+                  ],
+                  "additionalProperties": false
+                },
+                "at": {
+                  "type": "object",
+                  "properties": {
+                    "longitude": {
+                      "type": "number"
+                    },
+                    "latitude": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "longitude",
+                    "latitude"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "period",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The sites it stood at before today's, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010."
+          },
           "used": {
             "type": "array",
             "items": {
@@ -43652,6 +43855,7 @@
         },
         "required": [
           "stood",
+          "sited",
           "used",
           "kinds"
         ],

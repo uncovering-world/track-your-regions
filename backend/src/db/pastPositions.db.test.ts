@@ -5,6 +5,7 @@ import { lockExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { pastPositionsOf, writePastPositions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
 import { readRegionCounts, readRegionList } from '../controllers/experience/experienceQueryController.js';
+import { placeTimeOf, placeTimeSql } from '../controllers/experience/placeTime.js';
 
 /**
  * A place that moved, read as of a past year (#2893, ADR-0217 decision 11),
@@ -139,6 +140,18 @@ describe('the Arch of Neutrality, moved 7 km south in 2010 (#2893)', () => {
     const held = await pastPositionsOf(pool, ARCH);
     expect(held).toHaveLength(1);
     expect(held[0]).toMatchObject({ sourceId: CURATOR_SOURCE_ID, period: { at: OLD_SITE, until: { year: 2010 } } });
+  });
+
+  it('gives its card the old site and its days, which the card says under the dates line (#3044)', async () => {
+    const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
+      `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [ARCH]);
+    expect(placeTimeOf(rows[0].time).sited).toEqual([{
+      period: {
+        from: { year: 1998, month: 12, day: 12, span: null, circa: false }, ended: true,
+        until: { year: 2010, month: null, day: null, span: null, circa: false }, ending: null,
+      },
+      at: { longitude: OLD_SITE.lon, latitude: OLD_SITE.lat },
+    }]);
   });
 });
 

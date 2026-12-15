@@ -267,6 +267,7 @@ describe('a place its run reads as gone (#2584)', () => {
         { from: at(1883), ended: true, until: at(1931, 12, 5), ending: 'destroyed' },
         { from: at(2000), ended: false, until: null, ending: null },
       ],
+      sited: [],
       used: [],
       kinds: [],
     });
@@ -275,7 +276,7 @@ describe('a place its run reads as gone (#2584)', () => {
   it('gives a card with no period an empty time, which draws no line', async () => {
     const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
       `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [KAKHOVKA]);
-    expect(placeTimeOf(rows[0].time)).toEqual({ stood: [], used: [], kinds: [] });
+    expect(placeTimeOf(rows[0].time)).toEqual({ stood: [], sited: [], used: [], kinds: [] });
   });
 
   it('is never asked about when its source stops listing it, while a place yet to open is', async () => {

@@ -4,12 +4,14 @@
  * offered in. The card writes them as its dates line, "Built in 1883.
  * Destroyed on 5 December 1931. Rebuilt on 19 August 2000.", and shows nothing
  * where a place holds no period. Closures and occurrences are a curator's
- * entries the card does not print.
+ * entries the card does not print. Its past positions are the sites it stood at
+ * before, which the card says under the dates line (#3044).
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { stoodPeriodSql } from '../../db/readerPredicates.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
+import { PLACE_SITED } from '@tyr/shared/lifetime';
 
 /** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
 function periodJsonSql(p: string): string {
@@ -30,6 +32,13 @@ export function placeTimeSql(place = 'e'): string {
              FROM place_periods tp WHERE tp.experience_id = ${place}.id AND tp.kind_id IS NULL AND ${says}), '[]'::json)`;
   return `json_build_object(
       'stood', ${own(stoodPeriodSql('tp'))},
+      -- Where it stood before, each past position with its site (#2893, #3044): the Arch of Neutrality's old site.
+      'sited', COALESCE((SELECT json_agg(json_build_object('period', ${periodJsonSql('sp')},
+                                                           'at', json_build_object('longitude', ST_X(sp.location), 'latitude', ST_Y(sp.location)))
+                                         ORDER BY sp.ordinal)
+             -- A past position always holds its point (place_periods_sited_holds_a_point).
+             FROM place_periods sp WHERE sp.experience_id = ${place}.id AND sp.kind_id IS NULL AND sp.says = '${PLACE_SITED}'),
+             '[]'::json),
       'used', ${own("tp.says = 'used'")},
       'kinds', COALESCE((SELECT json_agg(json_build_object('kind_id', tm.kind_id, 'periods', kinds.periods)
                                          ORDER BY tk.display_priority, tm.kind_id)
@@ -57,6 +66,9 @@ function periodOf(period: Stored): Stored {
 export function placeTimeOf(time: PlaceTime | null): PlaceTime {
   return {
     stood: (time?.stood ?? []).map(periodOf),
+    sited: (time?.sited ?? []).map(site => ({
+      period: periodOf(site.period), at: { longitude: site.at.longitude, latitude: site.at.latitude },
+    })),
     used: (time?.used ?? []).map(periodOf),
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),
   };
