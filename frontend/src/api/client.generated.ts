@@ -7699,6 +7699,8 @@ export interface ReviewQueueItem {
   object_description?: string | null;
   object_description_source?: DescriptionSource | null;
   object_description_adapted?: boolean;
+  /** Whether that line is Wikidata's description of the item, as a run wrote it, rather than a line a curator wrote; the card labels it as Wikidata's (#2187). */
+  object_description_wikidata?: boolean;
   /** The regions the object counts in: in the world views readers may see for a curator who is not an admin, in every world view for an admin (#2830). */
   region_names?: string[] | null;
   /** The broadest of those regions, a world view's roots and their children, roots first: what the card shows of a list that runs to dozens before it is unfolded (#2195). */

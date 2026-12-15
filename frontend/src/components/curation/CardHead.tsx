@@ -229,6 +229,10 @@ export function CardHead({ item, kinds = [item] }: {
           {!lead && description && (
             <DescriptionCreditLine source={item.object_description_source} adapted={item.object_description_adapted} />
           )}
+          {/* Wikidata's line is its editors' word on the item, not the catalogue's (#2187): "river in Turkey" under Aegospotami. */}
+          {!lead && description && item.object_description_wikidata && (
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>Wikidata's description</Typography>
+          )}
           {kindWords && <Typography sx={{ ...QUIET, mt: 0.25 }}>{kindWords}</Typography>}
           {/* Where else the catalogue has the place, and how it stands there (#2187). */}
           <OtherKindsLine placeId={item.id} name={item.name} askedKindIds={kinds.map(kind => kind.kind_id)} />
