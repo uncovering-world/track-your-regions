@@ -6569,7 +6569,7 @@ export interface ComponentItemProposal {
   registerCode: string | null;
   /** Whether the code's group differs from the one most of the site's coded candidates carry: an architecture entry offered for a Roman fort. */
   registerDisagrees: boolean;
-  /** The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about. */
+  /** The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about, and no batch confirms it. */
   holds: PartsAnItemHolds;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
