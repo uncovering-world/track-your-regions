@@ -556,6 +556,7 @@ describe('a record is in a kind or in a whole, under an id of its source (ADR-01
   it('states the shapes of the schemes as the shared package does', async () => {
     const samples = [
       '383', '383bis', '383bis-001', '985ter-001', '1102rev-001a', '823-001B', '1142-01bis', '540-003a 1', '9560-other-1',
+      '1567-FL08', '868-Q217452', '868-Q0', '868-fl08', '1567-FL', 'Q217452-868', '1567-FL 08', '868-001-a', '1567-SO09-1', '868-ABCD1',
       'Q42', 'Q0', 'Q42$F078E5B3-F9A8-480E-B7AC-D97778CBBEF9', 'curator-7-1731283200000', 'component:12', 'e2e-9001',
       'way/313659704', 'relation/15540548', '313659704', 'way/0', 'changeset/1',
     ];
