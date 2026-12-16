@@ -8,13 +8,17 @@
  * countries for the pile dwellings (Switzerland 56, Italy 19, Germany 18,
  * France 11, Austria 5, Slovenia 2), the autonomous communities for the rock
  * art (Comunidad Valenciana 299, Aragón 165, …), whatever the world view calls
- * its levels. A part placed in no region is a group of its own, listed last.
+ * its levels. A part placed in no region is a group of its own, listed last;
+ * so is a part whose path has not been read, which is not the same thing (#657).
  * Each group says how many parts have a picture of their own.
  */
 
 export interface GroupablePart {
-  /** The leaf region the part lies in, with its ancestors: `Europe > Switzerland > Aargau`. */
-  regionPath: string | null;
+  /**
+   * The leaf region the part lies in, with its ancestors: `Europe > Switzerland > Aargau`;
+   * null for a part placed in no region, undefined while its path is not read.
+   */
+  regionPath: string | null | undefined;
   /** The part has a picture of its own (#1270). */
   hasPicture?: boolean;
 }
@@ -30,10 +34,27 @@ export interface PartGroup<T> {
 /** What the group of parts placed in no region is called. */
 export const UNPLACED_GROUP = 'Not placed in a region';
 
-const levelsOf = (path: string | null): string[] => (path ?? '').split(' > ').map(s => s.trim()).filter(Boolean);
+/** What the group of parts whose path did not arrive is called: outside the region, and no more is known (#657). */
+export const UNREAD_GROUP = 'Outside this region';
+
+/** Placed parts first, then those whose path is not read, then those placed nowhere. */
+function lastness(label: string): number {
+  if (label === UNPLACED_GROUP) return 2;
+  if (label === UNREAD_GROUP) return 1;
+  return 0;
+}
+
+const levelsOf = (path: string | null | undefined): string[] => (path ?? '').split(' > ').map(s => s.trim()).filter(Boolean);
+
+/** A part's group: its region at `depth`, or the unread or the unplaced. */
+function labelOf(regionPath: string | null | undefined, path: readonly string[], depth: number): string {
+  if (regionPath === undefined) return UNREAD_GROUP;
+  if (path.length === 0) return UNPLACED_GROUP;
+  return path[depth] ?? path[path.length - 1];
+}
 
 /**
- * The parts in groups, largest first and the unplaced last; the parts keep the
+ * The parts in groups, largest first, the unread and then the unplaced last; the parts keep the
  * order they arrived in within their group. One group, or none, where the parts
  * never part ways.
  */
@@ -54,7 +75,7 @@ export function groupParts<T extends GroupablePart>(parts: readonly T[]): PartGr
   const byLabel = new Map<string, PartGroup<T>>();
   parts.forEach((part, index) => {
     const path = levels[index];
-    const label = path.length === 0 ? UNPLACED_GROUP : (path[depth] ?? path[path.length - 1]);
+    const label = labelOf(parts[index].regionPath, path, depth);
     let group = byLabel.get(label);
     if (!group) {
       group = { label, parts: [], withPicture: 0 };
@@ -65,7 +86,7 @@ export function groupParts<T extends GroupablePart>(parts: readonly T[]): PartGr
   });
 
   return [...byLabel.values()].sort((a, b) => {
-    if ((a.label === UNPLACED_GROUP) !== (b.label === UNPLACED_GROUP)) return a.label === UNPLACED_GROUP ? 1 : -1;
+    if (lastness(a.label) !== lastness(b.label)) return lastness(a.label) - lastness(b.label);
     return b.parts.length - a.parts.length || a.label.localeCompare(b.label);
   });
 }

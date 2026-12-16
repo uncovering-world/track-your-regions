@@ -40,6 +40,7 @@ import {
 } from '@mui/material';
 import AssignIcon from '@mui/icons-material/PlaylistAdd';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { cardPlacesQuery } from '../api/experienceCardQueries';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { useHoverActions } from '../hooks/useHoverContext';
 import { useAuth } from '../hooks/useAuth';
@@ -47,7 +48,7 @@ import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { tailPins } from '../hooks/useRegionTail';
 import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../hooks/useVisitedExperiences';
 import { useRegionLocations } from '../hooks/useRegionLocations';
-import { fetchExperienceKinds, type Experience, type ExperienceTreasure } from '../api/experiences';
+import { fetchExperienceKinds, listedPinsBy, type Experience, type ExperienceTreasure } from '../api/experiences';
 import type { SectionMark } from './shared/sectionMarks';
 import { usePastYear } from './shared/pastYear';
 import { unrejectExperience, removeExperienceFromRegion } from '../api/curation';
@@ -64,8 +65,8 @@ import { VirtualRow } from './shared/VirtualRow';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useSeenWindowIds } from '../hooks/useSeenWindowIds';
 import { queryKeys } from '../api/queryKeys';
-import { groupParts } from '../utils/partGroups';
 import { CARD_BROWSE_THRESHOLD } from './ExperienceList/CardLocationList';
+import { pointStepsOf } from './ExperienceList/pointSteps';
 import { LazyVisitRemovedLine } from './shared/lazyVisitTrips';
 
 /** Why a rejected place is taken out of the region (#863). */
@@ -99,6 +100,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     tail,
     tailPoints: tailLocations,
     tailGrounds,
+    getExperienceById,
   } = useExperienceContext();
   // Hover is a store, not state, and this component reads none of its values:
   // they change on every mouse move, and this render builds the whole list —
@@ -117,26 +119,31 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const { tickPin, untickPin, markAllPlaces, unmarkAllPlaces, isPinTicked: isLocationVisited } = usePinVisits();
 
   // Batch-fetch all locations for all experiences in the region (single request)
-  const { locationsByExperience, groundsByExperience, locationsResolved } = useRegionLocations(regionId);
+  const { locationsByExperience: regionPins, groundsByExperience, locationsResolved } = useRegionLocations(regionId);
+  // An object's own pin names and pictures nothing its row does (#657): each
+  // object's pins joined to its row, for its card and its places' steps.
+  const locationsByExperience = useMemo(
+    () => listedPinsBy(regionPins, getExperienceById), [regionPins, getExperienceById],
+  );
 
   // The open part's steps go through its object's parts in this region — what
   // the map is showing — rather than across the whole object (#1271).
   // A part outside the region steps within its group of the card's list —
   // Italy's pile dwellings, from one of them — where the list is long enough to
   // draw groups. The groups are of every part, not of what a search left: a
-  // search narrows the list to read, and the steps still walk the group.
+  // search narrows the list to read, and the steps still walk the group. A
+  // group is named by its parts' region paths, which the card's own read of
+  // its places carries (`cardPlacesQuery`, #657).
+  const { data: openPlaces } = useQuery({
+    ...cardPlacesQuery(selectedExperienceId ?? 0, regionId),
+    enabled: selectedPointId !== null && selectedExperienceId !== null
+      && (locationsByExperience[selectedExperienceId]?.length ?? 0) > CARD_BROWSE_THRESHOLD,
+  });
   const pointSteps = useMemo(() => {
     if (selectedPointId === null || selectedExperienceId === null) return null;
-    const places = locationsByExperience[selectedExperienceId] ?? [];
-    const inRegion = places.filter(loc => loc.in_region);
-    if (inRegion.some(loc => loc.id === selectedPointId)) {
-      return { ids: inRegion.map(loc => loc.id), within: `in ${selectedRegion?.name ?? 'this region'}` };
-    }
-    if (places.length <= CARD_BROWSE_THRESHOLD) return null;
-    const outside = places.filter(loc => !loc.in_region).map(loc => ({ ...loc, regionPath: loc.region_path }));
-    const group = groupParts(outside).find(g => g.parts.some(loc => loc.id === selectedPointId));
-    return group ? { ids: group.parts.map(loc => loc.id), within: `in ${group.label}` } : null;
-  }, [selectedPointId, selectedExperienceId, locationsByExperience, selectedRegion?.name]);
+    const paths = openPlaces && new Map(openPlaces.locations.map(place => [place.id, place.region_path]));
+    return pointStepsOf(locationsByExperience[selectedExperienceId] ?? [], selectedPointId, selectedRegion?.name, paths);
+  }, [selectedPointId, selectedExperienceId, locationsByExperience, openPlaces, selectedRegion?.name]);
 
 
   // Curator state
@@ -581,6 +588,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       itemRefs={echo ? echoRefs : itemRefs}
       showCheckbox={isAuthenticated}
       sidesIn={isCustomWorldView ? selectedWorldView?.id : undefined}
+      regionId={regionId}
       isLoading={isMutating}
       onHover={handleHover}
       onLeave={handleLeave}

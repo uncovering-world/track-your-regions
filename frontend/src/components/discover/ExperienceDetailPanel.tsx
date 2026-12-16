@@ -23,11 +23,10 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchExperience,
-  fetchExperienceLocations,
   fetchExperienceTreasures,
   type Experience,
 } from '../../api/experiences';
-import { siteFindsQuery } from '../../api/experienceCardQueries';
+import { cardPlacesQuery, siteFindsQuery } from '../../api/experienceCardQueries';
 import { typeWordFor } from '../../utils/experienceTypes';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
@@ -50,6 +49,7 @@ import { OpenInMapsLink } from '../shared/OpenInMapsLink';
 import { ApproximateLocationNote } from '../shared/ApproximateLocationNote';
 import { NoPlaceShownNote } from '../shared/NoPlaceShownNote';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
+import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
@@ -94,19 +94,20 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   const [correctionNotice, setCorrectionNotice] = useState<string | null>(null);
 
   // Fetch full details
-  const { data: details } = useQuery({
+  const detailsQuery = useQuery({
     queryKey: queryKeys.experience.one(experience.id),
     queryFn: () => fetchExperience(experience.id),
     staleTime: 300000,
   });
-  const description = descriptionBeyondSubtitle(experience);
+  const details = detailsQuery.data;
+  // The paragraph is the place's own read's, as the map's card reads it (#657).
+  const description = descriptionBeyondSubtitle(details ?? {});
 
-  // Fetch locations
-  const { data: locationsData } = useQuery({
-    queryKey: queryKeys.experience.locations(experience.id),
-    queryFn: () => fetchExperienceLocations(experience.id),
-    staleTime: 300000,
-  });
+  // The object's places, asked about the region on screen, whose world view
+  // names the path written under a place outside it (#657).
+  const { address } = useAppAddress();
+  const placesQuery = useQuery(cardPlacesQuery(experience.id, address?.regionId ?? null));
+  const locationsData = placesQuery.data;
 
   // Fetch contents
   const { data: contentsData } = useQuery({
@@ -168,17 +169,14 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   );
 
   // The region's batch, as Discover's map reads it — lost places' points
-  // included (#609) — so the same key and no second request: the region path and
-  // whether each part lies in the region, a revealed lost place's parts too.
-  const { address } = useAppAddress();
+  // included (#609) — so the same key and no second request: whether each part
+  // lies in the region or one below it, a revealed lost place's parts too.
   const { locationsByExperience } = useRegionLocations(address?.regionId ?? null, true);
   const regionPlaces = locationsByExperience[experience.id];
 
   // The card's list of places, each a pin with its visit (ADR-0232 decision 3).
   const displayLocations = useMemo((): PanelLocation[] => {
-    // Where each part lies, for the groups of a long list (#1271): the region
-    // path off the region's batch the map already holds.
-    const where = new Map((regionPlaces ?? []).map(loc => [loc.id, { regionPath: loc.region_path, inRegion: loc.in_region }]));
+    const inRegion = new Map((regionPlaces ?? []).map(loc => [loc.id, loc.in_region]));
     return readerPins.map(loc => ({
       id: loc.id,
       name: loc.name,
@@ -188,8 +186,9 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
       curatedFields: loc.curated_fields,
       externalRef: loc.external_ref,
       approximate: loc.approximate,
-      regionPath: where.get(loc.id)?.regionPath ?? null,
-      inRegion: where.get(loc.id)?.inRegion ?? true,
+      // Where each part lies, for the groups of a long list (#1271).
+      regionPath: loc.region_path,
+      inRegion: inRegion.get(loc.id) ?? true,
       hasPicture: Boolean(loc.image_url),
       articleUrl: loc.wikipedia_url,
     }));
@@ -300,6 +299,13 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           </Box>
         )}
 
+        {/* A failed read is said, never drawn as a place with nothing to say (#657). */}
+        {detailsQuery.isError && (
+          <ReadFailedNote onRetry={() => { void detailsQuery.refetch(); }} sx={{ mb: 2 }}>
+            This place&apos;s details did not load, so its description, dates and links are missing here.
+          </ReadFailedNote>
+        )}
+
         {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
         <OpeningMarksLine closure={details?.closure} season={details?.season} />
         <DatesLine details={details} />
@@ -308,7 +314,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         <MakersList details={details} />
 
         {/* Description: the paragraph, the subtitle being under the name */}
-        <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} mb={2} />
+        <DescriptionText text={description} source={details?.description_source} adapted={details?.description_adapted} mb={2} />
         {/* The whole it is a part of, and how many places that is (#2118). */}
         <PartOfLine partOf={details?.part_of} />
       {/* What it stands in, and what stands in it (#2125). */}
@@ -367,7 +373,12 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
         {isAuthenticated && <PlaceSidesOnCard placeId={experience.id} worldViewId={sidesIn} />}
         {isAuthenticated && <LazyTripsSection visitOf={{ of: 'place', id: experience.id }} />}
 
-        {/* Locations section */}
+        {/* Locations section, or what its failed read leaves out (#657) */}
+        {placesQuery.isError && (
+          <ReadFailedNote onRetry={() => { void placesQuery.refetch(); }} sx={{ mb: 2 }}>
+            This place&apos;s locations did not load, so they are not listed here.
+          </ReadFailedNote>
+        )}
         {listsPlaces && (
           <LocationsSection
             experienceId={experience.id}

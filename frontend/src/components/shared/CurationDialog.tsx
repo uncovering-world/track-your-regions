@@ -45,6 +45,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchExperience,
   type Experience,
+  type ExperienceDetail,
   type ImageCredit,
 } from '../../api/experiences';
 import {
@@ -62,6 +63,7 @@ import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PictureWithCredit } from './PictureWithCredit';
 import { DescriptionCreditLine } from './DescriptionText';
+import { ReadFailedNote } from './ReadFailedNote';
 import { CurationPlaces } from './CurationPlaces';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
@@ -91,12 +93,17 @@ type RegionRefusal = Reasoned<typeof REGION_REFUSAL_REASON_CODES>;
  * What the dialog reads of a place. The region list's row carries it, and so
  * does the place's own read (`fetchExperience`) with the picture's credit
  * taken off its metadata, which is how a review card opens a place no region
- * list shows yet, a waiting arrival among them (#2293).
+ * list shows yet, a waiting arrival among them (#2293). The paragraph, whose
+ * text it is and where the place is placed are the place's own read's, which
+ * the dialog makes (`PlaceText`, #657).
  */
 export type CurationTarget = Pick<Experience,
-  | 'id' | 'name' | 'subtitle' | 'description' | 'description_source' | 'description_adapted' | 'type'
-  | 'image_url' | 'image_credit' | 'kind_id' | 'kind_name' | 'kinds' | 'leaf_region_names'
+  | 'id' | 'name' | 'subtitle' | 'type'
+  | 'image_url' | 'image_credit' | 'kind_id' | 'kind_name' | 'kinds'
   | 'missing_since' | 'source_membership' | 'gone' | 'is_rejected' | 'rejection_reason'>;
+
+/** The place's paragraph and whose text it is, off the place's own read; null until it has answered. */
+type PlaceText = Pick<ExperienceDetail, 'description' | 'description_source' | 'description_adapted'> | null;
 
 interface CurationDialogProps {
   /** The experience to curate — null means dialog is closed */
@@ -149,20 +156,20 @@ function carriesDepicts(
 }
 
 /** Whether the UNESCO source holds the place, whose description is then UNESCO's text or a curator's word on it. */
-function holdsUnescoText(experience: CurationTarget | null): boolean {
+function holdsUnescoText(experience: CurationTarget | null, stored: PlaceText): boolean {
   return !!experience?.kinds?.some(kind => kind.source_id === UNESCO_SOURCE_ID)
-    || experience?.description_source === 'unesco';
+    || stored?.description_source === 'unesco';
 }
 
 /**
  * Whether the dialog asks whose the description is: of such a place's text once
  * the curator touched it, or once a curator already claimed it.
  */
-function asksAuthorship(experience: CurationTarget | null, description: string): boolean {
-  if (!holdsUnescoText(experience) || description.trim() === '') return false;
-  const edited = description !== (experience?.description ?? '');
-  const claimedOwn = !!experience?.description && !experience.description_source;
-  return edited || !!experience?.description_adapted || claimedOwn;
+function asksAuthorship(experience: CurationTarget | null, stored: PlaceText, description: string): boolean {
+  if (!holdsUnescoText(experience, stored) || description.trim() === '') return false;
+  const edited = description !== (stored?.description ?? '');
+  const claimedOwn = !!stored?.description && !stored.description_source;
+  return edited || !!stored?.description_adapted || claimedOwn;
 }
 
 /**
@@ -171,10 +178,10 @@ function asksAuthorship(experience: CurationTarget | null, description: string):
  * only where it was asked, so a text edited and then restored sends none.
  */
 function withAdaptation(
-  changes: Partial<EditFields>, experience: CurationTarget | null, description: string, adapted: boolean,
+  changes: Partial<EditFields>, experience: CurationTarget | null, stored: PlaceText, description: string, adapted: boolean,
 ): Partial<EditFields> {
   const { descriptionAdapted: asked, ...rest } = changes;
-  return asksAuthorship(experience, description) && (changes.description !== undefined || asked !== undefined)
+  return asksAuthorship(experience, stored, description) && (changes.description !== undefined || asked !== undefined)
     ? { ...rest, descriptionAdapted: adapted }
     : rest;
 }
@@ -186,15 +193,16 @@ function withAdaptation(
  * be untrue. An edit of it keeps its credit as an adaptation; the curator's own
  * text carries none.
  */
-function DescriptionAuthorship({ experience, description, adapted, onAdapted }: {
+function DescriptionAuthorship({ experience, stored, description, adapted, onAdapted }: {
   experience: CurationTarget | null;
+  stored: PlaceText;
   description: string;
   adapted: boolean;
   onAdapted: (adapted: boolean) => void;
 }) {
-  if (!holdsUnescoText(experience) || description.trim() === '') return null;
-  const edited = description !== (experience?.description ?? '');
-  const asks = asksAuthorship(experience, description);
+  if (!holdsUnescoText(experience, stored) || description.trim() === '') return null;
+  const edited = description !== (stored?.description ?? '');
+  const asks = asksAuthorship(experience, stored, description);
   return (
     <>
       {asks && (
@@ -203,7 +211,7 @@ function DescriptionAuthorship({ experience, description, adapted, onAdapted }: 
           <FormControlLabel value="own" control={<Radio size="small" />} label="My own text" />
         </RadioGroup>
       )}
-      <DescriptionCreditLine source={adapted ? 'unesco' : null} adapted={edited || !!experience?.description_adapted} />
+      <DescriptionCreditLine source={adapted ? 'unesco' : null} adapted={edited || !!stored?.description_adapted} />
     </>
   );
 }
@@ -225,23 +233,25 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     staleTime: 300_000,
   });
 
-  // The stored values. The two links arrive with the detail read, and the form
-  // moves them in only where the curator has not typed. The name is compared
-  // and sent as the endpoint stores it (`tidyLabel`, #835), and an emptied one,
-  // which the endpoint refuses, holds the save back.
+  // The stored values. The description and the two links arrive with the
+  // detail read, and the form moves them in only where the curator has not
+  // typed; the description's field waits for it. The name is compared and sent
+  // as the endpoint stores it (`tidyLabel`, #835), and an emptied one, which
+  // the endpoint refuses, holds the save back.
   const metadata = detailQuery.data?.metadata;
+  const stored: PlaceText = detailQuery.data ?? null;
   const form = useEditForm<EditFields>({
     initial: {
       name: experience?.name ?? '',
       subtitle: experience?.subtitle ?? '',
-      description: experience?.description ?? '',
+      description: stored?.description ?? '',
       type: experience?.type ?? '',
       imageUrl: experience?.image_url ?? '',
       websiteUrl: text(metadata?.website),
       wikipediaUrl: text(metadata?.wikipediaUrl),
       // Whose text the description is, for a place the UNESCO source holds: an
       // edit of UNESCO's unless the curator once said it is their own.
-      descriptionAdapted: experience?.description_source === 'unesco',
+      descriptionAdapted: stored?.description_source === 'unesco',
       // Whom the place commemorates, off the detail read, as the card names them
       // (#2144): sent whole once changed, an emptied list included.
       commemorates: subjectValues(detailQuery.data?.commemorates),
@@ -377,7 +387,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             experienceId={experience.id}
             experienceName={experience.name}
             regionId={regionId}
-            regionNames={experience.leaf_region_names}
+            regionNames={detailQuery.data?.leaf_region_names}
             objectMissingSince={experience.missing_since}
           />
           {/* Two texts, each with its own meaning (#1795): the line under the
@@ -391,16 +401,25 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           <TextField
             label="Description"
             {...form.field('description', { helperText: 'The paragraph a reader opens' })}
+            disabled={!detailQuery.isSuccess}
             fullWidth
             size="small"
             multiline
             rows={2}
           />
+          {/* The field waits for the stored paragraph; a read that failed says so
+              and asks again, rather than leaving the field shut unexplained (#657). */}
+          {detailQuery.isError && (
+            <ReadFailedNote onRetry={() => { void detailQuery.refetch(); }} sx={{ mt: -1 }}>
+              The stored description did not load, so it cannot be edited yet.
+            </ReadFailedNote>
+          )}
           {/* On a World Heritage place the curator says whose text the description is:
               an edit of UNESCO's keeps its credit as an adaptation, their own carries
               none (ADR-0149). The line under it is the credit readers will see. */}
           <DescriptionAuthorship
             experience={experience}
+            stored={stored}
             description={form.values.description}
             adapted={form.values.descriptionAdapted}
             onAdapted={adapted => form.set('descriptionAdapted', adapted)}
@@ -503,12 +522,12 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             onClick={() => {
               setSaved(false);
               void form.submit(changes => edit.send({
-                send: () => editExperience(experience.id, withAdaptation(changes, experience, form.values.description, form.values.descriptionAdapted)),
+                send: () => editExperience(experience.id, withAdaptation(changes, experience, stored, form.values.description, form.values.descriptionAdapted)),
                 onSaved: () => setSaved(true),
               }));
             }}
             disabled={!form.dirty || form.missing
-              || Object.keys(withAdaptation(form.changes(), experience, form.values.description, form.values.descriptionAdapted)).length === 0}
+              || Object.keys(withAdaptation(form.changes(), experience, stored, form.values.description, form.values.descriptionAdapted)).length === 0}
           >
             Save Changes
           </AnswerButton>

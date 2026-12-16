@@ -61,7 +61,7 @@ import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../h
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../utils/pastSites';
 import { useGroundsInView } from '../hooks/useGroundsInView';
-import { withShapes } from '../api/experiences';
+import { listedPinsBy, withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
 import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
@@ -143,7 +143,12 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   const { locationsByExperience: todaysPoints, groundsByExperience: todaysGrounds } = useRegionLocations(regionId);
   // As of a past year, a place that moved since is drawn at its row's point, where it stood then (#2893).
   const rowsRead = useMemo(() => [...experiences, ...noLonger.shown], [experiences, noLonger.shown]);
-  const regionPoints = useMemo(() => pinsWhereTheyStood(todaysPoints, rowsRead), [todaysPoints, rowsRead]);
+  // An object's own pin names and pictures nothing its row does (#657): each
+  // object's pins are joined to its row, which the hover card reads them off.
+  const regionPoints = useMemo(
+    () => pinsWhereTheyStood(listedPinsBy(todaysPoints, getExperienceById), rowsRead),
+    [todaysPoints, getExperienceById, rowsRead],
+  );
   const regionGrounds = useMemo(() => withoutMovedPlaces(todaysGrounds, rowsRead), [todaysGrounds, rowsRead]);
   const movedIds = useMemo(() => movedPlaceIds(rowsRead), [rowsRead]);
   const locationsByExperience = useMemo(

@@ -54,8 +54,8 @@ vi.mock('../../api/experiences', () => ({
     locations: [{
       id: 100 + experienceId, experience_id: experienceId, name: null, external_ref: null,
       latitude: 34.84, longitude: 67.82, approximate: null, curated_fields: [], in_region: true, own_pin: true,
-      image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, is_part: false,
-      unread: false, refused: false,
+      image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, region_path: null,
+      is_part: false, unread: false, refused: false,
     }],
   }) satisfies ExperienceLocationsResponse),
 }));
@@ -104,18 +104,21 @@ const PORTAL_PAGE = 'https://whc.unesco.org/en/list/208';
 /** What the place's own read says of its shape: a point, by the kind's rule. */
 const SHAPE_READ = { shape: 'point', shape_by: 'kinds', holds_line: false, boundary_geojson: null } as const;
 
-const bamiyan: Experience = {
-  id: 1,
-  external_id: '208',
-  name: 'Cultural Landscape and Archaeological Remains of the Bamiyan Valley',
-  subtitle: null,
+/** Bamiyan's paragraph and where it is placed, which only its own read carries (#657). */
+const BAMIYAN_TEXT = {
   description: 'The remains of the Buddhas and the monastic caves around them.',
   description_source: 'unesco',
   description_adapted: false,
+  leaf_region_names: ['Bamyan'],
+} as const;
+
+const bamiyan: Experience = {
+  id: 1,
+  name: 'Cultural Landscape and Archaeological Remains of the Bamiyan Valley',
+  subtitle: null,
   type: 'cultural',
   // World Heritage: the one kind whose type a curator can set in this dialog.
   kind_id: 1,
-  leaf_region_names: ['Bamyan'],
   image_url: OLD_PICTURE,
   in_danger: true,
   longitude: 67.82,
@@ -123,7 +126,7 @@ const bamiyan: Experience = {
   kind_name: 'UNESCO World Heritage',
   kind_priority: 1,
   kinds: [{
-    kind_id: 1, kind_name: 'UNESCO World Heritage', kind_priority: 1, type: 'cultural', source_id: 1, external_id: '208', source_membership: 'present' }],
+    kind_id: 1, kind_name: 'UNESCO World Heritage', kind_priority: 1, type: 'cultural', source_id: 1, source_membership: 'present' }],
   location_count: 1, cast_group: false, has_parts: false, leaf_count: null,
   treasure_count: 0,
   finds_count: 0,
@@ -298,6 +301,7 @@ describe('CurationDialog clearing a field', () => {
     mockedDetail.mockReset();
     mockedDetail.mockResolvedValue({
       ...bamiyan,
+      ...BAMIYAN_TEXT,
       ...SHAPE_READ,
       metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
     });
@@ -334,7 +338,7 @@ describe('CurationDialog clearing a field', () => {
 
     fireEvent.change(screen.getByLabelText('Description'), { target: { value: 'The niches of two Buddhas, and the caves around them.' } });
     fireEvent.click(screen.getByLabelText('My own text'));
-    fireEvent.change(screen.getByLabelText('Description'), { target: { value: bamiyan.description } });
+    fireEvent.change(screen.getByLabelText('Description'), { target: { value: BAMIYAN_TEXT.description } });
     clear('Image URL');
     save();
 
@@ -347,7 +351,7 @@ describe('CurationDialog clearing a field', () => {
 
     fireEvent.change(screen.getByLabelText('Description'), { target: { value: 'The niches of two Buddhas, and the caves around them.' } });
     fireEvent.click(screen.getByLabelText('My own text'));
-    fireEvent.change(screen.getByLabelText('Description'), { target: { value: bamiyan.description } });
+    fireEvent.change(screen.getByLabelText('Description'), { target: { value: BAMIYAN_TEXT.description } });
 
     expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
   });
@@ -409,7 +413,7 @@ describe('CurationDialog clearing a field', () => {
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(
       bamiyan.id, { subtitle: 'valley of rock-cut Buddhas in Afghanistan' },
     ));
-    expect(screen.getByLabelText(/^Description/)).toHaveValue(bamiyan.description);
+    expect(screen.getByLabelText(/^Description/)).toHaveValue(BAMIYAN_TEXT.description);
   });
 
   it('sends the kind None as an emptied kind', async () => {
@@ -436,7 +440,7 @@ describe('CurationDialog through the form layer', () => {
   });
 
   it('shows a refusal under the field it names, and stays open', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
     mockedEdit.mockRejectedValue(new ApiError(
       'Validation error — imageUrl: Invalid url', 400, 'Validation error', undefined,
       [{ path: 'imageUrl', message: 'Invalid url' }],
@@ -455,7 +459,7 @@ describe('CurationDialog through the form layer', () => {
   });
 
   it("sends the shape a curator chose on the map, and nothing while it is untouched (#2652)", async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {} });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {} });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: [] });
     renderDialog();
     const menu = await screen.findByRole('combobox', { name: 'On the map' });
@@ -470,7 +474,7 @@ describe('CurationDialog through the form layer', () => {
   });
 
   it('reads a refused type out with its select', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {} });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {} });
     mockedEdit.mockRejectedValue(new ApiError(
       'Validation error — type: Invalid option', 400, 'Validation error', undefined,
       [{ path: 'type', message: 'Invalid option' }],
@@ -488,8 +492,8 @@ describe('CurationDialog through the form layer', () => {
     const renamed = 'Bamiyan Valley';
     const site = 'https://www.bamiyan.example/';
     mockedDetail
-      .mockResolvedValueOnce({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } })
-      .mockResolvedValue({ ...bamiyan, ...SHAPE_READ, name: renamed, metadata: { website: site } });
+      .mockResolvedValueOnce({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } })
+      .mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, name: renamed, metadata: { website: site } });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['name', 'metadata.website'] });
     // What the save's invalidation does to the detail read the dialog holds.
     vi.mocked(invalidateExperiences).mockImplementationOnce(queryClient => queryClient.invalidateQueries());
@@ -506,6 +510,18 @@ describe('CurationDialog through the form layer', () => {
     expect(screen.getByLabelText(/^Website URL/)).toHaveValue(site);
   });
 
+  it("holds the description until the place's own read brings it, as the region's row carries none (#657)", async () => {
+    let answer: (detail: unknown) => void = () => {};
+    mockedDetail.mockReturnValue(new Promise(resolve => { answer = resolve; }));
+    renderDialog();
+
+    expect(screen.getByLabelText(/^Description/)).toBeDisabled();
+    answer({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {} });
+
+    await waitFor(() => expect(screen.getByLabelText(/^Description/)).toHaveValue(BAMIYAN_TEXT.description));
+    expect(screen.getByLabelText(/^Description/)).toBeEnabled();
+  });
+
   it('keeps a website typed before the detail read arrives', async () => {
     let answer: (detail: unknown) => void = () => {};
     mockedDetail.mockReturnValue(new Promise(resolve => { answer = resolve; }));
@@ -514,7 +530,7 @@ describe('CurationDialog through the form layer', () => {
 
     const typed = 'https://www.bamiyan.example/';
     fireEvent.change(screen.getByLabelText(/^Website URL/), { target: { value: typed } });
-    answer({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' } });
+    answer({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' } });
 
     // The untouched link moves in; the typed one stays, and is what is sent.
     expect(await screen.findByDisplayValue('https://en.wikipedia.org/wiki/Bamiyan')).toBeInTheDocument();
@@ -553,7 +569,7 @@ describe('CurationDialog showing the picture it edits', () => {
 
   beforeEach(() => {
     mockedDetail.mockReset();
-    mockedDetail.mockResolvedValue({ ...onCommons, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
+    mockedDetail.mockResolvedValue({ ...onCommons, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
   });
 
   it('draws the stored picture at a size the CDN holds, with its credit', () => {
@@ -638,7 +654,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
   });
 
   it('sends the list whole once a subject is removed, and nothing while it is untouched', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [pozharsky, minin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [pozharsky, minin] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
     await screen.findByTitle('Remove Kuzma Minin');
@@ -654,7 +670,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
   });
 
   it('sends an emptied list as one, the curator\'s word that the place commemorates nobody', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [minin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [minin] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
 
@@ -678,14 +694,14 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
   });
 
   it('is not offered on a place no source that reads it holds', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
     renderDialog();
     await screen.findByText('Nobody named');
     expect(screen.queryByText('Depicts')).not.toBeInTheDocument();
   });
 
   it('is offered where a source that reads it holds the place still waiting for a curator', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
     vi.mocked(fetchPlaceKinds).mockResolvedValueOnce({ kinds: [
       { membershipId: 9, kindId: 3, kindName: 'Public art', type: null, state: 'waiting', reason: null, added: false },
     ] } as never);
@@ -744,7 +760,7 @@ describe('CurationDialog and who made a place (#2651)', () => {
   });
 
   it('sends the whole list once a role changes: the foundry cast this copy', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin, hebrard] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin, hebrard] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['makers'] });
     renderDialog();
 
@@ -761,10 +777,34 @@ describe('CurationDialog and who made a place (#2651)', () => {
   });
 
   it('sends nothing of a row added and left without a name', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin] });
     renderDialog();
 
     fireEvent.click(await screen.findByRole('button', { name: 'Add a maker' }));
     expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
+  });
+});
+
+describe('the description while the place\'s own read fails (#657)', () => {
+  beforeEach(() => {
+    mockedEdit.mockReset();
+    mockedDetail.mockReset();
+  });
+
+  it('says the stored paragraph did not load, keeps the field shut, and opens it once Try again reads it', async () => {
+    // Bamiyan's paragraph is the place's own read's: a dialog that took a failed
+    // read for an empty paragraph would offer to save over UNESCO's text.
+    mockedDetail.mockRejectedValueOnce(new Error('502'));
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
+    renderDialog();
+
+    const note = await screen.findByText('The stored description did not load, so it cannot be edited yet.');
+    expect(screen.getByLabelText(/^Description/)).toBeDisabled();
+
+    fireEvent.click(within(note.closest('[role="alert"]') as HTMLElement).getByRole('button', { name: 'Try again' }));
+
+    await waitFor(() => expect(screen.getByLabelText(/^Description/)).toBeEnabled());
+    expect(screen.getByLabelText(/^Description/)).toHaveValue(BAMIYAN_TEXT.description);
+    expect(screen.queryByText(/did not load/)).not.toBeInTheDocument();
   });
 });

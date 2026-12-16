@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../../hooks/useHoverContext';
-import type { Experience, RegionExperienceLocation } from '../../api/experiences';
+import type { Experience, ExperienceLocation } from '../../api/experiences';
 import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import type { SectionMark } from '../shared/sectionMarks';
@@ -39,19 +39,19 @@ const FUGLENES = 202;
 const casts = [
   { id: BILBAO, name: 'Bilbao', in_region: false, latitude: 43.27, longitude: -2.93 },
   { id: OTTAWA, name: 'Ottawa', in_region: true, latitude: 45.43, longitude: -75.7 },
-] as unknown as RegionExperienceLocation[];
+] as unknown as ExperienceLocation[];
 
 /** The Cave of Altamira's two points as Cantabria's list holds them. */
 const altamira = [
   { id: CAVE, name: 'Cave', in_region: true, latitude: 43.377, longitude: -4.122 },
   { id: NEOCAVE, name: 'Neocave', in_region: true, latitude: 43.378, longitude: -4.12 },
-] as unknown as RegionExperienceLocation[];
+] as unknown as ExperienceLocation[];
 
 /** Two of the Struve Arc's points as Moldova's list holds them: Rudi in region, Fuglenes in Norway. */
 const arc = [
   { id: RUDI, name: 'Rudi', in_region: true, latitude: 48.32, longitude: 27.88 },
   { id: FUGLENES, name: 'Fuglenes', in_region: false, latitude: 70.67, longitude: 23.66 },
-] as unknown as RegionExperienceLocation[];
+] as unknown as ExperienceLocation[];
 
 interface RowOptions {
   whole?: boolean;
@@ -104,6 +104,7 @@ function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
           locationRefs={{ current: new Map() }}
           itemRefs={{ current: new Map() }}
           showCheckbox={options.signedIn ?? true}
+          regionId={7}
           isLoading={false}
           onHover={() => {}}
           onLeave={() => {}}

@@ -136,7 +136,8 @@ export interface CardLocationListProps {
   /** The object these places belong to, which each one's copied full name begins with. */
   objectName: string;
   inRegionLocs: LocationRowData[];
-  outOfRegionLocs: (LocationRowData & { regionPath: string | null })[];
+  /** Each with its region path: null where placed in none, undefined where the card's read of its places failed (#657). */
+  outOfRegionLocs: (LocationRowData & { regionPath: string | null | undefined })[];
   showCheckbox: boolean;
   isAuthenticated: boolean;
   inRegionVisitedCount: number;

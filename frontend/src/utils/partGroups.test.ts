@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { filterParts, groupParts, UNPLACED_GROUP } from './partGroups';
+import { filterParts, groupParts, UNPLACED_GROUP, UNREAD_GROUP } from './partGroups';
 
-const part = (regionPath: string | null, hasPicture = false, name = '') => ({ regionPath, hasPicture, name });
+const part = (regionPath: string | null | undefined, hasPicture = false, name = '') => ({ regionPath, hasPicture, name });
 
 describe('grouping an object\'s parts', () => {
   it('groups by country where the parts span several, largest first', () => {
@@ -26,6 +26,11 @@ describe('grouping an object\'s parts', () => {
   it('lists the unplaced last, and makes one group of parts that never part ways', () => {
     expect(groupParts([part(null), part('Europe > Spain > Aragón'), part('Europe > Spain > Aragón')])
       .map(g => g.label)).toEqual(['Aragón', UNPLACED_GROUP]);
+  });
+
+  it('keeps a part whose path was not read apart from one placed nowhere, between the placed and the unplaced (#657)', () => {
+    const groups = groupParts([part(undefined), part(null), part('Europe > Italy > Lombardia'), part(undefined)]);
+    expect(groups.map(g => [g.label, g.parts.length])).toEqual([['Lombardia', 1], [UNREAD_GROUP, 2], [UNPLACED_GROUP, 1]]);
   });
 });
 

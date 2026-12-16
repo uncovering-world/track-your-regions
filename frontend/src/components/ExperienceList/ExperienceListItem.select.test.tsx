@@ -34,6 +34,7 @@ function renderRow(isSelected = false) {
           locationRefs={{ current: new Map() }}
           itemRefs={{ current: new Map() }}
           showCheckbox={false}
+          regionId={7}
           isLoading={false}
           onHover={() => {}}
           onLeave={() => {}}

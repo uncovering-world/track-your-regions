@@ -2237,19 +2237,9 @@ export type PastRegionListResponseCrowdedOutItem = {
 };
 
 /**
- * Whose text the description is, such as `unesco` for the World Heritage Centre's paragraph (CC BY-SA 4.0), which a reader is shown with its credit (ADR-0149). Null for a curator's own text, or where there is no description.
+ * Who a picture is credited to, as a region's list and pins send it (#657).
  */
-export type DescriptionSource = typeof DescriptionSource[keyof typeof DescriptionSource] | null;
-
-
-export const DescriptionSource = {
-  unesco: 'unesco',
-} as const;
-
-/**
- * Who a picture is credited to, as `ImageCreditLine` draws it (ADR-0043, ADR-0182).
- */
-export interface ImageCredit {
+export interface ListedImageCredit {
   /**
      * The photographer or uploader, as plain text.
      * @nullable
@@ -2263,10 +2253,10 @@ export interface ImageCredit {
   /** @nullable */
   licenseUrl: string | null;
   /**
-     * The file page or the site's own page for the object: where the full terms are.
+     * The file page or the site's own page for the object: where the full terms are. Absent where it is the Commons page of the picture the credit is beside, which a reader derives from that picture (`commonsFilePage`).
      * @nullable
      */
-  detailsUrl: string | null;
+  detailsUrl?: string | null;
   /**
      * Whether the licence asks for the author to be named (Commons' `AttributionRequired`): false for public domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons did not say; the licence's name decides then.
      * @nullable
@@ -2285,18 +2275,18 @@ export interface PlaceFocus {
 /**
  * Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind.
  */
-export type PlaceKindSourceMembership = typeof PlaceKindSourceMembership[keyof typeof PlaceKindSourceMembership];
+export type ListedKindSourceMembership = typeof ListedKindSourceMembership[keyof typeof ListedKindSourceMembership];
 
 
-export const PlaceKindSourceMembership = {
+export const ListedKindSourceMembership = {
   present: 'present',
   former: 'former',
 } as const;
 
 /**
- * One kind a place is offered in. A place belongs to no kind, and none of its kinds is the primary one (ADR-0084).
+ * One kind a place is offered in, as a region's list carries it. None of its kinds is the primary one (ADR-0084).
  */
-export interface PlaceKind {
+export interface ListedKind {
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -2320,10 +2310,8 @@ export interface PlaceKind {
      * @maximum 9007199254740991
      */
   source_id: number;
-  /** The id that source knows the place by, such as a Wikidata item (ADR-0084). */
-  external_id: string;
   /** Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind. */
-  source_membership: PlaceKindSourceMembership;
+  source_membership: ListedKindSourceMembership;
   /**
      * How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and type's places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
      * @nullable
@@ -2412,21 +2400,12 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   id: number;
-  external_id: string;
   name: string;
   /**
      * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
      * @nullable
      */
   subtitle: string | null;
-  /**
-     * The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).
-     * @nullable
-     */
-  description: string | null;
-  description_source: DescriptionSource | null;
-  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
-  description_adapted: boolean;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -2438,12 +2417,10 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   kind_id: number;
-  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
-  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ImageCredit | null;
+  image_credit: ListedImageCredit | null;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -2464,7 +2441,7 @@ export interface Experience {
      */
   kind_priority: number;
   /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
-  kinds: PlaceKind[];
+  kinds: ListedKind[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -2490,8 +2467,6 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   finds_count: number;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
-  created_at?: string;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2608,21 +2583,12 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   id: number;
-  external_id: string;
   name: string;
   /**
      * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
      * @nullable
      */
   subtitle: string | null;
-  /**
-     * The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).
-     * @nullable
-     */
-  description: string | null;
-  description_source: DescriptionSource | null;
-  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
-  description_adapted: boolean;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -2634,12 +2600,10 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   kind_id: number;
-  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
-  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ImageCredit | null;
+  image_credit: ListedImageCredit | null;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -2660,7 +2624,7 @@ export interface NoLongerExperience {
      */
   kind_priority: number;
   /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
-  kinds: PlaceKind[];
+  kinds: ListedKind[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -2686,8 +2650,6 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   finds_count: number;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
-  created_at?: string;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -2766,21 +2728,12 @@ export interface NotYetExperience {
      * @maximum 9007199254740991
      */
   id: number;
-  external_id: string;
   name: string;
   /**
      * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
      * @nullable
      */
   subtitle: string | null;
-  /**
-     * The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).
-     * @nullable
-     */
-  description: string | null;
-  description_source: DescriptionSource | null;
-  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
-  description_adapted: boolean;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -2792,12 +2745,10 @@ export interface NotYetExperience {
      * @maximum 9007199254740991
      */
   kind_id: number;
-  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
-  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ImageCredit | null;
+  image_credit: ListedImageCredit | null;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -2818,7 +2769,7 @@ export interface NotYetExperience {
      */
   kind_priority: number;
   /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
-  kinds: PlaceKind[];
+  kinds: ListedKind[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -2844,8 +2795,6 @@ export interface NotYetExperience {
      * @maximum 9007199254740991
      */
   finds_count: number;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
-  created_at?: string;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3226,6 +3175,93 @@ export interface GroupDescriptions {
   /** A short description per group name, to offer the model beside the names. */
   descriptions: GroupDescriptionsDescriptions;
   usage: TokenUsage;
+}
+
+/**
+ * Whose text the description is, such as `unesco` for the World Heritage Centre's paragraph (CC BY-SA 4.0), which a reader is shown with its credit (ADR-0149). Null for a curator's own text, or where there is no description.
+ */
+export type DescriptionSource = typeof DescriptionSource[keyof typeof DescriptionSource] | null;
+
+
+export const DescriptionSource = {
+  unesco: 'unesco',
+} as const;
+
+/**
+ * Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind.
+ */
+export type PlaceKindSourceMembership = typeof PlaceKindSourceMembership[keyof typeof PlaceKindSourceMembership];
+
+
+export const PlaceKindSourceMembership = {
+  present: 'present',
+  former: 'former',
+} as const;
+
+/**
+ * One kind a place is offered in. A place belongs to no kind, and none of its kinds is the primary one (ADR-0084).
+ */
+export interface PlaceKind {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  kind_name: string;
+  /**
+     * The kind's display order.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_priority: number;
+  /**
+     * The type within this kind, which is the membership's (#1253). Null where the kind has no types.
+     * @nullable
+     */
+  type: string | null;
+  /**
+     * The source that brought the place into this kind.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  source_id: number;
+  /** The id that source knows the place by, such as a Wikidata item (ADR-0084). */
+  external_id: string;
+  /** Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind. */
+  source_membership: PlaceKindSourceMembership;
+  /**
+     * How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and type's places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
+     * @nullable
+     */
+  fame?: number | null;
+}
+
+/**
+ * Who a picture is credited to, as `ImageCreditLine` draws it (ADR-0043, ADR-0182).
+ */
+export interface ImageCredit {
+  /**
+     * The photographer or uploader, as plain text.
+     * @nullable
+     */
+  author: string | null;
+  /**
+     * The licence in the words its own name uses: "CC BY-SA 3.0", "Public domain".
+     * @nullable
+     */
+  license: string | null;
+  /** @nullable */
+  licenseUrl: string | null;
+  /**
+     * The file page or the site's own page for the object: where the full terms are.
+     * @nullable
+     */
+  detailsUrl: string | null;
+  /**
+     * Whether the licence asks for the author to be named (Commons' `AttributionRequired`): false for public domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons did not say; the licence's name decides then.
+     * @nullable
+     */
+  attributionRequired?: boolean | null;
 }
 
 export type ExperienceSearchResultSourceMembership = typeof ExperienceSearchResultSourceMembership[keyof typeof ExperienceSearchResultSourceMembership];
@@ -3623,7 +3659,7 @@ export const RegionExperienceLocationApproximate = {
 } as const;
 
 /**
- * One pin as the map and the region list read it.
+ * One pin as the map and the region list read it: what draws, keys and hovers it, and nothing a card alone reads. An object's own pin leaves out its name, which is its row's in the region's list, and its reference and its picture with the credit where it has none.
  */
 export interface RegionExperienceLocation {
   /**
@@ -3639,42 +3675,31 @@ export interface RegionExperienceLocation {
      */
   experience_id: number;
   /**
-     * What the place is called; null for a component the list named nothing, which is labelled by its reference.
+     * What the place is called, which the pin's hover card names; null for a component the list named nothing, which is labelled by its reference.
      * @nullable
      */
-  name: string | null;
+  name?: string | null;
   /**
      * The World Heritage list's reference of a component, such as `1739-005`.
      * @nullable
      */
-  external_ref: string | null;
+  external_ref?: string | null;
+  /** To six decimals, about a decimetre on the ground. */
   longitude: number;
+  /** To six decimals. */
   latitude: number;
   /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
   approximate: RegionExperienceLocationApproximate;
-  /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
-  curated_fields: string[];
   /** Whether the place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
   /** Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key. */
   own_pin?: true;
   /**
-     * A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
+     * A part's own picture, which its pin's hover card shows: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
      * @nullable
      */
-  image_url: string | null;
-  /** Who took that picture, from the row the picture comes from. Null where there is no picture or no credit. */
-  image_credit: ImageCredit | null;
-  /**
-     * A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
-     * @nullable
-     */
-  wikipedia_url: string | null;
-  /**
-     * The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place outside the region on screen. Null where the place lies in no region of that world view.
-     * @nullable
-     */
-  region_path: string | null;
+  image_url?: string | null;
+  image_credit?: ListedImageCredit | null;
 }
 
 /**
@@ -4451,7 +4476,7 @@ export interface ExperienceLocationDetail {
      */
   experience_id: number;
   /**
-     * What the place is called; null for a component the list named nothing, which is labelled by its reference.
+     * What the place is called, which the pin's hover card names; null for a component the list named nothing, which is labelled by its reference.
      * @nullable
      */
   name: string | null;
@@ -4460,28 +4485,35 @@ export interface ExperienceLocationDetail {
      * @nullable
      */
   external_ref: string | null;
+  /** To six decimals, about a decimetre on the ground. */
   longitude: number;
+  /** To six decimals. */
   latitude: number;
   /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
   approximate: ExperienceLocationDetailApproximate;
-  /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
-  curated_fields: string[];
   /** Whether the place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
   /** Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key. */
   own_pin?: true;
   /**
-     * A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
+     * A part's own picture, which its pin's hover card shows: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
      * @nullable
      */
   image_url: string | null;
   /** Who took that picture, from the row the picture comes from. Null where there is no picture or no credit. */
   image_credit: ImageCredit | null;
+  /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
+  curated_fields: string[];
   /**
      * A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
      * @nullable
      */
   wikipedia_url: string | null;
+  /**
+     * The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.
+     * @nullable
+     */
+  region_path: string | null;
   /**
      * A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on any other pin.
      * @nullable

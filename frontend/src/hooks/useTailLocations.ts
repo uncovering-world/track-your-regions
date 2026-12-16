@@ -24,15 +24,19 @@
 import { useMemo, useState } from 'react';
 import { useQueries, type QueryObserverResult } from '@tanstack/react-query';
 import {
-  fetchExperienceLocations, type ExperienceLocationsResponse, type DrawnGround, type RegionExperienceLocation,
+  fetchExperienceLocations, type ExperienceLocationsResponse, type DrawnGround, type ExperienceLocation,
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 
 /** Stable, so `useQueries` hands back the same array while no answer changes. */
 const answersOf = (results: Array<QueryObserverResult<ExperienceLocationsResponse>>) => results.map(r => r.data);
 
-/** The pins a reader is shown, as the region batch carries them: no unread one, and no path. */
-function asRegionPins(answer: ExperienceLocationsResponse): RegionExperienceLocation[] {
+/**
+ * The pins a reader is shown, as the region batch carries them: no unread one,
+ * and nothing only a card reads, which the card takes from this same answer
+ * (`cardPlacesQuery`, #657).
+ */
+function asRegionPins(answer: ExperienceLocationsResponse): ExperienceLocation[] {
   return answer.locations
     .filter(loc => !loc.unread)
     .map(loc => ({
@@ -43,19 +47,16 @@ function asRegionPins(answer: ExperienceLocationsResponse): RegionExperienceLoca
       longitude: loc.longitude,
       latitude: loc.latitude,
       approximate: loc.approximate,
-      curated_fields: loc.curated_fields,
       in_region: loc.in_region,
       ...(loc.own_pin ? { own_pin: true as const } : {}),
       image_url: loc.image_url,
       image_credit: loc.image_credit,
-      wikipedia_url: loc.wikipedia_url,
-      region_path: null,
     }));
 }
 
 /** What the opened tail cards hold, by place id: their pins, and the ground of one standing on its own. */
 export interface TailLocations {
-  points: Readonly<Record<number, RegionExperienceLocation[]>>;
+  points: Readonly<Record<number, ExperienceLocation[]>>;
   grounds: Readonly<Record<number, DrawnGround>>;
 }
 
@@ -81,7 +82,7 @@ export function useTailLocations(
   });
 
   return useMemo(() => {
-    const points: Record<number, RegionExperienceLocation[]> = {};
+    const points: Record<number, ExperienceLocation[]> = {};
     const grounds: Record<number, DrawnGround> = {};
     for (const answer of answers) {
       if (!answer) continue;

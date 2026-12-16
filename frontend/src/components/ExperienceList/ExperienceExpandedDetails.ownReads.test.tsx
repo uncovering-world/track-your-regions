@@ -1,0 +1,166 @@
+/**
+ * What an open card reads from the place's own reads rather than the region's
+ * (#657): the region's list and its batch of pins carry what a row and a pin
+ * draw, and the card writes its paragraph, with its credit, and the region path
+ * under a place outside the region from the reads it waited for. Prehistoric
+ * Pile Dwellings around the Alps on Switzerland's list, one part in the region
+ * and one in Lombardy. A read that failed is said on the card, with a way to
+ * ask again, and never drawn as an answer that had nothing to say.
+ */
+
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import {
+  fetchExperience, fetchExperienceLocations,
+  type Experience, type ExperienceLocationDetail, type ExperienceLocation,
+} from '../../api/experiences';
+import { queryKeys } from '../../api/queryKeys';
+import { HoverProvider } from '../../hooks/useHoverContext';
+import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
+
+// The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
+vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../hooks/useExperienceContext')>()),
+  useExperienceContext: () => ({ getExperienceById: () => undefined, triggerFlyTo: () => {} }),
+}));
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
+// The two own reads, asked only where a case leaves them unanswered.
+vi.mock('../../api/experiences', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../api/experiences')>()),
+  fetchExperience: vi.fn(),
+  fetchExperienceLocations: vi.fn(),
+}));
+const mockedDetails = vi.mocked(fetchExperience);
+const mockedPlaces = vi.mocked(fetchExperienceLocations);
+
+const SWITZERLAND = 2433;
+const SITE = 1363;
+const PARAGRAPH = 'Remains of prehistoric pile-dwelling settlements in and around the Alps.';
+
+const SITE_ROW = {
+  id: SITE, name: 'Prehistoric Pile Dwellings around the Alps', subtitle: null, kind_id: 1, type: 'cultural',
+  location_count: 2, leaf_count: 2, kinds: [], has_parts: true, cast_group: false, image_url: null, image_credit: null,
+} as unknown as Experience;
+
+/** A part as the region's batch draws it: no path, no claims, no article. */
+const pin = (id: number, name: string, inRegion: boolean): ExperienceLocation => ({
+  id, experience_id: SITE, name, external_ref: null, longitude: 8.6, latitude: 47.4, approximate: null,
+  in_region: inRegion, image_url: null, image_credit: null,
+});
+
+const PINS = [pin(101, 'Zürich-Enge Alpenquai', true), pin(102, 'Lagozza di Besnate', false)];
+
+/** The same part as the object's own read writes it, asked about Switzerland. */
+const written = (location: ExperienceLocation, regionPath: string): ExperienceLocationDetail => ({
+  ...location, curated_fields: [], wikipedia_url: null, region_path: regionPath, description: null,
+  wikidata_item: null, is_part: true, unread: false, refused: false,
+});
+
+function card(client: QueryClient) {
+  render(
+    <MemoryRouter>
+      <QueryClientProvider client={client}>
+        <HoverProvider>
+          <ExperienceExpandedDetails
+            experience={SITE_ROW}
+            locations={PINS}
+            locationsResolved
+            isLocationVisited={() => false}
+            locationRefs={{ current: new Map() }}
+            showCheckbox={false}
+            regionId={SWITZERLAND}
+            onTogglePlace={() => {}}
+            onToggleAllLocations={() => {}}
+            onLocationVisitedToggle={() => {}}
+            onLocationHover={() => {}}
+          />
+        </HoverProvider>
+      </QueryClientProvider>
+    </MemoryRouter>,
+  );
+}
+
+/** The site's own read, as the card waits for it. */
+const DETAILS = {
+    id: SITE, subtitle: null, description: PARAGRAPH, description_source: 'unesco', description_adapted: false,
+    metadata: null, time: { stood: [], sited: [], used: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
+    kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, area_km2: null,
+};
+
+/** Its places, asked about Switzerland. */
+const PLACES = {
+  experienceId: SITE, locations: [written(PINS[0], 'Europe > Switzerland > Zürich'), written(PINS[1], 'Europe > Italy > Lombardia')],
+};
+
+/** A client holding what the card's readiness gate waited for, or, for a read named in `unanswered`, nothing of it. */
+function answeredClient(unanswered: ReadonlyArray<'details' | 'places'> = []): QueryClient {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  if (!unanswered.includes('details')) client.setQueryData(queryKeys.experience.one(SITE), DETAILS);
+  client.setQueryData(queryKeys.experience.contents(SITE), { treasures: [], total: 0, noLonger: [] });
+  if (!unanswered.includes('places')) client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+  return client;
+}
+
+/** The note a failed read leaves, found by its words, and its Try again. */
+async function tryAgainOn(words: string): Promise<void> {
+  const note = (await screen.findByText(words)).closest('[role="alert"]') as HTMLElement;
+  fireEvent.click(within(note).getByRole('button', { name: 'Try again' }));
+}
+
+describe("an open card's own reads (#657)", () => {
+  it("writes the place's paragraph from its own read, with UNESCO's credit", () => {
+    card(answeredClient());
+    expect(screen.getByText(PARAGRAPH)).toBeInTheDocument();
+    expect(screen.getByText('Text:', { exact: false })).toHaveTextContent('UNESCO World Heritage Centre');
+  });
+
+  it('writes where a part outside the region lies from the read asked about the region', () => {
+    card(answeredClient());
+    expect(screen.getByText('1 outside region')).toBeInTheDocument();
+    expect(screen.getByText(/Lombardia/)).toBeInTheDocument();
+  });
+});
+
+describe("an open card whose own read failed (#657)", () => {
+  const DETAILS_FAILED = "This place's details did not load, so its description, dates and links are missing here.";
+  const PLACES_FAILED = 'The regions and articles of its places did not load, so they are not shown here.';
+
+  it('says the details did not load, and writes the paragraph once Try again reads it', async () => {
+    mockedDetails.mockReset();
+    mockedDetails.mockRejectedValueOnce(new Error('502'));
+    mockedDetails.mockResolvedValue(DETAILS as never);
+    card(answeredClient(['details']));
+
+    await tryAgainOn(DETAILS_FAILED);
+
+    expect(await screen.findByText(PARAGRAPH)).toBeInTheDocument();
+    expect(screen.queryByText(DETAILS_FAILED)).not.toBeInTheDocument();
+  });
+
+  it("says the places' regions did not load, and writes Lombardia once Try again reads them", async () => {
+    mockedPlaces.mockReset();
+    mockedPlaces.mockRejectedValueOnce(new Error('502'));
+    mockedPlaces.mockResolvedValue(PLACES as never);
+    card(answeredClient(['places']));
+
+    // The parts still stand, from the region's batch, without a path to write.
+    expect(await screen.findByText(PLACES_FAILED)).toBeInTheDocument();
+    expect(screen.getByText('Lagozza di Besnate')).toBeInTheDocument();
+    expect(screen.queryByText(/Lombardia/)).not.toBeInTheDocument();
+
+    await tryAgainOn(PLACES_FAILED);
+
+    expect(await screen.findByText(/Lombardia/)).toBeInTheDocument();
+    expect(screen.queryByText(PLACES_FAILED)).not.toBeInTheDocument();
+  });
+
+  it('says nothing failed where both reads answered, an empty paragraph included', async () => {
+    const client = answeredClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, description: null, description_source: null });
+    card(client);
+    expect(screen.getByText('Lagozza di Besnate')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
+  });
+});

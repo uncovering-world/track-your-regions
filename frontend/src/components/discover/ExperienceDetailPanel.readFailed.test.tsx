@@ -1,0 +1,123 @@
+/**
+ * Discover's panel says a read it waited on that failed, with a way to ask
+ * again, rather than drawing a place with nothing to say (#657): its paragraph
+ * is the place's own read's, and its list of places the object's own read of
+ * them. The Prehistoric Pile Dwellings around the Alps, opened over Switzerland.
+ */
+
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { fetchExperience, fetchExperienceLocations, type Experience } from '../../api/experiences';
+import { queryKeys } from '../../api/queryKeys';
+import { HoverProvider } from '../../hooks/useHoverContext';
+import { ExperienceDetailPanel } from './ExperienceDetailPanel';
+
+vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
+vi.mock('../../hooks/useAppAddress', () => ({ useAppAddress: () => ({ address: { regionId: SWITZERLAND } }) }));
+vi.mock('../../hooks/useRegionLocations', () => ({ useRegionLocations: () => ({ locationsByExperience: {} }) }));
+vi.mock('../../hooks/useVisitedExperiences', () => ({
+  useVisitedExperiences: () => ({
+    visitedStatusOf: () => 'not_visited', isWholeTicked: () => false, progressOf: () => undefined,
+    countedFromOf: () => null, markVisited: vi.fn(), unmarkVisited: vi.fn(),
+  }),
+  useVisitWritePending: () => false,
+  usePinVisits: () => ({
+    isPinTicked: () => false, tickPin: vi.fn(), untickPin: vi.fn(), markAllPlaces: vi.fn(), unmarkAllPlaces: vi.fn(),
+  }),
+  useViewedTreasures: () => ({ viewedIds: new Set(), markViewed: vi.fn(), unmarkViewed: vi.fn() }),
+}));
+vi.mock('../../api/experiences', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../api/experiences')>()),
+  fetchExperience: vi.fn(),
+  fetchExperienceLocations: vi.fn(),
+}));
+const mockedDetails = vi.mocked(fetchExperience);
+const mockedPlaces = vi.mocked(fetchExperienceLocations);
+
+const SWITZERLAND = 2433;
+const SITE = 1363;
+const PARAGRAPH = 'Remains of prehistoric pile-dwelling settlements in and around the Alps.';
+const DETAILS_FAILED = "This place's details did not load, so its description, dates and links are missing here.";
+const PLACES_FAILED = "This place's locations did not load, so they are not listed here.";
+
+const SITE_ROW = {
+  id: SITE, name: 'Prehistoric Pile Dwellings around the Alps', subtitle: null, kind_id: 1, type: 'cultural',
+  location_count: 2, leaf_count: 2, kinds: [], has_parts: true, cast_group: false, image_url: null, image_credit: null,
+  treasure_count: 0, finds_count: 0,
+} as unknown as Experience;
+
+const DETAILS = {
+  id: SITE, subtitle: null, description: PARAGRAPH, description_source: null, description_adapted: false,
+  metadata: null, time: { stood: [], sited: [], used: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
+  kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null,
+  date_inscribed: null, area_km2: null,
+};
+
+const place = (id: number, name: string) => ({
+  id, experience_id: SITE, name, external_ref: null, longitude: 8.6, latitude: 47.4, approximate: null,
+  in_region: true, image_url: null, image_credit: null, curated_fields: [], wikipedia_url: null,
+  region_path: 'Europe > Switzerland > Zürich', description: null, wikidata_item: null, is_part: true,
+  unread: false, refused: false,
+});
+const PLACES = { experienceId: SITE, locations: [place(101, 'Zürich-Enge Alpenquai'), place(103, 'Zürich-Mozartstrasse')] };
+
+function panel(client: QueryClient) {
+  client.setQueryData(queryKeys.experience.contents(SITE), { treasures: [], total: 0, noLonger: [] });
+  render(
+    <MemoryRouter>
+      <QueryClientProvider client={client}>
+        <HoverProvider>
+          <ExperienceDetailPanel experience={SITE_ROW} onClose={() => {}} />
+        </HoverProvider>
+      </QueryClientProvider>
+    </MemoryRouter>,
+  );
+}
+
+const newClient = () => new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+
+async function tryAgainOn(words: string): Promise<void> {
+  const note = (await screen.findByText(words)).closest('[role="alert"]') as HTMLElement;
+  fireEvent.click(within(note).getByRole('button', { name: 'Try again' }));
+}
+
+describe("Discover's panel when an own read fails (#657)", () => {
+  it('says the details did not load, and writes the paragraph once Try again reads it', async () => {
+    mockedDetails.mockReset();
+    mockedDetails.mockRejectedValueOnce(new Error('502'));
+    mockedDetails.mockResolvedValue(DETAILS as never);
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+    panel(client);
+
+    await tryAgainOn(DETAILS_FAILED);
+
+    expect(await screen.findByText(PARAGRAPH)).toBeInTheDocument();
+    expect(screen.queryByText(DETAILS_FAILED)).not.toBeInTheDocument();
+  });
+
+  it('says the places did not load, and lists them once Try again reads them', async () => {
+    mockedPlaces.mockReset();
+    mockedPlaces.mockRejectedValueOnce(new Error('502'));
+    mockedPlaces.mockResolvedValue(PLACES as never);
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), DETAILS);
+    panel(client);
+
+    await tryAgainOn(PLACES_FAILED);
+
+    expect(await screen.findByText('Locations (2)')).toBeInTheDocument();
+    expect(screen.queryByText(PLACES_FAILED)).not.toBeInTheDocument();
+  });
+
+  it('says nothing failed where both reads answered', async () => {
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), DETAILS);
+    client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+    panel(client);
+    expect(await screen.findByText('Locations (2)')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText(/did not load/)).not.toBeInTheDocument());
+  });
+});

@@ -12,7 +12,7 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import type {
   Experience,
-  RegionExperienceLocation,
+  ExperienceLocation,
   ExperienceTreasure,
 } from '../../api/experiences';
 import type { SectionMark } from '../shared/sectionMarks';
@@ -24,6 +24,7 @@ import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { experienceColor } from '../../utils/kindColors';
 import { cardAsksFinds } from '../../utils/placeKinds';
+import { cardListsPlaces } from '../../api/experienceCardQueries';
 import { preloadCardImage } from '../../utils/imagePreload';
 import { endsTextSelectionIn } from '../../utils/textSelection';
 import { useExperienceCardReady } from '../../hooks/useExperienceCardReady';
@@ -54,7 +55,7 @@ const HOVER_INTENT_MS = 140;
 
 export interface ExperienceListItemProps {
   experience: Experience;
-  locations?: RegionExperienceLocation[];
+  locations?: ExperienceLocation[];
   /** The batch settled — an in-region count derived from `locations` is meaningful. */
   locationsResolved: boolean;
   isLocationVisited: (locationId: number) => boolean;
@@ -89,6 +90,8 @@ export interface ExperienceListItemProps {
   showCheckbox: boolean;
   /** The world view whose regions the card asks which side of a place in two of them (#2892); undefined for none. */
   sidesIn?: number;
+  /** The region the list is of, which the card's list of places is read about (`cardPlacesQuery`, #657). */
+  regionId: number | null;
   isLoading: boolean;
   // Every callback takes the experience it concerns rather than closing over it.
   // A closure would be a new function on each parent render, and this component
@@ -173,6 +176,7 @@ function ExperienceListItemComponent({
   itemRefs,
   showCheckbox,
   sidesIn,
+  regionId,
   isLoading,
   onHover,
   onLeave,
@@ -228,6 +232,7 @@ function ExperienceListItemComponent({
   const cardReady = useExperienceCardReady(
     experience.id, experience.image_url, isSelected, locationsResolved,
     cardAsksFinds(experience, isAboveGroups),
+    cardListsPlaces(experience, locations) ? regionId : undefined,
   );
 
   const cardOpen = isSelected && cardReady;
@@ -530,6 +535,7 @@ function ExperienceListItemComponent({
           locationRefs={locationRefs}
           showCheckbox={showCheckbox}
           sidesIn={sidesIn}
+          regionId={regionId}
           onTogglePlace={onTogglePlace}
           onToggleAllLocations={onToggleAllLocations}
           visitWritePending={isLoading}

@@ -20,7 +20,7 @@ import { createContext, useContext, useState, useMemo, useCallback, useEffect, u
 import { useQuery } from '@tanstack/react-query';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type RegionExperienceLocation,
+  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation,
 } from '../api/experiences';
 import { sectionRows } from '../components/shared/sectionMarks';
 import { usePastYear } from '../components/shared/pastYear';
@@ -123,7 +123,7 @@ interface ExperienceContextType {
    * region's batch leaves out (`useTailLocations`): what a tail's row is read
    * over, and what the map draws a tail's place made of parts by.
    */
-  tailPoints: Readonly<Record<number, RegionExperienceLocation[]>>;
+  tailPoints: Readonly<Record<number, ExperienceLocation[]>>;
   /** By place id, the ground of an opened tail card's place that stands on its own outline or line (#2652). */
   tailGrounds: Readonly<Record<number, DrawnGround>>;
 
@@ -292,9 +292,12 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   addressRef.current = address;
   // A place by id: the list's, or one a section or a tail read holds — never
   // added to the list, so it counts toward nothing the list counts.
+  // Keyed once per list: the pin batch asks for every place it holds, which on
+  // Europe is about 8,000 asks against 5,000 rows.
+  const listedById = useMemo(() => new Map(experiences.map(exp => [exp.id, exp])), [experiences]);
   const placeById = useCallback(
-    (id: number): Experience | undefined => experiences.find(exp => exp.id === id) ?? noLonger.find(id) ?? tail.find(id),
-    [experiences, noLonger, tail],
+    (id: number): Experience | undefined => listedById.get(id) ?? noLonger.find(id) ?? tail.find(id),
+    [listedById, noLonger, tail],
   );
   const placeByIdRef = useRef(placeById);
   placeByIdRef.current = placeById;

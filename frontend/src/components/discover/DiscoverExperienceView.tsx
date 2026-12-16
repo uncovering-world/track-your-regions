@@ -18,7 +18,7 @@ import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
-import { withShapes } from '../../api/experiences';
+import { listedPinsBy, withShapes } from '../../api/experiences';
 import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../../utils/pastSites';
 import type { DrawnGround, Experience, HeldGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
@@ -149,7 +149,12 @@ export function DiscoverExperienceView({
     useRegionLocations(activeView?.regionId ?? null, true);
   // As of a past year, a place that moved since is drawn at its row's point, where it stood then (#2893).
   const rowsRead = useMemo(() => [...experiences, ...noLonger.shown], [experiences, noLonger.shown]);
-  const locationsByExperience = useMemo(() => pinsWhereTheyStood(todaysPoints, rowsRead), [todaysPoints, rowsRead]);
+  // An object's own pin names and pictures nothing its row does (#657): each
+  // object's pins are joined to its row, which the hover card reads them off.
+  const locationsByExperience = useMemo(() => {
+    const rowOf = new Map(rowsRead.map(row => [row.id, row]));
+    return pinsWhereTheyStood(listedPinsBy(todaysPoints, id => rowOf.get(id)), rowsRead);
+  }, [todaysPoints, rowsRead]);
   const regionGrounds = useMemo(() => withoutMovedPlaces(todaysGrounds, rowsRead), [todaysGrounds, rowsRead]);
   const movedIds = useMemo(() => movedPlaceIds(rowsRead), [rowsRead]);
   // The map instance as state too, for the ground's credit, which is a control

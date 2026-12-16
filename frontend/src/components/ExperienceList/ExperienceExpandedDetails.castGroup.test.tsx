@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Experience, RegionExperienceLocation } from '../../api/experiences';
+import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
 
@@ -24,7 +24,7 @@ vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false
 const place = (id: number, name: string, inRegion: boolean) => ({
   id, name, external_ref: null, ordinal: id, longitude: 0.5, latitude: 40, curated_fields: [], approximate: false,
   image_url: null, wikipedia_url: null, in_region: inRegion, region_path: null,
-}) as unknown as RegionExperienceLocation;
+}) as unknown as ExperienceLocation;
 
 const casts = [place(1, 'Bilbao', true), place(2, 'Ottawa', false), place(3, 'London', false), place(4, 'Minato', false)];
 

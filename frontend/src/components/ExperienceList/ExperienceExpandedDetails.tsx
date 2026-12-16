@@ -32,12 +32,15 @@ import { cardUrl } from '../../utils/appUrl';
 import { useAuth } from '../../hooks/useAuth';
 import {
   type Experience,
-  type RegionExperienceLocation,
+  type ExperienceLocation,
   type ExperienceTreasure,
 } from '../../api/experiences';
 import type { VisitedStatus } from '@tyr/shared/visits';
-import { experienceContentsQuery, experienceDetailsQuery, siteFindsQuery } from '../../api/experienceCardQueries';
+import {
+  cardListsPlaces, cardPlacesQuery, experienceContentsQuery, experienceDetailsQuery, siteFindsQuery,
+} from '../../api/experienceCardQueries';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
+import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
@@ -86,7 +89,7 @@ export interface ExperienceExpandedDetailsProps {
    * rather than the one kind a row shows (#1262).
    */
   everyKind?: boolean;
-  locations?: RegionExperienceLocation[];
+  locations?: ExperienceLocation[];
   /** The batch settled — an in-region count derived from `locations` is meaningful. */
   locationsResolved: boolean;
   isLocationVisited: (locationId: number) => boolean;
@@ -94,6 +97,8 @@ export interface ExperienceExpandedDetailsProps {
   showCheckbox: boolean;
   /** The world view whose regions the card asks which side of a place in two of them (#2892); undefined for none. */
   sidesIn?: number;
+  /** The region the list is of, which the card's list of places is read about (`cardPlacesQuery`, #657). */
+  regionId?: number | null;
   /** Tick the place itself, or take its own tick back (#2120). */
   onTogglePlace: (experienceId: number, tick: boolean) => void;
   /** Mark or unmark a whole's places in the region (#2120). */
@@ -132,6 +137,7 @@ function ExperienceExpandedDetailsComponent({
   locationRefs,
   showCheckbox,
   sidesIn,
+  regionId = null,
   onTogglePlace,
   onToggleAllLocations,
   visitWritePending = false,
@@ -155,9 +161,11 @@ function ExperienceExpandedDetailsComponent({
   // they have answered — `useExperienceCardReady` waits on the same keys, which is
   // why the definitions live in one place (`experienceCardQueries`). By the time
   // this renders they are in cache; issuing them here is what starts them.
-  const { data: details } = useQuery(experienceDetailsQuery(experience.id));
+  const detailsQuery = useQuery(experienceDetailsQuery(experience.id));
+  const details = detailsQuery.data;
   const seeInYear = useSeeInYear(experience.id, seenYears(details));
-  const description = descriptionBeyondSubtitle(experience);
+  // The paragraph is the place's own read's, which the card waited for (#657).
+  const description = descriptionBeyondSubtitle(details ?? {});
   const { data: contentsData } = useQuery(experienceContentsQuery(experience.id));
   // The third, for a site (#894) or a place a curator linked finds to (#2242):
   // the finds of the place and where they are shown. Decided off the row,
@@ -170,6 +178,13 @@ function ExperienceExpandedDetailsComponent({
 
   // Use batch locations from parent + global isLocationVisited
   const totalLocations = locations?.length ?? (experience.location_count ?? 0);
+  // A whole lists its places even where it shows one, since they are what a
+  // traveller ticks it by (#2120).
+  const listsPlaces = cardListsPlaces(experience, locations);
+  // What the list writes beside each pin, which the region's batch leaves out:
+  // the object's own read of its places, waited on by the same gate (#657).
+  const placesQuery = useQuery({ ...cardPlacesQuery(experience.id, regionId), enabled: listsPlaces });
+  const placesData = placesQuery.data;
 
   // One stable callback for every row's ref, so a memoised row is not
   // invalidated by a fresh closure on each render.
@@ -178,24 +193,27 @@ function ExperienceExpandedDetailsComponent({
     else locationRefs.current.delete(locationId);
   }, [locationRefs]);
 
-  // Build location display data with visited + in_region info from shared data
+  // Build location display data with visited + in_region info from shared data,
+  // and what the card's own read writes beside each pin.
   const locationsWithRegionInfo = useMemo(() => {
     if (!locations || locations.length === 0) return [];
+    const written = new Map((placesData?.locations ?? []).map(place => [place.id, place]));
     return locations.map(loc => ({
       id: loc.id,
       name: loc.name,
       externalRef: loc.external_ref,
       longitude: loc.longitude,
       latitude: loc.latitude,
-      curatedFields: loc.curated_fields,
+      curatedFields: written.get(loc.id)?.curated_fields ?? [],
       approximate: loc.approximate,
       hasPicture: Boolean(loc.image_url),
-      articleUrl: loc.wikipedia_url,
+      articleUrl: written.get(loc.id)?.wikipedia_url ?? null,
       isVisited: isLocationVisited(loc.id),
       inRegion: loc.in_region,
-      regionPath: loc.region_path,
+      // Unread, not unplaced, where the card's read of its places failed (#657).
+      regionPath: placesData ? (written.get(loc.id)?.region_path ?? null) : undefined,
     }));
-  }, [locations, isLocationVisited]);
+  }, [locations, placesData, isLocationVisited]);
 
   const onlyPoint = totalLocations === 1 ? locationsWithRegionInfo[0] ?? null : null;
 
@@ -267,14 +285,17 @@ function ExperienceExpandedDetailsComponent({
   // opened by the cap with the bytes still in flight, and a curator editing an open
   // card's picture, where `capReached` short-circuits ahead of the image term so
   // the card cannot close to be re-gated.
+  // The paragraph, the places' paths and articles and a failed read's note move
+  // it the same way: a card opened by the cap before its reads answered grows
+  // them under the reader (#657).
+  const detailsFailed = detailsQuery.isError;
+  const placesFailed = listsPlaces && placesQuery.isError;
+  const placesRead = placesData !== undefined;
   useLayoutEffect(() => {
     onHeightChange?.();
-  }, [imageReady, onHeightChange]);
+  }, [imageReady, description, placesRead, detailsFailed, placesFailed, onHeightChange]);
 
   const isMultiLocation = totalLocations > 1;
-  // A whole lists its places even where it shows one, since they are what a
-  // traveller ticks it by (#2120).
-  const listsPlaces = isMultiLocation || experience.has_parts;
   // A whole's places in this region, marked or unmarked together; its places
   // elsewhere are left alone (#2120).
   const inRegionActions = experience.has_parts && !experience.cast_group
@@ -383,6 +404,13 @@ function ExperienceExpandedDetailsComponent({
         )}
       </Box>
 
+      {/* A failed read is said, never drawn as a place with nothing to say (#657). */}
+      {detailsFailed && (
+        <ReadFailedNote onRetry={() => { void detailsQuery.refetch(); }}>
+          This place&apos;s details did not load, so its description, dates and links are missing here.
+        </ReadFailedNote>
+      )}
+
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
       <OpeningMarksLine closure={details?.closure} season={details?.season} />
       <DatesLine details={details} />
@@ -393,7 +421,7 @@ function ExperienceExpandedDetailsComponent({
       {experience.cast_group && <CastGroupLine details={details} places={experience.leaf_count} />}
 
       {/* Description: the paragraph; the subtitle is on the row above the card */}
-      <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} />
+      <DescriptionText text={description} source={details?.description_source} adapted={details?.description_adapted} />
       {/* The whole it is a part of, and how many places that is (#2118). */}
       <PartOfLine partOf={details?.part_of} />
       {/* What it stands in, and what stands in it (#2125). */}
@@ -447,7 +475,12 @@ function ExperienceExpandedDetailsComponent({
         />
       )}
 
-      {/* Multi-location list */}
+      {/* Multi-location list, still drawn from the region's batch where its own read failed */}
+      {placesFailed && (
+        <ReadFailedNote onRetry={() => { void placesQuery.refetch(); }}>
+          The regions and articles of its places did not load, so they are not shown here.
+        </ReadFailedNote>
+      )}
       {listsPlaces && locationsWithRegionInfo.length > 0 && (
         <CardLocationList
           experienceId={experience.id}

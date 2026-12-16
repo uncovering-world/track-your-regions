@@ -6,13 +6,13 @@ import { cardAboveGroups, echoRows, groupByEveryKind, homeKindOf, rowsByKindName
 const CAPITOLINE = {
   id: 6214, name: 'Capitoline Museums', kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null,
   kinds: [
-    { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, external_id: 'Q333906' },
-    { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, external_id: 'Q333906' },
+    { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2 },
+    { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5 },
   ],
 } as Experience;
 const DORIA = {
   id: 6229, name: 'Galleria Doria Pamphilj', kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null,
-  kinds: [{ kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, external_id: 'Q1203458' }],
+  kinds: [{ kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2 }],
 } as Experience;
 
 const names = (rows: Experience[]) => rows.map(row => `${row.name}:${row.kind_id}`);
@@ -91,8 +91,7 @@ describe('a group\'s places, the best known first', () => {
   /** A place of worship in Rome with its fame there, listed by name as the list answers. */
   const church = (id: number, name: string, fame: number | null) => ({
     id, name, kind_id: 4, kind_name: 'Places of worship', kind_priority: 4, type: 'church',
-    kinds: [{ kind_id: 4, kind_name: 'Places of worship', kind_priority: 4, type: 'church', source_id: 4,
-      external_id: `Q${id}`, fame }],
+    kinds: [{ kind_id: 4, kind_name: 'Places of worship', kind_priority: 4, type: 'church', source_id: 4, fame }],
   }) as Experience;
 
   it('opens on the best known, a place not measured yet after the measured, and keeps name order among equals', () => {

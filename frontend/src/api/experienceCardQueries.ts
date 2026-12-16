@@ -1,5 +1,5 @@
 /**
- * The two queries an expanded experience card needs, defined once.
+ * The queries an expanded experience card needs, defined once.
  *
  * A card fires them when it opens, and their answers append content to a card the
  * reader is already looking at: measured on a live card, "Inscribed: 2025" and its
@@ -19,7 +19,9 @@
  * card issued another, and nothing in a type checker would catch the drift.
  */
 
-import { fetchExperience, fetchExperienceTreasures, fetchSiteFinds } from './experiences';
+import {
+  fetchExperience, fetchExperienceLocations, fetchExperienceTreasures, fetchSiteFinds, type Experience, type RegionExperienceLocation,
+} from './experiences';
 import { queryKeys } from './queryKeys';
 
 /** Five minutes, matching the card's own reads. */
@@ -51,6 +53,33 @@ export const siteFindsQuery = (id: number) => ({
   queryFn: () => fetchSiteFinds(id),
   staleTime: CARD_STALE_TIME_MS,
 });
+
+/**
+ * The object's own read of its places, for a card that lists them (#657): what
+ * the list writes beside each pin the region's batch draws, which the batch
+ * leaves out to stay light — the region path under a place outside the region,
+ * a curator's claims on a place, a part's own article. Asked about the region
+ * on screen, whose world view names the path; a tail's card reads its pins
+ * from the same answer (`useTailLocations`). Issued for a card
+ * `cardListsPlaces()` says lists places, off the loaded row.
+ */
+export const cardPlacesQuery = (id: number, regionId: number | null) => ({
+  queryKey: regionId === null ? queryKeys.experience.locations(id) : queryKeys.experience.locationsIn(id, regionId),
+  queryFn: () => fetchExperienceLocations(id, regionId ?? undefined),
+  staleTime: CARD_STALE_TIME_MS,
+});
+
+/**
+ * Whether a card lists its places: a place shown at more than one pin, and a
+ * whole even where it shows one, since its places are what a traveller ticks
+ * it by (#2120). Counted over the pins in hand, else the row's own count, so
+ * the readiness gate and the card answer alike.
+ */
+export function cardListsPlaces(
+  experience: Pick<Experience, 'location_count' | 'has_parts'>, locations: readonly RegionExperienceLocation[] | undefined,
+): boolean {
+  return (locations?.length ?? experience.location_count ?? 0) > 1 || experience.has_parts;
+}
 
 // There is deliberately no prefetch here. Warming these on hover was tried and
 // removed: both routes sit under `publicReadLimiter`, and so do the reads that
