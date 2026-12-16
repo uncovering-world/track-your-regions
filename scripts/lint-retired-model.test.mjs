@@ -7,19 +7,19 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import {
-  DROP_STEP, LEDGER_PATH, NOT_READ, READ, entryPattern, judge, ledgerFaults, lintRetiredModel, mentionsIn,
+  LEDGER_PATH, NOT_READ, READ, entryPattern, judge, ledgerFaults, lintRetiredModel, mentionsIn,
 } from './lint-retired-model.mjs';
 
 /**
  * The retired-model gate's own rule, held here as fixtures: what a mention of
- * an entry is, what is not one, how a mention is judged by its entry's state,
- * and what a well-formed ledger holds. Whether the tree names a retired entry
+ * an entry is, what is not one, how a mention is judged, and what a
+ * well-formed ledger holds. Whether the tree names a retired entry
  * is the gate's to answer on every run; this spec holds the ruler.
  */
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const ledger = JSON.parse(readFileSync(root + '/' + LEDGER_PATH, 'utf8'));
 
-const entry = (overrides) => ({ id: 'x', what: 'x', slice: 'pre-S1', issue: 2584, state: 'retired', ...overrides });
+const entry = (overrides) => ({ id: 'x', what: 'x', issue: 2584, ...overrides });
 const compiled = (entries) => entries.map((e) => ({ entry: e, pattern: entryPattern(e) }));
 const mentionsOf = (path, text, entries) => mentionsIn(text, compiled(entries)).map((m) => ({ path, ...m }));
 
@@ -43,7 +43,7 @@ describe('a mention of an entry', () => {
     expect(hits("WHERE el.existence <> 'lost'")).toContain('point-existence');
     expect(hits("{ membership: 'present', existence: 'extant', flagged: true }")).toContain('point-existence');
     expect(hits("import type { Existence } from '@tyr/shared/lifecycle';")).toContain('point-existence');
-    // A place's existence, retired before the area slices (#2584).
+    // A place's existence (#2584).
     expect(hits('ALTER TABLE experiences ADD COLUMN existence; SELECT experiences.existence')).toContain('place-existence');
     expect(hits("-- recount when a place's existence changes")).toContain('place-existence');
     // A retired column added back on its own table, with no qualified name on the line.
@@ -53,8 +53,14 @@ describe('a mention of an entry', () => {
     // A column declared on a line of its own inside a CREATE TABLE, whichever type it is given.
     expect(hits('    existence TEXT NOT NULL,')).toContain('point-existence');
     expect(hits('    existence varchar(16),')).toContain('point-existence');
-    // A point's state verdict stays the pending entry's until its slice.
+    // A point's state verdict is found by the point's entries, not the place's.
     expect(hits('ALTER TABLE experience_locations ADD COLUMN state_note TEXT;')).not.toContain('place-state-verdict');
+    // A region's metadata, read or added back, and not a place's.
+    expect(hits('SELECT r.metadata FROM regions r')).toContain('region-metadata');
+    expect(hits('ALTER TABLE regions ADD COLUMN metadata JSONB;')).toContain('region-metadata');
+    expect(hits("pool.query<Pick<RegionsRow, 'id' | 'metadata'>>(")).toContain('region-metadata');
+    expect(hits("SELECT e.metadata->'imageCredit' FROM experiences e")).not.toContain('region-metadata');
+    expect(hits('CREATE OR REPLACE TRIGGER trigger_region_metadata BEFORE INSERT ON regions')).not.toContain('region-metadata');
     // The same word in what the model keeps: a page that exists on Wikivoyage,
     // a handler's check that a row exists, Wikidata's end of existence, and
     // the gone places an issue once asked a virtual kind for.
@@ -83,23 +89,12 @@ describe('a mention of an entry', () => {
 
 describe('a judgement', () => {
   const retired = entry({ id: 'place-existence', names: ['experiences.existence'] });
-  const pending = entry({ id: 'point-tables', names: ['experience_locations'], slice: 'S5', issue: 2652, state: 'pending' });
 
   it('fails a retired entry named in living code', () => {
     const mentions = mentionsOf('backend/src/a.ts', "pool.query('SELECT experiences.existence FROM experiences')", [retired]);
-    const { failures, debt } = judge(mentions, { entries: [retired], allow: [] });
+    const { failures } = judge(mentions, { entries: [retired], allow: [] });
     expect(failures).toHaveLength(1);
     expect(failures[0]).toMatchObject({ path: 'backend/src/a.ts', line: 1, entry: { id: 'place-existence' } });
-    expect(debt.size).toBe(0);
-  });
-
-  it('counts a pending entry as its slice’s debt, and fails nothing for it', () => {
-    const text = 'SELECT 1 FROM experience_locations\nJOIN experience_locations el ON true';
-    const mentions = [...mentionsOf('backend/src/a.ts', text, [pending]), ...mentionsOf('docs/tech/b.md', 'experience_locations', [pending])];
-    const { failures, debt } = judge(mentions, { entries: [pending], allow: [] });
-    expect(failures).toEqual([]);
-    expect(debt.get('point-tables').mentions).toBe(3);
-    expect(debt.get('point-tables').files.size).toBe(2);
   });
 
   it('lets an allow line cover the line it names, and fails one that covers nothing', () => {
@@ -112,32 +107,11 @@ describe('a judgement', () => {
     expect(result.stale).toEqual([expect.objectContaining({ path: 'frontend/src/gone.ts' })]);
   });
 
-  it("counts a schema file's drop of a retired name as owed to the end of the move, and the same line elsewhere as a failure", () => {
-    const line = 'DROP FUNCTION IF EXISTS place_stands(INTEGER);';
+  it("fails a schema file's drop of a retired name, as any other mention", () => {
     const stands = entry({ id: 'standing', names: ['place_stands'] });
-    expect(DROP_STEP.test(line)).toBe(true);
-    const inSchema = judge(mentionsOf('db/init/01-schema.sql', line, [stands]), { entries: [stands] });
-    expect(inSchema.failures).toEqual([]);
-    expect(inSchema.dropSteps).toHaveLength(1);
-    const inCode = judge(mentionsOf('backend/src/a.ts', line, [stands]), { entries: [stands] });
-    expect(inCode.failures).toHaveLength(1);
-  });
-
-  it('fails a retired name beside an unrelated drop on the same schema line', () => {
-    const visits = entry({ id: 'point-visits-table', names: ['user_visited_locations'] });
-    const line = 'DROP TABLE IF EXISTS scratch; CREATE TABLE user_visited_locations (id INTEGER);';
-    const result = judge(mentionsOf('db/init/01-schema.sql', line, [visits]), { entries: [visits] });
-    expect(result.dropSteps).toEqual([]);
-    expect(result.failures).toHaveLength(1);
-  });
-
-  it('fails a retired column an ALTER TABLE adds after an unrelated drop, and counts a list of dropped names as one drop', () => {
-    const existence = entry({ id: 'place-existence', names: ['experiences.existence'], pattern: ledger.entries.find((e) => e.id === 'place-existence').pattern });
-    const added = 'ALTER TABLE experiences DROP COLUMN IF EXISTS scratch, ADD COLUMN existence VARCHAR(16);';
-    expect(judge(mentionsOf('db/init/01-schema.sql', added, [existence]), { entries: [existence] }).failures).toHaveLength(1);
-    const visits = entry({ id: 'point-visits-table', names: ['user_visited_locations'] });
-    const listed = 'DROP TABLE IF EXISTS scratch, user_visited_locations;';
-    expect(judge(mentionsOf('db/init/01-schema.sql', listed, [visits]), { entries: [visits] }).dropSteps).toHaveLength(1);
+    const line = 'DROP FUNCTION IF EXISTS place_stands(INTEGER);';
+    const inSchema = judge(mentionsOf('db/init/08-ground.sql', line, [stands]), { entries: [stands] });
+    expect(inSchema.failures).toMatchObject([{ path: 'db/init/08-ground.sql', line: 1, entry: { id: 'standing' } }]);
   });
 });
 
@@ -168,38 +142,26 @@ describe('the ledger', () => {
     expect(ledgerFaults(ledger)).toEqual([]);
   });
 
-  it('refuses an entry with no state, no slice or a pattern that does not compile, and an allow line with no reason', () => {
+  it('refuses an entry with no issue, a field it does not hold or a pattern that does not compile, and an allow line with no reason', () => {
     const faults = ledgerFaults({
       entries: [
-        { id: 'a', what: 'a', names: ['a'], slice: 'S1', issue: 1, state: 'gone' },
-        { id: 'b', what: 'b', pattern: '(', issue: null, state: 'pending' },
+        { id: 'a', what: 'a', names: ['a'], issue: 1, state: 'pending' },
+        { id: 'b', what: 'b', pattern: '(', issue: null },
       ],
       allow: [{ entry: 'c', path: 'x.ts' }],
     });
     expect(faults).toEqual(expect.arrayContaining([
-      expect.stringMatching(/entry a: state is gone/),
-      expect.stringMatching(/entry b: no slice/),
+      expect.stringMatching(/entry a: state is not a field of an entry/),
+      expect.stringMatching(/entry b: issue is not a number/),
       expect.stringMatching(/entry b: Invalid regular expression/),
       expect.stringMatching(/allow x\.ts \(c\): names no entry/),
       expect.stringMatching(/allow x\.ts \(c\): gives no reason/),
     ]));
   });
 
-  it('holds as retired what has merged: the dates in slots, standing at write time, a place’s existence and state verdict, the membership’s facts, the point tables and the visit tables', () => {
-    const states = Object.fromEntries(ledger.entries.map((e) => [e.id, e.state]));
-    for (const id of [
-      'dates-in-slots', 'standing-from-open-period', 'place-existence', 'place-state-verdict', 'membership-facts',
-      'point-tables', 'point-existence', 'point-state-verdict', 'point-functions', 'place-source-id',
-      'visit-tables', 'held-at-on',
-    ]) {
-      expect(states[id], id).toBe('retired');
-    }
-  });
-
   it('fails a source\'s country read in living code, and lets the country a place\'s leaves are read as pass (ADR-0252)', () => {
     const sourceCountries = ledger.entries.find((e) => e.id === 'source-countries');
     const borderCountries = ledger.entries.find((e) => e.id === 'border-countries');
-    expect([sourceCountries.state, borderCountries.state]).toEqual(['retired', 'retired']);
     const entries = [sourceCountries, borderCountries];
     const named = mentionsOf('backend/src/a.ts', 'SELECT m.reported_countries FROM source_records m', entries);
     expect(judge(named, { entries, allow: [] }).failures).toMatchObject([{ entry: { id: 'source-countries' } }]);

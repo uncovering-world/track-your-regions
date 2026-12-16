@@ -1167,35 +1167,29 @@ with it. The smoke is not ported: a slice ports its cases as tests (ADR-0226 dec
 
 ## The retired model
 
-**Temporary — transition regime, removed by #2646.** The catalogue moves onto its target model
-(ADR-0226) area by area, in the slices S1 to S6 of `docs/tech/model-transition.md` (#2648 to
-#2653), and each slice deletes what it replaces: the table or column, the code path, the helper,
-the comment and the sentence of a doc. `lint:retired` makes that a gate from the first slice on,
-rather than a check at the end of the move (#2131).
+A change that retires a table, a column, a function or a term deletes every use of it: the code
+path, the helper, the comment and the sentence of a doc. Review alone misses a leftover, and a
+later change can bring the name back. `lint:retired` holds the tree to the deletion (#2131,
+ADR-0226).
 
-**The ledger** is `scripts/retired-model.json`. Each entry names one thing the model retires —
-a table, a column, a trigger, a function, a constant, a type, an API field or a term — with what
-replaces it in the reference model (`what`), the area slice and the issue that retire it, and its
-`state`:
-
-- **`retired`**: the slice has merged. Any mention outside the entry's allow lines fails the gate.
-- **`pending`**: the slice is still to come. Its mentions are the slice's debt, printed as a count
-  per entry, and never fail.
+**The ledger** is `scripts/retired-model.json`. Each entry names one thing the catalogue has
+retired — a table, a column, a trigger, a function, a constant, a type, an API field or a term —
+with what was retired and what holds it now (`what`) and the issue that retired it (`issue`). Any
+mention of an entry outside its allow lines fails the gate. The pull request that retires a name
+the catalogue must not take back adds its entry.
 
 An entry finds a mention by `names`, each matched as a whole identifier (`kind_id` is not
 found in `kind_ids`), and, where a name alone cannot say it, by `pattern`, a regular
 expression tested line by line. A pattern is written
 for the use it retires and nothing else: a point's `existence` is found as a column, a value or a
-type, never as the word in "the existence check" or Wikivoyage's `pageExistence`. A `floor`
-entry's name is shared with something the model keeps (`is_iconic` stays on works), so its
-count is a floor. The model is a
-reference map rather than a schema adopted whole (ADR-0226), so an entry is what a slice deletes:
-a slice that keeps a name in a new form narrows its entry to the use it retires.
-
-**A slice flips its entries to `retired` in the pull request that retires them**, after it has
-made each pattern find every use it retires: a retired entry whose pattern finds nothing passes
-whatever the tree holds. The slice that finds a name the ledger lacks adds it, and so does the
-review that finds one.
+type, never as the word in "the existence check" or Wikivoyage's `pageExistence`, and a region's
+`metadata` is found in an aliased read of a region's row, an `ALTER TABLE regions`
+that names it and a `RegionsRow` pick, never where a place's is read. A column declared inside a
+`CREATE TABLE` is a bare `metadata` line the pattern cannot tell from another table's, so review
+holds that one. An
+entry whose pattern finds nothing passes whatever the tree holds, so a new entry's pattern is
+checked against the uses it retires, and the spec (`scripts/lint-retired-model.test.mjs`) holds
+the patterns it names to the lines they must and must not find.
 
 **What it reads**: every tracked file under `db/init/`, `backend/`, `frontend/`, `packages/`
 and `scripts/`, the source, its specs, the lint rules and the generated files alike, and the living
@@ -1203,24 +1197,18 @@ docs: `docs/tech/`, `docs/vision/`, `docs/security/SECURITY.md`, `docs/README.md
 `CLAUDE.md` and `.claude/skills/` (`READ` in `scripts/lint-retired-model.mjs`). It leaves out the
 point-in-time records — `docs/decisions/`, `docs/research/`, `db/migrations/` and the audit
 reports — which name what they decided, measured or did to a database, and its own ledger, script
-and spec (`NOT_READ`).
+and spec (`NOT_READ`). A schema file of `db/init/` is read like the rest: a database at the
+baseline holds no retired object, so the schema needs no `DROP … IF EXISTS` for one, and a
+migration that drops one is not read (`db/migrations/README.md` § The baseline).
 
 **A deliberate mention** is an `allow` line of the ledger: the entry, the path, the text of the
-line (or none, for a whole file, as for the spec that builds the table a migration drops) and
-`why`. An allow line that matches nothing fails the gate, so none outlives what it allowed. A
-retired name inside a `DROP … IF EXISTS` statement of the schema file is the step that retires it
-on a database the file is re-applied to (an unrelated drop on the same line covers nothing else on
-it): it is counted as owed to the end of the move, when a
-database is built from the schema file alone (#2129), and is not a failure.
+line (or none, for a whole file, as for the spec that holds a dropped column out of the schema)
+and `why`. An allow line that matches nothing fails the gate, so none outlives what it allowed.
 
-**What it does not prove** is that the schema a fresh build makes is the schema the migrations
-make. That is the check at the end of the move (#2129, ADR-0225 decision 3): a database built from
-`db/init/01-schema.sql` alone and the migrated development database give the same schema dump.
-`db:migrate-on-rows` already holds a migrated fixture, with `db/init/` re-applied, to a fresh
-build on every migration a change adds, and prints what differed before the re-application
-(§ A migration on rows). That difference fails nothing, since a migration may rely on the schema
-file being re-applied after it (`db/migrations/README.md`); the migrations alone are held to a
-fresh build at the end of the move.
+**What it does not prove** is that the schema a database is migrated to is the schema a fresh
+build makes. `db:migrate-on-rows` holds that for every migration a change adds: it applies the
+file to a fixture that holds rows, re-applies `db/init/`, and compares the result with a fresh
+build (§ A migration on rows).
 
 ## The live questions
 

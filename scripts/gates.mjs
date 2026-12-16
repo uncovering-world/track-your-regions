@@ -398,9 +398,8 @@ export const GATES = [
   // root install CI's check job runs unconditionally — so a prose-only change
   // still installs no package.
   { id: 'lint:pointers', tier: 'check', inputs: ['prose'], command: ['node', 'scripts/lint-line-pointers.mjs'], job: 'check', setup: 'docs' },
-  // A name the catalogue model has retired, refused wherever living text holds
-  // it once its slice has merged (#2131, ADR-0226); a pending one is printed as
-  // its slice's debt. The ledger is scripts/retired-model.json. Its inputs are
+  // A name the catalogue has retired, refused wherever living text holds it
+  // (#2131, ADR-0226). The ledger is scripts/retired-model.json. Its inputs are
   // what it reads: the source, the fresh schema (db/init, in `schema`; no
   // migration), the scripts and the living docs. `docs` setup, as the pointer
   // pass's: the runtime and nothing installed.
