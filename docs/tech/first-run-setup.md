@@ -221,9 +221,8 @@ that is gone only under a guard), and `--status` reads the record while it does.
 **The curation gate.** A build in a database of its own has no curator to
 answer what a gated source holds. With `BUILD_GATE=off`, the default, the
 `syncs` stage clears each gated source's gate before the runs and sets it back
-after them, even when a run fails, and its record names the sources. This is
-the keeper's practice for a refill (`docs/tech/model-transition.md` § The
-keeper's refill). A build stopped inside that stage leaves the gates cleared
+after them, even when a run fails, and its record names the sources. A build
+stopped inside that stage leaves the gates cleared
 until the stage runs again, `--from` included, which sets back the ones the
 record names. A deployment sets `BUILD_GATE=keep`, and its gates
 stay as configured.

@@ -5,7 +5,7 @@
 -- curator's claims on a row are a list of words from a closed list; what a run proposed is one row
 -- per run and object with one row per field, each with what it was read from; a curator's answer
 -- to a held field is keyed by the record or the work it is about. The changeset and the answers are
--- created empty and filled by the runs and the curators (docs/tech/model-transition.md rule 3).
+-- created empty and filled by the runs and the curators.
 
 -- What an act was about and how it came about. record_id is the membership (a place's record in a
 -- kind) the act answered, kept while the record lives; kind_id is that kind, kept after a merge or

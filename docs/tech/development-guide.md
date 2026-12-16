@@ -231,7 +231,7 @@ services/
 ## Database Migrations
 
 The schema is the files of `db/init/`: `01-schema.sql` is the legacy schema,
-which shrinks area by area, and each new area goes into a domain file beside it,
+and each new area goes into a domain file beside it,
 gated by the SQL gates (§ SQL in the database, ADR-0227). A fresh database gets every file of
 `db/init/` automatically, in name order; `01-schema.sql` is re-applied by hand
 as it changes, and `npm run db:migrate` re-applies the domain files after the
@@ -341,8 +341,8 @@ a database behind it.
 
 ### SQL in the database
 
-The area slices of the catalogue's target model write their schema as domain files in `db/init/`,
-numbered after `01-schema.sql` (`10-world-heritage.sql`), each idempotent (ADR-0227). The SQL gates
+Beside `01-schema.sql`, the schema is written as domain files in `db/init/`, one area or concern
+each, numbered after it (`10-world-heritage.sql`), each idempotent (ADR-0227). The SQL gates
 measure and list what those files and every migration on disk create. None is aimed at
 `01-schema.sql`: `sql:db` loads it only as the base the domain files are built on, and its restore
 check follows a domain object into a legacy function it reaches, so a change to the legacy file can
@@ -867,7 +867,7 @@ What such a change supersedes is one of five kinds:
 
 **Coexistence is a dated exception, not a state.** When a guard cannot go yet — a consumer still reads the old copy, a route still bypasses the registry — the pull request links the follow-up issue that owns the removal and names the dependency that blocks it now. "Remove later" with no issue, or an issue with no stated dependency, does not qualify.
 
-**A model retired in slices is held by a ledger.** Temporary — transition regime, removed by #2646. When a decision retires a set of names across many slices, as the catalogue's move onto its target model does (ADR-0226, `docs/tech/model-transition.md`), the names are entries of `scripts/retired-model.json`, each with the slice that retires it, and `lint:retired` refuses a retired one wherever living text holds it: a slice flips its entries to retired in the pull request that deletes them, and a pending entry's remaining mentions are printed as that slice's debt (`docs/tech/gates.md` § The retired model).
+**A retired name is held by a ledger.** When a change retires a table, a column, a function or a term of the catalogue that must not come back, it adds an entry to `scripts/retired-model.json` in the pull request that deletes it, with the issue that retired it, and `lint:retired` refuses the name wherever living text holds it (`docs/tech/gates.md` § The retired model).
 
 **What is rejected.** An abstraction added beside independent representations that stay authoritative indefinitely is a new layer, not a home, and is not accepted as a migration: a shared module both sides *may* import while each keeps its own copy, a registry some routes join while the rest keep their hand-written middleware and the lint rule that polices them. A slice that deletes nothing has not moved the rule; it has added one more place that states it.
 

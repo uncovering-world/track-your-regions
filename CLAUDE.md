@@ -12,10 +12,6 @@ Judge every change — triage, design, review, data checks — from three chairs
 
 The first two are habits of any good repo; the third is this project's own: the data has real-world semantics, and technical correctness that misdescribes the world is still a bug.
 
-## The catalogue model transition
-
-**Temporary — transition regime, removed by #2646.** The catalogue is moving onto its target model (ADR-0226) area by area, in the slices S1 to S6 (#2648 to #2653). A slice of that move follows `docs/tech/model-transition.md`: one area per pull request with the old deleted in it, no data migration and no intermediate format, an area review in the pull request body, and the no-legacy ledger (`lint:retired`). A fix in an area not yet moved stays small: no new table, column, owner, format or trigger. The model is a reference map: a slice takes only what its area needs, with the model's cases, and may simplify. A session outside queue #2458 asks that queue's owner first.
-
 ## Commands
 
 ```bash
@@ -78,7 +74,7 @@ Express backend + React/MUI frontend + PostgreSQL/PostGIS + Martin vector tile s
 ### Database
 - **Name**: `track_regions` (NOT `track_your_regions`)
 - **Container**: `tyr-ng-db` — access via `docker exec -i tyr-ng-db psql -U postgres -d track_regions`
-- **Schema**: `db/init/01-schema.sql` — the legacy schema: tables, triggers, auth, Martin tile functions and the SRID 3857 columns. It shrinks area by area as the catalogue model's slices move an area into a domain file beside it in `db/init/` (ADR-0227). Every loader applies the domain files after it, `npm run db:migrate` re-applies them after the pending migrations, and the SQL gates check them (`docs/tech/gates.md` § The SQL gates). One-shot changes for databases that already hold data live in `db/migrations/`, applied by `npm run db:migrate` and recorded in `schema_migrations`, so a database says which of them it has seen rather than it being remembered (ADR-0041). A migration is named `NNN-slug.sql` and declares its own transaction — nothing is wrapped around it. See `db/migrations/README.md`
+- **Schema**: `db/init/01-schema.sql` — the legacy schema: tables, triggers, auth, Martin tile functions and the SRID 3857 columns. Beside it in `db/init/` are the domain files, one area or concern each, and a new area's schema goes into a domain file of its own rather than into `01-schema.sql` (ADR-0227). Every loader applies the domain files after it, `npm run db:migrate` re-applies them after the pending migrations, and the SQL gates check them (`docs/tech/gates.md` § The SQL gates). One-shot changes for databases that already hold data live in `db/migrations/`, applied by `npm run db:migrate` and recorded in `schema_migrations`, so a database says which of them it has seen rather than it being remembered (ADR-0041). A migration is named `NNN-slug.sql` and declares its own transaction — nothing is wrapped around it. See `db/migrations/README.md`
 - **Extensions**: PostGIS, pg_trgm, unaccent
 
 ### Domain Model

@@ -2,7 +2,7 @@
 -- closed or was held, each source's view of them and the periods each membership is listed, with
 -- the columns derived from them that say whether a place and each of its memberships stand today,
 -- whether they are gone and whether they are listed. The tables are created empty and filled by
--- the runs (docs/tech/model-transition.md rule 3).
+-- the runs.
 --
 -- A period says that something was so from one date until another. Each end is a date, or is not
 -- known (a NULL year). A date is not a Postgres date, which stops at 4713 BC while Göbekli Tepe

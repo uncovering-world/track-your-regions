@@ -7,7 +7,7 @@
 -- about a component, asked of its record of World Heritage components (a part's in its site, or a
 -- site's of its own list line): which Wikidata item it is, and where a line the list placed only
 -- roughly really stands, with Jev's judgements of both (the last five tables of this file). The
--- tables are created empty and filled by the runs (docs/tech/model-transition.md rule 3).
+-- tables are created empty and filled by the runs.
 
 -- What UNESCO's list says of an inscription: one row per World Heritage membership. Writer:
 -- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts) and for a curator's
