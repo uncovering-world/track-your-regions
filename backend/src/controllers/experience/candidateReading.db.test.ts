@@ -30,7 +30,7 @@ import { askJevChoices } from '../../services/jev/jevClient.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
 import { suggestComponentItems } from './componentItemSuggestionController.js';
-import { recordComponentItemSuggestions } from './componentItemSuggestions.js';
+import { askedSql, recordComponentItemSuggestions } from './componentItemSuggestions.js';
 import { suggestPointHints } from './pointHintSuggestionController.js';
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
@@ -162,8 +162,12 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
     try {
       await client.query('BEGIN');
       const locked = await lockExperience(client, SITE);
+      const asked = (await client.query<{ asked: unknown }>(
+        `SELECT ${askedSql('p')} AS asked FROM experience_component_item_proposals p WHERE p.record_id = $1 AND p.wikidata_item = $2`,
+        [recordId, ITEM],
+      )).rows[0].asked;
       await recordComponentItemSuggestions(client, locked!.lock, 'jev-1.13.0', [
-        { recordId, item: ITEM, judgement: 'same', confidence: 0.82, probabilities: {}, inputTokens: 300 },
+        { recordId, item: ITEM, judgement: 'same', confidence: 0.82, probabilities: {}, inputTokens: 300, asked },
       ]);
       await client.query('COMMIT');
     } finally {
@@ -182,5 +186,32 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
       [partId, ITEM_AT.lon, ITEM_AT.lat],
     );
     expect((await usageOf('pointHints')).compared).toBe(before.compared);
+  });
+
+  it('still compares an answer with the reading the card showed beside it after the component is renamed', async () => {
+    const before = await usageOf('componentItems');
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'same', confidence: 0.82 } }));
+    await askItems();
+    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ recordId, item: ITEM, answer: 'accepted' }], new Map());
+
+    // The list renames the component after the answer: the question it was
+    // given beside is no longer the one the candidate would be asked now.
+    await pool.query("UPDATE experiences SET name = name || ' - castle' WHERE id = $1", [partId]);
+
+    const after = await usageOf('componentItems');
+    expect({ calls: after.calls - before.calls, compared: after.compared - before.compared, agreed: after.agreed - before.agreed })
+      .toEqual({ calls: 1, compared: 1, agreed: 1 });
+  });
+
+  it("does not show the Where card's reading for the component-items question once the component is renamed", async () => {
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.38 } }));
+    await askHints();
+    await pool.query("UPDATE experiences SET name = name || ' - castle' WHERE id = $1", [partId]);
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'other', confidence: 0.7 } }));
+
+    const items = await askItems();
+
+    expect(mockedAsk).toHaveBeenCalledTimes(2);
+    expect(items.suggestions).toEqual([{ recordId, item: ITEM, judgement: 'other', confidence: 0.7 }]);
   });
 });

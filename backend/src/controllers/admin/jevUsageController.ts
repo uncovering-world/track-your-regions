@@ -50,7 +50,6 @@ import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../services/jev/jevSpend.js';
-import { askedSql } from '../experience/componentItemSuggestions.js';
 import { HINT_TAKEN_M } from '../experience/pointHintSuggestions.js';
 import { claimedSql } from '../../db/claims.js';
 
@@ -95,9 +94,14 @@ export async function getJevUsage(): Promise<JevUsage> {
       FROM experience_component_item_proposals p
       JOIN LATERAL (
         SELECT r.judgement FROM (
+          -- The newest judgement of the pair asked before the answer, else the
+          -- newest hint reading: what the card most likely showed. Not the one
+          -- the candidate's question would match now (askedSql), which a
+          -- renamed component or a new wording of the question no longer finds
+          -- for an answered candidate, since an answered one is never asked again.
           (SELECT s.judgement, 1 AS rank
              FROM experience_component_item_suggestions s
-            WHERE s.record_id = p.record_id AND s.wikidata_item = p.wikidata_item AND s.asked = ${askedSql('p')}
+            WHERE s.record_id = p.record_id AND s.wikidata_item = p.wikidata_item AND s.asked_at <= p.answered_at
             ORDER BY s.asked_at DESC, s.id DESC LIMIT 1)
           UNION ALL
           -- Where the card had none of its own, it showed the *Where is it?*

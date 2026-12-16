@@ -30,7 +30,7 @@ import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../service
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
 import { candidateReadingSql } from './candidateReading.js';
-import { recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
+import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
@@ -49,6 +49,8 @@ interface CandidateRow {
   itemLat: number | null;
   itemLon: number | null;
   stored: { judgement: Judgement | null; confidence: number } | null;
+  /** The question's key as the candidate stands when its question is built (`askedSql`). */
+  asked: unknown;
 }
 
 /** The two things Jev can say of a candidate, as the options it reads. */
@@ -86,7 +88,11 @@ const BASIS_WORDS: Record<CandidateRow['basis'], string> = {
 
 const at = (lat: number | null, lon: number | null): string => (lat == null || lon == null ? 'no coordinate' : `${lat}, ${lon}`);
 
-/** The question for one candidate: the component and the item as data, and what to decide. */
+/**
+ * The question for one candidate: the component and the item as data, and what to decide.
+ * Its inputs are what an answer is kept for (`askedSql`); a change of its words or of
+ * what it is told moves `COMPONENT_ITEM_QUESTION_VERSION`.
+ */
 export function questionFor(candidate: CandidateRow): JevChoiceAsked {
   const distance = candidate.distanceM < 0 ? 'states no coordinate' : `stands ${candidate.distanceM} m from the point`;
   return {
@@ -110,7 +116,7 @@ async function openCandidates(
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
-                      'stored', ${candidateReadingSql('p')}) ORDER BY p.id)
+                      'stored', ${candidateReadingSql('p')}, 'asked', ${askedSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
                JOIN experience_component_item_proposals p ON p.record_id = rec.id
@@ -180,10 +186,10 @@ async function judge(
     const judged = candidates.map((c, i): ComponentItemSuggestion => {
       const answer = answers[questionKey(c)];
       return !answer || 'refused' in answer
-        ? { recordId: c.recordId, item: c.item, judgement: null, confidence: 0, probabilities: {}, inputTokens: shares[i] }
+        ? { recordId: c.recordId, item: c.item, judgement: null, confidence: 0, probabilities: {}, inputTokens: shares[i], asked: c.asked }
         : {
           recordId: c.recordId, item: c.item, judgement: answer.choice as Judgement, confidence: answer.confidence,
-          probabilities: answer.probabilities, inputTokens: shares[i],
+          probabilities: answer.probabilities, inputTokens: shares[i], asked: c.asked,
         };
     });
     await store(experienceId, model, judged);

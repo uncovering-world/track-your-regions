@@ -32,7 +32,7 @@ import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
 import { hintReadingShownSql } from './candidateReading.js';
 import {
-  recordPointHintSuggestions, type HintJudgement, type HintSource, type PointHintSuggestion,
+  recordPointHintSuggestions, type HintJudgement, type HintSource, type PointHintSuggestion, hintAskedSql,
 } from './pointHintSuggestions.js';
 import { approximatePointAskedSql } from './reviewQueuePredicates.js';
 import { HINTS } from './reviewQueueApproximatePoints.js';
@@ -53,6 +53,8 @@ interface HintRow {
   hintLat: number;
   hintLon: number;
   stored: { judgement: HintJudgement | null; confidence: number } | null;
+  /** The question's key as the hint stands when its question is built (`hintAskedSql`). */
+  asked: unknown;
 }
 
 /** The two things Jev can say of a hint, as the options it reads. */
@@ -90,7 +92,11 @@ function tagWords(tags: HintRow['tags']): string {
   return said.length > 0 ? ` Its OpenStreetMap tags: ${said.join(', ')}.` : '';
 }
 
-/** The question for one hint: the component and the hint as data, and what to decide. */
+/**
+ * The question for one hint: the component and the hint as data, and what to decide.
+ * Its inputs are what an answer is kept for (`hintAskedSql`); a change of its words or of
+ * what it is told moves `POINT_HINT_QUESTION_VERSION`.
+ */
 export function questionFor(hint: HintRow): JevChoiceAsked {
   return {
     instructions: `The component "${hint.pointName ?? 'unnamed'}" (reference ${hint.pointRef ?? 'none'}) of this World `
@@ -110,7 +116,8 @@ async function openHints(experienceId: number): Promise<{ name: string; countrie
                       'lat', round(ST_Y(pl.location)::numeric, 5), 'lon', round(ST_X(pl.location)::numeric, 5),
                       'source', h.source, 'ref', h.ref, 'label', h.label, 'metres', h.metres, 'tags', h.tags,
                       'hintLat', round(ST_Y(h.at)::numeric, 5), 'hintLon', round(ST_X(h.at)::numeric, 5),
-                      'stored', ${hintReadingShownSql('rec', 'h')}) ORDER BY rec.id, h.source, h.ref)
+                      'stored', ${hintReadingShownSql('rec', 'h')}, 'asked', ${hintAskedSql('rec', 'h')})
+                    ORDER BY rec.id, h.source, h.ref)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
               CROSS JOIN LATERAL (${HINTS}) h
@@ -176,7 +183,7 @@ async function judge(
     const shares = sharedOut(inputTokens, hints.length);
     const judged = hints.map((hint, i): PointHintSuggestion => {
       const answer = answers[`h${i}`];
-      const key = { recordId: hint.recordId, source: hint.source, ref: hint.ref, inputTokens: shares[i] };
+      const key = { recordId: hint.recordId, source: hint.source, ref: hint.ref, inputTokens: shares[i], asked: hint.asked };
       return !answer || 'refused' in answer
         ? { ...key, judgement: null, confidence: 0, probabilities: {} }
         : { ...key, judgement: answer.choice as HintJudgement, confidence: answer.confidence, probabilities: answer.probabilities };

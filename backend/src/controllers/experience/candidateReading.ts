@@ -37,7 +37,7 @@ function itemReadingSql(p: string): string {
 function hintReadingSql(rec: string, h: string): string {
   return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
              FROM experience_point_hint_suggestions g
-            WHERE g.record_id = ${rec}.id AND g.source = ${h}.source AND g.ref = ${h}.ref AND g.asked = ${hintAskedSql(h)}
+            WHERE g.record_id = ${rec}.id AND g.source = ${h}.source AND g.ref = ${h}.ref AND g.asked = ${hintAskedSql(rec, h)}
             ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;
 }
 
