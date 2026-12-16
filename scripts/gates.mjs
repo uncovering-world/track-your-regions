@@ -196,10 +196,10 @@ export const INPUTS = [
     // targetMigrations in scripts/sql-gate/targets.mjs reads every NNN-slug.sql; gates.test.mjs holds the two equal.
     paths: [/^db\/init\/(?!01-schema\.sql$)/, /^db\/migrations\/\d+-[^/]*\.sql$/],
     note:
-      'The schema the area slices write (#2654, ADR-0226): the domain files of db/init/ beside'
+      'The domain files (#2654, ADR-0226, ADR-0227): the files of db/init/ beside'
       + ' 01-schema.sql, the owner table beside them, and the migrations written against them, every'
       + ' one on disk, since the older ones are folded into the baseline (#2132). 01-schema.sql is'
-      + ' left out by name: it is what the slices delete, and holding it to the rules would need the'
+      + ' left out by name: it is the legacy schema, and holding it to the rules would need the'
       + ' allowlist the rules refuse.',
   },
   {
@@ -404,7 +404,7 @@ export const GATES = [
   // migration), the scripts and the living docs. `docs` setup, as the pointer
   // pass's: the runtime and nothing installed.
   { id: 'lint:retired', tier: 'check', inputs: ['backend', 'web', 'shared', 'schema', 'scripts', 'docs'], command: ['node', 'scripts/lint-retired-model.mjs'], job: 'check', setup: 'docs' },
-  // The SQL rules over the schema the area slices write (#2654, ADR-0226
+  // The SQL rules over the schema of the domain files (#2654, ADR-0226
   // decision 5), read from PostgreSQL's own parse trees: the complexity limits,
   // each function's class and no planner hint (sql:gate), and the owner table,
   // db/init/owners.json (sql:owners). `node` because libpg_query is installed

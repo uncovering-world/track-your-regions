@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The SQL gate (#2654, ADR-0226 decision 5): the rules the schema an area slice writes is held
+ * The SQL gate (#2654, ADR-0226 decision 5): the rules the schema of the domain files is held
  * to, read statically from PostgreSQL's own parse trees (libpg_query). docs/tech/development-guide.md
  * § SQL in the database states the rules; docs/tech/gates.md says what the gate reads.
  *
