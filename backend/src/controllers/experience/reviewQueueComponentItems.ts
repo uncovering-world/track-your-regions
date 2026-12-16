@@ -7,7 +7,9 @@
  * and where, how alike the names are, whether they are the same name at the
  * same spot (`exact`), the rule that found it (`basis`), and its national
  * register code with whether the code's group disagrees with the site's
- * (#1340), a disagreeing candidate below the ones that agree.
+ * (#1340), a disagreeing candidate below the ones that agree, and the other
+ * World Heritage sites Wikidata says the item is part of (#1944,
+ * `candidateOtherSitesSql`).
  *
  * Which candidates are asked is `openProposalSql` (`reviewQueuePredicates.ts`),
  * the one rule the keys phase and the answer (`componentItemController.ts`)
@@ -26,6 +28,7 @@ import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, recordsAnsweredUnderSql, rowKindJoinSql, siteMembershipSql } from '../../db/membership.js';
 import { pinNameSql, pinOfPartSql, pinReferenceSql, pinsShownSql } from '../../db/placePins.js';
 import { candidateHoldsSql } from '../../db/placeWholes.js';
+import { candidateOtherSitesSql } from '../../db/componentItemSites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { componentItemsOpenSql, openProposalSql } from './reviewQueuePredicates.js';
@@ -50,6 +53,7 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
            'registerCode', p.register_code,
            'registerDisagrees', p.register_disagrees,
            'holds', ${candidateHoldsSql('p.wikidata_item', 'rec')},
+           'otherSites', ${candidateOtherSitesSql('p.wikidata_item', 'rec')},
            'proposedAt', p.proposed_at)
          ORDER BY rec.listing_ordinal NULLS LAST, rec.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
        FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
