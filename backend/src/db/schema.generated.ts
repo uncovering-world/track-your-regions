@@ -2741,12 +2741,12 @@ export const CHECK_VALUES = {
     field: ["name", "subtitle", "imageUrl", "location", "wikipediaUrl"],
   },
   experience_visit_questions: {
-    answer: ["kept", "refused"],
-    reading: ["nothing", "not-a-place", "object"],
+    answer: ["kept", "refused", "gone", "stands"],
+    reading: ["gone", "nothing", "not-a-place", "object"],
     witnesses: ["guide", "photos", "formal", "map"],
   },
   experience_visit_suggestions: {
-    reading: ["visit", "part", "object", "nothing", "not-a-place", "other-kind"],
+    reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "other-kind"],
   },
   experiences: {
     curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers"],
