@@ -42,7 +42,7 @@ export type HintSource = CheckValue<'experience_point_hint_suggestions', 'source
  * A change of its words, its options or what it is told is a new question, so
  * it moves with them, and no answer to the old wording stands for the new one.
  */
-export const POINT_HINT_QUESTION_VERSION = 2;
+export const POINT_HINT_QUESTION_VERSION = 3;
 
 /**
  * Everything the question about the hint row `h` (`HINTS`) of the component

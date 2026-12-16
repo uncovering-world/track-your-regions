@@ -370,12 +370,14 @@ export const SitePoint = z.strictObject({
 export type SitePoint = z.infer<typeof SitePoint>;
 
 export const ApproximatePointHint = z.strictObject({
-  source: z.enum(['osm-ref', 'item', 'candidate', 'osm-name']).describe(
-    "Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the"
-    + " component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object"
-    + ' within 2 km named like it.',
+  source: z.enum(['osm-ref', 'party', 'item', 'candidate', 'osm-name']).describe(
+    "Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the row"
+    + " of the State Party's own table of the site's components matched to it, the component's own Wikidata item,"
+    + ' an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it.',
   ),
-  ref: z.string().describe('The Wikidata item (Q-number) or the OpenStreetMap object (N, W or R and its id).'),
+  ref: z.string().describe(
+    "The Wikidata item (Q-number), the OpenStreetMap object (N, W or R and its id), or the table row's own page.",
+  ),
   label: z.string().nullable().describe("The hint's name, where it has one."),
   latitude: z.number(),
   longitude: z.number(),

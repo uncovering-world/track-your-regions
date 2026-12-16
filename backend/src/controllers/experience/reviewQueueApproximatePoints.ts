@@ -52,7 +52,7 @@ export const HINTS = `
 const HINTS_OF_RECORD = `(SELECT COALESCE(jsonb_agg(jsonb_build_object(
            'source', h.source, 'ref', h.ref, 'label', h.label,
            'latitude', ST_Y(h.at), 'longitude', ST_X(h.at), 'metres', h.metres)
-         ORDER BY array_position(ARRAY['osm-ref', 'item', 'candidate', 'osm-name'], h.source), h.metres), '[]'::jsonb)
+         ORDER BY array_position(ARRAY['osm-ref', 'party', 'item', 'candidate', 'osm-name'], h.source), h.metres), '[]'::jsonb)
        FROM (${HINTS}) h)`;
 
 /** Every component the place answers for asked about (`hinted`) or listed (not), in the list's order, with its hints. */

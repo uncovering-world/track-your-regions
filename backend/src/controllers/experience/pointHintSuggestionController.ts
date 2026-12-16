@@ -72,6 +72,8 @@ const SOURCE_WORDS: Record<HintSource, string> = {
   candidate: 'a Wikidata item proposed for the component by its name and kind near the point',
   'osm-name': 'an OpenStreetMap object near the point named like the component; a name alone often matches a '
     + 'neighbouring place of the same kind',
+  party: 'the point the State Party gives this component in its own published table of the site\'s components, '
+    + 'matched to it by name and by the order of the table; strong evidence where the row\'s name is the component\'s',
 };
 
 const REASON_WORDS: Record<HintRow['reason'], string> = {

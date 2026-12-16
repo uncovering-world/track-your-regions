@@ -5,7 +5,7 @@
  * in its site, or a site's of its own line) and kept in
  * `experience_point_hints`, since the card reads no workbench table (ADR-0124).
  *
- * Three sources, each read locally; the one live answer, a curator's
+ * Four sources, three of them read locally; the one live answer, a curator's
  * question from the card, is read as it was kept:
  * - `item`, the coordinate of the component's own Wikidata item, the record's,
  *   from the subset's claims;
@@ -18,7 +18,10 @@
  *   the place named like it, the place it is named after never among them
  *   (`namedAfterSql`), and the namesakes a curator asked the full
  *   OpenStreetMap for from the card (`pointNamesakes.ts`, #2243), which the
- *   layer does not keep.
+ *   layer does not keep;
+ * - `party`, the row of the State Party's own table of the site's components
+ *   matched to the component (`componentTables/`, #3110), read by the pass
+ *   that calls this one.
  *
  * A hint within `COPIED_COORDINATE_M` of the place's coordinate is that
  * coordinate copied, not a measurement, and is left out. The finder's own
@@ -32,6 +35,7 @@ import { recordRoughSql } from '../../db/placePins.js';
 import { componentRecordAskedSql } from '../../db/readerPredicates.js';
 import { COPIED_COORDINATE_M } from './componentItemMatching.js';
 import { VENUE_AMENITIES } from '../dumps/osm/layerSelection.js';
+import type { TableHints } from './componentTables/matchRows.js';
 
 /** How far an OpenStreetMap object named like the component may stand to be offered: a whole minute's cell. */
 export const OSM_NAME_RADIUS_M = 2000;
@@ -74,11 +78,12 @@ export function roughRecordOpenSql(rec: string, place: string): string {
 /**
  * Every hint for the record `rec` of the place `pl`, before its distance is
  * worked out: its item's coordinate, the layer's object carrying its
- * reference, the layer's namesakes of the place near it, and the namesakes a
+ * reference, the layer's namesakes of the place near it, the namesakes a
  * curator asked the full OpenStreetMap for, while the place keeps the name
- * and coordinate it was asked with.
+ * and coordinate it was asked with, and the rows of the State Parties' tables
+ * matched to it, bound as `jsonb` at `tables`.
  */
-const HINTS = `
+const hintsSql = (tables: string) => `
   SELECT 'item' AS source, rec.wikidata_items[1] AS ref, NULL::text AS label,
          ST_SetSRID(ST_MakePoint((c.value->>'longitude')::float8, (c.value->>'latitude')::float8), 4326) AS at,
          NULL::jsonb AS tags
@@ -118,7 +123,11 @@ const HINTS = `
   SELECT 'osm-name', o->>'ref', o->>'label',
          ST_SetSRID(ST_MakePoint((o->>'longitude')::float8, (o->>'latitude')::float8), 4326), o->'tags'
     FROM experience_point_name_asks a, jsonb_array_elements(a.objects) o
-   WHERE a.record_id = rec.id AND ${namesAskedSql('a', 'pl')}`;
+   WHERE a.record_id = rec.id AND ${namesAskedSql('a', 'pl')}
+  UNION ALL
+  SELECT 'party', t.ref, t.label, ST_SetSRID(ST_MakePoint(t.longitude, t.latitude), 4326), NULL::jsonb
+    FROM jsonb_to_recordset(${tables}) AS t("recordId" integer, ref text, label text, latitude float8, longitude float8)
+   WHERE t."recordId" = rec.id`;
 
 /**
  * The namesakes question `a` still stands for the place `pl` of its record: the
@@ -135,13 +144,18 @@ export interface PointHintsReport {
   hints: number;
 }
 
+/** No State Party's table read: a pass of one site that lists none. */
+export const NO_TABLES: TableHints = { hints: [], reports: [], unread: [] };
+
 /**
  * Work out the hints of every open rough record, or of the records one site
  * answers for (`recordAnswererSql`), and keep them in place of the ones an
- * earlier pass kept for the same records. A whole pass also drops the hints of
- * records no longer asked about.
+ * earlier pass kept for the same records, with the rows of the tables the pass
+ * read (`tables`). A part of a site whose table could not be read keeps the
+ * rows the last pass kept. A whole pass also drops the hints of records no
+ * longer asked about.
  */
-export async function findPointHints(siteId?: number): Promise<PointHintsReport> {
+export async function findPointHints(siteId?: number, tables: TableHints = NO_TABLES): Promise<PointHintsReport> {
   const ofSite = siteId === undefined ? 'TRUE' : `${recordAnswererSql('rec')} = $1`;
   const params = siteId === undefined ? [] : [siteId];
   if (siteId === undefined) {
@@ -160,7 +174,10 @@ export async function findPointHints(siteId?: number): Promise<PointHintsReport>
   if (ids.length === 0) return { points: 0, hints: 0 };
   const kept = await pool.query(
     `WITH gone AS (
-       DELETE FROM experience_point_hints h WHERE h.record_id = ANY($1::int[])
+       DELETE FROM experience_point_hints h
+        WHERE h.record_id = ANY($1::int[])
+          AND NOT (h.source = 'party'
+                   AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} r WHERE r.id = h.record_id AND r.whole_id = ANY($3::int[])))
      ), found AS (
        -- One row per hint: an object the layer offers and the full
        -- OpenStreetMap answered too (pointNamesakes.ts) is one namesake.
@@ -169,13 +186,13 @@ export async function findPointHints(siteId?: number): Promise<PointHintsReport>
               ST_Distance(hint.at::geography, pl.location::geography) AS metres
          FROM ${MEMBERSHIPS} rec
          JOIN experiences pl ON pl.id = rec.experience_id
-        CROSS JOIN LATERAL (${HINTS}) hint
+        CROSS JOIN LATERAL (${hintsSql('$2::jsonb')}) hint
         WHERE rec.id = ANY($1::int[]) AND hint.at IS NOT NULL AND hint.ref IS NOT NULL
      )
      INSERT INTO experience_point_hints (record_id, source, ref, label, location, metres, tags)
      SELECT record_id, source, ref, label, at, round(metres)::int, tags FROM found
       WHERE metres >= ${COPIED_COORDINATE_M}`,
-    [ids],
+    [ids, JSON.stringify(tables.hints), tables.unread],
   );
   return { points: ids.length, hints: kept.rowCount ?? 0 };
 }
