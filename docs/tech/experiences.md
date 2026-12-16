@@ -12859,8 +12859,7 @@ other case: an unconditional placement would delete and reinsert region rows acr
 view with geometry, for 18 museums at a time, for no change at all.
 
 The audit row is `action = 'published'`, whose value had to be added to the
-`experience_curation_log.action` CHECK in both schema homes (`db/init/01-schema.sql` and
-`db/migrations/019-published-curation-action.sql`) — the insert is inside the publish transaction,
+`experience_curation_log.action` CHECK (`db/init/01-schema.sql`) — the insert is inside the publish transaction,
 so a rejected action would roll the publication back with it. `details` carries the scope
 (`object` / `contents`), the fields applied and skipped, the run id, and the three counts.
 Publishing an already-published object is allowed, and is how a curator takes newly-arrived unread

@@ -170,11 +170,8 @@ coverage replaces both behaviours: nothing is annihilated, because the largest
 part is always kept.
 
 `NULL` in either column means "not computed", and the tile functions fall through
-to `geom_simplified_low` when they see it. That is what makes both backfills —
-`db/migrations/008-overview-lod-backfill.sql` and
-`db/migrations/030-cheap-rungs-coverage-and-floor.sql` — optional rather than
-hard prerequisites: a database that has not run them renders as it did before,
-slowly, instead of rendering nothing.
+to `geom_simplified_low` when they see it, so a row whose rungs are not computed
+yet renders slowly instead of rendering nothing.
 
 Three writers keep both current. The geometry triggers maintain them — including
 on `geom_simplified_low` alone, because `simplify_coverage_regions()` writes that
@@ -184,11 +181,8 @@ border shared. The GADM bulk import fills them in `db/init-db.py`, which runs
 with the triggers disabled and hand-computes the derived columns.
 
 None of them reaches rows that were already in the table when a column was added
-or its meaning changed; `db/migrations/030-cheap-rungs-coverage-and-floor.sql` is
-the one-shot path for those (and `008-overview-lod-backfill.sql` was, for the
-overview column's arrival). Optional rather than prerequisites — see the NULL
-contract above — but a database that skips 030 keeps drawing the shattered
-world map and paying the old zoom-3 cost.
+or its meaning changed: a change of that kind carries a migration that recomputes
+them.
 
 For `uses_hull` regions at z0-8, the simplified columns already derive from hull geometry (via trigger), so the transition is automatic.
 
@@ -593,10 +587,10 @@ Three things make the rule harder than it reads:
   the second with `covers_globe`, where the parent keeps `geometry_focus()`'s
   answer.
 - **The triggers fire only on geometry writes.** An existing database does not
-  heal itself when the function changes or a column is added:
-  `db/migrations/032-antimeridian-focus-data.sql` re-fires the regions trigger
-  over the rows a rule change can reach, and `033-division-focus-data.sql` fills
-  the divisions' columns once, in about five minutes over 392 112 rows.
+  heal itself when the function changes or a column is added: a change of that
+  kind carries a migration that re-fires the trigger over the rows it can reach.
+  The GADM loader computes the divisions' columns once per load
+  (`db/init-db.py`), with the trigger disabled for the bulk insert.
 
 ## A place's ground
 
@@ -628,7 +622,7 @@ searches and the distance checks measure the pin, through its GiST index `idx_ex
 
 Martin caches tile responses in memory. When geometry changes, stale tiles must be invalidated.
 
-- **`world_views.tile_version`** — integer column, bumped by the table (ADR-0075, #688). Three deferred constraint triggers on `regions` call `bump_region_tile_version()`: `trg_regions_tile_version_rows` on INSERT and DELETE; `trg_regions_tile_version_geometry` on an UPDATE that sets any geometry column (a set is taken as a change, since comparing would detoast both values); and `trg_regions_tile_version_attributes` on an UPDATE of `name`, `color`, `parent_region_id`, `world_view_id`, `uses_hull` or `is_leaf` whose value actually differs, so a form saved unchanged busts no URL. Those are the columns the tile functions read, with a region's children for `has_subregions`. The bump runs at commit, once per transaction per world view (the ids already bumped sit in the transaction-local setting `tyr.tile_version_bumped`), so the `world_views` row is locked last and two transactions writing one world view's regions cannot deadlock over it. No writer bumps by hand. A statement that sets a geometry column to its own value still bumps — the focus refresh's `hull_geom = hull_geom`, an invalidation of an outline already cleared — and a batch compute that commits region by region bumps once per region. `backend/src/db/regionTileVersion.db.test.ts` pins each arm against PostgreSQL. The three recomputing migrations (`008-overview-lod-backfill.sql`, `030-cheap-rungs-coverage-and-floor.sql`, `037-topology-preserving-rungs.sql`) bump every world view themselves, unqualified, because they also rewrite `administrative_divisions`, which the GADM tiles draw and no trigger watches; 008 bumps only when it actually filled rows, while 030 and 037 recompute rather than fill, so they bump every time they are run.
+- **`world_views.tile_version`** — integer column, bumped by the table (ADR-0075, #688). Three deferred constraint triggers on `regions` call `bump_region_tile_version()`: `trg_regions_tile_version_rows` on INSERT and DELETE; `trg_regions_tile_version_geometry` on an UPDATE that sets any geometry column (a set is taken as a change, since comparing would detoast both values); and `trg_regions_tile_version_attributes` on an UPDATE of `name`, `color`, `parent_region_id`, `world_view_id`, `uses_hull` or `is_leaf` whose value actually differs, so a form saved unchanged busts no URL. Those are the columns the tile functions read, with a region's children for `has_subregions`. The bump runs at commit, once per transaction per world view (the ids already bumped sit in the transaction-local setting `tyr.tile_version_bumped`), so the `world_views` row is locked last and two transactions writing one world view's regions cannot deadlock over it. No writer bumps by hand. A statement that sets a geometry column to its own value still bumps — the focus refresh's `hull_geom = hull_geom`, an invalidation of an outline already cleared — and a batch compute that commits region by region bumps once per region. `backend/src/db/regionTileVersion.db.test.ts` pins each arm against PostgreSQL. A migration that recomputes the rungs of `administrative_divisions`, which the GADM tiles draw and no trigger watches, bumps every world view itself, unqualified.
 - **Frontend initialization** — `useNavigation` reads `tileVersion` from the world view API response and initializes the in-memory `tileVersion` state from it. This ensures fresh page loads use the correct version.
 - **Frontend refresh** — `invalidateTileCache()` (called when the WorldView Editor closes) re-reads the world view list and takes the selected world view's `tileVersion` from it, so the `_v` on Martin tile URLs is the version the database gave the last edit. A local `+1` on the version read at load could name one the database had already given to an earlier write, whose tiles Martin may hold for another reader. Only where the list cannot be read does it step the version locally.
 - **Why not timestamps?** — Using `Date.now()` would break caching entirely. The version must be a stable integer that only changes when geometry actually changes.
