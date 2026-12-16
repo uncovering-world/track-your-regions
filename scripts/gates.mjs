@@ -179,7 +179,7 @@ export const INPUTS = [
       + ' the compose file that pins that image, the file the generator'
       + ' produces, the generator, the renderer, the guard it imports and its'
       + ' runner. The migrations are not — a fresh database never reads them,'
-      + ' and the schema-to-migration parity test answers for those.',
+      + ' and the gate that applies them to rows answers for those.',
   },
   {
     id: 'migrations',
@@ -193,13 +193,14 @@ export const INPUTS = [
   },
   {
     id: 'sql-target',
-    // FIRST_TARGET_MIGRATION in scripts/sql-gate/targets.mjs is 269; gates.test.mjs holds the two equal.
-    paths: [/^db\/init\/(?!01-schema\.sql$)/, /^db\/migrations\/(?:269|2[7-9]\d|[3-9]\d\d|\d{4,})-[^/]*\.sql$/],
+    // targetMigrations in scripts/sql-gate/targets.mjs reads every NNN-slug.sql; gates.test.mjs holds the two equal.
+    paths: [/^db\/init\/(?!01-schema\.sql$)/, /^db\/migrations\/\d+-[^/]*\.sql$/],
     note:
       'The schema the area slices write (#2654, ADR-0226): the domain files of db/init/ beside'
-      + ' 01-schema.sql, the owner table beside them, and the migrations written against them, from'
-      + ' 269 on. 01-schema.sql and the older migrations are left out by name: they are what the'
-      + ' slices delete, and holding them to the rules would need the allowlist the rules refuse.',
+      + ' 01-schema.sql, the owner table beside them, and the migrations written against them, every'
+      + ' one on disk, since the older ones are folded into the baseline (#2132). 01-schema.sql is'
+      + ' left out by name: it is what the slices delete, and holding it to the rules would need the'
+      + ' allowlist the rules refuse.',
   },
   {
     id: 'sql-gates',

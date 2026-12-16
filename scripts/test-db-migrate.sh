@@ -28,6 +28,8 @@ RUNNER="$SCRIPT_DIR/db-migrate.sh"
 TEST_DB="tyr_migrate_test_$$"
 FIXTURES=""
 DOMAIN=""
+FOLDED=""
+EMPTY=""
 FAILURES=0
 CHECKS=0
 
@@ -38,9 +40,12 @@ cleanup() {
     if [[ -n "$FIXTURES" && -d "$FIXTURES" ]]; then
         rm -rf "$FIXTURES"
     fi
-    if [[ -n "$DOMAIN" && -d "$DOMAIN" ]]; then
-        rm -rf "$DOMAIN"
-    fi
+    local dir
+    for dir in "$DOMAIN" "$FOLDED" "$EMPTY"; do
+        if [[ -n "$dir" && -d "$dir" ]]; then
+            rm -rf "$dir"
+        fi
+    done
     psql_admin -q -c "DROP DATABASE IF EXISTS \"$TEST_DB\"" > /dev/null 2>&1 || true
 }
 trap cleanup EXIT
@@ -97,6 +102,14 @@ build_test_db() {
     done
 }
 
+# The ledger row a database built at the fixtures' baseline records.
+MARKER="000-baseline.sql"
+
+# Rows of the ledger other than that marker.
+files_recorded() {
+    q "SELECT count(*) FROM schema_migrations WHERE filename <> '$MARKER'${1:+ AND $1}"
+}
+
 # One scalar out of the test database, whitespace stripped.
 q() {
     psql_cmd -d "$TEST_DB" -tAc "$1" | tr -d '[:space:]'
@@ -106,13 +119,19 @@ q() {
 # Fixtures
 # =============================================================================
 
-# Three migrations that each create a table, in a directory of their own, and
-# an empty directory for the domain files a case writes.
+# Three migrations that each create a table, in a directory of their own with
+# a baseline of 000, which folds none of them, and an empty directory for the
+# domain files a case writes.
 write_fixtures() {
+    if [[ -n "$FIXTURES" && -d "$FIXTURES" ]]; then
+        rm -rf "$FIXTURES"
+    fi
     FIXTURES="$(mktemp -d)"
     if [[ -z "$DOMAIN" ]]; then
         DOMAIN="$(mktemp -d)"
     fi
+
+    echo "000" > "$FIXTURES/BASELINE"
 
     cat > "$FIXTURES/001-first-table.sql" <<'SQL'
 BEGIN;
@@ -175,36 +194,45 @@ check_eq "0" "$(q "SELECT count(*) FROM schema_migrations")" \
     "a database built from it records nothing yet"
 
 echo ""
-echo "status names what is pending"
+echo "status names what is pending, and an empty ledger as unsaid"
 out="$(run_migrate status)" || true
 check_contains "$out" "pending: 3" "three fixture migrations are pending"
 check_contains "$out" "001-first-table.sql" "and they are listed by name"
+check_contains "$out" "has no ledger entries at all" "an empty ledger is named as such"
+check_contains "$out" "Record that it starts at the baseline with" "and status advises baseline, never migrate"
 
 echo ""
-echo "an empty ledger on a schema that already has what the files create is refused"
-# The shape a fresh build is in when it skips setup.sh (#2073): built from the
-# canonical schema, which already creates every table the migrations do, and
-# holding no row yet -- so replaying them would take hours for nothing.
-cat > "$FIXTURES/004-a-canonical-table.sql" <<'SQL'
-BEGIN;
-CREATE TABLE IF NOT EXISTS curator_assignments (id INTEGER PRIMARY KEY);
-COMMIT;
-SQL
-if out="$(run_migrate apply < /dev/null)"; then
-    fail "apply refuses an empty ledger over a schema past the files" "it exited 0"
+echo "an empty ledger is refused"
+# Every database that holds the ledger was built from db/init/, which holds
+# every migration up to the baseline: it has only not said so yet.
+if out="$(run_migrate apply)"; then
+    fail "apply refuses an empty ledger" "it exited 0"
 else
-    check_contains "$out" "has no ledger entries at all" "apply refuses an empty ledger over a schema past the files"
+    check_contains "$out" "has no ledger entries at all" "apply refuses an empty ledger"
     check_contains "$out" "npm run db:baseline" "and it names the answer"
 fi
 check_eq "0" "$(q "SELECT count(*) FROM schema_migrations")" "nothing was recorded"
 check_eq "f" "$(q "SELECT to_regclass('public.migrate_test_first') IS NOT NULL")" "and nothing was applied"
-rm "$FIXTURES/004-a-canonical-table.sql"
+
+echo ""
+echo "baseline on an empty ledger records that the database starts at the baseline"
+out="$(run_migrate baseline --through 000)" || fail "baseline --through 000 exits 0" "$out"
+check_contains "$out" "$MARKER" "it names the marker"
+check_eq "1" "$(q "SELECT count(*) FROM schema_migrations")" "one row recorded"
+check_eq "f" "$(q "SELECT ran FROM schema_migrations WHERE filename = '$MARKER'")" \
+    "the marker, recorded as asserted rather than run"
+check_eq "$(sha256sum "$FIXTURES/BASELINE" | cut -d' ' -f1)" \
+    "$(q "SELECT checksum FROM schema_migrations WHERE filename = '$MARKER'")" \
+    "its checksum is the BASELINE file's"
+out="$(run_migrate status)" || true
+check_contains "$out" "starts at the baseline: built from db/init/, recorded as $MARKER" "status says where it starts"
+check_contains "$out" "Apply them with" "and advises migrate for the files past it"
 
 echo ""
 echo "apply runs them in order and records each one"
 out="$(run_migrate apply)" || fail "apply exits 0" "$out"
-check_eq "3" "$(q "SELECT count(*) FROM schema_migrations")" "three rows recorded"
-check_eq "3" "$(q "SELECT count(*) FROM schema_migrations WHERE ran")" "recorded as run, not baselined"
+check_eq "3" "$(files_recorded)" "three rows recorded"
+check_eq "3" "$(files_recorded "ran")" "recorded as run, not baselined"
 check_eq "t" "$(q "SELECT to_regclass('public.migrate_test_third') IS NOT NULL")" "the last migration took effect"
 check_eq "64" "$(q "SELECT length(checksum) FROM schema_migrations WHERE filename = '001-first-table.sql'")" \
     "the checksum is a SHA-256"
@@ -213,7 +241,7 @@ echo ""
 echo "a second run is inert"
 out="$(run_migrate apply)" || fail "a second apply exits 0" "$out"
 check_contains "$out" "Nothing pending" "it says there is nothing to do"
-check_eq "3" "$(q "SELECT count(*) FROM schema_migrations")" "and records nothing further"
+check_eq "4" "$(q "SELECT count(*) FROM schema_migrations")" "and records nothing further"
 
 echo ""
 echo "apply re-applies the domain files of db/init/ after the pending migrations"
@@ -406,6 +434,7 @@ echo "a migration that fails is not recorded"
 # Rebuild the database so 002 is pending again, this time in its failing shape.
 build_test_db
 write_failing_second
+run_migrate baseline --through 000 > /dev/null || fail "baseline records the marker on the rebuilt database"
 
 if out="$(run_migrate apply)"; then
     fail "apply exits non-zero when a migration fails" "it exited 0"
@@ -413,7 +442,7 @@ else
     pass "apply exits non-zero when a migration fails"
 fi
 check_contains "$out" "is NOT recorded as applied" "it says the migration was not recorded"
-check_eq "1" "$(q "SELECT count(*) FROM schema_migrations")" "only the migration before it is recorded"
+check_eq "1" "$(files_recorded)" "only the migration before it is recorded"
 check_eq "0" "$(q "SELECT count(*) FROM schema_migrations WHERE filename = '002-second-table.sql'")" \
     "the failed migration has no ledger row"
 check_eq "f" "$(q "SELECT to_regclass('public.migrate_test_third') IS NOT NULL")" \
@@ -424,8 +453,8 @@ echo ""
 echo "baseline records without running"
 write_fixtures
 out="$(run_migrate baseline --through 002)" || fail "baseline exits 0" "$out"
-check_eq "2" "$(q "SELECT count(*) FROM schema_migrations")" "--through 002 stops at 002"
-check_eq "1" "$(q "SELECT count(*) FROM schema_migrations WHERE NOT ran")" \
+check_eq "2" "$(files_recorded)" "--through 002 stops at 002"
+check_eq "f" "$(q "SELECT ran FROM schema_migrations WHERE filename = '002-second-table.sql'")" \
     "the baselined row is marked as not run here"
 check_eq "f" "$(q "SELECT to_regclass('public.migrate_test_third') IS NOT NULL")" \
     "003 was neither run nor recorded"
@@ -462,45 +491,114 @@ else
         check_contains "$out" "Could not checksum" "baseline stops rather than recording an empty checksum"
     fi
     chmod 644 "$FIXTURES/003-third-table.sql"
-    check_eq "2" "$(q "SELECT count(*) FROM schema_migrations")" "and nothing was recorded"
+    check_eq "2" "$(files_recorded)" "and nothing was recorded"
     check_eq "0" "$(q "SELECT count(*) FROM schema_migrations WHERE checksum !~ '^[0-9a-f]{64}\$'")" \
         "every recorded checksum is a SHA-256"
 fi
 
 echo ""
-echo "an empty ledger on a database that holds a catalogue is refused, not applied"
-# The shape a Compose-provisioned database is in after a first import: built
-# from the canonical schema, so it already carries what the migrations do, and
-# now holding rows that 015 would delete by volume.
-psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
-psql_cmd -d "$TEST_DB" -q -c "
-    INSERT INTO experiences (name, location)
-    VALUES ('migrate-test-1', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))" > /dev/null
-if out="$(run_migrate apply < /dev/null)"; then
-    fail "apply refuses a database with an empty ledger and a catalogue" "it exited 0"
-else
-    check_contains "$out" "has no ledger entries at all" "apply refuses a database with an empty ledger and a catalogue"
-    check_contains "$out" "npm run db:baseline" "and it names the answer"
-fi
-out="$(run_migrate status)" || true
-check_contains "$out" "Record what it already has" "status advises baseline, never migrate, on an empty ledger"
-psql_cmd -d "$TEST_DB" -q -c "DELETE FROM experiences WHERE name = 'migrate-test-1'" > /dev/null
-
-echo ""
 echo "--only-if-empty leaves a database that has already spoken alone"
+psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
 out="$(run_migrate baseline --through 001)" || fail "baseline --through 001 exits 0" "$out"
-check_eq "1" "$(q "SELECT count(*) FROM schema_migrations")" "one migration recorded"
+check_eq "2" "$(q "SELECT count(*) FROM schema_migrations")" "the marker and one migration recorded"
 out="$(run_migrate baseline --only-if-empty)" || fail "--only-if-empty exits 0" "$out"
 check_contains "$out" "leaving it alone" "it declines to add to a ledger that is not empty"
-check_eq "1" "$(q "SELECT count(*) FROM schema_migrations")" "and records nothing further"
+check_eq "2" "$(q "SELECT count(*) FROM schema_migrations")" "and records nothing further"
 psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
 out="$(run_migrate baseline --only-if-empty)" || fail "--only-if-empty on an empty ledger exits 0" "$out"
-check_eq "3" "$(q "SELECT count(*) FROM schema_migrations")" "on an empty ledger it records every pending file"
+check_eq "4" "$(q "SELECT count(*) FROM schema_migrations")" "on an empty ledger it records the marker and every pending file"
 if out="$(run_migrate apply --only-if-empty)"; then
     fail "--only-if-empty on apply is refused, not ignored" "it exited 0"
 else
     check_contains "$out" "--only-if-empty applies to baseline" "--only-if-empty on apply is refused, not ignored"
 fi
+
+echo ""
+echo "status counts the rows of folded files, and names any other row without a file"
+# A database migrated before a fold: its ledger holds the rows of files the
+# fold deleted. Here 001 and 002 are folded into a baseline of 002.
+psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations WHERE filename = '$MARKER'" > /dev/null
+psql_cmd -d "$TEST_DB" -q -c "INSERT INTO schema_migrations (filename, checksum) VALUES ('004-since-deleted.sql', repeat('0', 64))" > /dev/null
+FOLDED="$(mktemp -d)"
+mv "$FIXTURES/001-first-table.sql" "$FIXTURES/002-second-table.sql" "$FOLDED/"
+echo "002" > "$FIXTURES/BASELINE"
+out="$(run_migrate status)" || fail "status on a ledger past the fold exits 0" "$out"
+check_contains "$out" "folded into the baseline: 2 ledger row(s)" "the folded files' rows are counted"
+check_contains "$out" "    004-since-deleted.sql" "a row past the baseline with no file is named"
+if [[ "$out" == *"001-first-table.sql"* || "$out" == *"002-second-table.sql"* ]]; then
+    fail "and a folded file's row is not" "$out"
+else
+    pass "and a folded file's row is not"
+fi
+check_contains "$out" "Up to date." "and the database is level"
+out="$(run_migrate apply)" || fail "apply on a ledger past the fold exits 0" "$out"
+check_contains "$out" "Nothing pending" "apply finds nothing to run"
+
+echo ""
+echo "a ledger behind the baseline is refused"
+# Its newest row is below the baseline, so it lacks folded migrations no file
+# on disk holds.
+psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations WHERE filename <> '001-first-table.sql'" > /dev/null
+out="$(run_migrate status)" || true
+check_contains "$out" "is behind the baseline: its ledger ends at 001" "status says the database is behind"
+check_contains "$out" "npm run db:create" "and names a rebuild"
+check_contains "$out" "git log --diff-filter=D -1 --format=%h -- 'db/migrations/002-*.sql'" \
+    "and the checkout that still holds the folded files"
+if out="$(run_migrate apply)"; then
+    fail "apply refuses a ledger behind the baseline" "it exited 0"
+else
+    check_contains "$out" "Refusing to migrate a database behind the baseline" "apply refuses a ledger behind the baseline"
+fi
+if out="$(run_migrate baseline)"; then
+    fail "baseline refuses a ledger behind the baseline" "it exited 0"
+else
+    check_contains "$out" "Refusing to baseline a database behind the baseline" "baseline refuses a ledger behind the baseline"
+fi
+check_eq "1" "$(q "SELECT count(*) FROM schema_migrations")" "and neither recorded anything"
+
+echo ""
+echo "the runner refuses a folded number and a baseline it cannot read"
+cp "$FOLDED/002-second-table.sql" "$FIXTURES/"
+if out="$(run_migrate status)"; then
+    fail "a migration numbered at the baseline is refused" "it exited 0"
+else
+    check_contains "$out" "002-second-table.sql reuses a folded number" "a migration numbered at the baseline is refused"
+fi
+rm "$FIXTURES/002-second-table.sql"
+echo "2" > "$FIXTURES/BASELINE"
+if out="$(run_migrate status)"; then
+    fail "a baseline that is not three digits is refused" "it exited 0"
+else
+    check_contains "$out" "must hold one three-digit migration number" "a baseline that is not three digits is refused"
+fi
+rm "$FIXTURES/BASELINE"
+if out="$(run_migrate status)"; then
+    fail "a directory without a baseline is refused" "it exited 0"
+else
+    check_contains "$out" "No $FIXTURES/BASELINE" "a directory without a baseline is refused"
+fi
+echo "000" > "$FIXTURES/BASELINE"
+mv "$FOLDED/001-first-table.sql" "$FOLDED/002-second-table.sql" "$FIXTURES/"
+rmdir "$FOLDED"
+FOLDED=""
+
+echo ""
+echo "a directory with no migration is valid"
+EMPTY="$(mktemp -d)"
+echo "000" > "$EMPTY/BASELINE"
+psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
+if out="$(DB_MIGRATIONS_DIR="$EMPTY" DB_INIT_DIR="$DOMAIN" "$RUNNER" baseline --database "$TEST_DB" 2>&1)"; then
+    check_contains "$out" "$MARKER" "baseline records the marker alone"
+else
+    fail "baseline over a directory with no migration exits 0" "$out"
+fi
+if out="$(DB_MIGRATIONS_DIR="$EMPTY" DB_INIT_DIR="$DOMAIN" "$RUNNER" apply --database "$TEST_DB" 2>&1)"; then
+    check_contains "$out" "Nothing pending" "and apply finds nothing to run"
+else
+    fail "apply over a directory with no migration exits 0" "$out"
+fi
+rm -r "$EMPTY"
+EMPTY=""
 
 echo ""
 echo "the runner refuses what it cannot order"
@@ -539,7 +637,7 @@ if out="$(run_migrate status)"; then
     fail "a database without the ledger is refused" "it exited 0"
 else
     check_contains "$out" "has no schema_migrations table" "a database without the ledger is refused"
-    check_contains "$out" "01-schema.sql" "and it says how to get one"
+    check_contains "$out" "npm run db:create" "and it says how to build one that has it"
 fi
 
 if out="$(DB_MIGRATIONS_DIR="$FIXTURES" "$RUNNER" status --database "no_such_database_here" 2>&1)"; then

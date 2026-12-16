@@ -9,12 +9,11 @@ import { join } from 'node:path';
  * `npm run db:create` and the migration gate load after the legacy file, by name. The legacy
  * file, 01-schema.sql, is what the slices delete area by area; measured on 2026-11-23 it held
  * 125 functions, ten of them over a limit, and gating it would need the allowlist the rules
- * refuse, so the gates leave it out by name. The migrations written against the domain files
- * are numbered from FIRST_TARGET_MIGRATION on; every older one was written against the legacy
- * file and is left out with it.
+ * refuse, so the gates leave it out by name. Every migration on disk is numbered past the baseline
+ * the older ones are folded into (db/migrations/BASELINE, #2132), so each was written against
+ * the domain files and is read with them.
  */
 export const LEGACY_SCHEMA = '01-schema.sql';
-export const FIRST_TARGET_MIGRATION = 269;
 
 const sqlFiles = (root, dir) => readdirSync(join(root, dir)).filter((name) => name.endsWith('.sql')).sort();
 
@@ -23,10 +22,10 @@ export function domainFiles(root, dir = 'db/init') {
   return sqlFiles(root, dir).filter((name) => name !== LEGACY_SCHEMA).map((name) => join(dir, name));
 }
 
-/** The migrations written against the domain files: NNN-slug.sql with NNN at FIRST_TARGET_MIGRATION or above. */
+/** The migrations written against the domain files: every NNN-slug.sql of db/migrations/. */
 export function targetMigrations(root, dir = 'db/migrations') {
   return sqlFiles(root, dir)
-    .filter((name) => Number(/^(\d+)-/.exec(name)?.[1] ?? -1) >= FIRST_TARGET_MIGRATION)
+    .filter((name) => /^\d+-/.test(name))
     .map((name) => join(dir, name));
 }
 

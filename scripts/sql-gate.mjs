@@ -7,7 +7,7 @@
  *   node scripts/sql-gate.mjs [--json | --report] [file.sql ...]
  *
  * With no file it reads the target files (scripts/sql-gate/targets.mjs): the domain files of
- * db/init/ and the migrations written against them, never 01-schema.sql or an older migration.
+ * db/init/ and the migrations written against them, never 01-schema.sql.
  * One line per violation (file:line, function, rule, value or what is wrong); exit 1 on any.
  *
  *   cognitive  > 15   cognitive complexity of a function (scripts/sql-gate/meter.mjs)
@@ -284,7 +284,7 @@ function main(args) {
     return 0;
   }
   if (!paths.length) {
-    console.log('sql-gate: no target file yet: db/init/ holds no domain file beside 01-schema.sql, which the gate leaves out, and db/migrations/ none from 269 on');
+    console.log('sql-gate: no target file yet: db/init/ holds no domain file beside 01-schema.sql, which the gate leaves out, and db/migrations/ no migration');
     return 0;
   }
   const results = measure(paths, { base: given.length ? process.cwd() : root });

@@ -6,6 +6,13 @@
 # filename order, and records each one in schema_migrations so the database can
 # say what it has been through (#435, ADR-0041).
 #
+# Every migration up to the number db/migrations/BASELINE names is folded into
+# db/init/ (#2132): no file of theirs is on disk, and a database built from
+# db/init/ starts at the baseline. Such a database records that with one marker
+# row, NNN-baseline.sql; one migrated before the fold holds the rows of the
+# folded files instead. A ledger with neither -- every row numbered below the
+# baseline -- is behind it, and no file on disk can bring it level.
+#
 # Usage: ./scripts/db-migrate.sh <command> [options]
 #
 # Commands:
@@ -14,9 +21,9 @@
 #                            re-apply the domain files of db/init/ (every
 #                            .sql file but 01-schema.sql, ADR-0227)
 #   baseline               - Record pending migrations as applied WITHOUT
-#                            running them (for a database that predates the
-#                            ledger, or one just created from the canonical
-#                            schema)
+#                            running them, and on an empty ledger the baseline
+#                            marker first (for a database just created from
+#                            db/init/)
 #
 # Reaches the database through a host psql where there is one, and through the
 # db container where there is not -- a fresh clone is documented as needing
@@ -65,6 +72,10 @@ MIGRATIONS_DIR="${DB_MIGRATIONS_DIR:-$PROJECT_ROOT/db/migrations}"
 # domain files.
 INIT_DIR="${DB_INIT_DIR:-$PROJECT_ROOT/db/init}"
 LEGACY_SCHEMA="01-schema.sql"
+
+# The number of the last migration folded into db/init/, three digits on a
+# line of its own. Not a .sql file, so it is never taken for a migration.
+BASELINE_FILE="$MIGRATIONS_DIR/BASELINE"
 
 # A migration filename is three digits, a dash, a lowercase slug, and .sql.
 # The runner refuses anything else rather than guessing where it belongs:
@@ -121,22 +132,41 @@ migration_files() {
     done | sort
 }
 
+# Fills BASELINE from BASELINE_FILE, and stops when it is missing or holds
+# anything but one three-digit number: every question the runner asks of a
+# ledger is asked against it, and a guess there would call a database level
+# that is not.
+read_baseline() {
+    local value
+    [[ -f "$BASELINE_FILE" ]] || die "No $BASELINE_FILE: it names the last migration folded into db/init/, and the runner reads every ledger against it."
+    value="$(cat "$BASELINE_FILE")"
+    if [[ ! "$value" =~ ^[0-9]{3}$ ]]; then
+        die "$BASELINE_FILE must hold one three-digit migration number, e.g. 325."
+    fi
+    BASELINE="$value"
+    BASELINE_MARKER="${BASELINE}-baseline.sql"
+}
+
 # Refuses a name outside FILENAME_PATTERN and a number used twice, because
-# either one makes "the order they are applied in" a guess.
+# either one makes "the order they are applied in" a guess, and a number at or
+# below the baseline, which a folded migration already had: a database at the
+# baseline would take the file for one it carries. A directory with no
+# migration is the state right after a fold, and is valid.
 validate_migration_names() {
     local base number previous=""
     local -a bases=()
     mapfile -t bases < <(migration_files)
 
-    [[ ${#bases[@]} -gt 0 ]] || die "No migrations found in $MIGRATIONS_DIR."
-
-    for base in "${bases[@]}"; do
+    for base in ${bases[@]+"${bases[@]}"}; do
         if [[ ! "$base" =~ $FILENAME_PATTERN ]]; then
             die "Migration name does not fit NNN-slug.sql: $base"
         fi
         number="${base:0:3}"
         if [[ "$number" == "$previous" ]]; then
             die "Two migrations share the number $number; their order is undefined."
+        fi
+        if (( 10#$number <= 10#$BASELINE )); then
+            die "Migration $base reuses a folded number: every migration up to $BASELINE is folded into db/init/, so a new one is numbered above it."
         fi
         previous="$number"
     done
@@ -192,20 +222,16 @@ resolve_database() {
 
 # Refuse to guess when the ledger itself is missing: the table belongs to the
 # canonical schema, and defining it here as well would make two sources of
-# truth out of one.
+# truth out of one. A database without it was not built from db/init/, so it
+# predates the ledger and the baseline alike; re-applying the schema to it would
+# give it an empty ledger that db:baseline would then call level.
 require_ledger() {
     local present
     present="$(db_psql -d "$DB" -tAc "SELECT to_regclass('public.schema_migrations') IS NOT NULL" | tr -d '[:space:]')"
     if [[ "$present" != "t" ]]; then
         echo -e "${RED}Database '$DB' has no schema_migrations table.${NC}" >&2
-        echo "It arrives with the canonical schema. Re-apply it, every file in order, then try again:" >&2
-        # Names the database rather than saying db:run-sql, which is wired to
-        # whatever .active-db holds -- and so would apply the schema to a
-        # different database than the one being complained about.
-        local schema_file
-        for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do
-            echo "  docker compose exec -T db psql -U $DB_USER -d $DB -v ON_ERROR_STOP=1 < db/init/$(basename "$schema_file")" >&2
-        done
+        echo "The table arrives with the schema files of db/init/, so '$DB' was not built from them and is behind the baseline $BASELINE." >&2
+        echo "Build a database from db/init/ with 'npm run db:create'." >&2
         exit 1
     fi
 }
@@ -239,54 +265,41 @@ record_sql() {
         "$base" "$checksum" "$ran"
 }
 
-# Does this database hold rows a backfill could damage?
-#
-# Asked of `experiences` because that is the table at risk: 015 deletes from the
-# catalogue by volume. A database without the table at all is older than it and
-# holds no catalogue by definition.
-database_holds_catalogue() {
-    local present rows
-    # Two statements rather than one guarded by CASE: a missing relation fails
-    # at parse time, before any guard inside the same query is evaluated.
-    present="$(db_psql -d "$DB" -tAc "SELECT to_regclass('public.experiences') IS NOT NULL" | tr -d '[:space:]')"
-    [[ "$present" == "t" ]] || return 1
-    rows="$(db_psql -d "$DB" -tAc "SELECT EXISTS (SELECT 1 FROM experiences)" | tr -d '[:space:]')"
-    [[ "$rows" == "t" ]]
+# The number of the newest ledger row, or empty for an empty ledger. A row's
+# number is its first three digits: the runner writes no other kind.
+newest_recorded() {
+    local base newest=""
+    for base in "${!RECORDED_CHECKSUM[@]}"; do
+        [[ "$base" =~ ^[0-9]{3}- ]] || continue
+        if [[ -z "$newest" ]] || (( 10#${base:0:3} > 10#$newest )); then
+            newest="${base:0:3}"
+        fi
+    done
+    echo "$newest"
 }
 
-# The tables the migration files create, one lowercase name per line, qualified
-# where the file qualifies it (workbench.wikidata_claims).
-#
-# Read off the files with a pattern rather than parsed: a name it misses only
-# narrows the question schema_has_migrated_tables asks, and the names it keeps
-# are held to an unquoted identifier, so they are safe to embed in SQL there.
-created_tables() {
-    local base
-    while read -r base; do
-        [[ -n "$base" ]] || continue
-        # A line comment's prose ("CREATE TABLE above and ...") is no table.
-        sed 's/--.*//' "$MIGRATIONS_DIR/$base" \
-            | grep -oiE 'CREATE[[:space:]]+(UNLOGGED[[:space:]]+)?TABLE[[:space:]]+(IF[[:space:]]+NOT[[:space:]]+EXISTS[[:space:]]+)?([a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*' \
-            || true
-    done < <(migration_files) | awk '{ print tolower($NF) }' | sort -u
+# Is this ledger behind the baseline? It holds rows, and none is numbered at
+# the baseline or above: neither the marker a database built from db/init/
+# records nor the last folded file a migrated one ran.
+ledger_behind_baseline() {
+    local newest
+    [[ ${#RECORDED_CHECKSUM[@]} -gt 0 ]] || return 1
+    newest="$(newest_recorded)"
+    [[ -z "$newest" ]] || (( 10#$newest < 10#$BASELINE ))
 }
 
-# Does this database already have a table one of the migration files creates?
-#
-# On an empty ledger that says the schema is past those files rather than
-# before them: db/init/01-schema.sql creates every table the migrations do, so a
-# database built from it -- by db:create, by Compose on first start, by a fresh
-# build that skipped setup.sh -- answers yes before it holds a single row.
-schema_has_migrated_tables() {
-    local list held
-    local -a names=()
-    mapfile -t names < <(created_tables)
-    [[ ${#names[@]} -gt 0 ]] || return 1
-    list="$(printf "'%s'," "${names[@]}")"
-    held="$(db_psql -d "$DB" -tAc \
-        "SELECT EXISTS (SELECT 1 FROM unnest(ARRAY[${list%,}]::text[]) AS t(name) WHERE to_regclass(name) IS NOT NULL)" \
-        | tr -d '[:space:]')"
-    [[ "$held" == "t" ]]
+# What a database behind the baseline is told, on the stream given. The
+# migrations it lacks are not on disk, so the two ways forward are a database
+# built from db/init/ or a checkout that still holds them.
+say_behind_baseline() {
+    local newest
+    newest="$(newest_recorded)"
+    {
+        echo -e "${YELLOW}'$DB' is behind the baseline: its ledger ends at ${newest:-no numbered file}, and every migration up to $BASELINE is folded into db/init/.${NC}"
+        echo "  Rebuild it from db/init/ with 'npm run db:create', or migrate it first from a checkout that"
+        echo "  still holds the folded files: the parent of the commit that deleted them, which"
+        echo "  git log --diff-filter=D -1 --format=%h -- 'db/migrations/${BASELINE}-*.sql' prints."
+    } >&"$1"
 }
 
 # Fills PENDING with the migrations this database has no record of.
@@ -303,15 +316,15 @@ collect_pending() {
 # Commands
 # =============================================================================
 
-# What this database has been through: how much is applied, how much of that
-# was asserted rather than run, what is still pending, and what no longer
-# matches the file it was recorded from.
+# What this database has been through: where it stands against the baseline,
+# how much is applied, how much of that was asserted rather than run, what is
+# still pending, and what no longer matches the file it was recorded from.
 cmd_status() {
     require_ledger
     read_ledger
     collect_pending
 
-    local base on_disk applied=0 baselined=0
+    local base on_disk applied=0 baselined=0 folded=0 behind=0
     local -a drifted=() vanished=()
 
     while read -r base; do
@@ -330,11 +343,31 @@ cmd_status() {
         fi
     done < <(migration_files)
 
+    # A row with no file on disk is either the baseline's -- the marker, or a
+    # file folded into db/init/, numbered at the baseline or below -- or one
+    # whose file went missing, which is said by name.
     for base in "${!RECORDED_CHECKSUM[@]}"; do
-        [[ -f "$MIGRATIONS_DIR/$base" ]] || vanished+=("$base")
+        [[ -f "$MIGRATIONS_DIR/$base" ]] && continue
+        [[ "$base" == "$BASELINE_MARKER" ]] && continue
+        if [[ "$base" =~ ^[0-9]{3}- ]] && (( 10#${base:0:3} <= 10#$BASELINE )); then
+            folded=$((folded + 1))
+        else
+            vanished+=("$base")
+        fi
     done
 
+    if ledger_behind_baseline; then
+        behind=1
+    fi
+
     echo -e "${BLUE}Migrations:${NC} $DB"
+    echo "  baseline: $BASELINE (every migration up to it is folded into db/init/)"
+    if [[ -n "${RECORDED_CHECKSUM[$BASELINE_MARKER]+set}" ]]; then
+        echo "  starts at the baseline: built from db/init/, recorded as $BASELINE_MARKER"
+    fi
+    if [[ $folded -gt 0 ]]; then
+        echo "  folded into the baseline: $folded ledger row(s) of files no longer on disk"
+    fi
     echo "  applied: $applied ($baselined of them recorded by baseline, not run here)"
     echo "  pending: ${#PENDING[@]}"
     for base in "${PENDING[@]+"${PENDING[@]}"}"; do
@@ -348,30 +381,45 @@ cmd_status() {
         echo -e "  ${YELLOW}recorded but no longer on disk:${NC}"
         while read -r base; do echo "    $base"; done < <(printf '%s\n' "${vanished[@]}" | sort)
     fi
-    if [[ ${#PENDING[@]} -eq 0 ]]; then
+    if [[ ${#RECORDED_CHECKSUM[@]} -eq 0 ]]; then
+        # An empty ledger never means "apply all of them". Every database that
+        # holds the ledger was built from db/init/, so it starts at the
+        # baseline and has only not said so yet.
+        echo -e "  ${YELLOW}This database has no ledger entries at all, so it has not said what it carries.${NC}"
+        echo -e "  Record that it starts at the baseline with ${BLUE}npm run db:baseline${NC}"
+    elif [[ $behind -eq 1 ]]; then
+        say_behind_baseline 1
+    elif [[ ${#PENDING[@]} -eq 0 ]]; then
         echo -e "  ${GREEN}Up to date.${NC}"
-    elif [[ $applied -eq 0 ]]; then
-        # An empty ledger never means "apply all of them". It means this
-        # database has not said what it carries yet -- and every database that
-        # has not is one built from the canonical schema (db:create, or Compose
-        # through docker-entrypoint-initdb.d) or one older than the ledger.
-        # Both already hold what these files do, and 015 deletes rows by volume,
-        # so it would take a freshly imported catalogue with it.
-        echo -e "  ${YELLOW}This database has no ledger entries at all,${NC}"
-        echo -e "  ${YELLOW}so it has not said what it carries rather than being ${#PENDING[@]} files behind.${NC}"
-        echo -e "  Record what it already has with ${BLUE}npm run db:baseline${NC}"
     else
         echo -e "  Apply them with ${BLUE}npm run db:migrate${NC}"
     fi
 }
 
 # Apply every pending migration, in filename order, stopping at the first one
-# that does not finish.
+# that does not finish, then re-apply the domain files. Only on a database that
+# has said it stands at the baseline or past it: on any other, the files on
+# disk do not start where it stands.
 cmd_apply() {
     require_ledger
     read_ledger
-    collect_pending
 
+    if [[ ${#RECORDED_CHECKSUM[@]} -eq 0 ]]; then
+        # The ledger arrives with db/init/, so a database that has one and has
+        # recorded nothing was built from it and starts at the baseline; the
+        # runner does not write that down unasked, since db:baseline is the
+        # command that asserts what a database carries.
+        echo -e "${YELLOW}'$DB' has no ledger entries at all, so it has not said what it carries.${NC}" >&2
+        echo -e "${YELLOW}A database built from db/init/ starts at the baseline $BASELINE; record that with${NC}" >&2
+        echo -e "${YELLOW}'npm run db:baseline' ('npm run db:create' records it for a database it creates).${NC}" >&2
+        die "Refusing to migrate a database with an empty ledger."
+    fi
+    if ledger_behind_baseline; then
+        say_behind_baseline 2
+        die "Refusing to migrate a database behind the baseline."
+    fi
+
+    collect_pending
     if [[ ${#PENDING[@]} -eq 0 ]]; then
         echo -e "${GREEN}Nothing pending on '$DB'.${NC}"
     else
@@ -500,35 +548,6 @@ reapply_domain_file() {
 # The pending migrations, in filename order, each recorded only when psql
 # reached its end.
 apply_pending() {
-    # Nothing recorded, on a database whose schema already has what these files
-    # create or that already holds a catalogue, is the shape that must not be
-    # walked past. It was built from the canonical schema or predates the
-    # ledger, so it already carries what these files do -- while replaying them
-    # takes hours, and 015 deletes rows by volume and would take
-    # a freshly imported catalogue with it, its own header saying it is a
-    # one-time manual action rather than a repeatable step. The answer is
-    # db:baseline; confirmed the way db-cli.sh confirms a drop, and refused
-    # outright where nobody is there to confirm.
-    #
-    # An empty ledger on a schema none of the files has touched is the one the
-    # files are written for, and is applied.
-    if [[ ${#RECORDED_CHECKSUM[@]} -eq 0 ]] && { schema_has_migrated_tables || database_holds_catalogue; }; then
-        echo -e "${YELLOW}'$DB' has no ledger entries at all, so it has not said what it carries.${NC}" >&2
-        echo -e "${YELLOW}A database built from the files of db/init/ -- by db:create, or by Compose${NC}" >&2
-        echo -e "${YELLOW}on first start -- already holds every change these files make; replaying${NC}" >&2
-        echo -e "${YELLOW}them takes hours, and 015 deletes rows by volume. Record what it has with${NC}" >&2
-        echo -e "${YELLOW}'npm run db:baseline' ('npm run db:create' records it for a database it creates).${NC}" >&2
-        if [[ ! -t 0 ]]; then
-            die "Refusing to apply ${#PENDING[@]} migration(s) to a database with an empty ledger."
-        fi
-        read -r -p "Apply all ${#PENDING[@]} anyway? (y/N) " -n 1
-        echo ""
-        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-            echo "Cancelled."
-            exit 0
-        fi
-    fi
-
     echo -e "${BLUE}Applying ${#PENDING[@]} migration(s) to '$DB'${NC}"
 
     local base checksum remaining applied=0
@@ -564,8 +583,9 @@ apply_pending() {
 }
 
 # Record pending migrations as applied without running them -- what a database
-# older than the ledger, or one just built from the canonical schema, needs in
-# order to state what it already carries.
+# just built from db/init/ needs in order to state what it already carries. On
+# an empty ledger the first row is the baseline's marker: db/init/ holds every
+# migration up to BASELINE, so a database built from it starts there.
 cmd_baseline() {
     require_ledger
     read_ledger
@@ -580,10 +600,20 @@ cmd_baseline() {
         return 0
     fi
 
+    # Recording a file past the baseline on a ledger behind it would make the
+    # ledger read as level while the folded migrations it lacks never ran.
+    if ledger_behind_baseline; then
+        say_behind_baseline 2
+        die "Refusing to baseline a database behind the baseline."
+    fi
+
     collect_pending
 
-    local base checksum
+    local base checksum marker=0
     local -a chosen=()
+    if [[ ${#RECORDED_CHECKSUM[@]} -eq 0 ]]; then
+        marker=1
+    fi
     for base in "${PENDING[@]+"${PENDING[@]}"}"; do
         # Zero-padded three-digit numbers, so comparing them as strings and as
         # numbers is the same comparison.
@@ -593,19 +623,27 @@ cmd_baseline() {
         chosen+=("$base")
     done
 
-    if [[ ${#chosen[@]} -eq 0 ]]; then
+    if [[ $marker -eq 0 && ${#chosen[@]} -eq 0 ]]; then
         echo -e "${GREEN}Nothing to baseline on '$DB'.${NC}"
         return 0
     fi
 
-    echo -e "${YELLOW}Recording ${#chosen[@]} migration(s) on '$DB' as applied WITHOUT running them.${NC}"
+    echo -e "${YELLOW}Recording $((marker + ${#chosen[@]})) row(s) on '$DB' as applied WITHOUT running them.${NC}"
     echo -e "${YELLOW}This asserts that '$DB' already carries what they do. Nothing verifies it.${NC}"
 
     # One transaction: a baseline is a single statement about the database, and
     # half of it recorded would be a worse record than none.
     TMP_SQL="$(mktemp)"
     echo "BEGIN;" > "$TMP_SQL"
-    for base in "${chosen[@]}"; do
+    if [[ $marker -eq 1 ]]; then
+        # Checksummed like a file, so the marker carries a SHA-256 as every
+        # row does; BASELINE is the file that says what it asserts.
+        checksum="$(file_checksum "$BASELINE_FILE")"
+        record_sql "$BASELINE_MARKER" "$checksum" FALSE >> "$TMP_SQL"
+        echo "" >> "$TMP_SQL"
+        echo "    $BASELINE_MARKER (every migration up to $BASELINE, folded into db/init/)"
+    fi
+    for base in "${chosen[@]+"${chosen[@]}"}"; do
         # Assigned before it is passed on, for the reason cmd_status states: a
         # command substitution that fails in an argument list leaves the command
         # to run without it, and an empty checksum would go into the ledger.
@@ -618,7 +656,7 @@ cmd_baseline() {
 
     if db_psql -d "$DB" -v ON_ERROR_STOP=1 -q < "$TMP_SQL"; then
         cleanup
-        echo -e "${GREEN}Recorded ${#chosen[@]} migration(s) as baselined.${NC}"
+        echo -e "${GREEN}Recorded $((marker + ${#chosen[@]})) row(s) as baselined.${NC}"
     else
         cleanup
         die "Baseline failed; nothing was recorded."
@@ -667,7 +705,8 @@ if [[ "$COMMAND" == "help" || "$COMMAND" == "--help" || "$COMMAND" == "-h" ]]; t
     echo "  status      What is applied, what is pending, what has drifted"
     echo "  apply       Apply every pending migration, in filename order, then re-apply"
     echo "              the domain files of db/init/ (every .sql file but 01-schema.sql)"
-    echo "  baseline    Record pending migrations as applied without running them"
+    echo "  baseline    Record pending migrations as applied without running them, and on"
+    echo "              an empty ledger that the database starts at the baseline"
     echo ""
     echo "Options:"
     echo "  --database <name>   Act on this database instead of the active one"
@@ -693,6 +732,7 @@ if [[ -n "$OPT_THROUGH" ]]; then
 fi
 
 load_env
+read_baseline
 validate_migration_names
 
 declare -A RECORDED_CHECKSUM=()

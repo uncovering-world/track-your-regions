@@ -29,9 +29,9 @@
  *    `DB_PORT` would win over this container's port, and it refuses a database
  *    with an empty ledger on purpose.
  * 4. The head's `db/init/` re-applied to that database, the other half of the
- *    workflow (`db/migrations/README.md` § A database that predates the
- *    ledger): new tables and columns arrive that way, and a migration says
- *    whether it runs before the next re-application.
+ *    workflow (`db/migrations/README.md` § Applying them): new tables and
+ *    columns arrive that way, and a migration says whether it runs before the
+ *    next re-application.
  * 5. Its schema against a fresh database built from the head's `db/init/`, as
  *    sorted catalogue lines (`SNAPSHOT_SQL`): relations, each column's type,
  *    nullability and default, constraints, indexes, triggers, functions by
