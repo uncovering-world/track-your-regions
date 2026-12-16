@@ -157,7 +157,8 @@ const COMPONENT_RECORDS = `
 /**
  * The components to search, less the ones that stand for their whole site.
  * `clearedIds` are the records the pass answers for without searching them,
- * the whole-site ones, whose open proposals from an earlier pass are cleared.
+ * the whole-site ones, whose open proposals from an earlier pass are cleared
+ * as `writeProposals` clears them, a candidate a curator took back kept.
  * A site's pass reads the components in it and the ones it answers for.
  */
 async function readRecords(siteId?: number, recordIds?: readonly number[]): Promise<{ points: PointRow[]; wholeSites: number; clearedIds: number[] }> {
@@ -412,9 +413,12 @@ function claimsAnotherSite(candidate: CandidateItem, point: PointRow): boolean {
  * Replaces the open proposals of the components this pass answered for with what it found.
  * An answered proposal is kept: a refusal is what keeps a candidate from coming
  * back, and an acceptance has already recorded its item on the component's record. A candidate
- * a curator took back (#1336) is open and marked: found again, it takes the
- * pass's measures and keeps its mark; not found, it goes the way every open
- * candidate the pass does not find goes.
+ * a curator took back (#1336) is open and marked, and stays until a curator
+ * answers it: found again, it takes the pass's measures and keeps its mark;
+ * not found, it is kept as it was last measured. The mark is what keeps both
+ * batch confirmations and the catalogue's exact rule (ADR-0141) off it, so a
+ * pass that missed it once, and a later one that found it again, would
+ * otherwise hand a curator's "not yet" back to a batch (#1944).
  */
 async function writeProposals(
   recordIds: readonly number[], matches: readonly ComponentMatch[],
@@ -424,11 +428,8 @@ async function writeProposals(
     await client.query('BEGIN');
     await client.query(
       `DELETE FROM experience_component_item_proposals p
-        WHERE p.answer IS NULL AND p.record_id = ANY($1::int[])
-          AND (p.taken_back_at IS NULL
-               OR NOT EXISTS (SELECT 1 FROM unnest($2::int[], $3::text[]) AS f(record_id, item)
-                               WHERE f.record_id = p.record_id AND f.item = p.wikidata_item))`,
-      [recordIds, matches.map(m => m.recordId), matches.map(m => m.item)],
+        WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND p.record_id = ANY($1::int[])`,
+      [recordIds],
     );
     // With the item's coordinate nearest the point, so the card can show the
     // candidate beside the component; none where the item states no coordinate.
@@ -559,8 +560,9 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   const proposals = await coded(onePerItem(matches), points, counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
   // component it read: what an earlier pass proposed and this one does not
-  // find is cleared. A component that stands for its whole site is answered
-  // for too: nothing is proposed for it.
+  // find is cleared, save a candidate a curator took back, which stays until a
+  // curator answers it (`writeProposals`). A component that stands for its
+  // whole site is answered for too: nothing new is proposed for it.
   if (options.write && !hooks.isCancelled?.()) {
     await writeProposals([...points.map(p => p.recordId), ...clearedIds], proposals);
   }

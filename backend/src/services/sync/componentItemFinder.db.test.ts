@@ -404,7 +404,7 @@ describe('findComponentItems', () => {
     expect((await proposals()).map(p => p.wikidata_item)).toEqual([STALE_ITEM, REFUSED_ITEM]);
   });
 
-  it('rewrites a taken-back candidate it finds again, mark kept, and drops one it no longer finds (#1336)', async () => {
+  it('rewrites a taken-back candidate it finds again and keeps one it no longer finds, marks kept (#1336, #1944)', async () => {
     await pool.query(
       `INSERT INTO experience_component_item_proposals
               (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, taken_back_at)
@@ -420,7 +420,11 @@ describe('findComponentItems', () => {
          FROM experience_component_item_proposals WHERE record_id = $1 ORDER BY wikidata_item`,
       [points.bologa],
     )).rows;
-    expect(rows).toEqual([{ wikidata_item: BOLOGA_ITEM, item_label: 'Castra of Bologa', distance_m: expect.any(Number), marked: true }]);
+    // The one it no longer finds stays a curator's question, so no batch takes it when a later pass finds it again.
+    expect(rows).toEqual([
+      { wikidata_item: BOLOGA_ITEM, item_label: 'Castra of Bologa', distance_m: expect.any(Number), marked: true },
+      { wikidata_item: 'Q9840999', item_label: 'An item the pass no longer finds', distance_m: 400, marked: true },
+    ]);
     expect(rows[0].distance_m).toBeLessThan(100);
   });
 
