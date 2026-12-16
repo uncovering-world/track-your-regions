@@ -17,9 +17,9 @@ import ts from 'typescript';
  *
  * This holds every SQL string literal in `backend/src` to the columns
  * the init files of `db/init/` declare (`01-schema.sql` and each domain file,
- * ADR-0227, which add columns to its tables: `05-time.sql`'s `gone`), the way `schemaMigrationParity.test.ts`
- * holds the migrations to the same file. The extractor is deliberately narrow, and
- * the boundary is what it can resolve without a parser:
+ * ADR-0227, which add columns to its tables: `05-time.sql`'s `gone`). The
+ * extractor is deliberately narrow, and the boundary is what it can resolve
+ * without a parser:
  *
  * - an identifier qualified by an alias the same literal declares
  *   (`FROM experiences e` … `e.category`), anywhere in the literal;

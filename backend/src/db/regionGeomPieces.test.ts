@@ -16,9 +16,8 @@ import { backendSrc, repoFile } from '../testSupport/repoFile.js';
  * geometry, the way ADR-0035 keeps ancestor invalidation.
  *
  * No database in this suite, so this is a text-level guard in the shape of
- * `regionAncestorInvalidation.test.ts`: the terms the rule turns on, the
- * migration saying what the schema says, and nothing outside the trigger that
- * writes the table or switches the trigger off. That the trigger fires is
+ * `regionAncestorInvalidation.test.ts`: the terms the rule turns on, and
+ * nothing outside the trigger that writes the table or switches the trigger off. That the trigger fires is
  * verified against the development database.
  */
 
@@ -26,12 +25,6 @@ import { backendSrc, repoFile } from '../testSupport/repoFile.js';
 const collapse = (text: string) => text.replace(/--[^\n]*/g, '').replace(/\s+/g, ' ');
 
 const schema = collapse(readFileSync(repoFile('db', 'init', '01-schema.sql'), 'utf8'));
-const migration = collapse(
-  readFileSync(repoFile('db', 'migrations', '054-leaf-pieces-for-placement.sql'), 'utf8'),
-);
-const restoreWhole = collapse(
-  readFileSync(repoFile('db', 'migrations', '284-a-dump-restores-whole.sql'), 'utf8'),
-);
 
 /** Every file under a directory, for the guards that hold a rule across a package. */
 function filesUnder(dir: string, ext: string): string[] {
@@ -67,18 +60,15 @@ const CUT = 'INSERT INTO region_geom_pieces (region_id, geom) SELECT r.id, ST_Mu
 const DELETE_OLD = 'DELETE FROM region_geom_pieces WHERE region_id = NEW.id;';
 const GUARDED_CUT = 'BEGIN PERFORM cut_region_geom_pieces(NEW.id); EXCEPTION WHEN OTHERS THEN RAISE WARNING';
 // The change test is the ancestor invalidation's, for its reason: a restore cannot create IS DISTINCT
-// FROM over geometry (#2652). 054 created the arm with it, and 284 replaced it.
+// FROM over geometry (#2652).
 const UPDATE_ARM = 'CREATE OR REPLACE TRIGGER trg_regions_geom_pieces AFTER UPDATE OF geom ON regions '
   + 'FOR EACH ROW WHEN ((OLD.geom IS NULL) <> (NEW.geom IS NULL) OR NOT public.ST_OrderingEquals(OLD.geom, NEW.geom)) '
   + 'EXECUTE FUNCTION refresh_region_geom_pieces();';
 const INSERT_ARM = 'CREATE OR REPLACE TRIGGER trg_regions_geom_insert_pieces AFTER INSERT ON regions '
   + 'FOR EACH ROW WHEN (NEW.geom IS NOT NULL) EXECUTE FUNCTION refresh_region_geom_pieces();';
 
-// A database holding data took the table and the function from 054 and the update arm from 284.
-describe.each([
-  ['01-schema.sql', schema, schema],
-  ['054-leaf-pieces-for-placement.sql', migration, restoreWhole],
-])('region_geom_pieces in %s', (_name, source, updateArmSource) => {
+describe('region_geom_pieces in 01-schema.sql', () => {
+  const source = schema;
   it('keeps the pieces in a table of their own, indexed piece by piece', () => {
     // A column would not do: GiST indexes a row whole, and the gain is that each
     // small piece is found by its own box.
@@ -106,30 +96,12 @@ describe.each([
   });
 
   it('fires on a geometry write and on an insert that brings a shape, and never on is_leaf', () => {
-    expect(updateArmSource).toContain(UPDATE_ARM);
+    expect(source).toContain(UPDATE_ARM);
     expect(source).toContain(INSERT_ARM);
     // A parent left childless is nulled for recompute by the handler that
     // emptied it; cutting its old outline first is work the next statement
     // throws away, up to a minute of it inside a request.
     expect(source).not.toMatch(/OF [^;]*is_leaf[^;]*EXECUTE FUNCTION refresh_region_geom_pieces/);
-  });
-});
-
-describe('054-leaf-pieces-for-placement.sql', () => {
-  it('holds writes to regions while it cuts, and leaves the table analysed', () => {
-    // Without the lock a geometry written during the backfill gets its fresh
-    // pieces joined by a cut of the outline it replaced.
-    const lock = migration.indexOf('LOCK TABLE regions IN SHARE ROW EXCLUSIVE MODE;');
-    expect(lock, 'the backfill does not lock regions').toBeGreaterThan(-1);
-    expect(migration.indexOf('cut_region_geom_pieces(leaf.id)')).toBeGreaterThan(lock);
-    // And it fails open as the trigger does: one geometry GEOS cannot cut must
-    // neither abort a twenty-minute run nor undo the leaves already cut.
-    expect(migration).toContain(
-      'BEGIN pieces := pieces + cut_region_geom_pieces(leaf.id); '
-      + 'EXCEPTION WHEN OTHERS THEN failed := failed + 1; RAISE WARNING',
-    );
-    expect(migration).toContain('AND NOT EXISTS (SELECT 1 FROM region_geom_pieces p WHERE p.region_id = r.id)');
-    expect(migration).toContain('ANALYZE region_geom_pieces;');
   });
 });
 

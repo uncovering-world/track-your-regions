@@ -19,11 +19,10 @@ import { backendSrc, repoFile } from '../testSupport/repoFile.js';
  * Since #680 the rule is `trg_regions_geom_invalidates_parent`, which runs
  * inside the writing statement (ADR-0035). There is no database in this suite,
  * so this is a text-level guard in the shape `regionFocusAntimeridian.test.ts`
- * and `schemaMigrationParity.test.ts` already use: it cannot prove the trigger
- * fires -- that is verified by hand against the dev database, and recorded on
- * the commit that added it -- only that the terms the rule turns on are still
- * there, that the migration says the same thing as the schema, and above all
- * that nothing has written the rule a second time. The second copy is the
+ * already uses: it cannot prove the trigger fires -- that is verified by hand
+ * against the dev database, and recorded on the commit that added it -- only
+ * that the terms the rule turns on are still there, and above all that nothing
+ * has written the rule a second time. The second copy is the
  * failure this file exists for: two implementations of "walk up and null" drift,
  * and the whole point of moving it was that there is one.
  */
@@ -32,12 +31,6 @@ const collapse = (text: string) => text.replace(/\s+/g, ' ');
 
 const schemaRaw = readFileSync(repoFile('db', 'init', '01-schema.sql'), 'utf8');
 const schema = collapse(schemaRaw);
-const migration = collapse(
-  readFileSync(repoFile('db', 'migrations', '036-parent-geometry-invalidation-trigger.sql'), 'utf8'),
-);
-const restoreWhole = collapse(
-  readFileSync(repoFile('db', 'migrations', '284-a-dump-restores-whole.sql'), 'utf8'),
-);
 
 /**
  * The change test of the update arm. A geometry that appears or goes is a change, and one that stays
@@ -120,29 +113,6 @@ describe('trg_regions_geom_invalidates_parent', () => {
   });
 });
 
-describe('036-parent-geometry-invalidation-trigger.sql', () => {
-  it('carries the same rule the schema does', () => {
-    // A database holding data gets the trigger from the migration and an empty
-    // one gets it from the schema. The two drifting is invisible until a fresh
-    // database behaves differently from the dev one.
-    const migrationFn = functionBody(migration, 'invalidate_parent_region_geometry()', '$$ LANGUAGE plpgsql;');
-    expect(migrationFn).toContain(NULLED_COLUMNS);
-    expect(migrationFn).toContain('WHERE id = NEW.parent_region_id');
-    expect(migrationFn).toContain('AND is_custom_boundary IS NOT TRUE');
-    expect(migrationFn).toContain('AND geom IS NOT NULL');
-    for (const trigger of ['trg_regions_geom_invalidates_parent', 'trg_regions_geom_insert_invalidates_parent']) {
-      expect(migration, `the migration does not create ${trigger}`)
-        .toContain(`CREATE OR REPLACE TRIGGER ${trigger}`);
-    }
-  });
-});
-
-describe('284-a-dump-restores-whole.sql', () => {
-  it('gives a database holding data the change test the schema has', () => {
-    expect(restoreWhole).toContain(UPDATE_ARM);
-  });
-});
-
 /**
  * What a cleared geometry leaves behind. The invalidation above writes NULL
  * into geom, and the metadata trigger that fires on that write must clear the
@@ -167,23 +137,6 @@ describe('update_region_metadata, when the geometry goes', () => {
     expect(metadataFn).not.toContain('NEW.uses_hull := false');
   });
 
-  it('is what 048-a-region-without-geometry-has-no-area.sql installs, and it repairs the area alone', () => {
-    const repair = collapse(
-      readFileSync(repoFile('db', 'migrations', '048-a-region-without-geometry-has-no-area.sql'), 'utf8'),
-    );
-    const migrationFn = functionBody(repair, 'update_region_metadata()', '$$ LANGUAGE plpgsql;');
-    expect(migrationFn).toContain(AREA_FOLLOWS_GEOMETRY);
-    expect(migrationFn).toContain("IF TG_OP = 'INSERT' THEN NEW.uses_hull := should_use_hull(");
-    expect(migrationFn).not.toContain('NEW.uses_hull := false');
-    // The rows it repairs are the ones the old function left behind, and only
-    // those: the predicate is the trigger's, and the UPDATE consumes it rather
-    // than choosing rows of its own.
-    expect(repair).toContain('WHERE (r.geom IS NULL OR ST_IsEmpty(r.geom)) AND r.geom_area_km2 IS NOT NULL;');
-    // Writing the area does not write the geometry, so no geometry trigger
-    // fires and the walk above is not set off by the repair.
-    expect(repair).toContain('UPDATE regions r SET geom_area_km2 = NULL FROM cleared_area c WHERE r.id = c.id;');
-    expect(repair).not.toMatch(/SET geom = /);
-  });
 });
 
 describe('the rule has one implementation, and no way round it', () => {

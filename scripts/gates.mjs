@@ -88,8 +88,8 @@ export const INPUTS = [
     paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$)/],
     note:
       'The schema, the migrations and the loaders: what a database is built'
-      + ' from. The backend unit lane reads db/ through repoFile() — schema'
-      + ' parity, the migration ledger, the trigger guards — and the stack lanes'
+      + ' from. The backend unit lane reads db/ through repoFile() — the schema'
+      + ' specs, the migration ledger, the trigger guards — and the stack lanes'
       + ' stand on it. No lint, typecheck or web gate reads it.',
   },
   {

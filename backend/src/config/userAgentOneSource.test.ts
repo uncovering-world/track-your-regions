@@ -15,9 +15,8 @@ import { backendSrc, repoFile } from '../testSupport/repoFile.js';
  *
  * This is the grep, run by the gate. It holds `backend/src` and the canonical
  * schema to one home for the string: `config/userAgent.ts` builds it, everyone
- * else asks. `db/migrations/` is deliberately outside the scan — those files
- * are applied history, checksummed in `schema_migrations`, and 050 seeded the
- * key that migration 053 removes.
+ * else asks. `db/migrations/` is deliberately outside the scan: a migration is
+ * a one-shot change, checksummed in `schema_migrations` once it is applied.
  *
  * A guard of the kind Epic #788 sets out to retire: the rule's real home is the
  * one module, and this only keeps a second home from appearing.

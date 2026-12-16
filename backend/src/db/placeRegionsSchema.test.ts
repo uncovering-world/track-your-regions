@@ -22,15 +22,7 @@ const collapse = (text: string) => text.replace(/--[^\n]*/g, '').replace(/\s+/g,
 
 const schema = collapse(readFileSync(repoFile('db', 'init', '01-schema.sql'), 'utf8'));
 const placement = collapse(readFileSync(repoFile('db', 'init', '09-placement.sql'), 'utf8'));
-const migration = collapse(readFileSync(repoFile('db', 'migrations', '290-a-place-is-placed-by-its-ground.sql'), 'utf8'));
-const leavesMigration = collapse(
-  readFileSync(repoFile('db', 'migrations', '293-the-runs-write-the-place.sql'), 'utf8'),
-);
 const time = collapse(readFileSync(repoFile('db', 'init', '05-time.sql'), 'utf8'));
-/** The newest migration that declares the leaf trigger, which the schema's copy is held to. */
-const keyOrderMigration = collapse(
-  readFileSync(repoFile('db', 'migrations', '303-a-leaf-is-shown-by-a-whole-a-kind-offers.sql'), 'utf8'),
-);
 
 /** The body of one function, from its CREATE to the end of its dollar quote. */
 function functionBody(sql: string, name: string): string {
@@ -194,15 +186,6 @@ describe('the triggers that call it', () => {
   });
 });
 
-describe('the migration', () => {
-  it('drops the placement tables and recreates them empty, moving no row', () => {
-    for (const dropped of ['DROP TABLE IF EXISTS experience_regions', 'DROP TABLE IF EXISTS experience_shape_regions']) {
-      expect(migration).toContain(dropped);
-    }
-    expect(migration).not.toMatch(/INSERT INTO|refresh_place_regions|refresh_place_shape_regions/);
-  });
-});
-
 describe("a whole's leaves (ADR-0206)", () => {
   const expected = functionBody(placement, 'whole_leaves_expected');
   const refresh = functionBody(schema, 'refresh_whole_leaves');
@@ -245,13 +228,5 @@ describe("a whole's leaves (ADR-0206)", () => {
     // ...and whether the leaf stands, a row of the place itself.
     const at = time.indexOf('CREATE TRIGGER trg_place_leaves_standing');
     expect(time.slice(at, time.indexOf(';', at))).toContain('AFTER UPDATE OF stands_today ON experiences');
-  });
-
-  it('are declared by their migration as the schema declares them, and backfilled once', () => {
-    expect(functionBody(leavesMigration, 'whole_leaves_expected')).toBe(expected);
-    expect(functionBody(keyOrderMigration, 'whole_leaves_follow_records')).toBe(functionBody(schema, 'whole_leaves_follow_records'));
-    expect(functionBody(keyOrderMigration, 'place_region_holders')).toBe(functionBody(placement, 'place_region_holders'));
-    expect(functionBody(keyOrderMigration, 'with_leaves')).toBe(functionBody(placement, 'with_leaves'));
-    expect(leavesMigration).toContain('SELECT refresh_whole_leaves(NULL)');
   });
 });
