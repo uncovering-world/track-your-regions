@@ -3188,11 +3188,14 @@ CREATE TRIGGER trg_derive_place_listing
 -- (985ter-001), sometimes a letter on the component (1102rev-001a, 823-001B,
 -- 1142-01bis) and once a sub-number (540-003a 1); the one point of a site
 -- that gains a second component and is parted carries the site's number alone
--- (775).
+-- (775). A component of a site the List gives none, read from Wikidata
+-- (#3078), carries the site's number and its inventory code (1567-FL08), or
+-- its item where it has no code (868-Q217452), which has a code's shape: up
+-- to three capitals before the part's number.
 CREATE OR REPLACE FUNCTION source_id_fits_scheme(p_scheme TEXT, p_id TEXT) RETURNS BOOLEAN AS $$
   SELECT CASE p_scheme
            WHEN 'whc-site' THEN p_id ~ '^[0-9]+$'
-           WHEN 'whc-component' THEN p_id ~ '^[0-9]+[a-z]*(-[0-9]+[A-Za-z]*( [0-9]+)?)?$'
+           WHEN 'whc-component' THEN p_id ~ '^[0-9]+[a-z]*(-[A-Z]{0,3}[0-9]+[A-Za-z]*( [0-9]+)?)?$'
            WHEN 'wikidata' THEN p_id ~ '^Q[1-9][0-9]*$'
            WHEN 'wikidata-statement' THEN p_id ~ '^Q[1-9][0-9]*[$][0-9A-Fa-f-]+$'
            WHEN 'curator' THEN p_id ~ '^curator-[0-9]+-[0-9]+$'
