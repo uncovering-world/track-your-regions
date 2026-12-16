@@ -9,7 +9,7 @@
  */
 
 import type {
-  CrowdingAroundPlace, CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView, ShadowedArrivalsGroup,
+  CrowdingAroundPlace, CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView, CrowdedGroup,
 } from '../../../api/crowding';
 
 export function squarePlace(over: Partial<CrowdingGroupPlace> & Pick<CrowdingGroupPlace, 'membershipId' | 'name'>): CrowdingGroupPlace {
@@ -134,9 +134,11 @@ export function berlinCircle(membershipId: number, beyond: readonly number[] = [
 export const schlossplatzCircle: CrowdingPlaceView = berlinCircle(SCHLOSSPLATZ);
 
 /** The review page's crowded cities: Berlin's squares and Rome's churches. */
-export const BERLIN_SQUARES: ShadowedArrivalsGroup = {
-  regionId: 7, regionName: 'Berlin', worldViewId: 1, kindId: 9, kindName: 'Squares & streets', type: 'square', arrivals: 11,
+export const BERLIN_SQUARES: CrowdedGroup = {
+  regionId: 7, regionName: 'Berlin', worldViewId: 1, kindId: 9, kindName: 'Squares & streets', type: 'square',
+  shown: 10, shadowed: 1, arrivals: 11,
 };
-export const ROME_CHURCHES: ShadowedArrivalsGroup = {
-  regionId: 8, regionName: 'Rome', worldViewId: 1, kindId: 4, kindName: 'Places of worship', type: 'church', arrivals: 3,
+export const ROME_CHURCHES: CrowdedGroup = {
+  regionId: 8, regionName: 'Rome', worldViewId: 1, kindId: 4, kindName: 'Places of worship', type: 'church',
+  shown: 18, shadowed: 28, arrivals: 3,
 };

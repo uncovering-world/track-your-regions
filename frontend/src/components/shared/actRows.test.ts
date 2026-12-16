@@ -77,6 +77,9 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(againstTheRule(refused)).toBe(false);
     expect(againstTheRule(act('kept_out', { kind: 'Archaeology' }, 'Archaeology'))).toBe(true);
     expect(actWhy(refused)).toBeNull();
+    // A curator's own no reads the reason they picked, where the reader carries it (#3084).
+    expect(actWhy({ ...refused, reason_code: 'duplicate' })).toBe('Same as another');
+    expect(actWhy({ ...act('kept_out', null, 'Squares & streets'), reason_code: 'not-worth-a-visit' })).toBe('Nothing to see');
 
     const confirmed = act('admission_confirmed', { reason: 'no monument or memorial class' }, 'Monuments & memorials');
     expect(actRows(confirmed)[0]).toMatchObject({ before: 'Out, by the rule', after: 'Out' });

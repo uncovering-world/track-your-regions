@@ -3,8 +3,8 @@
  * places of a kind and type as its page shows them, one place in its own
  * circle, and a curator's answers, applied together
  * (`POST /api/experiences/review/crowding/answers`). Its own module so that
- * only the window's chunk carries them; the review page's read, the arrivals
- * a crowded city would shadow, is `crowding.ts`.
+ * only the window's chunk carries them; the review page's read, every
+ * crowded city, is `crowding.ts`.
  */
 
 import {

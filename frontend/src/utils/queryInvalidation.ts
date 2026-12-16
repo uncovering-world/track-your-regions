@@ -39,6 +39,10 @@ export function invalidateExperiences(
   // Manual curation can change the current side of a pending proposal, its
   // claims, or which questions remain. Refresh the list and map together.
   queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll });
+  // A place taken out of a kind or put back, from any screen, changes what a
+  // crowded city shows and shadows: its list of cities and its window.
+  queryClient.invalidateQueries({ queryKey: queryKeys.curation.crowdedGroups });
+  queryClient.invalidateQueries({ queryKey: queryKeys.curation.crowdingWindowAll });
   // The map's world layer (#910), unscoped on purpose: it is keyed on the kind,
   // the tier and the box, and a curator's verdict is not. Any of the
   // writes that reach this helper can change what it draws — a refused

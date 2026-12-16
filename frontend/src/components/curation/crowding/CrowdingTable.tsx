@@ -39,7 +39,7 @@ const MOVED_WORDS: Record<DrawnStanding, string> = {
   shown: '→ on the page',
   shadowed: '→ shadowed',
   new: '→ new',
-  refused: '→ not taken',
+  refused: '→ taken out',
 };
 
 /** The thumbnail's side, in pixels. */

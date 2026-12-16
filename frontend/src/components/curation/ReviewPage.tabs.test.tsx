@@ -13,7 +13,7 @@ vi.mock('../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn()
 
 const { mockedFetch } = vi.hoisted(() => ({ mockedFetch: vi.fn() }));
 
-vi.mock('../../api/crowding', () => ({ fetchShadowedArrivals: vi.fn() }));
+vi.mock('../../api/crowding', () => ({ fetchCrowdedGroups: vi.fn() }));
 vi.mock('../../api/reviewQueue', () => ({
   fetchReviewQueue: async (params: unknown) => shaped(await mockedFetch(params)),
   setRunAside: vi.fn(),
@@ -46,15 +46,15 @@ vi.mock('./crowding/LazyCrowdedCities', () => ({
   ),
 }));
 
-import { fetchShadowedArrivals } from '../../api/crowding';
+import { fetchCrowdedGroups } from '../../api/crowding';
 import { shaped, renderQueue, at, navType, goBack, MISSING, CONFLICT } from './reviewQueueFixtures';
 import { BERLIN_SQUARES, ROME_CHURCHES } from './crowding/crowdingFixtures';
 
-const mockedArrivals = vi.mocked(fetchShadowedArrivals);
+const mockedGroups = vi.mocked(fetchCrowdedGroups);
 
 beforeEach(() => {
   mockedFetch.mockReset().mockResolvedValue({ missing: [MISSING], conflicts: [CONFLICT], limit: 25 });
-  mockedArrivals.mockReset().mockResolvedValue({ groups: [BERLIN_SQUARES, ROME_CHURCHES] });
+  mockedGroups.mockReset().mockResolvedValue({ groups: [BERLIN_SQUARES, ROME_CHURCHES] });
 });
 
 describe('the review page’s tabs', () => {
@@ -62,7 +62,8 @@ describe('the review page’s tabs', () => {
     renderQueue();
 
     expect(await screen.findByRole('tab', { name: 'Questions 2' })).toHaveAttribute('aria-selected', 'true');
-    expect(await screen.findByRole('tab', { name: 'Crowded cities 14' })).toHaveAttribute('aria-selected', 'false');
+    // The crowded cities' count is its groups, one per region, kind and type (#3084): Berlin's squares, Rome's churches.
+    expect(await screen.findByRole('tab', { name: 'Crowded cities 2' })).toHaveAttribute('aria-selected', 'false');
     expect(screen.queryByTestId('crowded-cities')).toBeNull();
   });
 

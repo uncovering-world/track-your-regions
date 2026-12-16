@@ -243,6 +243,17 @@ export async function setExperienceAdmission(
 }
 
 /**
+ * Take back a curator's keep-out of a place from a kind (#3084), offered on its
+ * history row `keptOutLogId`, which must still be the membership's newest
+ * answer: the place is put back into the kind as the card's put-back puts it.
+ */
+export async function takeBackKeepOut(
+  experienceId: number, membershipId: number, keptOutLogId: number,
+): Promise<AdmissionResult> {
+  return postExperiencesByIdAdmission(experienceId, { decision: 'take_back', membershipId, takesBack: keptOutLogId });
+}
+
+/**
  * Answer a run that asked again about a curator's admission pin (#1367): keep
  * the answer, or let the rule decide. `asked` is what the card showed the run
  * saying; a question that changed since is refused, not answered.

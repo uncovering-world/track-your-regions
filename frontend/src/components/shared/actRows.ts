@@ -9,7 +9,9 @@
  * History in `note`, across the two value columns.
  */
 
-import { AGAINST_THE_RULE_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
+import {
+  AGAINST_THE_RULE_ACTIONS, CURATION_REASON_WORDS, type CurationLogAction, type CurationReasonCode,
+} from '@tyr/shared/curationLog';
 import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
@@ -28,7 +30,12 @@ export interface Act {
   details: Record<string, unknown> | null;
   kind_id: number | null;
   kind_name: string | null;
+  /** The curator's why, where the reader carries it: a place's History does (#3084). */
+  reason_code?: CurationReasonCode | null;
 }
+
+/** A curator's own no, whose why is the reason they picked rather than a rule's (#863, #3084). */
+const CURATOR_REFUSALS = new Set<CurationLogAction>(['kept_out', 'arrival_refused']);
 
 /** One row of an act: the fact and its two values, or a sentence where it lays out none. */
 export interface ActRow {
@@ -274,10 +281,13 @@ export function actNote(act: Act): string | null {
 /**
  * Why the rule decided as it did, for a verdict on it: the rule's code in
  * words (`admissionLine`). An act logged before the codes holds the rule's
- * sentence of the time, shown as it was recorded. A curator's own no has
- * none; nor has an act no rule decided.
+ * sentence of the time, shown as it was recorded. A curator's own no — a
+ * place kept out of a kind, an arrival turned away — reads the reason the
+ * curator picked, where the reader carries it (#3084); an act no rule decided
+ * has none.
  */
 export function actWhy(act: Act): string | null {
+  if (CURATOR_REFUSALS.has(act.action)) return act.reason_code ? CURATION_REASON_WORDS[act.reason_code] : null;
   if (!['admission_overridden', 'admission_confirmed', 'admission_pin_released'].includes(act.action)) return null;
   const why = recordedWhy(act.details?.why);
   if (why) return why.code === 'curator' ? null : admissionLine(why).text;

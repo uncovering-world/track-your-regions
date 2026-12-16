@@ -1,13 +1,15 @@
 /**
- * The review page's *Crowded cities* tab (ADR-0180, #2282, #2358, #2487): the
- * new arrivals a crowded city would shadow, one line per region, kind and type
- * on the left — "Berlin · squares" — and on the right the window over that
- * group's region as its page shows it, every place of the type, a place open
- * in its own circle on a click.
+ * The review page's *Crowded cities* tab (ADR-0180, #2282, #2358, #2487,
+ * #3084): every region, kind and type in which the rule shadows a place, one
+ * line each on the left — "Berlin · squares", with how many its page shows and
+ * how many it shadows, the most shadowed first — and on the right the window
+ * over that group's region as its page shows it, every place of the type, a
+ * place open in its own circle on a click.
  *
- * Whether such an arrival belongs in the list is a question about its
- * neighbours and about what the region's page shows, so it is asked a region
- * and a type at a time, in the window (`CrowdingWindow`). It is the one screen
+ * Whether a place belongs in the list, in the shadow or out of the catalogue
+ * is a question about its neighbours and about what the region's page shows,
+ * so it is asked a region and a type at a time, in the window
+ * (`CrowdingWindow`). It is the one screen
  * every way in opens: a review card's *Squares around* and a curation
  * dialog's kind link here with the place alone in the address
  * (`crowdedPlaceUrl`), and the tab reads the place's group and writes it in,
@@ -41,7 +43,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 import { useQuery } from '@tanstack/react-query';
-import type { ShadowedArrivalsGroup } from '../../../api/crowding';
+import type { CrowdedGroup } from '../../../api/crowding';
 import { fetchCrowdingPlace } from '../../../api/crowdingAnswers';
 import { queryKeys } from '../../../api/queryKeys';
 import { crowdKeyOf } from '../../../utils/appUrl';
@@ -54,16 +56,24 @@ import { useRegionChipSearch } from '../feed/useRegionChipSearch';
 import { CrowdingWindow, type CrowdingOutcome } from './CrowdingWindow';
 import type { Staging } from './crowdingStaging';
 import {
-  arrivalsIn, everyGroup, filterGroups, groupName, groupShown, kindOptions, NO_CROWD_FILTERS, regionAsked, regionOptions,
-  stagedElsewhere, stagingIn, withStaging, type CrowdFilters, type GroupStagings, type StagedElsewhere,
+  everyGroup, filterGroups, groupFigures, groupName, groupShown, kindOptions, NO_CROWD_FILTERS, regionAsked, regionOptions,
+  shadowTotals, stagedElsewhere, stagingIn, withStaging, type CrowdFilters, type GroupStagings, type StagedElsewhere,
 } from './crowdedGroups';
-import { useShadowedArrivals } from './useShadowedArrivals';
+import { useCrowdedGroups } from './useCrowdedGroups';
 
-/** The stripe of a group's line: an arrival's, since every one of them is one. */
-const GROUP_COLOR = KIND_COLOR.arrival;
+/** The stripe of a group's line: an arrival's where arrivals wait in it, the shadow's grey otherwise. */
+const groupColor = (group: CrowdedGroup) => (group.arrivals > 0 ? KIND_COLOR.arrival : KIND_COLOR.missing);
+
+/** The tab's head over the groups the filters keep: "886 in the shadow · 67 new". */
+function headFigures(groups: readonly CrowdedGroup[]): string {
+  const { shadowed, arrivals } = shadowTotals(groups);
+  const figures = [`${shadowed.toLocaleString('en')} in the shadow`];
+  if (arrivals > 0) figures.push(`${arrivals.toLocaleString('en')} new`);
+  return figures.join(' · ');
+}
 
 function GroupLine({ group, staged, selected, disabled, onClick }: {
-  group: ShadowedArrivalsGroup;
+  group: CrowdedGroup;
   /** How many answers are staged in it, not yet applied. */
   staged: number;
   selected: boolean;
@@ -75,18 +85,11 @@ function GroupLine({ group, staged, selected, disabled, onClick }: {
       <QueueLine
         title={groupName(group)}
         aside={staged > 0 ? `${staged} staged` : undefined}
-        color={GROUP_COLOR}
+        color={groupColor(group)}
         selected={selected}
         disabled={disabled}
         onClick={onClick}
-        detail={(
-          <>
-            {group.kindName}
-            {' · '}
-            <Box component="span" sx={{ fontWeight: 700, color: GROUP_COLOR }}>{plural(group.arrivals, 'new place')}</Box>
-            {' a crowded city would shadow'}
-          </>
-        )}
+        detail={`${group.kindName} · ${groupFigures(group)}`}
       />
     </ListItem>
   );
@@ -121,12 +124,12 @@ function sidesShown({ narrow, onWindow, folded, open, listed }: {
 
 /** The list of groups, a line each, with the way to fold it beside the open group on a wide screen. */
 function GroupList({ groups, stagings, openKey, disabled, onOpen, onFold }: {
-  groups: readonly ShadowedArrivalsGroup[];
+  groups: readonly CrowdedGroup[];
   stagings: GroupStagings;
   /** The open group's line; null where no line reads as open. */
   openKey: string | null;
   disabled: boolean;
-  onOpen: (group: ShadowedArrivalsGroup) => void;
+  onOpen: (group: CrowdedGroup) => void;
   /** Folds the list to a bar; null where it does not fold. */
   onFold: (() => void) | null;
 }) {
@@ -222,7 +225,7 @@ function useWayInGroup(selected: string | null, selectedPlace: number | null): {
 /** The list of groups folded beside an open group: its name on its side, and the way to unfold it. */
 function FoldedGroups({ group, staged, onUnfold }: {
   /** The open group, where the list holds it. */
-  group: ShadowedArrivalsGroup | undefined;
+  group: CrowdedGroup | undefined;
   /** Answers staged in the other groups, which the folded list hides. */
   staged: number;
   onUnfold: () => void;
@@ -302,10 +305,10 @@ export function CrowdedCities({ selected, selectedPlace, onSelect, onSelectPlace
 }) {
   const theme = useTheme();
   const narrow = useMediaQuery(theme.breakpoints.down('md'));
-  const read = useShadowedArrivals();
+  const read = useCrowdedGroups();
   const [filters, setFilters] = useState<CrowdFilters>(NO_CROWD_FILTERS);
   // The groups within the region picked, read by the server (#2349): the whole list's own request where none is.
-  const regionRead = useShadowedArrivals(regionAsked(filters));
+  const regionRead = useCrowdedGroups(regionAsked(filters));
   const regionSearch = useRegionChipSearch(regionAsked(filters) ?? null);
   // A group or a place the address names — a way in, a link — opens on it: on a narrow screen the
   // window is the side shown, and on a wide one the list stands folded beside it.
@@ -358,7 +361,7 @@ export function CrowdedCities({ selected, selectedPlace, onSelect, onSelectPlace
     });
   }, [shownKey]);
 
-  const open = (group: ShadowedArrivalsGroup) => {
+  const open = (group: CrowdedGroup) => {
     const key = crowdKeyOf(group);
     if (key !== shownKey) onSelect(key);
     setOnWindow(true);
@@ -396,9 +399,9 @@ export function CrowdedCities({ selected, selectedPlace, onSelect, onSelectPlace
     <Box>
       <Box sx={{ px: 2, pt: 1.5, pb: 1 }}>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, maxWidth: 760 }}>
-          New places the rule would shadow once published, which the questions leave out. Each group opens its region
-          as the region page shows it: the places shown, the ones the rule shadows and the new ones, a region and a
-          type at a time.
+          A crowded city keeps places of a type off its region’s page, and no question asks about them. Each group
+          is a region and a type. It opens as the region page shows it: the places shown, the ones in the shadow and
+          the new ones.
         </Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
           <FilterChip
@@ -428,7 +431,7 @@ export function CrowdedCities({ selected, selectedPlace, onSelect, onSelectPlace
             </Button>
           )}
           <Typography variant="body2" color="text.secondary" sx={{ ml: 'auto', fontVariantNumeric: 'tabular-nums' }}>
-            {`${arrivalsIn(visible).toLocaleString('en')} new`}
+            {headFigures(visible)}
           </Typography>
         </Box>
       </Box>
@@ -444,7 +447,7 @@ export function CrowdedCities({ selected, selectedPlace, onSelect, onSelectPlace
         <Alert severity="success" sx={{ mb: shown ? 2 : 0 }}>
           {filtered
             ? 'No crowded city matches. Clear a filter.'
-            : 'Nothing waiting. No new place would arrive in a crowded city’s shadow.'}
+            : 'No crowded city. The rule keeps no place in the shadow.'}
         </Alert>
       )}
 

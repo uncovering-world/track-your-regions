@@ -216,10 +216,10 @@ export const queryKeys = {
     crowdingGroup: (groupKey: string) => ['curation', 'crowdingWindow', 'group', groupKey] as const,
     /** One place in its own circle, by its membership (#2358). */
     crowdingPlace: (membershipId: Id) => ['curation', 'crowdingWindow', 'place', membershipId] as const,
-    /** The new arrivals a crowded city would shadow, by region, kind and type (#2282): every read of them, what an Apply invalidates. */
-    shadowedArrivals: ['curation', 'shadowedArrivals'] as const,
+    /** Every crowded city, by region, kind and type (#2282, #3084): every read of them, what an Apply invalidates. */
+    crowdedGroups: ['curation', 'crowdedGroups'] as const,
     /** Those within one region, or placed in none (#2349). */
-    shadowedArrivalsWithin: (region: number | 'none') => ['curation', 'shadowedArrivals', region] as const,
+    crowdedGroupsWithin: (region: number | 'none') => ['curation', 'crowdedGroups', region] as const,
     /** The Wikivoyage articles that use a membership's item (#2520), read when a curator opens them. */
     guideArticles: (membershipId: number) => ['curation', 'guideArticles', membershipId] as const,
     articleLead: (placeId: number, article: string | null) => ['curation', 'articleLead', placeId, article] as const,

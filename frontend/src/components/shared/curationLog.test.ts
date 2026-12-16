@@ -18,7 +18,7 @@ import { describe, it, expect } from 'vitest';
 import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
 import {
   ACTION_LABELS, actionLabel, catalogueActor, catalogueMerge, formatLogDetails, takeableItems, takeablePair,
-  takeableSeriesAnswer,
+  takeableKeepOut, takeableSeriesAnswer,
 } from './curationLog';
 
 /** An entry as the controllers write it. */
@@ -782,5 +782,15 @@ describe("a part's item named on its own card (#1944)", () => {
     expect(formatLogDetails(entry('identifier_settled', {
       scheme: 'wikidata', value: null, verdict: 'removed', part: part(null),
     }))).toBe('This part has no item, kept as a curator’s choice');
+  });
+});
+
+describe('a keep-out taken back from its row (#3084)', () => {
+  it("offers the membership back where the server says the keep-out still stands, and nothing where it does not", () => {
+    // The server asks the whole log (`takeable`): an answer after the keep-out that this
+    // curator's scope does not read still settles it, though no row of this log says so.
+    expect(takeableKeepOut({ takeable: true, membership_id: 7101 })).toBe(7101);
+    expect(takeableKeepOut({ takeable: false, membership_id: 7101 })).toBeNull();
+    expect(takeableKeepOut({ takeable: false, membership_id: null })).toBeNull();
   });
 });

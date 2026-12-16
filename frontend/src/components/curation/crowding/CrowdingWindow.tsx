@@ -25,7 +25,7 @@
 
 import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { Alert, Box, Button, Link, Stack, Typography, type SxProps, type Theme } from '@mui/material';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { CrowdingAnswer, CrowdingAnswerRow, CrowdingGroup, CrowdingPlaceView } from '../../../api/crowding';
 import { answerCrowding, CrowdingPartlyApplied, fetchCrowdingGroup, fetchCrowdingPlace } from '../../../api/crowdingAnswers';
 import { queryKeys } from '../../../api/queryKeys';
@@ -36,7 +36,7 @@ import { plural } from '../../../utils/plural';
 import { LoadingSpinner } from '../../shared/LoadingSpinner';
 import { CrowdingLegend, CrowdingMap } from './CrowdingMap';
 import {
-  answerRows, applySummary, outcomeLines, stageAnswer, type Answerable, type Staging,
+  answerRows, applySummary, outcomeLines, sentAsStaged, stageAnswer, type Answerable, type Staging, type TakeOutReason,
 } from './crowdingStaging';
 import { PlaceView } from './PlaceView';
 import { figureColumns } from './FigureTable';
@@ -103,9 +103,20 @@ export const CROWDING_LAYOUT = {
   list: { flexGrow: 1, minWidth: 0, overflow: { sm: 'auto' }, maxHeight: { sm: '75vh' } },
 } as const satisfies Record<string, SxProps<Theme>>;
 
-/** The answers a request carried, by membership. */
-function sentAnswers(rows: readonly CrowdingAnswerRow[]): ReadonlyMap<number, CrowdingAnswer> {
-  return new Map(rows.map(row => [row.membershipId, row.answer]));
+/**
+ * What an Apply leaves stale: the places, the queue and the crowded cities
+ * (`invalidateExperiences`), and the histories of the places it answered,
+ * which a place taken out offers its take-back in. The answers name many
+ * places, so every history is marked stale; only an open one is read again.
+ */
+function rereadAfterApply(client: QueryClient): void {
+  invalidateExperiences(client);
+  client.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
+}
+
+/** The answers a request carried, by membership, each with its reason. */
+function sentAnswers(rows: readonly CrowdingAnswerRow[]): ReadonlyMap<number, CrowdingAnswerRow> {
+  return new Map(rows.map(row => [row.membershipId, row]));
 }
 
 /** The window's heading: the way back to the region from a place, the group's title and the rule's sentence. */
@@ -160,7 +171,7 @@ function WindowBody({ read, circle, placeLoading, failed, inRegion, staging, hov
   /** A dot's hover: it lights the row, and once it rests, finds it. */
   onMapHover: (membershipId: number | null) => void;
   onOpen: (membershipId: number | null) => void;
-  onAnswer: (place: Answerable, answer: CrowdingAnswer) => void;
+  onAnswer: (place: Answerable, answer: CrowdingAnswer, reason?: TakeOutReason) => void;
 }) {
   if (failed) {
     return (
@@ -221,7 +232,8 @@ function ApplyBar({ summary, limit, staged, applying, onReset, onApply }: {
         <Typography variant="body2">{summary ?? 'Answers are staged across the region and applied together.'}</Typography>
         <Typography variant="caption" color="text.secondary">
           Each answer is about its place alone, wherever it is seen. Show anyway keeps a place on the region page, one of
-          the {limit}; Shadow keeps it in the tail; Don’t take refuses it. Answering a new place publishes it.
+          the {limit}, and Shadow keeps it in the tail. Take out and Don’t take remove a place from the kind, and any
+          other answer publishes a new place.
         </Typography>
       </Box>
       <Button disabled={staged === 0 || applying} onClick={onReset}>Reset</Button>
@@ -281,17 +293,18 @@ export function CrowdingWindow({
   // pages go is not among them, and stays staged when they settle.
   // The Apply's report is its own (`CrowdingReport`), so the card's refusal line is not drawn:
   // the window says what a page settled and why the rest did not. The places and the queue its
-  // answers changed are re-read behind it, the window's groups and circles in `settle`.
+  // answers changed are re-read behind it by `invalidateExperiences`, the window's groups and
+  // circles among them, and every place's history, since a taken-out place's history offers its take-back.
   const answer = useReviewAnswer({
     scope: 'crowding',
     waitsForQueue: false,
-    reread: client => { invalidateExperiences(client); return Promise.resolve(); },
+    reread: client => { rereadAfterApply(client); return Promise.resolve(); },
   });
   const applying = answer.busy;
   const apply = (rows: CrowdingAnswerRow[]) => answer.press({
     send: () => answerCrowding(rows),
     onSaved: result => {
-      // A place not taken is in no list any more: its circle gives way to the region's.
+      // A place taken out is in no list any more: its circle gives way to the region's.
       if (result.answered.some(row => row.membershipId === selected && row.refused)) onSelect(null);
       settle(outcomeLines(result), undefined, sentAnswers(rows));
     },
@@ -302,7 +315,7 @@ export function CrowdingWindow({
         // The pages that went may have refused the open place: its circle gives way to the region's.
         if (error.applied.answered.some(row => row.membershipId === selected && row.refused)) onSelect(null);
         settle(outcomeLines(error.applied), error.message, sentAnswers(rows.filter(row => settled.has(row.membershipId))));
-        invalidateExperiences(queryClient);
+        rereadAfterApply(queryClient);
       }
       else setOutcome({ lines: [], error: error instanceof Error ? error.message : 'The answers could not be applied' });
     },
@@ -313,21 +326,20 @@ export function CrowdingWindow({
   useEffect(() => () => onApplying?.(false), [onApplying]);
 
   /**
-   * After an Apply: the report, the settled answers out of the staging, and
-   * the city read again — every group and circle, since a pin recounts its
-   * neighbours. The lists and the queue the answers changed are the frame's to
-   * refresh, from what `onApplied` hands it.
+   * After an Apply: the report and the settled answers out of the staging.
+   * The city is read again by `invalidateExperiences` — every group and circle,
+   * since a pin recounts its neighbours. The lists and the queue the answers
+   * changed are the frame's to refresh, from what `onApplied` hands it.
    */
-  function settle(lines: string[], error: string | undefined, settled: ReadonlyMap<number, CrowdingAnswer>) {
+  function settle(lines: string[], error: string | undefined, settled: ReadonlyMap<number, CrowdingAnswerRow>) {
     setOutcome({ lines, error });
     onApplied(lines);
-    // An answer changed while the pages went is a new one, and stays staged.
-    onStaging(current => new Map([...current].filter(([id, staged]) => settled.get(id) !== staged.answer)));
-    queryClient.invalidateQueries({ queryKey: queryKeys.curation.crowdingWindowAll });
-    queryClient.invalidateQueries({ queryKey: queryKeys.curation.shadowedArrivals });
+    // An answer changed while the pages went, its reason included, is a new one, and stays staged.
+    onStaging(current => new Map([...current].filter(([id, staged]) => !sentAsStaged(staged, settled.get(id)))));
   }
 
-  const onAnswer = (place: Answerable, answer: CrowdingAnswer) => onStaging(current => stageAnswer(current, place, answer));
+  const onAnswer = (place: Answerable, answer: CrowdingAnswer, reason?: TakeOutReason) =>
+    onStaging(current => stageAnswer(current, place, answer, reason));
   const open = (membershipId: number | null) => { setHovered(null); clear(); onSelect(membershipId); };
   // A dot lights its row at once, and finds it once the pointer rests on it; a row only lights its dot.
   const mapHover = (membershipId: number | null) => { setHovered(membershipId); rest(membershipId); };

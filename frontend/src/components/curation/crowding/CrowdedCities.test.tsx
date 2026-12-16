@@ -1,6 +1,7 @@
 /**
- * The review page's *Crowded cities* tab (#2282, #2358) on Berlin's squares
- * and Rome's churches: one line per region, kind and type, the first open by
+ * The review page's *Crowded cities* tab (#2282, #2358, #3084) on Berlin's squares
+ * and Rome's churches: one line per region, kind and type in which the rule
+ * shadows a place, with what it shows and shadows, the first open by
  * default, a group the address names open whether the list holds it or not,
  * a place of it open in its own circle as the address says, the Region and
  * Kind filters, the window in the page with its Apply, and each group's staged
@@ -12,7 +13,7 @@ import { useState } from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('../../../api/crowding', () => ({ fetchShadowedArrivals: vi.fn() }));
+vi.mock('../../../api/crowding', () => ({ fetchCrowdedGroups: vi.fn() }));
 vi.mock('../../../api/crowdingAnswers', async importOriginal => ({
   ...(await importOriginal<typeof import('../../../api/crowdingAnswers')>()),
   answerCrowding: vi.fn(),
@@ -26,17 +27,17 @@ vi.mock('../../../api/reviewQueue', async importOriginal => ({
 // The map needs WebGL; the list and the answers are what is tested here.
 vi.mock('./CrowdingMap', () => ({ CrowdingMap: () => <div data-testid="crowding-map" />, CrowdingLegend: () => null }));
 
-import { fetchShadowedArrivals } from '../../../api/crowding';
+import { fetchCrowdedGroups } from '../../../api/crowding';
 import { answerCrowding, fetchCrowdingGroup, fetchCrowdingPlace } from '../../../api/crowdingAnswers';
 import { searchReviewRegions } from '../../../api/reviewQueue';
-import type { CrowdingGroup, ShadowedArrivalsGroup } from '../../../api/crowding';
+import type { CrowdingGroup, CrowdedGroup } from '../../../api/crowding';
 import { CrowdedCities } from './CrowdedCities';
 import type { GroupStagings } from './crowdedGroups';
 import {
   berlinGroup, berlinSquares, BERLIN_SQUARES, ROME_CHURCHES, SCHLOSSPLATZ, schlossplatzCircle, squarePlace,
 } from './crowdingFixtures';
 
-const mockedArrivals = vi.mocked(fetchShadowedArrivals);
+const mockedGroups = vi.mocked(fetchCrowdedGroups);
 const mockedGroup = vi.mocked(fetchCrowdingGroup);
 const mockedPlace = vi.mocked(fetchCrowdingPlace);
 const mockedAnswer = vi.mocked(answerCrowding);
@@ -65,8 +66,8 @@ const ROME_TITLE = 'Rome · Places of worship · church';
  * region asked for (#2349), here each group's own region or the region `under`
  * names it under.
  */
-function serve(groups: ShadowedArrivalsGroup[], under: Record<number, number[]> = {}) {
-  mockedArrivals.mockImplementation(async (region?: number | 'none') => ({
+function serve(groups: CrowdedGroup[], under: Record<number, number[]> = {}) {
+  mockedGroups.mockImplementation(async (region?: number | 'none') => ({
     groups: region === undefined
       ? groups
       : groups.filter(group => (region === 'none'
@@ -127,7 +128,7 @@ const berlinOpen = () => screen.findByRole('heading', { name: BERLIN_TITLE, leve
 const unfold = () => fireEvent.click(screen.getByRole('button', { name: 'Show every crowded city' }));
 
 beforeEach(() => {
-  mockedArrivals.mockReset();
+  mockedGroups.mockReset();
   serve([BERLIN_SQUARES, ROME_CHURCHES]);
   mockedRegionSearch.mockReset().mockResolvedValue([]);
   mockedGroup.mockReset().mockImplementation(async group => (group.kindId === 4 ? romeGroup : berlinGroup));
@@ -136,13 +137,22 @@ beforeEach(() => {
 });
 
 describe('the crowded cities tab', () => {
-  it('lists one line per region, kind and type, in the queue’s words', async () => {
+  it('lists one line per region, kind and type, with what it shows, shadows and has new', async () => {
     renderTab();
 
     expect(await screen.findByText('Berlin · squares')).toBeInTheDocument();
-    expect(line('Berlin · squares')).toHaveTextContent('Squares & streets · 11 new places a crowded city would shadow');
-    expect(line('Rome · churches')).toHaveTextContent('Places of worship · 3 new places a crowded city would shadow');
-    expect(screen.getByText('14 new')).toBeInTheDocument();
+    expect(line('Berlin · squares')).toHaveTextContent('Squares & streets · 10 shown · 1 in the shadow · 11 new');
+    expect(line('Rome · churches')).toHaveTextContent('Places of worship · 18 shown · 28 in the shadow · 3 new');
+    expect(screen.getByText('29 in the shadow · 14 new')).toBeInTheDocument();
+  });
+
+  it('lists a city with nothing new, the places it shadows all published (#3084)', async () => {
+    serve([{ ...ROME_CHURCHES, arrivals: 0 }]);
+    renderTab();
+
+    expect(await screen.findByText('Rome · churches')).toBeInTheDocument();
+    expect(line('Rome · churches')).toHaveTextContent(/^Rome · churchesPlaces of worship · 18 shown · 28 in the shadow$/);
+    expect(screen.getByText('28 in the shadow')).toBeInTheDocument();
   });
 
   it('opens the first group’s region list when the address names none, as a replace', async () => {
@@ -273,17 +283,17 @@ describe('the crowded cities tab', () => {
     await berlinOpen();
 
     fireEvent.click(screen.getByRole('button', { name: (accessible: string) => accessible.startsWith('Region') }));
-    expect(screen.getByRole('menuitemradio', { name: /Berlin/ })).toHaveTextContent('11');
-    expect(screen.getByRole('menuitemradio', { name: /Rome/ })).toHaveTextContent('3');
+    expect(screen.getByRole('menuitemradio', { name: /Berlin/ })).toHaveTextContent('12');
+    expect(screen.getByRole('menuitemradio', { name: /Rome/ })).toHaveTextContent('31');
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
 
     // Rome is a leaf: the server keeps its one group, as the list named it.
     await pick('Region', /Rome/);
-    expect(mockedArrivals).toHaveBeenLastCalledWith(8);
+    expect(mockedGroups).toHaveBeenLastCalledWith(8);
     expect(await screen.findByText('Rome · churches')).toBeInTheDocument();
     expect(screen.queryByText('Berlin · squares')).toBeNull();
-    expect(screen.getByText('3 new')).toBeInTheDocument();
+    expect(screen.getByText('28 in the shadow · 3 new')).toBeInTheDocument();
     // The chip hides Berlin's squares, so the window opens what is left: Rome's churches.
     await waitFor(() => expect(onSelect).toHaveBeenLastCalledWith('8-4-church', { replace: true }));
     expect(await screen.findByRole('heading', { name: ROME_TITLE, level: 2 })).toBeInTheDocument();
@@ -311,11 +321,11 @@ describe('the crowded cities tab', () => {
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
 
-    expect(mockedArrivals).toHaveBeenLastCalledWith(70);
+    expect(mockedGroups).toHaveBeenLastCalledWith(70);
     expect(await screen.findByText('Mitte · squares')).toBeInTheDocument();
     expect(screen.getByText('Friedrichshain-Kreuzberg · squares')).toBeInTheDocument();
     expect(screen.queryByText('Rome · churches')).toBeNull();
-    expect(screen.getByText('7 new')).toBeInTheDocument();
+    expect(screen.getByText('2 in the shadow · 7 new')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: (accessible: string) => accessible.startsWith('Region') })).toHaveTextContent('Region: Berlin');
 
     // Its row stands at the top of the menu, counted, with its path, and clears it.
@@ -324,12 +334,12 @@ describe('the crowded cities tab', () => {
     expect(berlin).toHaveAccessibleName(/^Berlin/);
     expect(berlin).toHaveAttribute('aria-checked', 'true');
     expect(berlin).toHaveTextContent('Europe > Germany > Berlin · Wikivoyage Regions');
-    expect(berlin).toHaveTextContent('7');
+    expect(berlin).toHaveTextContent('9');
     fireEvent.click(berlin);
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
     expect(await screen.findByText('Rome · churches')).toBeInTheDocument();
     expect(screen.getByText('Mitte · squares')).toBeInTheDocument();
-    expect(screen.getByText('10 new')).toBeInTheDocument();
+    expect(screen.getByText('30 in the shadow · 10 new')).toBeInTheDocument();
   });
 
   it('restores the whole list when the searched region is cleared by Clear all (#2349)', async () => {
@@ -361,7 +371,7 @@ describe('the crowded cities tab', () => {
     await screen.findByText('Berlin · squares');
 
     fireEvent.click(screen.getByRole('button', { name: (accessible: string) => accessible.startsWith('Kind') }));
-    expect(screen.getByRole('menuitemcheckbox', { name: /Squares & streets/ })).toHaveTextContent('11');
+    expect(screen.getByRole('menuitemcheckbox', { name: /Squares & streets/ })).toHaveTextContent('12');
     expect(screen.getByRole('menuitemcheckbox', { name: /Places of worship/ })).toHaveTextContent('0');
   });
 
@@ -413,7 +423,7 @@ describe('the crowded cities tab', () => {
   it('opens a group whose type is two words, as a link names it', async () => {
     // Places of worship's holy sites in Jerusalem: `holy site` holds a space.
     const holySites = { ...ROME_CHURCHES, regionId: 21, regionName: 'Jerusalem', type: 'holy site', arrivals: 2 };
-    mockedArrivals.mockResolvedValue({ groups: [BERLIN_SQUARES, holySites] });
+    mockedGroups.mockResolvedValue({ groups: [BERLIN_SQUARES, holySites] });
     const { onSelect } = renderTab('21-4-holy site');
 
     await waitFor(() => expect(mockedGroup).toHaveBeenCalledWith({ regionId: 21, kindId: 4, type: 'holy site' }));
@@ -433,7 +443,7 @@ describe('the crowded cities tab', () => {
     const { onSelect } = renderTab();
     await berlinOpen();
     // Read again after the Apply, Berlin's squares have no arrival left to ask about.
-    mockedArrivals.mockResolvedValue({ groups: [ROME_CHURCHES] });
+    mockedGroups.mockResolvedValue({ groups: [ROME_CHURCHES] });
 
     fireEvent.click(rowOf('Schloßplatz').getByRole('button', { name: 'Show anyway' }));
     fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
@@ -458,10 +468,10 @@ describe('the crowded cities tab', () => {
     await waitFor(() => expect(line('Rome · churches')).not.toHaveClass('Mui-disabled'));
   });
 
-  it('says so when no new place waits in a crowded city’s shadow', async () => {
-    mockedArrivals.mockResolvedValue({ groups: [] });
+  it('says so when no crowded city shadows a place', async () => {
+    mockedGroups.mockResolvedValue({ groups: [] });
     renderTab();
-    expect(await screen.findByText(/Nothing waiting/)).toBeInTheDocument();
+    expect(await screen.findByText('No crowded city. The rule keeps no place in the shadow.')).toBeInTheDocument();
     expect(mockedGroup).not.toHaveBeenCalled();
   });
 });

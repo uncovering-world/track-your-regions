@@ -11,10 +11,20 @@
  * sends every answer staged in the group.
  */
 
+import { CURATION_REASON_WORDS, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import type { CrowdingAnswer, CrowdingAnswered, CrowdingAnswerRow, CrowdingGroupPlace } from '../../../api/crowding';
 import { plural } from '../../../utils/plural';
 import { namedWithRest, outOfScopeClause, refusalClauses, stalePlacementClause } from '../../../utils/noticeClauses';
 import { nounOf, type RuleWords } from './rowWords';
+
+/** The reasons a place is taken out of its kind for, a refusal's (#863, #3084). */
+export const TAKE_OUT_REASONS = REFUSAL_REASON_CODES;
+
+/** Why a place is taken out: the reason picked, and the curator's words where "Other…" was. */
+export interface TakeOutReason {
+  reasonCode: (typeof TAKE_OUT_REASONS)[number];
+  note?: string;
+}
 
 /** What a staged answer is said by: the place's name and where it stood when it was staged. */
 export interface Staged {
@@ -23,6 +33,8 @@ export interface Staged {
   standing: CrowdingGroupPlace['standing'];
   /** For a new arrival, whether the rule shadows it once passed. */
   crowded: boolean;
+  /** Why a refusal refuses; only a refusal carries one. */
+  reason?: TakeOutReason;
 }
 
 export type Staging = ReadonlyMap<number, Staged>;
@@ -39,6 +51,8 @@ export type Answerable = Pick<
 export interface Offer { answer: CrowdingAnswer; label: string }
 
 const DONT_TAKE: Offer = { answer: 'refuse', label: 'Don’t take' };
+/** A published place's refusal (#3084): out of the kind and off every list, map and count, with its reason. */
+const TAKE_OUT: Offer = { answer: 'refuse', label: 'Take out' };
 const BACK_TO_RULE: Offer = { answer: 'clear', label: 'Back to the rule' };
 
 /**
@@ -46,9 +60,10 @@ const BACK_TO_RULE: Offer = { answer: 'clear', label: 'Back to the rule' };
  * place it: a place on the page can be shadowed; a shadowed one shown anyway
  * or kept shadowed; a new arrival the rule would show published, shadowed or
  * not taken, and one the rule would shadow shown anyway, kept shadowed or not
- * taken. A place holding works or of an exempt type takes no pin, and a pin is
- * handed back to the rule only where one is held. None outside the caller's
- * scope.
+ * taken. A published place, shown or shadowed, can be taken out of the kind
+ * (#3084), whatever it holds: a refusal is a refusal. A place holding works or
+ * of an exempt type takes no pin, and a pin is handed back to the rule only
+ * where one is held. None outside the caller's scope.
  */
 export function answersOffered(place: Answerable): Offer[] {
   if (!place.canAnswer) return [];
@@ -58,22 +73,32 @@ export function answersOffered(place: Answerable): Offer[] {
     if (!place.crowded) return [{ answer: 'publish', label: 'Publish' }, ...pins([{ answer: 'shadow', label: 'Shadow' }]), DONT_TAKE];
     return [...pins([{ answer: 'list', label: 'Show anyway' }, { answer: 'shadow', label: 'Keep shadowed' }]), DONT_TAKE];
   }
-  if (place.standing === 'shown') return [...pins([{ answer: 'shadow', label: 'Shadow' }]), ...back];
-  return [...pins([{ answer: 'list', label: 'Show anyway' }, { answer: 'shadow', label: 'Keep shadowed' }]), ...back];
+  if (place.standing === 'shown') return [...pins([{ answer: 'shadow', label: 'Shadow' }]), ...back, TAKE_OUT];
+  return [...pins([{ answer: 'list', label: 'Show anyway' }, { answer: 'shadow', label: 'Keep shadowed' }]), ...back, TAKE_OUT];
 }
 
 /**
  * The staging after a press: a press on the staged answer takes it back, and a
  * press on what the place already holds — its pin — stages nothing, since
- * applying it would change nothing.
+ * applying it would change nothing. A refusal is staged only with its reason.
  */
-export function stageAnswer(staging: Staging, place: Answerable, answer: CrowdingAnswer): Staging {
+export function stageAnswer(staging: Staging, place: Answerable, answer: CrowdingAnswer, reason?: TakeOutReason): Staging {
   const next = new Map(staging);
   const already = staging.get(place.membershipId)?.answer === answer || (place.standing !== 'new' && answer === place.pin);
   const offered = answersOffered(place).some(offer => offer.answer === answer);
-  if (already || !offered) next.delete(place.membershipId);
-  else next.set(place.membershipId, { answer, name: place.name, standing: place.standing, crowded: place.crowded });
+  const unreasoned = answer === 'refuse' && reason === undefined;
+  if (already || !offered || unreasoned) next.delete(place.membershipId);
+  else {
+    next.set(place.membershipId, {
+      answer, name: place.name, standing: place.standing, crowded: place.crowded, ...(answer === 'refuse' ? { reason } : {}),
+    });
+  }
   return next;
+}
+
+/** A refusal's reason in the curator's words, as its button and the Apply bar say it: "nothing to see". */
+export function reasonSaid(reason: TakeOutReason): string {
+  return CURATION_REASON_WORDS[reason.reasonCode].toLowerCase();
 }
 
 /** The answer a place's buttons show pressed: the staged one, else the pin it holds. */
@@ -106,12 +131,15 @@ export function listPart(place: Pick<CrowdingGroupPlace, 'standing' | 'crowded'>
 }
 
 /** What a staged answer does, in the Apply bar's words: "show Santa Maria Antiqua anyway". */
-export function stagedWords({ answer, name, standing }: Staged): string {
+export function stagedWords({ answer, name, standing, reason }: Staged): string {
   switch (answer) {
     case 'list': return `show ${name} anyway`;
     case 'shadow': return standing === 'shadowed' ? `keep ${name} shadowed` : `shadow ${name}`;
     case 'publish': return `publish ${name}`;
-    case 'refuse': return `don’t take ${name}`;
+    case 'refuse': {
+      const why = reason ? ` (${reasonSaid(reason)})` : '';
+      return standing === 'new' ? `don’t take ${name}${why}` : `take ${name} out${why}`;
+    }
     default: return `hand ${name} back to the rule`;
   }
 }
@@ -140,9 +168,21 @@ export function applySummary(staging: Staging, places: readonly Answerable[], ru
     + 'before the rule recounts their neighbours.';
 }
 
-/** The body's rows, in the order they were staged. */
+/** The body's rows, in the order they were staged, a refusal with its reason and words. */
 export function answerRows(staging: Staging): CrowdingAnswerRow[] {
-  return [...staging].map(([membershipId, { answer }]) => ({ membershipId, answer }));
+  return [...staging].map(([membershipId, { answer, reason }]) => ({
+    membershipId, answer, ...(answer === 'refuse' && reason ? reason : {}),
+  }));
+}
+
+/**
+ * Whether the answer staged now is the one a request sent (#3084): the same
+ * answer, for the same reason in the same words. An answer changed while the
+ * request went, a refusal's reason among them, is a new one and stays staged.
+ */
+export function sentAsStaged(staged: Staged, sent: CrowdingAnswerRow | undefined): boolean {
+  return sent !== undefined && sent.answer === staged.answer
+    && sent.reasonCode === staged.reason?.reasonCode && sent.note === staged.reason?.note;
 }
 
 /** What an applied answer did, in the window's words. */
@@ -150,7 +190,7 @@ const DID: Record<CrowdingAnswer, string> = {
   list: 'shown anyway',
   shadow: 'kept in the shadow',
   publish: 'published and left to the rule',
-  refuse: 'not taken',
+  refuse: 'taken out of the kind',
   clear: 'handed back to the rule',
 };
 

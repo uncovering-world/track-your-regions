@@ -20,7 +20,7 @@ import { Box, Typography } from '@mui/material';
 import type { CrowdingAnswer, CrowdingGroupPlace } from '../../../api/crowding';
 import { AnswerButtons } from './AnswerButtons';
 import { CrowdingRow, CrowdingTable, DividerRow } from './CrowdingTable';
-import { drawnStanding, listPart, type Staging } from './crowdingStaging';
+import { drawnStanding, listPart, type Staging, type TakeOutReason } from './crowdingStaging';
 import { VenueCreditLine, type FigureColumns } from './FigureTable';
 import { nounOf, placeNote, whyWords, type RuleWords } from './rowWords';
 
@@ -38,7 +38,7 @@ export function RegionList({ places, rule, typeExempt, staging, columns, hovered
   onHover: (membershipId: number | null) => void;
   /** A place's name clicked: its own circle opens. */
   onOpen: (membershipId: number) => void;
-  onAnswer: (place: CrowdingGroupPlace, answer: CrowdingAnswer) => void;
+  onAnswer: (place: CrowdingGroupPlace, answer: CrowdingAnswer, reason?: TakeOutReason) => void;
 }) {
   const ranked = places.map((place, index) => ({ place, rank: index + 1 }));
   const page = ranked.filter(({ place }) => listPart(place) === 'page');
@@ -57,7 +57,7 @@ export function RegionList({ places, rule, typeExempt, staging, columns, hovered
       shown={place}
       note={placeNote(place, rule, rank === 1)}
       why={whyWords(place, rule, typeExempt)}
-      answers={<AnswerButtons place={place} staging={staging} onAnswer={answer => onAnswer(place, answer)} />}
+      answers={<AnswerButtons place={place} staging={staging} onAnswer={(answer, reason) => onAnswer(place, answer, reason)} />}
       columns={columns}
       hovered={hovered === place.membershipId}
       found={found === place.membershipId}
