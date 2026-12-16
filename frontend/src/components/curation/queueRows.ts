@@ -61,7 +61,7 @@ const QUESTION: Record<RowKind, string> = {
   'component-items': 'candidate items for its components',
   'merge-proposals': 'a near place with a name alike',
   'pin-question': 'a run asks again about a pin',
-  'visit-question': 'offered, with nothing to see',
+  'visit-question': 'offered, with nothing to see or gone',
   'approximate-points': 'placed only roughly',
   'approximate-unhinted': 'placed only roughly, no hint',
   'find-sites': 'finds that may come from here',

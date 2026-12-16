@@ -924,11 +924,20 @@ function formatIdentifierSettled(d: Record<string, unknown>): string | null {
 }
 
 /** An answer to a run's question about a place with nothing to see (#1770): which kind, and what was done. */
+const VISIT_ANSWER_WORDS: Record<string, (kind: string) => string> = {
+  refused: (kind) => `Refused from ${kind}: nothing to see`,
+  kept: (kind) => `Kept in ${kind}`,
+  // A place read as gone (#3085): its end is the marked_lost entry beside this one.
+  gone: () => 'Answered that it is gone',
+  stands: () => 'Answered that it is still there',
+};
+
 function formatVisitQuestionAnswered(d: Record<string, unknown>): string | null {
-  if (d.answer !== 'refused' && d.answer !== 'kept') return null;
+  const words = typeof d.answer === 'string' ? VISIT_ANSWER_WORDS[d.answer] : undefined;
+  if (!words) return null;
   const kind = typeof d.kind === 'string' ? d.kind : 'its kind';
   return [
-    d.answer === 'refused' ? `Refused from ${kind}: nothing to see` : `Kept in ${kind}`,
+    words(kind),
     typeof d.note === 'string' && d.note !== '' ? `“${d.note}”` : null,
   ].filter(Boolean).join(' — ');
 }

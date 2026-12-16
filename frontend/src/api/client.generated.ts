@@ -7108,6 +7108,7 @@ export type VisitQuestionReading = typeof VisitQuestionReading[keyof typeof Visi
 
 
 export const VisitQuestionReading = {
+  gone: 'gone',
   nothing: 'nothing',
   'not-a-place': 'not-a-place',
   object: 'object',
@@ -9749,6 +9750,47 @@ export type VisitQuestionAnswerBodyDecision = typeof VisitQuestionAnswerBodyDeci
 export const VisitQuestionAnswerBodyDecision = {
   keep: 'keep',
   refuse: 'refuse',
+  gone: 'gone',
+  stands: 'stands',
+} as const;
+
+/**
+ * With gone: the day it ended, a year before the common era negative; null or absent where it is not known.
+ */
+export type VisitQuestionAnswerBodyUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With gone: how it ended; null or absent where it is not known.
+ */
+export type VisitQuestionAnswerBodyEnding = typeof VisitQuestionAnswerBodyEnding[keyof typeof VisitQuestionAnswerBodyEnding] | null;
+
+
+export const VisitQuestionAnswerBodyEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+} as const;
+
+/**
+ * With gone, a gone answer's reasons; with stands, a standing one's; absent with keep and refuse.
+ */
+export type VisitQuestionAnswerBodyReasonCode = typeof VisitQuestionAnswerBodyReasonCode[keyof typeof VisitQuestionAnswerBodyReasonCode];
+
+
+export const VisitQuestionAnswerBodyReasonCode = {
+  'missing-from-rule': 'missing-from-rule',
+  other: 'other',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
 } as const;
 
 export interface VisitQuestionAnswerBody {
@@ -9758,6 +9800,12 @@ export interface VisitQuestionAnswerBody {
      * @exclusiveMinimum 0
      */
   membershipId: number;
+  /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
+  until?: VisitQuestionAnswerBodyUntil;
+  /** With gone: how it ended; null or absent where it is not known. */
+  ending?: VisitQuestionAnswerBodyEnding;
+  /** With gone, a gone answer's reasons; with stands, a standing one's; absent with keep and refuse. */
+  reasonCode?: VisitQuestionAnswerBodyReasonCode;
   /** @maxLength 1000 */
   note?: string;
 }
@@ -9768,6 +9816,8 @@ export type VisitQuestionAnsweredAnswer = typeof VisitQuestionAnsweredAnswer[key
 export const VisitQuestionAnsweredAnswer = {
   kept: 'kept',
   refused: 'refused',
+  gone: 'gone',
+  stands: 'stands',
 } as const;
 
 /**
@@ -11790,6 +11840,7 @@ export const VisitSuggestionSuggestionReading = {
   visit: 'visit',
   part: 'part',
   object: 'object',
+  gone: 'gone',
   nothing: 'nothing',
   'not-a-place': 'not-a-place',
   'other-kind': 'other-kind',

@@ -64,7 +64,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
   'component-items': 'candidate items',
   'merge-proposals': 'may be one place with',
   'pin-question': 'your pin is questioned',
-  'visit-question': 'nothing to see?',
+  'visit-question': 'nothing to see, or gone?',
   'approximate-points': 'where is it?',
   'approximate-unhinted': 'roughly placed',
   'find-sites': 'from here?',
@@ -77,6 +77,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
 
 /** Jev's reading a visit question was raised on (#1770), as a row says it in a few words. */
 const VISIT_READING_SHORT: Record<NonNullable<ReviewQueueItem['visit_question']>['reading'], string> = {
+  gone: 'read as gone',
   nothing: 'little or nothing to see',
   'not-a-place': 'not a place',
   object: 'an object kept elsewhere',

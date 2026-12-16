@@ -794,3 +794,17 @@ describe('a keep-out taken back from its row (#3084)', () => {
     expect(takeableKeepOut({ takeable: false, membership_id: null })).toBeNull();
   });
 });
+
+describe('an answer to a run\'s visit question (#1770, #3085)', () => {
+  it('says a refusal, a keep, and whether a place read as gone went or still stands', () => {
+    expect(formatLogDetails(entry('visit_question_answered', { answer: 'refused', kind: 'Public art' })))
+      .toBe('Refused from Public art: nothing to see');
+    expect(formatLogDetails(entry('visit_question_answered', { answer: 'kept', kind: 'Public art', note: 'a mural' })))
+      .toBe('Kept in Public art — “a mural”');
+    expect(formatLogDetails(entry('visit_question_answered', { answer: 'gone', kind: 'Public art' })))
+      .toBe('Answered that it is gone');
+    expect(formatLogDetails(entry('visit_question_answered', { answer: 'stands', kind: 'Public art' })))
+      .toBe('Answered that it is still there');
+    expect(formatLogDetails(entry('visit_question_answered', { answer: 'maybe' }))).toBeNull();
+  });
+});

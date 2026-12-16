@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
@@ -160,5 +160,77 @@ describe('an answer, while it is sent', () => {
 
     await waitFor(() => expect(pressed).toHaveAttribute('aria-busy', 'true'));
     expect(stage.stepAside).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * A place Jev reads as gone (#3085): the Statue of Francisco Franco in Melilla,
+ * removed in 2021, offered by Public art and Monuments & memorials. The card
+ * asks once whether it is gone and when, and suggests no refusal.
+ */
+describe('an offered place Jev reads as gone', () => {
+  const FRANCO = {
+    ...EBORACUM, id: 7377, external_id: 'Q47538757', name: 'Statue of Francisco Franco', kind_name: 'Public art',
+    membership_id: 7401, visit_question: { witnesses: ['formal'], reading: 'gone', confidence: 0.94, askedAt: '2026-12-16T11:10:00Z' },
+  } as unknown as ReviewQueueItem;
+  const MONUMENTS = { ...FRANCO, kind_name: 'Monuments & memorials', membership_id: 7402 } as unknown as ReviewQueueItem;
+
+  const knowFrom = (reason: RegExp) => {
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'How do you know?' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: reason }));
+  };
+
+  beforeEach(() => mockedAnswer.mockReset());
+
+  it('asks once for the place whether it is gone, and suggests no refusal', () => {
+    show([FRANCO, MONUMENTS]);
+    expect(screen.getAllByRole('heading', { name: 'Is Statue of Francisco Franco gone?' })).toHaveLength(1);
+    expect(screen.getByText(/Jev reads it as a place that stood and is gone/)).toBeTruthy();
+    expect(screen.queryByText(/Suggested: refuse/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Refuse from/ })).toBeNull();
+  });
+
+  it('sends gone since the year typed, with its reason, and says where the place went', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 7377, membershipId: 7401, answer: 'gone', admission: 'admitted' });
+    const onDone = show([FRANCO]);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, gone' }));
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2021' } });
+    knowFrom(/rule missed it/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: gone since 2021' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(7377, {
+      decision: 'gone', membershipId: 7401, reasonCode: 'missing-from-rule',
+      until: { year: 2021, month: null, day: null }, ending: null,
+    }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Statue of Francisco Franco: gone, under "No longer there"'));
+  });
+
+  it('sends still there with its own reason, and no day', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 7377, membershipId: 7401, answer: 'stands', admission: 'admitted' });
+    show([FRANCO]);
+    fireEvent.click(screen.getByRole('button', { name: 'No, still there' }));
+    expect(screen.queryByLabelText('Gone since')).toBeNull();
+    knowFrom(/never gone/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: still there' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(7377, {
+      decision: 'stands', membershipId: 7401, reasonCode: 'never-gone',
+    }));
+  });
+
+  it('sends the words under Other and the note both, so neither is lost', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 7377, membershipId: 7401, answer: 'stands', admission: 'admitted' });
+    show([FRANCO]);
+    fireEvent.click(screen.getByRole('button', { name: 'No, still there' }));
+    knowFrom(/^Other/);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'seen on a street photo' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    fireEvent.change(screen.getByLabelText('Note (optional)'), { target: { value: 'Calle Plaza, 2024' } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Save: still there' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(7377, {
+      decision: 'stands', membershipId: 7401, reasonCode: 'other', note: 'seen on a street photo — Calle Plaza, 2024',
+    }));
   });
 });
