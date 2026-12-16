@@ -29,13 +29,6 @@
    "kind": "invariant"
   },
   {
-   "trigger": "trg_place_identifiers_membership_update",
-   "table": "source_records",
-   "function": "place_identifiers_follow_membership",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0143 d2"
-  },
-  {
    "trigger": "trg_source_record_stands",
    "table": "source_records",
    "function": "source_record_stands",
@@ -63,27 +56,6 @@
    "trigger": "trg_place_leaves_standing",
    "table": "experiences",
    "function": "whole_leaves_follow_standing",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0206"
-  },
-  {
-   "trigger": "trg_place_leaves_record_insert",
-   "table": "source_records",
-   "function": "whole_leaves_follow_records",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0206"
-  },
-  {
-   "trigger": "trg_place_leaves_record_update",
-   "table": "source_records",
-   "function": "whole_leaves_follow_records",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0206"
-  },
-  {
-   "trigger": "trg_place_leaves_record_delete",
-   "table": "source_records",
-   "function": "whole_leaves_follow_records",
    "kind": "adr-held derivation",
    "adr": "ADR-0206"
   },
@@ -221,27 +193,6 @@
    "kind": "invariant"
   },
   {
-   "trigger": "trg_regions_geom_invalidates_parent",
-   "table": "regions",
-   "function": "invalidate_parent_region_geometry",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0035"
-  },
-  {
-   "trigger": "trg_regions_geom_pieces",
-   "table": "regions",
-   "function": "refresh_region_geom_pieces",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0054"
-  },
-  {
-   "trigger": "trg_regions_tile_version_attributes",
-   "table": "regions",
-   "function": "bump_region_tile_version",
-   "kind": "adr-held derivation",
-   "adr": "ADR-0075"
-  },
-  {
    "trigger": "crowding_follows_place_change",
    "table": "experiences",
    "function": "crowding_follows_place",
@@ -265,18 +216,6 @@
    "trigger": "trg_place_pin_marks_pairing",
    "table": "experiences",
    "function": "place_pin_marks_pairing",
-   "kind": "mark"
-  },
-  {
-   "trigger": "pairing_due_membership_update",
-   "table": "source_records",
-   "function": "mark_pairing_due",
-   "kind": "mark"
-  },
-  {
-   "trigger": "pairing_due_part",
-   "table": "experience_parts",
-   "function": "mark_pairing_due",
    "kind": "mark"
   },
   {

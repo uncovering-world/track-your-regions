@@ -702,10 +702,9 @@ class GADMProcessor:
         self.pg_conn.commit()
         print(f"done ({time.perf_counter() - step3_start:.1f}s)")
 
-        # Step 4: focus data and area (same as trigger_division_focus_data). The statement
-        # db/migrations/033-division-focus-data.sql runs on a database that
-        # already holds GADM; here the trigger is disabled for the bulk insert,
-        # so a fresh load computes it the same way, once, with no per-row cost.
+        # Step 4: focus data and area (same as trigger_division_focus_data). The
+        # trigger is disabled for the bulk insert, so the load computes them the
+        # way it would, once, with no per-row cost.
         step4_start = time.perf_counter()
         print("    Step 4/4: Measuring focus data and area...", end=" ", flush=True)
         self.pg_cursor.execute("""
