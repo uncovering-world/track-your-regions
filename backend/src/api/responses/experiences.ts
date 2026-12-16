@@ -45,6 +45,20 @@ export const ImageCredit = z.strictObject({
 export type ImageCredit = z.infer<typeof ImageCredit>;
 
 /**
+ * A credit as a region's list and pins send it, the reads that answer for a
+ * whole region (#657): without `detailsUrl` where it is the Commons page of the
+ * picture beside it (`commonsFilePage`, `@tyr/shared/pictures`), which the web
+ * puts back from that picture, and with it otherwise.
+ */
+export const ListedImageCredit = ImageCredit.extend({
+  detailsUrl: ImageCredit.shape.detailsUrl.optional().describe(
+    "The file page or the site's own page for the object: where the full terms are. Absent where it is the Commons"
+    + ' page of the picture the credit is beside, which a reader derives from that picture (`commonsFilePage`).',
+  ),
+}).describe('Who a picture is credited to, as a region\'s list and pins send it (#657).');
+export type ListedImageCredit = z.infer<typeof ListedImageCredit>;
+
+/**
  * One place's picture and its credit, for a card that shows nothing else of it
  * (the world map's hover card, #927): light on purpose, since it is asked once
  * per pin the pointer rests on.
@@ -79,21 +93,21 @@ const Approximate = z.enum(CHECK_VALUES.source_records.reported_location_rough).
  * Where a reader finds a place (ADR-0232 decision 3): the place's pin, or a
  * leaf's pin where a whole shows its places, as both location reads send it.
  * A place holds one coordinate, so a place is one row: Seville's site is its
- * three components' pins and none of its own.
+ * three components' pins and none of its own. These are the keys a pin is
+ * drawn, keyed and hovered by; what only a card's list of places reads is the
+ * object's own read's (`ExperienceLocationDetail`, #657).
  */
 export const ExperienceLocation = z.strictObject({
   id: z.number().int().describe('The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site.'),
   experience_id: z.number().int().describe('The object that shows the pin.'),
   name: z.string().nullable().describe(
-    'What the place is called; null for a component the list named nothing, which is labelled by its reference.',
+    'What the place is called, which the pin\'s hover card names; null for a component the list named nothing, which is'
+    + ' labelled by its reference.',
   ),
   external_ref: z.string().nullable().describe("The World Heritage list's reference of a component, such as `1739-005`."),
-  longitude: z.number(),
-  latitude: z.number(),
+  longitude: z.number().describe('To six decimals, about a decimetre on the ground.'),
+  latitude: z.number().describe('To six decimals.'),
   approximate: Approximate,
-  curated_fields: z.array(z.string()).describe(
-    'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
-  ),
   in_region: z.boolean().describe('Whether the place is placed in the region the read was asked about. True where none was named.'),
   own_pin: z.literal(true).optional().describe(
     "Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place"
@@ -102,31 +116,48 @@ export const ExperienceLocation = z.strictObject({
     + ' to. Sent only when true, so the parts\' pins carry no key.',
   ),
   image_url: z.string().nullable().describe(
-    "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a"
-    + ' curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose'
-    + " place shows its picture; it then shows its object's picture.",
+    "A part's own picture, which its pin's hover card shows: a World Heritage component's Wikidata picture, a Commons"
+    + ' file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds'
+    + " none and on any other pin, whose place shows its picture; it then shows its object's picture.",
   ),
   image_credit: ImageCredit.nullable().describe(
     'Who took that picture, from the row the picture comes from. Null where there is no picture or no credit.',
+  ),
+}).describe("Where a reader finds a place: an object's pin, or one of its places'.");
+export type ExperienceLocation = z.infer<typeof ExperienceLocation>;
+
+/**
+ * A pin as the region's batch sends it (#657). An object's own pin repeats its
+ * row in the region's list, so it leaves out what the row says: its name
+ * where it is the row's, and its reference and picture where it has none.
+ */
+export const RegionExperienceLocation = ExperienceLocation.extend({
+  name: ExperienceLocation.shape.name.optional(),
+  external_ref: ExperienceLocation.shape.external_ref.optional(),
+  image_url: ExperienceLocation.shape.image_url.optional(),
+  image_credit: ListedImageCredit.nullable().optional(),
+}).describe(
+  'One pin as the map and the region list read it: what draws, keys and hovers it, and nothing a card alone reads. An'
+  + " object's own pin leaves out its name, which is its row's in the region's list, and its reference and its picture"
+  + ' with the credit where it has none.',
+);
+export type RegionExperienceLocation = z.infer<typeof RegionExperienceLocation>;
+
+// The keys the region feed leaves out to stay light, which the object's own
+// read serves for the card of the object and of one of its places (#1271, #657).
+export const ExperienceLocationDetail = ExperienceLocation.extend({
+  curated_fields: z.array(z.string()).describe(
+    'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
   ),
   wikipedia_url: z.string().nullable().describe(
     "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the"
     + ' part holds none and on any other pin.',
   ),
-}).describe("Where a reader finds a place: an object's pin, or one of its places'.");
-export type ExperienceLocation = z.infer<typeof ExperienceLocation>;
-
-export const RegionExperienceLocation = ExperienceLocation.extend({
   region_path: z.string().nullable().describe(
-    'The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place'
-    + ' outside the region on screen. Null where the place lies in no region of that world view.',
+    'The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as'
+    + ' `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked'
+    + ' about, or the place lies in no region of its world view.',
   ),
-}).describe('One pin as the map and the region list read it.');
-export type RegionExperienceLocation = z.infer<typeof RegionExperienceLocation>;
-
-// The keys the region feed leaves out to stay light, which the object's own
-// read serves for the card of one of its places (#1271).
-export const ExperienceLocationDetail = ExperienceLocation.extend({
   description: z.string().nullable().describe(
     "A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on"
     + ' any other pin.',
@@ -331,30 +362,35 @@ export const SeasonMark = z.strictObject({
 }).describe('The months of every year a place can be visited (ADR-0217 decision 9, #2649).');
 export type SeasonMark = z.infer<typeof SeasonMark>;
 
+/**
+ * One kind a place is offered in, as a region's list carries it: what its row,
+ * its pin's colours and its group's order read. The id the kind's source knows
+ * the place by is the place's own read's (`PlaceKind`, #657).
+ */
+export const ListedKind = PlaceKind.omit({ external_id: true })
+  .describe('One kind a place is offered in, as a region\'s list carries it. None of its kinds is the primary one (ADR-0084).');
+export type ListedKind = z.infer<typeof ListedKind>;
+
+/**
+ * One object in a region's list: what its row shows, and what the list sorts,
+ * filters and badges it by, and the map draws it by. The paragraph, where it
+ * is placed and the source's id are its card's, from the place's own read
+ * (`ExperienceDetail`), which the card waits for (#657).
+ */
 export const Experience = z.strictObject({
   id: z.number().int(),
-  external_id: z.string(),
   name: z.string(),
   subtitle: z.string().nullable().describe(
     'One line under the name that says what the place is, such as Wikidata\'s "museum in Saint Petersburg, Russia"'
     + ' (#1795). Null where no source gave one.',
   ),
-  description: z.string().nullable().describe(
-    "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
-  ),
-  description_source: DescriptionSource,
-  description_adapted: DescriptionAdapted,
   type: z.string().nullable().describe(
     'The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null'
     + ' on a museum, whose kind has no types (ADR-0045).',
   ),
   kind_id: z.number().int().describe("The kind, off the row's membership (#819): what a colour and a group are decided by."),
-  leaf_region_names: z.array(z.string()).nullable().describe(
-    'The base-layer leaf regions the place is placed in, by name: what a curator\'s place line and the search hint'
-    + ' say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none.',
-  ),
   image_url: z.string().nullable(),
-  image_credit: ImageCredit.nullable()
+  image_credit: ListedImageCredit.nullable()
     .describe('Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).'),
   in_danger: z.boolean(),
   danger_since: z.number().int().nullable()
@@ -370,7 +406,8 @@ export const Experience = z.strictObject({
   ),
   kind_name: z.string(),
   kind_priority: z.number().int().describe("The kind's display order, which the list orders by."),
-  kinds: placeKinds,
+  kinds: z.array(ListedKind)
+    .describe('Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller.'),
   location_count: z.number().int(),
   stood_at: z.strictObject({ longitude: z.number(), latitude: z.number() }).optional().describe(
     'Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it'
@@ -385,7 +422,6 @@ export const Experience = z.strictObject({
   treasure_count: z.number().int().describe('Offered and published links to works.'),
   finds_count: z.number().int()
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),
-  created_at: timestamp.unwrap().optional(),
   is_rejected: z.boolean().optional().describe('Only for a curator whose scope reaches the region.'),
   can_curate: z.boolean().optional()
     .describe('Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).'),

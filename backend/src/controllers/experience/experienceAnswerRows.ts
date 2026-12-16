@@ -11,8 +11,10 @@
  */
 
 import type { PlaceDate } from '@tyr/shared/lifetime';
+import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  CommemoratedSubject, Experience, ExperienceDetail, ListedKind, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  ListedImageCredit,
   LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
@@ -46,6 +48,26 @@ export function creditOf(credit: ImageCredit | null): ImageCredit | null {
 }
 
 /**
+ * A picture's credit as a region's list and pins send it (#657): the credit as
+ * the read would send it, its own keys and no others, without its file page
+ * where that is the Commons page of the picture `imageUrl`, which the web
+ * derives from the picture by the same rule (`commonsFilePage`). So the reads
+ * of one picture differ by that one key alone.
+ */
+export function listedCreditOf(credit: ImageCredit | null, imageUrl: string | null): ListedImageCredit | null {
+  if (credit === null || !credit.detailsUrl || credit.detailsUrl !== commonsFilePage(imageUrl)) return credit;
+  return Object.fromEntries(Object.entries(credit).filter(([key]) => key !== 'detailsUrl')) as ListedImageCredit;
+}
+
+/**
+ * A coordinate as a read sends it: to six decimals, about a decimetre on the
+ * ground, where the database hands over fifteen (#657).
+ */
+export function toSixDecimals(degrees: number): number {
+  return Math.round(degrees * 1e6) / 1e6;
+}
+
+/**
  * A line's subjects as the answer names them (`subjectWriter.ts`, #2650): none
  * where the place holds no line, or a curator's line naming nobody.
  */
@@ -73,16 +95,38 @@ function kindsOf(kinds: PlaceKind[] | null): PlaceKind[] {
 }
 
 /**
+ * The kinds of a region list's row, key by key as `kindsOf` reads them,
+ * without the id each kind's source knows the place by: no row reads it, and
+ * the place's own read carries it (#657).
+ */
+function listedKindsOf(kinds: PlaceKind[] | null): ListedKind[] {
+  return (kinds ?? []).map(kind => ({
+    kind_id: kind.kind_id,
+    kind_name: kind.kind_name,
+    kind_priority: kind.kind_priority,
+    type: kind.type ?? null,
+    source_id: kind.source_id,
+    source_membership: kind.source_membership,
+    ...(kind.fame !== undefined ? { fame: kind.fame } : {}),
+  }));
+}
+
+/**
  * Where a place is, as `readerPositionSql` selects it: its coordinate, and on a
  * whole the frame of its places under `focus` (#2122). The key is left out on
  * every other row, so a place that is not a whole pays no bytes for it.
  */
 function positionOf(row: PlacePosition): Pick<Experience, 'longitude' | 'latitude' | 'focus'> {
   return {
-    longitude: row.longitude,
-    latitude: row.latitude,
-    ...(row.focus ? { focus: { bbox: row.focus.bbox, anchorPoint: row.focus.anchorPoint } } : {}),
+    longitude: row.longitude === null ? null : toSixDecimals(row.longitude),
+    latitude: row.latitude === null ? null : toSixDecimals(row.latitude),
+    ...(row.focus ? { focus: { bbox: roundedPair(row.focus.bbox), anchorPoint: roundedPair(row.focus.anchorPoint) } } : {}),
   };
+}
+
+/** Each coordinate of a frame or a point, to six decimals. */
+function roundedPair<T extends number[]>(degrees: T): T {
+  return degrees.map(toSixDecimals) as T;
 }
 
 /** The three columns of `readerPositionSql`: null on both axes for a whole, and its frame where it shows a place. */
@@ -95,22 +139,15 @@ interface PlacePosition {
 /** A region list row, after `withDangerFields`. */
 export interface ExperienceListRow extends PlacePosition {
   id: number;
-  external_id: string;
   name: string;
   subtitle: string | null;
-  description: string | null;
-  description_source: TextSource | null;
-  description_adapted: boolean;
   type: string | null;
   kind_id: number;
   kind_name: string;
   kind_priority: number;
   kinds: PlaceKind[] | null;
-  /** The base-layer leaf regions it is placed in, by name (`placeLeafRegionNamesSql`, ADR-0232 decision 5). */
-  leaf_region_names: string[] | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
-  created_at: Date | null;
   in_danger: boolean;
   danger_since: number | null;
   location_count: number;
@@ -138,31 +175,27 @@ export interface ExperienceListRow extends PlacePosition {
 export function experienceOf(row: ExperienceListRow): Experience {
   return {
     id: row.id,
-    external_id: row.external_id,
     name: row.name,
     subtitle: row.subtitle,
-    description: row.description,
-    description_source: row.description_source,
-    description_adapted: row.description_adapted,
     type: row.type,
     kind_id: row.kind_id,
-    leaf_region_names: row.leaf_region_names,
     image_url: row.image_url,
-    image_credit: creditOf(row.image_credit),
+    image_credit: listedCreditOf(creditOf(row.image_credit), row.image_url),
     in_danger: row.in_danger,
     danger_since: row.danger_since,
     ...positionOf(row),
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
-    kinds: kindsOf(row.kinds),
+    kinds: listedKindsOf(row.kinds),
     location_count: row.location_count,
-    ...(row.stood_at ? { stood_at: row.stood_at } : {}),
+    ...(row.stood_at
+      ? { stood_at: { longitude: toSixDecimals(row.stood_at.longitude), latitude: toSixDecimals(row.stood_at.latitude) } }
+      : {}),
     cast_group: row.cast_group,
     has_parts: row.has_parts,
     leaf_count: row.leaf_count,
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
-    created_at: row.created_at?.toISOString(),
     is_rejected: row.is_rejected,
     can_curate: row.can_curate,
     rejection_reason: row.rejection_reason,

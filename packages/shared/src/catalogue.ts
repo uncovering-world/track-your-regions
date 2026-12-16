@@ -8,9 +8,11 @@
  * `Museo del Prado` and `Museumsinsel` along with 456 others, and the map builds
  * its markers from the same array, so their pins went too.
  *
- * The route's ceiling and what the client asks for are the same number so that
- * a region is always read whole: the largest, Europe on the Administrative
- * world view, held 1 805 on 2026-09-22. Declared once so the two sides cannot
- * disagree about the ceiling (#789).
+ * The route's ceiling and what the client asks for are the same number,
+ * declared once so the two sides cannot disagree about it (#789). It does not
+ * hold the largest region whole: Europe on the Administrative world view holds
+ * more places than this, and read whole its list would put the page past its
+ * byte budget (#657, `docs/tech/performance.md` § Known breaches and gaps,
+ * which holds the dated measurement).
  */
 export const WHOLE_REGION_LIMIT = 5000;

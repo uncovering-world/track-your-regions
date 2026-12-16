@@ -23,16 +23,12 @@ import {
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
-import {
-  descriptionAdaptedSql, descriptionSourceSql, placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
-  type ShownSql,
-} from '../../db/membership.js';
+import { placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql, type ShownSql } from '../../db/membership.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
-import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql } from '../../db/pastPositions.js';
 
 /**
@@ -65,8 +61,11 @@ function groupedRejectionColumns(showRejected: boolean): { rejectionAggregate: s
 
 /**
  * The columns of one row of a region's list, over `e` and the row's kind as
- * `m` and `k` (`rowKindJoinSql`): what the list, its tail (`experienceTailQuery.ts`)
- * and every card they open read. `readerParam` names the reader for the New
+ * `m` and `k` (`rowKindJoinSql`): what a row of the list, of its tail
+ * (`experienceTailQuery.ts`) and of a kind's section shows, and what the list
+ * sorts, filters and badges it by. A card reads the rest of the place, its
+ * paragraph and where it is placed among them, from the place's own read
+ * (#657). `readerParam` names the reader for the New
  * chip; the two selects are the curator's columns, empty for a reader.
  * `everyKind` names every kind the place is offered in, for a tail's row, which
  * no list groups by kind; a list's row names the kinds that show it, today's
@@ -79,12 +78,8 @@ export function rowColumnsSql(
   return `
       SELECT
         e.id,
-        m.external_id,
         e.name,
         e.subtitle,
-        e.description,
-        ${descriptionSourceSql('e')} AS description_source,
-      ${descriptionAdaptedSql('e')} AS description_adapted,
         -- The type within that kind is the membership's too (ADR-0084).
         m.type,
         -- The kind, off the row's membership: what a colour and a group are
@@ -93,8 +88,6 @@ export function rowColumnsSql(
         -- And every kind the place is offered in, none of them the primary one
         -- (ADR-0084, #1245).
         ${placeKindsSql('e', !everyKind, true, shownSql)} AS kinds,
-        -- Where it is, by placement: what a curator's place line says (ADR-0232 decision 5).
-        ${placeLeafRegionNamesSql('e.id')} AS leaf_region_names,
         -- Whether it is a work cast more than once, seen at any one cast (ADR-0232 decision 4).
         ${castGroupSql('e.id')} AS cast_group,
         -- Whether it is a whole a reader is shown by its parts, whose visit is
@@ -107,7 +100,6 @@ export function rowColumnsSql(
         -- Commons, and the licences most of them carry ask one thing of a page
         -- showing a picture: that whoever took it is named wherever it appears.
         e.metadata->'imageCredit' as image_credit,
-        e.created_at,
       ${readerPositionSql('e')},
         -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
         ${days ? stoodAtOnDaysSql('e', days) : 'NULL::jsonb'} AS stood_at,

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   PICTURE_HOSTS, isPictureHost, namesAPictureFile, isCommonsPath, isUploadHost, isDescriptionPage,
-  HELD_CREDIT_FIELD, pictureCreditPartner, commonsUploadFileName,
+  HELD_CREDIT_FIELD, pictureCreditPartner, commonsUploadFileName, commonsFilePage,
 } from './pictures.js';
 
 describe('the picture hosts', () => {
@@ -73,5 +73,26 @@ describe('the file name of a Commons file on the upload host (#1270)', () => {
   it("reads nothing off another wiki's upload or another host", () => {
     expect(commonsUploadFileName('upload.wikimedia.org', '/wikipedia/en/6/6a/Mona_Lisa.jpg')).toBeNull();
     expect(commonsUploadFileName('commons.wikimedia.org', '/wikipedia/commons/6/6a/Mona_Lisa.jpg')).toBeNull();
+  });
+});
+
+describe("the Commons page about a picture's file (#657)", () => {
+  it('is the page a credit names, as Commons spells it', () => {
+    // Pairs as the catalogue stores them: the picture and its credit's `detailsUrl`.
+    expect(commonsFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Hungary%2C%20Pest.jpg'))
+      .toBe('https://commons.wikimedia.org/wiki/File:Hungary%2C_Pest.jpg');
+    expect(commonsFilePage("http://commons.wikimedia.org/wiki/Special:FilePath/King%20Alfred%27s%20Tower%20view%20from%20west.jpg"))
+      .toBe("https://commons.wikimedia.org/wiki/File:King_Alfred's_Tower_view_from_west.jpg");
+    expect(commonsFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Hisar%20Mosque%20%28October%202018%29.jpg'))
+      .toBe('https://commons.wikimedia.org/wiki/File:Hisar_Mosque_(October_2018).jpg');
+    expect(commonsFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Kisha%20Fran%C3%A7eskane%20-%20Shkod%C3%ABr%2001.jpg'))
+      .toBe('https://commons.wikimedia.org/wiki/File:Kisha_Fran%C3%A7eskane_-_Shkod%C3%ABr_01.jpg');
+  });
+
+  it('names no page for a picture served any other way', () => {
+    expect(commonsFilePage('/images/experiences/bamiyan.jpg')).toBeNull();
+    expect(commonsFilePage('https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg')).toBeNull();
+    expect(commonsFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Broken%E0%A4.jpg')).toBeNull();
+    expect(commonsFilePage(null)).toBeNull();
   });
 });
