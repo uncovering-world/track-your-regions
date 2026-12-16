@@ -654,6 +654,28 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
     const answered = { id: 23, action: 'series_question_answered', folded_id: null, details };
     expect(takeableSeriesAnswer(answered, [answered])).toBe(false);
   });
+
+  it("reads the World Heritage list's answer as the catalogue's, with what it rests on, and offers it back (ADR-0260)", () => {
+    const details = {
+      proposalId: 163, answer: 'series', members: [{ id: 17305, name: 'Daisen Kofun' }, { id: 17306, name: 'Kamiishizu Misanzai Kofun' }],
+      catalogue: 'world-heritage-list',
+      basis: { siteId: 1341, components: 19, offered: 20, siteName: 'Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan' },
+    };
+    expect(formatLogDetails(entry('series_question_answered', details))).toBe(
+      'A group of places: Daisen Kofun, Kamiishizu Misanzai Kofun\n'
+      + 'The World Heritage list: 19 of the 20 places Wikidata names as its parts are components of '
+      + 'Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan',
+    );
+    expect(catalogueActor({ action: 'series_question_answered', details })).toBe('The catalogue, from the World Heritage list');
+    // A curator's answer names its curator, and carries no basis.
+    expect(catalogueActor({ action: 'series_question_answered', details: { proposalId: 8, answer: 'series', members: [] } })).toBeNull();
+    const answered = { id: 24, action: 'series_question_answered', folded_id: null, details };
+    expect(takeableSeriesAnswer(answered, [answered])).toBe(true);
+    expect(formatLogDetails(entry('series_question_taken_back', {
+      answer: 'series', withdrawn: [{ id: 17305, name: 'Daisen Kofun' }, { id: 17306, name: 'Kamiishizu Misanzai Kofun' }],
+      askedAgain: true, catalogue: 'world-heritage-list',
+    }))).toBe('A group of places from the World Heritage list, taken back: 2 parts left it, asked again');
+  });
 });
 
 describe('a curator\'s answer to the border ask (#2999)', () => {
