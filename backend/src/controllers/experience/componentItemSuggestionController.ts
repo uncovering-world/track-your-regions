@@ -17,7 +17,8 @@
  *
  * What Jev is sent is the catalogue's: the site's name and countries, the
  * component's name, reference and coordinate, the candidate's item, label and
- * coordinate, the distance, the name similarity and the rule that found it.
+ * coordinate, the distance, the name similarity, the rule that found it and
+ * what the item states of itself on Wikidata, as the finder kept it.
  * Nothing about the curator or any traveller.
  */
 
@@ -34,6 +35,7 @@ import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion,
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
+import type { ItemEvidence } from '../../services/sync/componentItemEvidence.js';
 
 interface CandidateRow {
   recordId: number;
@@ -48,6 +50,8 @@ interface CandidateRow {
   basis: 'part_of' | 'near' | 'numbered' | 'toponym';
   itemLat: number | null;
   itemLon: number | null;
+  /** What the item states of itself, as the finder kept it; null on a proposal no pass has read it for. */
+  evidence: ItemEvidence | null;
   stored: { judgement: Judgement | null; confidence: number } | null;
   /** The question's key as the candidate stands when its question is built (`askedSql`). */
   asked: unknown;
@@ -88,6 +92,28 @@ const BASIS_WORDS: Record<CandidateRow['basis'], string> = {
 
 const at = (lat: number | null, lon: number | null): string => (lat == null || lon == null ? 'no coordinate' : `${lat}, ${lon}`);
 
+const quoted = (values: readonly string[]) => values.map(value => `"${value}"`).join(', ');
+const namedIn = ([language, label]: readonly [string, string]) => `"${label}" (${language})`;
+
+/**
+ * What the item states of itself, for Jev (#1944): a description and its classes tell a
+ * watchtower from the fort it watched, and what it says it is part of tells a gate from
+ * its fort or a part from the whole site. Nothing where the item states nothing.
+ */
+export function evidenceWords(evidence: ItemEvidence | null): string {
+  if (!evidence) return '';
+  const said = [
+    evidence.description ? `it is described as "${evidence.description}"` : null,
+    evidence.names.length ? `it is also named ${evidence.names.map(namedIn).join(', ')}` : null,
+    evidence.kinds.length ? `it is an instance of ${quoted(evidence.kinds)}` : null,
+    evidence.partOf.length ? `it says it is part of ${quoted(evidence.partOf)}` : null,
+    evidence.designations.length ? `its heritage designations are ${quoted(evidence.designations)}` : null,
+    evidence.locatedIn.length ? `it is in ${quoted(evidence.locatedIn)}` : null,
+    evidence.references.length ? `it carries the World Heritage references ${evidence.references.join(', ')}` : null,
+  ].filter((words): words is string => words !== null);
+  return said.length ? `What Wikidata states of the item: ${said.join('; ')}. ` : '';
+}
+
 /**
  * The question for one candidate: the component and the item as data, and what to decide.
  * Its inputs are what an answer is kept for (`askedSql`); a change of its words or of
@@ -100,7 +126,7 @@ export function questionFor(candidate: CandidateRow): JevChoiceAsked {
       + `World Heritage site is at ${at(candidate.lat, candidate.lon)}. The Wikidata item "${candidate.label}" `
       + `(${candidate.item}) was found ${BASIS_WORDS[candidate.basis]}; it ${distance} (its coordinate: `
       + `${at(candidate.itemLat, candidate.itemLon)}) and its name is ${Math.round(candidate.similarity * 100)} % like the `
-      + `component's. ${NAMING} Is the item this component itself, or another place near it?`,
+      + `component's. ${evidenceWords(candidate.evidence)}${NAMING} Is the item this component itself, or another place near it?`,
     criteria: CRITERIA,
   };
 }
@@ -116,6 +142,7 @@ async function openCandidates(
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
+                      'evidence', p.evidence,
                       'stored', ${candidateReadingSql('p')}, 'asked', ${askedSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
