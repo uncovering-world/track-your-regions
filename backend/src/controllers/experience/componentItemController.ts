@@ -30,6 +30,7 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql, siteMembershipSql } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
 import { candidateHoldsSql, itemHeldSql } from '../../db/placeWholes.js';
+import { candidateOtherSitesSql } from '../../db/componentItemSites.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import { fetchCommonsCredits, type ImageCredit } from '../../services/sync/imageCredit.js';
@@ -272,6 +273,8 @@ export async function answerComponentItemsUnderLock(
  * - a curator took back (`taken_back_at`, #1336), in this run or an earlier one;
  * - whose item holds another part of the site (`candidateHoldsSql`, #1944):
  *   it may name more than the component;
+ * - whose item Wikidata places in another World Heritage site
+ *   (`candidateOtherSitesSql`, #1944): the evidence contradicts itself;
  * - that competes with another the accept would take, for its component or for
  *   its item (#1944): a component is one item and an item one component, so
  *   which of the two is the curator's call. Taking both would be refused
@@ -282,7 +285,8 @@ export async function openCandidates(experienceId: number, only: 'exact' | 'all'
     `WITH open AS (
        SELECT p.id, p.record_id, p.wikidata_item,
               p.exact AND p.taken_back_at IS NULL
-                AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb AS batchable
+                AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb
+                AND ${candidateOtherSitesSql('p.wikidata_item', 'rec')} = '[]'::jsonb AS batchable
          FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
          JOIN experiences pl ON pl.id = rec.experience_id
          JOIN experience_component_item_proposals p ON p.record_id = rec.id

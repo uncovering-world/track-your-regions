@@ -24625,7 +24625,7 @@
           },
           "exact": {
             "type": "boolean",
-            "description": "The same name, folded, at the same spot: what a batch accept takes, save one taken back or holding another part of the site."
+            "description": "The same name, folded, at the same spot: what a batch accept takes, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another)."
           },
           "takenBack": {
             "type": "boolean",
@@ -24669,6 +24669,28 @@
             "description": "The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about, and no batch confirms it.",
             "$ref": "#/components/schemas/PartsAnItemHolds"
           },
+          "otherSites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "The whole's Wikidata item, which is another catalogue site's item."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "That site's name."
+                }
+              },
+              "required": [
+                "item",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The other World Heritage sites Wikidata says the candidate is part of (#1944), by its own P361 or a World Heritage designation's: a contradiction the card warns about and no batch confirms. Empty where it names none."
+          },
           "proposedAt": {
             "type": "string",
             "format": "date-time",
@@ -24694,6 +24716,7 @@
           "registerCode",
           "registerDisagrees",
           "holds",
+          "otherSites",
           "proposedAt"
         ],
         "additionalProperties": false,
@@ -47892,7 +47915,7 @@
             "maximum": 9007199254740991
           },
           "items": {
-            "description": "Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save one taken back or holding another part of the site.",
+            "description": "Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another).",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991

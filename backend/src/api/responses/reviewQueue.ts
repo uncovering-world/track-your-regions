@@ -341,7 +341,7 @@ export const ComponentItemProposal = z.strictObject({
   label: z.string().describe("The item's English label, or its multilingual one; the label most like the component's name only where it has neither."),
   distanceM: z.number().int().describe('Metres from the component to the nearest coordinate the item states; -1 where it states none.'),
   similarity: z.number().describe('How alike the names are, 0 to 1.'),
-  exact: z.boolean().describe('The same name, folded, at the same spot: what a batch accept takes, save one taken back or holding another part of the site.'),
+  exact: z.boolean().describe('The same name, folded, at the same spot: what a batch accept takes, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another).'),
   takenBack: z.boolean().describe('A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does.'),
   basis: z.enum(CHECK_VALUES.experience_component_item_proposals.basis)
     .describe('The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component\'s number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component\'s.'),
@@ -350,6 +350,10 @@ export const ComponentItemProposal = z.strictObject({
   registerCode: z.string().nullable().describe('The item\'s national register code, the register named first ("LMI CJ-I-s-A-07208"); null where it carries none the finder reads (#1340).'),
   registerDisagrees: z.boolean().describe('Whether the code\'s group differs from the one most of the site\'s coded candidates carry: an architecture entry offered for a Roman fort.'),
   holds: PartsAnItemHolds.describe('The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about, and no batch confirms it.'),
+  otherSites: z.array(z.strictObject({
+    item: z.string().describe("The whole's Wikidata item, which is another catalogue site's item."),
+    name: z.string().describe("That site's name."),
+  })).describe('The other World Heritage sites Wikidata says the candidate is part of (#1944), by its own P361 or a World Heritage designation\'s: a contradiction the card warns about and no batch confirms. Empty where it names none.'),
   proposedAt: timestamp,
 }).describe('A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).');
 export type ComponentItemProposal = z.infer<typeof ComponentItemProposal>;
@@ -812,7 +816,7 @@ export const ReviewAnswerDid = z.strictObject({
   points: z.number().int().optional().describe('Points answered, for a withdrawn row.'),
   pointsRefused: z.number().int().optional().describe('Points on the same row that refused the answer, for a withdrawn row.'),
   items: z.number().int().optional().describe(
-    'Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save one taken back or holding another part of the site.',
+    'Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another).',
   ),
   pairs: z.number().int().optional().describe(
     'Pairs of near places answered, for a merge-proposals row (#1249): a batch accept makes the exact pairs one place, a reject keeps every open near pair two; a pair one Wikidata item proposed is left to the card.',

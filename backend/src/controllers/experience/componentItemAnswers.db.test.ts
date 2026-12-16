@@ -38,6 +38,9 @@ const BUCIUMI_FORT = 'Q98503';
 // A second item named like Bologa's fort, beside it: a rival for the component.
 const RIVAL_FORT = 'Q98504';
 const RESOLVED = 'Q98509';
+// Another World Heritage site in the catalogue, and its Wikidata item (#1944).
+const OTHER_SITE = 9851;
+const OTHER_SITE_ITEM = 'Q98519';
 const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Castrul%20Bologa.jpg';
 const CREDIT = { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
 
@@ -50,7 +53,7 @@ let proposals: Record<string, number> = {};
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = $1', [SITE]);
-  await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[SITE, OTHER_SITE]]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
@@ -360,6 +363,78 @@ describe("a site's candidate component items (#1272)", () => {
     await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [rival]);
 
     expect(await openCandidates(SITE, 'exact')).toEqual([key('bologa', BOLOGA_FORT)]);
+  });
+
+  it('warns about an exact candidate Wikidata places in another site, and leaves it to the card (#1944)', async () => {
+    await pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Another site', ST_SetSRID(ST_MakePoint(36.3, 34.8), 4326))`, [OTHER_SITE],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, wikidata_items)
+       SELECT $1, s.kind_id, s.id, '9851', 'auto', NOW(), ARRAY[$2] FROM experience_sources s WHERE s.id = 1`,
+      [OTHER_SITE, OTHER_SITE_ITEM],
+    );
+    // Bologa's fort names the other site as its whole; Buciumi's in a World Heritage designation's qualifier.
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers)
+       VALUES ($1, 'P361', $1 || '-P361', 0, $3, to_jsonb($3::text), NULL),
+              ($2, 'P1435', $2 || '-P1435', 0, 'Q43113623', to_jsonb('Q43113623'::text), jsonb_build_object('P361', jsonb_build_array($3::text)))`,
+      [BOLOGA_FORT, BUCIUMI_FORT, OTHER_SITE_ITEM],
+    );
+    try {
+      const offered = (await card()).component_items as Array<{ item: string; otherSites: unknown[] }>;
+      const another = [{ item: OTHER_SITE_ITEM, name: 'Another site' }];
+      expect(offered.find(c => c.item === BOLOGA_FORT)?.otherSites).toEqual(another);
+      expect(offered.find(c => c.item === BUCIUMI_FORT)?.otherSites).toEqual(another);
+      expect(offered.find(c => c.item === BOLOGA_TOWER)?.otherSites).toEqual([]);
+      expect(await openCandidates(SITE, 'exact')).toEqual([]);
+      expect(await openCandidates(SITE, 'all')).toContainEqual(key('bologa', BOLOGA_FORT));
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = ANY($1::text[])', [[BOLOGA_FORT, BUCIUMI_FORT]]);
+    }
+  });
+
+  it('does not warn on a designation that ended or a whole a better statement replaced (#1944)', async () => {
+    await pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Another site', ST_SetSRID(ST_MakePoint(36.3, 34.8), 4326))`, [OTHER_SITE],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, wikidata_items)
+       SELECT $1, s.kind_id, s.id, '9851', 'auto', NOW(), ARRAY[$2] FROM experience_sources s WHERE s.id = 1`,
+      [OTHER_SITE, OTHER_SITE_ITEM],
+    );
+    // Bologa's fort was part of the other site until a renomination; Buciumi's names it at normal rank under a preferred whole.
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers)
+       VALUES ($1, 'P1435', $1 || '-P1435', 0, 'Q9259', to_jsonb('Q9259'::text),
+               jsonb_build_object('P361', jsonb_build_array($3::text), 'P582', jsonb_build_array('2004-07-01'))),
+              ($2, 'P361', $2 || '-P361-old', 0, $3, to_jsonb($3::text), NULL),
+              ($2, 'P361', $2 || '-P361-new', 1, 'Q98518', to_jsonb('Q98518'::text), NULL)`,
+      [BOLOGA_FORT, BUCIUMI_FORT, OTHER_SITE_ITEM],
+    );
+    try {
+      const offered = (await card()).component_items as Array<{ item: string; otherSites: unknown[] }>;
+      expect(offered.find(c => c.item === BOLOGA_FORT)?.otherSites).toEqual([]);
+      expect(offered.find(c => c.item === BUCIUMI_FORT)?.otherSites).toEqual([]);
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = ANY($1::text[])', [[BOLOGA_FORT, BUCIUMI_FORT]]);
+    }
+  });
+
+  it("does not warn where the whole Wikidata names is the site's own item, under any number (#1944)", async () => {
+    // The Jesuit Missions' parts carry 291 under the site's item, which states 275.
+    await pool.query('UPDATE source_records SET wikidata_items = ARRAY[$1] WHERE id = $2', [OTHER_SITE_ITEM, membershipId]);
+    await pool.query(
+      `INSERT INTO workbench.wikidata_claims (subject, property, statement_id, rank, value_item, value)
+       VALUES ($1, 'P361', $1 || '-P361', 0, $2, to_jsonb($2::text))`, [BOLOGA_FORT, OTHER_SITE_ITEM],
+    );
+    try {
+      const offered = (await card()).component_items as Array<{ item: string; otherSites: unknown[] }>;
+      expect(offered.find(c => c.item === BOLOGA_FORT)?.otherSites).toEqual([]);
+      expect(await openCandidates(SITE, 'exact')).toEqual([key('bologa', BOLOGA_FORT)]);
+    } finally {
+      await pool.query('DELETE FROM workbench.wikidata_claims WHERE subject = $1', [BOLOGA_FORT]);
+    }
   });
 
   it('leaves to the card an exact candidate whose item holds another part of the site (#1944)', async () => {
