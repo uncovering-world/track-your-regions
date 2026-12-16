@@ -59,7 +59,7 @@ import { inscribedAreaSql } from '../../db/inscription.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, contentArrivesHeldSql, kindRecordSql,
-  membershipVisibleSql, siteMembershipSql,
+  membershipVisibleSql, placeJoinsByItemSql, placeOfferedSql, siteMembershipSql,
 } from '../../db/membership.js';
 import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
@@ -75,6 +75,19 @@ export interface ComponentLine {
   ref: string;
   lon: number;
   lat: number;
+  /** The line's one Wikidata item, where the reading that gave the line names it (#3078). */
+  item?: string | null;
+}
+
+/**
+ * How the site's new lines arrive. `heldWhateverTheGate`: lines a witness
+ * weaker than the List gave (Wikidata, where the List gives the site none,
+ * #3078) arrive unread for a curator under any source, but for a line whose
+ * item a place readers are already offered claims: that place is published,
+ * and it joins the site as a part a reader sees (`joinPlacesClaimingOneItem`).
+ */
+export interface LineArrival {
+  heldWhateverTheGate?: boolean;
 }
 
 /** A line as the writer reads it: tidied, in the list's order, with how roughly it is placed. */
@@ -382,6 +395,7 @@ export async function writeComponentLines(
   siteId: number,
   offered: readonly ComponentLine[],
   run: { sourceId: number; syncLogId: number | null },
+  arrival: LineArrival = {},
 ): Promise<LinesWritten> {
   const lines = readLines(offered);
   const glance = await planLines(pool, siteId, lines, run.sourceId);
@@ -402,7 +416,7 @@ export async function writeComponentLines(
     }
     await lockPartsAndRegionKeys(client, [site.lock]);
     const plan = await planLines(client, siteId, lines, run.sourceId);
-    const written = await writePlan(client, site.lock, plan, run);
+    const written = await writePlan(client, site.lock, plan, run, arrival);
     await followTheirRecords(client, site.lock, null);
     await client.query('COMMIT');
     return written;
@@ -416,6 +430,7 @@ export async function writeComponentLines(
 
 async function writePlan(
   client: PoolClient, site: LockedExperience, plan: Plan, run: { sourceId: number; syncLogId: number | null },
+  arrival: LineArrival,
 ): Promise<LinesWritten> {
   const placesMoved = new Set<number>();
   const partsCreated: number[] = [];
@@ -475,7 +490,7 @@ async function writePlan(
   }
 
   // The new lines: a part each on a serial site, else the site's own line.
-  const added = await insertLines(client, site.id, plan, run);
+  const added = await insertLines(client, site.id, plan, run, arrival);
   for (const part of added.parts) placesMoved.add(part);
   partsCreated.push(...added.parts);
   if (added.parts.length > 0) await retirePassAfterNewContent(client, site.id);
@@ -526,11 +541,14 @@ async function insertPart(client: PoolClient, siteId: number, name: string | nul
 /**
  * The lines no record holds: on a serial site a part each, whose record in
  * the site arrives unread where the site's source holds its arrivals for a
- * curator (ADR-0213); on a site of one line its record of itself, which a
- * reader reads through the site.
+ * curator (ADR-0213), and wherever `arrival` holds them whatever the gate,
+ * but for a line whose item is a place readers are offered (`LineArrival`);
+ * on a site of one line its record of itself, which a reader reads through
+ * the site.
  */
 async function insertLines(
   client: PoolClient, siteId: number, plan: Plan, run: { sourceId: number; syncLogId: number | null },
+  arrival: LineArrival,
 ): Promise<{ parts: number[] }> {
   if (plan.fresh.length === 0) return { parts: [] };
   const parts: number[] = [];
@@ -543,7 +561,9 @@ async function insertLines(
       [siteId, run.sourceId, run.syncLogId],
     )).rows[0].held
     : false;
+  const offeredItems = plan.serial && arrival.heldWhateverTheGate ? await itemsOffered(client, plan.fresh) : new Set<string>();
   for (const line of plan.fresh) {
+    const held = arrivesHeld || (plan.serial && arrival.heldWhateverTheGate === true && !offeredItems.has(line.item ?? ''));
     const holder = plan.serial ? await insertPart(client, siteId, line.name, line.lon, line.lat) : siteId;
     if (plan.serial) parts.push(holder);
     await client.query(
@@ -556,11 +576,33 @@ async function insertLines(
               (SELECT $5::text AS name, $7::float8 AS lat, $11::text AS rough) l,
               experiences site
         WHERE site.id = $2`,
-      [holder, siteId, line.ref, arrivesHeld ? 'pending' : 'auto', line.name, line.lon, line.lat, line.ordinal,
+      [holder, siteId, line.ref, held ? 'pending' : 'auto', line.name, line.lon, line.lat, line.ordinal,
         run.syncLogId, plan.lines.length, line.rough],
     );
   }
   return { parts };
+}
+
+/**
+ * The items of `lines` that a place readers are offered claims as its own
+ * (`place_identifiers`, the registry `joinPlacesClaimingOneItem` joins on,
+ * once the line's record claims the item too and neither identifies it
+ * alone): the line's part folds into that place after the run, published as
+ * it is. A serial object is never joined (`placeJoinsByItemSql`, the join's
+ * own test), so a line whose item one holds arrives unread like any other.
+ */
+async function itemsOffered(client: PoolClient, lines: readonly Line[]): Promise<Set<string>> {
+  const items = [...new Set(lines.map(line => line.item).filter((item): item is string => !!item))];
+  if (items.length === 0) return new Set();
+  const { rows } = await client.query<{ item: string }>(
+    `SELECT DISTINCT pi.value AS item
+       FROM place_identifiers pi
+       JOIN experiences e ON e.id = pi.experience_id
+      WHERE pi.scheme = 'wikidata' AND pi.claims_identity
+        AND pi.value = ANY($1::text[]) AND ${placeOfferedSql('e')} AND ${placeJoinsByItemSql('e')}`,
+    [items],
+  );
+  return new Set(rows.map(row => row.item));
 }
 
 /** A component's reference and the Wikidata item it resolved to. */
