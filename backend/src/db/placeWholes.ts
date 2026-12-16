@@ -208,6 +208,18 @@ export function ownPartSql(a: string, b: string): string {
 }
 
 /**
+ * Whether the places `a` and `b` are parts of one whole, at any depth (ADR-0259
+ * decision 4): two of a site's places are never part and whole of each other
+ * by a statement. Lokrum Island states P361 toward the item of the Old City of
+ * Dubrovnik, which the site and its old town component both carry; the island
+ * is the site's other component, never a part of the old town.
+ */
+export function partsOfOneWholeSql(a: string, b: string): string {
+  return `EXISTS (SELECT 1 FROM place_ancestors(ARRAY[${a}]) AS ow_a(id)
+                   WHERE ow_a.id IN (SELECT place_ancestors(ARRAY[${b}])))`;
+}
+
+/**
  * The other parts of the site `whole` that the Wikidata item `item` holds, as
  * a jsonb array of `{ ref, name }` in reference order, empty where it holds
  * none (#1944). `part` is the place the item is held by or offered to, left

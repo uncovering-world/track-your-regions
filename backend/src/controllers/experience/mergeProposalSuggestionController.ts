@@ -196,8 +196,9 @@ async function openPairsOf(anchorId: number): Promise<Anchor | null> {
                                   ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY p.id)
                FROM experience_merge_proposals p
                JOIN experiences b ON b.id = p.place_b
-              -- A pair one item proposes is the curator's to answer (#2126): Jev is not asked it.
-              WHERE p.place_a = a.id AND p.found_by <> 'shared_item' AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
+              -- A pair one item proposes is the curator's to answer (#2126), and so is one a Wikidata
+              -- statement proposed, whose evidence is the statement the card says (ADR-0259): Jev is asked neither.
+              WHERE p.place_a = a.id AND p.found_by NOT IN ('shared_item', 'statement') AND ${mergeProposalOpenSql('p', 'a', 'b')}) AS pairs
        FROM experiences a WHERE a.id = $1`,
     [anchorId],
   );
@@ -288,7 +289,7 @@ async function judge(anchorId: number, anchor: Anchor, pairs: readonly PairRow[]
 async function lowerPlacesOf(placeId: number): Promise<number[]> {
   const result = await pool.query<{ place_a: number }>(
     `SELECT DISTINCT p.place_a FROM experience_merge_proposals p
-      WHERE p.found_by <> 'shared_item' AND p.answer IS NULL AND ${pairOnCardSql('p', '$1')}
+      WHERE p.found_by NOT IN ('shared_item', 'statement') AND p.answer IS NULL AND ${pairOnCardSql('p', '$1')}
       ORDER BY p.place_a`,
     [placeId],
   );

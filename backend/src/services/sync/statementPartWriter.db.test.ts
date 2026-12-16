@@ -22,7 +22,8 @@ const SECTOR = 927103;
 const MILECASTLE = 927104;
 const GATEWAY = 927105;
 const SEGEDUNUM = 927106;
-const ALL = [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY, SEGEDUNUM];
+const CHAPEL = 927107;
+const ALL = [FRONTIERS, WALL, SECTOR, MILECASTLE, GATEWAY, SEGEDUNUM, CHAPEL];
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
@@ -78,6 +79,7 @@ beforeEach(async () => {
   await place(MILECASTLE, 'Milecastle 39 (fixture)', 'Archaeology', -2.3741, 55.0036);
   await place(GATEWAY, 'Milecastle 39, its north gateway (fixture)', 'Archaeology', -2.3741, 55.0037);
   await place(SEGEDUNUM, 'Segedunum (fixture)', 'Archaeology', -1.5335, 54.9882);
+  await place(CHAPEL, 'A chapel by the wall (fixture)', 'Places of worship', -2.3300, 55.0140);
 });
 
 afterAll(async () => {
@@ -133,5 +135,37 @@ describe("a Wikidata statement's part that would make its whole shown by its par
     const sector = statement(WALL, SECTOR);
     expect(await write([fort, sector])).toEqual({ written: [fort], refused: [sector] });
     expect(await shape(WALL)).toBe('area');
+  });
+});
+
+describe("a Wikidata statement toward two wholes one of which lies below the other (ADR-0259 decision 4)", () => {
+  // A chapel whose item states P361 toward the site and toward its wall, the site's part: the drain found
+  // both pairs in one round, neither record standing, and writes them one after the other.
+  const wall = () => write([statement(FRONTIERS, WALL)]);
+
+  it('writes the first pair of the batch and refuses the other: a part of the site and of the wall below it is a part of one of them', async () => {
+    await wall();
+    const site = statement(FRONTIERS, CHAPEL);
+    const below = statement(WALL, CHAPEL);
+    expect(await write([site, below])).toEqual({ written: [site], refused: [below] });
+    expect(await parts()).toEqual([`${FRONTIERS}>${WALL}`, `${FRONTIERS}>${CHAPEL}`]);
+  });
+
+  it('writes the wall below when its statement comes first, and refuses the site above, a part of it already through the wall', async () => {
+    await wall();
+    const below = statement(WALL, CHAPEL);
+    const site = statement(FRONTIERS, CHAPEL);
+    expect(await write([below, site])).toEqual({ written: [below], refused: [site] });
+    expect(await parts()).toEqual([`${FRONTIERS}>${WALL}`, `${WALL}>${CHAPEL}`]);
+    const records = await pool.query(`SELECT 1 FROM ${MEMBERSHIPS} WHERE whole_id = $1 AND experience_id = $2`, [FRONTIERS, CHAPEL]);
+    expect(records.rowCount).toBe(0);
+  });
+
+  it('refuses the second pair also when the first was written by an earlier batch', async () => {
+    await wall();
+    const site = statement(FRONTIERS, CHAPEL);
+    const below = statement(WALL, CHAPEL);
+    expect((await write([site])).written).toEqual([site]);
+    expect(await write([below])).toEqual({ written: [], refused: [below] });
   });
 });

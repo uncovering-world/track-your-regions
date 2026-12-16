@@ -37560,7 +37560,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The distance the pass found the pair under: 300 m, or a property's area radius up to 3 km."
+            "description": "The distance the pass found the pair under: 300 m, or a property's area radius up to 3 km; for a pair a statement found, the 10 km within which the pass answers it (ADR-0259)."
           },
           "foundBy": {
             "type": "string",
@@ -37568,9 +37568,10 @@
               "similar",
               "words",
               "outline",
-              "shared_item"
+              "shared_item",
+              "statement"
             ],
-            "description": "Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126)."
+            "description": "Which rule found the pair: names alike (#1652), one outline (#2125), one item a place made of parts holds (#2126), or a Wikidata part statement toward a place with parts (ADR-0259)."
           },
           "matchedWords": {
             "anyOf": [
@@ -37597,6 +37598,49 @@
             ],
             "description": "For a pair one item proposes: what the card reads of it, the card's place its kind's place; null otherwise."
           },
+          "statement": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "property": {
+                    "type": "string",
+                    "enum": [
+                      "P361",
+                      "P527"
+                    ],
+                    "description": "\"part of\", stated by the part's item, or \"has part\", stated by the whole's."
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "The item that states it."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "The item it names."
+                  },
+                  "partId": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Which of the two places the statement names the part."
+                  }
+                },
+                "required": [
+                  "property",
+                  "subject",
+                  "value",
+                  "partId"
+                ],
+                "additionalProperties": false,
+                "description": "The Wikidata statement a pair was found by (#3073)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a pair a Wikidata part statement found (ADR-0259): the statement; null otherwise."
+          },
           "proposedAt": {
             "type": "string",
             "format": "date-time",
@@ -37614,6 +37658,7 @@
           "foundBy",
           "matchedWords",
           "sharedItem",
+          "statement",
           "proposedAt"
         ],
         "additionalProperties": false,
