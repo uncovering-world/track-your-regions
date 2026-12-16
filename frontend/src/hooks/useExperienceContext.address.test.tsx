@@ -99,6 +99,22 @@ describe('the open card is in the address', () => {
     await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe/e/1234-stonehenge'));
   });
 
+  it("keeps a part dropped in the same commit as the card's slug is corrected dropped", async () => {
+    // The part's card says a part the site does not hold is gone from an effect
+    // of its own, which runs before the provider's: in the commit that brings
+    // the list, the slug correction must not write back the part just dropped.
+    const { result } = renderHook(() => {
+      const under = useUnderTest();
+      const listed = under.ctx.experiences.length > 0;
+      const { dropPoint } = under.ctx;
+      React.useEffect(() => { if (listed) dropPoint(); }, [listed, dropPoint]);
+      return under;
+    }, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234/p/424242') });
+
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe/e/1234-stonehenge'));
+    expect(result.current.ctx.selectedPointId).toBeNull();
+  });
+
   it('drops a card the region does not hold, once the list has answered', async () => {
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/999-nowhere') });
 
