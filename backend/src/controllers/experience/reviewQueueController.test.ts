@@ -16,6 +16,8 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+// The admin's kept keys are built against PostgreSQL (reviewQueueKept.db.test.ts); here they are taken as fresh.
+vi.mock('./reviewQueueKept.js', () => ({ KEPT_KEYS: 'review_queue_admin_keys', freshAdminKeys: vi.fn(async () => undefined) }));
 vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn(), connect: vi.fn() },
 }));

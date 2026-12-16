@@ -7,7 +7,7 @@
  * GET /api/experiences/review/article-leads?ids=…
  *
  * Only places the caller has an open question about under their scope are read
- * (`scopedQuestionsSql`, as the map's short list names them), so an unread
+ * (`scopedQuestions`, as the map's short list names them), so an unread
  * arrival outside the scope is never read about. The leads come from
  * Wikipedia's extracts API (`articleLeads`, twenty titles an ask, the
  * register's line in `docs/tech/external-services.md`), and are kept in the
@@ -25,7 +25,7 @@ import { WaitBudget } from '../../services/sync/sourceRetry.js';
 import { articleLeads, LEAD_CHARS } from '../../services/sync/visit/visitReading.js';
 import { enwikiTitleOf } from '../../services/sync/wikipediaCategories.js';
 import type { reviewQueueMapNamesQuerySchema } from '../../types/index.js';
-import { scopedQuestionsSql } from './reviewQueueKeys.js';
+import { scopedQuestions } from './reviewQueueKeys.js';
 
 /** How long a lead read is kept before Wikipedia is asked again. */
 const KEPT_MS = 24 * 60 * 60 * 1000;
@@ -219,7 +219,7 @@ export async function getReviewArticleLeads(
     params.push(value);
     return `$${params.length}`;
   };
-  const scoped = scopedQuestionsSql(caller.role === 'admin', { showAside: true }, bind);
+  const scoped = await scopedQuestions(caller.role === 'admin', { showAside: true }, bind);
   const { rows } = await pool.query<{ placeId: number; url: string }>(
     `${scoped.sql}
 SELECT DISTINCT ON (k.id) k.id AS "placeId", e.metadata->>'wikipediaUrl' AS url

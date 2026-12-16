@@ -15,6 +15,7 @@ const writers = vi.hoisted(() => ({
   drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false })),
   sweepStanding: vi.fn(async () => undefined),
   findUserByEmail: vi.fn(async () => null),
+  markKeptKeysStale: vi.fn(async () => undefined),
 }));
 
 vi.mock('./services/sync/syncUtils.js', () => ({
@@ -26,6 +27,7 @@ vi.mock('./services/sync/mergeProposalFinder.js', () => ({ drainPairing: writers
 vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sweepStanding: writers.sweepStanding }));
 vi.mock('./services/authService.js', () => ({ findUserByEmail: writers.findUserByEmail }));
 vi.mock('./services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn() }));
+vi.mock('./controllers/experience/reviewQueueKept.js', () => ({ markKeptKeysStale: writers.markKeptKeysStale }));
 
 import { startBootWriters } from './bootWriters.js';
 
@@ -57,6 +59,7 @@ describe('the boot writers', () => {
     expect(writers.closeStoppedPlacements).toHaveBeenCalled();
     expect(writers.closeOrphanedBuilds).toHaveBeenCalled();
     expect(writers.closeOrphanedComputations).toHaveBeenCalled();
+    expect(writers.markKeptKeysStale).toHaveBeenCalled();
     expect(query).toHaveBeenCalledWith(expect.stringContaining('UPDATE import_runs'));
     expect(writers.drainPairing).toHaveBeenCalled();
     expect(writers.sweepStanding).toHaveBeenCalled();

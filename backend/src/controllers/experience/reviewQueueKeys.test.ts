@@ -14,10 +14,13 @@ import { recordRoughSql } from '../../db/placePins.js';
 import { claimedSql } from '../../db/claims.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+// The admin's kept keys are built against PostgreSQL (reviewQueueKept.db.test.ts); here they are taken as fresh.
+vi.mock('./reviewQueueKept.js', () => ({ KEPT_KEYS: 'review_queue_admin_keys', freshAdminKeys: vi.fn(async () => undefined) }));
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { pool } from '../../db/index.js';
 import { queryQueueKeys, encodeCursor, decodeCursor, KIND_RANK } from './reviewQueueKeys.js';
+import { freshAdminKeys } from './reviewQueueKept.js';
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import {
   missingOpenSql, refusedOpenSql, arrivalOpenSql, heldOpenSql, withdrawnPartRecordOpenSql, withdrawnContainerOpenSql,
@@ -315,6 +318,31 @@ describe('queryQueueKeys', () => {
     // an admin does not get is the predicate that reads it.
     expect(lastCall()[0]).toContain('curator_scoped_regions');
     expect(lastCall()[0]).not.toContain('JOIN curator_scoped_regions s ON s.id = er.region_id');
+  });
+
+  it("reads an admin's keys from the kept ones, built again first where stale, and a curator's from the live union (#2728)", async () => {
+    await queryQueueKeys({ ...base, isAdmin: true });
+    expect(vi.mocked(freshAdminKeys)).toHaveBeenCalled();
+    expect(lastCall()[0]).toContain(', keys AS (SELECT kind, rank, id, name, source_ids, run_id, asked_at, subs FROM review_queue_admin_keys)');
+
+    vi.mocked(freshAdminKeys).mockClear();
+    mockedQuery.mockClear();
+    await queryQueueKeys(base);
+    expect(vi.mocked(freshAdminKeys)).not.toHaveBeenCalled();
+    expect(lastCall()[0]).not.toContain('review_queue_admin_keys');
+  });
+
+  it('reads an admin\'s keys from the live union in a read-only preview, which cannot build the kept ones', async () => {
+    vi.stubEnv('PREVIEW_READ_ONLY', '1');
+    try {
+      vi.mocked(freshAdminKeys).mockClear();
+      await queryQueueKeys({ ...base, isAdmin: true });
+      expect(vi.mocked(freshAdminKeys)).not.toHaveBeenCalled();
+      expect(lastCall()[0]).not.toContain('review_queue_admin_keys');
+      expect(lastCall()[0]).not.toContain('JOIN curator_scoped_regions s ON s.id = er.region_id');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('searches by name with a parameter, never by concatenation', async () => {
