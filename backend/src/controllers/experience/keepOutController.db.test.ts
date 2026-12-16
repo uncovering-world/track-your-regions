@@ -159,7 +159,7 @@ describe('taking a published place out of one kind', () => {
   });
 
   it("refuses another place's membership", async () => {
-    expect((await keepOutUnderLock(CONCORD + 1, adminId, null, { membershipId: archaeology })).refusal)
+    expect((await keepOutUnderLock(CONCORD + 1, adminId, null, { membershipId: archaeology, reasonCode: 'not-worth-a-visit' })).refusal)
       .toMatchObject({ status: 404 });
   });
 });

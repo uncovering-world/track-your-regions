@@ -47,8 +47,8 @@ import { queueScopeSql } from './reviewQueueKeys.js';
 import { ADDED_BY, ADDED_BY_CURATOR, PINNED_BY } from './reviewQueuePinQuestions.js';
 
 type KeepOut = z.output<typeof keepOutOfKindBodySchema>;
-/** A keep-out as its writer takes it: a crowded city's "Don't take" gives no reason of its own. */
-type KeepOutAct = Pick<KeepOut, 'membershipId' | 'note'> & Partial<Pick<KeepOut, 'reasonCode'>>;
+/** A keep-out as its writer takes it: every surface that takes a place out of a kind says why (#863, #3084). */
+type KeepOutAct = Pick<KeepOut, 'membershipId' | 'note' | 'reasonCode'>;
 
 export async function keepOutOfKind(
   { params: { id: experienceId }, body, caller }: {

@@ -70,7 +70,7 @@ import { getRegionTail, getRegionTailCounts } from '../controllers/experience/ex
 import {
   ReviewAnswerResult, ReviewQueue, ReviewQueueMap, ReviewQueueMapNames, ReviewRegionSearchResults, RunSetAside,
 } from '../api/responses/reviewQueue.js';
-import { CrowdingAnswered, CrowdingGroup, CrowdingPlaceView, ShadowedArrivals } from '../api/responses/crowding.js';
+import { CrowdedGroups, CrowdingAnswered, CrowdingGroup, CrowdingPlaceView } from '../api/responses/crowding.js';
 import {
   ExperienceDetail,
   ExperienceKinds,
@@ -95,6 +95,7 @@ import {
   getExperienceRegionCounts,
   getRegionExperienceLocations,
   getRegionGrounds,
+  listCrowdedGroups,
   listKinds,
   searchExperiences,
   getExperienceLocations,
@@ -139,7 +140,6 @@ import {
   answerCrowding,
   getCrowdingGroup,
   getCrowdingPlace,
-  listShadowedArrivals,
   markNewBadgesSeen,
 } from '../controllers/experience/index.js';
 import { getWikipediaEditions } from '../controllers/experience/wikipediaEditionsController.js';
@@ -179,11 +179,11 @@ import {
   arrivalKindBodySchema,
   refuseContentsBodySchema,
   reviewAnswerBodySchema,
+  crowdedGroupsQuerySchema,
   crowdingAnswersBodySchema,
   crowdingGroupQuerySchema,
   crowdingPlaceParamSchema,
   crowdingPlaceQuerySchema,
-  shadowedArrivalsQuerySchema,
   newBadgesSeenBodySchema,
   lifecycleStateBodySchema,
   placeStateBodySchema,
@@ -591,8 +591,8 @@ export const experienceCurationRoutes = [
   }),
   // A crowded city, judged in one window (#2282, #2358, ADR-0180): a region's
   // places of a kind and type as its page shows them, one place in its own
-  // circle, the arrivals the display would shadow, which the queue asks nothing
-  // about, and the answers applied together. Under `review/crowding/`, so
+  // circle, every crowded city by region, kind and type, which the queue asks
+  // nothing about (#3084), and the answers applied together. Under `review/crowding/`, so
   // `/:id/…` cannot take them. The group counts the rule for each of its tail's
   // places, up to a thousand, the circle for each of up to 500 places, and the
   // answers publish or refuse a page of places at most, each re-placed and
@@ -616,11 +616,11 @@ export const experienceCurationRoutes = [
     handler: getCrowdingPlace,
   }),
   defineRoute({
-    method: 'get', path: '/review/crowding/arrivals', access: 'curator', cache: 'no-store',
-    summary: 'The new arrivals a crowded city would shadow, by region, kind and type, within the caller\'s scope',
-    query: shadowedArrivalsQuerySchema,
-    response: ShadowedArrivals,
-    handler: listShadowedArrivals,
+    method: 'get', path: '/review/crowding/groups', access: 'curator', cache: 'no-store',
+    summary: 'Every region, kind and type in which a crowded city shadows a place, with how many it shows and shadows, the most shadowed first',
+    query: crowdedGroupsQuerySchema,
+    response: CrowdedGroups,
+    handler: listCrowdedGroups,
   }),
   defineRoute({
     method: 'post', path: '/review/crowding/answers', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,

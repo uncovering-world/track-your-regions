@@ -2,7 +2,7 @@
  * A curator's answers to a crowded city, applied together (ADR-0180, #2282).
  *
  * POST /api/experiences/review/crowding/answers
- *   { answers: [{ membershipId, answer: 'list' | 'shadow' | 'publish' | 'refuse' | 'clear' }], note? }
+ *   { answers: [{ membershipId, answer: 'list' | 'shadow' | 'publish' | 'refuse' | 'clear', reasonCode?, note? }], note? }
  *
  * The window (`crowdingWindow.ts`) shows every place of a type in a region, as
  * its page shows them, and the curator gives each place one answer, applied
@@ -15,6 +15,11 @@
  * | publish | refused: it is published already | published with no pin, so the rule places it |
  * | refuse | taken out of the kind (`keepOutUnderLock`) | refused (`refuseArrivalUnderLock`) |
  * | clear | handed back to the rule | handed back to the rule, still unread |
+ *
+ * A refusal says why (#3084): its reason and the curator's words are written
+ * as the place's card writes them. The place's history reads the act and its
+ * reason, and takes a keep-out back from its row; a refused arrival keeps
+ * its way back through the kept-out list.
  *
  * Its shape is the batch answer's (`reviewAnswerController.ts`): **each place
  * is its own act**, with its own scope check, lock, transaction, log rows and
@@ -49,7 +54,8 @@ import { setCrowdingPin, type CrowdingPin } from './membershipWriter.js';
 import { publishUnderLock } from './publishController.js';
 
 type Body = z.output<typeof crowdingAnswersBodySchema>;
-type CrowdingAnswer = Body['answers'][number]['answer'];
+type AnswerRow = Body['answers'][number];
+type CrowdingAnswer = AnswerRow['answer'];
 
 /** What one answer did, as the report names it. */
 type Answered = CrowdingAnswered['answered'][number];
@@ -79,7 +85,7 @@ export async function answerCrowding(
 
   const result: CrowdingAnswered = { answered: [], refused: [], outOfScope: 0, placementFailed: [] };
   let published = false;
-  for (const { membershipId, answer } of distinct) {
+  for (const { membershipId, answer, reasonCode, note: words } of distinct) {
     const membership = memberships.get(membershipId);
     if (!membership) {
       result.refused.push({ membershipId, experienceId: null, name: null, status: 404, error: 'Membership not found' });
@@ -95,7 +101,7 @@ export async function answerCrowding(
         continue;
       }
       const outcome = await answerOne(
-        { ...named, userId: caller.id, logRegionId, note: note ?? null }, answer);
+        { ...named, userId: caller.id, logRegionId, note: words ?? note ?? null, reasonCode }, answer);
       if ('refusal' in outcome) {
         result.refused.push({ ...named, status: outcome.refusal.status, error: outcome.refusal.error });
         continue;
@@ -120,6 +126,8 @@ interface Answerer {
   userId: number;
   logRegionId: number | null;
   note: string | null;
+  /** Why a refusal refuses: the request schema holds one to every `refuse` and to nothing else. */
+  reasonCode?: AnswerRow['reasonCode'];
 }
 
 /** The membership as the answer reads it under the place's lock. */
@@ -280,21 +288,25 @@ async function pinOne(who: Answerer, answer: CrowdingAnswer): Promise<Outcome> {
 }
 
 /**
- * "Don't take": a refusal as any curator's refusal, through the writer the
- * place's card calls, with a pin it held cleared in the same transaction.
+ * "Don't take" and "Take out": a refusal as any curator's refusal, with its
+ * reason, through the writer the place's card calls, with a pin it held
+ * cleared in the same transaction.
  */
 async function refuseOne(who: Answerer, arrival: boolean, standing: Standing): Promise<Outcome> {
   if (standing.admission === 'refused') return refused(409, `${standing.kind_name} already refuses this place`);
+  const { reasonCode } = who;
+  // The request schema holds a reason to every refusal; a caller that skips it is refused here too.
+  if (reasonCode === undefined) return refused(400, 'A refusal says why');
   const note = who.note ?? undefined;
   const clear = pinUnder(who, 'refuse');
   if (arrival) {
     const outcome = await refuseArrivalUnderLock(who.experienceId, who.userId, who.logRegionId,
-      { membershipId: who.membershipId, note }, clear);
+      { membershipId: who.membershipId, note, reasonCode }, clear);
     if (outcome.refusal) return { refusal: outcome.refusal };
   } else {
     if (!standing.offered) return refused(409, 'This kind does not offer the place — answer it on its card');
     const outcome = await keepOutUnderLock(who.experienceId, who.userId, who.logRegionId,
-      { membershipId: who.membershipId, note }, clear);
+      { membershipId: who.membershipId, note, reasonCode }, clear);
     if (outcome.refusal) return { refusal: outcome.refusal };
   }
   return { answered: { ...answered(who, 'refuse'), refused: true } };

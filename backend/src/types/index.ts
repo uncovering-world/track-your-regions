@@ -802,7 +802,7 @@ export const addToKindBodySchema = z.object({
 export const crowdingGroupQuerySchema = z.object({
   region: z.union([z.literal('none'), rowIdSchema]),
   worldViewId: rowIdSchema.optional()
-    .describe("For `none`: the world view whose leaves place a place, as the shadowed arrivals' read takes it."),
+    .describe("For `none`: the world view whose leaves place a place, as the crowded groups' read takes it."),
   kind: rowIdSchema,
   type: z.string().min(1).max(COLUMN_WIDTHS.source_records.type).optional(),
 });
@@ -812,17 +812,17 @@ export const crowdingPlaceParamSchema = z.object({
   membershipId: rowIdSchema,
 });
 
-/** The world view whose leaves group the place, as the group and arrivals reads take it; the first public one placing it where absent. */
+/** The world view whose leaves group the place, as the group and the crowded groups' reads take it; the first public one placing it where absent. */
 export const crowdingPlaceQuerySchema = z.object({
   worldViewId: rowIdSchema.optional(),
 });
 
 /**
- * The world view whose leaf regions group the shadowed arrivals, the first
- * public one placing each where absent; and the region whose groups are read
- * (#2349): the groups of the leaves within it, or of no region for `none`.
+ * The world view whose leaf regions group the crowded cities' places, the
+ * first public one placing each where absent; and the region whose groups are
+ * read (#2349): the groups of the leaves within it, or of no region for `none`.
  */
-export const shadowedArrivalsQuerySchema = z.object({
+export const crowdedGroupsQuerySchema = z.object({
   worldViewId: rowIdSchema.optional(),
   region: z.union([z.literal('none'), rowIdSchema]).optional(),
 });
@@ -831,12 +831,22 @@ export const shadowedArrivalsQuerySchema = z.object({
  * A curator's answers to a crowded city, applied together (#2282, ADR-0180):
  * keep a place in the list, keep it in the shadow, publish a new arrival and
  * leave it to the rule (#2358), refuse it, or hand it back to the rule.
- * Bounded as the review answers are, a page at most.
+ * A refusal says why, from a refusal's reasons, as every surface that takes a
+ * place out of a kind asks (#3084, #863), with the words of "Other…" beside it;
+ * no other answer takes a reason. Bounded as the review answers are, a page at
+ * most.
  */
 export const crowdingAnswersBodySchema = z.object({
   answers: z.array(z.object({
     membershipId: bodyRowIdSchema,
     answer: z.enum(['list', 'shadow', 'publish', 'refuse', 'clear']),
+    reasonCode: z.enum(REFUSAL_REASON_CODES).optional()
+      .describe('Why the place is refused: required with `refuse`, and refused with any other answer.'),
+    note: z.string().max(1000).optional().describe("The curator's own words on the refusal."),
+  }).refine(row => (row.answer === 'refuse') === (row.reasonCode !== undefined), {
+    message: 'A refusal says why, and no other answer takes a reason', path: ['reasonCode'],
+  }).refine(row => row.note === undefined || row.reasonCode !== undefined, {
+    message: 'Words go with a refusal and its reason', path: ['note'],
   })).min(1).max(100),
   note: z.string().max(1000).optional(),
 });

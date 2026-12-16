@@ -28,7 +28,7 @@ const ADMIN = { id: 1, role: 'admin' };
 const IN_SCOPE_ROW = {
   id: 1, action: 'edited', region_id: 20, region_name: 'Gyeongju', curator_name: 'Curator', folded_id: null, folded_name: null, kind_id: null, kind_name: null,
   details: { name: { old: 'Bulguksa', new: 'Bulguksa Temple' } }, created_at: new Date('2026-08-04T15:01:24.341Z'),
-  batch_id: null, batch_size: null,
+  batch_id: null, batch_size: null, record_id: null, reason_code: null, takeable: false,
 };
 
 /**
@@ -79,7 +79,8 @@ describe('getCurationLog scope', () => {
 
     expect(res.status).not.toHaveBeenCalledWith(403);
     expect(res.json).toHaveBeenCalledWith([{
-      ...IN_SCOPE_ROW, batch_id: undefined, batch_size: undefined, created_at: '2026-08-04T15:01:24.341Z', batch: null,
+      ...IN_SCOPE_ROW, batch_id: undefined, batch_size: undefined, record_id: undefined, membership_id: null,
+      created_at: '2026-08-04T15:01:24.341Z', batch: null,
     }]);
   });
 

@@ -7,6 +7,7 @@
 import type { z } from 'zod/v4';
 import type { CurationLog, CurationLogEntry } from '../../api/responses/curation.js';
 import { actKindNameSql } from '../../db/actKind.js';
+import { keepOutStandsSql } from '../../db/membership.js';
 import { pool } from '../../db/index.js';
 import type { ExperienceCurationLogRow, ExperiencesRow, RegionsRow, UsersRow } from '../../db/schema.generated.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
@@ -120,6 +121,10 @@ export async function getCurationLog(
       f.name as folded_name,
       cl.kind_id,
       ${actKindNameSql('cl')} AS kind_name,
+      cl.record_id,
+      cl.reason_code,
+      -- Asked of the whole log, so a later answer this caller's scope does not read still settles it (#3084).
+      (p.folded_id IS NULL AND ${keepOutStandsSql('cl')}) AS takeable,
       cl.batch_id,
       -- How many places the click took the act on (#957), counted whatever the caller's scope.
       -- The places of the act's click, not its acts: one place refused in two kinds
@@ -159,12 +164,18 @@ export async function getCurationLog(
     folded_name: row.folded_name,
     kind_id: row.kind_id,
     kind_name: row.kind_name,
+    membership_id: row.record_id,
+    reason_code: row.reason_code as CurationLogEntry['reason_code'],
+    takeable: row.takeable,
     batch: row.batch_id && row.batch_size ? { id: row.batch_id, count: Number(row.batch_size) } : null,
   }));
 }
 
 /** One row of the log read, as the driver hands it over. */
-type CurationLogRow = Pick<ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at' | 'kind_id' | 'batch_id'> & {
+type CurationLogRow = Pick<
+  ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at' | 'kind_id' | 'batch_id' | 'record_id' | 'reason_code'
+> & {
+  takeable: boolean;
   batch_size: string | null;
   region_name: RegionsRow['name'] | null;
   curator_name: UsersRow['display_name'];

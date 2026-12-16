@@ -1,7 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { answerCrowding } from './crowdingAnswers.js';
-import { getCrowdingGroup, getCrowdingPlace, listShadowedArrivals } from './crowdingWindow.js';
+import { getCrowdingGroup, getCrowdingPlace, listCrowdedGroups } from './crowdingWindow.js';
+import { getCurationLog } from './curationLogController.js';
+import { setExperienceAdmission } from './lifecycleController.js';
+import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { attachCrowding } from './reviewQueueCrowding.js';
 import { getRegionTailCounts } from './experienceTailController.js';
 import type { ReviewQueueItem } from '../../api/responses/reviewQueue.js';
@@ -12,9 +15,10 @@ import type { ReviewQueueItem } from '../../api/responses/reviewQueue.js';
  * place kept in the list is never crowded out and takes one of the ten above
  * the rest, a place kept in the shadow is always crowded out and counts among
  * none of the ten), the window over Berlin's squares as Berlin's page shows
- * them and over one square in its own circle (#2358), the arrivals the display
- * shadows, and the answers applied together, each through the writer the
- * arrival's card calls.
+ * them and over one square in its own circle (#2358), every crowded city the
+ * display shadows a place in (#3084), and the answers applied together, each
+ * through the writer the place's card calls, a refusal with its reason and its
+ * take-back from the place's history.
  *
  * Berlin's squares are as the development catalogue held them on 2026-11-02:
  * the twenty-two squares of Squares & streets within 10 km of the Schloßplatz,
@@ -167,7 +171,7 @@ const group = (caller = admin()) => getCrowdingGroup({ query: { region: BERLIN, 
 const circle = (name: string, caller = admin(), worldViewId?: number) =>
   getCrowdingPlace({ params: { membershipId: id(name) }, query: { worldViewId }, caller });
 type Answer = 'list' | 'shadow' | 'publish' | 'refuse' | 'clear';
-const answer = (answers: Array<{ membershipId: number; answer: Answer }>, caller = admin()) =>
+const answer = (answers: Array<{ membershipId: number; answer: Answer; reasonCode?: 'not-worth-a-visit' | 'duplicate' }>, caller = admin()) =>
   answerCrowding({ body: { answers, note: 'Judged on the window' }, caller });
 
 /**
@@ -186,6 +190,25 @@ async function placeInBerlin(): Promise<void> {
     `INSERT INTO experience_shape_regions (experience_id, region_id, basis)
      SELECT unnest($1::int[]), $2, 'point'`, [places, BERLIN]);
   await pool.query('SELECT refresh_place_regions($1::int[], $2)', [places, DISTRICTS_VIEW]);
+}
+
+/** The acts logged on a membership, newest first, with their reasons. */
+async function acts(membershipId: number): Promise<Array<{ action: string; reason_code: CurationReasonCode | null }>> {
+  return (await pool.query<{ action: string; reason_code: CurationReasonCode | null }>(
+    'SELECT action, reason_code FROM experience_curation_log WHERE record_id = $1 ORDER BY id DESC', [membershipId])).rows;
+}
+
+/** The newest act's id on a membership. */
+async function lastActId(membershipId: number): Promise<number> {
+  return (await pool.query<{ id: number }>(
+    'SELECT max(id)::int AS id FROM experience_curation_log WHERE record_id = $1', [membershipId])).rows[0].id;
+}
+
+/** Whether the kind admits the membership, and whether the rule crowds it out. */
+async function standing(membershipId: number): Promise<{ admission: string; crowded: boolean }> {
+  return (await pool.query<{ admission: string; crowded: boolean }>(
+    `SELECT m.admission, EXISTS (SELECT 1 FROM membership_crowding c WHERE c.membership_id = m.id) AS crowded
+       FROM source_records m WHERE m.id = $1`, [membershipId])).rows[0];
 }
 
 const pin = async (name: string, value: 'list' | 'shadow' | null): Promise<void> => {
@@ -579,12 +602,124 @@ describe('answers applied together', () => {
   });
 
   it('refuses an arrival "not taken" as a curator refuses one', async () => {
-    const report = await answer([{ membershipId: id('Schloßplatz'), answer: 'refuse' }]);
+    const report = await answer([{ membershipId: id('Schloßplatz'), answer: 'refuse', reasonCode: 'duplicate' }]);
     expect(report.answered).toEqual([expect.objectContaining({ answer: 'refuse', refused: true, published: false })]);
     const membership = await pool.query<{ admission: string; pinned: boolean }>(
       "SELECT admission, ('admission' = ANY(curated_fields)) AS pinned FROM source_records WHERE id = $1",
       [id('Schloßplatz')]);
     expect(membership.rows[0]).toEqual({ admission: 'refused', pinned: true });
+    expect(await acts(id('Schloßplatz'))).toEqual([{ action: 'arrival_refused', reason_code: 'duplicate' }]);
+  });
+
+  it('takes a published place in the shadow out of its kind with its reason, and its history takes it back (#3084)', async () => {
+    const leipziger = squares.get('Leipziger Platz')!;
+    const report = await answer([{ membershipId: leipziger.membership, answer: 'refuse', reasonCode: 'not-worth-a-visit' }]);
+    expect(report.answered).toEqual([expect.objectContaining({ answer: 'refuse', refused: true })]);
+    expect(await standing(leipziger.membership)).toEqual({ admission: 'refused', crowded: false });
+    const [keptOut] = await acts(leipziger.membership);
+    expect(keptOut).toEqual({ action: 'kept_out', reason_code: 'not-worth-a-visit' });
+    const keptOutId = await lastActId(leipziger.membership);
+
+    const takeBack = () => setExperienceAdmission({
+      params: { id: leipziger.place },
+      body: { decision: 'take_back', membershipId: leipziger.membership, takesBack: keptOutId },
+      caller: admin(),
+    });
+    await expect(takeBack()).resolves.toMatchObject({ admission: 'admitted' });
+    // Back in the kind, and back in the shadow the rule keeps it in.
+    expect(await standing(leipziger.membership)).toEqual({ admission: 'admitted', crowded: true });
+    const put = await pool.query<{ action: string; details: { takesBack: number } }>(
+      'SELECT action, details FROM experience_curation_log WHERE record_id = $1 ORDER BY id DESC LIMIT 1', [leipziger.membership]);
+    expect(put.rows[0]).toMatchObject({ action: 'admission_overridden', details: { takesBack: keptOutId } });
+    // Taken back once: the keep-out no longer stands, so a second take-back is refused.
+    await expect(takeBack()).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('takes back only the keep-out that stands: not one answered since, nor an act that is no keep-out', async () => {
+    const leipziger = squares.get('Leipziger Platz')!;
+    const takeOut = () => answer([{ membershipId: leipziger.membership, answer: 'refuse', reasonCode: 'not-worth-a-visit' }]);
+    const takeBack = (takesBack: number) => setExperienceAdmission({
+      params: { id: leipziger.place },
+      body: { decision: 'take_back', membershipId: leipziger.membership, takesBack },
+      caller: admin(),
+    });
+    await takeOut();
+    const first = await lastActId(leipziger.membership);
+    // Put back from the card, then taken out again: the first keep-out was answered.
+    await setExperienceAdmission({
+      params: { id: leipziger.place },
+      body: { decision: 'override', membershipId: leipziger.membership, reasonCode: 'other' },
+      caller: admin(),
+    });
+    const putBack = await lastActId(leipziger.membership);
+    await takeOut();
+    const second = await lastActId(leipziger.membership);
+
+    await expect(takeBack(first)).rejects.toMatchObject({ statusCode: 409 });
+    await expect(takeBack(putBack)).rejects.toMatchObject({ statusCode: 409 });
+    expect(await standing(leipziger.membership)).toEqual({ admission: 'refused', crowded: false });
+    await expect(takeBack(second)).resolves.toMatchObject({ admission: 'admitted' });
+  });
+
+  it("offers a keep-out's take-back by the whole log: an answer the reader's scope hides still settles it", async () => {
+    // Berlin under Germany; a curator of Berlin alone, and an admin who answers with Germany open.
+    await placeInBerlin();
+    await pool.query(
+      "INSERT INTO regions (id, world_view_id, name, parent_region_id, is_leaf) VALUES ($1, $2, 'Germany', NULL, false)",
+      [GERMANY, DISTRICTS_VIEW]);
+    await pool.query('UPDATE regions SET parent_region_id = $2 WHERE id = $1', [BERLIN, GERMANY]);
+    await pool.query(
+      `INSERT INTO curator_assignments (user_id, scope_type, region_id, assigned_by) VALUES ($1, 'region', $2, $3)`,
+      [curatorId, BERLIN, adminId]);
+    const asCurator = { id: curatorId, role: 'curator' } as Express.User;
+    const leipziger = squares.get('Leipziger Platz')!;
+    const keptOutRow = async () => {
+      const log = await getCurationLog({ params: { id: leipziger.place }, caller: asCurator });
+      return { keptOut: log.find(entry => entry.action === 'kept_out'), actions: log.map(entry => entry.action) };
+    };
+
+    await answer([{ membershipId: leipziger.membership, answer: 'refuse', reasonCode: 'not-worth-a-visit' }]);
+    expect((await keptOutRow()).keptOut).toMatchObject({ membership_id: leipziger.membership, takeable: true });
+
+    // Put back with Germany open: logged under Germany, which the curator of Berlin does not read.
+    await setExperienceAdmission({
+      params: { id: leipziger.place },
+      body: { decision: 'override', membershipId: leipziger.membership, reasonCode: 'other', regionId: GERMANY },
+      caller: admin(),
+    });
+    const { keptOut, actions } = await keptOutRow();
+    expect(actions).not.toContain('admission_overridden');
+    expect(keptOut).toMatchObject({ membership_id: leipziger.membership, takeable: false });
+  });
+
+  it("offers no take-back from a place the kept-out membership has left, as a separation moves it", async () => {
+    const leipziger = squares.get('Leipziger Platz')!;
+    await answer([{ membershipId: leipziger.membership, answer: 'refuse', reasonCode: 'not-worth-a-visit' }]);
+    const keptOutId = await lastActId(leipziger.membership);
+    const keptOut = async () =>
+      (await getCurationLog({ params: { id: leipziger.place }, caller: admin() })).find(entry => entry.action === 'kept_out');
+    expect(await keptOut()).toMatchObject({ takeable: true });
+
+    // The kind separated onto a place of its own: the membership went with it, the act stayed here.
+    const separated = BASE + 70;
+    await pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Leipziger Platz (square)', ST_SetSRID(ST_MakePoint(13.3768, 52.5096), 4326))`,
+      [separated]);
+    await pool.query('UPDATE source_records SET experience_id = $2 WHERE id = $1', [leipziger.membership, separated]);
+
+    expect(await keptOut()).toMatchObject({ takeable: false });
+    await expect(setExperienceAdmission({
+      params: { id: leipziger.place },
+      body: { decision: 'take_back', membershipId: leipziger.membership, takesBack: keptOutId },
+      caller: admin(),
+    })).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('refuses a refusal with no reason, and writes nothing', async () => {
+    const report = await answer([{ membershipId: id('Leipziger Platz'), answer: 'refuse' }]);
+    expect(report.refused).toEqual([expect.objectContaining({ status: 400, error: 'A refusal says why' })]);
+    expect(await standing(id('Leipziger Platz'))).toEqual({ admission: 'admitted', crowded: true });
+    expect(await acts(id('Leipziger Platz'))).toEqual([]);
   });
 
   it('refuses a pin on a place holding works and on a type its kind exempts, and applies the rest', async () => {
@@ -616,11 +751,61 @@ describe('answers applied together', () => {
   });
 });
 
-describe('the arrivals a crowded city shadows', () => {
-  it("groups Berlin's shadowed square arrivals", async () => {
-    const { groups } = await listShadowedArrivals({ query: {}, caller: admin() });
-    const squaresGroup = groups.find(entry => entry.kindId === SQUARES && entry.type === 'square' && entry.regionId === null);
-    expect(squaresGroup).toMatchObject({ arrivals: 11 });
+describe('every crowded city (#3084)', () => {
+  const squaresIn = (groups: Awaited<ReturnType<typeof listCrowdedGroups>>['groups']) =>
+    groups.find(entry => entry.kindId === SQUARES && entry.type === 'square' && entry.regionId === null);
+
+  it("groups Berlin's squares: the ten shown, the one published in the shadow and the eleven arrivals it would shadow", async () => {
+    const { groups } = await listCrowdedGroups({ query: {}, caller: admin() });
+    expect(squaresIn(groups)).toMatchObject({ kindName: 'Squares & streets', shown: 10, shadowed: 1, arrivals: 11 });
+  });
+
+  it('lists a city whose every place arrived published, as a fresh catalogue holds them', async () => {
+    // Every square published, as a fresh catalogue holds what arrived: none is an arrival any more.
+    await pool.query(
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+        WHERE curation_state = 'pending' AND experience_id >= $1 AND experience_id < $2`, [BASE, BASE + BERLIN_SQUARES.length]);
+    await pool.query('SELECT recount_crowding(NULL)');
+    const { groups } = await listCrowdedGroups({ query: {}, caller: admin() });
+    expect(squaresIn(groups)).toMatchObject({ shown: 10, shadowed: 12, arrivals: 0 });
+  });
+
+  it('counts no shadowed place its window cannot list: one a curator gave shape `none` keeps its crowding row', async () => {
+    // Leipziger Platz, published in the shadow, given shape `none`: it loses its pin, and the recount at the
+    // commit finds the rows it clears by their pin, so its crowding row stands until the next whole recount.
+    const leipziger = squares.get('Leipziger Platz')!;
+    await pool.query('UPDATE experiences SET shape = $2, shape_pinned_by = $3, shape_pinned_at = NOW() WHERE id = $1',
+      [leipziger.place, 'none', adminId]);
+    const row = await pool.query('SELECT 1 FROM membership_crowding WHERE membership_id = $1', [leipziger.membership]);
+    expect(row.rowCount).toBe(1);
+
+    const { groups } = await listCrowdedGroups({ query: {}, caller: admin() });
+    expect(squaresIn(groups)).toMatchObject({ shown: 10, shadowed: 0, arrivals: 11 });
+    const window = await getCrowdingGroup({ query: { region: 'none', kind: SQUARES, type: 'square' }, caller: admin() });
+    expect(window.places.map(place => place.name)).not.toContain('Leipziger Platz');
+  });
+
+  it('lists the most shadowed first', async () => {
+    // Twelve churches of Rome within 10 km, each better known than the next, so the last two are in the
+    // shadow: fewer than Berlin's twelve squares.
+    for (let index = 0; index < 12; index += 1) {
+      const membership = await plant(BASE + 30 + index, `Church ${index + 1}`, 4, 'church', 41.89 + index * 0.001, 12.48);
+      await pool.query('UPDATE membership_fame SET score = $2 WHERE membership_id = $1', [membership, 0.9 - index * 0.01]);
+    }
+    await pool.query('SELECT recount_crowding(NULL)');
+    const { groups } = await listCrowdedGroups({ query: {}, caller: admin() });
+    const order = groups.filter(entry => entry.regionId === null).map(entry => [entry.type, entry.shadowed + entry.arrivals]);
+    expect(order).toEqual([['square', 12], ['church', 2]]);
+  });
+
+  it("lists a group only where the caller may answer a place it shadows", async () => {
+    const asCurator = { id: curatorId, role: 'curator' } as Express.User;
+    expect(squaresIn((await listCrowdedGroups({ query: {}, caller: asCurator })).groups)).toBeUndefined();
+    await pool.query(
+      `INSERT INTO curator_assignments (user_id, scope_type, source_id, assigned_by) VALUES ($1, 'source', $2, $3)`,
+      [curatorId, SQUARES, adminId]);
+    expect(squaresIn((await listCrowdedGroups({ query: {}, caller: asCurator })).groups))
+      .toMatchObject({ shown: 10, shadowed: 1, arrivals: 11 });
   });
 
   it('reads one `none` group across the reads: a square placed only in a region that is no leaf', async () => {
@@ -633,10 +818,10 @@ describe('the arrivals a crowded city shadows', () => {
     await pool.query("INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto')",
       [squares.get('Schloßplatz')!.place, BERLIN]);
 
-    // No leaf places it, so the arrivals read counts it under `none`, the group read lists it
+    // No leaf places it, so the groups read counts it under `none`, the group read lists it
     // there, and its circle names no group region.
-    const { groups } = await listShadowedArrivals({ query: { region: 'none' }, caller: admin() });
-    expect(groups.find(entry => entry.kindId === SQUARES && entry.type === 'square')).toMatchObject({ arrivals: 11 });
+    const { groups } = await listCrowdedGroups({ query: { region: 'none' }, caller: admin() });
+    expect(groups.find(entry => entry.kindId === SQUARES && entry.type === 'square')).toMatchObject({ shadowed: 1, arrivals: 11 });
     const none = await getCrowdingGroup({ query: { region: 'none', kind: SQUARES, type: 'square' }, caller: admin() });
     expect(none.places.map(row => row.name)).toContain('Schloßplatz');
     expect((await circle('Schloßplatz')).group.regionId).toBeNull();
@@ -659,8 +844,8 @@ describe('the arrivals a crowded city shadows', () => {
         query: { region: 'none', kind: SQUARES, type: 'square', worldViewId: otherView }, caller: admin(),
       });
       expect(none.places.map(row => row.name)).toContain('Schloßplatz');
-      const { groups } = await listShadowedArrivals({ query: { region: 'none', worldViewId: otherView }, caller: admin() });
-      expect(groups.find(entry => entry.kindId === SQUARES && entry.type === 'square')).toMatchObject({ arrivals: 11 });
+      const { groups } = await listCrowdedGroups({ query: { region: 'none', worldViewId: otherView }, caller: admin() });
+      expect(groups.find(entry => entry.kindId === SQUARES && entry.type === 'square')).toMatchObject({ shadowed: 1, arrivals: 11 });
       expect((await circle('Schloßplatz', admin(), otherView)).group.regionId).toBeNull();
       // Asked of no view, it is grouped under the first public view's leaf that places it.
       expect((await circle('Schloßplatz')).group).toMatchObject({ regionId: BASE + 70, regionName: 'Mitte' });
@@ -686,7 +871,7 @@ describe('the arrivals a crowded city shadows', () => {
     };
     const districts = [...new Set(Object.values(DISTRICT_OF))];
     const district = new Map(districts.map((name, index) => [name, BASE + 70 + index]));
-    const read = (region?: number | 'none') => listShadowedArrivals({ query: { region }, caller: admin() });
+    const read = (region?: number | 'none') => listCrowdedGroups({ query: { region }, caller: admin() });
     const named = async (region?: number | 'none') => (await read(region)).groups.map(group => [group.regionName, group.arrivals]);
 
     // Germany over Berlin and Brandenburg, Berlin over its districts. Each
@@ -742,10 +927,23 @@ describe('the arrivals a crowded city shadows', () => {
       expect(await named(district.get('Neukölln'))).toEqual([['Neukölln', 1]]);
     });
 
-    it('reads nothing of a region no new square lies in, nor of the unplaced while every square is placed', async () => {
+    it('reads nothing of a region no shadowed square lies in, and the unplaced Leipziger Platz under none', async () => {
       expect(await read(BRANDENBURG)).toEqual({ groups: [] });
-      expect(await read('none')).toEqual({ groups: [] });
-      expect(await named()).toEqual(await named(BERLIN));
+      // Leipziger Platz, published and in the shadow, is placed in no district.
+      expect((await read('none')).groups).toEqual([expect.objectContaining({ regionId: null, shown: 10, shadowed: 1, arrivals: 0 })]);
+      expect(await named()).toEqual([...await named(BERLIN), [null, 0]]);
+    });
+
+    it("counts what a district's page shows beside what it shadows", async () => {
+      // Mitte's page: the ten shown squares placed there too, its three arrivals in the shadow.
+      const shownSquares = BERLIN_SQUARES.filter(([, , , , , , state]) => state === 'verified').map(([name]) => name)
+        .filter(name => name !== 'Leipziger Platz');
+      await pool.query(
+        `INSERT INTO experience_regions (experience_id, region_id, assignment_type) SELECT unnest($1::int[]), $2, 'auto'`,
+        [shownSquares.map(name => squares.get(name)!.place), district.get('Mitte')]);
+      expect((await read(district.get('Mitte'))).groups).toEqual([
+        expect.objectContaining({ regionName: 'Mitte', shown: 10, shadowed: 0, arrivals: 3 }),
+      ]);
     });
   });
 });

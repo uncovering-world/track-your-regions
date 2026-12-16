@@ -105,7 +105,7 @@ export type CrowdingGroup = z.infer<typeof CrowdingGroup>;
 
 export const CrowdingPlaceView = z.strictObject({
   place: CrowdingGroupPlace,
-  group: CrowdingGroupRef.describe("The place's group: the leaf region it is listed under, as the shadowed arrivals are grouped."),
+  group: CrowdingGroupRef.describe("The place's group: the leaf region it is listed under, as the crowded groups' read groups it."),
   kind: CrowdingKind,
   typeExempt: z.boolean(),
   around: z.array(z.strictObject({
@@ -132,18 +132,20 @@ export const CrowdingPlaceView = z.strictObject({
 }).describe('A place of a crowded city in its own circle (#2358): what the rule compares it with.');
 export type CrowdingPlaceView = z.infer<typeof CrowdingPlaceView>;
 
-export const ShadowedArrivals = z.strictObject({
+export const CrowdedGroups = z.strictObject({
   groups: z.array(z.strictObject({
-    regionId: z.number().int().nullable().describe('The leaf region the arrivals lie in; null where no world view places them.'),
+    regionId: z.number().int().nullable().describe('The leaf region the places lie in; null where no world view places them.'),
     regionName: z.string().nullable(),
     worldViewId: z.number().int().nullable(),
     kindId: z.number().int(),
     kindName: z.string(),
     type: z.string().nullable(),
-    arrivals: z.number().int(),
+    shown: z.number().int().describe("The published places of the group the region's page shows."),
+    shadowed: z.number().int().describe('The published places of the group the rule shadows: in the tail, not on the page.'),
+    arrivals: z.number().int().describe("The unread arrivals of the group the rule would shadow once published, within the caller's scope."),
   })),
-}).describe('The new arrivals a crowded city would shadow, which the review queue does not ask about, by region, kind and type.');
-export type ShadowedArrivals = z.infer<typeof ShadowedArrivals>;
+}).describe('Every crowded city: each region, kind and type in which the rule shadows a place, the most shadowed first (#3084).');
+export type CrowdedGroups = z.infer<typeof CrowdedGroups>;
 
 export const CrowdingAnswered = z.strictObject({
   answered: z.array(z.strictObject({
