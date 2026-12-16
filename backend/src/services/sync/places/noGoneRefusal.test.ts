@@ -12,6 +12,7 @@ import { UNBUILT, type Refusal } from './declaredKind.js';
 import { TOWERS_DECLARATION } from '../towers/classes.js';
 import { BRIDGES_DECLARATION } from '../bridges/classes.js';
 import { SQUARES_DECLARATION } from '../squares/classes.js';
+import { SKYSCRAPERS_DECLARATION } from '../skyscrapers/classes.js';
 import { WORSHIP_KILL_CLASSES } from '../worship/classes.js';
 import { HOLY_SITE_KILL_CLASSES } from '../worship/holyPlaces.js';
 import {
@@ -40,6 +41,8 @@ const VOCABULARIES: Readonly<Record<string, readonly string[]>> = {
   'Bridges & engineering marvels': rootsOf(BRIDGES_DECLARATION.kills),
   // Squares & streets refuses nothing of its own (`SQUARES_DECLARATION`): the unbuilt is all it kills.
   ...(SQUARES_DECLARATION.kills ? { 'Squares & streets': rootsOf(SQUARES_DECLARATION.kills) } : {}),
+  // Skyscrapers refuses nothing of its own either (`SKYSCRAPERS_DECLARATION`).
+  ...(SKYSCRAPERS_DECLARATION.kills ? { Skyscrapers: rootsOf(SKYSCRAPERS_DECLARATION.kills) } : {}),
   'Places of worship': Object.keys(WORSHIP_KILL_CLASSES),
   'Places of worship, holy sites': Object.keys(HOLY_SITE_KILL_CLASSES),
   Archaeology: [SITE_KILL_CLASSES, SITE_KILL_UNLESS_SITE, SITE_KILL_NATURAL, SITE_KILL_BY_NAME].flatMap(Object.keys),

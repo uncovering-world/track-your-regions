@@ -1,7 +1,7 @@
 /**
  * ADR-0175 decision 5: every number the place kinds admit by — Places of
  * worship, Squares & streets, Monuments & memorials, Public art, Towers,
- * Bridges & engineering marvels, and Archaeology's sites (ADR-0179) — lives
+ * Bridges & engineering marvels, Skyscrapers, and Archaeology's sites (ADR-0179) — lives
  * here, with how it was derived, the evidence and the date. The runs read it
  * (`worldBars.ts`, `surroundingsCut.ts`, `archaeology/surroundingsSites.ts`); no
  * kind module states a line of its own. It holds the frame's parameters and no

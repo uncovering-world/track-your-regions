@@ -17,9 +17,9 @@ export const PUBLIC_ART_SOURCES: readonly number[] = [3, 6];
  * The Wikidata place kinds (#1820): one gather of their candidate places
  * (`places/gather.ts`), classified by Public art, Monuments & memorials,
  * Places of worship, Archaeology's sites, Towers, Bridges & engineering
- * marvels and Squares & streets, in that order.
+ * marvels, Squares & streets and Skyscrapers, in that order.
  */
-export const PLACE_KIND_SOURCES: readonly number[] = [...PUBLIC_ART_SOURCES, 4, 5, 7, 8, 9];
+export const PLACE_KIND_SOURCES: readonly number[] = [...PUBLIC_ART_SOURCES, 4, 5, 7, 8, 9, 13];
 
 /** Art Museums: a works kind with no place of its own to gather, its museums the venues its works lie in. */
 export const ART_MUSEUMS_SOURCE_ID = 2;

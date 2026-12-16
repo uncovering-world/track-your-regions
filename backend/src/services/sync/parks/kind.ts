@@ -3,7 +3,7 @@
  * declaration (`classes.ts`, #2318), its trees and pool classes, its rule and
  * the world bars.
  *
- * A proposed kind, declared in the six kinds' shape to test whether the
+ * A proposed kind, declared in the declared kinds' shape to test whether the
  * admission frame takes a kind from its declaration alone. It has no source and
  * no kind of its own yet, and no pass reads it: a dry run calls it. The world
  * tier admits by the three bars of ADR-0175 over the kind's own pool
