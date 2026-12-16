@@ -42,7 +42,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'component-items': 'Components with candidate Wikidata items',
   'merge-proposals': 'Near places with names alike — one place, or two?',
   'pin-question': 'A run asks again about an answer you pinned',
-  'visit-question': 'Offered places with nothing to see — refuse them?',
+  'visit-question': 'Offered places with nothing to see, or gone — refuse them, or say when they went?',
   'approximate-points': 'Components the World Heritage list placed only roughly — where are they?',
   'approximate-unhinted': 'Components placed only roughly that nothing says more about — keep or place them',
   'find-sites': 'Finds that may come from these places — are they from here?',

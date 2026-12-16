@@ -132,11 +132,13 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
   },
   // The suggestion is the refusal (#1770), and a refusal pins the place out of
   // its kind, which a batch never does (ADR-0067): the server refuses accept,
-  // and reject keeps every place.
+  // and reject keeps every place but one read as gone, whose question is when
+  // it went and is answered on its card (#3085), so the server refuses it.
+  // The words hold for either question, since a selection may hold both.
   'visit-question': {
-    proposes: 'refuse a place few witnesses vouch for and Jev reads as having nothing to see',
-    accept: 'Refuse on each card',
-    reject: 'Keep them all',
+    proposes: 'refuse a place few witnesses vouch for and Jev reads as having nothing to see, or say when one it reads as gone went',
+    accept: 'Answer on each card',
+    reject: 'Keep all but the gone ones',
   },
   // Where a component stands is read off its card's map, one point at a time
   // (#1853): the server refuses both batch answers.

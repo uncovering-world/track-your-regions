@@ -10,7 +10,9 @@
  * suggested answer: refuse it from the kind, which a curator's refusal of an
  * arrival is, and which the kept-out list can take back. Keeping it closes the
  * question for good. One section per kind asked about, so a place two kinds
- * offer is one card. A travel guide's yes opens the Wikivoyage articles that
+ * offer is one card. A place Jev reads as gone, one that stood and was taken
+ * down, is asked when it went instead (`GoneQuestion`, #3085), once for the
+ * place. A travel guide's yes opens the Wikivoyage articles that
  * use the place's item (`GuideArticlesButton`, #2520).
  */
 
@@ -27,6 +29,7 @@ import { GuideArticlesButton } from '../shared/GuideArticlesButton';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { SAID } from './selection/answerWords';
+import { GoneQuestion } from './GoneQuestion';
 
 type OnDone = (message?: string) => void;
 type VisitQuestion = NonNullable<ReviewQueueItem['visit_question']>;
@@ -80,19 +83,26 @@ function outcomeFor(item: ReviewQueueItem, result: VisitQuestionAnswered): strin
 
 export function VisitQuestionCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {
   const several = items.length > 1;
+  // Whether a place is gone is the place's: one question for every kind that reads it so.
+  const gone = items.filter(item => item.visit_question?.reading === 'gone' && item.membership_id != null);
+  const others = items.filter(item => !gone.includes(item));
+  const sections = others.length + (gone.length > 0 ? 1 : 0);
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={items[0]} kinds={several ? items : undefined} />
         <Stack spacing={2}>
-          {items.map(item => item.visit_question && item.membership_id != null && (
+          {gone.length > 0 && (
+            <GoneSection items={gone} settles={sections === 1} onDone={onDone} />
+          )}
+          {others.map(item => item.visit_question && item.membership_id != null && (
             <VisitSection
               key={`${item.id}:${item.membership_id}`}
               item={item}
               membershipId={item.membership_id}
               question={item.visit_question}
               heading={several ? item.kind_name : undefined}
-              settles={!several}
+              settles={sections === 1}
               onDone={onDone}
             />
           ))}
@@ -102,28 +112,31 @@ export function VisitQuestionCard({ items, onDone }: { items: ReviewQueueItem[];
   );
 }
 
-/** One kind's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */
-function VisitSection({ item, membershipId, question, heading, settles, onDone }: {
-  item: ReviewQueueItem;
-  membershipId: number;
-  question: VisitQuestion;
-  heading?: string;
-  settles: boolean;
-  onDone: OnDone;
-}) {
-  const [note, setNote] = useState('');
-  const witnesses = witnessLines(question.witnesses);
-  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: `kind:${membershipId}` });
-  const decide = (decision: 'keep' | 'refuse', said: string) => answer.press({
-    said: settles ? said : undefined,
-    send: () => answerVisitQuestion(item.id, { decision, membershipId, note: note || undefined }),
-    outcome: data => outcomeFor(item, data),
-  });
-
+/**
+ * The place's question whether it is gone: what vouched and Jev's reading, as
+ * a kind's section says them, then the question (`GoneQuestion`).
+ */
+function GoneSection({ items, settles, onDone }: { items: ReviewQueueItem[]; settles: boolean; onDone: OnDone }) {
+  const item = items[0];
+  const question = item.visit_question!;
   return (
-    <Stack sx={heading ? { border: 1, borderColor: 'divider', borderRadius: 1, p: 2 } : undefined}>
-      {heading && <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>}
+    <Stack>
+      <WhatVouched item={item} membershipId={item.membership_id!} question={question} />
+      <Stack sx={{ mt: 2 }}>
+        <GoneQuestion item={item} membershipId={item.membership_id!} settles={settles} onDone={onDone} />
+      </Stack>
+      <Typography variant="caption" color="text.secondary" sx={{ mt: 1 }}>
+        Asked by the run on {formatDateTime(question.askedAt)}.
+      </Typography>
+    </Stack>
+  );
+}
 
+/** Which witnesses vouched, which did not, and Jev's reading at its level. */
+function WhatVouched({ item, membershipId, question }: { item: ReviewQueueItem; membershipId: number; question: VisitQuestion }) {
+  const witnesses = witnessLines(question.witnesses);
+  return (
+    <>
       <Typography variant="body2">
         {witnesses.found ? (
           <>
@@ -137,6 +150,32 @@ function VisitSection({ item, membershipId, question, heading, settles, onDone }
         <JevReading confidence={question.confidence}
           words={readingWords({ reading: question.reading, confidence: question.confidence })} />.
       </Typography>
+    </>
+  );
+}
+
+/** One kind's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */
+function VisitSection({ item, membershipId, question, heading, settles, onDone }: {
+  item: ReviewQueueItem;
+  membershipId: number;
+  question: VisitQuestion;
+  heading?: string;
+  settles: boolean;
+  onDone: OnDone;
+}) {
+  const [note, setNote] = useState('');
+  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: `kind:${membershipId}` });
+  const decide = (decision: 'keep' | 'refuse', said: string) => answer.press({
+    said: settles ? said : undefined,
+    send: () => answerVisitQuestion(item.id, { decision, membershipId, note: note || undefined }),
+    outcome: data => outcomeFor(item, data),
+  });
+
+  return (
+    <Stack sx={heading ? { border: 1, borderColor: 'divider', borderRadius: 1, p: 2 } : undefined}>
+      {heading && <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>}
+
+      <WhatVouched item={item} membershipId={membershipId} question={question} />
       <Typography variant="body2" sx={{ fontWeight: 600, mt: 1 }}>
         Suggested: refuse it from {item.kind_name}.
       </Typography>

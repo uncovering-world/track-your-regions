@@ -40,7 +40,8 @@ describe("Jev's reading of an arriving place", () => {
   });
 
   it.each([
-    ['nothing', 'a place with little or nothing left to see'],
+    ['nothing', 'a place with little or nothing to see, and never a sight'],
+    ['gone', 'a place that stood and is gone: taken down, demolished or destroyed'],
     ['object', 'an object kept elsewhere, not a place'],
     ['not-a-place', 'not one place: a culture, a kingdom or a group of sites'],
     ['part', 'a part of a larger place'],

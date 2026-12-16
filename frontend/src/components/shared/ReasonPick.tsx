@@ -35,6 +35,16 @@ export function pickedWords<C extends CurationReasonCode>(picked: PickedReason<C
   return reasonWords(picked.reasonCode as C, words);
 }
 
+/**
+ * The note an answer sends where its card has a note field beside the reason:
+ * the words typed under "Other…" and the field's, joined where both were
+ * typed so neither is lost; nothing where neither was.
+ */
+export function answerNote<C extends CurationReasonCode>(picked: PickedReason<C>, note: string): string | undefined {
+  const words = [picked.note, note.trim()].filter((said): said is string => !!said);
+  return words.length > 0 ? words.join(' — ') : undefined;
+}
+
 /** A picked reason as the tail of a button's label: "gone or not built", "another reason". */
 export function reasonTail<C extends CurationReasonCode>(picked: PickedReason<C>, words?: Partial<Record<C, string>>): string {
   if (picked.reasonCode === 'other') return 'another reason';
