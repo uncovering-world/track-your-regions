@@ -34,14 +34,14 @@ import {
 /**
  * What to say when the ledger is not there.
  *
- * One sentence naming the file to apply, because the alternative — the raw
+ * One sentence naming what is missing, because the alternative — the raw
  * `relation "data_assertion_acceptances" does not exist` — tells an admin
- * nothing they can act on, and this is a state every existing database passes
- * through exactly once.
+ * nothing they can act on. The table is created with the schema of `db/init/`,
+ * so only a database not built from it lacks the table.
  */
-const MIGRATION_OWED =
-  'The record of accepted numbers is missing: apply db/migrations/031-data-assertion-acceptances.sql. '
-  + 'Until then every check reports everything it finds, and nothing can be accepted.';
+const LEDGER_MISSING =
+  'The record of accepted numbers is missing from this database, so it was not built from the current schema. '
+  + 'Every check reports everything it finds, and nothing can be accepted.';
 
 /**
  * Undefined table, and nothing else.
@@ -51,8 +51,8 @@ const MIGRATION_OWED =
  * from here — a pool that cannot connect, a lock timeout, and most sharply a
  * foreign key violation on `accepted_by`, which a deleted admin's still-valid
  * token reaches, since `requireAuth` verifies a JWT and never looks the account
- * up. Telling that admin to apply a migration sends them to run a file that
- * no-ops and come back to the same sentence with nothing else to go on.
+ * up. Telling that admin the record is missing sends them to rebuild a database
+ * that holds it, and back to the same sentence with nothing else to go on.
  */
 const UNDEFINED_TABLE = '42P01';
 
@@ -64,8 +64,8 @@ function isMissingLedger(error: unknown): boolean {
 /**
  * What to tell the panel about a ledger it could not read.
  *
- * Two sentences rather than one, because they ask for different actions: apply
- * a file, or find out what is wrong with the database. Both log, since a
+ * Two sentences rather than one, because they ask for different actions:
+ * rebuild the database, or find out what is wrong with it. Both log, since a
  * report that answers 200 is the one place a swallowed error would otherwise
  * leave no trace at all.
  */
@@ -73,7 +73,7 @@ function ledgerNotice(error: Error | undefined): string | null {
   if (!error) return null;
   console.error('[data-assertions] the acceptance ledger could not be read:', error);
   return isMissingLedger(error)
-    ? MIGRATION_OWED
+    ? LEDGER_MISSING
     : 'The record of accepted numbers could not be read, so every check below reports everything it '
       + 'finds. The server log names the failure.';
 }
@@ -171,13 +171,13 @@ export async function acceptDataAssertion(
     // this was accepted is the database's and not this process's clock.
     acceptedAt = (inserted.rows[0] as { accepted_at: Date }).accepted_at;
   } catch (error: unknown) {
-    // The same window as the report's: the table arrives by hand. An admin who
-    // pressed a button gets the sentence that says what to do, not a 500 — but
-    // only where that is what happened. Anything else is a genuine failure and
-    // goes to the error handler, which logs it and answers 500, rather than
-    // being dressed up as a migration nobody owes.
+    // The same case as the report's: a database built without the table. An
+    // admin who pressed a button gets the sentence that says what is missing,
+    // not a 500 — but only where that is what happened. Anything else is a
+    // genuine failure and goes to the error handler, which logs it and answers
+    // 500, rather than being dressed up as a missing table.
     if (!isMissingLedger(error)) throw error;
-    throw failure(MIGRATION_OWED, 503);
+    throw failure(LEDGER_MISSING, 503);
   }
   console.log('[data-assertions] %s accepted at %s by user %s', assertion.id, found, userId);
 

@@ -77,11 +77,10 @@ describe('the report', () => {
   });
 });
 
-describe('a database whose ledger is not there yet', () => {
-  it('reports every check and names the migration, rather than answering with a 500', async () => {
-    // The table arrives with a migration applied by hand, so every existing
-    // database passes through this state exactly once — at the moment somebody
-    // opens the screen for the first time.
+describe('a database whose ledger is not there', () => {
+  it('reports every check and says the record is missing, rather than answering with a 500', async () => {
+    // The table arrives with the schema of db/init/, so a database not built
+    // from it lacks the table while every check can still answer.
     mockedQuery.mockImplementation(async (sql: string) => {
       if (/data_assertion_acceptances/.test(sql)) throw missingTable();
       return { rows: [] };
@@ -92,7 +91,7 @@ describe('a database whose ledger is not there yet', () => {
     const body = res.body as { assertions: unknown[]; acceptancesUnavailable: string | null };
     expect(res.statusCode).toBe(200);
     expect(body.assertions).toHaveLength(everyAssertion.length);
-    expect(body.acceptancesUnavailable).toMatch(/031-data-assertion-acceptances\.sql/);
+    expect(body.acceptancesUnavailable).toMatch(/record of accepted numbers is missing/);
   });
 
   it('answers an acceptance with the same sentence rather than a stack trace', async () => {
@@ -104,12 +103,12 @@ describe('a database whose ledger is not there yet', () => {
     await answerRoute(acceptDataAssertionRoute, asRequest({ assertionId: 'held-by-no-region' }), res as never);
 
     expect(res.statusCode).toBe(503);
-    expect((res.body as { error: string }).error).toMatch(/031-data-assertion-acceptances\.sql/);
+    expect((res.body as { error: string }).error).toMatch(/record of accepted numbers is missing/);
   });
 });
 
 describe('a ledger failure that is not a missing table', () => {
-  it('does not tell an admin to apply a migration that is already applied', async () => {
+  it('does not tell an admin the record is missing where it is not', async () => {
     // Reachable without any infrastructure trouble: `requireAuth` verifies a
     // JWT and never looks the account up, so a deleted admin's still-valid
     // token reaches the insert and `accepted_by` answers 23503.
@@ -124,7 +123,7 @@ describe('a ledger failure that is not a missing table', () => {
     expect(res.body).toBeUndefined();
   });
 
-  it('says the report could not read it, without borrowing the migration sentence', async () => {
+  it('says the report could not read it, without borrowing the missing-record sentence', async () => {
     mockedQuery.mockImplementation(async (sql: string) => {
       if (/DISTINCT ON/.test(sql)) throw foreignKeyViolation();
       return { rows: [] };
@@ -134,7 +133,7 @@ describe('a ledger failure that is not a missing table', () => {
 
     const body = res.body as { acceptancesUnavailable: string | null };
     expect(body.acceptancesUnavailable).toMatch(/could not be read/);
-    expect(body.acceptancesUnavailable).not.toMatch(/031-data-assertion-acceptances/);
+    expect(body.acceptancesUnavailable).not.toMatch(/is missing/);
   });
 });
 

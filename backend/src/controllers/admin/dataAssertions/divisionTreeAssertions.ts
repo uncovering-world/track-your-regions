@@ -74,11 +74,11 @@ const leafDivisionWithChildren: CatalogueAssertion = {
   title: 'A division stored as a leaf while divisions hang beneath it',
   kind: 'invariant',
   meaning:
-    'The children are invisible to everything that walks the tree by this flag, so they are in '
-    + 'no ancestor polygon: the province, the country and the continent above this row each have '
-    + 'a hole where they are, and so does every region built on them. Apply '
-    + 'db/migrations/034-unnamed-gadm-rows.sql, which gives the folded polygon a division of its '
-    + 'own and unions what is missing back into the ancestors (#665).',
+    'Everything that walks the tree by this flag misses the children, so no ancestor polygon '
+    + 'holds them. The province, the country and the continent above this row each have a hole '
+    + 'where they are, and so does every region built on them. The GADM loader sets this flag '
+    + 'from the tree once every row is in, so a row here is one it missed. Fix the loader and '
+    + 'load the boundaries again.',
   sql: `SELECT ${ROW_COLUMNS}
           ${FROM_DIVISION}
          WHERE d.has_children = false
@@ -112,10 +112,10 @@ const parentDivisionHoldingOneSourcePolygon: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'The division is drawn as one polygon of the source rather than as the union of its '
-    + 'children, so it is short by every child that polygon does not cover — and so is every '
-    + 'ancestor above it. Apply db/migrations/034-unnamed-gadm-rows.sql, which moves the polygon '
-    + 'into a division of its own beneath this row and rebuilds this one from its children '
-    + '(#665).',
+    + 'children. So it is short by every child that polygon does not cover, and so is every '
+    + 'ancestor above it. The GADM loader gives each polygon whose name GADM leaves empty a '
+    + 'division of its own. A row here is one it folded into its parent. Fix the loader and '
+    + 'load the boundaries again.',
   sql: `SELECT ${ROW_COLUMNS}, d.gadm_uid
           ${FROM_DIVISION}
          WHERE d.gadm_uid IS NOT NULL

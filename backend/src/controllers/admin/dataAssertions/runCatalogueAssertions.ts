@@ -87,14 +87,11 @@ export interface AcceptedNumbersRead {
  * account was deleted would quietly re-report accepted debt as new.
  *
  * **A failure here is carried, not thrown**, for the same reason a failed
- * assertion is: this is the one query guaranteed to fail at least once on every
- * database, because `data_assertion_acceptances` arrives with a migration
- * applied by hand. Between this landing and somebody running
- * `db/migrations/031`, throwing would make the whole screen a stack trace at
- * exactly the moment it is opened for the first time. Every assertion reported
- * with no accepted number, beside a notice naming what is owed, is the honest
- * answer — and it is what the screen would say anyway on a database nobody has
- * answered for yet.
+ * assertion is: on a database built without `data_assertion_acceptances` this
+ * query fails while every check can still answer, and throwing would make the
+ * whole screen a stack trace. Every assertion reported with no accepted number,
+ * beside a notice naming what is missing, is the honest answer — and it is what
+ * the screen would say anyway on a database nobody has answered for yet.
  */
 export async function readAcceptedNumbers(): Promise<AcceptedNumbersRead> {
   try {

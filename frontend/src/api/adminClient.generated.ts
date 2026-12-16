@@ -2021,7 +2021,7 @@ export interface DataAssertionReport {
      */
   needsAttention: number;
   /**
-     * The sentence to show when the record of accepted numbers could not be read, so every check reports everything it finds. It says whether a migration is owed or the server log names the failure.
+     * The sentence to show when the record of accepted numbers could not be read, so every check reports everything it finds. It says whether the record is missing from the database or the server log names the failure.
      * @nullable
      */
   acceptancesUnavailable: string | null;

@@ -51,6 +51,6 @@ export const DataAssertionReport = z.strictObject({
   assertions: z.array(DataAssertion).describe('Every assertion, the clean ones included.'),
   needsAttention: z.number().int().describe('Counted by the server, so the badge and the list cannot disagree.'),
   acceptancesUnavailable: z.string().nullable()
-    .describe('The sentence to show when the record of accepted numbers could not be read, so every check reports everything it finds. It says whether a migration is owed or the server log names the failure.'),
+    .describe('The sentence to show when the record of accepted numbers could not be read, so every check reports everything it finds. It says whether the record is missing from the database or the server log names the failure.'),
 }).describe('Every assertion over the catalogue\'s rows.');
 export type DataAssertionReport = z.infer<typeof DataAssertionReport>;

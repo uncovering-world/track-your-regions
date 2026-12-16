@@ -398,9 +398,9 @@ const rungUnlikeItsSource: CatalogueAssertion = {
   meaning:
     'The map draws white blobs inside the region at the zooms that rung serves, or leaves out '
     + 'islands the region has — neither is in any data, only in the pass that made the rung. '
-    + 'Rebuild the rungs with db/migrations/037-topology-preserving-rungs.sql (#685, ADR-0036). '
-    + 'A row still here after that means whatever wrote the rung is losing shape again, rather '
-    + 'than a backlog — and a missing piece on a rung of 5 km or finer is the shape a PostGIS or '
+    + 'Every rung is made by a simplification that keeps the shape (#685, ADR-0036), so a row '
+    + 'here means whatever wrote the rung is losing shape again, rather than a backlog — and a '
+    + 'missing piece on a rung of 5 km or finer is the shape a PostGIS or '
     + 'GEOS upgrade would arrive in, since the image tag floats.',
   sql: `WITH shape AS MATERIALIZED (
           SELECT r.id, r.name, r.world_view_id,
