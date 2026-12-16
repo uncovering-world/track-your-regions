@@ -88,8 +88,8 @@ const BRIDGES: TypeVocabulary = {
 
 const SKYSCRAPERS: TypeVocabulary = {
   options: SKYSCRAPERS_TYPES,
-  what: 'A skyscraper, read from Wikidata’s classes. One type until the ones with an observation deck open to visitors are told apart.',
-  whenItChanges: 'Retyped on Wikidata. The same building either way.',
+  what: 'Whether a visitor can go up for the view. A skyscraper with an observation deck open to visitors is filed so. The World Federation of Great Towers lists it, or Wikidata or OpenStreetMap names its deck.',
+  whenItChanges: 'A source added or dropped the deck. The building is the same, and only the filter chip it answers to changes.',
 };
 
 const SQUARES: TypeVocabulary = {
@@ -197,13 +197,15 @@ export function typeVocabularyOf(value: unknown): TypeVocabulary | null {
 
 /**
  * A type's plural where an `s` alone would be wrong. "Street art" counts no
- * pieces of itself, "flight of locks" pluralises its head, and "installation
- * and land art" names two things, each counted on its own.
+ * pieces of itself, "flight of locks" and "skyscraper with an observation
+ * deck" pluralise their head, and "installation and land art" names two
+ * things, each counted on its own.
  */
 const IRREGULAR: Record<string, [string, string]> = {
   'street-art': ['piece of street art', 'pieces of street art'],
   installation: ['installation or work of land art', 'installations and works of land art'],
   'lock-flight': ['flight of locks', 'flights of locks'],
+  'observation-deck': ['skyscraper with an observation deck', 'skyscrapers with an observation deck'],
 };
 
 /** "church" → "churches", "monastery" → "monasteries", "temple" → "temples". */
