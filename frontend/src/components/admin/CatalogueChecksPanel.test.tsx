@@ -135,12 +135,12 @@ describe('CatalogueChecksPanel', () => {
     expect(screen.queryByRole('button', { name: /Accept/ })).not.toBeInTheDocument();
   });
 
-  it('says what to apply when the record of accepted numbers is missing', async () => {
-    // Every existing database passes through this state once, at the moment
-    // somebody opens the screen for the first time. The checks still answer.
-    renderPanel([assertion()], 'The record of accepted numbers is missing: apply db/migrations/031.');
+  it('says so when the record of accepted numbers is missing', async () => {
+    // A database not built from the current schema lacks the record. The
+    // checks still answer.
+    renderPanel([assertion()], 'The record of accepted numbers is missing from this database.');
 
-    expect(await screen.findByText(/apply db\/migrations\/031/)).toBeInTheDocument();
+    expect(await screen.findByText(/record of accepted numbers is missing/)).toBeInTheDocument();
     expect(screen.getByText(/An object offered to readers that no region holds/)).toBeInTheDocument();
   });
 
