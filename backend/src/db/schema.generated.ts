@@ -1551,7 +1551,6 @@ export interface RegionsRow {
   hull_geom: string | null;
   hull_params: unknown | null;
   focus_bbox: number[] | null;
-  metadata: unknown | null;
   created_at: Date | null;
   geom_3857: string | null;
   hull_geom_3857: string | null;
