@@ -235,9 +235,9 @@ cmd_create() {
     echo "$db_name" > "$ACTIVE_DB_FILE"
     update_env_db_name "$db_name"
 
-    # A database built from the canonical schema already has every structural
-    # change the migrations carry, and their backfills have no rows to repair,
-    # so it starts level rather than every file of db/migrations/ behind.
+    # A database built from db/init/ starts at the baseline, and the backfills
+    # of the migrations past it have no rows to repair, so it records that
+    # rather than standing with an empty ledger, which db:migrate refuses.
     #
     # After the switch, not before: this is the last step, and a database that
     # is created but not pointed at is a worse thing to leave behind than one

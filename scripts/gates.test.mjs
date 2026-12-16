@@ -17,7 +17,6 @@ import {
 } from './gates.mjs';
 import { packageChanges } from './gates-base.mjs';
 import { gateScripts } from './gates-run.mjs';
-import { FIRST_TARGET_MIGRATION } from './sql-gate/targets.mjs';
 import { backendSrc, repoFile } from './repo-root.mjs';
 
 /** Every tracked path, or null where there is no git (the container lane). */
@@ -157,14 +156,17 @@ describe('what a change asks for', () => {
     }
   });
 
-  it('asks the lanes that stand on a database, and no linter, for a migration', () => {
-    // No lint, typecheck or web gate reads db/; the backend unit lane reads
-    // it as text, the stack lanes build on it, and the migration-on-rows gate
-    // applies it to a database that holds rows.
-    expect(applying(['db/migrations/060-x.sql'])).toEqual([
+  it('asks the lanes that stand on a database, and the SQL gates alone of the linters, for a migration', () => {
+    // No lint, typecheck or web gate reads db/; the SQL gates read every
+    // migration on disk, since each is written against the domain files; the
+    // backend unit lane reads it as text, the stack lanes build on it, and the
+    // migration-on-rows gate applies it to a database that holds rows.
+    expect(applying(['db/migrations/326-x.sql'])).toEqual([
       'db:migrate-on-rows',
       'security:secrets',
       'lint:pointers',
+      'sql:gate',
+      'sql:owners',
       'lint:shrunk',
       'test:backend',
       'security:scan',
@@ -172,6 +174,7 @@ describe('what a change asks for', () => {
       'test:db',
       'test:api',
       'perf',
+      'sql:db',
     ]);
   });
 
@@ -489,12 +492,12 @@ describe('the map itself', () => {
 describe('the schema the SQL gates read', () => {
   const holds = (path) => classifyPaths([path]).inputs.has('sql-target');
 
-  it('is every file of db/init/ but the legacy schema, and the migrations from the first target one on', () => {
+  it('is every file of db/init/ but the legacy schema, and every migration', () => {
     expect(holds('db/init/01-schema.sql')).toBe(false);
     expect(holds('db/init/10-world-heritage.sql')).toBe(true);
     expect(holds('db/init/owners.json')).toBe(true);
-    for (const n of [1, 60, FIRST_TARGET_MIGRATION - 1]) expect(holds('db/migrations/' + String(n).padStart(3, '0') + '-x.sql')).toBe(false);
-    for (const n of [FIRST_TARGET_MIGRATION, FIRST_TARGET_MIGRATION + 1, 279, 300, 999, 1000]) expect(holds('db/migrations/' + n + '-x.sql')).toBe(true);
+    for (const n of [1, 60, 326, 999, 1000]) expect(holds('db/migrations/' + String(n).padStart(3, '0') + '-x.sql')).toBe(true);
+    for (const path of ['db/migrations/README.md', 'db/migrations/BASELINE']) expect(holds(path)).toBe(false);
   });
 
   it('asks for the SQL gates, and not for the stack lanes, when only the gates themselves change', () => {

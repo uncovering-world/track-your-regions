@@ -259,16 +259,16 @@ describe('the planner hints', () => {
 });
 
 describe('the files the gate reads', () => {
-  it('leaves the legacy schema out by name, and every migration below the first target one', () => {
+  it('leaves the legacy schema out by name, and reads every migration', () => {
     const root = scratch();
     mkdirSync(join(root, 'db', 'init'), { recursive: true });
     mkdirSync(join(root, 'db', 'migrations'), { recursive: true });
     // Fixed inputs, so the spec holds the stated scope rather than whatever the constants say.
     for (const name of ['01-schema.sql', '10-world-heritage.sql', '11-time.sql', 'owners.json']) writeFileSync(join(root, 'db', 'init', name), '');
-    for (const n of [268, 269, 270]) writeFileSync(join(root, 'db', 'migrations', n + '-x.sql'), '');
-    writeFileSync(join(root, 'db', 'migrations', 'README.md'), '');
+    for (const n of [326, 327]) writeFileSync(join(root, 'db', 'migrations', n + '-x.sql'), '');
+    for (const name of ['README.md', 'BASELINE']) writeFileSync(join(root, 'db', 'migrations', name), '');
     expect(domainFiles(root)).toEqual(['db/init/10-world-heritage.sql', 'db/init/11-time.sql']);
-    expect(targetMigrations(root)).toEqual(['db/migrations/269-x.sql', 'db/migrations/270-x.sql']);
+    expect(targetMigrations(root)).toEqual(['db/migrations/326-x.sql', 'db/migrations/327-x.sql']);
   });
 });
 
