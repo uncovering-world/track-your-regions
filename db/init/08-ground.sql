@@ -596,10 +596,6 @@ LANGUAGE sql AS $$
    WHERE e.id = a.id AND e.shape IS DISTINCT FROM a.settled
 $$;
 
--- A serial whole holds no outline and no zoom of its own (ADR-0242): the zoom its outline was drawn
--- from goes, once place_ground() and settle_place_shapes() above no longer call it.
-DROP FUNCTION IF EXISTS whole_outline_zoom(integer, geometry);
-
 -- Class (b): a whole's shape follows its parts (ADR-0218 decision 3, ADR-0255): a place that gains a
 -- part takes the shape what it now holds gives it.
 CREATE OR REPLACE FUNCTION place_shape_follows_new_parts() RETURNS trigger
