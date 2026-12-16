@@ -24,6 +24,8 @@ import { fetchWikipediaCategories } from './wikipediaCategories.js';
 import { fetchCategoryMembers } from './wikipediaCategoryMembers.js';
 import { articleLeads } from './visit/visitReading.js';
 import { readUnescoRecords } from './unescoApi.js';
+import { liveSparql } from './landmarkSyncService.js';
+import { fetchDeckParts } from './skyscrapers/decks.js';
 import { readOsmObjects } from './osm/readOsmObjects.js';
 import { qleverOsmDoor } from './osm/qleverOsm.js';
 import { overpassOsmDoor } from './osm/overpassOsm.js';
@@ -75,6 +77,17 @@ describe('Wikidata', () => {
       ({ labels, contents }) => {
         expect(labels.get(item)?.all).toContain(COLOGNE_CATHEDRAL.name);
         expect(contents.get(item)?.article).toBe(COLOGNE_CATHEDRAL.article);
+      });
+  });
+});
+
+describe('Wikidata, for a skyscraper\'s deck', () => {
+  it('the Query Service answers the decks a skyscraper has, and sky100 is part of the International Commerce Centre', async (ctx) => {
+    const ICC = 'Q317034';
+    await askLive(ctx, { service: 'query.wikidata.org', question: 'the observation-deck tree, then each building\'s parts (P527) and what is part (P361) of it, of those classes' },
+      (budget) => fetchDeckParts(liveSparql(progress(), budget), [ICC]),
+      (decks) => {
+        expect(decks.get(ICC)).toContain('Q7537147');
       });
   });
 });

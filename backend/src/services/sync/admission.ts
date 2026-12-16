@@ -186,6 +186,23 @@ export async function admittedExternalIds(sourceId: number, type?: string, tier?
 }
 
 /**
+ * The type each of `externalIds` holds within the source's kind, by the id the
+ * source knows it by; an id with no membership yet has no entry. What a type
+ * a run cannot read this time is kept from (ADR-0175 decision 6): a
+ * skyscraper's deck where the map is unread (#3075).
+ */
+export async function storedTypes(sourceId: number, externalIds: readonly string[]): Promise<Map<string, string | null>> {
+  if (!externalIds.length) return new Map();
+  const result = await pool.query<{ external_id: string; type: string | null }>(
+    `SELECT m.external_id, m.type
+     FROM ${SOURCE_MEMBERSHIPS}
+     WHERE m.source_id = $1 AND m.external_id = ANY($2::text[])`,
+    [sourceId, [...externalIds]]
+  );
+  return new Map(result.rows.map((row) => [row.external_id, row.type]));
+}
+
+/**
  * Which of `items` identify a place another source holds as admitted: a place
  * of another kind, found by its Wikidata item as the run's upsert finds it
  * (`place_identifiers`). What an entrance names that is already offered in

@@ -19,7 +19,7 @@ import { why } from '@tyr/shared/admission';
 import { notThis, type PlaceKindDeclaration } from '../places/declaredKind.js';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 
-/** The skyscraper class (Q11303), whose tree is the kind's pool and its one type. */
+/** The skyscraper class (Q11303), whose tree is the kind's pool and gives the `skyscraper` type. */
 export const SKYSCRAPER = 'Q11303';
 
 /**
@@ -67,7 +67,11 @@ const OTHER_KINDS: PlaceKindDeclaration<SkyscraperType>['others'] = {
   casino: notThis('Q133215', 'casino'),
 };
 
-/** Skyscrapers, declared: every class under the skyscraper, the bare high-rise and the Seven Sisters are the kind's, and its one type. */
+/**
+ * Skyscrapers, declared: every class under the skyscraper, the bare high-rise
+ * and the Seven Sisters are the kind's. The classes give the `skyscraper`
+ * type, and `decks.ts` the `observation-deck` type once the tiers decide.
+ */
 export const SKYSCRAPERS_DECLARATION: PlaceKindDeclaration<SkyscraperType> = {
   name: 'skyscrapers',
   what: 'a skyscraper',
