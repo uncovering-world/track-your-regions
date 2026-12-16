@@ -58,6 +58,14 @@ describe('typeVocabularyOf', () => {
     expect(typeVocabularyOf('natural')?.what).not.toMatch(/monument/);
   });
 
+  it('explains a skyscraper with a deck as one a visitor goes up, and counts the buildings, never their decks', () => {
+    expect(typeVocabularyOf('observation-deck')?.what).toMatch(/observation deck open to visitors/);
+    expect(typeVocabularyOf('observation-deck')).toBe(typeVocabularyOf('skyscraper'));
+    expect(typeNoun(10, 'observation-deck', 1)).toBe('skyscraper with an observation deck');
+    expect(typeNoun(10, 'observation-deck', 12)).toBe('skyscrapers with an observation deck');
+    expect(kindWithType(10, 'Skyscrapers', 'observation-deck')).toBe('Skyscrapers · Skyscraper with an observation deck');
+  });
+
   it('explains a mosque as a place of worship', () => {
     expect(typeVocabularyOf('mosque')?.what).toMatch(/place of worship/i);
   });
