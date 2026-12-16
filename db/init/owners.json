@@ -355,6 +355,174 @@
    "table": "experience_merge_proposals",
    "function": "lies_within_answer_mark",
    "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_border_answers",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_border_leaves",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_component_item_proposals",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_conflict_decisions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_curation_log",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_held_decisions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_kinds",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_merge_proposals",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_parts",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_point_hints",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_regions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_series_proposals",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_sync_change_fields",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_sync_changes",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_sync_logs",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_time_proposals",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_treasure_placements",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_treasures",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_view_choices",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_visit_questions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experience_visit_suggestions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "experiences",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "find_site_links",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "membership_crowding",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "record_period_questions",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "region_changes",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "source_records",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
+   "table": "treasures",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
   }
  ],
  "entry_points": [
@@ -736,6 +904,18 @@
    "writer": "db/init-db.py",
    "reader": "place_countries",
    "when": "GADM's loader, its --attributions pass (npm run db:gadm-attributions), after the base-layer world view is built: every leaf's country under GADM's point of view, replaced whole"
+  },
+  {
+   "table": "review_queue_admin_keys",
+   "writer": "controllers/experience/reviewQueueKept.ts",
+   "reader": "controllers/experience/reviewQueueKept.ts",
+   "when": "the first admin read of the review queue after a write marked it stale: replaced whole from the live union, in one snapshot"
+  },
+  {
+   "table": "review_queue_dirty",
+   "writer": "review_queue_marks_dirty",
+   "reader": "controllers/experience/reviewQueueKept.ts",
+   "when": "a transaction's first write to a table the admin's union reads; the rebuild deletes the marks its snapshot sees, and reviewQueueKept.ts puts one at every backend start (markKeptKeysStale), since a deploy can change the union without a write; the domain file puts one when applied"
   }
  ],
  "column_writers": [
