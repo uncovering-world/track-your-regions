@@ -68,6 +68,16 @@ vi.mock('./subset/componentItems.js', async (importOriginal) => ({
   // The register codes the proposed items carry: none, unless a test names them.
   registerCodesOf: vi.fn(async () => new Map()),
 }));
+/** What Villa Mairea's item states of itself, as the subset would answer (#1944); the other items state nothing. */
+const MAIREA_EVIDENCE = {
+  description: 'villa in Noormarkku, Finland', names: [['fi', 'Villa Mairea']], kinds: ['villa'],
+  partOf: ['Aalto Works'], designations: [], locatedIn: ['Pori'], references: ['9840-001'],
+};
+vi.mock('./subset/itemEvidence.js', () => ({
+  evidenceOf: vi.fn(async (items: string[]) => new Map(items.map(item => [item, item === MAIREA_ITEM ? MAIREA_EVIDENCE : {
+    description: null, names: [], kinds: [], partOf: [], designations: [], locatedIn: [], references: [],
+  }]))),
+}));
 vi.mock('./componentItemQueries.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('./componentItemQueries.js')>(),
   // The labels come from Wikidata's API, read only for the items the distance leaves.
@@ -213,6 +223,19 @@ describe('findComponentItems', () => {
       { record_id: points.mairea, wikidata_item: MAIREA_ITEM, basis: 'part_of', exact: true, answer: null },
       { record_id: points.bologa, wikidata_item: BOLOGA_ITEM, basis: 'near', exact: false, answer: null },
       { record_id: points.buciumi, wikidata_item: REFUSED_ITEM, basis: 'near', exact: false, answer: 'refused' },
+    ]);
+  });
+
+  it("keeps on each proposal what its item states of itself, which Jev's question reads (#1944)", async () => {
+    await run();
+
+    const { rows } = await pool.query<{ wikidata_item: string; evidence: unknown }>(
+      'SELECT wikidata_item, evidence FROM experience_component_item_proposals WHERE record_id = ANY($1) AND answer IS NULL ORDER BY wikidata_item',
+      [[points.mairea, points.bologa]],
+    );
+    expect(rows).toEqual([
+      { wikidata_item: MAIREA_ITEM, evidence: MAIREA_EVIDENCE },
+      { wikidata_item: BOLOGA_ITEM, evidence: { description: null, names: [], kinds: [], partOf: [], designations: [], locatedIn: [], references: [] } },
     ]);
   });
 
