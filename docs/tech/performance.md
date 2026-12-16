@@ -1619,8 +1619,24 @@ Filed, and linked here so the baseline is read with them in mind:
   (`docs/tech/experience-map-ui.md` § Shared state model); the probe's
   by-region row is what that costs on Europe today. Compression made those
   rows four times cheaper to ship and did not make them fewer, or make the
-  browser's work of parsing them smaller — #657 is about sending fewer of
-  them, and it is the one that moves the timings.
+  browser's work of parsing them smaller. #657 took out of the list's rows
+  and the locations batch what only an open card reads, which the card now
+  asks of the place's own reads. Europe on the Administrative world view
+  (region 2428) on 2026-12-16, read through the controllers with brotli at
+  quality 4:
+
+  | read | before | cards' fields out | file pages, decimals, own pins out |
+  |---|---|---|---|
+  | the list, 5 000 rows | 708.6 kB | 522.8 kB | 428.9 kB |
+  | the locations batch, 11 114 pins | 539.7 kB | 490.1 kB | 338.1 kB |
+  | the list whole, 7 944 rows | — | 810.2 kB | 661.8 kB |
+
+  The second step leaves a credit's file page out where it is the Commons
+  page of the picture, which the web derives, sends coordinates to six
+  decimals, and leaves out of an object's own pin what its row says. The
+  region holds 7 944 places a list shows, so a 5 000-row ceiling still cuts
+  it by name. Read whole, the list would put Europe's page past its byte
+  budget, so the ceiling stays where it is until the list is paged.
 
 What the lane does not measure, by design or not yet:
 
