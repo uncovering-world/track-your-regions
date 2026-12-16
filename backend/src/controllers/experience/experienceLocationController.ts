@@ -23,6 +23,7 @@ import {
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
+import { listedCreditOf, toSixDecimals } from './experienceAnswerRows.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 import { badRequest, notFound } from '../../middleware/errorHandler.js';
@@ -33,8 +34,7 @@ import type {
 import type { regionGroundsQuerySchema } from '../../types/regionGroundsSchema.js';
 
 /**
- * A pin as both location reads select it. `pg` hands over float8 as a number;
- * the claims column is an array of column names.
+ * A pin as both location reads select it. `pg` hands over float8 as a number.
  */
 interface PinRow {
   id: number;
@@ -44,17 +44,17 @@ interface PinRow {
   approximate: ExperienceLocation['approximate'];
   longitude: number;
   latitude: number;
-  curated_fields: string[];
   in_region: boolean;
   image_url: string | null;
   image_credit: ExperienceLocation['image_credit'];
-  wikipedia_url: string | null;
 }
 
 /**
  * The columns of one pin of the arm `arm`, shown for the place `e`: the pin's
  * place is `arm.pin`. `inRegion` is the SQL of where the place must be placed
- * for `in_region`, over `er.region_id`.
+ * for `in_region`, over `er.region_id`. What a pin is drawn, keyed and hovered
+ * by, which both reads send; the object's own read adds what its card's list
+ * of places reads (#657).
  */
 function pinColumnsSql(arm: PlacePinArm, inRegion: string): string {
   const pin = arm.pin;
@@ -68,9 +68,7 @@ function pinColumnsSql(arm: PlacePinArm, inRegion: string): string {
         ${pinRoughSql(pin)} AS approximate,
         ST_X(${pin}.pin) AS longitude,
         ST_Y(${pin}.pin) AS latitude,
-        ${pin}.curated_fields::text[] AS curated_fields,
         ${pinPictureSql(pin)},
-        ${pinArticleSql(pin)},
         ${placedThere} AS in_region`;
 }
 
@@ -87,20 +85,77 @@ function locationOf(row: PinRow): ExperienceLocation {
     experience_id: row.experience_id,
     name: row.name,
     external_ref: row.external_ref,
-    longitude: row.longitude,
-    latitude: row.latitude,
+    longitude: toSixDecimals(row.longitude),
+    latitude: toSixDecimals(row.latitude),
     approximate: row.approximate ?? null,
-    curated_fields: row.curated_fields,
     in_region: row.in_region,
     image_url: row.image_url,
     image_credit: row.image_credit ?? null,
-    wikipedia_url: row.wikipedia_url ?? null,
+    own_pin: ownPinOf(row),
+  };
+}
+
+/**
+ * A pin as the region's batch sends it (#657), in the key order of
+ * `locationOf`. An object's own pin repeats its row in the region's list, so
+ * it leaves out its name where that is the row's (an own pin's name is the
+ * row's or null, `pinNameSql`), and its reference and its picture with the
+ * credit where it has none. A credit's file page is left out where it is the
+ * Commons page of the picture (`listedCreditOf`).
+ */
+function regionPinOf(row: PinRow): RegionExperienceLocation {
+  const own = ownPinOf(row);
+  const pictured = row.image_url !== null || row.image_credit !== null;
+  return {
+    id: row.id,
+    experience_id: row.experience_id,
+    ...(own && row.name !== null ? {} : { name: row.name }),
+    ...(own && row.external_ref === null ? {} : { external_ref: row.external_ref }),
+    longitude: toSixDecimals(row.longitude),
+    latitude: toSixDecimals(row.latitude),
+    approximate: row.approximate ?? null,
+    in_region: row.in_region,
+    ...(own && !pictured ? {} : {
+      image_url: row.image_url,
+      image_credit: listedCreditOf(row.image_credit ?? null, row.image_url),
+    }),
+    own_pin: own,
   };
 }
 
 /** A pin is the object's own where its place is the object (#2534). */
 function ownPinOf(row: PinRow): true | undefined {
   return row.id === row.experience_id ? true : undefined;
+}
+
+/**
+ * The leaf region the pin of `arm` lies in, with its ancestors, in the world
+ * view of the region bound as `regionParam`: "Europe > France > Paris", which
+ * a card writes under a place outside the region on screen. A select-list
+ * column `region_path`, null where the place lies in no leaf of that world
+ * view.
+ */
+function pinRegionPathSql(arm: PlacePinArm, regionParam: string): string {
+  return `(
+        WITH RECURSIVE
+        leaf AS (
+          SELECT r.id, r.name, r.parent_region_id
+          FROM experience_regions er
+          JOIN regions r ON er.region_id = r.id
+          WHERE er.experience_id = ${arm.pin}.id
+            AND r.is_leaf = true
+            AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = ${regionParam})
+          LIMIT 1
+        ),
+        ancestors AS (
+          SELECT id, name, parent_region_id, 0 as depth FROM leaf
+          UNION ALL
+          SELECT r.id, r.name, r.parent_region_id, a.depth + 1
+          FROM regions r
+          JOIN ancestors a ON r.id = a.parent_region_id
+        )
+        SELECT string_agg(name, ' > ' ORDER BY depth DESC) FROM ancestors
+      ) AS region_path`;
 }
 
 /** The list's order: a component's reference, then the name, then the id. */
@@ -129,46 +184,26 @@ export async function getRegionExperienceLocations(
   // `in_region` asks of the same regions the places were read from.
   const askedRegions = includeChildren ? 'IN (SELECT id FROM descendant_regions)' : '= $1';
 
+  // What draws, keys and hovers a pin, and nothing only a card reads: its
+  // card reads the rest from the object's own read (#657).
   const query = `
       ${regionPlacesWith(includeChildren)}
       ${overPlacePins(arm => `
       SELECT
-        ${pinColumnsSql(arm, askedRegions)},
-        leaf_r.region_path
+        ${pinColumnsSql(arm, askedRegions)}
       FROM ${arm.from}
-      LEFT JOIN LATERAL (
-        WITH RECURSIVE
-        leaf AS (
-          SELECT r.id, r.name, r.parent_region_id
-          FROM experience_regions er
-          JOIN regions r ON er.region_id = r.id
-          WHERE er.experience_id = ${arm.pin}.id
-            AND r.is_leaf = true
-            AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = $1)
-          LIMIT 1
-        ),
-        ancestors AS (
-          SELECT id, name, parent_region_id, 0 as depth FROM leaf
-          UNION ALL
-          SELECT r.id, r.name, r.parent_region_id, a.depth + 1
-          FROM regions r
-          JOIN ancestors a ON r.id = a.parent_region_id
-        )
-        SELECT string_agg(name, ' > ' ORDER BY depth DESC) as region_path
-        FROM ancestors
-      ) leaf_r ON true
       WHERE ${regionPinDrawnSql(arm)}
       `)}
       ORDER BY experience_id, ${PIN_ORDER}
     `;
 
-  const result = await pool.query<PinRow & { region_path: string | null }>(query, [regionId]);
+  const result = await pool.query<PinRow>(query, [regionId]);
 
   // Keyed by the object id, which JSON carries as a string key.
   const locationsByExperience: Record<string, RegionExperienceLocation[]> = {};
   for (const row of result.rows) {
     const pins = locationsByExperience[row.experience_id] ?? [];
-    pins.push({ ...locationOf(row), region_path: row.region_path, own_pin: ownPinOf(row) });
+    pins.push(regionPinOf(row));
     locationsByExperience[row.experience_id] = pins;
   }
 
@@ -223,6 +258,9 @@ export async function getExperienceLocations(
   const pinOfPlace = (arm: PlacePinArm) => `
     SELECT
       ${pinColumnsSql(arm, inRegion)},
+      ${arm.pin}.curated_fields::text[] AS curated_fields,
+      ${pinArticleSql(arm.pin)},
+      ${regionId ? pinRegionPathSql(arm, '$2') : 'NULL::text AS region_path'},
       CASE WHEN ${pinOfPartSql(arm.pin)} THEN NULLIF(${arm.pin}.subtitle, '') END AS description,
       (SELECT item_rec.wikidata_items[1] FROM ${MEMBERSHIPS} item_rec
         WHERE item_rec.experience_id = ${arm.pin}.id AND ${componentRecordSql('item_rec')}
@@ -237,6 +275,7 @@ export async function getExperienceLocations(
     FROM ${arm.from}
     WHERE ${arm.placeId} = $1 AND ${shownTo(arm)}`;
   const result = await pool.query<PinRow & {
+    curated_fields: string[]; wikipedia_url: string | null; region_path: string | null;
     description: string | null; wikidata_item: string | null; is_part: boolean; unread: boolean; refused: boolean;
   }>(
     `${overPlacePins(pinOfPlace)}
@@ -246,7 +285,9 @@ export async function getExperienceLocations(
 
   const locations: ExperienceLocationDetail[] = result.rows.map(row => ({
     ...locationOf(row),
-    own_pin: ownPinOf(row),
+    curated_fields: row.curated_fields,
+    wikipedia_url: row.wikipedia_url ?? null,
+    region_path: row.region_path,
     description: row.description,
     wikidata_item: row.wikidata_item,
     is_part: row.is_part,

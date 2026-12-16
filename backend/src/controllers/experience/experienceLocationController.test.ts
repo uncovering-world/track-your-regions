@@ -30,7 +30,7 @@ vi.mock('./placeGrounds.js', () => ({
 import { pool } from '../../db/index.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 import type { DrawnGround, PlaceGround } from '../../api/responses/experiences.js';
-import { ExperienceLocationDetail, RegionExperienceLocation } from '../../api/responses/experiences.js';
+import { ExperienceLocationDetail, RegionExperienceLocation, RegionExperienceLocationsResponse } from '../../api/responses/experiences.js';
 import { placeShownSql } from '../../db/membership.js';
 import { pinRoughSql } from '../../db/placePins.js';
 import { tickableSql } from '../../db/visits.js';
@@ -119,8 +119,49 @@ describe('the pins a reader is shown', () => {
     const batch = makeRes();
     await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, batch as never);
     const [pin] = JSON.parse(JSON.stringify(batch.json.mock.calls[0][0])).locationsByExperience[42];
-    expect(Object.keys(pin).sort()).toEqual(Object.keys(RegionExperienceLocation.shape).sort());
+    // An own pin with no reference or picture leaves its row's keys to its row (#657).
+    const rowKeys = ['name', 'external_ref', 'image_url', 'image_credit'];
+    expect(Object.keys(pin).sort())
+      .toEqual(Object.keys(RegionExperienceLocation.shape).filter(key => !rowKeys.includes(key)).sort());
     for (const key of POINT_KEYS) expect(pin).not.toHaveProperty(key);
+  });
+
+  it("leaves on the batch's own pin only what its row in the list does not say (#657)", async () => {
+    // Seville Cathedral's own pin under the cathedral, and Lagozza di Besnate
+    // under the Pile Dwellings: an own pin names nothing its row names, a
+    // part's pin keeps every key, and a key the row cannot say stays.
+    const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Hungary%2C%20Pest.jpg';
+    const credit = (detailsUrl: string) => ({
+      author: 'A', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', detailsUrl,
+      attributionRequired: true,
+    });
+    mockedQuery.mockResolvedValue({
+      rows: [
+        pinRow({ longitude: 9.123456789012345, latitude: 47.000000449 }),
+        pinRow({ id: 7, experience_id: 7, name: null }),
+        pinRow({ id: 8, experience_id: 8, external_ref: '1363-001', image_url: PICTURE,
+          image_credit: credit('https://commons.wikimedia.org/wiki/File:Hungary%2C_Pest.jpg') }),
+        pinRow({ id: 9, experience_id: 1363, name: 'Lagozza di Besnate', image_url: PICTURE,
+          image_credit: credit('https://example.org/elsewhere') }),
+      ],
+      rowCount: 4,
+    });
+    const batch = makeRes();
+    await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, batch as never);
+    const pins = JSON.parse(JSON.stringify(batch.json.mock.calls[0][0])).locationsByExperience;
+    expect(pins[42][0]).toEqual({
+      id: 42, experience_id: 42, longitude: 9.123457, latitude: 47, approximate: null, in_region: true, own_pin: true,
+    });
+    expect(pins[7][0]).toMatchObject({ name: null });
+    expect(pins[8][0]).not.toHaveProperty('name');
+    expect(pins[8][0]).toMatchObject({ external_ref: '1363-001', image_url: PICTURE });
+    expect(pins[8][0].image_credit).not.toHaveProperty('detailsUrl');
+    expect(pins[1363][0]).toMatchObject({
+      name: 'Lagozza di Besnate', external_ref: null, image_url: PICTURE,
+      image_credit: { detailsUrl: 'https://example.org/elsewhere' },
+    });
+    expect(pins[1363][0]).not.toHaveProperty('own_pin');
+    expect(RegionExperienceLocationsResponse.safeParse(batch.json.mock.calls[0][0]).success).toBe(true);
   });
 
   it("orders a whole's pins by the list's reference, then the name, on every read", async () => {
@@ -134,10 +175,11 @@ describe('the pins a reader is shown', () => {
     }
   });
 
-  it("carries each place's claims and how roughly its source placed it (#1912), on the object read and the batch", async () => {
+  it("carries how roughly a source placed each place (#1912) on the object read and the batch, its claims on the object read alone", async () => {
     // The Longmen Grottoes, given to the whole minute, its name a curator's:
     // the map draws a ring. A claimed location would answer no ring
-    // (`pinRoughSql`), so the claim here is the name's.
+    // (`pinRoughSql`), so the claim here is the name's, which only the card's
+    // list of places says, from the object's own read (#657).
     mockedQuery.mockResolvedValue({ rows: [pinRow({ curated_fields: ['name'], approximate: 'whole-minute' })], rowCount: 1 });
     let res = makeRes();
     await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, res as never);
@@ -149,9 +191,26 @@ describe('the pins a reader is shown', () => {
       res = makeRes();
       await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, res as never);
       for (const pin of ['e', 'lf']) expect(pinRead()).toContain(`${pinRoughSql(pin)} AS approximate`);
-      expect(res.json.mock.calls[0][0].locationsByExperience[42][0]).toMatchObject({
-        curated_fields: ['name'], approximate: 'whole-minute',
-      });
+      const [pin] = res.json.mock.calls[0][0].locationsByExperience[42];
+      expect(pin).toMatchObject({ approximate: 'whole-minute' });
+      expect(pin).not.toHaveProperty('curated_fields');
+    }
+  });
+
+  it("writes a place's region path on the object read only where a region is asked about (#657)", async () => {
+    // The card of the Pile Dwellings in Switzerland writes "Europe > Italy >
+    // Lombardia" under a part outside it: the region's world view names the path.
+    await answerRoute(placeRead, { params: { id: '42' }, query: { regionId: '7' } } as never, makeRes() as never);
+    expect(pinRead()).toContain('WHERE id = $2');
+    expect(pinRead()).toMatch(/\) AS region_path/);
+    mockedQuery.mockClear();
+    await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, makeRes() as never);
+    expect(pinRead()).toContain('NULL::text AS region_path');
+    // The batch draws pins and asks no path of any of them.
+    for (const query of [{}, { includeChildren: 'false' }]) {
+      mockedQuery.mockClear();
+      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, makeRes() as never);
+      expect(pinRead()).not.toContain('region_path');
     }
   });
 

@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { commonsFilePage } from '@tyr/shared/pictures';
 import { pool } from './index.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
 import { correctPlace as writeCorrection, lockExperience } from './experienceWriter.js';
@@ -135,6 +136,17 @@ const recordInSite = async (part: number) => (await pool.query<{ id: number }>(
 )).rows[0].id;
 /** The places the traveller holds a visit to. */
 const HELD = 'SELECT experience_id FROM user_visits WHERE user_id = $1 ORDER BY experience_id';
+
+/**
+ * A pin of the region's batch with its credit's file page back where the batch
+ * left it out, as the web puts it back (`withFilePage`): the batch leaves out
+ * the Commons page of the picture beside it, and only that (#657).
+ */
+function withFilePage<P extends { image_url?: string | null; image_credit?: unknown } | undefined>(pin: P): P {
+  const credit = pin?.image_credit as Record<string, unknown> | null | undefined;
+  if (!pin || !credit || 'detailsUrl' in credit) return pin;
+  return { ...pin, image_credit: { ...credit, detailsUrl: commonsFilePage(pin.image_url) } };
+}
 
 describe('a whole is read through its parts (ADR-0100)', () => {
   it('draws the part on the map under the site, and the part alone nowhere', async () => {
@@ -420,7 +432,7 @@ describe("a part a curator's word made (#2531)", () => {
       const { locationsByExperience } = await getRegionExperienceLocations({
         params: { regionId }, query: regionLocationsQuerySchema.parse(query),
       });
-      expect(locationsByExperience[SITE]?.find(l => l.id === TOWER)).toMatchObject({
+      expect(withFilePage(locationsByExperience[SITE]?.find(l => l.id === TOWER))).toMatchObject({
         name: 'Tower of the site (parts fixture)', image_url: TOWER_PICTURE, image_credit: TOWER_CREDIT,
       });
     }
@@ -456,7 +468,7 @@ describe("a part's picture (#1946)", () => {
       const { locationsByExperience } = await getRegionExperienceLocations({
         params: { regionId }, query: regionLocationsQuerySchema.parse(query),
       });
-      reads.push(locationsByExperience[SITE]?.find(l => l.id === placeId));
+      reads.push(withFilePage(locationsByExperience[SITE]?.find(l => l.id === placeId)));
     }
     return reads.map(l => ({ image_url: l?.image_url, image_credit: l?.image_credit }));
   }
@@ -493,26 +505,30 @@ describe("a part's picture (#1946)", () => {
 describe("a part's own article (#1963)", () => {
   const PLACE_ARTICLE = 'https://en.wikipedia.org/wiki/Karnak_place_fixture';
 
-  /** The pin's article on the object's own read and on both shapes of the region batch. */
+  /** The pin's article on the object's own read, with a region asked about and without. */
   async function articlesOf(placeId: number): Promise<unknown[]> {
-    const own = await getExperienceLocations({
-      params: { id: SITE }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
-    });
-    const reads: Array<{ wikipedia_url?: string | null } | undefined> = [own.locations.find(l => l.id === placeId)];
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      const { locationsByExperience } = await getRegionExperienceLocations({
-        params: { regionId }, query: regionLocationsQuerySchema.parse(query),
+    const reads = [];
+    for (const query of [{}, { regionId }]) {
+      const own = await getExperienceLocations({
+        params: { id: SITE }, query: experienceLocationsQuerySchema.parse(query), caller: undefined,
       });
-      reads.push(locationsByExperience[SITE]?.find(l => l.id === placeId));
+      reads.push(own.locations.find(l => l.id === placeId)?.wikipedia_url);
     }
-    return reads.map(l => l?.wikipedia_url);
+    return reads;
   }
 
   it("reads a part's article off its row, and never the site's (ADR-0156)", async () => {
     // The site's own article is the whole's, and no part shows it.
     await pool.query(`UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('wikipediaUrl', 'https://en.wikipedia.org/wiki/Thebes') WHERE id = $1`, [SITE]);
     await pool.query(`UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('wikipediaUrl', $2::text) WHERE id = $1`, [KARNAK, PLACE_ARTICLE]);
-    expect(await articlesOf(KARNAK)).toEqual(Array(3).fill(PLACE_ARTICLE));
+    expect(await articlesOf(KARNAK)).toEqual(Array(2).fill(PLACE_ARTICLE));
+    // The region batch draws the pin and leaves the article to the card's own read (#657).
+    for (const query of [{}, { includeChildren: 'false' }]) {
+      const { locationsByExperience } = await getRegionExperienceLocations({
+        params: { regionId }, query: regionLocationsQuerySchema.parse(query),
+      });
+      expect(locationsByExperience[SITE]?.find(l => l.id === KARNAK)).not.toHaveProperty('wikipedia_url');
+    }
   });
 });
 

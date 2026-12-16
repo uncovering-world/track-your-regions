@@ -108,6 +108,30 @@ export function isDescriptionPage(pathname: string): boolean {
 }
 
 /**
+ * The Commons page about the file a picture URL serves through
+ * `Special:FilePath`, as Commons writes it in a credit's `detailsUrl`:
+ * `…/Special:FilePath/Hungary%2C%20Pest.jpg` is
+ * `https://commons.wikimedia.org/wiki/File:Hungary%2C_Pest.jpg`. Null for any
+ * other URL, and for a name that does not decode.
+ *
+ * The region's list and its pins leave out a credit's `detailsUrl` where it is
+ * this page, and the web puts it back from the picture beside it (#657): on
+ * every Commons picture the catalogue held on 2026-12-16, 18,128 of 18,128,
+ * the stored page was this one.
+ */
+export function commonsFilePage(pictureUrl: string | null | undefined): string | null {
+  const served = pictureUrl ? /^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)$/.exec(pictureUrl) : null;
+  if (!served) return null;
+  let name: string;
+  try {
+    name = decodeURIComponent(served[1]);
+  } catch {
+    return null;
+  }
+  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name.replaceAll(' ', '_'))}`;
+}
+
+/**
  * The field a held picture is answered together with (ADR-0039, #1034).
  *
  * A picture and its credit are one answer: publishing or declining one reaches

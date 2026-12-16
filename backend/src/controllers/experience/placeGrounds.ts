@@ -21,6 +21,7 @@ import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
+import { toSixDecimals } from './experienceAnswerRows.js';
 
 interface GroundRow {
   id: number;
@@ -108,11 +109,25 @@ function groundShapeSql(cut: number, halfPixels: number, budget: number): string
 }
 
 /**
+ * Where a place standing on its ground stands, as every read sends it: its
+ * pin and its frame to six decimals, as its pins are (#657), so the region's
+ * batch and a place's own read send one ground.
+ */
+function groundOf(row: GroundRow): PlaceGround {
+  return {
+    shape: row.shape,
+    pin: [toSixDecimals(row.pin[0]), toSixDecimals(row.pin[1])],
+    extent: [toSixDecimals(row.extent[0]), toSixDecimals(row.extent[1]), toSixDecimals(row.extent[2]), toSixDecimals(row.extent[3])],
+    shape_min_zoom: row.shape_min_zoom,
+  };
+}
+
+/**
  * The ground of each of `placeIds` that stands on one (`standsOnGroundSql`),
  * keyed by the place's id as JSON carries it, without its outline or line: a
  * region's points read sends where each stands, from which zoom it is drawn
- * and the frame a fly-to fits, and the map reads the outline or line itself
- * for the view (`groundShapesInView`, ADR-0241).
+ * and the frame a fly-to fits (`groundOf`), and the map reads the outline or
+ * line itself for the view (`groundShapesInView`, ADR-0241).
  */
 export async function groundsOf(placeIds: readonly number[]): Promise<Record<string, PlaceGround>> {
   if (placeIds.length === 0) return {};
@@ -128,7 +143,7 @@ export async function groundsOf(placeIds: readonly number[]): Promise<Record<str
   );
   const grounds: Record<string, PlaceGround> = {};
   for (const row of rows) {
-    grounds[row.id] = { shape: row.shape, pin: row.pin, extent: row.extent, shape_min_zoom: row.shape_min_zoom };
+    grounds[row.id] = groundOf(row);
   }
   return grounds;
 }
@@ -156,13 +171,7 @@ export async function drawnGroundsOf(placeIds: readonly number[]): Promise<Recor
   );
   const grounds: Record<string, DrawnGround> = {};
   for (const row of rows) {
-    grounds[row.id] = {
-      shape: row.shape,
-      pin: row.pin,
-      extent: row.extent,
-      shape_min_zoom: row.shape_min_zoom,
-      geometry: row.geometry,
-    };
+    grounds[row.id] = { ...groundOf(row), geometry: row.geometry };
   }
   return grounds;
 }

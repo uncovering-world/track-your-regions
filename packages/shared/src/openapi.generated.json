@@ -29834,9 +29834,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "external_id": {
-            "type": "string"
-          },
           "name": {
             "type": "string"
           },
@@ -29846,20 +29843,6 @@
               "string",
               "null"
             ]
-          },
-          "description": {
-            "description": "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "description_source": {
-            "$ref": "#/components/schemas/DescriptionSource"
-          },
-          "description_adapted": {
-            "type": "boolean",
-            "description": "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149)."
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -29874,20 +29857,6 @@
             "maximum": 9007199254740991,
             "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
           },
-          "leaf_region_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
-          },
           "image_url": {
             "type": [
               "string",
@@ -29897,7 +29866,7 @@
           "image_credit": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ImageCredit"
+                "$ref": "#/components/schemas/ListedImageCredit"
               },
               {
                 "type": "null"
@@ -29950,7 +29919,7 @@
           "kinds": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PlaceKind"
+              "$ref": "#/components/schemas/ListedKind"
             },
             "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
           },
@@ -30009,11 +29978,6 @@
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
           },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -30066,15 +30030,10 @@
         },
         "required": [
           "id",
-          "external_id",
           "name",
           "subtitle",
-          "description",
-          "description_source",
-          "description_adapted",
           "type",
           "kind_id",
-          "leaf_region_names",
           "image_url",
           "image_credit",
           "in_danger",
@@ -30864,7 +30823,7 @@
             "description": "The object that shows the pin."
           },
           "name": {
-            "description": "What the place is called; null for a component the list named nothing, which is labelled by its reference.",
+            "description": "What the place is called, which the pin's hover card names; null for a component the list named nothing, which is labelled by its reference.",
             "type": [
               "string",
               "null"
@@ -30878,10 +30837,12 @@
             ]
           },
           "longitude": {
-            "type": "number"
+            "type": "number",
+            "description": "To six decimals, about a decimetre on the ground."
           },
           "latitude": {
-            "type": "number"
+            "type": "number",
+            "description": "To six decimals."
           },
           "approximate": {
             "anyOf": [
@@ -30898,13 +30859,6 @@
             ],
             "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
           },
-          "curated_fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
-          },
           "in_region": {
             "type": "boolean",
             "description": "Whether the place is placed in the region the read was asked about. True where none was named."
@@ -30915,7 +30869,7 @@
             "const": true
           },
           "image_url": {
-            "description": "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
+            "description": "A part's own picture, which its pin's hover card shows: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
             "type": [
               "string",
               "null"
@@ -30932,8 +30886,22 @@
             ],
             "description": "Who took that picture, from the row the picture comes from. Null where there is no picture or no credit."
           },
+          "curated_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
+          },
           "wikipedia_url": {
             "description": "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region_path": {
+            "description": "The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.",
             "type": [
               "string",
               "null"
@@ -30974,11 +30942,12 @@
           "longitude",
           "latitude",
           "approximate",
-          "curated_fields",
           "in_region",
           "image_url",
           "image_credit",
+          "curated_fields",
           "wikipedia_url",
+          "region_path",
           "description",
           "wikidata_item",
           "is_part",
@@ -36257,6 +36226,109 @@
         "additionalProperties": false,
         "description": "A place another card names, with the regions a link to it is built from (ADR-0042)."
       },
+      "ListedImageCredit": {
+        "type": "object",
+        "properties": {
+          "author": {
+            "description": "The photographer or uploader, as plain text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "description": "The licence in the words its own name uses: \"CC BY-SA 3.0\", \"Public domain\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licenseUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detailsUrl": {
+            "description": "The file page or the site's own page for the object: where the full terms are. Absent where it is the Commons page of the picture the credit is beside, which a reader derives from that picture (`commonsFilePage`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attributionRequired": {
+            "description": "Whether the licence asks for the author to be named (Commons' `AttributionRequired`): false for public domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons did not say; the licence's name decides then.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "author",
+          "license",
+          "licenseUrl"
+        ],
+        "additionalProperties": false,
+        "description": "Who a picture is credited to, as a region's list and pins send it (#657)."
+      },
+      "ListedKind": {
+        "type": "object",
+        "properties": {
+          "kind_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "kind_name": {
+            "type": "string"
+          },
+          "kind_priority": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The kind's display order."
+          },
+          "type": {
+            "description": "The type within this kind, which is the membership's (#1253). Null where the kind has no types.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The source that brought the place into this kind."
+          },
+          "source_membership": {
+            "type": "string",
+            "enum": [
+              "present",
+              "former"
+            ],
+            "description": "Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind."
+          },
+          "fame": {
+            "description": "How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and type's places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind_id",
+          "kind_name",
+          "kind_priority",
+          "type",
+          "source_id",
+          "source_membership"
+        ],
+        "additionalProperties": false,
+        "description": "One kind a place is offered in, as a region's list carries it. None of its kinds is the primary one (ADR-0084)."
+      },
       "LoggedOut": {
         "type": "object",
         "properties": {
@@ -38415,9 +38487,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "external_id": {
-            "type": "string"
-          },
           "name": {
             "type": "string"
           },
@@ -38427,20 +38496,6 @@
               "string",
               "null"
             ]
-          },
-          "description": {
-            "description": "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "description_source": {
-            "$ref": "#/components/schemas/DescriptionSource"
-          },
-          "description_adapted": {
-            "type": "boolean",
-            "description": "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149)."
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -38455,20 +38510,6 @@
             "maximum": 9007199254740991,
             "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
           },
-          "leaf_region_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
-          },
           "image_url": {
             "type": [
               "string",
@@ -38478,7 +38519,7 @@
           "image_credit": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ImageCredit"
+                "$ref": "#/components/schemas/ListedImageCredit"
               },
               {
                 "type": "null"
@@ -38531,7 +38572,7 @@
           "kinds": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PlaceKind"
+              "$ref": "#/components/schemas/ListedKind"
             },
             "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
           },
@@ -38590,11 +38631,6 @@
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
           },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -38650,15 +38686,10 @@
         },
         "required": [
           "id",
-          "external_id",
           "name",
           "subtitle",
-          "description",
-          "description_source",
-          "description_adapted",
           "type",
           "kind_id",
-          "leaf_region_names",
           "image_url",
           "image_credit",
           "in_danger",
@@ -38993,9 +39024,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "external_id": {
-            "type": "string"
-          },
           "name": {
             "type": "string"
           },
@@ -39005,20 +39033,6 @@
               "string",
               "null"
             ]
-          },
-          "description": {
-            "description": "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "description_source": {
-            "$ref": "#/components/schemas/DescriptionSource"
-          },
-          "description_adapted": {
-            "type": "boolean",
-            "description": "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149)."
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -39033,20 +39047,6 @@
             "maximum": 9007199254740991,
             "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
           },
-          "leaf_region_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
-          },
           "image_url": {
             "type": [
               "string",
@@ -39056,7 +39056,7 @@
           "image_credit": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ImageCredit"
+                "$ref": "#/components/schemas/ListedImageCredit"
               },
               {
                 "type": "null"
@@ -39109,7 +39109,7 @@
           "kinds": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PlaceKind"
+              "$ref": "#/components/schemas/ListedKind"
             },
             "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
           },
@@ -39167,11 +39167,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
@@ -39297,15 +39292,10 @@
         },
         "required": [
           "id",
-          "external_id",
           "name",
           "subtitle",
-          "description",
-          "description_source",
-          "description_adapted",
           "type",
           "kind_id",
-          "leaf_region_names",
           "image_url",
           "image_credit",
           "in_danger",
@@ -45935,7 +45925,7 @@
             "description": "The object that shows the pin."
           },
           "name": {
-            "description": "What the place is called; null for a component the list named nothing, which is labelled by its reference.",
+            "description": "What the place is called, which the pin's hover card names; null for a component the list named nothing, which is labelled by its reference.",
             "type": [
               "string",
               "null"
@@ -45949,10 +45939,12 @@
             ]
           },
           "longitude": {
-            "type": "number"
+            "type": "number",
+            "description": "To six decimals, about a decimetre on the ground."
           },
           "latitude": {
-            "type": "number"
+            "type": "number",
+            "description": "To six decimals."
           },
           "approximate": {
             "anyOf": [
@@ -45969,13 +45961,6 @@
             ],
             "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
           },
-          "curated_fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
-          },
           "in_region": {
             "type": "boolean",
             "description": "Whether the place is placed in the region the read was asked about. True where none was named."
@@ -45986,7 +45971,7 @@
             "const": true
           },
           "image_url": {
-            "description": "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
+            "description": "A part's own picture, which its pin's hover card shows: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
             "type": [
               "string",
               "null"
@@ -45995,46 +45980,24 @@
           "image_credit": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ImageCredit"
+                "$ref": "#/components/schemas/ListedImageCredit"
               },
               {
                 "type": "null"
               }
-            ],
-            "description": "Who took that picture, from the row the picture comes from. Null where there is no picture or no credit."
-          },
-          "wikipedia_url": {
-            "description": "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "region_path": {
-            "description": "The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place outside the region on screen. Null where the place lies in no region of that world view.",
-            "type": [
-              "string",
-              "null"
             ]
           }
         },
         "required": [
           "id",
           "experience_id",
-          "name",
-          "external_ref",
           "longitude",
           "latitude",
           "approximate",
-          "curated_fields",
-          "in_region",
-          "image_url",
-          "image_credit",
-          "wikipedia_url",
-          "region_path"
+          "in_region"
         ],
         "additionalProperties": false,
-        "description": "One pin as the map and the region list read it."
+        "description": "One pin as the map and the region list read it: what draws, keys and hovers it, and nothing a card alone reads. An object's own pin leaves out its name, which is its row's in the region's list, and its reference and its picture with the credit where it has none."
       },
       "RegionExperienceLocationsResponse": {
         "type": "object",

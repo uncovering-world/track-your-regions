@@ -116,9 +116,9 @@ describe('experienceDetailOf', () => {
 
 /** The Acropolis as a region's list reads it. */
 const ACROPOLIS_ROW: ExperienceListRow = {
-  id: 14723, external_id: 'Q131013', name: 'Acropolis of Athens', subtitle: null, description: null, description_source: null, description_adapted: false, type: 'site',
-  kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null, leaf_region_names: ['Attica'],
-  image_url: null, image_credit: null, created_at: null, latitude: 37.9715, longitude: 23.7263, focus: null,
+  id: 14723, name: 'Acropolis of Athens', subtitle: null, type: 'site',
+  kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null,
+  image_url: null, image_credit: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
   source_membership: 'present', gone: false, missing_since: null, is_new: false,
 };
@@ -127,12 +127,43 @@ describe('experienceOf', () => {
   it('writes the curator-only rejection keys as absent for a reader', () => {
     const wire = JSON.parse(JSON.stringify(experienceOf(ACROPOLIS_ROW)));
     expect(wire).not.toHaveProperty('is_rejected');
-    expect(wire).not.toHaveProperty('created_at');
     // No kind offered to this caller is an empty list, never a missing key.
     expect(wire.kinds).toEqual([]);
     expect(Experience.safeParse(wire).success).toBe(true);
     // A place that is not a whole pays no bytes for a frame it has none of.
     expect(wire).not.toHaveProperty('focus');
+  });
+
+  it("leaves the card's keys to the place's own read, and each kind's source id with them (#657)", () => {
+    const wire = JSON.parse(JSON.stringify(experienceOf({
+      ...ACROPOLIS_ROW, kinds: [{ ...ACROPOLIS_IN_ARCHAEOLOGY, fame: 0.98 }],
+    })));
+    for (const key of ['external_id', 'description', 'description_source', 'description_adapted', 'leaf_region_names', 'created_at']) {
+      expect(wire).not.toHaveProperty(key);
+    }
+    expect(wire.kinds).toHaveLength(1);
+    expect(wire.kinds[0]).not.toHaveProperty('external_id');
+    expect(wire.kinds[0]).toMatchObject({ kind_id: ACROPOLIS_IN_ARCHAEOLOGY.kind_id, source_id: ACROPOLIS_IN_ARCHAEOLOGY.source_id, fame: 0.98 });
+    expect(Experience.safeParse(wire).success).toBe(true);
+  });
+
+  it("sends a credit's Commons file page only where the picture does not name it, and six decimals (#657)", () => {
+    const picture = 'http://commons.wikimedia.org/wiki/Special:FilePath/Acropolis%20of%20Athens.jpg';
+    const credit = {
+      author: 'A. Savin', license: 'FAL', licenseUrl: 'http://artlibre.org/licence/lal/en', attributionRequired: true,
+    };
+    const onCommons = JSON.parse(JSON.stringify(experienceOf({
+      ...ACROPOLIS_ROW, image_url: picture, latitude: 37.971532899999995, longitude: 23.725749600000002,
+      image_credit: { ...credit, detailsUrl: 'https://commons.wikimedia.org/wiki/File:Acropolis_of_Athens.jpg' },
+    })));
+    expect(onCommons.image_credit).toEqual(credit);
+    expect(onCommons).toMatchObject({ latitude: 37.971533, longitude: 23.72575 });
+    expect(Experience.safeParse(onCommons).success).toBe(true);
+
+    const elsewhere = experienceOf({
+      ...ACROPOLIS_ROW, image_url: picture, image_credit: { ...credit, detailsUrl: 'https://example.org/acropolis' },
+    });
+    expect(elsewhere.image_credit).toMatchObject({ detailsUrl: 'https://example.org/acropolis' });
   });
 
   it('sends a whole with no coordinate and the frame of its places (#2122)', () => {
