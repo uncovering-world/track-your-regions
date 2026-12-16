@@ -105,9 +105,10 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     lost: 'They no longer exist',
   },
   // A batch confirms only the candidates that are the same name at the same
-  // spot (#1272), save one a curator took back or one the card warns holds
-  // another part of the site (#1944, `openCandidates`); the rest is judged on
-  // the card, candidate by candidate.
+  // spot (#1272), save one a curator took back, one the card warns about
+  // (#1944: it holds another part of the site, or Wikidata places it in
+  // another site) and one that competes with another (`openCandidates`); the
+  // rest is judged on the card, candidate by candidate.
   'component-items': {
     proposes: 'name the Wikidata item each component is',
     accept: 'Confirm the exact matches with no warning — the same name at the same spot',
