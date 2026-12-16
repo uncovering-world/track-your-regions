@@ -19,7 +19,7 @@ const ROME: UnescoApiRecord = {
 
 describe("the UNESCO run's mark on a row", () => {
   it('names the dataset, the property, the day it was read and the licence', () => {
-    const mark = transformRecord(ROME, undefined, undefined, '2026-10-25')?.metadata.unesco;
+    const mark = transformRecord(ROME, undefined, undefined, '2026-10-25').metadata.unesco;
 
     expect(mark).toEqual({
       dataset: 'whc001', id: '91', readAt: '2026-10-25', licence: TEXT_CREDITS.unesco.licence,
@@ -28,13 +28,13 @@ describe("the UNESCO run's mark on a row", () => {
   });
 
   it('lists no text where the dataset gave the property no description', () => {
-    const mark = transformRecord({ ...ROME, short_description_en: undefined }, undefined, undefined, '2026-10-25')?.metadata.unesco;
+    const mark = transformRecord({ ...ROME, short_description_en: undefined }, undefined, undefined, '2026-10-25').metadata.unesco;
 
     expect(mark).toMatchObject({ text: [] });
   });
 
   it('names as facts only metadata keys the run writes, and the text apart from them', () => {
-    const written = Object.keys(transformRecord(ROME)?.metadata ?? {});
+    const written = Object.keys(transformRecord(ROME).metadata ?? {});
     const factKeys = UNESCO_FACT_FIELDS.filter(field => field.startsWith('metadata.')).map(field => field.slice('metadata.'.length));
 
     expect(written).toEqual(expect.arrayContaining(factKeys));

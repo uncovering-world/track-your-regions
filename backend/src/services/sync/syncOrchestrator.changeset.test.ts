@@ -170,9 +170,9 @@ describe('orchestrateSync changeset recording', () => {
   });
 
   it('filters a record with nothing to place, and lets missing detection run (#1814)', async () => {
-    // The Routes of Santiago de Compostela in France, as the UNESCO dataset sends it since 2026-10-20.
+    // A Wikidata item whose coordinate is Point(0 0), read from nothing (#2766).
     const config = makeConfig({
-      processItem: vi.fn().mockRejectedValue(new UnplaceableRecord('UNESCO sends this site with no point and no component')),
+      processItem: vi.fn().mockRejectedValue(new UnplaceableRecord('The source puts this record at 0°, 0°')),
     });
 
     await orchestrateSync(config, 1);

@@ -37,8 +37,9 @@ export interface ExperienceSnapshot {
   /** The type within the kind; `null` for a museum (ADR-0045, #814). */
   type: string | null;
   tags: string[] | null;
-  lon: number;
-  lat: number;
+  /** Both null on an incoming record that reports no coordinate, which moves nothing (#3068). */
+  lon: number | null;
+  lat: number | null;
   /**
    * On an incoming record: `lon`/`lat` is derived from the place's points, a
    * serial site's components, not a coordinate of its own (ADR-0095), so a move is written past the gate. A dispersed whole
@@ -585,7 +586,9 @@ export function passingMetadataKeys(
  * A part's coordinate on its own object passes as `named-object`.
  */
 function locationDiff(before: ExperienceSnapshot, incoming: ExperienceSnapshot): RawDiff | null {
-  if (before.noCoordinate) return null;
+  // A source that reports no coordinate says nothing of where the place stands (#3068).
+  if (before.noCoordinate || before.lon === null || before.lat === null
+    || incoming.lon === null || incoming.lat === null) return null;
   const moved = distanceMeters(before.lon, before.lat, incoming.lon, incoming.lat);
   if (moved < LOCATION_UNCHANGED_METERS) return null;
   return {

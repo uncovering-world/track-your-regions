@@ -213,10 +213,12 @@ export function recordItemOutcome<T>(
 
 /**
  * A record the source lists with nothing the run can place, thrown before any
- * write: the UNESCO dataset sends the Routes of Santiago de Compostela in France
- * (868) with no point and no component (#1814). It is no failure of the run. The
- * record is filtered as `no-coordinate`, still counts as seen, so its place is not
- * marked missing, and it leaves missing detection to run, which an error stops.
+ * write: a Wikidata item whose coordinate is `Point(0 0)`, read from nothing
+ * (#2766). It is no failure of the run (#1814). The record is filtered as
+ * `no-coordinate`, still counts as seen, so its place is not marked missing, and
+ * it leaves missing detection to run, which an error stops. A World Heritage
+ * site sent with no point is not one: it is still on the List, and is written
+ * as a place of shape none (#3068).
  */
 export class UnplaceableRecord extends Error {
   constructor(reason: string) {

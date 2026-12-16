@@ -137,8 +137,9 @@ export interface ExperienceUpsertParams {
    */
   typeVocabulary?: readonly string[];
   tags: string[];
-  lon: number;
-  lat: number;
+  /** The record's coordinate, both null on a record that reports none (`ProcessedExperience.lat`, #3068). */
+  lon: number | null;
+  lat: number | null;
   /**
    * The place has several points and `lon`/`lat` is only the anchor the run
    * derived from them (ADR-0095): its record's view, written to the place past
@@ -574,7 +575,8 @@ async function shortMovePasses(
   written: ExperienceUpsertParams,
   held: boolean,
 ): Promise<boolean> {
-  if (!held || written.locationIsAnchor || stored.lon == null || stored.lat == null) return false;
+  if (!held || written.locationIsAnchor || stored.lon == null || stored.lat == null
+    || written.lon === null || written.lat === null) return false;
   const moved = distanceMeters(Number(stored.lon), Number(stored.lat), written.lon, written.lat);
   if (moved < LOCATION_UNCHANGED_METERS || moved >= SHORT_MOVE_METERS) return false;
   const point = (lon: string, lat: string) => `ST_SetSRID(ST_MakePoint(${lon}::float8, ${lat}::float8), 4326)`;
@@ -1039,7 +1041,13 @@ async function writeUnderLock(
         -- from a site's points is written past the gate, since a curator can
         -- decide nothing by answering it (ADR-0095). A curator's claim still keeps it.
         -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
-        location = CASE WHEN ${shownByPartsSql('experiences')} THEN NULL
+        -- A record that reports no coordinate leaves the place where it stands, and
+        -- a place of shape none that has no part yet, a site sent with no point,
+        -- takes the first point its record reports (#3068).
+        location = CASE WHEN ${shownByPartsSql('experiences')}
+                              AND EXISTS (SELECT 1 FROM experience_parts held_part WHERE held_part.whole_id = experiences.id)
+                         THEN NULL
+                        WHEN $9::float8 IS NULL THEN experiences.location
                         WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
                         WHEN $25::boolean THEN EXCLUDED.location
                         WHEN ${HELD} AND NOT ${PASSES('location')} THEN experiences.location ELSE EXCLUDED.location END,
