@@ -190,6 +190,7 @@ const PAIRS = `(SELECT jsonb_agg(jsonb_build_object(
            'foundBy', p.found_by,
            'matchedWords', p.matched_words,
            'sharedItem', ${sharedItemSql('p', 'e', 'o')},
+           'statement', CASE WHEN p.found_by = 'statement' THEN p.found_statement END,
            'proposedAt', p.proposed_at)
          ORDER BY p.found_by = 'shared_item', p.name_similarity DESC, p.distance_m, p.id)
        FROM experience_merge_proposals p

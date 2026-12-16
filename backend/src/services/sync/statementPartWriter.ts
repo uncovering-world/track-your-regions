@@ -14,7 +14,7 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, STATEMENT_SOURCE_ID, kindRecordSql } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
-import { standingMergeOntoSql } from '../../db/placeWholes.js';
+import { ownPartSql, partsOfOneWholeSql, standingMergeOntoSql } from '../../db/placeWholes.js';
 
 /** A pair the near-places pass answered part of from Wikidata, with the statement it rests on. */
 export interface StatementPart {
@@ -30,8 +30,15 @@ export interface StatementPart {
  * wholes too deep (`part_chain_refusal()`), or a whole another place stands
  * merged into that a part makes a serial object, which is never merged
  * (ADR-0203, ADR-0218 decision 13): one of shape none, save a *same group*
- * answer's (`standingMergeOntoSql`, ADR-0218 decision 14). The drain asks it
- * before it answers a pair *part of* and this writer before it writes the
+ * answer's (`standingMergeOntoSql`, ADR-0218 decision 14). Nor are two places
+ * that the parts written so far make part and whole of each other, or parts
+ * of one whole (`ownPartSql`, `partsOfOneWholeSql`, ADR-0259 decision 4),
+ * unless the part is the whole's own already, whose statement then says the
+ * same again: a church whose item states P361 toward both a site and its
+ * old-town component is found with both in one round, while neither record
+ * stands, and is a part of the first the batch writes, never of both; the
+ * other pair is reopened, and no longer proposed. The drain asks it before
+ * it answers a pair *part of* and this writer before it writes the
  * pair's record, so a pair is never answered for a part that cannot stand. A
  * part that would make the whole one is asked by writing it
  * (`partsMakingWholes`, `writeStatementPartRecords`), since the shape follows
@@ -39,6 +46,8 @@ export interface StatementPart {
  */
 export const keptApartSql = (whole: string, part: string): string =>
   `((SELECT walk.refusal FROM part_chain_refusal(${whole}, ${part}) AS walk) IS NOT NULL
+    OR (NOT EXISTS (SELECT 1 FROM experience_parts dp WHERE dp.whole_id = ${whole} AND dp.part_id = ${part})
+        AND (${ownPartSql(whole, part)} OR ${partsOfOneWholeSql(whole, part)}))
     OR (${standingMergeOntoSql(whole)}
         AND EXISTS (SELECT 1 FROM experiences kept WHERE kept.id = ${whole} AND ${shownByPartsSql('kept')})))`;
 

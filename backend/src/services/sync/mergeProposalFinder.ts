@@ -29,6 +29,11 @@
  * place shares with one is a question instead (`shared_item`, ADR-0218
  * decision 14, #2126): Places of worship's Khajuraho Group of Monuments and
  * the World Heritage site of that name.
+ * And a Wikidata part statement toward a place that has parts proposes a
+ * pair whatever the names and the distance (`statement`, `statementPairs.ts`,
+ * ADR-0259): Hadrian's Wall, whose item states P361 toward the Frontiers of
+ * the Roman Empire's, a serial site no near rule pairs. The pass answers it
+ * *part of* only within 10 km of the whole's nearest place.
  * The second universal signal is weaker and is a proposal: two places whose
  * pins stand within the pair's reach and whose names reach a
  * trigram similarity of 0.5 on unaccented lower case — the Statue of Liberty
@@ -85,6 +90,9 @@ import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPr
 import { ownPartSql } from '../../db/placeWholes.js';
 import { PAIRING_LOCK } from '../../db/locks.js';
 import { keptApartSql, partsMakingWholes, writeStatementPartRecords, type StatementPart } from './statementPartWriter.js';
+import {
+  STATEMENT_ANSWER_REACH_M, partItemSql, statementKeySql, statementPairsSql, waitsOnStoredTwinSql, waitsOnTwinSql,
+} from './statementPairs.js';
 import { BEST } from './subset/entities.js';
 
 /** The reach every place has. */
@@ -402,32 +410,56 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
   // And the pairs one item proposes (#2126), which no name or reach finds: their whole has parts.
   await client.query(
     `CREATE TEMP TABLE found ON COMMIT DROP AS
-       SELECT c.*, NULL::text AS shared_item FROM (${candidatePairsSql('$1::int[]')}) c
-       UNION ALL ${sharedItemPairsSql('$1::int[]')}`,
+       SELECT c.*, NULL::text AS shared_item, NULL::jsonb AS found_statement FROM (${candidatePairsSql('$1::int[]')}) c
+       UNION ALL SELECT si.*, NULL::jsonb AS found_statement FROM (${sharedItemPairsSql('$1::int[]')}) si`,
     [among],
   );
+  // Then the pairs a Wikidata part statement proposes toward a place with parts
+  // (ADR-0259), at any distance: a pair the rules above found is asked as they
+  // found it, and one whose part has an open twin question below its whole
+  // waits for that answer.
+  await client.query(
+    `CREATE TEMP TABLE stated ON COMMIT DROP AS
+       SELECT sp.* FROM (${statementPairsSql('$1::int[]')}) sp
+        WHERE NOT EXISTS (SELECT 1 FROM found f WHERE f.place_a = sp.place_a AND f.place_b = sp.place_b)`,
+    [among],
+  );
+  await client.query(`INSERT INTO found SELECT s.* FROM stated s WHERE NOT ${waitsOnTwinSql('s', '$1::int[]')}`, [among]);
   // A pair a curator's answer holds (`answerMergeProposalsOneByOne`) is left for
   // that answer: a group answered *all one place* folds its places pair by
   // pair, and the pairs of a place it folded, which this pass no longer finds,
   // are still to be answered. One the answer leaves open asks nothing once a
-  // place of it is merged (`mergeProposalOpenSql`).
+  // place of it is merged (`mergeProposalOpenSql`). A statement's pair a
+  // curator took back stays while it waits on its twin, so its mark that the
+  // pass never answers it again stays with it.
   await client.query(
     `DELETE FROM experience_merge_proposals p
       WHERE p.answer IS NULL AND ${holdsOne('p')}
         AND NOT EXISTS (SELECT 1 FROM found f WHERE f.place_a = p.place_a AND f.place_b = p.place_b AND NOT f.shared_kind)
+        AND NOT (p.taken_back_at IS NOT NULL
+                 AND EXISTS (SELECT 1 FROM stated s WHERE s.place_a = p.place_a AND s.place_b = p.place_b))
         AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
     [among],
   );
+  // The pairs found, and a statement's pair a curator took back that waits on
+  // its twin, whose measures are refreshed as well, since its card shows them.
   await client.query(
     `INSERT INTO experience_merge_proposals AS p
-       (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words, shared_item)
-     SELECT f.place_a, f.place_b, f.distance_m, f.name_similarity, f.exact, f.reach_m, f.found_by, f.matched_words, f.shared_item
-       FROM found f
-      WHERE NOT f.shared_kind
+       (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, matched_words, shared_item, found_statement)
+     SELECT f.place_a, f.place_b, f.distance_m, f.name_similarity, f.exact, f.reach_m, f.found_by, f.matched_words, f.shared_item,
+            f.found_statement
+       FROM (SELECT * FROM found WHERE NOT found.shared_kind
+             UNION ALL
+             SELECT s.* FROM stated s
+              WHERE NOT EXISTS (SELECT 1 FROM found x WHERE x.place_a = s.place_a AND x.place_b = s.place_b)
+                AND EXISTS (SELECT 1 FROM experience_merge_proposals k
+                             WHERE k.place_a = s.place_a AND k.place_b = s.place_b
+                               AND k.answer IS NULL AND k.taken_back_at IS NOT NULL)) f
      ON CONFLICT (place_a, place_b) DO UPDATE
         SET distance_m = EXCLUDED.distance_m, name_similarity = EXCLUDED.name_similarity,
             exact = EXCLUDED.exact, reach_m = EXCLUDED.reach_m, found_by = EXCLUDED.found_by,
-            matched_words = EXCLUDED.matched_words, shared_item = EXCLUDED.shared_item, proposed_at = NOW()
+            matched_words = EXCLUDED.matched_words, shared_item = EXCLUDED.shared_item,
+            found_statement = EXCLUDED.found_statement, proposed_at = NOW()
       WHERE p.answer IS NULL`,
   );
 }
@@ -436,7 +468,9 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
  * The open pairs Wikidata answers, with the part it names and the statement
  * that names it (#1991, ADR-0150): one place's item states P361 "part of"
  * toward the other's, or the other's states P527 "has part" toward it, read
- * on the part's items that claim its identity (`place_identifiers`), on every
+ * on the part's items that claim its identity (`place_identifiers`), or a
+ * serial object's that its own kind records are keyed by (`partItemSql`,
+ * ADR-0259 decision 3), on every
  * item the whole carries, since a place made of parts claims none (ADR-0203)
  * and the Town Hall and Roland on the Marketplace of Bremen, once the Roland
  * is its part, still names the Town Hall by its P527, and on the local
@@ -444,25 +478,28 @@ async function writeProposals(client: PoolClient, among: readonly number[]): Pro
  * (`statementKeySql`). A pair whose statements name both places as the part
  * is asked, as is one with only P276 "location", one with none, one a curator
  * took back, one an item proposed, whose four answers are a curator's (#2126),
- * and every pair where the subset is absent. P361 is the statement recorded
- * where both state the one relation.
+ * one a statement proposed whose part stands farther than
+ * `STATEMENT_ANSWER_REACH_M` from its whole's nearest place (ADR-0259
+ * decision 2), and every pair where the subset is absent. P361 is the
+ * statement recorded where both state the one relation.
  */
 function wikidataPartsSql(scope: string): string {
   return `
   WITH items AS (
-    SELECT pi.experience_id AS place, pi.value AS item, pi.claims_identity
+    SELECT pi.experience_id AS place, pi.value AS item, ${partItemSql('pi')} AS part_item
       FROM place_identifiers pi
      WHERE pi.scheme = 'wikidata'
   ), statements AS (
     SELECT p.id, part.place AS part_id,
            jsonb_build_object('property', c.property, 'subject', c.subject, 'value', c.value_item) AS statement
       FROM experience_merge_proposals p
-      JOIN items part ON part.place IN (p.place_a, p.place_b) AND part.claims_identity
+      JOIN items part ON part.place IN (p.place_a, p.place_b) AND part.part_item
       JOIN items whole ON whole.place IN (p.place_a, p.place_b) AND whole.place <> part.place
       JOIN wikidata_claims c
         ON (c.property = 'P361' AND c.subject = part.item AND c.value_item = whole.item)
         OR (c.property = 'P527' AND c.subject = whole.item AND c.value_item = part.item)
      WHERE p.answer IS NULL AND p.taken_back_at IS NULL AND p.found_by <> 'shared_item' AND ${scope}
+       AND (p.found_by <> 'statement' OR p.distance_m <= ${STATEMENT_ANSWER_REACH_M})
        AND c.rank >= 0 AND ${BEST('c')} AND source_id_fits_scheme('wikidata-statement', ${statementKeySql('c')})
   )
   SELECT s.id, min(s.part_id) AS part_id,
@@ -473,17 +510,30 @@ function wikidataPartsSql(scope: string): string {
 }
 
 /**
- * The id a statement `c` of the subset keys its part's record by: Wikidata's
- * own, its item's letter upper case (`Q19665$ac9cc338-…`), which the record's
- * scheme holds it to (`source_id_fits_scheme`).
+ * Take back the statement pairs among `among` that wait on a twin question
+ * another batch of the round found (`waitsOnStoredTwinSql`, ADR-0259 decision
+ * 4), once every batch has written its pairs and before any is answered: a
+ * whole of more than a batch of places is paired in a batch before its
+ * part's twin may be. A pair a curator took back stays, for its mark.
  */
-const statementKeySql = (c: string) => `regexp_replace(${c}.statement_id, '^q', 'Q')`;
+async function holdForTwins(client: PoolClient, among: readonly number[]): Promise<void> {
+  await client.query(
+    `DELETE FROM experience_merge_proposals p
+      WHERE p.answer IS NULL AND p.found_by = 'statement' AND p.taken_back_at IS NULL AND ${HOLDS_ONE}
+        AND ${waitsOnStoredTwinSql('p')}
+        AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
+    [among],
+  );
+}
 
 /** A pair `p` holding one of the batch's places, `$1`. */
 const HOLDS_ONE = '(p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))';
 
 /** The whole of a pair `p` whose part is `d.part_id`. */
 const WHOLE_OF_D = '(CASE WHEN d.part_id = p.place_a THEN p.place_b ELSE p.place_a END)';
+
+/** Whether the pair `p` is a statement's pair that waits on its twin question (`waitsOnStoredTwinSql`). */
+const WAITS_ON_TWIN = `(p.found_by = 'statement' AND ${waitsOnStoredTwinSql('p')})`;
 
 /**
  * Answer "part of" every open pair Wikidata answers (`wikidataPartsSql`),
@@ -494,13 +544,15 @@ const WHOLE_OF_D = '(CASE WHEN d.part_id = p.place_a THEN p.place_b ELSE p.place
  * serial object, a place a kind finds by its item or one another place is
  * merged into (`partsMakingWholes`, ADR-0255): it waits for a curator. A pair
  * a curator is answering at that moment holds its advisory lock
- * (`answerMergeProposalsOneByOne`) and is left for the curator.
+ * (`answerMergeProposalsOneByOne`) and is left for the curator. Nor is a
+ * statement's pair whose twin question is still open, which `holdForTwins`
+ * leaves standing when a curator held its lock: it waits for that answer.
  */
 async function answerFromWikidata(client: PoolClient, among: readonly number[]): Promise<void> {
   const answerable = await client.query<{ id: number; whole_id: number; part_id: number }>(
     `SELECT p.id, ${WHOLE_OF_D} AS whole_id, d.part_id
        FROM experience_merge_proposals p JOIN (${wikidataPartsSql(HOLDS_ONE)}) d ON d.id = p.id
-      WHERE p.answer IS NULL AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')}`,
+      WHERE p.answer IS NULL AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')} AND NOT ${WAITS_ON_TWIN}`,
     [among],
   );
   const making = new Set((await partsMakingWholes(client, answerable.rows.map(row => ({ wholeId: row.whole_id, partId: row.part_id }))))
@@ -512,7 +564,7 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[]):
             answered_by_catalogue = true, answer_statement = d.statement
        FROM (${wikidataPartsSql(HOLDS_ONE)}) d
       WHERE p.id = d.id AND p.id = ANY($2::int[]) AND p.answer IS NULL
-        AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')}
+        AND NOT ${keptApartSql(WHOLE_OF_D, 'd.part_id')} AND NOT ${WAITS_ON_TWIN}
         AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))`,
     [among, ids],
   );
@@ -598,9 +650,10 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * cast by its work's names rather than the name of where it stands (#2940);
  * 10 pairs an area or a line with parts as any place, never with its own part,
  * and asks the shared item only of a serial object (ADR-0218 decision 13,
- * #2934).
+ * #2934); 11 asks a place whose item states a part statement toward a place
+ * with parts at any distance, and answers it within 10 km (ADR-0259, #3073).
  */
-export const PAIRING_RULE_VERSION = 10;
+export const PAIRING_RULE_VERSION = 11;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran
@@ -640,7 +693,10 @@ interface Round {
  * measure a pair differently. When the database's rule version differs from
  * `PAIRING_RULE_VERSION` it pairs the whole catalogue first and records the
  * version once that round has committed; a pass that stops before it is done
- * is begun again by the next drain.
+ * is begun again by the next drain. Else, when a Wikidata subset build was
+ * swapped in since the part statements were last read
+ * (`experience_pairing_rule.statements_build_id`), it pairs the places of
+ * every statement pair first (`statementRound`), and records the build alike.
  *
  * A round works in batches of `batch` places, each its own transaction under
  * the pairing key (`PAIRING_LOCK`, #2842), so a curator's answer waits for
@@ -662,8 +718,11 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
     client = await pool.connect();
     await client.query('SELECT pg_advisory_lock($1, 1)', [PAIRING_LOCK]);
     draining = true;
-    const rule = await client.query<{ rule_version: number }>('SELECT rule_version FROM experience_pairing_rule');
+    const rule = await client.query<{ rule_version: number; statements_build_id: number | null }>(
+      'SELECT rule_version, statements_build_id FROM experience_pairing_rule',
+    );
     const wholeCatalogue = rule.rows[0]?.rule_version !== PAIRING_RULE_VERSION;
+    const build = await latestSubsetBuild(client);
     const paired = new Set<number>();
     let fromWikidata = 0;
     const pair = async (round: Round) => {
@@ -672,7 +731,10 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
     };
     if (wholeCatalogue) {
       await pair(await roundOf(client, true));
-      await client.query('UPDATE experience_pairing_rule SET rule_version = $1', [PAIRING_RULE_VERSION]);
+      await client.query('UPDATE experience_pairing_rule SET rule_version = $1, statements_build_id = $2', [PAIRING_RULE_VERSION, build]);
+    } else if (build !== null && build !== rule.rows[0]?.statements_build_id) {
+      await pair(await statementRound(client));
+      await client.query('UPDATE experience_pairing_rule SET statements_build_id = $1', [build]);
     }
     for (let round = await roundOf(client, false); round.places.length > 0; round = await roundOf(client, false)) {
       await pair(round);
@@ -698,6 +760,36 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
 }
 
 /**
+ * The local Wikidata subset build the wikidata_* tables hold
+ * (`wikidata_subset_builds`), or null where none was swapped in.
+ */
+async function latestSubsetBuild(client: PoolClient): Promise<number | null> {
+  const latest = await client.query<{ build_id: number }>(
+    'SELECT build_id FROM wikidata_subset_builds ORDER BY swapped_at DESC, build_id DESC LIMIT 1',
+  );
+  return latest.rows[0]?.build_id ?? null;
+}
+
+/**
+ * The round a newly swapped-in subset build asks for (ADR-0259): a build
+ * that adds or drops a part statement marks no place, so the places of every
+ * pair a statement proposes over the whole catalogue (`statementPairsSql`),
+ * and those of every open statement pair, which a dropped statement takes
+ * back, are paired again. Clears no mark: the marked rounds that follow pair
+ * those places as their writers left them.
+ */
+async function statementRound(client: PoolClient): Promise<Round> {
+  const places = await client.query<{ id: number }>(
+    `WITH stated AS (${statementPairsSql(null)})
+     SELECT place_a AS id FROM stated UNION SELECT place_b FROM stated
+     UNION SELECT unnest(ARRAY[p.place_a, p.place_b]) FROM experience_merge_proposals p
+      WHERE p.answer IS NULL AND p.found_by = 'statement'
+     ORDER BY 1`,
+  );
+  return { places: places.rows.map(row => row.id), marks: new Map() };
+}
+
+/**
  * The next round: every place, for the whole pass, or the marked places, the
  * parts of the wholes among them and their leaves at any depth. A part is
  * paired while its whole is offered (`placeOrPartOfferedSql`, any relation),
@@ -706,6 +798,9 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
  * And a leaf holds what lies within it only while a whole above it is offered
  * (`lies_within_outer()`), so the round reaches the ponds of an Oshino Hakkai
  * a curator nests inside Fujisan when Fujisan's own standing changes (#2863).
+ * And the wholes above a marked place, whose ground a statement's pair is
+ * measured on (ADR-0259): a stretch of a wall that moves moves the distance
+ * of the site's pairs, unmarked themselves.
  * A mark a writer holds is skipped (`SKIP LOCKED`), and stays for a later round.
  */
 async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Round> {
@@ -718,7 +813,8 @@ async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Rou
     : await client.query<{ id: number }>(
       `SELECT u.id FROM unnest($1::int[]) AS u(id)
         UNION SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])
-        UNION SELECT leaf_id FROM whole_leaves WHERE whole_id = ANY($1::int[]) ORDER BY 1`,
+        UNION SELECT leaf_id FROM whole_leaves WHERE whole_id = ANY($1::int[])
+        UNION SELECT place_ancestors($1::int[]) ORDER BY 1`,
       [[...marks.keys()]],
     );
   return { places: places.rows.map(row => row.id), marks };
@@ -727,7 +823,8 @@ async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Rou
 /**
  * Pair a round's places, one step at a time over all of them, in batches of
  * `batch` places, each batch its own transaction under the pairing key taken
- * first (`PAIRING_LOCK`): their pairs; the answers Wikidata gives; the parts
+ * first (`PAIRING_LOCK`): their pairs; the statement pairs a twin another
+ * batch found holds back (`holdForTwins`); the answers Wikidata gives; the parts
  * those answers name; then what lies within what (ADR-0232 decision 6) and
  * the round's marks on them cleared. Every pair is found before any part is
  * written, as the parts would take their wholes out of pairing. Answers how
@@ -737,6 +834,7 @@ async function pairRound(client: PoolClient, round: Round, batch: number): Promi
   let fromWikidata = 0;
   const steps: ((places: number[]) => Promise<unknown>)[] = [
     places => writeProposals(client, places),
+    places => holdForTwins(client, places),
     places => answerFromWikidata(client, places),
     async places => { fromWikidata += await writeCatalogueParts(client, places); },
     async places => {

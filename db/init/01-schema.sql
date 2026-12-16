@@ -4290,10 +4290,17 @@ COMMENT ON TABLE experience_merge_proposals IS 'Two places near each other with 
 ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_by VARCHAR(16) NOT NULL DEFAULT 'similar';
 ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_found_by_check;
 ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_check
-    CHECK (found_by IN ('similar', 'words', 'outline', 'within', 'shared_item'));
-COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652, #2125): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley"; outline, the two places'' own outlines hold each other (the Roman Forum and the Historic Centre of Rome''s component drawn with one polygon); within, a curator''s answer that a place does not lie within another (refresh_lies_within), always answered two; shared_item, a kind''s place with no part whose admitted kind record carries an item a place made of parts holds (ADR-0218 decision 14, #2126), as Places of worship''s Khajuraho Group of Monuments and the World Heritage site of that name hold Q167298, asked whatever the names and the distance.';
+    CHECK (found_by IN ('similar', 'words', 'outline', 'within', 'shared_item', 'statement'));
+COMMENT ON COLUMN experience_merge_proposals.found_by IS 'Which rule found the pair (#1652, #2125): similar, the names reach a trigram similarity of 0.5; words, every significant word of one name stands in the other''s, as Geghard does in "Monastery of Geghard and the Upper Azat Valley"; outline, the two places'' own outlines hold each other (the Roman Forum and the Historic Centre of Rome''s component drawn with one polygon); within, a curator''s answer that a place does not lie within another (refresh_lies_within), always answered two; shared_item, a kind''s place with no part whose admitted kind record carries an item a place made of parts holds (ADR-0218 decision 14, #2126), as Places of worship''s Khajuraho Group of Monuments and the World Heritage site of that name hold Q167298, asked whatever the names and the distance; statement, a Wikidata part statement from one place''s item toward an item of a place that has parts (ADR-0259, #3073), as Hadrian''s Wall''s P361 toward the Frontiers of the Roman Empire, found whatever the names and the distance and kept in found_statement.';
+-- The statement a pair found by a Wikidata part statement was found by (ADR-0259, #3073).
+ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS found_statement JSONB;
+COMMENT ON COLUMN experience_merge_proposals.found_statement IS 'For a pair found by a Wikidata part statement (found_by = statement, ADR-0259): {property, subject, value, partId}, P361 "part of" stated by the part''s item toward the whole''s or P527 "has part" stated by the whole''s toward the part''s, and which of the two places it names the part, so the card says the statement without reading the workbench (ADR-0124). Kept where a curator''s no to lying within takes the pair over (found_by = within), so taking that no back gives the pair its statement again; null on every other pair.';
+ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_found_statement_check;
+ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_statement_check
+    CHECK ((found_by <> 'statement' OR found_statement IS NOT NULL)
+           AND (found_statement IS NULL OR (found_statement->>'partId')::int IN (place_a, place_b)));
 COMMENT ON COLUMN experience_merge_proposals.exact IS 'The two places carry one and the same folded name within fifty metres: the pairs a batch confirms.';
-COMMENT ON COLUMN experience_merge_proposals.reach_m IS 'The distance the pair was found under: 300 m, or the radius of a World Heritage property''s area up to 3 km.';
+COMMENT ON COLUMN experience_merge_proposals.reach_m IS 'The distance the pair was found under: 300 m, or the radius of a World Heritage property''s area up to 3 km; for a pair a Wikidata part statement found, the distance within which the pass answers it (10 km, ADR-0259).';
 COMMENT ON COLUMN experience_merge_proposals.part_id IS 'Which of the two is the part, when the answer is part_of. The answer stands on a record in the whole, which makes the part (parts_follow_records): the pass''s answer from Wikidata on the statement''s record, a curator''s on a record of the Curators source (#2125).';
 -- A pair the pass answered part of from Wikidata, the statement it rests on,
 -- and a curator's take-back (#1991, ADR-0150).
@@ -4331,6 +4338,8 @@ CREATE TABLE IF NOT EXISTS experience_pairing_rule (
 );
 INSERT INTO experience_pairing_rule (only_row, rule_version) VALUES (TRUE, 0) ON CONFLICT (only_row) DO NOTHING;
 COMMENT ON TABLE experience_pairing_rule IS 'The version of the near-places pairing rule the stored proposals were found under (#1950): when the backend''s rule (PAIRING_RULE_VERSION) differs, the next drain pairs the whole catalogue and records the new version. 0 is none yet, so every database gets the current rule''s pairs once.';
+ALTER TABLE experience_pairing_rule ADD COLUMN IF NOT EXISTS statements_build_id INTEGER;
+COMMENT ON COLUMN experience_pairing_rule.statements_build_id IS 'The Wikidata subset build (wikidata_subset_builds.build_id) whose part statements the pairing last read (#3073, ADR-0259): when a newer build is swapped in, the next drain pairs the places of every statement pair again (statementRound) and records it. Null is none read yet. No foreign key: the subset is a workbench table rebuilt from its dump.';
 
 -- Class (b): the near-places marks a trigger keeps, through mark_pairing_due():
 -- the places given and the casts of each, since a cast is compared by its
@@ -6722,7 +6731,7 @@ BEGIN
     ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_with_part_id_place_a_place_b_check CHECK (((with_part_id IS NULL) OR ((with_part_id <> place_a) AND (with_part_id <> place_b))));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_merge_proposals_found_by_shared_item_check' AND conrelid = 'experience_merge_proposals'::regclass) THEN
-    ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_shared_item_check CHECK ((((found_by)::text = 'shared_item'::text) = (shared_item IS NOT NULL)));
+    ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_shared_item_check CHECK ((((found_by)::text <> 'shared_item'::text) OR (shared_item IS NOT NULL)));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_visitor_finds_source_id_fkey' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_visitor_finds_source_id_fkey FOREIGN KEY (visitor_finds_source_id) REFERENCES experience_sources(id);

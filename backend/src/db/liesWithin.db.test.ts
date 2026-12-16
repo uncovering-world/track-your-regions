@@ -265,6 +265,42 @@ describe('what lies within what', () => {
     expect((await pairs()).filter(pair => pair.endsWith(`:${PERGAMON}:point`))).toEqual([]);
   });
 
+  // A pair a Wikidata part statement proposed (ADR-0259) and one an item both places hold proposed (#2126),
+  // each answered two places by a curator: the no to lying within takes the pair over and keeps what found it.
+  it.each([
+    { foundBy: 'statement', column: 'found_statement',
+      value: { property: 'P361', subject: 'Q9260110', value: 'Q9260100', partId: SAINT_BASIL } },
+    { foundBy: 'shared_item', column: 'shared_item', value: 'Q9260100' },
+  ])('keeps what found a $foundBy pair under a no to lying within, and gives it back with the pair', async ({ foundBy, column, value }) => {
+    await place(RED_SQUARE, 'Red Square (Moscow)', 'Squares & streets', { boundary: box(37.6208, 55.7539, 0.003), type: 'square' });
+    await place(SAINT_BASIL, "Saint Basil's Cathedral", 'Places of worship', { location: point(37.6231, 55.7525) });
+    await pool.query(
+      `INSERT INTO experience_merge_proposals
+         (place_a, place_b, distance_m, name_similarity, exact, reach_m, found_by, ${column}, answer, answered_by, answered_at)
+       VALUES ($1, $2, 120, 0.1, false, 10000, $3, $4, 'two', $5, NOW())`,
+      [RED_SQUARE, SAINT_BASIL, foundBy, value, curatorId],
+    );
+    await refresh(null);
+    expect(await pairs()).toContain(`${SAINT_BASIL}:${RED_SQUARE}:point`);
+
+    const refused = await refuseLiesWithinAnswer({
+      params: { id: SAINT_BASIL, outerId: RED_SQUARE }, caller: { id: curatorId, role: 'admin' } as Express.User,
+    });
+    const row = async () => (await pool.query<{ found_by: string; answer: string; kept: unknown }>(
+      `SELECT found_by, answer, ${column} AS kept FROM experience_merge_proposals WHERE id = $1`, [refused.proposalId],
+    )).rows[0];
+    expect(await row()).toEqual({ found_by: 'within', answer: 'two', kept: value });
+
+    await inTransaction(async back => {
+      const locked = (await lockTwoExperiences(back, SAINT_BASIL, RED_SQUARE))!;
+      expect(await takeBackMergeProposal(
+        back, { a: locked.get(RED_SQUARE)!.lock, b: locked.get(SAINT_BASIL)!.lock }, refused.proposalId,
+        { answer: 'two', foundBy: 'within' },
+      )).toMatchObject({ answer: 'two', foundBy: 'within' });
+    });
+    expect(await row()).toEqual({ found_by: foundBy, answer: 'two', kept: value });
+  });
+
   it("lets a pair two places by their names alone stand, and keeps out one a curator said is not within (St Basil's)", async () => {
     await place(RED_SQUARE, 'Red Square (Moscow)', 'Squares & streets', { boundary: box(37.6208, 55.7539, 0.003), type: 'square' });
     await place(SAINT_BASIL, "Saint Basil's Cathedral", 'Places of worship', { location: point(37.6231, 55.7525) });

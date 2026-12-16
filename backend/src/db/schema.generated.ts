@@ -467,6 +467,7 @@ export interface ExperienceMergeProposalsRow {
   answered_at: Date | null;
   merge_id: number | null;
   found_by: string;
+  found_statement: unknown | null;
   answered_by_catalogue: boolean;
   answer_statement: unknown | null;
   taken_back_at: Date | null;
@@ -513,6 +514,7 @@ export interface ExperiencePairingDueRow {
 export interface ExperiencePairingRuleRow {
   only_row: boolean;
   rule_version: number;
+  statements_build_id: number | null;
 }
 
 /** The table `experience_parts`. */
@@ -2642,7 +2644,7 @@ export const CHECK_VALUES = {
   },
   experience_merge_proposals: {
     answer: ["one", "two", "part_of", "one_with_part"],
-    found_by: ["similar", "words", "outline", "within", "shared_item"],
+    found_by: ["similar", "words", "outline", "within", "shared_item", "statement"],
   },
   experience_merge_suggestions: {
     judgement: ["one", "two", "part_of"],

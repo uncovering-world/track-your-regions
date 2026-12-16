@@ -37,6 +37,13 @@ export const MergeGroupPlace = z.strictObject({
 }).describe('One place of the group, every one alike (#2829).');
 export type MergeGroupPlace = z.infer<typeof MergeGroupPlace>;
 
+const PartStatement = z.strictObject({
+  property: z.enum(['P361', 'P527']).describe('"part of", stated by the part\'s item, or "has part", stated by the whole\'s.'),
+  subject: z.string().describe('The item that states it.'),
+  value: z.string().describe('The item it names.'),
+  partId: z.number().int().describe('Which of the two places the statement names the part.'),
+}).describe('The Wikidata statement a pair was found by (#3073).');
+
 export const MergeGroupPair = z.strictObject({
   proposalId: z.number().int().describe('What an answer names.'),
   placeA: z.number().int().describe('One place of the pair, the lower id.'),
@@ -44,14 +51,17 @@ export const MergeGroupPair = z.strictObject({
   distanceM: z.number().int().describe("Between the two places' nearest offered points, in metres."),
   nameSimilarity: z.number().describe('The best trigram similarity between any two of their folded names, 0 to 1.'),
   exact: z.boolean().describe('One and the same folded name within fifty metres: what a batch accept makes one place.'),
-  reachM: z.number().int().describe('The distance the pass found the pair under: 300 m, or a property\'s area radius up to 3 km.'),
-  foundBy: z.enum(['similar', 'words', 'outline', 'shared_item']).describe(
-    'Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).',
+  reachM: z.number().int().describe(
+    'The distance the pass found the pair under: 300 m, or a property\'s area radius up to 3 km; for a pair a statement found, the 10 km within which the pass answers it (ADR-0259).',
+  ),
+  foundBy: z.enum(['similar', 'words', 'outline', 'shared_item', 'statement']).describe(
+    'Which rule found the pair: names alike (#1652), one outline (#2125), one item a place made of parts holds (#2126), or a Wikidata part statement toward a place with parts (ADR-0259).',
   ),
   matchedWords: z.array(z.string()).nullable().describe(
     'For a pair the words rule found: the words it stood on, folded as the rule reads them (#2194). Null otherwise.',
   ),
   sharedItem: SharedItem.nullable().describe("For a pair one item proposes: what the card reads of it, the card's place its kind's place; null otherwise."),
+  statement: PartStatement.nullable().describe('For a pair a Wikidata part statement found (ADR-0259): the statement; null otherwise.'),
   proposedAt: timestamp,
 }).describe('An open pair: two places proposed as one place (#1249, ADR-0046 decision 2).');
 export type MergeGroupPair = z.infer<typeof MergeGroupPair>;
