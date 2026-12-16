@@ -89,6 +89,8 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   record_listings: 'serving',
   record_rule_reads: 'serving',
   region_changes: 'serving',
+  review_queue_admin_keys: 'serving',
+  review_queue_dirty: 'serving',
   separated_visit_questions: 'serving',
   experience_parts: 'serving',
   experience_planned_kind_answers: 'serving',

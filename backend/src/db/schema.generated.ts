@@ -1585,6 +1585,24 @@ export interface RegionsRow {
   until_year: number | null;
 }
 
+/** The table `review_queue_admin_keys`. */
+export interface ReviewQueueAdminKeysRow {
+  kind: string;
+  rank: number;
+  id: number;
+  name: string | null;
+  source_ids: number[] | null;
+  run_id: number | null;
+  asked_at: Date | null;
+  subs: string[] | null;
+}
+
+/** The table `review_queue_dirty`. */
+export interface ReviewQueueDirtyRow {
+  id: string;
+  marked_at: Date;
+}
+
 /** The table `schema_migrations`. */
 export interface SchemaMigrationsRow {
   filename: string;
@@ -2087,6 +2105,8 @@ export const RELATION_SCHEMAS = {
   region_render_geom: "public",
   region_subdivision_groups: "public",
   regions: "public",
+  review_queue_admin_keys: "public",
+  review_queue_dirty: "public",
   schema_migrations: "public",
   separated_visit_questions: "public",
   settlement_names: "public",
