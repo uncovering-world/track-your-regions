@@ -102,14 +102,31 @@ function regionWords(item: ReviewQueueItem): string {
   return narrowestFirst.slice(0, Math.min(2, Math.max(1, narrowestFirst.length - 1))).join(', ');
 }
 
-/** How the pass found the group, in one sentence. */
-function foundWords(pairs: readonly GroupPair[]): string {
+/** How the pass found the group's near pairs, in one sentence. */
+function nearWords(pairs: readonly GroupPair[]): string {
   const named = pairs.filter(pair => pair.foundBy !== 'outline');
   if (named.length === 0) return 'Found by an outline they share.';
   const reach = distanceLabel(Math.max(...named.map(pair => pair.reachM)));
   return named.length < pairs.length
     ? `Found by names alike within ${reach}, and by an outline they share.`
     : `Found by names alike within ${reach}.`;
+}
+
+/**
+ * A pair a Wikidata part statement found, whatever the distance (ADR-0259):
+ * "Wikidata says Antonine Wall is part of Frontiers of the Roman Empire, 125 km
+ * from its nearest place."
+ */
+function statementWords(pair: GroupPair, statement: NonNullable<GroupPair['statement']>, nameOf: (id: number) => string): string {
+  const whole = pair.placeA === statement.partId ? pair.placeB : pair.placeA;
+  return `Wikidata says ${nameOf(statement.partId)} is part of ${nameOf(whole)}, ${distanceLabel(pair.distanceM)} from its nearest place.`;
+}
+
+/** How the pass found the group: its near pairs in one sentence, and each statement's pair in one of its own. */
+function foundWords(pairs: readonly GroupPair[], nameOf: (id: number) => string): string {
+  const near = pairs.filter(pair => !pair.statement);
+  const stated = pairs.flatMap(pair => pair.statement ? [statementWords(pair, pair.statement, nameOf)] : []);
+  return [near.length > 0 ? nearWords(near) : null, ...stated].filter(Boolean).join(' ');
 }
 
 /** What Jev makes of a pair, naming the other place. */
@@ -244,7 +261,7 @@ function GroupCard({ item, group, onDone, onSkip }: {
     });
   };
 
-  const found = [foundWords(pairs), jevWords(readings, nameOf)].filter(Boolean).join(' ');
+  const found = [foundWords(pairs, nameOf), jevWords(readings, nameOf)].filter(Boolean).join(' ');
   return (
     <Card variant="outlined">
       <CardContent>

@@ -42,7 +42,7 @@ const KHAJURAHO_PARTS = [
 
 const pair = (proposalId: number, otherId: number, otherName: string, shared: Omit<Shared, 'wholeId' | 'wholeName'>): Pair => ({
   proposalId, placeA: otherId, placeB: otherId, distanceM: 0, nameSimilarity: 1, exact: false, reachM: 0,
-  foundBy: 'shared_item', matchedWords: null, proposedAt: '2026-12-09T08:00:00Z',
+  foundBy: 'shared_item', matchedWords: null, statement: null, proposedAt: '2026-12-09T08:00:00Z',
   sharedItem: { ...shared, wholeId: otherId, wholeName: otherName },
 });
 
