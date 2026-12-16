@@ -2654,6 +2654,13 @@ INSERT INTO experience_kinds (id, name, display_priority) VALUES
 ON CONFLICT (name) DO NOTHING;
 SELECT setval('experience_kinds_id_seq', GREATEST((SELECT MAX(id) FROM experience_kinds), 1));
 
+-- The tenth kind: a skyscraper a traveller looks at from the street or goes up
+-- for the view (#1857, ADR-0131), filled from the same gather.
+INSERT INTO experience_kinds (id, name, display_priority) VALUES
+    (10, 'Skyscrapers', 10)
+ON CONFLICT (name) DO NOTHING;
+SELECT setval('experience_kinds_id_seq', GREATEST((SELECT MAX(id) FROM experience_kinds), 1));
+
 -- =============================================================================
 -- Sources (ADR-0045 decision 3)
 -- =============================================================================
@@ -3485,6 +3492,24 @@ VALUES (
     false,
     NULL,
     'wikidata-statement'
+)
+ON CONFLICT (name) DO NOTHING;
+SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
+
+-- Skyscrapers' one source: Wikidata, read in the same pass (#1857). It admits
+-- by the shared levels of the place kinds' frame (ADR-0175), in code
+-- (`skyscrapers/kind.ts`). Gated on arrival (ADR-0025).
+INSERT INTO experience_sources (id, name, description, api_endpoint, api_config, display_priority, requires_curation, kind_id, id_scheme)
+VALUES (
+    13,
+    'Skyscrapers',
+    'Skyscrapers a traveller looks at from the street or goes up for the view, worldwide, sourced from Wikidata',
+    'https://query.wikidata.org/sparql',
+    '{}'::jsonb,
+    13,
+    true,
+    (SELECT id FROM experience_kinds WHERE name = 'Skyscrapers'),
+    'wikidata'
 )
 ON CONFLICT (name) DO NOTHING;
 SELECT setval('experience_sources_id_seq', GREATEST((SELECT MAX(id) FROM experience_sources), 1));
@@ -6058,10 +6083,11 @@ COMMENT ON COLUMN experience_kinds.crowding_radius_km IS 'The radius crowding_li
 ALTER TABLE experience_kinds ADD COLUMN IF NOT EXISTS crowding_exempt_types TEXT[] NOT NULL DEFAULT '{}';
 COMMENT ON COLUMN experience_kinds.crowding_exempt_types IS 'The types of the kind a crowded city never hides and that take none of the ten: a type the kind admits for the works it holds, which its own article''s fame does not measure (ADR-0179). Archaeology''s museums, admitted works-first (ADR-0058), half of them holding no find the catalogue shows yet. Empty: every type is counted.';
 
--- The six kinds #2177 measured, and Archaeology's sites (ADR-0179). Art
--- Museums and World Heritage Sites are measured before they take the rule.
+-- The six kinds #2177 measured, Skyscrapers, which takes the frame's shared
+-- levels (#1857), and Archaeology's sites (ADR-0179). Art Museums and World
+-- Heritage Sites are measured before they take the rule.
 UPDATE experience_kinds SET crowding_limit = 10, crowding_radius_km = 10
- WHERE id IN (3, 4, 6, 7, 8, 9) AND crowding_limit IS NULL;
+ WHERE id IN (3, 4, 6, 7, 8, 9, 10) AND crowding_limit IS NULL;
 UPDATE experience_kinds SET crowding_limit = 10, crowding_radius_km = 10
  WHERE id = 5 AND crowding_limit IS NULL;
 -- Apart from the limit, so a kind already given one still exempts its museums.
