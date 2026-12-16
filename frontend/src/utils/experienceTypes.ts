@@ -27,6 +27,7 @@ import {
   PLACES_OF_WORSHIP_TYPES,
   PUBLIC_ART_TYPES,
   SQUARES_TYPES,
+  SKYSCRAPERS_TYPES,
   TOWERS_TYPES,
   WORLD_HERITAGE_TYPES,
   type PlaceTypeEntry,
@@ -85,6 +86,12 @@ const BRIDGES: TypeVocabulary = {
   whenItChanges: 'Retyped on Wikidata. The same work either way; the filter chip it answers to changes.',
 };
 
+const SKYSCRAPERS: TypeVocabulary = {
+  options: SKYSCRAPERS_TYPES,
+  what: 'A skyscraper, read from Wikidata’s classes. One type until the ones with an observation deck open to visitors are told apart.',
+  whenItChanges: 'Retyped on Wikidata. The same building either way.',
+};
+
 const SQUARES: TypeVocabulary = {
   options: SQUARES_TYPES,
   what: 'What a visitor walks, read from Wikidata’s classes: a stairway before a square, so the Spanish Steps are a stairway, and a promenade before a street.',
@@ -92,13 +99,12 @@ const SQUARES: TypeVocabulary = {
 };
 
 /**
- * The kinds' vocabularies, by the id each kind's source row is seeded with in
- * `db/init/01-schema.sql` (1 World Heritage, 2 Art Museums, 3 Public art,
- * 4 Places of worship, 5 Archaeology, 6 Monuments & memorials, 7 Towers,
- * 8 Bridges & engineering marvels, 9 Squares & streets). Until the kind
- * table of ADR-0045 §4 lands, a kind is its source row and the id is what
- * every read carries — a name is renamed (#815). A kind absent here has no types; Art
- * Museums is absent on purpose.
+ * The kinds' vocabularies, by the kind's row id as `experience_kinds` seeds
+ * them in `db/init/01-schema.sql` (1 World Heritage, 2 Art Museums, 3 Public
+ * art, 4 Places of worship, 5 Archaeology, 6 Monuments & memorials, 7 Towers,
+ * 8 Bridges & engineering marvels, 9 Squares & streets, 10 Skyscrapers), the
+ * `kind_id` a row carries off its membership (#819) — a name is renamed
+ * (#815). A kind absent here has no types; Art Museums is absent on purpose.
  */
 const VOCABULARY_BY_KIND: Record<number, TypeVocabulary> = {
   1: WORLD_HERITAGE,
@@ -109,6 +115,7 @@ const VOCABULARY_BY_KIND: Record<number, TypeVocabulary> = {
   7: TOWERS,
   8: BRIDGES,
   9: SQUARES,
+  10: SKYSCRAPERS,
 };
 
 /** The types a curator may set on an object of this kind — none for an art museum. */
@@ -245,6 +252,7 @@ const KIND_NOUNS: Readonly<Record<number, string>> = {
   7: 'a tower',
   8: 'a bridge or engineering marvel',
   9: 'a square or street',
+  10: 'a skyscraper',
 };
 
 /** What one place of the kind is called, with its article ("a tower"); null for a kind with no noun. */

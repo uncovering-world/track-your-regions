@@ -74,6 +74,12 @@ const BRIDGES: KindColorSet = { primary: '#4D7C0F', bg: '#ECFCCB', text: '#3F621
  * size; a darker fuchsia, #A21CAF, read as worship's.
  */
 const SQUARES: KindColorSet = { primary: '#C026D3', bg: '#FAE8FF', text: '#86198F' };
+/**
+ * Skyscrapers: a glass cyan. A skyscraper shares a skyline with the towers'
+ * red, the art museums' blue and the public art's teal, so its hue sits between
+ * the blue and the teal, lighter than either.
+ */
+const SKYSCRAPERS: KindColorSet = { primary: '#0891B2', bg: '#CFFAFE', text: '#0E7490' };
 /** A kind with no palette of its own, and a World Heritage row with no type. */
 const UNKNOWN: KindColorSet = { primary: '#6366F1', bg: '#E0E7FF', text: '#4F46E5' };
 
@@ -94,7 +100,8 @@ export const TYPE_COLORS: Record<string, KindColorSet> = {
  * The kinds with a colour of their own, by the id `experience_kinds` is
  * seeded with in `db/init/01-schema.sql` (1 World Heritage Sites, 2 Art
  * Museums, 3 Public art, 4 Places of worship, 5 Archaeology, 6 Monuments &
- * memorials, 7 Towers, 8 Bridges & engineering marvels, 9 Squares & streets)
+ * memorials, 7 Towers, 8 Bridges & engineering marvels, 9 Squares & streets,
+ * 10 Skyscrapers)
  * — the id a list row carries as `kind_id`, off its membership (#819). World
  * Heritage's is the purple of its cultural sites, which is what the kind reads
  * as where no type refines it — a count chip, a row whose type is not stored.
@@ -109,6 +116,7 @@ const KIND_COLORS: Record<number, KindColorSet> = {
   7: TOWERS,
   8: BRIDGES,
   9: SQUARES,
+  10: SKYSCRAPERS,
 };
 
 /**
