@@ -2,7 +2,8 @@
  * WorldView Importer
  *
  * Creates a WorldView + region hierarchy from an import JSON tree.
- * Uses relational tables (region_import_state, region_map_images) instead of JSONB metadata.
+ * Each region's import state is written to region_import_state and its map candidates to
+ * region_map_images.
  */
 
 import type { PoolClient } from 'pg';

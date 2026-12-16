@@ -332,8 +332,6 @@ CREATE TABLE IF NOT EXISTS regions (
     -- Pre-computed bounding box for fitBounds() [west, south, east, north]
     -- West > east indicates antimeridian crossing (GeoJSON standard)
     focus_bbox double precision[4],
-    -- Source-specific metadata (Wikivoyage URLs, match status, suggestions, etc.)
-    metadata JSONB,
     -- Timestamps
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -5575,7 +5573,7 @@ COMMENT ON COLUMN region_import_state.geo_available IS 'Whether a Wikidata geosh
 COMMENT ON COLUMN region_import_state.hierarchy_reviewed IS 'True once an admin has run AI Review Children on this region';
 COMMENT ON COLUMN region_import_state.hierarchy_warnings IS 'AI-flagged issues with the current child set (empty/NULL = none)';
 
--- Match suggestions (1:N per region, replaces metadata.suggestions + rejectedDivisionIds)
+-- Match suggestions (1:N per region)
 CREATE TABLE IF NOT EXISTS region_match_suggestions (
     id SERIAL PRIMARY KEY,
     region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
@@ -5601,7 +5599,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_region_match_suggestions_active_unique
 COMMENT ON TABLE region_match_suggestions IS 'GADM division match suggestions for imported regions (1:N per region)';
 COMMENT ON COLUMN region_match_suggestions.rejected IS 'True if admin rejected this suggestion (prevents re-suggestion)';
 
--- Map image candidates (1:N per region, replaces metadata.mapImageCandidates)
+-- Map image candidates (1:N per region)
 CREATE TABLE IF NOT EXISTS workbench.region_map_images (
     id SERIAL PRIMARY KEY,
     region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
