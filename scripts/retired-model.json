@@ -695,12 +695,6 @@
   ],
   "allow": [
     {
-      "entry": "point-existence",
-      "path": "db/init/01-schema.sql",
-      "text": "column_name = 'existence'",
-      "why": "the guard that refuses to re-apply the schema file to a database migration 268 has not reached, which still carries a place's existence column"
-    },
-    {
       "entry": "admission-reason-text",
       "path": "db/init/01-schema.sql",
       "why": "the check that keeps every kind's fact off a place's metadata names the keys runs once wrote there, admissionNote among them, so none comes back"

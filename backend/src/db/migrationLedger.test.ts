@@ -8,7 +8,8 @@ import { repoFile } from '../testSupport/repoFile.js';
 // Postgres and stays a local gate:
 //
 //   * the table is in the canonical schema, so every database has one;
-//   * every migration filename fits the shape the runner orders files by.
+//   * every migration filename fits the shape the runner orders files by, and
+//     is numbered past the baseline the folded migrations end at (#2132).
 //
 // The second is checked against the pattern read out of the runner itself,
 // rather than against a copy of it written here. One rule, stated once: a
@@ -18,15 +19,19 @@ import { repoFile } from '../testSupport/repoFile.js';
 const SCHEMA_PATH = repoFile('db', 'init', '01-schema.sql');
 const MIGRATIONS_DIR = repoFile('db', 'migrations');
 const RUNNER_PATH = repoFile('scripts', 'db-migrate.sh');
+const BASELINE_PATH = repoFile('db', 'migrations', 'BASELINE');
 
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
 const schema = readFileSync(SCHEMA_PATH, 'utf8');
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
 const runner = readFileSync(RUNNER_PATH, 'utf8');
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
-const migrationFiles = readdirSync(MIGRATIONS_DIR)
+const directory = readdirSync(MIGRATIONS_DIR);
+const migrationFiles = directory
   .filter(name => name.endsWith('.sql'))
   .sort();
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
+const baseline = readFileSync(BASELINE_PATH, 'utf8');
 
 /** The filename rule, taken from the runner rather than restated. */
 function runnerFilenamePattern(): RegExp {
@@ -61,11 +66,25 @@ describe('the migration ledger', () => {
   });
 });
 
+describe('the baseline', () => {
+  it('is one three-digit number, as the runner reads it', () => {
+    expect(baseline).toMatch(/^\d{3}\n$/);
+  });
+
+  it('is past every number a migration on disk could reuse', () => {
+    // The files up to it are folded into db/init/; a file numbered at or
+    // below it would be taken for one of them, so the runner refuses it.
+    const folded = migrationFiles.filter(name => Number(name.slice(0, 3)) <= Number(baseline));
+    expect(folded).toEqual([]);
+  });
+});
+
 describe('db/migrations filenames', () => {
-  it('finds the migrations it is supposed to guard', () => {
-    // Guards the guard: a scanner reading an empty directory would pass every
-    // assertion below by never making one.
-    expect(migrationFiles.length).toBeGreaterThan(30);
+  it('reads the directory it is supposed to guard', () => {
+    // Guards the guard: a scanner reading the wrong directory would pass every
+    // assertion below by never making one. The directory may hold no
+    // migration between the baseline and the next one, but always these two.
+    expect(directory).toEqual(expect.arrayContaining(['BASELINE', 'README.md']));
   });
 
   it('all fit the shape the runner orders them by', () => {

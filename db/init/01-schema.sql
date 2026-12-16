@@ -24,8 +24,7 @@ CREATE EXTENSION IF NOT EXISTS unaccent;
 -- planner's guess, and a LATERAL or recursive CTE is priced as though every
 -- row ran the whole subquery: the region location feed for Europe was priced
 -- at 6.3 million, compiled for about a second and ran in a fifth of one. The
--- setting is the database's, so every client reads it. Migration 057 carries
--- it to a database that already exists.
+-- setting is the database's, so every client reads it.
 DO $$
 BEGIN
   EXECUTE format('ALTER DATABASE %I SET jit = off', current_database());
@@ -186,10 +185,15 @@ $$;
 -- says what it has seen rather than anyone remembering it.
 --
 -- ran = false records a file asserted to be applied without being executed here
--- (npm run db:baseline) -- how a database older than the ledger states what it
--- already carries, and how a database created from this file states that its
--- backfills have nothing to fix. It is a person's claim rather than an
+-- (npm run db:baseline) -- how a database created from this file states that
+-- its backfills have nothing to fix. It is a person's claim rather than an
 -- observation, so db:status reports the two apart.
+--
+-- The migrations up to the number db/migrations/BASELINE names are folded into
+-- db/init/ (#2132): no file of theirs is on disk. A database built from db/init/
+-- records that it starts there with one marker row, NNN-baseline.sql, written by
+-- db:baseline on an empty ledger; a database migrated before the fold keeps the
+-- rows of the folded files, and db:status counts them as folded.
 --
 -- checksum is the SHA-256 of the file as it stood when it was recorded, so a
 -- migration edited afterwards can be told from one that has not moved.
@@ -201,7 +205,7 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
     applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-COMMENT ON TABLE schema_migrations IS 'One row per file in db/migrations/ that this database has been through. Written by scripts/db-migrate.sh (#435, ADR-0041).';
+COMMENT ON TABLE schema_migrations IS 'One row per file in db/migrations/ that this database has been through, and on a database built at the baseline its marker row NNN-baseline.sql (#2132). Written by scripts/db-migrate.sh (#435, ADR-0041).';
 COMMENT ON COLUMN schema_migrations.checksum IS 'SHA-256 of the migration file as recorded, so a file edited afterwards can be told from one that has not moved.';
 COMMENT ON COLUMN schema_migrations.ran IS 'TRUE when this database executed the file; FALSE when a person asserted it was already applied (npm run db:baseline).';
 
@@ -286,9 +290,7 @@ CREATE TABLE IF NOT EXISTS world_views (
 -- re-applying this file to an existing database idempotent. Without it the
 -- seed's ON CONFLICT had nothing to fire on — world_views has no unique
 -- constraint besides the serial primary key, so every re-application inserted
--- another "GADM (Default)" row. Databases that predate the index get it from
--- db/migrations/006-single-default-world-view.sql, which clears the duplicates
--- the index would otherwise reject.
+-- another "GADM (Default)" row.
 CREATE UNIQUE INDEX IF NOT EXISTS idx_world_views_single_default ON world_views(is_default) WHERE is_default;
 
 -- Visibility: a world view is admin-only until an admin publishes it. New
@@ -1228,8 +1230,7 @@ CREATE INDEX IF NOT EXISTS idx_region_geom_pieces_region ON region_geom_pieces(r
 COMMENT ON TABLE region_geom_pieces IS 'A leaf region''s geometry cut into pieces of at most 256 vertices, for testing which leaf holds a point. Kept by trg_regions_geom_pieces; never drawn (ADR-0054).';
 
 -- Cuts one region's geometry into pieces, if the region is a leaf with a
--- geometry. The one spelling of the cut: the trigger below and the backfill in
--- migration 054 both call it.
+-- geometry. The one spelling of the cut, which the trigger below calls.
 --
 -- It reads the row rather than taking a geometry, because by the time a trigger
 -- runs its NEW can be older than the row: trg_update_is_leaf flips a parent's
@@ -2660,23 +2661,8 @@ SELECT setval('experience_kinds_id_seq', GREATEST((SELECT MAX(id) FROM experienc
 -- =============================================================================
 -- One row per list we read to fill a kind -- the UNESCO API, a Wikidata query --
 -- with its endpoint, its config, its gate (requires_curation) and the sync
--- service registered under it. Named `experience_categories` until migration
--- 055 (#819) gave the source side its word; a reader that means the kind reads
--- the membership's kind_id, and nothing in this file says "category" now.
---
--- A database that predates that migration must apply it before this file:
--- `CREATE TABLE IF NOT EXISTS` would otherwise stand a second, empty source
--- table beside the full one, and every row would keep pointing at the old.
--- The guard fires whenever the old table exists -- also beside the new one,
--- which is exactly that state, reached by a run of this file past the error
--- (psql without ON_ERROR_STOP), and the one a silent guard would then keep
--- reporting as fine.
-DO $$
-BEGIN
-    IF to_regclass('experience_categories') IS NOT NULL THEN
-        RAISE EXCEPTION 'experience_categories still exists: apply db/migrations/055-sources-are-named-as-sources.sql before re-applying 01-schema.sql (an empty experience_sources beside it is the state that file repairs)';
-    END IF;
-END $$;
+-- service registered under it (#819); a reader that means the kind reads the
+-- membership's kind_id, and nothing in this file says "category".
 CREATE TABLE IF NOT EXISTS experience_sources (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE,
@@ -2698,8 +2684,6 @@ COMMENT ON TABLE experience_sources IS 'Sources: the lists a sync reads to fill 
 -- Filled and made required below the seeds, once every row can name its kind.
 ALTER TABLE experience_sources ADD COLUMN IF NOT EXISTS kind_id INTEGER REFERENCES experience_kinds(id);
 COMMENT ON COLUMN experience_sources.kind_id IS 'The kind this source fills (ADR-0045 decision 3), or NULL for a source whose records place a part in a whole (ADR-0198): World Heritage components. One kind per source today; a membership records which source brought it, so a kind can have several sources.';
--- db/migrations/232-a-part-record-is-a-record-in-a-whole.sql for a database
--- whose sources predate the column; a fresh one has it from the CREATE.
 ALTER TABLE experience_sources ADD COLUMN IF NOT EXISTS id_scheme VARCHAR(20) NOT NULL
     CHECK (id_scheme IN ('whc-site', 'whc-component', 'wikidata', 'wikidata-statement', 'curator'));
 COMMENT ON COLUMN experience_sources.id_scheme IS 'The shape of the ids this source knows a place by (ADR-0198), declared once in @tyr/shared/identifiers (SOURCE_ID_SCHEMES): whc-site, a World Heritage property''s number (383); whc-component, a component''s reference (383bis-001); wikidata, an item (Q42); wikidata-statement, a statement''s id; curator, a curator''s own key (curator-<user>-<n>). A record in a whole fits its source''s scheme or the curator''s (source_record_fits_scheme).';
@@ -2789,10 +2773,7 @@ COMMENT ON COLUMN experiences.curated_fields IS 'What a curator has claimed on t
 -- 11): a place's makers are rows (db/init/07-makers.sql), and what a rule read
 -- is its record's (db/init/03-admission.sql). The readership notes are the keys three runs once kept them
 -- under. The tier that admitted a row, where it is the surroundings one, is
--- the kind's too (ADR-0171, ADR-0178, #2178). db/migrations/178-a-kind-keeps-its-own-facts.sql,
--- 180-the-inscription-is-the-world-heritage-kinds.sql and
--- 195-the-tier-that-admitted-a-row-is-its-kinds-fact.sql move what a database
--- already holds.
+-- the kind's too (ADR-0171, ADR-0178, #2178).
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_metadata_holds_no_kind_fact_check;
 ALTER TABLE experiences ADD CONSTRAINT experiences_metadata_holds_no_kind_fact_check
     CHECK (NOT (metadata ?| ARRAY['year', 'creators', 'wikidataArtwork', 'wikidataClasses', 'artworkCount',
@@ -2926,13 +2907,6 @@ ALTER TABLE experiences ADD COLUMN IF NOT EXISTS source_membership VARCHAR(10) N
 -- A place's state is its periods (ADR-0217 decision 5, ADR-0225 slice B2): a
 -- curator's lost is the end of its standing in place_periods, and who decided
 -- and when are that period's. existence and the state verdict columns are gone.
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.columns
-                WHERE table_name = 'experiences' AND column_name = 'existence') THEN
-        RAISE EXCEPTION 'experiences still carries existence: apply db/migrations/268-a-places-state-is-its-periods.sql before re-applying 01-schema.sql';
-    END IF;
-END $$;
 
 DO $$
 BEGIN
@@ -2998,17 +2972,7 @@ CREATE INDEX IF NOT EXISTS idx_experiences_membership ON experiences(source_memb
 -- forgets this column keeps today's behaviour. The other default would let
 -- such a writer remove its rows from the product silently.
 --
--- The table holds a source's records of places (#2118), and was named
--- experience_kind_memberships until migration 230. A database that predates
--- that migration applies it before this file: CREATE TABLE IF NOT EXISTS would
--- otherwise stand an empty source_records beside the full table, and every
--- reader would read the empty one.
-DO $$
-BEGIN
-    IF to_regclass('experience_kind_memberships') IS NOT NULL THEN
-        RAISE EXCEPTION 'experience_kind_memberships still exists: apply db/migrations/230-memberships-are-named-source-records.sql before re-applying 01-schema.sql';
-    END IF;
-END $$;
+-- The table holds a source's records of places (#2118).
 CREATE TABLE IF NOT EXISTS source_records (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -3061,9 +3025,7 @@ CREATE TABLE IF NOT EXISTS source_records (
 );
 
 -- Declared in the CREATE TABLE above and added again here: CREATE TABLE IF NOT
--- EXISTS is a no-op on a database that already holds the table. NOT NULL makes
--- this fail on one whose memberships carry no id yet, which is migration 070's
--- to backfill first.
+-- EXISTS is a no-op on a database that already holds the table.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS external_id VARCHAR(255) NOT NULL;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS type VARCHAR(100);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS missing_since TIMESTAMPTZ;
@@ -3077,8 +3039,7 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_subtitle TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_image_url TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_location geometry(Point, 4326);
 -- How precisely the list gave a list line's coordinate (#1853, ADR-0213): on a
--- record of World Heritage components, beside reported_location. See
--- db/migrations/258.
+-- record of World Heritage components, beside reported_location.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_location_rough VARCHAR(12)
     CHECK (reported_location_rough IN ('whole-minute', 'shared'));
 -- The places holding a rough record, the set every reader of a point asks
@@ -3094,8 +3055,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_verdict V
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_questioned_at TIMESTAMPTZ;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_sync_log_id INTEGER
     REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
--- db/migrations/090-a-pin-holds-for-the-reason-it-answered.sql for a database
--- that already holds pins: it also gives each its view.
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_pin_verdict_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_pin_verdict_check
     CHECK (admission_pin_verdict IN ('admitted', 'refused') AND admission_question_verdict IN ('admitted', 'refused'));
@@ -3103,8 +3062,7 @@ ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_question_che
 ALTER TABLE source_records ADD CONSTRAINT source_records_question_check
     CHECK ((admission_questioned_at IS NULL) = (admission_question_verdict IS NULL)
        AND (admission_questioned_at IS NULL OR 'admission' = ANY(curated_fields)));
--- A record in a whole (ADR-0198): db/migrations/232-a-part-record-is-a-record-in-a-whole.sql
--- for a database whose part records were memberships of the virtual kind.
+-- A record in a whole (ADR-0198).
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS whole_id INTEGER REFERENCES experiences(id) ON DELETE CASCADE;
 ALTER TABLE source_records ALTER COLUMN kind_id DROP NOT NULL;
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_kind_or_whole;
@@ -3122,7 +3080,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS source_records_kind_source_external
     ON source_records (source_id, external_id) WHERE kind_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_source_records_whole ON source_records (whole_id) WHERE whole_id IS NOT NULL;
 -- Every line of the World Heritage list is a record (ADR-0200): a part's in its
--- site, and the site's own line in the site itself. See db/migrations/234.
+-- site, and the site's own line in the site itself.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS listing_ordinal INTEGER;
 
 COMMENT ON TABLE source_records IS 'One source''s record of a place (ADR-0198): in a kind, a membership (ADR-0045 decision 4), one row per (place, kind), carrying what the kind says about the place -- the source that brought it, the admission verdict, the badge, and whether a curator has passed the arrival; or in a whole, a part record, one row per (source, place, whole), carrying how the source knows the part -- its reference, its item and its view -- and the part''s gate (ADR-0213). The place itself is the experiences row.';
@@ -3239,7 +3197,7 @@ CREATE OR REPLACE FUNCTION source_id_fits_scheme(p_scheme TEXT, p_id TEXT) RETUR
 $$ LANGUAGE sql IMMUTABLE;
 
 -- Every record carries an id of its source's scheme, or a curator's own key
--- (ADR-0198): a record in a whole, and since db/migrations/239 a record in a
+-- (ADR-0198): a record in a whole, and a record in a
 -- kind, whose id a run finds its place by -- a World Heritage site's number, a
 -- Wikidata item -- or a curator's create or add names (curator-<user>-<ms>).
 -- A Wikidata source's record in a whole may carry the id of the statement it
@@ -3307,7 +3265,7 @@ CREATE INDEX IF NOT EXISTS idx_source_records_reader
 -- renumbered at an extension keeps its record and its part (ADR-0090). The
 -- grammar is parseWhcRef's in backend/src/services/sync/unescoWikidata.ts, and
 -- a parity spec holds the two to each other. Lower-cased and with runs of
--- blanks folded, as the reader compares references. See db/migrations/087.
+-- blanks folded, as the reader compares references.
 CREATE OR REPLACE FUNCTION whc_ref_bare(ref TEXT) RETURNS TEXT
 LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT AS $$
     SELECT regexp_replace(regexp_replace(lower(btrim(ref)), '\s+', ' ', 'g'), '^(\d+)[a-z]+', '\1')
@@ -3655,11 +3613,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- CHECK has to be applied on its own — see the same shape on
 -- experience_sync_changes above.
 --
--- 'arrival_refused' and 'contents_refused' are the newest of them and ride in
--- db/migrations/051-curator-refusal-of-arrival-and-contents.sql for a database
--- that already holds data; 'declined_held' rides in 039 and 'declined_source',
--- its neighbour one gate over, in 022. The list is a
--- closed one, so a curator's action cannot be recorded at all until it is named
+-- The list is a closed one, so a curator's action cannot be recorded at all until it is named
 -- here: the audit insert is inside the same transaction as the decision, and a
 -- rejected action rolls the decision back with it. That is why widening it is a
 -- schema change and not a code-only one.
@@ -3667,7 +3621,7 @@ ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curatio
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
     CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed'));
 
--- An existing database's NOT NULL goes with migration 076; a fresh one never had it.
+-- A curator_id is NULL where the catalogue acted in its own name.
 -- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
 ALTER TABLE experience_curation_log ALTER COLUMN curator_id DROP NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_curation_log_experience ON experience_curation_log(experience_id);
@@ -3733,14 +3687,6 @@ COMMENT ON TABLE experience_separations IS 'A curator''s separation of one kind'
 
 -- A place that is part of another (ADR-0100), derived from the records that
 -- claim it (ADR-0198 decision 5): parts_follow_records() is its one writer.
--- See db/migrations/093 and 233.
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.columns
-                WHERE table_name = 'experience_parts' AND column_name IN ('external_ref', 'membership_id')) THEN
-        RAISE EXCEPTION 'experience_parts still carries external_ref or membership_id: apply db/migrations/233-part-of-follows-the-records.sql before re-applying 01-schema.sql';
-    END IF;
-END $$;
 CREATE TABLE IF NOT EXISTS experience_parts (
     id SERIAL PRIMARY KEY,
     whole_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -3841,7 +3787,7 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 -- A place's external identifiers, one registry derived from the columns that
--- carry them (ADR-0143 decision 2, #1892). See db/migrations/159.
+-- carry them (ADR-0143 decision 2, #1892).
 CREATE TABLE IF NOT EXISTS place_identifiers (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     scheme VARCHAR(12) NOT NULL CHECK (scheme IN ('wikidata', 'whc', 'osm')),
@@ -3863,7 +3809,7 @@ COMMENT ON COLUMN place_identifiers.basis IS 'Which columns carry the value for 
 COMMENT ON COLUMN place_identifiers.recorded_at IS 'When the place first carried the value; kept while it carries it.';
 
 -- A curator's word on one identifier of a place (ADR-0143 decision 5, #1896):
--- what stands over what the columns say. See db/migrations/164.
+-- what stands over what the columns say.
 CREATE TABLE IF NOT EXISTS place_identifier_verdicts (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     scheme VARCHAR(12) NOT NULL CHECK (scheme IN ('wikidata', 'whc', 'osm')),
@@ -4242,7 +4188,7 @@ CREATE OR REPLACE TRIGGER trg_place_identifier_verdicts_write
 -- trg_place_identifiers_place_change, created in db/init/08-ground.sql beside the shape it reads.
 
 -- Two places near each other with similar names, proposed as one place
--- (ADR-0046 decision 2, #1249). See db/migrations/117.
+-- (ADR-0046 decision 2, #1249).
 CREATE TABLE IF NOT EXISTS experience_merge_proposals (
     id SERIAL PRIMARY KEY,
     place_a INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -4280,7 +4226,7 @@ COMMENT ON COLUMN experience_merge_proposals.exact IS 'The two places carry one 
 COMMENT ON COLUMN experience_merge_proposals.reach_m IS 'The distance the pair was found under: 300 m, or the radius of a World Heritage property''s area up to 3 km.';
 COMMENT ON COLUMN experience_merge_proposals.part_id IS 'Which of the two is the part, when the answer is part_of. The answer stands on a record in the whole, which makes the part (parts_follow_records): the pass''s answer from Wikidata on the statement''s record, a curator''s on a record of the Curators source (#2125).';
 -- A pair the pass answered part of from Wikidata, the statement it rests on,
--- and a curator's take-back (#1991, ADR-0150). See db/migrations/173.
+-- and a curator's take-back (#1991, ADR-0150).
 ALTER TABLE experience_merge_proposals
     ADD COLUMN IF NOT EXISTS answered_by_catalogue BOOLEAN NOT NULL DEFAULT false,
     ADD COLUMN IF NOT EXISTS answer_statement JSONB,
@@ -5170,7 +5116,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.readership_months (
 CREATE INDEX IF NOT EXISTS idx_readership_months_month ON workbench.readership_months (month);
 COMMENT ON TABLE workbench.readership_months IS 'A month''s views of a Wikidata item''s article in one Wikipedia edition (ADR-0055, #1436): the article''s title and its redirects (#1650), in all three of the dump''s spellings and every access method, summed; mobile is the views on a phone (mobile web and app), for the automated-traffic check; daily is the month''s series, summed day by day over the titles whose plain spelling reaches 400 views. A title is staged where its plain spelling reaches 10 views in the month, every encoded spelling always, and kept where they sum to 10.';
 
--- The redirects readership folds under an article (#1650). See db/migrations/126.
+-- The redirects readership folds under an article (#1650).
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikipedia_redirect_builds (
     build_id INTEGER PRIMARY KEY REFERENCES workbench.dump_builds(id),
     dump_date DATE NOT NULL,
@@ -5187,7 +5133,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikipedia_redirects (
 );
 COMMENT ON TABLE workbench.wikipedia_redirects IS 'An article''s redirects in the Wikipedia editions a door counts (#1650, ADR-0055 decision 2: over 15 million views a year): a redirect in namespace 0 by its title, and the title of the article it points to, both with spaces as Wikidata''s sitelinks write them. Kept only where the target is a sitelink of the local subset and the redirect is no item''s own sitelink, so a month''s views of the redirect are summed under that article''s item.';
 
--- The items Wikidata redirected to another (ADR-0143 decision 3, #1895). See db/migrations/165.
+-- The items Wikidata redirected to another (ADR-0143 decision 3, #1895).
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikidata_redirect_builds (
     build_id INTEGER PRIMARY KEY REFERENCES workbench.dump_builds(id),
     dump_date DATE NOT NULL,
@@ -5203,7 +5149,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikidata_redirects (
 CREATE INDEX IF NOT EXISTS idx_wikidata_redirects_target ON workbench.wikidata_redirects (target);
 COMMENT ON TABLE workbench.wikidata_redirects IS 'An item Wikidata redirected to another (ADR-0143 decision 3, #1895): the redirect page''s item and the item it points to, from wikidatawiki''s redirect and page tables of one run. A lookup of a place by its item is widened to the items redirected to or from it (withRedirects in backend/src/db/experienceWriter.ts), so a place registered under an item Wikidata has since merged away is still found. Built whole by the wikidata-redirects keeper; read by the runs and the catalogue checks, never by a reader route.';
 
--- What a language model read from an article's lead as a place's dedication (#2472). See db/migrations/240.
+-- What a language model read from an article's lead as a place's dedication (#2472).
 CREATE TABLE IF NOT EXISTS workbench.lead_dedication_readings (
     wiki TEXT NOT NULL,
     title TEXT NOT NULL,
@@ -5215,7 +5161,7 @@ CREATE TABLE IF NOT EXISTS workbench.lead_dedication_readings (
 );
 COMMENT ON TABLE workbench.lead_dedication_readings IS 'What one language model read from the lead of one article as the dedication of the place it describes (#2472, ADR-0201): the wiki (enwiki, or the edition of the place''s country''s language where its English lead names none, #2491, ADR-0208), the article''s title as the run asked it on that wiki, the model with the question it was asked (claude-haiku-5-5 today, #2707, ADR-0245), the revision of the lead it read, and the linked article it named (null for none). The commemorates reading (places/leadDedication.ts) asks a model again only where the lead''s current revision is not the one kept, and replaces the row; a failed call keeps none. An answer kept under an earlier question (the bare model name) is left behind and read by nothing. Read by the run alone, never by a reader route.';
 
--- Where the place pass's famous works lie (#1821). See db/migrations/216.
+-- Where the place pass's famous works lie (#1821).
 CREATE TABLE IF NOT EXISTS workbench.gathered_work_venues (
     work_qid TEXT NOT NULL,
     work_label TEXT NOT NULL,
@@ -5228,7 +5174,7 @@ CREATE TABLE IF NOT EXISTS workbench.gathered_work_venues (
 CREATE INDEX IF NOT EXISTS idx_gathered_work_venues_venue ON workbench.gathered_work_venues (venue_qid);
 COMMENT ON TABLE workbench.gathered_work_venues IS 'Where each famous work of the place pass''s gather of works lies (#1821): every work at ICONIC_RELEASE Wikipedia editions or more that the gather read, not lost and not of unknown whereabouts, and the venues its collection (P195) and location (P276) statements name now, read by the placement''s rule (currentValues, whereaboutsUnknown in museum/placement.ts). Replaced whole by each pass that reads works (places/gatheredWorkVenues.ts), whatever any kind then shows of it, so a work no kind shows still lies in its place; read by the catalogue check that names a place no kind offers holding a famous work, never by a reader route.';
 
--- The Wikidata items each Wikivoyage edition uses (#1768). See db/migrations/135.
+-- The Wikidata items each Wikivoyage edition uses (#1768).
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikivoyage_usage_builds (
     build_id INTEGER PRIMARY KEY REFERENCES workbench.dump_builds(id),
     dump_date DATE NOT NULL,
@@ -5244,7 +5190,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikivoyage_usage (
 );
 COMMENT ON TABLE workbench.wikivoyage_usage IS 'A Wikidata item some article of one Wikivoyage edition uses (#1768, decided on #1718), from the edition''s wbc_entity_usage and page dump tables, with the edition''s database name (enwikivoyage): namespace 0, no redirect, no heritage register''s list. An article uses the item of a place it lists, so this is the travel-guide witness of whether a place is one a visitor goes to.';
 
--- The Wikivoyage articles that use each item (#2520). See db/migrations/248.
+-- The Wikivoyage articles that use each item (#2520).
 -- Serving (ADR-0124): a curator's read lists them, so the table is in public,
 -- though the usage build writes it and swaps it in with wikivoyage_usage.
 CREATE UNLOGGED TABLE IF NOT EXISTS wikivoyage_articles (
@@ -5256,7 +5202,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS wikivoyage_articles (
 );
 COMMENT ON TABLE wikivoyage_articles IS 'Each guide article of a Wikivoyage edition that uses a Wikidata item (#2520): the item, the edition''s database name (dewikivoyage), the article''s page id and its title as a reader reads it (spaces, not underscores). Kept by the Wikivoyage usage build beside wikivoyage_usage, from the same page and wbc_entity_usage tables and under the same exclusions (namespace 0, no redirect, no heritage register''s list), and swapped in with it. Empty until the first usage build that keeps articles. A curator''s read lists the articles behind a guide''s yes from here; the witness and fame read wikivoyage_usage.';
 
--- English Wikivoyage's pages (#2089). See db/migrations/184.
+-- English Wikivoyage's pages (#2089).
 CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikivoyage_pages_builds (
     build_id INTEGER PRIMARY KEY REFERENCES workbench.dump_builds(id),
     dump_date DATE NOT NULL,
@@ -5276,7 +5222,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS workbench.wikivoyage_pages (
 );
 COMMENT ON TABLE workbench.wikivoyage_pages IS 'A page of English Wikivoyage''s namespace 0 (#2089), from the month''s content export (MediaWiki Content File Exports, #2355): its title as the wiki writes it, its page id, the title it redirects to (null for an article, the target''s section dropped), its wikitext, and the Wikidata item its page properties name. The world-view extraction reads a region''s page, its Regions section and whether a linked page exists from here, so two extractions of one copy build the same tree.';
 
--- The OpenStreetMap layer (#1437, ADR-0134). See db/migrations/145.
+-- The OpenStreetMap layer (#1437, ADR-0134).
 CREATE TABLE IF NOT EXISTS workbench.osm_layer_builds (
     build_id INTEGER PRIMARY KEY REFERENCES workbench.dump_builds(id),
     planet_file TEXT NOT NULL,
@@ -5324,7 +5270,7 @@ COMMENT ON COLUMN workbench.osm_objects.site_relations IS 'The site relations ca
 COMMENT ON TABLE workbench.osm_objects IS 'An OpenStreetMap object of the layer (#1437, ADR-0134): its type as osm2pgsql writes it (N, W, R) and id, every tag, the wikidata and wikipedia tags for lookup, and its geometry in WGS 84. The geometry is the object''s full shape (a way''s line or the area it encloses, an area relation''s multipolygon, another relation''s collection of members) where the layer''s one rule keeps it whole, and otherwise one point that locates the object and never places anything (ADR-0136). That rule is the layer''s build''s and is not listed here: keep() in backend/src/services/dumps/osm/layer.lua keeps whole a street''s line or area (streetOf()) and whatever whole() admits, with the lists the build hands them, LAYER_DRAWN and drawnItems in layerSelection.ts among them. ODbL: what the catalogue takes from it keeps its provenance (ADR-0059). Never written but by the layer''s build, which swaps a new copy in whole.';
 
 -- When each copy built from a dump updates itself (#2415, ADR-0195; the
--- OpenStreetMap layer's since #1437). See db/migrations/228.
+-- OpenStreetMap layer's since #1437).
 CREATE TABLE IF NOT EXISTS workbench.dump_schedules (
     dump VARCHAR(40) PRIMARY KEY,
     every_days SMALLINT CHECK (every_days BETWEEN 1 AND 30),
@@ -5393,7 +5339,7 @@ CREATE INDEX IF NOT EXISTS idx_experience_view_suggestions_place ON experience_v
 COMMENT ON TABLE experience_view_suggestions IS 'Jev''s suggested answers to the sources card (#1260), one row per call, each for the views recorded in views and stale once they change. Never applied.';
 COMMENT ON COLUMN experience_view_suggestions.input_tokens IS 'What the call cost: Jev is priced per input token, output free.';
 
--- Jev's judgement of two near places with similar names (#1249, ADR-0087). See db/migrations/119.
+-- Jev's judgement of two near places with similar names (#1249, ADR-0087).
 CREATE TABLE IF NOT EXISTS experience_merge_suggestions (
     id SERIAL PRIMARY KEY,
     place_a INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -5415,7 +5361,7 @@ COMMENT ON COLUMN experience_merge_suggestions.asked IS 'The pair as the questio
 COMMENT ON COLUMN experience_merge_suggestions.input_tokens IS 'This question''s share of its call''s input tokens, so the rows added up are what the calls cost.';
 
 -- Jev's reading of what a visitor finds at a place a curator is asked about
--- (#1768, ADR-0087, ADR-0128). See db/migrations/136.
+-- (#1768, ADR-0087, ADR-0128).
 CREATE TABLE IF NOT EXISTS experience_visit_suggestions (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -5436,8 +5382,7 @@ COMMENT ON COLUMN experience_visit_suggestions.article_lead IS 'The lead of the 
 COMMENT ON COLUMN experience_visit_suggestions.input_tokens IS 'What the call cost: Jev is priced per input token, output free.';
 
 -- Jev's reading of which kind, live or planned, an arriving place belongs to,
--- and a curator's answer about a planned one (#2342, ADR-0087). See
--- db/migrations/220.
+-- and a curator's answer about a planned one (#2342, ADR-0087).
 CREATE TABLE IF NOT EXISTS experience_kind_suggestions (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -5478,7 +5423,7 @@ COMMENT ON COLUMN experience_planned_kind_answers.planned_kind IS 'The register'
 
 -- A curator's question about a place a kind offers where the visit witnesses
 -- and Jev's reading both say a visitor finds nothing there (#1770, ADR-0087,
--- ADR-0128 decision 3). See db/migrations/137.
+-- ADR-0128 decision 3).
 CREATE TABLE IF NOT EXISTS experience_visit_questions (
     id SERIAL PRIMARY KEY,
     membership_id INTEGER NOT NULL UNIQUE REFERENCES source_records(id) ON DELETE CASCADE,
@@ -5959,17 +5904,7 @@ CREATE TABLE IF NOT EXISTS workbench.coverage_regions (
     surveyed DATE NOT NULL
 );
 
--- On a database migration 223 has not reached yet the column is not there, and
--- re-applying this file must not fail on its comment: the migration writes it.
-DO $$
-BEGIN
-  IF EXISTS (
-    SELECT 1 FROM information_schema.columns
-     WHERE table_schema = 'workbench' AND table_name = 'coverage_regions' AND column_name = 'country_code'
-  ) THEN
-    COMMENT ON COLUMN workbench.coverage_regions.country_code IS 'The ISO 3166-1 alpha-2 code of the region''s country (#2406): a place none of whose countries is this one lies outside the region''s reach in the coverage report.';
-  END IF;
-END $$;
+COMMENT ON COLUMN workbench.coverage_regions.country_code IS 'The ISO 3166-1 alpha-2 code of the region''s country (#2406): a place none of whose countries is this one lies outside the region''s reach in the coverage report.';
 
 -- The ids are held to their shape here because the comparison joins them to
 -- a membership's and a work's external_id as text.
@@ -6461,9 +6396,7 @@ END $$;
 -- What arrives before the code that reads it: every new
 -- column a table of today gains that today's code neither reads nor has to
 -- write, and the new tables that hang only on tables of today, with the
--- triggers that guard their own rows. db/migrations/263 to 266 bring a
--- database that holds the catalogue here and fill what today's rows already
--- state. What renames, retypes, tightens or drops a column today's code reads
+-- triggers that guard their own rows. What renames, retypes, tightens or drops a column today's code reads
 -- or writes lands with that code, slice by slice, and moves its declaration
 -- into its table's own section as it does: the day arithmetic and the period
 -- block are in "Helper: approximate dates" at the top, and the periods' own
