@@ -348,12 +348,15 @@ export function useDiscoverExperiences() {
 
   // Bring the card's slug up to date once the list names it, the way the region
   // brings its own: a deep link carries whatever slug it was made with, or none.
+  // Written on the latest address, so a part the part's card dropped in the
+  // same commit is not written back (as in `useExperienceContext`).
   const openCard = selectedExperienceId === null
     ? undefined
     : findExperience(selectedExperienceId);
   useEffect(() => {
     if (address === null || !openCard?.name) return;
-    go(address, { replace: true, names: { experience: openCard.name } });
+    const name = openCard.name;
+    go(at => (at.experienceId === openCard.id ? at : null), { replace: true, names: { experience: name } });
   }, [address, openCard, go]);
 
   // Fetch locations for the selected experience (for map display): the read its

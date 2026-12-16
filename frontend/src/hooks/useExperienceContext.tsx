@@ -266,12 +266,17 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // carries whatever slug it was made with, or none — which is the shape the
   // region's own canonicalisation leaves behind, since that write knows the
   // region's name and not the card's. In place: a correction, not a step.
+  // Written on the latest address, not the one this render holds: a part's
+  // card drops a part its object does not hold from an effect that runs before
+  // this one, in the commit that brings the list, and the rendered address
+  // still names that part.
   const openCard = selectedExperienceId === null
     ? undefined
     : experiences.find(e => e.id === selectedExperienceId) ?? sectionCard ?? tail.card ?? undefined;
   useEffect(() => {
     if (address === null || !openCard?.name) return;
-    go(address, { replace: true, names: { experience: openCard.name } });
+    const name = openCard.name;
+    go(at => (at.experienceId === openCard.id ? at : null), { replace: true, names: { experience: name } });
   }, [address, openCard, go]);
 
   // The card the page arrived with, forgotten once its row has settled it, or
