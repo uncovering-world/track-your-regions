@@ -1,7 +1,7 @@
 # ADR-0250: A confirmed series is marked by its curator's pinned none, and the series question records only the question
 
 **Date:** 2026-12-09
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by [ADR-0260](0260-the-world-heritage-list-answers-a-series-question-whose-offered-places-are-its-components.md): a group the World Heritage list answered is a confirmed series by its answer, with no pin
 **Built by:** #2126
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md)
 decision 25 (what marks a confirmed series)
