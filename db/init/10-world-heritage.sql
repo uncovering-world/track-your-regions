@@ -234,6 +234,11 @@ CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
     -- The catalogue accepted the candidate by its rule rather than a curator (ADR-0141); answered_by
     -- is null then, as it is for a curator since deleted, so the figures about curators read this.
     answered_by_catalogue boolean NOT NULL DEFAULT false,
+    -- What the item states of itself as the finder read it from the Wikidata subset (#1944): its
+    -- description, other-language names, classes, what it is part of, designations, the place it is
+    -- in and its World Heritage references (services/sync/componentItemEvidence.ts). Jev's question
+    -- reads it, and its reading stands while it does; null on a proposal no pass has read it for.
+    evidence jsonb,
     CONSTRAINT experience_component_item_proposals_record_id_wikidata_item_key UNIQUE (record_id, wikidata_item)
 );
 CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open

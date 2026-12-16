@@ -332,6 +332,7 @@ export interface ExperienceComponentItemProposalsRow {
   register_code: string | null;
   register_disagrees: boolean;
   answered_by_catalogue: boolean;
+  evidence: unknown | null;
 }
 
 /** The table `experience_component_item_suggestions`. */
