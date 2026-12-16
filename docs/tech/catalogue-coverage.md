@@ -211,7 +211,7 @@ kept under `docs/local/`, since a guide's selection is its publisher's
 | `name` | The list as a person reads it: *World Federation of Great Towers, members* |
 | `url` | Where the list is read, or `null` for one assembled here, such as the coverage surveys |
 | `read` | The date the list was read, which is the date of the membership it states |
-| `note` | What of the list was left aside and why: the federation's skyscrapers wait for their own kind |
+| `note` | What of the list was left aside and why: the federation's observation and television towers name no entry of Skyscrapers |
 
 | Field of an entry | Meaning |
 |---|---|
@@ -349,7 +349,7 @@ files, so that the comparison with the catalogue is a join. They are declared in
   neighbours by, over the item's classes and the class trees the kind's gather reads. Both are
   read from the local Wikidata subset through the subset's own door, so a load asks the query
   service nothing. `TYPE_RULES` names the kinds that have types: Public art, Places of worship,
-  Monuments & memorials, Towers, Bridges & engineering marvels, and Squares & streets. Under any
+  Monuments & memorials, Towers, Bridges & engineering marvels, Squares & streets and Skyscrapers. Under any
   other kind the type is null, and so it is for an entry with no item, an item whose classes the
   subset does not hold, or classes no type of the kind fits; with no subset built nothing is typed.
   The type is the classes' alone. Where a run reads a type from more than the classes, the filing
@@ -543,8 +543,7 @@ four ways:
   *flood control* (the Delta Works) the Sand Motor, *grotto* (Longmen, Yungang) sea caves;
 - **a kind that does not exist yet**, already in the register: Tombs & mausoleums for the Ming
   tombs, Historical sites for Choeung Ek and Auschwitz, Natural landmarks for Uluru and the Batu
-  Caves, Markets for Chandni Chowk, Neighbourhoods & districts for Dōtonbori, Skyscrapers for the
-  Torre Latinoamericana, an office tower named for its deck;
+  Caves, Markets for Chandni Chowk, Neighbourhoods & districts for Dōtonbori;
 - **a wrong item or a wrong typing**, corrected where the subset holds the right one, else on
   Wikidata. MaestraPeace is entered as the Women's Building's non-profit, and neither the mural nor
   the building has an item the subset keeps, so it stays as it is; Wikidata types the Kuala Lumpur
