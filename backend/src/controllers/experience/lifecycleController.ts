@@ -20,7 +20,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { AdmissionResult, ExperienceStateResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { MEMBERSHIPS, admissionAnsweredSql, membershipToAnswerSql } from '../../db/membership.js';
+import { MEMBERSHIPS, admissionAnsweredSql, keepOutStandsSql, membershipToAnswerSql } from '../../db/membership.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
@@ -285,6 +285,9 @@ async function publishArrivalContents(
  * Answer a refusal.
  * POST /api/experiences/:id/admission
  * Body: { decision: 'confirm' | 'override', note?: string, remember?: boolean }
+ *    or { decision: 'take_back', membershipId, takesBack } — a keep-out taken
+ *       back from its row in the place's history (#3084): the put-back,
+ *       remembered, refused where the keep-out was answered since.
  *
  * Two answers, because a refusal has two and neither of them is a verdict about
  * the world (ADR-0024):
@@ -340,10 +343,13 @@ export async function setExperienceAdmission(
   // card (`remember`, #1368), which is the only say a request has in the pin.
   // The log names the region the curator has open where their scope covers it (#863).
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
-  const outcome = await answerAdmissionUnderLock(experienceId, userId, regionId, {
-    decision: body.decision, note: body.note, membershipId: body.membershipId,
-    pin: body.decision === 'confirm' || body.remember !== false, reasonCode: body.reasonCode,
-  });
+  // A take-back of a keep-out is the card's put-back, remembered, naming the act it takes back (#3084).
+  const outcome = await answerAdmissionUnderLock(experienceId, userId, regionId, body.decision === 'take_back'
+    ? { decision: 'override', membershipId: body.membershipId, takesBack: body.takesBack }
+    : {
+      decision: body.decision, note: body.note, membershipId: body.membershipId,
+      pin: body.decision === 'confirm' || body.remember !== false, reasonCode: body.reasonCode,
+    });
   if (outcome.refusal) {
     const { status, ...body } = outcome.refusal;
     throw new Refusal(status, body);
@@ -373,12 +379,36 @@ export interface AdmissionAnswer {
   reasonCode?: CurationReasonCode;
   /** Set when one answer settled a selection of many (#863). */
   batchId?: string;
+  /**
+   * The keep-out this put-back takes back, by its act in the place's history
+   * (#3084): it must be that membership's keep-out and its newest answer.
+   */
+  takesBack?: number;
 }
 
 /** The claims after an answer: a card's claims `admission`, a batch's claims nothing. */
 function curatedAfterAnswer(curatedFields: string[] | null, pin: boolean): string[] {
   const before = curatedFields ?? [];
   return pin ? [...new Set([...before, 'admission'])] : before;
+}
+
+/**
+ * Whether a keep-out a history row offers to take back still stands (#3084):
+ * the act is this place's keep-out of this membership, and no answer about its
+ * admission came after it — a put-back, a confirmation, a pin's answer, or a
+ * run's refusal that asked again. Read under the place's lock, which every
+ * writer of the membership and of its acts takes.
+ */
+async function keepOutStillStands(
+  client: PoolClient, experienceId: number, membershipId: number, actId: number,
+): Promise<boolean> {
+  const result = await client.query(
+    `SELECT 1
+       FROM experience_curation_log a
+      WHERE a.id = $1 AND a.experience_id = $2 AND a.record_id = $3 AND ${keepOutStandsSql('a')}`,
+    [actId, experienceId, membershipId],
+  );
+  return result.rows.length > 0;
 }
 
 /**
@@ -390,7 +420,7 @@ export async function answerAdmissionUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { decision, note, pin = true, membershipId: namedMembershipId, reasonCode, batchId }: AdmissionAnswer,
+  { decision, note, pin = true, membershipId: namedMembershipId, reasonCode, batchId, takesBack }: AdmissionAnswer,
 ): Promise<{ result?: AdmissionResult; refusal?: AnswerRefusal }> {
   const admitted = decision === 'override';
   const client = await pool.connect();
@@ -467,6 +497,12 @@ export async function answerAdmissionUnderLock(
       });
     }
 
+    if (takesBack !== undefined && !(await keepOutStillStands(client, experienceId, membershipId, takesBack))) {
+      return await refuse({
+        status: 409, error: 'This keep-out was answered since. Reload to see where it stands.', admission: before.admission,
+      });
+    }
+
     const curated = curatedAfterAnswer(before.curated_fields as string[] | null, pin);
     // What the rule objected to, its code and figures (#2650): kept on a
     // confirmed row as the record of it, cleared on an override, where it has
@@ -519,7 +555,7 @@ export async function answerAdmissionUnderLock(
       experienceId, curatorId: userId, action: admitted ? 'admission_overridden' : 'admission_confirmed',
       regionId: logRegionId, membership: membershipRead(before), reasonCode, batchId,
       details: {
-        why: ruleSaid, note: note ?? null, published: publishes, pinned: pin,
+        why: ruleSaid, note: note ?? null, published: publishes, pinned: pin, takesBack: takesBack ?? null,
         locations: locationsPublished, treasureLinks: treasureLinksPublished,
         treasures: treasuresPublished,
       },

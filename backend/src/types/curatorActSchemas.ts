@@ -61,11 +61,13 @@ const NOTE = z.string().max(1000).optional();
 
 /**
  * A curator's answer to a kind's rule refusing a place: `confirm` keeps the
- * refusal, `override` puts the place back.
+ * refusal, `override` puts the place back, and `take_back` puts back a place
+ * a curator kept out, from that keep-out's row in the place's history (#3084).
  *
  * Only a put-back must say why, from an addition's reasons: it goes against
  * the rule, and every surface that offers it asks. A confirmation agrees with
- * the rule and asks nothing; a reason sent with it is a refusal's.
+ * the rule and asks nothing; a reason sent with it is a refusal's. A take-back
+ * names the act it takes back instead, as every take-back of the history does.
  *
  * No `expected` block, because only one of the two needs a stale-view check.
  * `confirm` hides, so it collides with the `curated_fields` pin a first
@@ -93,6 +95,14 @@ export const experienceAdmissionBodySchema = z.discriminatedUnion('decision', [
      */
     remember: z.boolean().optional(),
     reasonCode: z.enum(ADDITION_REASON_CODES).describe(`${REASON_CODE} A put-back always says why.`),
+  }),
+  z.object({
+    decision: z.literal('take_back'),
+    membershipId: bodyRowIdSchema,
+    regionId: openRegionSchema,
+    takesBack: bodyRowIdSchema.describe(
+      "The keep-out taken back, by its act in the place's history: the curator's own why is that act's (#3084).",
+    ),
   }),
 ]);
 

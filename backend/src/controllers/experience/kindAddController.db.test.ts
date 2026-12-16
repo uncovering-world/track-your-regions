@@ -167,7 +167,7 @@ describe('adding a place to a kind', () => {
   it('stays an add once taken out and put back: still no pin, still said to be added', async () => {
     const { result } = await streetArt();
     const membershipId = result!.membershipId;
-    await keepOutUnderLock(GALLERY, adminId, null, { membershipId, note: 'Not street art after all' });
+    await keepOutUnderLock(GALLERY, adminId, null, { membershipId, note: 'Not street art after all', reasonCode: 'not-this-kind' });
     expect((await answerAdmissionUnderLock(GALLERY, adminId, null, { decision: 'override', membershipId })).result)
       .toMatchObject({ admission: 'admitted' });
 
@@ -195,7 +195,7 @@ describe('adding a place to a kind', () => {
 
   it('is taken out again by the card, and then says it was kept out', async () => {
     const { result } = await streetArt();
-    expect((await keepOutUnderLock(GALLERY, adminId, null, { membershipId: result!.membershipId })).result)
+    expect((await keepOutUnderLock(GALLERY, adminId, null, { membershipId: result!.membershipId, reasonCode: 'not-this-kind' })).result)
       .toMatchObject({ admission: 'refused' });
     expect((await standings()).kinds.find(kind => kind.membershipId === result!.membershipId))
       .toMatchObject({ state: 'kept-out', added: false });

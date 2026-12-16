@@ -652,6 +652,25 @@ export function admissionAnswerLoggedSql(alias = 'm'): string {
 }
 
 /**
+ * Whether the curation-log act `act` is a keep-out that still stands (#3084):
+ * a curator's keep-out of a membership with no answer about that membership's
+ * admission after it — a put-back, a confirmation, a pin's answer, or a run's
+ * refusal that asked again. Asked of the whole log, whoever may read the acts
+ * after it: the history offers its take-back by this, and the take-back asks
+ * it again under the place's lock. The membership must still be the act's
+ * place's: a kind separated from the place onto a place of its own took its
+ * membership along, and is put back from that place, not from this one.
+ */
+export function keepOutStandsSql(act: string): string {
+  return `(${act}.action = 'kept_out' AND ${act}.record_id IS NOT NULL
+           AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} kept
+                        WHERE kept.id = ${act}.record_id AND kept.experience_id = ${act}.experience_id)
+           AND NOT EXISTS (SELECT 1 FROM experience_curation_log later
+                            WHERE later.record_id = ${act}.record_id AND later.id > ${act}.id
+                              AND later.action IN (${ANSWER_OR_CHANGE})))`;
+}
+
+/**
  * A refusal a person has answered (ADR-0067): pinned by a card's answer, or
  * answered without a pin, by a batch's confirmation or a pin let go, which the
  * curation log holds (`admissionAnswerLoggedSql`). The review queue's open

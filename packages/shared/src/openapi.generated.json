@@ -14906,12 +14906,12 @@
             "in": "query",
             "name": "worldViewId",
             "schema": {
-              "description": "For `none`: the world view whose leaves place a place, as the shadowed arrivals' read takes it.",
+              "description": "For `none`: the world view whose leaves place a place, as the crowded groups' read takes it.",
               "type": "integer",
               "exclusiveMinimum": 0,
               "maximum": 2147483647
             },
-            "description": "For `none`: the world view whose leaves place a place, as the shadowed arrivals' read takes it."
+            "description": "For `none`: the world view whose leaves place a place, as the crowded groups' read takes it."
           },
           {
             "in": "query",
@@ -15016,10 +15016,10 @@
         }
       }
     },
-    "/api/experiences/review/crowding/arrivals": {
+    "/api/experiences/review/crowding/groups": {
       "get": {
-        "operationId": "getExperiencesReviewCrowdingArrivals",
-        "summary": "The new arrivals a crowded city would shadow, by region, kind and type, within the caller's scope",
+        "operationId": "getExperiencesReviewCrowdingGroups",
+        "summary": "Every region, kind and type in which a crowded city shadows a place, with how many it shows and shadows, the most shadowed first",
         "tags": [
           "experiences"
         ],
@@ -15064,7 +15064,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShadowedArrivals"
+                  "$ref": "#/components/schemas/CrowdedGroups"
                 }
               }
             }
@@ -25909,6 +25909,99 @@
         "additionalProperties": false,
         "description": "A subregion an edit created for a division."
       },
+      "CrowdedGroups": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "regionId": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The leaf region the places lie in; null where no world view places them."
+                },
+                "regionName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "worldViewId": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "kindId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "kindName": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "shown": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "The published places of the group the region's page shows."
+                },
+                "shadowed": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "The published places of the group the rule shadows: in the tail, not on the page."
+                },
+                "arrivals": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "The unread arrivals of the group the rule would shadow once published, within the caller's scope."
+                }
+              },
+              "required": [
+                "regionId",
+                "regionName",
+                "worldViewId",
+                "kindId",
+                "kindName",
+                "type",
+                "shown",
+                "shadowed",
+                "arrivals"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "groups"
+        ],
+        "additionalProperties": false,
+        "description": "Every crowded city: each region, kind and type in which the rule shadows a place, the most shadowed first (#3084)."
+      },
       "CrowdingAnswered": {
         "type": "object",
         "properties": {
@@ -26095,6 +26188,24 @@
                     "refuse",
                     "clear"
                   ]
+                },
+                "reasonCode": {
+                  "description": "Why the place is refused: required with `refuse`, and refused with any other answer.",
+                  "type": "string",
+                  "enum": [
+                    "not-this-kind",
+                    "not-worth-a-visit",
+                    "not-one-place",
+                    "gone",
+                    "duplicate",
+                    "wrong-place",
+                    "other"
+                  ]
+                },
+                "note": {
+                  "description": "The curator's own words on the refusal.",
+                  "type": "string",
+                  "maxLength": 1000
                 }
               },
               "required": [
@@ -26484,7 +26595,7 @@
               "type"
             ],
             "additionalProperties": false,
-            "description": "The place's group: the leaf region it is listed under, as the shadowed arrivals are grouped."
+            "description": "The place's group: the leaf region it is listed under, as the crowded groups' read groups it."
           },
           "kind": {
             "type": "object",
@@ -27031,6 +27142,57 @@
               "null"
             ]
           },
+          "membership_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The membership the act was about while it lives — what a keep-out taken back from its row puts back (#3084); null where it names none."
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not-this-kind",
+                  "not-worth-a-visit",
+                  "not-one-place",
+                  "wrong-place",
+                  "duplicate",
+                  "gone",
+                  "source-text",
+                  "missing-from-rule",
+                  "never-gone",
+                  "rebuilt",
+                  "source-page",
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "reopened",
+                  "never-closed",
+                  "no-longer-seasonal",
+                  "never-seasonal",
+                  "same-spot",
+                  "never-there",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The curator's why, from the reasons the act offers; null where it gave none."
+          },
+          "takeable": {
+            "type": "boolean",
+            "description": "Whether the row is a keep-out its history can still take back (#3084): no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act."
+          },
           "batch": {
             "anyOf": [
               {
@@ -27073,6 +27235,9 @@
           "folded_name",
           "kind_id",
           "kind_name",
+          "membership_id",
+          "reason_code",
+          "takeable",
           "batch"
         ],
         "additionalProperties": false,
@@ -30159,6 +30324,37 @@
             "required": [
               "decision",
               "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "const": "take_back"
+              },
+              "membershipId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              "takesBack": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The keep-out taken back, by its act in the place's history: the curator's own why is that act's (#3084)."
+              }
+            },
+            "required": [
+              "decision",
+              "membershipId",
+              "takesBack"
             ]
           }
         ],
@@ -50083,84 +50279,6 @@
         "required": [
           "modelId"
         ]
-      },
-      "ShadowedArrivals": {
-        "type": "object",
-        "properties": {
-          "groups": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "regionId": {
-                  "anyOf": [
-                    {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "description": "The leaf region the arrivals lie in; null where no world view places them."
-                },
-                "regionName": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "worldViewId": {
-                  "anyOf": [
-                    {
-                      "type": "integer",
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "kindId": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                },
-                "kindName": {
-                  "type": "string"
-                },
-                "type": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "arrivals": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "regionId",
-                "regionName",
-                "worldViewId",
-                "kindId",
-                "kindName",
-                "type",
-                "arrivals"
-              ],
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": [
-          "groups"
-        ],
-        "additionalProperties": false,
-        "description": "The new arrivals a crowded city would shadow, which the review queue does not ask about, by region, kind and type."
       },
       "ShapeCredit": {
         "type": "object",

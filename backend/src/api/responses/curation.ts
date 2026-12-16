@@ -542,6 +542,14 @@ export const CurationLogEntry = z.strictObject({
   folded_name: z.string().nullable().describe('The folded entry\'s name, beside `folded_id`.'),
   kind_id: z.number().int().nullable().describe('The kind the act was about; null where it names none.'),
   kind_name: z.string().nullable().describe('The kind the act was about, by name; null where it names none.'),
+  membership_id: z.number().int().nullable().describe(
+    'The membership the act was about while it lives — what a keep-out taken back from its row puts back (#3084); null where it names none.',
+  ),
+  reason_code: z.enum(CURATION_REASON_CODES).nullable().describe("The curator's why, from the reasons the act offers; null where it gave none."),
+  takeable: z.boolean().describe(
+    'Whether the row is a keep-out its history can still take back (#3084): no answer about its membership came after it, '
+    + 'asked of the whole log, a later answer outside the caller\'s scope included; false for every other act.',
+  ),
   batch: z.strictObject({
     id: z.uuid(),
     count: z.number().int().describe('How many places the one click took this act on, this one included.'),

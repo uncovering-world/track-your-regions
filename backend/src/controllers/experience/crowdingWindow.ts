@@ -1,12 +1,12 @@
 /**
  * What a curator reads before answering a crowded city (ADR-0180, ADR-0183, #2282,
  * #2358): a group's places as its region page shows them, one place in its own
- * circle, and the arrivals the city's display would shadow, grouped for the
- * review page.
+ * circle, and every crowded city, a group of the places its rule shadows each,
+ * for the review page.
  *
  * GET /api/experiences/review/crowding/group?region=&kind=&type=
  * GET /api/experiences/review/crowding/place/:membershipId
- * GET /api/experiences/review/crowding/arrivals?worldViewId=&region=
+ * GET /api/experiences/review/crowding/groups?worldViewId=&region=
  *
  * What a curator decides is what a region's page shows, so the window is the
  * region's list (the maintainer, 2026-11-04): one region, one kind and one
@@ -26,19 +26,19 @@
 
 import type { z } from 'zod/v4';
 import type {
-  CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView, ShadowedArrivals,
+  CrowdedGroups, CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView,
 } from '../../api/responses/crowding.js';
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import {
-  FAME, KINDS, kindRecordSql, MEMBERSHIPS, membershipCandidateSql, membershipCrowdedSql,
+  CROWDING, FAME, KINDS, kindRecordSql, MEMBERSHIPS, membershipCandidateSql, membershipCrowdedSql,
   membershipVisibleSql,
 } from '../../db/membership.js';
 import { hasPinSql } from '../../db/readerPredicates.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import { notFound, Refusal } from '../../middleware/errorHandler.js';
 import type {
-  crowdingGroupQuerySchema, crowdingPlaceParamSchema, crowdingPlaceQuerySchema, shadowedArrivalsQuerySchema,
+  crowdedGroupsQuerySchema, crowdingGroupQuerySchema, crowdingPlaceParamSchema, crowdingPlaceQuerySchema,
 } from '../../types/index.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { measurableSql } from '../../services/sync/crowding.js';
@@ -298,7 +298,7 @@ function kindOf(kind: KindRule & { crowding_limit: number; crowding_radius_km: n
  * A crowded city's group as its region page shows it (#2358): every place of
  * the kind and type placed in the region or under it (`regionSubtreeCte`, as
  * the Region chip reads "within") and not rejected from it, or for `none` the
- * places no leaf of a public world view places, as the shadowed arrivals'
+ * places no leaf of a public world view places, as the crowded groups'
  * `none` group reads them, best known first.
  */
 export async function getCrowdingGroup(
@@ -320,8 +320,8 @@ export async function getCrowdingGroup(
   const within = query.region !== 'none';
   // The places the region's page holds: placed in it or under it, less what a curator rejected
   // from it. For `none`, the places no leaf of a public world view places (`groupLeafSql`), the
-  // world view asked for where one is, as the shadowed arrivals' `none` group reads them, so every
-  // arrival that group counts is answered here.
+  // world view asked for where one is, as the crowded groups' `none` group reads them, so every
+  // place that group counts is answered here.
   const inRegion = within
     ? `EXISTS (SELECT 1 FROM experience_regions er JOIN region_subtree rs ON rs.id = er.region_id
                 WHERE er.experience_id = e.id)
@@ -358,7 +358,7 @@ export async function getCrowdingGroup(
 /**
  * A place of a crowded city in its own circle (#2358): the place with the
  * rule's count, the group it is listed under (its leaf in the world view
- * asked for, as the group and arrivals reads group it), and every other place of its
+ * asked for, as the group and the groups reads group it), and every other place of its
  * kind and type within the radius (`aroundSql`, the card's count), each
  * marked where it counts above the place (`crowding_above()`). The rule
  * counts a new arrival the curator's scope leaves out, and one whose source no
@@ -396,7 +396,7 @@ export async function getCrowdingPlace(
   const aroundParams = [caller.id, kind.id, centre.experience_id, kind.crowding_radius_km, centre.type, membershipId];
   const [placeRead, aroundRead, unlistedRead] = await Promise.all([
     // $1 the caller (the scope's prelude), $2 the membership, $3 whether an admin asks, $4 the
-    // radius, $5 the world view whose leaves group it, as the group and arrivals reads take it.
+    // radius, $5 the world view whose leaves group it, as the group and the groups reads take it.
     pool.query<PlaceRow & { region_id: number | null; region_name: string | null }>(`${CURATOR_SCOPED_REGIONS_CTE}
       SELECT ${columns}, leaf.region_id, leaf.region_name
         FROM ${MEMBERSHIPS} m
@@ -464,45 +464,90 @@ export async function getCrowdingPlace(
 }
 
 /**
- * The arrivals a crowded city would shadow, grouped by region, kind and type:
- * "Berlin · Squares & streets · square: 11 new". The review queue asks about
- * none of them (`arrivalOpenSql`), so this is where they are asked, each group
- * opening its region's list (`getCrowdingGroup`).
+ * Every crowded city, as the review page's tab lists them (#3084): each leaf
+ * region, kind and type in which the rule shadows a place, with how many places
+ * its region page shows, how many it shadows and how many unread arrivals it
+ * would shadow once published — "Berlin · Squares & streets · square: 10 shown,
+ * 18 in the shadow" — the most shadowed first, each opening its region's list
+ * (`getCrowdingGroup`). The review queue asks about no shadowed arrival
+ * (`arrivalOpenSql`), and a published place in the shadow is asked about by
+ * nothing, so this is where both are reached.
  *
- * An arrival is grouped under its leaf (`groupLeafSql`); one no world view
- * places is grouped under none. A region asked for (#2349) keeps the groups
- * within it: each arrival placed in the region or under it, as the queue's
- * Region chip reads "within" (`regionSubtreeCte`), grouped under its leaf
- * there — Berlin's squares by Berlin's districts, a leaf's under the leaf
- * itself. `none` keeps the arrivals grouped under no region. An arrival is
- * grouped under a leaf a curator did not reject it from where it has one
- * (`groupLeafSql`), and not counted where it has none, since a leaf's list
- * does not hold a place rejected from it (`getCrowdingGroup`).
+ * The groups are found from the crowded-out set (`membershipCrowdedSql`): a
+ * published place whoever asks, an unread arrival within the caller's scope
+ * while its source still offers it, as the window lists them (`listedSql`).
+ * A group is listed where the caller may answer one place it shadows. Each
+ * place is grouped under its leaf (`groupLeafSql`); one no world view places is
+ * grouped under none. A region asked for (#2349) keeps the groups within it:
+ * each place placed in the region or under it, as the queue's Region chip reads
+ * "within" (`regionSubtreeCte`), grouped under its leaf there — Berlin's
+ * squares by Berlin's districts, a leaf's under the leaf itself. `none` keeps
+ * the places grouped under no region. A place is grouped under a leaf a curator
+ * did not reject it from where it has one (`groupLeafSql`), and not counted
+ * where it has none, since a leaf's list does not hold a place rejected from it.
+ *
+ * What a group shows is counted as its window lists the region's page: the
+ * published places of the kind and type placed in the leaf, not rejected from
+ * it and not crowded out; for `none`, those no leaf of a readable world view
+ * places. What it shadows is counted as the window lists it too, places on a
+ * pin alone (`hasPinSql`): a place a curator gave shape `none` keeps its
+ * crowding row until the next whole recount (`recount_crowding` finds the rows
+ * it clears by their pin), and a count of it would open a group on a place
+ * its window cannot list.
  */
-export async function listShadowedArrivals(
-  { query, caller }: { query: z.output<typeof shadowedArrivalsQuerySchema>; caller: Express.User },
-): Promise<ShadowedArrivals> {
+export async function listCrowdedGroups(
+  { query, caller }: { query: z.output<typeof crowdedGroupsQuerySchema>; caller: Express.User },
+): Promise<CrowdedGroups> {
   const isAdmin = caller.role === 'admin';
   const within = typeof query.region === 'number';
   let regionKept = 'TRUE';
   if (query.region === 'none') regionKept = 'leaf.region_id IS NULL';
   else if (within) regionKept = 'leaf.region_id IS NOT NULL';
+  // $1 the caller (the scope's prelude), $2 the world view, $3 whether an admin asks, then $4 the region.
   const result = await pool.query<{
     region_id: number | null; region_name: string | null; world_view_id: number | null;
-    kind_id: number; kind_name: string; type: string | null; arrivals: number;
+    kind_id: number; kind_name: string; type: string | null; shown: number; shadowed: number; arrivals: number;
   }>(`${CURATOR_SCOPED_REGIONS_CTE}${within ? regionSubtreeCte('$4') : ''}
-    SELECT leaf.region_id, leaf.region_name, leaf.world_view_id,
-           m.kind_id, k.name AS kind_name, m.type, count(*)::int AS arrivals
-      FROM ${MEMBERSHIPS} m
-      JOIN experiences e ON e.id = m.experience_id
-      JOIN ${KINDS} k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
-      ${groupLeafSql({ isAdmin: '$3', worldView: '$2', within })}
-     WHERE m.curation_state = 'pending' AND ${membershipCandidateSql('m')} AND e.missing_since IS NULL
-       AND ${membershipCrowdedSql('m')}
-       AND ${queueScopeSql(isAdmin, 'm.source_id')} AND ${regionKept}
-       AND (leaf.region_id IS NULL OR ${notRejectedInSql('leaf.region_id')})
-     GROUP BY leaf.region_id, leaf.region_name, leaf.world_view_id, m.kind_id, k.name, k.display_priority, m.type
-     ORDER BY count(*) DESC, leaf.region_name, k.display_priority, m.type`,
+    , crowded AS (
+      SELECT leaf.region_id, leaf.region_name, leaf.world_view_id, m.kind_id, m.type,
+             m.curation_state = 'pending' AS arriving,
+             ${queueScopeSql(isAdmin, 'm.source_id')} AS answerable
+        FROM ${CROWDING} c
+        JOIN ${MEMBERSHIPS} m ON m.id = c.membership_id
+        JOIN experiences e ON e.id = m.experience_id
+        JOIN ${KINDS} k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
+        ${groupLeafSql({ isAdmin: '$3', worldView: '$2', within })}
+       WHERE ${membershipCandidateSql('m')} AND ${listedSql(isAdmin)} AND ${hasPinSql('e')} AND ${regionKept}
+         AND (leaf.region_id IS NULL OR ${notRejectedInSql('leaf.region_id')})
+    ), grouped AS (
+      SELECT region_id, region_name, world_view_id, kind_id, type,
+             count(*) FILTER (WHERE NOT arriving)::int AS shadowed,
+             count(*) FILTER (WHERE arriving)::int AS arrivals
+        FROM crowded
+       GROUP BY region_id, region_name, world_view_id, kind_id, type
+      HAVING bool_or(answerable)
+    )
+    SELECT g.region_id, g.region_name, g.world_view_id, g.kind_id, k.name AS kind_name, g.type,
+           shown.shown, g.shadowed, g.arrivals
+      FROM grouped g
+      JOIN ${KINDS} k ON k.id = g.kind_id
+      CROSS JOIN LATERAL (
+        SELECT count(*)::int AS shown
+          FROM (SELECT er.experience_id AS id FROM experience_regions er WHERE er.region_id = g.region_id
+                UNION ALL
+                SELECT e.id FROM experiences e
+                 WHERE g.region_id IS NULL AND NOT EXISTS (
+                   SELECT 1 FROM experience_regions er
+                     JOIN regions r ON r.id = er.region_id AND r.is_leaf
+                     JOIN world_views wv ON wv.id = r.world_view_id
+                    WHERE er.experience_id = e.id AND (wv.is_public OR $3::boolean)
+                      AND ($2::int IS NULL OR r.world_view_id = $2::int))) placed
+          JOIN experiences e ON e.id = placed.id
+          JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id AND m.kind_id = g.kind_id AND m.type IS NOT DISTINCT FROM g.type
+         WHERE ${membershipCandidateSql('m')} AND ${membershipVisibleSql('m')} AND NOT ${membershipCrowdedSql('m')}
+           AND ${hasPinSql('e')}
+           AND (g.region_id IS NULL OR ${notRejectedInSql('g.region_id')})) shown
+     ORDER BY g.shadowed + g.arrivals DESC, g.region_name, k.display_priority, g.type`,
   [caller.id, query.worldViewId ?? null, isAdmin, ...(within ? [query.region] : [])]);
   return {
     groups: result.rows.map(row => ({
@@ -512,6 +557,8 @@ export async function listShadowedArrivals(
       kindId: row.kind_id,
       kindName: row.kind_name,
       type: row.type,
+      shown: row.shown,
+      shadowed: row.shadowed,
       arrivals: row.arrivals,
     })),
   };
