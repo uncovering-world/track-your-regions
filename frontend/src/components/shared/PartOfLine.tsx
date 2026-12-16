@@ -5,8 +5,8 @@
  * one of the site's three places. The count is the whole's places a reader is
  * shown (`part_of.places`), and the line is drawn only while a reader may be
  * sent to the whole, which the name links to where the open world view
- * places it (`PlaceLink`). Only a whole a source lists in full is counted
- * (`part_of.listed`, #2125): the Roland, which a Wikidata statement makes a
+ * places it (`PlaceLink`). Only a whole that reads a "k of N" is counted
+ * (`part_of.listed`, #2125, #3073): the Roland, which a Wikidata statement makes a
  * part of the Town Hall and Roland on the Marketplace of Bremen, reads "Part
  * of Town Hall and Roland on the Marketplace of Bremen" and no "1 place".
  */
