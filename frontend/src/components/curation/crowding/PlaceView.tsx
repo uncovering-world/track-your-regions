@@ -28,7 +28,7 @@ import { ReaderEditionBeside } from '../../shared/WikipediaArticleLink';
 import { AnswerButtons } from './AnswerButtons';
 import { circleHeading, circleRows } from './circleGroups';
 import { CrowdingRow, CrowdingTable, STANDING_COLOR } from './CrowdingTable';
-import { drawnStanding, type Staging } from './crowdingStaging';
+import { drawnStanding, type Staging, type TakeOutReason } from './crowdingStaging';
 import { VenueCreditLine, type FigureColumns } from './FigureTable';
 import { bringIntoView } from './rowInView';
 import { distanceWords, nounOf, ruleReading, whyWords, type RuleWords } from './rowWords';
@@ -82,7 +82,7 @@ export function PlaceView({ view, places, rule, staging, columns, frozen = false
   /** A place around it clicked: its own circle opens. */
   onOpen: (membershipId: number) => void;
   /** An answer staged for the open place, on its card, or for a place around it, in its row. */
-  onAnswer: (place: CrowdingGroupPlace, answer: CrowdingAnswer) => void;
+  onAnswer: (place: CrowdingGroupPlace, answer: CrowdingAnswer, reason?: TakeOutReason) => void;
 }) {
   const { place } = view;
   const rows = circleRows(view);
@@ -120,7 +120,7 @@ export function PlaceView({ view, places, rule, staging, columns, frozen = false
             </Stack>
           )}
           <Typography variant="body2">{ruleReading(place, rule, view.typeExempt)}</Typography>
-          <AnswerButtons place={place} staging={staging} frozen={frozen} size="medium" onAnswer={answer => onAnswer(place, answer)} />
+          <AnswerButtons place={place} staging={staging} frozen={frozen} size="medium" onAnswer={(answer, reason) => onAnswer(place, answer, reason)} />
           <Typography variant="caption" color="text.secondary">
             The answer is about {place.name} alone. Every other {nounOf(rule, 1)} keeps its own standing.
           </Typography>
@@ -152,7 +152,7 @@ export function PlaceView({ view, places, rule, staging, columns, frozen = false
                 note={row.note}
                 why={full ? whyWords(full, rule, view.typeExempt) : null}
                 answers={full && (
-                  <AnswerButtons place={full} staging={staging} frozen={frozen} onAnswer={answer => onAnswer(full, answer)} />
+                  <AnswerButtons place={full} staging={staging} frozen={frozen} onAnswer={(answer, reason) => onAnswer(full, answer, reason)} />
                 )}
                 distance={distanceWords(entry.distanceM)}
                 columns={columns} hovered={hovered === entry.membershipId} found={found === entry.membershipId}

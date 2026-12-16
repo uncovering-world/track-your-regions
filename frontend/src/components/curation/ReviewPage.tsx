@@ -59,7 +59,7 @@ import { LazyCrowdedCities } from './crowding/LazyCrowdedCities';
 import { LeaveStagedDialog } from './crowding/LeaveStagedDialog';
 import { LazyReviewQueueMap } from './queueMap/LazyReviewQueueMap';
 import { useMapWalk } from './queueMap/useMapWalk';
-import { useShadowedArrivals } from './crowding/useShadowedArrivals';
+import { useCrowdedGroups } from './crowding/useCrowdedGroups';
 import type { GroupStagings } from './crowding/crowdedGroups';
 
 /**
@@ -146,8 +146,9 @@ export function ReviewPage() {
    * curator who leaves the tab by Back finds them on return; leaving it by its own tab
    * asks first, since the queue's tab shows none of them.
    */
-  const shadowed = useShadowedArrivals();
-  const shadowedCount = shadowed.data?.groups.reduce((sum, group) => sum + group.arrivals, 0);
+  const crowded = useCrowdedGroups();
+  // The tab counts the crowded cities, a group each, not the places in their shadow (#3084).
+  const crowdedCount = crowded.data?.groups.length;
   const [crowdStagings, setCrowdStagings] = useState<GroupStagings>(new Map());
   const crowdStaged = [...crowdStagings.values()].reduce((sum, staging) => sum + staging.size, 0);
   const [leavingCrowd, setLeavingCrowd] = useState(false);
@@ -443,9 +444,9 @@ export function ReviewPage() {
         sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}
       >
         <Tab value="questions" label={<TabLabel name="Questions" count={queue.isLoading ? undefined : total} />} sx={{ textTransform: 'none' }} />
-        {/* The arrivals a crowded city would shadow (#2282), which no question asks about:
-            asked a city and a type at a time, whatever the queue's filters say. */}
-        <Tab value="crowded" label={<TabLabel name="Crowded cities" count={shadowedCount} />} sx={{ textTransform: 'none' }} />
+        {/* Every crowded city (#2282, #3084), which no question asks about: answered a city
+            and a type at a time, whatever the queue's filters say. */}
+        <Tab value="crowded" label={<TabLabel name="Crowded cities" count={crowdedCount} />} sx={{ textTransform: 'none' }} />
       </Tabs>
 
       {!questionsOpen && (

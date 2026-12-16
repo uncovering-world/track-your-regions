@@ -47,7 +47,7 @@ vi.mock('./feed/ReviewToolbar', () => ({ ReviewToolbar: () => null }));
 
 // The crowded-city read (#2282): no arrival a crowded city shadows.
 vi.mock('../../api/crowding', () => ({
-  fetchShadowedArrivals: vi.fn(async () => ({ groups: [] })),
+  fetchCrowdedGroups: vi.fn(async () => ({ groups: [] })),
 }));
 vi.mock('../../api/reviewQueue', () => ({
   fetchReviewQueue: async (params: unknown) => shaped(await mockedFetch(params)),

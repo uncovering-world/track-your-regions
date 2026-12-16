@@ -9,7 +9,9 @@
  *
  * A near pair's *part of* or *two places* is taken back from its row the same
  * way (#1991), whether the pass read it off Wikidata or a curator gave it: the
- * pair is asked about again on the review queue.
+ * pair is asked about again on the review queue. So is a place a curator took
+ * out of a kind (#3084), from its card or a crowded city's window: it is put
+ * back into the kind as the card's put-back puts it.
  *
  * A place a merge folded another entry into reads that entry's history too
  * (#1366): what was decided about it came along with what the merge moved, a
@@ -27,8 +29,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import {
-  fetchCurationLog, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge, undoSeparation,
-  type CurationLogEntry,
+  fetchCurationLog, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
+  undoSeparation, type CurationLogEntry,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -37,7 +39,7 @@ import { displayNameOf } from '../../utils/displayName';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
 import {
-  catalogueActor, takeableItems, takeablePair, takeableSeriesAnswer, undoableMerge, undoableSeparation,
+  catalogueActor, takeableItems, takeableKeepOut, takeablePair, takeableSeriesAnswer, undoableMerge, undoableSeparation,
   type TakeableItem,
 } from './curationLog';
 
@@ -73,7 +75,7 @@ function HistoryActions({
   /** The confirmed component items this row can still take back (#1317). */
   takeBacks?: TakeableItem[];
   onTakeBack?: (item: TakeableItem) => void;
-  /** Present on a pair's answer (#1991), or a series answer (#2126), this place can still take back. */
+  /** Present on a pair's answer (#1991), a series answer (#2126) or a keep-out (#3084) this place can still take back. */
   onTakeBackAnswer?: () => void;
   /** A take-back of the history's is in flight: the pressed one works, the rest wait (#2718). */
   busy: boolean;
@@ -115,6 +117,7 @@ function actEntryOf(entry: CurationLogEntry): ActEntry {
     details: entry.details,
     kind_id: entry.kind_id,
     kind_name: entry.kind_name,
+    reason_code: entry.reason_code,
     created_at: entry.created_at,
     // A curator who set no display name, or a blank one, is still somebody; the
     // catalogue's own acts are nobody's (ADR-0086, ADR-0141).
@@ -177,8 +180,18 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
     onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
   });
 
-  const takeBackAnswerOf = (pair: number | null, series: number | null) => {
+  // The place is back in the kind, on its lists and its map, as the card's put-back puts it.
+  const takeBackKept = (membershipId: number, keptOutLogId: number) => answer.press({
+    send: () => takeBackKeepOut(experienceId, membershipId, keptOutLogId),
+    outcome: (data) => (data.placementFailed
+      ? `It could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
+      : undefined),
+    onSaved: () => { historyRead(); invalidateExperiences(queryClient, { experienceId }); },
+  });
+
+  const takeBackAnswerOf = (entry: CurationLogEntry, pair: number | null, series: number | null, kept: number | null) => {
     if (pair !== null) return () => takeBackPair(pair);
+    if (kept !== null) return () => takeBackKept(kept, entry.id);
     return series === null ? undefined : () => takeBackSeries(series);
   };
 
@@ -230,13 +243,14 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
                 const act = own ? undoableAct(entry, log, experienceId) : null;
                 const pair = own ? takeablePair(entry, log) : null;
                 const series = own && takeableSeriesAnswer(entry, log) ? entry.id : null;
+                const kept = own ? takeableKeepOut(entry) : null;
                 return (
                   <HistoryActions
                     onUndo={act === null ? undefined : () => startUndo(act)}
                     undoLabel={act !== null && 'separation' in act ? 'Undo this separation' : 'Undo this merge'}
                     takeBacks={own ? takeableItems(entry, log) : []}
                     onTakeBack={takeBack}
-                    onTakeBackAnswer={takeBackAnswerOf(pair, series)}
+                    onTakeBackAnswer={takeBackAnswerOf(entry, pair, series, kept)}
                     busy={answer.busy}
                   />
                 );

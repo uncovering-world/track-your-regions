@@ -3,7 +3,7 @@
  * views.
  *
  * - **The region's list**: every place of the group as a dot coloured by where
- *   it stands — on the region page, shadowed, new, or not taken once an answer
+ *   it stands — on the region page, shadowed, new, or taken out once an answer
  *   is staged — framed on the group's places.
  * - **A place's circle**: the kind's radius around the place, drawn on the
  *   sphere as a dashed circle (`radiusCircle`) and framed (`frameGeoJson`,
@@ -175,7 +175,7 @@ export function CrowdingLegend({ view }: { view: CrowdingMapView }) {
           <Swatch look={STANDING_LOOK.shown} label="on the region page" />
           <Swatch look={STANDING_LOOK.shadowed} label="shadowed" />
           <Swatch look={STANDING_LOOK.new} label="new, waiting for a curator" />
-          <Swatch look={STANDING_LOOK.refused} label="not taken" />
+          <Swatch look={STANDING_LOOK.refused} label="taken out" />
         </>
       ) : (
         <>

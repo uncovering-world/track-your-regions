@@ -356,12 +356,13 @@ describe('the window open on a place, as a way in opens it', () => {
     // After the name, the answers; the guide's yes opens the articles behind it, no answer (#2520).
     const buttons = (name: string) => rowOf(name).queryAllByRole('button')
       .filter(button => !button.getAttribute('aria-label')?.includes('Wikivoyage articles'))
-      .map(button => button.textContent).slice(1);
-    expect(buttons('Nollendorfplatz')).toEqual(['Shadow']);
-    expect(buttons('Leipziger Platz')).toEqual(['Show anyway', 'Keep shadowed']);
+      .map(button => button.textContent?.replace('\u00a0▾', '')).slice(1);
+    expect(buttons('Nollendorfplatz')).toEqual(['Shadow', 'Take out']);
+    expect(buttons('Leipziger Platz')).toEqual(['Show anyway', 'Keep shadowed', 'Take out']);
     expect(buttons('Rosa-Luxemburg-Platz')).toEqual(['Publish', 'Shadow', 'Don’t take']);
     expect(buttons('Schloßplatz')).toEqual(['Show anyway', 'Keep shadowed', 'Don’t take']);
-    expect(buttons('Kulturforum')).toEqual([]);
+    // A place holding works is always shown, but it can still be taken out of the kind (#3084).
+    expect(buttons('Kulturforum')).toEqual(['Take out']);
     expect(rowOf('Kulturforum').getByText('Always shown: it holds works')).toBeInTheDocument();
   });
 
@@ -591,6 +592,30 @@ describe('answers applied together', () => {
     expect(onApplied).toHaveBeenCalledWith(expect.arrayContaining([expect.stringContaining('Schloßplatz')]));
   });
 
+  it('takes a shadowed place out of the kind with the reason picked, and sends the reason (#3084)', async () => {
+    mockedAnswer.mockResolvedValue({
+      answered: [{ membershipId: LEIPZIGER_PLATZ, experienceId: 1011, name: 'Leipziger Platz', answer: 'refuse', pin: null, published: false, refused: true }],
+      refused: [],
+      outOfScope: 0,
+      placementFailed: [],
+    });
+    renderWindow();
+    await inRegion();
+
+    // The button asks why first: nothing is staged until a reason is picked.
+    fireEvent.click(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out' }));
+    expect(screen.getByText('Answers are staged across the region and applied together.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Nothing to see' }));
+    expect(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out: nothing to see' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/^1 answer staged: take Leipziger Platz out \(nothing to see\)\./)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith([
+      { membershipId: LEIPZIGER_PLATZ, answer: 'refuse', reasonCode: 'not-worth-a-visit' },
+    ]));
+    expect(await screen.findByText('1 place taken out of the kind: Leipziger Platz.')).toBeInTheDocument();
+  });
+
   it('returns to the region’s list once the open place is not taken', async () => {
     mockedAnswer.mockResolvedValue({
       answered: [{ membershipId: SCHLOSSPLATZ, experienceId: 1014, name: 'Schloßplatz', answer: 'refuse', pin: null, published: false, refused: true }],
@@ -602,6 +627,7 @@ describe('answers applied together', () => {
     await screen.findByRole('heading', { name: 'Schloßplatz', level: 3 });
 
     fireEvent.click(card().getByRole('button', { name: 'Don’t take' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Same as another' }));
     fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
     expect(await screen.findByText('On the region page · 11, and 1 new that would be — best known first')).toBeInTheDocument();
   });
@@ -618,6 +644,7 @@ describe('answers applied together', () => {
     await screen.findByRole('heading', { name: 'Schloßplatz', level: 3 });
 
     fireEvent.click(card().getByRole('button', { name: 'Don’t take' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Same as another' }));
     fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
     expect(await screen.findByText('On the region page · 11, and 1 new that would be — best known first')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Schloßplatz', level: 3 })).toBeNull();
@@ -661,6 +688,50 @@ describe('answers applied together', () => {
     expect(await screen.findByRole('button', { name: 'Apply 1 answer' })).toBeEnabled();
     expect(rowOf('Nollendorfplatz').getByRole('button', { name: 'Shadow' })).toHaveAttribute('aria-pressed', 'true');
     expect(rowOf('Schloßplatz').getByRole('button', { name: 'Show anyway' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  describe('keeps a refusal staged whose reason changed while an Apply ran, which that Apply did not send (#3084)', () => {
+    const settledRefusal = {
+      answered: [{
+        membershipId: LEIPZIGER_PLATZ, experienceId: 1012, name: 'Leipziger Platz', answer: 'refuse' as const,
+        pin: null, published: false, refused: true,
+      }],
+      refused: [],
+      outOfScope: 0,
+      placementFailed: [],
+    };
+
+    async function changeTheReasonWhileItGoes(settle: (finish: (value: unknown) => void, fail: (error: unknown) => void) => void) {
+      let finish: (value: unknown) => void = () => {};
+      let fail: (error: unknown) => void = () => {};
+      mockedAnswer.mockReturnValue(new Promise((resolve, reject) => { finish = resolve as never; fail = reject; }) as never);
+      renderWindow();
+      await inRegion();
+
+      fireEvent.click(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out' }));
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Same as another' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Apply 1 answer' }));
+      await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith([
+        { membershipId: LEIPZIGER_PLATZ, answer: 'refuse', reasonCode: 'duplicate' },
+      ]));
+      // While it goes, the curator takes the refusal back and refuses for another reason.
+      fireEvent.click(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out: same as another' }));
+      fireEvent.click(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out' }));
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Nothing to see' }));
+      settle(finish, fail);
+
+      expect(await screen.findByRole('button', { name: 'Apply 1 answer' })).toBeEnabled();
+      expect(rowOf('Leipziger Platz').getByRole('button', { name: 'Take out: nothing to see' }))
+        .toHaveAttribute('aria-pressed', 'true');
+    }
+
+    it('when the Apply settles whole', async () => {
+      await changeTheReasonWhileItGoes(finish => finish(settledRefusal));
+    });
+
+    it('when a later page fails after the refusal settled', async () => {
+      await changeTheReasonWhileItGoes((_, fail) => fail(new CrowdingPartlyApplied(settledRefusal, new Error('The connection was lost'))));
+    });
   });
 
   it('takes a staged answer back with a second press and with Reset', async () => {

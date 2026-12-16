@@ -5354,6 +5354,36 @@ export const CurationLogEntryAction = {
 } as const;
 
 /**
+ * The curator's why, from the reasons the act offers; null where it gave none.
+ */
+export type CurationLogEntryReasonCode = typeof CurationLogEntryReasonCode[keyof typeof CurationLogEntryReasonCode] | null;
+
+
+export const CurationLogEntryReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
+  other: 'other',
+} as const;
+
+/**
  * What the act changed, in the shape its action writes.
  */
 export type CurationLogEntryDetails = {[key: string]: unknown} | null;
@@ -5407,6 +5437,12 @@ export interface CurationLogEntry {
      * @nullable
      */
   kind_name: string | null;
+  /** The membership the act was about while it lives — what a keep-out taken back from its row puts back (#3084); null where it names none. */
+  membership_id: number | null;
+  /** The curator's why, from the reasons the act offers; null where it gave none. */
+  reason_code: CurationLogEntryReasonCode;
+  /** Whether the row is a keep-out its history can still take back (#3084): no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act. */
+  takeable: boolean;
   /** The batch the act was one of (#957): one click over many places; null for an act on this place alone. */
   batch: CurationLogEntryBatch;
 }
@@ -8560,7 +8596,7 @@ export interface CrowdingGroup {
 }
 
 /**
- * The place's group: the leaf region it is listed under, as the shadowed arrivals are grouped.
+ * The place's group: the leaf region it is listed under, as the crowded groups' read groups it.
  */
 export type CrowdingPlaceViewGroup = {
   /** The region; null for the places no region places. */
@@ -8681,7 +8717,7 @@ export type CrowdingPlaceViewAroundItem = {
  */
 export interface CrowdingPlaceView {
   place: CrowdingGroupPlace;
-  /** The place's group: the leaf region it is listed under, as the shadowed arrivals are grouped. */
+  /** The place's group: the leaf region it is listed under, as the crowded groups' read groups it. */
   group: CrowdingPlaceViewGroup;
   kind: CrowdingPlaceViewKind;
   typeExempt: boolean;
@@ -8702,8 +8738,8 @@ export interface CrowdingPlaceView {
   measuringRun: string | null;
 }
 
-export type ShadowedArrivalsGroupsItem = {
-  /** The leaf region the arrivals lie in; null where no world view places them. */
+export type CrowdedGroupsGroupsItem = {
+  /** The leaf region the places lie in; null where no world view places them. */
   regionId: number | null;
   /** @nullable */
   regionName: string | null;
@@ -8717,6 +8753,19 @@ export type ShadowedArrivalsGroupsItem = {
   /** @nullable */
   type: string | null;
   /**
+     * The published places of the group the region's page shows.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shown: number;
+  /**
+     * The published places of the group the rule shadows: in the tail, not on the page.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shadowed: number;
+  /**
+     * The unread arrivals of the group the rule would shadow once published, within the caller's scope.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -8724,10 +8773,10 @@ export type ShadowedArrivalsGroupsItem = {
 };
 
 /**
- * The new arrivals a crowded city would shadow, which the review queue does not ask about, by region, kind and type.
+ * Every crowded city: each region, kind and type in which the rule shadows a place, the most shadowed first (#3084).
  */
-export interface ShadowedArrivals {
-  groups: ShadowedArrivalsGroupsItem[];
+export interface CrowdedGroups {
+  groups: CrowdedGroupsGroupsItem[];
 }
 
 export type CrowdingAnswersBodyAnswersItemAnswer = typeof CrowdingAnswersBodyAnswersItemAnswer[keyof typeof CrowdingAnswersBodyAnswersItemAnswer];
@@ -8741,6 +8790,22 @@ export const CrowdingAnswersBodyAnswersItemAnswer = {
   clear: 'clear',
 } as const;
 
+/**
+ * Why the place is refused: required with `refuse`, and refused with any other answer.
+ */
+export type CrowdingAnswersBodyAnswersItemReasonCode = typeof CrowdingAnswersBodyAnswersItemReasonCode[keyof typeof CrowdingAnswersBodyAnswersItemReasonCode];
+
+
+export const CrowdingAnswersBodyAnswersItemReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  gone: 'gone',
+  duplicate: 'duplicate',
+  'wrong-place': 'wrong-place',
+  other: 'other',
+} as const;
+
 export type CrowdingAnswersBodyAnswersItem = {
   /**
      * @maximum 2147483647
@@ -8748,6 +8813,13 @@ export type CrowdingAnswersBodyAnswersItem = {
      */
   membershipId: number;
   answer: CrowdingAnswersBodyAnswersItemAnswer;
+  /** Why the place is refused: required with `refuse`, and refused with any other answer. */
+  reasonCode?: CrowdingAnswersBodyAnswersItemReasonCode;
+  /**
+     * The curator's own words on the refusal.
+     * @maxLength 1000
+     */
+  note?: string;
 };
 
 export interface CrowdingAnswersBody {
@@ -9303,6 +9375,25 @@ export type ExperienceAdmissionBody = {
   remember?: boolean;
   /** Why the curator acted, kept in the log entry the act writes. A put-back always says why. */
   reasonCode: 'missing-from-rule' | 'other';
+} | {
+  decision: 'take_back';
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  membershipId: number;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  /**
+     * The keep-out taken back, by its act in the place's history: the curator's own why is that act's (#3084).
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  takesBack: number;
 };
 
 /**
@@ -13865,7 +13956,7 @@ export type GetExperiencesReviewQueueMapNamesParams = {
 export type GetExperiencesReviewCrowdingGroupParams = {
   region: 'none' | number;
   /**
-   * For `none`: the world view whose leaves place a place, as the shadowed arrivals' read takes it.
+   * For `none`: the world view whose leaves place a place, as the crowded groups' read takes it.
    * @maximum 2147483647
    * @exclusiveMinimum 0
    */
@@ -13890,7 +13981,7 @@ export type GetExperiencesReviewCrowdingPlaceByMembershipIdParams = {
   worldViewId?: number;
 };
 
-export type GetExperiencesReviewCrowdingArrivalsParams = {
+export type GetExperiencesReviewCrowdingGroupsParams = {
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0
@@ -18392,7 +18483,7 @@ export const getExperiencesReviewCrowdingPlaceByMembershipId = async (membership
 
 
 
-export const getGetExperiencesReviewCrowdingArrivalsUrl = (params?: GetExperiencesReviewCrowdingArrivalsParams,) => {
+export const getGetExperiencesReviewCrowdingGroupsUrl = (params?: GetExperiencesReviewCrowdingGroupsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -18404,16 +18495,16 @@ export const getGetExperiencesReviewCrowdingArrivalsUrl = (params?: GetExperienc
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/api/experiences/review/crowding/arrivals?${stringifiedParams}` : `/api/experiences/review/crowding/arrivals`
+  return stringifiedParams.length > 0 ? `/api/experiences/review/crowding/groups?${stringifiedParams}` : `/api/experiences/review/crowding/groups`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary The new arrivals a crowded city would shadow, by region, kind and type, within the caller's scope
+ * @summary Every region, kind and type in which a crowded city shadows a place, with how many it shows and shadows, the most shadowed first
  */
-export const getExperiencesReviewCrowdingArrivals = async (params?: GetExperiencesReviewCrowdingArrivalsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ShadowedArrivals> => {
+export const getExperiencesReviewCrowdingGroups = async (params?: GetExperiencesReviewCrowdingGroupsParams, options?: Parameters<typeof apiFetch>[1]): Promise<CrowdedGroups> => {
 
-  return apiFetch<ShadowedArrivals>(getGetExperiencesReviewCrowdingArrivalsUrl(params),
+  return apiFetch<CrowdedGroups>(getGetExperiencesReviewCrowdingGroupsUrl(params),
   {
     ...options,
     method: 'GET'

@@ -146,6 +146,20 @@ describe('invalidateExperiences', () => {
     client.clear();
   });
 
+  it("refreshes the crowded cities and their window, whose counts a place taken out or put back changes", () => {
+    const client = new QueryClient();
+    const groups = queryKeys.curation.crowdedGroupsWithin(12);
+    const window = queryKeys.curation.crowdingGroup('12-4-church');
+    client.setQueryData(groups, [{ shown: 30, shadowed: 94 }]);
+    client.setQueryData(window, { shown: [], shadowed: [] });
+
+    invalidateExperiences(client, { experienceId: 7377 });
+
+    expect(client.getQueryState(groups)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(window)?.isInvalidated).toBe(true);
+    client.clear();
+  });
+
   it('leaves it alone when nothing is named', () => {
     // Not `{ experienceId: 3 }`, which would be the bug written down as a rule:
     // an object whose points just changed invalidates pins in regions the caller

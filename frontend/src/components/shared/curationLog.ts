@@ -1139,6 +1139,18 @@ export function takeableSeriesAnswer(
     && (other.action === 'series_question_answered' || other.action === 'series_question_taken_back'));
 }
 
+/**
+ * The membership a History row's keep-out can still be taken back on (#3084),
+ * or null: a place a curator kept out of a kind, from its card or a crowded
+ * city's window, while no answer about that membership's admission came after
+ * it. The server says so of each row (`takeable`), asked of the whole log,
+ * since a later answer may lie outside the caller's scope and the read leaves
+ * it out; the take-back asks again under the place's lock.
+ */
+export function takeableKeepOut(entry: { takeable: boolean; membership_id: number | null }): number | null {
+  return entry.takeable ? entry.membership_id : null;
+}
+
 /** Whether a history row is the catalogue's own merge of two places sharing a Wikidata item (ADR-0086). */
 export function catalogueMerge(entry: { action: string; details?: unknown }): boolean {
   const details = entry.details as { reason?: unknown } | null | undefined;

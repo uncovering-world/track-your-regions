@@ -13,10 +13,12 @@ import type { CurationLogEntry } from '../../api/curation';
 vi.mock('../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn() }));
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
-  takeBackSeriesAnswer: vi.fn(),
+  takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(),
 }));
 
-import { fetchCurationLog, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge } from '../../api/curation';
+import {
+  fetchCurationLog, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
+} from '../../api/curation';
 import { CurationHistory } from './CurationHistory';
 
 const mockedLog = fetchCurationLog as unknown as ReturnType<typeof vi.fn>;
@@ -247,5 +249,50 @@ describe("a curator's series answer in the history (#2126)", () => {
     openHistory(13534);
     expect(await screen.findByText('A group of places, taken back: 1 part left it')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Take back/ })).toBeNull();
+  });
+});
+
+describe("a place a curator took out of a kind, in its history (#3084)", () => {
+  const KEPT_OUT = {
+    id: 40, action: 'kept_out', curator_name: 'Ada', region_name: 'Berlin', folded_id: null, folded_name: null,
+    created_at: '2026-12-16T08:00:00Z', kind_id: 9, kind_name: 'Squares & streets', membership_id: 7101,
+    reason_code: 'not-worth-a-visit', takeable: true, details: { admission: { old: 'admitted', new: 'refused' }, note: null },
+  } as unknown as CurationLogEntry;
+  const PUT_BACK = {
+    id: 41, action: 'admission_overridden', curator_name: 'Ada', region_name: 'Berlin', folded_id: null, folded_name: null,
+    created_at: '2026-12-16T09:00:00Z', kind_id: 9, kind_name: 'Squares & streets', membership_id: 7101, reason_code: null,
+    takeable: false, details: { admission: { old: 'refused', new: 'admitted' }, takesBack: 40 },
+  } as unknown as CurationLogEntry;
+  const mockedTakeBackKept = takeBackKeepOut as unknown as ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    mockedLog.mockReset();
+    mockedTakeBackKept.mockReset();
+  });
+
+  it('says why it was taken out, and takes it back into the kind from its row', async () => {
+    mockedLog.mockResolvedValue([KEPT_OUT]);
+    mockedTakeBackKept.mockResolvedValue({ admission: 'admitted', published: false, placementFailed: false, placementFailedWorldViews: [] });
+    openHistory(1011);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Why' }));
+    expect(screen.getByText('Nothing to see')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Take back this answer' }));
+    await waitFor(() => expect(mockedTakeBackKept).toHaveBeenCalledWith(1011, 7101, 40));
+  });
+
+  it('offers nothing once the place was put back into the kind', async () => {
+    mockedLog.mockResolvedValue([PUT_BACK, { ...KEPT_OUT, takeable: false }]);
+    openHistory(1011);
+    await screen.findAllByText(/Squares & streets/);
+    expect(screen.queryByRole('button', { name: 'Take back this answer' })).toBeNull();
+  });
+
+  it('offers nothing where the server says it was answered since, though the answer lies outside what this log reads', async () => {
+    // An admin's put-back logged under the country: a city's curator reads the keep-out and not the answer.
+    mockedLog.mockResolvedValue([{ ...KEPT_OUT, takeable: false }]);
+    openHistory(1011);
+    await screen.findAllByText(/Squares & streets/);
+    expect(screen.queryByRole('button', { name: 'Take back this answer' })).toBeNull();
   });
 });

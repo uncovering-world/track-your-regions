@@ -15,7 +15,7 @@ vi.mock('../../utils/queryInvalidation', () => ({
 const { mockedFetch } = vi.hoisted(() => ({ mockedFetch: vi.fn() }));
 
 vi.mock('../../api/crowding', () => ({
-  fetchShadowedArrivals: vi.fn(async () => ({ groups: [] })),
+  fetchCrowdedGroups: vi.fn(async () => ({ groups: [] })),
 }));
 vi.mock('../../api/reviewQueue', () => ({
   fetchReviewQueue: async (params: unknown) => shaped(await mockedFetch(params)),

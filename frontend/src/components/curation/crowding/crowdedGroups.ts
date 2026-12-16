@@ -1,19 +1,19 @@
 /**
- * The crowded cities' list on the review page's *Crowded cities* tab (#2282):
- * a group's name and address word, and its Region and Kind filters, each
- * counted the way the queue's chips are — what picking a value would leave,
- * under the other filter. The Region filter is the server's (#2349): the list
+ * The crowded cities' list on the review page's *Crowded cities* tab (#2282,
+ * #3084): a group's name and address word, what it shows and shadows, and its
+ * Region and Kind filters, each counted the way the queue's chips are — the
+ * places in the shadow picking a value would leave, under the other filter. The Region filter is the server's (#2349): the list
  * is read again within the region picked, and the Kind filter is kept here.
  */
 
-import type { ShadowedArrivalsGroup } from '../../../api/crowding';
+import type { CrowdedGroup } from '../../../api/crowding';
 import { crowdGroupOf, crowdKeyOf, type CrowdGroupRef } from '../../../utils/appUrl';
 import { typePluralWord } from '../../../utils/experienceTypes';
 import type { FilterOption } from '../feed/FilterChip';
 import type { Staging } from './crowdingStaging';
 
 /** "Berlin · squares": the group's region and its type's plural, as its line in the list names it. */
-export function groupName(group: ShadowedArrivalsGroup): string {
+export function groupName(group: CrowdedGroup): string {
   return `${group.regionName ?? 'No region'} · ${typePluralWord(group.kindId, group.kindName, group.type).toLowerCase()}`;
 }
 
@@ -43,14 +43,14 @@ export function regionAsked(filters: CrowdFilters): number | 'none' | undefined 
   return filters.region === 'none' ? 'none' : Number(filters.region);
 }
 
-const regionWord = (group: ShadowedArrivalsGroup) => String(group.regionId ?? 'none');
-const kindWord = (group: ShadowedArrivalsGroup) => String(group.kindId);
+const regionWord = (group: CrowdedGroup) => String(group.regionId ?? 'none');
+const kindWord = (group: CrowdedGroup) => String(group.kindId);
 
-const inKinds = (filters: CrowdFilters) => (group: ShadowedArrivalsGroup) =>
+const inKinds = (filters: CrowdFilters) => (group: CrowdedGroup) =>
   filters.kinds.length === 0 || filters.kinds.includes(kindWord(group));
 
 /** The groups the Kind filter keeps of those read within the region, in the server's order. */
-export function filterGroups(within: readonly ShadowedArrivalsGroup[], filters: CrowdFilters): ShadowedArrivalsGroup[] {
+export function filterGroups(within: readonly CrowdedGroup[], filters: CrowdFilters): CrowdedGroup[] {
   return within.filter(inKinds(filters));
 }
 
@@ -60,27 +60,44 @@ export function filterGroups(within: readonly ShadowedArrivalsGroup[], filters: 
  * and it is known by name all the same.
  */
 export function everyGroup(
-  all: readonly ShadowedArrivalsGroup[], within: readonly ShadowedArrivalsGroup[],
-): ShadowedArrivalsGroup[] {
+  all: readonly CrowdedGroup[], within: readonly CrowdedGroup[],
+): CrowdedGroup[] {
   const keys = new Set(all.map(crowdKeyOf));
   return [...all, ...within.filter(group => !keys.has(crowdKeyOf(group)))];
 }
 
-/** How many new places the groups hold. */
-export function arrivalsIn(groups: readonly ShadowedArrivalsGroup[]): number {
-  return groups.reduce((sum, group) => sum + group.arrivals, 0);
+/** How many places of a group the rule keeps off its region's page: published in the shadow, or arriving into it. */
+export function inShadow(group: CrowdedGroup): number {
+  return group.shadowed + group.arrivals;
+}
+
+/** How many places the groups keep in the shadow, the arrivals among them, as the tab's head says them. */
+export function shadowTotals(groups: readonly CrowdedGroup[]): { shadowed: number; arrivals: number } {
+  return groups.reduce(
+    (sum, group) => ({ shadowed: sum.shadowed + group.shadowed, arrivals: sum.arrivals + group.arrivals }),
+    { shadowed: 0, arrivals: 0 });
+}
+
+/**
+ * What a group's line says after its kind: "10 shown · 23 in the shadow ·
+ * 4 new", the new arrivals the rule would shadow named only where some wait.
+ */
+export function groupFigures(group: CrowdedGroup): string {
+  const figures = [`${group.shown.toLocaleString('en')} shown`, `${group.shadowed.toLocaleString('en')} in the shadow`];
+  if (group.arrivals > 0) figures.push(`${group.arrivals.toLocaleString('en')} new`);
+  return figures.join(' · ');
 }
 
 /**
  * Every value of one filter among `listed`, first seen first, each counting the
- * new places of the `counted` groups it names: a value that leaves none is
- * listed at zero, which the chip dims, rather than dropped.
+ * places in the shadow of the `counted` groups it names (`inShadow`): a value
+ * that leaves none is listed at zero, which the chip dims, rather than dropped.
  */
 function options(
-  listed: readonly ShadowedArrivalsGroup[],
-  counted: readonly ShadowedArrivalsGroup[],
-  word: (group: ShadowedArrivalsGroup) => string,
-  label: (group: ShadowedArrivalsGroup) => string,
+  listed: readonly CrowdedGroup[],
+  counted: readonly CrowdedGroup[],
+  word: (group: CrowdedGroup) => string,
+  label: (group: CrowdedGroup) => string,
   checked: (key: string) => boolean,
 ): FilterOption[] {
   const byKey = new Map<string, FilterOption & { count: number }>();
@@ -90,29 +107,29 @@ function options(
   }
   for (const group of counted) {
     const option = byKey.get(word(group));
-    if (option) option.count += group.arrivals;
+    if (option) option.count += inShadow(group);
   }
   return [...byKey.values()];
 }
 
 /**
  * The Region chip's rows: the regions of the whole list, counted under the
- * Kind filter, the most new places first; and, above them, the region the
- * search picked where it is none of them (#2349), counting the new places
- * within it that the Kind filter keeps, once the read within it has answered.
- * A listed row counts only the arrivals the whole list groups under it, each
- * under the leaf of the first world view that places it, so where several
- * world views place one arrival, picking the row can show more than it counts.
+ * Kind filter, the most places in the shadow first; and, above them, the region
+ * the search picked where it is none of them (#2349), counting the places in
+ * the shadow within it that the Kind filter keeps, once the read within it has
+ * answered. A listed row counts only the places the whole list groups under it,
+ * each under the leaf of the first world view that places it, so where several
+ * world views place one, picking the row can show more than it counts.
  */
 export function regionOptions(
-  all: readonly ShadowedArrivalsGroup[], within: readonly ShadowedArrivalsGroup[] | undefined, filters: CrowdFilters,
+  all: readonly CrowdedGroup[], within: readonly CrowdedGroup[] | undefined, filters: CrowdFilters,
 ): FilterOption[] {
-  const label = (group: ShadowedArrivalsGroup) => group.regionName ?? 'No region';
+  const label = (group: CrowdedGroup) => group.regionName ?? 'No region';
   const rows = options(all, all.filter(inKinds(filters)), regionWord, label, key => key === filters.region)
     .sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
   const { searched } = filters;
   if (!searched || rows.some(row => row.checked)) return rows;
-  const count = within && arrivalsIn(filterGroups(within, filters));
+  const count = within && filterGroups(within, filters).reduce((sum, group) => sum + inShadow(group), 0);
   return [{ ...searched, count, checked: true }, ...rows];
 }
 
@@ -122,7 +139,7 @@ export function regionOptions(
  * chip that showed zeros meanwhile would claim a number nobody gave it.
  */
 export function kindOptions(
-  all: readonly ShadowedArrivalsGroup[], within: readonly ShadowedArrivalsGroup[] | undefined, filters: CrowdFilters,
+  all: readonly CrowdedGroup[], within: readonly CrowdedGroup[] | undefined, filters: CrowdFilters,
 ): FilterOption[] {
   if (!within) return [];
   return options(all, within, kindWord, group => group.kindName, key => filters.kinds.includes(key));
@@ -131,13 +148,13 @@ export function kindOptions(
 /**
  * The group the window shows: the one the address names where the chips keep
  * it, or where the whole list does not hold it at all (#2358) — a link to any
- * group, or one whose last arrival was answered, still has its region's list.
+ * group, or one whose last shadowed place was answered, still has its region's list.
  * A group the chips hide gives way to the first one they keep, so a chip
  * changes what is open, and the window is never empty while the list holds a
  * group.
  */
 export function groupShown(
-  visible: readonly ShadowedArrivalsGroup[], groups: readonly ShadowedArrivalsGroup[], key: string | null,
+  visible: readonly CrowdedGroup[], groups: readonly CrowdedGroup[], key: string | null,
 ): CrowdGroupRef | undefined {
   const named = crowdGroupOf(key);
   if (named) {
@@ -180,12 +197,12 @@ export function stagedCount(stagings: GroupStagings): number {
 export interface StagedElsewhere {
   key: string;
   count: number;
-  group: ShadowedArrivalsGroup | undefined;
+  group: CrowdedGroup | undefined;
 }
 
 /** The groups other than `shownKey` with answers staged, in the list's order, a group the list no longer holds last. */
 export function stagedElsewhere(
-  stagings: GroupStagings, groups: readonly ShadowedArrivalsGroup[], shownKey: string | null,
+  stagings: GroupStagings, groups: readonly CrowdedGroup[], shownKey: string | null,
 ): StagedElsewhere[] {
   const byKey = new Map(groups.map(group => [crowdKeyOf(group), group]));
   return [...stagings]
