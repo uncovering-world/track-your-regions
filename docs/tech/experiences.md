@@ -3500,6 +3500,16 @@ path needs.
   review page's batch accept (`openCandidates`), takes such a candidate: it is confirmed on its own
   row, after its warning, or turned down. The catalogue's own exact acceptance (ADR-0141,
   `exactCandidates.ts`) is not narrowed by it.
+  A candidate Wikidata places in another World Heritage site of the catalogue carries a warning
+  line too, naming that site and linking the item Wikidata names as its whole (`otherSites`,
+  `candidateOtherSitesSql` in `db/componentItemSites.ts`, #1944): the item's
+  own `P361`, or the `P361` qualifier of a World Heritage designation, names another site's item.
+  The Church of Saint Simeon Stylites, offered for 1348-001 of the Ancient Villages of Northern
+  Syria, names Crac des Chevaliers. A whole that is the site's own item is none, under whatever
+  number Wikidata gives it, so the Jesuit Missions' parts, numbered 291 under the site's 275, are
+  not warned about. The item is often right and the statement wrong, so it is shown, never
+  refused, and left out of both one-button confirmations and the batch accept as a candidate
+  that holds another part is; the exact acceptance is not narrowed by it either.
 - **A part's item is corrected on the part's own card** (#1944, `partItemController.ts`,
   `PartItemEditor`). The run resolves a part's reference to the item that carries it, and that
   item can be wider than the part: the Praetorium of Cologne (`1631-076`) resolved to the Roman
@@ -10987,7 +10997,8 @@ curator answers it (`writeProposals`, #1944): a pass that dropped it would let a
 again unmarked, and a batch or the catalogue's exact rule take what a curator had taken back. The
 batch answer confirms the exact candidates only — the same name within 50 m, which the product
 review allowed a batch to take — save one a curator took back, one that holds another part of the
-site, and one that competes with another the batch would take for its component or for its item,
+site, one Wikidata places in another site, and one that competes with another the batch would take
+for its component or for its item,
 since which of two is the curator's call and the writer refuses the two together
 (`openCandidates`, #1944), and turns every open one down
 (`answerComponentItems` in `reviewAnswerDispatch.ts`); the rest is judged on the card. Where none
