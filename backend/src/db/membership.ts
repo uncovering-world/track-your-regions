@@ -394,6 +394,17 @@ export function placeOfferedSql(alias = 'e'): string {
 }
 
 /**
+ * The place `alias` may be joined with another place claiming one Wikidata
+ * item (`joinPlacesClaimingOneItem`): never a serial object, whose item names
+ * the site, one of its parts or their ensemble (ADR-0203, ADR-0218 decision
+ * 13). Asked by the join and by a site's line read from Wikidata, which
+ * arrives read only where it will join such a place (`componentLineWriter.ts`).
+ */
+export function placeJoinsByItemSql(alias = 'e'): string {
+  return `NOT place_is_whole(${alias}.id)`;
+}
+
+/**
  * The place stands today, and some membership of it is offered, stands in its
  * kind, is listed and is not crowded out (`membershipShownSql`): the place is
  * in a region's list, on the map and in the counts: `placeOfferedSql` less the

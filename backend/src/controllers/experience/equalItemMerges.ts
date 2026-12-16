@@ -36,7 +36,7 @@
  */
 
 import { pool } from '../../db/index.js';
-import { placeHoldsKindSql, placeOfferedSql } from '../../db/membership.js';
+import { placeHoldsKindSql, placeJoinsByItemSql, placeOfferedSql } from '../../db/membership.js';
 import { mergePlaces } from './placeMerge.js';
 
 /** What a join did: the places merged, and the ones left apart with the reason. */
@@ -76,7 +76,7 @@ function sharedItemsSql(onlyParam: string): string {
               WHERE pi.scheme = 'wikidata' AND pi.claims_identity AND NOT pi.identifies
                 AND (${onlyParam}::text[] IS NULL OR pi.value = ANY(${onlyParam}::text[]))
                 -- ADR-0203, ADR-0218 decision 13: a serial object is never merged.
-                AND NOT place_is_whole(e.id)
+                AND ${placeJoinsByItemSql('e')}
            ) held
           GROUP BY held.qid
          HAVING count(*) > 1
