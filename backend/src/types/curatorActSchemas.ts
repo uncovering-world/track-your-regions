@@ -1,7 +1,8 @@
 /**
  * Why a curator acted (#863), as the writes that ask it take it, the
- * curator's word on where a place belongs in a region, and a place taken out
- * of one of its kinds. In a module of its own
+ * curator's word on where a place belongs in a region, a place taken out
+ * of one of its kinds, and whether a place still stands, on its card or as
+ * the answer to a visit question. In a module of its own
  * because the barrel (`index.ts`) is at the size the development guide allows;
  * the barrel re-exports it.
  *
@@ -262,6 +263,18 @@ function isPastDay(
     && periodOf(date).first <= periodOf({ ...today, span: null, circa: false }).first;
 }
 
+/** The day a place ended, as a curator gives it: a year, its month, its day, which exists and is not still ahead. */
+const placeEndDaySchema = z.object({
+  year: z.number().int(),
+  month: z.number().int().min(1).max(12).nullable(),
+  day: z.number().int().min(1).max(31).nullable(),
+}).refine((d) => isPastDay(d), { message: 'A place ends on a day that exists and is not still ahead' });
+
+/** How a place ended, of the endings its own standing takes: a membership's *closed* is not one. */
+const placeEndingSchema = z.enum(
+  PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]],
+);
+
 /**
  * A curator's word on whether a place still stands (ADR-0217 decision 5,
  * #2649): `gone` closes its standing on the day the curator gives, or on none,
@@ -277,15 +290,9 @@ function isPastDay(
  */
 export const placeStandingBodySchema = z.object({
   answer: z.enum(['gone', 'stands']),
-  until: z.object({
-    year: z.number().int(),
-    month: z.number().int().min(1).max(12).nullable(),
-    day: z.number().int().min(1).max(31).nullable(),
-  }).refine((d) => isPastDay(d), { message: 'A place ends on a day that exists and is not still ahead' })
-    .nullable().optional()
+  until: placeEndDaySchema.nullable().optional()
     .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
-  ending: z.enum(PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]])
-    .nullable().optional()
+  ending: placeEndingSchema.nullable().optional()
     .describe('With gone: how it ended; null or absent where it is not known.'),
   reasonCode: z.enum(reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES))
     .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.`),
@@ -310,6 +317,33 @@ export function reasonsOf<A extends readonly CurationReasonCode[], B extends rea
 ): Array<A[number] | B[number]> {
   return [...new Set<A[number] | B[number]>([...a, ...b])];
 }
+
+/**
+ * A curator's answer to a run's question about an offered place with nothing
+ * to see (#1770): `refuse` takes the place out of the kind, as the card
+ * suggests; `keep` leaves it, and the question is never raised again. A
+ * question about a place Jev reads as gone (#3085) is a standing answer:
+ * `gone`, with the day it ended and how where the curator knows them and why
+ * from a gone answer's reasons, or `stands`, with a reason it was never gone.
+ * The server holds each answer to the question it was asked.
+ */
+export const visitQuestionAnswerBodySchema = z.object({
+  decision: z.enum(['keep', 'refuse', 'gone', 'stands']),
+  membershipId: bodyRowIdSchema,
+  until: placeEndDaySchema.nullable().optional()
+    .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
+  ending: placeEndingSchema.nullable().optional()
+    .describe('With gone: how it ended; null or absent where it is not known.'),
+  reasonCode: z.enum(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES)).optional()
+    .describe('With gone, a gone answer\'s reasons; with stands, a standing one\'s; absent with keep and refuse.'),
+  note: NOTE,
+}).refine((b) => (b.decision === 'gone' || (b.until == null && b.ending == null)), {
+  message: 'Only a gone answer gives a day or says how it ended', path: ['until'],
+}).refine((b) => (b.decision === 'gone' || b.decision === 'stands'
+  ? (standingReasons(b.decision, false) as readonly string[]).includes(b.reasonCode ?? '')
+  : b.reasonCode === undefined), {
+  message: 'Choose a reason this answer offers', path: ['reasonCode'],
+});
 
 /**
  * When a work was made, as precisely as the curator knows it (#2651): a year, or its month, or its

@@ -19,7 +19,7 @@ import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 
 const place = (qid: string, name: string, extra: Partial<OfferedPlace> = {}): OfferedPlace => ({
   membershipId: Number(qid.slice(1)), experienceId: Number(qid.slice(1)), qid, name, lat: 41.88, lon: -87.62,
-  asked: { name, countries: [], kinds: ['Archaeology'], map: null, article: null }, stored: null, ...extra,
+  asked: { name, countries: [], kinds: ['Archaeology'], map: null, article: null, question: 'q' }, stored: null, ...extra,
 });
 
 const EBORACUM = place('Q958954', 'Eboracum');
@@ -30,7 +30,7 @@ const SAQQARA = place('Q35102', 'Saqqara');
 
 const entity = (qid: string) => ({ value: `http://www.wikidata.org/entity/${qid}` });
 
-function doors(readings: Record<string, { reading: 'visit' | 'nothing' | 'not-a-place' | 'object'; confidence: number }>) {
+function doors(readings: Record<string, { reading: 'visit' | 'gone' | 'nothing' | 'not-a-place' | 'object'; confidence: number }>) {
   const facts: SparqlBinding[] = [
     { e: entity('Q2540426'), formal: { value: 'Q1' } },
     { e: entity('Q1093044'), category: { value: 'Cloud Gate' } },
@@ -102,6 +102,23 @@ describe('the places a run asks a curator about (#1770)', () => {
     expect(unread).toBe(1);
     expect(questions.map((q) => q.place.name)).toEqual(['Venus of Tan-Tan']);
     expect(open.read.mock.calls).toEqual([[venus, 'A stone found in Morocco.']]);
+  });
+
+  it('asks a place Jev reads as gone for its end, as its own question (#3085)', async () => {
+    // The Statue of Francisco Franco in Melilla, removed in 2021, read gone at 0.95 on 2026-12-16.
+    const franco = place('Q47538757', 'Statue of Francisco Franco');
+    const open = doors({
+      Q47538757: { reading: 'gone', confidence: 0.94 },
+      Q856764: { reading: 'object', confidence: 0.96 },
+      Q958954: { reading: 'gone', confidence: VISIT_QUESTION_SURE - 0.01 },
+    });
+
+    const { questions } = await visitQuestionsOf([franco, VENUS, EBORACUM], open);
+
+    expect(questions.map((q) => [q.place.name, q.reading.reading])).toEqual([
+      ['Statue of Francisco Franco', 'gone'],
+      ['Venus of Tan-Tan', 'object'],
+    ]);
   });
 
   it('asks nothing where Jev is not sure enough', async () => {

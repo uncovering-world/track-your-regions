@@ -24,10 +24,12 @@
  * compares a curator's first answer to an arrival after the place's newest
  * reading — a kept-out arrival (its log row) against *nothing*, *not a place*
  * or *an object*, a membership first published after it against *something to
- * see*; a reading of a part or of another kind says neither, and compares with
- * nothing. The same readings raise a run's questions about an offered place
- * with nothing to see (#1770), and each answered question is compared too: a
- * refusal agrees with the reading it was raised on, a place kept does not.
+ * see*; a reading of a part, of another kind or of a place gone says neither,
+ * and compares with nothing. The same readings raise a run's questions about
+ * an offered place with nothing to see (#1770), and each answered question is
+ * compared too: a refusal agrees with the reading it was raised on, a place
+ * kept does not; a place read as gone (#3085) agrees when the curator says it
+ * went, and not when it still stands.
  * The hints of where a roughly placed component stands (#1913): the rows of
  * `experience_point_hint_suggestions`, one per hint judged, and the agreement
  * compares each component a curator has placed with the newest judgement of each
@@ -166,7 +168,8 @@ export async function getJevUsage(): Promise<JevUsage> {
      WHERE g.reading IN ('visit', 'nothing', 'not-a-place', 'object')
   `);
   const questions = await pool.query<Pick<Counted, 'compared' | 'agreed'>>(`
-    SELECT count(*)::int AS compared, count(*) FILTER (WHERE q.answer = 'refused')::int AS agreed
+    -- A curator agrees with a refusal suggested by refusing, and with a gone reading by saying it went.
+    SELECT count(*)::int AS compared, count(*) FILTER (WHERE q.answer IN ('refused', 'gone'))::int AS agreed
       FROM experience_visit_questions q
      WHERE q.answer IS NOT NULL
   `);

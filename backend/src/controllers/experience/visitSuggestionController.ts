@@ -5,9 +5,10 @@
  *
  * For a place a gated source is bringing in, the stored reading where one
  * was made for the place as it stands, or a new one: Jev is asked one
- * `choice` over six readings (`visitReading.ts`) — something to see, a part
- * of a larger place, an object kept elsewhere, nothing left, not one place,
- * or a place visited for something its kinds do not offer — and the answer
+ * `choice` over its readings (`visitReading.ts`) — something to see, a part
+ * of a larger place, an object kept elsewhere, a place that stood and is
+ * gone, never a sight, not one place, or a place visited for something its
+ * kinds do not offer — and the answer
  * is stored with its confidence and the place it was about
  * (`services/sync/visit/visitSuggestions.ts`). A deployment without Jev answers that it has none.
  * The reading is shown beside the arrival and never applied: a curator

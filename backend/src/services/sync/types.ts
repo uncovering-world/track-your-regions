@@ -122,6 +122,8 @@ export interface VisitQuestionTally {
   read: number;
   short: number;
   asked: number;
+  /** Of `asked`, the places Jev reads as gone, asked for their end rather than offered a refusal (#3085). */
+  gone?: number;
   /** A Cancel stopped the asking: the places not read are read by the next run. */
   stopped?: boolean;
   /** Places the map or their article's lead could not be read for, left for the next run. */

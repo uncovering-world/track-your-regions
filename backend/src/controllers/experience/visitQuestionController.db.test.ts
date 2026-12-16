@@ -4,6 +4,9 @@ import { reviewQueueQuerySchema } from '../../types/index.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerRow } from './reviewAnswerDispatch.js';
 import { getReviewQueue } from './reviewQueueController.js';
+import { answerStandingUnderLock } from './standingController.js';
+import { offeredPlaces } from '../../services/sync/visit/visitQuestions.js';
+import { askedSql } from '../../services/sync/visit/visitSuggestions.js';
 import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
 
 /**
@@ -160,5 +163,127 @@ describe('a batch answer to it', () => {
   it('refuses a row that names no kind', async () => {
     expect(await answerRow({ ...who(), membershipId: null }, 'visit-question', 'reject'))
       .toMatchObject({ refusal: { status: 409 } });
+  });
+});
+
+/**
+ * A question about a place Jev reads as gone (#3085): the fixture read as the
+ * Statue of Francisco Franco in Melilla is, removed in February 2021 while its
+ * Wikidata item states no end, offered in two kinds, each with its question.
+ */
+describe('a question whether a place is gone', () => {
+  let secondId = 0;
+
+  beforeEach(async () => {
+    await pool.query("UPDATE experience_visit_questions SET reading = 'gone', confidence = 0.94 WHERE membership_id = $1", [membershipId]);
+    secondId = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = 'Monuments & memorials' RETURNING id`,
+      [EBORACUM, QID],
+    )).rows[0].id;
+    await pool.query(
+      "INSERT INTO experience_visit_questions (membership_id, witnesses, reading, confidence) VALUES ($1, '{formal}', 'gone', 0.94)",
+      [secondId],
+    );
+  });
+
+  const answers = async () => (await pool.query<{ membership_id: number; answer: string | null }>(
+    'SELECT membership_id, answer FROM experience_visit_questions WHERE membership_id = ANY($1::int[]) ORDER BY membership_id',
+    [[membershipId, secondId]],
+  )).rows;
+  const gone = async () => (await pool.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [EBORACUM])).rows[0].gone;
+
+  it('is answered gone since 2021: the place is gone, kept, and every kind\'s question answered', async () => {
+    const outcome = await answerVisitQuestionUnderLock(EBORACUM, adminId, null, {
+      decision: 'gone', membershipId, until: { year: 2021, month: 2, day: null }, ending: 'removed', reasonCode: 'missing-from-rule',
+    });
+
+    expect(outcome.result).toEqual({ experienceId: EBORACUM, membershipId, answer: 'gone', admission: 'admitted' });
+    expect(await gone()).toBe(true);
+    expect(await state()).toMatchObject({ admission: 'admitted', pinned: false, answer: 'gone' });
+    expect(await answers()).toEqual([
+      { membership_id: membershipId, answer: 'gone' }, { membership_id: secondId, answer: 'gone' },
+    ]);
+    const log = await pool.query<{ action: string; reason_code: string | null; details: Record<string, unknown> }>(
+      'SELECT action, reason_code, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [EBORACUM],
+    );
+    expect(log.rows.map((row) => row.action)).toEqual(['marked_lost', 'visit_question_answered', 'visit_question_answered']);
+    expect(log.rows[0]).toMatchObject({
+      reason_code: 'missing-from-rule', details: { until: { year: 2021, month: 2, day: null }, ending: 'removed' },
+    });
+    expect((await queue()).visitQuestions).toEqual([]);
+  });
+
+  it('is answered still there: nothing written on the place, every kind\'s question answered', async () => {
+    const outcome = await answerVisitQuestionUnderLock(EBORACUM, adminId, null, {
+      decision: 'stands', membershipId: secondId, reasonCode: 'never-gone',
+    });
+
+    expect(outcome.result).toMatchObject({ answer: 'stands', admission: 'admitted' });
+    expect(await gone()).toBe(false);
+    expect(await answers()).toEqual([
+      { membership_id: membershipId, answer: 'stands' }, { membership_id: secondId, answer: 'stands' },
+    ]);
+  });
+
+  it('is answered gone for every kind, one whose run has not asked yet among them', async () => {
+    await pool.query('DELETE FROM experience_visit_questions WHERE membership_id = $1', [secondId]);
+    const monuments = async () => (await offeredPlaces(6)).map((place) => place.membershipId);
+    expect(await monuments()).toContain(secondId);
+
+    await answerVisitQuestionUnderLock(EBORACUM, adminId, null, { decision: 'gone', membershipId, reasonCode: 'other' });
+
+    expect(await monuments()).not.toContain(secondId);
+  });
+
+  it("is closed when another kind's run wrote it after a curator said the place still stands", async () => {
+    await pool.query('DELETE FROM experience_visit_questions WHERE membership_id = $1', [secondId]);
+    await pool.query(
+      `INSERT INTO experience_visit_suggestions (experience_id, asked, reading, confidence, probabilities, model)
+       SELECT e.id, ${askedSql('e')}, 'gone', 0.94, '{}', 'fixture' FROM experiences e WHERE e.id = $1`,
+      [EBORACUM],
+    );
+    // Archaeology's question was raised on that reading.
+    await pool.query('UPDATE experience_visit_questions SET asked_at = NOW() WHERE membership_id = $1', [membershipId]);
+    await answerVisitQuestionUnderLock(EBORACUM, adminId, null, { decision: 'stands', membershipId, reasonCode: 'never-gone' });
+
+    // The Monuments run read the place before that answer, and writes its question after it.
+    await pool.query(
+      "INSERT INTO experience_visit_questions (membership_id, witnesses, reading, confidence) VALUES ($1, '{formal}', 'gone', 0.94)",
+      [secondId],
+    );
+
+    expect((await queue()).visitQuestions).toEqual([]);
+    expect((await answerVisitQuestionUnderLock(EBORACUM, adminId, null, {
+      decision: 'gone', membershipId: secondId, reasonCode: 'other',
+    })).refusal).toMatchObject({ status: 409 });
+    expect(await gone()).toBe(false);
+  });
+
+  it('is never kept or refused, by its card or by a batch, and nothing is written', async () => {
+    expect((await answer('refuse')).refusal).toMatchObject({ status: 400 });
+    expect(await answerRow(
+      { experienceId: EBORACUM, userId: adminId, logRegionId: null, runId: null, membershipId }, 'visit-question', 'reject',
+    )).toMatchObject({ refusal: { status: 400 } });
+    expect(await state()).toMatchObject({ admission: 'admitted', pinned: false, answer: null });
+  });
+
+  it('is no longer asked once the place is gone another way', async () => {
+    await answerStandingUnderLock(EBORACUM, adminId, null, {
+      answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false },
+    });
+
+    expect((await queue()).visitQuestions).toEqual([]);
+    expect((await answerVisitQuestionUnderLock(EBORACUM, adminId, null, {
+      decision: 'stands', membershipId, reasonCode: 'never-gone',
+    })).refusal).toMatchObject({ status: 409 });
+  });
+
+  it("counts toward Jev's agreement: a gone answer agrees with the reading", async () => {
+    const before = (await getJevUsage()).byQuestion.find((q) => q.question === 'visits')!;
+    await answerVisitQuestionUnderLock(EBORACUM, adminId, null, { decision: 'gone', membershipId, reasonCode: 'other' });
+    const after = (await getJevUsage()).byQuestion.find((q) => q.question === 'visits')!;
+
+    expect([after.compared - before.compared, after.agreed - before.agreed]).toEqual([2, 2]);
   });
 });
