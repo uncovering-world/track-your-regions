@@ -38,7 +38,7 @@ const place = (id: number, name: string, more: Partial<Place> = {}): Place => ({
 });
 const pair = (proposalId: number, placeA: number, placeB: number, more: Partial<Pair> = {}): Pair => ({
   proposalId, placeA, placeB, distanceM: 21, nameSimilarity: 0.42, exact: false, reachM: 300, foundBy: 'words',
-  matchedWords: ['Dzordzor'], sharedItem: null, proposedAt: '2026-12-09T08:00:00Z', ...more,
+  matchedWords: ['Dzordzor'], sharedItem: null, statement: null, proposedAt: '2026-12-09T08:00:00Z', ...more,
 });
 
 const CHAPEL = 13954;
@@ -109,6 +109,34 @@ describe('near places asked about as a group (#2829)', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Which of these are one place?' })).toBeTruthy();
     // Nothing is picked, so there is nothing to save.
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+  });
+
+  it('says the Wikidata statement a far pair was found by, and asks it as any pair (ADR-0259)', async () => {
+    // The Antonine Wall states P361 toward the Frontiers of the Roman Empire, 125 km from the site's nearest place:
+    // too far for the pass to answer, so a curator does.
+    const FRONTIERS = 5800;
+    const ANTONINE = 16760;
+    const group: Group = {
+      places: [
+        place(FRONTIERS, 'Frontiers of the Roman Empire', { kinds: ['World Heritage Sites'], latitude: null, longitude: null, nearestM: null }),
+        place(ANTONINE, 'Antonine Wall', { kinds: ['Archaeology'], itemClaimed: true, latitude: 55.97, longitude: -4.0, nearestM: null }),
+      ],
+      pairs: [pair(71, FRONTIERS, ANTONINE, {
+        distanceM: 125_000, nameSimilarity: 0.1, reachM: 10_000, foundBy: 'statement', matchedWords: null,
+        statement: { property: 'P361', subject: 'Q210957', value: 'Q4147903', partId: ANTONINE },
+      })],
+      spreadM: null,
+    };
+    mockedAnswer.mockResolvedValue({ experienceId: FRONTIERS, merged: [], two: 0, partOf: 1, refused: [] });
+    renderCard(item(group, { id: FRONTIERS, name: 'Frontiers of the Roman Empire' }));
+
+    expect(screen.getByText('Wikidata says Antonine Wall is part of Frontiers of the Roman Empire, 125 km from its nearest place.'))
+      .toBeTruthy();
+    expect(screen.queryByText(/names alike/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Some are one place…' }));
+    pick('Antonine Wall', 'A part of Frontiers of the Roman Empire');
+    fireEvent.click(screen.getByRole('button', { name: 'Save: Antonine Wall a part of Frontiers of the Roman Empire' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(FRONTIERS, [{ proposalId: 71, answer: 'part_of', partId: ANTONINE }]));
   });
 
   it('says whose Wikidata item each place carries, and whether it is its own', () => {

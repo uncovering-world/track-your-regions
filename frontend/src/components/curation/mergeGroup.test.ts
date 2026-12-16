@@ -17,7 +17,7 @@ const place = (id: number, name: string): GroupPlace => ({
 });
 const pair = (proposalId: number, placeA: number, placeB: number, exact = false): GroupPair => ({
   proposalId, placeA, placeB, distanceM: 21, nameSimilarity: 0.4, exact, reachM: 300, foundBy: 'words',
-  matchedWords: null, sharedItem: null, proposedAt: '2026-12-09T08:00:00Z',
+  matchedWords: null, sharedItem: null, statement: null, proposedAt: '2026-12-09T08:00:00Z',
 });
 /** Every pair the same answer: what all apart and all one place write. */
 const everyPair = (pairs: readonly GroupPair[], answer: 'one' | 'two') => pairs.map(one => ({ proposalId: one.proposalId, answer }));

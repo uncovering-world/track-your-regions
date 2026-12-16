@@ -2453,7 +2453,7 @@ export interface Experience {
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -2636,7 +2636,7 @@ export interface NoLongerExperience {
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -2781,7 +2781,7 @@ export interface NotYetExperience {
   cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -3819,9 +3819,9 @@ export type ExperienceDetailPartOf = {
      */
   id: number;
   name: string;
-  /** How many of the whole's places a reader is shown, while a reader may be sent to the whole; null where none may be (#2118). */
+  /** How many of the whole's places a reader is shown, the N of its own count (#3073), while a reader may be sent to the whole; null where none may be (#2118). */
   places: number | null;
-  /** Whether a source lists the whole's places in full, as the World Heritage list does a serial site's, so the line counts them (#2125). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen with its Roland, is named without a count. */
+  /** Whether the whole reads a "k of N" over the places its list names, as a World Heritage serial site does, so the line counts them (#2125, #3073). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen with its Roland, is named without a count. */
   listed: boolean;
   /** The kind the whole is shown under, which a link to it in Discover needs. */
   kind_id: number | null;
@@ -4396,7 +4396,7 @@ export interface ExperienceDetail {
   part_of: ExperienceDetailPartOf;
   /** Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the whole itself, as on an area its parts made, so its card offers no separate "visited, not sure which part" (#2120). A serial site shown by its parts has none. */
   has_own_pin: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, a whole whose parts all wait for a curator, or a whole no listed World Heritage component stands under, whose parts a statement or a curator claims (ADR-0246). A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
+  /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
@@ -6798,7 +6798,7 @@ export interface MergeGroupPlace {
 }
 
 /**
- * Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126).
+ * Which rule found the pair: names alike (#1652), one outline (#2125), one item a place made of parts holds (#2126), or a Wikidata part statement toward a place with parts (ADR-0259).
  */
 export type MergeGroupPairFoundBy = typeof MergeGroupPairFoundBy[keyof typeof MergeGroupPairFoundBy];
 
@@ -6808,6 +6808,7 @@ export const MergeGroupPairFoundBy = {
   words: 'words',
   outline: 'outline',
   shared_item: 'shared_item',
+  statement: 'statement',
 } as const;
 
 /**
@@ -6896,6 +6897,35 @@ export interface SharedItem {
 }
 
 /**
+ * "part of", stated by the part's item, or "has part", stated by the whole's.
+ */
+export type MergeGroupPairStatementProperty = typeof MergeGroupPairStatementProperty[keyof typeof MergeGroupPairStatementProperty];
+
+
+export const MergeGroupPairStatementProperty = {
+  P361: 'P361',
+  P527: 'P527',
+} as const;
+
+/**
+ * For a pair a Wikidata part statement found (ADR-0259): the statement; null otherwise.
+ */
+export type MergeGroupPairStatement = {
+  /** "part of", stated by the part's item, or "has part", stated by the whole's. */
+  property: MergeGroupPairStatementProperty;
+  /** The item that states it. */
+  subject: string;
+  /** The item it names. */
+  value: string;
+  /**
+     * Which of the two places the statement names the part.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  partId: number;
+} | null;
+
+/**
  * An open pair: two places proposed as one place (#1249, ADR-0046 decision 2).
  */
 export interface MergeGroupPair {
@@ -6928,17 +6958,19 @@ export interface MergeGroupPair {
   /** One and the same folded name within fifty metres: what a batch accept makes one place. */
   exact: boolean;
   /**
-     * The distance the pass found the pair under: 300 m, or a property's area radius up to 3 km.
+     * The distance the pass found the pair under: 300 m, or a property's area radius up to 3 km; for a pair a statement found, the 10 km within which the pass answers it (ADR-0259).
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   reachM: number;
-  /** Which rule found the pair: names alike (#1652), one outline (#2125), or one item a place made of parts holds (#2126). */
+  /** Which rule found the pair: names alike (#1652), one outline (#2125), one item a place made of parts holds (#2126), or a Wikidata part statement toward a place with parts (ADR-0259). */
   foundBy: MergeGroupPairFoundBy;
   /** For a pair the words rule found: the words it stood on, folded as the rule reads them (#2194). Null otherwise. */
   matchedWords: string[] | null;
   /** For a pair one item proposes: what the card reads of it, the card's place its kind's place; null otherwise. */
   sharedItem: SharedItem | null;
+  /** For a pair a Wikidata part statement found (ADR-0259): the statement; null otherwise. */
+  statement: MergeGroupPairStatement;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
 }
