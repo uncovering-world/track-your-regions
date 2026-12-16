@@ -90,7 +90,12 @@ and nothing rests on it:
   per instance of the hook (`AppAddressProvider`, mounted inside the router in
   `App.tsx`, #2308): the header's switch to Discover and the navigation
   provider's slug correction write through two instances, and the second
-  builds on the first even before React has rendered it.
+  builds on the first even before React has rendered it. A card's slug is
+  corrected the same way, on the latest address and only while it still names
+  the card (`useExperienceContext`, `useDiscoverExperiences`): a part's card
+  drops a part its object does not hold from an effect that runs before the
+  correction's, in the commit that brings the list, and a correction built on
+  the address that render held would write the dropped part back.
 - `slugify` is NFD, combining marks stripped, lowercase, non-alphanumerics
   collapsed to `-`, trimmed, capped at 60 characters. A name with no Latin
   letters or digits (`Москва`, `東京`) slugs to nothing, and the id stands alone.
