@@ -33,7 +33,7 @@ describe('the boundary assertions', () => {
 
   it('name the repair a person is meant to apply', () => {
     for (const a of divisionTreeAssertions) {
-      expect(a.meaning).toContain('db/migrations/034-unnamed-gadm-rows.sql');
+      expect(a.meaning).toContain('Fix the loader and load the boundaries again.');
     }
   });
 
