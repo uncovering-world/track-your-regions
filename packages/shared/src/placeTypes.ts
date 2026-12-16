@@ -118,6 +118,14 @@ export const SQUARES_TYPES = [
   { value: 'street', label: 'Street' },
 ] as const satisfies readonly PlaceTypeEntry[];
 
+/**
+ * One type until the observation deck is told apart (#1857): a skyscraper is a
+ * sight from the street, climbed for its view, or both.
+ */
+export const SKYSCRAPERS_TYPES = [
+  { value: 'skyscraper', label: 'Skyscraper' },
+] as const satisfies readonly PlaceTypeEntry[];
+
 /** Read in this order (`parkType`): Kew is a botanical garden though a garden too. A proposed kind, filled by a dry run (#2254). */
 export const PARKS_TYPES = [
   { value: 'botanical-garden', label: 'Botanical garden' },
@@ -135,6 +143,7 @@ export const TYPE_VOCABULARIES = {
   towers: TOWERS_TYPES,
   'bridges-and-engineering': BRIDGES_TYPES,
   'squares-and-streets': SQUARES_TYPES,
+  skyscrapers: SKYSCRAPERS_TYPES,
   'parks-and-gardens': PARKS_TYPES,
 } as const;
 
