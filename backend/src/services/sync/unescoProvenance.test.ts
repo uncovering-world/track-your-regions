@@ -27,6 +27,15 @@ describe("the UNESCO run's mark on a row", () => {
     });
   });
 
+  it("leaves the components out of the dataset's facts where the run read them from Wikidata (#3078)", () => {
+    const routes = { ...ROME, id_no: '868', name_en: 'Routes of Santiago de Compostela in France', geo_point_2d: undefined };
+    const mark = transformRecord(routes, undefined, undefined, '2026-12-16', 'wikidata').metadata.unesco;
+
+    expect(mark).toMatchObject({ componentsFrom: 'wikidata' });
+    expect((mark as { facts: string[] }).facts).not.toContain('locations');
+    expect((mark as { facts: string[] }).facts).toContain('location');
+  });
+
   it('lists no text where the dataset gave the property no description', () => {
     const mark = transformRecord({ ...ROME, short_description_en: undefined }, undefined, undefined, '2026-10-25').metadata.unesco;
 

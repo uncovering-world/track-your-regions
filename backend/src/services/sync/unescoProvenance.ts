@@ -49,16 +49,27 @@ export interface UnescoProvenance {
   facts: readonly string[];
   /** Empty where the dataset gave the property no description. */
   text: readonly string[];
+  /**
+   * Where the run read the property's components when the dataset gives it
+   * none (#3078): Wikidata, under CC0, so `locations` is not among `facts`.
+   */
+  componentsFrom?: 'wikidata';
 }
 
+/** Whose components a row's lines are: the dataset's list, or Wikidata's where the list is silent (#3078). */
+export type ComponentsFrom = 'list' | 'wikidata';
+
 /** The mark a row the run writes carries (`metadata.unesco`). */
-export function unescoProvenance(id: string, readAt: string, hasText: boolean): UnescoProvenance {
+export function unescoProvenance(
+  id: string, readAt: string, hasText: boolean, componentsFrom: ComponentsFrom = 'list',
+): UnescoProvenance {
   return {
     dataset: UNESCO_DATASET,
     id,
     readAt,
     licence: TEXT_CREDITS.unesco.licence,
-    facts: UNESCO_FACT_FIELDS,
+    facts: componentsFrom === 'wikidata' ? UNESCO_FACT_FIELDS.filter(field => field !== 'locations') : UNESCO_FACT_FIELDS,
     text: hasText ? UNESCO_TEXT_FIELDS : [],
+    ...(componentsFrom === 'wikidata' ? { componentsFrom } : {}),
   };
 }
