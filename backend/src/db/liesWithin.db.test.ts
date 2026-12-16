@@ -30,6 +30,7 @@ import { leafCountSql } from './visits.js';
 const BASE = 926000;
 const SQUARE = 926001;
 const COLUMN = 926002;
+const ARCH = 926006;
 const HERITAGE_POINT = 926003;
 const SERIAL = 926004;
 const COMPONENT = 926005;
@@ -432,6 +433,17 @@ describe('a visit to a place within another', () => {
     await pool.query('DELETE FROM user_visits WHERE user_id = $1', [userId]);
     await visit(SQUARE);
     expect(await visited()).toEqual({ ids: [SQUARE], from: {}, counts: {} });
+  });
+
+  it('visits the square once from two monuments ticked on it, in the read\'s own list and its total (#3073)', async () => {
+    await place(ARCH, 'General Staff Arch', 'Monuments & memorials', { location: point(30.3165, 59.9393) });
+    await refresh(null);
+    await visit(COLUMN);
+    await visit(ARCH);
+    const answer = await getVisitedIds({ query: {}, caller: traveller() });
+    expect(answer.visitedIds.filter(id => id >= BASE && id <= BASE + 999).sort()).toEqual([SQUARE, COLUMN, ARCH].sort());
+    expect(new Set(answer.visitedIds).size).toBe(answer.visitedIds.length);
+    expect(answer.total).toBe(new Set(answer.visitedIds).size);
   });
 
   it('visits Yellowstone from Old Faithful, with no count, since Yellowstone is no whole (traveller-118)', async () => {

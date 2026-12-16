@@ -111,9 +111,10 @@
  *   refresh twice with keys in different orders, can still meet in a cycle;
  *   Postgres aborts one, as with the identity registry's keys (ADR-0143).
  * - `refresh_whole_leaves()` writes the `whole_leaves` rows of a whole
- *   (ADR-0206) under the same keys: those of the places changed and of every
- *   whole above them at any depth, in key order, read again until the reach
- *   holds still, before it computes and writes its rows. So the order is the
+ *   (ADR-0206), and the `whole_counted_places` rows of those wholes and of
+ *   every whole below them, under the same keys: those of the places changed
+ *   and of every whole above and below them at any depth, in key order, read
+ *   again until the reach holds still, before it computes and writes its rows. So the order is the
  *   region refresh's, objects, then keys, then `whole_leaves` rows, and only
  *   it writes those rows. Its triggers fire before the region triggers on
  *   the same statement. A kind record's gate refreshes its place's leaves'

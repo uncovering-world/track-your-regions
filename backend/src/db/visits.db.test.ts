@@ -38,7 +38,17 @@ const CAST_B = 9439;
 const OLD_TOWN = 9441;
 /** A whole a curator nests inside the site around one of its components, as Oshino Hakkai inside Fujisan. */
 const MIDDLE = 9443;
-const PLACES = [SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, CAST_WORK, GRAND, CAST_A, CAST_B, OLD_TOWN, MIDDLE];
+/** Three chapels a curator makes the first part a group of. */
+const CHAPELS = [9444, 9445, 9446];
+/** The places Wikidata statements put inside the other two parts, as Stonehenge inside its area of the site. */
+const INSIDE_B = 9447;
+const INSIDE_C = 9448;
+/** Two places the third part's own list names, as stretches inside a serial part of the Frontiers of the Roman Empire. */
+const NESTED = [9449, 9453];
+const PLACES = [
+  SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, CAST_WORK, GRAND, CAST_A, CAST_B, OLD_TOWN, MIDDLE, ...CHAPELS, INSIDE_B, INSIDE_C,
+  ...NESTED,
+];
 const WORLD_VIEW = 'Visits fixture world view (#2121)';
 const TRAVELLER = '00000000-0000-4000-8000-000000009431';
 const WORK = 'Q9431-visits-fixture-work';
@@ -262,6 +272,16 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(answer.pinTickedIds.filter(id => PLACES.includes(id))).toEqual([PART_A]);
   });
 
+  it('lists a site ticked with one of its parts once, in the read\'s own list and its total (#3073)', async () => {
+    await visit(SITE);
+    await visit(PART_A);
+    const answer = await getVisitedIds({ query: {}, caller: traveller() });
+    expect(answer.visitedIds.filter(id => PLACES.includes(id)).sort()).toEqual([SITE, PART_A]);
+    expect(new Set(answer.visitedIds).size).toBe(answer.visitedIds.length);
+    expect(answer.total).toBe(new Set(answer.visitedIds).size);
+    expect(answer.wholeProgress.filter(row => row.experienceId === SITE)).toHaveLength(1);
+  });
+
   it('reads a site ticked as a whole visited before any of its parts is named', async () => {
     await visit(SITE);
 
@@ -318,6 +338,183 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     await visit(PART_A);
 
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 }, [MIDDLE]: { visited: 1, total: 1 } });
+  });
+
+  it("counts a part a statement claims toward the site's visit and never its N, as Hagia Sophia in the Historic Areas of Istanbul (ADR-0246 decision 3)", async () => {
+    // A place a Wikidata statement makes a part of the site: visited with it, never one of the three its list names.
+    await place(OLD_TOWN, 'A mosque a statement claims (visits fixture)', true);
+    await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'wikidata_part_of')`, [SITE, OLD_TOWN]);
+    await visit(OLD_TOWN);
+
+    expect(await counts()).toEqual({ [SITE]: { visited: null, total: 3 } });
+    expect(await states()).toEqual([SITE, OLD_TOWN]);
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    // Its own card names the site by the same three: "Part of … · 3 places".
+    expect((await getExperience({ params: { id: OLD_TOWN }, caller: undefined })).part_of)
+      .toMatchObject({ id: SITE, places: 3, listed: true });
+  });
+
+  it("counts a listed place a curator made a group of three chapels once, visited by any of them, so the site keeps its list's count", async () => {
+    for (const [i, chapel] of CHAPELS.entries()) await place(chapel, `Chapel ${i + 1} of the first part (visits fixture)`, true);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, chapel, 'curator' FROM unnest($2::int[]) AS chapel`,
+      [PART_A, CHAPELS],
+    );
+    // The site's N is its list's three, not the two other parts and the three chapels.
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    await visit(CHAPELS[0]);
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
+    // A second chapel is the same place of the list, visited once.
+    await visit(CHAPELS[1]);
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
+    // The part itself counts no chapel: its list names no place inside it.
+    expect((await getExperience({ params: { id: PART_A }, caller: undefined })).leaf_count).toBeNull();
+  });
+
+  it("counts both listed places a curator put one chapel under, and a visit to it visits both", async () => {
+    // One chapel, a part of the first and of the second of the site's places: each still counts.
+    await place(CHAPELS[0], 'A chapel two parts share (visits fixture)', true);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $3, 'curator'), ($2, $3, 'curator')`,
+      [PART_A, PART_B, CHAPELS[0]],
+    );
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    await visit(CHAPELS[0]);
+    expect(await counts()).toEqual({ [SITE]: { visited: 2, total: 3 } });
+  });
+
+  it("names the site's places on a part's card whenever the site reads a count, as Stonehenge, Avebury and Associated Sites (#3073)", async () => {
+    // Every part of the site holds places of its own, by a curator or by Wikidata statements, as each of the
+    // two areas of Stonehenge, Avebury and Associated Sites holds its monument: none of the site's leaves is
+    // a part its list names, and the site still reads its list's three.
+    await place(CHAPELS[0], 'A chapel of the first part (visits fixture)', true);
+    await place(INSIDE_B, 'A stone circle inside the second part (visits fixture)', true);
+    await place(INSIDE_C, 'A henge inside the third part (visits fixture)', true);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason)
+       VALUES ($1, $2, 'curator'), ($3, $4, 'wikidata_part_of'), ($5, $6, 'wikidata_part_of')`,
+      [PART_A, CHAPELS[0], PART_B, INSIDE_B, PART_C, INSIDE_C],
+    );
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    expect((await getExperience({ params: { id: PART_B }, caller: undefined })).part_of)
+      .toMatchObject({ id: SITE, places: 3, listed: true });
+    await visit(INSIDE_B);
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
+    // A part whose own places no list names reads no count, and neither does its line on their cards.
+    expect((await getExperience({ params: { id: INSIDE_B }, caller: undefined })).part_of)
+      .toMatchObject({ id: PART_B, listed: false });
+  });
+
+  it("reads a whole a statement places in the site by the site's list once it is a group of the site's places, as Hadrian's Wall (#3073)", async () => {
+    // The wall a statement makes a part of the site, a place of its own: the site still counts its three.
+    await place(MIDDLE, 'A wall a statement claims (visits fixture)', true);
+    await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'wikidata_part_of')`, [SITE, MIDDLE]);
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+
+    // A curator makes the wall a group of two of the site's places: the wall reads its two, the site its three.
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator'), ($1, $3, 'curator')`,
+      [MIDDLE, PART_A, PART_B],
+    );
+    await visit(MIDDLE);
+    expect(await counts()).toEqual({ [SITE]: { visited: null, total: 3 }, [MIDDLE]: { visited: null, total: 2 } });
+    await visit(PART_A);
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 }, [MIDDLE]: { visited: 1, total: 2 } });
+    expect((await getExperience({ params: { id: MIDDLE }, caller: undefined })).leaf_count).toBe(2);
+  });
+
+  it("counts a listed place once when statements put places far apart inside it, as the Old City of Dubrovnik's old town (#3073)", async () => {
+    // Two churches Wikidata statements put inside the first part, 2.5 km apart: the part gives its pin up and
+    // is none, and the site still counts it as the one place its list names, visited by either church.
+    await place(INSIDE_B, 'A church inside the first part (visits fixture)', true, 44.70);
+    await place(INSIDE_C, 'A synagogue inside the first part (visits fixture)', true, 44.73);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'wikidata_part_of'), ($1, $3, 'wikidata_part_of')`,
+      [PART_A, INSIDE_B, INSIDE_C],
+    );
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [PART_A])).rows[0]).toEqual({ shape: 'none' });
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    await visit(INSIDE_B);
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
+    expect((await getExperience({ params: { id: PART_A }, caller: undefined })).leaf_count).toBeNull();
+  });
+
+  it('never counts a place a statement or a curator claims, whatever the shape of the place it is claimed in', async () => {
+    // The Dubrovnik shape for both claims: churches a statement puts inside the first part and chapels a
+    // curator puts inside the second, each pair far apart, so both parts are none and walked through by no count.
+    await place(INSIDE_B, 'A church inside the first part (visits fixture)', true, 44.70);
+    await place(INSIDE_C, 'A synagogue inside the first part (visits fixture)', true, 44.73);
+    await place(CHAPELS[0], 'A chapel inside the second part (visits fixture)', true, 44.70);
+    await place(CHAPELS[1], 'A chapel further inside the second part (visits fixture)', true, 44.73);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason)
+       VALUES ($1, $2, 'wikidata_part_of'), ($1, $3, 'wikidata_part_of'), ($4, $5, 'curator'), ($4, $6, 'curator')`,
+      [PART_A, INSIDE_B, INSIDE_C, PART_B, CHAPELS[0], CHAPELS[1]],
+    );
+    const shapes = await pool.query('SELECT id, shape FROM experiences WHERE id = ANY($1::int[]) ORDER BY id', [[PART_A, PART_B]]);
+    expect(shapes.rows).toEqual([{ id: PART_A, shape: 'none' }, { id: PART_B, shape: 'none' }]);
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    const counted = await pool.query<{ place_id: number }>(
+      'SELECT DISTINCT place_id FROM whole_counted_places WHERE whole_id = $1 ORDER BY place_id', [SITE],
+    );
+    expect(counted.rows.map(row => row.place_id)).toEqual([PART_A, PART_B, PART_C]);
+  });
+
+  it("counts both listed places where a statement puts one inside the other, as Herculaneum's theatre in Pompei (#3073)", async () => {
+    // The second part, a listed place of its own, stated part of the first: the site counts both, and the
+    // first, whose leaf the second now is, keeps its own place.
+    await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'wikidata_part_of')`, [PART_A, PART_B]);
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+    // At the theatre a traveller is inside Herculaneum: both listed places are visited.
+    await visit(PART_B);
+    expect((await counts())[SITE]).toEqual({ visited: 2, total: 3 });
+  });
+
+  it("walks through a listed place that turns none to the places its own list names, once its shape settles", async () => {
+    // The third part takes two places of its own list 2.5 km apart: its shape settles to none after the
+    // part relations are written, and the site's count then walks through it to them, as the Frontiers of
+    // the Roman Empire walk through a serial part to its stretches (ADR-0218 decision 2).
+    await place(NESTED[0], 'A stretch of the third part (visits fixture)', true, 44.70);
+    await place(NESTED[1], 'Another stretch of the third part (visits fixture)', true, 44.73);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'component'), ($1, $3, 'component')`,
+      [PART_C, NESTED[0], NESTED[1]],
+    );
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [PART_C])).rows[0]).toEqual({ shape: 'none' });
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(4);
+    // A curator pins the third part a point: a place of its own again, which the site counts once.
+    await pool.query(
+      `UPDATE experiences SET shape = 'point', shape_pinned_by = $2, shape_pinned_at = NOW(),
+                              location = ST_SetSRID(ST_MakePoint(44.71, 41.1), 4326)
+        WHERE id = $1`, [PART_C, userId],
+    );
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [PART_C])).rows[0]).toEqual({ shape: 'point' });
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBe(3);
+  });
+
+  it("follows a cast that turns none and back to its work's count, as Bilbao's cast holding two places of its own", async () => {
+    // The first cast takes two places of its own list 2.5 km apart: it settles to none, and the work's count
+    // walks through it to them. A curator who pins it a point makes it a place the work counts as one cast, with
+    // no edge into it but the copy that holds it.
+    await place(NESTED[0], 'A place inside the first cast (visits fixture)', true, 44.70);
+    await place(NESTED[1], 'Another place inside the first cast (visits fixture)', true, 44.73);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'component'), ($1, $3, 'component')`,
+      [CAST_A, NESTED[0], NESTED[1]],
+    );
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [CAST_A])).rows[0]).toEqual({ shape: 'none' });
+    const counted = async () => (await pool.query<{ place_id: number }>(
+      'SELECT DISTINCT place_id FROM whole_counted_places WHERE whole_id = $1 ORDER BY place_id', [CAST_WORK],
+    )).rows.map(row => row.place_id);
+    expect(await counted()).toEqual([CAST_B, ...NESTED].sort((a, b) => a - b));
+
+    await pool.query(
+      `UPDATE experiences SET shape = 'point', shape_pinned_by = $2, shape_pinned_at = NOW(),
+                              location = ST_SetSRID(ST_MakePoint(44.71, 41.1), 4326)
+        WHERE id = $1`, [CAST_A, userId],
+    );
+    expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [CAST_A])).rows[0]).toEqual({ shape: 'point' });
+    expect(await counted()).toEqual([CAST_A, CAST_B]);
   });
 
   it('reads a whole ticked as a whole, or through a whole inside it, as ? of N', async () => {
