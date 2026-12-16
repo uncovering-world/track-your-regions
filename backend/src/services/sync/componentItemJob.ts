@@ -20,6 +20,8 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { Operation } from '../operationProgress.js';
 import { FINDER_STEPS, findComponentItems, type ComponentItemReport } from './componentItemFinder.js';
 import { findPointHints, type PointHintsReport } from './pointHints.js';
+import { tableHints } from './componentTables/tableHints.js';
+import type { TableReport } from './componentTables/matchRows.js';
 import { WaitBudget } from './sourceRetry.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from './types.js';
 import { SPARQL_WAIT_BUDGET_MS, sayWait } from './wikidataUtils.js';
@@ -143,7 +145,9 @@ export async function findUnescoComponentItems(
     // of a run the count stays the run's.
     progress.created += found.candidates;
     progress.statusMessage = 'Finding where the components placed only roughly may stand...';
-    const hints = await findPointHints(site?.id);
+    const tables = await tableHints(site?.id);
+    for (const report of tables.reports) operation.note(tableLine(report));
+    const hints = await findPointHints(site?.id, tables);
     if (progress.cancel) {
       progress.status = 'cancelled';
       progress.statusMessage = 'Cancelled.';
@@ -167,6 +171,19 @@ export async function findUnescoComponentItems(
       if (runningSyncs.get(UNESCO_SOURCE_ID) === thisProgress) runningSyncs.delete(UNESCO_SOURCE_ID);
     }, 60000);
   }
+}
+
+/**
+ * What one State Party's table gave the pass, for its log: the parts it
+ * matched and how, and the references of the parts it did not, which a
+ * curator places by hand.
+ */
+export function tableLine(report: TableReport): string {
+  if (report.failed !== null) return `${report.table} was not read: ${report.failed}. The hints the last pass kept from it stand.`;
+  const { reference, name, order } = report.matched;
+  const unmatched = report.unmatched.length === 0 ? 'none' : report.unmatched.join(', ');
+  return `${report.table} holds ${report.rows} rows. ${reference + name + order} of ${report.parts} parts matched one: `
+    + `${reference} by reference, ${name} by name, ${order} by order. Not matched: ${unmatched}.`;
 }
 
 /** Where the roughly placed components may stand, as the closing line's last clause. */

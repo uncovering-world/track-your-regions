@@ -21947,15 +21947,16 @@
             "type": "string",
             "enum": [
               "osm-ref",
+              "party",
               "item",
               "candidate",
               "osm-name"
             ],
-            "description": "Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it."
+            "description": "Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the row of the State Party's own table of the site's components matched to it, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it."
           },
           "ref": {
             "type": "string",
-            "description": "The Wikidata item (Q-number) or the OpenStreetMap object (N, W or R and its id)."
+            "description": "The Wikidata item (Q-number), the OpenStreetMap object (N, W or R and its id), or the table row's own page."
           },
           "label": {
             "description": "The hint's name, where it has one.",
@@ -44341,7 +44342,8 @@
                     "item",
                     "osm-ref",
                     "osm-name",
-                    "candidate"
+                    "candidate",
+                    "party"
                   ],
                   "description": "Where the hint comes from."
                 },

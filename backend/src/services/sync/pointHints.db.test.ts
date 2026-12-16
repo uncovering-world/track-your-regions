@@ -106,6 +106,26 @@ describe('where a roughly placed component may stand', () => {
     expect(hints.find(h => h.source === 'osm-ref')!.metres).toBeGreaterThan(200);
   });
 
+  it("keeps a State Party's row as a party hint, and the last pass's where its table could not be read (#3110)", async () => {
+    const { record: gayaneh } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
+    const row = {
+      recordId: gayaneh, ref: 'https://ran.example/sel.asp?codran=9855.02', label: 'Saint Gayane (RAN 9855.02)',
+      latitude: 40.1586, longitude: 44.2927,
+    };
+    const party = async () => (await hintsOf(gayaneh)).filter(h => h.source === 'party');
+
+    await findPointHints(SITE, { hints: [row], reports: [], unread: [] });
+    expect(await party()).toEqual([{ source: 'party', ref: row.ref, label: row.label, metres: expect.any(Number) }]);
+    expect((await party())[0].metres).toBeGreaterThan(200);
+
+    // The table could not be read in this pass: the row the last one kept stands.
+    await findPointHints(SITE, { hints: [], reports: [], unread: [SITE] });
+    expect(await party()).toHaveLength(1);
+    // Read, and the row is no longer matched: it goes.
+    await findPointHints(SITE, { hints: [], reports: [], unread: [] });
+    expect(await party()).toEqual([]);
+  });
+
   it('replaces what an earlier pass kept, and works out nothing for a component a curator placed', async () => {
     const { record: gayaneh, part } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
     await findPointHints(SITE);

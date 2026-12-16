@@ -567,10 +567,12 @@ async function runBeside(ctx, source, job) {
  * current planet as it stands under `BUILD_DUMPS_FROM=local`. Then *Find
  * component items* for each source that searches them (#1272), right after
  * the cut, since it ends with the hints of where a roughly placed component
- * may stand (`pointHints.ts`), two of whose three sources read the layer the
- * cut just wrote; the run's own step (`afterRun.ts`) searches only what the
- * run created and writes no hint. It costs about eight minutes and three
- * hundred requests to Wikidata's API. Then *Fix pictures* for each source
+ * may stand (`pointHints.ts`), two of whose sources read the layer the cut
+ * just wrote, while a State Party's own table of a site's components is read
+ * live from its page (`componentTables/`, #3110); the run's own step
+ * (`afterRun.ts`) searches only what the run created and writes no hint. It
+ * costs about eight minutes and three hundred requests to Wikidata's API, and
+ * one to limesromania.ro. Then *Fix pictures* for each source
  * that repairs them, which reads neither the layer nor what the search
  * writes. The steps a run takes itself once its items are written ran with it.
  */
