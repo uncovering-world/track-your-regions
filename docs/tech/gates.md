@@ -495,7 +495,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `coverage` | `/^db\/catalogue-coverage\/.*\.jsonl$/` | The catalogue-coverage register, regions, survey lists and calibration lists (ADR-0081, #1864) are data with one reader, services/catalogueCoverage/files.ts, and one spec that reads the committed files whole, files.test.ts, in the backend unit lane. The load and the report read them from a command, and their specs use fixtures; no lint, build or stack lane sees a line of them. The Semgrep scan does, for a secret in what agents copied from the web. |
 | `schema` | `/^db\/init\//`, `docker-compose.yml`, `backend/src/db/schema.generated.ts`, `backend/src/db/generateSchemaTypes.ts`, `backend/src/db/schemaTypesRender.ts`, `backend/src/db/testDbName.ts`, `scripts/db-types.sh` | The generated row types are a function of what a fresh database is built from: the db/init directory the image applies on first start, the compose file that pins that image, the file the generator produces, the generator, the renderer, the guard it imports and its runner. The migrations are not — a fresh database never reads them, and the gate that applies them to rows answers for those. |
 | `migrations` | `/^db\/migrations\/.*\.sql$/`, `/^db\/init\//`, `docker-compose.yml` | The two ends of a migration and what it runs on: the files a database that holds rows is migrated by, the db/init it is built from at the base and re-applied from at the head, and the compose file that pins the image. A migration is the only change that reaches a database through its rows, so it is asked of the gate that applies it to some (#2464). |
-| `sql-target` | `/^db\/init\/(?!01-schema\.sql$)/`, `/^db\/migrations\/\d+-[^/]*\.sql$/` | The schema the area slices write (#2654, ADR-0226): the domain files of db/init/ beside 01-schema.sql, the owner table beside them, and the migrations written against them, every one on disk, since the older ones are folded into the baseline (#2132). 01-schema.sql is left out by name: it is what the slices delete, and holding it to the rules would need the allowlist the rules refuse. |
+| `sql-target` | `/^db\/init\/(?!01-schema\.sql$)/`, `/^db\/migrations\/\d+-[^/]*\.sql$/` | The domain files (#2654, ADR-0226, ADR-0227): the files of db/init/ beside 01-schema.sql, the owner table beside them, and the migrations written against them, every one on disk, since the older ones are folded into the baseline (#2132). 01-schema.sql is left out by name: it is the legacy schema, and holding it to the rules would need the allowlist the rules refuse. |
 | `sql-gates` | `scripts/sql-gate/`, `scripts/sql-gate.mjs`, `scripts/check-owners.mjs`, `scripts/sql-db-check.mjs` | The SQL gates' own code, image, database checks and fixtures. A change here asks for the gates themselves, which run their own negative tests where they need a database, and their specs, which the backend unit lane runs as part of scripts. |
 | `node-deps` | `backend/package.json`, `backend/package-lock.json`, `frontend/package.json`, `frontend/package-lock.json`, `packages/shared/package.json`, `packages/shared/package-lock.json` | npm audit reads the three manifests and their lockfiles and nothing else, so a change of source code cannot alter its answer. |
 | `research` | `docs/research/` | A research report is a dated record (docs/research/README.md): its data, scripts and copies are read by gitleaks, which reads every class, and by nothing else. shellcheck and Semgrep leave it out (the shell class, .semgrepignore), since a record is not edited to answer a newer rule. |
@@ -1103,13 +1103,13 @@ outside the map like `test:db-migrate`, since each case stands a database up.
 
 ## The SQL gates
 
-The schema the area slices write (ADR-0226 decision 5, ADR-0227) is held to the target model's SQL
-rules from its first file. **What they read** is the `sql-target` input: every file of `db/init/`
+The schema of the domain files (ADR-0226 decision 5, ADR-0227) is held to the target model's SQL
+rules. **What they read** is the `sql-target` input: every file of `db/init/`
 but `01-schema.sql` — the domain files and the owner table, `db/init/owners.json` — and every
 migration on disk, each numbered past the baseline the older ones are folded into
 (`db/migrations/BASELINE`, #2132) and so written against the domain files (`targetMigrations` in
 `scripts/sql-gate/targets.mjs`, which `gates.test.mjs` holds to the map's pattern). **What they
-leave out**, by name: `01-schema.sql`. That is what the slices delete; the parser found it far past
+leave out**, by name: `01-schema.sql`. That is the legacy schema; the parser found it far past
 every limit, and holding it to the rules would need the allowlist the rules refuse. Neither do they read the snapshot under
 `docs/research/2026-11-28-catalogue-target-model/`, which is a reference map, not a schema.
 
@@ -1162,8 +1162,9 @@ every limit, and holding it to the rules would need the allowlist the rules refu
 **What stayed in the snapshot.** `db-fields.mjs` generates the schema's values from model registries
 that `@tyr/shared` does not hold yet, and every block it emits targets a model table; the row-type
 generator renders the functions a model role may execute, a grant model no domain file has, while
-`db:types` already generates the tables' row types. The slice that brings either need ports the tool
-with it. The smoke is not ported: a slice ports its cases as tests (ADR-0226 decision 2).
+`db:types` already generates the tables' row types. The change that brings either need ports the tool
+with it. The smoke is not ported: a change ports the model's cases it builds as tests (ADR-0226
+decision 2).
 
 ## The retired model
 

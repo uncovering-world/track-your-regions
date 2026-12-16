@@ -2,12 +2,12 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * What the SQL gates read (#2654, ADR-0226 decision 5): the schema an area slice writes, and
+ * What the SQL gates read (#2654, ADR-0226 decision 5): the schema of the domain files, and
  * nothing older.
  *
- * A slice writes its area's schema as a domain file of its own in db/init/, which initdb,
- * `npm run db:create` and the migration gate load after the legacy file, by name. The legacy
- * file, 01-schema.sql, is what the slices delete area by area; measured on 2026-11-23 it held
+ * Each area's schema is a domain file of its own in db/init/, which initdb, `npm run db:create`
+ * and the migration gate load after the legacy file, by name. The legacy file, 01-schema.sql,
+ * is the schema written before the domain files; measured on 2026-11-23 it held
  * 125 functions, ten of them over a limit, and gating it would need the allowlist the rules
  * refuse, so the gates leave it out by name. Every migration on disk is numbered past the baseline
  * the older ones are folded into (db/migrations/BASELINE, #2132), so each was written against
