@@ -105,10 +105,15 @@ export function shownByPartsSql(e = 'e'): string {
  * Whether the record `e` is a confirmed series (ADR-0250 decision 1): a
  * curator pinned its shape `none`, from the series card's *A group of places*
  * or the shape menu's *Shown by its parts*, and it holds no class item. The
- * Catacombs of Rome, with or without a part yet.
+ * Catacombs of Rome, with or without a part yet. Or the World Heritage list
+ * answered its series question *A group of places*, which pins nothing
+ * (ADR-0260): Hadrian's Wall, of its 182 listed stretches.
  */
 export function confirmedSeriesSql(e = 'e'): string {
-  return `(${e}.shape_pinned_by IS NOT NULL AND ${shownByPartsSql(e)} AND ${e}.class_item IS NULL)`;
+  return `((${e}.shape_pinned_by IS NOT NULL AND ${shownByPartsSql(e)}
+            OR EXISTS (SELECT 1 FROM experience_series_proposals listed
+                        WHERE listed.experience_id = ${e}.id AND listed.answer = 'series' AND listed.answered_by_catalogue))
+           AND ${e}.class_item IS NULL)`;
 }
 
 /**

@@ -13,7 +13,8 @@
  * since it was asked keeps its row as last read too: the pin answers it, and
  * the catalogue places among its parts are what its card offers it as parts
  * (`listPlaceParts`). An answer and its take-back are written under the place's
- * lock, with the writes they decide (`controllers/experience/seriesAnswers.ts`);
+ * lock, with the writes they decide (`controllers/experience/seriesAnswers.ts`),
+ * the World Heritage list's own answer too (`seriesListAnswers.ts`, ADR-0260);
  * *the same place as …* inside the merge it runs, whose Undo opens it again.
  */
 
@@ -101,6 +102,53 @@ export async function answerSeriesQuestion(
   return answered.rows[0]?.answered_at ?? null;
 }
 
+/** The word a history row of the World Heritage list's answer, and of its take-back, carries as `catalogue`. */
+export const WORLD_HERITAGE_LIST = 'world-heritage-list';
+
+/**
+ * What the World Heritage list's answer rests on (ADR-0260): the site whose
+ * listed components the place's offered places are, how many of them are,
+ * and how many places were offered.
+ */
+export interface ListBasis {
+  siteId: number;
+  components: number;
+  offered: number;
+}
+
+/**
+ * A curator had the series question of the place `place` once: its history
+ * holds a curator's answer or a take-back (ADR-0260 decision 4). Read from
+ * the history, not from the question's row, which the check takes back while
+ * it stops asking the place and asks anew, with no mark, once it asks again.
+ */
+export const curatorHadSeriesQuestionSql = (place: string): string => `EXISTS (
+    SELECT 1 FROM experience_curation_log had
+     WHERE had.experience_id = ${place}
+       AND (had.action = 'series_question_taken_back'
+            OR had.action = 'series_question_answered' AND had.curator_id IS NOT NULL))`;
+
+/**
+ * Record the catalogue's answer *A group of places* to the open question of
+ * the locked place (ADR-0260), naming no curator, with the places it made the
+ * place's parts and what it rests on. Answers when it was answered, or null
+ * where the question is not open or a curator had it once: a curator's word
+ * on it is never overruled.
+ */
+export async function answerSeriesQuestionFromTheList(
+  client: PoolClient, place: LockedExperience, memberIds: readonly number[], basis: ListBasis,
+): Promise<Date | null> {
+  const answered = await client.query<{ answered_at: Date }>(
+    `UPDATE experience_series_proposals
+        SET answer = 'series', answered_at = NOW(), answered_by = NULL, member_ids = $2::int[],
+            answered_by_catalogue = true, answer_basis = $3::jsonb
+      WHERE experience_id = $1 AND answer IS NULL AND NOT ${curatorHadSeriesQuestionSql('$1')}
+      RETURNING answered_at`,
+    [place.id, memberIds, JSON.stringify(basis)],
+  );
+  return answered.rows[0]?.answered_at ?? null;
+}
+
 /**
  * Open the question *the same place as …* answered with the merge `mergeId`
  * again, as the merge's Undo takes the two places apart (`undoMerge`, under
@@ -117,11 +165,15 @@ export async function reopenSeriesQuestionOfMerge(client: PoolClient, mergeId: n
   return (reopened.rowCount ?? 0) > 0;
 }
 
-/** Open the answered question of the locked place again, as a take-back does: it is asked again. */
+/**
+ * Open the answered question of the locked place again, as a take-back does:
+ * it is asked again, of a curator only, whoever answered it.
+ */
 export async function reopenSeriesQuestion(client: PoolClient, place: LockedExperience): Promise<void> {
   await client.query(
     `UPDATE experience_series_proposals
-        SET answer = NULL, answered_at = NULL, answered_by = NULL, member_ids = NULL, taken_back_at = NOW()
+        SET answer = NULL, answered_at = NULL, answered_by = NULL, member_ids = NULL,
+            answered_by_catalogue = false, answer_basis = NULL, taken_back_at = NOW()
       WHERE experience_id = $1 AND answer IS NOT NULL`,
     [place.id],
   );

@@ -27,6 +27,10 @@
  *    places may be a group of places (#2126, `askSeriesQuestions`), after the
  *    joins and the pairing, which fold places it would otherwise ask about. It
  *    reads the local Wikidata subset, so it waits for it as the search does.
+ *    Then the questions the World Heritage list answers are answered, naming
+ *    no curator (`answerSeriesFromTheList`, ADR-0260): Hadrian's Wall, all of
+ *    whose offered places are components of the Frontiers of the Roman Empire.
+ *    Its failure is named on the closing line beside what the check asked.
  *
  * Each step is guarded on its own (#2074): one that fails is logged, named in
  * the closing line, and the steps after it still run. The search needs the
@@ -57,6 +61,7 @@ import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
+import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { holdCopiesForReading } from '../../services/dumps/swapGuard.js';
 
 const UNESCO_SOURCE_ID = 1;
@@ -165,9 +170,20 @@ async function askSeries(shown: SyncProgress, operation: Operation, index: numbe
     return null;
   }
   shown.statusMessage = 'Asking which places may be groups of places...';
-  const sentence = seriesSentence(await askSeriesQuestions(null));
+  const asked = await askSeriesQuestions(null);
+  // The questions the World Heritage list answers, once written, so no curator is asked them (ADR-0260).
+  // Its failure leaves what the check asked and took back on the closing line.
+  let answered = 0;
+  let failed = false;
+  try {
+    answered = await answerSeriesFromTheList();
+  } catch (error) {
+    console.error('%s the World Heritage list\'s series answers failed:', LOG_PREFIX, error);
+    failed = true;
+  }
+  const sentence = seriesSentence({ ...asked, answered });
   operation.advance();
-  return sentence;
+  return failed ? `${sentence}; the World Heritage list's answers failed; the server log has the cause` : sentence;
 }
 
 /**

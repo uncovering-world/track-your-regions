@@ -28,13 +28,19 @@
  *
  * The question row keeps what the check read, which the card shows, since a
  * curator's route reads no workbench table (ADR-0124); it offers as members
- * only the catalogue places among the item's parts.
+ * only the catalogue places among the item's parts. Where the World Heritage
+ * list answers the question, no curator is asked: the after-step answers it
+ * once the check has written it (`controllers/experience/seriesListAnswers.ts`,
+ * ADR-0260), keying each part's record by the statement read here
+ * (`groupStatements`).
  */
 
+import type { PoolClient } from 'pg';
 import { inTransaction } from '../../db/index.js';
 import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql } from '../../db/membership.js';
 import { writeSeriesQuestions, type SeriesQuestion } from '../../db/seriesQuestionWriter.js';
 import { PLACE_KIND_SOURCES } from './passes.js';
+import { statementKeySql } from './statementPairs.js';
 import { onEarthSql } from './subset/kit.js';
 
 /** Parts spread over this many metres make a group: Ostia's and Pompeii's spread under it. */
@@ -222,10 +228,57 @@ export async function askSeriesQuestions(ids: readonly number[] | null): Promise
   });
 }
 
+/**
+ * The statement naming each place of `partIds` a part of the place
+ * `placeId`, as the check read it: P527 on the place's item, or P361 on the
+ * part's toward it. What the record of a part the World Heritage list's answer
+ * makes is keyed by (ADR-0260). One that can key a record before one that
+ * cannot, then P361 before P527, as the near-places pass records it
+ * (ADR-0150), then the best rank. A place no statement of the subset names a
+ * part any more is left out.
+ */
+export async function groupStatements(
+  client: Pick<PoolClient, 'query'>, placeId: number, partIds: readonly number[],
+): Promise<Map<number, string>> {
+  const read = await client.query<{ part_id: number; statement_id: string }>(
+    `WITH place AS (SELECT ${seriesItemSql('e')} AS item FROM experiences e WHERE e.id = $1)
+     SELECT m.id AS part_id, st.statement_id
+       FROM place CROSS JOIN unnest($2::int[]) AS m(id)
+       CROSS JOIN LATERAL (
+         SELECT x.statement_id FROM (
+           SELECT ${statementKeySql('c')} AS statement_id, c.property, c.rank
+             FROM place_identifiers pi
+             JOIN wikidata_claims c ON c.subject = place.item AND c.property = 'P527' AND c.value_item = pi.value
+            WHERE pi.experience_id = m.id AND pi.scheme = 'wikidata' AND pi.claims_identity AND c.rank >= 0
+           UNION ALL
+           SELECT ${statementKeySql('c')}, c.property, c.rank
+             FROM place_identifiers pi
+             JOIN wikidata_claims c ON c.subject = pi.value AND c.property = 'P361' AND c.value_item = place.item
+            WHERE pi.experience_id = m.id AND pi.scheme = 'wikidata' AND pi.claims_identity AND c.rank >= 0) x
+         ORDER BY source_id_fits_scheme('wikidata-statement', x.statement_id) DESC, x.property = 'P361' DESC,
+                  x.rank DESC, x.statement_id
+         LIMIT 1) st`,
+    [placeId, partIds],
+  );
+  return new Map(read.rows.map(row => [row.part_id, row.statement_id]));
+}
+
+/** What the step did: the places it asked anew, the open questions it took back, the groups the list answered. */
+export interface SeriesStep {
+  asked: number;
+  withdrawn: number;
+  answered: number;
+}
+
 /** The step's clause on the run's card. */
-export function seriesSentence({ asked, withdrawn }: { asked: number; withdrawn: number }): string {
+export function seriesSentence({ asked, withdrawn, answered }: SeriesStep): string {
   const places = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'place' : 'places'}`;
-  const are = asked === 1 ? 'is a group' : 'are groups';
-  const said = asked === 0 ? 'no new place to ask whether it is a group of places' : `asked whether ${places(asked)} ${are} of places`;
-  return withdrawn === 0 ? said : `${said}, and took back ${withdrawn.toLocaleString('en')} no longer asked`;
+  const groups = (n: number) => `${places(n)} ${n === 1 ? 'is a group' : 'are groups'} of places`;
+  const said = asked === 0 ? 'no new place to ask whether it is a group of places' : `asked whether ${groups(asked)}`;
+  const clauses = [
+    withdrawn === 0 ? null : `took back ${withdrawn.toLocaleString('en')} no longer asked`,
+    answered === 0 ? null : `answered that ${groups(answered)} from the World Heritage list`,
+  ].filter((clause): clause is string => clause !== null);
+  if (clauses.length === 0) return said;
+  return clauses.length === 1 ? `${said}, and ${clauses[0]}` : `${said}, ${clauses[0]}, and ${clauses[1]}`;
 }

@@ -28,6 +28,9 @@ vi.mock('../../services/sync/seriesCandidates.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/seriesCandidates.js')>()),
   askSeriesQuestions: vi.fn(async () => ({ asked: 2, withdrawn: 0 })),
 }));
+vi.mock('../experience/seriesListAnswers.js', () => ({
+  answerSeriesFromTheList: vi.fn(async () => 1),
+}));
 vi.mock('../experience/equalItemMerges.js', () => ({
   joinPlacesClaimingOneItem: vi.fn(async () => ({ merged: [], refused: [] })),
 }));
@@ -39,6 +42,7 @@ import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
+import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { afterRun } from './afterRun.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -61,6 +65,7 @@ describe('the steps after a run', () => {
     vi.mocked(drainPairing).mockClear();
     vi.mocked(runComponentItemSearch).mockClear();
     vi.mocked(askSeriesQuestions).mockClear();
+    vi.mocked(answerSeriesFromTheList).mockClear();
     accept.mockClear();
     copies.release.mockClear();
   });
@@ -89,10 +94,12 @@ describe('the steps after a run', () => {
     // A pass of the place kinds asks the series check last, over every place (#2126).
     expect(askSeriesQuestions).toHaveBeenCalledTimes(1);
     expect(askSeriesQuestions).toHaveBeenCalledWith(null);
+    // Then the questions the World Heritage list answers, once written (ADR-0260).
+    expect(answerSeriesFromTheList).toHaveBeenCalledTimes(1);
     // The steps read the copies with no run's row alive, so they held them (#2415), and let them go.
     expect(copies.release).toHaveBeenCalledTimes(1);
     expect(second.status).toBe('complete');
-    expect(second.statusMessage).toBe('Sync completed: 102; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places');
+    expect(second.statusMessage).toBe('Sync completed: 102; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places, and answered that 1 place is a group of places from the World Heritage list');
     expect(first.statusMessage).toBe('Sync completed: 101');
     expect(first.continues).toBe(false);
     expect(second.continues).toBe(false);
@@ -127,7 +134,7 @@ describe('the steps after a run', () => {
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('cancelled');
-    expect(run.statusMessage).toBe('Cancelled.; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places');
+    expect(run.statusMessage).toBe('Cancelled.; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places, and answered that 1 place is a group of places from the World Heritage list');
   });
 
   it('leaves the marks to the next drain when a Cancel reaches the pairing, and says so', async () => {
@@ -154,6 +161,7 @@ describe('the steps after a run', () => {
     expect(run.statusMessage).toBe('Sync completed: 201; 2 of 3 components without an item have a candidate; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
     // World Heritage is no place kind of Wikidata's: its sites are wholes by their list.
     expect(askSeriesQuestions).not.toHaveBeenCalled();
+    expect(answerSeriesFromTheList).not.toHaveBeenCalled();
   });
 
   it('skips the search when the run left no new component without an item', async () => {
@@ -187,8 +195,19 @@ describe('the steps after a run', () => {
 
     expect(drainPairing).toHaveBeenCalledTimes(1);
     expect(run.status).toBe('complete');
-    expect(run.statusMessage).toBe('Sync completed: 401; the joining of places claiming one item failed; the server log has the cause; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places');
+    expect(run.statusMessage).toBe('Sync completed: 401; the joining of places claiming one item failed; the server log has the cause; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places, and answered that 1 place is a group of places from the World Heritage list');
     expect(run.continues).toBe(false);
+  });
+
+  it('keeps what the series check asked on the closing line when the World Heritage list\'s answers fail', async () => {
+    const run = ended(402);
+    runningSyncs.set(4, run);
+    vi.mocked(answerSeriesFromTheList).mockRejectedValueOnce(new Error('the database went away'));
+
+    await afterRun(4, [4], accept);
+
+    expect(run.status).toBe('complete');
+    expect(run.statusMessage).toBe('Sync completed: 402; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places; the World Heritage list\'s answers failed; the server log has the cause');
   });
 
   it('pairs the changed places when the search fails', async () => {

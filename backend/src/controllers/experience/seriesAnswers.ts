@@ -24,7 +24,10 @@
  *   of its own: the merge's Undo from the history asks the question again.
  * - **The take-back** withdraws the curator's records the answer wrote that
  *   still stand, then the pin where it is still the answer's, so the place
- *   stands at its sources' point again, and asks the question again.
+ *   stands at its sources' point again, and asks the question again. The same
+ *   *Take back* undoes a group the World Heritage list answered, naming no
+ *   curator (`seriesListAnswers.ts`, ADR-0260): it withdraws the records of the
+ *   statements that answer wrote, and the list never answers that place again.
  *
  * Under the locks a curator's word on a part takes (`partRecordController.ts`):
  * the pairing key shared, the place and every member in the place order, the
@@ -39,8 +42,8 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { holdPairingShared, lockPlaces, pinShape, unpinShape, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct, logCurationActs } from '../../db/curationLogWriter.js';
-import { answerSeriesQuestion, reopenSeriesQuestion } from '../../db/seriesQuestionWriter.js';
-import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
+import { WORLD_HERITAGE_LIST, answerSeriesQuestion, reopenSeriesQuestion } from '../../db/seriesQuestionWriter.js';
+import { CURATOR_SOURCE_ID, MEMBERSHIPS, STATEMENT_SOURCE_ID } from '../../db/membership.js';
 import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { seriesAnswerBodySchema, seriesTakeBackBodySchema } from '../../types/partSchemas.js';
@@ -52,9 +55,10 @@ import { addWithin, holdPartWords, readPair, settle, type Authority } from './pa
 import { mergePlaces } from './placeMerge.js';
 import { placeAfterRelease } from './publishContents.js';
 import { seriesQuestionOpenSql, seriesQuestionUnansweredSql } from './seriesQuestionPredicates.js';
+import { withdrawStatementPartRecord } from '../../services/sync/statementPartWriter.js';
 
 type SeriesAnswer = z.output<typeof seriesAnswerBodySchema>;
-type Outcome<T> = { result: T; refusal?: undefined } | { refusal: AnswerRefusal; result?: undefined };
+export type Outcome<T> = { result: T; refusal?: undefined } | { refusal: AnswerRefusal; result?: undefined };
 
 /** The region each place's history names: the one its curator's authority came from. */
 type Regions = Map<number, number | null>;
@@ -76,7 +80,7 @@ async function scopeOver(caller: Express.User, ids: readonly number[]): Promise<
  * One transaction under the locks above, the place's first: `within` writes,
  * or answers a refusal that rolls everything back.
  */
-async function underLocks<T>(
+export async function underLocks<T>(
   placeId: number, members: readonly number[], within: (client: PoolClient, locks: Map<number, LockedExperience>) => Promise<Outcome<T>>,
 ): Promise<Outcome<T>> {
   const client = await pool.connect();
@@ -109,13 +113,13 @@ async function underLocks<T>(
 }
 
 /** The open question of the place, read under its lock, or null where it is answered or no longer asked. */
-interface OpenQuestion {
+export interface OpenQuestion {
   id: number;
   /** The catalogue places a group may take as its parts. */
   offered_ids: number[];
 }
 
-async function openQuestion(client: PoolClient, placeId: number): Promise<OpenQuestion | null> {
+export async function openQuestion(client: PoolClient, placeId: number): Promise<OpenQuestion | null> {
   const open = await client.query<OpenQuestion>(
     `SELECT q.id, q.offered_ids FROM experience_series_proposals q JOIN experiences e ON e.id = q.experience_id
       WHERE q.experience_id = $1 AND ${seriesQuestionOpenSql('q', 'e')} FOR UPDATE OF q`,
@@ -262,7 +266,7 @@ async function makeGroup(
 }
 
 /** The members by name, in the order given, as the history prints them. */
-async function namesOf(client: PoolClient, ids: readonly number[]): Promise<Array<{ id: number; name: string }>> {
+export async function namesOf(client: PoolClient, ids: readonly number[]): Promise<Array<{ id: number; name: string }>> {
   if (ids.length === 0) return [];
   const read = await client.query<{ id: number; name: string }>(
     'SELECT e.id, e.name FROM unnest($1::int[]) WITH ORDINALITY AS u(id, n) JOIN experiences e ON e.id = u.id ORDER BY u.n', [ids],
@@ -274,11 +278,13 @@ async function namesOf(client: PoolClient, ids: readonly number[]): Promise<Arra
 interface Answered {
   answer: 'series' | 'not_series' | 'same_place';
   member_ids: number[] | null;
+  /** The World Heritage list gave it, naming no curator (ADR-0260). */
+  catalogue: boolean;
 }
 
 /**
- * Take back a curator's answer to the series question of a place: the
- * question is asked again.
+ * Take back an answer to the series question of a place, a curator's or the
+ * World Heritage list's: the question is asked again, of a curator only.
  * POST /api/experiences/:id/series-question/take-back
  */
 export async function takeBackSeriesAnswer(
@@ -287,7 +293,8 @@ export async function takeBackSeriesAnswer(
   },
 ): Promise<SeriesAnswerTakenBack> {
   const found = await pool.query<Answered>(
-    'SELECT answer, member_ids FROM experience_series_proposals WHERE experience_id = $1 AND answer IS NOT NULL', [placeId],
+    `SELECT answer, member_ids, answered_by_catalogue AS catalogue FROM experience_series_proposals
+      WHERE experience_id = $1 AND answer IS NOT NULL`, [placeId],
   );
   const asked = found.rows[0];
   if (!asked) throw createError('This question has no answer to take back. Reload the history to see where it stands.', 409);
@@ -304,7 +311,8 @@ export async function takeBackSeriesAnswer(
   const taken = settle(await underLocks(placeId, members, async (client, locks): Promise<Outcome<SeriesAnswerTakenBack>> => {
     // The history row the take-back was offered on is the answer's own act: written at its moment.
     const now = await client.query<Answered & { pin_is_answer: boolean; shown: boolean }>(
-      `SELECT q.answer, q.member_ids, (${shownByPartsSql('e')} AND e.shape_pinned_at = q.answered_at) AS pin_is_answer,
+      `SELECT q.answer, q.member_ids, q.answered_by_catalogue AS catalogue,
+              coalesce(${shownByPartsSql('e')} AND e.shape_pinned_at = q.answered_at, false) AS pin_is_answer,
               EXISTS (SELECT 1 FROM experience_curation_log l
                        WHERE l.id = $2 AND l.experience_id = q.experience_id
                          AND l.action = 'series_question_answered' AND l.created_at = q.answered_at) AS shown
@@ -319,7 +327,7 @@ export async function takeBackSeriesAnswer(
     }
     const place = locks.get(placeId)!;
     const withdrawn = row.answer === 'series'
-      ? await withdrawMembers(client, placeId, locks, members, caller, regions)
+      ? await withdrawMembers(client, { placeId, catalogue: row.catalogue }, locks, members, caller, regions)
       : [];
     // The parts go first, so the unpinned place is shaped by what it still holds (`default_shape()`).
     if (row.pin_is_answer) await unpinShape(client, place);
@@ -332,7 +340,10 @@ export async function takeBackSeriesAnswer(
     );
     await logCurationAct(client, {
       experienceId: placeId, curatorId: caller.id, action: 'series_question_taken_back', regionId: regions.get(placeId),
-      details: { answer: row.answer, withdrawn: await namesOf(client, withdrawn), askedAgain: reopened.rows[0]?.open === true },
+      details: {
+        answer: row.answer, withdrawn: await namesOf(client, withdrawn), askedAgain: reopened.rows[0]?.open === true,
+        ...(row.catalogue ? { catalogue: WORLD_HERITAGE_LIST } : {}),
+      },
     });
     return { result: { experienceId: placeId, withdrawn: withdrawn.length, shapeRestored: row.pin_is_answer } };
   }));
@@ -341,32 +352,34 @@ export async function takeBackSeriesAnswer(
 }
 
 /**
- * The curator's records the answer wrote that still stand, withdrawn: the
- * sources decide each pair again, so a place only the answer made a part
- * leaves the group. A record is the answer's while it was last written at the
- * answer's moment: a member a curator took out since stays out, and one a
- * curator added again since is that curator's word. Answers the members
- * withdrawn.
+ * The records the answer wrote that still stand, withdrawn: a curator's
+ * answer's are the curator's records, the World Heritage list's the records of
+ * the statements it rests on (ADR-0260). The sources decide each pair again,
+ * so a place only the answer made a part leaves the group. A record is the
+ * answer's while it was last written at the answer's moment: a member a
+ * curator took out since stays out, and one a curator added again since is
+ * that curator's word. Answers the members withdrawn.
  */
 async function withdrawMembers(
-  client: PoolClient, placeId: number, locks: Map<number, LockedExperience>, members: readonly number[],
-  caller: Express.User, regions: Regions,
+  client: PoolClient, { placeId, catalogue }: { placeId: number; catalogue: boolean },
+  locks: Map<number, LockedExperience>, members: readonly number[], caller: Express.User, regions: Regions,
 ): Promise<number[]> {
   const whole = locks.get(placeId)!;
   // Compared in the database: the moment is held to the microsecond, a Date to the millisecond.
   const written = await client.query<{ experience_id: number }>(
     `SELECT rec.experience_id FROM ${MEMBERSHIPS} rec
        JOIN experience_series_proposals q ON q.experience_id = rec.whole_id
-      WHERE rec.source_id = ${CURATOR_SOURCE_ID} AND rec.whole_id = $1 AND rec.experience_id = ANY($2::int[])
+      WHERE rec.source_id = $3::int AND rec.whole_id = $1 AND rec.experience_id = ANY($2::int[])
         AND rec.admission = 'admitted' AND rec.updated_at = q.answered_at`,
-    [placeId, members],
+    [placeId, members, catalogue ? STATEMENT_SOURCE_ID : CURATOR_SOURCE_ID],
   );
   const answers = new Set(written.rows.map(row => row.experience_id));
+  const withdraw = catalogue ? withdrawStatementPartRecord : withdrawCuratorPartRecord;
   const withdrawn: number[] = [];
   for (const memberId of members) {
     if (!answers.has(memberId)) continue;
     const state = await readPair(client, placeId, memberId, caller);
-    await withdrawCuratorPartRecord(client, whole, locks.get(memberId)!);
+    await withdraw(client, whole, locks.get(memberId)!);
     withdrawn.push(memberId);
     const details = { wholeId: placeId, partId: memberId, wholeName: state.whole_name, partName: state.part_name, keptOut: false };
     await logCurationActs(client, [

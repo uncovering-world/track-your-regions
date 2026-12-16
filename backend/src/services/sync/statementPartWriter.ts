@@ -6,7 +6,9 @@
  * reads *part of* answers off Wikidata (`writeCatalogueParts`,
  * `mergeProposalFinder.ts`), inside its transaction as a run writes its
  * records; a curator's take-back of such an answer withdraws its record under
- * both places' locks (`mergeProposalTakeBackController.ts`). One of the
+ * both places' locks (`mergeProposalTakeBackController.ts`). The World
+ * Heritage list's answer to the series question writes them too, for the parts
+ * it makes a group of (`writeGroupStatementParts`, ADR-0260). One of the
  * `source_records` writers the backend lint names (`MEMBERSHIP_WRITE_RULES`).
  */
 
@@ -91,6 +93,31 @@ export async function writeStatementPartRecords(
     if (wrote !== null) outcome[wrote].push(pair);
   }
   return outcome;
+}
+
+/**
+ * Write the records of the statements a group of places the World Heritage
+ * list answered rests on (ADR-0260): one record in the whole per part, keyed by
+ * the statement naming it, under the whole's and every part's lock
+ * (`seriesListAnswers.ts`). Unlike the drain's, these records make a whole
+ * standing in a kind a place shown by its parts, since the answer says it is
+ * one, as a curator's *A group of places* does. The curator rules hold all the
+ * same (`keptApartSql`): answers the first part they keep apart, the caller
+ * then rolling the answer back for a curator to give, or null once every
+ * record is written.
+ */
+export async function writeGroupStatementParts(
+  client: PoolClient, whole: LockedExperience, parts: ReadonlyArray<{ part: LockedExperience; statementId: string }>,
+): Promise<number | null> {
+  for (const { part, statementId } of parts) {
+    const asked = await client.query<{ may: boolean }>(
+      `SELECT source_id_fits_scheme('wikidata-statement', $3::text) AND NOT ${keptApartSql('$1::int', '$2::int')} AS may`,
+      [whole.id, part.id, statementId],
+    );
+    if (!asked.rows[0].may) return part.id;
+    await insertRecord(client, { wholeId: whole.id, partId: part.id, statementId });
+  }
+  return null;
 }
 
 /**
