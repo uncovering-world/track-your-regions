@@ -43,3 +43,11 @@ describe('a short move of a place readers see', () => {
     expect(passingColumns(snapshot(), snapshot({ ...ONTO_THE_MONUMENT, shortMovePasses: true }), ['location'])).toEqual([]);
   });
 });
+
+describe('a record that reports no coordinate (#3068)', () => {
+  it('proposes no move, held or not', () => {
+    const silent = snapshot({ lon: null, lat: null });
+    expect(filed(computeChangeSet(snapshot(), silent, [], HELD))).toEqual({ written: [], held: [] });
+    expect(filed(computeChangeSet(snapshot(), silent, [], !HELD))).toEqual({ written: [], held: [] });
+  });
+});

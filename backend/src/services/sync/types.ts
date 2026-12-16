@@ -473,8 +473,13 @@ export interface ProcessedExperience {
   /** The type within the kind; `null` for a museum (ADR-0045, #814). */
   type: string | null;
   tags: string[];
-  lat: number;
-  lon: number;
+  /**
+   * The record's coordinate; both null where the source sends none, as UNESCO does
+   * for the Routes of Santiago de Compostela in France (868): the place is then of
+   * shape none, a whole whose parts arrive from other sources (ADR-0218, #3068).
+   */
+  lat: number | null;
+  lon: number | null;
   /** `lat`/`lon` is the anchor of a place of several components, not its own coordinate (ADR-0095). */
   locationIsAnchor?: boolean;
   imageUrl: string | null;

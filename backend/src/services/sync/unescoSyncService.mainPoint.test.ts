@@ -39,7 +39,7 @@ describe('resolveMainPoint', () => {
       ),
     }));
 
-    expect([site?.lat, site?.lon]).toEqual([52.5694, 13.3508]);
+    expect([site.lat, site.lon]).toEqual([52.5694, 13.3508]);
     expect(resolveMainPoint(record({ geo_point_2d: { lat: 0, lon: 0 } }), [])).toBeNull();
   });
 
@@ -104,8 +104,8 @@ describe('resolveMainPoint', () => {
         { name: 'Enns', ref: '1608-002', latitude: 48.2262, longitude: 14.5507 },
       ),
     }));
-    expect(serial?.locationIsAnchor).toBe(true);
-    expect(transformRecord(record({ geo_point_2d: { lat: 4.1, lon: 29.3 } }))?.locationIsAnchor).toBe(false);
+    expect(serial.locationIsAnchor).toBe(true);
+    expect(transformRecord(record({ geo_point_2d: { lat: 4.1, lon: 29.3 } })).locationIsAnchor).toBe(false);
   });
 
   it('treats a coordinate of zero as a position, not as missing', () => {
@@ -136,8 +136,14 @@ describe('resolveMainPoint', () => {
   });
 
   it('gives up only when there is no coordinate anywhere', () => {
-    // Site 1567, sent with no point and no component; the run files such a record as filtered (#1814)
+    // Site 1567, sent with no point and no component
     expect(resolveMainPoint(record({ id_no: '1567' }), [])).toBeNull();
+  });
+
+  it('keeps a site sent with no point and no component, its record reporting no coordinate (#3068)', () => {
+    const site = transformRecord(record({ id_no: '868', name_en: 'Routes of Santiago de Compostela in France', category: 'Cultural' }));
+
+    expect(site).toMatchObject({ externalId: '868', type: 'cultural', lat: null, lon: null, locationIsAnchor: false, locations: [] });
   });
 
   it('treats a half-populated coordinate pair as absent', () => {
@@ -170,22 +176,22 @@ describe('the picture a site is shown with', () => {
       main_image_copyright: 'Museum Mors',
     } as unknown as UnescoApiRecord);
 
-    expect(site?.imageUrl).toBeNull();
-    expect(site?.metadata.imageCredit).toBeUndefined();
+    expect(site.imageUrl).toBeNull();
+    expect(site.metadata.imageCredit).toBeUndefined();
   });
 
   it('reads the site\'s type from the portal\'s own field, `category`', () => {
     // The portal's word, not this catalogue's: read under any other name the
     // field is absent from every record, and every site is proposed with no
     // type — 1,272 held changes a run, on runs 108 and 141 (#1231).
-    expect(transformRecord(sited({ category: 'Cultural' }))?.type).toBe('cultural');
-    expect(transformRecord(sited({ category: 'Natural' }))?.type).toBe('natural');
-    expect(transformRecord(sited({ category: 'Mixed' }))?.type).toBe('mixed');
+    expect(transformRecord(sited({ category: 'Cultural' })).type).toBe('cultural');
+    expect(transformRecord(sited({ category: 'Natural' })).type).toBe('natural');
+    expect(transformRecord(sited({ category: 'Mixed' })).type).toBe('mixed');
   });
 
   it('links to the property page instead, which those terms invite, as UNESCO\'s own link (#1538)', () => {
-    const metadata = transformRecord(sited({ id_no: '208' }))?.metadata;
-    expect(metadata?.unescoUrl).toBe('https://whc.unesco.org/en/list/208');
+    const metadata = transformRecord(sited({ id_no: '208' })).metadata;
+    expect(metadata.unescoUrl).toBe('https://whc.unesco.org/en/list/208');
     // The site's own website is the Wikidata kinds' to bring, not this page.
     expect(metadata).not.toHaveProperty('website');
   });
@@ -197,9 +203,9 @@ describe('the picture a site is shown with', () => {
       new Map([[COMMONS, { author: 'Ko Hon Chiu Vincent', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null }]]),
     );
 
-    expect(site?.imageUrl).toBe(COMMONS);
-    expect(site?.metadata.imageCredit).toMatchObject({ author: 'Ko Hon Chiu Vincent' });
-    expect(site?.metadata.wikipediaUrl).toBe('https://en.wikipedia.org/wiki/Bamiyan');
+    expect(site.imageUrl).toBe(COMMONS);
+    expect(site.metadata.imageCredit).toMatchObject({ author: 'Ko Hon Chiu Vincent' });
+    expect(site.metadata.wikipediaUrl).toBe('https://en.wikipedia.org/wiki/Bamiyan');
   });
 
   it('names the item it read the picture, its credit and the article off, for a curator\'s card (#2695)', () => {
@@ -208,17 +214,17 @@ describe('the picture a site is shown with', () => {
       { article: 'https://en.wikipedia.org/wiki/Bamiyan', articleItem: 'Q180788', picture: { url: COMMONS, via: 'exact', ref: '208', itemPictures: [COMMONS], item: 'Q180788' } },
     );
 
-    expect(site?.readFrom).toEqual({
+    expect(site.readFrom).toEqual({
       imageUrl: { of: 'Q180788', statement: 'P18' },
       'metadata.imageCredit': { of: 'Q180788', statement: 'P18' },
       'metadata.wikipediaUrl': { of: 'Q180788', statement: 'sitelink' },
     });
-    expect(transformRecord(sited())?.readFrom).toEqual({});
+    expect(transformRecord(sited()).readFrom).toEqual({});
   });
 
   it('names the site\'s own item where its picture or article is no longer stated (#2695)', () => {
     // A picture going to none was read where the item states none, not off UNESCO's site.
-    expect(transformRecord(sited(), { article: null, picture: null, item: 'Q180788' })?.readFrom).toEqual({
+    expect(transformRecord(sited(), { article: null, picture: null, item: 'Q180788' }).readFrom).toEqual({
       imageUrl: { of: 'Q180788', statement: 'P18' },
       'metadata.imageCredit': { of: 'Q180788', statement: 'P18' },
       'metadata.wikipediaUrl': { of: 'Q180788', statement: 'sitelink' },
@@ -234,8 +240,8 @@ describe('the picture a site is shown with', () => {
       { article: null, picture: { url: COMMONS, via: 'component', ref: '208-001', itemPictures: [COMMONS] } },
     );
 
-    expect(site?.imageUrl).toBe(COMMONS);
-    expect(site?.metadata.imageCredit).toBeUndefined();
+    expect(site.imageUrl).toBe(COMMONS);
+    expect(site.metadata.imageCredit).toBeUndefined();
   });
 });
 
@@ -266,8 +272,8 @@ describe('the row a record becomes', () => {
       geo_point_2d: { lat: 36.199, lon: 37.163 },
     }));
 
-    expect(Object.keys(aleppo?.metadata ?? {})).not.toEqual(expect.arrayContaining(['inDanger']));
-    expect(aleppo?.tags).toEqual([]);
+    expect(Object.keys(aleppo.metadata)).not.toEqual(expect.arrayContaining(['inDanger']));
+    expect(aleppo.tags).toEqual([]);
   });
 });
 
@@ -284,12 +290,12 @@ describe("a site's components (#1803)", () => {
       ),
     }));
 
-    expect(site?.locations.map(location => location.name)).toEqual([
+    expect(site.locations.map(location => location.name)).toEqual([
       'Villa Mairea, Pori',
       'Experimental House, Muuratsalo, Jyväskylä',
       'Zhemchug Residential Building (Zhemchug, the “Pearl”)',
     ]);
-    expect(site?.locations.map(location => location.externalRef)).toEqual(['1752-013', '1752-009', '1766-001']);
+    expect(site.locations.map(location => location.externalRef)).toEqual(['1752-013', '1752-009', '1766-001']);
   });
 
   it('reads the list as the dataset writes it, from the export', () => {
@@ -300,7 +306,7 @@ describe("a site's components (#1803)", () => {
         + '{"name": "Knudeklint", "ref": "1758-002", "latitude": 56.838216, "longitude": 8.964653}]',
     }));
 
-    expect(site?.locations.map(location => [location.name, location.externalRef, location.lat, location.lon])).toEqual([
+    expect(site.locations.map(location => [location.name, location.externalRef, location.lat, location.lon])).toEqual([
       ['Hanklit', '1758-001', 56.895649, 8.751962],
       ['Knudeklint', '1758-002', 56.838216, 8.964653],
     ]);
@@ -316,7 +322,7 @@ describe("a site's components (#1803)", () => {
       ]),
     }));
 
-    expect(site?.locations).toEqual([expect.objectContaining({ name: '', externalRef: '1708-003' })]);
+    expect(site.locations).toEqual([expect.objectContaining({ name: '', externalRef: '1708-003' })]);
   });
 
   it('skips a component at 0°, 0°, where no place stands, in either form of the list (#2766)', () => {
@@ -331,8 +337,8 @@ describe("a site's components (#1803)", () => {
         + '{name: Read from nothing, ref: 1752-098, latitude: 0, longitude: 0}',
     }));
 
-    expect(json?.locations.map(location => location.externalRef)).toEqual(['1708-003']);
-    expect(former?.locations.map(location => location.externalRef)).toEqual(['1752-013']);
+    expect(json.locations.map(location => location.externalRef)).toEqual(['1708-003']);
+    expect(former.locations.map(location => location.externalRef)).toEqual(['1752-013']);
   });
 
   it('still reads the form the dataset wrote before 2026-10-20, commas in a name included', () => {
@@ -341,7 +347,7 @@ describe("a site's components (#1803)", () => {
         + '{name: İstisuchay Valley (Southern HNP), ref: 1584bis-017, latitude: 38.4549666667, longitude: 48.6793027778}',
     }));
 
-    expect(site?.locations.map(location => [location.name, location.externalRef])).toEqual([
+    expect(site.locations.map(location => [location.name, location.externalRef])).toEqual([
       ['Villa Mairea, Pori', '1752-013'],
       ['İstisuchay Valley (Southern HNP)', '1584bis-017'],
     ]);
@@ -359,9 +365,9 @@ describe("a site's components (#1803)", () => {
       ),
     }));
 
-    expect(site?.name).toBe('Rideau Canal,Ottawa');
+    expect(site.name).toBe('Rideau Canal,Ottawa');
     // Each point keeps its own reference and coordinate: a mended name moves no point.
-    expect(site?.locations.map(location => [location.name, location.externalRef, location.lat, location.lon])).toEqual([
+    expect(site.locations.map(location => [location.name, location.externalRef, location.lat, location.lon])).toEqual([
       ['Shoal Tower, Kingston', '1221-005', 44.2297, -76.4766],
       ['Southern Kamchatka Regional Nature Park (two parcels)', '765bis-005', 51.5, 157.2],
       ['Jebel Barisha [Deirouné]', '1348-004', 36.2, 36.6],
@@ -378,7 +384,7 @@ describe("a site's components (#1803)", () => {
       ),
     }));
 
-    expect(site?.locations.map(location => location.name)).toEqual(['Mas de Torres', 'al-Huwaysilat Upper']);
+    expect(site.locations.map(location => location.name)).toEqual(['Mas de Torres', 'al-Huwaysilat Upper']);
   });
 
   it('fails a site whose list is in neither form, rather than read it as no components', () => {
@@ -393,7 +399,7 @@ describe("a component's name", () => {
     transformRecord(record({
       geo_point_2d: { lat: 59.33, lon: 17.55 },
       components_list: components({ name, ref: '555-002', latitude: 59.3333, longitude: 17.55 }),
-    }))?.locations.map(location => location.name);
+    })).locations.map(location => location.name);
 
   it('is read once where the portal decoded it twice', () => {
     // Birka and Hovgården (555): the export sends "HovgÃ¥rden", the bytes c3 a5 of "å" as two characters.

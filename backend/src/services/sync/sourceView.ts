@@ -34,8 +34,9 @@ export interface ViewRecord {
   name: string;
   subtitle: string | null;
   imageUrl: string | null;
-  lon: number;
-  lat: number;
+  /** Both null on a record that reports no coordinate (#3068). */
+  lon: number | null;
+  lat: number | null;
   /** `lon`/`lat` is a place of several points' anchor, which no other view contests (ADR-0095). */
   locationIsAnchor?: boolean;
   metadata: Record<string, unknown>;

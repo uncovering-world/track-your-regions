@@ -202,13 +202,15 @@ export async function itemPointsOf(query: Pick<PoolClient, 'query'>, qid: string
  * coordinate is an anchor (`chooses` false), is as sent.
  * Answers the choice too: which basis decided it, and whether anything did.
  */
-export async function withChosenCoordinate<T extends { lon: number; lat: number; externalId: string }>(
+export async function withChosenCoordinate<T extends { lon: number | null; lat: number | null; externalId: string }>(
   query: Pick<PoolClient, 'query'>,
   placeId: number | null,
   record: T,
   chooses: boolean,
 ): Promise<{ record: T; choice: CoordinateChoice | null }> {
-  if (!chooses || !/^Q\d+$/.test(record.externalId)) return { record, choice: null };
+  if (!chooses || !/^Q\d+$/.test(record.externalId) || record.lon === null || record.lat === null) {
+    return { record, choice: null };
+  }
   const sent = { lon: record.lon, lat: record.lat };
   // A statement at 0°, 0° is no coordinate (#2766): no place stands there to choose.
   const held = (await itemPointsOf(query, record.externalId)).filter(point => point.lon !== 0 || point.lat !== 0);

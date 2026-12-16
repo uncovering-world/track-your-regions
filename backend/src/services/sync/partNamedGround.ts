@@ -30,8 +30,9 @@ import type { PoolClient } from 'pg';
 
 /** The coordinate a run writes a place at, as `ExperienceUpsertParams` carries it. */
 interface Coordinate {
-  lon: number;
-  lat: number;
+  /** Both null on a record that reports no coordinate (#3068). */
+  lon: number | null;
+  lat: number | null;
   /** A serial site's anchor (ADR-0095), never a part's. */
   locationIsAnchor?: boolean;
 }
@@ -50,7 +51,10 @@ export async function onItsNamedObject<T extends Coordinate>(
   written: T,
   seen: Coordinate,
 ): Promise<{ written: T; onNamedObject: boolean }> {
-  if (placeId === null || written.locationIsAnchor) return { written, onNamedObject: false };
+  // A record that reports no coordinate has none to stand anywhere (#3068).
+  if (placeId === null || written.locationIsAnchor || written.lon === null || seen.lon === null) {
+    return { written, onNamedObject: false };
+  }
   const result = await query.query<{ lon: number; lat: number }>(
     `SELECT ST_X(stood.point) AS lon, ST_Y(stood.point) AS lat
        FROM part_stands_at($1, ST_SetSRID(ST_MakePoint($2::float8, $3::float8), 4326),

@@ -37,7 +37,6 @@ import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import { WaitBudget } from './sourceRetry.js';
 import { medoidOf } from './anchorPoint.js';
 import { parseDangerListing } from './dangerListing.js';
-import { UnplaceableRecord } from './itemOutcome.js';
 import { unescoProvenance } from './unescoProvenance.js';
 import type { FieldEvidence, WikidataReading } from './fieldEvidence.js';
 import { changeFieldEntriesSql } from '../../db/changeFields.js';
@@ -485,13 +484,12 @@ export function transformRecord(
   facts: SiteFacts = { article: null, picture: null },
   credits: Map<string, ImageCredit> = new Map(),
   readAt: string = recordsReadAt,
-): ProcessedExperience | null {
+): ProcessedExperience {
   const locations = parseComponentsList(record.components_list);
+  // A site sent with no point and no component is still a site on the List: its
+  // record reports no coordinate, and the place is a whole of shape none until
+  // its parts arrive (ADR-0218 decision 3, #3068).
   const point = resolveMainPoint(record, locations);
-  if (!point) {
-    console.log(`[UNESCO Sync] Skipping ${record.id_no} - no coordinates`);
-    return null;
-  }
 
   const imageUrl = facts.picture?.url ?? null;
 
@@ -527,8 +525,8 @@ export function transformRecord(
     // and `UNESCO_EXPORT_FIELDS` asks for it by that name (`unescoFields.ts`).
     type: normalizeCategory(record.category),
     tags: [],
-    lat: point.lat,
-    lon: point.lon,
+    lat: point?.lat ?? null,
+    lon: point?.lon ?? null,
     locationIsAnchor: locations.length > 1,
     imageUrl,
     itemPictures: facts.picture?.itemPictures ?? [],
@@ -679,11 +677,9 @@ export function syncUnescoSites(
   };
 
   const processListed = async (record: UnescoApiRecord, context: SyncRunContext): Promise<ProcessItemResult> => {
-    const transformed = transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits);
-    const processed = transformed && withStoredReadings(transformed);
-    if (!processed) {
-      throw new UnplaceableRecord('UNESCO sends this site with no point and no component');
-    }
+    const processed = withStoredReadings(
+      transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits),
+    );
     // The site's Wikidata items (#1248), only from an index Wikidata answered.
     const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
     const history = statements ? historyOfSite(statements, String(record.id_no).trim()) : null;
