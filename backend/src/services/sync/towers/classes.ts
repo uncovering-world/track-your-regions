@@ -65,7 +65,8 @@ const TYPE_ROOTS: Readonly<Record<Exclude<TowerType, 'tower'>, readonly string[]
  * What makes a candidate another kind's, or no place to visit, with the
  * sentence a refusal names it by. A lighthouse, a bridge, a city gate and a
  * gate tower have kinds of their own (ADR-0131 decision 2); a statue is a
- * monument or public art; a skyscraper waits for Skyscrapers (#1857).
+ * monument or public art; a skyscraper or a bare high-rise is Skyscrapers' (#1857), and an
+ * office building no class of that kind names belongs to no kind.
  */
 const OTHER_KINDS: PlaceKindDeclaration<TowerType>['others'] = {
   lighthouse: notThis('Q39715', 'lighthouse'),

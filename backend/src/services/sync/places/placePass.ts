@@ -26,6 +26,7 @@ import { TOWERS_CLASSIFIER, TOWERS_KIND, TOWERS_SOURCE_ID } from '../towers/kind
 import { BRIDGES_CLASSIFIER, BRIDGES_KIND, BRIDGES_SOURCE_ID } from '../bridges/kind.js';
 import { SQUARES_CLASSIFIER, SQUARES_KIND } from '../squares/kind.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
+import { SKYSCRAPERS_CLASSIFIER, SKYSCRAPERS_KIND, SKYSCRAPERS_KIND_ID, SKYSCRAPERS_SOURCE_ID } from '../skyscrapers/kind.js';
 import { worshipSource, WORSHIP_SURROUNDINGS, WORSHIP_SOURCE_ID } from '../worshipSyncService.js';
 import { archaeologySource } from '../archaeologySyncService.js';
 import { ARCHAEOLOGY_SOURCE_ID } from '../archaeology/runDoors.js';
@@ -55,6 +56,12 @@ interface PassKind {
   /** The sources it fills, in the pass's order (`PLACE_PASS`). */
   sourceIds: readonly number[];
   /**
+   * The catalogue kinds those sources fill, where a source's id is not its kind's:
+   * Skyscrapers is kind 10, filled by source 13 (#1857). Every other kind of the
+   * pass is filled by the source of its own id.
+   */
+  kindIds?: readonly number[];
+  /**
    * The share it reads: the place kind whose classes name its candidates, and the rows its
    * world tier admits before the run, asked for by id. None for a kind with no place of its
    * own (Art Museums).
@@ -69,10 +76,17 @@ interface PassKind {
   members(gather: (progress: SyncProgress) => Promise<PlaceGather>, options: SyncRunOptions): PassMember[];
 }
 
-/** A kind whose places have one point, one source deciding by its classifier: Towers, Bridges & engineering marvels, Squares & streets. */
-function pointKind<Trees>(sourceId: number, kind: PlaceKind<Trees>, classifier: PlaceClassifier): PassKind {
+/**
+ * A kind whose places have one point, one source deciding by its classifier: Towers, Bridges &
+ * engineering marvels, Squares & streets, Skyscrapers. `kindId` is the kind it fills where that is
+ * not its source's id: Skyscrapers is kind 10 and source 13.
+ */
+function pointKind<Trees>(
+  sourceId: number, kind: PlaceKind<Trees>, classifier: PlaceClassifier, kindId: number = sourceId,
+): PassKind {
   return {
     sourceIds: [sourceId],
+    kindIds: [kindId],
     share: { kind: kind as PlaceKind<unknown>, admitted: () => admittedBy([sourceId]) },
     surroundings: () => (classifier.surroundings ? [classifier.surroundings] : []),
     members: (gather) => [passMember(placeSource(sourceId, gather, classifier))],
@@ -119,6 +133,7 @@ export function passKinds(): readonly PassKind[] {
     pointKind(TOWERS_SOURCE_ID, TOWERS_KIND, TOWERS_CLASSIFIER),
     pointKind(BRIDGES_SOURCE_ID, BRIDGES_KIND, BRIDGES_CLASSIFIER),
     pointKind(SQUARES_SOURCE_ID, SQUARES_KIND, SQUARES_CLASSIFIER),
+    pointKind(SKYSCRAPERS_SOURCE_ID, SKYSCRAPERS_KIND, SKYSCRAPERS_CLASSIFIER, SKYSCRAPERS_KIND_ID),
     {
       // Art Museums gathers no place: its museums are the venues its works lie
       // in, and its works are a share of the pass's one gather of works (#1821).
@@ -132,12 +147,12 @@ export function passKinds(): readonly PassKind[] {
 
 /**
  * The place kinds the pass asks its candidates by class, each with the kinds of the catalogue
- * it fills: a source fills the `experience_kinds` row of its own id, and Public art and
- * Monuments & memorials share one. What the coverage report reads a top's class reach from
+ * it fills: a source fills the `experience_kinds` row of its own id unless its entry names its
+ * kind ids (`PassKind.kindIds`, Skyscrapers'), and Public art and Monuments & memorials share one. What the coverage report reads a top's class reach from
  * (#2146), so a kind that joins the pass is read there by the same entry.
  */
 export function gatheredPlaceKinds(): { kindIds: readonly number[]; kind: PlaceKind<unknown> }[] {
-  return passKinds().flatMap(({ sourceIds, share }) => (share ? [{ kindIds: sourceIds, kind: share.kind }] : []));
+  return passKinds().flatMap(({ sourceIds, kindIds, share }) => (share ? [{ kindIds: kindIds ?? sourceIds, kind: share.kind }] : []));
 }
 
 /**
@@ -206,6 +221,7 @@ export const PASS_KIND_MODULES: readonly URL[] = [
   new URL('../towers/kind.js', import.meta.url),
   new URL('../bridges/kind.js', import.meta.url),
   new URL('../squares/kind.js', import.meta.url),
+  new URL('../skyscrapers/kind.js', import.meta.url),
 ];
 
 /**

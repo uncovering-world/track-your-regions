@@ -105,6 +105,12 @@ vi.mock('./squares/kind.js', () => ({
   SQUARES_KIND: { name: 'squares and streets' },
   SQUARES_CLASSIFIER: { classify: vi.fn(), types: ['square', 'street'], tag: 'square' },
 }));
+vi.mock('./skyscrapers/kind.js', () => ({
+  SKYSCRAPERS_SOURCE_ID: 13,
+  SKYSCRAPERS_KIND_ID: 10,
+  SKYSCRAPERS_KIND: { name: 'skyscrapers' },
+  SKYSCRAPERS_CLASSIFIER: { classify: vi.fn(), types: ['skyscraper'], tag: 'skyscraper' },
+}));
 vi.mock('./pinQuestion.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./pinQuestion.js')>()),
   // The run's questions about a curator's pin read and write the database (#1367).
@@ -172,6 +178,7 @@ import { SURROUNDINGS_CUT } from './places/surroundingsCut.js';
 import { TOWERS_CLASSIFIER, TOWERS_KIND } from './towers/kind.js';
 import { BRIDGES_KIND } from './bridges/kind.js';
 import { SQUARES_KIND } from './squares/kind.js';
+import { SKYSCRAPERS_KIND } from './skyscrapers/kind.js';
 import type { SyncProgress, WikidataLandmark } from './types.js';
 
 const mockedOrchestrate = orchestrateSync as unknown as ReturnType<typeof vi.fn>;
@@ -183,6 +190,7 @@ const SHARE = { trees: {}, pool: new Map(), facts: new Map(), containers: new Ma
 const GATHERED = {
   shares: new Map<unknown, unknown>([
     [PUBLIC_ART_KIND, SHARE], [WORSHIP_KIND, SHARE], [ARCHAEOLOGY_SITE_KIND, SHARE], [TOWERS_KIND, SHARE], [BRIDGES_KIND, SHARE], [SQUARES_KIND, SHARE],
+    [SKYSCRAPERS_KIND, SHARE],
   ]),
   pooled: 0, classes: new Set<string>() };
 /** What the street-art rule read of its candidates: the Lennon Wall in Prague, with an Atlas Obscura entry. */
@@ -252,6 +260,7 @@ describe('public art in the place pass', () => {
       { kind: TOWERS_KIND, admitted: new Set(['Q337179']) },
       { kind: BRIDGES_KIND, admitted: new Set(['Q337179']) },
       { kind: SQUARES_KIND, admitted: new Set(['Q337179']) },
+      { kind: SKYSCRAPERS_KIND, admitted: new Set(['Q337179']) },
     ]);
     // Archaeology's sites, not its museums: its museum door asks after its own.
     expect(mockedAdmitted).toHaveBeenCalledWith(5, 'site', 'world');
@@ -335,9 +344,9 @@ describe('public art in the place pass', () => {
     expect(art.sourceId).toBe(3);
   });
 
-  it('runs Places of worship, Archaeology, Towers, Bridges, Squares and Art Museums after the public-art kinds, from the one gather they read (#1820, #1854, #1860, #1867, #1821)', async () => {
+  it('runs Places of worship, Archaeology, Towers, Bridges, Squares, Skyscrapers and Art Museums after the public-art kinds, from the one gather they read (#1820, #1854, #1860, #1867, #1857, #1821)', async () => {
     await syncPlacePass(1, {});
-    expect(mockedOrchestrate.mock.calls.map((call) => (call[0] as { sourceId: number }).sourceId)).toEqual([3, 6, 4, 5, 7, 8, 9, 2]);
+    expect(mockedOrchestrate.mock.calls.map((call) => (call[0] as { sourceId: number }).sourceId)).toEqual([3, 6, 4, 5, 7, 8, 9, 13, 2]);
 
     const { worshipSource } = await import('./worshipSyncService.js');
     const gather = vi.mocked(worshipSource).mock.calls[0][0];

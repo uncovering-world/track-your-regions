@@ -120,6 +120,7 @@ const syncRegistry: Record<
   7: syncPlacePass,
   8: syncPlacePass,
   9: syncPlacePass,
+  13: syncPlacePass,
 };
 
 /**

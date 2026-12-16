@@ -23,6 +23,7 @@ import type { SurroundingsKind } from '../sync/places/surroundingsTier.js';
 import { MONUMENTS_RULE, PUBLIC_ART_RULE } from '../sync/publicArt/kindRules.js';
 import { fetchEntityFacts } from '../sync/publicArt/queries.js';
 import { SQUARES_SURROUNDINGS } from '../sync/squares/kind.js';
+import { SKYSCRAPERS_KIND_ID, SKYSCRAPERS_SURROUNDINGS } from '../sync/skyscrapers/kind.js';
 import { subsetRunner } from '../sync/subset/reader.js';
 import { TOWERS_SURROUNDINGS } from '../sync/towers/kind.js';
 import { chunk } from '../sync/wikidataQueries.js';
@@ -32,9 +33,9 @@ import { WORSHIP_SURROUNDINGS } from '../sync/worshipSyncService.js';
 export type TypeRule = Pick<SurroundingsKind<unknown, unknown>, 'kind' | 'typeOf'>;
 
 /**
- * The kinds whose places have types, by `experience_kinds` id, each filled by
- * the source of the same id: the six kinds of the place pass with a surroundings
- * declaration, and Archaeology, whose museums and sites a crowded city counts
+ * The kinds whose places have types, by `experience_kinds` id: the kinds of the
+ * place pass with a surroundings declaration (Skyscrapers, kind 10, is filled by
+ * source 13; every other by the source of its own id), and Archaeology, whose museums and sites a crowded city counts
  * apart (ADR-0179). A kind absent here files every entry under no type.
  */
 export const TYPE_RULES: ReadonlyMap<number, TypeRule> = new Map<number, TypeRule>([
@@ -45,6 +46,7 @@ export const TYPE_RULES: ReadonlyMap<number, TypeRule> = new Map<number, TypeRul
   [7, TOWERS_SURROUNDINGS],
   [8, BRIDGES_SURROUNDINGS],
   [9, SQUARES_SURROUNDINGS],
+  [SKYSCRAPERS_KIND_ID, SKYSCRAPERS_SURROUNDINGS],
 ]);
 
 /** One filing of an entry under a kind of the catalogue, with the item its type is read from. */

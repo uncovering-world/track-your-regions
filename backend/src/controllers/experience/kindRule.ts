@@ -30,6 +30,8 @@ import { keptOutOf, type PlaceKindDeclaration } from '../../services/sync/places
 import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
 import { SQUARES_DECLARATION } from '../../services/sync/squares/classes.js';
 import { SQUARES_SOURCE_ID } from '../../services/sync/squares/source.js';
+import { SKYSCRAPERS_DECLARATION } from '../../services/sync/skyscrapers/classes.js';
+import { SKYSCRAPERS_SOURCE_ID } from '../../services/sync/skyscrapers/kind.js';
 import { TOWERS_DECLARATION } from '../../services/sync/towers/classes.js';
 import { TOWERS_SOURCE_ID } from '../../services/sync/towers/kind.js';
 import { admissionReference } from './admissionReference.js';
@@ -49,6 +51,7 @@ const DECLARED: ReadonlyMap<number, PlaceKindDeclaration<string>> = new Map<numb
   [TOWERS_SOURCE_ID, TOWERS_DECLARATION],
   [BRIDGES_SOURCE_ID, BRIDGES_DECLARATION],
   [SQUARES_SOURCE_ID, SQUARES_DECLARATION],
+  [SKYSCRAPERS_SOURCE_ID, SKYSCRAPERS_DECLARATION],
 ]);
 
 /** The surroundings tier's lines from the register, with the conditions of a kind's own. */
