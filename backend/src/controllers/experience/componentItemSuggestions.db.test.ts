@@ -194,6 +194,76 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 });
   });
 
+  it("asks again about a component renamed or moved, keeps the old answers as the calls they were, and asks nothing of the other component", async () => {
+    await ask();
+    // The list renamed Bologa's component and moved its point: both of its
+    // candidates are questions about another component now.
+    await pool.query(
+      `UPDATE experiences SET name = 'Bologa - Castrul roman', location = ST_SetSRID(ST_MakePoint(22.8760, 46.8858), 4326)
+        WHERE id = (SELECT experience_id FROM source_records WHERE id = $1)`,
+      [records.bologa],
+    );
+    mockedAsk.mockResolvedValue(jevSays({
+      [FORT()]: { choice: 'same', confidence: 0.95 },
+      [TOWER()]: { choice: 'other', confidence: 0.9 },
+    }));
+
+    const again = await ask();
+
+    expect(mockedAsk).toHaveBeenCalledTimes(2);
+    expect(Object.keys(mockedAsk.mock.calls[1][1])).toEqual([FORT(), TOWER()]);
+    expect(mockedAsk.mock.calls[1][1][FORT()].instructions).toContain('"Bologa - Castrul roman"');
+    expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.95 });
+    // Every call stays recorded, the first one's answers included, so the usage count still holds what was paid.
+    expect((await stored()).map(row => row.wikidata_item).sort())
+      .toEqual([BOLOGA_FORT, BOLOGA_FORT, BOLOGA_TOWER, BOLOGA_TOWER, BUCIUMI_FORT].sort());
+  });
+
+  it('keeps an answer under the question it was built from when the component is renamed while Jev answers', async () => {
+    mockedAsk.mockImplementation(async () => {
+      // The list renames Bologa's component while the call is out.
+      await pool.query(
+        "UPDATE experiences SET name = 'Bologa - Castrul roman' WHERE id = (SELECT experience_id FROM source_records WHERE id = $1)",
+        [records.bologa],
+      );
+      return jevSays({
+        [FORT()]: { choice: 'same', confidence: 0.93 },
+        [TOWER()]: { choice: 'other', confidence: 0.81 },
+        [BUCIUMI()]: { choice: 'same', confidence: 0.88 },
+      });
+    });
+    await ask();
+    mockedAsk.mockResolvedValue(jevSays({
+      [FORT()]: { choice: 'same', confidence: 0.97 },
+      [TOWER()]: { choice: 'other', confidence: 0.9 },
+    }));
+
+    const again = await ask();
+
+    // The answers to the old name stand for the old question only: Bologa's are asked again, Buciumi's are not.
+    expect(Object.keys(mockedAsk.mock.calls[1][1])).toEqual([FORT(), TOWER()]);
+    expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.97 });
+  });
+
+  it('does not take an answer to an older wording of the question for the current one', async () => {
+    // An answer recorded before the question was given its version: the
+    // candidate's own measures only, which no current question matches.
+    await pool.query(
+      `INSERT INTO experience_component_item_suggestions
+              (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
+       SELECT p.record_id, p.wikidata_item,
+              jsonb_build_object('label', p.item_label, 'distanceM', p.distance_m, 'similarity', p.name_similarity, 'basis', p.basis),
+              'other', 0.7, '{}', 'jev-1.12.0', 300
+         FROM experience_component_item_proposals p WHERE p.id = $1`,
+      [proposals.fort],
+    );
+
+    const first = await ask();
+
+    expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([FORT(), TOWER(), BUCIUMI()]);
+    expect(first.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 });
+  });
+
   it('leaves the candidates without a judgement when the call fails, and asks again next time', async () => {
     mockedAsk.mockRejectedValueOnce(new Error('Jev answered 503'));
     expect((await ask()).suggestions).toEqual([]);

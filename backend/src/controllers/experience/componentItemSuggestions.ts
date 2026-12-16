@@ -6,10 +6,12 @@
  *
  * The table's writers are a closed list the backend lint names
  * (`COMPONENT_ITEM_SUGGESTION_WRITE_RULES`): this module alone. A judgement is
- * recorded for the candidate as the question was built from it (`askedSql`:
- * the item's label, the distance, the name similarity and the rule that found
- * it), so it is that candidate's and no other: once the finder proposes the
- * item for the component with other measures, the question is asked again. One
+ * recorded for the question's whole input (`askedSql`: the question's version,
+ * the site, the component's name, reference and coordinate, and the item's
+ * label, coordinate, distance, name similarity and the rule that found it), so
+ * it is that question's answer and no other: once any of them changes, or the
+ * question is worded anew, the question is asked again and the old answer stays
+ * as the call it was. One
  * row per question; the input tokens of the call the questions went in are
  * shared out over them, so the rows added up are what the calls cost.
  */
@@ -23,14 +25,33 @@ import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 export type Judgement = CheckValue<'experience_component_item_suggestions', 'judgement'>;
 
 /**
- * The candidate as a question is built from it, off its proposal row `p`: what
- * a judgement is recorded for, and what the card and the usage count compare
- * a judgement with. Built in SQL on both sides, so the two never differ in how
- * a number is spelled.
+ * The version of the question `questionFor` builds (componentItemSuggestionController.ts).
+ * A change of its words, its options or what it is told is a new question, so
+ * it moves with them, and no answer to the old wording stands for the new one.
+ */
+export const COMPONENT_ITEM_QUESTION_VERSION = 2;
+
+/**
+ * Everything the question about the proposal row `p` is built from: what a
+ * judgement is recorded for, and what the card and the usage count compare a
+ * judgement with. That is the question's version, the site the component is a
+ * part of, the component's name, reference and coordinate as its record states
+ * them, and the item's label, coordinate, distance, name similarity and the
+ * rule that found it. The site's name and countries go with the question as its
+ * context and are not part of it. Built in SQL on every side, so no two differ
+ * in how a number is spelled. A proposal whose record is gone has none.
  */
 export function askedSql(p = 'p'): string {
-  return `jsonb_build_object('label', ${p}.item_label, 'distanceM', ${p}.distance_m,
-                             'similarity', ${p}.name_similarity, 'basis', ${p}.basis)`;
+  return `(SELECT jsonb_build_object(
+                    'question', ${COMPONENT_ITEM_QUESTION_VERSION}, 'whole', ar.whole_id,
+                    'component', apl.name, 'reference', ar.external_id,
+                    'lat', round(ST_Y(apl.pin)::numeric, 5), 'lon', round(ST_X(apl.pin)::numeric, 5),
+                    'label', ${p}.item_label, 'distanceM', ${p}.distance_m,
+                    'similarity', ${p}.name_similarity, 'basis', ${p}.basis,
+                    'itemLat', round(ST_Y(${p}.item_location)::numeric, 5),
+                    'itemLon', round(ST_X(${p}.item_location)::numeric, 5))
+             FROM ${MEMBERSHIPS} ar JOIN experiences apl ON apl.id = ar.experience_id
+            WHERE ar.id = ${p}.record_id)`;
 }
 
 /** What Jev answered for one candidate, by the component's record and the item. */
@@ -43,11 +64,17 @@ export interface ComponentItemSuggestion {
   probabilities: Record<string, number>;
   /** This question's share of the ask's input tokens, over every call it took. */
   inputTokens: number;
+  /**
+   * The key of the question as it was built (`askedSql`, read with the candidate
+   * before the call): recorded as it is, so a component renamed or moved while
+   * Jev answered keeps no answer to its old question under its new key.
+   */
+  asked: unknown;
 }
 
 /**
- * Record the judgements of one ask, a row per question, each for its
- * candidate as the proposal states it now, under the lock. A candidate of a
+ * Record the judgements of one ask, a row per question, each under the key
+ * its question was built from (`asked`), under the lock. A candidate of a
  * component the locked place does not answer for — gone, or another place's —
  * writes nothing. Answers how many rows were written.
  */
@@ -61,9 +88,9 @@ export async function recordComponentItemSuggestions(
   const result = await client.query(
     `INSERT INTO experience_component_item_suggestions
             (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, input_tokens)
-     SELECT p.record_id, p.wikidata_item, ${askedSql('p')}, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
-       FROM unnest($3::int[], $4::text[], $5::text[], $6::numeric[], $7::text[], $8::int[])
-            AS s(record_id, item, judgement, confidence, probabilities, input_tokens)
+     SELECT p.record_id, p.wikidata_item, s.asked::jsonb, s.judgement, s.confidence, s.probabilities::jsonb, $2, s.input_tokens
+       FROM unnest($3::int[], $4::text[], $5::text[], $6::numeric[], $7::text[], $8::int[], $9::text[])
+            AS s(record_id, item, judgement, confidence, probabilities, input_tokens, asked)
        JOIN experience_component_item_proposals p ON p.record_id = s.record_id AND p.wikidata_item = s.item
        JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
       WHERE ${recordAnswererSql('rec')} = $1`,
@@ -72,6 +99,7 @@ export async function recordComponentItemSuggestions(
       suggestions.map(s => s.recordId), suggestions.map(s => s.item),
       suggestions.map(s => s.judgement), suggestions.map(s => s.confidence),
       suggestions.map(s => JSON.stringify(s.probabilities)), suggestions.map(s => s.inputTokens),
+      suggestions.map(s => JSON.stringify(s.asked)),
     ],
   );
   return result.rowCount ?? 0;

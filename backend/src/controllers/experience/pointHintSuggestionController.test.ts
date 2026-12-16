@@ -15,7 +15,7 @@ const GAYANEH = {
   reason: 'shared' as const, lat: 40.15931, lon: 44.29514,
   source: 'osm-ref' as const, ref: 'W194252618', label: 'Saint Gayane Church', metres: 341,
   tags: { name: 'Սուրբ Գայանե', amenity: 'place_of_worship', religion: 'christian', building: 'church', 'ref:whc': '1011-002' },
-  hintLat: 40.1587, hintLon: 44.2925, stored: null,
+  hintLat: 40.1587, hintLon: 44.2925, stored: null, asked: {},
 };
 
 describe('the question about a hint of where a rough component stands', () => {

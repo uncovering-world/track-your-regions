@@ -241,8 +241,8 @@ CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
 
 -- Jev's judgement of a candidate item for a component (#1272, ADR-0087): same, the item is the
 -- component; other, another place; null, an answer the client refused. One row per question, for
--- the candidate as recorded in asked (its label, distance, name similarity and rule, askedSql), and
--- stale once the finder proposes it with other measures; input_tokens is the question's share of
+-- the question as recorded in asked (everything it is built from, askedSql), and stale once any of
+-- that changes or the question is worded anew; input_tokens is the question's share of
 -- what its call cost, Jev being priced per input token. Never applied. Writer:
 -- controllers/experience/componentItemSuggestions.ts, under the site's lock. Reader:
 -- controllers/experience/componentItemSuggestionController.ts, and the admin panel's usage figures.
@@ -306,7 +306,7 @@ CREATE TABLE IF NOT EXISTS experience_point_name_asks (
 
 -- Jev's judgement of a hint of where a roughly placed component stands (#1913, ADR-0087): same,
 -- the hint is where it stands; other, another place; null, an answer the client refused. One row
--- per question, for the hint as recorded in asked (its label, distance and tags, hintAskedSql), with
+-- per question, for the question as recorded in asked (everything it is built from, hintAskedSql), with
 -- the hint's coordinate, which the agreement with the curator's placement is measured against once
 -- the hint itself is gone. Never applied. Writer: controllers/experience/pointHintSuggestions.ts,
 -- under the site's lock. Reader: controllers/experience/pointHintSuggestionController.ts.
