@@ -226,7 +226,7 @@ services/
 
 - **SSE endpoints name `token` in their Zod query schema.** `EventSource` can't send headers, so JWT is passed as `?token=...`. `requireAuth` reads it before the route's schema parses, and the schema names it (`token: z.string().optional()`) so the documented parameters are the ones sent.
 - **`booleanStringSchema` stays as string.** Zod validates `'true'`/`'false'` but does NOT transform to boolean. Controllers use `=== 'true'` string comparison. Don't add `.transform()`.
-- **`getExperiencesByRegion`** API must include `leaf_region_names`, `external_id`, and `kind_priority` in SELECT — frontends depend on these.
+- **`getExperiencesByRegion`** API sends what a list row draws (`kind_priority` among it), and nothing a card reads: the paragraph, the leaf region names and the source ids come from the detail read `/:id` (#657).
 
 ## Database Migrations
 
