@@ -23,6 +23,13 @@ describe("the kinds' type vocabularies", () => {
     }
   });
 
+  it('name a skyscraper with a deck as the building, never as the deck alone', () => {
+    expect(TYPE_VOCABULARIES.skyscrapers).toEqual([
+      { value: 'skyscraper', label: 'Skyscraper' },
+      { value: 'observation-deck', label: 'Skyscraper with an observation deck' },
+    ]);
+  });
+
   it("list a kind's values in its order", () => {
     expect(typeValues('bridges-and-engineering')).toEqual([
       'aqueduct', 'bridge', 'inclined-plane', 'boat-lift', 'lock-flight', 'lock', 'dam', 'tunnel',
