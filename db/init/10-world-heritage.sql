@@ -282,7 +282,7 @@ CREATE TABLE IF NOT EXISTS experience_point_hints (
     id serial CONSTRAINT experience_point_hints_pkey PRIMARY KEY,
     record_id integer NOT NULL
         CONSTRAINT experience_point_hints_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    source varchar(10) NOT NULL CONSTRAINT experience_point_hints_source_check CHECK (source IN ('item', 'osm-ref', 'osm-name')),
+    source varchar(10) NOT NULL,
     ref text NOT NULL,
     label text,
     location geometry(Point, 4326) NOT NULL,
@@ -291,6 +291,12 @@ CREATE TABLE IF NOT EXISTS experience_point_hints (
     tags jsonb
 );
 CREATE INDEX IF NOT EXISTS idx_experience_point_hints_record ON experience_point_hints (record_id);
+-- party: the row of a State Party's own table of the site's components matched to the component
+-- (services/sync/componentTables/, #3110), with the row's own page as its ref: Romania's table gives
+-- Varadia - Arcidava its point 1.4 km from the list's.
+ALTER TABLE experience_point_hints DROP CONSTRAINT IF EXISTS experience_point_hints_source_check;
+ALTER TABLE experience_point_hints ADD CONSTRAINT experience_point_hints_source_check
+    CHECK (source IN ('item', 'osm-ref', 'osm-name', 'party'));
 
 -- A roughly placed component's namesakes as the full OpenStreetMap answered when a curator asked from
 -- the card (#2243): the objects within 2 km named like it that the layer does not keep (the
@@ -319,8 +325,7 @@ CREATE TABLE IF NOT EXISTS experience_point_hint_suggestions (
     id serial CONSTRAINT experience_point_hint_suggestions_pkey PRIMARY KEY,
     record_id integer NOT NULL
         CONSTRAINT experience_point_hint_suggestions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    source varchar(10) NOT NULL
-        CONSTRAINT experience_point_hint_suggestions_source_check CHECK (source IN ('item', 'osm-ref', 'osm-name', 'candidate')),
+    source varchar(10) NOT NULL,
     ref text NOT NULL,
     asked jsonb NOT NULL,
     hint_location geometry(Point, 4326) NOT NULL,
@@ -332,5 +337,8 @@ CREATE TABLE IF NOT EXISTS experience_point_hint_suggestions (
     input_tokens integer NOT NULL DEFAULT 0,
     asked_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE experience_point_hint_suggestions DROP CONSTRAINT IF EXISTS experience_point_hint_suggestions_source_check;
+ALTER TABLE experience_point_hint_suggestions ADD CONSTRAINT experience_point_hint_suggestions_source_check
+    CHECK (source IN ('item', 'osm-ref', 'osm-name', 'candidate', 'party'));
 CREATE INDEX IF NOT EXISTS idx_experience_point_hint_suggestions_hint
     ON experience_point_hint_suggestions (record_id, source, ref, asked_at DESC);

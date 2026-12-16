@@ -2660,10 +2660,10 @@ export const CHECK_VALUES = {
   },
   experience_point_hint_suggestions: {
     judgement: ["same", "other"],
-    source: ["item", "osm-ref", "osm-name", "candidate"],
+    source: ["item", "osm-ref", "osm-name", "candidate", "party"],
   },
   experience_point_hints: {
-    source: ["item", "osm-ref", "osm-name"],
+    source: ["item", "osm-ref", "osm-name", "party"],
   },
   experience_regions: {
     listing: ["offered", "fallback", "scope"],
