@@ -244,12 +244,15 @@ whole, and a domain file re-applies by rule (ADR-0227); any other failure stops
 the run at once. The numbered files in
 `db/migrations/` carry what a database already holding data cannot get from
 re-applying it: one-shot cleanups, backfills, and DDL that fails while the old
-rows are still there.
+rows are still there. Every migration up to the number `db/migrations/BASELINE`
+names is folded into `db/init/` (#2132), so a database built from it starts at
+the baseline and says so with one marker row in its ledger, and a new migration
+is numbered past it.
 
 ```bash
 npm run db:migrate:status   # what this database has been through, and what is pending
 npm run db:migrate          # apply every pending file, in filename order, then re-apply the domain files
-npm run db:baseline         # record pending files as applied WITHOUT running them
+npm run db:baseline         # record pending files as applied WITHOUT running them; on an empty ledger, the baseline first
 ```
 
 The runner records each file in `schema_migrations`, so a database says what it
@@ -260,9 +263,11 @@ the row-type generator reads: the types follow the schema files of `db/init/`
 schema edit and not the migration that asks for `npm run db:types` (ADR-0064). Two rules bind a new
 migration:
 
-- **Name it `NNN-slug.sql`.** Filename order is the order they are applied in;
-  the runner refuses a name outside that shape or a number used twice, and
-  `backend/src/db/migrationLedger.test.ts` catches it in the gate first.
+- **Name it `NNN-slug.sql`, numbered past the baseline.** Filename order is the
+  order they are applied in; the runner refuses a name outside that shape, a
+  number used twice and a number at or below the baseline, which a folded
+  migration had, and `backend/src/db/migrationLedger.test.ts` catches each in
+  the gate first.
 - **Declare your own transaction.** Nothing is wrapped around a migration — most
   files open a `BEGIN`/`COMMIT`, and a wrapper around one that does would end at
   its `COMMIT` and leave the rest unwrapped. Write it to be re-runnable: a file
@@ -330,14 +335,15 @@ route that names a workbench table is refused by the lint
 (`tiers/no-workbench-tables`), which reads the tiers from `TABLE_TIERS`. A reader that needs dump-built data reads a
 result precomputed into a serving table.
 
-`db/migrations/README.md` has the rest, including what each existing migration
-does and how to give an older database a ledger.
+`db/migrations/README.md` has the rest: how the baseline was made, what
+`db:migrate:status` says of a database migrated before it, and what happens to
+a database behind it.
 
 ### SQL in the database
 
 The area slices of the catalogue's target model write their schema as domain files in `db/init/`,
 numbered after `01-schema.sql` (`10-world-heritage.sql`), each idempotent (ADR-0227). The SQL gates
-measure and list what those files and the migrations from 269 on create. None is aimed at
+measure and list what those files and every migration on disk create. None is aimed at
 `01-schema.sql`: `sql:db` loads it only as the base the domain files are built on, and its restore
 check follows a domain object into a legacy function it reaches, so a change to the legacy file can
 still turn `sql:db` red (`docs/tech/gates.md` § The SQL gates).

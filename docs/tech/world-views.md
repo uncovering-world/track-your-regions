@@ -65,9 +65,7 @@ half of the invariant lives in the API: `deleteWorldView` refuses to delete the
 default World View. Together they keep it at exactly one.
 
 The index is also the `ON CONFLICT` arbiter that keeps the seed idempotent when
-the schema file is re-applied to an existing database. Databases created before
-it exists get both the cleanup and the index from
-`db/migrations/006-single-default-world-view.sql`.
+the schema file is re-applied to an existing database.
 
 The default World View's visibility is governed by the same `is_public`
 column as any other world view (see [Visibility](#visibility) below) —

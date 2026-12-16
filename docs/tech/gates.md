@@ -1077,8 +1077,7 @@ table no row queues an event. `db:migrate-on-rows`
   tables the file's text writes or alters and how many rows each held; a table
   that held none is a warning (the gate proved less there), never a failure.
 - It re-applies the head's `db/init/` to the migrated database, the other half
-  of the workflow (`db/migrations/README.md` § A database that predates the
-  ledger), and compares the result with a fresh database built from the same
+  of the workflow (`db/migrations/README.md` § Applying them), and compares the result with a fresh database built from the same
   files. The comparison is of catalogue lines, sorted (`SNAPSHOT_SQL`):
   relations, each column's type, nullability and default, constraints, indexes,
   triggers as `pg_get_triggerdef` states them, functions by signature, schemas
@@ -1106,12 +1105,12 @@ outside the map like `test:db-migrate`, since each case stands a database up.
 
 The schema the area slices write (ADR-0226 decision 5, ADR-0227) is held to the target model's SQL
 rules from its first file. **What they read** is the `sql-target` input: every file of `db/init/`
-but `01-schema.sql` — the domain files and the owner table, `db/init/owners.json` — and the
-migrations from 269 on, the first written against a domain file (`FIRST_TARGET_MIGRATION` in
+but `01-schema.sql` — the domain files and the owner table, `db/init/owners.json` — and every
+migration on disk, each numbered past the baseline the older ones are folded into
+(`db/migrations/BASELINE`, #2132) and so written against the domain files (`targetMigrations` in
 `scripts/sql-gate/targets.mjs`, which `gates.test.mjs` holds to the map's pattern). **What they
-leave out**, by name: `01-schema.sql` and the migrations before 269. Those are what the slices
-delete; the parser found the legacy file far past every limit, and holding it to the rules would need
-the allowlist the rules refuse. Neither do they read the snapshot under
+leave out**, by name: `01-schema.sql`. That is what the slices delete; the parser found it far past
+every limit, and holding it to the rules would need the allowlist the rules refuse. Neither do they read the snapshot under
 `docs/research/2026-11-28-catalogue-target-model/`, which is a reference map, not a schema.
 
 - **`sql:gate`** (`scripts/sql-gate.mjs`, check tier) reads PostgreSQL's own parse trees through

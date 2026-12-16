@@ -527,7 +527,10 @@ not fire: a country is
 short by its holes, and Thailand's 20 742 km² are 4 % of it, well inside the nine
 tenths the region rule allows. What separates these rows is exact and costs an
 index lookup, so that is what is asked — about a second for the pair, measured.
-`db/migrations/034-unnamed-gadm-rows.sql` is the repair, and both rules name it.
+The GADM loader (`db/init-db.py`) is what keeps both at zero: `row_divisions` gives a
+polygon whose name GADM leaves empty a division of its own, and `reconcile_has_children`
+sets the flag from the tree. A row either rule finds is one the loader missed, and both
+rules say to fix the loader and load the boundaries again.
 
 **The public-art rule** (`public-art-row-typed-a-building`) asks the stored rows —
 the memberships Public art and Monuments & memorials brought, whose classes
@@ -893,11 +896,10 @@ answered for anything — a press per invariant — and five a minute is
 five for the whole address an admin works from. See
 `docs/tech/rate-limiting.md`.
 
-Until `db/migrations/031-data-assertion-acceptances.sql` is applied, the ledger
-does not exist. The report says so in a sentence naming the file, reports every
+The ledger is created with the schema of `db/init/`, so only a database not
+built from it lacks the table. The report says so in a sentence, reports every
 check with no accepted number, and refuses an acceptance with the same sentence
-— rather than answering the screen with a stack trace at the moment somebody
-opens it for the first time.
+— rather than answering the screen with a stack trace.
 
 ## What this is not
 

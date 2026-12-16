@@ -26,12 +26,13 @@ no clicks, see § Building the project in one command.
 2. **Starts the database** (`docker compose up -d db`) and waits for it to become
    healthy.
 3. **Records the migration ledger** (`db-migrate.sh baseline --only-if-empty`).
-   Compose builds this database from `db/init/01-schema.sql`, so it already
-   carries everything in `db/migrations/` and their backfills have no rows to
-   repair; recording that keeps it from standing with every migration pending and
-   none it may run (ADR-0041) — `db:migrate` refuses an empty ledger on such a
-   database rather than replaying them (#2073). Only when the ledger is empty, so re-running setup after a new
-   migration has landed cannot write that migration down as applied.
+   Compose builds this database from `db/init/`, which holds every migration up
+   to the baseline (`db/migrations/BASELINE`), and the backfills of the ones past
+   it have no rows to repair. So the baseline records the marker row that says
+   the database starts there, and every migration on disk as applied (ADR-0041);
+   `db:migrate` refuses an empty ledger rather than guess where it stands. Only
+   when the ledger is empty, so re-running setup after a new migration has landed
+   cannot write that migration down as applied.
 4. **Creates the first admin** (`createAdmin.ts`). The password is read from stdin
    (never passed on the command line); leave it blank to have one generated and
    shown once. See [authentication.md](authentication.md) for the admin-bootstrap

@@ -326,13 +326,7 @@ Two regions may hold the same place: Nara is a day trip from more than one city.
 `coverage_expectation_kinds`, `coverage_judgements`, `coverage_calibration_sources`,
 `coverage_calibration_entries` and `coverage_calibration_entry_sources` hold a copy of the
 files, so that the comparison with the catalogue is a join. They are declared in
-`db/init/01-schema.sql` and `db/migrations/068-catalogue-coverage.sql`, which create them and
-load nothing; `069-coverage-kinds-in-venue.sql` adds `coverage_kinds.in_venue` to a database
-that has them, `114-coverage-judgements.sql` the ledger's table,
-`115-coverage-judgements-worth-a-visit.sql` the cause a row alone takes and the constraints on
-what each subject may be judged, `167-coverage-calibration-lists.sql` the calibration
-tables, and `203-a-survey-entry-carries-its-type-in-the-kind.sql` the type a filing carries in its
-kind (`coverage_expectation_kinds.type`).
+`db/init/01-schema.sql`, which creates them and loads nothing.
 
 - **One writer.** `replaceCoverage` in `backend/src/services/catalogueCoverage/load.ts`
   empties them all and fills them from what the reader returned, in one transaction. Nobody
