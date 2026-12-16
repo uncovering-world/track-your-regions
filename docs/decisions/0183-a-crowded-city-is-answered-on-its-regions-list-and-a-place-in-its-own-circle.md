@@ -1,7 +1,7 @@
 # ADR-0183: A crowded city is answered on its region's list, and a place in its own circle
 
 **Date:** 2026-11-04
-**Status:** Accepted
+**Status:** Accepted — decision 3 narrowed by [ADR-0261](0261-every-crowded-city-is-listed-and-a-curator-can-take-a-place-out-of-it.md)
 
 ---
 
