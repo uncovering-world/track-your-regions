@@ -267,20 +267,33 @@ export async function answerComponentItemsUnderLock(
  * The open candidates of the components a place answers for, for the batch
  * answer (`reviewAnswerDispatch.ts`): the exact ones — the same name at the
  * same spot — which a batch accept confirms, or all of them, which a batch
- * reject turns down. An exact candidate whose item holds another part of the
- * site (`candidateHoldsSql`, #1944) is the card's to confirm, one by one,
- * as the card's own buttons leave it: it may name more than the component.
+ * reject turns down. The accept leaves to the card, as the card's own buttons
+ * do (`ComponentItemsCard`), an exact candidate:
+ * - a curator took back (`taken_back_at`, #1336), in this run or an earlier one;
+ * - whose item holds another part of the site (`candidateHoldsSql`, #1944):
+ *   it may name more than the component;
+ * - that competes with another the accept would take, for its component or for
+ *   its item (#1944): a component is one item and an item one component, so
+ *   which of the two is the curator's call. Taking both would be refused
+ *   whole by the writer (`refusalFor`), and taking one would be the order's.
  */
 export async function openCandidates(experienceId: number, only: 'exact' | 'all'): Promise<CandidateKey[]> {
   const result = await pool.query<{ record_id: number; wikidata_item: string }>(
-    `SELECT p.record_id, p.wikidata_item
-       FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
-       JOIN experiences pl ON pl.id = rec.experience_id
-       JOIN experience_component_item_proposals p ON p.record_id = rec.id
-      WHERE ${openProposalSql('p', 'rec', 'pl')}
-        AND ($2::boolean OR (p.exact AND p.taken_back_at IS NULL
-             AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb))
-      ORDER BY p.id`,
+    `WITH open AS (
+       SELECT p.id, p.record_id, p.wikidata_item,
+              p.exact AND p.taken_back_at IS NULL
+                AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb AS batchable
+         FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
+         JOIN experiences pl ON pl.id = rec.experience_id
+         JOIN experience_component_item_proposals p ON p.record_id = rec.id
+        WHERE ${openProposalSql('p', 'rec', 'pl')})
+     SELECT c.record_id, c.wikidata_item FROM open c
+      WHERE $2::boolean
+         OR (c.batchable
+             AND NOT EXISTS (SELECT 1 FROM open other
+                              WHERE other.batchable AND other.id <> c.id
+                                AND (other.record_id = c.record_id OR other.wikidata_item = c.wikidata_item)))
+      ORDER BY c.id`,
     [experienceId, only === 'all'],
   );
   return result.rows.map(row => ({ recordId: row.record_id, item: row.wikidata_item }));
