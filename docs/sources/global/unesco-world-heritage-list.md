@@ -119,9 +119,9 @@ articles. It would have to keep the same properties and components.
 - **Completeness 2.** The list itself, every property.
 - **Identity 2.** UNESCO's own number, and a Wikidata item through P757 on nearly every property.
 - **Coordinates 2.** A point or components on all but two records of the 2026-10-20 update: 868
-  and 1567 came with neither, and the run files them (`UnplaceableRecord`, #1814). The score
-  counts the rows the run keeps, each of which has a coordinate, while `row.coordinates` says
-  `most` of what the dataset sends.
+  and 1567 came with neither. The run keeps both as places of shape `none`, whose parts come
+  from other sources (#3068). The score counts the 1,274 records that carry a point or
+  components, while `row.coordinates` says `most` of what the dataset sends.
 - **Names 2.** Six languages. A component's name is in English only, and a few are stubs: "The "
   for two of Tarraco's (875-012, 875-013), nothing for two sections of the Via Appia (1708-003,
   1708-004). The part is then named by its article or its site and reference
