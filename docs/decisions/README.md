@@ -348,6 +348,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md) | A part statement toward a place with parts is read at any distance, and answered within 10 km | Accepted | 2026-12-16 |
 | [0260](0260-the-world-heritage-list-answers-a-series-question-whose-offered-places-are-its-components.md) | The World Heritage list answers a series question whose offered places are its components | Accepted | 2026-12-16 |
 | [0261](0261-every-crowded-city-is-listed-and-a-curator-can-take-a-place-out-of-it.md) | Every crowded city is listed, and a curator can take a place out of it | Accepted | 2026-12-16 |
+| [0262](0262-the-review-queue-keeps-an-admins-keys-and-a-write-marks-them-stale.md) | The review queue keeps an admin's keys between reads, and a write marks them stale | Accepted | 2026-12-17 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
