@@ -10,10 +10,9 @@
  * The count was zero on the database this was written against, and the reason is worth
  * knowing before reading a card here: that first withdrawal was a false positive, a
  * coordinate rewritten 1.2 cm more precisely (#543), and ADR-0027 absorbs the class from
- * now on. What it does not do is guarantee that every card here is a real departure —
- * `db/migrations/026` collapses the pairs already written, but deliberately leaves
- * standing any whose old row carries a visit or a region assignment, since re-pointing a
- * traveller's record by migration would be a second guess about where they stood. Those
+ * now on. What it does not do is guarantee that every card here is a real departure — a
+ * pair whose old row carries a visit or a region assignment stays standing, since
+ * re-pointing a traveller's record would be a second guess about where they stood. Those
  * reach this card with a distance anywhere up to ten metres — the band the writer now
  * forgives — which is what `withdrawalStory`'s "same place written more precisely"
  * sentence is for, and why it splits at ten rather than at one. A pair three metres apart
