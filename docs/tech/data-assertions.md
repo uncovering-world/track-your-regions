@@ -6,7 +6,7 @@ can act on. It is the only lane in the repository that looks at **rows** rather
 than at code.
 
 Everything else watches the source. `npm run check` reads it, Semgrep and Trivy
-read it again, `schemaMigrationParity` compares two SQL files as text, and the
+read it again, the schema specs read the SQL files as text, and the
 E2E smoke drives a browser over a fixture. None of them can see a defect that
 writes wrong rows into a database that is otherwise healthy — which is how the
 catalogue held a withdrawn point for Bilbao Fine Arts Museum whose replacement

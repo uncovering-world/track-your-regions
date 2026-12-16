@@ -5,7 +5,7 @@ import { NEAR_GLOBAL_DEG } from '@tyr/shared/geometry';
 import { backendSrc, repoFile, repoRelative } from '../testSupport/repoFile.js';
 
 /**
- * The antimeridian rule behind `focus_bbox`, held in the three places that state it.
+ * The antimeridian rule behind `focus_bbox`, held in the two places that state it.
  *
  * A region crossing the dateline is stored as `west > east`; one that really
  * wraps the world keeps a full-width box. Telling those apart is one rule,
@@ -18,10 +18,10 @@ import { backendSrc, repoFile, repoRelative } from '../testSupport/repoFile.js';
  * point sat in the North Sea. Fiji's anchor sat in the South Atlantic.
  *
  * There is no database in this suite, so this is a text-level guard in the
- * shape `tileScopeGuards.test.ts` and `schemaMigrationParity.test.ts` already
- * use: it cannot prove the SQL runs, only that the terms the fix turns on are
- * still in it. What it can prove properly is the agreement between the three
- * places that state the rule, which is where it is most likely to drift:
+ * shape `tileScopeGuards.test.ts` already uses: it cannot prove the SQL runs,
+ * only that the terms the fix turns on are still in it. What it can prove
+ * properly is the agreement between the two places that state the rule, which
+ * is where it is most likely to drift:
  *
  * - `db/init/01-schema.sql`, where `geometry_focus()` measures and the trigger
  *   stores the box (#674 moved the measurement out of the trigger);
@@ -32,10 +32,7 @@ import { backendSrc, repoFile, repoRelative } from '../testSupport/repoFile.js';
  *   from a plain `turf.bbox` reproduces the bug in the client (#666), and
  *   downloading its geometry to measure it is the wrong frame too (#674). The
  *   threshold it reads is `NEAR_GLOBAL_DEG` from `@tyr/shared/geometry`, the
- *   same import this file holds the SQL function to (ADR-0065);
- * - `db/migrations/032-antimeridian-focus-data.sql`, whose guard refuses to run
- *   against a database whose function predates the fix, and which would refuse
- *   forever if a term it looks for left the schema.
+ *   same import this file holds the SQL function to (ADR-0065).
  *
  * `focusFromGeoJson` itself is tested against the real shapes in
  * `frontend/src/utils/mapUtils.test.ts`; nothing here restates that.
@@ -63,9 +60,6 @@ function filesUnder(dir: string, ext: string): string[] {
     .filter(name => name.endsWith(ext))
     .map(name => join(dir, name));
 }
-const migration = collapse(
-  readFileSync(repoFile('db', 'migrations', '032-antimeridian-focus-data.sql'), 'utf8'),
-);
 /**
  * One function's body, so no assertion below can match another function. The
  * terminator is asserted: a missing one gives -1, slice(start, -1) runs to the
@@ -144,25 +138,6 @@ describe('update_region_focus_data() antimeridian rule', () => {
     expect(geometryFocusFn).not.toContain('350');
     expect(focusFn).not.toContain('350');
     expect(childrenArcFn).not.toContain('350');
-  });
-});
-
-describe('032-antimeridian-focus-data.sql', () => {
-  it('accepts the trigger the schema now ships', () => {
-    // The migration refuses to run against a function predating the fix. Since
-    // #674 the trigger delegates to geometry_focus(), so the guard has to accept
-    // that shape or refuse forever and read as a broken database rather than a
-    // stale guard. The three #671 terms stay for a database between the two.
-    expect(migration).toContain("NOT LIKE '%geometry_focus(%'");
-    expect(focusFn).toContain('geometry_focus(');
-    for (const term of ['ST_SnapToGrid', 'shift_span <= near_global_deg', 'child_covers_globe']) {
-      expect(migration, `migration guard dropped the #671 term ${term}`)
-        .toContain(`NOT LIKE '%${term}%'`);
-    }
-  });
-
-  it('recomputes deepest-first, since a parent reads its children stored boxes', () => {
-    expect(migration).toContain('FOR lvl IN REVERSE max_depth..0 LOOP');
   });
 });
 

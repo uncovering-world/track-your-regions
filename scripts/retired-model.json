@@ -695,11 +695,6 @@
   ],
   "allow": [
     {
-      "entry": "admission-reason-text",
-      "path": "backend/src/db/schemaMigrationParity.test.ts",
-      "why": "the parity spec of migration 055, which moved admission_reason from the place to the membership: it holds that the column left the place, and that the schema file no longer has it"
-    },
-    {
       "entry": "point-existence",
       "path": "db/init/01-schema.sql",
       "text": "column_name = 'existence'",
@@ -724,11 +719,6 @@
       "entry": "part-relation-role",
       "path": "backend/src/db/partRelationRole.db.test.ts",
       "why": "the spec of migration 313: it holds that the column and its check left experience_parts, and that the schema file does not add them again"
-    },
-    {
-      "entry": "listing-writes",
-      "path": "backend/src/db/listingsMigration.db.test.ts",
-      "why": "the spec of migration 272: it writes a former on the column as the old writer did, to show the migration restates it as a listing"
     },
     {
       "entry": "source-countries",

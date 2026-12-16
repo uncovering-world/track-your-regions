@@ -18,11 +18,10 @@ import { backendSrc, repoFile, repoRelative } from '../testSupport/repoFile.js';
  * Nothing in the repository could see it. The rungs are written by SQL that has
  * no test runner of its own, and a hole in a continent is not a failure of any
  * predicate — it is a shape. So this guard reads the text of what queries, the
- * way `tileScopeGuards.test.ts` and `schemaMigrationParity.test.ts` read the
- * schema, and holds one rule: **every simplification that reaches a query
- * preserves topology**. Naming the two permitted calls rather than banning the
- * one that was wrong is what makes a third one arriving have to say which it is
- * (ADR-0036).
+ * way `tileScopeGuards.test.ts` reads the schema, and holds one rule: **every
+ * simplification that reaches a query preserves topology**. Naming the two
+ * permitted calls rather than banning the one that was wrong is what makes a
+ * third one arriving have to say which it is (ADR-0036).
  *
  * It sweeps the backend's TypeScript as well as `db/`, because the rungs were
  * not the only place: two curator reads of a region's members simplified with
@@ -39,10 +38,6 @@ import { backendSrc, repoFile, repoRelative } from '../testSupport/repoFile.js';
 const SCHEMA_PATH = repoFile('db', 'init', '01-schema.sql');
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
 const schema = readFileSync(SCHEMA_PATH, 'utf8');
-
-const MIGRATION_PATH = repoFile('db', 'migrations', '037-topology-preserving-rungs.sql');
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
-const migration = readFileSync(MIGRATION_PATH, 'utf8');
 
 /**
  * The simplification calls PostGIS offers that keep a geometry's topology.
@@ -150,35 +145,5 @@ describe('everything that queries simplifies only in ways that preserve topology
     const body = functionBody('simplify_for_zoom');
     expect(body).not.toContain('max_poly_width');
     expect(simplifiersIn(body)).toHaveLength(1);
-  });
-});
-
-describe('the migration that rebuilds the rungs', () => {
-  it('refuses to run against the definition it exists to replace', () => {
-    // Every statement in it is a recompute through simplify_for_zoom(). Against
-    // the old definition it would spend its whole runtime writing back the
-    // shapes it is meant to replace, and report success.
-    expect(migration).toContain('pg_get_functiondef');
-    expect(migration).toContain("NOT LIKE '%ST_CoverageSimplify%'");
-  });
-
-  it('runs the per-row pass before the coverage pass, so a shared border survives', () => {
-    // Only the coverage pass can move both sides of a border between two rows
-    // the same way (rule 15). Per-row output overwriting it would put a white
-    // sliver between every pair of neighbours.
-    const perRow = migration.indexOf('geom_simplified_low = simplify_for_zoom(');
-    const coverage = migration.indexOf('simplify_coverage_regions(p.id)');
-    expect(perRow).toBeGreaterThan(-1);
-    expect(coverage).toBeGreaterThan(perRow);
-  });
-
-  it('asks the rows what the file exists to establish before it commits', () => {
-    expect(migration).toContain('a rung is still unlike the shape it was made from');
-    // Both halves of the rule, since the pass it replaces failed both.
-    expect(migration).toContain("rung.counted = 'holes' AND rung.drawn > rung.held");
-    expect(migration).toContain("rung.counted = 'pieces' AND rung.drawn < rung.held");
-    // The tiles are built from different geometry at the same URLs, so a cache
-    // would go on serving the old shapes at cache speed.
-    expect(migration).toContain('UPDATE world_views SET tile_version');
   });
 });

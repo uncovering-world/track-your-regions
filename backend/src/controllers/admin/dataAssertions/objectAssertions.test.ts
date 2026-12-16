@@ -10,9 +10,7 @@ import {
   BURIAL_CLASSES, KILL_CLASSES, VETO_CLASSES, WORSHIP_CLASSES, COMMEMORATIVE_FORMS, SCULPTURAL_CLASSES, FOUNTAIN_ROOT, LOST_CLASSES,
   COMMEMORATIVE_FLOOR, MEMORIAL_LIFTED_KILLS,
 } from '../../../services/sync/publicArt/classes.js';
-import { readFileSync } from 'node:fs';
-import { repoFile } from '../../../testSupport/repoFile.js';
-import { SQL_WHITESPACE_ALTERNATION, tidyLabelSql } from '../../../services/sync/labelFold.js';
+import { tidyLabelSql } from '../../../services/sync/labelFold.js';
 import { hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
 import { objectAssertions } from './objectAssertions.js';
 
@@ -243,19 +241,6 @@ describe('the name a filter cannot find', () => {
     // And not by asking what the writers' code thinks: a check that agreed with
     // a writer by construction would report clear on every row it got wrong.
     expect(sql).not.toContain('curated_fields');
-  });
-
-  it('spells the whitespace the way migration 047 does, so the two rewrite the same rows', () => {
-    // The migration cannot import the constant, so it carries the alternation
-    // in full; a code point added to one and not the other is a name one side
-    // tidies and the other reports for ever.
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
-    const migration = readFileSync(
-      repoFile('db', 'migrations', '047-a-name-is-stored-as-a-person-would-type-it.sql'),
-      'utf8',
-    );
-    expect(migration).toContain(`'${SQL_WHITESPACE_ALTERNATION}+'`);
-    expect(sql).toContain(SQL_WHITESPACE_ALTERNATION);
   });
 
   it('says the row the way a person would', () => {
