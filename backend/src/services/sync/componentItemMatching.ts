@@ -34,6 +34,8 @@
  *   Gresia" for "Gresia - La Biserică".
  */
 
+import type { ItemEvidence } from './componentItemEvidence.js';
+
 export type MatchBasis = 'part_of' | 'near' | 'numbered' | 'toponym';
 
 export interface ComponentPoint {
@@ -99,6 +101,8 @@ export interface ComponentMatch {
   registerCode?: string | null;
   /** Whether the code's group differs from the one most of the site's coded candidates carry. */
   registerDisagrees?: boolean;
+  /** What the item states of itself, once read (#1944): kept on the proposal for Jev's question. */
+  evidence?: ItemEvidence;
 }
 
 /** Within this, a component and an item of the same name are one place by every measure the catalogue has. */

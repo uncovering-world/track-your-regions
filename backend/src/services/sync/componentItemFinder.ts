@@ -38,6 +38,7 @@ import {
 } from './subset/componentItems.js';
 import { entitiesAreHeld, latestSubset } from '../dumps/wikidata/subsetTables.js';
 import { withRegisterCodes } from './componentItemRegisters.js';
+import { evidenceOf } from './subset/itemEvidence.js';
 import { claimedSql } from '../../db/claims.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
 import { recordRoughSql } from '../../db/placePins.js';
@@ -116,7 +117,7 @@ type OnStep = (index: number, sentence: string, total: number) => void;
  */
 const STEP = {
   parts: 1, partNames: 2, classes: 3, catalogueKinds: 4, near: 5, settlements: 6,
-  nearNames: 7, places: 8, placeSettlements: 9, numbered: 10, numberedNames: 11, codes: 12,
+  nearNames: 7, places: 8, placeSettlements: 9, numbered: 10, numberedNames: 11, codes: 12, evidence: 13,
 } as const;
 export const FINDER_STEPS = Object.keys(STEP).length;
 
@@ -241,6 +242,15 @@ async function coded(
   onStep?.(STEP.codes, `Reading the register codes of ${items.length} candidate items`, items.length);
   const codes = await registerCodesOf(items, hooks);
   return withRegisterCodes(proposals, codes, recordId => siteOf.get(recordId) ?? 0);
+}
+
+/** Each proposal with what its item states of itself (#1944), which Jev's question reads. */
+async function withEvidence(proposals: ComponentMatch[], hooks: QueryHooks, onStep: OnStep | undefined): Promise<ComponentMatch[]> {
+  const items = [...new Set(proposals.map(m => m.item))];
+  onStep?.(STEP.evidence, `Reading what ${items.length} candidate items state of themselves`, items.length);
+  const evidence = await evidenceOf(items, new Map(proposals.map(m => [m.item, m.label])));
+  hooks.onAnswered?.(items.length);
+  return proposals.map(m => ({ ...m, evidence: evidence.get(m.item) }));
 }
 
 /** One proposal per item: an item two components could be is offered for the one it matches better. */
@@ -438,24 +448,25 @@ async function writeProposals(
     await client.query(
       `INSERT INTO experience_component_item_proposals AS p
               (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location,
-               register_code, register_disagrees)
+               register_code, register_disagrees, evidence)
        SELECT m.record_id, m.item, m.label, m.distance_m, m.similarity, m.exact, m.basis,
               CASE WHEN m.lon IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(m.lon, m.lat), 4326) END,
-              m.register_code, m.register_disagrees
+              m.register_code, m.register_disagrees, m.evidence::jsonb
          FROM unnest($1::int[], $2::text[], $3::text[], $4::int[], $5::real[], $6::bool[], $7::text[],
-                     $8::float8[], $9::float8[], $10::text[], $11::bool[])
-              AS m(record_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees)
+                     $8::float8[], $9::float8[], $10::text[], $11::bool[], $12::text[])
+              AS m(record_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees, evidence)
        ON CONFLICT (record_id, wikidata_item) DO UPDATE
           SET item_label = EXCLUDED.item_label, distance_m = EXCLUDED.distance_m,
               name_similarity = EXCLUDED.name_similarity, exact = EXCLUDED.exact, basis = EXCLUDED.basis,
               item_location = EXCLUDED.item_location, register_code = EXCLUDED.register_code,
-              register_disagrees = EXCLUDED.register_disagrees, proposed_at = NOW()
+              register_disagrees = EXCLUDED.register_disagrees, evidence = EXCLUDED.evidence, proposed_at = NOW()
         WHERE p.answer IS NULL`,
       [
         matches.map(m => m.recordId), matches.map(m => m.item), matches.map(m => m.label),
         matches.map(m => m.distanceM), matches.map(m => m.similarity), matches.map(m => m.exact), matches.map(m => m.basis),
         matches.map(m => m.itemLon), matches.map(m => m.itemLat),
         matches.map(m => m.registerCode ?? null), matches.map(m => m.registerDisagrees ?? false),
+        matches.map(m => (m.evidence ? JSON.stringify(m.evidence) : null)),
       ],
     );
     await client.query('COMMIT');
@@ -557,7 +568,7 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     matches.push(...numberedMatches(point, named(numberedOf.get(point.recordId)!), refused.get(point.recordId)));
   }
 
-  const proposals = await coded(onePerItem(matches), points, counted, onStep);
+  const proposals = await withEvidence(await coded(onePerItem(matches), points, counted, onStep), counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
   // component it read: what an earlier pass proposed and this one does not
   // find is cleared, save a candidate a curator took back, which stays until a
