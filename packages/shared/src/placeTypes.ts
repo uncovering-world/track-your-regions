@@ -119,11 +119,15 @@ export const SQUARES_TYPES = [
 ] as const satisfies readonly PlaceTypeEntry[];
 
 /**
- * One type until the observation deck is told apart (#1857): a skyscraper is a
- * sight from the street, climbed for its view, or both.
+ * A skyscraper is a sight from the street, climbed for its view, or both
+ * (#3075): one with an observation deck open to visitors is filed so where a
+ * witness says it has one (`skyscrapers/decks.ts`), a skyscraper otherwise. The
+ * word names the building, never the deck, since a card says "as a …" and a
+ * count says "12 …" of the places themselves.
  */
 export const SKYSCRAPERS_TYPES = [
   { value: 'skyscraper', label: 'Skyscraper' },
+  { value: 'observation-deck', label: 'Skyscraper with an observation deck' },
 ] as const satisfies readonly PlaceTypeEntry[];
 
 /** Read in this order (`parkType`): Kew is a botanical garden though a garden too. A proposed kind, filled by a dry run (#2254). */
