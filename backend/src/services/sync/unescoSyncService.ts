@@ -35,7 +35,7 @@ import { pool } from '../../db/index.js';
 import { sourcePlacesSql } from '../../db/membership.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import { WaitBudget } from './sourceRetry.js';
-import { medoidOf } from './anchorPoint.js';
+import { medoidOf, onTheGlobe } from './anchorPoint.js';
 import { parseDangerListing } from './dangerListing.js';
 import { unescoProvenance } from './unescoProvenance.js';
 import type { FieldEvidence, WikidataReading } from './fieldEvidence.js';
@@ -123,10 +123,6 @@ function readOnce(name: string): string {
 function coordinateOf(value: unknown): number {
   return typeof value === 'number' ? value : NaN;
 }
-
-/** A component's point on the globe: finite, in range, and not 0°, 0°, where no place stands (#2766). */
-const onTheGlobe = (lat: number, lon: number): boolean => Number.isFinite(lat) && Number.isFinite(lon)
-  && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);
 
 /**
  * The components of a site, from `components_list`: a JSON array the dataset

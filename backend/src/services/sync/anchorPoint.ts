@@ -18,6 +18,10 @@ interface LatLon {
   lon: number;
 }
 
+/** A component's point on the globe: finite, in range, and not 0°, 0°, where no place stands (#2766). */
+export const onTheGlobe = (lat: number, lon: number): boolean => Number.isFinite(lat) && Number.isFinite(lon)
+  && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);
+
 /** The point of `points` nearest their centroid; `points` must hold at least one. */
 export function medoidOf<T extends LatLon>(points: readonly T[]): T {
   const centroidLat = points.reduce((sum, p) => sum + p.lat, 0) / points.length;

@@ -26,6 +26,7 @@ import { articleLeads } from './visit/visitReading.js';
 import { readUnescoRecords } from './unescoApi.js';
 import { liveSparql } from './landmarkSyncService.js';
 import { fetchDeckParts } from './skyscrapers/decks.js';
+import { fetchSiteComponentItems, siteComponentLines } from './unescoWikidataComponents.js';
 import { readOsmObjects } from './osm/readOsmObjects.js';
 import { qleverOsmDoor } from './osm/qleverOsm.js';
 import { overpassOsmDoor } from './osm/overpassOsm.js';
@@ -77,6 +78,20 @@ describe('Wikidata', () => {
       ({ labels, contents }) => {
         expect(labels.get(item)?.all).toContain(COLOGNE_CATHEDRAL.name);
         expect(contents.get(item)?.article).toBe(COLOGNE_CATHEDRAL.article);
+      });
+  });
+});
+
+describe('Wikidata, for the components of a World Heritage site the List gives none', () => {
+  it("the Query Service answers 1567's component marks, and FL08 is Tyne Cot's cemetery and memorial", async (ctx) => {
+    const FIRST_WORLD_WAR = { site: '1567', items: ['Q64685453'] };
+    await askLive(ctx, { service: 'query.wikidata.org', question: "the items carrying a site's component id (P757), a designation naming it (P1435 + P361) or part of it (P361), with their codes (P217), points and labels" },
+      (budget) => fetchSiteComponentItems(liveSparql(progress(), budget), [FIRST_WORLD_WAR]),
+      (reads) => {
+        const { lines } = siteComponentLines('1567', reads.get('1567') ?? []);
+        expect(lines.length, 'the List counts 139 components').toBeGreaterThan(120);
+        const tyneCot = lines.find(line => line.ref === '1567-FL08');
+        expect(tyneCot?.items).toEqual(expect.arrayContaining(['Q2369533', 'Q15991782']));
       });
   });
 });
