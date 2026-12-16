@@ -686,6 +686,8 @@ export interface ExperienceSeriesProposalsRow {
   member_ids: number[] | null;
   merge_id: number | null;
   taken_back_at: Date | null;
+  answered_by_catalogue: boolean;
+  answer_basis: unknown | null;
 }
 
 /** The table `experience_shape_regions`. */

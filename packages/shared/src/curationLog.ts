@@ -78,9 +78,10 @@ export type CurationLogAction = (typeof CURATION_LOG_ACTIONS)[number];
  * or the catalogue itself, which names no one: a merge of two places on one
  * Wikidata item, an exact component candidate its rule accepts, a near pair
  * Wikidata answers "part of", a run that refuses a membership it had
- * admitted (`admission_changed`), and a run that lets in, unasked, an arrival
+ * admitted (`admission_changed`), a run that lets in, unasked, an arrival
  * whose place no longer stands and whose end its source dates (`published`,
- * #2682).
+ * #2682), and a group of places the World Heritage list answers
+ * (`series_question_answered`, ADR-0260).
  */
 export const CURATION_LOG_ACTORS = ['curator', 'catalogue'] as const;
 
@@ -94,6 +95,7 @@ export const CATALOGUE_ACTIONS = [
   'merge_proposal_answered',
   'admission_changed',
   'published',
+  'series_question_answered',
 ] as const satisfies readonly CurationLogAction[];
 
 /**

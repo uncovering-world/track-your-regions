@@ -6934,9 +6934,13 @@ CREATE TABLE IF NOT EXISTS experience_relation_periods (
 -- ADR-0218 decisions 3 and 9: outside the World Heritage list no rule makes a record
 -- a whole; a check proposes candidates and a curator answers. The row records the check's question
 -- and its answer only: a confirmed series is marked by the curator's pinned shape none, which the
--- shape menu writes as well, and a class object holds a class item instead (ADR-0250).
+-- shape menu writes as well, and a class object holds a class item instead (ADR-0250). The one
+-- exception is ADR-0260's: where the offered places are the listed components of one World
+-- Heritage site, the catalogue answers series itself, pins nothing, and its answer on this row
+-- (answered_by_catalogue) is what marks the confirmed series.
 -- Writer: backend/src/db/seriesQuestionWriter.ts, for the check after a run of the Wikidata place
--- kinds and for a curator's answer and its take-back (under the place's lock).
+-- kinds, for a curator's answer and its take-back and for the World Heritage list's answer (under
+-- the place's lock).
 CREATE TABLE IF NOT EXISTS experience_series_proposals (
     id            SERIAL CONSTRAINT experience_series_proposals_pkey PRIMARY KEY,
     -- The Catacombs of Rome (one pin in the city, its catacombs 20 km apart); the Airlift Memorial.
@@ -6974,6 +6978,18 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     CONSTRAINT experience_series_proposals_member_ids_check CHECK (member_ids IS NULL OR answer = 'series'),
     CONSTRAINT experience_series_proposals_merge_id_check CHECK ((merge_id IS NOT NULL) = coalesce(answer = 'same_place', false))
 );
+-- ADR-0260: the catalogue answers a group of places itself where the World Heritage list does,
+-- naming no curator: at least 10 places offered, at least 90 % of them listed components of one
+-- site. answer_basis is what it rests on, {"siteId", "components", "offered"}: Hadrian's Wall,
+-- 182 of its 182 offered places components of the Frontiers of the Roman Empire. A take-back
+-- clears both. The catalogue never answers a place whose history holds a curator's series answer
+-- or a take-back: the check deletes this row when it stops asking, so the row cannot hold that.
+ALTER TABLE experience_series_proposals ADD COLUMN IF NOT EXISTS answered_by_catalogue boolean NOT NULL DEFAULT false;
+ALTER TABLE experience_series_proposals ADD COLUMN IF NOT EXISTS answer_basis jsonb;
+ALTER TABLE experience_series_proposals DROP CONSTRAINT IF EXISTS experience_series_proposals_catalogue_check;
+ALTER TABLE experience_series_proposals ADD CONSTRAINT experience_series_proposals_catalogue_check
+    CHECK ((answer_basis IS NOT NULL) = answered_by_catalogue
+       AND (NOT answered_by_catalogue OR (answer = 'series' AND answered_by IS NULL)));
 
 CREATE TABLE IF NOT EXISTS settlements (
     id INTEGER CONSTRAINT settlements_pkey PRIMARY KEY,                      -- GeoNames' geonameid (cities500)

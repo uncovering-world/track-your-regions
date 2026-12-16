@@ -27,8 +27,9 @@ ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer
 -- its own acts (CATALOGUE_ACTIONS): a merge of two places on one Wikidata item (ADR-0086), an exact
 -- component candidate its rule accepts (ADR-0141), a near pair Wikidata answers "part of"
 -- (ADR-0150), a run's refusal of a membership it had admitted, which asks the curator again
--- (admission_changed, ADR-0067), and a run's publication of an arrival whose place no longer stands
--- and whose end its source dates (published, ADR-0228).
+-- (admission_changed, ADR-0067), a run's publication of an arrival whose place no longer stands
+-- and whose end its source dates (published, ADR-0228), and a group of places the World Heritage
+-- list answers (series_question_answered, ADR-0260).
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS actor varchar(10) NOT NULL DEFAULT 'curator';
 
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_actor_check;
@@ -38,7 +39,7 @@ ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curatio
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_curator_check
     CHECK ((actor = 'curator') = (curator_id IS NOT NULL)
        AND (actor = 'curator' OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered', 'admission_changed',
-                                         'published')));
+                                         'published', 'series_question_answered')));
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_reason_code_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check
     CHECK (reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone',
