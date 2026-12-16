@@ -52,6 +52,7 @@ the policy page is the authority.
 | SMTP provider | per deployment | not chosen | — |
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
+| limesromania.ro (Romania's table of Dacia's components) | live: one page per pass of *Find component items* | yes | — |
 | IPHAN GeoServer (geoserver.iphan.gov.br) | none yet: the adoption slice #3023 reads its listings paged, a few requests, under ADR-0101's threshold | yes, by its terms (ADR-0256) | #3023 |
 
 **The live lane's traffic** (#1200). Once a week, and by hand, `npm run test:live` asks each question a source run asks:
@@ -458,6 +459,19 @@ development server prints the verification link instead.
   copied out and never part of a public dump; the loader extracts it beside the zip for the load
   and removes the extraction after. Serving its boundaries from a public host needs that
   permission, owed before deployment (#1175, #769).
+
+**limesromania.ro** (Romania's table of the components of Frontiers of the Roman Empire – Dacia,
+`services/sync/componentTables/limesRomania.ts`, #3110).
+- *Code:* one page (`/ro/articole/situri-arheologice/`, about 160 kB) is read once per pass of
+  *Find component items*, and only when a part of Dacia is still asked about. The request asks the
+  robots check first, as a read that reaches a model, and is sent under the runs' User-Agent
+  (`userAgent({ bot: true })`) with a 30 s timeout. A failed read gives no hints in that pass, and
+  the hints the last pass kept stand. The rows are kept only for the pass. A matched row's point
+  becomes a hint on the curator's card.
+- *Rules:* no terms page; the footer reads "Copyright © - 2026 Limes".
+- *robots.txt* is none (404).
+- *Complies:* yes, on the terms read on 2026-12-16. The source record is
+  `docs/sources/heritage/ro-limes-romania.md`.
 
 **Links only.** Google Maps and Apple Maps (`frontend/src/utils/mapsLink.ts`) and whc.unesco.org
 pages are linked, never fetched. `cv-python` calls nothing outside; the frontend loads no font CDN

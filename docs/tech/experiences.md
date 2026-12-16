@@ -11155,6 +11155,9 @@ first within each source:
 - an OpenStreetMap object carrying the component's World Heritage reference (`osm-ref`): Saint
   Gayane church carries `1011-002`, 341 m from Echmiatsin's shared point, and the Longmen Grottoes'
   object stands 10 km from the list's;
+- the row of the State Party's own table of the site's components matched to it (`party`, #3110),
+  with the row's own page as its `ref` (its RAN record for Dacia) and its name and register code as
+  its label: Romania's table gives Vărădia – Arcidava a point 1.4 km from the list's;
 - the component's own Wikidata item (`item`);
 - an item the component-item finder proposes for it (`candidate`, read from its proposal);
 - up to three OpenStreetMap objects within 2 km named like it (`osm-name`), never the place it is
@@ -11185,7 +11188,7 @@ on 2026-11-02, the full OpenStreetMap had one true namesake, the cemetery; three
 stream or hill the component is named after. Each question took 3–40 s on a free, overloaded
 instance, and the main instance asks automated clients to run their own.
 
-The first, second and fourth are worked out by the *Find component items* pass after its search and
+All but the candidates are worked out by the *Find component items* pass after its search and
 acceptance (`findPointHints`, `services/sync/pointHints.ts`) and kept in `experience_point_hints`,
 replaced per point each pass, since the card reads no workbench table (ADR-0124). The objects that
 carry a reference are found by it through an index on the layer (`osm_objects_ref_whc`, migration
@@ -11211,12 +11214,39 @@ Jev's reading) (#1913, `POST
 /api/experiences/:id/point-hint-suggestions`). The question is built from the catalogue's own data:
 the component, why its point is rough, the hint's source, label, coordinate and distance, and for an
 OpenStreetMap object the tags that say what it is, which the pass keeps on the hint
-(`experience_point_hints.tags`) since the card reads no workbench table. A hint Jev is very sure is another
+(`experience_point_hints.tags`) since the card reads no workbench table. A `party` hint's label is
+the text of the State Party's page, its row's name and register code, sent as data like the rest. A hint Jev is very sure is another
 place (`JEV_SURE`) is listed after the rest and kept (`hintsInOrder`). AI Settings counts what these
 judgements cost and how often a curator's placement agreed: a point placed within `HINT_TAKEN_M`
 (25 m) of a hint agrees with *same*, one placed elsewhere, the list's point kept included, with
 *other*. A `candidate` hint shows the component-items card's reading of the item where it has one
 (§ Where each card's reading comes from).
+
+**A State Party's own table of its components is read by the pass** (#3110). Some State Parties
+publish their nomination's table of components with a point per row, where the list gives every
+part only to the whole minute. Each such table has a reader that turns its page into rows of one
+format (`TableRow`, `componentTables/matchRows.ts`): the row's number, its name, its register code,
+its point and its own page. Every table is matched to its site's parts by one matcher
+(`matchTableRows`), both lists in their own order, in three steps:
+- by the component's reference, where the table states one;
+- by the name, folded without diacritics or case, where it is spelled once on each side, or the same
+  number of times on each side, paired in order;
+- by the order, for a part between two parts matched in both orders: the row between their rows
+  that shares more than half the shorter name's words, where one does and no other part claims it.
+
+Consecutive rows of one name and one register code are one component in sub-areas, and the first of
+them with a point stands for it (Berzovia's four). A part matched to no row, or to a row another part
+claims, gets none, and the pass's log names it. `COMPONENT_TABLES` (`componentTables/tableHints.ts`)
+lists the tables by the site they list. A table is read only by a pass that covers its site while a
+part of the site is still asked about. A table that cannot be read gives no hints in that pass, and
+the `party` hints the last pass kept from it stand. Romania's table of Dacia
+(`componentTables/limesRomania.ts`, `docs/sources/heritage/ro-limes-romania.md`) is the first.
+Against the 277 parts on the development catalogue on 2026-12-16 it matched 256: 231 by name and
+25 by order. Its points stood a median 1,237 m from the list's (p90 1,816 m), and two more than
+3 km off: Lunca – La Bolovani 18.6 km and Corabia – Sucidava 6.9 km. The 21 left over are cut or
+named apart in the two lists, such as the two lines of Vețel – Micia and the three Comărnicel
+towers. Jev reads a `party` hint as the State Party's own point for the component, matched by name
+and order (`SOURCE_WORDS`, `POINT_HINT_QUESTION_VERSION` 3).
 
 **Jev's judgement on the component-items card** (#1272, ADR-0087). Where `JEV_API_KEY` is set,
 the card asks `POST /api/experiences/:id/component-item-suggestions`

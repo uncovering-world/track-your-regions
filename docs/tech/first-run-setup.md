@@ -99,9 +99,12 @@ reimplemented in the command.
 curator's card draws beside a World Heritage component the list placed only
 roughly, of where it may really stand (`experience_point_hints`,
 `backend/src/services/sync/pointHints.ts`), are written by the card's *Find
-component items* alone (`componentItemJob.ts`), and two of their three sources,
-an OpenStreetMap object carrying the component's reference and one named like
-it nearby, read the layer this stage has just cut for the catalogue's items.
+component items* alone (`componentItemJob.ts`). Two of their sources, an
+OpenStreetMap object carrying the component's reference and one named like it
+nearby, read the layer this stage has just cut for the catalogue's items, and
+a State Party's own table of a site's components is read live from its page
+while a part of that site is still asked about (`componentTables/`, Romania's
+table of Dacia's components, #3110).
 A run's own step after it (`afterRun.ts`) searches only the components the run
 created without an item and writes no hint, so a build that left the search
 out held none: on the build of 2026-12-15 the table was empty against 564 rows
