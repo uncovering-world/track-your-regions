@@ -1,8 +1,8 @@
 # ADR-0255: A place's shape follows what it holds, never the order it arrived in
 
 **Date:** 2026-12-13
-**Status:** Accepted
-**Built by:** #2458
+**Status:** Accepted — decision 4 narrowed by [ADR-0260](0260-the-world-heritage-list-answers-a-series-question-whose-offered-places-are-its-components.md): the statements' parts of a group the World Heritage list answers make it a whole shown by its parts
+**Built by:** #2458, #3034
 **Narrows:** [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md)
 decision 3 (a place that gains parts); [ADR-0246](0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md)
 decision 3 (a whole already an area or none keeps that shape)
