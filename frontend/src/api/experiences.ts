@@ -8,11 +8,15 @@
  */
 
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { commonsFilePage } from '@tyr/shared/pictures';
 import { drawnWhereTheyStood } from '../utils/pastSites';
 import type {
-  ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture, ExperienceSearch, ExperiencesByRegionResponse,
-  ExperienceTreasuresResponse, GroundShape, NewBadgesSeen, PastRegionListResponse, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
-  RegionExperienceLocationsResponse, RegionGroundsResponse, RegionTailResponse, SiteFindsResponse,
+  Experience as ListedExperience, ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
+  ExperienceSearch, ExperiencesByRegionResponse as ListedRegionResponse, ExperienceTreasuresResponse, GroundShape, ImageCredit,
+  ListedImageCredit, NewBadgesSeen, NoLongerExperience as ListedNoLonger, NotYetExperience as ListedNotYet,
+  PastRegionListResponse as ListedPastRegionResponse, PlaceGround, RegionExperienceCounts,
+  RegionExperienceLocation as ListedRegionLocation, RegionExperienceLocationsResponse as ListedRegionLocationsResponse,
+  RegionGroundsResponse, RegionTailResponse as ListedRegionTailResponse, SiteFindsResponse,
 } from './client.generated';
 import {
   getExperiencesById, getExperiencesByIdFinds, getExperiencesByIdLocations, getExperiencesByIdPicture,
@@ -28,27 +32,85 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  CommemoratedSubject, DrawnGround, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
+  CommemoratedSubject, DrawnGround, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceLocationDetail, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
-  ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
-  ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark,
-  NotYetExperience, PastRegionListResponse, PlaceGround, PlaceMaker,
+  ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
+  ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerMark,
+  PlaceGround, PlaceMaker,
   PlaceTime,
   ClosureMark, SeasonMark,
   RegionExperienceCount,
-  RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionGroundsResponse, RegionTailResponse,
+  RegionExperienceCounts, RegionGroundsResponse,
   NoLongerWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
 } from './client.generated';
 
 /**
- * One pin of an object, as both of its reads carry it: the place it is the pin
- * of (`id`), the object's own or one of its places' (ADR-0232 decision 3). The
- * fields a region's pins (`RegionExperienceLocation`) and an object's own read
- * (`ExperienceLocationDetail`) share. No route answers with it, so the
- * document does not name it, and it is derived from a generated type rather
- * than declared field by field (ADR-0074, narrowing ADR-0073 decision 4).
+ * An answer of a region's list or pins as the web holds it: every credit with
+ * its file page (#657). Those reads leave a credit's `detailsUrl` out where it
+ * is the Commons page of the picture beside it, and `withFilePage` puts it
+ * back from that picture by the rule the server left it out by
+ * (`commonsFilePage`), so a credit drawn from them links its file page as
+ * every other credit does.
  */
-export type ExperienceLocation = Omit<RegionExperienceLocation, 'region_path'>;
+type Held<T> = T extends ListedImageCredit ? ImageCredit : T extends object ? { [K in keyof T]: Held<T[K]> } : T;
+
+export type Experience = Held<ListedExperience>;
+export type NoLongerExperience = Held<ListedNoLonger>;
+export type NotYetExperience = Held<ListedNotYet>;
+export type ExperiencesByRegionResponse = Held<ListedRegionResponse>;
+export type PastRegionListResponse = Held<ListedPastRegionResponse>;
+export type RegionTailResponse = Held<ListedRegionTailResponse>;
+export type RegionExperienceLocation = Held<ListedRegionLocation>;
+export type RegionExperienceLocationsResponse = Held<ListedRegionLocationsResponse>;
+
+/** A row or a pin with its credit's file page put back from its picture, where the read left it out. */
+function withFilePage<R extends { image_url?: string | null; image_credit?: ListedImageCredit | null }>(row: R): R {
+  const credit = row.image_credit;
+  if (!credit || credit.detailsUrl !== undefined) return row;
+  return { ...row, image_credit: { ...credit, detailsUrl: commonsFilePage(row.image_url) } };
+}
+
+/**
+ * One pin of an object, as both of its reads carry it: the place it is the pin
+ * of (`id`), the object's own or one of its places' (ADR-0232 decision 3), and
+ * what a pin is drawn, keyed and hovered by (#657); named here for the code
+ * that reads a pin of either read. The object's own read
+ * (`ExperienceLocationDetail`) sends every key; a pin of the region's batch
+ * (`RegionExperienceLocation`) becomes one with its row (`listedPinsBy`).
+ */
+export type ExperienceLocation = RegionExperienceLocation
+  & Required<Pick<RegionExperienceLocation, 'name' | 'external_ref' | 'image_url' | 'image_credit'>>;
+
+/**
+ * The pins of the region's batch for the object `row` of the region's list,
+ * with what the row says put back (#657): the batch leaves out of an object's
+ * own pin its name where it is the row's, and its reference and its picture
+ * with the credit where it has none, which every other pin sends as null.
+ */
+function listedPins(row: Pick<Experience, 'name'> | undefined, pins: readonly RegionExperienceLocation[]): ExperienceLocation[] {
+  return pins.map(pin => ({
+    ...pin,
+    name: pin.name === undefined ? row?.name ?? null : pin.name,
+    external_ref: pin.external_ref ?? null,
+    image_url: pin.image_url ?? null,
+    image_credit: pin.image_credit ?? null,
+  }));
+}
+
+/**
+ * The region's batch by object, each object's pins joined to its row
+ * (`listedPins`), the row `rowOf` finds for it: the list's, a section's, or
+ * the open card's. An own pin of an object no row is found for is named
+ * nothing: no surface draws a pin without its row.
+ */
+export function listedPinsBy(
+  pinsByExperience: Readonly<Record<number, readonly RegionExperienceLocation[]>>,
+  rowOf: (experienceId: number) => Pick<Experience, 'name'> | undefined,
+): Record<number, ExperienceLocation[]> {
+  const listed: Record<number, ExperienceLocation[]> = {};
+  for (const [id, pins] of Object.entries(pinsByExperience)) listed[Number(id)] = listedPins(rowOf(Number(id)), pins);
+  return listed;
+}
 
 /**
  * A place's ground as a map holds it: where it stands and from which zoom it
@@ -102,11 +164,14 @@ export async function fetchExperiencesByRegion(
   }
 ): Promise<ExperiencesByRegionResponse> {
   // Each is sent only when it moves off the route's default.
-  return getExperiencesByRegionByRegionId(regionId, {
+  const list = await getExperiencesByRegionByRegionId(regionId, {
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
     limit: options?.limit || undefined,
     offset: options?.offset || undefined,
   });
+  return {
+    ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage),
+  } as ExperiencesByRegionResponse;
 }
 
 /**
@@ -123,10 +188,10 @@ export async function fetchPastRegionList(
   // A place that moved since is drawn where it stood then (#2893), in the list and in its sections.
   return {
     ...list,
-    experiences: drawnWhereTheyStood(list.experiences),
-    noLonger: drawnWhereTheyStood(list.noLonger),
-    notYet: drawnWhereTheyStood(list.notYet),
-  };
+    experiences: drawnWhereTheyStood(list.experiences.map(withFilePage)),
+    noLonger: drawnWhereTheyStood(list.noLonger.map(withFilePage)),
+    notYet: drawnWhereTheyStood(list.notYet.map(withFilePage)),
+  } as PastRegionListResponse;
 }
 
 /**
@@ -140,11 +205,12 @@ export async function fetchPastRegionList(
 export async function fetchRegionTail(
   regionId: number, kindId: number | null, includeChildren = false,
 ): Promise<RegionTailResponse> {
-  return getExperiencesByRegionByRegionIdTail(regionId, {
+  const tail = await getExperiencesByRegionByRegionIdTail(regionId, {
     includeChildren: includeChildren ? 'true' : 'false',
     kindId: kindId ?? undefined,
     limit: WHOLE_REGION_LIMIT,
   });
+  return { ...tail, experiences: tail.experiences.map(withFilePage) } as RegionTailResponse;
 }
 
 /** The current view's tail counts and matching ids, without reading any cards. */
@@ -217,9 +283,12 @@ export async function fetchRegionExperienceLocations(
   // failed for every experience in the region at once, and each row rendered the
   // absence as `0/N in region` — the count comes from this response while the
   // total falls back to `experience.location_count`.
-  return getExperiencesByRegionByRegionIdLocations(regionId, {
+  const batch = await getExperiencesByRegionByRegionIdLocations(regionId, {
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
   });
+  const locationsByExperience: Record<string, ListedRegionLocation[]> = {};
+  for (const [id, pins] of Object.entries(batch.locationsByExperience)) locationsByExperience[id] = pins.map(withFilePage);
+  return { ...batch, locationsByExperience } as RegionExperienceLocationsResponse;
 }
 
 /** What the map asks of a region's outlines and lines: a box, `west > east` across the antimeridian, and the whole zoom it draws at. */

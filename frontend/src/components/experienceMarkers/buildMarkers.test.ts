@@ -89,7 +89,7 @@ describe('a place two listed objects show', () => {
   // Seville Cathedral, a place of worship of its own and a part of Seville's
   // World Heritage site: the region's batch lists its pin under both.
   const kind = (kind_id: number, kind_name: string, kind_priority: number, type: string) => ({
-    kind_id, kind_name, kind_priority, type, source_id: kind_id, external_id: 'Q', source_membership: 'present' as const,
+    kind_id, kind_name, kind_priority, type, source_id: kind_id, source_membership: 'present' as const,
   });
   const site = makeExperience(1175, {
     has_parts: true, longitude: null, latitude: null, kind_id: 1, type: 'cultural', kinds: [kind(1, 'World Heritage Sites', 1, 'cultural')],
@@ -254,8 +254,8 @@ describe('a place in several kinds', () => {
     const capitoline = makeExperience(6214, {
       kind_name: 'Art Museums',
       kinds: [
-        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, external_id: 'Q333906', source_membership: 'present' },
-        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, external_id: 'Q333906', source_membership: 'present' },
+        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, source_membership: 'present' },
+        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, source_membership: 'present' },
       ],
     });
 
@@ -269,8 +269,8 @@ describe('a place in several kinds', () => {
     const capitoline = makeExperience(6214, {
       kind_id: 2, kind_name: 'Art Museums', type: null,
       kinds: [
-        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, external_id: 'Q333906', source_membership: 'present' },
-        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, external_id: 'Q333906', source_membership: 'present' },
+        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, source_membership: 'present' },
+        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, source_membership: 'present' },
       ],
     });
     const art = experienceColor(2, null);
@@ -288,7 +288,7 @@ describe('a place in several kinds', () => {
 describe('a kind narrowed to one type in the list (#589)', () => {
   const site = (id: number, type: string) => makeExperience(id, {
     kind_id: 1, type,
-    kinds: [{ kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1, type, source_id: 1, external_id: String(id), source_membership: 'present' }],
+    kinds: [{ kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1, type, source_id: 1, source_membership: 'present' }],
   });
 
   it("draws only the chosen type's pins", () => {
@@ -306,8 +306,8 @@ describe('a kind narrowed to one type in the list (#589)', () => {
     const capitoline = makeExperience(6214, {
       kind_id: 2, kind_name: 'Art Museums', type: null,
       kinds: [
-        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, external_id: 'Q333906', source_membership: 'present' },
-        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, external_id: 'Q333906', source_membership: 'present' },
+        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, source_membership: 'present' },
+        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, source_membership: 'present' },
       ],
     });
     const markers = buildExperienceMarkers(

@@ -28,7 +28,7 @@
 
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { experienceContentsQuery, experienceDetailsQuery, siteFindsQuery } from '../api/experienceCardQueries';
+import { cardPlacesQuery, experienceContentsQuery, experienceDetailsQuery, siteFindsQuery } from '../api/experienceCardQueries';
 import { cardImageUrl, isImageSettled, preloadImage } from '../utils/imagePreload';
 
 /** How long a card may wait for its parts before opening incomplete. */
@@ -54,15 +54,26 @@ export function useExperienceCardReady(
    * the reader, which is the shuffle this hook exists to prevent.
    */
   asksFinds = false,
+  /**
+   * The region a card that lists its places asks its places' read about
+   * (`cardPlacesQuery`, #657), or undefined for a card that lists none
+   * (`cardListsPlaces`): the region paths, claims and articles its list writes
+   * beside each pin arrive with it, and a list that filled in after opening
+   * would grow lines under the reader.
+   */
+  asksPlacesIn?: number | null,
 ): boolean {
   // Same keys the card itself reads, so this starts the requests rather than
   // duplicating them, and the card finds them done.
   const details = useQuery({ ...experienceDetailsQuery(experienceId), enabled });
   const contents = useQuery({ ...experienceContentsQuery(experienceId), enabled });
   const finds = useQuery({ ...siteFindsQuery(experienceId), enabled: enabled && asksFinds });
+  const asksPlaces = asksPlacesIn !== undefined;
+  const places = useQuery({ ...cardPlacesQuery(experienceId, asksPlacesIn ?? null), enabled: enabled && asksPlaces });
   // A query never asked is pending for ever in TanStack's vocabulary, so the
   // question is asked only of a row that asks it.
   const findsSettled = !asksFinds || !finds.isPending;
+  const placesSettled = !asksPlaces || !places.isPending;
 
   const imageUrl = cardImageUrl(rawImageUrl);
 
@@ -102,5 +113,5 @@ export function useExperienceCardReady(
 
   if (!enabled) return false;
   if (capReached) return true;
-  return !details.isPending && !contents.isPending && findsSettled && imageSettled && locationsSettled;
+  return !details.isPending && !contents.isPending && findsSettled && placesSettled && imageSettled && locationsSettled;
 }

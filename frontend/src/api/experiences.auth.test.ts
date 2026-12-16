@@ -73,10 +73,11 @@ describe('experience reads whose response depends on world-view visibility', () 
 
   beforeEach(() => {
     token = makeToken();
+    // The lists and pins the region reads put each credit's file page back in (#657).
     fetchSpy = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
-      json: async () => ({}),
+      json: async () => ({ experiences: [], noLonger: [], locationsByExperience: {} }),
     });
     vi.stubGlobal('fetch', fetchSpy);
     setAccessToken(token);

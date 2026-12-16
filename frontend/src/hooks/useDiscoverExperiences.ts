@@ -24,7 +24,6 @@ import { useMemo, useCallback, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchExperienceKinds,
-  fetchExperienceLocations,
   fetchExperienceRegionCounts,
   fetchExperiencesByRegion,
   fetchPastRegionCounts,
@@ -40,6 +39,7 @@ import { useAppAddress } from './useAppAddress';
 import { useFoldedCard, type FoldedInto } from './useFoldedCard';
 import type { AppAddress } from '../utils/appUrl';
 import { queryKeys } from '../api/queryKeys';
+import { cardPlacesQuery } from '../api/experienceCardQueries';
 import { byFame, shownInKind } from '../utils/placeKinds';
 import { ownPoint } from '../utils/placePosition';
 import { useRegionTail, type CrowdedOutCount } from './useRegionTail';
@@ -356,12 +356,12 @@ export function useDiscoverExperiences() {
     go(address, { replace: true, names: { experience: openCard.name } });
   }, [address, openCard, go]);
 
-  // Fetch locations for the selected experience (for map display)
+  // Fetch locations for the selected experience (for map display): the read its
+  // panel lists the places from, asked about the region the address names
+  // (`cardPlacesQuery`, #657), so the two share one request.
   const { data: selectedLocationsData, isPending: selectedLocationsPending } = useQuery({
-    queryKey: queryKeys.experience.locations(selectedExperienceId),
-    queryFn: () => fetchExperienceLocations(selectedExperienceId!),
+    ...cardPlacesQuery(selectedExperienceId ?? 0, address?.regionId ?? null),
     enabled: !!selectedExperienceId,
-    staleTime: 300000,
   });
   // The open card's own read, while a card is open.
   const selectedRead = selectedExperienceId ? selectedLocationsData : undefined;

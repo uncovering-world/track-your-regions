@@ -196,6 +196,31 @@ describe('useExperienceCardReady', () => {
     expect(siteAnswered.current).toBe(true);
   });
 
+  it("waits for a listing card's own read of its places, and never asks it of a card that lists none (#657)", () => {
+    // Prehistoric Pile Dwellings on Switzerland's list: the paths written under
+    // its parts in Italy arrive with the object's own read, asked about the region.
+    const SWITZERLAND = 2433;
+    const { result: museum } = renderHook(
+      () => useExperienceCardReady(EXPERIENCE_ID, null, true, true, false, undefined),
+      { wrapper: harness(clientWithCachedQueries()) },
+    );
+    expect(museum.current).toBe(true);
+
+    const { result: waiting } = renderHook(
+      () => useExperienceCardReady(EXPERIENCE_ID, null, true, true, false, SWITZERLAND),
+      { wrapper: harness(clientWithCachedQueries()) },
+    );
+    expect(waiting.current).toBe(false);
+
+    const answered = clientWithCachedQueries();
+    answered.setQueryData(['experience-locations', EXPERIENCE_ID, SWITZERLAND], { locations: [] });
+    const { result: listed } = renderHook(
+      () => useExperienceCardReady(EXPERIENCE_ID, null, true, true, false, SWITZERLAND),
+      { wrapper: harness(answered) },
+    );
+    expect(listed.current).toBe(true);
+  });
+
   it('opens anyway once the cap runs out, so a hung request cannot trap a row', () => {
     const { result } = renderHook(
       () => useExperienceCardReady(EXPERIENCE_ID, 'pic.jpg', true),

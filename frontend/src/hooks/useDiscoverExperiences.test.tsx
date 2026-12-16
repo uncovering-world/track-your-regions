@@ -68,7 +68,7 @@ const EUROPE = { id: 6737, worldViewId: 5, name: 'Europe', parentRegionId: null,
 const MALTA = { id: 7100, worldViewId: 5, name: 'Malta', parentRegionId: 6737, color: null, hasSubregions: false };
 const STONEHENGE = {
   id: 1234, name: 'Stonehenge', type: 'cultural', kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1,
-  kinds: [{ kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1, type: 'cultural', source_id: 1, external_id: '373' }],
+  kinds: [{ kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1, type: 'cultural', source_id: 1 }],
 } as Experience;
 
 function makeWrapper(entry = '/discover/wv/5') {
@@ -372,7 +372,7 @@ describe('useDiscoverExperiences — the world view underneath it', () => {
 describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2649)", () => {
   const kindRow = (id: number, name: string, kindId: number, kindName: string) => ({
     id, name, type: null, kind_id: kindId, kind_name: kindName, kind_priority: kindId,
-    kinds: [{ kind_id: kindId, kind_name: kindName, kind_priority: kindId, type: null, source_id: kindId, external_id: String(id) }],
+    kinds: [{ kind_id: kindId, kind_name: kindName, kind_priority: kindId, type: null, source_id: kindId }],
   } as unknown as Experience);
   // Dublin, its monuments read as public art for the test's kinds: the Spire
   // stands; Nelson's Pillar was destroyed on 8 March 1966.
