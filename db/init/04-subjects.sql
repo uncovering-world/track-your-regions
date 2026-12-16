@@ -3,8 +3,7 @@
 -- Abraham Lincoln; Christ the Redeemer depicts Jesus Christ; the Neptune Fountain in Berlin
 -- depicts the Rhine, the Elbe, the Oder and the Vistula as women. Each line is the place's,
 -- whichever kind offers it, and names where each of its subjects was read. The tables are created
--- empty and filled by the Public art and Monuments & memorials runs (docs/tech/model-transition.md
--- rule 3).
+-- empty and filled by the Public art and Monuments & memorials runs.
 
 -- A line the run or a curator wrote, with the step that named its subjects (COMMEMORATION_STEPS,
 -- WarNarrowing and CURATOR_COMMEMORATION of @tyr/shared/commemorates): the Statue of Unity's

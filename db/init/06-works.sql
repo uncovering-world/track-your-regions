@@ -3,8 +3,7 @@
 -- what another kind handed over. The Mona Lisa is a work, made in 1503, linked to the Louvre; the
 -- Pergamon Altar, found at Pergamon, is linked to the Pergamon Museum by the museum's own statements.
 -- A work is one row however many places hold it: The Great Wave off Kanagawa hangs in eleven. The
--- tables are created empty and filled by the Art Museums, Archaeology and Places of worship runs
--- (docs/tech/model-transition.md rule 3).
+-- tables are created empty and filled by the Art Museums, Archaeology and Places of worship runs.
 --
 -- A table of another area that names a work and is created before this file (experience_held_decisions)
 -- has its key into these tables added at its end, so a database built from db/init alone and one the

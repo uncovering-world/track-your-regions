@@ -423,8 +423,8 @@ async function setGates(ctx, gates, requiresCuration) {
 /**
  * Every source's run. A build in a database of its own has no curator, so with
  * `BUILD_GATE=off` each gated source's gate is cleared for the runs and set
- * back after them, as the keeper's refill does (`docs/tech/model-transition.md`);
- * `keep`, a deployment's, leaves the gates as they are configured.
+ * back after them; `keep`, a deployment's, leaves the gates as they are
+ * configured.
  */
 export async function syncs(ctx) {
   const sources = await ctx.api.call('sources');

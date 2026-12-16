@@ -1,9 +1,9 @@
 # Database Migrations
 
 The schema is the files of `db/init/`. `01-schema.sql` is the legacy schema —
-tables, indexes, triggers, tile functions and the auth system — which shrinks
-area by area; each new area of the catalogue's target model goes into a domain
-file beside it (`10-world-heritage.sql`), gated by the SQL gates (ADR-0227,
+tables, indexes, triggers, tile functions and the auth system — and each new
+area of the catalogue goes into a domain file beside it
+(`10-world-heritage.sql`), gated by the SQL gates (ADR-0227,
 `docs/tech/gates.md` § The SQL gates).
 Postgres applies every `.sql` file of `db/init/` in name order when a database
 is created empty (`docker-entrypoint-initdb.d`, see `docker-compose.yml`), and
@@ -65,13 +65,13 @@ psql's `VERBOSITY verbose`, never its text (`error_sqlstate`), and re-applies
 with `client_min_messages` at `error`, so no notice's code — the "already
 exists, skipping" of every `IF NOT EXISTS` — can be taken for the failure's.
 
-**A slice's migration does not write into its area's tables.** The tables are
-created empty and filled by the area's runs (`docs/tech/model-transition.md`
-rule 3), so the migration holds only what a database that holds data needs
+**A migration that ships a domain file's new tables does not write into
+them.** They are created empty and filled by the area's runs (ADR-0227
+decision 2), so such a migration holds only what a database that holds data needs
 beyond the re-apply: chiefly, dropping the objects the area retires. When it
 drops an old table whose name a domain file reuses, the re-apply after it
 creates the new table — the order `scripts/test-db-migrate.sh` holds. Its row
-in `schema_migrations` records the migration only: the slice has reached the
+in `schema_migrations` records the migration only: the change has reached the
 database once the re-apply after it has succeeded too, and a run whose re-apply
 fails exits non-zero with the row already written, so the next run re-applies
 the domain files again.

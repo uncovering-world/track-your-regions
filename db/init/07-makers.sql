@@ -3,7 +3,7 @@
 -- Jean-Nicolas Huyot and Abel Blouet; the Lincoln Memorial was made by Daniel Chester French to
 -- Henry Bacon's design. The list is the place's, whichever kind offers it, and each source's view
 -- of it is on its membership. The table is created empty and filled by the seven place kinds'
--- runs (docs/tech/model-transition.md rule 3).
+-- runs.
 
 -- One maker of a place, in the list's order, with the role it holds (MAKER_ROLES of
 -- @tyr/shared/makers): creator, read from P170; architect, read from P84 or from a creator

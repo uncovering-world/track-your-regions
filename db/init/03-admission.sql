@@ -3,7 +3,7 @@
 -- (record_rule_reads), with the tier that admitted it (source_records.tier). The bars a place
 -- kind's run measured on its pool are the run's own (experience_sync_pools, experience_sync_bars),
 -- and whether a run wrote anything at all is its mode (experience_sync_logs.mode). The tables are
--- created empty and filled by the runs (docs/tech/model-transition.md rule 3).
+-- created empty and filled by the runs.
 
 -- The tier of a kind that admitted, or refused, the membership (ADR-0048, ADR-0171, ADR-0178):
 -- world, by the kind's bars over its whole pool; surroundings, by the neighbourhood of a place

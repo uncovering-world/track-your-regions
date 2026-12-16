@@ -220,8 +220,8 @@ cmd_create() {
     }
 
     # Every schema file of db/init/, in name order, as a fresh container's
-    # initdb applies them: 01-schema.sql, then the area slices' domain files
-    # (ADR-0227). A file that fails stops the build.
+    # initdb applies them: 01-schema.sql, then the domain files (ADR-0227).
+    # A file that fails stops the build.
     echo -e "${BLUE}Initializing schema...${NC}"
     local schema_file
     for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do

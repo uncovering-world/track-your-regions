@@ -432,11 +432,10 @@ cmd_apply() {
 # 01-schema.sql), in name order, each in a transaction of its own (ADR-0227).
 # A domain file is re-appliable by rule -- sql:db loads it twice -- so this is
 # how a database that already holds data gets a new area's tables and
-# functions with no hand step. It runs after the pending migrations: a slice's
-# migration drops what its area retires, and when it drops an old table whose
+# functions with no hand step. It runs after the pending migrations: a
+# migration drops what an area retires, and when it drops an old table whose
 # name a domain file reuses, the re-apply after it creates the new one. No
-# ledger: what was re-applied is printed, and the slice's migration is its
-# record.
+# ledger: what was re-applied is printed, and the migration is its record.
 reapply_domain_files() {
     local path base reapplied=0 key
     # Read before the first file, so a key that cannot be read stops the run
