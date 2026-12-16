@@ -2294,7 +2294,7 @@ Common sync logic lives in shared utility files:
 - **`wikidataUtils.ts`** — SPARQL query execution with retry/backoff (`sparqlQuery()`), QID extraction, WKT point parsing, delay helper, and constants (endpoint URL, user agent, timeouts). Used by museum and landmark services.
 - **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. Its preview (`dryRun`) asks the hold rule of the same memberships with one unlocked `SELECT`. Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
 - **`syncUtils.ts`** — Sync log CRUD (`createSyncLog()`, `updateSyncLog()`, and `annotateClosedSyncLog()` for the narrow status/`error_details` write of the log a follow-up step needs, one UPDATE of the log), plus the progress a running run writes (`writeSyncLogProgress()`, which touches only a `running` row, so a write in flight at the close changes nothing), the two startup sweeps (`closeOrphanedSyncLogs()`, then `closeStoppedPlacements()`), the read and the clear of what earlier runs left unplaced (`readUnplacedExperiences()`, `clearUnplacedExperiences()`, #1152) and the status endpoint's read of a source's newest run (`readLatestSyncLog()`, `lastLiveRunSql()` for its last live, closed one). Used by every sync service — `unescoSyncService`, `museumSyncService`, `landmarkSyncService`, `worshipSyncService` and Archaeology's `writer.ts`. It deletes nothing: the FK-ordered per-source cleanup that force sync used lived here and is gone with it. `recordComponentItemsReport()` writes a World Heritage run's account of its components (`component_items`).
-- **`componentLineWriter.ts`** — A World Heritage site's list lines as its records in World Heritage components, and the parts they make (`writeComponentLines()`, ADR-0198, ADR-0200): each line paired with the record it already has, the list's view written on the record, a new line a new part, a line the list no longer gives marked (§ A site's list lines). Returns what the write did, named as the list names it, the places whose coordinate it gave or moved, which the run then places, and the parts it created (`partsCreated`), which the run counts in its `created` and its closing line words beside the count: "174 created (parts of 85 sites)" (`recordItemOutcome`, `completionMessage`, #2652). The site's own row lists them among its added lines, so a part has no changeset row of its own. A line is paired with a record before a part is made, by its reference within the site first, so a part a kind offers, the Hildesheim Cathedral on its site's line 187bis-002, is the one the line finds again, and no second place is made beside it. `writeLineItems()` records each line's Wikidata item on its record (#1269).
+- **`componentLineWriter.ts`** — A World Heritage site's list lines as its records in World Heritage components, and the parts they make (`writeComponentLines()`, ADR-0198, ADR-0200): each line paired with the record it already has, the list's view written on the record, a new line a new part, a line the list no longer gives marked (§ A site's list lines). Returns what the write did, named as the list names it, the places whose coordinate it gave or moved, which the run then places, and the parts it created (`partsCreated`), which the run counts in its `created` and its closing line words beside the count: "174 created (parts of 85 sites)" (`recordItemOutcome`, `completionMessage`, #2652). The site's own row lists them among its added lines, so a part has no changeset row of its own. A line is paired with a record before a part is made, by its reference within the site first, so a part a kind offers, the Hildesheim Cathedral on its site's line 187bis-002, is the one the line finds again, and no second place is made beside it. `writeLineItems()` records each line's Wikidata item on its record (#1269). Lines read from Wikidata where the List gives a site none arrive unread whatever the source's gate (`LineArrival`, #3078), but for a line whose item a place readers are offered already claims.
 - **`componentContentWriter.ts`** — A serial site's part's own picture, credit, subtitle and article, from its component's item (`writeComponentContents()`, ADR-0156 decision 3, #1270, #1963), through `writePartPlaceFields` (`db/partFieldsWriter.ts`), behind the gate as a field of a part.
 - **`placement.ts`** — Placing what a run moved, and reporting when that fails (`finishPlacement()`, `placeMovedExperiences()`, `recordPlacementFailure()`, `enterAssigningPhase()`, `terminalStatus()`), and taking over what earlier runs moved and never placed (`takeOverUnplaced()`, #1152). Split from the orchestrator because it is a separate responsibility: the loop runs a source's items, this decides where the objects that moved now belong, and it reaches for `regionAssignmentService`, `syncLogMarkers` and the log row's own writes in `syncUtils` — none of which the loop touches
 - **`changeSet.ts`** — Pure diff between the stored row and the incoming record (`computeChangeSet()`). No database, no network. Normalises before comparing: JSONB by value rather than key order, country and tag arrays as sets, coordinates by distance (below 10 m is jitter, above 1 km is `major`), and every spelling of nothing — `null`, `''`, `[]`, absent — as one absence (`isEmptyValue`, `@tyr/shared/equality`). Two jsonb columns are reported **per part** rather than whole, because an answer is addressed to an entry: `metadata.<key>` for every metadata key that differs (ADR-0039), `nameLocal.<lang>` for every language of the local names that differs (#728). Also home to `claimKeyFor`, the one lookup its readers share — the queue (`reviewQueueConflicts.ts`, in its SQL spelling), `accept-source`, `decline-source` and publishing (`publishHeldFields.ts`) — for "which `curated_fields` entry protects this"
@@ -3037,8 +3037,10 @@ it keeps the site's name: a reference or any other id is never a name. Every oth
 names it, two siblings of one name included (the Rainforests of the Atsinanana's six *Parc National de
 Masoala*). A line counts while its record is listed, read and not turned down and its part stands, so a part
 readers see is not renamed for one nobody has read. The part-fields writer names every part by it
-(`partFollowsSql`). Wikidata's label of a line's item is not read: the local subset is a workbench table no
-serving rule reads (ADR-0124), and none of the transboundary sites' lines carries an item.
+(`partFollowsSql`). Wikidata's label of a List line's item is not read: the local subset is a workbench table
+no serving rule reads (ADR-0124), and none of the transboundary sites' lines carries an item. A line the run
+read from Wikidata, where the List gives the site none, is named by its items' labels when the run reads it
+(§ A site the List gives no component list).
 The run records the article after it writes the site's lines, so the part is named again when the article
 arrives (`followTheirRecords`, from the part-fields writer). A name the export sends
 decoded twice is read once (`readOnce`, #1405): Birka and Hovgården's part comes as
@@ -3048,10 +3050,79 @@ written. The Routes of Santiago de Compostela in France (868) and the Funerary a
 First World War (1567) come with no point and no component. The run still writes each one:
 `transformRecord` gives its record no coordinate, the record reports none (`reported_location`),
 and the database makes the place a whole of shape `none` (ADR-0218 decision 3, #3068). The
-place is offered in World Heritage Sites and found by name, and it is drawn once its parts arrive
-from other sources. A record that reports no coordinate proposes no move of the place
+place is offered in World Heritage Sites and found by name, and its parts are read from Wikidata
+(below). A record that reports no coordinate proposes no move of the place
 (`locationDiff`), and no point is chosen or stood on a named object for it (`withChosenCoordinate`,
 `onItsNamedObject`).
+
+**A site the List gives no component list takes its components from Wikidata** (#3078,
+`unescoWikidataComponents.ts`, `subset/worldHeritageComponents.ts`). Where the List gives a site
+neither a point nor a component (`listGivesNoGround`), the run asks Wikidata, after its facts
+question has answered, which items are the site's components, and writes them as the site's lines
+through the same writer, so they pair, part and count as the List's do. Only an item Wikidata marks as
+a component is one, never one that names the site by `P361` alone, which overcounts: among the 81
+items naming 868 on the subset of 2026-12-16 are the Via Tolosana and the Guéthary watchtower. The
+marks:
+- a World Heritage Site ID (`P757`) that is the site's id with a component suffix, under any
+  inscription variant: the line's reference is that value (`868-017`), the List's own scheme, so a
+  List that publishes the components later pairs its lines with these records by reference;
+- else an inventory code (`P217`) on a standing designation that names the site: a heritage
+  designation (`P1435`) qualified `P361` with the site's item, or a World Heritage designation
+  (`Q9259`, or `Q43113623`, *part of a World Heritage Site*) on an item that is part of the site. The
+  reference is the site's id and the code (`1567-FL08`);
+- else that designation with no code: the reference is the site's id and the item (`868-Q217452`), and
+  the item is the line's. 868's Vézelay Abbey and Mont-Saint-Michel are marked so, World Heritage sites
+  of their own and parts of the Way a traveller there has walked; should the List publish them later,
+  its line pairs with the record by name and takes the List's reference.
+
+A component's reference (`whc-component` in `@tyr/shared/identifiers`, `source_id_fits_scheme()`)
+therefore also takes up to three capitals before the part's number, a code (`FL08`) or an item
+(`Q217452`), which has a code's shape (migration 329). A component id written with a blank for the
+dash, as the List's grammar allows (`1567 017`), is read as `1567-017`, so the line it names is not
+taken for one the source dropped. A reference the schema does not take makes no line: Wikidata's
+`868-001-a`, a code `FL 08` or `SO09-1` leave their item unlined as `unfit-reference`, logged for a
+curator, so one bad value never fails the site's other lines; a code stated with the site's number
+already (`1567-FL08`) is read without it. An item makes one line, whatever it states: one stating its
+id under two inscriptions (`868-017`, `868bis-017`) is the line under the site's own number, and one
+stating it twice in another case (`868-001a`, `868-001A`) the first as compared.
+
+Items under one reference are one component: FL08 is Tyne Cot Cemetery and the Tyne Cot Memorial, one
+line named for both ("Tyne Cot Cemetery and Tyne Cot Memorial"), standing at the one of their points
+nearest their centroid (`medoidOf`), with no item, since choosing one would be guessing
+(`wikidataLinesResolution`, the rule `resolveComponents` keeps for a reference several items carry). A
+point is one on the globe (`onTheGlobe`, as the List's are): Null Island and a point out of range are
+no point. A line is named by its items' English labels, else by the designation's official name
+(`P1448`) with its footnote asterisks dropped, else by a label in another language of the label chain:
+868's official names leave out the town ("Abbaye" for Saint-Sever Abbey, "cathédrale Notre-Dame*" for
+Amiens Cathedral). An item that names the site by `P361` alone (1567's Russian chapel of
+Saint-Hilaire-le-Grand) and one with no coordinate make no line: the run logs them, by their item
+where they have no name, and adding them is a curator's (*Add a part*, which takes a place the
+catalogue holds already, so such a place is entered first). Measured on the subset of 2026-12-16: 868 reads 77 lines over 78 items
+(868-034 is two), against the List's 78; 1567 reads 138 lines over 167 items, against the List's 139.
+
+**Wikidata is a weaker witness than the List, so its lines arrive unread** whatever the source's gate
+(`LineArrival.heldWhateverTheGate`, `componentLineWriter.ts`): each new part's record in the site is
+`pending`, an unread part of the site that the curator reads on the site's card, as a gated source's
+new line is (`partRecordUnreadSql`). A line whose one item a place readers are already offered claims
+(`place_identifiers`) arrives read: that place is published, and it joins the site as its part
+(`joinPlacesClaimingOneItem`). Never a serial object, which the join leaves apart: both ask
+`placeJoinsByItemSql`, so a line whose item a work cast more than once claims arrives unread like any
+other. A site read this way is therefore offered in a region only once its
+parts there are read, or where a place of the catalogue joined it. The line's item is recorded on its
+record (`recordWikidataComponents`); a part whose item carries the site's World Heritage id is given
+its picture, subtitle and article as a List line's is, and one read by its code is given its item
+alone. The site's `metadata.unesco` leaves `locations` out of the facts the dataset gave and says
+`componentsFrom: 'wikidata'` (`unescoProvenance`); Wikidata's data is CC0 and owes no credit.
+
+The question goes through the run's door: the live query service, one question a site, or the local
+subset for a source switched to it. A run whose facts question failed, a fixture run, a read that
+failed and a read that gives the site fewer than two lines (`single-line`, logged) write none of such
+a site's lines, so every line it holds keeps its record and its part (`linesToWrite`). A site of one
+line is its own record, which no curator's queue reaches (`partRecordSql`), so a held one could never
+be read; a curator adds such a site's part by hand. Such a run says of the site's components what
+its stored mark says (`componentsFromOf`, `sitesWithWikidataComponents`). A read that answers with
+two lines or more lists every line, and one Wikidata no longer marks is withdrawn as a line the List
+stops giving is (ADR-0216).
 
 **A component's name is read without the list's typesetting defects** (`untypeset`,
 `@tyr/shared/labels`, applied by `componentText`, ADR-0147, #1965). Three mends:
@@ -3108,6 +3179,7 @@ path needs.
 - Reads the full World Heritage list from its local copy of UNESCO's `whc001` export in `DUMPS_DIR`, and asks `data.unesco.org` for a new one, in **one** request, only once that copy is a week old (`unescoApi.ts`; `docs/tech/dumps.md` § GADM and UNESCO's list, #2075). With no `DUMPS_DIR`, the run reads the export from the portal in that one request — 1273 records in ~0.7 s, measured
 - Asks Wikidata one question per run about every World Heritage property (`unescoWikidata.ts`): its English Wikipedia article (`schema:about` + `schema:isPartOf`, stored as `metadata.wikipediaUrl`) and its Commons picture (P18, stored as `image_url`), both hanging off an item that carries the site's id (P757) — several can, and the site's name says which answers (below). Read through `p:P757/ps:P757`, never `wdt:P757` — the truthy path exposes only the best-ranked statement, and Cologne Cathedral ranks `292bis` above the `292` the catalogue is keyed by while the Sydney Opera House carries `166rev` alone, which is why 366 of 1272 rows had no article link before ADR-0043. Fails open (sync proceeds without either if Wikidata is unavailable)
 - Writes each site's list lines as its records in World Heritage components, and a serial site's lines as its parts (`componentLineWriter.ts`, § A site's list lines)
+- Reads the components of a site the List gives neither a point nor a component from Wikidata, one question a site, and writes them as its lines, arriving unread for a curator (`unescoWikidataComponents.ts`, § A site the List gives no component list, #3078)
 - **Each component names its own Wikidata item** (#1269, `unescoComponents.ts`). From the
   same P757 index, read at every rank but a statement that is only deprecated (an identity, ADR-0088
   decision 1), a component resolves to the item whose World Heritage Site
