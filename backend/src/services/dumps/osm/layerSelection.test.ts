@@ -26,7 +26,7 @@ vi.mock('../../wikivoyageExtract/pageCopy.js', async (importOriginal) => {
   };
 });
 
-const { administrativeFile, drawnFile, drawnItems, getidOf, LAYER_DRAWN, LAYER_SELECTION, layerDraws, pinnedObjects, selectionFile, selectsVenues } = await import('./layerSelection.js');
+const { administrativeFile, drawnFile, drawnItems, getidOf, LAYER_DRAWN, LAYER_SELECTION, layerDraws, pinnedObjects, selectionFile, selectsTourism, selectsVenues } = await import('./layerSelection.js');
 
 describe('the layer selection', () => {
   it('writes one osmium expression a line, for nodes, ways and relations', () => {
@@ -52,6 +52,15 @@ describe('the layer selection', () => {
     // The key whole keeps every value.
     expect(selectsVenues(['amenity'])).toBe(true);
     expect(selectsVenues(['wikidata'])).toBe(false);
+  });
+
+  it('says whether a build kept the viewpoints a skyscraper\'s deck is read from, by the selection it recorded (#3075)', () => {
+    expect(selectsTourism(LAYER_SELECTION)).toBe(true);
+    expect(selectsTourism(null)).toBe(false);
+    expect(selectsTourism(['wikidata', 'man_made'])).toBe(false);
+    expect(selectsTourism(['tourism=viewpoint,attraction'])).toBe(true);
+    // A cut that kept the museums and hotels alone kept no viewpoint.
+    expect(selectsTourism(['tourism=museum,hotel'])).toBe(false);
   });
 
   it('selects no object by an address alone', () => {

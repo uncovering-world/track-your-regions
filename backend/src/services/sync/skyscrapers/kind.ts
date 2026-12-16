@@ -16,7 +16,10 @@
  */
 
 import { declaredKind, type DeclaredTrees, type PlaceFacts } from '../places/declaredKind.js';
+import type { PlaceClassifier } from '../landmarkSyncService.js';
 import { SKYSCRAPERS_DECLARATION, type SkyscraperType } from './classes.js';
+import { storedTypes } from '../admission.js';
+import { fileDecks } from './decks.js';
 
 /**
  * The source that fills Skyscrapers (migration 327), and the kind it fills: the
@@ -34,4 +37,7 @@ export const skyscraperVerdict = SKYSCRAPERS.verdict;
 export const skyscraperType = SKYSCRAPERS.typeOf;
 export const classifySkyscrapers = SKYSCRAPERS.classify;
 export const SKYSCRAPERS_SURROUNDINGS = SKYSCRAPERS.surroundings;
-export const SKYSCRAPERS_CLASSIFIER = SKYSCRAPERS.classifier;
+export const SKYSCRAPERS_CLASSIFIER: PlaceClassifier = {
+  ...SKYSCRAPERS.classifier,
+  retype: (items, sparql) => fileDecks(items, sparql, SKYSCRAPERS_DECLARATION.logPrefix, (qids) => storedTypes(SKYSCRAPERS_SOURCE_ID, qids)),
+};

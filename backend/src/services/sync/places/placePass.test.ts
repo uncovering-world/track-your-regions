@@ -38,6 +38,8 @@ const RULE_MODULES = [
   'services/sync/squares/classes.ts',
   'services/sync/towers/classes.ts',
   'services/sync/towers/masts.ts',
+  'services/sync/skyscrapers/decks.ts',
+  'services/sync/skyscrapers/greatTowers.ts',
   'services/sync/bridges/classes.ts',
   'services/sync/publicArt/kindRules.ts',
   'services/sync/publicArt/publicArtTest.ts',

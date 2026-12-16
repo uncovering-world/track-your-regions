@@ -22,6 +22,7 @@ import {
   admissionPinnedSql,
   admissionSweepSkipReason,
   admittedExternalIds,
+  storedTypes,
   countAdmitted,
   markNotAdmitted,
   markRefused,
@@ -294,6 +295,25 @@ describe('countAdmitted', () => {
     expect(count).toBe(82);
     expect(lastSql()).toContain("admission = 'admitted'");
     expect(lastSql()).toContain('is_manual = FALSE');
+  });
+});
+
+describe('storedTypes', () => {
+  it('reads the type each place\'s record holds in the source\'s kind, by the id the source knows it by', async () => {
+    // What a skyscraper keeps where the map is unread (#3075): the Shard,
+    // filed with its deck when the map was read, stays so.
+    mockedQuery.mockResolvedValue({ rows: [{ external_id: 'Q18536', type: 'observation-deck' }] });
+
+    const types = await storedTypes(13, ['Q18536', 'Q11274']);
+
+    expect(types).toEqual(new Map([['Q18536', 'observation-deck']]));
+    expect(lastSql()).toContain('m.external_id = ANY($2::text[])');
+    expect(mockedQuery.mock.calls[0][1]).toEqual([13, ['Q18536', 'Q11274']]);
+  });
+
+  it('asks nothing for no place', async () => {
+    expect(await storedTypes(13, [])).toEqual(new Map());
+    expect(mockedQuery).not.toHaveBeenCalled();
   });
 });
 

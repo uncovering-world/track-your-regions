@@ -73,6 +73,18 @@ export function selectsVenues(selection: readonly string[] | null): boolean {
 }
 
 /**
+ * Whether a build cut with `selection` kept every viewpoint (#3075), as
+ * `selectsVenues` asks of the venues: its `tourism` entry keeps the key whole
+ * or names `viewpoint`. A build that recorded no selection (`null`) is not
+ * vouched for, and a reader of viewpoints leaves it unread.
+ */
+export function selectsTourism(selection: readonly string[] | null): boolean {
+  const tourism = selection?.find((entry) => entry === 'tourism' || entry.startsWith('tourism='));
+  if (tourism === undefined) return false;
+  return tourism === 'tourism' || tourism.slice('tourism='.length).split(',').includes('viewpoint');
+}
+
+/**
  * The objects whose full geometry the layer keeps (ADR-0136): those a kind's
  * keep rule draws, which today is Archaeology's alone — a ruin, a dig, or the
  * protected area drawn around one. The objects that carry an item
