@@ -7136,12 +7136,53 @@ Moscow State University and as no skyscraper.
    Temple Building, a church at the top of a skyscraper); a casino, a casino hotel among them,
    since the Bellagio, the Venetian and MGM Grand Las Vegas are places to gamble that Wikidata
    types skyscrapers. Marina Bay Sands, a casino hotel to Wikidata, is refused with them: its
-   SkyPark deck is an item of its own;
+   SkyPark deck is an item of its own, and a deck lets no place in (below);
 3. a candidate no class of the kind names is refused;
 4. a candidate with no point on Earth is refused.
 
-**The type** is one, `skyscraper`. Which skyscrapers have an observation deck open to visitors is
-not read yet: Wikidata states one for ten of them.
+**The types** are two (`@tyr/shared/placeTypes`): `observation-deck`, "Skyscraper with an
+observation deck", a building a traveller goes up for the view, and `skyscraper` otherwise. No
+class tells them apart, so the classes file every place a skyscraper, and the kind's `retype`
+(`fileDecks` in `skyscrapers/decks.ts`, #3075) reads the deck once the tiers and the never-built
+refusal have decided, as Towers reads a mast (`towers/masts.ts`). Only the admitted places are
+asked, so a deck lets in no place the bars leave out and overrides no refusal. Any one of three
+witnesses files a place:
+
+- **the World Federation of Great Towers lists it**: its 20 members that are skyscrapers, by the
+  building's item, read by hand and kept in code with their read date (`GREAT_TOWERS_SKYSCRAPERS`
+  and `GREAT_TOWERS_READ` in `skyscrapers/greatTowers.ts`; the source record is
+  [`docs/sources/global/great-towers.md`](../sources/global/great-towers.md)). It files the
+  Empire State Building, the Burj Khalifa and the Petronas Towers, whose decks neither Wikidata
+  nor the map states;
+- **Wikidata states its deck**: the building has as a part (`P527`) an item of the
+  observation-deck tree (`DECK_CLASS`, Q177305), or such an item is part (`P361`) of it
+  (`fetchDeckParts`, with its subset twin `subsetDeckParts` in `subset/skyscrapers.ts`): sky100
+  of the International Commerce Centre, Top of the Rock of 30 Rockefeller Plaza. A deck item that
+  only stands near a building names none: the Marina Bay Sands SkyPark stands 186 m from it;
+- **OpenStreetMap maps one** within `DECK_METRES` (60 m) of the building's point or of the
+  object carrying its item (`layerDeckReader` in `skyscrapers/deckLayer.ts`): an object tagged
+  `viewpoint=yes`, a named viewpoint, or an object whose name names a deck (`DECK_NAME`:
+  observatory, sky deck, lookout, mirador, Aussicht, 展望 and their kin), so the View from the
+  Shard and Edge. An unnamed viewpoint is no witness (`mapsADeck`): the layer maps one beside
+  Kingkey 100 and Torre Moeve, which have no known deck. Nor is an object closed to the public
+  (`access=private` or `no`) or one whose name names an astronomical observatory
+  (`ASTRONOMY_NAME`), which "observ" also reads. The layer is read only where its build
+  kept `tourism` (`selectsTourism` in `services/dumps/osm/layerSelection.ts`), as the venue test
+  reads it only where the build kept the venues (ADR-0191 decision 3); otherwise the run logs
+  that the map was not read, the other two witnesses file what they name, and every other place
+  keeps the type its record holds (`storedTypes` in `sync/admission.ts`, ADR-0175 decision 6),
+  so the Shard keeps its deck through a run that could not read the map. A place with no record
+  yet takes the classes' type, `skyscraper`.
+
+What each place's witnesses were is in the run's log line. Measured on the dev subset on
+2026-12-16 with the branch's own code, read-only, the 586 admitted places are unchanged and 66 of
+them are filed with a deck: 18 by the list, 9 by Wikidata and 59 by the map, of which the list
+alone files 6, Wikidata alone 1 and the map alone 42. The source record holds the table, the
+three a name with "panorama" misfiled before that word was dropped, and the decks no witness names
+([`wikidata-skyscrapers.md`](../sources/global/wikidata-skyscrapers.md) § An open deck).
+
+A curator sets either type in the place's curation dialog, and the run keeps it, a claim on the
+membership's `type` as for any kind with types.
 
 **The world bars** are the frame's over the kind's own pool (ADR-0175, `classifyByWorldBars`, as
 for Towers). Measured on the development subset on 2026-12-16 with the branch's own gather, world

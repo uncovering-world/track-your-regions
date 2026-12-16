@@ -91,8 +91,8 @@ here?". They were kept or refused on the measurement, not decided beforehand (#1
   Sam's Town. Wikidata types most of them skyscrapers. None is
   on the kind's canon. One entry of the canon is lost with them: Marina Bay Sands, which Wikidata
   types a hotel, a casino hotel and a high-rise. What a traveller goes up there is the SkyPark, an
-  item of its own (Marina Bay Sands SkyPark, Q136099151). No deck is read yet: reading it, and
-  bringing Marina Bay Sands in by it, is #3075.
+  item of its own (Marina Bay Sands SkyPark, Q136099151). A deck lets no place in, so it stays
+  refused (§ An open deck).
 - **Hotels are kept.** The canon holds the Burj Al Arab, the Ryugyong Hotel and the Hotel Ukraina,
   so no hotel class is refused. After the casino refusal 57 admitted places carry a hotel class,
   17 of them on the world tier: the Burj Al Arab, the Plaza Hotel, the Ryugyong Hotel among them,
@@ -105,19 +105,88 @@ here?". They were kept or refused on the measurement, not decided beforehand (#1
 
 ## An open deck
 
-Wikidata cannot tell a skyscraper with an observation deck open to visitors: only ten carry one,
-through `has part` (P527) to an observation deck (Q177305) or a deck item `part of` (P361) the
-building. The candidates that could tell it, for a type of the kind of its own:
+A traveller reads a skyscraper two ways: a sight from the street, such as the Chrysler Building,
+or a building climbed for the view, such as the Empire State Building or the Shard. No class tells
+them apart, and Wikidata states a deck for few buildings. The kind therefore has a second type,
+`observation-deck` ("Skyscraper with an observation deck"), read for the admitted places once the
+tiers have decided (#3075). Any one of three witnesses files a place:
 
-- **The World Federation of Great Towers' members** (`www.great-towers.com/towers`, allowed in
-  `site-access.md`): 52 members on 2026-10-22, about 25 of them skyscraper decks, such as 360
-  Chicago, Top of the Rock, Sky100, Lotte World Tower and the Shard. A list of members, not a
-  survey: a deck that is no member is missed.
-- **OpenStreetMap**: a `tourism=viewpoint` node, or an `observation deck` tag, on or inside the
-  building's outline, read from the layer the catalogue already reads (ADR-0059).
-- **Wikidata's own statements**, the ten above, and the deck items `part of` a building.
+- **the World Federation of Great Towers lists it.** Its members are towers and buildings whose
+  deck is open to visitors. Its 20 members that are skyscrapers are kept in code by the
+  building's item, with the date they were read (2026-12-16). The record of that list is
+  [`great-towers.md`](great-towers.md);
+- **Wikidata states its deck.** The building has as a part (`P527`) an item of the
+  observation-deck tree (Q177305 and its subclasses), or such an item is part (`P361`) of the
+  building;
+- **OpenStreetMap maps one** within 60 m of the building's point, or of the object that carries
+  its item. That is an object tagged `viewpoint=yes`, a viewpoint with a name, or an object whose
+  name names a deck: observ…, sky deck, viewing deck or gallery, lookout, mirador, Aussicht,
+  смотров…, 展望, 觀景 or 观景, 전망. The layer is read only where its build kept
+  `tourism`.
 
-None is read yet; the deck as a type of the kind is a slice of its own.
+### What each witness finds (2026-12-16, the dev subset and the layer of 2026-12-14, read-only)
+
+Measured with the branch's own code over the 586 places the kind admitted. The admitted set is
+the one of the run before the type: 234 at the world bars and 352 by the surroundings tier,
+since a deck admits nothing. 66 places are filed with a deck, 43 of them on the world tier and
+23 on the surroundings tier:
+
+| Witness | Places it files | The only witness for |
+|---|---|---|
+| the federation's list | 18 | 6 |
+| Wikidata's statements | 9 | 1 |
+| OpenStreetMap | 59 | 42 |
+| any of them | 66 | |
+
+- **The list** finds the six no other witness finds: the Burj Khalifa, the Empire State
+  Building, the Petronas Towers, the Montparnasse Tower, the Torre Latinoamericana and
+  Bucharest's Sky Tower. OpenStreetMap tags these buildings `tourism=attraction` themselves and
+  maps no deck beside them, and Wikidata names none.
+- **Wikidata** states a deck for nine buildings: One World Trade Center, Rockefeller Center and
+  30 Rockefeller Plaza (Top of the Rock), Gran Torre Costanera, Abeno Harukas, Bunkyo Civic
+  Center, Willis Tower, the International Commerce Centre (sky100) and Place Ville Marie. Only
+  Place Ville Marie has no other witness.
+- **The map** finds the most: Edge, the View from the Shard, Sky Garden, Summit One Vanderbilt,
+  Tokyo City View, Horizon 22, Taipei 101's outdoor deck, a building part named
+  臺北101戶外觀景臺. 58 of the 59 stand beside the object carrying the building's item. The
+  building's own point adds Sapporo's JR Tower, whose JR Tower Observatory T38 is mapped where
+  no object carries the item.
+
+**What the map gets wrong.** "Panorama" is no word of a deck's name: with it, the map filed three
+places that have no deck open to visitors, and it found no deck the other words miss (the decks
+of Leipzig's City-Hochhaus, Berlin's Kollhoff Tower and Riga's Academy of Sciences are named
+viewpoints):
+
+| Place | What the map names |
+|---|---|
+| 1101 Brickell, Miami | Panorama Tower, a building of that name |
+| Unité d'Habitation of Berlin | Panorama Webcam Corbusierhaus, a webcam |
+| Centrum LIM, Warsaw | Panorama Sky Bar, a bar |
+
+The counts above are without it. Raffles City Chongqing is filed by a viewpoint named "Photospot drone show", and its deck is
+real. A curator who reads the arrivals sets the type back; the type is the curator's to correct,
+like any type of a kind.
+
+**What none of them finds.** Some of the canon's admitted skyscrapers have a deck open to
+visitors that no witness names: the Shanghai World Financial Center, the Jin Mao Tower, the
+Kingdom Centre's Sky Bridge and Buenos Aires' Palacio Barolo. The federation does not list them,
+Wikidata states no deck of theirs, and the map names none near them. A curator sets their type.
+
+**An unnamed viewpoint is no witness.** The layer maps one beside ten buildings with no named
+one: beside the Empire State Building and Wrocław's Sky Tower, which have decks, but also beside
+Kingkey 100, Torre Moeve, the Gate Tower Building and Forest, which have none known. None of the
+ten is filed by it; the Empire State Building is filed by the list.
+
+### Marina Bay Sands stays refused
+
+Marina Bay Sands, one of the casinos the kind refuses, has an unnamed viewpoint beside it, which is
+no witness. Its SkyPark (Q136099151) is an observation deck to Wikidata, but it names no building
+as what it is part of, and it stands 186 m from the hotel's point. A reach that wide catches the
+next tower's deck: SHIBUYA SKY stands 82 m from Shibuya Hikarie, and One World Observatory 131 m
+from 7 World Trade Center. A deck is a type and never an admission: it lets in no place the bars
+leave out and overrides no refusal. So Marina Bay Sands stays refused as a casino hotel, as the
+kind's casino policy says (§ Hotels, casinos and office blocks). A curator who lets it in sets its
+type.
 
 ## Calibration (2026-12-16, the dev subset, read-only)
 
@@ -134,6 +203,10 @@ never-built rule, in a throwaway container of the backend image connected as `pg
 | refused by name | 32 casinos, 3 under construction, 3 observation towers, 2 proposed, 1 television tower, 1 place of worship |
 | the canon (`calibration/skyscrapers.jsonl`), admitted | 54 of 61 |
 | the surveys' entries under the kind, admitted | 5 of 6 |
+
+Re-measured after the deck type, on the same subset (#3075), the canon stands as it did: 54 of
+its 61 entries are admitted, and 22 of the 54 are filed with a deck, among them every entry the
+canon names by its deck (Sky100, Edge, Top of the Rock, Summit, 360 Chicago, Sky Garden).
 
 The seven entries of the canon not admitted:
 
