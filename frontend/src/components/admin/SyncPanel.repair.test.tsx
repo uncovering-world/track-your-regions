@@ -178,6 +178,16 @@ describe('a picture repair found already in flight', () => {
 });
 
 describe('a search for component items', () => {
+  // Every source card polls its own status, so each source answers its own sequence: a shared
+  // queue would hand one source's answers to another card, whichever polled first.
+  const answerFor = (sourceId: number, answers: SyncStatus[]) => {
+    const queue = [...answers];
+    mockedStatus.mockImplementation(async (id: number) => {
+      if (id !== sourceId) return { running: false };
+      return queue.length > 1 ? queue.shift() : queue[0];
+    });
+  };
+
   beforeEach(() => {
     mockedSources.mockReset();
     mockedStatus.mockReset();
@@ -186,13 +196,14 @@ describe('a search for component items', () => {
   });
 
   it('is offered only where the server says it acts, named from the press, and ends in its own count', async () => {
-    mockedStatus
-      .mockResolvedValueOnce({ running: false })
-      .mockResolvedValueOnce({ running: true, kind: 'components', status: 'fetching', statusMessage: 'Looking near the points' })
-      .mockResolvedValue({
+    answerFor(UNESCO.id, [
+      { running: false },
+      { running: true, kind: 'components', status: 'fetching', statusMessage: 'Looking near the points' },
+      {
         running: false, kind: 'components', status: 'complete',
         statusMessage: '412 of 2519 components without an item have a candidate for a curator',
-      });
+      },
+    ]);
     mockedFind.mockResolvedValue({ started: true, message: '' });
 
     renderPanel();
@@ -210,9 +221,10 @@ describe('a search for component items', () => {
   });
 
   it('says a failed search failed, in its own words', async () => {
-    mockedStatus
-      .mockResolvedValueOnce({ running: true, kind: 'components', status: 'fetching', statusMessage: '' })
-      .mockResolvedValue({ running: false, kind: 'components', status: 'failed', statusMessage: 'Wikidata did not answer' });
+    answerFor(UNESCO.id, [
+      { running: true, kind: 'components', status: 'fetching', statusMessage: '' },
+      { running: false, kind: 'components', status: 'failed', statusMessage: 'Wikidata did not answer' },
+    ]);
 
     renderPanel();
     await screen.findByText('Finding component items...');
