@@ -74,7 +74,7 @@ What came in through a side class and is not a tower, counted among the 305:
   Meenakshi Temple. Places of worship offers them;
 - lighthouses: 4, and a bridge: 1. Each is a kind of its own (ADR-0131 decision 2);
 - statues: 3, such as the Statue of Liberty, which is a monument;
-- office skyscrapers with no observation deck, which wait for Skyscrapers (#1857);
+- office skyscrapers with no observation deck, which Skyscrapers holds since #1857;
 - guyed masts, such as the KVLY-TV mast;
 - gate towers and city gates, which go to City gates & walls (ADR-0131).
 

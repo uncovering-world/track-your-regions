@@ -35,8 +35,8 @@ reader; such a scale may serve an internal mechanism only.
 on one signal and a line is drawn across it. World Heritage is the UNESCO list itself — the
 list *is* the tier; art museums are the venues holding a work at 22 Wikipedia-language
 sitelinks or more (works-first, [ADR-0023](../decisions/0023-works-first-museum-selection.md));
-the six place kinds of the place pass — Public art, Monuments & memorials, Places of worship,
-Towers, Bridges & engineering marvels, Squares & streets — admit at three quantiles of each
+the seven place kinds of the place pass — Public art, Monuments & memorials, Places of worship,
+Towers, Bridges & engineering marvels, Squares & streets, Skyscrapers — admit at three quantiles of each
 kind's own pool, read from one register and moved only by a stated method
 ([ADR-0175](../decisions/0175-a-place-kind-admits-by-quantiles-of-its-own-pool.md), § 11). The
 tier that admitted a place is its membership's (`source_records.tier`, world or surroundings), and
@@ -50,7 +50,7 @@ rather than to the whole world
 ([ADR-0171](../decisions/0171-a-global-sources-regional-tier-measures-a-place-against-what-lies-within-50-km.md),
 ADR-0175 decision 3, [ADR-0181](../decisions/0181-the-surroundings-tier-measures-a-place-against-neighbours-of-its-own-density-within-150-km.md)). A church that is the best known of its valley and far under the world's
 line enters here. It is read from the global source, so it needs no source adopted per region,
-and it is on for the six place kinds of § 11 (§ 4 has its rule). ADR-0171 and ADR-0175 call it a
+and it is on for the place kinds of § 11 (§ 4 has its rule). ADR-0171 and ADR-0175 call it a
 global source's regional tier.
 
 **The regional tier** is what a region holds that a traveller standing there would visit,
@@ -233,7 +233,7 @@ OpenStreetMap's `tourism=museum` objects as the enumeration. For Wikidata the un
   editions test at 0.8 of the reference, since a pool that gains a class moves it with nothing changed
   about the place (ADR-0187), and the venue test at 0.8 of its share;
 - where fewer than 10 places carry the signal, the reference is the median of those that do;
-- the place pass reads it after the world tier has decided, for the six place kinds of § 11, from
+- the place pass reads it after the world tier has decided, for the place kinds of § 11, from
   the local subset (`places/surroundingsTier.ts`, `SURROUNDINGS_CUT` in `places/surroundingsCut.ts`;
   experiences.md § The surroundings tier from the gather, #2178); it is on since #2252, and a row it
   admits carries `source_records.tier = 'surroundings'` and arrives for a curator where the kind
@@ -808,15 +808,15 @@ Changes are logged here:
 
 Adopting any source (#628, #581, the public-art regional tier); the list of sources per unit
 (each kind's issue fills the register); thresholds per kind and the exact within-unit signal per
-source (#628's slices; for the six place kinds of Wikidata, § 11 and its register are where they
+source (#628's slices; for the place kinds of Wikidata, § 11 and its register are where they
 stand); the Pilgrimage badge (#808); which languages a region reads (#809); the curator screen for tier; any code for the register, which arrives with the first sync that
 reads it.
 
 ## 11. The place kinds' admission frame, and how a number of it moves
 
 Read this before moving any number the place kinds of the place pass admit by: Public art,
-Monuments & memorials, Places of worship, Towers, Bridges & engineering marvels, and Squares &
-streets ([ADR-0175](../decisions/0175-a-place-kind-admits-by-quantiles-of-its-own-pool.md)), and
+Monuments & memorials, Places of worship, Towers, Bridges & engineering marvels, Squares &
+streets, and Skyscrapers ([ADR-0175](../decisions/0175-a-place-kind-admits-by-quantiles-of-its-own-pool.md)), and
 Archaeology's sites
 ([ADR-0179](../decisions/0179-archaeologys-sites-admit-by-the-frame-and-its-surroundings-tier-asks-the-map-for-a-ruin.md)).
 The review that derived the frame is
@@ -908,7 +908,7 @@ the world and surroundings tiers are gated as each kind gates them.
 Archaeology reaches (ADR-0060). They are not fame lines.
 
 **The surroundings tier** is ADR-0171's cut with the parameters ADR-0175 decisions 2 and 3
-derived and the neighbourhood and shares ADR-0181 measured, on for the six kinds since #2252
+derived and the neighbourhood and shares ADR-0181 measured, on for the place kinds of this section since #2252
 (`SURROUNDINGS_CUT`, `places/surroundingsCut.ts`). A candidate the world bars left out is measured
 against its neighbours: the places of the live kinds within 150 km, museums included, whose
 density is within a factor of 4 of its own, a place's density being its distance to its

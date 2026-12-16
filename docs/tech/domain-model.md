@@ -101,11 +101,12 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
 
 - **Description**: What a traveller browses by — World Heritage Sites, Art Museums,
   Public art, Places of worship, Archaeology, Monuments & memorials, Towers, Bridges & engineering marvels,
-  Squares & streets — a sibling of the
+  Squares & streets, Skyscrapers — a sibling of the
   others, never a parent
   (ADR-0045 decision 1).
   Seeded under the ids of the sources that fill them, so every reader keyed on ids
-  needs nothing when #819 switches it. See [Experiences System](experiences.md) § Kinds
+  needs nothing when #819 switches it; Skyscrapers (10) is the first whose source's id is
+  not its own (13), since sources 10 to 12 fill no kind. See [Experiences System](experiences.md) § Kinds
   and sources.
 - **Attributes**:
   - `ID`: Unique identifier
