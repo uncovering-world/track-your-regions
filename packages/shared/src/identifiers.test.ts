@@ -22,3 +22,13 @@ describe('an OpenStreetMap object (ADR-0232 decision 2)', () => {
     expect(SOURCE_ID_SHAPES['osm-object']).toBe(IDENTIFIER_SHAPES.osm);
   });
 });
+
+describe("a World Heritage component's reference", () => {
+  it("is the List's, or the site's number with the code or item Wikidata gives a component the List does not list (#3078)", () => {
+    const shape = SOURCE_ID_SHAPES['whc-component'];
+    for (const ref of ['868-017', '985ter-001', '823-001B', '540-003a 1', '1567-FL08', '868-Q217452']) expect(shape.test(ref)).toBe(true);
+    for (const ref of ['1567-FL', '868-fl08', '868-', 'Q217452', 'FL08', '1567-FL 08', '868 017', '868-001-a', '1567-SO09-1', '868-ABCD1']) {
+      expect(shape.test(ref)).toBe(false);
+    }
+  });
+});

@@ -61,12 +61,17 @@ export type SourceIdScheme = (typeof SOURCE_ID_SCHEMES)[number];
  * inscription's suffix on the number (`985ter-001`), sometimes a letter on the
  * component (`1102rev-001a`, `823-001B`, `1142-01bis`) and once a sub-number
  * (`540-003a 1`); the one point of a site that gains a second component and is
- * parted carries the site's number alone (`775`). The schema's `source_id_fits_scheme()` states the same
- * shapes for the trigger that holds a record in a whole to them.
+ * parted carries the site's number alone (`775`). A component of a site the List
+ * gives none, read from Wikidata (#3078), carries the site's number and its
+ * inventory code (`1567-FL08`), or its item where it has no code (`868-Q217452`),
+ * which has a code's shape: so a part's number may carry up to three capitals
+ * before it.
+ * The schema's `source_id_fits_scheme()` states the same shapes for the trigger
+ * that holds a record in a whole to them.
  */
 export const SOURCE_ID_SHAPES: Record<SourceIdScheme, RegExp> = {
   'whc-site': /^\d+$/,
-  'whc-component': /^\d+[a-z]*(-\d+[A-Za-z]*( \d+)?)?$/,
+  'whc-component': /^\d+[a-z]*(-[A-Z]{0,3}\d+[A-Za-z]*( \d+)?)?$/,
   wikidata: /^Q[1-9]\d*$/,
   'wikidata-statement': /^Q[1-9]\d*\$[0-9A-Fa-f-]+$/,
   curator: /^curator-\d+-\d+$/,
