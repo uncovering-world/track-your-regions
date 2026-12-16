@@ -1,6 +1,7 @@
 /**
  * What the backend writes as it boots, and the timers that keep writing
- * (#2966): the closers of what a previous process left running, the
+ * (#2966): the closers of what a previous process left running, the mark
+ * that the review queue's kept admin keys are stale (ADR-0262), the
  * near-places pairing's drain, the admin promotion, the standing sweep and the
  * token cleanup. A read-only preview of a branch starts none of them
  * (`isReadOnlyPreview`): against the dev stack's database, a second process
@@ -49,6 +50,11 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   if (orphanedComputations > 0) {
     console.log(`🧹 Marked ${orphanedComputations} stale geometry computation(s) as failed`);
   }
+
+  // The review queue's kept admin keys follow the union this process serves,
+  // which a deploy may have changed without writing a table (ADR-0262).
+  const { markKeptKeysStale } = await import('./controllers/experience/reviewQueueKept.js');
+  await markKeptKeysStale();
 
   // Mark any orphaned import_runs as failed (e.g., from a previous server crash)
   const staleImportResult = await pool.query(

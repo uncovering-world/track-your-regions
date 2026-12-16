@@ -5,7 +5,7 @@
  * The list pages the open questions and draws a card for each; the map draws
  * every one at once, so a curator sees where they are before opening any. Both
  * read the same questions: the union of their keys, the curator's scope and the
- * chips are `scopedQuestionsSql` and `selectedSql` (`reviewQueueKeys.ts`), and
+ * chips are `scopedQuestions` and `selectedSql` (`reviewQueueKeys.ts`), and
  * the request's chips are parsed by `queueSelection` (`reviewQueueController.ts`).
  * What this read leaves out is the list's own: the order, the page, the facets.
  *
@@ -40,7 +40,7 @@ import { pinsShownSql } from '../../db/placePins.js';
 import type { reviewQueueMapNamesQuerySchema, reviewQueueMapQuerySchema } from '../../types/index.js';
 import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { queueSelection } from './reviewQueueController.js';
-import { scopedQuestionsSql, selectedSql, type QueueSelection } from './reviewQueueKeys.js';
+import { scopedQuestions, selectedSql, type QueueSelection } from './reviewQueueKeys.js';
 
 /**
  * Every place with an open question this curator may be asked under the
@@ -55,7 +55,7 @@ export async function queryQueueMap(
     params.push(value);
     return `$${params.length}`;
   };
-  const scoped = scopedQuestionsSql(isAdmin, selection, bind);
+  const scoped = await scopedQuestions(isAdmin, selection, bind);
 
   // Rounded in the statement, since the answer is about fifteen thousand points
   // and the sixth decimal is a tenth of a metre no marker can show.
@@ -104,7 +104,7 @@ export async function getReviewQueueMap(
  * The names of the asked places this curator has an open question about, under
  * their scope and nothing else (#2501).
  *
- * The map's own opening (`scopedQuestionsSql`), so every key carries the caller's
+ * The map's own opening (`scopedQuestions`), so every key carries the caller's
  * scope, with no chip: a short list names what the map drew under whatever chips,
  * and those draw a subset of the scope. The batches the caller set aside are in
  * it, since the map draws them when asked to (`aside=show`). An id outside the
@@ -122,7 +122,7 @@ export async function queryQueueMapNames(
     params.push(value);
     return `$${params.length}`;
   };
-  const scoped = scopedQuestionsSql(isAdmin, { showAside: true }, bind);
+  const scoped = await scopedQuestions(isAdmin, { showAside: true }, bind);
 
   const sql = `${scoped.sql}
 SELECT DISTINCT ON (k.id) k.id AS "placeId", k.name

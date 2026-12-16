@@ -82,6 +82,8 @@ import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { seriesQuestionsKeysSql } from './seriesQuestionPredicates.js';
 import { borderAsksKeysSql } from './borderAskPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
+import { KEPT_KEYS, freshAdminKeys } from './reviewQueueKept.js';
+import { isReadOnlyPreview } from '../../config/previewMode.js';
 
 /**
  * The class order: what a curator works down when they sort by question rather
@@ -123,7 +125,7 @@ export type { QueueKind, WaitingSub };
  * The filters that choose which open questions a curator is shown, however they
  * are shown: the list pages and orders them (`queryQueueKeys`), the map draws
  * every one of them (`reviewQueueMapController.ts`, #2477). One type and one
- * binding (`scopedQuestionsSql`), so both read the same questions under the
+ * binding (`scopedQuestions`), so both read the same questions under the
  * same chips.
  */
 export interface QueueSelection {
@@ -949,18 +951,13 @@ export function queueScopeSql(isAdmin: boolean, of: 'place' | 'm.source_id', pla
 }
 
 /**
- * The opening of every statement over the open questions: the union of their
- * keys (`keys`), searched, without the batches this curator set aside
- * (`scoped`), and the region subtree a region chip walks. What a reader of it
- * lists is `selectedSql` of the returned filters over `scoped k`.
- *
- * Binds, in this order, the curated-key maps the conflict branch reads and the
- * selection's values; `$1` must already be the curator's id, which the scope
- * and the set-aside read.
+ * The union of every open question's keys under a curator's scope: the
+ * statement the review queue's kept keys are built from for an admin
+ * (`reviewQueueKept.ts`), and what a curator of some sources or regions reads
+ * live, since that scope folds memberships inside it. Binds the curated-key
+ * maps the conflict branch reads; a curator's scope reads `$1`.
  */
-export function scopedQuestionsSql(
-  isAdmin: boolean, selection: QueueSelection, bind: (value: unknown) => string,
-): { sql: string; selected: SelectionBound } {
+function liveKeysSql(isAdmin: boolean, bind: (value: unknown) => string): string {
   // The same scope the card statements carry, correlated on each row's own
   // source rather than on a request filter: the union spans sources.
   const scopeFilter = queueScopeSql(isAdmin, 'place');
@@ -969,10 +966,7 @@ export function scopedQuestionsSql(
   const keyMap = bind(JSON.stringify(CURATED_KEY_BY_FIELD));
   const family = bind(JSON.stringify(CLAIM_KEY_BY_FAMILY));
   const claimKey = (field: string) => claimKeySql(field, keyMap, family);
-  const f = boundSelection(selection, bind);
-
-  const sql = `${CURATOR_SCOPED_REGIONS_CTE}
-, keys AS (${conflictKeysSql(scopeFilter, claimKey)}
+  return `${conflictKeysSql(scopeFilter, claimKey)}
     UNION ALL${sourcesKeysSql(membershipScopeFilter)}
     UNION ALL${waitingKeysSql(membershipScopeFilter)}
     UNION ALL${withdrawnKeysSql(scopeFilter)}
@@ -989,8 +983,43 @@ export function scopedQuestionsSql(
     UNION ALL${timeProposalsKeysSql(KIND_RANK['time-proposals'], membershipScopeFilter)}
     UNION ALL${handPlacementsKeysSql(KIND_RANK['hand-placements'], handPlacementScopeSql(isAdmin))}
     UNION ALL${seriesQuestionsKeysSql(KIND_RANK['series-questions'], membershipScopeFilter)}
-    UNION ALL${borderAsksKeysSql(KIND_RANK['border-asks'], membershipScopeFilter)}
-  )
+    UNION ALL${borderAsksKeysSql(KIND_RANK['border-asks'], membershipScopeFilter)}`;
+}
+
+/** The statement that selects every open question's keys as an admin sees them, with its values. */
+export function adminKeysSql(): { sql: string; params: unknown[] } {
+  const params: unknown[] = [];
+  const bind = (value: unknown): string => {
+    params.push(value);
+    return `$${params.length}`;
+  };
+  return { sql: `SELECT kind, rank, id, name, source_ids, run_id, asked_at, subs FROM (${liveKeysSql(true, bind)}) k`, params };
+}
+
+/**
+ * The opening of every statement over the open questions: the union of their
+ * keys (`keys`), searched, without the batches this curator set aside
+ * (`scoped`), and the region subtree a region chip walks. What a reader of it
+ * lists is `selectedSql` of the returned filters over `scoped k`. An admin's
+ * keys are the kept ones, built again first where a write marked them stale
+ * (ADR-0262); a curator's, and an admin's in a read-only preview, are the
+ * union under their scope.
+ *
+ * Binds, in this order, the curated-key maps a curator's union reads and the
+ * selection's values; `$1` must already be the curator's id, which the scope
+ * and the set-aside read.
+ */
+export async function scopedQuestions(
+  isAdmin: boolean, selection: QueueSelection, bind: (value: unknown) => string,
+): Promise<{ sql: string; selected: SelectionBound }> {
+  // A read-only preview cannot build the kept keys again, so an admin there reads the union live.
+  const kept = isAdmin && !isReadOnlyPreview();
+  if (kept) await freshAdminKeys(adminKeysSql);
+  const keys = kept ? `SELECT kind, rank, id, name, source_ids, run_id, asked_at, subs FROM ${KEPT_KEYS}` : liveKeysSql(isAdmin, bind);
+  const f = boundSelection(selection, bind);
+
+  const sql = `${CURATOR_SCOPED_REGIONS_CTE}
+, keys AS (${keys})
 , searched AS (
     SELECT k.kind, k.rank, k.id, k.name, k.source_ids, k.run_id, k.asked_at, k.subs
     FROM keys k
@@ -1015,7 +1044,7 @@ export async function queryQueueKeys(
     return `$${params.length}`;
   };
 
-  const scoped = scopedQuestionsSql(isAdmin, filters, bind);
+  const scoped = await scopedQuestions(isAdmin, filters, bind);
   const f = boundFilters(filters, scoped.selected, bind);
 
   const sql = `${scoped.sql}${regionRootsCte(USER_ID)}${f.anchorCte}
