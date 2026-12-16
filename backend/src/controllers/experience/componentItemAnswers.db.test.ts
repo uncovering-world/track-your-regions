@@ -35,6 +35,8 @@ const CURATOR = '00000000-0000-4000-8000-000000009850';
 const BOLOGA_FORT = 'Q98501';
 const BOLOGA_TOWER = 'Q98502';
 const BUCIUMI_FORT = 'Q98503';
+// A second item named like Bologa's fort, beside it: a rival for the component.
+const RIVAL_FORT = 'Q98504';
 const RESOLVED = 'Q98509';
 const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Castrul%20Bologa.jpg';
 const CREDIT = { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
@@ -337,6 +339,27 @@ describe("a site's candidate component items (#1272)", () => {
     expect(await openCandidates(SITE, 'all')).toEqual([
       key('bologa', BOLOGA_FORT), key('bologa', BOLOGA_TOWER), key('buciumi', BUCIUMI_FORT),
     ]);
+  });
+
+  it('leaves to the card two exact candidates that compete for one component, and takes the rest (#1944)', async () => {
+    await proposal(records.bologa, RIVAL_FORT, 'Castrul Bologa', 30, 1, true);
+    await pool.query('UPDATE experience_component_item_proposals SET exact = true WHERE id = $1', [proposals.buciumi]);
+
+    expect(await openCandidates(SITE, 'exact')).toEqual([key('buciumi', BUCIUMI_FORT)]);
+  });
+
+  it('leaves to the card an item offered exactly for two components (#1944)', async () => {
+    await proposal(records.buciumi, BOLOGA_FORT, 'Castrul Bologa', 40, 1, true);
+
+    expect(await openCandidates(SITE, 'exact')).toEqual([]);
+    expect(await openCandidates(SITE, 'all')).toContainEqual(key('buciumi', BOLOGA_FORT));
+  });
+
+  it('takes an exact candidate whose only rival a curator took back, and leaves the one taken back (#1336, #1944)', async () => {
+    const rival = await proposal(records.bologa, RIVAL_FORT, 'Castrul Bologa', 30, 1, true);
+    await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [rival]);
+
+    expect(await openCandidates(SITE, 'exact')).toEqual([key('bologa', BOLOGA_FORT)]);
   });
 
   it('leaves to the card an exact candidate whose item holds another part of the site (#1944)', async () => {
