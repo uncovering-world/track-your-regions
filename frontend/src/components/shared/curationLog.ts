@@ -817,9 +817,25 @@ function namesIn(value: unknown): string[] {
   return value.flatMap((place: { name?: unknown } | null) => (typeof place?.name === 'string' ? [place.name] : []));
 }
 
+/** The word a history row of the World Heritage list's answer to the series question carries (ADR-0260). */
+const WORLD_HERITAGE_LIST = 'world-heritage-list';
+
+/**
+ * What the World Heritage list's answer rests on (ADR-0260): "The World
+ * Heritage list: 19 of the 20 places Wikidata names as its parts are
+ * components of Mozu-Furuichi Kofun Group".
+ */
+function listBasisLine(value: unknown): string | null {
+  const basis = value as { components?: unknown; offered?: unknown; siteName?: unknown } | null | undefined;
+  if (typeof basis?.components !== 'number' || typeof basis.offered !== 'number' || typeof basis.siteName !== 'string') return null;
+  const are = basis.components === 1 ? 'is a component' : 'are components';
+  return `The World Heritage list: ${basis.components} of the ${basis.offered} places Wikidata names as its parts ${are} of ${basis.siteName}`;
+}
+
 /**
  * "A group of places: Catacombs of Domitilla, Catacombs of Priscilla"; "A group of places, no part yet"; "One place";
- * "The same place as Mortuary Temple of Ramesses III".
+ * "The same place as Mortuary Temple of Ramesses III". The World Heritage list's answer adds what it rests on
+ * (`listBasisLine`).
  */
 function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   if (d.answer === 'not_series') return 'One place';
@@ -829,7 +845,9 @@ function formatSeriesAnswered(d: Record<string, unknown>): string | null {
   }
   if (d.answer !== 'series') return null;
   const members = namesIn(d.members);
-  return members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+  const answer = members.length > 0 ? `A group of places: ${members.join(', ')}` : 'A group of places, no part yet';
+  const basis = d.catalogue === WORLD_HERITAGE_LIST ? listBasisLine(d.basis) : null;
+  return basis === null ? answer : `${answer}\n${basis}`;
 }
 
 /**
@@ -856,11 +874,13 @@ const SERIES_ANSWER_WORDS: Record<string, string> = { series: 'A group of places
 
 /**
  * "A group of places, taken back: 4 parts left it, asked again"; "One place, taken back: asked
- * again"; "One place, taken back" where a part or a pinned shape left standing answers it.
+ * again"; "One place, taken back" where a part or a pinned shape left standing answers it; "A group of
+ * places from the World Heritage list, taken back: 182 parts left it, asked again".
  */
 function formatSeriesTakenBack(d: Record<string, unknown>): string | null {
-  const answer = SERIES_ANSWER_WORDS[String(d.answer)];
-  if (answer === undefined) return null;
+  const words = SERIES_ANSWER_WORDS[String(d.answer)];
+  if (words === undefined) return null;
+  const answer = d.catalogue === WORLD_HERITAGE_LIST ? `${words} from the World Heritage list` : words;
   const left = namesIn(d.withdrawn).length;
   const noun = left === 1 ? 'part' : 'parts';
   const said = [left === 0 ? null : `${left} ${noun} left it`, d.askedAgain === true ? 'asked again' : null]
@@ -1131,8 +1151,9 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * item (ADR-0086), its own acceptance of component candidates of the
  * point's own name at the point (ADR-0141), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
- * (#2650), and a run that let in a place gone at a date its source gives
- * (ADR-0228).
+ * (#2650), a run that let in a place gone at a date its source gives
+ * (ADR-0228), and a group of places the World Heritage list answered
+ * (ADR-0260).
  */
 export function catalogueActor(entry: { action: string; details?: unknown }): string | null {
   if (catalogueMerge(entry)) return 'The catalogue — one Wikidata item';
@@ -1143,5 +1164,8 @@ export function catalogueActor(entry: { action: string; details?: unknown }): st
     return 'The catalogue — the same name at the point';
   }
   if (entry.action === 'merge_proposal_answered' && details?.catalogue === 'wikidata') return 'The catalogue — Wikidata';
+  if (entry.action === 'series_question_answered' && details?.catalogue === WORLD_HERITAGE_LIST) {
+    return 'The catalogue, from the World Heritage list';
+  }
   return null;
 }
