@@ -269,6 +269,16 @@ export function membershipOfferedSql(alias = 'm'): string {
 }
 
 /**
+ * The membership stands today in its kind (ADR-0217 decision 5): its place is
+ * not gone, and its kind's own standing has not ended. What a question about a
+ * place a visitor finds is asked of (#3085): the Stalin Monument, demolished in
+ * 1962, is answered by its end. `alias` is the membership alias.
+ */
+export function membershipStandsTodaySql(alias = 'm'): string {
+  return `${alias}.stands_today`;
+}
+
+/**
  * The membership is in a kind and the kind accepts it, whether or not a
  * curator has passed its arrival yet: what a reader is offered once it is
  * passed, and what a curator judges until then. The records the

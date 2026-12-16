@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { WaitBudget } from '../sourceRetry.js';
-import { articleLead, articleLeads, LEAD_CHARS, LEADS_AT_ONCE, VISIT_READINGS, visitQuestion } from './visitReading.js';
+import { articleLead, articleLeads, LEAD_CHARS, LEADS_AT_ONCE, VISIT_QUESTION_KEY, VISIT_READINGS, visitQuestion } from './visitReading.js';
 
 const LUPANAR = {
   name: 'Lupanar', countries: ['Italy'], kinds: ['Archaeology'],
-  map: 'historic=archaeological_site', article: 'https://en.wikipedia.org/wiki/Lupanar_(Pompeii)',
+  map: 'historic=archaeological_site', article: 'https://en.wikipedia.org/wiki/Lupanar_(Pompeii)', question: 'q',
 };
 
 const answering = (body: unknown) => vi.fn(async () => new Response(JSON.stringify(body), {
@@ -12,7 +12,7 @@ const answering = (body: unknown) => vi.fn(async () => new Response(JSON.stringi
 })) as unknown as typeof fetch;
 
 describe("Jev's reading of what a visitor finds (#1768)", () => {
-  it('asks over the six readings, with the lead and the tag where there are any', () => {
+  it('asks over the seven readings, with the lead and the tag where there are any, and never sends the question key', () => {
     const question = visitQuestion(LUPANAR, 'The Lupanar is a ruined building in Pompeii.');
 
     expect(Object.keys(question.criteria)).toEqual([...VISIT_READINGS]);
@@ -23,6 +23,17 @@ describe("Jev's reading of what a visitor finds (#1768)", () => {
     expect(visitQuestion({ ...LUPANAR, map: null }, null).state).toEqual({
       name: 'Lupanar', countries: ['Italy'], kinds: ['Archaeology'],
     });
+  });
+
+  it('tells a place that stood and was taken down from one that was never a sight (#3085)', () => {
+    const { criteria } = visitQuestion(LUPANAR, null);
+
+    expect(criteria.gone).toMatch(/demolished, destroyed, removed/);
+    expect(criteria.nothing).toMatch(/never a sight/);
+    expect(criteria.nothing).toMatch(/that is gone/);
+    expect(criteria.object).toMatch(/that is gone/);
+    // The fingerprint a stored reading is compared by: the question's, stable within a build.
+    expect(VISIT_QUESTION_KEY).toMatch(/^[0-9a-f]{16}$/);
   });
 
   it("reads the lead of the place's English article, cut to the measured length", async () => {

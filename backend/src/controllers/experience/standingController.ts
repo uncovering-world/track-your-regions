@@ -10,6 +10,7 @@
  * place is gone is derived from those periods (`experiences.gone`), never set.
  */
 
+import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ExperienceStandingResult } from '../../api/responses/curation.js';
 import type { PlaceStanding } from '../../api/responses/periods.js';
@@ -20,7 +21,7 @@ import { loggedRegion } from '../../middleware/auth.js';
 import { standingReasons, type idParamSchema, type placeStandingBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
-import { lockExperience } from '../../db/experienceWriter.js';
+import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { heldPeriodsOf, refuseAskedStanding, setPlaceStanding, type PeriodEnd } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -83,53 +84,74 @@ export async function answerStandingUnderLock(
 
     const locked = await lockExperience<{ gone: boolean }>(client, experienceId, 'gone');
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
-    const before = locked.row.gone;
-    // A card drawn before another curator answered reads as a deliberate
-    // correction from the request alone, so the request says what it saw.
-    if (before !== verdict.expected.gone) {
-      return await refuse({ status: 409, error: 'Someone else answered this first. Reload to see where it stands', gone: before });
-    }
-    const end: PeriodEnd = { until: sourcedDay(verdict.until), ending: verdict.ending ?? null };
-    // A gone place's end changes to whatever the curator tells, a day not
-    // known among them: a museum's end read off its building's demolition
-    // is taken back to none (`closedStanding`).
-    const last = before && verdict.answer === 'gone' ? (await heldPeriodsOf(client, experienceId))[PLACE_STOOD]?.periods.at(-1) : undefined;
-    const moves = verdict.answer === 'stands'
-      ? before
-      : !before || !last || !samePlaceDate(last.until, end.until) || last.ending !== end.ending;
-    if (!moves) {
-      return await refuse({ status: 409, error: 'Already answered: nothing here differs from what is recorded', gone: before });
-    }
-    if (!standingReasons(verdict.answer, before).includes(verdict.reasonCode)) {
-      return await refuse({ status: 400, error: 'Choose a reason this answer offers' });
-    }
-
-    const fault = await setPlaceStanding(client, locked.lock, verdict.answer === 'gone' ? { gone: true, end } : { gone: false }, userId);
-    if (fault) {
-      const error = 'stranded' in fault ? fault.stranded : "That day does not fit the place's dates. Choose a day after it began, or none";
-      return await refuse({ status: 400, error });
-    }
-    await refuseAskedStanding(client, locked.lock, userId);
-    const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);
-    await logCurationAct(client, {
-      experienceId, curatorId: userId, regionId: logRegionId,
-      action: verdict.answer === 'gone' ? 'marked_lost' : 'state_restored',
-      reasonCode: verdict.reasonCode,
-      details: {
-        gone: { old: before, new: gone },
-        until: end.until && { year: end.until.year, month: end.until.month, day: end.until.day },
-        ending: end.ending,
-        note: verdict.note ?? null,
-      },
-    });
+    const answered = await answerStandingWithin(client, locked.lock, locked.row.gone, userId, logRegionId, verdict);
+    if ('refusal' in answered) return await refuse(answered.refusal);
     await client.query('COMMIT');
-    return { result: { experienceId, gone } };
+    return { result: { experienceId, gone: answered.gone } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
   } finally {
     client.release(unusable);
   }
+}
+
+/**
+ * The answer's writes, in a transaction that already holds the place's lock,
+ * the place's `gone` as the lock read it: what the standing card and a
+ * question that asks whether a place is gone (`visitQuestionController.ts`,
+ * #3085) both write, so a curator's *gone* is one act wherever it is given.
+ * A refusal writes nothing, and the caller rolls back.
+ */
+export async function answerStandingWithin(
+  client: PoolClient,
+  lock: LockedExperience,
+  before: boolean,
+  userId: number,
+  logRegionId: number | null,
+  verdict: StandingVerdict,
+): Promise<{ gone: boolean } | { refusal: AnswerRefusal }> {
+  const refuse = (refusal: AnswerRefusal) => ({ refusal });
+  const experienceId = lock.id;
+  // A card drawn before another curator answered reads as a deliberate
+  // correction from the request alone, so the request says what it saw.
+  if (before !== verdict.expected.gone) {
+    return refuse({ status: 409, error: 'Someone else answered this first. Reload to see where it stands', gone: before });
+  }
+  const end: PeriodEnd = { until: sourcedDay(verdict.until), ending: verdict.ending ?? null };
+  // A gone place's end changes to whatever the curator tells, a day not
+  // known among them: a museum's end read off its building's demolition
+  // is taken back to none (`closedStanding`).
+  const last = before && verdict.answer === 'gone' ? (await heldPeriodsOf(client, experienceId))[PLACE_STOOD]?.periods.at(-1) : undefined;
+  const moves = verdict.answer === 'stands'
+    ? before
+    : !before || !last || !samePlaceDate(last.until, end.until) || last.ending !== end.ending;
+  if (!moves) {
+    return refuse({ status: 409, error: 'Already answered: nothing here differs from what is recorded', gone: before });
+  }
+  if (!standingReasons(verdict.answer, before).includes(verdict.reasonCode)) {
+    return refuse({ status: 400, error: 'Choose a reason this answer offers' });
+  }
+
+  const fault = await setPlaceStanding(client, lock, verdict.answer === 'gone' ? { gone: true, end } : { gone: false }, userId);
+  if (fault) {
+    const error = 'stranded' in fault ? fault.stranded : "That day does not fit the place's dates. Choose a day after it began, or none";
+    return refuse({ status: 400, error });
+  }
+  await refuseAskedStanding(client, lock, userId);
+  const { rows: [{ gone }] } = await client.query<{ gone: boolean }>('SELECT gone FROM experiences WHERE id = $1', [experienceId]);
+  await logCurationAct(client, {
+    experienceId, curatorId: userId, regionId: logRegionId,
+    action: verdict.answer === 'gone' ? 'marked_lost' : 'state_restored',
+    reasonCode: verdict.reasonCode,
+    details: {
+      gone: { old: before, new: gone },
+      until: end.until && { year: end.until.year, month: end.until.month, day: end.until.day },
+      ending: end.ending,
+      note: verdict.note ?? null,
+    },
+  });
+  return { gone };
 }
 
 /**

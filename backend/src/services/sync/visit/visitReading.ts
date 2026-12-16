@@ -4,7 +4,7 @@
  * part of a larger place, an object kept elsewhere or a culture from a place
  * one goes to. ADR-0087 keeps it a suggestion a curator applies.
  *
- * One `choice` over six readings, asked with the place's name, countries and
+ * One `choice` over seven readings, asked with the place's name, countries and
  * kinds, the map's tag and the lead of its English Wikipedia article. The
  * lead is what Jev reads a place by: over the 150 places judged by a person
  * for #1718 and dry run 178 (2026-10-21, #1768), Jev asked as this module
@@ -15,7 +15,20 @@
  * place or a city's predecessor as nothing, not a place or an object at
  * confidence 0.7 or more, against 3 of the 112 worth a visit, all three of
  * them groups of sites or a route.
+ *
+ * A place that stood and was taken down is read apart from one that never
+ * offered a sight (#3085): the first is gone, and is asked for its end (ADR-0217
+ * decision 5, ADR-0228: no rule refuses a place for having gone); the second
+ * is what a refusal is suggested for. Re-asked on 2026-12-16 over the 176
+ * places Public art's run read and the 169 places of every open question on
+ * the development database, the seven-way question reads the Statue of
+ * Francisco Franco in Melilla, the Nathan Bedford Forrest Statue and the
+ * Column of Justinian as gone, where the six-way one read all three as
+ * nothing to see, and still reads the Rondanini Pietà as an object and the
+ * Freedom Tunnel as nothing to see.
  */
+
+import { createHash } from 'node:crypto';
 
 import {
   askWikipediaOnce, askedTitles, enwikiTitleOf, pagesOf, type CategoryOptions, type CategoryPage,
@@ -25,7 +38,7 @@ import { userAgent } from '../../../config/userAgent.js';
 import type { JevChoiceQuestion } from '../../jev/jevClient.js';
 
 /** What Jev can read a place as, in the options it is given. */
-export const VISIT_READINGS = ['visit', 'part', 'object', 'nothing', 'not-a-place', 'other-kind'] as const;
+export const VISIT_READINGS = ['visit', 'part', 'object', 'gone', 'nothing', 'not-a-place', 'other-kind'] as const;
 export type VisitReading = (typeof VISIT_READINGS)[number];
 
 /** Each reading, in the words Jev reads. */
@@ -35,9 +48,14 @@ const CRITERIA: Record<VisitReading, string> = {
   part: 'A part of a larger place a visitor goes to as a whole, and sees only by going there: one building inside '
     + 'Pompeii, a gate of the Acropolis, a tomb under a basilica, a temple inside a forum, a carving on a temple wall, '
     + 'a hill or layer of a site with its own name.',
-  object: 'An object kept in a museum or a church rather than a place: a statue, a stele, an inscription, a relic.',
-  nothing: 'Little or nothing is visible today: buried, built over, under water, demolished, removed, closed or off '
-    + 'limits, or only foundations nobody would go to see.',
+  object: 'An object, not a place, kept in a museum or a church where a visitor sees it: a statue, a stele, an '
+    + 'inscription, a relic. Not a work that stood in the open and was taken down: that is gone.',
+  gone: 'It stood there where visitors could see it, until it was demolished, destroyed, removed, toppled or taken '
+    + 'away, and is not there today. A statue taken down, a building pulled down, a monument blown up, an '
+    + 'installation dismantled, an ancient wonder that fell.',
+  nothing: 'Little or nothing for a visitor to see there, and it was never a sight. Buried or underground, built '
+    + 'over, under water, closed or off limits, a tunnel seen only from inside, or foundations nobody would go to '
+    + 'see. Not a thing that stood in view and was later taken away or destroyed: that is gone.',
   'not-a-place': "Not one place: a culture, a kingdom, a period, an institution, a city's ancient name under a living "
     + 'city, or a group of many sites.',
   'other-kind': 'A place a visitor does go to, but not for what the kinds listed offer: a temple still in worship '
@@ -47,6 +65,14 @@ const CRITERIA: Record<VisitReading, string> = {
 const INSTRUCTIONS = 'A travel catalogue offers `name` as a place to visit in the kinds listed. Decide what it is for '
   + "a visitor today. Use what you know of it and the article's lead; the OpenStreetMap tag says how mappers drew it "
   + 'and may be missing or loose.';
+
+/**
+ * The question's fingerprint: what a stored reading answered beside the place
+ * itself (`askedSql`). A reading of another question, its readings or their
+ * words otherwise, is not taken as this one's answer, by the run or the card.
+ */
+export const VISIT_QUESTION_KEY = createHash('sha256')
+  .update(JSON.stringify({ INSTRUCTIONS, CRITERIA })).digest('hex').slice(0, 16);
 
 /** How much of a lead Jev is sent: the measurement's cut, enough for what a place is and what is left of it. */
 export const LEAD_CHARS = 1500;
@@ -60,9 +86,11 @@ export interface VisitAsked {
   map: string | null;
   /** The place's Wikipedia article, or null. */
   article: string | null;
+  /** The question asked (`VISIT_QUESTION_KEY`), which is not sent to Jev. */
+  question: string;
 }
 
-/** The question for one place: the place as data, its lead where one was read, and the six readings. */
+/** The question for one place: the place as data, its lead where one was read, and the seven readings. */
 export function visitQuestion(place: VisitAsked, lead: string | null): JevChoiceQuestion {
   return {
     state: {

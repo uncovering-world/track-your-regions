@@ -20,7 +20,7 @@
  * | component-items | confirm the exact candidates: the same name at the same spot, save one taken back, holding another part of the site, placed in another site by Wikidata, or competing with another for its component or its item (`openCandidates`) | turn down every open candidate | — |
  * | merge-proposals | make the exact pairs one place: the same name within fifty metres | keep every open near pair two places | — |
  * | pin-question | refused: a pin is a person's answer, answered on its card | refused, the same | — |
- * | visit-question | refused: a refusal pins the place out of its kind, answered on its card | keep it in the kind | — |
+ * | visit-question | refused: a refusal pins the place out of its kind, answered on its card | keep it in the kind; refused on a question whether the place is gone, whose day is given on its card | — |
  * | approximate-points | refused: where a component stands is read off its card's map | refused, the same | — |
  * | approximate-unhinted | refused, as approximate-points | refused, the same | — |
  * | find-sites | refused: where a find comes from is read one find at a time | refused, the same | — |
@@ -382,7 +382,9 @@ async function answerMergeProposals(who: Answerer, answer: Answer): Promise<Outc
  * is the card's alone: the kind's rule admits the place, so a refusal holds
  * only by pinning `admission`, and a batch answer pins nothing (ADR-0067
  * decision 2). A row names the membership its question is about, one per kind
- * the card asks about.
+ * the card asks about. A question whether the place is gone (#3085) is not
+ * kept by a batch: its answer is a day or that it still stands, given on its
+ * card, so the answer refuses it.
  */
 async function answerVisitQuestion(who: Answerer, answer: Answer): Promise<Outcome> {
   const { experienceId, userId, logRegionId, membershipId } = who;

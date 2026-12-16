@@ -8,6 +8,12 @@ describe("the run's closing line on places with nothing to see (#1770)", () => {
     expect(visitQuestionsSentence({ read: 1011, short: 247, asked: 34 }, true)).toContain('34 would be asked of a curator');
   });
 
+  it('says how many of them it asked when they went (#3085)', () => {
+    expect(visitQuestionsSentence({ read: 176, short: 30, asked: 12, gone: 7 }))
+      .toBe('; places with nothing to see: 12 asked of a curator, 7 of them about when they went, '
+        + 'of 30 that fewer than two witnesses vouch for among 176 read');
+  });
+
   it('says when a Cancel stopped the asking', () => {
     expect(visitQuestionsSentence({ read: 1011, short: 247, asked: 12, stopped: true })).toMatch(/12 asked .*, stopped by Cancel$/);
   });

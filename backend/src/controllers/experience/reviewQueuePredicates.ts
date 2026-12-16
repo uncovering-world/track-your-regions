@@ -21,9 +21,10 @@ import { hasChangeFieldSql } from '../../db/changeFields.js';
 import { roughRecordOpenSql } from '../../services/sync/pointHints.js';
 import {
   MEMBERSHIPS, admissionAnsweredSql, admissionPinnedSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql,
-  placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
+  membershipStandsTodaySql, placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
+import { ASKS_THE_END, answeredStandsSql } from '../../services/sync/visit/visitSuggestions.js';
 import { openViewFieldsSql } from '../../db/sourceViews.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
 import {
@@ -462,11 +463,18 @@ export function pinQuestionOpenSql(m = 'm'): string {
  * `m` of the place `e`. Open while nobody has answered it and while the kind
  * still offers the place as the run asked it: a place since refused, pinned by
  * a curator, delisted or gone from every source asks nothing, since its
- * admission was answered another way. The keys phase, the hydration
+ * admission was answered another way, and neither does one that no longer
+ * stands in its kind (#3085): its end is the answer, by a curator's *gone* to
+ * the question or another way. A gone question is closed too once a
+ * curator said the place still stands on another kind's question of the same
+ * reading (`answeredStandsSql`): a kind whose run asked before that answer
+ * would otherwise ask it again. The keys phase, the hydration
  * (`reviewQueueVisitQuestions.ts`) and the answer (`visitQuestionController.ts`)
  * read it alike.
  */
 export function visitQuestionOpenSql(q = 'q', m = 'm', e = 'e'): string {
   return `${q}.answer IS NULL AND ${q}.membership_id = ${m}.id
-    AND ${membershipOfferedSql(m)} AND NOT ${admissionPinnedSql(m)} AND ${e}.missing_since IS NULL`;
+    AND ${membershipOfferedSql(m)} AND NOT ${admissionPinnedSql(m)} AND ${membershipStandsTodaySql(m)}
+    AND ${e}.missing_since IS NULL
+    AND NOT (${q}.reading = '${ASKS_THE_END}' AND ${answeredStandsSql(e)})`;
 }

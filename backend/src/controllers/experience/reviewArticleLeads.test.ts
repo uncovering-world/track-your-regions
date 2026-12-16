@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
-vi.mock('../../services/sync/visit/visitReading.js', () => ({ articleLeads: vi.fn(), LEAD_CHARS: 1500 }));
+vi.mock('../../services/sync/visit/visitReading.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../services/sync/visit/visitReading.js')>(), articleLeads: vi.fn(), LEAD_CHARS: 1500,
+}));
 
 import { pool } from '../../db/index.js';
 import { articleLeads, LEAD_CHARS } from '../../services/sync/visit/visitReading.js';

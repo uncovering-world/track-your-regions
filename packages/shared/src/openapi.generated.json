@@ -54226,6 +54226,7 @@
           "reading": {
             "type": "string",
             "enum": [
+              "gone",
               "nothing",
               "not-a-place",
               "object"
@@ -54259,13 +54260,89 @@
             "type": "string",
             "enum": [
               "keep",
-              "refuse"
+              "refuse",
+              "gone",
+              "stands"
             ]
           },
           "membershipId": {
             "type": "integer",
             "exclusiveMinimum": 0,
             "maximum": 2147483647
+          },
+          "until": {
+            "description": "With gone: the day it ended, a year before the common era negative; null or absent where it is not known.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ending": {
+            "description": "With gone: how it ended; null or absent where it is not known.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "destroyed",
+                  "demolished",
+                  "removed",
+                  "collapsed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasonCode": {
+            "description": "With gone, a gone answer's reasons; with stands, a standing one's; absent with keep and refuse.",
+            "type": "string",
+            "enum": [
+              "missing-from-rule",
+              "other",
+              "never-gone",
+              "rebuilt"
+            ]
           },
           "note": {
             "type": "string",
@@ -54294,7 +54371,9 @@
             "type": "string",
             "enum": [
               "kept",
-              "refused"
+              "refused",
+              "gone",
+              "stands"
             ]
           },
           "admission": {
@@ -54333,6 +54412,7 @@
                       "visit",
                       "part",
                       "object",
+                      "gone",
                       "nothing",
                       "not-a-place",
                       "other-kind"

@@ -771,17 +771,6 @@ export const identifierVerdictBodySchema = z.object({
 });
 
 /**
- * A curator's answer to a run's question about an offered place with nothing
- * to see (#1770): `refuse` takes the place out of the kind, as the card
- * suggests; `keep` leaves it, and the question is never raised again.
- */
-export const visitQuestionAnswerBodySchema = z.object({
-  decision: z.enum(['keep', 'refuse']),
-  membershipId: bodyRowIdSchema,
-  note: z.string().max(1000).optional(),
-});
-
-/**
  * A place put into a kind no run offers it in, from its card (#2035): the
  * kind, its type, why, the curator's words, and the region they have open.
  */
