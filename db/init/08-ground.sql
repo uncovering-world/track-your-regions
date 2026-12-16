@@ -247,8 +247,8 @@ $$;
 -- or a curator claims does not make it one: the Town Hall and Roland on the Marketplace of Bremen,
 -- which holds the Roland as a part, is still the marketplace (#2125). Its components are its own
 -- parts by its own list's lines, never a component of another site at the foot of a part it claims,
--- which listedWholeSql (backend/src/db/visits.ts) reads at any depth for the count of a whole above
--- a serial site (Fujisan's Oshino Hakkai and its ponds): the list inscribed the Old Town of
+-- which whole_counted_expected() (09-placement.sql) walks from any site in a whole's line for its count,
+-- as Oshino Hakkai inside Fujisan counts Fujisan's ponds: the list inscribed the Old Town of
 -- Regensburg with Stadtamhof as one property, and a part claimed in it that is the Danube Limes'
 -- legionary fortress there does not make the old town that fortress. So is a work cast more than once, a
 -- whole of its casts (parts of the reason copy, ADR-0232 decision 4), however few and however near:
@@ -641,6 +641,33 @@ CREATE TRIGGER trg_place_identifiers_place_change
     WHEN ((OLD.merged_into_id IS NULL) IS DISTINCT FROM (NEW.merged_into_id IS NULL)
           OR (OLD.shape = 'none') IS DISTINCT FROM (NEW.shape = 'none'))
     EXECUTE FUNCTION place_identifiers_follow_place();
+
+-- Class (b): a whole's count follows the shape of a part it walks through (whole_counted_expected(),
+-- db/init/09-placement.sql, ADR-0259 decision 5): a component holding components of its own that
+-- turns none is walked through to them, and one that takes a shape of its own counts as one, held by a
+-- listed whole as its component or by a cast group as a cast (a copy). Its
+-- shape settles after its parts change (trg_place_shape_part_*), which is after their leaves were
+-- written (trg_place_leaves_part_*, 01-schema.sql), so the count is rewritten here once the shape
+-- has moved (refresh_whole_leaves()). Only for such a part: no other place's shape moves a count,
+-- so a run writing a thousand coordinates pays the WHEN and no call. Beside the standing's trigger
+-- (trg_place_leaves_standing, 05-time.sql), here since the shape column is this file's. No column
+-- list, as for the identifier registry's above.
+CREATE OR REPLACE FUNCTION whole_leaves_follow_shape() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM experience_parts up WHERE up.part_id = NEW.id AND up.reason IN ('component', 'copy'))
+     AND EXISTS (SELECT 1 FROM experience_parts down WHERE down.whole_id = NEW.id AND down.reason = 'component') THEN
+    PERFORM refresh_whole_leaves(ARRAY[NEW.id]);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_place_leaves_shape ON experiences;
+CREATE TRIGGER trg_place_leaves_shape
+    AFTER UPDATE ON experiences
+    FOR EACH ROW WHEN ((OLD.shape = 'none') IS DISTINCT FROM (NEW.shape = 'none'))
+    EXECUTE FUNCTION whole_leaves_follow_shape();
 
 -- Class (b): a place's shape follows its kind records (ADR-0218 decision 3): a square's record makes
 -- Palace Square an area, a World Heritage record makes a place with parts none. Asked of the place

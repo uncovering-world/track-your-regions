@@ -617,6 +617,105 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION whole_leaves_expected(integer[]) IS 'The whole_leaves rows these wholes are expected to hold; NULL names every whole (ADR-0206): what refresh_whole_leaves() writes and the catalogue check whole-leaves-out-of-step compares.';
 
+-- Class (c): the rows the wholes `wholes` are expected to hold in whole_counted_places (ADR-0259
+-- decision 5); NULL names every whole. Read off their whole_leaves rows, so called once those are
+-- written. The places a whole counts are the target model's whole_leaves: a walk down from a site
+-- over the parts its list names (a component, reason component) and, from a cast group itself, its
+-- casts (copy), that goes through a part of shape none holding components of its own and stops at
+-- any other, which counts as one (ADR-0218 decision 2): the Frontiers of the Roman Empire through a
+-- serial part to its stretches, the Old City of Dubrovnik at its old town however far apart the
+-- churches Wikidata statements put inside it stand, Pompei at Herculaneum and at the theatre
+-- statements put inside Herculaneum, both on its list. A part a Wikidata statement or a curator
+-- claims is never walked (ADR-0246 decision 3). The sites walked are those in the whole's line: the
+-- whole itself, a whole above it and a place below it, so Hadrian's Wall, a part of the Frontiers by
+-- a statement, counts the Frontiers' stretches a curator made its parts, and a whole that holds a
+-- serial site counts the site's places; a place counted from a site above is one below the whole. A
+-- site below the whole that another site's walk reaches is that walk's: a serial part passed through
+-- adds nothing of its own, and a listed place with a shape of its own that holds a list of its own is
+-- one place of the whole, as it is of the site whose list names it. A
+-- component of a site outside the line counts nothing: the Old Town of Regensburg holding the Danube
+-- Limes' fortress there reads no "1 of 1". Each counted place comes with the whole's leaves that
+-- stand for it: itself where it is a leaf, else its own leaves among the whole's, so a component a
+-- curator made a group of three chapels counts once, and a chapel under two components stands for
+-- both. Same path guard and depth as place_ancestors(); the shape is read by a probe per row.
+CREATE OR REPLACE FUNCTION whole_counted_expected(wholes integer[])
+RETURNS TABLE (whole_id integer, place_id integer, leaf_id integer)
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE counting AS (
+    SELECT DISTINCT wl.whole_id FROM whole_leaves wl WHERE wholes IS NULL OR wl.whole_id = ANY(wholes)),
+  below (whole_id, place_id, path) AS (
+    SELECT counting.whole_id, prt.part_id, ARRAY[counting.whole_id, prt.part_id]
+      FROM counting JOIN experience_parts prt ON prt.whole_id = counting.whole_id
+    UNION ALL
+    SELECT below.whole_id, prt.part_id, below.path || prt.part_id
+      FROM below JOIN experience_parts prt ON prt.whole_id = below.place_id
+     WHERE NOT prt.part_id = ANY(below.path) AND cardinality(below.path) <= 8),
+  line (whole_id, site_id, side) AS (
+    SELECT counting.whole_id, counting.whole_id, 'self' FROM counting
+    UNION
+    SELECT counting.whole_id, up.place_id, 'above'
+      FROM counting CROSS JOIN LATERAL place_ancestors(ARRAY[counting.whole_id]) AS up(place_id)
+    UNION
+    SELECT below.whole_id, below.place_id, 'below' FROM below),
+  walk (whole_id, site_id, side, place_id, path) AS (
+    SELECT line.whole_id, line.site_id, line.side, prt.part_id, ARRAY[line.site_id, prt.part_id]
+      FROM line JOIN experience_parts prt ON prt.whole_id = line.site_id
+     WHERE prt.reason = 'component' OR (prt.reason = 'copy' AND line.side = 'self')
+    UNION ALL
+    SELECT walk.whole_id, walk.site_id, walk.side, prt.part_id, walk.path || prt.part_id
+      FROM walk JOIN experience_parts prt ON prt.whole_id = walk.place_id AND prt.reason = 'component'
+     WHERE (SELECT through.shape FROM experiences through WHERE through.id = walk.place_id) = 'none'
+       AND NOT prt.part_id = ANY(walk.path) AND cardinality(walk.path) <= 8),
+  counted AS (
+    SELECT DISTINCT walk.whole_id, walk.place_id FROM walk
+     WHERE walk.place_id <> walk.whole_id
+       AND ((SELECT stop.shape FROM experiences stop WHERE stop.id = walk.place_id) <> 'none'
+            OR (SELECT true FROM experience_parts further
+                 WHERE further.whole_id = walk.place_id AND further.reason = 'component' LIMIT 1) IS NULL)
+       AND CASE walk.side
+             WHEN 'above' THEN (walk.whole_id, walk.place_id) IN (SELECT below.whole_id, below.place_id FROM below)
+             WHEN 'below' THEN (walk.whole_id, walk.site_id) NOT IN (SELECT reached.whole_id, reached.place_id FROM walk reached)
+             ELSE true END)
+  SELECT counted.whole_id, counted.place_id, wl.leaf_id
+    FROM counted JOIN whole_leaves wl ON wl.whole_id = counted.whole_id AND wl.leaf_id = counted.place_id
+  UNION
+  SELECT counted.whole_id, counted.place_id, wl.leaf_id
+    FROM counted JOIN whole_leaves own ON own.whole_id = counted.place_id
+    JOIN whole_leaves wl ON wl.whole_id = counted.whole_id AND wl.leaf_id = own.leaf_id
+$$;
+COMMENT ON FUNCTION whole_counted_expected(integer[]) IS 'The whole_counted_places rows these wholes are expected to hold, read off their whole_leaves rows; NULL names every whole (ADR-0259 decision 5): what refresh_whole_counted() writes.';
+
+-- Class (b): rewrites the whole_counted_places rows of the wholes `wholes`, as
+-- whole_counted_expected() makes them from the whole_leaves rows already
+-- written (ADR-0259 decision 5). Called by refresh_whole_leaves() (01-schema.sql) alone, under
+-- the keys it holds, once it has written those leaves; writes only what
+-- differs, and returns how many rows it wrote or removed.
+CREATE OR REPLACE FUNCTION refresh_whole_counted(wholes INTEGER[]) RETURNS INTEGER
+LANGUAGE sql AS $$
+  WITH expected AS MATERIALIZED (
+    SELECT x.whole_id, x.place_id, x.leaf_id FROM whole_counted_expected(wholes) x
+  ),
+  removed AS (
+    DELETE FROM whole_counted_places wc
+     WHERE wc.whole_id = ANY(wholes)
+       AND NOT EXISTS (SELECT 1 FROM expected x
+                        WHERE x.whole_id = wc.whole_id AND x.place_id = wc.place_id AND x.leaf_id = wc.leaf_id)
+    RETURNING 1
+  ),
+  put AS (
+    INSERT INTO whole_counted_places (whole_id, place_id, leaf_id)
+    SELECT x.whole_id, x.place_id, x.leaf_id FROM expected x
+     WHERE NOT EXISTS (SELECT 1 FROM whole_counted_places stored
+                        WHERE stored.whole_id = x.whole_id AND stored.place_id = x.place_id
+                          AND stored.leaf_id = x.leaf_id)
+     ORDER BY x.whole_id, x.place_id, x.leaf_id
+    ON CONFLICT DO NOTHING
+    RETURNING 1
+  )
+  SELECT ((SELECT count(*) FROM removed) + (SELECT count(*) FROM put))::integer
+$$;
+COMMENT ON FUNCTION refresh_whole_counted(INTEGER[]) IS 'Rewrites the whole_counted_places rows of these wholes, as whole_counted_expected() makes them from their whole_leaves rows (ADR-0259 decision 5); called by refresh_whole_leaves() alone, under its keys, once it has written the leaves.';
+
 -- Class (b): a whole's leaves decide where it is (ADR-0211), and whether a leaf is shown decides
 -- whether its own rows are offered (place_region_holders()): a part relation made, moved or taken
 -- away, and a leaf turning shown or unshown, change the leaves refresh_whole_leaves() writes, and the

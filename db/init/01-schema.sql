@@ -3735,7 +3735,9 @@ ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_reason_check
 -- Oshino Hakkai ponds among them where Oshino Hakkai is a whole of its own.
 -- A leaf is a place, not a point, so a part holding two points counts once,
 -- and a whole's own points are not leaves. offered says whether a reader is
--- shown a point of the leaf. What a whole's "k of N" counts (#2121).
+-- shown a point of the leaf. Every part is walked, whoever claims it, so a
+-- whole is shown and placed by all its leaves (#2121); its "k of N" counts
+-- the places of whole_counted_places below, among them.
 --
 -- It is derived, and written by refresh_whole_leaves() alone, from the
 -- triggers that follow a part relation and a point's state, under the same
@@ -3753,7 +3755,34 @@ CREATE TABLE IF NOT EXISTS whole_leaves (
 );
 CREATE INDEX IF NOT EXISTS idx_whole_leaves_leaf ON whole_leaves(leaf_id);
 CREATE INDEX IF NOT EXISTS idx_whole_leaves_offered ON whole_leaves(whole_id) WHERE offered;
-COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the places reached down experience_parts, at any depth, that have no parts of their own, once per whole, each with whether a reader is shown it (offered: it stands, and a record placing it in a whole is listed). Written by refresh_whole_leaves() alone, from the triggers that follow a part relation, a record in a whole and a place''s standing; what a whole''s k of N counts.';
+COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the places reached down experience_parts, at any depth, that have no parts of their own, once per whole, each with whether a reader is shown it (offered: it stands, and a record placing it in a whole is listed). Written by refresh_whole_leaves() alone, from the triggers that follow a part relation, a record in a whole and a place''s standing; what a whole''s pins, places and regions are read from.';
+
+-- whole_counted_places holds, for every whole, the places its "k of N"
+-- counts (ADR-0259 decision 5): the places a World Heritage list names for a
+-- site in the whole's own line, walked down the list's component parts and a
+-- cast group's casts, through a part of shape none and stopping at a part
+-- with a shape of its own, as the target model's whole_leaves walks them. A
+-- part a Wikidata statement or a curator claims is never walked: the Old City
+-- of Dubrovnik counts its two places however many churches statements put
+-- inside the old town, and Hagia Sophia is not a fifth place of the Historic
+-- Areas of Istanbul (ADR-0246 decision 3). Each counted place is held with
+-- the leaves of the whole that stand for it, itself where it is a leaf, so a
+-- reader counts the places whose leaves a reader is shown (whole_leaves.offered
+-- and the leaf's pin), and a place made a group of three chapels is one place,
+-- visited by any of them. Derived, and written by refresh_whole_counted(),
+-- which refresh_whole_leaves() alone calls, after whole_leaves and under the
+-- same keys; it and the expected rows, whole_counted_expected(), are in
+-- db/init/09-placement.sql beside the shape they read.
+CREATE TABLE IF NOT EXISTS whole_counted_places (
+    whole_id INTEGER NOT NULL,
+    place_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
+    leaf_id INTEGER NOT NULL,
+    PRIMARY KEY (whole_id, place_id, leaf_id),
+    FOREIGN KEY (whole_id, leaf_id) REFERENCES whole_leaves (whole_id, leaf_id) ON DELETE CASCADE,
+    CHECK (whole_id <> place_id)
+);
+CREATE INDEX IF NOT EXISTS idx_whole_counted_places_place ON whole_counted_places(place_id);
+COMMENT ON TABLE whole_counted_places IS 'The places a whole''s k of N counts (ADR-0259 decision 5): the places the World Heritage list names for a site in the whole''s line, or a cast group''s casts, walked over the component and copy parts only, through a part of shape none and stopping at a part with a shape of its own; never a part a Wikidata statement or a curator claims (ADR-0246 decision 3). One row per counted place and leaf of the whole that stands for it. Written by refresh_whole_counted() alone, which refresh_whole_leaves() calls once it has written whole_leaves.';
 
 -- The wholes above the places `places`, at any depth: the wholes they are
 -- parts of, the wholes those are parts of, and so on. A part relation is
@@ -3773,6 +3802,21 @@ LANGUAGE sql STABLE AS $$
   SELECT DISTINCT up.place_id FROM up
 $$;
 COMMENT ON FUNCTION place_ancestors(INTEGER[]) IS 'The wholes above these places at any depth, the places themselves left out (ADR-0206): cycle-safe, eight levels at most. What refresh_whole_leaves() and refresh_place_regions() lock and rewrite above a change (ADR-0211).';
+
+-- The places below the places `places`, at any depth: place_ancestors() the
+-- other way, with the same path guard and depth.
+CREATE OR REPLACE FUNCTION place_descendants(places INTEGER[]) RETURNS SETOF INTEGER
+LANGUAGE sql STABLE AS $$
+  WITH RECURSIVE down (place_id, path) AS (
+    SELECT prt.part_id, ARRAY[prt.whole_id, prt.part_id]
+      FROM experience_parts prt WHERE prt.whole_id = ANY(places)
+    UNION ALL
+    SELECT prt.part_id, down.path || prt.part_id
+      FROM down JOIN experience_parts prt ON prt.whole_id = down.place_id
+     WHERE NOT prt.part_id = ANY(down.path) AND cardinality(down.path) <= 8)
+  SELECT DISTINCT down.place_id FROM down
+$$;
+COMMENT ON FUNCTION place_descendants(INTEGER[]) IS 'The places below these places at any depth, the places themselves left out: cycle-safe, eight levels at most. The wholes among them are what refresh_whole_leaves() rewrites the counted places of below a change, since their count reads the sites above them (ADR-0259 decision 5).';
 
 -- Class (a): the most places a chain of wholes may hold, whole over part, and the one statement of
 -- that limit (#2126): Frontiers of the Roman Empire over Hadrian's Wall over a milecastle is three.
@@ -4720,8 +4764,10 @@ CREATE TRIGGER trg_whole_identifiers_part_delete
 -- The table and the walk up (place_ancestors) are declared beside
 -- experience_parts, since the region refresh reads both.
 
--- The rows a whole is expected to hold, whole_leaves_expected(), are read in
--- db/init/09-placement.sql, beside the place's standing it reads.
+-- The rows a whole is expected to hold, whole_leaves_expected() and
+-- whole_counted_expected(), are read in db/init/09-placement.sql, beside the
+-- place's standing and shape they read, and so is refresh_whole_counted(),
+-- which writes the second.
 
 -- Rewrites the whole_leaves rows of every whole a change of the places
 -- `places` reaches: the places themselves and every whole above them; NULL
@@ -4741,10 +4787,18 @@ CREATE TRIGGER trg_whole_identifiers_part_delete
 -- ones the region refresh takes for the same change, and the triggers calling
 -- this are named to fire before the region triggers, so the region refresh
 -- after it takes no key out of order.
+--
+-- It rewrites the whole_counted_places rows of the same wholes, once their
+-- leaves are written, and of every whole below them (place_descendants()),
+-- under their keys too: a whole's count reads the sites in its line, above it
+-- as well as below (whole_counted_expected()), so Hadrian's Wall counts the
+-- Frontiers' places once it is a part of the Frontiers, and a group of the
+-- Frontiers' places follows a change of the Frontiers' own.
 CREATE OR REPLACE FUNCTION refresh_whole_leaves(places INTEGER[]) RETURNS INTEGER
 LANGUAGE plpgsql AS $$
 DECLARE
   affected INTEGER[];
+  below INTEGER[] := '{}';
   wholes INTEGER[];
   held INTEGER[] := '{}';
   wanted INTEGER[];
@@ -4758,8 +4812,10 @@ BEGIN
     ELSE
       affected := ARRAY(SELECT p FROM unnest(places) AS p WHERE p IS NOT NULL
                         UNION SELECT place_ancestors(places));
+      below := ARRAY(SELECT d FROM place_descendants(affected) AS d
+                      WHERE EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = d));
     END IF;
-    wanted := ARRAY(SELECT DISTINCT p % 1024 FROM unnest(affected) AS p
+    wanted := ARRAY(SELECT DISTINCT p % 1024 FROM unnest(affected || below) AS p
                      WHERE NOT (p % 1024) = ANY(held) ORDER BY 1);
     EXIT WHEN cardinality(wanted) = 0;
     FOREACH place_key IN ARRAY wanted LOOP
@@ -4796,10 +4852,13 @@ BEGIN
     RETURNING 1
   )
   SELECT (SELECT count(*) FROM removed) + (SELECT count(*) FROM put) INTO written;
-  RETURN written;
+
+  -- The places their counts count, read off the leaves just written, of
+  -- these wholes and of the wholes below them.
+  RETURN written + refresh_whole_counted(ARRAY(SELECT w FROM unnest(wholes) AS w UNION SELECT b FROM unnest(below) AS b));
 END;
 $$;
-COMMENT ON FUNCTION refresh_whole_leaves(INTEGER[]) IS 'Rewrites the whole_leaves rows of these places and of every whole above them, as whole_leaves_expected() makes them, under their region keys (ADR-0206); NULL names every whole. Called by the triggers that follow a part relation, a record in a whole and a place''s standing.';
+COMMENT ON FUNCTION refresh_whole_leaves(INTEGER[]) IS 'Rewrites the whole_leaves rows of these places and of every whole above them, as whole_leaves_expected() makes them, and the whole_counted_places rows of those wholes and of every whole below them, as whole_counted_expected() makes them, under their region keys (ADR-0206, ADR-0259 decision 5); NULL names every whole. Called by the triggers that follow a part relation, a record in a whole and a place''s standing or shape.';
 
 -- A part relation made, moved or taken away changes the leaves of its whole
 -- and of every whole above it. Its part is locked too: a record of it being

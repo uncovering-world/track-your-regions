@@ -291,9 +291,10 @@ describe('a kind’s place and a place made of parts that hold one item (#2126)'
     const outcome = await answer(BAALBEK, [{ proposalId: id, answer: 'part_of', partId: BAALBEK }]);
     expect(outcome).toMatchObject({ refused: [], partOf: 1 });
     expect(await wholesOf(BAALBEK)).toEqual([BAALBEK_SITE]);
-    // A site UNESCO lists counts every place it holds, a curator's part among them, as Seville's the Giralda.
+    // A site UNESCO lists counts the places its list names: a curator's part is visited with it and adds
+    // nothing to its count, as Hagia Sophia in the Historic Areas of Istanbul (ADR-0246 decision 3, #3073).
     await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [travellerId, BAALBEK]);
-    expect(await progressOf(BAALBEK_SITE)).toEqual({ visited: 1, total: 3 });
+    expect(await progressOf(BAALBEK_SITE)).toEqual({ visited: null, total: 2 });
 
     await takeBackMergeProposalAnswer({
       params: { id: BAALBEK, proposalId: id }, caller: { id: curatorId, role: 'admin' } as Express.User,

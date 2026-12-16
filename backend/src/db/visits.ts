@@ -8,7 +8,8 @@
  * a place is on the place the traveller ticked: a part, a cast of a work, a
  * place of one point, or a whole ticked as a whole. Nothing is written for a whole when one of its parts is ticked:
  * the whole is visited once a place below it is, at any depth, and its count
- * is read from its offered leaves (`whole_leaves`, ADR-0206). A place a ticked
+ * is read from the places its list names (`whole_counted_places`, ADR-0206,
+ * ADR-0259 decision 5). A place a ticked
  * place lies within is visited too, read and never stored (#2125, ADR-0219
  * decision 9): Palace Square after a visit to the Alexander Column. A point
  * counts as visited when its own place is. A visit on a place a merge folded
@@ -72,45 +73,55 @@ export function showsPartsSql(place: string): string {
 }
 
 /**
- * How many offered leaves the place `place` has, the N of a whole's "k of N"
- * (ADR-0206): places below it at any depth with no parts of their own, a
- * point a reader is shown and a pin its card lists (`leafListedSql`), each
- * counted once however many points it holds.
- * Null on a place with none: a place with no parts, a whole whose parts all
- * wait for a curator, as Wudang's 45 do, and a whole whose parts are only
- * claimed (`listedWholeSql`). A work cast more than once counts its casts, the
- * "stands in 4 places" of *Maman*, never a "k of N" (`castGroupSql`).
+ * The N of a whole's "k of N" (ADR-0206, ADR-0259 decision 5): how many of the
+ * places its count counts a reader is shown at, read off the stored rows
+ * (`countedRowsSql`). Null on a place with none, the one test of whether a
+ * whole has a "k of N" (#3073): a place with no parts, a whole whose parts all
+ * wait for a curator, as Wudang's 45 do, and a whole whose parts a Wikidata
+ * statement or a curator only claims, as the Town Hall and Roland on the
+ * Marketplace of Bremen holds the Roland (ADR-0246 decision 3). A work cast
+ * more than once counts its casts, the "stands in 4 places" of *Maman*, never
+ * a "k of N" (`castGroupSql`).
  */
 export function leafCountSql(place: string): string {
-  return `(SELECT NULLIF(count(*), 0)::int FROM whole_leaves lc_wl
-            WHERE lc_wl.whole_id = ${place} AND ${leafListedSql('lc_wl')}
-              AND (${listedWholeSql(place)} OR ${castGroupSql(place)}))`;
+  return `(SELECT NULLIF(count(DISTINCT lc.place_id), 0)::int FROM ${countedRowsSql(place, 'lc')})`;
 }
 
 /**
- * Whether the place `place` is a whole whose places a source lists in full:
- * one of its leaves is a component of a serial World Heritage site, whose
- * components the World Heritage list publishes, so a "k of N" is shown for it
- * (#2125): the site itself, Seville's with the Giralda a curator added, and a
- * whole above one, as Fujisan's Oshino Hakkai with its ponds. A whole whose
- * parts only a Wikidata statement or a curator claims has no complete list to
- * count against: the Town Hall and Roland on the Marketplace of Bremen,
- * holding the Roland, is visited with it and reads no "1 of 1". Nor does a
- * work cast more than once (`castGroupSql`).
- *
- * The component is one of a site in the whole's own line (#2860): the whole
- * itself, a site under it, or a site above it, as Fujisan is above Oshino
- * Hakkai. A component of an unrelated site under a claimed part lists nothing:
- * the Old Town of Regensburg holding the Danube Limes' fortress there, a part
- * a statement claims, reads no "1 of 1".
+ * Whether the place `place` has a "k of N", the one test of it (#3073): a
+ * count its list gives (`leafCountSql`) on a whole that is not a work cast
+ * more than once (`castGroupSql`). A part's card names its whole's places on
+ * this test, so the count and the line never disagree: Stonehenge, Avebury
+ * and Associated Sites, whose two areas hold Stonehenge and Avebury by
+ * Wikidata statements, reads "of 2", and each area's card reads "Part of
+ * Stonehenge, Avebury and Associated Sites · 2 places".
  */
-export function listedWholeSql(place: string): string {
-  return `EXISTS (SELECT 1 FROM whole_leaves lw_wl
-                   JOIN experience_parts lw_p ON lw_p.part_id = lw_wl.leaf_id AND lw_p.reason = 'component'
-                  WHERE lw_wl.whole_id = ${place}
-                    AND (lw_p.whole_id = ${place}
-                         OR lw_p.whole_id IN (SELECT place_ancestors(ARRAY[${place}]))
-                         OR ${place} IN (SELECT place_ancestors(ARRAY[lw_p.whole_id]))))`;
+export function countedWholeSql(place: string): string {
+  return `(${leafCountSql(place)} IS NOT NULL AND NOT ${castGroupSql(place)})`;
+}
+
+/**
+ * The `whole_counted_places` rows of the whole `place`, as `alias`, whose
+ * leaf a reader is shown at (`leafListedSql`): the places its count counts
+ * (ADR-0259 decision 5), walked down the list's component parts and a cast
+ * group's casts, through a part of shape none and stopping at a part with a
+ * shape of its own, as `whole_counted_expected()` (db/init/09-placement.sql)
+ * stores them. A part a Wikidata statement or a curator claims is never one:
+ * Hagia Sophia leaves the Historic Areas of Istanbul at its four areas, and
+ * the Old City of Dubrovnik counts its old town once whatever churches
+ * statements put inside it. A place stands with each leaf of the whole below
+ * it, so a component a curator made a group of three chapels is one place, a
+ * visit to any of the three visits it (`visitStatesSql`), and a chapel under
+ * two of the list's places stands for both. Hadrian's Wall, a part of the
+ * Frontiers of the Roman Empire by its P361, counts the Frontiers' stretches a
+ * curator made its parts; the Old Town of Regensburg, holding the Danube
+ * Limes' fortress there by a statement, counts none.
+ */
+function countedRowsSql(place: string, alias: string): string {
+  const leaf = `${alias}_wl`;
+  return `whole_counted_places ${alias}
+            JOIN whole_leaves ${leaf} ON ${leaf}.whole_id = ${alias}.whole_id AND ${leaf}.leaf_id = ${alias}.leaf_id
+           WHERE ${alias}.whole_id = ${place} AND ${leafListedSql(leaf)}`;
 }
 
 /**
@@ -181,11 +192,13 @@ function visitedPlacesCtesSql(user: string): string {
 /**
  * Every place the traveller `user` has visited (`visitedPlacesCtesSql`), with
  * what its row needs: `place_id`, `ticked` (a visit on the place itself),
- * `has_parts` (`showsPartsSql`), `leaves` (its offered leaves, `whole_leaves`)
- * and `leaves_visited` (those the traveller visited, by a visit of their own
- * or to a place within them), which `wholeProgress` turns into its count
- * (`@tyr/shared/visits`, ADR-0206) where the whole's places are listed in full
- * (`listed`, `listedWholeSql`), and `counted_from`, for a place visited only
+ * `has_parts` (`showsPartsSql`), `leaves` (the places its N counts,
+ * `countedRowsSql`, none where no list names its places in full) and
+ * `leaves_visited` (those of them in `touched`: the place, or a place under
+ * it, visited by a visit of its own or to a place within it, so k never
+ * counts a place N does not), which
+ * `wholeProgress` turns into its count (`@tyr/shared/visits`, ADR-0206), and
+ * `counted_from`, for a place visited only
  * because a ticked place lies within it, the name of one such place, first by
  * name: Palace Square "counted from your visit to the Alexander Column".
  *
@@ -197,7 +210,7 @@ export function visitStatesSql(user: string): string {
   return `(WITH ${visitedPlacesCtesSql(user)}
       SELECT touched.place_id,
              EXISTS (SELECT 1 FROM ticked WHERE ticked.experience_id = touched.place_id) AS ticked,
-             leaves.has_parts, leaves.leaves, leaves.leaves_visited, ${listedWholeSql('touched.place_id')} AS listed,
+             leaves.has_parts, leaves.leaves, leaves.leaves_visited,
              CASE WHEN NOT EXISTS (SELECT 1 FROM ticked WHERE ticked.experience_id = touched.place_id) THEN
                (SELECT inner_place.name FROM experience_lies_within cf
                   JOIN ticked ON ticked.experience_id = cf.inner_id
@@ -206,11 +219,10 @@ export function visitStatesSql(user: string): string {
                  ORDER BY inner_place.name, inner_place.id LIMIT 1) END AS counted_from
         FROM touched
         CROSS JOIN LATERAL (
-          SELECT count(*)::int AS leaves,
-                 count(*) FILTER (WHERE wl.leaf_id IN (SELECT experience_id FROM seen))::int AS leaves_visited,
+          SELECT count(DISTINCT cu.place_id)::int AS leaves,
+                 count(DISTINCT cu.place_id) FILTER (WHERE cu.place_id IN (SELECT place_id FROM touched))::int AS leaves_visited,
                  ${showsPartsSql('touched.place_id')} AS has_parts
-            FROM whole_leaves wl
-           WHERE wl.whole_id = touched.place_id AND ${leafListedSql('wl')}) leaves)`;
+            FROM ${countedRowsSql('touched.place_id', 'cu')}) leaves)`;
 }
 
 /**

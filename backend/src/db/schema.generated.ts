@@ -1769,6 +1769,13 @@ export interface UsersRow {
   deletion_requested_at: Date | null;
 }
 
+/** The table `whole_counted_places`. */
+export interface WholeCountedPlacesRow {
+  whole_id: number;
+  place_id: number;
+  leaf_id: number;
+}
+
 /** The table `whole_leaves`. */
 export interface WholeLeavesRow {
   whole_id: number;
@@ -2086,6 +2093,7 @@ export const RELATION_SCHEMAS = {
   user_visit_trips: "public",
   user_visits: "public",
   users: "public",
+  whole_counted_places: "public",
   whole_leaves: "public",
   wikidata_cache_policy: "workbench",
   wikidata_claims: "workbench",

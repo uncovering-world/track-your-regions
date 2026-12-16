@@ -16,7 +16,6 @@ import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
   hasPinSql,
   readableByIdSql,
-  placeOrPartOfferedSql,
   lifecycleSelectSql,
   readerRegionMembershipSql,
   yearDaysSql,
@@ -48,7 +47,7 @@ import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
-import { castGroupSql, leafCountSql, listedWholeSql } from '../../db/visits.js';
+import { castGroupSql, countedWholeSql, leafCountSql } from '../../db/visits.js';
 import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
 import { notWithinScope } from './liesWithinController.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
@@ -173,15 +172,14 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- The site a part belongs to, whose card opens it as its part (ADR-0100).
       pw.id AS part_of_id,
       pw.name AS part_of_name,
-      -- Whether a source lists the whole's places in full, so the line counts them (#2125).
-      ${listedWholeSql('pw.id')} AS part_of_listed,
+      -- Whether the whole has a "k of N", so the line counts its places (#3073).
+      ${countedWholeSql('pw.id')} AS part_of_listed,
       -- How many of the whole's places a reader is shown, while a reader may
       -- be sent to the whole: the part's own card says "Part of … · 3 places"
-      -- (#2118), and counts no part a curator has not passed.
+      -- (#2118), the N of the whole's own count (#3073), so Hagia Sophia's
+      -- card names the Historic Areas of Istanbul's four, as the site reads.
       CASE WHEN pw.id IS NOT NULL AND ${placeOfferedSql('pw')} THEN
-        (SELECT count(*)::int FROM experience_parts whole_part
-           JOIN experiences wpe ON wpe.id = whole_part.part_id
-          WHERE whole_part.whole_id = pw.id AND ${placeOrPartOfferedSql('wpe')}) END AS part_of_places,
+        COALESCE(${leafCountSql('pw.id')}, 0) END AS part_of_places,
       -- And what a link to the whole is built from (ADR-0042): the kind it is
       -- shown under and the regions it is placed in.
       wm.kind_id AS part_of_kind_id,
