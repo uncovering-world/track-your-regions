@@ -43,3 +43,4 @@ and says so in its first lines.
 | [2026-11-13 — How map-and-list review tools let a person work a queue on a map](2026-11-13-a-review-queue-worked-on-a-map.md) | #2477 |
 | [2026-11-15 — The venue share for streets read along their lines](2026-11-15-the-venue-share-for-streets-read-along-their-lines.md) | #2450 |
 | [2026-11-28 — The catalogue's target model, frozen as a reference map](2026-11-28-catalogue-target-model/README.md) | #2634, ADR-0226 |
+| [2026-12-16 — The fresh catalogue against the old one](2026-12-16-the-fresh-catalogue-against-the-old-one.md) | #2130 |
