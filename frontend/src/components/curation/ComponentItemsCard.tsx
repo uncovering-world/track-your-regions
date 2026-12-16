@@ -51,6 +51,7 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { heldPartsSentence } from '../shared/heldPartsWords';
+import { OtherSitesWarning } from './OtherSitesWarning';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
 import { ANSWERED_ROW, ItemHeader } from './queueCard';
 import { JEV_SURE, JevReading, placeReadingWords, readingLevel } from './JevReading';
@@ -198,6 +199,7 @@ function CandidateRow({ candidate, judgement, answer, onAnswer, onPick, picked }
             {heldPartsSentence(candidate.holds)} It may name more than this component.
           </Typography>
         )}
+        <OtherSitesWarning sites={candidate.otherSites} />
         {candidate.registerCode && (
           <Typography variant="caption" color="text.secondary" display="block">
             {candidate.registerCode}
@@ -260,9 +262,10 @@ export function ComponentItemsCard({ item, onDone }: {
     .map(candidate => ({ recordId: candidate.recordId, item: candidate.item, answer: answers[candidateKey(candidate)] }));
   // A candidate a curator confirmed and took back (#1336) is neither button's:
   // the batch that confirmed it in haste must not confirm it again. Nor is one
-  // whose item holds another part of the site (#1944): it may name more than
-  // the component, so it is confirmed on its own row, after its warning.
-  const batchable = (candidate: Candidate) => !candidate.takenBack && candidate.holds.length === 0;
+  // whose item holds another part of the site, or one Wikidata places in
+  // another site (#1944): each is confirmed on its own row, after its warning.
+  const batchable = (candidate: Candidate) =>
+    !candidate.takenBack && candidate.holds.length === 0 && candidate.otherSites.length === 0;
   const exactAll = candidates.filter(candidate => candidate.exact && batchable(candidate));
   const points = byPoint(candidates);
   const sitePoints = useMemo(() => item.site_points ?? [], [item.site_points]);

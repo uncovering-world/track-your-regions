@@ -6536,6 +6536,13 @@ export type PartsAnItemHoldsItem = {
  */
 export type PartsAnItemHolds = PartsAnItemHoldsItem[];
 
+export type ComponentItemProposalOtherSitesItem = {
+  /** The whole's Wikidata item, which is another catalogue site's item. */
+  item: string;
+  /** That site's name. */
+  name: string;
+};
+
 /**
  * A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).
  */
@@ -6581,7 +6588,7 @@ export interface ComponentItemProposal {
   distanceM: number;
   /** How alike the names are, 0 to 1. */
   similarity: number;
-  /** The same name, folded, at the same spot: what a batch accept takes, save one taken back or holding another part of the site. */
+  /** The same name, folded, at the same spot: what a batch accept takes, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another). */
   exact: boolean;
   /** A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does. */
   takenBack: boolean;
@@ -6603,6 +6610,8 @@ export interface ComponentItemProposal {
   registerDisagrees: boolean;
   /** The other parts of the site the candidate holds (#1944): it may name more than this component, which the card warns about, and no batch confirms it. */
   holds: PartsAnItemHolds;
+  /** The other World Heritage sites Wikidata says the candidate is part of (#1944), by its own P361 or a World Heritage designation's: a contradiction the card warns about and no batch confirms. Empty where it names none. */
+  otherSites: ComponentItemProposalOtherSitesItem[];
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
 }
@@ -8298,7 +8307,7 @@ export interface ReviewAnswerDid {
      */
   pointsRefused?: number;
   /**
-     * Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save one taken back or holding another part of the site.
+     * Candidate items confirmed or turned down, for a component-items row (#1272): a batch accept takes the exact ones, save the ones `openCandidates` leaves to the card (taken back, warned about, or competing with another).
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */

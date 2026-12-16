@@ -31,15 +31,15 @@ const DACIA = {
   id: 9850, external_id: '1591', name: 'Frontiers of the Roman Empire – Dacia', kind_id: 1, kind_name: 'World Heritage Sites',
   missing_since: null, source_membership: 'present', gone: false, kind: 'component-items', proposed: null,
   component_items: [
-    { ...BOLOGA, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false, holds: [] },
-    { ...BOLOGA, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true, holds: [] },
-    { ...BUCIUMI, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583, holds: [] },
+    { ...BOLOGA, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false, holds: [], otherSites: [] },
+    { ...BOLOGA, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true, holds: [], otherSites: [] },
+    { ...BUCIUMI, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583, holds: [], otherSites: [] },
     // The fort of Bologa proposed for Buciumi too, from an earlier pass.
-    { ...BUCIUMI, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [] },
+    { ...BUCIUMI, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [], otherSites: [] },
     // An item that holds another part of the site, as the Roman city of Köln holds Köln-Deutz (#1944).
     {
       ...GILAU, item: 'Q98504', label: 'Kastell Gilău', distanceM: 1334, similarity: 0.36, exact: false, takenBack: false,
-      itemLatitude: null, itemLongitude: null, holds: [{ ref: '1591-001', name: 'Porolissum' }],
+      itemLatitude: null, itemLongitude: null, holds: [{ ref: '1591-001', name: 'Porolissum' }], otherSites: [],
     },
   ],
   // Every place the site is made of: the three asked about, and Porolissum, which no question names.
@@ -138,7 +138,7 @@ describe("a site's candidate component items", () => {
     const client = new QueryClient();
     const MANDELA = {
       ...DACIA, id: 9851, external_id: '1676', name: 'Nelson Mandela Legacy Sites',
-      component_items: [{ ...BOLOGA, recordId: 601, placeId: 7601, pointName: 'Liliesleaf', pointRef: '1676-007', item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [] }],
+      component_items: [{ ...BOLOGA, recordId: 601, placeId: 7601, pointName: 'Liliesleaf', pointRef: '1676-007', item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, holds: [], otherSites: [] }],
     } as unknown as ReviewQueueItem;
     const { rerender } = render(
       <QueryClientProvider client={client}><ComponentItemsCard item={DACIA} onDone={vi.fn()} /></QueryClientProvider>,
@@ -163,8 +163,20 @@ describe("a site's candidate component items", () => {
 
   it('leaves an exact match that holds another part of the site out of the one-button confirmation (#1944)', () => {
     const [fort, ...rest] = DACIA.component_items!;
-    const held = { ...DACIA, component_items: [{ ...fort, holds: [{ ref: '1591-001', name: 'Porolissum' }] }, ...rest] } as ReviewQueueItem;
+    const held = { ...DACIA, component_items: [{ ...fort, holds: [{ ref: '1591-001', name: 'Porolissum' }], otherSites: [] }, ...rest] } as ReviewQueueItem;
     render(<QueryClientProvider client={new QueryClient()}><ComponentItemsCard item={held} onDone={vi.fn()} /></QueryClientProvider>);
+    expect(screen.queryByRole('button', { name: 'Confirm the exact match' })).toBeNull();
+    // Still answered on its own row, after its warning.
+    expect(screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' })[0]).toBeInTheDocument();
+  });
+
+  it('warns under an exact match Wikidata places in another site, and leaves it out of the one-button confirmation (#1944)', () => {
+    const [fort, ...rest] = DACIA.component_items!;
+    const crac = { item: 'Q15604681', name: 'Crac des Chevaliers and Qal’at Salah El-Din' };
+    const elsewhere = { ...DACIA, component_items: [{ ...fort, otherSites: [crac] }, ...rest] } as ReviewQueueItem;
+    render(<QueryClientProvider client={new QueryClient()}><ComponentItemsCard item={elsewhere} onDone={vi.fn()} /></QueryClientProvider>);
+    expect(screen.getByText(/Wikidata says this item is part of another World Heritage site/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: crac.name })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q15604681');
     expect(screen.queryByRole('button', { name: 'Confirm the exact match' })).toBeNull();
     // Still answered on its own row, after its warning.
     expect(screen.getAllByRole('button', { name: 'Same place: Castrul Bologa' })[0]).toBeInTheDocument();
@@ -427,7 +439,7 @@ describe('candidates that compete for a point or an item (#1272)', () => {
     });
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
     // Gilău's fort as one that holds no other part: one that does is no button's (#1944).
-    const unheld = { ...DACIA, component_items: DACIA.component_items!.map(c => ({ ...c, holds: [] })) } as ReviewQueueItem;
+    const unheld = { ...DACIA, component_items: DACIA.component_items!.map(c => ({ ...c, holds: [], otherSites: [] })) } as ReviewQueueItem;
     render(<QueryClientProvider client={new QueryClient()}><ComponentItemsCard item={unheld} onDone={vi.fn()} /></QueryClientProvider>);
 
     const button = await screen.findByRole('button', { name: 'Confirm 1 candidate Jev is very sure of' });
