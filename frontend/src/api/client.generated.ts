@@ -6699,13 +6699,14 @@ export const ApproximatePointReason = {
 } as const;
 
 /**
- * Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it.
+ * Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the row of the State Party's own table of the site's components matched to it, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it.
  */
 export type ApproximatePointHintSource = typeof ApproximatePointHintSource[keyof typeof ApproximatePointHintSource];
 
 
 export const ApproximatePointHintSource = {
   'osm-ref': 'osm-ref',
+  party: 'party',
   item: 'item',
   candidate: 'candidate',
   'osm-name': 'osm-name',
@@ -6715,9 +6716,9 @@ export const ApproximatePointHintSource = {
  * One place a component the list placed only roughly may really stand (#1853).
  */
 export interface ApproximatePointHint {
-  /** Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it. */
+  /** Where the hint comes from: an OpenStreetMap object carrying the component's World Heritage reference, the row of the State Party's own table of the site's components matched to it, the component's own Wikidata item, an item the component-item finder proposes for it, or an OpenStreetMap object within 2 km named like it. */
   source: ApproximatePointHintSource;
-  /** The Wikidata item (Q-number) or the OpenStreetMap object (N, W or R and its id). */
+  /** The Wikidata item (Q-number), the OpenStreetMap object (N, W or R and its id), or the table row's own page. */
   ref: string;
   /**
      * The hint's name, where it has one.
@@ -11757,6 +11758,7 @@ export const PointHintSuggestionsSuggestionsItemSource = {
   'osm-ref': 'osm-ref',
   'osm-name': 'osm-name',
   candidate: 'candidate',
+  party: 'party',
 } as const;
 
 /**

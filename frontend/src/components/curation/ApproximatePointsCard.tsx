@@ -68,15 +68,17 @@ export function reasonWords(point: ApproximatePoint): string {
 export function hintSource(hint: Hint): string {
   switch (hint.source) {
     case 'osm-ref': return 'OpenStreetMap, carrying its World Heritage reference';
+    case 'party': return "its country's own table of the site's components";
     case 'item': return 'its own Wikidata item';
     case 'candidate': return 'an item proposed for it';
     case 'osm-name': return 'OpenStreetMap, named like it';
   }
 }
 
-/** Where a hint's own page is: its Wikidata item, or its OpenStreetMap object. */
+/** Where a hint's own page is: its Wikidata item, its OpenStreetMap object, or its row's page in its country's table. */
 export function hintHref(hint: Hint): string | null {
   if (hint.source === 'item' || hint.source === 'candidate') return wikidataItemUrl(hint.ref);
+  if (hint.source === 'party') return safeHref(hint.ref);
   const kind = { N: 'node', W: 'way', R: 'relation' }[hint.ref[0]];
   return kind ? safeHref(`https://www.openstreetmap.org/${kind}/${hint.ref.slice(1)}`) : null;
 }
