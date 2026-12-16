@@ -20,7 +20,10 @@ import { writeLineItems } from './componentLineWriter.js';
 import { writeComponentContents } from './componentContentWriter.js';
 import type { ComponentItemsReport } from './syncUtils.js';
 import type { ContentItemChange } from './types.js';
-import { componentContents, resolveComponents, resolvedComponents, type WorldHeritageIndex } from './unescoWikidata.js';
+import {
+  componentContents, resolveComponents, resolvedComponents, type ComponentResolution, type WorldHeritageIndex,
+} from './unescoWikidata.js';
+import type { WikidataLine } from './unescoWikidataComponents.js';
 
 /** The part of a processed site this reads: its components' references. */
 interface SiteComponents {
@@ -89,12 +92,65 @@ export async function resolveSiteComponents(
   const refs = processed.locations.map(line => line.externalRef).filter((ref): ref is string => !!ref);
   if (refs.length === 0) return [];
   const site = String(record.id_no);
-  const resolution = resolveComponents(facts, site, refs);
+  return recordResolution(facts, record, resolveComponents(facts, site, refs), experienceId, report, run, credits);
+}
+
+/**
+ * Record the items of the lines a site took from Wikidata where the List gives
+ * it none (#3078), and what the World Heritage index says of them, as
+ * `resolveSiteComponents` does for the List's lines.
+ */
+export function recordWikidataComponents(
+  facts: WorldHeritageIndex,
+  record: { id_no: number | string; name_en?: string | null },
+  lines: readonly WikidataLine[],
+  experienceId: number,
+  report: ComponentItemsReport,
+  run: { sourceId: number; syncLogId: number | null },
+  credits: ReadonlyMap<string, ImageCredit>,
+): Promise<ContentItemChange[]> {
+  if (lines.length === 0) return Promise.resolve([]);
+  return recordResolution(facts, record, wikidataLinesResolution(lines), experienceId, report, run, credits);
+}
+
+/**
+ * The lines a site took from Wikidata, as a resolution: a line carrying one
+ * item resolves to it; one several items carry is ambiguous and resolves to
+ * none, as a reference several items carry does (`resolveComponents`).
+ */
+export function wikidataLinesResolution(lines: readonly WikidataLine[]): ComponentResolution {
+  return {
+    items: lines.map(line => ({ ref: line.ref, item: line.items.length === 1 ? line.items[0] : null })),
+    points: lines.length,
+    resolved: lines.filter(line => line.items.length === 1).length,
+    ambiguous: lines.filter(line => line.items.length > 1).map(line => ({ ref: line.ref, items: [...line.items].sort() })),
+  };
+}
+
+/**
+ * Record a site's resolved components (#1269) and what their items say of
+ * them (#1270), counting the resolution on the run's report. A component
+ * whose item the World Heritage index does not hold — a line read from
+ * Wikidata by its inventory code, which carries no World Heritage id — is
+ * given its item and no contents: the run has not read them.
+ */
+async function recordResolution(
+  facts: WorldHeritageIndex,
+  record: { id_no: number | string; name_en?: string | null },
+  resolution: ComponentResolution,
+  experienceId: number,
+  report: ComponentItemsReport,
+  run: { sourceId: number; syncLogId: number | null },
+  credits: ReadonlyMap<string, ImageCredit>,
+): Promise<ContentItemChange[]> {
+  const site = String(record.id_no);
   const known = resolvedComponents(resolution);
+  const indexed = new Set((facts.bySite.get(site)?.component ?? []).map(candidate => candidate.item?.split('/').pop()));
   let changed: ContentItemChange[];
   try {
     await writeLineItems(experienceId, known);
-    changed = await writeComponentContents(experienceId, componentContents(facts, site, known).map(one => ({
+    const described = known.filter(one => indexed.has(one.item));
+    changed = await writeComponentContents(experienceId, componentContents(facts, site, described).map(one => ({
       ref: one.ref,
       imageUrl: one.image,
       imageCredit: (one.image && credits.get(one.image)) || null,

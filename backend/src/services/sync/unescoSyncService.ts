@@ -6,13 +6,16 @@
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
-import { writeComponentLines } from './componentLineWriter.js';
+import { writeComponentLines, type ComponentLine } from './componentLineWriter.js';
 import { capitalizedName, untypeset } from '@tyr/shared/labels';
 import { feedText } from './unescoText.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
 import {
-  componentPicturesToCredit, finishComponentReport, newComponentReport, resolveSiteComponents,
+  componentPicturesToCredit, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
 } from './unescoComponents.js';
+import { readSiteComponentLines, type WikidataLine } from './unescoWikidataComponents.js';
+import { subsetOnlyDoor, wikidataReaderOf } from './subset/reader.js';
+import type { SparqlFn } from './wikidataQueries.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { ProcessItemResult, SyncRunContext } from './syncContract.js';
 import { readFixtureRecords } from './fixtureSource.js';
@@ -25,7 +28,7 @@ import {
   type StoredCredit,
 } from './imageCredit.js';
 import {
-  delay, waitMessage, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WIKIDATA_USER_AGENT,
+  delay, waitMessage, wikidataDoor, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WIKIDATA_USER_AGENT,
 } from './wikidataUtils.js';
 import {
   factsForSite, fetchWorldHeritageFacts, indexWorldHeritageFacts, siteItems,
@@ -37,7 +40,7 @@ import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import { WaitBudget } from './sourceRetry.js';
 import { medoidOf, onTheGlobe } from './anchorPoint.js';
 import { parseDangerListing } from './dangerListing.js';
-import { unescoProvenance } from './unescoProvenance.js';
+import { unescoProvenance, type ComponentsFrom } from './unescoProvenance.js';
 import type { FieldEvidence, WikidataReading } from './fieldEvidence.js';
 import { changeFieldEntriesSql } from '../../db/changeFields.js';
 import type { UpsertOptions } from './experienceUpsert.js';
@@ -250,6 +253,31 @@ async function creditsForNewPictures(
 }
 
 /**
+ * The sites whose stored mark says their lines are Wikidata's
+ * (`metadata.unesco.componentsFrom`, #3078): what a run that did not read a
+ * silent site's components keeps saying of the lines it keeps.
+ */
+export async function sitesWithWikidataComponents(): Promise<Set<string>> {
+  const { rows } = await pool.query<{ external_id: string }>(
+    `SELECT sm.external_id FROM ${sourcePlacesSql('e', 'sm')}
+      WHERE sm.source_id = $1 AND e.metadata->'unesco'->>'componentsFrom' = 'wikidata'`,
+    [UNESCO_SOURCE_ID],
+  );
+  return new Set(rows.map(row => row.external_id));
+}
+
+/**
+ * Whose a site's lines are, as its mark says it: Wikidata's where the run read
+ * a silent site's components, the List's where the List gives them, and as the
+ * stored mark says where the run read nothing of a silent site: the lines it
+ * holds are the ones a former read wrote, or none.
+ */
+export function componentsFromOf(silent: boolean, read: boolean, storedWikidata: boolean): ComponentsFrom {
+  if (!silent) return 'list';
+  return read || storedWikidata ? 'wikidata' : 'list';
+}
+
+/**
  * What the rows already hold, in the shape Wikidata's answer takes, for a run
  * Wikidata did not answer, with the credits of the pictures it offers.
  *
@@ -441,6 +469,20 @@ export function resolveMainPoint(
 }
 
 /**
+ * Whether the List gives the site neither a point nor a component (#3068):
+ * the site whose components the run reads from Wikidata (#3078). A list in
+ * no form the run reads is not silent: the site fails by name when processed.
+ */
+export function listGivesNoGround(record: UnescoApiRecord): boolean {
+  try {
+    const locations = parseComponentsList(record.components_list);
+    return locations.length === 0 && resolveMainPoint(record, locations) === null;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Where the run read a site's picture, its credit and its article: off the
  * Wikidata items that carry its World Heritage id (`factsForSite`), which its
  * record of the site does not hold, so a curator's card can name them (#2695).
@@ -480,6 +522,7 @@ export function transformRecord(
   facts: SiteFacts = { article: null, picture: null },
   credits: Map<string, ImageCredit> = new Map(),
   readAt: string = recordsReadAt,
+  componentsFrom: ComponentsFrom = 'list',
 ): ProcessedExperience {
   const locations = parseComponentsList(record.components_list);
   // A site sent with no point and no component is still a site on the List: its
@@ -495,7 +538,7 @@ export function transformRecord(
   const metadata: Record<string, unknown> = {
     unescoUrl: `https://whc.unesco.org/en/list/${record.id_no}`,
     wikipediaUrl: facts.article,
-    unesco: unescoProvenance(String(record.id_no), readAt, Boolean(record.short_description_en)),
+    unesco: unescoProvenance(String(record.id_no), readAt, Boolean(record.short_description_en), componentsFrom),
     // Through `creditToWrite` like the other two collectors, and for the reason
     // this source makes sharpest: it carries more of the catalogue's photographs
     // than any other, and a curator replacing one of them with a picture of their
@@ -533,6 +576,21 @@ export function transformRecord(
 }
 
 /**
+ * Whose lines the run writes for a site: the List's, or, where the List is
+ * silent, Wikidata's (#3078), which arrive unread whatever the gate;
+ * `lines: null` where Wikidata did not answer, and the site's lines are left
+ * as they are rather than withdrawn.
+ */
+export type SiteLines = { from: 'list' } | { from: 'wikidata'; lines: readonly WikidataLine[] | null };
+
+/** The lines the run writes for a site, or null where it writes none and the site keeps the lines it holds. */
+export function linesToWrite(siteLines: SiteLines, locations: readonly ParsedLocation[]): readonly ComponentLine[] | null {
+  return siteLines.from === 'list'
+    ? locations.map(loc => ({ name: loc.name, ref: loc.externalRef, lon: loc.lon, lat: loc.lat }))
+    : siteLines.lines;
+}
+
+/**
  * Upsert a single experience into the database
  */
 async function upsertExperience(
@@ -540,6 +598,7 @@ async function upsertExperience(
   context: SyncRunContext,
   wikidataItems: string[] | null,
   site: Pick<UpsertOptions, 'heritage' | 'arrivesHeld'>,
+  siteLines: SiteLines = { from: 'list' },
 ): Promise<ProcessItemResult> {
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: exp.sourceId,
@@ -564,14 +623,19 @@ async function upsertExperience(
   // that was never touched.
   let contents: ContentsByKind | undefined;
   let partsCreated = 0;
+  const offered = linesToWrite(siteLines, exp.locations);
   if (!context.dryRun) {
     // The site's list lines, as its records in World Heritage components
-    // (ADR-0198, ADR-0200); a site the list gives none holds no line.
-    const written = await writeComponentLines(
-      experienceId,
-      exp.locations.map(loc => ({ name: loc.name, ref: loc.externalRef, lon: loc.lon, lat: loc.lat })),
-      { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
-    );
+    // (ADR-0198, ADR-0200); a site the list gives none holds no line, and one
+    // whose lines Wikidata did not give this run keeps the lines it holds.
+    const written = offered
+      ? await writeComponentLines(
+        experienceId,
+        offered,
+        { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID },
+        { heldWhateverTheGate: siteLines.from === 'wikidata' },
+      )
+      : { delta: { added: [], withdrawn: [], returned: [], changed: [] }, placesMoved: [], partsCreated: [] };
     if (groundMoved || written.placesMoved.length > 0 || written.delta.withdrawn.length > 0) {
       context.onLocationsChanged(experienceId);
     }
@@ -661,6 +725,22 @@ export function syncUnescoSites(
   // What Wikidata states of the lists, from the local subset; null where it holds none.
   let statements: HeritageStatements | null = null;
   const components = newComponentReport();
+  // The sites the List gives neither a point nor a component, and the lines
+  // Wikidata gives them (#3078); null where it was not asked or did not answer.
+  let silentSites = new Set<string>();
+  let wikidataLines: Map<string, WikidataLine[]> | null = null;
+  // The sites whose stored lines are Wikidata's, said again where this run read none.
+  let storedWikidataSites = new Set<string>();
+  /** Ask Wikidata for the components of the sites the List is silent on, by their items. */
+  const readSilentSites = async (records: UnescoApiRecord[], progress: SyncProgress, budget: WaitBudget): Promise<void> => {
+    const sites = records.filter(record => silentSites.has(String(record.id_no).trim()))
+      .map(record => ({ site: String(record.id_no).trim(), items: siteItems(facts, String(record.id_no), record.name_en) }));
+    if (sites.length === 0) return;
+    progress.statusMessage = `Asking Wikidata for the components of ${sites.length} sites the List gives none...`;
+    const live = wikidataDoor(progress, budget, '[UNESCO Sync]');
+    const door: SparqlFn = await wikidataReaderOf(UNESCO_SOURCE_ID) === 'subset' ? subsetOnlyDoor() : (query) => live(query);
+    wikidataLines = await readSiteComponentLines(door, sites, '[UNESCO Sync]', () => progress.cancel);
+  };
 
   /** What the run takes in beside the dataset: the delisted sites Wikidata names, where the subset is built. */
   const withDelisted = async (records: UnescoApiRecord[]): Promise<UnescoItem[]> => {
@@ -673,19 +753,25 @@ export function syncUnescoSites(
   };
 
   const processListed = async (record: UnescoApiRecord, context: SyncRunContext): Promise<ProcessItemResult> => {
-    const processed = withStoredReadings(
-      transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits),
-    );
+    const site = String(record.id_no).trim();
+    const silent = silentSites.has(site);
+    const read = silent ? wikidataLines?.get(site) ?? null : null;
+    const processed = withStoredReadings(transformRecord(
+      record, factsForSite(facts, String(record.id_no), record.name_en), credits, recordsReadAt,
+      componentsFromOf(silent, read !== null, storedWikidataSites.has(site)),
+    ));
     // The site's Wikidata items (#1248), only from an index Wikidata answered.
     const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
-    const history = statements ? historyOfSite(statements, String(record.id_no).trim()) : null;
+    const history = statements ? historyOfSite(statements, site) : null;
     const reading = heritageReadingOf(record, isInDanger(record), history?.stays ?? null, history?.criteria ?? null);
-    const result = await upsertExperience(processed, context, items, { heritage: reading });
+    const result = await upsertExperience(
+      processed, context, items, { heritage: reading }, silent ? { from: 'wikidata', lines: read } : { from: 'list' },
+    );
     if (!context.dryRun && factsAnswered && result.experienceId) {
-      const changed = await resolveSiteComponents(
-        facts, record, processed, result.experienceId, components,
-        { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID }, credits,
-      );
+      const run = { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID };
+      const changed = read
+        ? await recordWikidataComponents(facts, record, read, result.experienceId, components, run, credits)
+        : await resolveSiteComponents(facts, record, processed, result.experienceId, components, run, credits);
       // A component's new picture or description is a change to a part the
       // run already holds, reported with the lines it wrote (ADR-0026).
       const locations = result.contents?.locations;
@@ -704,6 +790,8 @@ export function syncUnescoSites(
     sourceCompleteness: 'authoritative',
     fetchItems: async (progress) => {
       recordsReadAt = todayUtc();
+      wikidataLines = null;
+      storedWikidataSites = await sitesWithWikidataComponents();
       const fixture = await readFixtureRecords<UnescoApiRecord>('unesco.json');
       if (fixture !== null) {
         console.log(`[UNESCO Sync] Using fixture source: ${fixture.length} records`);
@@ -718,7 +806,10 @@ export function syncUnescoSites(
         // pictures.
         storedCredits = await readStoredCredits(UNESCO_SOURCE_ID);
         // A fixture saved from the feed carries its markup: read as the feed is (#1610).
-        const items = await withDelisted(fixture.map(namesAsText));
+        const records = fixture.map(namesAsText);
+        // Wikidata is not asked, so a silent site keeps the lines it holds.
+        silentSites = new Set(records.filter(listGivesNoGround).map(record => String(record.id_no).trim()));
+        const items = await withDelisted(records);
         return { items, fetchedCount: items.length };
       }
 
@@ -728,6 +819,7 @@ export function syncUnescoSites(
       const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
       storedCredits = await readStoredCredits(UNESCO_SOURCE_ID);
       const records = await readUnescoRecords(progress, budget);
+      silentSites = new Set(records.filter(listGivesNoGround).map(record => String(record.id_no).trim()));
 
       // The article and the picture, from the one join that answers both. A
       // site Wikidata states nothing for is a site with neither, not a failed
@@ -746,6 +838,8 @@ export function syncUnescoSites(
         facts = answered;
         credits = await creditsForNewPictures(records, facts, progress, budget, items);
         readings = new Map();
+        // The site's items come from the index, so only an answered one asks about its components.
+        await readSilentSites(records, progress, budget);
       } else {
         console.warn('[UNESCO Sync] Keeping the stored pictures and articles for this run');
         ({ facts, credits, readings } = await indexOfWhatIsStored());
