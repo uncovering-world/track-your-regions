@@ -353,7 +353,8 @@ whole counting a place no longer under it, missing one that is, or counting a
 place as shown to readers that is not, so its "k of N" is wrong. The check
 compares every held row with every row `whole_leaves_expected(NULL)` makes and
 names each difference in words, the whole and the place;
-`SELECT refresh_whole_leaves(ARRAY[id])` settles one whole.
+`SELECT refresh_whole_leaves(ARRAY[id])` settles one whole, and with it the places its count
+counts (`whole_counted_places`), which the same function writes and no check compares.
 
 The five geometry rules exist because defects keep being found by a person
 looking at a map and by nothing else in the repository (#668): three regions
