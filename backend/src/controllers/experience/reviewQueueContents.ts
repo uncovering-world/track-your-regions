@@ -495,7 +495,15 @@ export async function queryAnsweredWithdrawals(
            answered.total AS answered_points_total,
            answered.items AS answered_points,
            NULL::jsonb AS proposed
-    FROM experiences e
+    -- Only the places a withdrawn part is answered under: its whole, or the
+    -- part itself where it holds a kind of its own (recordsAnsweredUnderSql).
+    -- Without it the lateral below ran once for every place in the catalogue
+    -- and found none on almost all of them (#2728).
+    FROM (SELECT DISTINCT unnest(ARRAY[w.whole_id, w.experience_id]) AS id
+            FROM ${MEMBERSHIPS} w
+            JOIN experiences wp ON wp.id = w.experience_id
+           WHERE ${partRecordSql('w')} AND (w.source_membership = 'former' OR wp.gone)) withdrawn
+    JOIN experiences e ON e.id = withdrawn.id
     ${rowKindJoinSql('e', 'mk', 'kd')}
     -- A lateral rather than a join and a GROUP BY, for the cap: the rows have to be
     -- numbered before they are aggregated, or the list cannot be cut without cutting
