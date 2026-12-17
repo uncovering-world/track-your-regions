@@ -34,6 +34,7 @@ credit.
 | 11 | The body says what was found; how the rule works goes behind ⓘ | review only |
 | 12 | A wait, an empty list and a failure say what happened, what stands and what to do | review only |
 | 13 | Each role reads its own words, and one thing has one name | review only |
+| 14 | A place's or a work's name inside a card's own sentence is set in bold | review only |
 
 The lint is `screen-text/guideline` (§ The lint below). It reads the web app's strings and the
 backend's screen texts. *Part* means it catches the plain cases, such as a semicolon or three
@@ -341,6 +342,30 @@ on that screen is explained the first time, behind ⓘ. One thing keeps one name
 
 **After:** the curator's word is *answer* everywhere: "your answer is asked again" and "Keep
 my answer".
+
+### 14. A place's or a work's name inside a card's own sentence is set in bold
+
+Many of the catalogue's names are long descriptive titles from the National Heritage List for
+England and from Wikidata labels. Run into the words around them, they hide where one name ends
+and the next begins. So a name inside a sentence the card writes is set in bold. Bold carries no
+meaning of its own, and the sentence still reads the same aloud. The words do not change. The name
+is a React element (`<strong>{name}</strong>`), never spliced into a string, so a name holding
+`<` or `&` renders as text. A name a person wrote, such as a curator's note, stays as written.
+The near-places card follows it in Jev's reading of a pair, in each place's reading and in the
+sentence that keeps parts of one whole apart (`jevWords`, `judgementWords`, `statementWords` and
+`partsWords` in `MergeProposalsCard.tsx`, through `levelNode` in `JevReading.tsx`).
+
+**Before** (33 words, and the "and" between the names reads like the one inside them):
+
+> Jev reads Hadrian's Wall in wall mile 0, section between Eastfield Avenue and Tumulus Avenue and
+> Hadrian's Wall in wall mile 0, two sections of Hadrian's Wall between Sharpe Road and The Avenue
+> as two places, sure.
+
+**After:** the same words, with the two names as two bold blocks:
+
+> Jev reads **Hadrian's Wall in wall mile 0, section between Eastfield Avenue and Tumulus Avenue**
+> and **Hadrian's Wall in wall mile 0, two sections of Hadrian's Wall between Sharpe Road and The
+> Avenue** as two places, sure.
 
 ## Each role's words
 
