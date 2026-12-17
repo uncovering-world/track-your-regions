@@ -24,13 +24,16 @@ vi.mock('./componentItemController.js', async (importOriginal) => ({
 
 import { pool } from '../../db/index.js';
 import { askJevChoices } from '../../services/jev/jevClient.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
-import { suggestComponentItems } from './componentItemSuggestionController.js';
+import { readOpenCandidates, suggestComponentItems } from './componentItemSuggestionController.js';
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
 
 const SITE = 9860;
+/** A second site, so a pass over every site has more than one to stop before. */
+const SECOND_SITE = 9861;
 const CURATOR = '00000000-0000-4000-8000-000000009860';
 const BOLOGA_FORT = 'Q98601';
 const BOLOGA_TOWER = 'Q98602';
@@ -41,6 +44,8 @@ let records: Record<string, number> = {};
 let proposals: Record<string, number> = {};
 
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE whole_id = $1)', [SECOND_SITE]);
+  await pool.query('DELETE FROM experiences WHERE id = $1', [SECOND_SITE]);
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = $1', [SITE]);
   await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
@@ -52,7 +57,7 @@ async function clear(): Promise<void> {
  * with its record in the site under the line's reference (ADR-0198, ADR-0200).
  * Answers the record, which a confirmed item is written on.
  */
-async function component(ref: string, name: string, lat: number, lon: number, ordinal: number): Promise<number> {
+async function component(ref: string, name: string, lat: number, lon: number, ordinal: number, site = SITE): Promise<number> {
   const part = await pool.query<{ id: number }>(
     `INSERT INTO experiences (name, location) VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
     [name, lon, lat],
@@ -62,7 +67,7 @@ async function component(ref: string, name: string, lat: number, lon: number, or
        (experience_id, whole_id, source_id, external_id, curation_state, published_at,
         reported_name, reported_location, listing_ordinal, last_seen_at)
      VALUES ($1, $2, 10, $3, 'auto', NOW(), $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, NOW()) RETURNING id`,
-    [part.rows[0].id, SITE, ref, name, lon, lat, ordinal],
+    [part.rows[0].id, site, ref, name, lon, lat, ordinal],
   );
   return record.rows[0].id;
 }
@@ -163,6 +168,50 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     const second = await ask();
     expect(mockedAsk).toHaveBeenCalledTimes(1);
     expect(second.suggestions).toEqual(first.suggestions);
+  });
+
+  it("asks in the pass about the open candidates no reading answers, and the card then asks nothing (#1408)", async () => {
+    const running = { isCancelled: () => false };
+    expect(await readOpenCandidates(SITE, { isCancelled: () => true })).toEqual({ read: 0, sites: 0, left: 3 });
+    expect(mockedAsk).not.toHaveBeenCalled();
+
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 3, sites: 1, left: 0 });
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+    expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([FORT(), TOWER(), BUCIUMI()]);
+
+    // Read already: neither a second pass nor the card asks again.
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 0 });
+    expect((await ask()).suggestions).toHaveLength(3);
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts nothing read when the call fails, and stops at the AI spending limit (#1408)', async () => {
+    const running = { isCancelled: () => false };
+    mockedAsk.mockRejectedValueOnce(new Error('Jev did not answer'));
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 3 });
+    expect(await stored()).toEqual([]);
+  });
+
+  it('stops a pass over every site at the AI spending limit\'s first refusal (#1408)', async () => {
+    await pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Second fixture site', ST_SetSRID(ST_MakePoint(23, 47), 4326))`,
+      [SECOND_SITE],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, '9861', 'auto', NOW() FROM experience_sources s WHERE s.id = 1`,
+      [SECOND_SITE],
+    );
+    await proposal(await component('9861-001', 'Gherla', 47.03, 23.91, 1, SECOND_SITE), 'Q98611', 'Castrul Gherla', 40, 0.7, false);
+    mockedAsk.mockReset();
+    mockedAsk.mockRejectedValue(new AISpendingLimitReached('month'));
+
+    const readings = await readOpenCandidates(undefined, { isCancelled: () => false });
+
+    // Two sites at least are unread; the first refusal ends the pass.
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+    expect(readings).toMatchObject({ read: 0, sites: 0 });
+    expect(readings.left).toBeGreaterThanOrEqual(4);
   });
 
   it('records an answer it refused with no judgement, shows none, and does not ask about that candidate again', async () => {

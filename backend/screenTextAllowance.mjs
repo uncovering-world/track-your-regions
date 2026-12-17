@@ -10,7 +10,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/services/sync/archaeology/sites.ts': { breaches: 4, slice: '#2446' },
   'src/services/sync/archaeologySyncService.ts': { breaches: 1, slice: '#2446' },
   'src/services/sync/componentItemFinder.ts': { breaches: 1, slice: '#2446' },
-  'src/services/sync/componentItemJob.ts': { breaches: 10, slice: '#2446' },
+  'src/services/sync/componentItemJob.ts': { breaches: 1, slice: '#2446' },
   'src/services/sync/creditAuthor.ts': { breaches: 2, slice: '#2446' },
   'src/services/sync/mergeProposalFinder.ts': { breaches: 1, slice: '#2446' },
   'src/services/sync/museum/artTest.ts': { breaches: 12, slice: '#2446' },

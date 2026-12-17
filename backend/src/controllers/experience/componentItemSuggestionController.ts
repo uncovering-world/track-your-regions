@@ -29,12 +29,13 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
+import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
 import { candidateReadingSql } from './candidateReading.js';
 import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
-import { recordsAnsweredUnderSql } from '../../db/membership.js';
+import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql } from '../../db/membership.js';
 import { referenceCarriersSql } from '../../db/componentItemSites.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import type { ItemEvidence, ReferenceCarrier } from '../../services/sync/componentItemEvidence.js';
@@ -231,16 +232,24 @@ function sharedOut(inputTokens: number, count: number): number[] {
   return Array.from({ length: count }, (_, i) => each + (i === 0 ? inputTokens - each * count : 0));
 }
 
+/** What one ask came to: what the card may show, the candidates it recorded an answer for, and whether the spending limit stopped it. */
+interface Judged {
+  shown: Suggestion[];
+  read: number;
+  atTheLimit: boolean;
+}
+
 /**
  * Ask Jev about the candidates not yet judged as they stand (`askJevChoices`), and
  * record every answer: a refused one with no judgement, so the same candidate
- * is not paid for again. Answers what the card may show. A call that fails
- * leaves those candidates without a judgement; the next opening asks again.
+ * is not paid for again. A call that fails, or that the AI spending limit
+ * refuses before it is sent, leaves those candidates without a judgement and
+ * reads none: the next opening or pass asks again.
  */
 async function judge(
   experienceId: number, place: { name: string; countries: string[] }, candidates: readonly CandidateRow[],
-): Promise<Suggestion[]> {
-  if (candidates.length === 0) return [];
+): Promise<Judged> {
+  if (candidates.length === 0) return { shown: [], read: 0, atTheLimit: false };
   try {
     const questions = Object.fromEntries(candidates.map(c => [questionKey(c), questionFor(c)]));
     const { answers, model, inputTokens } = await askJevChoices(
@@ -257,14 +266,15 @@ async function judge(
         };
     });
     await store(experienceId, model, judged);
-    return judged
+    const shownNow = judged
       .map((s, i) => shown(candidates[i], s.judgement, s.confidence))
       .filter((s): s is Suggestion => s !== null);
+    return { shown: shownNow, read: judged.length, atTheLimit: false };
   } catch (error) {
     // No judgement for these candidates: the card shows them without one,
     // exactly as on a deployment without Jev.
     console.error('[jev] no judgement for the candidates of experience %d:', experienceId, error);
-    return [];
+    return { shown: [], read: 0, atTheLimit: error instanceof AISpendingLimitReached };
   }
 }
 
@@ -284,5 +294,60 @@ export async function suggestComponentItems(
     .map(c => shown(c, c.stored!.judgement, c.stored!.confidence))
     .filter((s): s is Suggestion => s !== null);
   const fresh = await judge(id, place, place.candidates.filter(c => !c.stored));
-  return { configured: true, suggestions: [...kept, ...fresh] };
+  return { configured: true, suggestions: [...kept, ...fresh.shown] };
+}
+
+/**
+ * The most questions one *Find component items* pass asks Jev (#1408): about
+ * 500,000 input tokens at the 507 a question measured on 2026-12-17, two cents
+ * at $0.042 a million. The pass asks about every candidate that no curator
+ * has opened since it was found, so their readings are on hand to measure and
+ * to answer by.
+ */
+export const PASS_QUESTIONS = 1000;
+
+/** What one pass read with Jev: the candidates answered, their sites, and the open candidates left unread for the next pass. */
+export interface PassReadings {
+  read: number;
+  sites: number;
+  left: number;
+}
+
+/**
+ * Ask Jev about every open candidate no reading answers yet (#1408), site by
+ * site as the card asks it (`openCandidates`, `judge`), up to `PASS_QUESTIONS`
+ * questions: of the site `siteId`, or of every site. Nothing where Jev is not
+ * set up. A site whose call fails is left for the card or the next pass, as
+ * on the card, and the AI spending limit stops the pass at its first refusal.
+ * What it read counts only the answers recorded.
+ */
+export async function readOpenCandidates(
+  siteId: number | undefined, run: { isCancelled: () => boolean },
+): Promise<PassReadings> {
+  if (!jevConfigured()) return { read: 0, sites: 0, left: 0 };
+  const unreadBySite = await pool.query<{ site: number; unread: number }>(
+    `SELECT ${recordAnswererSql('rec')} AS site, count(*)::int AS unread
+       FROM ${MEMBERSHIPS} rec
+       JOIN experiences pl ON pl.id = rec.experience_id
+       JOIN experience_component_item_proposals p ON p.record_id = rec.id
+      WHERE ${openProposalSql('p', 'rec', 'pl')} AND ${candidateReadingSql('p')} IS NULL
+      GROUP BY 1 ORDER BY 1`,
+  );
+  const wanted = unreadBySite.rows.filter(row => siteId === undefined || row.site === siteId);
+  const unreadInAll = wanted.reduce((sum, row) => sum + row.unread, 0);
+  let asked = 0;
+  let read = 0;
+  let sites = 0;
+  for (const { site } of wanted) {
+    if (run.isCancelled() || asked >= PASS_QUESTIONS) break;
+    const place = await openCandidates(site);
+    const unread = place?.candidates.filter(c => !c.stored).slice(0, PASS_QUESTIONS - asked) ?? [];
+    if (!place || unread.length === 0) continue;
+    const judged = await judge(site, place, unread);
+    asked += unread.length;
+    read += judged.read;
+    if (judged.read > 0) sites += 1;
+    if (judged.atTheLimit) break;
+  }
+  return { read, sites, left: Math.max(unreadInAll - read, 0) };
 }
