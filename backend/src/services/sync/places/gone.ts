@@ -30,7 +30,9 @@
  *   nothing, so its end of existence is its removal unless the item says it
  *   stands again (`workEnd`, #2280).
  * - **An archaeological site** is often abandoned and visited as a ruin, so
- *   only a destroyed class or a demolished state ends it (`siteEnd`).
+ *   only a destroyed class or a demolished state ends it (`siteEnd`), and not
+ *   on an item that names itself an archaeological site: its destroyed class
+ *   ends the building, and the remains Archaeology offers stand (#3093).
  * - **A museum's venue** is a building, read as one (`venueEnd`), save that a
  *   museum's own item ends the museum and not the building: the Rodin Gallery
  *   closed on 31 August 2016 and its building stands. A venue whose item is
@@ -81,6 +83,11 @@ export interface EndFacts extends StandingFacts {
   ruinClass: boolean;
   /** A class under *lost artwork* (`Q4140840`), on a work whose remains are not on show. */
   lostClass: boolean;
+  /**
+   * The item names itself an *archaeological site* (`Q839954`) among its own
+   * classes: what Archaeology offers of it is its remains (#3093).
+   */
+  archaeologicalSite?: boolean;
   /**
    * The item is itself the house a kind's membership is of, a museum's own
    * item (`LifetimeReading.membership`): its end statement closes the
@@ -228,12 +235,24 @@ export function venueEnd(facts: EndFacts): EndReading | null {
   return buildingEnd({ ...facts, ended: false, dated: facts.dated.filter((statement) => statement.property !== 'P3999') });
 }
 
-/** An archaeological site's end: only a destroyed class or a demolished state, since a site is often visited as the ruin its end left. */
+/**
+ * An archaeological site's end: only a destroyed class or a demolished state,
+ * since a site is often visited as the ruin its end left. A destroyed class on
+ * an item that names itself an archaeological site is the end of the building
+ * whose remains the site is, and the site stands (#3093, the maintainer's
+ * ruling of 2026-12-17 on the Roman Forum): the Temple of Antoninus and
+ * Faustina, Basilica Aemilia and Basilica Julia, each a *destroyed building*
+ * and an *archaeological site*, stand as their ruins. Read from the item's
+ * classes alone, so the Temple of Divus Augustus, of which nothing is in
+ * sight, reads so too, and a curator answers it. From when the remains stand
+ * is the site's start as the item states it: whether a ruin is offered from
+ * its building's end is open (#3093).
+ */
 export function siteEnd(facts: EndFacts): EndReading | null {
   const plain = plainlyGone(facts);
   if (plain) return plain;
   if (holds(facts)) return null;
-  return facts.destroyedClass ? ended('destroyed') : null;
+  return facts.destroyedClass && !facts.archaeologicalSite ? ended('destroyed') : null;
 }
 
 /**

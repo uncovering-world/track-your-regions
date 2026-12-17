@@ -553,6 +553,15 @@ const DESTROYED_CLASS_ROOT = 'Q19860854';
 /** Wikidata's *ruins*: a class that says what is left of the place is there to see (#2683). */
 const RUINS_CLASS_ROOT = 'Q109607';
 
+/**
+ * Wikidata's *archaeological site*, named among an item's own classes: the
+ * item is the site, whose remains Archaeology offers (`siteEnd`, #3093). Its
+ * own class and not its tree, as the rule was measured on the catalogue of
+ * 2026-12-17: Basilica Aemilia names it beside *destroyed building or
+ * structure*.
+ */
+const ARCHAEOLOGICAL_SITE = 'Q839954';
+
 /** The classes under each of a membership's house roots. */
 async function housesOf(sparql: SparqlFn, roots: readonly string[]): Promise<ReadonlySet<string>> {
   const houses = new Set<string>();
@@ -686,6 +695,7 @@ export async function readLifetimes(
       destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls) && !(ruinClass && cls === DESTROYED_CLASS_ROOT)),
       ruinClass,
       lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
+      archaeologicalSite: known.classes.includes(ARCHAEOLOGICAL_SITE),
       house,
     };
     const end = reading.end ? reading.end(endFacts) : null;
