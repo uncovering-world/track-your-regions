@@ -33,8 +33,9 @@ function invalidateCache(): void {
 /** Per-feature default models (override the global default). */
 const FEATURE_DEFAULTS: Partial<Record<ModelFeature, string>> = {
   cv_cluster_match: 'o4-mini',
-  // The OpenAI half of the pair that reads a monument's dedication from its lead (ADR-0201, #2472): the model it was measured with.
-  lead_dedication: 'gpt-5-mini',
+  // The OpenAI half of the pair that reads a monument's dedication from its lead (ADR-0201): the model the
+  // pair was measured with on #2472's 64 leads, 24 right and none wrong with Claude Haiku (#3086).
+  lead_dedication: 'gpt-6-luna',
 };
 
 /** Each feature's own default model as the setting it stands for (`model.<feature>`), for a reader of the settings to show what runs. */
