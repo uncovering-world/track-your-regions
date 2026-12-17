@@ -25,7 +25,7 @@
  * aside.
  */
 
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { Box, Card, CardContent, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { answerMergeProposals, suggestMergeProposals, type MergeProposalsAnswered, type MergeProposalSuggestions } from '../../api/curation';
@@ -36,7 +36,7 @@ import { distanceLabel } from '../../utils/moveDescription';
 import { plural } from '../../utils/plural';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, NotSure, saveLabel } from '../shared/ReasonPick';
-import { JevReading, levelWords, readingLevel } from './JevReading';
+import { JevReading, levelNode, readingLevel } from './JevReading';
 import { GroupOnMap, GroupPlacesTable } from './MergeGroupPlaces';
 import { SharedItemQuestion } from './SharedItemQuestion';
 import {
@@ -77,10 +77,10 @@ function picksFor(choice: Choice | '', places: readonly GroupPlace[], menus: Pic
 }
 
 /** "The main chapel (Dzordzor) and The Baran village (Dzordzor) are parts of …, so they stay two places." */
-function partsWords(parts: readonly GroupPlace[]): string {
-  const names = parts.map(part => part.name);
-  const listed = names.length === 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-  return `${listed} are parts of ${parts[0].partOf!.name}, so they stay ${names.length === 2 ? 'two' : 'separate'} places.`;
+function partsWords(parts: readonly GroupPlace[]): ReactNode {
+  const names = parts.map(part => <strong key={part.id}>{part.name}</strong>);
+  const listed = names.flatMap((name, i) => i === 0 ? [name] : [i === names.length - 1 ? ' and ' : ', ', name]);
+  return <>{listed} are parts of <strong>{parts[0].partOf!.name}</strong>, so they stay {names.length === 2 ? 'two' : 'separate'} places.</>;
 }
 
 /** "Places of worship · World Heritage Sites (Armenian Monastic Ensembles of Iran)": what the places are, each said once. */
@@ -117,32 +117,37 @@ function nearWords(pairs: readonly GroupPair[]): string {
  * "Wikidata says Antonine Wall is part of Frontiers of the Roman Empire, 125 km
  * from its nearest place."
  */
-function statementWords(pair: GroupPair, statement: NonNullable<GroupPair['statement']>, nameOf: (id: number) => string): string {
+function statementWords(pair: GroupPair, statement: NonNullable<GroupPair['statement']>, nameOf: (id: number) => string): ReactNode {
   const whole = pair.placeA === statement.partId ? pair.placeB : pair.placeA;
-  return `Wikidata says ${nameOf(statement.partId)} is part of ${nameOf(whole)}, ${distanceLabel(pair.distanceM)} from its nearest place.`;
+  return <>Wikidata says <strong>{nameOf(statement.partId)}</strong> is part of <strong>{nameOf(whole)}</strong>, {distanceLabel(pair.distanceM)} from its nearest place.</>;
 }
 
 /** How the pass found the group: its near pairs in one sentence, and each statement's pair in one of its own. */
-function foundWords(pairs: readonly GroupPair[], nameOf: (id: number) => string): string {
+function foundWords(pairs: readonly GroupPair[], nameOf: (id: number) => string): ReactNode[] {
   const near = pairs.filter(pair => !pair.statement);
   const stated = pairs.flatMap(pair => pair.statement ? [statementWords(pair, pair.statement, nameOf)] : []);
-  return [near.length > 0 ? nearWords(near) : null, ...stated].filter(Boolean).join(' ');
+  return near.length > 0 ? [nearWords(near), ...stated] : stated;
 }
 
-/** What Jev makes of a pair, naming the other place. */
-function judgementWords(judgement: Judgement, other: string): string {
-  if (judgement.judgement === 'one') return `the same place as ${other}`;
-  if (judgement.judgement === 'two') return `a place apart from ${other}`;
-  return `one a part of the other, with ${other}`;
+/**
+ * What Jev makes of a pair, naming the other place in bold (#3081): names such
+ * as "Hadrian's Wall in wall mile 0, section between Eastfield Avenue and
+ * Tumulus Avenue" carry words a sentence's own could be taken for.
+ */
+function judgementWords(judgement: Judgement, other: string): ReactNode {
+  const name = <strong>{other}</strong>;
+  if (judgement.judgement === 'one') return <>the same place as {name}</>;
+  if (judgement.judgement === 'two') return <>a place apart from {name}</>;
+  return <>one a part of the other, with {name}</>;
 }
 
-/** Jev's readings in the quiet line: one named, more counted, each said beside its place under the menus. */
-function jevWords(readings: ReadonlyArray<{ pair: GroupPair; judgement: Judgement }>, nameOf: (id: number) => string): string | null {
+/** Jev's readings in the quiet line: one named, its two places in bold (#3081), more counted, each said beside its place under the menus. */
+function jevWords(readings: ReadonlyArray<{ pair: GroupPair; judgement: Judgement }>, nameOf: (id: number) => string): ReactNode {
   if (readings.length === 0) return null;
   if (readings.length > 1) return `Jev reads ${plural(readings.length, 'pair')}: each is said under its place in “Some are one place…”.`;
   const [{ pair, judgement }] = readings;
   const what = { one: 'one place', two: 'two places', part_of: 'one a part of the other' }[judgement.judgement];
-  return `Jev reads ${nameOf(pair.placeA)} and ${nameOf(pair.placeB)} as ${what}, ${readingLevel(judgement.confidence) === 'sure' ? 'sure' : 'leaning'}.`;
+  return <>Jev reads <strong>{nameOf(pair.placeA)}</strong> and <strong>{nameOf(pair.placeB)}</strong> as {what}, {readingLevel(judgement.confidence) === 'sure' ? 'sure' : 'leaning'}.</>;
 }
 
 /**
@@ -254,14 +259,16 @@ function GroupCard({ item, group, onDone, onSkip }: {
       return (
         <JevReading
           key={pair.proposalId} confidence={judgement.confidence}
-          words={levelWords(judgement.confidence, judgementWords(judgement, other.name))}
+          words={levelNode(judgement.confidence, judgementWords(judgement, other.name))}
           disagrees={contradictsEvidence(place, other, judgement)}
         />
       );
     });
   };
 
-  const found = [foundWords(pairs, nameOf), jevWords(readings, nameOf)].filter(Boolean).join(' ');
+  // Sentences, each closed by its own full stop, set side by side with a space between.
+  const found = [...foundWords(pairs, nameOf), jevWords(readings, nameOf)].filter(Boolean)
+    .map((sentence, index) => <Fragment key={index}>{index > 0 && ' '}{sentence}</Fragment>);
   return (
     <Card variant="outlined">
       <CardContent>
