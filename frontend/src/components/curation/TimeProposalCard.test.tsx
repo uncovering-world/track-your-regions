@@ -184,7 +184,7 @@ describe('a proposed closure', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Not sure' })[0]);
     expect(onSkip).not.toHaveBeenCalled();
     expect(screen.queryByRole('heading', { name: /Is Pergamon Museum closed\?/ })).toBeNull();
-    expect(screen.getByRole('heading', { name: /Is it closed from November to April\?/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Is it closed from (1 November|November 1) to (30 April|April 30)\?$/ })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Not sure' }));
     expect(onSkip).toHaveBeenCalledTimes(1);
@@ -253,10 +253,11 @@ describe('a proposed season', () => {
     mockedAnswer.mockResolvedValue({ experienceId: 9003, proposalId: 34 });
   });
 
-  it('asks whether the Sanssouci Picture Gallery is closed in the months OpenStreetMap leaves out', () => {
+  it('asks whether the Sanssouci Picture Gallery is closed in the months OpenStreetMap leaves out, by their days (#3134)', () => {
     show([SANSSOUCI]);
-    expect(screen.getByRole('heading', { name: 'Is it closed from November to April?' })).toBeTruthy();
-    const answers = within(screen.getByRole('group', { name: 'Is it closed from November to April?' }));
+    // "From November to April" also reads as open from 1 April; the table under it says 30 April.
+    expect(screen.getByRole('heading', { name: /^Is it closed from (1 November|November 1) to (30 April|April 30)\?$/ })).toBeTruthy();
+    const answers = within(screen.getByRole('group', { name: /^Is it closed from (1 November|November 1) to (30 April|April 30)\?$/ }));
     expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['No, open all year', 'Yes', 'Other months…']);
   });
 
@@ -275,7 +276,7 @@ describe('a proposed season', () => {
     fireEvent.click(screen.getByLabelText('The months shift a little from year to year'));
     pick('How do you know?', 'Their website');
     expect(mockedAnswer).not.toHaveBeenCalled();
-    fireEvent.click(save('Save: closed from November to April'));
+    fireEvent.click(save(/^Save: closed from (1 November|November 1) to (30 April|April 30)$/));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9003, {
       proposalId: 34, answer: 'yes', reasonCode: 'own-website', shifts: true,
     }));
@@ -286,7 +287,7 @@ describe('a proposed season', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Other months…' }));
     pick('To', 'September');
     pick('How do you know?', 'Their website');
-    fireEvent.click(save('Save: open from May to September'));
+    fireEvent.click(save(/^Save: open from (1 May|May 1) to (30 September|September 30)$/));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9003, expect.objectContaining({ fromMonth: 5, untilMonth: 9 })));
   });
 
