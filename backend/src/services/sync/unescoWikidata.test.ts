@@ -410,6 +410,25 @@ describe('resolving components to their items', () => {
     ]);
   });
 
+  it('resolves a component the list numbers under another property number (#3127)', () => {
+    // The Jesuit Missions of the Guaranis is 275; the list numbers its parts
+    // 291-001 to 291-005, and São Miguel das Missões also carries 275-001.
+    const guarani = indexWorldHeritageFacts([
+      binding('275', 'Q465960'),
+      binding('275-001', 'Q503828'),
+      binding('291-001', 'Q503828'),
+      binding('291-004', 'Q681861'),
+      binding('292-004', 'Q99999999'),
+    ] as never);
+    const resolution = resolveComponents(guarani, '275', ['291-001', '291-002', '291-004']);
+    expect(resolution.items).toEqual([
+      { ref: '291-001', item: 'Q503828' },
+      { ref: '291-002', item: null },
+      { ref: '291-004', item: 'Q681861' },
+    ]);
+    expect(resolution.ambiguous).toEqual([]);
+  });
+
   it('resolves nothing for a site Wikidata names no component of', () => {
     expect(resolveComponents(index, '1428', ['1428-001']).items).toEqual([{ ref: '1428-001', item: null }]);
   });
@@ -442,6 +461,15 @@ describe("a component's picture and description", () => {
     expect(componentContents(index, '1363', resolvedComponents(resolution))).toEqual([
       { ref: '1363-002', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi' },
       { ref: '1363-061', image: null, description: null, article: null },
+    ]);
+  });
+
+  it('reads the contents of a component the list numbers under another property number (#3127)', () => {
+    const guarani = indexWorldHeritageFacts([
+      binding('291-004', 'Q681861', `${COMMONS}Loreto.jpg`, 'Jesuit reduction in Misiones'),
+    ] as never);
+    expect(componentContents(guarani, '275', resolvedComponents(resolveComponents(guarani, '275', ['291-004'])))).toEqual([
+      { ref: '291-004', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null },
     ]);
   });
 

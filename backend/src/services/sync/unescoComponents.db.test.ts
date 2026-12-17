@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { newComponentReport, resolveSiteComponents } from './unescoComponents.js';
+import { componentPicturesToCredit, newComponentReport, resolveSiteComponents } from './unescoComponents.js';
 import { indexWorldHeritageFacts } from './unescoWikidata.js';
 
 /**
@@ -141,5 +141,74 @@ describe("a World Heritage run's components, resolved to their items (#2708)", (
       { ref: '1239bis-006', item: 'Q641741', image_url: null, credit: null, subtitle: 'residential area in Berlin, Germany' },
     ]);
     expect(changed.map(entry => entry.item.ref)).toEqual(['1239bis-006']);
+  });
+});
+
+/**
+ * The Jesuit Missions of the Guaranis is property 275, and the list numbers its
+ * parts 291-001 to 291-005 (#3127). Nuestra Señora de Loreto's item Q681861
+ * carries 291-004 and nothing under 275, so the run reads it under the number
+ * its reference carries: the part gets its item, its picture and its subtitle,
+ * and the picture is one the run asks Commons to credit.
+ */
+describe('a component the list numbers under another property number (#3127)', () => {
+  const GUARANI = 9275;
+  const LORETO = 'http://commons.wikimedia.org/wiki/Special:FilePath/Loreto%20Misiones.jpg';
+  const facts = indexWorldHeritageFacts([binding('291-004', 'Q681861', LORETO, 'Jesuit reduction in Misiones')] as never);
+
+  const clearGuarani = async () => {
+    await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE whole_id = $1)', [GUARANI]);
+    await pool.query('DELETE FROM experiences WHERE id = $1', [GUARANI]);
+  };
+
+  it('gives the part its item, picture and subtitle, and asks for the picture\'s credit', async () => {
+    await clearGuarani();
+    try {
+      await pool.query(
+        `INSERT INTO experiences (id, name, location)
+         VALUES ($1, 'Jesuit Missions of the Guaranis', ST_SetSRID(ST_MakePoint(-55.5, -27.5), 4326))`, [GUARANI],
+      );
+      await pool.query(
+        `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+         SELECT $1, s.kind_id, s.id, '9275', 'verified', NOW() FROM experience_sources s
+          WHERE s.name = 'UNESCO World Heritage Sites'`, [GUARANI],
+      );
+      const part = (await pool.query<{ id: number }>(
+        `INSERT INTO experiences (name, location) VALUES ('Nuestra Señora de Loreto', ST_SetSRID(ST_MakePoint(-55.53, -27.33), 4326))
+         RETURNING id`,
+      )).rows[0].id;
+      await pool.query(
+        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at,
+                                     reported_name, reported_location)
+         VALUES ($2, $1, 10, '291-004', 'verified', NOW(), 'Nuestra Señora de Loreto', ST_SetSRID(ST_MakePoint(-55.53, -27.33), 4326))`,
+        [GUARANI, part],
+      );
+      const source = await pool.query<{ id: number; requires_curation: boolean }>(
+        `SELECT id, requires_curation FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
+      );
+      const { id: sourceId, requires_curation: wasGated } = source.rows[0];
+      await pool.query('UPDATE experience_sources SET requires_curation = false WHERE id = $1', [sourceId]);
+      try {
+        await resolveSiteComponents(
+          facts, { id_no: 275, name_en: 'Jesuit Missions of the Guaranis' }, { locations: [{ externalRef: '291-004' }] },
+          GUARANI, newComponentReport(), { syncLogId: null, sourceId }, new Map(),
+        );
+      } finally {
+        await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [sourceId, wasGated]);
+      }
+      const written = await pool.query<{ item: string | null; image_url: string | null; subtitle: string | null }>(
+        `SELECT rec.wikidata_items[1] AS item, e.image_url, e.subtitle
+           FROM source_records rec JOIN experiences e ON e.id = rec.experience_id
+          WHERE rec.whole_id = $1 AND rec.source_id = 10`, [GUARANI],
+      );
+      expect(written.rows).toEqual([{ item: 'Q681861', image_url: LORETO, subtitle: 'Jesuit reduction in Misiones' }]);
+    } finally {
+      await clearGuarani();
+    }
+  });
+
+  it('asks Commons to credit the picture of a component read under the number its reference carries', async () => {
+    expect(await componentPicturesToCredit(facts, [{ site: 275, refs: ['291-004'] }])).toEqual([LORETO]);
+    expect(await componentPicturesToCredit(facts, [{ site: 275, refs: [] }])).toEqual([]);
   });
 });

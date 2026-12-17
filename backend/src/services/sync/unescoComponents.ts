@@ -21,7 +21,8 @@ import { writeComponentContents } from './componentContentWriter.js';
 import type { ComponentItemsReport } from './syncUtils.js';
 import type { ContentItemChange } from './types.js';
 import {
-  componentContents, resolveComponents, resolvedComponents, type ComponentResolution, type WorldHeritageIndex,
+  componentCandidates, componentContents, resolveComponents, resolvedComponents, type ComponentResolution,
+  type WorldHeritageIndex,
 } from './unescoWikidata.js';
 import type { WikidataLine } from './unescoWikidataComponents.js';
 
@@ -50,15 +51,17 @@ export function finishComponentReport(report: ComponentItemsReport): ComponentIt
  * The component pictures this run is about to write that no place holds a
  * credit for yet (#1270): the run asks Commons about those only, beside the
  * sites' own pictures, and a part receiving one of the others takes the
- * credit a place already holds for that file (`writeComponentContents`).
+ * credit a place already holds for that file (`writeComponentContents`). Each
+ * site's components are read under every number its references carry
+ * (`componentCandidates`), as the run resolves them.
  */
 export async function componentPicturesToCredit(
   facts: WorldHeritageIndex,
-  sites: ReadonlyArray<string | number>,
+  sites: ReadonlyArray<{ site: string | number; refs: readonly string[] }>,
 ): Promise<string[]> {
   const offered = new Set<string>();
-  for (const site of sites) {
-    for (const candidate of facts.bySite.get(String(site))?.component ?? []) {
+  for (const { site, refs } of sites) {
+    for (const candidate of componentCandidates(facts, String(site), refs)) {
       if (candidate.image && !candidate.deprecated && isCommonsPictureUrl(candidate.image)) offered.add(candidate.image);
     }
   }
@@ -145,7 +148,7 @@ async function recordResolution(
 ): Promise<ContentItemChange[]> {
   const site = String(record.id_no);
   const known = resolvedComponents(resolution);
-  const indexed = new Set((facts.bySite.get(site)?.component ?? []).map(candidate => candidate.item?.split('/').pop()));
+  const indexed = new Set(componentCandidates(facts, site, known.map(one => one.ref)).map(candidate => candidate.item?.split('/').pop()));
   let changed: ContentItemChange[];
   try {
     await writeLineItems(experienceId, known);

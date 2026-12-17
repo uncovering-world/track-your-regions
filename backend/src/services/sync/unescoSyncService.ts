@@ -226,7 +226,10 @@ async function creditsForNewPictures(
   // The components' own pictures too (#1270), the ones no point holds a credit
   // for: one batch of questions to Commons for the run. A delisted site's
   // picture is asked with them, so it is credited like a listed site's.
-  const wanted = new Set<string>(await componentPicturesToCredit(facts, records.map(record => record.id_no)));
+  const wanted = new Set<string>(await componentPicturesToCredit(facts, records.map(record => ({
+    site: record.id_no,
+    refs: parseComponentsList(record.components_list).flatMap(line => (line.externalRef ? [line.externalRef] : [])),
+  }))));
   const sites = [
     ...records.map((record) => ({ site: String(record.id_no), name: record.name_en })),
     // A held former site keeps the picture it has: only its history is written.
