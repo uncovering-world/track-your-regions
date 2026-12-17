@@ -9,9 +9,11 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('../../db/index.js', () => ({
-  pool: { query: vi.fn() },
-}));
+vi.mock('../../db/index.js', () => {
+  const query = vi.fn();
+  // A write's transaction sends on the same mocked client, so one list holds every statement.
+  return { pool: { query }, inTransaction: vi.fn(async (work: (client: { query: typeof query }) => Promise<unknown>) => work({ query })) };
+});
 
 type Query = ReturnType<typeof vi.fn>;
 const load = () => import('./aiSettingsService.js');
@@ -62,6 +64,22 @@ describe('updateSetting', () => {
     expect(sql).toMatch(/INSERT INTO ai_settings \(key, value, updated_at\)/);
     expect(sql).toMatch(/ON CONFLICT \(key\) DO UPDATE SET value = EXCLUDED\.value, updated_at = NOW\(\)/);
     expect(params).toEqual(['model.extraction', 'gpt-y']);
+  });
+
+  it('clears the mark of an unserved model with a new choice of the feature\'s model, and only then (#3086)', async () => {
+    await service.updateSetting('model.lead_dedication', 'gpt-5.4-mini');
+    expect(mockedQuery.mock.calls[1]).toEqual(['DELETE FROM ai_settings WHERE key = $1', ['unavailable.lead_dedication']]);
+
+    mockedQuery.mockClear();
+    await service.updateSetting('cv_pipeline_implementation', 'python');
+    expect(mockedQuery.mock.calls.filter(([sql]) => /^DELETE/.test(String(sql)))).toHaveLength(0);
+  });
+
+  it('writes the mark a run leaves as the model, the reason and when (#3086)', async () => {
+    await service.recordModelUnavailable('lead_dedication', { model: 'gpt-5-mini', reason: '404 deprecated' });
+    const [, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
+    expect(params[0]).toBe('unavailable.lead_dedication');
+    expect(JSON.parse(String(params[1]))).toMatchObject({ model: 'gpt-5-mini', reason: '404 deprecated', at: expect.any(String) });
   });
 
   it('drops the cache, so the next read goes back to the table', async () => {

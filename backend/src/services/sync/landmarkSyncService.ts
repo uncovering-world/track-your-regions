@@ -36,7 +36,8 @@ import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type Surr
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
 import { attachMakers } from './places/makers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
-import { leadDedicationReader } from './places/leadDedication.js';
+import { CLAUDE_LEAD_MODEL } from '../ai/leadDedicationModels.js';
+import { leadDedicationReader, settleUnavailableMark } from './places/leadDedication.js';
 import type { SubjectReading } from './subjectWrites.js';
 import { worldHistory, type WorldHistory } from './places/worldMemory.js';
 import { readStreetArt } from './publicArt/streetArtPlaces.js';
@@ -444,13 +445,25 @@ async function writeWorkInOnePlace(
  */
 async function readWhatEachCommemorates(items: WikidataLandmark[], sourceId: number, sparql: SparqlFn, progress: SyncProgress): Promise<void> {
   progress.statusMessage = 'Reading whom or what each place commemorates...';
-  const readings = await readCommemorates(items, sparql, await commemorationWiki(progress), await leadDedicationReader(() => progress.cancel));
+  const reader = await leadDedicationReader(() => progress.cancel);
+  const readings = await readCommemorates(items, sparql, await commemorationWiki(progress), reader);
   for (const item of items) {
     const reading = readings.get(item.qid);
     if (reading?.commemorates) item.commemorates = reading.commemorates;
     if (reading?.depicts) item.depicts = reading.depicts;
     if (readings.unread.has(item.qid)) item.commemoratesUnread = true;
     if (sourceId === LANDMARK_SOURCE_ID) item.type = typeByDepicted(item.type, Boolean(reading?.religious)) as typeof item.type;
+  }
+  if (!reader) return;
+  await settleUnavailableMark(reader);
+  // A retired model reads nothing, and the run says so rather than ending success (#3086).
+  if (reader.unavailable) {
+    progress.unavailableModel = {
+      step: 'dedications from article leads',
+      // AI Settings picks only the OpenAI half; Claude's is named in the code.
+      setting: reader.unavailable.model === CLAUDE_LEAD_MODEL ? null : 'Dedication from a lead',
+      model: reader.unavailable.model, unread: readings.unreadLeads.size,
+    };
   }
 }
 

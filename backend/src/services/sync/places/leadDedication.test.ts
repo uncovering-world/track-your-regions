@@ -18,16 +18,18 @@ import { describe, expect, it, vi, type Mock } from 'vitest';
 import type { Commemorates } from '@tyr/shared/commemorates';
 
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn(async () => ({ rows: [] })) } }));
+vi.mock('../../ai/aiSettingsService.js', () => ({ recordModelUnavailable: vi.fn(async () => {}), clearModelUnavailable: vi.fn(async () => {}), getModelForFeature: vi.fn(async () => 'gpt-5-mini') }));
 
 import { pool } from '../../../db/index.js';
 import type { HeldLines } from '../../../db/subjectWriter.js';
 import { decideSubjects, type SubjectGate, type SubjectReading } from '../subjectWrites.js';
-import { leadInstructions, type DedicationModel } from '../../ai/leadDedicationModels.js';
+import { CLAUDE_LEAD_MODEL, leadInstructions, type DedicationModel } from '../../ai/leadDedicationModels.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
+import { clearModelUnavailable, recordModelUnavailable } from '../../ai/aiSettingsService.js';
 import { UNTRUSTED_DATA_RULE } from '../../ai/openaiShared.js';
 import type { CommemorationWiki, PlaceReading, ResolvedArticle, SubjectKind } from './commemorates.js';
 import {
-  agreedLink, dedicatedTo, dedicationQuestion, languageName, leadAnswerStore, linkNamed, promptLead, readLeadDedications, type KeptAnswer,
+  agreedLink, dedicatedTo, dedicationQuestion, languageName, leadAnswerStore, linkNamed, promptLead, readLeadDedications, settleUnavailableMark, type KeptAnswer,
   type LeadAnswerStore, type LeadDedicationReader, type LeadWikidata,
 } from './leadDedication.js';
 import type { OwnArticle } from './ownLanguage.js';
@@ -366,6 +368,52 @@ describe('reading the dedications of a run', () => {
     // The leads asked about are the four already in flight when the first refusal came, one a worker.
     for (const m of [claude, openai]) expect(m.ask).toHaveBeenCalledTimes(4);
     for (const m of [claude, openai]) expect(m.logUsage).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks no more leads once the provider says it no longer serves a model, and says which (#3086)', async () => {
+    const memorials = Array.from({ length: 10 }, (_, i) => ({ qid: `Q${9_930_000 + i}`, articleUrl: article(`Memorial_${i}`), label: `Memorial ${i}` }));
+    const leads = Object.fromEntries(memorials.map((_, i) => [`Memorial ${i}`, { wikitext: 'A memorial to the Emperor [[Trajan]].', revid: 100 + i }]));
+    const [claude, openai] = agreeing();
+    // OpenAI's answer to gpt-5-mini since December 2026.
+    vi.mocked(openai.ask).mockRejectedValue(Object.assign(new Error('404 The model gpt-5-mini has been deprecated'), { status: 404 }));
+    const reader: LeadDedicationReader = { models: [claude, openai], store: memoryStore() };
+    const unread = await readLeadDedications(memorials, new Map(), { kinds: new Map(), articles: new Map() }, wiki(leads), wikidata(), reader);
+    expect(reader.unavailable).toEqual({ model: 'gpt-5-mini', reason: '404 The model gpt-5-mini has been deprecated' });
+    expect(unread.size).toBe(10);
+    // Only the leads in flight when the first 404 came are asked, one a worker, not all ten.
+    expect(openai.ask).toHaveBeenCalledTimes(4);
+    expect(reader.answeredBy).toEqual(new Set(['claude-haiku-5-5']));
+  });
+
+  it("keeps the provider's word that it no longer serves a model when the other model's answer was not saved (#3086)", async () => {
+    const memorials = Array.from({ length: 10 }, (_, i) => ({ qid: `Q${9_940_000 + i}`, articleUrl: article(`Memorial_${i}`), label: `Memorial ${i}` }));
+    const leads = Object.fromEntries(memorials.map((_, i) => [`Memorial ${i}`, { wikitext: 'A memorial to the Emperor [[Trajan]].', revid: 100 + i }]));
+    const [claude, openai] = agreeing();
+    vi.mocked(openai.ask).mockRejectedValue(Object.assign(new Error('404 The model gpt-5-mini has been deprecated'), { status: 404 }));
+    const store = memoryStore();
+    vi.mocked(store.keep).mockRejectedValue(new Error('the database went away'));
+    const reader: LeadDedicationReader = { models: [claude, openai], store };
+    const unread = await readLeadDedications(memorials, new Map(), { kinds: new Map(), articles: new Map() }, wiki(leads), wikidata(), reader);
+    expect(reader.unavailable).toEqual({ model: 'gpt-5-mini', reason: '404 The model gpt-5-mini has been deprecated' });
+    expect(unread.size).toBe(10);
+    expect(openai.ask).toHaveBeenCalledTimes(4);
+  });
+
+  it('marks the model for AI Settings, and clears the mark once every model answers (#3086)', async () => {
+    const [claude, openai] = agreeing();
+    vi.mocked(recordModelUnavailable).mockClear();
+    vi.mocked(clearModelUnavailable).mockClear();
+    await settleUnavailableMark({ models: [claude, openai], store: memoryStore(), unavailable: { model: 'gpt-5-mini', reason: '404' } });
+    expect(recordModelUnavailable).toHaveBeenCalledWith('lead_dedication', { model: 'gpt-5-mini', reason: '404' });
+
+    await settleUnavailableMark({ models: [claude, openai], store: memoryStore(), answeredBy: new Set([claude.model]) });
+    expect(clearModelUnavailable).not.toHaveBeenCalled();
+    // Claude's model is no setting of AI Settings: its row would mark the OpenAI choice, which changing fixes nothing.
+    vi.mocked(recordModelUnavailable).mockClear();
+    await settleUnavailableMark({ models: [claude, openai], store: memoryStore(), unavailable: { model: CLAUDE_LEAD_MODEL, reason: '404' } });
+    expect(recordModelUnavailable).not.toHaveBeenCalled();
+    await settleUnavailableMark({ models: [claude, openai], store: memoryStore(), answeredBy: new Set([claude.model, openai.model]) });
+    expect(clearModelUnavailable).toHaveBeenCalledWith('lead_dedication');
   });
 
   it('keeps nothing and names nothing where a call fails, and goes on with the other places', async () => {

@@ -74,6 +74,13 @@ export interface SyncProgress {
    */
   visitQuestions?: VisitQuestionTally;
   /**
+   * A model a step asked that its provider no longer serves (#3086), once one
+   * answered so: the step, the AI Settings row its model is picked on (null
+   * for a model the code names, Claude's half of the dedication pair), the
+   * model, and how many places it left unread. The run ends `partial`.
+   */
+  unavailableModel?: { step: string; setting: string | null; model: string; unread: number };
+  /**
    * Whether the run is asking about its offered places (#1770): its last step,
    * after the items, which a Cancel stops on its own (`isCancellable`).
    */

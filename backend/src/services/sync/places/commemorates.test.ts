@@ -494,6 +494,8 @@ describe('reading the places of a run', () => {
     const found = await readCommemorates([{ qid: ATATURK_BUST, articleUrl: article('Atatürk_bust'), label: 'Atatürk bust' }], subsetOnlyDoor(), read);
     // The Commemorates line is not this pass's to change, so whom it names is the stored line's, and the gate reads Depicts against that.
     expect([...found.unread]).toEqual([ATATURK_BUST]);
+    // A war's lead left unread is not the dedication reader's: a closing line counting what that reader left leaves it out (#3086).
+    expect([...found.unreadLeads]).toEqual([]);
     expect(found.get(ATATURK_BUST)?.depicts?.subjects.map((subject) => subject.item)).toEqual([REPUBLIC_FOUNDERS[0]]);
   });
 
@@ -542,9 +544,12 @@ describe('reading the places of a run', () => {
     const store = { kept: vi.fn(async () => new Map()), keep: vi.fn(async () => undefined) };
     const keyed = await readCommemorates([treptow, lincoln], subsetOnlyDoor(), read, { models, store });
     expect([...keyed.unread]).toEqual([TREPTOW_MEMORIAL]);
+    // Treptow's war left it unread, not the dedication reader, which never asks about a place a step named (#3086).
+    expect([...keyed.unreadLeads]).toEqual([]);
     // Without both keys no lead is read (ADR-0201 decision 7): every place no other step names is unread.
     const unkeyed = await readCommemorates([lincoln, brandenburg], subsetOnlyDoor(), wiki({}, {}));
     expect([...unkeyed.unread]).toEqual([BRANDENBURG_GATE]);
+    expect([...unkeyed.unreadLeads]).toEqual([BRANDENBURG_GATE]);
     expect(unkeyed.has(BRANDENBURG_GATE)).toBe(false);
   });
 

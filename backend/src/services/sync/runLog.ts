@@ -55,7 +55,9 @@ export async function recordChangesetOrMark(
  *   sweep refused a run that admitted nothing or under half what the last one
  *   did, so the places the kind's rule would delist stayed admitted (ADR-0024,
  *   #751). The "Withdrawals skipped" or "Admission sweep skipped" line on the
- *   run card is what tells this one from the other two at the chip.
+ *   run card is what tells this one from the other two at the chip. A
+ *   model the provider no longer serves (#3086) is the same kind: no item
+ *   errored, and a step read nothing, which the closing line names.
  * - placement's — the run finished but placing what it moved did not. That one
  *   *is* a progress state, assigned later by `terminalStatus`.
  *
@@ -74,7 +76,7 @@ export function computeFinalStatus(
   // is the same: the kind's rule was not applied to what it no longer admits,
   // and the collapse that refused it is what a person has to look at.
   if (progress.errors === 0) {
-    return skipped.withdrawal === null && skipped.admissionSweep === null ? 'success' : 'partial';
+    return skipped.withdrawal === null && skipped.admissionSweep === null && !progress.unavailableModel ? 'success' : 'partial';
   }
   // A run that touched nothing at all failed; one that found everything already
   // current did not, even if a straggler errored.
@@ -140,7 +142,8 @@ export function completionMessage(
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
-    + keptGatherSentence(progress.keptGather);
+    + keptGatherSentence(progress.keptGather)
+    + unavailableModelSentence(progress.unavailableModel);
 }
 
 /**
@@ -197,6 +200,22 @@ export function pinsSentence(pins: PinTally | undefined, dryRun = false): string
   const standing = pins.standing ? `, ${pins.standing} left as the curator answered` : '';
   // A preview writes no question, so its history says what it would have asked.
   return `; pins: ${pins.asked} ${dryRun ? 'would be asked' : 'asked'} about again${waiting}, ${pins.agreed} agreed with${standing}`;
+}
+
+/**
+ * A model its provider no longer serves (#3086), at the end of the closing
+ * line, as sentences of their own: the step that asks it read nothing, and
+ * the run says where the admin picks another rather than ending `success`
+ * with nothing read.
+ */
+export function unavailableModelSentence(unavailable: SyncProgress['unavailableModel']): string {
+  if (!unavailable) return '';
+  const left = unavailable.unread === 1 ? 'place was' : 'places were';
+  const another = unavailable.setting === null
+    ? 'That model is named in the code, not in AI Settings, so a code change picks another.'
+    : `Pick another model for "${unavailable.setting}" in AI Settings.`;
+  return `. The provider no longer serves ${unavailable.model}, so ${unavailable.unread} ${left} left for the next run`
+    + ` of ${unavailable.step}. ${another}`;
 }
 
 /**
