@@ -25,6 +25,22 @@ export type ModelSettingKey = `model.${ModelFeature}`;
 
 export const MODEL_SETTING_KEYS: readonly ModelSettingKey[] = MODEL_FEATURES.map((feature) => `model.${feature}` as const);
 
+/**
+ * Where a run marks that the provider no longer serves a feature's model
+ * (#3086): `unavailable.<feature>`, a JSON `{ model, reason, at }` the run
+ * writes and AI Settings shows beside the feature's model. It is not a key the
+ * settings route writes: choosing another model for the feature clears it.
+ */
+export type UnavailableSettingKey = `unavailable.${ModelFeature}`;
+
+/** A model a run found unserved, as `unavailable.<feature>` holds it. */
+export interface UnavailableMark {
+  model: string;
+  reason: string;
+  /** When the run found it, ISO 8601. */
+  at: string;
+}
+
 /** The setting that picks where the CV color match runs. */
 export const CV_PIPELINE_SETTING = 'cv_pipeline_implementation' as const;
 

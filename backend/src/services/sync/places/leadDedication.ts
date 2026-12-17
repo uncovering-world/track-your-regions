@@ -66,8 +66,10 @@
 import { pool } from '../../../db/index.js';
 import type { LeadDedicationReadingsRow } from '../../../db/schema.generated.js';
 import {
-  leadDedicationModels, leadInstructions, type DedicationModel, type StructuredQuestion,
+  CLAUDE_LEAD_MODEL, LEAD_DEDICATION_FEATURE, leadDedicationModels, leadInstructions, type DedicationModel, type StructuredQuestion,
 } from '../../ai/leadDedicationModels.js';
+import { clearModelUnavailable, recordModelUnavailable } from '../../ai/aiSettingsService.js';
+import { isModelUnavailable, type UnavailableModel } from '../../ai/modelUnavailable.js';
 import { AISpendingLimitReached } from '../../ai/spendingLimit.js';
 import { sanitizePromptData, sanitizePromptText } from '../../ai/openaiShared.js';
 import { enwikiTitleOf } from '../wikipediaCategories.js';
@@ -268,6 +270,31 @@ export interface LeadDedicationReader {
   isCancelled?: () => boolean;
   /** The spending limit's refusal of a call, once one came: no lead is asked about after it. */
   refused?: AISpendingLimitReached;
+  /**
+   * A model the provider no longer serves, once a call said so (#3086): every
+   * later call would fail the same way, so no lead is asked about after it,
+   * and the run says so on its closing line.
+   */
+  unavailable?: UnavailableModel;
+  /** The models that answered a call this pass: one marked unserved in AI Settings is served again. */
+  answeredBy?: Set<string>;
+}
+
+/**
+ * After a pass, AI Settings' mark of the OpenAI model (#3086): set where the
+ * provider no longer serves it, cleared where every model answered. Claude's
+ * model has no row there to mark: its run's closing line says so. A failed
+ * write is logged and leaves the run as it was.
+ */
+export async function settleUnavailableMark(reader: LeadDedicationReader): Promise<void> {
+  try {
+    if (reader.unavailable) {
+      if (reader.unavailable.model !== CLAUDE_LEAD_MODEL) await recordModelUnavailable(LEAD_DEDICATION_FEATURE, reader.unavailable);
+    }
+    else if (reader.models.every((model) => reader.answeredBy?.has(model.model))) await clearModelUnavailable(LEAD_DEDICATION_FEATURE);
+  } catch (error) {
+    console.warn(`[Commemorates] AI Settings' mark of the lead model was not written: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 let skipLogged = false;
@@ -306,6 +333,7 @@ interface ModelAnswer {
   read: boolean;
   stale?: true;
   refused?: AISpendingLimitReached;
+  unavailable?: UnavailableModel;
 }
 
 /** A kept answer's article, where the lead still links it. */
@@ -336,9 +364,13 @@ async function linkOf(asked: Asked, model: DedicationModel, kept: KeptAnswer | u
     answer = await model.ask(dedicationQuestion(asked.name, asked.text, asked.offered, asked.language));
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
-    const last = lastAnswer(asked, model, kept, error instanceof Error ? error.message : String(error));
+    const reason = error instanceof Error ? error.message : String(error);
+    const last = lastAnswer(asked, model, kept, reason);
+    if (isModelUnavailable(error)) return { ...last, unavailable: { model: model.model, reason } };
     return error instanceof AISpendingLimitReached ? { ...last, refused: error } : last;
   }
+  reader.answeredBy ??= new Set();
+  reader.answeredBy.add(model.model);
   if (answer === null || !withinShape(answer, asked.offered)) return lastAnswer(asked, model, kept, 'no readable answer');
   const offered = linkNamed(answer, asked.offered);
   const link = offered === null ? null : asked.titles[asked.offered.indexOf(offered)];
@@ -376,11 +408,14 @@ async function agreedOf(
   try {
     // Both calls settle before a failure is passed on, so neither is left uncounted.
     const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(keptAs(model)), reader)));
+    // A refusal or an unserved model one call reported stops the pass, even where the other call failed.
+    const fulfilled = settled.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+    reader.refused ??= fulfilled.find((answer) => answer.refused)?.refused;
+    reader.unavailable ??= fulfilled.find((answer) => answer.unavailable)?.unavailable;
     const answers = settled.map((result) => {
       if (result.status === 'rejected') throw result.reason;
       return result.value;
     });
-    reader.refused ??= answers.find((answer) => answer.refused)?.refused;
     return outcomeOf(answers);
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
@@ -393,7 +428,8 @@ async function agreedOf(
  * Each lead's agreed article, by title, the titles a failed call left unread
  * and those the models read differently, `CONCURRENT_PLACES` leads at a time;
  * a cancelled run stops asking, and once the spending limit has refused a
- * call every lead left is unread, unasked.
+ * call, or the provider no longer serves a model (#3086), every lead left is
+ * unread, unasked.
  */
 async function agreedLinks(
   asked: readonly Asked[], reader: LeadDedicationReader, wiki: string,
@@ -406,7 +442,7 @@ async function agreedLinks(
   const work = async () => {
     while (next < asked.length && !reader.isCancelled?.()) {
       const one = asked[next++];
-      if (reader.refused) {
+      if (reader.refused || reader.unavailable) {
         unread.add(one.title);
         continue;
       }
@@ -421,6 +457,7 @@ async function agreedLinks(
   const failed = settled.find((result): result is PromiseRejectedResult => result.status === 'rejected');
   if (failed) throw failed.reason;
   if (reader.refused) console.warn(`[Commemorates] ${reader.refused.reached} No more leads are asked about on ${wiki}, and ${unread.size} stay unread`);
+  if (reader.unavailable) console.warn(`[Commemorates] ${reader.unavailable.model} is no longer served: no more leads are asked about on ${wiki}, and ${unread.size} stay unread`);
   return { agreed, unread, split };
 }
 

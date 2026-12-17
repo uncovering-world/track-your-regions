@@ -652,6 +652,8 @@ const NONE: FiledSubjects = { memorials: [], concerning: [], statues: [], statue
  */
 export class CommemorationReadings extends Map<string, PlaceReading> {
   readonly unread = new Set<string>();
+  /** The places among `unread` the dedication reader left unread, its leads unasked or unagreed: what a run left for its next pass of the leads. */
+  readonly unreadLeads = new Set<string>();
 }
 
 /**
@@ -694,6 +696,7 @@ export async function readCommemorates(
     // ADR-0201 decision 7: without both keys no lead is read, and nothing it would have read changes.
     : places.map(({ qid }) => qid).filter((qid) => !out.get(qid)?.commemorates);
   for (const qid of [...unreadWars, ...unreadLeads]) out.unread.add(qid);
+  for (const qid of unreadLeads) out.unreadLeads.add(qid);
   // An unread place's Commemorates is not this pass's to change, so its Depicts is read against the stored line, by the gate.
   for (const [qid, reading] of out) if (!out.unread.has(qid)) withoutDedicated(reading);
   for (const [qid, reading] of out) out.set(qid, withProvenance(withRoles(reading, claims.get(qid)?.roles), claims.get(qid)?.statements));

@@ -8,7 +8,7 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { inTransaction, pool } from '../../db/index.js';
 import type { AiSettingsRow } from '../../db/schema.generated.js';
-import type { ModelFeature } from '@tyr/shared/aiSettings';
+import type { ModelFeature, UnavailableMark, UnavailableSettingKey } from '@tyr/shared/aiSettings';
 
 const CACHE_TTL_MS = 60_000;
 let cache: Map<string, string> | null = null;
@@ -60,15 +60,29 @@ export async function getAllSettings(): Promise<Record<string, string>> {
   return Object.fromEntries(settings);
 }
 
-/** Update a single AI setting. */
+/**
+ * Update a single AI setting. A feature's new model clears the mark a run left
+ * that its old one is no longer served (#3086), in the same transaction.
+ */
 export async function updateSetting(key: string, value: string): Promise<void> {
-  await pool.query(
-    `INSERT INTO ai_settings (key, value, updated_at)
-     VALUES ($1, $2, NOW())
-     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
-    [key, value],
-  );
-  invalidateCache();
+  const feature = key.startsWith('model.') ? key.slice('model.'.length) : null;
+  await writeSettings({ [key]: value, ...(feature ? { [`unavailable.${feature}`]: null } : {}) });
+}
+
+/**
+ * Marks that the provider no longer serves the model a run asked for a
+ * feature (#3086), for AI Settings to show beside the feature's model until an
+ * admin picks another or a later run is answered by it.
+ */
+export async function recordModelUnavailable(feature: ModelFeature, mark: Omit<UnavailableMark, 'at'>): Promise<void> {
+  const key: UnavailableSettingKey = `unavailable.${feature}`;
+  await writeSettings({ [key]: JSON.stringify({ ...mark, at: new Date().toISOString() } satisfies UnavailableMark) });
+}
+
+/** Clears the mark of an unserved model, once a run was answered by the feature's model. */
+export async function clearModelUnavailable(feature: ModelFeature): Promise<void> {
+  const key: UnavailableSettingKey = `unavailable.${feature}`;
+  if ((await loadCache()).has(key)) await writeSettings({ [key]: null });
 }
 
 /**
