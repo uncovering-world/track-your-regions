@@ -7775,7 +7775,7 @@ The lead's prose is written with each link marked `⟦words→Article title⟧` 
 `warNarrowing.ts`: infobox, references, templates and files dropped as `proseOf` drops them, a
 category link dropped, another namespaced link kept as its words) and sent, with the place's name,
 to two models, each on its own (`services/ai/leadDedicationModels.ts`): Claude Haiku 5.5 and the
-OpenAI model AI Settings names for `lead_dedication`, gpt-5-mini by default. Both are told the same
+OpenAI model AI Settings names for `lead_dedication`, gpt-6-luna by default. Both are told the same
 instructions (`leadInstructions`, #2472's measured prompt with #2707's question, with the
 repository's untrusted-data rule). The question asks whom or what the place commemorates today, as
 a visitor is told it now, which is what it was raised for unless the lead says it was rededicated
@@ -7801,6 +7801,20 @@ lead's two models read it (`COMMEMORATION_SOURCE` in `fieldMeaning.tsx`). A cura
 line still wins. A work it names a dedication
 for is no religious statue.
 
+**The OpenAI model is chosen by the pair's agreement** (#3086). The default is the model whose
+agreement with Claude Haiku writes the most right dedications and no wrong one on #2472's 64 leads,
+judged by hand, each pair asked the product's current question (`dedicationQuestion`) twice with the same tally. A
+dedication counts when the two name the same link and its item is a human, an occurrence or a group,
+as the run writes it. gpt-5-mini held the place until OpenAI stopped serving it in December 2026,
+and gpt-6-luna took it on 18 December 2026:
+
+| OpenAI model beside Claude Haiku 5.5 | Right | Wrong | Per million tokens in / out |
+|---|---|---|---|
+| gpt-5-mini (#2472, the earlier question) | 24 | 0 | $0.25 / $2.00 |
+| gpt-6-luna | 24 | 0 | $0.10 / $0.50 |
+| gpt-5.6-luna | 22 | 0 | $0.20 / $1.20 |
+| gpt-5.4-mini | 20 | 1 | $0.75 / $4.50 |
+
 **A lead the pass could not read says nothing new.** Each model's answer is kept with the lead's
 revision (`workbench.lead_dedication_readings`) and asked again once the lead changes. A model
 whose call fails, or whose answer cannot be read, keeps nothing and is asked again on the next
@@ -7818,6 +7832,21 @@ line an earlier pass held and nobody answered is filed again under this run (`op
 the pointer that moves to this run, or would be cleared, still finds the question. The *Depicts*
 the pass did read gives way to it as to a curator's claimed line. A key's outage therefore takes
 no line off a place and asks a curator nothing new.
+
+**A model its provider no longer serves stops the pass's asking** (#3086). OpenAI answers a
+retired model with 404, as it has answered gpt-5-mini since December 2026, and every later call
+would fail the same way. The first 404 is kept on the reader (`LeadDedicationReader.unavailable`,
+`isModelUnavailable` in `services/ai/modelUnavailable.ts`), as the spending limit's refusal is: no
+lead is asked about after it, and every lead left is unread. The run ends `partial`, and its
+closing line names the step, the model, how many places it left and the AI Settings row where an
+admin picks another (`unavailableModelSentence` in `runLog.ts`). Claude's model has no such row:
+the code names it (`CLAUDE_LEAD_MODEL`), so for it the line says a code change picks another, and
+no mark is left. For the OpenAI model the run also leaves a mark,
+`unavailable.lead_dedication` in `ai_settings` (`recordModelUnavailable`, `settleUnavailableMark`),
+which AI Settings shows under the feature's model while it is still the one chosen. ADR-0265 says
+how the default is chosen and when it moves. Choosing
+another model clears the mark (`updateSetting`), and so does a later pass that every model
+answered.
 
 **Two models that read a lead differently say nothing new either** (#2692). Only an agreed reading
 of the lead as it stands changes a line: both models naming the same link, or both naming none. Two

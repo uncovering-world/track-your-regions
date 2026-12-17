@@ -418,7 +418,7 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   marked, asked which link names its dedication; catalogue data, nothing about a user.
 - *Code:* the Messages API, Claude Haiku 5.5 with a JSON-schema output format, a 120 s timeout and
   the SDK's retries (four, which honour `Retry-After`); four places at a time, beside the same
-  question to OpenAI, and none once the AI spending limit is reached. A model is asked about a lead, English or in the place's country's language,
+  question to OpenAI, and none once the AI spending limit is reached or a model answers 404: the pass then stops asking and its run names the model (#3086). A model is asked about a lead, English or in the place's country's language,
   only where no answer of its own holds that lead's current revision on its edition
   (`workbench.lead_dedication_readings`), so only a lead edited since its last reading is asked
   again.
