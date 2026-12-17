@@ -87,6 +87,22 @@ describe('a place a source calls gone', () => {
     expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('until');
   });
 
+  it('sends the note beside the words typed under Other, rather than one of them (#3112)', async () => {
+    show(KAKHOVKA);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, gone' }));
+    knowFrom(/^Other/);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'seen on a street photo' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.change(screen.getByLabelText('Note (optional)'), { target: { value: 'Calle Plaza, 2024' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Save/ }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(301, expect.objectContaining({
+      answer: 'yes', reasonCode: 'other', note: 'seen on a street photo — Calle Plaza, 2024',
+    })));
+  });
+
   it('sends the no with its own reasons', async () => {
     show(KAKHOVKA);
     fireEvent.click(screen.getByRole('button', { name: 'No, it stands' }));

@@ -118,6 +118,22 @@ describe('a place two kinds\' rules refused', () => {
     }));
   });
 
+  it('sends the note beside the words typed under Other, rather than one of them (#3112)', async () => {
+    renderCard(ITEMS);
+
+    fireEvent.change(screen.getAllByLabelText('Note (optional)')[0], { target: { value: 'Calle Plaza, 2024' } });
+    fireEvent.click(within(sectionOf('Archaeology’s rule turned it down')).getByRole('button', { name: 'Put back' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'the forum lies under it' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Put back: another reason' }));
+
+    await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(6214, expect.objectContaining({
+      decision: 'override', reasonCode: 'other', note: 'the forum lies under it — Calle Plaza, 2024',
+    })));
+  });
+
   it('draws a refusal of the whole place as before, with no heading and no other kind', () => {
     renderCard([refusal({ membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } }, seen_in: [] })]);
 

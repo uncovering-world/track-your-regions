@@ -36,7 +36,7 @@ import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import type { Reasoned } from '../shared/reasonList';
-import { ReasonedButton } from '../shared/ReasonPick';
+import { answerNote, ReasonedButton } from '../shared/ReasonPick';
 import { HeritageMissingAnswer } from './HeritageMissing';
 import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';
 
@@ -72,11 +72,11 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
         // Lost is the place's standing, its own answer: it closes the standing
         // periods, with the card's view of whether the place was gone.
         ? setExperienceStanding(item.id, {
-          answer: 'gone', reasonCode: decision.reasonCode, note: decision.note ?? (note || undefined),
+          answer: 'gone', reasonCode: decision.reasonCode, note: answerNote(decision, note),
           expected: { gone: item.gone },
         })
         : setExperienceState(item.id, {
-          // Words written under "Other…" are the answer's; else the card's note.
+          // A listing answer picks no reason, so it sends the card's note alone.
           note: note || undefined,
           membership: decision.membership,
           // What this card is showing, flag included. The server compares it

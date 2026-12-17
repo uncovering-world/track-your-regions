@@ -20,7 +20,7 @@ import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer'
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
-import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
+import { AnswerChoice, answerNote, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
 import { endingWord, periodDateWords, standingRows, type PeriodDate } from '../shared/periodWords';
@@ -228,7 +228,7 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
   const ready = !!answer && !!reason && !(asksDay && day === undefined);
   const record = () => {
     if (!answer || !reason) return;
-    const words = reason.note || note;
+    const words = answerNote(reason, note);
     send({
       answer: answer.value, reasonCode: reason.reasonCode as HeldPeriodAnswerBody['reasonCode'],
       ...(answer.value === 'yes' ? extra : {}), ...(words ? { note: words } : {}),

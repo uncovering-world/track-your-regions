@@ -134,6 +134,23 @@ describe('ReviewQueue', () => {
     expect(mockedState).not.toHaveBeenCalled();
   });
 
+  it('sends the note beside the words typed under Other when the place is lost (#3112)', async () => {
+    renderQueue();
+    await openRow(/Dresden Elbe Valley/);
+
+    fireEvent.change(await screen.findByLabelText('Note (optional)'), { target: { value: 'Calle Plaza, 2024' } });
+    fireEvent.click(screen.getByRole('button', { name: /lost/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'seen on a street photo' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Lost — no longer exists: another reason' }));
+
+    await waitFor(() => expect(mockedStanding).toHaveBeenCalledWith(77, expect.objectContaining({
+      answer: 'gone', reasonCode: 'other', note: 'seen on a street photo — Calle Plaza, 2024',
+    })));
+  });
+
   it('treats "Still listed" as restoring presence, which clears the flag', async () => {
     renderQueue();
     await openRow(/Dresden Elbe Valley/);
