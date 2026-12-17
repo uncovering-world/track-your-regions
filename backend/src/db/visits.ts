@@ -13,7 +13,10 @@
  * place lies within is visited too, read and never stored (#2125, ADR-0219
  * decision 9): Palace Square after a visit to the Alexander Column. A point
  * counts as visited when its own place is. A visit on a place a merge folded
- * is kept for the merge's undo and never read.
+ * is kept for the merge's undo and never read. A place and a work that are
+ * one object are one tick, read and never written twice (ADR-0225 decision
+ * 28, #3092, `placeWorkTiesSql`): the Temple of Dendur seen at the Met is the
+ * place visited, and the place ticked is the work seen.
  */
 
 import { periodOf, type LinkEnding, type PlaceEnding } from '@tyr/shared/lifetime';
@@ -161,14 +164,97 @@ export function liveVisitsSql(user: string): string {
 }
 
 /**
- * The places the traveller `user` has visited, as three CTEs for a `WITH`
- * (ADR-0206 decision 1): `ticked`, the places with a visit of their own;
- * `seen`, those and every place one of them lies within
- * (`experience_lies_within`, #2125), the Alexander Column's Palace Square;
- * and `touched`, those and every whole above one at any depth
- * (`place_ancestors()`), each of them visited. A visit on a place since
- * withdrawn counts: the traveller was there. The one statement of what a
- * traveller has visited, for the visit read and a place's own read alike.
+ * A place and a work that are one object (ADR-0225 decision 28, #3092), as a
+ * derived table of `place_id` and `work_id`: the place a Wikidata item
+ * identifies in the registry (`place_identifiers`, ADR-0143 decision 2) and the
+ * work known by the same item. The Temple of Dendur is a place and a work of
+ * the Metropolitan Museum of Art, and the Strasbourg astronomical clock a place
+ * and a work of the cathedral; a cast group claims its work's item (ADR-0253),
+ * so The Burghers of Calais's cast group is tied to the work the Musée Rodin holds.
+ * An item that only refers to a place ties nothing: Padua's fresco cycles, a
+ * serial site, are no work of the Scrovegni Chapel. Read, never stored: the
+ * registry is the derived state, and the tie follows it.
+ */
+export function placeWorkTiesSql(): string {
+  return `(SELECT pw_item.experience_id AS place_id, pw_work.id AS work_id
+             FROM place_identifiers pw_item JOIN treasures pw_work ON pw_work.external_id = pw_item.value
+            WHERE pw_item.scheme = 'wikidata' AND pw_item.identifies)`;
+}
+
+/**
+ * The places one object with a work the traveller `user` has seen
+ * (`placeWorkTiesSql`), with whether each is a work cast more than once
+ * (`castGroupSql`): the rows `visitedPlacesCtesSql` reads a seen work through.
+ */
+function seenWorkPlacesSql(user: string): string {
+  return `SELECT sw_tie.place_id, ${castGroupSql('sw_tie.place_id')} AS cast_group
+            FROM user_visits sw JOIN ${placeWorkTiesSql()} sw_tie ON sw_tie.work_id = sw.treasure_id
+           WHERE sw.user_id = ${user}`;
+}
+
+/**
+ * The works one object with the place `place` (an int expression) that a
+ * tick on the place is (`placeWorkTiesSql`), so its untick takes back the
+ * work's visit with the place's own: the Temple of Dendur unticked is the work
+ * unseen. A work cast more than once is none: the work seen at a museum is one
+ * of its casts, never the group's own tick.
+ */
+export function placeTickWorksSql(place: string): string {
+  return `SELECT pt_tie.work_id FROM ${placeWorkTiesSql()} pt_tie
+           WHERE pt_tie.place_id = ${place} AND NOT ${castGroupSql('pt_tie.place_id')}`;
+}
+
+/**
+ * The places one object with the work `work` (an int expression), whose own
+ * visit a work's untick takes back with the work's: the place ticked is the
+ * work seen (`placeWorkTiesSql`). Read as a place untick reads its place
+ * (`placeAtWriteSql`): under a share lock, so a merge folding it commits
+ * first, and only a place a reader may be shown (`placeClaimableSql`), since
+ * the Undo puts back nothing else (`visitTargetSql`): a place a curator
+ * refused since keeps its visit and its trips when the work is unseen.
+ */
+export function workTickPlacesSql(work: string): string {
+  return `SELECT e.id FROM experiences e
+           WHERE e.id IN (SELECT wt_tie.place_id FROM ${placeWorkTiesSql()} wt_tie WHERE wt_tie.work_id = ${work})
+             AND e.merged_into_id IS NULL AND ${placeClaimableSql()}
+           FOR SHARE OF e`;
+}
+
+/**
+ * The works the traveller `user` has seen (ADR-0225 decision 28, #3092), as
+ * a derived table of `treasure_id`: a work with a visit of its own, and a
+ * work one object with a place they ticked, the Temple of Dendur ticked. The
+ * one read of a work seen. A place ticked sees its work only while a reader
+ * may be shown it (`placeClaimableSql`), as only then can the work's untick
+ * take that tick back (`workTickPlacesSql`): the Temple of Dendur refused since
+ * leaves the Met's row as its own visit has it. A cast ticked sees no museum's cast: every cast is
+ * an object of its own, and the cast in Calais is not the one the Musée Rodin
+ * holds, whose row stays unseen.
+ */
+export function seenWorksSql(user: string): string {
+  return `(SELECT ws_own.treasure_id FROM user_visits ws_own
+            WHERE ws_own.user_id = ${user} AND ws_own.treasure_id IS NOT NULL
+           UNION
+           SELECT ws_tie.work_id FROM ${liveVisitsSql(user)} ws_place
+             JOIN ${placeWorkTiesSql()} ws_tie ON ws_tie.place_id = ws_place.experience_id
+             JOIN experiences ws_e ON ws_e.id = ws_tie.place_id
+            WHERE ${placeClaimableSql('ws_e')})`;
+}
+
+/**
+ * The places the traveller `user` has visited, as four CTEs for a `WITH`
+ * (ADR-0206 decision 1): `work_places`, the places one object with a work
+ * they have seen (`seenWorkPlacesSql`); `ticked`, the places with a visit of
+ * their own and those one object with a work seen, one tick (ADR-0225
+ * decision 28): the Temple of Dendur seen at the Met; `seen`, those, every
+ * place one of them lies within (`experience_lies_within`, #2125), the
+ * Alexander Column's Palace Square, and a work cast more than once whose work
+ * was seen, which counts the sighting as one of its casts and not as its own
+ * tick (#3092): The Burghers of Calais seen at the Musée Rodin; and `touched`,
+ * those and every whole above one at any depth (`place_ancestors()`), each of
+ * them visited. A visit on a place since withdrawn counts: the traveller was
+ * there. The one statement of what a traveller has visited, for the visit
+ * read and a place's own read alike.
  *
  * The walk up is called in FROM on an aggregated array, not on an `ARRAY(...)`
  * subquery: an argument holding a subquery keeps Postgres from inlining the
@@ -177,11 +263,17 @@ export function liveVisitsSql(user: string): string {
  * every point (3.9 ms against 1.1 ms for a traveller of ten visits).
  */
 function visitedPlacesCtesSql(user: string): string {
-  return `ticked AS MATERIALIZED (SELECT DISTINCT tv.experience_id FROM ${liveVisitsSql(user)} tv),
+  return `work_places AS MATERIALIZED (${seenWorkPlacesSql(user)}),
+        ticked AS MATERIALIZED (
+          SELECT tv.experience_id FROM ${liveVisitsSql(user)} tv
+          UNION
+          SELECT wp.place_id FROM work_places wp WHERE NOT wp.cast_group),
         seen AS MATERIALIZED (
           SELECT ticked.experience_id FROM ticked
           UNION
-          SELECT lw.outer_id FROM experience_lies_within lw JOIN ticked ON ticked.experience_id = lw.inner_id),
+          SELECT lw.outer_id FROM experience_lies_within lw JOIN ticked ON ticked.experience_id = lw.inner_id
+          UNION
+          SELECT wp.place_id FROM work_places wp WHERE wp.cast_group),
         touched AS (
           SELECT seen.experience_id AS place_id FROM seen
           UNION

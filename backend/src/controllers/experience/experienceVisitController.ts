@@ -12,7 +12,9 @@ import { pool } from '../../db/index.js';
 import type { ExperiencesRow } from '../../db/schema.generated.js';
 import { placeClaimableSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
-import { castGroupSql, placeAtWriteSql, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql } from '../../db/visits.js';
+import {
+  castGroupSql, placeAtWriteSql, placeTickWorksSql, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql,
+} from '../../db/visits.js';
 import { removedVisitsOf, removeVisits, tickPlace } from '../../db/visitWriter.js';
 import { wholeProgress } from '@tyr/shared/visits';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -91,11 +93,14 @@ export async function markVisited(
  * Unmark experience as visited
  * DELETE /api/users/me/visited-experiences/:experienceId
  *
- * The place's own visit only. A whole's parts were ticked one by one, some of
- * them in regions the traveller is not looking at, so taking back the whole's
- * own tick leaves them (#2120); its card's *Unmark all* clears them. Only a
- * place a reader may be shown: a stale page never clears the visit on a place
- * since folded or refused, which no click reaches.
+ * The place's own visit, and the visit of a work it is one object with, since
+ * the two are one tick (`placeTickWorksSql`, ADR-0225 decision 28): the Temple
+ * of Dendur unticked is the work unseen at the Met, whose visit stays. A
+ * whole's parts were ticked one by one, some of them in regions the traveller
+ * is not looking at, so taking back the whole's own tick leaves them (#2120);
+ * its card's *Unmark all* clears them. Only a place a reader may be shown: a
+ * stale page never clears the visit on a place since folded or refused, which
+ * no click reaches.
  */
 export async function unmarkVisited(
   { params: { experienceId }, caller }: { params: ExperienceParams; caller: Express.User },
@@ -106,7 +111,8 @@ export async function unmarkVisited(
   // (#2120). The visit goes with its trips, which the answer carries so the
   // untick can be undone in place (#2120).
   const visit = `SELECT v.id FROM user_visits v
-      JOIN (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}) pl ON v.experience_id = pl.id
+      JOIN (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}) pl
+        ON v.experience_id = pl.id OR v.treasure_id IN (${placeTickWorksSql('pl.id')})
      WHERE v.user_id = $1 FOR UPDATE OF v`;
   const rows = await removeVisits(visit, [caller.id, experienceId]);
   return { success: true, experienceId, removed: removedVisitsOf(rows) };
@@ -124,9 +130,11 @@ export async function unmarkVisited(
  * whole's card offers to take back. `wholeProgress` holds the count of every
  * whole the reader has been to over its offered leaves (`wholeProgress`): the
  * Arc after one station reads 1 of 34, and ticked as a whole "? of 34".
- * `pinTickedIds` holds the places with a pin whose own tick stands, which a
- * pin's checkbox shows: the City of Graz visited through one house is
- * visited, and its own pin unticked. A
+ * `pinTickedIds` holds the places with a pin ticked by a visit of their own,
+ * or by a seen work they are one object with (`ticked` in `visitStatesSql`,
+ * ADR-0225 decision 28: the Temple of Dendur seen at the Met), which a pin's
+ * checkbox shows: the City of Graz visited through one house is visited, and
+ * its own pin unticked. A
  * work cast more than once has none: *Maman* seen in Bilbao is *Maman* seen,
  * never 1 of 4 (`castGroupSql`); nor has a whole of claimed parts, whose
  * leaves no list names (`leafCountSql`). A place a ticked place lies within is visited, and
