@@ -21,8 +21,8 @@ terms:
   licence: "for the signal: Wikidata's CC0 statement; the site's own terms page answered 403 on 2026-10-25 and was not read"
   database_right: unknown
   attribution: "none needed for the Wikidata statement; nothing of the site is shown"
-  agent: allowed
-  agent_rests_on: "site-access.md, www.atlasobscura.com, read 2026-10-02: nothing refuses it"
+  agent: refused
+  agent_rests_on: "site-access.md, www.atlasobscura.com, read again 2026-12-17: every page answers 403 to the fetch tool"
   program: allowed
   program_rests_on: "read only as Wikidata's P7772 statements, CC0, from the dump; the site itself is not called"
   model: none
@@ -81,7 +81,7 @@ Wikidata's editors made it: a place Atlas Obscura lists may lack the statement.
 **Terms.** `robots.txt` on www.atlasobscura.com closes `/search`, `/admin` and editing paths
 to every agent and leaves `/places/` open. The terms page answered 403 to the fetch on
 2026-10-25, as it is noted in `site-access.md`, so no page of the site is counted on. The
-score of 2 for terms is the Wikidata statement's: nothing of Atlas Obscura's is copied or shown.
+score of 2 for terms is the Wikidata statement's: nothing of Atlas Obscura's is copied or shown. Read again on 2026-12-17, every page of the site answered 403 to the fetch tool, and its line in `site-access.md` now refuses it. The Wikidata statement this record reads is not the site, so the program's verdict stands.
 
 **Measured again for Public art (#1992, 2026-10-25)**, on a pool of 196,140 items in the closure
 of the kind's classes, wider than the run's
