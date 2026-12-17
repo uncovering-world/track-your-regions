@@ -256,15 +256,31 @@ starts. The comparison reads that answer, which is at most a day old, and the
 newest dump's date alone: a dump the host published within that day, or a
 file of the same dump that the disk lacks (a month of readership's twelve,
 another edition's table), is still downloaded by the keep, so link the whole
-directory. Both stages also turn off the schedule of every copy that has one
-(`PUT /api/admin/dumps/:dump/schedule`) and cancel a keeping build already
-queued, as one the schedule queued before the stage is, and note both, since
+directory. Every stage that builds or reads the copies (`dumps`, `readers`,
+`syncs`, `after-run`; `HOLDS` in `scripts/build-project.mjs`) also turns off,
+at its start, the schedule of every copy that has one
+(`PUT /api/admin/dumps/:dump/schedule`) and cancels a keeping build already
+queued, as one the schedule queued before the stage is, and notes both, since
 a build the dump worker queues by itself reads the host's newest. The dump worker reads a schedule again as it takes a scheduled build, so a
 build the schedule queued while the stage turned it off does not run either
-(`docs/tech/dumps.md` § Every copy updates itself). A build
-already running is let finish. The schedules are not turned on again: an
-admin turns them on in the panel once the stack may download, or, with no
-panel, by `PUT /api/admin/dumps/:dump/schedule` with `{"everyDays": N}`.
+(`docs/tech/dumps.md` § Every copy updates itself). A build an admin (or
+the build itself) queued that is already running is let finish; a keep the
+schedule queued that is running is cancelled and waited for, since it reads
+the host's newest and would swap a copy under the stage. The interval each schedule had is kept in the
+build's record (`heldSchedules`, `scripts/project-build/schedules.mjs`), so a
+run killed still knows it, and `status` lists it. When the command's run
+ends, its stages finished or one failed, it sets each schedule back to that
+interval and names them (*Schedules given back: …*), so the copies update
+themselves again as ADR-0195 has them. A resumed run holds them again at its
+first stage that builds or reads the copies, which cancels a keep the
+schedule queued and the worker took in between, as above. A schedule that was off before the
+build is held by no one and stays off. One an admin set again while the build
+ran is left as the admin set it: the build gives back only a schedule it
+finds still off, and a later hold keeps the interval it turned off last. An
+admin's off during the build cannot be told from the build's own, so a stack
+that may not download turns its schedules off after the build ends. One the backend refused is left held
+and named, and the next run gives it back, or an admin sets it on the copy's
+card in the panel.
 
 **A deployment's first start.** The command acts as the build's own admin
 account, an admin with no password: a script in the backend's container
@@ -340,13 +356,18 @@ geometry computation (`geometry_computations.status`) in `running` or
    (`cp -n --reflink=always`, relabelled for containers under SELinux).
 8. **Start.** `docker compose start backend dump-worker`, then `martin`; the
    backend's `/health` answers 200 and `scripts/db-migrate.sh status` lists no
-   pending file.
+   pending file. On a stack that may not download, start `backend` alone first,
+   turn the dump schedules off in the panel once `/health` answers 200 (the
+   rebuilt database keeps the ones the build found, *After* below), and only
+   then start `dump-worker` and `martin`.
 
 **After.** `VACUUM (ANALYZE)` over the whole database, before any performance
 lane reads it (`docs/tech/performance.md`). The rebuilt database comes with
-every dump schedule off and no world view public: an admin publishes one in
-the panel, without which a visitor's map is empty, and turns the schedules on
-once the stack may download (§ Building the project in one command). A carried
+its dump schedules as the build found them, since the build gives back the
+ones it held (§ Building the project in one command), and with no world view
+public: an admin publishes one in the panel, without which a visitor's map is
+empty. On a stack that may not download, step 8 turns them off before the
+dump worker starts. A carried
 curator keeps the role but none of the scopes (`curator_assignments`), so the
 admin grants each one again in the panel: a region scope could not be carried
 anyway, since the regions' ids are new. The old
