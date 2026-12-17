@@ -185,6 +185,32 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     expect(mockedAsk).toHaveBeenCalledTimes(1);
   });
 
+  it('asks a search of one site only about its own records of a component that holds a kind of its own', async () => {
+    // Bologa holds a kind of its own and is also a component of a second site, with a candidate there.
+    const bologa = (await pool.query<{ id: number }>('SELECT experience_id AS id FROM source_records WHERE id = $1', [records.bologa])).rows[0].id;
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, 'Q98609', 'auto', NOW() FROM experience_sources s WHERE s.id = 4`,
+      [bologa],
+    );
+    await pool.query(`INSERT INTO experiences (id, name) VALUES ($1, 'Second component fixture')`, [SECOND_SITE]);
+    const elsewhere = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at, reported_name, last_seen_at)
+       VALUES ($1, $2, 10, '9861-001', 'auto', NOW(), 'Bologa', NOW()) RETURNING id`,
+      [bologa, SECOND_SITE],
+    )).rows[0].id;
+    await proposal(elsewhere, 'Q98604', 'Castrul Bologa II', 30, 0.9, false);
+    mockedAsk.mockImplementation(async (_state: unknown, questions: Record<string, unknown>) => jevSays(
+      Object.fromEntries(Object.keys(questions).map(name => [name, { choice: 'same', confidence: 0.9 }])),
+    ));
+
+    const read = await readOpenCandidates(SITE, { isCancelled: () => false });
+
+    const asked = (await pool.query<{ record_id: number }>('SELECT DISTINCT record_id FROM experience_component_item_suggestions WHERE record_id = ANY($1::int[])', [[records.bologa, records.buciumi, elsewhere]])).rows.map(row => row.record_id);
+    expect(asked.sort()).toEqual([records.bologa, records.buciumi].sort());
+    expect(read).toEqual({ read: 3, sites: 2, left: 0 });
+  });
+
   it('counts nothing read when the call fails, and stops at the AI spending limit (#1408)', async () => {
     const running = { isCancelled: () => false };
     mockedAsk.mockRejectedValueOnce(new Error('Jev did not answer'));

@@ -76,20 +76,24 @@ export async function answerProposals(
  * Clear the open candidates an acceptance made moot, among the components the
  * locked place answers for: every other candidate of the records that now
  * have their item, and every candidacy of the items now taken for its other
- * components. Answers how many.
+ * components. Answers how many. The catalogue's own acceptance
+ * (`byCatalogue`) keeps a candidate a curator took back: it stays marked until
+ * a curator answers it, and only a curator does.
  */
 export async function clearMootProposals(
   client: PoolClient,
   lock: LockedExperience,
   recordIds: readonly number[],
   items: readonly string[],
+  byCatalogue = false,
 ): Promise<number> {
   if (recordIds.length === 0) return 0;
   const result = await client.query(
     `DELETE FROM experience_component_item_proposals p
       WHERE p.answer IS NULL AND ${answeredUnderLock('p')}
-        AND (p.record_id = ANY($2::int[]) OR p.wikidata_item = ANY($3::text[]))`,
-    [lock.id, recordIds, items],
+        AND (p.record_id = ANY($2::int[]) OR p.wikidata_item = ANY($3::text[]))
+        AND NOT ($4::boolean AND p.taken_back_at IS NOT NULL)`,
+    [lock.id, recordIds, items, byCatalogue],
   );
   return result.rowCount ?? 0;
 }

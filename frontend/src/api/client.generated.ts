@@ -11751,7 +11751,7 @@ export type ComponentItemSuggestionsSuggestionsItem = {
 };
 
 /**
- * Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; never applied.
+ * Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; a suggestion, save a sure *same* the search pass accepts as the catalogue's answer (ADR-0264).
  */
 export interface ComponentItemSuggestions {
   /** Whether this deployment asks Jev at all. False: no judgement, nothing else changes. */
@@ -20415,7 +20415,7 @@ export const getPostExperiencesByIdComponentItemSuggestionsUrl = (id: number,) =
 
 /**
  * Requires a curator or an admin.
- * @summary Ask Jev whether each candidate item is the component it was proposed for; a suggestion, never applied
+ * @summary Ask Jev whether each candidate item is the component it was proposed for; a suggestion to the curator
  */
 export const postExperiencesByIdComponentItemSuggestions = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<ComponentItemSuggestions> => {
 

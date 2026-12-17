@@ -58,15 +58,20 @@ export interface CandidateAnswer extends CandidateKey {
 }
 
 /** The one key of a candidate in a map. */
-const keyOf = (key: CandidateKey) => `${key.recordId} ${key.item}`;
+export const keyOf = (key: CandidateKey) => `${key.recordId} ${key.item}`;
 
 /** The contents of the items confirmed, keyed by item, read before the lock. */
 export type ItemContents = ReadonlyMap<string, ClaimedItemContent>;
 
 const RELOAD = ' — reload to see where it stands';
 
-/** The rule a catalogue-made answer names on its log row (ADR-0141). */
-export const CATALOGUE_RULE = 'exact';
+/**
+ * The rules a catalogue-made answer names on its log row: an exact candidate
+ * nothing contradicts (ADR-0141), or one Jev read as the same place, sure
+ * enough and with nothing on the card against it (ADR-0264).
+ */
+export const CATALOGUE_RULES = ['exact', 'reading'] as const;
+export type CatalogueRule = typeof CATALOGUE_RULES[number];
 
 /**
  * What each confirmed item gives its part, read before the lock: the picture
@@ -117,6 +122,7 @@ interface NamedCandidate {
   open: boolean;
   has_item: boolean;
   taken: boolean;
+  taken_back: boolean;
 }
 
 async function namedCandidates(
@@ -126,7 +132,8 @@ async function namedCandidates(
     `SELECT p.record_id, p.wikidata_item, p.item_label, pl.name AS point_name,
             (${openProposalSql('p', 'rec', 'pl')}) AS open,
             (rec.wikidata_items[1] IS NOT NULL OR ${claimedSql('rec', 'wikidata_items')}) AS has_item,
-            ${itemHeldSql('p.wikidata_item')} AS taken
+            ${itemHeldSql('p.wikidata_item')} AS taken,
+            p.taken_back_at IS NOT NULL AS taken_back
        FROM unnest($2::int[], $3::text[]) AS k(record_id, item)
        JOIN experience_component_item_proposals p ON p.record_id = k.record_id AND p.wikidata_item = k.item
        JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
@@ -146,12 +153,17 @@ function closedBecause(candidate: NamedCandidate | undefined): string {
 }
 
 /** Why the answers cannot be written as sent, or null where every one can. */
-function refusalFor(answers: readonly CandidateAnswer[], found: ReadonlyMap<string, NamedCandidate>): string | null {
+function refusalFor(
+  answers: readonly CandidateAnswer[], found: ReadonlyMap<string, NamedCandidate>, byCatalogue: boolean,
+): string | null {
   const recordsTaken = new Set<number>();
   const itemsTaken = new Set<string>();
   for (const one of answers) {
     const candidate = found.get(keyOf(one));
     if (!candidate?.open) return closedBecause(candidate);
+    // A candidate a curator took back while the catalogue's pass read its
+    // site is answered again by a curator only (ADR-0141 decision 4).
+    if (byCatalogue && candidate.taken_back) return 'A candidate was taken back by a curator';
     if (one.answer !== 'accepted') continue;
     if (recordsTaken.has(candidate.record_id)) return 'A component is one item: confirm one candidate for it';
     if (itemsTaken.has(candidate.wikidata_item)) return 'An item is one component: confirm it for one component';
@@ -185,6 +197,8 @@ export async function answerComponentItemsUnderLock(
   logRegionId: number | null,
   answers: readonly CandidateAnswer[],
   contents: ItemContents,
+  rule: CatalogueRule = 'exact',
+  ruleStillTakes?: (client: PoolClient) => Promise<ReadonlySet<string>>,
 ): Promise<{ result?: ComponentItemsAnswered; refusal?: AnswerRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -218,8 +232,18 @@ export async function answerComponentItemsUnderLock(
       );
     }
     const found = new Map((await namedCandidates(client, lock, answers)).map(c => [keyOf({ recordId: c.record_id, item: c.wikidata_item }), c]));
-    const why = refusalFor(answers, found);
+    const why = refusalFor(answers, found, userId === null);
     if (why !== null) return await refuse(409, why);
+    // The catalogue's rule asked again under the lock (`ruleStillTakes`): what
+    // changed since the pass chose these candidates, a component renamed or a
+    // reading gone stale during the minutes of the content read, refuses the
+    // site for the next pass.
+    if (userId === null && ruleStillTakes) {
+      const still = await ruleStillTakes(client);
+      if (answers.some(one => one.answer === 'accepted' && !still.has(keyOf(one)))) {
+        return await refuse(409, 'A candidate no longer meets the catalogue\'s rule');
+      }
+    }
 
     const confirmed = answers.filter(one => one.answer === 'accepted').map(one => found.get(keyOf(one))!);
     const turnedDown = answers.filter(one => one.answer === 'refused').map(one => found.get(keyOf(one))!);
@@ -239,12 +263,14 @@ export async function answerComponentItemsUnderLock(
     const keysOf = (rows: NamedCandidate[]) => rows.map(c => ({ recordId: c.record_id, item: c.wikidata_item }));
     await answerProposals(client, lock, userId, keysOf(confirmed), 'accepted');
     await answerProposals(client, lock, userId, keysOf(turnedDown), 'refused');
-    await clearMootProposals(client, lock, confirmed.map(c => c.record_id), confirmed.map(c => c.wikidata_item));
+    await clearMootProposals(
+      client, lock, confirmed.map(c => c.record_id), confirmed.map(c => c.wikidata_item), userId === null,
+    );
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'component_items_answered', regionId: logRegionId,
       details: {
         accepted, refused: turnedDown.map(c => logged(c)),
-        ...(userId === null ? { catalogue: CATALOGUE_RULE } : {}),
+        ...(userId === null ? { catalogue: rule } : {}),
       },
     });
     await client.query('COMMIT');

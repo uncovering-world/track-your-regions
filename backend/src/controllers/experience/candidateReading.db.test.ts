@@ -32,6 +32,7 @@ import { answerComponentItemsUnderLock } from './componentItemController.js';
 import { suggestComponentItems } from './componentItemSuggestionController.js';
 import { askedSql, recordComponentItemSuggestions } from './componentItemSuggestions.js';
 import { suggestPointHints } from './pointHintSuggestionController.js';
+import { acceptSureReadings } from './sureReadings.js';
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
 
@@ -115,6 +116,29 @@ afterAll(async () => {
 });
 
 describe('one reading of a candidate item on both cards (#2188)', () => {
+  it("leaves a candidate whose only reading is the Where card's to a curator, however sure (ADR-0264)", async () => {
+    // The hint question asks where the component stands and has no part or
+    // whole to answer with: the line was measured on the component-items one.
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.97 } }));
+    await askHints();
+
+    const readContents = async (items: readonly string[]) => new Map(items.map(item => [
+      item, { imageUrl: null, credit: null, description: null, articleUrl: null },
+    ]));
+    expect(await acceptSureReadings(SITE, { readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+
+    // The component-items card would show the hint's reading and ask nothing,
+    // so its own reading is stored as a search pass would store it.
+    await pool.query(
+      `INSERT INTO experience_component_item_suggestions
+              (record_id, wikidata_item, asked, judgement, confidence, probabilities, model)
+       SELECT p.record_id, p.wikidata_item, ${askedSql('p')}, 'same', 0.95, '{}'::jsonb, 'jev-1.14.0'
+         FROM experience_component_item_proposals p WHERE p.record_id = $1`,
+      [recordId],
+    );
+    expect(await acceptSureReadings(SITE, { readContents })).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+  });
+
   it("shows the component-items card's reading on the Where card, and asks Jev nothing more", async () => {
     mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'same', confidence: 0.82 } }));
     await askItems();

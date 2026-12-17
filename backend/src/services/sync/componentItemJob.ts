@@ -78,6 +78,7 @@ export async function runComponentItemSearch(
   scope: SearchScope,
   accept?: AcceptExact,
   read?: ReadOpen,
+  acceptRead?: AcceptExact,
 ): Promise<SearchOutcome | null> {
   const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
   const { report } = await findComponentItems({
@@ -102,8 +103,11 @@ export async function runComponentItemSearch(
   progress.statusMessage = 'Asking Jev about the open candidates...';
   const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
   if (progress.cancel) return null;
+  progress.statusMessage = 'Recording the candidates Jev is sure of...';
+  const sure = acceptRead ? await acceptRead(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  if (progress.cancel) return null;
   return {
-    sentence: sentenceOf(report, scope.site) + acceptedSentence(taken) + readSentence(readings),
+    sentence: sentenceOf(report, scope.site) + acceptedSentence(taken) + readSentence(readings) + sureSentence(sure),
     candidates: report.partOf + report.near + report.toponym + report.numbered,
     queries: report.queries,
   };
@@ -114,6 +118,7 @@ export async function findUnescoComponentItems(
   site?: { id: number; name: string },
   accept?: AcceptExact,
   read?: ReadOpen,
+  acceptRead?: AcceptExact,
 ): Promise<void> {
   const existing = runningSyncs.get(UNESCO_SOURCE_ID);
   if (existing && !isTerminalSyncStatus(existing.status)) {
@@ -150,7 +155,7 @@ export async function findUnescoComponentItems(
 
   try {
     releaseCopies = await holdCopiesForReading();
-    const found = await runComponentItemSearch(progress, operation, { site }, accept, read);
+    const found = await runComponentItemSearch(progress, operation, { site }, accept, read, acceptRead);
     if (found === null) {
       progress.status = 'cancelled';
       progress.statusMessage = 'Cancelled.';
@@ -215,6 +220,13 @@ function readSentence(readings: JevReadings | null): string {
   if (!readings || (readings.read === 0 && readings.left === 0)) return '';
   const left = readings.left > 0 ? `, and ${counted(readings.left, 'open candidate')} left for the next pass` : '';
   return `. Jev read ${counted(readings.read, 'open candidate')} on ${counted(readings.sites, 'site')}${left}`;
+}
+
+/** What the pass recorded on Jev's sure readings (ADR-0264), as a sentence of the closing line. */
+function sureSentence(sure: CatalogueAnswers | null): string {
+  if (!sure) return '';
+  const left = sure.leftForNextPass > 0 ? `. Left for the next pass: ${sure.leftForNextPass}` : '';
+  return `. Recorded without a curator, read by Jev as the same place: ${sure.accepted}, on ${counted(sure.sites, 'site')}${left}`;
 }
 
 /** What the pass's own answers recorded, as a sentence of the closing line. */

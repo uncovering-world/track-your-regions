@@ -8,7 +8,8 @@
  * name and credit, a coordinate, a component and the item found beside it —
  * and never anything about a user. Jev answers a `choice` with the option it
  * picks, a probability per option and a confidence; a curator decides, and
- * the answer is never applied on its own.
+ * the answer is applied on its own only where ADR-0264 says: a component
+ * candidate read as the same place, sure of it, with nothing against it.
  *
  * One ask carries one question or many (`askJevChoices`): the service's own
  * guidance is to batch the questions of one decision into one call, which is
