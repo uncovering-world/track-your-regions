@@ -280,11 +280,17 @@ async function withEvidence(
   ]);
   const labels = new Map([...rivalTerms].flatMap(([item, terms]) => (terms.label ? [[item, terms.label] as const] : [])));
   hooks.onAnswered?.(items.length);
-  return proposals.map(m => ({
-    ...m,
-    evidence: evidence.get(m.item),
-    referenceCarriers: otherCarriers(refOf.get(m.recordId) ?? '', m.item, carriers, labels),
-  }));
+  return proposals.map(m => {
+    const reference = refOf.get(m.recordId) ?? '';
+    const stated = evidence.get(m.item);
+    return {
+      ...m,
+      evidence: stated && {
+        ...stated, carriesReference: (carriers.get(reference) ?? []).includes(m.item), carriersFor: reference,
+      },
+      referenceCarriers: otherCarriers(reference, m.item, carriers, labels),
+    };
+  });
 }
 
 /** One proposal per item: an item two components could be is offered for the one it matches better. */

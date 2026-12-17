@@ -32,7 +32,7 @@ export type Judgement = CheckValue<'experience_component_item_suggestions', 'jud
  * A change of its words, its options or what it is told is a new question, so
  * it moves with them, and no answer to the old wording stands for the new one.
  */
-export const COMPONENT_ITEM_QUESTION_VERSION = 4;
+export const COMPONENT_ITEM_QUESTION_VERSION = 5;
 
 /**
  * Everything the question about the proposal row `p` is built from: what a
@@ -40,7 +40,8 @@ export const COMPONENT_ITEM_QUESTION_VERSION = 4;
  * judgement with. That is the question's version, the site the component is a
  * part of, the component's name, reference and coordinate as its record states
  * them, and the item's label, coordinate, distance, name similarity, the
- * rule that found it and what it states of itself (`evidence`, #1944). The site's name and countries go with the question as its
+ * rule that found it, what it states of itself (`evidence`, #1944) and the other
+ * items Wikidata gives the component's reference to (`reference_carriers`). The site's name and countries go with the question as its
  * context and are not part of it. Built in SQL on every side, so no two differ
  * in how a number is spelled. A proposal whose record is gone has none.
  */
@@ -52,7 +53,8 @@ export function askedSql(p = 'p'): string {
                     'label', ${p}.item_label, 'distanceM', ${p}.distance_m,
                     'similarity', ${p}.name_similarity, 'basis', ${p}.basis,
                     'itemLat', round(ST_Y(${p}.item_location)::numeric, 5),
-                    'itemLon', round(ST_X(${p}.item_location)::numeric, 5), 'evidence', ${p}.evidence)
+                    'itemLon', round(ST_X(${p}.item_location)::numeric, 5), 'evidence', ${p}.evidence,
+                    'carriers', COALESCE(${p}.reference_carriers, '[]'::jsonb))
              FROM ${MEMBERSHIPS} ar JOIN experiences apl ON apl.id = ar.experience_id
             WHERE ar.id = ${p}.record_id)`;
 }

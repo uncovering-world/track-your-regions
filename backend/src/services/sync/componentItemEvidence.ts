@@ -30,6 +30,18 @@ export interface ItemEvidence {
   locatedIn: string[];
   /** Its World Heritage references (P757). */
   references: string[];
+  /**
+   * Whether it carries its component's own reference, from every P757 statement not deprecated,
+   * as the finder found the component's carriers (`carriersByReference`) and not from the capped
+   * best-ranked list above. Set by a pass of the finder; absent on evidence kept before it.
+   */
+  carriesReference?: boolean;
+  /**
+   * The component's reference `carriesReference` and the proposal's carriers were read for, as
+   * the finder keys it (`listRef`, lower case): a component the list renumbers after the pass
+   * keeps them for its old reference until the next pass reads it again.
+   */
+  carriersFor?: string;
 }
 
 /**
