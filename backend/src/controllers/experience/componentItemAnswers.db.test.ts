@@ -437,6 +437,18 @@ describe("a site's candidate component items (#1272)", () => {
     }
   });
 
+  it("warns about an exact candidate whose component's reference another item carries too, and leaves it to the card (#1944)", async () => {
+    const carriers = [{ item: 'Q18813285', label: 'Laurium' }];
+    await pool.query('UPDATE experience_component_item_proposals SET reference_carriers = $2::jsonb WHERE id = $1',
+      [proposals.fort, JSON.stringify(carriers)]);
+
+    const offered = (await card()).component_items as Array<{ item: string; referenceCarriers: unknown[] }>;
+    expect(offered.find(c => c.item === BOLOGA_FORT)?.referenceCarriers).toEqual(carriers);
+    expect(offered.find(c => c.item === BUCIUMI_FORT)?.referenceCarriers).toEqual([]);
+    expect(await openCandidates(SITE, 'exact')).toEqual([]);
+    expect(await openCandidates(SITE, 'all')).toContainEqual(key('bologa', BOLOGA_FORT));
+  });
+
   it('leaves to the card an exact candidate whose item holds another part of the site (#1944)', async () => {
     // The resolved component's item names the fort its whole: the fort may name more than Bologa.
     await pool.query(

@@ -354,6 +354,10 @@ export const ComponentItemProposal = z.strictObject({
     item: z.string().describe("The whole's Wikidata item, which is another catalogue site's item."),
     name: z.string().describe("That site's name."),
   })).describe('The other World Heritage sites Wikidata says the candidate is part of (#1944), by its own P361 or a World Heritage designation\'s: a contradiction the card warns about and no batch confirms. Empty where it names none.'),
+  referenceCarriers: z.array(z.strictObject({
+    item: z.string().describe('Another Wikidata item that carries the component\'s own World Heritage reference.'),
+    label: z.string().describe('Its label, or its id where the subset holds none.'),
+  })).describe('The other items Wikidata gives the component\'s own reference to (#1944): another claim on the component, which the card warns about and no batch confirms. Empty where no other item carries it, or no pass has read them yet.'),
   proposedAt: timestamp,
 }).describe('A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).');
 export type ComponentItemProposal = z.infer<typeof ComponentItemProposal>;

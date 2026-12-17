@@ -39,6 +39,8 @@ import {
 import { entitiesAreHeld, latestSubset } from '../dumps/wikidata/subsetTables.js';
 import { withRegisterCodes } from './componentItemRegisters.js';
 import { evidenceOf } from './subset/itemEvidence.js';
+import { termsOf } from './subset/entities.js';
+import { otherCarriers } from './componentItemEvidence.js';
 import { claimedSql } from '../../db/claims.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
 import { recordRoughSql } from '../../db/placePins.js';
@@ -244,13 +246,45 @@ async function coded(
   return withRegisterCodes(proposals, codes, recordId => siteOf.get(recordId) ?? 0);
 }
 
-/** Each proposal with what its item states of itself (#1944), which Jev's question reads. */
-async function withEvidence(proposals: ComponentMatch[], hooks: QueryHooks, onStep: OnStep | undefined): Promise<ComponentMatch[]> {
+/**
+ * The items that carry each component reference, in item order (#1944),
+ * keyed as `numberedFor` compares them: trimmed and lowercased, against a
+ * point's `listRef`, so Thebes' 087-001 finds Karnak's 87-001.
+ */
+function carriersByReference(numbers: readonly CandidateItem[]): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const { item, references } of numbers) {
+    for (const reference of new Set((references ?? []).map(r => r.trim().toLowerCase()))) {
+      out.set(reference, [...(out.get(reference) ?? []), item]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Each proposal with what its item states of itself, which Jev's question
+ * reads, and the other items that carry its component's own reference, which
+ * the card warns about (#1944). `carriers` maps a reference to the items that
+ * carry it, as the numbered door read them; `refOf` a component to its own.
+ */
+async function withEvidence(
+  proposals: ComponentMatch[], carriers: ReadonlyMap<string, readonly string[]>, refOf: ReadonlyMap<number, string>,
+  hooks: QueryHooks, onStep: OnStep | undefined,
+): Promise<ComponentMatch[]> {
   const items = [...new Set(proposals.map(m => m.item))];
   onStep?.(STEP.evidence, `Reading what ${items.length} candidate items state of themselves`, items.length);
-  const evidence = await evidenceOf(items, new Map(proposals.map(m => [m.item, m.label])));
+  const rivals = [...new Set(proposals.flatMap(m => carriers.get(refOf.get(m.recordId) ?? '') ?? []))];
+  const [evidence, rivalTerms] = await Promise.all([
+    evidenceOf(items, new Map(proposals.map(m => [m.item, m.label]))),
+    termsOf(rivals),
+  ]);
+  const labels = new Map([...rivalTerms].flatMap(([item, terms]) => (terms.label ? [[item, terms.label] as const] : [])));
   hooks.onAnswered?.(items.length);
-  return proposals.map(m => ({ ...m, evidence: evidence.get(m.item) }));
+  return proposals.map(m => ({
+    ...m,
+    evidence: evidence.get(m.item),
+    referenceCarriers: otherCarriers(refOf.get(m.recordId) ?? '', m.item, carriers, labels),
+  }));
 }
 
 /** One proposal per item: an item two components could be is offered for the one it matches better. */
@@ -448,18 +482,20 @@ async function writeProposals(
     await client.query(
       `INSERT INTO experience_component_item_proposals AS p
               (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, item_location,
-               register_code, register_disagrees, evidence)
+               register_code, register_disagrees, evidence, reference_carriers)
        SELECT m.record_id, m.item, m.label, m.distance_m, m.similarity, m.exact, m.basis,
               CASE WHEN m.lon IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(m.lon, m.lat), 4326) END,
-              m.register_code, m.register_disagrees, m.evidence::jsonb
+              m.register_code, m.register_disagrees, m.evidence::jsonb, m.carriers::jsonb
          FROM unnest($1::int[], $2::text[], $3::text[], $4::int[], $5::real[], $6::bool[], $7::text[],
-                     $8::float8[], $9::float8[], $10::text[], $11::bool[], $12::text[])
-              AS m(record_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees, evidence)
+                     $8::float8[], $9::float8[], $10::text[], $11::bool[], $12::text[], $13::text[])
+              AS m(record_id, item, label, distance_m, similarity, exact, basis, lon, lat, register_code, register_disagrees, evidence,
+                   carriers)
        ON CONFLICT (record_id, wikidata_item) DO UPDATE
           SET item_label = EXCLUDED.item_label, distance_m = EXCLUDED.distance_m,
               name_similarity = EXCLUDED.name_similarity, exact = EXCLUDED.exact, basis = EXCLUDED.basis,
               item_location = EXCLUDED.item_location, register_code = EXCLUDED.register_code,
-              register_disagrees = EXCLUDED.register_disagrees, evidence = EXCLUDED.evidence, proposed_at = NOW()
+              register_disagrees = EXCLUDED.register_disagrees, evidence = EXCLUDED.evidence,
+              reference_carriers = EXCLUDED.reference_carriers, proposed_at = NOW()
         WHERE p.answer IS NULL`,
       [
         matches.map(m => m.recordId), matches.map(m => m.item), matches.map(m => m.label),
@@ -467,6 +503,7 @@ async function writeProposals(
         matches.map(m => m.itemLon), matches.map(m => m.itemLat),
         matches.map(m => m.registerCode ?? null), matches.map(m => m.registerDisagrees ?? false),
         matches.map(m => (m.evidence ? JSON.stringify(m.evidence) : null)),
+        matches.map(m => (m.referenceCarriers ? JSON.stringify(m.referenceCarriers) : null)),
       ],
     );
     await client.query('COMMIT');
@@ -561,14 +598,17 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
 
   // The third door, beside the others' answers rather than instead of them (#1394).
   onStep?.(STEP.numbered, 'Reading the items that carry a component\'s number under another inscription', 1);
-  const byKey = byComponentKey(await componentNumbers(counted));
+  const numbers = await componentNumbers(counted);
+  const byKey = byComponentKey(numbers);
   const numberedOf = new Map(points.map(p => [p.recordId, reachable(p, numberedFor(p, byKey), SAME_NAME_RADIUS_M)]));
   await readLabels(STEP.numberedNames, numberedOf.values());
   for (const point of points) {
     matches.push(...numberedMatches(point, named(numberedOf.get(point.recordId)!), refused.get(point.recordId)));
   }
 
-  const proposals = await withEvidence(await coded(onePerItem(matches), points, counted, onStep), counted, onStep);
+  const proposals = await withEvidence(
+    await coded(onePerItem(matches), points, counted, onStep), carriersByReference(numbers),
+    new Map(points.map(p => [p.recordId, listRef(p.externalRef).toLowerCase()])), counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
   // component it read: what an earlier pass proposed and this one does not
   // find is cleared, save a candidate a curator took back, which stays until a

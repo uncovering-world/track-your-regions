@@ -31,3 +31,30 @@ export interface ItemEvidence {
   /** Its World Heritage references (P757). */
   references: string[];
 }
+
+/**
+ * Another item Wikidata gives a component's own World Heritage reference to
+ * (#1944), kept on each candidate of that component beside the candidate's
+ * own evidence. Woerden-Centrum (1631-013) is offered Laurium Q2089258, and
+ * Q18813285 carries the same reference: two items claim the component, so the
+ * card warns about the candidate and no batch confirms it.
+ */
+export interface ReferenceCarrier {
+  item: string;
+  /** Its label in the first of the subset's languages that has one, else its id. */
+  label: string;
+}
+
+/**
+ * The items other than `item` that carry `reference`, in item order, at most
+ * `EVIDENCE_LIST_MAX`: what a candidate's card names beside it. `carriers`
+ * maps each reference to the items that carry it.
+ */
+export function otherCarriers(
+  reference: string, item: string, carriers: ReadonlyMap<string, readonly string[]>, labels: ReadonlyMap<string, string>,
+): ReferenceCarrier[] {
+  return (carriers.get(reference) ?? [])
+    .filter(other => other !== item)
+    .slice(0, EVIDENCE_LIST_MAX)
+    .map(other => ({ item: other, label: labels.get(other) ?? other }));
+}

@@ -239,6 +239,28 @@ describe('findComponentItems', () => {
     ]);
   });
 
+  it("keeps on each proposal the other items that carry its component's own reference, however written, and not its own (#1944)", async () => {
+    // Two items far from every component carry Bologa's reference, and one of them Buciumi's too. One carries
+    // Mairea's as Wikidata writes it, unpadded and in capitals, where the list pads it: 09840bis-001.
+    vi.mocked(queries.componentNumbers).mockImplementationOnce(async () => [
+      { item: 'Q98490', labels: [], coords: [], references: ['9840-002'] },
+      { item: 'Q98491', labels: [], coords: [], references: ['9840-002', '9840-003'] },
+      { item: 'Q98492', labels: [], coords: [], references: ['9840BIS-001'] },
+      { item: BOLOGA_ITEM, labels: [], coords: [], references: ['9840-002'] },
+    ]);
+    await run();
+
+    const { rows } = await pool.query<{ wikidata_item: string; reference_carriers: unknown }>(
+      `SELECT wikidata_item, reference_carriers FROM experience_component_item_proposals
+        WHERE record_id = ANY($1) AND answer IS NULL ORDER BY wikidata_item`,
+      [[points.mairea, points.bologa]],
+    );
+    expect(rows).toEqual([
+      { wikidata_item: MAIREA_ITEM, reference_carriers: [{ item: 'Q98492', label: 'Q98492' }] },
+      { wikidata_item: BOLOGA_ITEM, reference_carriers: [{ item: 'Q98490', label: 'Q98490' }, { item: 'Q98491', label: 'Q98491' }] },
+    ]);
+  });
+
   it("proposes a part its World Heritage designation names, by the component name that statement states, as Raigad Fort's (#1944)", async () => {
     // Its labels name it otherwise; its designation statement names the site as its parent and the component "Bologa".
     vi.mocked(queries.partsOfSites).mockImplementationOnce(async () => new Map([[SITE_ITEM, [
