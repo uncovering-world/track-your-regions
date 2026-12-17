@@ -36,7 +36,8 @@ import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion,
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
-import type { ItemEvidence } from '../../services/sync/componentItemEvidence.js';
+import type { ItemEvidence, ReferenceCarrier } from '../../services/sync/componentItemEvidence.js';
+import { listRef } from '../../services/sync/unescoWikidata.js';
 
 interface CandidateRow {
   recordId: number;
@@ -53,6 +54,8 @@ interface CandidateRow {
   itemLon: number | null;
   /** What the item states of itself, as the finder kept it; null on a proposal no pass has read it for. */
   evidence: ItemEvidence | null;
+  /** The other items Wikidata gives the component's reference to (#1944); none where no other carries it. */
+  carriers: ReferenceCarrier[];
   stored: { judgement: Judgement | null; confidence: number } | null;
   /** The question's key as the candidate stands when its question is built (`askedSql`). */
   asked: unknown;
@@ -125,6 +128,30 @@ export function evidenceWords(evidence: ItemEvidence | null): string {
 }
 
 /**
+ * The other items Wikidata gives the component's reference to, for Jev (#1944): the card
+ * warns the curator of them. Where the candidate carries the reference too, the number
+ * alone does not tell them apart (Mérida's 664-005, offered a register entry while the
+ * amphitheatre's own item carries the same number). Where it does not, the number sits on
+ * another item and not on this one, which speaks against the candidate. Both come from the
+ * finder's pass (`carriesReference`, `carriersFor`), read from every reference statement it
+ * found the carriers from, and are said only while the reference they were read for is the
+ * component's own, compared as the finder keys it (`listRef`, lower case): a component the
+ * list renumbered since, or evidence kept before the pass recorded them, is told nothing of
+ * them. A carrier with no label is named by its id, as on the card.
+ */
+export function carrierWords(
+  reference: string | null, carriers: readonly ReferenceCarrier[], evidence: ItemEvidence | null,
+): string {
+  const key = reference ? listRef(reference).toLowerCase() : null;
+  if (!carriers.length || key === null || evidence?.carriersFor !== key) return '';
+  const named = carriers.map(c => (c.label === c.item ? c.item : `"${c.label}" (${c.item})`)).join(', ');
+  return evidence.carriesReference
+    ? `Wikidata also gives this component's reference ${reference} to ${named}, so the reference alone does not `
+      + 'make the item this component. '
+    : `Wikidata gives this component's reference ${reference} to ${named}, and not to this item. `;
+}
+
+/**
  * The question for one candidate: the component and the item as data, and what to decide.
  * Its inputs are what an answer is kept for (`askedSql`); a change of its words or of
  * what it is told moves `COMPONENT_ITEM_QUESTION_VERSION`.
@@ -136,7 +163,7 @@ export function questionFor(candidate: CandidateRow): JevChoiceAsked {
       + `World Heritage site is at ${at(candidate.lat, candidate.lon)}. The Wikidata item "${candidate.label}" `
       + `(${candidate.item}) was found ${BASIS_WORDS[candidate.basis]}; it ${distance} (its coordinate: `
       + `${at(candidate.itemLat, candidate.itemLon)}) and its name is ${Math.round(candidate.similarity * 100)} % like the `
-      + `component's. ${evidenceWords(candidate.evidence)}${NAMING} Is the item this component itself, a part inside it, a wider `
+      + `component's. ${evidenceWords(candidate.evidence)}${carrierWords(candidate.pointRef, candidate.carriers, candidate.evidence)}${NAMING} Is the item this component itself, a part inside it, a wider `
       + 'place that holds it, or another place; or do these facts not decide it?',
     criteria: CRITERIA,
   };
@@ -153,7 +180,7 @@ async function openCandidates(
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
-                      'evidence', p.evidence,
+                      'evidence', p.evidence, 'carriers', COALESCE(p.reference_carriers, '[]'::jsonb),
                       'stored', ${candidateReadingSql('p')}, 'asked', ${askedSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id

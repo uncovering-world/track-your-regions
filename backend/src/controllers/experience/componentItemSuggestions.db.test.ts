@@ -194,6 +194,27 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
     expect(again.suggestions).toContainEqual({ recordId: records.bologa, item: BOLOGA_FORT, judgement: 'same', confidence: 0.93 });
   });
 
+  it('asks again about a candidate once another item is found to carry its reference, and tells Jev which', async () => {
+    await ask();
+    // The next pass found a second item carrying the fort's reference (#1944).
+    await pool.query(
+      `UPDATE experience_component_item_proposals
+          SET reference_carriers = '[{"item": "Q987001", "label": "Castrul Bologa"}]',
+              evidence = '{"description": null, "names": [], "kinds": [], "partOf": [], "designations": [], "locatedIn": [],
+                           "references": ["9860-001"], "carriesReference": true, "carriersFor": "9860-001"}'
+        WHERE id = $1`,
+      [proposals.fort],
+    );
+    mockedAsk.mockResolvedValue(jevSays({ [FORT()]: { choice: 'unsure', confidence: 0.6 } }));
+
+    await ask();
+
+    expect(mockedAsk).toHaveBeenCalledTimes(2);
+    const asked = mockedAsk.mock.calls[1][1] as Record<string, { instructions: string }>;
+    expect(Object.keys(asked)).toEqual([FORT()]);
+    expect(asked[FORT()].instructions).toContain('Wikidata also gives this component\'s reference 9860-001 to "Castrul Bologa" (Q987001)');
+  });
+
   it("asks again about a component renamed or moved, keeps the old answers as the calls they were, and asks nothing of the other component", async () => {
     await ask();
     // The list renamed Bologa's component and moved its point: both of its

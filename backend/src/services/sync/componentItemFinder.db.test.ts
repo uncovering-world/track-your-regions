@@ -234,8 +234,8 @@ describe('findComponentItems', () => {
       [[points.mairea, points.bologa]],
     );
     expect(rows).toEqual([
-      { wikidata_item: MAIREA_ITEM, evidence: MAIREA_EVIDENCE },
-      { wikidata_item: BOLOGA_ITEM, evidence: { description: null, names: [], kinds: [], partOf: [], designations: [], locatedIn: [], references: [] } },
+      { wikidata_item: MAIREA_ITEM, evidence: { ...MAIREA_EVIDENCE, carriesReference: false, carriersFor: '9840bis-001' } },
+      { wikidata_item: BOLOGA_ITEM, evidence: { description: null, names: [], kinds: [], partOf: [], designations: [], locatedIn: [], references: [], carriesReference: false, carriersFor: '9840-002' } },
     ]);
   });
 
@@ -250,14 +250,17 @@ describe('findComponentItems', () => {
     ]);
     await run();
 
-    const { rows } = await pool.query<{ wikidata_item: string; reference_carriers: unknown }>(
-      `SELECT wikidata_item, reference_carriers FROM experience_component_item_proposals
+    const { rows } = await pool.query<{ wikidata_item: string; reference_carriers: unknown; carries: boolean; for: string }>(
+      `SELECT wikidata_item, reference_carriers, (evidence->>'carriesReference')::boolean AS carries,
+              evidence->>'carriersFor' AS for
+         FROM experience_component_item_proposals
         WHERE record_id = ANY($1) AND answer IS NULL ORDER BY wikidata_item`,
       [[points.mairea, points.bologa]],
     );
+    // Bologa's candidate carries the reference itself, Mairea's does not: the question says which.
     expect(rows).toEqual([
-      { wikidata_item: MAIREA_ITEM, reference_carriers: [{ item: 'Q98492', label: 'Q98492' }] },
-      { wikidata_item: BOLOGA_ITEM, reference_carriers: [{ item: 'Q98490', label: 'Q98490' }, { item: 'Q98491', label: 'Q98491' }] },
+      { wikidata_item: MAIREA_ITEM, reference_carriers: [{ item: 'Q98492', label: 'Q98492' }], carries: false, for: '9840bis-001' },
+      { wikidata_item: BOLOGA_ITEM, reference_carriers: [{ item: 'Q98490', label: 'Q98490' }, { item: 'Q98491', label: 'Q98491' }], carries: true, for: '9840-002' },
     ]);
   });
 
