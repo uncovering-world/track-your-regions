@@ -1429,6 +1429,34 @@ on 944568fe1, the box idle (load 0.26), every sample answered 200:
 
 It sits on the hand timings above, which read the bodies uncompressed.
 
+### The overview as cells — 2026-12-17
+
+The catalogue passed 20 000 places in December 2026. The world points overview answered one
+point per place under its 20 000-row cap, so it came back `truncated`. The map then drew
+identity-less pins on the first screen in place of the heat (#3100). The overview now answers
+one point per cell of a tenth of a degree that holds a place. Each point stands at the mean of
+its cell's places and carries a weight, their count (`overviewCells` in
+`worldPointsController.ts`). The heat reads that weight. A coarser grid is taken only if the
+cells pass 20 000. Measured read-only on the development database, every kind, the statement
+each build sends. The body is sized as `respond()` sends it (brotli quality 4):
+
+| read | main | this branch |
+|---|---|---|
+| answer | 20 000 of 22 291 pins, `truncated` | 10 249 cells for 21 081 places, whole |
+| on the wire | 234 575 B, 89 987 B brotli | 144 023 B, 53 674 B brotli |
+| execution, `EXPLAIN (ANALYZE, TIMING OFF)`, p50 of 11 | 50.2 ms (stops at the cap) | 74.9 ms (reads every pin) |
+| World Heritage / Places of worship | — | 3 887 / 4 742 cells, 20 510 / 24 651 B brotli |
+
+The grids were also measured over 19 653 of those places, the ones a capped read of points returns: 9 678 cells at 0.1°, 11 222 at 0.05° and 14 672 at 0.01°.
+A tenth of a degree is 1.6 screen pixels at zoom 4.5, where the heat hands over to the pins,
+against the heat's 16 px kernel. Rounding each pin before grouping cost a third of the time
+(135 against 85 ms through `psql`), so only a cell's mean is rounded. The mean is rounded to
+two decimals, as the overview always was. One decimal would save another 11.6 kB, and it was
+refused for the reason recorded on `DECIMALS`.
+
+The overview cost more on `main` too: 37.2 kB at 8 782 points in November 2026. The page
+total-size budget is the one this read weighs on, and `perf:local` on the merge head reads it.
+
 ## Budgets and the ratchet rule
 
 | Budget | Level | Value | Set from |
