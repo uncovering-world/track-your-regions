@@ -89,6 +89,41 @@ export interface SurroundingsKind<Trees, Context = undefined> {
   logPrefix: string;
 }
 
+/** What the cut reads of a kind: whose places it measures, the group and type it measures them among, whether venues decide. */
+export type SurroundingsCutKind<Trees> = Pick<SurroundingsKind<Trees, unknown>, 'kind' | 'group' | 'classesOf' | 'typeOf' | 'venues'>;
+
+/** Where the cut leaves one row: in, out, or neither (no surroundings read, and not held); `counted` where it counts as a candidate. */
+export interface CutStanding {
+  standing: 'in' | 'out' | 'neither';
+  why: AdmissionWhy;
+  counted: boolean;
+}
+
+/** A source's surroundings cut as the pass hands it out, before any rule: what a dry run of a class change reads of it (#3095). */
+export interface SurroundingsCutReader {
+  /** The classes whose instances the kind measures: its share of the pass's pool. */
+  classes(gathered: GatheredPlaces): ReadonlySet<string>;
+  /**
+   * Where the cut leaves each row of the kind's classes the world tier did not
+   * admit (`cutStandings`), at the readers' floor of the pool's year; none
+   * where the pool was not read.
+   */
+  standings(gathered: GatheredPlaces, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool, held: ReadonlySet<string>,
+    memory?: WorldMemory): ReadonlyMap<string, CutStanding>;
+}
+
+/** The cut over a kind, for a kind whose rule runs elsewhere (Archaeology's sites, `surroundingsSites.ts`) as for one read here. */
+export function cutReader<Trees>(
+  surroundings: SurroundingsCutKind<Trees>, cut: SurroundingsCut = SURROUNDINGS_CUT, named: (gathered: GatheredPlaces) => ReadonlySet<string> = () => new Set(),
+): SurroundingsCutReader {
+  return {
+    classes: (gathered) => surroundings.classesOf(shareOf(gathered, surroundings.kind).trees),
+    standings: (gathered, worldAdmitted, pool, held, memory) => (pool.unread ? new Map() : cutStandings(
+      surroundings, shareOf(gathered, surroundings.kind).trees, worldAdmitted, pool, held, yearCut(cut, pool.minReaders), memory, named(gathered),
+    )),
+  };
+}
+
 export interface SurroundingsArrivals<T = WikidataLandmark> {
   items: T[];
   filtered: FilteredEntity[];
@@ -119,9 +154,7 @@ export const surroundingsLandmark: SurroundingsBuilder<WikidataLandmark> = (enti
 });
 
 /** The surroundings tier as a classifier carries it: the kind's part, with its trees read off the pass's gather. */
-export interface SurroundingsReader {
-  /** The classes whose instances the kind measures: its share of the pass's pool. */
-  classes(gathered: GatheredPlaces): ReadonlySet<string>;
+export interface SurroundingsReader extends SurroundingsCutReader {
   /** The items it measures beside them (`SurroundingsKind.named`), which join the pass's pool. */
   named(gathered: GatheredPlaces): ReadonlySet<string>;
   /** The classes whose places the pool counts venues around: the kind's own where it reads them (`SurroundingsKind.venues`), none otherwise. */
@@ -138,7 +171,7 @@ export interface SurroundingsReader {
 export function surroundingsReader<Trees, Context = undefined>(surroundings: SurroundingsKind<Trees, Context>, cut: SurroundingsCut = SURROUNDINGS_CUT): SurroundingsReader {
   const named = (gathered: GatheredPlaces) => surroundings.named?.(shareOf(gathered, surroundings.kind)) ?? new Set<string>();
   return {
-    classes: (gathered) => surroundings.classesOf(shareOf(gathered, surroundings.kind).trees),
+    ...cutReader(surroundings, cut, named),
     named,
     venueClasses: (gathered) => (surroundings.venues ? surroundings.classesOf(shareOf(gathered, surroundings.kind).trees) : new Set<string>()),
     venueLine: (gathered) => {
@@ -191,7 +224,7 @@ function groupOf(surroundings: { group?: string; kind: { name: string } }): stri
 
 /** The key of the group a row of `classes` is measured among, under the cut's `neighbours`; null for a row of no type where types decide. */
 export function surroundingsGroupKey<Trees>(
-  surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, classes: readonly string[], cut: SurroundingsCut,
+  surroundings: SurroundingsCutKind<Trees>, trees: Trees, classes: readonly string[], cut: SurroundingsCut,
 ): string | null {
   if (cut.neighbours === 'all') return 'all';
   if (cut.neighbours === 'kind') return groupOf(surroundings);
@@ -303,9 +336,9 @@ function standingOf(verdict: { in: boolean }, read: boolean): 'in' | 'out' | 'ne
  * falls with the cut's reason rather than the sweep's generic one.
  */
 function judgedRow<Trees>(
-  surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, row: SurroundingsPoolRow, pool: SurroundingsPool,
+  surroundings: SurroundingsCutKind<Trees>, trees: Trees, row: SurroundingsPoolRow, pool: SurroundingsPool,
   cut: SurroundingsCut, holds: { held: boolean; refused: boolean }, memory?: WorldMemory,
-): { standing: 'in' | 'out' | 'neither'; why: AdmissionWhy; counted: boolean } | null {
+): CutStanding | null {
   const key = surroundingsGroupKey(surroundings, trees, row.classes, cut);
   const read = key === null ? undefined : pool.around.get(key)?.get(row.qid);
   const near = read ?? (holds.held || holds.refused ? NO_SURROUNDINGS : undefined);
@@ -365,28 +398,46 @@ export function withNearby<E extends FilteredEntity>(entity: E, nearby: Surround
   return { ...entity, why: { code: entity.why.code, evidence: { ...near.evidence, ...entity.why.evidence, nearby: near.code } } };
 }
 
+/**
+ * Where the cut leaves every row of the kind's classes, and every item it
+ * measures beside them, that the world tier did not admit: the one reading of
+ * the pool the run's survivors are taken from (`survivorsOf`) and a dry run of
+ * a class change compares two pools by (`surroundingsDryRun.ts`, #3095). A row
+ * `judgedRow` reads nothing of is not in it. `cut` is the year's
+ * (`yearCut`).
+ */
+export function cutStandings<Trees>(
+  surroundings: SurroundingsCutKind<Trees>, trees: Trees, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool,
+  held: ReadonlySet<string>, cut: SurroundingsCut, memory?: WorldMemory, named: ReadonlySet<string> = new Set(),
+): Map<string, CutStanding> {
+  const classes = surroundings.classesOf(trees);
+  // What the source holds refused in this tier is judged as a newcomer, and named
+  // when it stays out, so its refusal carries this run's reason (#2650).
+  const refused = memory?.refused?.surroundings ?? new Set<string>();
+  const standings = new Map<string, CutStanding>();
+  for (const row of pool.rows.values()) {
+    if (worldAdmitted.has(row.qid) || !(row.classes.some((c) => classes.has(c)) || named.has(row.qid))) continue;
+    const judged = judgedRow(surroundings, trees, row, pool, cut, { held: held.has(row.qid), refused: refused.has(row.qid) }, memory);
+    if (judged) standings.set(row.qid, judged);
+  }
+  return standings;
+}
+
 /** The candidates of the kind's classes, and the items it measures beside them, the cut admits, with the notes they clear it by. */
 function survivorsOf<Trees>(
   surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool,
   held: ReadonlySet<string>, cut: SurroundingsCut, memory?: WorldMemory, named: ReadonlySet<string> = new Set(),
 ): { survivors: string[]; notes: Map<string, AdmissionWhy>; fell: Map<string, AdmissionWhy>; candidates: number } {
-  const classes = surroundings.classesOf(trees);
   const survivors: string[] = [];
   const notes = new Map<string, AdmissionWhy>();
   const fell = new Map<string, AdmissionWhy>();
-  // What the source holds refused in this tier is judged as a newcomer, and named
-  // when it stays out, so its refusal carries this run's reason (#2650).
   const refused = memory?.refused?.surroundings ?? new Set<string>();
   let candidates = 0;
-  for (const row of pool.rows.values()) {
-    if (worldAdmitted.has(row.qid) || !(row.classes.some((c) => classes.has(c)) || named.has(row.qid))) continue;
-    const holds = { held: held.has(row.qid), refused: refused.has(row.qid) };
-    const judged = judgedRow(surroundings, trees, row, pool, cut, holds, memory);
-    if (!judged) continue;
+  for (const [qid, judged] of cutStandings(surroundings, trees, worldAdmitted, pool, held, cut, memory, named)) {
     if (judged.counted) candidates += 1;
-    if (judged.standing === 'in') { survivors.push(row.qid); notes.set(row.qid, judged.why); }
+    if (judged.standing === 'in') { survivors.push(qid); notes.set(qid, judged.why); }
     // Out with the cut's own reason, rather than the sweep's generic one.
-    else if (judged.standing === 'out' && (holds.held || holds.refused)) fell.set(row.qid, judged.why);
+    else if (judged.standing === 'out' && (held.has(qid) || refused.has(qid))) fell.set(qid, judged.why);
   }
   return { survivors, notes, fell, candidates };
 }

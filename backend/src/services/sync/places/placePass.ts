@@ -42,10 +42,10 @@ import type { GatheredWorks } from '../museum/worksGather.js';
 import { gatherPassWorks, readMuseumClasses } from './passWorks.js';
 import { fetchTreasureClasses } from '../worship/queries.js';
 import { museumSource } from '../museumSyncService.js';
-import { surroundingsReader, type SurroundingsReader } from './surroundingsTier.js';
-import { publicArtSurroundings, type PlaceClassifier } from '../landmarkSyncService.js';
-import { MONUMENTS_RULE, PUBLIC_ART_RULE } from '../publicArt/kindRules.js';
-import { readSurroundingsPool, type SurroundingsPool } from './surroundingsPool.js';
+import { cutReader, surroundingsReader, type SurroundingsCutReader, type SurroundingsReader } from './surroundingsTier.js';
+import { publicArtSurroundingsReader, type PlaceClassifier } from '../landmarkSyncService.js';
+import { ARCHAEOLOGY_SITES_CUT } from '../archaeology/surroundingsSites.js';
+import { readSurroundingsPool, type PoolMembers, type SurroundingsGroup, type SurroundingsPool } from './surroundingsPool.js';
 import { SURROUNDINGS_CUT } from './surroundingsCut.js';
 import { passKeys, placesOf, poolOf, type PassKeep, type StepsCode } from './keptGather.js';
 import type { SubjectRunner } from '../publicArt/subjects.js';
@@ -72,6 +72,12 @@ interface PassKind {
    * Read when the pool is built, so a run that builds none reads none.
    */
   surroundings(): readonly SurroundingsReader[];
+  /**
+   * The surroundings cut each of its sources reads the pool by, before any rule: what a dry run
+   * of a class change compares two pools by (`surroundingsDryRun.ts`, #3095). Archaeology's
+   * sites are here though they add no neighbourhood to the pool.
+   */
+  cuts(): readonly { sourceId: number; cut: SurroundingsCutReader }[];
   /** The pass's members it runs as, one per source. */
   members(gather: (progress: SyncProgress) => Promise<PlaceGather>, options: SyncRunOptions): PassMember[];
 }
@@ -89,6 +95,7 @@ function pointKind<Trees>(
     kindIds: [kindId],
     share: { kind: kind as PlaceKind<unknown>, admitted: () => admittedBy([sourceId]) },
     surroundings: () => (classifier.surroundings ? [classifier.surroundings] : []),
+    cuts: () => (classifier.surroundings ? [{ sourceId, cut: classifier.surroundings }] : []),
     members: (gather) => [passMember(placeSource(sourceId, gather, classifier))],
   };
 }
@@ -109,13 +116,15 @@ export function passKinds(): readonly PassKind[] {
       // Public art and Monuments & memorials: one share, each kind's own rule (#1807).
       sourceIds: PUBLIC_ART_SOURCES,
       share: { kind: PUBLIC_ART_KIND as PlaceKind<unknown>, admitted: () => admittedBy(PUBLIC_ART_SOURCES) },
-      surroundings: () => [surroundingsReader(publicArtSurroundings(PUBLIC_ART_RULE)), surroundingsReader(publicArtSurroundings(MONUMENTS_RULE))],
+      surroundings: () => PUBLIC_ART_SOURCES.map(publicArtSurroundingsReader),
+      cuts: () => PUBLIC_ART_SOURCES.map((sourceId) => ({ sourceId, cut: publicArtSurroundingsReader(sourceId) })),
       members: (gather) => PUBLIC_ART_SOURCES.map((sourceId) => passMember(publicArtSource(sourceId, gather))),
     },
     {
       sourceIds: [WORSHIP_SOURCE_ID],
       share: { kind: WORSHIP_KIND as PlaceKind<unknown>, admitted: () => admittedBy([WORSHIP_SOURCE_ID]) },
       surroundings: () => [surroundingsReader(WORSHIP_SURROUNDINGS)],
+      cuts: () => [{ sourceId: WORSHIP_SOURCE_ID, cut: surroundingsReader(WORSHIP_SURROUNDINGS) }],
       members: (gather, options) => [passMember(worshipSource(gather, options))],
     },
     {
@@ -128,6 +137,7 @@ export function passKinds(): readonly PassKind[] {
         admitted: () => admittedExternalIds(ARCHAEOLOGY_SOURCE_ID, 'site', 'world'),
       },
       surroundings: () => [],
+      cuts: () => [{ sourceId: ARCHAEOLOGY_SOURCE_ID, cut: cutReader(ARCHAEOLOGY_SITES_CUT) }],
       members: (gather, options) => [passMember(archaeologySource(gather, options))],
     },
     pointKind(TOWERS_SOURCE_ID, TOWERS_KIND, TOWERS_CLASSIFIER),
@@ -139,6 +149,7 @@ export function passKinds(): readonly PassKind[] {
       // in, and its works are a share of the pass's one gather of works (#1821).
       sourceIds: [ART_MUSEUMS_SOURCE_ID],
       surroundings: () => [],
+      cuts: () => [],
       members: (gather, options) => [passMember(museumSource(gather, options))],
     },
   ];
@@ -173,6 +184,19 @@ export async function surroundingsPoolOf(
   gathered: GatheredPlaces, sparql: SparqlFn, run: SubjectRunner, keep: PassKeep,
   readers: readonly SurroundingsReader[] = passKinds().flatMap((kind) => kind.surroundings()),
 ): Promise<SurroundingsPool> {
+  const { members, groups } = await surroundingsPoolMembers(gathered, sparql, run, readers);
+  return poolOf(keep, members, SURROUNDINGS_CUT, groups, run, readSurroundingsPool);
+}
+
+/**
+ * What the pass's surroundings pool is built of (`surroundingsPoolOf`): its
+ * members and the neighbourhoods it reads. A dry run of a class change builds
+ * a second pool from members it changed (`surroundingsDryRun.ts`, #3095).
+ */
+export async function surroundingsPoolMembers(
+  gathered: GatheredPlaces, sparql: SparqlFn, run: SubjectRunner,
+  readers: readonly SurroundingsReader[] = passKinds().flatMap((kind) => kind.surroundings()),
+): Promise<{ members: PoolMembers; groups: SurroundingsGroup[] }> {
   const museums = await fetchMuseumClasses(sparql, () => run.step());
   const groups = SURROUNDINGS_CUT.neighbours === 'all' ? [{ key: 'all', classes: null }]
     : readers.flatMap((reader) => reader.groups(gathered, SURROUNDINGS_CUT));
@@ -183,8 +207,7 @@ export async function surroundingsPoolOf(
   const venues = new Set(readers.flatMap((reader) => [...reader.venueClasses(gathered)]));
   const lines = readers.map((reader) => reader.venueLine(gathered));
   const venueLine = (classes: readonly string[]) => lines.some((line) => line(classes));
-  const members = { classes: new Set([...gathered.classes, ...museums]), items, venues, venueLine };
-  return poolOf(keep, members, SURROUNDINGS_CUT, groups, run, readSurroundingsPool);
+  return { members: { classes: new Set([...gathered.classes, ...museums]), items, venues, venueLine }, groups };
 }
 
 /** The sources whose kinds read the venues around their places, with the classes those places are of. */

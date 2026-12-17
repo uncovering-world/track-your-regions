@@ -481,6 +481,43 @@ describe('the surroundings tier over a kind', () => {
   });
 });
 
+describe('the cut over a kind before its rule, as a dry run of a class change reads it (#3095)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    gatherModule.gatherPlaces.mockResolvedValue('gathered-by-id');
+    gatherModule.shareOf.mockImplementation((g: unknown, k: unknown) => (g === 'gathered-by-id'
+      ? { trees, pool: new Map(), facts: new Map() } : gathered.shares.get(k as never)));
+  });
+  const standingsOf = (read: ReadonlyMap<string, { standing: string; why: { code: string } }>) =>
+    [...read].map(([qid, { standing, why: { code } }]) => [qid, standing, code]);
+
+  it('leaves each row of the kind\'s classes in or out as the run takes its survivors, the world tier\'s rows and other kinds\' aside', async () => {
+    const reader = surroundingsReader(surroundings, ON);
+    // The Asinelli (Q2) and the mast (Q4) clear the guide line; Q3, with 7 editions and no guide, is under every line.
+    expect(standingsOf(reader.standings(gathered as never, new Set(['Q1']), pool, new Set()))).toEqual([
+      ['Q2', 'in', 'admitted-surroundings'], ['Q3', 'out', 'below-surroundings-cut'], ['Q4', 'in', 'admitted-surroundings'],
+    ]);
+    // The run's survivors are the same rows: asked by id, they are the ones the cut let in.
+    await reader.arrivals(run, sparql, gathered as never, new Set(['Q1']), pool, new Set());
+    expect([...gatherModule.gatherPlaces.mock.calls[0][1][0].admitted]).toEqual(['Q2', 'Q4']);
+  });
+
+  it('measures at the readers\' floor of the pool\'s year (ADR-0184), and reads nothing of a pool that was not read', () => {
+    const reader = surroundingsReader(surroundings, ON);
+    const busy = reader.standings(gathered as never, new Set(['Q1']), { ...pool, minReaders: 10_000 }, new Set());
+    expect(standingsOf(busy).map(([, standing, code]) => [standing, code])).toEqual(Array(3).fill(['out', 'under-surroundings-readers']));
+    const unread: SurroundingsPool = { ...pool, unread: 'No year of readers is read' };
+    expect(reader.standings(gathered as never, new Set(), unread, new Set()).size).toBe(0);
+  });
+
+  it('reads a place the tier holds at its stay lines', () => {
+    // Q3, held, is read at 0.8 of the editions reference of 23.5: a line of 18.8, which its 7 editions do not reach.
+    const held = surroundingsReader(surroundings, ON).standings(gathered as never, new Set(['Q1']), pool, new Set(['Q3']));
+    expect(held.get('Q3')?.standing).toBe('out');
+    expect(held.get('Q3')?.why.evidence.editionsLine).toBeCloseTo(18.8, 2);
+  });
+});
+
 describe('merging the surroundings tier into the run', () => {
   const row = (qid: string) => ({ qid });
   const refusal = (qid: string, code: AdmissionCode) => ({ externalId: qid, name: qid, why: why(code) });

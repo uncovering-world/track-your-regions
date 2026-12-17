@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { PLACE_PASS } from '../passes.js';
+import { PLACE_KIND_SOURCES, PLACE_PASS } from '../passes.js';
 
 // What a world tier admitted before the run is read from the database; none here.
 vi.mock('../admission.js', () => ({ admittedExternalIds: vi.fn(async () => new Set<string>()) }));
@@ -76,6 +76,14 @@ describe('the kinds of the place pass (#2320)', () => {
     expect(without).toEqual([5, 2]);
     const publicArt = passKinds().find((kind) => kind.sourceIds.includes(3));
     expect(publicArt?.surroundings()).toHaveLength(2);
+  });
+
+  it('give a dry run of a class change the cut of every source with a surroundings tier, Archaeology\'s sites among them (#3095)', () => {
+    // A source left out here would be left out of the dry run's table, and a kind's change would move it unseen.
+    expect(passKinds().flatMap((kind) => kind.cuts().map(({ sourceId }) => sourceId))).toEqual(PLACE_KIND_SOURCES);
+    // Each source reads by its own cut: Public art and Monuments & memorials by their own classifiers'.
+    const publicArt = passKinds().find((kind) => kind.sourceIds.includes(3))!;
+    expect(publicArt.cuts().map(({ cut }) => cut)).toEqual(publicArt.surroundings());
   });
 
   it('declare every kind they gather in a module the kept pool\'s code key reads (#2424)', async () => {

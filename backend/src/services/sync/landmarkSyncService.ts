@@ -213,6 +213,13 @@ const PUBLIC_ART_CLASSIFIERS: Readonly<Record<number, PlaceClassifier>> = {
   6: publicArtClassifier(MONUMENTS_RULE, { monumentCategories: true }),
 };
 
+/** The surroundings tier a public-art source decides by: its classifier's, the one its run reads. */
+export function publicArtSurroundingsReader(sourceId: number): SurroundingsReader {
+  const reader = PUBLIC_ART_CLASSIFIERS[sourceId]?.surroundings;
+  if (!reader) throw new Error(`Source ${sourceId} is no public-art source of the pass`);
+  return reader;
+}
+
 /**
  * A source's credits for its run's photographs, keyed by image URL, and what
  * each of its landmarks' rows already says, so a failed credit pass erases
