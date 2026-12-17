@@ -49,7 +49,7 @@ surfaces:
       - backend/src/services/sync/places/leadDedication.ts
       - backend/src/services/ai/leadDedicationModels.ts
   S4_jev:
-    what: "Jev (TypeSafe) suggesting a closed answer on a curator's card or in a kind's run (J1-J7, ADR-0087)"
+    what: "Jev (TypeSafe) suggesting a closed answer on a curator's card or in a kind's run (J1-J7, ADR-0087), and a component candidate it is sure of accepted by the catalogue (J2, ADR-0264)"
     inputs:
       - backend/src/services/jev/
       - backend/src/controllers/experience/
@@ -71,7 +71,7 @@ items:
       notes: "The lead, the name and the language are fenced under UNTRUSTED_DATA_RULE with the fence characters removed (dedicationQuestion, promptLead); the answer's link is a schema enum of the lead's own titles (dedicationSchema), re-checked (linkNamed), and written only where both providers agree (agreedLink) on an item that is a person, an occurrence or a group (dedicatedTo). The worst an injected lead can do is make both name a link it already holds."
     S4_jev:
       status: pass
-      notes: "Every question is a closed choice; the answer is held to the offered keys (outcomeOf in jevClient.ts) and never applied. Third-party text (a Wikidata label, OpenStreetMap tags, a source's view) sits in a question's instructions and options as well as its state; the closed answer and the curator's decision bound it."
+      notes: "Every question is a closed choice; the answer is held to the offered keys (outcomeOf in jevClient.ts) and applied only where ADR-0264 applies it: a component candidate the finder already proposed, read *same* at 0.9 or more with none of the card's warnings, so an answer steered by what it reads can at most record a candidate the finder found by place and name, named in the history as the catalogue's and taken back from there (sureReadings.ts). Third-party text (a Wikidata label, OpenStreetMap tags, a source's view) sits in a question's instructions and options as well as its state; the closed answer and the curator's decision bound it."
 
   LLM02_sensitive_information_disclosure:
     desc: "No secret, key or personal data reaches a prompt, a log or an answer that should not hold it"
@@ -101,7 +101,7 @@ items:
       notes: "No tool. The write without a curator's yes is the design (ADR-0201 decision 5), bounded as LLM01 says; a curator's claim on the line wins."
     S4_jev:
       status: pass
-      notes: "No tool; every answer is stored and shown, never applied (ADR-0087). J6's visit question opens a curator's question and refuses nothing."
+      notes: "No tool; every answer is stored and shown (ADR-0087). The one write it drives is ADR-0264's: a component candidate read *same* at 0.9 or more, with nothing on its card against it, recorded as the catalogue's answer and taken back by a curator from the history (acceptSureReadings). J6's visit question opens a curator's question and refuses nothing."
 
   LLM04_supply_chain:
     desc: "The SDKs and the models a call uses are known, pinned and moved by review"
@@ -161,7 +161,7 @@ items:
       notes: "Written to the catalogue without a curator (ADR-0201): two providers must name the same link from the lead, and its Wikidata item must be a person, an occurrence or a group; a curator's claim wins."
     S4_jev:
       status: pass
-      notes: "Shown beside the decision as a suggestion; a curator decides."
+      notes: "Shown beside the decision as a suggestion; a curator decides, save ADR-0264's line: a component candidate Jev reads *same* at 0.9 or more with nothing against it is accepted, measured on 2026-12-17 at one imprecision in 103 (a whole for its part, #1408), and named in the history as Jev's reading."
 
   LLM08_hidden_context_exposure:
     desc: "What a prompt holds that the person at the screen should not see (instructions, another caller's data, a secret) is not exposed"
