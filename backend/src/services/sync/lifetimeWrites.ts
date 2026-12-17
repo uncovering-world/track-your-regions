@@ -55,16 +55,18 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, periodOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
-  type HeldPeriods, type RecordPeriods, type SourcedDate, type SourcedPeriod,
+  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
+  type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
+import {
+  decidedByCurator, ofTheBuilding, sameList, settleMemberships, unionOfStandings, type GatedPeriod, type MembershipStanding,
+} from './standingByRole.js';
 
 /** A run's reading of one place's time (`places/lifetime.ts`). */
 export interface LifetimeView {
@@ -111,8 +113,11 @@ export interface ViewList {
 export interface LifetimeDecision {
   /** The place's lists the run writes, each whole; an empty one takes the place's off. */
   write: Partial<Record<PeriodSays, readonly SourcedPeriod[]>>;
-  /** The membership's own standing the run writes, where it reads one. */
-  writeMembership?: readonly SourcedPeriod[];
+  /**
+   * The standing of the run's membership once the gate decided, where it
+   * decided one (#3093): the run's reading, or what the membership stood as.
+   */
+  role?: readonly SourcedPeriod[];
   /** What it filed: every list it writes, a fill marked as passed. */
   changes: FieldChange[];
   /** The record's lists it asks a curator about. */
@@ -123,25 +128,13 @@ export interface LifetimeDecision {
 export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
 
 /**
- * What the gate compares of a period, a place's or a work's at a place
- * (`museum/linkPeriodWrites.ts`, #2622): its dates, whether it ended, how,
- * and what it is called where it is named.
+ * The standings of the place's memberships in the other kinds that offer it
+ * (#3093, `standingByRole.ts`): each one's own list, or the place's where it
+ * holds none. None where the run's kind is the only one.
  */
-export interface GatedPeriod {
-  from: SourcedDate | null;
-  ended: boolean;
-  until: SourcedDate | null;
-  ending: string | null;
-  what?: string | null;
+export interface OtherRoles {
+  others: readonly (readonly SourcedPeriod[])[];
 }
-
-/** The same period: its dates, whether it ended, how, and what it is called. Where it was read from is not compared. */
-const samePeriod = (a: GatedPeriod, b: GatedPeriod): boolean =>
-  a.ended === b.ended && samePlaceDate(a.from, b.from) && samePlaceDate(a.until, b.until) && a.ending === b.ending
-  && (a.what ?? null) === (b.what ?? null);
-
-export const sameList = (a: readonly GatedPeriod[], b: readonly GatedPeriod[]): boolean =>
-  a.length === b.length && a.every((period, index) => samePeriod(period, b[index]));
 
 /**
  * Whether `next` only fills `held` in (ADR-0217 decision 3), a place's list or
@@ -191,22 +184,29 @@ const filed = (periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] | nu
 
 type ListAction = 'keep' | 'fill' | 'write' | 'hold';
 
-/** Whether a curator set the list or decided it: no run writes over that. */
-const decidedByCurator = (held: HeldPeriods | undefined): boolean =>
-  held !== undefined && (held.decidedBy !== null || held.sourceId === CURATOR_SOURCE_ID);
-
 /**
  * What the gate does with one list: nothing, hold it back, or write the run's,
  * as a fill or as a change. `standing` says the list is a standing one, the
- * place's or a membership's.
+ * place's or a membership's: whoever's it is, the run's reading of its own
+ * kind is weighed against it (#3093). Another source's list of what the place
+ * was used for is not the run's to write over, and is asked where it differs
+ * on a place readers see.
  */
 function listAction(
   standing: boolean, next: readonly SourcedPeriod[], held: HeldPeriods | undefined, gate: LifetimeGate, today: CalendarDay,
 ): ListAction {
   const stored = held?.periods ?? [];
-  if (sameList(stored, next) || decidedByCurator(held)) return 'keep';
+  if (decidedByCurator(held)) return 'keep';
+  if (sameList(stored, next)) return 'keep';
+  if (!standing && held && held.sourceId !== gate.sourceId) return gate.held ? 'hold' : 'keep';
+  return changeAction(standing, stored, next, gate, today);
+}
+
+/** What the gate does with a list the run reads otherwise than the place holds it: a fill passes, and a change is held on a place readers see. */
+function changeAction(
+  standing: boolean, stored: readonly SourcedPeriod[], next: readonly SourcedPeriod[], gate: LifetimeGate, today: CalendarDay,
+): ListAction {
   const endsStanding = standing && standsBy(stored, today) && !standsBy(next, today);
-  if (held && held.sourceId !== gate.sourceId) return endsStanding && gate.held ? 'hold' : 'keep';
   if (fills(standing, stored, next, today) && !(standing && opensLongGap(stored, next))) return 'fill';
   if (endsStanding && gate.held) return 'hold';
   return gate.gated && gate.held ? 'hold' : 'write';
@@ -237,10 +237,63 @@ function placeListAction(
 }
 
 /**
+ * The place's standing the run proposes (#3093): its own reading, where its
+ * kind is the only one that offers the place, or the union of the
+ * memberships' standings, since the place stands while any of them offers it.
+ * Each membership takes part by one standing whichever kind's run is going:
+ * the run's own by what its run reads it as (`ownStanding`), every other by
+ * its own list, else the place's where its kind reads any dates, else none
+ * (`placeStandingsOf`); one that ends *closed* takes no part, its own
+ * included (`ofTheBuilding`), so no run reopens a building another kind reads
+ * gone by its own reading of it. A union the shared rule refuses leaves the
+ * place's list as it is: a kind's list that ended in 1850 beside another's
+ * that stands since 2000 never ends the place. Where no kind takes part, the place keeps its list
+ * (`placeHolds`): the Rodin Gallery's World Heritage run, which finds no item
+ * of it, beside a museum that closed, leaves its building's 1998 as it is. A
+ * view emptied of its dates still proposes none where the place's list is its
+ * own source's and the run's own standing is not a closing that took no part.
+ */
+function placeStanding(
+  view: LifetimeView, storedMembership: HeldPeriods | undefined, roles: OtherRoles, today: CalendarDay,
+  placeHolds: HeldPeriods | undefined, sourceId: number,
+): readonly SourcedPeriod[] {
+  const reading = view.place[PLACE_STOOD] ?? [];
+  if (roles.others.length === 0) return reading;
+  const own = ownStanding(view, storedMembership);
+  const union = unionOfStandings([ofTheBuilding(own), ...roles.others], today);
+  // A union the shared rule refuses is no kind's reading of the place: it keeps its list, and the run's reading stays its kind's.
+  if (union === null) return placeHolds?.periods ?? [];
+  if (union.length > 0 || !placeHolds) return union;
+  // No kind takes part: the place keeps its list, unless the run's own source emptied its view of the dates it wrote.
+  return own.length === 0 && placeHolds.sourceId === sourceId ? union : placeHolds.periods;
+}
+
+/**
+ * The run's membership's standing as the union counts it: a curator's word on
+ * it, which the run does not move (`decideRole` keeps it); else what the kind
+ * reads it as (a museum's closing, else its reading of the place), and where
+ * the run reads no dates, the list it holds of its own, else none: it follows
+ * the others, as every other run counts it. So the World Heritage run's empty
+ * view leaves a place another kind reads gone gone, whichever came first. A
+ * standing that ends *closed* takes no part in the union (`ofTheBuilding`,
+ * `placeStanding`): a museum's closing ends the museum, not the place.
+ */
+function ownStanding(view: LifetimeView, storedMembership: HeldPeriods | undefined): readonly SourcedPeriod[] {
+  if (storedMembership && decidedByCurator(storedMembership)) return storedMembership.periods;
+  const reading = view.membership ?? view.place[PLACE_STOOD] ?? [];
+  return reading.length > 0 ? reading : storedMembership?.periods ?? [];
+}
+
+/**
  * The gate over one place: what of the run's view it writes and holds back,
  * with the place's standing read on `today`, the day the schema derives it on.
  * `stored` is what the place holds for every kind, `storedMembership` what its
- * membership in the run's kind holds. Pure but for that default.
+ * membership in the run's kind holds, and `roles` the standings of its
+ * memberships in the other kinds (#3093): the place's standing is the union
+ * of them all, and the run's reading is its own membership's standing. A kind
+ * that reads the place gone leaves what it was used for as the other kinds
+ * read it, and an end its rule cannot settle is asked of its own membership.
+ * Pure but for the default day.
  */
 export function decideLifetime(
   stored: Partial<Record<PeriodSays, HeldPeriods>>,
@@ -248,6 +301,7 @@ export function decideLifetime(
   gate: LifetimeGate,
   today: CalendarDay = latestDayOnEarth(new Date()),
   storedMembership: HeldPeriods | undefined = undefined,
+  roles: OtherRoles = { others: [] },
 ): LifetimeDecision {
   const decision: LifetimeDecision = { write: {}, changes: [], asked: [] };
   const file = (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => {
@@ -256,11 +310,16 @@ export function decideLifetime(
       ...(action === 'fill' ? { passedTheGate: 'first-date' as const } : {}),
     });
   };
+  const shared = roles.others.length > 0;
+  const reading = view.place[PLACE_STOOD] ?? [];
   for (const says of REPORTED_SAYS) {
-    const next = view.place[says] ?? [];
+    if (says !== PLACE_STOOD && shared && !standsBy(reading, today)) continue;
+    const next = says === PLACE_STOOD
+      ? placeStanding(view, storedMembership, roles, today, stored[PLACE_STOOD], gate.sourceId)
+      : view.place[says] ?? [];
     const held = stored[says];
     const action = placeListAction(says, next, stored, gate, today);
-    const asked = action === 'hold' || (says === PLACE_STOOD && askedOf(view.asked, held, gate));
+    const asked = action === 'hold' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate));
     if (asked) decision.asked.push({ says, ofMembership: false });
     if (action !== 'fill' && action !== 'write') continue;
     decision.write[says] = next;
@@ -270,16 +329,72 @@ export function decideLifetime(
   if (gate.held && (view.positions?.length ?? 0) > 0 && stored[PLACE_SITED] === undefined) {
     decision.asked.push({ says: PLACE_SITED, ofMembership: false });
   }
-  if (view.membership) {
-    const action = listAction(true, view.membership, storedMembership, gate, today);
-    if (action === 'hold') decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
-    if (action === 'fill' || action === 'write') {
-      decision.writeMembership = view.membership;
-      file(MEMBERSHIP_STOOD_FIELD, storedMembership, view.membership, action);
-    }
-  }
+  const conflicted = conflictsWithTheOthers(view, storedMembership, roles, today);
+  decideRole(decision, file, { stored, view, gate, today, storedMembership, shared, conflicted });
   return decision;
 }
+
+/**
+ * The run's membership's own standing (#3093): its kind's reading, where the
+ * kind reads one of its own (a museum's closing) or the place is offered in
+ * another kind as well, weighed against what the membership stands as, its
+ * own list or the place's. Held only once: where the place's standing is
+ * held already, its question carries the membership's. An end the kind's rule
+ * cannot settle is asked of the membership, as the run's own reading of it,
+ * and so is a reading no union with the other kinds' standings can hold
+ * (`conflicted`), on a place readers see, every run until a curator answers:
+ * the reading the place's unseen arrival kept as the kind's own is asked once
+ * readers see it, and a no stays a no (`setRecordAsked`).
+ */
+function decideRole(
+  decision: LifetimeDecision,
+  file: (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => void,
+  { stored, view, gate, today, storedMembership, shared, conflicted }: {
+    stored: Partial<Record<PeriodSays, HeldPeriods>>; view: LifetimeView; gate: LifetimeGate; today: CalendarDay;
+    storedMembership: HeldPeriods | undefined; shared: boolean; conflicted: boolean;
+  },
+): void {
+  const reading = view.place[PLACE_STOOD] ?? [];
+  // A reading that dates nothing follows the place, as a membership with no periods of its own does.
+  const role = view.membership ?? (shared && reading.length > 0 ? reading : undefined);
+  // A kind that holds no list of its own stands as the place does, but a curator's word on the place is not one on the kind.
+  const held = shared ? storedMembership ?? followed(stored[PLACE_STOOD], gate) : storedMembership;
+  if (shared && view.asked && askedOf(view.asked, held, gate)) {
+    decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
+  }
+  if (!role) return;
+  const action = listAction(true, role, held, gate, today);
+  const placeAsked = decision.asked.some((one) => one.says === PLACE_STOOD && !one.ofMembership);
+  const roleAsked = decision.asked.some((one) => one.ofMembership);
+  // A reading no union with the other kinds can hold is a curator's to settle, on a place readers see, unless a curator already did.
+  const conflictAsked = conflicted && gate.held && !decidedByCurator(stored[PLACE_STOOD]) && !decidedByCurator(storedMembership);
+  if ((action === 'hold' || conflictAsked) && !placeAsked && !roleAsked) decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
+  if (action !== 'fill' && action !== 'write') {
+    if (shared) decision.role = held?.periods ?? [];
+    return;
+  }
+  decision.role = role;
+  const place = decision.write[PLACE_STOOD] ?? stored[PLACE_STOOD]?.periods ?? [];
+  const own = sameList(role, place) ? [] : role;
+  if (!sameList(own, storedMembership?.periods ?? [])) file(MEMBERSHIP_STOOD_FIELD, storedMembership, own, action);
+}
+
+/**
+ * Whether the run's own standing is what makes the kinds' union one the shared
+ * rule refuses, on a place other kinds offer: it dates something, the other
+ * kinds' standings make a union without it, and none with it.
+ */
+function conflictsWithTheOthers(
+  view: LifetimeView, storedMembership: HeldPeriods | undefined, roles: OtherRoles, today: CalendarDay,
+): boolean {
+  if (roles.others.length === 0) return false;
+  const own = ofTheBuilding(ownStanding(view, storedMembership));
+  return own.length > 0 && unionOfStandings(roles.others, today) !== null && unionOfStandings([own, ...roles.others], today) === null;
+}
+
+/** The place's list as a membership that holds none of its own stands by it: its periods, decided by nobody. */
+const followed = (place: HeldPeriods | undefined, gate: LifetimeGate): HeldPeriods | undefined =>
+  place && { periods: place.periods, sourceId: gate.sourceId, decidedBy: null };
 
 /** The end of a place that no longer stands, as its source dates it: the year, and the property it was read from. */
 export interface DatedEnd {
@@ -307,13 +422,20 @@ export function datedEndOf(view: LifetimeView | undefined): DatedEnd | null {
 /**
  * Whether the place holds the run's reading of its standing once the gate has
  * decided (`decideLifetime`): the run writes it, or the place holds it
- * already. Not where another source's or a curator's list stays, or where the
- * end is held back for a curator, which writes nothing.
+ * already, or, on a place another kind offers too, the run's membership
+ * stands as it reads (#3093). Not where a curator's list stays, or where the
+ * end is held back for a curator, which writes nothing. On a shared place the
+ * run writes the union of the kinds' standings, which is not its reading: a
+ * new kind that reads a place standing since 1900 as ended in 1850 fills the
+ * place with its earlier years, and its own end still waits for a curator.
  */
 export function holdsTheView(
   stored: Partial<Record<PeriodSays, HeldPeriods>>, view: LifetimeView, decision: LifetimeDecision,
 ): boolean {
-  return decision.write[PLACE_STOOD] !== undefined || sameList(stored[PLACE_STOOD]?.periods ?? [], view.place[PLACE_STOOD] ?? []);
+  const reading = view.place[PLACE_STOOD] ?? [];
+  const written = decision.write[PLACE_STOOD];
+  return (written !== undefined && sameList(written, reading)) || sameList(stored[PLACE_STOOD]?.periods ?? [], reading)
+    || (decision.role !== undefined && sameList(decision.role, reading) && !decision.asked.some((one) => one.ofMembership));
 }
 
 /** The run's own record of the place: its id, and the kind its membership is in. */
@@ -322,11 +444,158 @@ export interface LifetimeRecord {
   kindId: number;
 }
 
+/** What the gate weighs a run's reading against: the place's periods, its membership's own and the other kinds' (#3093). */
+export interface PlaceStandings {
+  stored: Partial<Record<PeriodSays, HeldPeriods>>;
+  storedMembership: HeldPeriods | undefined;
+  roles: OtherRoles;
+  memberships: readonly MembershipStanding[];
+}
+
+/**
+ * A membership's standing as the union counts it: its own periods, else the
+ * place's where its kind reads any dates of the place, else none, so a kind
+ * that reads nothing follows the others whichever kind's run is going (#3093).
+ * A list of its own that ends *closed* takes no part (`ofTheBuilding`).
+ */
+function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[]): readonly SourcedPeriod[] {
+  if (one.held) return ofTheBuilding(one.held.periods);
+  return one.dated ? placeStood : [];
+}
+
+/** The place's periods and its memberships' standings, as the gate weighs a run of `kindId` against them. */
+export async function placeStandingsOf(
+  client: Pick<PoolClient, 'query'>, placeId: number, kindId: number | null,
+): Promise<PlaceStandings> {
+  const stored = await heldPeriodsOf(client, placeId);
+  const memberships = await membershipStandingsOf(client, placeId);
+  const placeStood = stored[PLACE_STOOD]?.periods ?? [];
+  return {
+    stored,
+    storedMembership: memberships.find((one) => one.kindId === kindId)?.held,
+    roles: { others: memberships.filter((one) => one.kindId !== kindId).map((one) => standsAs(one, placeStood)) },
+    memberships,
+  };
+}
+
+/**
+ * Settle the place's memberships once its standing moved or one of them was
+ * decided (`settleMemberships`, #3093): each keeps the standing it had, and
+ * `own` takes `standing`. Called by a run and by a curator's answer, under the
+ * place's lock.
+ */
+export async function settleRoles(
+  client: PoolClient, lock: LockedExperience,
+  before: { periods: readonly SourcedPeriod[]; by: PeriodsBy },
+  own: { kindId: number; standing: readonly SourcedPeriod[] | undefined; by: PeriodsBy },
+): Promise<void> {
+  const { stored, memberships } = await placeStandingsOf(client, lock.id, own.kindId);
+  const placeAfter = stored[PLACE_STOOD]?.periods ?? [];
+  const held = memberships.find((one) => one.kindId === own.kindId)?.held;
+  const writes = settleMemberships({
+    placeBefore: before.periods, placeBy: before.by, placeAfter, memberships,
+    own: { kindId: own.kindId, standing: own.standing ?? held?.periods ?? placeAfter, by: own.by },
+  });
+  for (const write of writes) await writePlacePeriods(client, lock, PLACE_STOOD, write.periods, write.by, write.kindId);
+}
+
+/** Why a curator's standing in a kind wrote nothing: the place's standing it makes breaks the rule, or strands an earlier site. */
+export type KindStandingFault = { day: true } | { stranded: SourcedPeriod } | { placeEnded: true };
+
+/**
+ * A curator's word on a kind's standing (#3093): a yes to a run's reading of
+ * the place (`of: 'place'`) or of its membership (`'membership'`), or a
+ * kind's *It still stands* and *no longer stands*. Where the kind alone
+ * offers the place, a yes to the place's reading is the place's list, as the
+ * curator's. Every other answer is the kind's alone: its membership holds it
+ * as its own list, decided by the curator, even where it says what the place
+ * says, so its kind's next run keeps it and no other kind's run moves it
+ * (`settleMemberships`); where it alone offers the place, an end the building
+ * takes (`ofTheBuilding`) ends the place too, as the union would
+ * (`soleKindStanding`). Where other kinds offer the place, its list is the
+ * union of every kind's standing again (`unionOfStandings`), written as the
+ * place's list was before, or as the answered record's source where it held
+ * none (`placeBy`): the Serapeum's Archaeology, which follows the place, still
+ * has its own end asked or written by its run. A place's list a curator
+ * decided stays a curator's, as the curator who answered (`by`), since no run
+ * moves it either way. Every other membership keeps what it stood as
+ * (`settleRoles`). Under the place's lock.
+ */
+export async function writeStandingInKind(
+  client: PoolClient, lock: LockedExperience,
+  answer: { kindId: number; of: 'place' | 'membership'; standing: readonly SourcedPeriod[]; by: PeriodsBy; placeBy: PeriodsBy },
+): Promise<KindStandingFault | null> {
+  const { kindId, standing, by } = answer;
+  const today = latestDayOnEarth(new Date());
+  const { stored, storedMembership, roles } = await placeStandingsOf(client, lock.id, kindId);
+  const before = stored[PLACE_STOOD];
+  const placeBefore = before?.periods ?? [];
+  const alone = roles.others.length === 0;
+  if (alone && answer.of === 'membership') {
+    return soleKindStanding(client, lock, { kindId, standing, by, sourceId: answer.placeBy.sourceId }, { stored, own: storedMembership }, today);
+  }
+  const union = alone ? standing : unionOfStandings([ofTheBuilding(standing), ...roles.others], today);
+  // A kind closed, and every other reads nothing of the building: the place keeps its list.
+  const place = union?.length === 0 && standing.length > 0 ? placeBefore : union;
+  if (!place || periodsFault(PLACE_STOOD, place, today)) return { day: true };
+  const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], place, today);
+  if (stranded) return { stranded };
+  if (alone) {
+    await writePlacePeriods(client, lock, PLACE_STOOD, place, by);
+    return null;
+  }
+  const placeBy = before ?? answer.placeBy;
+  // A place's list a curator decided stays a curator's, now the one who answered: no run moved it before, and none does after.
+  if (!sameList(place, placeBefore)) await writePlacePeriods(client, lock, PLACE_STOOD, place, decidedByCurator(before) ? by : placeBy);
+  await writePlacePeriods(client, lock, PLACE_STOOD, standing, by, kindId);
+  await settleRoles(client, lock, { periods: placeBefore, by: placeBy }, { kindId, standing, by });
+  return null;
+}
+
+/**
+ * A curator's word on the standing of the one kind that offers a place: the
+ * membership's own list, and, where it ends the building, the place's as
+ * well, checked as a union is, whether the place stood or an earlier end of
+ * the building already ended it: a museum corrected from closed to destroyed
+ * in 2020 ends its building, corrected again to 2019 ends it then, and one
+ * closed leaves it standing. A closing over the place's end that the kind's
+ * own word made, its own list or the place's its run wrote where it holds
+ * none, waits for that end to be taken back (`placeEnded`): the
+ * building was destroyed by the kind's account, and a closing says nothing of
+ * it. A closing beside an end of the place's own, as the Rodin Gallery's
+ * museum beside its building demolished, is the kind's alone.
+ */
+async function soleKindStanding(
+  client: PoolClient, lock: LockedExperience,
+  answer: { kindId: number; standing: readonly SourcedPeriod[]; by: PeriodsBy; sourceId: number },
+  { stored, own }: { stored: Partial<Record<PeriodSays, HeldPeriods>>; own: HeldPeriods | undefined }, today: CalendarDay,
+): Promise<KindStandingFault | null> {
+  const building = ofTheBuilding(answer.standing);
+  const placeHeld = stored[PLACE_STOOD];
+  const placeBefore = placeHeld?.periods ?? [];
+  // The kind's word on the end: its own list, or, where it holds none, the place's that its own run wrote.
+  const kindsWord = own ? sameList(own.periods, placeBefore) : placeHeld?.sourceId === answer.sourceId && !decidedByCurator(placeHeld);
+  const placeEndIsTheKinds = !standsBy(placeBefore, today) && kindsWord;
+  if (building.length === 0 && placeEndIsTheKinds) return { placeEnded: true };
+  const ends = building.length > 0 && !standsBy(building, today) && !sameList(building, placeBefore);
+  if (ends) {
+    if (periodsFault(PLACE_STOOD, building, today)) return { day: true };
+    const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], building, today);
+    if (stranded) return { stranded };
+    await writePlacePeriods(client, lock, PLACE_STOOD, building, answer.by);
+  }
+  await writePlacePeriods(client, lock, PLACE_STOOD, answer.standing, answer.by, answer.kindId);
+  return null;
+}
+
 /**
  * Write the run's view of the place's periods on its record, and the place's
  * periods the gate lets through, under the place's lock, and mark the lists
- * it holds back as asked. Returns the decision, whose changes the caller
- * files on the run's change set.
+ * it holds back as asked. On a place offered in more than one kind, the
+ * record's view of its membership's standing is the run's reading, or the end
+ * its rule could not settle, which is asked of the membership (#3093); then
+ * every membership keeps its standing (`settleRoles`). Returns the decision,
+ * whose changes the caller files on the run's change set.
  */
 export async function writeLifetime(
   client: PoolClient,
@@ -335,20 +604,27 @@ export async function writeLifetime(
   view: LifetimeView,
   gate: LifetimeGate,
 ): Promise<LifetimeDecision> {
+  const standings = await placeStandingsOf(client, lock.id, record.kindId);
+  const shared = standings.roles.others.length > 0;
   const place = { ...view.place, [PLACE_SITED]: view.positions ?? [] };
-  await writeRecordPeriods(client, lock, record.id, view.asked ? { ...place, stood: view.asked } : place);
-  if (view.membership) await writeRecordPeriods(client, lock, record.id, { stood: view.membership }, true);
-  const storedMembership = view.membership ? (await heldPeriodsOf(client, lock.id, record.kindId))[PLACE_STOOD] : undefined;
-  const decision = decideLifetime(await heldPeriodsOf(client, lock.id), view, gate, undefined, storedMembership);
+  await writeRecordPeriods(client, lock, record.id, view.asked && !shared ? { ...place, stood: view.asked } : place);
+  const roleView = shared ? view.asked ?? view.membership ?? view.place[PLACE_STOOD] ?? [] : view.membership;
+  if (roleView) await writeRecordPeriods(client, lock, record.id, { stood: roleView }, true);
+  const { stored, storedMembership, roles } = standings;
+  const decision = decideLifetime(stored, view, gate, undefined, storedMembership, roles);
   const by = { sourceId: gate.sourceId, decidedBy: null };
   for (const says of REPORTED_SAYS) {
     const periods = decision.write[says];
     if (periods) await writePlacePeriods(client, lock, says, periods, by);
   }
-  if (decision.writeMembership) await writePlacePeriods(client, lock, PLACE_STOOD, decision.writeMembership, by, record.kindId);
+  const before = stored[PLACE_STOOD];
+  await settleRoles(
+    client, lock, { periods: before?.periods ?? [], by: before ?? by },
+    { kindId: record.kindId, standing: decision.role, by },
+  );
   const lists: ViewList[] = [
     ...[...REPORTED_SAYS, PLACE_SITED].map((says) => ({ says, ofMembership: false })),
-    ...(view.membership ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
+    ...(roleView ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
   ];
   for (const list of lists) {
     const asked = decision.asked.some((one) => one.says === list.says && one.ofMembership === list.ofMembership);

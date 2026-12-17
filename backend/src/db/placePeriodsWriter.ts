@@ -262,6 +262,9 @@ export function strandedPosition(
   return positions.find((position) => positionsFault([position], stood, today) !== null) ?? null;
 }
 
+/** What a curator reads where a kind's word waits on the place's own end: a kind stands, or closes, only where the place's end is taken back first. */
+export const PLACE_END_FIRST = "The place itself no longer stands. Take back the place's end first";
+
 /** What a curator reads where a change of the place's standing would leave one of its earlier sites outside it. */
 export function strandedPositionWords(position: SourcedPeriod): string {
   const at = position.at ? ` at ${position.at.lat.toFixed(4)}, ${position.at.lon.toFixed(4)}` : '';
@@ -451,17 +454,20 @@ export async function refuseRecordedPositions(
 /**
  * A curator's own word on whether the place stands settles every source's
  * held view of its standing: each is refused, as a no on its card would be,
- * until its run reports another (`standingController.ts`).
+ * until its run reports another (`standingController.ts`). A word on one
+ * kind's standing settles the views its records hold, of the place or of the
+ * membership (#3093).
  */
 export async function refuseAskedStanding(
-  client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number,
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number, kindId?: number,
 ): Promise<void> {
   await client.query(
     `UPDATE record_period_questions q SET refused_at = clock_timestamp(), refused_by = $2
        FROM source_records s
       WHERE s.id = q.record_id AND s.experience_id = $1
-        AND NOT q.of_membership AND q.says = $3 AND q.asked_at IS NOT NULL AND q.refused_at IS NULL`,
-    [lock.id, decidedBy, PLACE_STOOD],
+        AND (CASE WHEN $4::int IS NULL THEN NOT q.of_membership ELSE s.kind_id = $4::int END)
+        AND q.says = $3 AND q.asked_at IS NOT NULL AND q.refused_at IS NULL`,
+    [lock.id, decidedBy, PLACE_STOOD, kindId ?? null],
   );
 }
 interface PeriodRow {
@@ -521,6 +527,37 @@ export async function heldPeriodsOf(
     };
   }
   return held;
+}
+
+/**
+ * Every membership of the place in a kind, with the standing periods it holds
+ * of its own where it holds any, and whether its record holds a view of the
+ * place's standing that dates anything (`dated`): what the standing by role
+ * reads (#3093, `services/sync/standingByRole.ts`).
+ */
+export async function membershipStandingsOf(
+  client: Pick<PoolClient, 'query'>, placeId: number,
+): Promise<{ kindId: number; dated: boolean; held?: HeldPeriods }[]> {
+  const kinds = (await client.query<{ kind_id: number; dated: boolean }>(
+    `SELECT s.kind_id, EXISTS (SELECT 1 FROM record_periods rp WHERE rp.record_id = s.id AND rp.says = $2) AS dated
+       FROM source_records s WHERE s.experience_id = $1 AND s.kind_id IS NOT NULL ORDER BY s.kind_id`, [placeId, PLACE_STOOD],
+  )).rows;
+  const { rows } = await client.query<PeriodRow & { kind_id: number }>(
+    `SELECT ${PERIOD_SELECT}, kind_id, source_id, decided_by FROM place_periods
+      WHERE experience_id = $1 AND kind_id IS NOT NULL AND says = $2 ORDER BY kind_id, ordinal`,
+    [placeId, PLACE_STOOD],
+  );
+  return kinds.map(({ kind_id: kindId, dated }) => {
+    const own = rows.filter((row) => row.kind_id === kindId);
+    if (own.length === 0) return { kindId, dated };
+    return {
+      kindId, dated,
+      held: {
+        periods: own.map(periodOfRow), sourceId: own[0].source_id,
+        decidedBy: own.find((row) => row.decided_by !== null)?.decided_by ?? null,
+      },
+    };
+  });
 }
 
 /** A record's view of one list, in time order: what a curator's yes to it writes onto the place. */

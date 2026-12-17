@@ -286,23 +286,31 @@ const placeEndingSchema = z.enum(
  * Each answer says why from its own reasons (#863): a place recorded as gone
  * from a gone answer's, its end corrected from a correction's, a gone place
  * that stands from a taken-back one's. Which fits is read under the lock
- * against what the curator saw (`expected.gone`).
+ * against what the curator saw (`expected.gone`). Naming a kind answers that
+ * membership's standing alone (#3093): the Serapeum stands again in Places of
+ * worship, its standing in Archaeology unmoved; a museum's ends closed (the
+ * Rodin Gallery in 2016), an ending only a kind takes.
  */
 export const placeStandingBodySchema = z.object({
   answer: z.enum(['gone', 'stands']),
   until: placeEndDaySchema.nullable().optional()
     .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
-  ending: placeEndingSchema.nullable().optional()
-    .describe('With gone: how it ended; null or absent where it is not known.'),
+  ending: z.enum(PLACE_ENDINGS).nullable().optional()
+    .describe(`With gone: how it ended; null or absent where it is not known. ${MEMBERSHIP_ENDING} only with a kind: a museum closes, its building does not.`),
   reasonCode: z.enum(reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES))
     .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.`),
   note: NOTE,
   regionId: openRegionSchema,
-  /** Whether the place was gone as the curator saw it, compared under the write lock. */
+  kindId: bodyRowIdSchema.nullable().optional()
+    .describe("The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own."),
+  /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
   expected: z.object({ gone: z.boolean() }),
 }).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
   message: 'Only a gone answer gives a day or says how it ended',
   path: ['until'],
+}).refine(b => b.ending !== MEMBERSHIP_ENDING || b.kindId != null, {
+  message: 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands',
+  path: ['ending'],
 });
 
 /** The reasons a standing answer offers, by the answer and whether the place was gone. */

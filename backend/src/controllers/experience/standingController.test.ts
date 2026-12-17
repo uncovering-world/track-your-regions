@@ -169,7 +169,12 @@ describe('setExperienceStanding', () => {
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', until: { year: -226, month: null, day: null } })).toBe(true);
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', until: { year: 3000, month: null, day: null } })).toBe(false);
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', until: { year: 1966, month: 2, day: 31 } })).toBe(false);
-    // A place does not close: a kind's standing does.
+    // A place does not close: a kind's standing does, as the Rodin Gallery closed as a museum in 2016.
     expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', ending: 'closed' })).toBe(false);
+    expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', ending: 'closed', kindId: 2 })).toBe(true);
+    expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', ending: 'closed', kindId: null })).toBe(false);
+    // A kind is a row: one past the integer column's last is refused before any lookup.
+    expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', kindId: 2147483647 })).toBe(true);
+    expect(parse({ answer: 'gone', reasonCode: 'missing-from-rule', kindId: 2147483648 })).toBe(false);
   });
 });

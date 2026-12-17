@@ -3,6 +3,7 @@ import type { HeldPeriods, RecordPeriods, SourcedDate, SourcedPeriod } from '../
 import {
   datedEndOf, decideLifetime, holdsTheView, MEMBERSHIP_STOOD_FIELD, withLifetimeChanges, type LifetimeGate,
 } from './lifetimeWrites.js';
+import { unionOfStandings } from './standingByRole.js';
 
 /**
  * #2578: the gate over a place's periods (ADR-0217 decision 3), on the
@@ -169,17 +170,22 @@ describe('the gate over a place\'s periods (#2578)', () => {
     expect(decide({ stood: held(PILLAR) }, { stood: rebuilt }, gate()).asked).toEqual(askedList('stood'));
   });
 
-  it('leaves periods a curator set, or another source wrote, and asks only an end of the place\'s standing', () => {
+  it('leaves periods a curator set, and weighs another source\'s standing as its own where its kind is the place\'s only one', () => {
     const view = { stood: [open(on(1881))] };
     expect(decide({ stood: held(SINCE_1883, CURATOR, 7) }, view, gate({ gated: false })).write).toEqual({});
-    expect(decide({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).write).toEqual({});
-    expect(decide({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).asked).toEqual([]);
     // A curator's "it still stands" (the Barmaley Fountain's replica) is never taken back, nor asked.
     const barmaley = decide({ stood: held(SINCE_1883, CURATOR) }, { stood: PILLAR }, gate({ gated: false }));
     expect(barmaley).toEqual({ write: {}, asked: [], changes: [] });
-    // Another source's list the run's view would end is asked on a place readers see, and only there.
+    // Another source's standing, where no other kind offers the place, is weighed by the run's kind (#3093).
+    expect(decide({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).write).toEqual(view);
     expect(decide({ stood: held(SINCE_1883, 1) }, { stood: PILLAR }, gate({ gated: false })).asked).toEqual(askedList('stood'));
-    expect(decide({ stood: held(SINCE_1883, 1) }, { stood: PILLAR }, gate({ gated: false, held: false })).asked).toEqual([]);
+    expect(decide({ stood: held(SINCE_1883, 1) }, { stood: PILLAR }, gate({ gated: false, held: false })).write).toEqual({ stood: PILLAR });
+  });
+
+  it('asks another source\'s use it reads otherwise on a place readers see, and keeps it elsewhere (#3093)', () => {
+    const other = [until(null, on(391, { property: 'P576' }))];
+    expect(decide({ used: held(IN_USE, 1) }, { used: other }, gate()).asked).toEqual(askedList('used'));
+    expect(decide({ used: held(IN_USE, 1) }, { used: other }, gate({ held: false }))).toEqual({ write: {}, asked: [], changes: [] });
   });
 
   it('writes what the rule settles and asks the end it cannot, on a place readers see (St. Nicholas Church, Hamburg)', () => {
@@ -196,9 +202,9 @@ describe('the gate over a place\'s periods (#2578)', () => {
     const closed = [until(on(1966), on(2024, { month: 3, day: 3, property: 'P576' }), 'closed')];
     const seen = decideLifetime({}, { place: {}, membership: closed }, gate());
     expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
-    expect(seen.writeMembership).toBeUndefined();
+    expect(seen.role).toBeUndefined();
     const arrival = decideLifetime({}, { place: {}, membership: closed }, gate({ held: false }));
-    expect(arrival.writeMembership).toEqual(closed);
+    expect(arrival.role).toEqual(closed);
     expect(arrival.changes).toMatchObject([{ field: MEMBERSHIP_STOOD_FIELD, old: null, new: closed }]);
   });
 
@@ -275,15 +281,38 @@ describe('the dated end of a gone arrival, which enters unasked (#2682, ADR-0228
     expect(holdsTheView(same, view, decideLifetime(same, view, arrival))).toBe(true);
   });
 
-  it('does not hold the view where another source\'s or a curator\'s list stays, or the end is asked', () => {
+  it('does not hold the view where a curator\'s list stays, or the end is asked', () => {
     const view = { place: { stood: PILLAR } };
-    const another = { stood: held(SINCE_1883, 1) };
-    expect(holdsTheView(another, view, decideLifetime(another, view, gate({ held: false })))).toBe(false);
     const curator = { stood: held(SINCE_1883, CURATOR, 7) };
     expect(holdsTheView(curator, view, decideLifetime(curator, view, gate({ held: false })))).toBe(false);
     // A reader sees the place in another kind: its end is asked there, never written.
     const seen = { stood: held(SINCE_1883) };
     expect(holdsTheView(seen, view, decideLifetime(seen, view, gate()))).toBe(false);
+  });
+
+  it('holds the view where the run\'s membership ends as it reads, though the place stands in another kind (#3093)', () => {
+    const view = { place: { stood: PILLAR } };
+    const since1800 = [open(on(1800))];
+    const stands = { stood: held(since1800, 1) };
+    const arrival = decideLifetime(stands, view, gate({ held: false }), undefined, undefined, { others: [since1800] });
+    expect(arrival.write).toEqual({});
+    expect(holdsTheView(stands, view, arrival)).toBe(true);
+    // Seen in the other kind, the end is asked of the membership and holds nothing.
+    const seen = decideLifetime(stands, view, gate(), undefined, undefined, { others: [since1800] });
+    expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    expect(holdsTheView(stands, view, seen)).toBe(false);
+  });
+
+  it('does not take a union the run writes for its reading: a new kind\'s end of 1850 waits while the place stands since 1900 (#3093)', () => {
+    const ended = [until(on(1800), on(1850, { property: 'P576' }))];
+    const view = { place: { stood: ended } };
+    const since1900 = [open(on(1900))];
+    const stands = { stood: held(since1900, 1) };
+    const decision = decideLifetime(stands, view, gate(), undefined, undefined, { others: [since1900] });
+    // The place takes the earlier years as a fill, and the membership's end is asked.
+    expect(decision.write).toEqual({ stood: [...ended, ...since1900] });
+    expect(decision.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    expect(holdsTheView(stands, view, decision)).toBe(false);
   });
 });
 
@@ -317,5 +346,151 @@ describe('a past position the run reads (#2893)', () => {
     expect(late.asked).toEqual(askedList('stood'));
     const early = decide(positions, { stood: [open(on(1998))] }, gate());
     expect(early.write).toEqual({ stood: [open(on(1998))] });
+  });
+});
+
+describe('the gate reads a place\'s standing by the role each kind offers it in (#3093)', () => {
+  const TEMPLE_GONE = [until(on(142), null, 'destroyed')];
+  const TEMPLE_STANDS = [open(on(142))];
+  const SERAPEUM = [open(on(-287))];
+  const SERAPEUM_ENDED = [until(on(-287), on(391, { property: 'P576' }), 'destroyed')];
+  const roles = (...others: SourcedPeriod[][]) => ({ others });
+
+  it('asks the Serapeum\'s end of its Places of worship membership, and leaves the place standing in Archaeology', () => {
+    const stored = { stood: held(SERAPEUM, 5) };
+    const decision = decideLifetime(stored, { place: { stood: SERAPEUM }, asked: SERAPEUM_ENDED }, gate({ sourceId: 4 }), undefined, undefined, roles(SERAPEUM));
+    expect(decision.write).toEqual({});
+    expect(decision.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    // Offered in Places of worship alone, the end is the place's, as before.
+    expect(decideLifetime(stored, { place: { stood: SERAPEUM }, asked: SERAPEUM_ENDED }, gate({ sourceId: 4 })).asked)
+      .toEqual(askedList('stood'));
+  });
+
+  it('reopens the Temple of Antoninus and Faustina where Archaeology reads its ruin: asked once, of the place', () => {
+    const stored = { stood: held(TEMPLE_GONE, 4) };
+    const archaeology = gate({ sourceId: 5 });
+    const seen = decideLifetime(stored, { place: { stood: TEMPLE_STANDS } }, archaeology, undefined, undefined, roles(TEMPLE_GONE));
+    expect(seen.write).toEqual({});
+    expect(seen.asked).toEqual(askedList('stood'));
+    // On a place no reader sees, the place stands, and Places of worship keeps its end of its own (`settleMemberships`).
+    const unseen = decideLifetime(stored, { place: { stood: TEMPLE_STANDS } }, gate({ sourceId: 5, held: false }), undefined, undefined, roles(TEMPLE_GONE));
+    expect(unseen.write).toEqual({ stood: TEMPLE_STANDS });
+    expect(unseen.role).toEqual(TEMPLE_STANDS);
+  });
+
+  it('keeps the Temple gone in Places of worship, and the place standing, when that kind reads it gone again', () => {
+    const stored = { stood: held(TEMPLE_STANDS, 11, 7) };
+    const decision = decideLifetime(
+      stored, { place: { stood: TEMPLE_GONE } }, gate({ sourceId: 4 }), undefined, held(TEMPLE_GONE, 4), roles(TEMPLE_STANDS),
+    );
+    expect(decision).toMatchObject({ write: {}, asked: [], changes: [] });
+    expect(decision.role).toEqual(TEMPLE_GONE);
+  });
+
+  it('leaves a place another kind reads gone gone where a run reads no dates of it: an empty view follows the others', () => {
+    const stored = { stood: held(TEMPLE_GONE, 4) };
+    const worldHeritage = gate({ sourceId: 1, gated: false, held: false });
+    expect(decideLifetime(stored, { place: {} }, worldHeritage, undefined, undefined, roles(TEMPLE_GONE)))
+      .toMatchObject({ write: {}, asked: [] });
+    // A kind that reads no dates and holds a list of its own stands by it, as it does in every other kind's run.
+    const ownList = decideLifetime(stored, { place: {} }, worldHeritage, undefined, held(TEMPLE_STANDS, 1), roles(TEMPLE_GONE));
+    expect(ownList.write).toEqual({ stood: TEMPLE_STANDS });
+  });
+
+  it('keeps the place\'s list where the kinds\' standings make no list the rule takes, and the run\'s reading stays its kind\'s', () => {
+    // One kind reads the place from a century around 1900 to 1900; another from 1850 to a century around 1850, and since 2000.
+    const first = [until(on(1900, { span: 'century' }), on(1900, { property: 'P576' }), 'destroyed')];
+    const second = [until(on(1850), on(1850, { span: 'century', property: 'P576' }), 'destroyed'), open(on(2000))];
+    expect(unionOfStandings([first, second], { year: 2026, month: 12, day: 17 })).toBeNull();
+    const decision = decideLifetime(
+      { stood: held(second, 6) }, { place: { stood: first } }, gate({ sourceId: 5, gated: false, held: false }), undefined, undefined, roles(second),
+    );
+    // The place stands since 2000 as the other kind reads it: the run's ended list is never written over it.
+    expect(decision.write.stood).toBeUndefined();
+    expect(decision.role).toEqual(first);
+    // On a place readers see, the run's reading is asked of its membership against the list it stands by; nothing is written.
+    for (const gated of [true, false]) {
+      const seen = decideLifetime(
+        { stood: held(second, 6) }, { place: { stood: first } }, gate({ sourceId: 5, gated, held: true }), undefined, undefined, roles(second),
+      );
+      expect(seen.write).toEqual({});
+      expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    }
+  });
+
+  it('asks a kind\'s own end the rule could not settle though a curator decided the place\'s list: that word is the place\'s', () => {
+    const SERAPEUM_STANDS_HELD = { stood: held(SERAPEUM, CURATOR, 7) };
+    const decision = decideLifetime(
+      SERAPEUM_STANDS_HELD, { place: { stood: SERAPEUM }, asked: SERAPEUM_ENDED }, gate({ sourceId: 4 }), undefined, undefined, roles(SERAPEUM),
+    );
+    expect(decision.write).toEqual({});
+    expect(decision.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    // A curator's word on the kind itself is not asked again.
+    const decided = decideLifetime(
+      SERAPEUM_STANDS_HELD, { place: { stood: SERAPEUM }, asked: SERAPEUM_ENDED }, gate({ sourceId: 4 }), undefined, held(SERAPEUM, 4, 7), roles(SERAPEUM),
+    );
+    expect(decided.asked).toEqual([]);
+  });
+
+  it('leaves the Rodin Gallery\'s 1998 as it is where its World Heritage run finds no item and its museum closed', () => {
+    const building = [open(on(1998))];
+    // The museum's closing takes no part, and World Heritage reads no dates: no kind takes part.
+    for (const over of [{ sourceId: 1, gated: false, held: false }, { sourceId: 1, gated: true, held: true }]) {
+      const decision = decideLifetime({ stood: held(building, 2) }, { place: {} }, gate(over), undefined, undefined, roles([]));
+      expect(decision.write).toEqual({});
+      expect(decision.asked).toEqual([]);
+    }
+    // A view emptied of the dates its own source wrote still proposes none.
+    const emptied = decideLifetime({ stood: held(building, 1) }, { place: {} }, gate({ sourceId: 1, gated: false, held: false }), undefined, undefined, roles([]));
+    expect(emptied.write.stood).toEqual([]);
+  });
+
+  it('leaves a museum\'s closing out of the place\'s union, its closing its own, and reopens nothing by its reading of the building', () => {
+    const building = [open(on(1966))];
+    const closing = [until(on(1966), on(2024, { property: 'P576' }), 'closed')];
+    const otherKind = [until(on(1966), on(2020, { property: 'P576' }), 'destroyed')];
+    const decision = decideLifetime(
+      { stood: held(otherKind, 6) }, { place: { stood: building }, membership: closing }, gate({ sourceId: 2, held: false }),
+      undefined, undefined, roles(otherKind),
+    );
+    // A closing ends the museum, never the place, and the museum's reading of the building reopens no building another kind reads destroyed.
+    expect(decision.write.stood).toBeUndefined();
+    expect(decision.asked).toEqual([]);
+    expect(decision.role).toEqual(closing);
+    // A curator's word that the museum closed takes no part either.
+    const decided = decideLifetime(
+      { stood: held(otherKind, 6) }, { place: { stood: building } }, gate({ sourceId: 2, held: false }),
+      undefined, held(closing, 11), roles(otherKind),
+    );
+    expect(decided.write.stood).toBeUndefined();
+    expect(decided.asked).toEqual([]);
+    // Where the other kind reads the building standing, the union is its standing, and no place's list ends closed.
+    const standingElse = decideLifetime(
+      {}, { place: { stood: building }, membership: closing }, gate({ sourceId: 2, held: false }), undefined, undefined, roles(building),
+    );
+    expect(standingElse.write.stood).toEqual(building);
+  });
+
+  it('counts a curator\'s end of the run\'s membership in the union, not the run\'s reading over it', () => {
+    // Both kinds' ends of the Serapeum decided by a curator; Places of worship's run reads it standing again.
+    const stored = { stood: held(SERAPEUM_ENDED, 5) };
+    const decision = decideLifetime(
+      stored, { place: { stood: SERAPEUM } }, gate({ sourceId: 4, held: false }), undefined, held(SERAPEUM_ENDED, 4, 7), roles(SERAPEUM_ENDED),
+    );
+    expect(decision.write.stood).toBeUndefined();
+    // Under the curator source, the account that decided it deleted, it is the curator's still.
+    const orphaned = decideLifetime(
+      stored, { place: { stood: SERAPEUM } }, gate({ sourceId: 4, held: false }), undefined, held(SERAPEUM_ENDED, CURATOR), roles(SERAPEUM_ENDED),
+    );
+    expect(orphaned.write.stood).toBeUndefined();
+  });
+
+  it('leaves what the place was used for to the kinds that read it standing', () => {
+    const stored = { stood: held(SERAPEUM, 5), used: held([until(null, on(391))], 4) };
+    const decision = decideLifetime(
+      stored, { place: { stood: SERAPEUM_ENDED } }, gate({ sourceId: 4, held: false }), undefined, undefined, roles(SERAPEUM),
+    );
+    expect(decision.write.used).toBeUndefined();
+    expect(decision.asked).toEqual([]);
   });
 });

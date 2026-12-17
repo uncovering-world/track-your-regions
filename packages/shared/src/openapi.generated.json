@@ -36155,6 +36155,48 @@
         "additionalProperties": false,
         "description": "A kind's rule as its code and its last run state it (#2185)."
       },
+      "KindStanding": {
+        "type": "object",
+        "properties": {
+          "kindId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "kindName": {
+            "type": "string"
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the place is gone in this kind: no longer there as what the kind offers it as."
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "description": "The kind's own standing periods, in time order."
+          },
+          "byCurator": {
+            "type": "boolean",
+            "description": "Whether a curator set them, or decided the source's view."
+          },
+          "canAnswer": {
+            "type": "boolean",
+            "description": "Whether the requester may answer this kind's standing: its source is in their curator scope."
+          }
+        },
+        "required": [
+          "kindId",
+          "kindName",
+          "gone",
+          "periods",
+          "byCurator",
+          "canAnswer"
+        ],
+        "additionalProperties": false,
+        "description": "One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship."
+      },
       "KindSuggestion": {
         "type": "object",
         "properties": {
@@ -43147,6 +43189,13 @@
             },
             "description": "Its standing periods for every kind, in time order."
           },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KindStanding"
+            },
+            "description": "Each kind that holds a standing of its own, with its periods, a curator's that says what the place says included."
+          },
           "source": {
             "description": "The source whose view they are; null where none is held.",
             "type": [
@@ -43169,6 +43218,7 @@
         "required": [
           "gone",
           "periods",
+          "kinds",
           "source",
           "item",
           "byCurator"
@@ -43234,7 +43284,7 @@
             ]
           },
           "ending": {
-            "description": "With gone: how it ended; null or absent where it is not known.",
+            "description": "With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not.",
             "anyOf": [
               {
                 "type": "string",
@@ -43242,7 +43292,8 @@
                   "destroyed",
                   "demolished",
                   "removed",
-                  "collapsed"
+                  "collapsed",
+                  "closed"
                 ]
               },
               {
@@ -43272,6 +43323,19 @@
             "type": "integer",
             "exclusiveMinimum": 0,
             "maximum": 2147483647
+          },
+          "kindId": {
+            "description": "The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "expected": {
             "type": "object",
