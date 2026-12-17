@@ -40,6 +40,16 @@ export interface CatalogueAnswers {
 /** The catalogue's own answer to the exact candidates nothing contradicts (ADR-0141), the controller's. */
 export type AcceptExact = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<CatalogueAnswers>;
 
+/** What the pass read with Jev of its open candidates (#1408): the answers recorded, their sites, and what is left unread. */
+export interface JevReadings {
+  read: number;
+  sites: number;
+  left: number;
+}
+
+/** Jev's reading of the open candidates no reading answers yet (#1408), the controller's. */
+export type ReadOpen = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<JevReadings>;
+
 /** What one search covers: every component, one site's (#1429), or the component records named (#1805). */
 export interface SearchScope {
   site?: { id: number; name: string };
@@ -56,7 +66,8 @@ export interface SearchOutcome {
 
 /**
  * Run the finder on `progress`, reporting its steps through `operation`, then
- * accept the exact candidates nothing contradicts. Answers what the search
+ * accept the exact candidates nothing contradicts, then ask Jev about the
+ * candidates left open that no reading answers yet. Answers what the search
  * came to, or null where it was cancelled. The caller owns the entry, its
  * status and its counts; this writes the status message and the operation's
  * steps.
@@ -66,6 +77,7 @@ export async function runComponentItemSearch(
   operation: Operation,
   scope: SearchScope,
   accept?: AcceptExact,
+  read?: ReadOpen,
 ): Promise<SearchOutcome | null> {
   const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
   const { report } = await findComponentItems({
@@ -87,8 +99,11 @@ export async function runComponentItemSearch(
   progress.statusMessage = 'Recording the exact candidates nothing contradicts...';
   const taken = accept ? await accept(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
   if (progress.cancel) return null;
+  progress.statusMessage = 'Asking Jev about the open candidates...';
+  const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  if (progress.cancel) return null;
   return {
-    sentence: sentenceOf(report, scope.site) + acceptedSentence(taken),
+    sentence: sentenceOf(report, scope.site) + acceptedSentence(taken) + readSentence(readings),
     candidates: report.partOf + report.near + report.toponym + report.numbered,
     queries: report.queries,
   };
@@ -98,6 +113,7 @@ export async function findUnescoComponentItems(
   _triggeredBy: number | null,
   site?: { id: number; name: string },
   accept?: AcceptExact,
+  read?: ReadOpen,
 ): Promise<void> {
   const existing = runningSyncs.get(UNESCO_SOURCE_ID);
   if (existing && !isTerminalSyncStatus(existing.status)) {
@@ -134,7 +150,7 @@ export async function findUnescoComponentItems(
 
   try {
     releaseCopies = await holdCopiesForReading();
-    const found = await runComponentItemSearch(progress, operation, { site }, accept);
+    const found = await runComponentItemSearch(progress, operation, { site }, accept, read);
     if (found === null) {
       progress.status = 'cancelled';
       progress.statusMessage = 'Cancelled.';
@@ -156,7 +172,7 @@ export async function findUnescoComponentItems(
     }
     progress.status = 'complete';
     progress.statusMessage = found.sentence + hintsSentence(hints);
-    operation.finish(`${found.queries} requests to Wikidata's API; ${progress.statusMessage}`);
+    operation.finish(`${found.queries} requests to Wikidata's API. ${progress.statusMessage}`);
   } catch (err) {
     progress.status = progress.cancel ? 'cancelled' : 'failed';
     progress.statusMessage = progress.cancel ? 'Cancelled.' : sentenceFor(err, 'the server log has the cause.');
@@ -188,26 +204,36 @@ export function tableLine(report: TableReport): string {
 
 /** Where the roughly placed components may stand, as the closing line's last clause. */
 function hintsSentence(hints: PointHintsReport): string {
-  return hints.points > 0 ? `; ${hints.hints} hints of where ${hints.points} roughly placed components may stand` : '';
+  return hints.points > 0 ? `. ${hints.hints} hints of where ${hints.points} roughly placed components may stand` : '';
 }
 
-/** What the pass's own answers recorded, as the closing line's clause. */
+/** A count and its noun, singular for one. */
+const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
+/** What the pass read with Jev, as a sentence of the closing line, or nothing where it read nothing and left nothing. */
+function readSentence(readings: JevReadings | null): string {
+  if (!readings || (readings.read === 0 && readings.left === 0)) return '';
+  const left = readings.left > 0 ? `, and ${counted(readings.left, 'open candidate')} left for the next pass` : '';
+  return `. Jev read ${counted(readings.read, 'open candidate')} on ${counted(readings.sites, 'site')}${left}`;
+}
+
+/** What the pass's own answers recorded, as a sentence of the closing line. */
 function acceptedSentence(taken: CatalogueAnswers | null): string {
   if (!taken) return '';
-  const left = taken.leftForNextPass > 0 ? `, ${taken.leftForNextPass} left for the next pass` : '';
-  return `; ${taken.accepted} of the same name at the point recorded without a curator, on ${taken.sites} sites${left}`;
+  const left = taken.leftForNextPass > 0 ? `. Left for the next pass: ${taken.leftForNextPass}` : '';
+  return `. Recorded without a curator, of the same name at the point: ${taken.accepted}, on ${counted(taken.sites, 'site')}${left}`;
 }
 
 /** What a finished pass found, as the source's card says it. */
 function sentenceOf(report: ComponentItemReport, site?: { id: number; name: string }): string {
   return (site ? `${site.name}: ` : '')
     + `${report.partOf + report.near + report.toponym} of ${report.points} components without an item have a candidate`
-    + ` — ${report.partOf} named as parts of their site, ${report.near} found near the point`
-    + (report.toponym > 0 ? `, ${report.toponym} near the point carrying a place name of the component's` : '')
-    + `, ${report.exact} of the same name at the point`
-    + (report.numbered > 0 ? `; ${report.numbered} more carry a component's number under another inscription` : '')
-    + (report.wholeSites > 0 ? `; ${report.wholeSites} stand for their whole site and were not searched` : '')
-    + (report.settlements > 0 ? `; ${report.settlements} settlements set aside` : '')
-    + (report.atTheComponent > 0 ? `; ${report.atTheComponent} near candidates standing at their component set aside` : '')
-    + `; read from the Wikidata subset of the ${report.dumpDate} dump`;
+    + `. Named as parts of their site: ${report.partOf}. Found near the point: ${report.near}`
+    + (report.toponym > 0 ? `. Near the point and carrying a place name of the component's: ${report.toponym}` : '')
+    + `. Of the same name at the point: ${report.exact}`
+    + (report.numbered > 0 ? `. Also carrying a component's number under another inscription: ${report.numbered}` : '')
+    + (report.wholeSites > 0 ? `. Standing for their whole site, not searched: ${report.wholeSites}` : '')
+    + (report.settlements > 0 ? `. Settlements set aside: ${report.settlements}` : '')
+    + (report.atTheComponent > 0 ? `. Near candidates standing at their component, set aside: ${report.atTheComponent}` : '')
+    + `. Read from the Wikidata subset of the ${report.dumpDate} dump`;
 }
