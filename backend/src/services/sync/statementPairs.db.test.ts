@@ -264,7 +264,7 @@ describe('a part statement toward a place with parts (#3073, ADR-0259)', () => {
     await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[P.island, P.oldTown, P.church]]);
   });
 
-  it("makes a place a part of one of two wholes one lies below, never of both, as a chapel's item states toward a site and its old town", async () => {
+  it("makes a place a part of the old town whose item it states, a component of the site its item also names, whichever pair is written first", async () => {
     // A chapel whose item states P361 toward the site's item and toward its old town's, 3 km from the stretches:
     // both pairs are found in one round, neither record standing yet, and each is answered within 10 km.
     await place(P.oldTownTwo, 'Palisade Quarter', 'Archaeology', east(3000));
@@ -281,27 +281,36 @@ describe('a part statement toward a place with parts (#3073, ADR-0259)', () => {
     await onlyDue(P.chapel, P.site, P.oldTownTwo);
     expect(await drainPairing()).not.toBeNull();
 
-    // One whole, the one whose pair the drain wrote first (the lower proposal): the chapel is not a part of
-    // the site and of the old town below it at once, which would read "Part of" twice on its card.
+    // The chapel is no component, so the old town, a component of the site, may hold it (ADR-0263): it is a part of
+    // the old town whichever pair the drain wrote first (the lower proposal), and below the site, by its own record
+    // where the site's pair came first, or through the old town, whose pair then leaves the site's one standing
+    // below it already, reopened and proposed no more. A second drain leaves it so.
     const wholes = (await wholesOf(P.chapel)).map(row => row.whole_id);
-    expect(wholes).toHaveLength(1);
-    expect([P.site, P.oldTownTwo]).toContain(wholes[0]);
-    const kept = wholes[0];
-    const other = kept === P.site ? P.oldTownTwo : P.site;
-    expect(await pairOf(P.chapel, kept)).toMatchObject({ answer: 'part_of', part_id: P.chapel, answered_by_catalogue: true });
-    // The other pair was reopened by the writer and is proposed no more, the chapel standing under the other
-    // whole already, and it holds no part record; a second drain leaves it so.
+    expect(wholes).toContain(P.oldTownTwo);
+    expect(await pairOf(P.chapel, P.oldTownTwo)).toMatchObject({ answer: 'part_of', part_id: P.chapel, answered_by_catalogue: true });
+    const above = async () => (await pool.query<{ id: number }>(
+      'SELECT place_ancestors(ARRAY[$1::int]) AS id ORDER BY 1', [P.chapel],
+    )).rows.map(row => row.id);
+    expect(await above()).toEqual([P.site, P.oldTownTwo].sort((a, b) => a - b));
     for (let round = 0; round < 2; round += 1) {
-      expect(await pairOf(P.chapel, other)).toBeUndefined();
       const records = await pool.query(
         'SELECT 1 FROM source_records WHERE source_id = $1 AND whole_id = $2 AND experience_id = $3',
-        [STATEMENT_SOURCE_ID, other, P.chapel],
+        [STATEMENT_SOURCE_ID, P.site, P.chapel],
       );
-      expect(records.rowCount).toBe(0);
+      if (wholes.includes(P.site)) {
+        expect(await pairOf(P.chapel, P.site)).toMatchObject({ answer: 'part_of', part_id: P.chapel });
+        expect(records.rowCount).toBe(1);
+      } else {
+        expect(await pairOf(P.chapel, P.site)).toBeUndefined();
+        expect(records.rowCount).toBe(0);
+      }
       await onlyDue(P.chapel, P.site, P.oldTownTwo);
       expect(await drainPairing()).not.toBeNull();
     }
-    expect((await wholesOf(P.chapel)).map(row => row.whole_id)).toEqual([kept]);
+    expect((await wholesOf(P.chapel)).map(row => row.whole_id)).toEqual(wholes);
+    // Neither whole counts the chapel a statement put in it, however many of them hold it (ADR-0259 decision 5).
+    const countedChapel = await pool.query('SELECT 1 FROM whole_counted_places WHERE place_id = $1', [P.chapel]);
+    expect(countedChapel.rowCount).toBe(0);
     await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[P.oldTownTwo, P.oldTownGate, P.chapel]]);
   });
 });

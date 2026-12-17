@@ -208,15 +208,30 @@ export function ownPartSql(a: string, b: string): string {
 }
 
 /**
- * Whether the places `a` and `b` are parts of one whole, at any depth (ADR-0259
- * decision 4): two of a site's places are never part and whole of each other
- * by a statement. Lokrum Island states P361 toward the item of the Old City of
- * Dubrovnik, which the site and its old town component both carry; the island
- * is the site's other component, never a part of the old town.
+ * Whether making `part` a part of `whole` (SQL expressions over integers) would
+ * put one component of a site under another of the same site: the whole is, or
+ * lies under, a component of a site, and the part is, or holds at any depth,
+ * another component of it (each holding a World Heritage components record in
+ * the same whole, a part relation of reason `component`, `part_claim_reason()`).
+ * Two components of one site are never part and whole of each other by a
+ * statement, directly or through a third place (ADR-0263, narrowing ADR-0259
+ * decision 4): Lokrum Island states P361 toward the item of the Old City of
+ * Dubrovnik, which the site and its old town component both carry, and the
+ * island is the site's other component, never a part of the old town. A place
+ * that is a part of the site only by a statement or a curator's word is a
+ * section of it, and may hold the site's components: the Upper
+ * Germanic-Rhaetian Limes, a part of the Frontiers of the Roman Empire by a
+ * statement, holds the Frontiers' watchtowers along it.
  */
-export function partsOfOneWholeSql(a: string, b: string): string {
-  return `EXISTS (SELECT 1 FROM place_ancestors(ARRAY[${a}]) AS ow_a(id)
-                   WHERE ow_a.id IN (SELECT place_ancestors(ARRAY[${b}])))`;
+export function componentsOfOneSiteSql(whole: string, part: string): string {
+  return `EXISTS (SELECT 1 FROM experience_parts comp_up
+                    JOIN experience_parts comp_down
+                      ON comp_down.whole_id = comp_up.whole_id AND comp_down.part_id <> comp_up.part_id
+                   WHERE comp_up.reason = 'component' AND comp_down.reason = 'component'
+                     AND (comp_up.part_id = (${whole})::int
+                          OR comp_up.part_id IN (SELECT place_ancestors(ARRAY[(${whole})::int])))
+                     AND (comp_down.part_id = (${part})::int
+                          OR comp_down.part_id IN (SELECT place_descendants(ARRAY[(${part})::int]))))`;
 }
 
 /**
