@@ -1329,7 +1329,7 @@ the marketplace. A statement toward a place with parts is read at any distance a
 that would close a loop or nest wholes more than four places deep, the curator's card's rule
 (`part_chain_refusal()`, #2126), or that names a whole of shape `none` another place was merged into,
 which a part would make a serial object, never merged (ADR-0203, ADR-0218 decision 13;
-`keptApartSql`), or that would make a place part of a whole it already stands below, or of a part of a whole it already stands in, unless that direct edge already stands (`ownPartSql`, `partsOfOneWholeSql` in `keptApartSql`, ADR-0259 decision 4). The drain asks the same rule before it answers, so a near pair of two components of one site, one of whose items states P361 toward the other, is not answered *part of* and waits for a curator. Nor does a record stand that makes a whole standing in a kind of its own, or one another place is merged into, shown by its parts, its parts then lying more than 1 km apart (ADR-0255): it is written under a savepoint and rolled back to it, so the whole keeps its shape, its point and its pairing mark, and the pair waits for a curator, who is asked the same on the card (`serialRefusal`). Of the Whin Sill sector and Segedunum, 50 km east of it, as parts of Hadrian's Wall, the batch's first statement is written and the second waits; the wall stays an area either way. The drain answers no such pair *part of*: it asks the part the same way first, its record written under a savepoint and rolled back (`partsMakingWholes`), since an answer marks both places for the next round (`lies_within_answer_mark()`) and one the writer then refused would be given again in every round. A pair the parts written in its own round make so is refused by the writer and left unanswered from the next round on. The records of a batch are written one statement each, so
+`keptApartSql`), or that would make a place part of a whole it already stands below, or one component of a site a part of another component of the same site, unless that direct edge already stands (`ownPartSql`, `componentsOfOneSiteSql` in `keptApartSql`, ADR-0259 decision 4 as [ADR-0263](../decisions/0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md) narrows it). Two components are two places of one site, each holding the site's World Heritage components record, so a part relation of reason `component` into the same whole. A place that is a part of a site by a statement or a curator's word alone is a section of it and may hold the site's components: the Upper Germanic-Rhaetian Limes, a part of the Frontiers of the Roman Empire by its item's P361, holds the Frontiers' watchtowers along it, each then a component of the Frontiers and a part of the Limes, and counted once in each whole's N (*A listed whole's N*, § User visits). The drain asks the same rule before it answers, so a near pair of two components of one site, one of whose items states P361 toward the other, is not answered *part of* and waits for a curator. Nor does a record stand that makes a whole standing in a kind of its own, or one another place is merged into, shown by its parts, its parts then lying more than 1 km apart (ADR-0255): it is written under a savepoint and rolled back to it, so the whole keeps its shape, its point and its pairing mark, and the pair waits for a curator, who is asked the same on the card (`serialRefusal`). Of the Whin Sill sector and Segedunum, 50 km east of it, as parts of Hadrian's Wall, the batch's first statement is written and the second waits; the wall stays an area either way. The drain answers no such pair *part of*: it asks the part the same way first, its record written under a savepoint and rolled back (`partsMakingWholes`), since an answer marks both places for the next round (`lies_within_answer_mark()`) and one the writer then refused would be given again in every round. A pair the parts written in its own round make so is refused by the writer and left unanswered from the next round on. The records of a batch are written one statement each, so
 each is held to the parts the ones before it made: three statements that hold each other round (A
 holds B, B holds C, C holds A) write the first two and not the third (#2842), and the Frontiers of
 the Roman Empire over Hadrian's Wall over its Whin Sill sector over Milecastle 39 stand, four places,
@@ -9331,7 +9331,9 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   statement, counts the site's visit and leaves it reading "of 4", as its card's "Part of … · 4
   places" does (`part_of.places`); Hadrian's Wall, a part of the Frontiers of the Roman Empire by its
   P361, is none of the site's places, while the wall made a group of the stretches the site lists
-  reads "? of N" by them. A whole a Wikidata statement or a curator makes, the Town Hall and Roland
+  reads "? of N" by them. Each such stretch is then a part of both, and counts once in each: the
+  Upper Germanic-Rhaetian Limes, which the World Heritage list makes a group of the Frontiers'
+  watchtowers along it (ADR-0260, ADR-0263), reads "of 220", and the Frontiers still "of 420". A whole a Wikidata statement or a curator makes, the Town Hall and Roland
   on the Marketplace of Bremen holding the Roland, is visited with its part and reads no count, nor
   does the Old Town of Regensburg holding the Danube Limes' fortress there, a component of another
   site, and nor does a place that only holds places lying within it. k is those of the same places
@@ -11528,13 +11530,19 @@ P527 back, whatever the names and the distance. The part is offered, standing an
 may be a serial object, read by `partItemSql`; the whole has a part, and a place with none gets no
 pair, since the series check asks it once per would-be whole (ADR-0250): the stretches of the
 wall that state P361 toward it make one question, not one each. A place already below the other at any
-depth, two places a curator separated, and two places that are parts of one whole at any depth
-(`partsOfOneWholeSql`, ADR-0259 decision 4) are not asked: Lokrum Island states P361 toward
-Q910661, an item the old town of the Old City of Dubrovnik carries, and both are the site's
-components, so the island is never made a part of the old town, nor is a place that states P361 toward a whole
-and toward a whole below it made a part of both: the writer keeps the first pair written (by batch, then by proposal) and
-refuses the other (`keptApartSql`, asked by the answer and by the writer), so the other pair is no
-longer proposed; a pair a near rule or the shared item
+depth, two places a curator separated, and two components of one site, directly or through a
+third place below the one or above the other
+(`componentsOfOneSiteSql`, ADR-0259 decision 4 as
+[ADR-0263](../decisions/0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md)
+narrows it) are not asked: Lokrum Island states P361 toward Q910661, an item the old town of the
+Old City of Dubrovnik carries, and both are the site's components, so the island is never made a
+part of the old town. A place that is a part of the site by a statement alone is asked like any
+other: Silbury Hill, a statement's part of Stonehenge, Avebury and Associated Sites, is a part of its
+Avebury component, 908 m off. A place whose item states P361 toward a site and toward a component
+of it is a part of the component whichever pair the writer takes first, and of the site too where
+the site's pair comes first; the other way round the site's pair is refused, the place standing
+below the site already (`keptApartSql`, asked by the answer and by the writer), and no longer
+proposed. Its card names one whole, the lower id (`wholeOfSql`); a pair a near rule or the shared item
 found is asked as they found it; and a pair whose part has an open near pair with a place below the
 whole waits for that question (`waitsOnTwinSql`), since two parts of one whole are never merged
 (ADR-0203 decision 4), until a curator answers it, the answer marking both places of the twin for
@@ -11560,7 +11568,8 @@ development catalogue on 2026-12-16 every one of the 288 such pairs was read by 
 Wastani in Crac des Chevaliers, Saalburg in the Lower German Limes, Ebla in the Ancient Villages of
 Northern Syria, the Taishi Que Gates in Mount Wutai), four of them because Wikidata puts a site's
 World Heritage id on a broader item or on another site's. A pair answered *part of* makes the part
-"Part of X" and counts its visit, never the whole's N (§ User visits). Rule version 11 brought it.
+"Part of X" and counts its visit, never the whole's N (§ User visits). Rule version 11 brought it,
+and rule version 12 asks a site's section about the site's components (ADR-0263).
 
 **Near places with similar names, on the queue** (`merge-proposals`) — asked about as a group
 (#2829): every place an open near pair joins to another, through any number of pairs, is one
@@ -11966,7 +11975,10 @@ whole: the series check asks and a curator answers, unless the list itself answe
   components read again, then each part written by the record of the Wikidata statement naming it
   (`groupStatements` in `seriesCandidates.ts`, P361 before P527; `writeGroupStatementParts` in
   `statementPartWriter.ts`, held to `keptApartSql`), never by a curator's record. A part the
-  rules keep apart rolls the whole answer back and leaves the question to a curator. Nothing is
+  rules keep apart rolls the whole answer back and leaves the question to a curator. A place that
+  is itself a part of the site by a statement, as the Limes is of the Frontiers and the Mozu Kofun
+  Group of Mozu-Furuichi, is a section of the site and takes the site's components; a place that
+  is a component of the site takes none of the others, directly or through a third place (ADR-0263). Nothing is
   pinned: the place's shape follows the parts it now holds (ADR-0255), `none` for the wall's
   stretches kilometres apart. The question records `answered_by_catalogue` with no `answered_by`
   and `answer_basis` (`{siteId, components, offered}`), held together by a schema check, and the
