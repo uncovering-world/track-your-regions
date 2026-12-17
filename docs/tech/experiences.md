@@ -271,7 +271,48 @@ curation log's (`marked_lost`, `state_restored`, with `gone` old and new, the da
 an admission answer's note is its log entry's, which the kept-out list reads as `answer_note`. A
 missing card's *lost* (`reviewAnswerDispatch.ts`) is the same answer under the same lock. `GET
 /:id/standing` reads the place's standing periods, whose view they are and the item that source
-knows the place by, for the curate dialog's Dates section (`PlaceDatesSection`).
+knows the place by, for the curate dialog's Dates section (`PlaceDatesSection`), and each kind that
+holds a standing of its own, a source's that differs from the place's or a curator's word on that
+kind, with its periods and whether the place is gone there (`kinds`, #3093).
+
+**A kind's *It still stands* is that membership's** (#3093). An answer that names a kind
+(`kindId`) is about the place's standing in it: its scope is that kind's source's, `expected.gone`
+is the membership's (`source_records.gone`), and the list it closes or opens is the membership's
+own, or the place's where it holds none (`setKindStanding`, `standingController.ts`). It is written
+as that kind's standing (`writeStandingInKind`, `services/sync/lifetimeWrites.ts`), as a curator's
+yes to a held standing is (below): the place's list is the union of every kind's standing again,
+and every other kind keeps what it stood as. The answer is held on the membership as the
+curator's, even where it says what the place says, and the place's list stays its source's. So the
+Serapeum, no longer there in Places of worship since a yes to its end of 391 and standing in
+Archaeology, stands again in Places of worship on *It still stands* in that kind's Dates row, the
+place and Archaeology unmoved, and Archaeology's run still asks its own end; the Rodin Gallery,
+closed as a museum in 2016, stands again in Art Museums and its run does not ask the closing again. An answer
+`gone` that names a kind ends the place there the same way, on the day and with the ending the
+curator gives, *closed* among them for a kind alone (a museum closes, its building does not:
+the Rodin Gallery closed in 2016), so the Serapeum's *It still stands* in Places of worship is
+taken back by *It no longer stands* there, Archaeology and the place again unmoved. A kind stands
+only where the place does: *It still stands* in the one kind of a place whose own end holds, as
+Nelson's Pillar in Monuments & memorials, is refused (409) with nothing written, and the place's
+own end is taken back first. The mirror holds too: the place's own *It still stands* opens again
+every kind it is gone in on a list of its own whose source the curator's scope reaches, as the
+curator's word on that kind (`standsInItsKinds`), so the Serapeum, its end of 391 said yes to in
+both kinds, stands again in both, and the log names them (`standsIn`). A museum closed as a
+museum stays closed: its building standing again does not open the Rodin Gallery. A kind outside
+the curator's scope stays as its own curators left it, so a curator scoped to Archaeology opens
+Archaeology and leaves Places of worship's word on the Serapeum as it is; where then no kind stands and
+one is still gone by an end other than *closed*, the answer is refused (409) with nothing
+written, naming those kinds, whose curators answer first: "Places of worship still holds this place as gone. A curator of
+that kind answers first." Either answer settles the views
+of that kind's records held for a curator, of the place or of the membership (`refuseAskedStanding`
+with the kind), and is logged as `state_restored` or `marked_lost` naming the membership. A kind the
+place is not offered in is 404. The Dates section lists each kind that holds a standing of its
+own under the place's dates, in a kind's words ("Opened", "Closed"), "In Places of worship: no
+longer there", and offers *It still stands in Places of worship* there, on a place gone in every
+kind too; a kind that stands, a curator's word that says what the place says among them, offers
+*It no longer stands in Places of worship…*, which opens the place's end form for that kind with
+*Closed* among its endings. The read says of each kind whether the requester may answer it
+(`canAnswer`, the kind's source in their scope), and a curator scoped to Archaeology reads Places
+of worship's dates without its answers.
 
 Both tables are serving tables (ADR-0124). A curator writes a place's standing through *lost* and
 taking it back (above) and a held list's answer (§ How a run writes a place's periods); the runs
@@ -328,7 +369,7 @@ every run.
 |---|---|---|---|
 | `structureEnd` | Towers, Bridges & engineering marvels, Squares & streets, Skyscrapers | a destruction event, a destroyed class or an end beside a demolished state, and an end statement unless a ruin; a designation or a state of conservation that says what stands keeps it | the Francis Scott Key Bridge, ended 26 March 2024, with no word for how |
 | `buildingEnd` | Places of worship | a destroyed class; an end statement where its conservation says demolished, or, unless a ruin, where its state of use closed it; asked where the item says nothing either way | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked |
-| `siteEnd` | Archaeology | a destroyed class or a demolished state only, since a site is visited as the ruin its end left | Pompeii's 79 ends no site |
+| `siteEnd` | Archaeology | a demolished state, or a destroyed class on an item that does not name itself an *archaeological site* (`Q839954`), since a site is visited as the ruin its end left; on one that does, the destroyed class ends the building and the site stands as its remains (#3093) | Pompeii's 79 ends no site; the Temple of Antoninus and Faustina and Basilica Aemilia, each a *destroyed building* and an *archaeological site*, stand in Archaeology |
 | `workEnd` | Public art, Monuments & memorials | a destroyed or lost class, or an end the item does not say it outlived, read as *destroyed* or *removed* | Nelson's Pillar, destroyed; the Utah monolith, removed |
 | `venueEnd` | Art Museums | as `buildingEnd`, save that a museum's own end statement closes the museum, never the building | the World Trade Center, destroyed (its demolition ran to 31 May 2002); the Berlin Palace, 1950; the Rodin Gallery's building stands |
 | none | World Heritage Sites | no end of the place | Basilica Aemilia's 410 ends a use of a ruin that stands |
@@ -532,11 +573,113 @@ third:
   day the next may have begun, a gap the place already holds is not asked again, and a gap with
   an end not known has no length. Of the 40 gaps the reader derives on the development subset
   four are that long, and the 36 others are of 86 years or less;
-- periods another source set or a curator set are left as they are, and only an end of the place's
-  standing is asked over them: a curator's *it still stands* (the Barmaley Fountain's replica,
-  standing since 2013) is no run's to take back;
+- a gap of over a century the place holds, in a list no curator answered, is asked once when the
+  run reads it again on a place a reader sees under a gated source (#3093): the Odeon of Herodes
+  Atticus, Andreevsky Monastery, Tarikhaneh and Bethlehem Chapel arrived with theirs on
+  2026-12-15, when the project build ran with the gate off. Asked once: a question the curator
+  refused stays refused, and a yes makes the list the curator's; on a place two kinds read with the
+  same gap, the yes is the answering kind's list, and a gap a curator's list of any of the place's
+  kinds holds is not asked again (`longGapAsked`);
+- periods a curator set are left as they are: a curator's *it still stands* (the Barmaley
+  Fountain's replica, standing since 2013) is no run's to take back. Another source's standing is
+  weighed as the run's own, by the role each kind offers the place in (below); another source's
+  use that the run reads otherwise is asked on a place a reader sees and kept elsewhere;
 - periods the source no longer reports are taken off only where the source wrote them, by the same
   gate.
+
+**Whether a place stands is read by the role each kind offers it in** (#3093, ADR-0217 decisions 2
+and 5, `services/sync/standingByRole.ts`). "Stood" means "was there to visit as what it is offered
+as", and the Temple of Antoninus and Faustina in the Roman Forum, offered in Places of worship and
+in Archaeology, is a temple destroyed long ago and a ruin a traveller walks past today. So:
+
+- each kind's reading is its membership's standing. A run passes its reading of the place
+  (`LifetimeView.place.stood`) to the gate as its membership's standing (`decideRole`), weighed
+  against what that membership stands as: its own periods (`place_periods.kind_id`), or the
+  place's where it holds none. A reading that dates nothing follows the place;
+- the place stands while any kind offers it as something still there to see: its own standing
+  periods are the union of its memberships' standings (`unionOfStandings`, `placeStanding`), which
+  the gate weighs against what the place holds as before. The Temple stands, since Archaeology
+  reads it standing; Nelson's Pillar, gone in every kind that offers it, is gone. A kind that
+  ended *closed* ended a use, not the building, so the place may stand while every kind it is
+  offered in is closed: the Rodin Gallery's building stands after its museum closed, and a building
+  whose museum and church both closed stands on a curator's *It still stands*, both kinds closed,
+  through either kind's next run. A kind destroyed, demolished or gone any other way never leaves
+  the place standing alone. So a list that ends *closed* takes no part in the union, in its own
+  kind's run as in every other (`ofTheBuilding`, `standingByRole.ts`): no place's own list ends
+  *closed* (`place_periods_closed_of_membership`), a museum's closing never keeps a building another
+  kind reads destroyed standing, nor does the museum's next run reopen it by its reading of the
+  building, and where no kind takes part, the place keeps its list (`placeStanding`,
+  `lifetimeWrites.ts`): the Rodin Gallery's World Heritage run, which finds no item of it, keeps
+  its building's 1998 beside the closed museum, and only a run whose own source wrote the place's
+  list and now reads no dates of it empties it. Each membership
+  takes part by one standing whichever kind's run is going: the run's own by a curator's word on
+  it, which the run does not move, else by what it reads it as (`ownStanding`: a museum's
+  closing, else its reading of the place), every other by its own
+  periods, else the place's where its kind's record dates anything of the place, else none
+  (`standsAs`, `placeStandingsOf`). A kind that reads no dates and holds no periods takes no part
+  and follows the others in every run, and is never given the place's earlier periods
+  (`settleMemberships`): the World Heritage run's empty view leaves a place another kind reads gone
+  as it is, and a place Archaeology reads destroyed is gone whether a kind that reads nothing of it
+  arrived before or after. Periods that meet are one, from the earlier start to the end that holds
+  longer; of two dated to a year and a day in it, the union keeps the wider (an end in 1900 over
+  1 June 1900, a start in 1900 over 1 January 1900), of two otherwise the same days the one said
+  *circa*, and, of two ends not known, the one that says how the place ended, so its dates do not
+  depend on which kind's list it read first. Where the kinds' standings make no list the rule
+  takes (one kind reads the place from a century around 1900 to 1900, another from 1850 to a
+  century around 1850 and since 2000), the place keeps its list and the run's reading stays its
+  kind's, so no kind's list is written as the place's (`placeStanding`). On a place readers see,
+  that reading is asked of the kind's membership on every run until a curator answers it, even
+  where the kind already holds it as its own from the place's unseen arrival, and a no stays a no
+  (`conflictsWithTheOthers`, `setRecordAsked`); an unseen place asks nothing;
+- a membership holds periods of its own only where its standing differs from the place's
+  (`settleMemberships`): after every write of the place's standing, by a run or by a curator
+  (`settleRoles`), each membership keeps the standing it had. A curator's yes to a held standing,
+  of the place or of a membership, and a kind's *It still stands* are that kind's word: its
+  membership holds it as its own periods, decided by the curator, even where they say what the
+  place's say, so its kind's next run keeps them and no other kind's run moves them. The place's
+  list is the union of every kind's again (`writeStandingInKind`), written as it was before, or as
+  the answered record's source where it held none, so a kind that follows the place still has its
+  own end asked or written by its run; a place's list a curator decided stays a curator's, written
+  as the curator who answered, since no run moves it before or after. Only a yes to the place's own
+  reading where its kind alone offers it is the place's list, as the curator's, and a kind's end
+  where it alone offers the place ends the place too when the end is the building's
+  (`soleKindStanding`): the Rodin Gallery's museum corrected from closed to destroyed in 2020 ends
+  its building, corrected again to 2019 ends it then, and corrected to another closing leaves it
+  standing. A closing over an end of the place that the kind's own word made, its own list or,
+  where it holds none, the place's list its run wrote, is refused (409) until that end is taken back, since a closing says nothing of the building; a closing beside an
+  end of the place's own (the museum closed in 2015, its building demolished in 2020) is the kind's
+  alone. One that followed the place is given
+  the place's earlier periods as its own, and a list that says what the place says is taken off. A
+  curator's list stays as it is, the curator source's among them once the account that decided it
+  is deleted (`decidedByCurator`, `standingByRole.ts`). The standings after every kind has read the item are the same
+  whichever run came first (`standingByRole.test.ts`, `controllers/experience/standingByRole.db.test.ts`);
+- on a place another kind offers too, an end the kind's rule cannot settle is asked of the run's
+  membership, as its record's view of its own standing, and a yes ends that membership alone: the
+  Serapeum of Alexandria, ended as a place of worship in 391, stays standing in Archaeology, and is
+  gone once Archaeology's end is said yes to as well. A yes to an end asked of the place before
+  another kind offered it is that kind's standing too, so the place stands while the other does. Where
+  the place's own standing is held for a curator, its question carries the membership's, and the
+  membership is not asked again. A curator's word on the place's list is not one on a kind that
+  follows it: that kind's own end is still asked of its membership, and only a curator's word on
+  the membership itself stops it;
+- a kind that reads the place gone leaves its use as the kinds that read it standing put it.
+
+Archaeology's membership stands from the site's start as the item states it, the Temple's 142, and
+no kind takes its start from another kind's end. A ruin keeps the role it is offered in, and its
+ruined condition is a dated mark of its own rather than an end or a role (the maintainer,
+2026-12-17, ADR-0052): #3135 builds it, and until then a Places of worship reading that a
+destroyed class ends, the Temple's, stays ended as it is today.
+
+On the development catalogue of 2026-12-17 the rule moves six places on their kinds' next runs, all
+of them asked first since readers see them: the Temple of Antoninus and Faustina and the Temple of
+Jupiter Optimus Maximus stand in Archaeology and stay gone in Places of worship; Basilica Aemilia,
+Basilica Julia, the Tomb of Eve and Atashgah Castle stand in Archaeology. The Tomb of Eve, a
+*destroyed building* and an *archaeological site* whose tomb was destroyed in 1975, reads wrongly so
+and is a curator's to answer. The ends asked of the Serapeum, Urakami Cathedral and the Temple of
+Zeus in Cyrene move from the place to the Places of worship membership, since the run reads each as
+an end its rule cannot settle. Archaeology reads no dates of the Temple of Zeus, so a yes to its
+end of 115 would end it in Archaeology too; it was restored under Hadrian after the revolt of 115,
+and its answer is no. No other place offered in more than one kind holds views that disagree.
 
 **An arrival gone at a dated end enters without the arrival question** (#2682,
 [ADR-0228](../decisions/0228-an-arrival-gone-at-a-dated-end-passes-the-gate.md), narrowing ADR-0025
@@ -545,8 +688,12 @@ decisions 1 and 3). Under a gated source a new membership is written published (
 (`datedEndOf`, `lifetimeWrites.ts`). Every standing period has ended, the kind's end rule settled
 it (nothing `asked`), and the last period ends at a year read from a property: `P576`, `P3999`, a
 `P793` destruction or, on an item that states none of them, `P582`. The place must also take that
-reading through the gate above (`holdsTheView`). A place that another source's or a curator's
-periods keep standing, or whose end is held back, waits as any arrival does (`entersGone`,
+reading through the gate above (`holdsTheView`), or, on a place another kind offers standing, its
+membership does: the arrival is gone in its own kind and the place stands. A union the run writes
+on a place another kind offers is not its reading: a new kind that reads 1800 to 1850 where the
+place stands since 1900 fills the place with its earlier years, and its own end is asked, so the
+arrival waits. A place whose curator's
+periods keep it standing, or whose end is held back, waits as any arrival does (`entersGone`,
 `goneArrival.ts`; `ARRIVES_HELD`, `experienceUpsert.ts`). The kind's rule has admitted the place already, since a run
 upserts only what its rule admits, so it shows at once in its kind's section, "No longer there".
 What the arrival brings in the same run follows it, as a curator's yes to an arrival publishes
@@ -602,7 +749,11 @@ yes gives them, and how they know from a pop-up list; one button records it and 
 gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
 list as it stands, as the source's and decided by the curator, or, with the curator's own day or
-word, as the curator's, and unmarks it (a day that leaves the list out of order is a 400, as on
+word, as the curator's, and unmarks it; a yes to a standing, the place's or a membership's, is
+the record's kind's standing, held on its membership as the curator's, and the place's list is the
+union of every kind's again
+(`writeStandingInKind`, #3093), so the Temple reopened by a yes to Archaeology's question stays
+gone in Places of worship, and the Serapeum is gone once both kinds' ends are said yes to (a day that leaves the list out of order is a 400, as on
 `/:id/standing`); a no keeps what readers see and marks the list refused
 (`record_period_questions.refused_at`), which a run clears once the source reports another view of that list, and only of that list (`writeRecordPeriods`). Each answer gives its
 reason from its own list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`) and is
@@ -9697,8 +9848,8 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | PUT | `/api/experiences/review/set-aside/:syncLogId` | No body. Puts a run's whole batch of open questions aside, for this curator alone ([ADR-0051](../decisions/0051-the-review-queue-is-one-list-of-dated-questions.md) decision 4) — one row in `curator_queue_set_aside`, whose `user_id` is taken from the token and never from the request, answering `{ syncLogId, setAside: true }` (`RunSetAside`, ADR-0066). `ON CONFLICT DO NOTHING`, so a second press answers what the first one did: the response states the state the caller asked for rather than whether a row moved. A run that does not exist and a **dry** run — which writes no changeset and so raises no question to put aside — are both 404, indistinguishably, rather than a second error shape for a run that was never a batch. Carries `authenticatedLimiter` |
 | DELETE | `/api/experiences/review/set-aside/:syncLogId` | No body. Brings the batch back — `{ syncLogId, setAside: false }` whether or not a row was there, because the caller is asking for a state and not for a deletion: a 404 for a batch already brought back would make the chip a one-shot. Carries `authenticatedLimiter` |
 | POST | `/api/experiences/:id/state` | `{ membership: 'present' \| 'former', note?, regionId?, membershipId?, listingEnded?, expected: { membership, flagged } }` — whether the place's sources still list it, the place as a whole or, with `membershipId`, one kind; a listing verdict takes no reason. Whether the place still stands is its own answer, `/:id/standing` below. `regionId` is the region the curator has open, which the log names (`loggedRegion`). `expected` is **not** optional: it is the row as the caller saw it, compared under the write lock, and without it the server cannot tell a stale view from a deliberate correction |
-| POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands', until?, ending?, reasonCode, note?, regionId?, expected: { gone } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). Answers `{ experienceId, gone }`. Records `marked_lost` or `state_restored`. Curator scope as `/state`; carries `authenticatedLimiter` |
-| GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, source, item, byCurator }` — the periods as the place holds them, the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them. Curator scope as `/state` |
+| POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands', until?, ending?, reasonCode, note?, regionId?, expected: { gone } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). With `kindId` (#3093) the answer is the place's standing in that kind alone: `expected.gone` is the membership's, the scope is that kind's source's, and a kind the place is not offered in is 404 (§ A kind's *It still stands*). Answers `{ experienceId, gone }`, the place's. Records `marked_lost` or `state_restored`, naming the membership where a kind is named. Curator scope as `/state`; carries `authenticatedLimiter` |
+| GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, kinds, source, item, byCurator }` — the periods as the place holds them, each kind that holds a standing of its own with its periods, whether the place is gone there, whether a curator set them and whether the requester may answer it, its source in their scope (`kinds`, `canAnswer`, #3093), the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them. Curator scope as `/state` |
 | POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone }`. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/past-positions` | The sites the place stood at before, for the curate dialog's Dates section (#2893, `pastPositionsController.ts`): `{ positions: [{ id, period, source }], today }`, each period's `at` with the region its site lies in, and where the place stands today. Curator scope as `/state` |
 | POST | `/api/experiences/:id/past-positions` | `{ act: 'add', latitude, longitude, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', positionId, reasonCode, note?, regionId? }` (#2893) — add a site the place stood at before, with its days, or take one off. The list is written whole through `writePastPositions`, as the curator's; one that overlaps another or lies outside the time the place stood is a 400, a position already gone a 409. Reasons from `PAST_POSITION_CONFIRM_REASON_CODES` or `PAST_POSITION_REFUSE_REASON_CODES`. Records `past_position_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
