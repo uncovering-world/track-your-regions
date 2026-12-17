@@ -39,7 +39,7 @@ import { ReadFold } from './ReadFold';
 import { ItemHeader } from './queueCard';
 import { SAID } from './selection/answerWords';
 import {
-  closedMonths, closedWords, closureWords, monthsWords, openWords, siteName,
+  closedMonths, closedWords, closureWords, monthDaysWords, openWords, siteName,
 } from './timeProposalWords';
 
 type OnDone = (message?: string) => void;
@@ -206,12 +206,16 @@ function ClosureQuestion({ item, proposal, say, busy, refusal, onSkip }: Questio
   );
 }
 
-/** The season the button records: "closed from November to April", "open from June to August", "open all year". */
+/**
+ * The season the button records, by its first and last days as the table names
+ * it: "closed from 1 November to 30 April", "open from 1 June to 31 August",
+ * "open all year". "From November to April" also reads as open from April 1
+ * (#3134).
+ */
 function seasonRecords(answer: 'yes' | 'other' | 'no', proposed: { from: number; until: number }, picked: { from: number; until: number }): string {
   if (answer === 'no') return 'open all year';
-  if (answer === 'other') return `open from ${monthsWords(picked.from, picked.until)}`;
-  const closed = closedMonths(proposed.from, proposed.until);
-  return `closed from ${monthsWords(closed.from, closed.until)}`;
+  if (answer === 'other') return `open from ${monthDaysWords(picked.from, picked.until)}`;
+  return `closed from ${closedWords({ fromMonth: proposed.from, untilMonth: proposed.until })}`;
 }
 
 function SeasonQuestion({ item, proposal, say, busy, refusal, onSkip }: QuestionProps) {
@@ -229,7 +233,7 @@ function SeasonQuestion({ item, proposal, say, busy, refusal, onSkip }: Question
       say({ answer: 'yes', reasonCode: confirmed.reasonCode, ...given, shifts, ...withNote(confirmed.note) });
     }
   };
-  const question = `Is it closed from ${monthsWords(closed.from, closed.until)}?`;
+  const question = `Is it closed from ${monthDaysWords(closed.from, closed.until)}?`;
   const readyYes = !!confirmed && (answer === 'yes' || isSeason(picked.from, picked.until));
   return (
     <Ask proposal={proposal} question={question}>

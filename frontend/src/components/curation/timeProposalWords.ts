@@ -9,7 +9,7 @@
  */
 
 import type { TimeProposal } from '../../api/closures';
-import { formatApproximateDate, monthNames } from '../../utils/dateFormat';
+import { formatApproximateDate } from '../../utils/dateFormat';
 
 /** A list in words: "Tuesday to Sunday and holidays". */
 function listWords(parts: readonly string[]): string {
@@ -20,12 +20,6 @@ function listWords(parts: readonly string[]): string {
 /** The months a season is closed: the ones after its last open month and before its first. */
 export function closedMonths(fromMonth: number, untilMonth: number): { from: number; until: number } {
   return { from: (untilMonth % 12) + 1, until: ((fromMonth + 10) % 12) + 1 };
-}
-
-/** A run of months in words: "May to October", or "March" alone. */
-export function monthsWords(from: number, until: number): string {
-  const months = monthNames();
-  return from === until ? months[from - 1] : `${months[from - 1]} to ${months[until - 1]}`;
 }
 
 /** A day of no particular year, in the reader's locale: "1 May". A non-leap year names February's last as the 28th. */

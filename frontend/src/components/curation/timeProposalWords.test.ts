@@ -33,6 +33,9 @@ describe('the season in words', () => {
 
   it('names whole months by their first and last days', () => {
     expect(monthDaysWords(5, 9)).toMatch(/^(1 May|May 1) to (30 September|September 30)$/);
+    // One month is a span of days too, never a bare month (#3134).
+    expect(monthDaysWords(8, 8)).toMatch(/^(1 August|August 1) to (31 August|August 31)$/);
+    expect(monthDaysWords(11, 4)).toMatch(/^(1 November|November 1) to (30 April|April 30)$/);
     expect(openWords({ fromMonth: 5, untilMonth: 10, openingHours: 'May 01-Oct 31 PH,Tu-Su 10:00-17:30; Nov 01-Apr 30 off' }))
       .toMatch(/^(1 May|May 1) to (31 October|October 31), Tuesday to Sunday and holidays, 10:00 to 17:30$/);
     expect(openWords({ fromMonth: 5, untilMonth: 9, openingHours: 'Oct-Apr: off' })).toMatch(/^(1 May|May 1) to (30 September|September 30)$/);
