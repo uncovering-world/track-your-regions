@@ -372,8 +372,12 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   - no reselling or distilling.
 
   No public rate limit; one retry on a 429 or 529.
-- *Complies*: Wikidata is CC0 and Wikipedia CC BY-SA, and a curator decides on every reading
-  (ADR-0087). The run path sends `userAgent()` without the bot marker; the API is keyed.
+- *Complies*: Wikidata is CC0 and Wikipedia CC BY-SA. A curator decides on every reading (ADR-0087)
+  but one kind: the *Find component items* pass records a component candidate read as the same place
+  at 0.9 or more (ADR-0264). Its output was evaluated independently before that use: a traveller's
+  check of every such reading in the pass of 2026-12-17, of jev-1.14.0 on question version 5, the only model and question the
+  rule takes. Each acceptance also passes the card's deterministic guards, and the history shows it
+  and takes it back. The run path sends `userAgent()` without the bot marker; the API is keyed.
 
 **OpenAI** (the `openai` SDK, `api.openai.com`; `services/ai/openaiShared.ts`,
 `services/ai/chatCompletion.ts`, `openaiVisionMatch.ts`, `wvImportAIController.ts`, every route
