@@ -85,6 +85,16 @@ A case waits out a busy service for two minutes at most, then reports that it co
   (#1307). A curator's image suggestion (`geocodeController.ts`) has its own short client and skips
   the layer on a 429.
 - *Route:* bulk questions read the local subset (ADR-0101, ADR-0119); live is the fallback.
+  A source whose runs read the subset reads one Wikidata of one date (#3096): its *Fix pictures*
+  reads the image from the copy too (`subsetImages` in `wikidataPictureRepair.ts`), so a picture
+  Wikidata gained after the copy was built arrives with the next copy. A source on the subset
+  still asks the live service two things, and neither writes a field from a newer reading than its
+  runs':
+  - the subjects a candidate depicts that a copy built before ADR-0105's scope does not keep
+    (`publicArt/subjects.ts`, through `liveSparql`), a bounded question inside the run that only
+    decides what the run itself writes, until a copy built under that scope is in place;
+  - a curator's picture suggestions near a point (`geocodeController.ts`), which write nothing
+    until the curator picks one, and then the curator owns the picture.
 - *Complies.* The hold a 429 puts on other runs is capped at three minutes
   (`SPARQL_BACKOFF_CEILING_MS`).
 
