@@ -40,7 +40,10 @@ vi.mock('./wikidataQueries.js', async (importOriginal) => ({
 vi.mock('./museum/pipeline.js', () => ({ collectTier1Museums: vi.fn() }));
 vi.mock('./places/gone.js', () => ({ venueEnd: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
-vi.mock('./wikidataUtils.js', () => ({
+// The module's own rules (its label languages, its picture choice) stay real;
+// only what reaches Wikidata or waits is replaced.
+vi.mock('./wikidataUtils.js', async importOriginal => ({
+  ...await importOriginal<typeof import('./wikidataUtils.js')>(),
   delay: vi.fn(),
   WaitBudget: class WaitBudget {},
   SPARQL_DELAY_MS: 0,

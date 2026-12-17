@@ -18,7 +18,11 @@ vi.mock('../../db/index.js', () => ({
 vi.mock('./pictureRepair.js', () => ({ writeFoundPicture: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
 vi.mock('./imageCredit.js', () => ({ fetchCommonsCredits: vi.fn().mockResolvedValue(new Map()) }));
-vi.mock('./wikidataUtils.js', () => ({
+vi.mock('./subset/reader.js', () => ({ wikidataReaderOf: vi.fn(async () => 'live') }));
+vi.mock('./subset/entities.js', () => ({ entitiesOf: vi.fn(async () => new Map()) }));
+vi.mock('../dumps/wikidata/subsetTables.js', () => ({ heldSubset: vi.fn(async () => ({ dumpDate: '2026-12-07' })) }));
+vi.mock('./wikidataUtils.js', async (importOriginal) => ({
+  preferredPicture: (await importOriginal<typeof import('./wikidataUtils.js')>()).preferredPicture,
   delay: vi.fn(),
   WaitBudget: class WaitBudget {},
   SPARQL_DELAY_MS: 0,
@@ -29,6 +33,12 @@ vi.mock('./wikidataUtils.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
+import { fetchEntityDetails, isQid } from './museum/queries.js';
+import { writeFoundPicture } from './pictureRepair.js';
+import { heldSubset } from '../dumps/wikidata/subsetTables.js';
+import { entitiesOf } from './subset/entities.js';
+import { wikidataReaderOf } from './subset/reader.js';
+import { pictureUrl } from './subset/values.js';
 import { runningSyncs } from './types.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 
@@ -90,5 +100,50 @@ describe('makeWikidataPictureRepair', () => {
     await fixImages(null);
 
     expect(runningSyncs.get(WORSHIP_SOURCE)?.statusMessage).toBe('All places already have images');
+  });
+});
+
+describe('a source whose runs read the local Wikidata copy (#3096)', () => {
+  // Shanti Stupa, Pokhara: Wikidata gained its picture after the copy of 7 December was built.
+  const SHANTI_STUPA = { id: 11389, external_id: 'Q13186128', name: 'Shanti Stupa', metadata: {} };
+  const FILE = 'Pokhara-Shanti-Stupa.jpg';
+
+  beforeEach(() => {
+    mockedQuery.mockResolvedValueOnce({ rows: [SHANTI_STUPA] });
+    vi.mocked(isQid).mockReturnValue(true);
+    vi.mocked(writeFoundPicture).mockReset().mockResolvedValue('written');
+    vi.mocked(fetchEntityDetails).mockReset();
+    vi.mocked(wikidataReaderOf).mockResolvedValue('subset');
+  });
+
+  it('takes the picture the copy holds, folded as a run folds it, and asks the live service nothing', async () => {
+    vi.mocked(entitiesOf).mockResolvedValue(new Map([['Q13186128', {
+      sitelinks: 3, entity: { claims: { P18: [{ id: 's', value: FILE }] } } as never,
+    }]]));
+    await makeWikidataPictureRepair(WORSHIP_SOURCE, '[Worship Sync]', WORSHIP_NOUN)(null);
+
+    expect(entitiesOf).toHaveBeenCalledWith(['Q13186128']);
+    expect(fetchEntityDetails).not.toHaveBeenCalled();
+    expect(writeFoundPicture).toHaveBeenCalledWith(11389, pictureUrl(FILE), undefined);
+  });
+
+  it('writes nothing where the copy holds no picture, though the live service may since', async () => {
+    vi.mocked(entitiesOf).mockResolvedValue(new Map([['Q13186128', { sitelinks: 3, entity: { claims: {} } as never }]]));
+    await makeWikidataPictureRepair(WORSHIP_SOURCE, '[Worship Sync]', WORSHIP_NOUN)(null);
+
+    expect(fetchEntityDetails).not.toHaveBeenCalled();
+    expect(writeFoundPicture).not.toHaveBeenCalled();
+    expect(runningSyncs.get(WORSHIP_SOURCE)?.statusMessage).toBe('Fixed images: 0 updated, 1 no image found');
+  });
+
+  it('refuses with a sentence where no copy is held, rather than report every row as one with no picture', async () => {
+    vi.mocked(heldSubset).mockResolvedValueOnce(null);
+    vi.mocked(entitiesOf).mockClear();
+    await expect(makeWikidataPictureRepair(WORSHIP_SOURCE, '[Worship Sync]', WORSHIP_NOUN)(null)).rejects.toThrow();
+
+    expect(entitiesOf).not.toHaveBeenCalled();
+    expect(writeFoundPicture).not.toHaveBeenCalled();
+    expect(runningSyncs.get(WORSHIP_SOURCE)?.statusMessage)
+      .toBe('The local Wikidata copy is not built, or a database crash emptied it. Build it under Public Dumps, then fix the pictures');
   });
 });

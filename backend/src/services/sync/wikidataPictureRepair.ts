@@ -11,11 +11,15 @@
 import { pool } from '../../db/index.js';
 import { Operation } from '../operationProgress.js';
 import { sourcePlacesSql } from '../../db/membership.js';
-import { sentenceFor } from '../../api/readerFacingError.js';
+import { ReaderFacingError, sentenceFor } from '../../api/readerFacingError.js';
+import { heldSubset } from '../dumps/wikidata/subsetTables.js';
 import { fetchCommonsCredits, type ImageCredit } from './imageCredit.js';
 import { writeFoundPicture } from './pictureRepair.js';
 import { fetchEntityDetails, isQid } from './museum/queries.js';
 import type { SparqlFn } from './wikidataQueries.js';
+import { entitiesOf } from './subset/entities.js';
+import { wikidataReaderOf } from './subset/reader.js';
+import { pictureOf } from './subset/values.js';
 import {
   delay,
   WaitBudget,
@@ -63,6 +67,34 @@ async function fetchWikidataImages(
     progress.operation?.advance(Math.min(ENTITY_BATCH, qids.length - i));
     if (i + ENTITY_BATCH < qids.length) await delay(SPARQL_DELAY_MS);
   }
+  return images;
+}
+
+/**
+ * The picture each item holds in the local Wikidata subset, folded as a run
+ * folds it (`pictureOf`), for a source whose runs read the subset (#3096). A
+ * source reads one Wikidata of one date (ADR-0119 decision 2): a picture the
+ * live service gained after the copy was built is taken when the next copy is
+ * read, since a repair that read it live would hand the next run of the older
+ * copy a picture to propose taking away (Shanti Stupa in Pokhara, 2026-12-16).
+ * With no copy held, it refuses rather than report every row as one with no
+ * picture: the subset's tables are unlogged, and a database crash empties them
+ * while the build's record stands.
+ */
+async function subsetImages(qids: string[], progress: SyncProgress): Promise<Map<string, string>> {
+  if (!await heldSubset()) {
+    throw new ReaderFacingError(
+      'The local Wikidata copy is not built, or a database crash emptied it. Build it under Public Dumps, then fix the pictures',
+    );
+  }
+  progress.operation?.step(STEP.images, `Reading image URLs from the local Wikidata copy for ${qids.length} items`, qids.length);
+  progress.statusMessage = 'Reading image URLs from the local Wikidata copy...';
+  const images = new Map<string, string>();
+  for (const [qid, { entity }] of await entitiesOf(qids)) {
+    const url = pictureOf(entity.claims.P18);
+    if (url) images.set(qid, url);
+  }
+  progress.operation?.advance(qids.length);
   return images;
 }
 
@@ -214,8 +246,10 @@ export function makeWikidataPictureRepair(
       const qids = rows
         .map((m: { external_id: string }) => m.external_id)
         .filter(isQid);
-      progress.statusMessage = 'Fetching image URLs from Wikidata...';
-      const images = await fetchWikidataImages(qids, progress, logPrefix);
+      // From the Wikidata the source's runs read: the local copy, or the live service (#3096).
+      const images = await wikidataReaderOf(sourceId) === 'subset'
+        ? await subsetImages(qids, progress)
+        : await fetchWikidataImages(qids, progress, logPrefix);
 
       const credits = await creditsForFixedImages([...images.values()], progress);
 

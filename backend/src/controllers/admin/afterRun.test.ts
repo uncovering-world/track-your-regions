@@ -16,8 +16,8 @@ vi.mock('../../services/sync/mergeProposalFinder.js', async (importOriginal) => 
   ...(await importOriginal<typeof import('../../services/sync/mergeProposalFinder.js')>()),
   drainPairing: vi.fn(async () => ({ places: 2, wholeCatalogue: false, open: 1, fromWikidata: 0 })),
 }));
-vi.mock('../../services/sync/componentItemFinder.js', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../services/sync/componentItemFinder.js')>()),
+vi.mock('../../services/dumps/wikidata/subsetTables.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/dumps/wikidata/subsetTables.js')>()),
   heldSubset: vi.fn(async () => ({ dumpDate: '2026-10-05' })),
 }));
 vi.mock('../../services/sync/crowding.js', async (importOriginal) => ({
@@ -36,7 +36,7 @@ vi.mock('../experience/equalItemMerges.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { heldSubset } from '../../services/sync/componentItemFinder.js';
+import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { runComponentItemSearch } from '../../services/sync/componentItemJob.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
