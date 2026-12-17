@@ -117,24 +117,33 @@ async function planKeep(ctx, dump) {
 }
 
 /**
- * With `BUILD_DUMPS_FROM=local`, turn off the schedule of every copy that has
- * one, and cancel a keeping build already queued: a build the dump worker
- * queues by itself reads the host's newest, or brings the layer forward with
- * the daily diffs, so it would download. A queued keep the record names is
- * one that has not started, and its step queues it again.
+ * With `BUILD_DUMPS_FROM=local`, at the start of every stage that builds or
+ * reads the copies (`HOLDS` in `build-project.mjs`), so a resumed run holds
+ * them before it reads, turn off the schedule of every copy that has
+ * one, and cancel a keeping build already queued, or one the schedule queued
+ * that is under way (a run that failed gave the schedules back, and the
+ * worker may have taken one since): a build the dump worker queues by itself
+ * reads the host's newest, or brings the layer forward with the daily diffs,
+ * so it would download, and would swap a copy under the stage. A queued keep
+ * the record names is one that has not started, and its step queues it again. The interval each
+ * schedule had is held in the build's record (`ctx.holdSchedule`), and the
+ * build gives it back when it ends (`schedules.mjs`).
  */
-async function holdSchedules(ctx) {
+export async function holdSchedules(ctx) {
   if (ctx.target.dumpsFrom !== 'local') return;
   const held = [];
   for (const entry of (await ctx.api.call('dumps')).dumps) {
     // Off before the cancel: while a cancelled build stops, an open schedule could queue the next one.
     if (entry.keeps?.schedule?.everyDays != null) {
+      ctx.holdSchedule(entry.key, entry.keeps.schedule.everyDays, entry.keeps.title);
       await ctx.api.call('setSchedule', { params: { dump: entry.key }, body: { everyDays: null } });
       held.push(entry.keeps.title);
     }
-    if (entry.progress?.kind === 'keep' && entry.progress.status === 'queued') {
+    const byTheSchedule = entry.builds?.find((row) => row.id === entry.progress?.buildId)?.queuedBy === 'schedule';
+    if (entry.progress?.kind === 'keep' && (entry.progress.status === 'queued' || byTheSchedule)) {
       await ctx.api.call('cancelDump', { params: { dump: entry.key } });
-      ctx.note(`build ${entry.progress.buildId} of ${entry.key}, queued before the stage, was cancelled: the worker's own builds read the host's newest, `
+      const when = entry.progress.status === 'queued' ? 'queued before the stage' : 'queued by the schedule and under way';
+      ctx.note(`build ${entry.progress.buildId} of ${entry.key}, ${when}, was cancelled: the worker's own builds read the host's newest, `
         + 'and BUILD_DUMPS_FROM=local downloads nothing');
       // The worker may have claimed it a moment before, and then stops it at its next step rather than at once.
       await untilIdle(ctx, entry.key);
@@ -142,7 +151,7 @@ async function holdSchedules(ctx) {
   }
   if (held.length) {
     ctx.note(`schedules turned off, since the dump worker's own builds download and BUILD_DUMPS_FROM=local does not: ${held.join(', ')}; `
-      + 'an admin turns them on again in the admin panel');
+      + 'the run gives them back when it ends');
   }
 }
 
@@ -241,7 +250,6 @@ export async function keepDump(ctx, dump, key, { adopt = true } = {}) {
 
 /** The dump builds, in `DUMP_ORDER`, from the host's newest dumps or the copies on disk (`BUILD_DUMPS_FROM`). */
 export async function dumps(ctx) {
-  await holdSchedules(ctx);
   const kept = [];
   for (const [index, { dump, why }] of DUMP_ORDER.entries()) {
     ctx.log(`  ${dump}: ${why}`);
@@ -577,7 +585,6 @@ async function runBeside(ctx, source, job) {
  * writes. The steps a run takes itself once its items are written ran with it.
  */
 export async function afterRun(ctx) {
-  await holdSchedules(ctx);
   // A cut already under way read the catalogue before the runs wrote it, so this one is the build's own.
   const layer = await keepDump(ctx, 'osm-planet', 'layer', { adopt: false });
   // A placement the cut could not finish is left by the worker to its next build and said in the outcome (layerBuild.ts).

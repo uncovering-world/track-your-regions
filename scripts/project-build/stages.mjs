@@ -18,6 +18,7 @@
  */
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { heldSchedules } from './schedules.mjs';
 
 /** The stages, in the order a build runs them. */
 export const STAGES = [
@@ -188,10 +189,12 @@ function stateOf(entry) {
 
 /** The lines `--status` prints: each stage, what it does, and how it stands. */
 export function statusLines(record) {
-  return STAGES.map(({ name, says }) => {
+  const lines = STAGES.map(({ name, says }) => {
     const entry = record.stages[name];
     const state = stateOf(entry);
     const notes = (entry?.notes ?? []).map((note) => `      note: ${note}`);
     return [`  ${name.padEnd(12)} ${says}`, `      ${state}`, ...notes].join('\n');
   });
+  const held = heldSchedules(record);
+  return held.length ? [...lines, `  Schedules held, given back when the build ends: ${held.join(', ')}`] : lines;
 }

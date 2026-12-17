@@ -26,10 +26,12 @@ export function sequence(...answers) {
 export function ctxOf(api, target = {}) {
   const steps = {};
   const notes = [];
+  const held = {};
   let clock = 0;
   return {
-    api, steps, notes, target: { gate: 'off', dumpsFrom: 'newest', continent: null, ...target },
+    api, steps, notes, held, target: { gate: 'off', dumpsFrom: 'newest', continent: null, ...target },
     log: () => {}, sleep: async () => {}, clock: () => (clock += 1000),
     step: (key) => steps[key], saveStep: (key, data) => { steps[key] = data; }, note: (text) => notes.push(text),
+    holdSchedule: (dump, everyDays, title) => { held[dump] = { everyDays, title }; },
   };
 }
