@@ -38,7 +38,7 @@ import type { PoolEntity } from '../publicArt/queries.js';
 import type { SubjectRunner } from '../publicArt/subjects.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { KindShare } from '../places/gather.js';
-import { surroundingsArrivals, withRulesWhy, type SurroundingsArrivals, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
+import { surroundingsArrivals, withRulesWhy, type SurroundingsArrivals, type SurroundingsCutKind, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
 import { SURROUNDINGS_CUT, type SurroundingsCut } from '../places/surroundingsCut.js';
 import type { SurroundingsPool } from '../places/surroundingsPool.js';
 import type { WorldMemory } from '../places/worldBars.js';
@@ -69,6 +69,12 @@ export function archaeologyTypeOf(classes: readonly string[], trees: Archaeology
 export const ARCHAEOLOGY_TYPES: Pick<SurroundingsKind<ArchaeologyTrees, unknown>, 'kind' | 'typeOf'> = {
   kind: ARCHAEOLOGY_SITE_KIND,
   typeOf: archaeologyTypeOf,
+};
+
+/** What the surroundings cut reads of Archaeology's sites: the site classes, filed by its types; the rule and the map come after it. */
+export const ARCHAEOLOGY_SITES_CUT: SurroundingsCutKind<ArchaeologyTrees> = {
+  ...ARCHAEOLOGY_TYPES,
+  classesOf: (trees) => trees.site,
 };
 
 /** What the surroundings step reads beside the pass's pool. */
@@ -282,9 +288,7 @@ export async function collectSurroundingsSites(input: SurroundingsSitesInput): P
   const decided = new Map<string, Decided>();
   const judged = new Map<string, JudgedSite>();
   const surroundings: SurroundingsKind<ArchaeologyTrees, null> = {
-    kind: ARCHAEOLOGY_SITE_KIND,
-    classesOf: (trees) => trees.site,
-    typeOf: archaeologyTypeOf,
+    ...ARCHAEOLOGY_SITES_CUT,
     context: async (survivors, share) => {
       const read = await judgeSurvivors(survivors, share, input);
       for (const [qid, one] of read) judged.set(qid, one.judged);
