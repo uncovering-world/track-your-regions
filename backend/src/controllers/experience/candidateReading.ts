@@ -54,11 +54,15 @@ export function candidateReadingSql(p: string): string {
 /**
  * The reading the *Where is it?* card shows for the hint `h` of the component
  * record `rec`: for a `candidate`, the component-items card's of the pair where
- * it has one, and the hint's own otherwise.
+ * it says the item is the component or another place, and the hint's own
+ * otherwise. Its other answers (a part inside the component, a wider place
+ * holding it, facts that do not decide it, #1944) answer what the item is, not
+ * where the component stands, so the *Where is it?* card asks its own question.
  */
 export function hintReadingShownSql(rec: string, h: string): string {
   return `COALESCE(
-    (SELECT ${itemReadingSql('cp')} FROM experience_component_item_proposals cp
-      WHERE ${h}.source = 'candidate' AND cp.record_id = ${rec}.id AND cp.wikidata_item = ${h}.ref),
+    (SELECT reading FROM (SELECT ${itemReadingSql('cp')} AS reading FROM experience_component_item_proposals cp
+      WHERE ${h}.source = 'candidate' AND cp.record_id = ${rec}.id AND cp.wikidata_item = ${h}.ref) item
+      WHERE reading->>'judgement' IS NULL OR reading->>'judgement' IN ('same', 'other')),
     ${hintReadingSql(rec, h)})`;
 }

@@ -12,7 +12,8 @@
  * candidate judged, each carrying its share of its call's cost, and the
  * agreement compares each candidate a curator answered with the newest
  * judgement of it as it stood — confirmed against *same*, turned down against
- * *other*; a judgement the client refused compares with nothing — or, where
+ * *other*, *a part inside* or *a wider place* (#1944); a judgement the client
+ * refused, or one the facts do not decide, compares with nothing — or, where
  * there was none, with the hint's reading the card showed in its place, the
  * newest asked before the answer (#2188). The near
  * places card's: the rows of `experience_merge_suggestions`, one per pair
@@ -35,9 +36,10 @@
  * compares each component a curator has placed with the newest judgement of each
  * of its hints — a placement within `HINT_TAKEN_M` of the hint against *same*,
  * one elsewhere, the list's point kept included, against *other*; a candidate
- * hint the component-items card has read is left out, since that reading is
- * the one the card showed for it, and is compared with the candidate's answer
- * (#2188). Each reading is counted once among the calls, wherever it was
+ * hint the component-items card ever read as *same* or *other*, or without a
+ * reading, is left out, since the card showed that reading in place of its own
+ * and which one stood beside the placement is not recorded; it is compared
+ * with the candidate's answer (#2188, #1944). Each reading is counted once among the calls, wherever it was
  * shown. The kind
  * an arriving place belongs to (#2342): the rows of
  * `experience_kind_suggestions`, one per call, and the agreement compares the
@@ -90,9 +92,11 @@ export async function getJevUsage(): Promise<JevUsage> {
   const items = await pool.query<Counted>(`
     SELECT (SELECT count(*) FROM experience_component_item_suggestions)::int AS calls,
            (SELECT COALESCE(sum(input_tokens), 0) FROM experience_component_item_suggestions)::float8 AS input_tokens,
-           count(g.judgement)::int AS compared,
+           -- A reading that the facts do not decide holds no view to agree with.
+           count(*) FILTER (WHERE g.judgement <> 'unsure')::int AS compared,
+           -- A part inside the component and a wider place holding it are not the component either.
            count(*) FILTER (WHERE (p.answer = 'accepted' AND g.judgement = 'same')
-                               OR (p.answer = 'refused' AND g.judgement = 'other'))::int AS agreed
+                               OR (p.answer = 'refused' AND g.judgement IN ('other', 'part_of', 'contains')))::int AS agreed
       FROM experience_component_item_proposals p
       JOIN LATERAL (
         SELECT r.judgement FROM (
@@ -180,12 +184,18 @@ export async function getJevUsage(): Promise<JevUsage> {
            count(*) FILTER (WHERE (g.judgement = 'same') = ST_DWithin(g.hint_location::geography, pl.location::geography, ${HINT_TAKEN_M}))::int AS agreed
       FROM (SELECT DISTINCT ON (s.record_id, s.source, s.ref) s.record_id, s.judgement, s.hint_location
               FROM experience_point_hint_suggestions s
-             -- A candidate the component-items card has read: the *Where is
-             -- it?* card showed that reading in place of its own
-             -- (candidateReading.ts), and it is compared there.
+             -- A candidate the component-items card ever read as the component
+             -- or another place, or without a reading: the *Where is it?* card
+             -- showed that reading in place of its own (hintReadingShownSql in
+             -- candidateReading.ts) at some time, and which one it showed beside
+             -- the placement is not recorded, so the comparison is left out
+             -- rather than made against the wrong reading. A pair the card only
+             -- ever read as a part inside, a wider place or undecided left the
+             -- Where card its own question, compared here.
              WHERE NOT (s.source = 'candidate' AND EXISTS (
                      SELECT 1 FROM experience_component_item_suggestions c
-                      WHERE c.record_id = s.record_id AND c.wikidata_item = s.ref))
+                      WHERE c.record_id = s.record_id AND c.wikidata_item = s.ref
+                        AND (c.judgement IS NULL OR c.judgement IN ('same', 'other'))))
              ORDER BY s.record_id, s.source, s.ref, s.asked_at DESC, s.id DESC) g
       JOIN ${MEMBERSHIPS} rec ON rec.id = g.record_id
       JOIN experiences pl ON pl.id = rec.experience_id

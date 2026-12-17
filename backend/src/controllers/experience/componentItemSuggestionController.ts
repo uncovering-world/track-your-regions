@@ -8,8 +8,9 @@
  * card's of the candidate as a hint, since the two cards read one pair alike
  * (`candidateReadingSql`, #2188) — or a new one: the candidates not yet judged
  * go to Jev together, in as many calls as its context needs (`callsFor`), a
- * `choice` question per candidate — the item is this component, or another
- * place — and each answer is stored with its confidence
+ * `choice` question per candidate — the item is this component, a part inside
+ * it, a wider place holding it or another place, or the facts do not decide
+ * it — and each answer is stored with its confidence
  * and the candidate it was about (`componentItemSuggestions.ts`). A deployment
  * without Jev answers that it has none. The judgement is shown beside the
  * candidate and never applied: a curator decides. A POST because a call may be
@@ -57,13 +58,22 @@ interface CandidateRow {
   asked: unknown;
 }
 
-/** The two things Jev can say of a candidate, as the options it reads. */
+/**
+ * The five things Jev can say of a candidate, as the options it reads (#1944). A part and a
+ * wider place are answers of their own, since each asks a curator something else than another
+ * place does; and the facts not deciding it is one too, so that a thin or contradictory question
+ * is never forced into a yes or a no.
+ */
 const CRITERIA: Record<Judgement, string> = {
   same: 'The item is this component: the same fort, fortress, tower, church, estate or stretch, whatever language or '
     + 'word order its name uses, the one place a traveller would stand at for this component',
-  other: 'The item is another place: a neighbouring monument, a part inside the component, the whole of which this '
-    + 'component is one part (the fort where the component is one of its gates, the site as a whole), the town, '
-    + 'river or parish it is named after, a church or museum near it, or a record of finds rather than a place',
+  part_of: 'The item is a part inside this component: one of its gates, towers, buildings or rooms, a find spot '
+    + 'inside it, or one section of the stretch the component is',
+  contains: 'The item is a wider place that holds this component: the fort where the component is one of its gates, '
+    + 'the town or Roman city it stands in, a protected area around it, or the World Heritage site as a whole',
+  other: 'The item is another place: a neighbouring monument, the town, river or parish it is named after without '
+    + 'holding it, a church or museum near it, or a record of finds rather than a place',
+  unsure: 'The facts given do not decide it: they are too thin, or they contradict each other',
 };
 
 /**
@@ -126,7 +136,8 @@ export function questionFor(candidate: CandidateRow): JevChoiceAsked {
       + `World Heritage site is at ${at(candidate.lat, candidate.lon)}. The Wikidata item "${candidate.label}" `
       + `(${candidate.item}) was found ${BASIS_WORDS[candidate.basis]}; it ${distance} (its coordinate: `
       + `${at(candidate.itemLat, candidate.itemLon)}) and its name is ${Math.round(candidate.similarity * 100)} % like the `
-      + `component's. ${evidenceWords(candidate.evidence)}${NAMING} Is the item this component itself, or another place near it?`,
+      + `component's. ${evidenceWords(candidate.evidence)}${NAMING} Is the item this component itself, a part inside it, a wider `
+      + 'place that holds it, or another place; or do these facts not decide it?',
     criteria: CRITERIA,
   };
 }
