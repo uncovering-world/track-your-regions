@@ -6,7 +6,9 @@
  * - The bars a run admitted by are the run's own, with the pool they were
  *   measured on (`experience_sync_pools`, `experience_sync_bars`). A run that
  *   reads no readership year takes the readers' bars of the source's last live
- *   run that read one, and names that run.
+ *   run that read one, and names that run. The surroundings pool the run's
+ *   surroundings tier was measured in is kept beside them, its size and year
+ *   alone, so a pool that grows with a kind's classes leaves a trace (#3095).
  * - Each membership's readers and guide's mark are the crowding step's
  *   (`membership_fame`, ADR-0172), which already keeps a signal whose source is
  *   not in place as last measured. Only a signal it dated as read
@@ -31,12 +33,15 @@ import type { SourceRecordsRow, MembershipFameRow } from '../../../db/schema.gen
 import { WORLD_FRAME } from './admissionRegister.js';
 import { standsByVenues } from './surroundingsCut.js';
 import type { WorldBars, WorldMemory } from './worldBars.js';
+import type { SurroundingsPool } from './surroundingsPool.js';
 
 /** A source's world tier across runs: what it last read, and where this run's bars are written. */
 export interface WorldHistory {
   memory: WorldMemory;
   /** Write the bars this run admits by, with their pool, as the run's own. */
   keep(bars: WorldBars): Promise<void>;
+  /** Write the surroundings pool this run measured its surroundings tier in, as the run's own (`keepSurroundingsPool`). */
+  keepSurroundings(read: SurroundingsPool | null): Promise<void>;
 }
 
 /** A readership year in words, its first and last month (`2025-10 to 2026-09`), as its first days. */
@@ -141,7 +146,32 @@ export async function keepWorldBars(logId: number | null, bars: WorldBars): Prom
   );
 }
 
+/**
+ * Write the surroundings pool a run measured its surroundings tier in as the
+ * run's own pool of that tier (`experience_sync_pools`, #3095): how many items
+ * it read, and the readership year their readers were read over. The pool is
+ * the pass's, read once, so every source that read it keeps the same row. No
+ * bar goes with it, since each place's lines are read off its own
+ * neighbours and kept on its record. A run with no log, or no pool read (the
+ * live service, the tier switched off, no year of readers), keeps none.
+ */
+export async function keepSurroundingsPool(logId: number | null, read: SurroundingsPool | null): Promise<void> {
+  if (logId === null || !read || read.unread !== undefined) return;
+  const [from, until] = yearMonths(read.year);
+  await pool.query(
+    `INSERT INTO experience_sync_pools (sync_log_id, tier, pool_size, readers_from, readers_until)
+     VALUES ($1, 'surroundings', $2, $3::date, $4::date)
+     ON CONFLICT (sync_log_id, tier) DO UPDATE SET
+       pool_size = EXCLUDED.pool_size, readers_from = EXCLUDED.readers_from, readers_until = EXCLUDED.readers_until`,
+    [logId, read.rows.size, from, until],
+  );
+}
+
 /** The source's world tier across runs, for its run with sync log `logId`. */
 export async function worldHistory(sourceId: number, logId: number | null): Promise<WorldHistory> {
-  return { memory: await readWorldMemory(sourceId), keep: (bars) => keepWorldBars(logId, bars) };
+  return {
+    memory: await readWorldMemory(sourceId),
+    keep: (bars) => keepWorldBars(logId, bars),
+    keepSurroundings: (read) => keepSurroundingsPool(logId, read),
+  };
 }

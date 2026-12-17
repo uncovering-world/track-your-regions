@@ -164,11 +164,13 @@ describe('the surroundings pool read from the subset (#2178)', () => {
     // A year read so much that its floor is 40,000: a held place stays at 32,000.
     const busyYear: PoolReaders = async (qids, rank) => {
       rankAsked = rank;
-      return { readers: readersOf(qids), minReaders: 40_000 };
+      return { readers: readersOf(qids), minReaders: 40_000, year: '2025-12 to 2026-11' };
     };
     const surroundings = await readSurroundingsPool({ classes: new Set([TOWER]) }, CUT, [{ key: 'all', classes: null }], undefined, busyYear, built);
     expect(rankAsked).toBe(SURROUNDINGS_CUT.minReadersRank);
     expect(surroundings.minReaders).toBe(40_000);
+    // The year is named with the pool, for the row the run keeps of it (#3095).
+    expect(surroundings.year).toBe('2025-12 to 2026-11');
     // The Asinelli's 30,000 cleared the floor of 3,000 and are under this year's 32,000; the Two Towers' 90,000 are not.
     const all = surroundings.around.get('all')!;
     expect(all.has(ASINELLI)).toBe(false);

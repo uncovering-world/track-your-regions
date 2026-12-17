@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { pool } from '../../../db/index.js';
-import { keepWorldBars, readWorldMemory, yearMonths } from './worldMemory.js';
+import { keepSurroundingsPool, keepWorldBars, readWorldMemory, yearMonths } from './worldMemory.js';
 
 const query = pool.query as unknown as ReturnType<typeof vi.fn>;
 
@@ -101,5 +101,27 @@ describe('keepWorldBars', () => {
     query.mockResolvedValue({ rows: [] });
     await keepWorldBars(903, { editions: 18, readers: null, guidedReaders: null, pool: 40_800 });
     expect(query.mock.calls[0][1]).toEqual([903, 40_800, null, null, null, ['editions'], [18]]);
+  });
+});
+
+describe('keepSurroundingsPool (#3095)', () => {
+  // A pool of three items, its readers read over the year to 2026-11.
+  const read = { rows: new Map(Array.from({ length: 3 }, (_, i) => [`Q${i + 1}`, {}])), around: new Map(), seconds: 1, year: '2025-12 to 2026-11' } as never;
+
+  it('writes the pool the run measured its surroundings tier in as the run\'s own, its size and year, with no bar', async () => {
+    query.mockResolvedValue({ rows: [] });
+    await keepSurroundingsPool(904, read);
+    const [sql, params] = query.mock.calls[0];
+    expect(sql).toMatch(/INSERT INTO experience_sync_pools \(sync_log_id, tier, pool_size, readers_from, readers_until\)/);
+    expect(sql).toMatch(/VALUES \(\$1, 'surroundings'/);
+    expect(sql).not.toMatch(/experience_sync_bars/);
+    expect(params).toEqual([904, 3, '2025-12-01', '2026-11-01']);
+  });
+
+  it('writes nothing for a run with no log, or where no pool was read', async () => {
+    await keepSurroundingsPool(null, read);
+    await keepSurroundingsPool(904, null);
+    await keepSurroundingsPool(904, { rows: new Map(), around: new Map(), seconds: 0, unread: 'No year of readers is read' });
+    expect(query).not.toHaveBeenCalled();
   });
 });

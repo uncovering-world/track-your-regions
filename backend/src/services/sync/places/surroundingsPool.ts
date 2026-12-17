@@ -103,6 +103,12 @@ export interface SurroundingsPool {
   unreadGuides?: string;
   /** The venues around the places of `PoolMembers.venues`, or why none were read; absent where no kind reads them (ADR-0192). */
   venues?: PoolVenues;
+  /**
+   * The readership year the pool's readers were read over, its first and last
+   * month (`2025-12 to 2026-11`), as the run keeps it with the pool's row
+   * (`keepSurroundingsPool`); absent where the pool was not read, or the year was not named.
+   */
+  year?: string;
 }
 
 const TABLE = 'surroundings_pool';
@@ -126,16 +132,16 @@ export interface SurroundingsPoolRun {
 /**
  * A year of readers: each pool item's, and the readers of the item at the
  * floor's rank, null where the year keeps fewer items than the rank; null
- * altogether when no year is read.
+ * altogether when no year is read. `year` names it in words.
  */
 export type PoolReaders = (qids: readonly string[], rank: number, run?: SurroundingsPoolRun)
-  => Promise<{ readers: ReadonlyMap<string, number>; minReaders: number | null } | null>;
+  => Promise<{ readers: ReadonlyMap<string, number>; minReaders: number | null; year?: string } | null>;
 
 const yearOfReaders: PoolReaders = async (qids, rank, run) => {
-  const readers = await yearlyReadersOfMany(qids, '[Surroundings pool]', run?.step);
-  if (!readers) return null;
+  const read = await yearlyReadersOfMany(qids, '[Surroundings pool]', run?.step);
+  if (!read) return null;
   run?.phase('Reading the readers\' floor the year yields...');
-  return { readers, minReaders: await yearlyReadersAtRank(rank) };
+  return { readers: read.readers, minReaders: await yearlyReadersAtRank(rank), year: read.year };
 };
 
 /** Whether a Wikivoyage usage build is in place, so the guide editions the pool counts are a reading. */
@@ -163,7 +169,8 @@ export async function readSurroundingsPool(
     // Asked before the pool counts the guides, so the answer is of the usage it counted.
     const guides = await usageBuilt() ? {} : { unreadGuides: UNREAD_GUIDES };
     await createPool(client, members);
-    const minReaders = await readPoolReaders(client, readers, cut.minReadersRank, run);
+    const year = await readPoolReaders(client, readers, cut.minReadersRank, run);
+    const minReaders = year?.minReaders;
     if (minReaders === undefined || minReaders === null) {
       const why = minReaders === undefined
         ? 'No year of readers is read, so the surroundings tier\'s readers\' floor and readers test cannot be read'
@@ -203,7 +210,8 @@ export async function readSurroundingsPool(
     }
     const venues = members.venues?.size ? { venues: await readPoolVenues(client, list, members, yearly, run) } : {};
     await nameTops(around, venues.venues);
-    return { rows, around, minReaders, seconds: Math.round((Date.now() - started) / 1000), ...guides, ...venues };
+    const inWords = year?.year === undefined ? {} : { year: year.year };
+    return { rows, around, minReaders, seconds: Math.round((Date.now() - started) / 1000), ...guides, ...venues, ...inWords };
   } finally {
     await client.query(`DROP TABLE IF EXISTS ${TABLE}`).catch(() => undefined);
     client.release();
@@ -268,11 +276,12 @@ async function createPool(client: PoolClient, { classes, items = new Set() }: Po
 /**
  * A year of readers of every pool item with a Wikipedia article, written into
  * the session's pool, and the readers' floor that year yields at `rank`, null
- * where it cannot be read; undefined, with nothing written, when no year is read.
+ * where it cannot be read, with the year in words; undefined, with nothing
+ * written, when no year is read.
  */
 async function readPoolReaders(
   client: PoolClient, readers: PoolReaders, rank: number, run?: SurroundingsPoolRun,
-): Promise<number | null | undefined> {
+): Promise<{ minReaders: number | null; year?: string } | undefined> {
   const read = (await client.query<{ qid: string }>(`SELECT qid FROM ${TABLE} WHERE editions > 0`)).rows.map((r) => r.qid);
   run?.phase(`Reading a year of readers of the surroundings pool's ${read.length.toLocaleString('en')} items with an article...`);
   const year = await readers(read, rank, run);
@@ -282,7 +291,7 @@ async function readPoolReaders(
     `UPDATE ${TABLE} p SET readers = r.n FROM unnest($1::text[], $2::bigint[]) AS r(qid, n) WHERE p.qid = r.qid`,
     [qids, qids.map((qid) => year.readers.get(qid))],
   );
-  return year.minReaders;
+  return { minReaders: year.minReaders, ...(year.year === undefined ? {} : { year: year.year }) };
 }
 
 /**

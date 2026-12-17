@@ -75,6 +75,7 @@ describe('classifyPlacesByFame, the world bars (ADR-0175)', () => {
     const history = {
       memory: { bars: { readers: 200_000, guidedReaders: 10_000, year: '2025-10 to 2026-09', logId: 812 }, readers: READERS, guided: new Map() },
       keep,
+      keepSurroundings: vi.fn(async () => undefined),
     };
     const { places, filtered } = await classifyPlacesByFame(
       share(), new Set([MONT_SAINT_MICHEL.qid, FALLEN.qid]), sparql, { read: read(null), history },

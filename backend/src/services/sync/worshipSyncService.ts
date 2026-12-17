@@ -262,13 +262,15 @@ async function fetchWorshipItems(
   // surroundings, then put to the kind's own rule by id.
   const { gathered, run, surroundings: surroundingsPool } = await gather(progress);
   const surroundingsHeld = await admittedExternalIds(WORSHIP_SOURCE_ID, undefined, 'surroundings');
+  const pool = await surroundingsPool();
+  await history.keepSurroundings(pool);
   const surroundings = await surroundingsArrivals(run, sparql, WORSHIP_SURROUNDINGS, shareOf(gathered, WORSHIP_KIND).trees, new Set(items.map((p) => p.qid)),
     (entity, classes, { type }, why): CollectedPlaceOfWorship => ({
       qid: entity.qid, label: entity.label, description: entity.description, lat: entity.lat!, lon: entity.lon!,
       imageUrl: entity.imageUrl, itemPictures: entity.itemPictures, sitelinks: entity.sitelinks,
       articleUrl: entity.articleUrl, website: entity.website, type: (type || null) as CollectedPlaceOfWorship['type'], classes,
       artworks: [], door: 'place', admissionWhy: why, tier: 'surroundings',
-    }), await surroundingsPool(), surroundingsHeld, undefined, history.memory);
+    }), pool, surroundingsHeld, undefined, history.memory);
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
   // Who made each admitted place, as the pass's gather read its item (#2651).
   await attachMakers(items, { gathered, run });

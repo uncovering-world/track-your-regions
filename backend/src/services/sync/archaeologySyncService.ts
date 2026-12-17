@@ -178,7 +178,11 @@ async function fetchArchaeologyItems(
           works: sharedWorksOf(gather, progress),
           siteWorld: { history },
           // The pass's surroundings pool, read once for every place kind (ADR-0171).
-          surroundings: async () => ({ pool: await (await gather(progress)).surroundings(), held: surroundingsSites }),
+          surroundings: async () => {
+            const pool = await (await gather(progress)).surroundings();
+            await history.keepSurroundings(pool);
+            return { pool, held: surroundingsSites };
+          },
           surroundingsHeld: surroundingsSites,
           shownElsewhere,
           line,
