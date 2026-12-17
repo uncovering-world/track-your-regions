@@ -31,7 +31,7 @@ import mapInteractionsSource from '../components/regionMap/useMapInteractions.ts
 import worldPointInteractionsSource from '../components/experienceMarkers/useWorldPointInteractions.ts?raw';
 
 const overview: WorldPointsResponse = {
-  detail: 'overview', count: 2, lng: [1, 2], lat: [3, 4],
+  detail: 'overview', count: 2, lng: [1, 2], lat: [3, 4], weight: [1, 3],
 };
 
 const markers: WorldPointsResponse = {
@@ -48,11 +48,11 @@ const markers: WorldPointsResponse = {
 };
 
 describe('worldPointsCollection', () => {
-  it('gives an overview point a coordinate and nothing else', () => {
+  it('gives an overview point a coordinate and the weight of its cell, and no identity (#3100)', () => {
     const features = worldPointsCollection(overview).features;
     expect(features).toHaveLength(2);
     expect(features[0].geometry.coordinates).toEqual([1, 3]);
-    expect(features[0].properties).toEqual({});
+    expect(features.map(feature => feature.properties)).toEqual([{ w: 1 }, { w: 3 }]);
     expect(features[0].id).toBeUndefined();
   });
 

@@ -52,6 +52,12 @@ export interface WorldPointProperties {
    * text (#1262). Absent for a place in one kind.
    */
   kindIds?: string;
+  /**
+   * How many places an overview point stands for: the overview answers one
+   * point per cell of a grid (#3100), and the heat weighs it by this
+   * (`worldHeatmapLayer`). Absent on a pin, which is one place.
+   */
+  w?: number;
   /** The split disc's image, for a place drawn in several kinds (`worldSplitMarkerLayer`). */
   icon?: string;
 }
@@ -72,11 +78,11 @@ export type WorldPointKinds = NonNullable<WorldPointsResponse['kinds']>[number];
  * twice.
  *
  * What makes a feature answerable is identity, and identity is what the
- * **markers** tier adds: below the marker band a point is a coordinate and
- * nothing else (`worldPointsCollection` gives it no properties at all), which
- * is what makes the first screen 37 kB rather than 267. So the pins a capped
- * read draws below the band are positions without names, and they answer
- * nothing — the same as the heat they stand in for.
+ * **markers** tier adds: below the marker band a point is a cell of a grid
+ * carrying its weight and nothing else (`worldPointsCollection` gives it `w`
+ * alone), which is what keeps the first screen small. So only a marker read
+ * draws pins, capped or not, and an overview point answers nothing — the same
+ * as the heat it feeds.
  */
 export function isAnswerablePin(
   properties: Partial<WorldPointProperties> | null | undefined,
@@ -115,8 +121,8 @@ export async function fetchWorldPoints(query: WorldPointsQuery): Promise<WorldPo
  * There is no id at the overview and no hover either — the heat is not a thing
  * a pointer can be over.
  *
- * Overview features each have an empty properties object. Names and identity
- * are populated only for the markers tier.
+ * An overview feature carries only its weight, how many places its cell holds
+ * (`w`). Names and identity are populated only for the markers tier.
  *
  * `iconFor` names the split disc of a place in several kinds; the layer that
  * draws it decides when there is one (`worldSplitIconFor`), since a map of one
@@ -126,7 +132,9 @@ export function worldPointsCollection(
   answer: WorldPointsResponse,
   iconFor?: (kinds: NonNullable<WorldPointKinds>) => string | undefined,
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Partial<WorldPointProperties>> {
-  const { count, lng, lat } = answer;
+  const { count, lng, lat, weight } = answer;
+  // An overview point's only property: how many places its cell holds (#3100).
+  const weighed = (index: number): Partial<WorldPointProperties> => (weight ? { w: weight[index] } : {});
   const features = new Array<GeoJSON.Feature<GeoJSON.Point, Partial<WorldPointProperties>>>(count);
   const labelled = answer.detail === 'markers' && answer.placeId !== undefined;
   for (let index = 0; index < count; index += 1) {
@@ -152,7 +160,7 @@ export function worldPointsCollection(
           ...(icon ? { icon } : {}),
         },
       }
-      : { type: 'Feature', geometry, properties: {} };
+      : { type: 'Feature', geometry, properties: weighed(index) };
   }
   return { type: 'FeatureCollection', features };
 }

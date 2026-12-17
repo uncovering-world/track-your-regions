@@ -81,17 +81,19 @@ const onSource = { source: SOURCE_WORLD_POINTS };
  * reason written beside them there holds here. The **intensity** cannot be,
  * because the two layers are looking at different amounts of world. A region's
  * map is zoomed to that region; this one holds the whole catalogue on one
- * screen — thousands of points (8 842 on 2026-09-22), some 1 800 of them in Europe — and at the region
+ * screen — tens of thousands of places (21 081 on 2026-12-17) — and at the region
  * layer's overview value Europe came out as a single flat amber mass from
  * Ireland to the Caucasus, which is the exact failure the note on
  * `heatmap-intensity` next door describes: saturated density cannot be
  * separated by any palette, because every such pixel asks the ramp for the same
  * value.
  *
- * So the overview is driven roughly twenty times softer, which is the factor
- * the density is over by: about a hundred points fall inside one 16 px kernel
- * over Italy at zoom 1, and the ramp clamps above one. The climb back arrives
- * where the markers do — by the time the heat is fading out at zoom 5 the two
+ * So the overview is driven softer by the factor the density is over by: the
+ * values below zoom 5 are set for 21 081 places read as weighted cells (the
+ * development catalogue on 2026-12-17, #3100), 2.5 times softer than for the
+ * 8 842 places of September 2026, the growth of the catalogue between the two.
+ * Looked at on the development catalogue: Italy, the Rhine and eastern Spain
+ * each stand apart at zoom 1 and 3. The climb back arrives where the markers do — by the time the heat is fading out at zoom 5 the two
  * layers are drawing the same thing again, and the numbers there have to agree
  * for the fade to look like one handover.
  */
@@ -101,8 +103,10 @@ export const worldHeatmapLayer: LayerProps = {
   ...onSource,
   paint: {
     ...heatmapLayer.paint,
+    // An overview point is a cell of places, weighed by how many (#3100); a pin is one.
+    'heatmap-weight': ['coalesce', ['get', 'w'], 1],
     'heatmap-intensity': ['interpolate', ['linear'], ['zoom'],
-      0, 0.012, 2, 0.05, 3, 0.15, 4, 0.6, HEATMAP_MAX_ZOOM, 3],
+      0, 0.005, 2, 0.02, 3, 0.06, 4, 0.24, HEATMAP_MAX_ZOOM, 3],
   },
 };
 
@@ -146,7 +150,7 @@ export function worldSplitIconFor(kinds: NonNullable<WorldPointKinds>): string |
 }
 
 /**
- * The pins, at every zoom, for a read the endpoint had to cap.
+ * The pins, at every zoom, for a marker read the endpoint had to cap.
  *
  * The heat is the thing that lies about a truncated set — it would show the
  * catalogue as thinner exactly where it is thickest — so the layer drops it and
@@ -155,25 +159,15 @@ export function worldSplitIconFor(kinds: NonNullable<WorldPointKinds>): string |
  * is not.
  *
  * It needs a definition of its own rather than the marker layer above because
- * that one starts at `MARKER_FADE_START` and fades in across the band, and the
- * tier that reaches the cap first is the overview — the unboxed whole-world read
- * — which is served entirely *below* the band. Dropping the heat there without
- * this would leave four layers in the style with nothing visible in any of them
- * and nothing saying why.
+ * that one starts at `MARKER_FADE_START` and fades in across the band, and a
+ * boxed marker read can be drawn just below it while the next answer is on its
+ * way. Every point it draws carries identity, so it behaves as a pin: hover,
+ * name, card.
  *
- * **Below the band these pins carry no identity, and that is the overview tier's
- * own shape rather than an oversight here**: a point there is a coordinate and
- * nothing else, which is what makes the first screen 37 kB instead of 267. So a
- * capped overview draws positions in the unknown colour (`#6366F1`, what
- * `kindColorExpression` coalesces a missing `kindId` to) and answers no pointer
- * — `onAWorldPoint` requires an identity before it claims a gesture, so the
- * region underneath stays reachable, exactly as it does under the heat this
- * stands in for. Above the band the same layer draws features that *do* carry
- * identity, and there it behaves as a pin: hover, name, card.
- *
- * Unreachable on the catalogue as it stands (20 000 against 8 842 places on 2026-09-22), so this is what the
- * map does on the day the tier design is outgrown rather than a state a reader
- * meets.
+ * Never for the overview (#3100): the overview answers cells of a grid that
+ * stays a fixed size as the catalogue grows, and its points carry no identity,
+ * so pins drawn from it would be flat dots in the unknown colour that answer no
+ * pointer.
  */
 export const worldCappedMarkerLayer: LayerProps = {
   ...markerLayer,
@@ -212,16 +206,16 @@ export type DrawableAnswer = Pick<WorldPointsResponse, 'detail' | 'truncated'>;
  *   the band draws density for the viewport and its margin, which is the whole
  *   of what is on screen.
  * - **A pin can only draw the markers tier**, because a pin is a claim about a
- *   named place and the overview carries no properties at all. Mounted against
+ *   named place and the overview carries no identity, only its cell's weight. Mounted against
  *   overview features it would be pins in the unknown colour that answer no
  *   pointer — which is the state the capped layer had to be taught to avoid.
- * - **A capped read replaces the heat with its own pins**, for the reason that
- *   layer's docblock gives.
+ * - **A capped marker read replaces the heat with its own pins**, for the
+ *   reason that layer's docblock gives. The overview always draws the heat.
  */
 export function worldLayersFor(answer: DrawableAnswer | undefined): LayerProps[] {
   if (!answer) return [];
   const layers: LayerProps[] = [
-    answer.truncated ? worldCappedMarkerLayer : worldHeatmapLayer,
+    answer.truncated && answer.detail === 'markers' ? worldCappedMarkerLayer : worldHeatmapLayer,
   ];
   if (answer.detail === 'markers') {
     layers.push(worldMarkerLayer, worldSplitMarkerLayer);

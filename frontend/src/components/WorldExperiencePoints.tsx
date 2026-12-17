@@ -126,8 +126,8 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
    * The FeatureCollection MapLibre wants, built once per answer.
    *
    * Memoised on the answer itself rather than on the query key, because the
-   * build is the expensive half of this layer — every place in the catalogue
-   * as a feature at the overview — and a rebuild on any other render would re-parse the whole collection
+   * build is the expensive half of this layer — a feature per cell of the
+   * overview, or per pin of a marker read — and a rebuild on any other render would re-parse the whole collection
    * for a picture that has not changed.
    *
    * **Whatever answer is in hand is drawn**, through the layers its own shape
