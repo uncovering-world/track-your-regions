@@ -26,7 +26,7 @@ import type { ReadRow } from './ReadFold';
 import { FiguresUnread, RuleTests, useAdmissionFigures } from './ruleTests/RuleTests';
 import type { AdmissionFigures } from '../../api/admissionFigures';
 import { HelpHint } from './HelpHint';
-import { ReasonedButton } from '../shared/ReasonPick';
+import { answerNote, ReasonedButton } from '../shared/ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
@@ -100,8 +100,8 @@ function RefusalSection({ item, heading, settles, onDone }: {
   const [puttingBack, setPuttingBack] = useState(false);
   const underBars = isUnderBars(item);
   // A keep-out agrees with the rule and gives no reason; a put-back goes
-  // against it and always gives one (#863). Words typed under "Other…" are the
-  // note; else the note field's.
+  // against it and always gives one (#863). Words typed under "Other…" and the
+  // note field's are both sent (#3112).
   const answer = useReviewAnswer({
     placeId: item.id, onDone, scope: settles ? 'card' : `kind:${item.membership_id ?? ''}`,
   });
@@ -112,7 +112,7 @@ function RefusalSection({ item, heading, settles, onDone }: {
     send: () => setExperienceAdmission(item.id, chosen.decision === 'confirm'
       ? { decision: 'confirm', note: note || undefined, ...namedMembership(item.membership_id) }
       : {
-        decision: 'override', reasonCode: chosen.reasonCode, note: chosen.note ?? (note || undefined),
+        decision: 'override', reasonCode: chosen.reasonCode, note: answerNote(chosen, note),
         ...namedMembership(item.membership_id), remember,
       }),
     // "Put back" on a row nobody had passed publishes it as well, and a
