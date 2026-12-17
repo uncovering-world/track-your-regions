@@ -134,6 +134,8 @@ export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
  */
 export interface OtherRoles {
   others: readonly (readonly SourcedPeriod[])[];
+  /** The lists a curator decided on the place's memberships, the run's own included: a long gap one holds was answered. */
+  answered?: readonly (readonly SourcedPeriod[])[];
 }
 
 /**
@@ -179,6 +181,14 @@ function opensLongGap(held: readonly SourcedPeriod[], next: readonly SourcedPeri
   });
 }
 
+/**
+ * Whether a standing list holds a gap certainly longer than
+ * `LONGEST_GAP_FILLED` years (#3093): never a fill, so a list that holds one
+ * and that no curator answered is asked, once, on a place readers see.
+ */
+const longGapAsked = (periods: readonly SourcedPeriod[], gate: LifetimeGate, answered: readonly (readonly SourcedPeriod[])[]): boolean =>
+  gate.gated && gate.held && opensLongGap([], periods) && answered.every((list) => opensLongGap(list, periods));
+
 /** A list as the change set files it: the periods, or null for none. */
 const filed = (periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] | null => (periods.length > 0 ? periods : null);
 
@@ -190,14 +200,18 @@ type ListAction = 'keep' | 'fill' | 'write' | 'hold';
  * place's or a membership's: whoever's it is, the run's reading of its own
  * kind is weighed against it (#3093). Another source's list of what the place
  * was used for is not the run's to write over, and is asked where it differs
- * on a place readers see.
+ * on a place readers see. A standing list with a gap of over a century that
+ * the run reads again is asked as well (`longGapAsked`), unless a curator
+ * answered it on one of the place's memberships (`answered`): on a place two
+ * kinds read with the same gap, a yes is the answering kind's list.
  */
 function listAction(
   standing: boolean, next: readonly SourcedPeriod[], held: HeldPeriods | undefined, gate: LifetimeGate, today: CalendarDay,
+  answered: readonly (readonly SourcedPeriod[])[] = [],
 ): ListAction {
   const stored = held?.periods ?? [];
   if (decidedByCurator(held)) return 'keep';
-  if (sameList(stored, next)) return 'keep';
+  if (sameList(stored, next)) return standing && longGapAsked(next, gate, answered) ? 'hold' : 'keep';
   if (!standing && held && held.sourceId !== gate.sourceId) return gate.held ? 'hold' : 'keep';
   return changeAction(standing, stored, next, gate, today);
 }
@@ -229,9 +243,9 @@ function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods 
  */
 function placeListAction(
   says: PeriodSays, next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>,
-  gate: LifetimeGate, today: CalendarDay,
+  gate: LifetimeGate, today: CalendarDay, answered: readonly (readonly SourcedPeriod[])[],
 ): ListAction {
-  const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today);
+  const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today, answered);
   if (says !== PLACE_STOOD || (action !== 'fill' && action !== 'write')) return action;
   return strandedPosition(stored[PLACE_SITED]?.periods ?? [], next, today) ? 'hold' : action;
 }
@@ -312,13 +326,14 @@ export function decideLifetime(
   };
   const shared = roles.others.length > 0;
   const reading = view.place[PLACE_STOOD] ?? [];
+  const answered = [...(roles.answered ?? []), ...(decidedByCurator(storedMembership) ? [storedMembership!.periods] : [])];
   for (const says of REPORTED_SAYS) {
     if (says !== PLACE_STOOD && shared && !standsBy(reading, today)) continue;
     const next = says === PLACE_STOOD
       ? placeStanding(view, storedMembership, roles, today, stored[PLACE_STOOD], gate.sourceId)
       : view.place[says] ?? [];
     const held = stored[says];
-    const action = placeListAction(says, next, stored, gate, today);
+    const action = placeListAction(says, next, stored, gate, today, answered);
     const asked = action === 'hold' || (says === PLACE_STOOD && !shared && askedOf(view.asked, held, gate));
     if (asked) decision.asked.push({ says, ofMembership: false });
     if (action !== 'fill' && action !== 'write') continue;
@@ -330,7 +345,7 @@ export function decideLifetime(
     decision.asked.push({ says: PLACE_SITED, ofMembership: false });
   }
   const conflicted = conflictsWithTheOthers(view, storedMembership, roles, today);
-  decideRole(decision, file, { stored, view, gate, today, storedMembership, shared, conflicted });
+  decideRole(decision, file, { stored, view, gate, today, storedMembership, shared, answered, conflicted });
   return decision;
 }
 
@@ -349,9 +364,10 @@ export function decideLifetime(
 function decideRole(
   decision: LifetimeDecision,
   file: (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => void,
-  { stored, view, gate, today, storedMembership, shared, conflicted }: {
+  { stored, view, gate, today, storedMembership, shared, answered, conflicted }: {
     stored: Partial<Record<PeriodSays, HeldPeriods>>; view: LifetimeView; gate: LifetimeGate; today: CalendarDay;
-    storedMembership: HeldPeriods | undefined; shared: boolean; conflicted: boolean;
+    storedMembership: HeldPeriods | undefined; shared: boolean; answered: readonly (readonly SourcedPeriod[])[];
+    conflicted: boolean;
   },
 ): void {
   const reading = view.place[PLACE_STOOD] ?? [];
@@ -363,7 +379,7 @@ function decideRole(
     decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
   }
   if (!role) return;
-  const action = listAction(true, role, held, gate, today);
+  const action = listAction(true, role, held, gate, today, answered);
   const placeAsked = decision.asked.some((one) => one.says === PLACE_STOOD && !one.ofMembership);
   const roleAsked = decision.asked.some((one) => one.ofMembership);
   // A reading no union with the other kinds can hold is a curator's to settle, on a place readers see, unless a curator already did.
@@ -470,10 +486,14 @@ export async function placeStandingsOf(
   const stored = await heldPeriodsOf(client, placeId);
   const memberships = await membershipStandingsOf(client, placeId);
   const placeStood = stored[PLACE_STOOD]?.periods ?? [];
+  const others = memberships.filter((one) => one.kindId !== kindId);
   return {
     stored,
     storedMembership: memberships.find((one) => one.kindId === kindId)?.held,
-    roles: { others: memberships.filter((one) => one.kindId !== kindId).map((one) => standsAs(one, placeStood)) },
+    roles: {
+      others: others.map((one) => standsAs(one, placeStood)),
+      answered: others.filter((one) => decidedByCurator(one.held)).map((one) => one.held!.periods),
+    },
     memberships,
   };
 }

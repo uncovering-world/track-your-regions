@@ -493,4 +493,15 @@ describe('the gate reads a place\'s standing by the role each kind offers it in 
     expect(decision.write.used).toBeUndefined();
     expect(decision.asked).toEqual([]);
   });
+
+  it('asks once a gap of over a century the place holds unasked: the Odeon of Herodes Atticus', () => {
+    const odeon = [until(on(161), on(267, { property: 'P793' }), 'destroyed'), open(on(1953, { property: 'P793' }))];
+    expect(decide({ stood: held(odeon) }, { stood: odeon }, gate())).toEqual({ write: {}, asked: askedList('stood'), changes: [] });
+    // Answered by a curator, unseen, or under a source that holds nothing for a curator, it is not asked.
+    expect(decide({ stood: held(odeon, CURATOR, 7) }, { stood: odeon }, gate()).asked).toEqual([]);
+    expect(decide({ stood: held(odeon) }, { stood: odeon }, gate({ held: false })).asked).toEqual([]);
+    expect(decide({ stood: held(odeon) }, { stood: odeon }, gate({ gated: false })).asked).toEqual([]);
+    // A gap of a century or less is never asked again.
+    expect(decide({ stood: held(CATHEDRAL) }, { stood: CATHEDRAL }, gate()).asked).toEqual([]);
+  });
 });
