@@ -86,3 +86,11 @@ UNESCO's counts were checked again (#1981) the list holds 289 entries, and these
 unchanged. The kinds
 in the front matter are those under which the survey filed two or more of the entries it is
 named on.
+
+**Pontianak (2026-12-17).** The publisher's Kalimantan edition, detikKalimantan
+(`www.detik.com/kalimantan/`), written by a Kalimantan newsroom, read with detikTravel and detikFood
+(`food.detik.com`, `allowed` in [the access table](../site-access.md) as the publisher's other hosts)
+as one source, the Pontianak survey's guide in Indonesian. Nine articles by fetch, one at a time:
+two lists of places, three of dishes and eateries, and four on single sights or feasts. The survey of 2026-12-17 counted
+it on 24 of the 41 entries of `db/catalogue-coverage/expectations/pontianak.jsonl` (by type: place
+15, food 5, event 3, activity 1). On 1 of them nothing else but the surveyor's own list names the entry. The front matter's kinds and unit stay Bali's.
