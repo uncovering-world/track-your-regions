@@ -234,7 +234,7 @@ export function SourceRunActions({ source, run, running, runningStatus, offers =
                     </SecondaryAction>
                   )}
                   {source.findsComponentItems && (
-                    <SecondaryAction when="After a rule of the search changes, or for one site: every component no item records the reference of is looked up in Wikidata again — about eight minutes over the whole list. An ordinary run looks only at the components it has just left without an item. Writes nothing on the components: each candidate waits for a curator.">
+                    <SecondaryAction when="After a rule of the search changes, or for one site: every component no item records the reference of is looked up in Wikidata again — about eight minutes over the whole list. An ordinary run looks only at the components it has just left without an item. Records a candidate whose answer is already known, or one Jev is sure of. Every other candidate waits for a curator.">
                       <Button variant="outlined" size="small" onClick={() => starts.findComponents.mutate(componentSiteId)} disabled={disabled}>
                         {componentSiteId === undefined ? 'Find component items' : 'Find component items for this site'}
                       </Button>

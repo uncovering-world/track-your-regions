@@ -1170,7 +1170,8 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * Who a history row names when the catalogue made it rather than a curator,
  * or null for a curator's row: its own merge of two places on one Wikidata
  * item (ADR-0086), its own acceptance of component candidates of the
- * point's own name at the point (ADR-0141), its own *part of* read off
+ * point's own name at the point (ADR-0141) or that Jev read as the same place
+ * and was sure of (ADR-0264), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
  * (#2650), a run that let in a place gone at a date its source gives
  * (ADR-0228), and a group of places the World Heritage list answered
@@ -1183,6 +1184,9 @@ export function catalogueActor(entry: { action: string; details?: unknown }): st
   if (entry.action === 'published' && details?.catalogue === 'dated-end') return 'A run';
   if (entry.action === 'component_items_answered' && details?.catalogue === 'exact') {
     return 'The catalogue — the same name at the point';
+  }
+  if (entry.action === 'component_items_answered' && details?.catalogue === 'reading') {
+    return "The catalogue, on Jev's reading";
   }
   if (entry.action === 'merge_proposal_answered' && details?.catalogue === 'wikidata') return 'The catalogue — Wikidata';
   if (entry.action === 'series_question_answered' && details?.catalogue === WORLD_HERITAGE_LIST) {

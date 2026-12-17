@@ -51,11 +51,15 @@ export function JevUsageCard() {
         <Typography variant="h6">Jev suggestions</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           {data.configured
-            ? 'Jev suggests which of two sources’ name, picture or point a place should show, whether a candidate '
-              + 'Wikidata item is the component it was proposed for, whether two near places with alike names are '
-              + 'one place, two, or one part of the other, and what a visitor finds at an arriving place, on the '
-              + 'review page; a curator decides.'
-            : 'Not configured: set JEV_API_KEY to show Jev’s suggestion on the review page. Nothing else changes without it.'}
+            ? 'On the review page, Jev suggests which source’s name, picture or point a place should show. '
+              + 'It suggests whether a candidate Wikidata item is the component it was proposed for. '
+              + 'It suggests whether two near places with alike names are one place, two, or one part of the other. '
+              + 'It suggests what a visitor finds at an arriving place. A curator decides. '
+              + 'The one exception: the Find component items search records a candidate Jev is sure of, '
+              + 'with nothing on its card against it.'
+            : 'Not configured: set JEV_API_KEY to show Jev’s suggestions on the review page. '
+              + 'It also lets the Find component items search record the candidates Jev is sure of. '
+              + 'Nothing else changes without it.'}
         </Typography>
         <Stack direction="row" spacing={4} flexWrap="wrap" useFlexGap>
           <Figure label="suggestions asked for" value={String(data.calls)} />

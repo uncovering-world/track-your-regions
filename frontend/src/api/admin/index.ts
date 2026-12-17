@@ -142,7 +142,8 @@ export async function fixPictures(sourceId: number): Promise<PictureRepairStarte
 /**
  * Search Wikidata for the items of a source's components that no item records
  * the reference of (#1272), for every site or for the one `experienceId` names
- * (#1429). Writes proposals only: each waits for a curator's answer. Reports
+ * (#1429). Records the candidates the catalogue's rules take (ADR-0141,
+ * ADR-0264); every other candidate waits for a curator's answer. Reports
  * through the same status endpoint a sync does.
  */
 export async function findComponentItems(sourceId: number, experienceId?: number): Promise<ComponentItemSearchStarted> {

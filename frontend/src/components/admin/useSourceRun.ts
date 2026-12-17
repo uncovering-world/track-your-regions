@@ -129,8 +129,8 @@ export function useSourceRun(sourceId: number, onStarted?: () => void): SourceRu
     // the catalogue rather than what the source says. It reports through the
     // same status endpoint, so the card follows it the same way.
     fixPictures: useStart(() => fixPictures(sourceId), begin('repair')),
-    // Proposals only: each candidate it finds waits for a curator. A site's id
-    // narrows the search to that site (#1429).
+    // Every candidate it finds waits for a curator, save those the catalogue's
+    // rules record. A site's id narrows the search to that site (#1429).
     findComponents: useStart((site: number | undefined) => findComponentItems(sourceId, site), begin('components')),
   };
 

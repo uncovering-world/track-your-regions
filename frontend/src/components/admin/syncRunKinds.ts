@@ -36,6 +36,6 @@ export const RUN_WORDS: Record<RunKind, RunWords> = {
   components: {
     subject: 'The component search',
     running: () => 'Finding component items...',
-    finished: (message) => `Component items: ${message ?? 'done'}. Each candidate waits for a curator's answer.`,
+    finished: (message) => `Component items: ${message ?? 'done'}. Every other candidate waits for a curator's answer.`,
   },
 };

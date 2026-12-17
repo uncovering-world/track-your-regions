@@ -7173,7 +7173,7 @@ export const getPostAdminSyncSourcesBySourceIdFindComponentItemsUrl = (sourceId:
 
 /**
  * Requires an admin.
- * @summary Start a search for the Wikidata items of a source's components, proposed to a curator, for every site or one
+ * @summary Start a search for the Wikidata items of a source's components, for every site or one; a curator answers each candidate the catalogue does not record
  */
 export const postAdminSyncSourcesBySourceIdFindComponentItems = async (sourceId: number,
     params?: PostAdminSyncSourcesBySourceIdFindComponentItemsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ComponentItemSearchStarted> => {
