@@ -21,8 +21,9 @@ import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { AdminApi, waitForHealth } from './project-build/api.mjs';
-import { afterRun, dumps, syncs } from './project-build/runs.mjs';
+import { afterRun, dumps, holdSchedules, syncs } from './project-build/runs.mjs';
 import { takeLock } from './project-build/lock.mjs';
+import { giveBackSchedules, heldSchedules, holdSchedule } from './project-build/schedules.mjs';
 import { buildTarget, prepareStack, stackCommands } from './project-build/stack.mjs';
 import {
   loadRecord, parseStageList, passOver, planRun, recordOfThisDatabase, saveRecord, startedStage, statusLines, STAGES,
@@ -35,6 +36,9 @@ const RUNS = {
 
 /** The stages that need the backend and the dump worker up; the first two need the database alone. */
 const NEEDS_APP = new Set(['world-view', 'geometry', 'attributions', 'dumps', 'readers', 'syncs', 'after-run']);
+// The stages that build or read the copies: each holds their schedules from its start, so a
+// self-queued update never swaps a copy under them, a resumed run's first stage included.
+const HOLDS = new Set(['dumps', 'readers', 'syncs', 'after-run']);
 
 const USAGE = `Usage: npm run build:project -- [--stages a,b,...] [--from STAGE] [--status] [--down] [--destroy]
 
@@ -77,6 +81,7 @@ function contextFor(target, commands, record, recordPath, name) {
     step: (key) => entry.steps[key],
     saveStep: (key, data) => { entry.steps[key] = data; save(); },
     note: (text) => { entry.notes.push(text); save(); console.log(`  note: ${text}`); },
+    holdSchedule: (dump, everyDays, title) => { holdSchedule(record, dump, everyDays, title); save(); },
   };
 }
 
@@ -93,7 +98,9 @@ async function runStage(name, { target, commands, record, recordPath, fresh, app
   saveRecord(recordPath, record);
   try {
     if (NEEDS_APP.has(name)) await appUp();
-    const outcome = await RUNS[name](contextFor(target, commands, record, recordPath, name));
+    const ctx = contextFor(target, commands, record, recordPath, name);
+    if (HOLDS.has(name)) await holdSchedules(ctx);
+    const outcome = await RUNS[name](ctx);
     Object.assign(record.stages[name], { status: 'finished', finishedAt: new Date().toISOString(), outcome });
     saveRecord(recordPath, record);
     console.log(`✔ ${name}: ${outcome}`);
@@ -120,11 +127,44 @@ async function build(target, commands, options) {
     await waitForHealth({ base: `http://localhost:${target.backendPort}`, sleep });
     up = true;
   };
-  for (const name of plan.run) {
-    if (!await runStage(name, { target, commands, record, recordPath, fresh: options.from !== null, appUp })) return 1;
+  let code = 1;
+  try {
+    let finished = true;
+    for (const name of plan.run) {
+      if (!await runStage(name, { target, commands, record, recordPath, fresh: options.from !== null, appUp })) {
+        finished = false;
+        break;
+      }
+    }
+    if (finished) console.log(plan.run.length ? '\nThe build is done.' : '\nNothing to run: every stage asked for is finished.');
+    code = finished ? 0 : 1;
+  } finally {
+    // Also when a stage's record could not be written and runStage threw: the code stays 1 then.
+    if (!await giveBack(target, commands, record, () => saveRecord(recordPath, record), appUp)) code = 1;
   }
-  console.log(plan.run.length ? '\nThe build is done.' : '\nNothing to run: every stage asked for is finished.');
-  return 0;
+  return code;
+}
+
+/**
+ * Give back the schedules the run held (`schedules.mjs`), whether its stages
+ * finished or one failed: a resumed run holds them again at its first stage
+ * that reads the copies. Answers whether none is left held.
+ */
+async function giveBack(target, commands, record, save, appUp) {
+  if (heldSchedules(record).length === 0) return true;
+  try {
+    await appUp();
+    const api = new AdminApi({ base: `http://localhost:${target.backendPort}`, mintToken: commands.mintToken, sleep });
+    const { given, failed, unsaved } = await giveBackSchedules(api, record, save);
+    if (given.length) console.log(`Schedules given back: ${given.join(', ')}.`);
+    // A record left unwritten still names them, and the next run finds them on and lets them go.
+    if (unsaved) console.error(`The build's record could not be written after the give-back: ${unsaved}`);
+    if (failed.length === 0 && !unsaved) return true;
+    if (failed.length) console.error(`Schedules still held, given back by the next run or in the admin panel: ${failed.join('; ')}`);
+  } catch (error) {
+    console.error(`Schedules still held, given back by the next run or in the admin panel: ${heldSchedules(record).join(', ')} (${error.message})`);
+  }
+  return false;
 }
 
 async function main() {

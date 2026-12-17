@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from './api.mjs';
 import { ctxOf, fakeApi, sequence } from './fakeApi.mjs';
-import { afterRun, keepDump, keepFrom, keptAsAsked } from './runs.mjs';
+import { afterRun, holdSchedules, keepDump, keepFrom, keptAsAsked } from './runs.mjs';
+
+/** The after-run stage as the build runs it: its schedules held first (`HOLDS` in `build-project.mjs`). */
+async function afterRunStage(ctx) {
+  await holdSchedules(ctx);
+  return afterRun(ctx);
+}
 
 /**
  * The dump builds from the copies on disk (`BUILD_DUMPS_FROM=local`, #2129):
@@ -165,18 +171,23 @@ describe('afterRun from the copies on disk (#2129)', () => {
       sources: () => [],
     });
     // From the newest, the schedules stay as they are and the layer is brought forward.
-    await afterRun(ctxOf(api));
+    await afterRunStage(ctxOf(api));
     expect(api.calls.some(([name]) => name === 'setSchedule')).toBe(false);
     expect(api.calls.find(([name]) => name === 'keepDump')[2]).toEqual({ from: 'newest' });
     api.calls.length = 0;
     const ctx = ctxOf(api, { dumpsFrom: 'local' });
-    expect(await afterRun(ctx)).toMatch(/cut again \(build 30, 2026-12-14\)/);
+    expect(await afterRunStage(ctx)).toMatch(/cut again \(build 30, 2026-12-14\)/);
     expect(schedules).toEqual({ 'osm-planet': null, 'wikidata-entities': null, 'enwiki-page': null });
     expect(api.calls.filter(([name]) => name === 'setSchedule')).toHaveLength(2);
-    expect(ctx.notes[0]).toMatch(/schedules turned off, .*: OpenStreetMap layer, Wikidata copy; an admin turns them on again/);
+    expect(ctx.notes[0]).toMatch(/schedules turned off, .*: OpenStreetMap layer, Wikidata copy; the run gives them back when it ends/);
+    // The interval each had is held for the end of the build; a schedule already off is held by no one.
+    expect(ctx.held).toEqual({
+      'osm-planet': { everyDays: 7, title: 'OpenStreetMap layer' },
+      'wikidata-entities': { everyDays: 30, title: 'Wikidata copy' },
+    });
     expect(api.calls.find(([name]) => name === 'keepDump')[2]).toEqual({ from: 'local' });
     // Asked again, every schedule is off already, and nothing is set twice.
-    await afterRun(ctxOf(api, { dumpsFrom: 'local' }));
+    await afterRunStage(ctxOf(api, { dumpsFrom: 'local' }));
     expect(api.calls.filter(([name]) => name === 'setSchedule')).toHaveLength(2);
   });
 
@@ -205,12 +216,12 @@ describe('afterRun from the copies on disk (#2129)', () => {
       }),
       sources: () => [],
     });
-    await afterRun(ctxOf(api));
+    await afterRunStage(ctxOf(api));
     expect(cancelled).toEqual([]);
     const ctx = ctxOf(api, { dumpsFrom: 'local' });
     const logged = [];
     ctx.log = (line) => logged.push(line);
-    await afterRun(ctx);
+    await afterRunStage(ctx);
     expect(cancelled).toEqual(['enwiki-page']);
     expect(ctx.notes[0]).toMatch(/build 51 of enwiki-page, queued before the stage, was cancelled/);
     expect(logged).toContainEqual(expect.stringMatching(/enwiki-page's build under way: keep reading: Stopping/));
@@ -218,5 +229,34 @@ describe('afterRun from the copies on disk (#2129)', () => {
     const at = (name) => api.calls.findIndex(([called, params]) => called === name && params?.dump === 'enwiki-page');
     expect(at('setSchedule')).toBeGreaterThan(-1);
     expect(at('setSchedule')).toBeLessThan(at('cancelDump'));
+  });
+
+  it("stops a keep the schedule queued that is under way before a resumed run's stage reads, and leaves one an admin queued (#3097)", async () => {
+    const cancelled = [];
+    let stopping = 1;
+    const subset = () => {
+      const progress = { buildId: 61, kind: 'keep', status: 'reading', message: 'Reading' };
+      if (!cancelled.includes('wikidata-entities')) return progress;
+      return stopping-- > 0 ? { ...progress, message: 'Stopping' } : null;
+    };
+    const api = fakeApi({
+      cancelDump: ({ params }) => { cancelled.push(params.dump); return { cancelled: true }; },
+      setSchedule: () => ({}),
+      dumps: () => ({
+        dumps: [
+          listed('wikidata-entities', { title: 'Wikidata copy', schedule: { everyDays: null } }, null, subset(),
+            [{ id: 61, status: 'running', queuedBy: 'schedule' }]),
+          listed('enwiki-page', { title: "English Wikipedia's structure", schedule: { everyDays: null } }, null,
+            { buildId: 62, kind: 'keep', status: 'reading', message: 'Reading' }, [{ id: 62, status: 'running', queuedBy: 'admin' }]),
+        ],
+      }),
+    });
+    const ctx = ctxOf(api, { dumpsFrom: 'local' });
+
+    await holdSchedules(ctx);
+    expect(cancelled).toEqual(['wikidata-entities']);
+    expect(ctx.notes[0]).toMatch(/build 61 of wikidata-entities, queued by the schedule and under way, was cancelled/);
+    // Waited for: the stage starts only once the cancelled build has stopped.
+    expect(api.calls.filter(([name]) => name === 'dumps').length).toBeGreaterThan(2);
   });
 });
