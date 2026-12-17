@@ -11344,7 +11344,19 @@ and order (`SOURCE_WORDS`, `POINT_HINT_QUESTION_VERSION` 3).
 
 **Jev's judgement on the component-items card** (#1272, ADR-0087). Where `JEV_API_KEY` is set,
 the card asks `POST /api/experiences/:id/component-item-suggestions`
-(`componentItemSuggestionController.ts`) when it opens: for each open candidate, the newest
+(`componentItemSuggestionController.ts`) when it opens. The admin panel's *Find component items*
+pass asks the same question about every open candidate no reading answers yet, after it accepts
+the exact candidates (`readOpenCandidates`, #1408), up to `PASS_QUESTIONS` (1,000) a pass: about
+500,000 input tokens at the 507 a question measured on 2026-12-17, two cents at $0.042 a million.
+It asks site by site, as the card does, so the card finds the readings on hand and asks nothing.
+A site whose call fails is left for the card or the next pass, and the AI spending limit stops
+the pass at its first refusal. Its closing line says how many answers it recorded and how many
+open candidates it left unread. The search a UNESCO run makes for its new components does not
+ask. ADR-0087 rejected asking ahead, because the cost should follow the curator's attention. The
+maintainer's decision on #1408 (2026-12-17) asks ahead all the same, so that every reading can be
+checked by a traveller before any is accepted without a curator. A reading is still never
+applied (ADR-0087 decision 1). For each open candidate the
+card shows the newest
 stored judgement made for the question as it stands now. `askedSql` states that key in full:
 the question's version (`COMPONENT_ITEM_QUESTION_VERSION`), the site, the component's name,
 reference and coordinate, and the item's label, coordinate, distance, name similarity, the
