@@ -20,11 +20,15 @@ export const WorldPointsResponse = z.strictObject({
   detail: PointsDetail,
   count: z.number().int(),
   truncated: z.literal(true).optional().describe(
-    'Present only when the read hit its cap. A density picture built from a subset is wrong rather than incomplete,'
-    + ' so this is never silent.',
+    'Present only when the read hit its cap: a marker read\'s pins, or the places the overview reads to make'
+    + ' its cells. A picture built from a subset is wrong rather than incomplete, so this is never silent.',
   ),
   lng: z.array(z.number()),
   lat: z.array(z.number()),
+  weight: z.array(z.number().int()).optional().describe(
+    'Overview only: how many places the point stands for. The overview answers one point per cell of a grid'
+    + ' (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).',
+  ),
   placeId: z.array(z.number().int()).optional().describe(
     "Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).",
   ),
@@ -44,5 +48,6 @@ export const WorldPointsResponse = z.strictObject({
       + ' null for a place in one kind, which `kindId` names.'),
   approximate: z.array(z.boolean()).optional()
     .describe('Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring.'),
-}).describe('The map\'s pins, one per place, one array per field, all of them the same length.');
+}).describe('The map\'s points, one array per field, all of them the same length: a pin per place among the markers,'
+  + ' a weighted point per cell of a grid in the overview.');
 export type WorldPointsResponse = z.infer<typeof WorldPointsResponse>;
