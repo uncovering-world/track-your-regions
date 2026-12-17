@@ -128,13 +128,15 @@ describe('getWorldPoints', () => {
       expect(sql).not.toContain('m.type');
     });
 
-    it('rounds an overview coordinate to two decimals and a marker to five', async () => {
+    it("rounds an overview cell's mean to two decimals and a marker to five, and no overview row (#3100)", async () => {
       // Two decimals is a sixth of a screen pixel at zoom 4.5, where this tier
       // hands over to the pins — the zoom that decides it, not the zoom the map
-      // opens on, where it is a seventieth. Worth 10.4 kB: the overview of every
-      // kind measured 47.6 kB at three decimals and 37.2 at two, which is what
-      // kept the map root inside its total-size budget.
-      expect((await ask()).sql).toContain('::numeric, 2)');
+      // opens on, where it is a seventieth. Rounding each pin rather than the
+      // cell cost the overview a third of its time.
+      const overview = (await ask()).sql;
+      expect(overview).toContain('round(avg(lng)::numeric, 2)::float8 AS lng');
+      expect(overview).toContain('ST_X(e.pin) AS lng');
+      expect(overview).not.toContain('round(ST_X');
       expect((await ask({ detail: 'markers' })).sql).toContain('::numeric, 5)');
     });
 
@@ -186,8 +188,8 @@ describe('getWorldPoints', () => {
         const { sql } = await ask({ detail });
         expect(sql).not.toContain('MATERIALIZED');
         expect(sql).not.toContain('DISTINCT ON (d.');
-        expect(sql).toMatch(/\)\s+LIMIT 20001$/);
       }
+      expect((await ask({ detail: 'markers' })).sql).toMatch(/\)\s+LIMIT 20001$/);
     });
 
     const seville = { lng: -5.99, lat: 37.39, place_id: 13223, place_name: 'Seville Cathedral', approximate: false };
@@ -225,10 +227,10 @@ describe('getWorldPoints', () => {
     });
 
     it('counts a place both arms read once in the heat too', async () => {
-      const body = await answer([{ lng: -5.99, lat: 37.39, place_id: 13223 }, { lng: 1, lat: 2, place_id: 7 },
-        { lng: -5.99, lat: 37.39, place_id: 13223 }]);
-      expect(body.count).toBe(2);
-      expect(body.lng).toEqual([-5.99, 1]);
+      // Seville Cathedral is one place in its cell, not two.
+      const { sql } = await ask();
+      expect(sql).toMatch(/places AS \(SELECT min\(lng\) AS lng, min\(lat\) AS lat FROM pins GROUP BY place_id\)/);
+      expect(sql).toMatch(/count\(\*\)::int AS weight[\s\S]*FROM places\s+GROUP BY floor\(lng \/ 0\.1\), floor\(lat \/ 0\.1\)/);
     });
   });
 
@@ -286,7 +288,7 @@ describe('getWorldPoints', () => {
       // `bbox` is optional on both tiers, so without this the cost of one
       // anonymous request grows with the catalogue. The rate limiter bounds how
       // often a stranger may ask, not how much each ask costs.
-      expect((await ask()).sql).toMatch(/LIMIT 20001$/);
+      expect((await ask()).sql).toMatch(/LIMIT 250001\),/);
       expect((await ask({ detail: 'markers' })).sql).toMatch(/LIMIT 20001$/);
     });
 
@@ -294,49 +296,76 @@ describe('getWorldPoints', () => {
       // Postgres hands no subquery with a LIMIT to a worker. Uncapped, the
       // overview's arms were run by two workers per request, slower through a
       // client than the serial plan.
-      for (const detail of ['overview', 'markers']) {
-        const [own, leaves] = (await ask({ detail })).sql.split('UNION ALL');
-        expect(own).toMatch(/LIMIT 20001\)\s*$/);
-        expect(leaves).toMatch(/LIMIT 20001\)\s+LIMIT 20001$/);
-      }
+      const [own, leaves] = (await ask({ detail: 'markers' })).sql.split('UNION ALL');
+      expect(own).toMatch(/LIMIT 20001\)\s*$/);
+      expect(leaves).toMatch(/LIMIT 20001\)\s+LIMIT 20001$/);
+      const [ownPins, leafPins] = (await ask()).sql.split('UNION ALL');
+      expect(ownPins).toMatch(/LIMIT 250001\)\s*$/);
+      expect(leafPins).toMatch(/^\s*\(SELECT[\s\S]*LIMIT 250001\)\s+LIMIT 250001\),/);
     });
 
     it('asks for one more than the cap, so hitting it is not mistaken for filling it', async () => {
-      const { sql } = await ask();
-      const cap = Number(/LIMIT (\d+)/.exec(sql)![1]);
+      const { sql } = await ask({ detail: 'markers' });
+      const cap = Number(/LIMIT (\d+)$/.exec(sql)![1]);
       expect(cap).toBe(20001);
+      expect((await ask()).sql).toContain('(SELECT count(*) FROM pins) > 250000 AS truncated');
     });
 
     it('says so when it truncates, rather than drawing part of the world in silence', async () => {
-      // A density picture built from a subset is wrong rather than incomplete,
-      // so this can never be a silent LIMIT.
-      const rows = Array.from({ length: 20001 }, (_unused, index) => ({ lng: index / 1000, lat: 1, place_id: index }));
-      const body = await answer(rows);
+      // A picture built from a subset is wrong rather than incomplete, so this
+      // can never be a silent LIMIT.
+      const rows = Array.from({ length: 20001 }, (_unused, index) => ({
+        lng: index / 1000, lat: 1, place_id: index, arm: 0, experience_id: index, place_name: null, experience_name: 'A place',
+        kind_id: 1, type: null, kinds: [], approximate: false,
+      }));
+      const body = await answer(rows, { detail: 'markers' });
       expect(body.truncated).toBe(true);
       expect(body.count).toBe(20000);
       expect((body.lng as number[])).toHaveLength(20000);
+      expect((await answer([{ lng: 1, lat: 2, weight: 3, truncated: true }])).truncated).toBe(true);
     });
 
     it('carries no truncated flag on an answer that is whole', async () => {
-      const body = await answer([{ lng: 1, lat: 2 }]);
+      const body = await answer([{ lng: 1, lat: 2, weight: 1, truncated: false }]);
       // On the wire: the answer writes the key as `undefined`, which JSON drops.
+      expect(JSON.parse(JSON.stringify(body))).not.toHaveProperty('truncated');
+    });
+  });
+
+  describe('the overview is a grid of weighted cells (#3100)', () => {
+    it('answers one point a cell of a tenth of a degree, weighted by its places', async () => {
+      const { sql } = await ask();
+      expect(sql).toContain('GROUP BY floor(lng / 0.1), floor(lat / 0.1)');
+      expect(mockedQuery).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes a coarser grid only where the cells would pass the cap, so the answer never cuts the world', async () => {
+      mockedQuery.mockReset();
+      const cells = (count: number) => Array.from({ length: count }, (_unused, index) => ({ lng: index / 100, lat: 1, weight: 1, truncated: false }));
+      mockedQuery.mockResolvedValueOnce({ rows: cells(20001) }).mockResolvedValueOnce({ rows: cells(9000) });
+      const res = makeRes();
+      await answerRoute(routeAt(experienceReadRoutes, '/points'), { query: {} } as never, res as never);
+      const body = res.json.mock.calls.at(-1)![0] as Record<string, unknown>;
+      expect(mockedQuery).toHaveBeenCalledTimes(2);
+      expect(String(mockedQuery.mock.calls[1][0])).toContain('GROUP BY floor(lng / 0.25), floor(lat / 0.25)');
+      expect(body.count).toBe(9000);
       expect(JSON.parse(JSON.stringify(body))).not.toHaveProperty('truncated');
     });
   });
 
   describe('the answer', () => {
     it('is columnar — one array per field, not an object per place', async () => {
-      const body = await answer([{ lng: 1.5, lat: 2.5, place_id: 1 }, { lng: 3.5, lat: 4.5, place_id: 2 }]);
-      expect(body).toEqual({
-        detail: 'overview', count: 2, lng: [1.5, 3.5], lat: [2.5, 4.5],
+      const body = await answer([{ lng: 1.5, lat: 2.5, weight: 1, truncated: false }, { lng: 3.5, lat: 4.5, weight: 97, truncated: false }]);
+      expect(JSON.parse(JSON.stringify(body))).toEqual({
+        detail: 'overview', count: 2, lng: [1.5, 3.5], lat: [2.5, 4.5], weight: [1, 97],
       });
     });
 
     it('answers no fold, and refuses one asked for: every place is its own pin', async () => {
-      const body = await answer([{ lng: 1, lat: 2 }]);
+      const body = await answer([{ lng: 1, lat: 2, weight: 1, truncated: false }]);
       expect(body).not.toHaveProperty('folded');
       expect(body).not.toHaveProperty('locationCount');
-      await expect(answer([{ lng: 1, lat: 2 }], { folded: 'true' })).rejects.toThrow(/folded/);
+      await expect(answer([{ lng: 1, lat: 2, weight: 1, truncated: false }], { folded: 'true' })).rejects.toThrow(/folded/);
     });
 
     it('keeps a missing pin name as null rather than dropping the column out of step', async () => {

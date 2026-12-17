@@ -21,8 +21,9 @@
  * Query, which the curation writes already invalidate.
  *
  * **Two tiers, because the map draws two different things.** Below the marker
- * band the layer is a density heatmap, which needs coordinates and nothing
- * else; above it every point is a pin with a name, a kind and a type. Measured
+ * band the layer is a density heatmap, which needs the weight of each cell
+ * of a grid and nothing else; above it every point is a pin with a name, a
+ * kind and a type. Measured
  * over the development catalogue on 2026-09-16, brotli q4 on the wire:
  *
  * | read | points | bytes |
@@ -87,26 +88,64 @@ import { overPlacePins, pinNameSql, pinRoughSql, type PlacePinArm } from '../../
 const DECIMALS: Record<PointsDetail, number> = { overview: 2, markers: 5 };
 
 /**
- * The most points one read answers.
+ * The most pins one marker read answers.
  *
  * `bbox` is optional on both tiers — the overview *is* the whole world, and a
  * marker read wide enough to hold every longitude is a state
  * `worldPointsView.ts` can legitimately produce — so without a cap the work per
  * request grows with the catalogue and nothing bounds it. `publicReadLimiter`
  * bounds how often a stranger may ask, not how much each ask costs, and this is
- * the widest anonymous read the product has.
- *
- * 20 000 is more than twice the places the catalogue holds (8 842 on 2026-09-22), so it never fires today
- * and the measured payloads stay the measured payloads. It fires the day the
- * catalogue outgrows the tier design, and when it does the answer says
- * `truncated` rather than quietly drawing a heatmap of part of the world —
- * which is the failure a silent `LIMIT` would cause, since a density picture
- * built from a subset is wrong rather than incomplete.
+ * the widest anonymous read the product has. When it binds the answer says
+ * `truncated` rather than quietly drawing part of the world, and the map draws
+ * the pins it has (`worldCappedMarkerLayer`).
  */
 const MAX_POINTS = 20000;
 
-/** A coordinate as the wire carries it: rounded in the database, sent as a number. */
+/**
+ * The overview's grid, finest first, in degrees (#3100).
+ *
+ * The overview is the heat's read, and a heat needs density, not one point per
+ * place: a read of one point per place grows with the catalogue and stops at
+ * the marker cap, which the catalogue passes (21 081 places, 22 291 pins, on the
+ * development database on 2026-12-17). So the overview
+ * answers one point per cell that holds a place, at the mean of its places,
+ * weighted by how many there are; the heat sums the weights as it summed the
+ * points.
+ *
+ * **A tenth of a degree, 11 km at the equator, is invisible in the heat.** The
+ * overview draws up to zoom 4.5, where a screen pixel is 6.9 km, so a cell is
+ * 1.6 pixels against the heat's 16 px kernel; at the zoom the map opens on it
+ * is a seventh of a pixel. A place alone in its cell keeps its own coordinate.
+ * Measured on the development catalogue (19 653 of its places, the cap's read):
+ * 9 678 cells at 0.1°, 11 222 at 0.05°, 14 672 at 0.01°.
+ *
+ * A coarser grid is taken only where the cells would pass `MAX_CELLS`, so the
+ * answer stays a fixed size as the catalogue grows, rather than a cut of it.
+ * The last grid, one degree, is answered whatever its count: the globe has
+ * 64 800 such cells, and to pass `MAX_CELLS` places would have to stand in a
+ * third of them.
+ */
+const OVERVIEW_GRID = [0.1, 0.25, 0.5, 1] as const;
+
+/** The most cells the overview answers at a grid before it takes the next, coarser one. */
+const MAX_CELLS = 20000;
+
+/**
+ * The most pins the overview reads to make its cells: the work bound the
+ * marker cap is for the markers, ten times the catalogue's places of
+ * 2026-12-17. Past it the answer says `truncated`, as a marker read does.
+ */
+const OVERVIEW_ROWS = 250000;
+
+/**
+ * A pin's coordinate as a row carries it: a marker's rounded in the database
+ * and sent as a number, an overview pin's as it is, since only its cell's mean
+ * is sent and rounded (`overviewCells`). Rounding every row cost the overview
+ * a third of its time: 135 ms against 85 over the development catalogue's
+ * 22 291 pins on 2026-12-17.
+ */
 function coordinateSql(axis: 'X' | 'Y', column: string, detail: PointsDetail): string {
+  if (detail === 'overview') return `ST_${axis}(${column})`;
   return `round(ST_${axis}(${column})::numeric, ${DECIMALS[detail]})::float8`;
 }
 
@@ -213,6 +252,7 @@ export async function getWorldPoints(
 
   const whereOf = (source: PlacePinArm) =>
     [source.where, placeShownSql('e'), ...(inBox ? [inBox(source)] : [])].join('\n        AND ');
+  const rowCap = detail === 'overview' ? OVERVIEW_ROWS : MAX_POINTS;
   // A serial site's markers are its parts' pins, each carrying the site's
   // kinds: read once a site, not once a part (#2301).
   const kindsJoined = (wholes: string | undefined) => detail === 'markers' && wholes !== undefined;
@@ -222,21 +262,68 @@ export async function getWorldPoints(
       ${kindJoin}
       ${kindsJoined(source.wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(source.wholes!)} wk ON wk.experience_id = e.id` : ''}
       WHERE ${whereOf(source)}
-      LIMIT ${MAX_POINTS + 1}`;
+      LIMIT ${rowCap + 1}`;
   // Each arm is capped as the read is, and the cap is what keeps the arms out
   // of parallel workers: Postgres runs no subquery with a LIMIT in a worker,
   // and planned without it the overview's two arms went to two workers per
   // request (a Parallel Append under a Gather), whose start-up a client pays
   // and EXPLAIN ANALYZE hides (ADR-0211 has the measurement). The cap never
   // binds an arm before it binds the read.
+  if (detail === 'overview') return overviewCells(overPlacePins(arm), params);
   const query = `${overPlacePins(arm)}
       LIMIT ${MAX_POINTS + 1}`;
 
   // One more than the cap, so hitting it is distinguishable from filling it.
   const { rows } = await pool.query<PointRow>(query, params);
   const truncated = rows.length > MAX_POINTS;
-  const points = onePerPlace(rows, detail);
-  return toColumns(points.length > MAX_POINTS ? points.slice(0, MAX_POINTS) : points, detail, truncated);
+  const points = onePerPlace(rows);
+  return toColumns(points.length > MAX_POINTS ? points.slice(0, MAX_POINTS) : points, truncated);
+}
+
+interface CellRow { lng: number; lat: number; weight: number; truncated: boolean }
+
+/**
+ * The overview: the pins `pins` reads, one per place, gathered into the cells
+ * of the finest grid of `OVERVIEW_GRID` that keeps them under `MAX_CELLS`.
+ *
+ * A place both arms read is counted once (`GROUP BY place_id`), as
+ * `onePerPlace` draws it once among the markers: the heat must not count
+ * Seville Cathedral twice. Both groupings are hashed, never sorted, and the
+ * pins are read once a grid; a coarser grid reads them again, which happens
+ * only once the catalogue has outgrown the finer one.
+ */
+async function overviewCells(pins: string, params: number[]): Promise<WorldPointsResponse> {
+  let rows: CellRow[] = [];
+  for (const cell of OVERVIEW_GRID) {
+    ({ rows } = await pool.query<CellRow>(
+      `WITH pins AS (${pins}
+            LIMIT ${OVERVIEW_ROWS + 1}),
+          places AS (SELECT min(lng) AS lng, min(lat) AS lat FROM pins GROUP BY place_id)
+       SELECT round(avg(lng)::numeric, ${DECIMALS.overview})::float8 AS lng,
+              round(avg(lat)::numeric, ${DECIMALS.overview})::float8 AS lat,
+              count(*)::int AS weight,
+              (SELECT count(*) FROM pins) > ${OVERVIEW_ROWS} AS truncated
+         FROM places
+        GROUP BY floor(lng / ${cell}), floor(lat / ${cell})`,
+      params,
+    ));
+    if (rows.length <= MAX_CELLS) break;
+  }
+  const count = rows.length;
+  const answer: WorldPointsResponse = {
+    detail: 'overview',
+    count,
+    truncated: rows[0]?.truncated ? true : undefined,
+    lng: new Array<number>(count),
+    lat: new Array<number>(count),
+    weight: new Array<number>(count),
+  };
+  for (let index = 0; index < count; index += 1) {
+    answer.lng[index] = rows[index].lng;
+    answer.lat[index] = rows[index].lat;
+    answer.weight![index] = rows[index].weight;
+  }
+  return answer;
 }
 
 /**
@@ -259,12 +346,12 @@ function drawnBefore(a: PointRow, b: PointRow): number {
  * twice.
  *
  * Here rather than in the statement, because a place is rarely read twice:
- * resolving them in SQL collected the union and sorted it, a fifth more time
- * on the overview, where this is one pass that keeps each place where its
- * first row came and sorts only the rows of a place read twice
- * (`docs/tech/performance.md` § One row per point).
+ * this is one pass that keeps each place where its first row came and sorts
+ * only the rows of a place read twice (`docs/tech/performance.md` § One row
+ * per point). The overview counts a place once in its statement instead
+ * (`overviewCells`).
  */
-function onePerPlace(rows: PointRow[], detail: PointsDetail): PointRow[] {
+function onePerPlace(rows: PointRow[]): PointRow[] {
   const at = new Map<number, number>();
   const points: PointRow[] = [];
   const doubled = new Map<number, PointRow[]>();
@@ -273,7 +360,7 @@ function onePerPlace(rows: PointRow[], detail: PointsDetail): PointRow[] {
     if (index === undefined) {
       at.set(row.place_id, points.length);
       points.push(row);
-    } else if (detail === 'markers') {
+    } else {
       const read = doubled.get(index);
       if (read) read.push(row);
       else doubled.set(index, [points[index], row]);
@@ -310,34 +397,27 @@ function pointKinds(kinds: PointRow['kinds']): WorldPointKinds {
 /**
  * The rows as arrays.
  *
- * Built in one pass with the arrays pre-sized, because this is the hot path the
- * whole endpoint exists for: the overview answers every place in the catalogue — thousands of points — on the map's
- * first screen, and an intermediate object per point is exactly the cost the
- * columnar shape was chosen to avoid.
+ * Built in one pass with the arrays pre-sized, because a marker read answers
+ * up to `MAX_POINTS` pins, and an intermediate object per point is exactly the
+ * cost the columnar shape was chosen to avoid.
  */
-function toColumns(
-  rows: PointRow[],
-  detail: PointsDetail,
-  truncated = false,
-): WorldPointsResponse {
+function toColumns(rows: PointRow[], truncated = false): WorldPointsResponse {
   const count = rows.length;
   const answer: WorldPointsResponse = {
-    detail,
+    detail: 'markers',
     count,
     truncated: truncated ? true : undefined,
     lng: new Array<number>(count),
     lat: new Array<number>(count),
+    placeId: new Array<number>(count),
+    experienceId: new Array<number>(count),
+    name: new Array<string | null>(count),
+    experienceName: new Array<string>(count),
+    kindId: new Array<number | null>(count),
+    type: new Array<string | null>(count),
+    kinds: new Array<WorldPointKinds>(count),
+    approximate: new Array<boolean>(count),
   };
-  if (detail === 'markers') {
-    answer.placeId = new Array<number>(count);
-    answer.experienceId = new Array<number>(count);
-    answer.name = new Array<string | null>(count);
-    answer.experienceName = new Array<string>(count);
-    answer.kindId = new Array<number | null>(count);
-    answer.type = new Array<string | null>(count);
-    answer.kinds = new Array<WorldPointKinds>(count);
-    answer.approximate = new Array<boolean>(count);
-  }
   for (let index = 0; index < count; index += 1) {
     const row = rows[index];
     answer.lng[index] = row.lng;

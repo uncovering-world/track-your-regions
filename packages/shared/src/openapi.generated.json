@@ -55528,7 +55528,7 @@
             "maximum": 9007199254740991
           },
           "truncated": {
-            "description": "Present only when the read hit its cap. A density picture built from a subset is wrong rather than incomplete, so this is never silent.",
+            "description": "Present only when the read hit its cap: a marker read's pins, or the places the overview reads to make its cells. A picture built from a subset is wrong rather than incomplete, so this is never silent.",
             "type": "boolean",
             "const": true
           },
@@ -55542,6 +55542,15 @@
             "type": "array",
             "items": {
               "type": "number"
+            }
+          },
+          "weight": {
+            "description": "Overview only: how many places the point stands for. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
             }
           },
           "placeId": {
@@ -55652,7 +55661,7 @@
           "lat"
         ],
         "additionalProperties": false,
-        "description": "The map's pins, one per place, one array per field, all of them the same length."
+        "description": "The map's points, one array per field, all of them the same length: a pin per place among the markers, a weighted point per cell of a grid in the overview."
       },
       "WorldView": {
         "type": "object",

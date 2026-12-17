@@ -207,8 +207,12 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     const world = await getWorldPoints({ query: worldPointsQuerySchema.parse({ detail: 'markers' }) });
     const at = (world.placeId ?? []).indexOf(CATHEDRAL);
     expect(world.kinds?.[at]?.map(kind => kind.kindId).sort()).toEqual([1, 4]);
-    // The heat counts as many places as the markers do.
-    expect((await getWorldPoints({ query: worldPointsQuerySchema.parse({}) })).count).toBe(world.count);
+    // The heat weighs as many places as the markers draw, in cells (#3100): the
+    // site's three places share a tenth of a degree, the cathedral counted once.
+    const heat = await getWorldPoints({ query: worldPointsQuerySchema.parse({}) });
+    expect(heat.weight!.reduce((sum, weight) => sum + weight, 0)).toBe(world.count);
+    const seville = heat.lng.findIndex((lng, i) => Math.abs(lng + 5.992) < 0.01 && Math.abs(heat.lat[i] - 37.384) < 0.01);
+    expect(heat.weight![seville]).toBe(3);
   });
 
   it("counts the site's places in its region's list, and frames it by them with no coordinate (#2122)", async () => {
