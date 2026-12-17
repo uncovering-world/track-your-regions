@@ -40,6 +40,7 @@ import { AISpendingLimitsCard } from './AISpendingLimitsCard';
 import { formatCost } from './aiCost';
 import { JevUsageCard } from './JevUsageCard';
 import { MODEL_SETTING_KEYS, type AISettingKey, type ModelSettingKey } from '@tyr/shared/aiSettings';
+import { unavailableMark } from './unavailableMark';
 
 /** One row per feature whose model a setting chooses (`MODEL_SETTING_KEYS`), so no row saves a setting nothing reads (#2931). */
 const FEATURE_LABELS: Record<ModelSettingKey, { label: string; description: string }> = {
@@ -199,6 +200,7 @@ export function AISettingsPanel() {
                   const models = settingsData?.models ?? [];
                   const currentModel = models.find(m => m.id === currentValue);
                   const info = currentModel ? sessionCostInfo(currentModel, key) : null;
+                  const unavailable = unavailableMark(settingsData.settings, key, currentValue);
                   return (
                     <TableRow key={key}>
                       <TableCell>
@@ -217,6 +219,11 @@ export function AISettingsPanel() {
                             <MenuItem key={m.id} value={m.id}>{m.id}</MenuItem>
                           ))}
                         </Select>
+                        {unavailable && (
+                          <Typography variant="caption" color="error" component="p" sx={{ mt: 0.5, maxWidth: 320 }}>
+                            On {formatDate(unavailable.at)}, OpenAI told a run that it no longer serves {unavailable.model}. Pick another model.
+                          </Typography>
+                        )}
                       </TableCell>
                       <TableCell>
                         <Typography variant="body2" color="text.secondary">
