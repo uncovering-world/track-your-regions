@@ -15,12 +15,14 @@ import type { LifetimeView } from '../../services/sync/lifetimeWrites.js';
  *
  * The fixtures are a temple destroyed as a temple and walked through as a
  * ruin (the Temple of Antoninus and Faustina in the Roman Forum, begun in
- * 142) and a temple ended in 391 whose ruin is a site (the Serapeum of
- * Alexandria). Item ids are the fixtures' own, deleted before and after.
+ * 142), a temple ended in 391 whose ruin is a site (the Serapeum of
+ * Alexandria), and an odeon held with a gap of 1686 years (the Odeon of
+ * Herodes Atticus). Item ids are the fixtures' own, deleted before and after.
  */
 
 const TEMPLE = 'Q9730931';
 const SERAPEUM = 'Q9730932';
+const ODEON = 'Q9730933';
 const RODIN = 'Q9730934';
 const KIOSK = 'Q9730935';
 const PILLAR = 'Q9730936';
@@ -39,6 +41,9 @@ const TEMPLE_GONE: RecordPeriods = { stood: [until(on(142), null, 'destroyed')] 
 const TEMPLE_RUIN: RecordPeriods = { stood: [open(on(142))] };
 const SERAPEUM_STANDS: RecordPeriods = { stood: [open(on(-287))], used: [until(null, on(391, { property: 'P576' }))] };
 const SERAPEUM_ENDED = [until(on(-287), on(391, { property: 'P576' }), 'destroyed')];
+const ODEON_HELD: RecordPeriods = {
+  stood: [until(on(161), on(267, { property: 'P793' }), 'destroyed'), open(on(1953, { property: 'P793' }))],
+};
 
 interface Source { id: number; kindId: number; wasGated: boolean }
 const SOURCE_NAMES = {
@@ -150,7 +155,7 @@ async function answer(source: Source, qid: string, placeId: number, said: 'yes' 
 async function clear(): Promise<void> {
   await pool.query(
     'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($1))',
-    [[TEMPLE, SERAPEUM, RODIN, KIOSK, PILLAR]],
+    [[TEMPLE, SERAPEUM, ODEON, RODIN, KIOSK, PILLAR]],
   );
   await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = ANY($1)', [logs]);
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1)', [logs]);
@@ -749,5 +754,43 @@ describe('a kind that reads no dates of a place follows the others, whichever ru
       goneIn: { [archaeology.kindId]: true, [monument.kindId]: true },
     });
     expect(results[1]).toEqual(results[0]);
+  });
+});
+
+describe('a gap of over a century the place holds unasked is asked once (#3093)', () => {
+  it('asks the Odeon\'s 1686 years on its next run once readers see it, once, and not again after a no', async () => {
+    const { archaeology } = sources;
+    const placeId = await run(archaeology, ODEON, { place: ODEON_HELD });
+    expect(await questions(archaeology, ODEON)).toEqual([]);
+    await publish(placeId);
+
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    const [asked, ...more] = await questions(archaeology, ODEON);
+    expect(more).toEqual([]);
+    expect(asked).toMatchObject({ of_membership: false, says: 'stood', refused: false });
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    expect(await questions(archaeology, ODEON)).toEqual([asked]);
+
+    await answer(archaeology, ODEON, placeId, 'no');
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    expect(await questions(archaeology, ODEON)).toMatchObject([{ asked_at: asked.asked_at, refused: true }]);
+    expect((await standing(placeId)).place).toEqual([
+      { from_year: 161, ended: true, until_year: 267, curator: false }, { from_year: 1953, ended: false, until_year: null, curator: false },
+    ]);
+  });
+
+  it('asks the Odeon\'s 1686 years once where two kinds read them, and not again after a yes', async () => {
+    const { archaeology, monument } = sources;
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    const placeId = await run(monument, ODEON, { place: ODEON_HELD });
+    await publish(placeId);
+
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    expect((await questions(archaeology, ODEON)).map((q) => [q.of_membership, q.says])).toEqual([[false, 'stood']]);
+    await answer(archaeology, ODEON, placeId, 'yes');
+    await run(archaeology, ODEON, { place: ODEON_HELD });
+    await run(monument, ODEON, { place: ODEON_HELD });
+    expect(await questions(archaeology, ODEON)).toEqual([]);
+    expect(await questions(monument, ODEON)).toEqual([]);
   });
 });
