@@ -52,6 +52,9 @@ function wholesNamedSql(item: string): string {
  * The other World Heritage sites the item `item`, offered for the record
  * `rec`, says it is part of, as a jsonb array of `{ item, name }`: the whole's
  * Wikidata item and the site's name, by name; empty where it names none.
+ * A site is found by containment (`@>`), which the GIN index on
+ * `source_records.wikidata_items` answers; `= ANY(...)` would read every
+ * World Heritage site once per candidate (#2728).
  */
 export function candidateOtherSitesSql(item: string, rec: string): string {
   return `COALESCE((SELECT jsonb_agg(jsonb_build_object('item', other.parent, 'name', other.name) ORDER BY other.name, other.parent)
@@ -59,7 +62,7 @@ export function candidateOtherSitesSql(item: string, rec: string): string {
               FROM ${wholesNamedSql(item)} named
               JOIN ${MEMBERSHIPS} site_rec
                 ON site_rec.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND ${kindRecordSql('site_rec')}
-               AND named.parent = ANY(site_rec.wikidata_items)
+               AND site_rec.wikidata_items @> ARRAY[named.parent::text]
               JOIN experiences site ON site.id = site_rec.experience_id AND site.merged_into_id IS NULL
              WHERE site.id <> ${rec}.whole_id
                AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own
