@@ -371,12 +371,15 @@ no `Cache-Control` (its `ETag` hashes the cached bytes, stale ones included), so
 restarted. Through the endpoint the read is a React Query key that `invalidateExperiences`
 clears, and a verdict was measured showing up in the very next request.
 
-**Two tiers and one build.** Below the marker band a pin is a coordinate — 37 kB brotli for
-every kind at once — and at and above it a pin carries its place (`placeId`), its name,
-its kind and its type. Either tier answers **one row per place** (`onePerPlace`): a place its
+**Two tiers and one build.** Below the marker band the read is the heat's, and it answers
+density rather than places: one point per cell of a tenth of a degree that holds a place, at
+the mean of its places and weighted by how many there are (`overviewCells`, #3100) — 10 249
+cells for 21 081 places and 53.6 kB brotli for every kind at once on the development
+catalogue of 2026-12-17. At and above the band a pin carries its place (`placeId`), its name,
+its kind and its type. Each place is counted once: among the markers a place its
 own arm and its whole's both read — Seville Cathedral, a place of worship and a part of
-its site — is one pin opening the place itself, with the kinds of both rows, and the
-heat counts its spot once. A place holding two points is one pin too, the Monastery of Saint
+its site — is one pin opening the place itself, with the kinds of both rows (`onePerPlace`),
+and in the overview it is one place in its cell's weight. A place holding two points is one pin too, the Monastery of Saint
 John of Rila among them, since a place holds one pin whatever number of points its sources gave. `worldPointsView.ts` decides which tier and how much world: the
 overview is always the whole world, so panning there is one cache entry and no request, while
 the marker tier is boxed to the viewport snapped outward to a quarter of its span, which is
@@ -403,10 +406,10 @@ the colour ramp reads it, and the two layers look at different amounts of world:
 map is zoomed to that region, and this one holds the whole catalogue on one screen. At the
 region layer's overview value Europe came out a single flat amber mass from Ireland to the
 Caucasus — the saturation the note beside that property warns of, arrived at from the other
-direction. The world layer's overview is driven about twenty times softer, which is the
-factor the density is over by (about a hundred points fall inside one 16 px kernel over Italy
-at zoom 1, and the ramp clamps above one), and climbs back to meet the region layer's value
-where the markers fade in.
+direction. The world layer's overview is driven softer by the factor the density is over by,
+and climbs back to meet the region layer's value where the markers fade in. That factor grows
+with the catalogue: twenty at 8 842 places in September 2026, and fifty at 21 081 in December,
+when the same values drew western Europe as one mass again (#3100).
 
 **An answer is drawn through the layers its own shape supports**, not through the
 ones the current question would ask for, and that is the component's central
@@ -419,11 +422,12 @@ keeps drawing, through whatever can read it:
 
 | the answer in hand | heat | pins |
 |---|---|---|
-| overview | yes | no — its features carry no identity |
+| overview | yes, each point weighed by its cell's places | no — its features carry no identity |
 | markers | yes | yes |
-| capped | replaced by the capped pins | as above |
+| capped markers | replaced by the capped pins | as above |
 
-The heat takes either tier because density needs only coordinates; a pin takes
+The heat takes either tier because density needs only coordinates and a weight
+(`heatmap-weight` reads `w`, and a pin, which has none, weighs one); a pin takes
 only the markers tier because a pin is a claim about a named place. A boxed
 markers answer feeding the heat inside the band draws density for the viewport
 and its margin, which is all that is on screen.
@@ -434,20 +438,28 @@ box. Nothing in the client could do otherwise — an answer echoes the tier it w
 built for, never the kind it was asked for — and the pins it draws
 are true places either way.
 
-**What a capped read draws, and why it is not the heat.** The endpoint bounds one
-read at 20 000 rows — `bbox` is optional on both tiers, so without a cap the work
-per request grows with the catalogue — and says `truncated: true` when it hits
-it. The layer then drops the heat and draws the places as pins instead, at every
-zoom. The asymmetry is the whole of it: a pin is a true statement about somewhere
-a traveller can go whether or not others were left out, while a density built
-from a subset shows the catalogue as thinner exactly where it is thickest, which
-is the one reading this layer exists to give. The pins need a layer of their own
-(`worldCappedMarkerLayer`) rather than the ordinary marker layer, because that
-one starts at `MARKER_FADE_START` and the tier that reaches the cap first is the
-overview — the unboxed whole-world read, served entirely below the band — so
-inheriting the band's zoom range would leave the map blank with nothing saying
-why. Unreachable on the catalogue as it stands (20 000 against 8 842 places on 2026-09-22): this is what
-the map does on the day the tier design is outgrown.
+**What a capped read draws, and why it is not the heat.** The endpoint bounds a
+marker read at 20 000 pins — `bbox` is optional on both tiers, so without a cap
+the work per request grows with the catalogue — and says `truncated: true` when it
+hits it. The layer then drops the heat and draws the places as pins instead, at
+every zoom. The asymmetry is the whole of it: a pin is a true statement about
+somewhere a traveller can go whether or not others were left out, while a density
+built from a subset shows the catalogue as thinner exactly where it is thickest,
+which is the one reading this layer exists to give. The pins need a layer of their
+own (`worldCappedMarkerLayer`) rather than the ordinary marker layer, because that
+one starts at `MARKER_FADE_START` and a boxed marker read can still be drawn just
+below the band while the next answer is on its way.
+
+**The overview's answer has no size cap to reach, because it answers cells** (#3100).
+A read of one point per place would pass the marker cap as the catalogue grows, and
+its points carry no identity, so they can only be drawn as heat. The size of its answer follows the number of
+cells that hold a place, not the number of places, and where the cells of a tenth
+of a degree would pass 20 000 it takes the next coarser grid (a quarter, a half,
+one degree), so it stays a picture of the whole world. A tenth of a degree is 1.6
+screen pixels at zoom 4.5, where the heat hands over to the pins, against the
+heat's 16 px kernel, and a place alone in its cell keeps its own coordinate. Its
+work stays bounded too: past 250 000 pins read it says `truncated`, and the map
+still draws it as heat, which is its only drawing.
 
 **No fold: a serial site is its places, merged only by the heat.** The Rock Art of the
 Mediterranean Basin is one site and 758 rock shelters, and they saturate eastern Spain from
@@ -476,13 +488,11 @@ without selecting a region or naming one in the tooltip. It asks the map rather 
 them as interactive would name layers the style does not always hold.
 
 **It stands aside only for a pin that can answer**, and the two sides ask the same question:
-a feature with no `experienceId` does not claim the gesture. That matters because the overview
-tier carries no properties at all — a point below the band is a coordinate and nothing else,
-which is what makes the first screen 37 kB rather than 267 — so the pins a *capped* read draws
-there have no identity, are drawn in the unknown colour, and let the click through to the region
-as the heat they stand in for does. Without that agreement the click was claimed by the handler
-that suppresses the region and answered by neither: a dead click, which is the one thing this
-layer promises never to have.
+a feature with no `experienceId` does not claim the gesture. An overview point is a cell's
+coordinate and weight and nothing else, so the heat drawn from it lets the click through to
+the region. Without that agreement a click was claimed by the handler that suppresses the
+region and answered by neither: a dead click, which is the one thing this layer promises
+never to have.
 
 **The layer is drawn in a custom world view with no region selected, and nowhere else.** The
 default world view owns no regions — its map is the administrative tree — so every pin on it

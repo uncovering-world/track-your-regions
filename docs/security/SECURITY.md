@@ -56,8 +56,9 @@ The standard and its edition are named in the file's header comment or its `meta
     `optionalAuth`, because like `/search` and `/:id/finds` it names only what any reader may
     open and answers the same to everyone, so there is no caller-shaped body to keep out of a
     cache. What bounds it is `publicReadLimiter` — a per-IP ceiling a deployment sets,
-    `RATE_LIMIT_PUBLIC_READ_MAX`, defaulting to 60/min rather than fixed at it — a 20 000-row cap on the
-    read itself — `bbox` is optional on both tiers, and a limiter bounds how often a stranger
+    `RATE_LIMIT_PUBLIC_READ_MAX`, defaulting to 60/min rather than fixed at it — a cap on the read
+    itself, 20 000 pins for the markers and for the overview 250 000 pins read once a grid, at most
+    four grids a request — `bbox` is optional on both tiers, and a limiter bounds how often a stranger
     asks rather than what each ask costs — and the four reader-facing predicates every other
     reader-facing read composes (`db/membership.ts`,
     `db/readerPredicates.ts`), each negative-tested against live rows.
