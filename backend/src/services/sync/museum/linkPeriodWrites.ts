@@ -36,7 +36,8 @@ import { CURATOR_SOURCE_ID } from '../../../db/membership.js';
 import {
   heldLinkPeriodsOf, hereBy, writeLinkPeriods, writeLinkView, type HeldLinkPeriods, type LinkPeriod,
 } from '../../../db/linkPeriodsWriter.js';
-import { fills, sameList } from '../lifetimeWrites.js';
+import { fills } from '../lifetimeWrites.js';
+import { sameList } from '../standingByRole.js';
 import type { FieldChange } from '../changeSet.js';
 import type { FieldEvidence } from '../fieldEvidence.js';
 import type { ContentItemChange } from '../types.js';

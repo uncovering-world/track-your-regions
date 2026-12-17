@@ -30,15 +30,24 @@ const ARRIVAL: LifetimeGate = { sourceId: 8, gated: true, held: false };
 
 const client = { query: vi.fn(), release: vi.fn() };
 const asClient = client as unknown as PoolClient;
-/** What the place holds, as `heldPeriodsOf` reads it off `place_periods`. */
-const holding = (held: Partial<Record<'stood', HeldPeriods>>) => client.query.mockImplementation(async (sql: string) => ({
-  rows: /FROM place_periods/.test(sql) && held.stood
-    ? held.stood.periods.map((period, index) => ({
+/** A date as `place_periods` holds it. */
+const dateRow = (end: 'from' | 'until', date: SourcedPeriod['from']) => ({
+  [`${end}_year`]: date?.year ?? null, [`${end}_month`]: date?.month ?? null, [`${end}_day`]: date?.day ?? null,
+  [`${end}_span`]: date?.span ?? null, [`${end}_circa`]: date?.circa ?? false, [`${end}_property`]: date?.property ?? null,
+  [`${end}_statement`]: date?.statement ?? null,
+});
+/** What the place holds, as `heldPeriodsOf` reads it off `place_periods`, and the kinds of its other memberships, each reading dates of it. */
+const holding = (held: Partial<Record<'stood', HeldPeriods>>, kinds: number[] = []) => client.query.mockImplementation(async (sql: string) => {
+  if (/FROM source_records/.test(sql)) return { rows: kinds.map((kind_id) => ({ kind_id, dated: true })) };
+  if (/FROM experience_sources/.test(sql)) return { rows: [{ kind_id: 8 }] };
+  if (!/FROM place_periods/.test(sql) || /kind_id IS NOT NULL/.test(sql) || !held.stood) return { rows: [] };
+  return {
+    rows: held.stood.periods.map((period, index) => ({
       says: 'stood', ordinal: index + 1, ended: period.ended, ending: period.ending, what: null, source_id: held.stood?.sourceId,
-      decided_by: held.stood?.decidedBy, proposal_id: null, from_year: period.from?.year ?? null, until_year: period.until?.year ?? null,
-    }))
-    : [],
-}));
+      decided_by: held.stood?.decidedBy, proposal_id: null, ...dateRow('from', period.from), ...dateRow('until', period.until),
+    })),
+  };
+});
 const logged = () => client.query.mock.calls.filter((call) => /INSERT INTO experience_curation_log/.test(String(call[0])));
 
 beforeEach(() => {
@@ -57,10 +66,18 @@ describe('whether an arrival enters gone (#2682)', () => {
   it('asks a place it joins whether it takes the end, under the lock', async () => {
     holding({});
     expect(await entersGone(asClient, { id: 501 }, ARRIVAL, GONE)).toEqual({ property: 'P576', year: 2007 });
-    // Another source's periods keep the place standing: it waits, as any arrival does.
+    // A curator's periods keep the place standing: it waits, as any arrival does.
     const standing: SourcedPeriod[] = [{ ...BRIDGE[0], ended: false, until: null, ending: null }];
-    holding({ stood: { periods: standing, sourceId: 1, decidedBy: null } });
+    holding({ stood: { periods: standing, sourceId: 11, decidedBy: 7 } });
     expect(await entersGone(asClient, { id: 501 }, ARRIVAL, GONE)).toBeNull();
+  });
+
+  it('enters its own kind gone where another kind offers the place standing, which still stands (#3093)', async () => {
+    const standing: SourcedPeriod[] = [{ ...BRIDGE[0], ended: false, until: null, ending: null }];
+    holding({ stood: { periods: standing, sourceId: 1, decidedBy: null } }, [1]);
+    expect(await entersGone(asClient, { id: 501 }, ARRIVAL, GONE)).toEqual({ property: 'P576', year: 2007 });
+    // Seen there, the end is asked of the arrival's membership, and it waits.
+    expect(await entersGone(asClient, { id: 501 }, { ...ARRIVAL, held: true }, GONE)).toBeNull();
   });
 });
 

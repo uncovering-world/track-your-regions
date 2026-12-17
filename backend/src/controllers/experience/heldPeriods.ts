@@ -11,7 +11,11 @@
  *
  * Two answers. Yes writes the source's list onto the place, as the source's
  * and decided by the curator, or, where the curator gives another day or says
- * otherwise how it ended, as the curator's own. No keeps what the place holds
+ * otherwise how it ended, as the curator's own. A standing is written as its
+ * kind's (`writeStandingInKind`, #3093): on a place other kinds offer too, the
+ * place's own list is the union of every kind's standing again, so the
+ * Serapeum's end said yes to in Places of worship leaves it standing in
+ * Archaeology, and it is gone once every kind's end is. No keeps what the place holds
  * and refuses the view, which the run asks again only once it reports another.
  *
  * A place's past positions are asked the same way (#2893): the Arch of
@@ -31,8 +35,7 @@ import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  pastPositionsOf, recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, strandedPosition,
-  strandedPositionWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
+  recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, PLACE_END_FIRST, strandedPositionWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -42,6 +45,7 @@ import {
 } from '@tyr/shared/curationLog';
 import { latestDayOnEarth, periodsFault, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
+import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -186,12 +190,18 @@ async function writeYes(
   if (periodsFault(list.says, written.periods, today)) {
     return "That day does not fit the place's other dates. Choose another day";
   }
-  if (list.says === PLACE_STOOD && !list.ofMembership) {
-    const stranded = strandedPosition((await pastPositionsOf(client, lock.id)).map((one) => one.period), written.periods, today);
-    if (stranded) return strandedPositionWords(stranded);
+  if (list.says !== PLACE_STOOD) {
+    await writePlacePeriods(client, lock, list.says, written.periods, by, list.ofMembership ? record.kind_id : null);
+    return null;
   }
-  await writePlacePeriods(client, lock, list.says, written.periods, by, list.ofMembership ? record.kind_id : null);
-  return null;
+  // The record's kind stands as answered, and the place by every kind's standing (#3093).
+  const fault = await writeStandingInKind(client, lock, {
+    kindId: record.kind_id, of: list.ofMembership ? 'membership' : 'place', standing: written.periods, by,
+    placeBy: { sourceId: record.source_id, decidedBy: null },
+  });
+  if (!fault) return null;
+  if ('placeEnded' in fault) return PLACE_END_FIRST;
+  return 'stranded' in fault ? strandedPositionWords(fault.stranded) : "That day does not fit the place's other dates. Choose another day";
 }
 
 /** The answer under the place's lock, in one transaction. */

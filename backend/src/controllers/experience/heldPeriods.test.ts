@@ -79,6 +79,8 @@ function makeClient(open: boolean) {
         queries.push({ sql, params: params ?? [] });
         if (sql.includes(OBJECT_LOCK)) return { rows: [{ id: 5 }] };
         if (sql.includes('SELECT m.kind_id, m.source_id')) return { rows: open ? [{ kind_id: 2, source_id: 2 }] : [] };
+        // The place's memberships, which kind 2 alone offers it in (#3093).
+        if (sql.includes('AS dated')) return { rows: open ? [{ kind_id: 2, dated: true }] : [] };
         if (sql.includes('FROM record_periods') && sql.trim().startsWith('SELECT')) return { rows: [FRICK_ROW] };
         if (sql.startsWith('SELECT gone FROM experiences')) return { rows: [{ gone: false }] };
         return { rows: [] };

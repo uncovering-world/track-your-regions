@@ -7,6 +7,7 @@
  * question of the caller's scope.
  */
 
+import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, membershipToAnswerSql, placeHoldsKindSql } from '../../db/membership.js';
 import { answeringPlaceOfSql } from '../../db/placeWholes.js';
@@ -42,12 +43,17 @@ import { CURATOR_PLACE_SCOPE_EXISTS, CURATOR_SCOPED_REGIONS_CTE, CURATOR_UNRESTR
  * region of the experience their scope covers — every candidate is a region
  * they genuinely cover, so a fixed choice among them is truthful and keeps the
  * row reproducible.
+ *
+ * `db` is the client a caller already holds, where it holds one: asking the
+ * pool for a second while holding the first waits on itself once every client
+ * is held.
  */
 export async function resolveExperienceScope(
   userId: number,
   userRole: UserRole,
   experienceId: number,
   sourceId: number | 'place',
+  db: Pick<PoolClient, 'query'> = pool,
 ): Promise<{ permitted: boolean; logRegionId: number | null }> {
   if (userRole === 'admin') return { permitted: true, logRegionId: null };
 
@@ -56,7 +62,7 @@ export async function resolveExperienceScope(
   const [unrestricted, params] = sourceId === 'place'
     ? [CURATOR_PLACE_SCOPE_EXISTS, [userId, experienceId]]
     : [CURATOR_UNRESTRICTED_SCOPE_EXISTS, [userId, experienceId, sourceId]];
-  const result = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+  const result = await db.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT
       ${unrestricted} AS unrestricted,
       (

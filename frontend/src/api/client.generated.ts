@@ -12658,6 +12658,26 @@ export interface HeritageCorrected {
 }
 
 /**
+ * One kind's standing of its own (#3093), a source's that differs from the place's or a curator's word on that kind: the Serapeum, no longer there in Places of worship.
+ */
+export interface KindStanding {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  kindName: string;
+  /** Whether the place is gone in this kind: no longer there as what the kind offers it as. */
+  gone: boolean;
+  /** The kind's own standing periods, in time order. */
+  periods: Period[];
+  /** Whether a curator set them, or decided the source's view. */
+  byCurator: boolean;
+  /** Whether the requester may answer this kind's standing: its source is in their curator scope. */
+  canAnswer: boolean;
+}
+
+/**
  * A place's standing as the curate dialog shows it (#2649).
  */
 export interface PlaceStanding {
@@ -12665,6 +12685,8 @@ export interface PlaceStanding {
   gone: boolean;
   /** Its standing periods for every kind, in time order. */
   periods: Period[];
+  /** Each kind that holds a standing of its own, with its periods, a curator's that says what the place says included. */
+  kinds: KindStanding[];
   /**
      * The source whose view they are; null where none is held.
      * @nullable
@@ -12701,7 +12723,7 @@ export type PlaceStandingBodyUntil = {
 } | null;
 
 /**
- * With gone: how it ended; null or absent where it is not known.
+ * With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not.
  */
 export type PlaceStandingBodyEnding = typeof PlaceStandingBodyEnding[keyof typeof PlaceStandingBodyEnding] | null;
 
@@ -12711,6 +12733,7 @@ export const PlaceStandingBodyEnding = {
   demolished: 'demolished',
   removed: 'removed',
   collapsed: 'collapsed',
+  closed: 'closed',
 } as const;
 
 /**
@@ -12737,7 +12760,7 @@ export interface PlaceStandingBody {
   answer: PlaceStandingBodyAnswer;
   /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
   until?: PlaceStandingBodyUntil;
-  /** With gone: how it ended; null or absent where it is not known. */
+  /** With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not. */
   ending?: PlaceStandingBodyEnding;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands. */
   reasonCode: PlaceStandingBodyReasonCode;
@@ -12749,6 +12772,8 @@ export interface PlaceStandingBody {
      * @exclusiveMinimum 0
      */
   regionId?: number;
+  /** The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own. */
+  kindId?: number | null;
   expected: PlaceStandingBodyExpected;
 }
 

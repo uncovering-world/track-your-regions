@@ -96,9 +96,9 @@ import { shortMovePassesSql } from '../../db/shortMove.js';
 import {
   holdPairingShared, lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience,
 } from '../../db/experienceWriter.js';
-import { heldPeriodsOf } from '../../db/placePeriodsWriter.js';
 import {
-  decideLifetime, newPlaceGate, storedPlaceGate, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeView,
+  decideLifetime, newPlaceGate, placeStandingsOf, storedPlaceGate, withLifetimeChanges, writeLifetime,
+  type LifetimeDecision, type LifetimeGate, type LifetimeView,
 } from './lifetimeWrites.js';
 import { entersGone, logEnteredGone } from './goneArrival.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
@@ -715,10 +715,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
         pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
         params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
       ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] }),
-      lifetime && decideLifetime(
-        await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row), undefined,
-        lifetime.membership ? await membershipStandingOf(row.id, params.sourceId) : undefined,
-      ),
+      lifetime && await previewLifetime(row.id as number, lifetime, storedPlaceGate(params.sourceId, row)),
     )), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
       ? (row.name as string)
@@ -749,10 +746,11 @@ async function sourceIsGated(sourceId: number): Promise<boolean> {
   return result.rows[0]?.requires_curation ?? false;
 }
 
-/** What the place's membership in the source's kind holds of its own standing, for a preview of the gate. */
-async function membershipStandingOf(placeId: number, sourceId: number) {
-  const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [sourceId])).rows[0]?.kind_id;
-  return kind ? (await heldPeriodsOf(pool, placeId, kind)).stood : undefined;
+/** The gate over a stored place as the run would decide it, weighed by its memberships' standings (#3093). */
+async function previewLifetime(placeId: number, lifetime: LifetimeView, gate: LifetimeGate): Promise<LifetimeDecision> {
+  const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [gate.sourceId])).rows[0]?.kind_id ?? null;
+  const { stored, storedMembership, roles } = await placeStandingsOf(pool, placeId, kind);
+  return decideLifetime(stored, lifetime, gate, undefined, storedMembership, roles);
 }
 
 /** The change set with what the run wrote of the place's periods, where it read any. */
