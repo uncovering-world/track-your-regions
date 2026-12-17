@@ -11722,7 +11722,7 @@ export interface ViewSuggestions {
 }
 
 /**
- * `same`: the item is the component; `other`: another place.
+ * `same`: the item is the component; `part_of`: a part inside it; `contains`: a wider place that holds it; `other`: another place; `unsure`: the facts do not decide it.
  */
 export type ComponentItemSuggestionsSuggestionsItemJudgement = typeof ComponentItemSuggestionsSuggestionsItemJudgement[keyof typeof ComponentItemSuggestionsSuggestionsItemJudgement];
 
@@ -11741,7 +11741,7 @@ export type ComponentItemSuggestionsSuggestionsItem = {
   recordId: number;
   /** The candidate judged, a Wikidata item id. */
   item: string;
-  /** `same`: the item is the component; `other`: another place. */
+  /** `same`: the item is the component; `part_of`: a part inside it; `contains`: a wider place that holds it; `other`: another place; `unsure`: the facts do not decide it. */
   judgement: ComponentItemSuggestionsSuggestionsItemJudgement;
   /** Its confidence, 0 to 1. */
   confidence: number;

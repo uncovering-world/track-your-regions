@@ -215,3 +215,71 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
     expect(items.suggestions).toEqual([{ recordId, item: ITEM, judgement: 'other', confidence: 0.7 }]);
   });
 });
+
+describe('the five answers of the component-items question (#1944)', () => {
+  it('lets the Where card ask its own question where the component-items reading is a wider place', async () => {
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'contains', confidence: 0.7 } }));
+    const items = await askItems();
+    expect(items.suggestions).toEqual([{ recordId, item: ITEM, judgement: 'contains', confidence: 0.7 }]);
+
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'other', confidence: 0.6 } }));
+    const where = await askHints();
+
+    expect(mockedAsk).toHaveBeenCalledTimes(2);
+    expect(where.suggestions).toEqual([{ recordId, source: 'candidate', ref: ITEM, judgement: 'other', confidence: 0.6 }]);
+  });
+
+  it("compares a placement with the Where card's own reading shown beside a wider-place reading", async () => {
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'contains', confidence: 0.7 } }));
+    await askItems();
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.6 } }));
+    await askHints();
+    const before = await usageOf('pointHints');
+
+    // The curator moves the component to the candidate, as the Where card's own reading said.
+    await pool.query(
+      `UPDATE experiences SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326), curated_fields = '{location}' WHERE id = $1`,
+      [partId, ITEM_AT.lon, ITEM_AT.lat],
+    );
+
+    const after = await usageOf('pointHints');
+    expect({ compared: after.compared - before.compared, agreed: after.agreed - before.agreed }).toEqual({ compared: 1, agreed: 1 });
+  });
+
+  it("leaves out a placement once the component-items card read the pair as the same place, whatever it read later", async () => {
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'same', confidence: 0.8 } }));
+    await askItems();
+    // A later reading of the pair as a wider place: which reading stood beside the placement is not recorded.
+    await pool.query("UPDATE experience_component_item_suggestions SET asked_at = asked_at - interval '1 day' WHERE record_id = $1", [recordId]);
+    await pool.query(
+      `INSERT INTO experience_component_item_suggestions (record_id, wikidata_item, judgement, confidence, probabilities, model, asked)
+       SELECT record_id, wikidata_item, 'contains', 0.7, probabilities, model, asked FROM experience_component_item_suggestions WHERE record_id = $1`,
+      [recordId],
+    );
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.6 } }));
+    await askHints();
+    const before = await usageOf('pointHints');
+
+    await pool.query(
+      `UPDATE experiences SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326), curated_fields = '{location}' WHERE id = $1`,
+      [partId, ITEM_AT.lon, ITEM_AT.lat],
+    );
+
+    expect((await usageOf('pointHints')).compared).toBe(before.compared);
+  });
+
+  it('counts a refusal of a part inside the component as agreed, and leaves out a reading the facts do not decide', async () => {
+    const before = await usageOf('componentItems');
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'part_of', confidence: 0.6 } }));
+    await askItems();
+    await answerComponentItemsUnderLock(SITE, curatorId, null, [{ recordId, item: ITEM, answer: 'refused' }], new Map());
+    const afterPart = await usageOf('componentItems');
+    expect({ compared: afterPart.compared - before.compared, agreed: afterPart.agreed - before.agreed })
+      .toEqual({ compared: 1, agreed: 1 });
+
+    await pool.query('UPDATE experience_component_item_suggestions SET judgement = \'unsure\' WHERE record_id = $1', [recordId]);
+    const afterUnsure = await usageOf('componentItems');
+    expect({ compared: afterUnsure.compared - before.compared, agreed: afterUnsure.agreed - before.agreed })
+      .toEqual({ compared: 0, agreed: 0 });
+  });
+});

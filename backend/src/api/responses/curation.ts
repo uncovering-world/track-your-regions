@@ -707,7 +707,7 @@ export const ComponentItemSuggestions = z.strictObject({
     recordId: z.number().int().describe("The component's record the candidate is proposed for."),
     item: z.string().describe('The candidate judged, a Wikidata item id.'),
     judgement: z.enum(CHECK_VALUES.experience_component_item_suggestions.judgement)
-      .describe('`same`: the item is the component; `other`: another place.'),
+      .describe('`same`: the item is the component; `part_of`: a part inside it; `contains`: a wider place that holds it; `other`: another place; `unsure`: the facts do not decide it.'),
     confidence: z.number().describe('Its confidence, 0 to 1.'),
   })),
 }).describe("Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; never applied.");

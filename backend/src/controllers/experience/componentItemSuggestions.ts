@@ -21,7 +21,10 @@ import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 
-/** What Jev can say of a candidate: the item is the component, or another place. */
+/**
+ * What Jev can say of a candidate: the item is the component, another place, a part inside it,
+ * a wider place that holds it, or the facts it was sent do not decide it (#1944).
+ */
 export type Judgement = CheckValue<'experience_component_item_suggestions', 'judgement'>;
 
 /**
@@ -29,7 +32,7 @@ export type Judgement = CheckValue<'experience_component_item_suggestions', 'jud
  * A change of its words, its options or what it is told is a new question, so
  * it moves with them, and no answer to the old wording stands for the new one.
  */
-export const COMPONENT_ITEM_QUESTION_VERSION = 3;
+export const COMPONENT_ITEM_QUESTION_VERSION = 4;
 
 /**
  * Everything the question about the proposal row `p` is built from: what a

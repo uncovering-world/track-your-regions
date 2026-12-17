@@ -24790,9 +24790,12 @@
                   "type": "string",
                   "enum": [
                     "same",
-                    "other"
+                    "other",
+                    "part_of",
+                    "contains",
+                    "unsure"
                   ],
-                  "description": "`same`: the item is the component; `other`: another place."
+                  "description": "`same`: the item is the component; `part_of`: a part inside it; `contains`: a wider place that holds it; `other`: another place; `unsure`: the facts do not decide it."
                 },
                 "confidence": {
                   "type": "number",
