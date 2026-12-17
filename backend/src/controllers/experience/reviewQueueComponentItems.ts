@@ -54,6 +54,7 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
            'registerDisagrees', p.register_disagrees,
            'holds', ${candidateHoldsSql('p.wikidata_item', 'rec')},
            'otherSites', ${candidateOtherSitesSql('p.wikidata_item', 'rec')},
+           'referenceCarriers', COALESCE(p.reference_carriers, '[]'::jsonb),
            'proposedAt', p.proposed_at)
          ORDER BY rec.listing_ordinal NULLS LAST, rec.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
        FROM ${recordsAnsweredUnderSql('e.id', 'rec')}

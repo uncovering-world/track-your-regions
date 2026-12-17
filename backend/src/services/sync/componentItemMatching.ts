@@ -34,7 +34,7 @@
  *   Gresia" for "Gresia - La Biserică".
  */
 
-import type { ItemEvidence } from './componentItemEvidence.js';
+import type { ItemEvidence, ReferenceCarrier } from './componentItemEvidence.js';
 
 export type MatchBasis = 'part_of' | 'near' | 'numbered' | 'toponym';
 
@@ -103,6 +103,8 @@ export interface ComponentMatch {
   registerDisagrees?: boolean;
   /** What the item states of itself, once read (#1944): kept on the proposal for Jev's question. */
   evidence?: ItemEvidence;
+  /** The other items that carry the component's own reference, once read (#1944): the card warns about them. */
+  referenceCarriers?: ReferenceCarrier[];
 }
 
 /** Within this, a component and an item of the same name are one place by every measure the catalogue has. */

@@ -275,6 +275,8 @@ export async function answerComponentItemsUnderLock(
  *   it may name more than the component;
  * - whose item Wikidata places in another World Heritage site
  *   (`candidateOtherSitesSql`, #1944): the evidence contradicts itself;
+ * - whose component's own reference Wikidata gives another item too
+ *   (`reference_carriers`, #1944): another item claims the component;
  * - that competes with another the accept would take, for its component or for
  *   its item (#1944): a component is one item and an item one component, so
  *   which of the two is the curator's call. Taking both would be refused
@@ -286,7 +288,8 @@ export async function openCandidates(experienceId: number, only: 'exact' | 'all'
        SELECT p.id, p.record_id, p.wikidata_item,
               p.exact AND p.taken_back_at IS NULL
                 AND ${candidateHoldsSql('p.wikidata_item', 'rec')} = '[]'::jsonb
-                AND ${candidateOtherSitesSql('p.wikidata_item', 'rec')} = '[]'::jsonb AS batchable
+                AND ${candidateOtherSitesSql('p.wikidata_item', 'rec')} = '[]'::jsonb
+                AND COALESCE(p.reference_carriers, '[]'::jsonb) = '[]'::jsonb AS batchable
          FROM ${recordsAnsweredUnderSql('$1::int', 'rec')}
          JOIN experiences pl ON pl.id = rec.experience_id
          JOIN experience_component_item_proposals p ON p.record_id = rec.id
