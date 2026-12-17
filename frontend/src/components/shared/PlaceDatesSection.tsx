@@ -6,6 +6,13 @@
  * day or word, or a standing place no longer stands. Each act asks its reason
  * from a pop-up list (#863) and is recorded by a button that says so (#2676), and the curator's dates are kept: a later run
  * that reads other dates asks first, on the review page.
+ *
+ * A kind that holds a standing of its own, a run's that differs from the
+ * place's or a curator's word on that kind, has its dates under the place's
+ * (#3093): the Serapeum of Alexandria, its ruins standing, is no longer there
+ * in Places of worship, and *It still stands* there opens that kind's dates
+ * again, the place's left as they are; *It no longer stands* there ends them
+ * again through the same form as the place's.
  */
 
 import { useState } from 'react';
@@ -15,7 +22,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GONE_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
 import { MEMBERSHIP_ENDING, PLACE_ENDINGS, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
-import { fetchExperienceStanding, setExperienceStanding } from '../../api/curation';
+import { fetchExperienceStanding, setExperienceStanding, type PlaceStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
@@ -31,15 +38,19 @@ export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
 type EndReason = (typeof PERIOD_CORRECTION_REASON_CODES)[number] | (typeof GONE_REASON_CODES)[number];
 
 export const PLACE_ENDING_CHOICES = PLACE_ENDINGS.filter((ending): ending is PlaceEndingChoice => ending !== MEMBERSHIP_ENDING);
+/** How a kind's standing may end: as a place's, or closed, as the Rodin Gallery closed as a museum in 2016. */
+const KIND_ENDING_CHOICES: readonly PlaceEnding[] = [MEMBERSHIP_ENDING, ...PLACE_ENDING_CHOICES];
 
-/** The "How it ended" pop-up list: the place's endings, and none known (''). */
-export function EndingChoice({ value, onChange }: { value: PlaceEndingChoice | ''; onChange: (ending: PlaceEndingChoice | '') => void }) {
+/** The "How it ended" pop-up list: the place's endings (`choices`, a kind's where it is a kind's end), and none known (''). */
+export function EndingChoice<E extends PlaceEnding = PlaceEndingChoice>({ value, onChange, choices }: {
+  value: E | ''; onChange: (ending: E | '') => void; choices?: readonly E[];
+}) {
   return (
     <TextField
       select size="small" label="How it ended" value={value} sx={{ maxWidth: 220 }}
-      onChange={(e) => onChange(e.target.value as PlaceEndingChoice | '')}
+      onChange={(e) => onChange(e.target.value as E | '')}
     >
-      {PLACE_ENDING_CHOICES.map((ending) => <MenuItem key={ending} value={ending}>{ENDING_WORDS[ending]}</MenuItem>)}
+      {(choices ?? (PLACE_ENDING_CHOICES as readonly PlaceEnding[] as readonly E[])).map((ending) => <MenuItem key={ending} value={ending}>{ENDING_WORDS[ending]}</MenuItem>)}
       <MenuItem value="">Not known</MenuItem>
     </TextField>
   );
@@ -54,6 +65,76 @@ interface Props {
   onAnswered: () => void;
 }
 
+/** A period list as the section's two-column lines, in a place's words or a kind's ("Opened", "Closed"). */
+function DateRows({ periods, of = 'place' }: { periods: PlaceStanding['periods']; of?: 'place' | 'kind' }) {
+  return (
+    <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0 }}>
+      {standingRows(periods, of).map((row) => (
+        <Box key={`${row.label}-${row.when}`} sx={{ display: 'contents' }}>
+          <Typography component="dt" variant="body2" color="text.secondary">{row.label}</Typography>
+          <Typography component="dd" variant="body2" sx={{ m: 0 }}>{row.when}</Typography>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+type KindRow = PlaceStanding['kinds'][number];
+
+/**
+ * Each kind that holds a standing of its own, with its dates in a kind's
+ * words: a kind the place is no longer there in is taken back here, and one
+ * it stands in is ended here (`onEnd`, the place's end form). A curator
+ * whose scope does not reach the kind's source reads its dates alone.
+ */
+function KindStandings({ data, busy, onStands, onEnd }: {
+  data: PlaceStanding; busy: boolean;
+  onStands: (kind: KindRow, reasonCode: (typeof STANDS_REASON_CODES)[number], note?: string) => void;
+  onEnd: (kind: KindRow) => void;
+}) {
+  return data.kinds.map((kind) => (
+    <Box key={kind.kindId} sx={{ mt: 1.5 }}>
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+        In {kind.kindName}{kind.gone ? ': no longer there' : ''}
+      </Typography>
+      <DateRows periods={kind.periods} of="kind" />
+      {kind.byCurator && <Typography variant="caption" color="text.secondary">Set by a curator</Typography>}
+      {kind.canAnswer && kind.gone && (
+        <Box sx={{ mt: 0.5 }}>
+          <ReasonedButton
+            label={`It still stands in ${kind.kindName}`} heading="Why?" reasons={STANDS_REASON_CODES} size="small"
+            disabled={busy} onRecord={(reasonCode, note) => onStands(kind, reasonCode, note)}
+          />
+        </Box>
+      )}
+      {kind.canAnswer && !kind.gone && (
+        <Box sx={{ mt: 0.5 }}>
+          <Button size="small" variant="outlined" disabled={busy} onClick={() => onEnd(kind)}>
+            It no longer stands in {kind.kindName}…
+          </Button>
+        </Box>
+      )}
+    </Box>
+  ));
+}
+
+/**
+ * What the end form is about: the place, its end offered from its source, or
+ * its standing in one kind (`endOf`), which stands as the form opens and is
+ * answered under that kind (`kindId`) with the kind's own `expected`.
+ */
+function endFormOf(data: PlaceStanding, endOf: KindRow | null, offer: PickedDay | null) {
+  if (endOf) {
+    return {
+      title: `It no longer stands in ${endOf.kindName}`, gone: endOf.gone, offer: null, endings: KIND_ENDING_CHOICES,
+      scope: { kindId: endOf.kindId, expected: { gone: endOf.gone } },
+    };
+  }
+  return {
+    title: data.gone ? 'Change the end' : 'It no longer stands', gone: data.gone, offer, endings: PLACE_ENDING_CHOICES, scope: {},
+  };
+}
+
 export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: Props) {
   const queryClient = useQueryClient();
   const standing = useQuery({
@@ -61,9 +142,11 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
     queryFn: () => fetchExperienceStanding(experienceId),
   });
   const [editing, setEditing] = useState(false);
+  // The kind whose end the form records; none for the place's own.
+  const [endOf, setEndOf] = useState<KindRow | null>(null);
   const [pick, setPick] = useState<DayPick>('other');
   const [typed, setTyped] = useState(NOTHING_TYPED);
-  const [ending, setEnding] = useState<PlaceEndingChoice | ''>('');
+  const [ending, setEnding] = useState<PlaceEnding | ''>('');
   const [why, setWhy] = useState<PickedReason<EndReason> | null>(null);
 
   const answer = useMutation({
@@ -81,11 +164,21 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
   const offer: PickedDay | null = data.gone && last?.until && last.until.span === null
     ? { year: last.until.year, month: last.until.month, day: last.until.day }
     : null;
-  const until = chosenDay(pick, offer, typed);
   const base = { ...(regionId ? { regionId } : {}), expected: { gone: data.gone } };
+  const form = endFormOf(data, endOf, offer);
+  const until = chosenDay(pick, form.offer, typed);
   const sourceHref = safeHref(data.item ? wikidataItemUrl(data.item) : null);
 
+  const openKindEnd = (kind: KindRow) => {
+    setEndOf(kind);
+    setPick('other');
+    setTyped(NOTHING_TYPED);
+    setEnding('');
+    setWhy(null);
+    setEditing(true);
+  };
   const openEnd = () => {
+    setEndOf(null);
     setPick(offer ? 'source' : 'other');
     setTyped(NOTHING_TYPED);
     setEnding(data.gone && last?.ending && last.ending !== MEMBERSHIP_ENDING ? last.ending as PlaceEndingChoice : '');
@@ -102,16 +195,7 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
       </Stack>
       {data.periods.length === 0
         ? <Typography variant="body2" color="text.secondary">No dates recorded.</Typography>
-        : (
-          <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0 }}>
-            {standingRows(data.periods).map((row) => (
-              <Box key={`${row.label}-${row.when}`} sx={{ display: 'contents' }}>
-                <Typography component="dt" variant="body2" color="text.secondary">{row.label}</Typography>
-                <Typography component="dd" variant="body2" sx={{ m: 0 }}>{row.when}</Typography>
-              </Box>
-            ))}
-          </Box>
-        )}
+        : <DateRows periods={data.periods} />}
       {data.source && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
           {sourceHref ? <Link href={sourceHref} target="_blank" rel="noopener noreferrer">From {data.source}: {name}</Link> : `From ${data.source}`}
@@ -121,6 +205,13 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
       {!data.source && data.byCurator && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>Set by a curator</Typography>
       )}
+      <KindStandings
+        data={data} busy={answer.isPending}
+        onStands={(kind, reasonCode, note) => answer.mutate({
+          ...base, kindId: kind.kindId, expected: { gone: kind.gone }, answer: 'stands', reasonCode, ...(note ? { note } : {}),
+        })}
+        onEnd={openKindEnd}
+      />
       {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
       <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {answer.isError && !editing && (
@@ -142,18 +233,18 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
       </Stack>
 
       <Dialog open={editing} onClose={() => setEditing(false)} maxWidth="xs" fullWidth>
-        <DialogTitle>{data.gone ? 'Change the end' : 'It no longer stands'}</DialogTitle>
+        <DialogTitle>{form.title}</DialogTitle>
         <DialogContent>
           <Typography variant="body2" sx={{ mb: 2 }}>{name}</Typography>
           <Stack spacing={2}>
             <DayChoice
-              label="Ended on" offer={offer} source={offer ? { href: sourceHref, name } : null}
+              label="Ended on" offer={form.offer} source={form.offer ? { href: sourceHref, name } : null}
               pick={pick} onPick={setPick} typed={typed} onType={setTyped} withEra
             />
-            <EndingChoice value={ending} onChange={setEnding} />
+            <EndingChoice value={ending} onChange={setEnding} choices={form.endings} />
             <ReasonPick
-              label={data.gone ? 'Why does it differ from the source?' : 'Why?'}
-              reasons={data.gone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES}
+              label={form.gone ? 'Why does it differ from the source?' : 'Why?'}
+              reasons={form.gone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES}
               value={why} onChange={setWhy} disabled={answer.isPending}
             />
             <Typography variant="caption" color="text.secondary">
@@ -167,7 +258,7 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
           <Button
             variant="contained" disabled={answer.isPending || until === undefined || !why}
             onClick={() => why && answer.mutate({
-              ...base, answer: 'gone', reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}),
+              ...base, ...form.scope, answer: 'gone', reasonCode: why.reasonCode, ...(why.note ? { note: why.note } : {}),
               until: until ?? null, ending: ending === '' ? null : ending,
             })}
           >
