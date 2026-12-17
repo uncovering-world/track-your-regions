@@ -292,7 +292,7 @@ export function ComponentItemsCard({ item, onDone }: {
   });
   const [searching, setSearching] = useState(false);
   const searchAgain = () => search.press({
-    send: () => findComponentItems(UNESCO_SOURCE_ID, item.id),
+    send: () => findComponentItems(UNESCO_SOURCE_ID, { experienceId: item.id }),
     onSaved: () => setSearching(true),
   });
 

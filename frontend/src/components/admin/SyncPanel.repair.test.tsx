@@ -220,6 +220,19 @@ describe('a search for component items', () => {
     expect(screen.queryByText(/Sync completed|Pictures repaired/)).toBeNull();
   });
 
+  it('searches one site by its World Heritage number, as an admin reads it off the List (#3117)', async () => {
+    answerFor(UNESCO.id, [{ running: false }]);
+    mockedFind.mockResolvedValue({ started: true, message: '' });
+
+    renderPanel();
+    await screen.findByText('Art Museums');
+    for (const more of screen.getAllByRole('button', { name: 'More actions' })) fireEvent.click(more);
+    fireEvent.change(screen.getByLabelText('Search one site, by its World Heritage number'), { target: { value: ' 1718 ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Find component items for site 1718' }));
+
+    await waitFor(() => expect(mockedFind).toHaveBeenCalledWith(UNESCO.id, { site: '1718' }));
+  });
+
   it('says a failed search failed, in its own words', async () => {
     answerFor(UNESCO.id, [
       { running: true, kind: 'components', status: 'fetching', statusMessage: '' },

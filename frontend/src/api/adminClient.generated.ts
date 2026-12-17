@@ -6287,6 +6287,11 @@ export type PostAdminSyncSourcesBySourceIdFindComponentItemsParams = {
    * @exclusiveMinimum 0
    */
   experienceId?: number;
+  /**
+   * The site's number on the World Heritage List, as 1718 for Frontiers of the Roman Empire – Dacia
+   * @pattern ^\d+$
+   */
+  site?: string;
 };
 
 export type DeleteAdminSyncSourcesBySourceIdCacheParams = {

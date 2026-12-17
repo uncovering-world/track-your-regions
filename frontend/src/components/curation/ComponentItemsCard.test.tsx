@@ -298,7 +298,7 @@ describe("searching one site's components again (#1429)", () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Search this site again' }));
 
-    await waitFor(() => expect(findComponentItems).toHaveBeenCalledWith(1, 9850));
+    await waitFor(() => expect(findComponentItems).toHaveBeenCalledWith(1, { experienceId: 9850 }));
     expect(await screen.findByText(/Searching this site's components/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Search this site again' })).toBeDisabled();
   });
