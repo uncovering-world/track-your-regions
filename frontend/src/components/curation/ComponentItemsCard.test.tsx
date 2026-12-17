@@ -409,26 +409,30 @@ describe("Jev against the card's own evidence (#2188)", () => {
     expect(screen.queryByText('Jev leans to another place')).toBeNull();
   });
 
-  it('says Jev does not know, not that it disagrees, where its margin is under the leaning bar', async () => {
+  // Where a reading holds no view, or agrees, the card says it as the suggestion and never that Jev disagrees.
+  it.each([
+    ['Jev does not know', 'other', 0],
+    ['Jev cannot tell from these facts', 'unsure', 0.8],
+    ['Jev is sure: the same place', 'same', 0.75],
+  ] as const)('says "%s" for a reading of %s at %s, not that Jev disagrees', async (words, judgement, confidence) => {
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestions: [{ recordId: 503, item: 'Q98504', judgement: 'other', confidence: 0 }],
+      suggestions: [{ recordId: 503, item: 'Q98504', judgement, confidence }],
     });
     renderStated();
 
-    expect(await screen.findByText('Jev does not know')).toBeTruthy();
+    expect(await screen.findByText(words)).toBeTruthy();
     expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
   });
 
-  it('leaves a reading that agrees with the evidence as the suggestion', async () => {
+  it('says Jev disagrees where it calls a stated part of the same name a wider place holding the component (#1944)', async () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestions: [{ recordId: 503, item: 'Q98504', judgement: 'same', confidence: 0.75 }],
+      suggestions: [{ recordId: 503, item: 'Q98504', judgement: 'contains', confidence: 0.6 }],
     });
     renderStated();
 
-    expect(await screen.findByText('Jev is sure: the same place')).toBeTruthy();
-    expect(screen.queryByText("Jev disagrees with the card's evidence")).toBeNull();
+    expect(await screen.findByText("Jev disagrees with the card's evidence")).toBeTruthy();
   });
 });
 

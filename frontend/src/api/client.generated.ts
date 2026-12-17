@@ -11730,6 +11730,9 @@ export type ComponentItemSuggestionsSuggestionsItemJudgement = typeof ComponentI
 export const ComponentItemSuggestionsSuggestionsItemJudgement = {
   same: 'same',
   other: 'other',
+  part_of: 'part_of',
+  contains: 'contains',
+  unsure: 'unsure',
 } as const;
 
 export type ComponentItemSuggestionsSuggestionsItem = {

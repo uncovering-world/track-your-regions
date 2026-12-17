@@ -12,7 +12,7 @@ const auth = vi.hoisted(() => ({ isAdmin: false }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => auth }));
 
 import {
-  JEV_DISAGREES, JEV_INTRO, JEV_LEVELS, JevIntroProvider, JevReading, levelWords, placeReadingWords, readingLevel,
+  JEV_DISAGREES, JEV_FACTS_DO_NOT_DECIDE, JEV_INTRO, JEV_LEVELS, JevIntroProvider, JevReading, levelWords, placeReadingWords, readingLevel,
 } from './JevReading';
 
 beforeEach(() => { auth.isAdmin = false; });
@@ -42,6 +42,9 @@ describe("a reading's level", () => {
     expect(placeReadingWords({ judgement: 'same', confidence: 0.38 })).toBe('Jev leans to the same place');
     expect(placeReadingWords({ judgement: 'other', confidence: 0.2 })).toBe('Jev leans to another place');
     expect(placeReadingWords({ judgement: 'same', confidence: 0.08 })).toBe('Jev does not know');
+    expect(placeReadingWords({ judgement: 'part_of', confidence: 0.6 })).toBe('Jev is sure: a part inside the component');
+    expect(placeReadingWords({ judgement: 'contains', confidence: 0.3 })).toBe('Jev leans to a wider place that holds the component');
+    expect(placeReadingWords({ judgement: 'unsure', confidence: 0.9 })).toBe(JEV_FACTS_DO_NOT_DECIDE);
     expect(levelWords(0.93, 'a part of a larger place', 'Jev reads it as a part of a larger place'))
       .toBe('Jev reads it as a part of a larger place');
   });
