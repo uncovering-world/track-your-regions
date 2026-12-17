@@ -3505,7 +3505,7 @@ export const PointsDetail = {
 } as const;
 
 /**
- * The map's pins, one per place, one array per field, all of them the same length.
+ * The map's points, one array per field, all of them the same length: a pin per place among the markers, a weighted point per cell of a grid in the overview.
  */
 export interface WorldPointsResponse {
   detail: PointsDetail;
@@ -3514,10 +3514,16 @@ export interface WorldPointsResponse {
      * @maximum 9007199254740991
      */
   count: number;
-  /** Present only when the read hit its cap. A density picture built from a subset is wrong rather than incomplete, so this is never silent. */
+  /** Present only when the read hit its cap: a marker read's pins, or the places the overview reads to make its cells. A picture built from a subset is wrong rather than incomplete, so this is never silent. */
   truncated?: true;
   lng: number[];
   lat: number[];
+  /**
+     * Overview only: how many places the point stands for. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  weight?: number[];
   /**
      * Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).
      * @items.minimum -9007199254740991

@@ -31,14 +31,15 @@ import { experienceColor } from '../../utils/kindColors';
 const asRecord = (layer: unknown) => layer as Record<string, unknown>;
 
 describe('the world layer borrows the region layer\'s paint', () => {
-  it('keeps the heat\'s radius and palette, changing only how hard the ramp is driven', () => {
+  it('keeps the heat\'s radius and palette, changing only how hard the ramp is driven and what a point weighs', () => {
     // The two layers hold different amounts of world, so the intensity cannot
-    // be shared; everything else must be, or the handover at the fade band
-    // reads as two different things being shown.
+    // be shared, and an overview point is a cell of places (#3100); everything
+    // else must be, or the handover at the fade band reads as two different
+    // things being shown.
     const shared = asRecord(asRecord(heatmapLayer).paint);
     const world = asRecord(asRecord(worldHeatmapLayer).paint);
     for (const property of Object.keys(shared)) {
-      if (property === 'heatmap-intensity') continue;
+      if (property === 'heatmap-intensity' || property === 'heatmap-weight') continue;
       expect(world[property]).toEqual(shared[property]);
     }
     expect(world['heatmap-intensity']).not.toEqual(shared['heatmap-intensity']);
@@ -155,9 +156,14 @@ describe('worldLayersFor', () => {
     expect(ids({ detail: 'markers' })).toEqual([heat, pins, split]);
   });
 
-  it('replaces the heat with the capped pins when the read was capped', () => {
-    expect(ids({ detail: 'overview', truncated: true })).toEqual([capped]);
+  it('replaces the heat with the capped pins when a marker read was capped, never an overview (#3100)', () => {
     expect(ids({ detail: 'markers', truncated: true })).toEqual([capped, pins, split]);
+    // The overview's points carry no identity, only their cell's weight, so a pin drawn from one would answer nothing.
+    expect(ids({ detail: 'overview', truncated: true })).toEqual([heat]);
+  });
+
+  it('weighs a point by the places its cell holds, and a pin as one (#3100)', () => {
+    expect(asRecord(worldHeatmapLayer).paint).toMatchObject({ 'heatmap-weight': ['coalesce', ['get', 'w'], 1] });
   });
 
   it('draws nothing at all without an answer, so the style stays empty until there is one', () => {
@@ -165,15 +171,11 @@ describe('worldLayersFor', () => {
   });
 
   it('mounts no layer that reads a property against an overview answer', () => {
-    // The invariant behind all of the above, and stated as what it is rather
-    // than as "no pin layer": the capped layer *is* a pin layer by this file's
-    // own reckoning, and it is mounted for a truncated overview on purpose.
-    // What it may not do is read a property — `kindColorExpression` coalesces a
-    // missing `kindId` and nothing else on it looks at the feature — which is
-    // exactly why it was allowed to draw identity-less pins. That is what makes
-    // the previous tier safe to keep drawing while the next read is in flight.
+    // The invariant behind all of the above: an overview point is a cell's
+    // coordinate and weight, which only the heat reads. That is what makes the
+    // previous tier safe to keep drawing while the next read is in flight.
     for (const truncated of [undefined, true as const]) {
-      expect(ids({ detail: 'overview', truncated })).not.toContain(pins);
+      expect(ids({ detail: 'overview', truncated })).toEqual([heat]);
     }
   });
 });
