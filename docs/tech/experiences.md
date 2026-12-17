@@ -3291,9 +3291,15 @@ path needs.
   new component unasked about where the local subset is built — without one, its closing line
   names how many it left (§ One Start Sync does every step) — while the run's job stays to record
   what UNESCO states. It can be
-  narrowed to one site (#1429): `?experienceId=` names a site of the
-  source (any other id answers 404), given from the source's card (*One site (id)*) or from that
-  site's component-items card (*Search this site again*, shown to admins, the pass's own role). The
+  narrowed to one site (#1429). The source's card names it by its number on the World Heritage
+  List (*World Heritage no.*, `?site=1718`, the number an admin reads off the List, #3117); that
+  site's component-items card names it by its place (*Search this site again*, `?experienceId=`,
+  shown to admins, the pass's own role). A number or id no site of the source has answers 404, and
+  a site with no component record, in it or answered for by it in another whole (the finder's two sets, `readComponentSearchSite`), answers 400 with its name
+  before any run starts, so a search of it never reads as a finished search of 0 of 0. A number is
+  read as a number, so 01481 finds 1481. A site whose every component holds its item, as the Ahwar
+  of Southern Iraq's seven do, still runs: its 0 of 0 is true, and the pass still looks for better
+  points for its roughly placed components. The
   narrowed pass asks about that site's own areas and writes and clears proposals for its components
   only (`FinderOptions.siteId`); every rule is the whole pass's, the classes a site is judged by
   are still learned from the whole catalogue. It reads the listed components with no item and no claim on one, and
