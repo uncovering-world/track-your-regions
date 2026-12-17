@@ -549,6 +549,9 @@ describe("the catalogue's own acts in the history (ADR-0086, ADR-0141)", () => {
     // The Nagatsuka Kofun's item, the point's own name 7 m off (#1839).
     expect(catalogueActor({ action: 'component_items_answered', details: { accepted: [], refused: [], catalogue: 'exact' } }))
       .toBe('The catalogue — the same name at the point');
+    // The Rashti caravanserai's item, which Jev read as the same place, sure of it (#1408, ADR-0264).
+    expect(catalogueActor({ action: 'component_items_answered', details: { accepted: [], refused: [], catalogue: 'reading' } }))
+      .toBe("The catalogue, on Jev's reading");
     expect(catalogueActor({ action: 'component_items_answered', details: { accepted: [], refused: [] } })).toBeNull();
     expect(catalogueActor({ action: 'merged', details: { reason: 'curator', mergeId: 2 } })).toBeNull();
     // Aqua Claudia refused by the Archaeology run that had let it in (#2650).
