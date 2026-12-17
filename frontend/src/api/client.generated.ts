@@ -6579,6 +6579,13 @@ export type ComponentItemProposalOtherSitesItem = {
   name: string;
 };
 
+export type ComponentItemProposalReferenceCarriersItem = {
+  /** Another Wikidata item that carries the component's own World Heritage reference. */
+  item: string;
+  /** Its label, or its id where the subset holds none. */
+  label: string;
+};
+
 /**
  * A candidate Wikidata item for a World Heritage component whose reference no item records (#1272).
  */
@@ -6648,6 +6655,8 @@ export interface ComponentItemProposal {
   holds: PartsAnItemHolds;
   /** The other World Heritage sites Wikidata says the candidate is part of (#1944), by its own P361 or a World Heritage designation's: a contradiction the card warns about and no batch confirms. Empty where it names none. */
   otherSites: ComponentItemProposalOtherSitesItem[];
+  /** The other items Wikidata gives the component's own reference to (#1944): another claim on the component, which the card warns about and no batch confirms. Empty where no other item carries it, or no pass has read them yet. */
+  referenceCarriers: ComponentItemProposalReferenceCarriersItem[];
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
   proposedAt: string;
 }
