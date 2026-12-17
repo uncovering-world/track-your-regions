@@ -68,6 +68,18 @@ export function levelWords(confidence: number, what: string, sure = `Jev is sure
 }
 
 /**
+ * `levelWords` for words that hold markup: a place's name set apart in bold
+ * inside the sentence (#3081), which a string cannot carry.
+ */
+export function levelNode(confidence: number, what: ReactNode): ReactNode {
+  switch (readingLevel(confidence)) {
+    case 'sure': return <>Jev is sure: {what}</>;
+    case 'leaning': return <>Jev leans to {what}</>;
+    case 'unknown': return JEV_DOES_NOT_KNOW;
+  }
+}
+
+/**
  * What Jev makes of a candidate or a hint: the component's own place or another; and, for a
  * candidate item, a part inside the component or a wider place that holds it (#1944).
  */
@@ -134,8 +146,8 @@ export function JevIntroProvider({ children }: { children: ReactNode }) {
  */
 export function JevReading({ confidence, words, disagrees = false, intro = true }: {
   confidence: number;
-  /** What the reading says, at its level: `levelWords`, or a line's own words where the line is drawn only from `JEV_SURE`. */
-  words: string;
+  /** What the reading says, at its level: `levelWords` or `levelNode`, or a line's own words where the line is drawn only from `JEV_SURE`. */
+  words: ReactNode;
   /** The reading contradicts the card's own hard evidence. */
   disagrees?: boolean;
   /**
@@ -153,7 +165,7 @@ export function JevReading({ confidence, words, disagrees = false, intro = true 
 
   const shown = disagrees ? JEV_DISAGREES : words;
   const percent = `${Math.round(confidence * 100)} %`;
-  const behind = disagrees ? `${words} · confidence ${percent}` : `Confidence ${percent}`;
+  const behind = disagrees ? <>{words} · confidence {percent}</> : `Confidence ${percent}`;
   return (
     <Box component="span" ref={at}>
       {isAdmin ? (

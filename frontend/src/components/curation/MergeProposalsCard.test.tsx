@@ -77,6 +77,18 @@ function renderCard(subject = DZORDZOR, onDone = vi.fn(), onSkip: (() => void) |
   return { onDone, onSkip };
 }
 
+/**
+ * The innermost element whose text holds the sentence `text`: a sentence whose
+ * place names are set in bold (#3081) is split across elements, and shares its
+ * line with the card's other sentences, so its words are matched on the
+ * element that holds them all.
+ */
+const sentence = (text: string) => (_: string, element: Element | null) =>
+  Boolean(element?.textContent?.includes(text)) && ![...(element?.children ?? [])].some(child => child.textContent?.includes(text));
+
+/** The bold names inside an element, in order. */
+const boldNames = (element: HTMLElement) => [...element.querySelectorAll('strong')].map(one => one.textContent);
+
 /** The options of a place's menu, opened. */
 function menuOptions(placeName: string): string[] {
   fireEvent.mouseDown(screen.getByRole('combobox', { name: `What ${placeName} is` }));
@@ -130,8 +142,8 @@ describe('near places asked about as a group (#2829)', () => {
     mockedAnswer.mockResolvedValue({ experienceId: FRONTIERS, merged: [], two: 0, partOf: 1, refused: [] });
     renderCard(item(group, { id: FRONTIERS, name: 'Frontiers of the Roman Empire' }));
 
-    expect(screen.getByText('Wikidata says Antonine Wall is part of Frontiers of the Roman Empire, 125 km from its nearest place.'))
-      .toBeTruthy();
+    const said = screen.getByText(sentence('Wikidata says Antonine Wall is part of Frontiers of the Roman Empire, 125 km from its nearest place.'));
+    expect(boldNames(said)).toEqual(['Antonine Wall', 'Frontiers of the Roman Empire']);
     expect(screen.queryByText(/names alike/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Some are one place…' }));
     pick('Antonine Wall', 'A part of Frontiers of the Roman Empire');
@@ -206,8 +218,9 @@ describe('near places asked about as a group (#2829)', () => {
   it('never offers to make two lines of one list one place, and says why', () => {
     renderCard();
     expect(screen.queryByRole('button', { name: 'All one place' })).toBeNull();
-    expect(screen.getByText('The main chapel (Dzordzor) and The Baran village (Dzordzor) are parts of '
-      + 'Armenian Monastic Ensembles of Iran, so they stay two places.')).toBeTruthy();
+    const said = screen.getByText(sentence('The main chapel (Dzordzor) and The Baran village (Dzordzor) are parts of '
+      + 'Armenian Monastic Ensembles of Iran, so they stay two places.'));
+    expect(boldNames(said)).toEqual(['The main chapel (Dzordzor)', 'The Baran village (Dzordzor)', 'Armenian Monastic Ensembles of Iran']);
     fireEvent.click(screen.getByRole('button', { name: 'Some are one place…' }));
     pick('The main chapel (Dzordzor)', 'The same place as Dzordzor Chapel');
     // The chapel is one place with the main chapel now, so the village may not join it.
@@ -274,6 +287,23 @@ describe("Jev's readings on the group (#1249)", () => {
     mockedSuggest.mockReset();
   });
 
+  it('sets the two names of one reading apart in bold, however many words they hold (#3081)', async () => {
+    // Two sections of Hadrian's Wall, whose names hold an "and" of their own.
+    const SECTION = "Hadrian's Wall in wall mile 0, section between Eastfield Avenue and Tumulus Avenue";
+    const SECTIONS = "Hadrian's Wall in wall mile 0, two sections of Hadrian's Wall between Sharpe Road and The Avenue <&>";
+    const wall: Group = {
+      places: [place(5829, SECTION), place(5857, SECTIONS)],
+      pairs: [pair(71, 5829, 5857)],
+      spreadM: 40,
+    };
+    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ proposalId: 71, judgement: 'two', confidence: 0.95 }] });
+    renderCard(item(wall, { id: 5829, name: SECTION }));
+
+    const said = await screen.findByText(sentence(`Jev reads ${SECTION} and ${SECTIONS} as two places, sure.`));
+    // Each name is one bold block, and a name holding markup characters is text.
+    expect(boldNames(said)).toEqual([SECTION, SECTIONS]);
+  });
+
   it('says a reading under the later place’s menu, naming the other, and chooses nothing, a very sure one included', async () => {
     mockedSuggest.mockResolvedValue({ configured: true, suggestions: [
       { proposalId: 61, judgement: 'one', confidence: 0.95 },
@@ -282,8 +312,8 @@ describe("Jev's readings on the group (#1249)", () => {
     renderCard();
     expect(await screen.findByText('Jev reads 2 pairs: each is said under its place in “Some are one place…”.', { exact: false })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Some are one place…' }));
-    expect(screen.getByText('Jev is sure: the same place as Dzordzor Chapel')).toBeTruthy();
-    expect(screen.getByText('Jev is sure: a place apart from Dzordzor Chapel')).toBeTruthy();
+    expect(boldNames(screen.getByText(sentence('Jev is sure: the same place as Dzordzor Chapel')))).toEqual(['Dzordzor Chapel']);
+    expect(screen.getByText(sentence('Jev is sure: a place apart from Dzordzor Chapel'))).toBeTruthy();
     expect(screen.getByRole('combobox', { name: 'What The main chapel (Dzordzor) is' }).textContent).toBe('A place of its own');
     expect(screen.getByRole('combobox', { name: 'What The Baran village (Dzordzor) is' }).textContent).toBe('A place of its own');
   });
