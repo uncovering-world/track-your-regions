@@ -239,6 +239,12 @@ CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
     -- in and its World Heritage references (services/sync/componentItemEvidence.ts). Jev's question
     -- reads it, and its reading stands while it does; null on a proposal no pass has read it for.
     evidence jsonb,
+    -- The other items Wikidata gives the component's own World Heritage reference to, as the finder
+    -- read them from the subset, each {item, label} (#1944): a candidate whose component's reference
+    -- another item carries too is warned about on the card and left out of every batch. An empty
+    -- array where no other item carries it; null on a proposal no pass has read them for.
+    reference_carriers jsonb CONSTRAINT experience_component_item_proposals_reference_carriers_check
+        CHECK (jsonb_typeof(reference_carriers) = 'array'),
     CONSTRAINT experience_component_item_proposals_record_id_wikidata_item_key UNIQUE (record_id, wikidata_item)
 );
 CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
