@@ -263,7 +263,7 @@ CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
         CONSTRAINT experience_component_item_suggestions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
     wikidata_item varchar(20) NOT NULL,
     asked jsonb NOT NULL,
-    judgement varchar(10) CONSTRAINT experience_component_item_suggestions_judgement_check CHECK (judgement IN ('same', 'other')),
+    judgement varchar(10),
     confidence numeric(4, 3) NOT NULL
         CONSTRAINT experience_component_item_suggestions_confidence_check CHECK (confidence >= 0 AND confidence <= 1),
     probabilities jsonb NOT NULL,
@@ -273,6 +273,12 @@ CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
 );
 CREATE INDEX IF NOT EXISTS idx_experience_component_item_suggestions_candidate
     ON experience_component_item_suggestions (record_id, wikidata_item, asked_at DESC);
+-- Five answers (#1944): the item is the component, another place, a part inside the component (one
+-- gate of the fort), a wider place that holds it (Koeln's Roman city for its Praetorium), or the
+-- facts sent do not decide it. A null judgement is an answer the client refused.
+ALTER TABLE experience_component_item_suggestions DROP CONSTRAINT IF EXISTS experience_component_item_suggestions_judgement_check;
+ALTER TABLE experience_component_item_suggestions ADD CONSTRAINT experience_component_item_suggestions_judgement_check
+    CHECK (judgement IN ('same', 'other', 'part_of', 'contains', 'unsure'));
 
 -- Where a component the list placed only roughly may really stand (#1853): its record's
 -- reported_location_rough is set and its place still stands at the record's coordinate. The
