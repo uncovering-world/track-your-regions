@@ -1009,6 +1009,52 @@ floor (`poolSitelinks`), keeps the gather of places and makes the pool again; a 
 gather asks (a class, an entrance, an edition, the pool's floor) makes both again (ADR-0209).
 Before the change merges, one dry run of the whole pass shows that no other kind moved with it.
 
+**Adding a kind, or changing a kind's classes, moves the other kinds' surroundings lines.** The
+surroundings pool is every live kind's items (ADR-0171), so a new kind's places become every other
+kind's neighbours. They change who counts as a neighbour, the best ten around a place and whether its
+group reaches a floor. The Skyscrapers kind merged without this check: its first runs refused 28 records of
+other kinds and admitted 8. Among them were the cathedral and the main square of Santa Cruz de la Sierra
+(#3095). So a pull request that adds a kind, or changes the classes of one, runs the dry run of the
+surroundings pool and carries the table it prints:
+
+```bash
+# A new kind: this checkout's pool without the classes of the kind its source fills, against the whole pool
+npm --prefix backend run surroundings:dry-run -- --without <source id>
+# A kind's classes changed: save the base checkout's members, then compare the branch's against them
+npm --prefix backend run surroundings:dry-run -- --save-members /tmp/members.json        # on the base
+npm --prefix backend run surroundings:dry-run -- --before /tmp/members.json --changed <source id>
+```
+
+It builds the pass's pool twice with the pass's own code (`places/surroundingsDryRun.ts`): the gather of
+places, the pool's members and build, and each source's cut (`PassKind.cuts`, `cutStandings`). Each
+cut reads the catalogue as the next run would: the rows the world tier admits, the rows the
+surroundings tier holds and what the source last read. It writes nothing. Its connection takes the
+role `pg_read_all_data`, which reads every table and writes none: a read-only transaction would also
+refuse the temporary table the pool is built in. It runs from a checkout whose `.env` names the
+development database, never inside the stack's backend container. Both pools are whole, which took
+19 minutes and 2.3 GB of memory at its peak on 2026-12-17. That is a heavy run on the development
+stack, so the branch asks the dev stack's keeper for it before the pull request opens ([ADR-0223](../decisions/0223-a-queue-keeps-two-pull-requests-open-at-most-and-the-dev-stacks-keeper-holds-no-queue.md)
+decision 2), and the table it prints goes into the pull request. It holds the copies it reads for as
+long as it reads them, as the place pass does (`holdCopiesForReading`), so a newer subset or
+readership year cannot land between the two pools and pass for the change's doing. Members saved
+with `--save-members` name the subset dump they were read from, and `--before` refuses them on a
+checkout that reads another, since the two runs are two processes the hold cannot span. A pool that was
+not read, such as one with no year of readers in place, stops it with the reason. Run on 2026-12-17
+with `--without 13`, the source that fills Skyscrapers, it found the same 28 records leaving and 8 entering that the kind's first runs had caused, and the
+same two pool sizes.
+
+The table has one row per place of another kind whose standing in the cut moves. Each row gives the
+place and what the catalogue holds of it, whether it leaves or enters, and the cut's reason before
+and after. It also gives the neighbours counted, each test's figure with its line before and after,
+and the best place around by readers after. A record that moves changes at the next run. A place no record holds
+is put to its kind's rule first, which may refuse it. Read the rows as a traveller would: a district
+temple that one Wikivoyage edition names leaving is the cut at work, while a city's cathedral leaving
+because its group fell under a floor is a finding for the maintainer before the change merges (#3094).
+
+Every place run also keeps the surroundings pool it read as its own (`experience_sync_pools`, tier
+`surroundings`, `keepSurroundingsPool`), its size and its readers' year, so one run's pool can be
+compared with the next.
+
 The new value goes into the register with its new derivation, evidence and date, and the
 evidence is a report under `docs/research/` that an issue or an ADR cites. The harness the review
 used, and the commands that rerun it, are in the report's § How to rerun.
