@@ -3531,7 +3531,12 @@ path needs.
   offered and the others not. The pass keeps the other carriers on the proposal
   (`reference_carriers`, `otherCarriers` in `componentItemEvidence.ts`), read from the items the
   numbered door already reads (`componentNumbers`), so the card reads no workbench table; a
-  proposal no pass has read since keeps none. The candidate is left out of the one-button
+  proposal no pass has read since keeps none. They hold only while they were read for the
+  reference the record states now (`carriersFor` in the proposal's evidence,
+  `referenceCarriersSql`, #3125): a component the list renumbered since the pass, or a proposal
+  kept before the pass recorded which reference, shows no such warning and is batched like any
+  candidate no pass has read carriers for, until the next pass reads it. The card's warning, the
+  batch rule and Jev's question read that one fragment. The candidate is left out of the one-button
   confirmations and the batch accept as the other warned ones are, and the exact acceptance is not
   narrowed by it.
 - **A part's item is corrected on the part's own card** (#1944, `partItemController.ts`,
@@ -11295,7 +11300,7 @@ stored judgement made for the question as it stands now. `askedSql` states that 
 the question's version (`COMPONENT_ITEM_QUESTION_VERSION`), the site, the component's name,
 reference and coordinate, and the item's label, coordinate, distance, name similarity, the
 rule that found it, what it states of itself (`evidence`) and the other items Wikidata gives the
-component's reference to (`reference_carriers`). So a candidate the finder proposes again with other measures, other statements or another carrier, a component the
+component's reference to, as `referenceCarriersSql` holds them to the number they were read for. So a candidate the finder proposes again with other measures, other statements or another carrier, a component the
 list renames or moves, and a question worded anew are all asked about again. The earlier answers
 stay recorded as the calls they were (#1944). Where no judgement is stored, the card uses
 the *Where is it?* card's current reading of the candidate as a hint, which stands for it
@@ -11319,9 +11324,8 @@ the candidate carries the reference too, that the number alone does not make it 
 number), and where it does not, that the number sits on those items and not on this one. Whether
 the candidate carries it is what the finder recorded beside its evidence (`carriesReference`), read
 from every reference statement it found the carriers from and not from the capped best-ranked list
-Jev is shown, with the reference it read them for (`carriersFor`): a component the list renumbered
-since that pass, and evidence kept before the pass recorded them, are told nothing of carriers until
-the next pass reads them again (question version 5, `carrierWords`), and the
+Jev is shown; the carriers are those the card warns of, held to the reference they were read for
+(`referenceCarriersSql`, question version 5, `carrierWords`), and the
 rule — for a part the site's own item names, that such an item's coordinate often stands a
 kilometre or two from the point, so the distance alone decides little: told nothing of it, the
 first reading on the Dacian frontier (2026-10-09) leaned *same* at 16–54 % on the forts of Olteni,
