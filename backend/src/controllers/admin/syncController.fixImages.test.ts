@@ -141,7 +141,7 @@ describe('findComponentItems', () => {
   it('narrows the search to the one site it is given, a site of the source (#1429)', async () => {
     mockedQuery
       .mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] })
-      .mockResolvedValueOnce({ rows: [{ id: 1234, name: 'Frontiers of the Roman Empire – Dacia' }] });
+      .mockResolvedValueOnce({ rows: [{ id: 1234, name: 'Frontiers of the Roman Empire – Dacia', has_components: true }] });
     const res = makeRes();
 
     await answerRoute(findItemsRoute, { ...request(1), query: { experienceId: '1234' } } as never, res as never);
@@ -150,6 +150,67 @@ describe('findComponentItems', () => {
       7, { id: 1234, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, acceptSureReadings,
     );
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ started: true }));
+  });
+
+  it('finds the one site by its number on the World Heritage List, the number an admin reads (#3117)', async () => {
+    mockedQuery
+      .mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] })
+      .mockResolvedValueOnce({ rows: [{ id: 321, name: 'Frontiers of the Roman Empire – Dacia', has_components: true }] });
+    const res = makeRes();
+
+    await answerRoute(findItemsRoute, { ...request(1), query: { site: '1718' } } as never, res as never);
+
+    const [sql, values] = mockedQuery.mock.calls[1] as [string, unknown[]];
+    expect(sql).toContain('m.external_id = $3::text');
+    expect(sql).toContain('m.kind_id IS NOT NULL');
+    expect(values).toEqual([1, null, '1718']);
+    expect(mockedSearch).toHaveBeenCalledWith(
+      7, { id: 321, name: 'Frontiers of the Roman Empire – Dacia' }, acceptExactCandidates, readOpenCandidates, acceptSureReadings,
+    );
+  });
+
+  it('refuses a site that answers for no component before the run, rather than reporting 0 of 0 as a search (#3117)', async () => {
+    mockedQuery
+      .mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] })
+      .mockResolvedValueOnce({ rows: [{ id: 5, name: 'A site of no components', has_components: false }] });
+    const res = makeRes();
+    await answerRoute(findItemsRoute, { ...request(1), query: { site: '5' } } as never, res as never);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ error: 'A site of no components has no components to search' }));
+    expect(mockedSearch).not.toHaveBeenCalled();
+  });
+
+  it('runs a site whose every component holds its item, whose pass still looks for better points (#3117)', async () => {
+    mockedQuery
+      .mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] })
+      .mockResolvedValueOnce({ rows: [{ id: 1718, name: 'The Ahwar of Southern Iraq', has_components: true }] });
+    await answerRoute(findItemsRoute, { ...request(1), query: { site: '01481' } } as never, makeRes() as never);
+    const [, values] = mockedQuery.mock.calls[1] as [string, unknown[]];
+    expect(values).toEqual([1, null, '1481']);
+    expect(mockedSearch).toHaveBeenCalledWith(
+      7, { id: 1718, name: 'The Ahwar of Southern Iraq' }, acceptExactCandidates, readOpenCandidates, acceptSureReadings,
+    );
+  });
+
+  it('names a World Heritage number no site has, and refuses one that is not a number', async () => {
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] }).mockResolvedValueOnce({ rows: [] });
+    const res = makeRes();
+    await answerRoute(findItemsRoute, { ...request(1), query: { site: '99999' } } as never, res as never);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ error: expect.stringContaining('No World Heritage site has the number 99999') }));
+
+    // The query's schema refuses it before the handler, as the router answers 400.
+    await expect(answerRoute(findItemsRoute, { ...request(1), query: { site: 'Dacia' } } as never, makeRes() as never))
+      .rejects.toThrow('A World Heritage number, as 1718');
+    expect(mockedSearch).not.toHaveBeenCalled();
+  });
+
+  it('refuses a site named both by its place and by its number', async () => {
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 1, is_active: true }] });
+    const res = makeRes();
+    await answerRoute(findItemsRoute, { ...request(1), query: { experienceId: '321', site: '1718' } } as never, res as never);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(mockedSearch).not.toHaveBeenCalled();
   });
 
   it('answers 404 for an id no site of the source has', async () => {

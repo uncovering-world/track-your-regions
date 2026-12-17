@@ -6201,6 +6201,16 @@
               "exclusiveMinimum": 0,
               "maximum": 2147483647
             }
+          },
+          {
+            "in": "query",
+            "name": "site",
+            "schema": {
+              "description": "The site's number on the World Heritage List, as 1718 for Frontiers of the Roman Empire – Dacia",
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "description": "The site's number on the World Heritage List, as 1718 for Frontiers of the Roman Empire – Dacia"
           }
         ],
         "responses": {
