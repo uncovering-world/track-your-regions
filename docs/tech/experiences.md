@@ -3523,6 +3523,17 @@ path needs.
   not warned about. The item is often right and the statement wrong, so it is shown, never
   refused, and left out of both one-button confirmations and the batch accept as a candidate
   that holds another part is; the exact acceptance is not narrowed by it either.
+  A candidate whose component's own World Heritage reference Wikidata gives to another item as
+  well carries a third warning line, naming and linking those items (`referenceCarriers`,
+  `ReferenceCarriersWarning`, #1944): two items claim one component. Woerden-Centrum (1631-013) is
+  offered Laurium Q2089258, while Q18813285 carries the same reference, and on 2026-12-17 that held
+  for 17 of the 20 open components whose reference any item carries, each with one carrier
+  offered and the others not. The pass keeps the other carriers on the proposal
+  (`reference_carriers`, `otherCarriers` in `componentItemEvidence.ts`), read from the items the
+  numbered door already reads (`componentNumbers`), so the card reads no workbench table; a
+  proposal no pass has read since keeps none. The candidate is left out of the one-button
+  confirmations and the batch accept as the other warned ones are, and the exact acceptance is not
+  narrowed by it.
 - **A part's item is corrected on the part's own card** (#1944, `partItemController.ts`,
   `PartItemEditor`). The run resolves a part's reference to the item that carries it, and that
   item can be wider than the part: the Praetorium of Cologne (`1631-076`) resolved to the Roman
@@ -11097,8 +11108,8 @@ curator answers it (`writeProposals`, #1944): a pass that dropped it would let a
 again unmarked, and a batch or the catalogue's exact rule take what a curator had taken back. The
 batch answer confirms the exact candidates only — the same name within 50 m, which the product
 review allowed a batch to take — save one a curator took back, one that holds another part of the
-site, one Wikidata places in another site, and one that competes with another the batch would take
-for its component or for its item,
+site, one Wikidata places in another site, one whose component's reference another item carries
+too, and one that competes with another the batch would take for its component or for its item,
 since which of two is the curator's call and the writer refuses the two together
 (`openCandidates`, #1944), and turns every open one down
 (`answerComponentItems` in `reviewAnswerDispatch.ts`); the rest is judged on the card. Where none
