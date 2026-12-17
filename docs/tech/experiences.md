@@ -719,12 +719,14 @@ source the object it was read from, *OpenStreetMap ↗*, linked at `openstreetma
 Under it one line, "Read 29 Nov 2026. Readers see nothing of this until you answer.", with
 OpenStreetMap's credit (ADR-0059 decision 3). The question follows with its answers in one neutral
 style, current first, and the place's website to check: *Is Pergamon Museum closed?* [*No, it is
-open*] [*Yes, closed*] [*Not sure*]; *Is it closed from November to April?* [*No, open all year*]
-[*Yes*] [*Other months…*] [*Not sure*].
+open*] [*Yes, closed*] [*Not sure*]; *Is it closed from 1 November to 30 April?* [*No, open all year*]
+[*Yes*] [*Other months…*] [*Not sure*]. A season's question and its button name the months by their
+first and last days, as the table does, since "from November to April" also reads as open from 1 April
+(#3134).
 A pick opens what that answer needs: a closure's yes asks *Until when?* (a
 year and a month, or *No end date known*), *Why closed* and *How do you know?*; a season's yes asks
 whether the months shift, *Other months…* the months too, and a no asks only *How do you know?*.
-One button records it, naming what: *Save: closed until 2027*, *Save: open all year*. *Not sure*
+One button records it, naming what: *Save: closed until 2027*, *Save: closed from 1 November to 30 April*, *Save: open all year*. *Not sure*
 writes nothing: it passes over its question to the place's next one, and on the last opens
 the next place: the list's next row (`skipTarget`), or on the map the nearest open question
 (`experience-map-ui.md` § The review queue on a map). `POST /api/experiences/:id/time-proposals` answers one proposal under the
