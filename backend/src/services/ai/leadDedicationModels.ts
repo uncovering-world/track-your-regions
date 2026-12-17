@@ -3,7 +3,7 @@
  * its Wikipedia article (#2472, ADR-0201), English or, where that names none,
  * its country's language (#2491, ADR-0208): Claude Haiku through
  * Anthropic's API and an OpenAI model (`lead_dedication` in AI Settings,
- * gpt-5-mini unless an admin picks another), each asked alone and answering in
+ * gpt-6-luna unless an admin picks another), each asked alone and answering in
  * a fixed JSON shape (structured outputs). Two providers, so that an answer
  * one model gives the other does not is no answer: the reading
  * (`places/leadDedication.ts`) writes a dedication only where both name the
@@ -45,8 +45,9 @@ export const CLAUDE_USD_PER_MILLION_TOKENS = { input: 0.1, output: 0.5 } as cons
 
 /**
  * The most a model may write, its reasoning included: the measured answers
- * took about 400 tokens from Claude and 800 from gpt-5-mini, most of them
- * reasoning, so a lead's answer is never cut short at this.
+ * took about 450 tokens from Claude and 260 from gpt-6-luna, and 800 from a
+ * reasoning model an admin may pick, so a lead's answer is never cut short at
+ * this.
  */
 const MAX_OUTPUT_TOKENS = 8000;
 
