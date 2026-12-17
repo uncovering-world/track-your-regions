@@ -191,6 +191,8 @@ When the branch shows a reader a new field of a place (a line, a chip, a link or
 
 When the branch touches an ADR (§ 2.7), the Description lists the issues found in disagreement with it and how each was settled: the issue, the two sentences in short, which side changed and why ("#2009 asked for a virtual kind; ADR-0217 decision 7 makes it a section of each list; the maintainer kept the ADR, body corrected"). It then names the issues that only gained their `**Built to:**` line. "None in disagreement" is written only after every issue in the field was read.
 
+When the branch adds a place kind to the pass, or changes the classes of one, the Description carries the table of the surroundings dry run (`npm --prefix backend run surroundings:dry-run`, `docs/tech/filling-a-kind.md` § 11.3). It takes 19 minutes and 2.3 GB against the development database, so ask the dev stack's keeper to run it before the PR opens (ADR-0223 decision 2), and put the table it prints into the PR. The table lists the places of other kinds the change moves in or out of the surroundings tier. If a row shows a city losing a sight a traveller would expect, such as its cathedral or main square, put it to the user before opening.
+
 #### Related Issues
 - If commit messages reference issues, include them with `Closes #N` / `Fixes #N` (the merge closes the issue) or `Part of #N` (partial progress — the issue stays open). Use `Relates to #N` only for a loose association that should not drive the issue's board status.
 - Also search open issues for matches: `gh issue list --state open --limit 500 --json number,title` (the default `--limit` is 30, far below this repo's open count) — look for issues related to the branch's changes by title/keyword
