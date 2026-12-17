@@ -4,7 +4,7 @@
  */
 
 import { z } from 'zod/v4';
-import { IDENTIFIER_SCHEMES, IDENTIFIER_WORDS, isIdentifier } from '@tyr/shared/identifiers';
+import { IDENTIFIER_SCHEMES, IDENTIFIER_WORDS, SOURCE_ID_SHAPES, isIdentifier } from '@tyr/shared/identifiers';
 import { MAPS_APPS, MAX_READING_LANGUAGES, READING_LANGUAGE } from '@tyr/shared/preferences';
 import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { VIEW_FIELDS } from '../db/sourceViews.js';
@@ -471,9 +471,18 @@ export const sourceIdParamSchema = z.object({
   sourceId: rowIdSchema,
 });
 
-/** The component-item search narrowed to one site (#1429); absent, the whole catalogue. */
+/**
+ * The component-item search narrowed to one site (#1429); absent, the whole
+ * catalogue. A site's card names it by its place (`experienceId`); the admin
+ * panel by its number on the World Heritage List (`site`), the number an admin
+ * reads off the List (#3117): a place id typed there searched another site.
+ */
 export const findComponentItemsQuerySchema = z.object({
   experienceId: rowIdSchema.optional(),
+  // Read as a number, so 01718 finds the site the List stores as 1718.
+  site: z.string().trim().regex(SOURCE_ID_SHAPES['whc-site'], 'A World Heritage number, as 1718')
+    .transform(number => number.replace(/^0+(?=\d)/, '')).optional()
+    .describe('The site\'s number on the World Heritage List, as 1718 for Frontiers of the Roman Empire – Dacia'),
 });
 
 /** A public dump the catalogue reads, by its key in the dump catalog (ADR-0101). */

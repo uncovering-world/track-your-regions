@@ -48,6 +48,7 @@ import { acceptSureReadings } from '../experience/sureReadings.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
 import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
+import { readComponentSearchSite } from './componentSearchSite.js';
 import { waitingCountsBySource } from '../experience/waitingCounts.js';
 import {
   syncUnescoSites,
@@ -388,12 +389,13 @@ export async function fixImages(
 /**
  * Search Wikidata for the items of a source's components that no item records
  * the reference of, and propose each to a curator (#1272) — for every site, or
- * for the one `experienceId` names (#1429), which has to be one of the source's
- * own sites.
- * POST /api/admin/sync/sources/:sourceId/find-component-items[?experienceId=]
+ * for the one a site's card names by its place (`experienceId`, #1429) or the
+ * admin panel by its number on the World Heritage List (`site`, #3117), which
+ * has to be a site of the source with components.
+ * POST /api/admin/sync/sources/:sourceId/find-component-items[?experienceId=|?site=]
  */
 export async function findComponentItems(
-  { params: { sourceId }, query: { experienceId }, caller }: {
+  { params: { sourceId }, query: { experienceId, site: listNumber }, caller }: {
     params: SourceParams; query: z.output<typeof findComponentItemsQuerySchema>; caller: Express.User;
   },
 ): Promise<ComponentItemSearchStarted> {
@@ -401,15 +403,19 @@ export async function findComponentItems(
   let site: { id: number; name: string } | undefined;
   // Asked after the source's own doors, so a site sent to a source that does
   // not exist or does not search is told that, not that the site is unknown.
+  // A site that answers for no component record is refused before the run,
+  // since a search of it would read as a finished search of 0 of 0 (#3117).
+  // A site whose every component holds its item still runs: its 0 of 0 is
+  // true, and the pass still looks for better points for roughly placed ones.
   const siteOf = async () => {
-    if (experienceId === undefined) return;
-    const found = await pool.query<{ id: number; name: string }>(
-      `SELECT e.id, e.name FROM experiences e
-        WHERE e.id = $1 AND EXISTS (SELECT 1 FROM source_records m WHERE m.experience_id = e.id AND m.source_id = $2)`,
-      [experienceId, sourceId],
-    );
-    if (!found.rows[0]) throw notFound('No site of this source has that id');
-    site = found.rows[0];
+    if (experienceId === undefined && listNumber === undefined) return;
+    if (experienceId !== undefined && listNumber !== undefined) throw badRequest('Name the site by its place or by its number, not both');
+    const named = await readComponentSearchSite(sourceId, experienceId, listNumber);
+    if (!named) {
+      throw notFound(listNumber === undefined ? 'No site of this source has that id' : `No World Heritage site has the number ${listNumber}`);
+    }
+    if (!named.hasComponents) throw badRequest(`${named.name} has no components to search`);
+    site = { id: named.id, name: named.name };
   };
   await startBesideSync(
     sourceId, caller.id, search && ((triggeredBy) => search(triggeredBy, site)), 'Find component items', siteOf,
