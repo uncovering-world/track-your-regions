@@ -139,8 +139,14 @@ CREATE TABLE IF NOT EXISTS record_rule_reads (
 -- The pool a place kind's run measured its bars on (ADR-0175 decisions 1 and 5): how many
 -- candidates the kind's admission pool held, and the readership year the readers' bars were read
 -- over, from its first month to its last. A run that read no year keeps the readers' bars of the
--- source's last live run that read one and names it (decision 6). Writer:
--- services/sync/places/worldMemory.ts, when the run's world tier opens; nothing else. Readers:
+-- source's last live run that read one and names it (decision 6). The surroundings row is the
+-- pass's surroundings pool the run measured its surroundings tier in (ADR-0171, #3095): every item
+-- of the live kinds' and the museums' classes with a point (2,152,319 on 2026-12-16), and the year
+-- its readers were read over, with no bar, since each place's lines are its own neighbours'. Every
+-- source of the pass that read the pool keeps the same row, for a later reader to compare a
+-- pool's growth by; none reads it yet. Writer:
+-- services/sync/places/worldMemory.ts, when the run's world tier opens and when its surroundings
+-- tier reads the pool; nothing else. Readers:
 -- services/sync/places/worldMemory.ts (the kept readers' bars), controllers/experience/kindRule.ts
 -- (the rule behind a card's i) and controllers/admin/catalogueCoverage/reportQueries.ts (the
 -- coverage report's editions line).

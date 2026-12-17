@@ -688,7 +688,7 @@
    "table": "experience_sync_pools",
    "writer": "services/sync/places/worldMemory.ts",
    "reader": "controllers/experience/kindRule.ts",
-   "when": "a place kind's run, when its world tier opens: the pool it measured its bars on"
+   "when": "a place kind's run, when its world tier opens: the pool it measured its bars on; and when its surroundings tier reads the pass's pool: that pool's size and year"
   },
   {
    "table": "experience_sync_bars",
