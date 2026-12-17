@@ -28,7 +28,7 @@ import type {
   idParamSchema, markTreasureViewedBodySchema, treasureIdParamSchema, viewedTreasureIdsQuerySchema,
 } from '../../types/index.js';
 import { placeStandsAtSql } from '../../db/placePins.js';
-import { tickedJsonSql, tickedPlaceJsonSql } from '../../db/visits.js';
+import { seenWorksSql, tickedJsonSql, tickedPlaceJsonSql, workTickPlacesSql } from '../../db/visits.js';
 import { removedVisitsOf, removeVisits, tickWork } from '../../db/visitWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
@@ -190,6 +190,10 @@ function workLeftSql(link: string): string {
 /**
  * Get viewed treasure IDs for current user
  * GET /api/users/me/viewed-treasures/ids
+ *
+ * The works the traveller has seen (`seenWorksSql`): with a visit of their own,
+ * or one object with a place they ticked (ADR-0225 decision 28, #3092), the
+ * Temple of Dendur ticked reading seen in the Met's list.
  */
 export async function getViewedTreasureIds(
   { query: q, caller }: { query: z.output<typeof viewedTreasureIdsQuerySchema>; caller: Express.User },
@@ -199,7 +203,7 @@ export async function getViewedTreasureIds(
 
   let query = `
     SELECT uvt.treasure_id
-    FROM user_visits uvt
+    FROM ${seenWorksSql('$1')} uvt
   `;
 
   const params: number[] = [userId];
@@ -211,12 +215,10 @@ export async function getViewedTreasureIds(
     // (ADR-0022 decision 4, ADR-0044).
     query += `
       JOIN experience_treasures et ON uvt.treasure_id = et.treasure_id
-      WHERE uvt.user_id = $1 AND et.experience_id = $2
+      WHERE et.experience_id = $2
         AND ${placedLinkSql('et')}
     `;
     params.push(experienceId);
-  } else {
-    query += ' WHERE uvt.user_id = $1 AND uvt.treasure_id IS NOT NULL';
   }
 
   const result = await pool.query<{ treasure_id: NonNullable<UserVisitsRow['treasure_id']> }>(query, params);
@@ -297,13 +299,20 @@ export async function markTreasureViewed(
  * Unmark a treasure as viewed
  * DELETE /api/users/me/viewed-treasures/:treasureId
  * The work's visit goes with its trips, which the answer carries for its
- * Undo (#2120). Does NOT unvisit the venue.
+ * Undo (#2120), and so does the own visit of a place it is one object with,
+ * the two being one tick (`workTickPlacesSql`, ADR-0225 decision 28): the
+ * Temple of Dendur unseen is the place unticked. A place a reader may no
+ * longer be shown keeps its visit, which no Undo could put back. Does NOT
+ * unvisit the venue.
  */
 export async function unmarkTreasureViewed(
   { params: { treasureId }, caller }: { params: z.output<typeof treasureIdParamSchema>; caller: Express.User },
 ): Promise<TreasureViewUnmarked> {
   const rows = await removeVisits(
-    'SELECT v.id FROM user_visits v WHERE v.user_id = $1 AND v.treasure_id = $2 FOR UPDATE OF v',
+    `SELECT v.id FROM user_visits v
+       LEFT JOIN (${workTickPlacesSql('$2')}) pl ON v.experience_id = pl.id
+      WHERE v.user_id = $1 AND (v.treasure_id = $2 OR pl.id IS NOT NULL)
+      FOR UPDATE OF v`,
     [caller.id, treasureId],
   );
   return { success: true, treasureId, removed: removedVisitsOf(rows) };
