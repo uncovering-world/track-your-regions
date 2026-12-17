@@ -17,10 +17,10 @@ import { pool } from '../../../db/index.js';
 import type { ContainerFacts, EntityFacts, PoolCast, PoolEntity } from '../publicArt/queries.js';
 import { castKey, namingPart } from '../publicArt/castNaming.js';
 import type { SubjectFacts } from '../publicArt/subjects.js';
-import { parseWktPoint, preferredCoordinate, preferredPicture, withCoordinate } from '../wikidataUtils.js';
+import { parseWktPoint, preferredCoordinate, withCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import {
-  articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, picturesOf, standingStatements, textOf,
+  articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, pictureOf, picturesOf, standingStatements, textOf,
   wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
@@ -82,7 +82,7 @@ function poolEntity(
   const wkt = preferredCoordinate(points.map(s => wktOf(s.value)));
   if (!wkt && !placeless) return null;
   const itemPictures = picturesOf(claims.P18);
-  const picture = itemPictures.reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
+  const picture = pictureOf(claims.P18);
   const at = wkt ? parseWktPoint(wkt) : null;
   const casts = castsOf(points, terms);
   const enwiki = kept.entity.sitelinks.enwiki;

@@ -18,12 +18,12 @@ import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compac
 import type { EntityDetails, EntityEdges, MuseumPart, PoolWork, RawStatement } from '../museum/queries.js';
 import type { VenueHolding, WorkDetails } from '../museum/venueSideQueries.js';
 import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
-import { isQid, parseWktPoint, preferredCoordinate, preferredPicture } from '../wikidataUtils.js';
+import { isQid, parseWktPoint, preferredCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
 import { subsetClassTree } from './kit.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
-  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, picturesOf, standingStatements, textOf, wktOf,
+  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, pictureOf, picturesOf, standingStatements, textOf, wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
 import { madeDateOf, type StatedDate } from '../statedDate.js';
@@ -37,10 +37,6 @@ const isUnknown = (value: CompactValue): boolean =>
 function pointOf(statements: CompactStatement[] | undefined): string | null {
   return preferredCoordinate(bestStatements(statements).map(s => wktOf(s.value))
     .filter((w): w is string => w !== null && parseWktPoint(w) !== null));
-}
-
-function pictureOf(statements: CompactStatement[] | undefined): string | null {
-  return picturesOf(statements).reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
 }
 
 /** The makers a work names, labelled, deduped by item and by folded label, never a label that is an id. */

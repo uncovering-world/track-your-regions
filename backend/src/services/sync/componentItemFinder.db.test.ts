@@ -86,14 +86,12 @@ vi.mock('./componentItemQueries.js', async (importOriginal) => ({
     return [item, { all, english: all[0] ?? null }];
   }))),
 }));
-vi.mock('../dumps/wikidata/subsetTables.js', () => ({
-  latestSubset: vi.fn(async () => ({ dumpDate: '2026-10-05', swappedAt: new Date(), needs: 'nothing' })),
-  entitiesAreHeld: vi.fn(async () => true),
-}));
+// Whether a copy is held is `heldSubset`'s own rule, specced in `subsetTables.test.ts`.
+vi.mock('../dumps/wikidata/subsetTables.js', () => ({ heldSubset: vi.fn(async () => ({ dumpDate: '2026-10-05' })) }));
 
 const { pool } = await import('../../db/index.js');
 const queries = { ...await import('./componentItemQueries.js'), ...await import('./subset/componentItems.js') };
-const { entitiesAreHeld, latestSubset } = await import('../dumps/wikidata/subsetTables.js');
+const { heldSubset } = await import('../dumps/wikidata/subsetTables.js');
 const { FINDER_STEPS, findComponentItems } = await import('./componentItemFinder.js');
 const { WaitBudget } = await import('./sourceRetry.js');
 
@@ -424,17 +422,10 @@ describe('findComponentItems', () => {
     expect((await proposals()).map(p => p.wikidata_item)).toEqual([MAIREA_ITEM, BOLOGA_ITEM, REFUSED_ITEM]);
   });
 
-  it('refuses to run without a subset built, leaving every proposal as it was (#1435)', async () => {
-    vi.mocked(latestSubset).mockResolvedValueOnce(null);
+  it('refuses to run without a subset held, built or not, leaving every proposal as it was (#1435)', async () => {
+    vi.mocked(heldSubset).mockResolvedValueOnce(null);
 
-    await expect(run()).rejects.toThrow(/subset is not built/);
-    expect((await proposals()).map(p => p.wikidata_item)).toEqual([STALE_ITEM, REFUSED_ITEM]);
-  });
-
-  it('refuses to run over a subset a database crash emptied, its build record standing (#1435)', async () => {
-    vi.mocked(entitiesAreHeld).mockResolvedValueOnce(false);
-
-    await expect(run()).rejects.toThrow(/crash emptied it/);
+    await expect(run()).rejects.toThrow(/subset is not built \(or a database crash emptied it\)/);
     expect((await proposals()).map(p => p.wikidata_item)).toEqual([STALE_ITEM, REFUSED_ITEM]);
   });
 

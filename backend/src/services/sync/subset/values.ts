@@ -8,6 +8,7 @@
  */
 
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
+import { preferredPicture } from '../wikidataUtils.js';
 
 /**
  * The statements `wdt:` reads: the preferred ones where there are any, the
@@ -73,6 +74,11 @@ export function picturesOf(statements: CompactStatement[] | undefined): string[]
   const urls = bestStatements(statements).map(s => textOf(s.value)).filter((f): f is string => f !== null).map(pictureUrl);
   // By UTF-16 code unit, the order `preferredPicture`'s `<` compares in.
   return [...new Set(urls)].sort();
+}
+
+/** The one picture a run keeps of an item's best `P18` statements: `preferredPicture`'s fold of `picturesOf`; null without one. */
+export function pictureOf(statements: CompactStatement[] | undefined): string | null {
+  return picturesOf(statements).reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
 }
 
 /**

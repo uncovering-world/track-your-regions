@@ -736,6 +736,16 @@ export async function entitiesAreHeld(): Promise<boolean> {
   return Boolean(result.rows[0]?.held);
 }
 
+/**
+ * The subset a reader reads, or null where none is held: none built, or one a
+ * database crash emptied while its record stands (`entitiesAreHeld`). A reader
+ * that read empty tables as answered would clear what it reads them for.
+ */
+export async function heldSubset(): Promise<{ dumpDate: string } | null> {
+  const subset = await latestSubset();
+  return subset && await entitiesAreHeld() ? subset : null;
+}
+
 /** The counts and rules the subset now in place was recorded with, or null where none is. */
 export async function latestSubsetCounts(): Promise<{ dumpDate: string; counts: Record<string, number>; rules: BuildRules | null } | null> {
   const result = await pool.query<{ dump_date: string; counts: Record<string, number>; rules: BuildRules | null }>(

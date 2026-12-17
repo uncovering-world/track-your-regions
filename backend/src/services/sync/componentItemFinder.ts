@@ -36,7 +36,7 @@ import {
   classesOfItems, classesUnder, componentNumbers, itemsInBoxes, itemsUnder, partsOfSites, placesOf, registerCodesOf, settlementsAmong,
   type Box, type StandingPlace,
 } from './subset/componentItems.js';
-import { entitiesAreHeld, latestSubset } from '../dumps/wikidata/subsetTables.js';
+import { heldSubset } from '../dumps/wikidata/subsetTables.js';
 import { withRegisterCodes } from './componentItemRegisters.js';
 import { evidenceOf } from './subset/itemEvidence.js';
 import { termsOf } from './subset/entities.js';
@@ -522,17 +522,6 @@ async function writeProposals(
   } finally {
     client.release();
   }
-}
-
-/**
- * The subset the finder reads, or null where there is none to read. The
- * subset's tables are unlogged: a database crash empties them while the
- * build's record stands, and a pass over empty tables would clear every open
- * proposal.
- */
-export async function heldSubset(): Promise<{ dumpDate: string } | null> {
-  const subset = await latestSubset();
-  return subset && await entitiesAreHeld() ? subset : null;
 }
 
 export async function findComponentItems(options: FinderOptions): Promise<{ report: ComponentItemReport; matches: ComponentMatch[] }> {
