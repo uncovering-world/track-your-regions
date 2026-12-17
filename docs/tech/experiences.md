@@ -11294,7 +11294,8 @@ the card asks `POST /api/experiences/:id/component-item-suggestions`
 stored judgement made for the question as it stands now. `askedSql` states that key in full:
 the question's version (`COMPONENT_ITEM_QUESTION_VERSION`), the site, the component's name,
 reference and coordinate, and the item's label, coordinate, distance, name similarity, the
-rule that found it and what it states of itself (`evidence`). So a candidate the finder proposes again with other measures or other statements, a component the
+rule that found it, what it states of itself (`evidence`) and the other items Wikidata gives the
+component's reference to (`reference_carriers`). So a candidate the finder proposes again with other measures, other statements or another carrier, a component the
 list renames or moves, and a question worded anew are all asked about again. The earlier answers
 stay recorded as the calls they were (#1944). Where no judgement is stored, the card uses
 the *Where is it?* card's current reading of the candidate as a hint, which stands for it
@@ -11311,7 +11312,16 @@ suggestion the card treats as optional), each
 question carrying the site's name and countries, the component's name, reference and
 coordinate, the candidate's item, label and coordinate, the distance, the similarity, what
 Wikidata states of the item (its description, other names, classes, what it is part of, its
-designations, where it is and its World Heritage references, as the finder kept them) and the
+designations, where it is and its World Heritage references, as the finder kept them), the other
+items Wikidata gives the component's reference to, named as the card's warning names them: where
+the candidate carries the reference too, that the number alone does not make it the component
+(Mérida's 664-005 was offered a register entry while the amphitheatre's own item carries the same
+number), and where it does not, that the number sits on those items and not on this one. Whether
+the candidate carries it is what the finder recorded beside its evidence (`carriesReference`), read
+from every reference statement it found the carriers from and not from the capped best-ranked list
+Jev is shown, with the reference it read them for (`carriersFor`): a component the list renumbered
+since that pass, and evidence kept before the pass recorded them, are told nothing of carriers until
+the next pass reads them again (question version 5, `carrierWords`), and the
 rule — for a part the site's own item names, that such an item's coordinate often stands a
 kilometre or two from the point, so the distance alone decides little: told nothing of it, the
 first reading on the Dacian frontier (2026-10-09) leaned *same* at 16–54 % on the forts of Olteni,
