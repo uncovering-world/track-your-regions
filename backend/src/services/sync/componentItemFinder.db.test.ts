@@ -234,7 +234,7 @@ describe('findComponentItems', () => {
       [[points.mairea, points.bologa]],
     );
     expect(rows).toEqual([
-      { wikidata_item: MAIREA_ITEM, evidence: { ...MAIREA_EVIDENCE, carriesReference: false, carriersFor: '9840bis-001' } },
+      { wikidata_item: MAIREA_ITEM, evidence: { ...MAIREA_EVIDENCE, carriesReference: false, carriersFor: '09840bis-001' } },
       { wikidata_item: BOLOGA_ITEM, evidence: { description: null, names: [], kinds: [], partOf: [], designations: [], locatedIn: [], references: [], carriesReference: false, carriersFor: '9840-002' } },
     ]);
   });
@@ -259,7 +259,7 @@ describe('findComponentItems', () => {
     );
     // Bologa's candidate carries the reference itself, Mairea's does not: the question says which.
     expect(rows).toEqual([
-      { wikidata_item: MAIREA_ITEM, reference_carriers: [{ item: 'Q98492', label: 'Q98492' }], carries: false, for: '9840bis-001' },
+      { wikidata_item: MAIREA_ITEM, reference_carriers: [{ item: 'Q98492', label: 'Q98492' }], carries: false, for: '09840bis-001' },
       { wikidata_item: BOLOGA_ITEM, reference_carriers: [{ item: 'Q98490', label: 'Q98490' }, { item: 'Q98491', label: 'Q98491' }], carries: true, for: '9840-002' },
     ]);
   });

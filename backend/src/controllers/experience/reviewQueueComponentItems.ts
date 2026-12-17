@@ -28,7 +28,7 @@ import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, recordsAnsweredUnderSql, rowKindJoinSql, siteMembershipSql } from '../../db/membership.js';
 import { pinNameSql, pinOfPartSql, pinReferenceSql, pinsShownSql } from '../../db/placePins.js';
 import { candidateHoldsSql } from '../../db/placeWholes.js';
-import { candidateOtherSitesSql } from '../../db/componentItemSites.js';
+import { candidateOtherSitesSql, referenceCarriersSql } from '../../db/componentItemSites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { componentItemsOpenSql, openProposalSql } from './reviewQueuePredicates.js';
@@ -54,7 +54,7 @@ const CANDIDATES = `(SELECT jsonb_agg(jsonb_build_object(
            'registerDisagrees', p.register_disagrees,
            'holds', ${candidateHoldsSql('p.wikidata_item', 'rec')},
            'otherSites', ${candidateOtherSitesSql('p.wikidata_item', 'rec')},
-           'referenceCarriers', COALESCE(p.reference_carriers, '[]'::jsonb),
+           'referenceCarriers', ${referenceCarriersSql('p', 'rec')},
            'proposedAt', p.proposed_at)
          ORDER BY rec.listing_ordinal NULLS LAST, rec.id, p.exact DESC, p.register_disagrees, p.distance_m, p.id)
        FROM ${recordsAnsweredUnderSql('e.id', 'rec')}

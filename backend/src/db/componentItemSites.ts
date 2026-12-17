@@ -49,6 +49,22 @@ function wholesNamedSql(item: string): string {
 }
 
 /**
+ * The other items Wikidata gives the component's own reference to (#1944), on
+ * the candidate `p` (an `experience_component_item_proposals` alias) offered
+ * for the record `rec`, as the finder kept them: a jsonb array of
+ * `{ item, label }`, empty where none does. They hold only while they were read
+ * for the reference the record states now (`carriersFor` in the proposal's
+ * evidence): a component the list renumbered since the pass, or a proposal kept
+ * before the pass recorded which reference, has none until the next pass reads
+ * it, as any candidate a pass has not read is told nothing of them. The card's
+ * warning, the batch rule and Jev's question all read this.
+ */
+export function referenceCarriersSql(p: string, rec: string): string {
+  return `(CASE WHEN ${p}.evidence->>'carriersFor' = ${rec}.external_id
+                THEN COALESCE(${p}.reference_carriers, '[]'::jsonb) ELSE '[]'::jsonb END)`;
+}
+
+/**
  * The other World Heritage sites the item `item`, offered for the record
  * `rec`, says it is part of, as a jsonb array of `{ item, name }`: the whole's
  * Wikidata item and the site's name, by name; empty where it names none.

@@ -38,8 +38,9 @@ export interface ItemEvidence {
   carriesReference?: boolean;
   /**
    * The component's reference `carriesReference` and the proposal's carriers were read for, as
-   * the finder keys it (`listRef`, lower case): a component the list renumbers after the pass
-   * keeps them for its old reference until the next pass reads it again.
+   * its record stated it: a component the list renumbers after the pass keeps them for its old
+   * reference until the next pass reads it again, and every reader takes them only while this is
+   * the record's reference (`referenceCarriersSql`).
    */
   carriersFor?: string;
 }
