@@ -20,6 +20,7 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
+import { referenceCarriersSql } from '../../db/componentItemSites.js';
 
 /**
  * What Jev can say of a candidate: the item is the component, another place, a part inside it,
@@ -41,7 +42,7 @@ export const COMPONENT_ITEM_QUESTION_VERSION = 5;
  * part of, the component's name, reference and coordinate as its record states
  * them, and the item's label, coordinate, distance, name similarity, the
  * rule that found it, what it states of itself (`evidence`, #1944) and the other
- * items Wikidata gives the component's reference to (`reference_carriers`). The site's name and countries go with the question as its
+ * items Wikidata gives the component's reference to (`referenceCarriersSql`). The site's name and countries go with the question as its
  * context and are not part of it. Built in SQL on every side, so no two differ
  * in how a number is spelled. A proposal whose record is gone has none.
  */
@@ -54,7 +55,7 @@ export function askedSql(p = 'p'): string {
                     'similarity', ${p}.name_similarity, 'basis', ${p}.basis,
                     'itemLat', round(ST_Y(${p}.item_location)::numeric, 5),
                     'itemLon', round(ST_X(${p}.item_location)::numeric, 5), 'evidence', ${p}.evidence,
-                    'carriers', COALESCE(${p}.reference_carriers, '[]'::jsonb))
+                    'carriers', ${referenceCarriersSql(p, 'ar')})
              FROM ${MEMBERSHIPS} ar JOIN experiences apl ON apl.id = ar.experience_id
             WHERE ar.id = ${p}.record_id)`;
 }

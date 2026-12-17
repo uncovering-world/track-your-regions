@@ -437,16 +437,41 @@ describe("a site's candidate component items (#1272)", () => {
     }
   });
 
+  const LAURIUM = [{ item: 'Q18813285', label: 'Laurium' }];
+  /** The pass found Laurium carrying the fort's component's reference, as it stood then. */
+  const carriedFor = (reference: string) => pool.query(
+    `UPDATE experience_component_item_proposals
+        SET reference_carriers = $2::jsonb,
+            evidence = jsonb_build_object('references', '[]'::jsonb, 'carriesReference', false, 'carriersFor', $3::text)
+      WHERE id = $1`,
+    [proposals.fort, JSON.stringify(LAURIUM), reference],
+  );
+
   it("warns about an exact candidate whose component's reference another item carries too, and leaves it to the card (#1944)", async () => {
-    const carriers = [{ item: 'Q18813285', label: 'Laurium' }];
-    await pool.query('UPDATE experience_component_item_proposals SET reference_carriers = $2::jsonb WHERE id = $1',
-      [proposals.fort, JSON.stringify(carriers)]);
+    await carriedFor('9850-001');
 
     const offered = (await card()).component_items as Array<{ item: string; referenceCarriers: unknown[] }>;
-    expect(offered.find(c => c.item === BOLOGA_FORT)?.referenceCarriers).toEqual(carriers);
+    expect(offered.find(c => c.item === BOLOGA_FORT)?.referenceCarriers).toEqual(LAURIUM);
     expect(offered.find(c => c.item === BUCIUMI_FORT)?.referenceCarriers).toEqual([]);
     expect(await openCandidates(SITE, 'exact')).toEqual([]);
     expect(await openCandidates(SITE, 'all')).toContainEqual(key('bologa', BOLOGA_FORT));
+  });
+
+  it('neither warns nor holds back a candidate whose carriers were read for a number the list has since changed, or for none (#3125)', async () => {
+    // The pass read Laurium as a carrier of 9850-001; the list then renumbered Bologa's component.
+    await carriedFor('9850-001');
+    await pool.query("UPDATE source_records SET external_id = '9850rev-001' WHERE id = $1", [records.bologa]);
+
+    let offered = (await card()).component_items as Array<{ item: string; referenceCarriers: unknown[] }>;
+    expect(offered.find(c => c.item === BOLOGA_FORT)?.referenceCarriers).toEqual([]);
+    expect(await openCandidates(SITE, 'exact')).toContainEqual(key('bologa', BOLOGA_FORT));
+
+    // A proposal kept before a pass recorded which number its carriers are for.
+    await pool.query("UPDATE source_records SET external_id = '9850-001' WHERE id = $1", [records.bologa]);
+    await pool.query("UPDATE experience_component_item_proposals SET evidence = evidence - 'carriersFor' WHERE id = $1", [proposals.fort]);
+    offered = (await card()).component_items as Array<{ item: string; referenceCarriers: unknown[] }>;
+    expect(offered.find(c => c.item === BOLOGA_FORT)?.referenceCarriers).toEqual([]);
+    expect(await openCandidates(SITE, 'exact')).toContainEqual(key('bologa', BOLOGA_FORT));
   });
 
   it('leaves to the card an exact candidate whose item holds another part of the site (#1944)', async () => {

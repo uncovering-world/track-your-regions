@@ -265,15 +265,18 @@ function carriersByReference(numbers: readonly CandidateItem[]): Map<string, str
  * Each proposal with what its item states of itself, which Jev's question
  * reads, and the other items that carry its component's own reference, which
  * the card warns about (#1944). `carriers` maps a reference to the items that
- * carry it, as the numbered door read them; `refOf` a component to its own.
+ * carry it, as the numbered door read them, keyed as `carriersByReference`
+ * keys it; `refOf` a component to its own reference as its record states it,
+ * which the evidence keeps as the reference its carriers were read for.
  */
 async function withEvidence(
   proposals: ComponentMatch[], carriers: ReadonlyMap<string, readonly string[]>, refOf: ReadonlyMap<number, string>,
   hooks: QueryHooks, onStep: OnStep | undefined,
 ): Promise<ComponentMatch[]> {
+  const keyOf = (m: ComponentMatch) => listRef(refOf.get(m.recordId) ?? '').toLowerCase();
   const items = [...new Set(proposals.map(m => m.item))];
   onStep?.(STEP.evidence, `Reading what ${items.length} candidate items state of themselves`, items.length);
-  const rivals = [...new Set(proposals.flatMap(m => carriers.get(refOf.get(m.recordId) ?? '') ?? []))];
+  const rivals = [...new Set(proposals.flatMap(m => carriers.get(keyOf(m)) ?? []))];
   const [evidence, rivalTerms] = await Promise.all([
     evidenceOf(items, new Map(proposals.map(m => [m.item, m.label]))),
     termsOf(rivals),
@@ -281,14 +284,14 @@ async function withEvidence(
   const labels = new Map([...rivalTerms].flatMap(([item, terms]) => (terms.label ? [[item, terms.label] as const] : [])));
   hooks.onAnswered?.(items.length);
   return proposals.map(m => {
-    const reference = refOf.get(m.recordId) ?? '';
+    const key = keyOf(m);
     const stated = evidence.get(m.item);
     return {
       ...m,
       evidence: stated && {
-        ...stated, carriesReference: (carriers.get(reference) ?? []).includes(m.item), carriersFor: reference,
+        ...stated, carriesReference: (carriers.get(key) ?? []).includes(m.item), carriersFor: refOf.get(m.recordId),
       },
-      referenceCarriers: otherCarriers(reference, m.item, carriers, labels),
+      referenceCarriers: otherCarriers(key, m.item, carriers, labels),
     };
   });
 }
@@ -614,7 +617,7 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
 
   const proposals = await withEvidence(
     await coded(onePerItem(matches), points, counted, onStep), carriersByReference(numbers),
-    new Map(points.map(p => [p.recordId, listRef(p.externalRef).toLowerCase()])), counted, onStep);
+    new Map(points.map(p => [p.recordId, p.externalRef])), counted, onStep);
   // Every question the pass asks has an answer, so the pass answers for every
   // component it read: what an earlier pass proposed and this one does not
   // find is cleared, save a candidate a curator took back, which stays until a

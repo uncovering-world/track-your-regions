@@ -50,7 +50,7 @@ describe('the question about a candidate item of a component', () => {
 
   it('names the other items Wikidata gives the reference to where the candidate carries it too, and none where no other carries it', () => {
     const { instructions } = questionFor({
-      ...MERIDA, evidence: { ...CANDIDATE.evidence, carriesReference: true, carriersFor: '664-005' }, carriers: AMPHITHEATRE,
+      ...MERIDA, evidence: { ...CANDIDATE.evidence, carriesReference: true }, carriers: AMPHITHEATRE,
     });
     expect(instructions).toContain(
       'Wikidata also gives this component\'s reference 664-005 to "Roman amphitheatre of Mérida" (Q2360379), '
@@ -60,24 +60,11 @@ describe('the question about a candidate item of a component', () => {
   });
 
   it('says the reference is not on the item where the finder found it does not carry it, and names a carrier with no label by its id', () => {
-    // A padded list reference, keyed by the finder without its zero.
     const { instructions } = questionFor({
       ...CANDIDATE, pointRef: '0664-005', basis: 'near' as const,
-      evidence: { ...CANDIDATE.evidence, references: [], carriesReference: false, carriersFor: '664-005' },
+      evidence: { ...CANDIDATE.evidence, references: [], carriesReference: false },
       carriers: [{ item: 'Q2360379', label: 'Q2360379' }],
     });
     expect(instructions).toContain('Wikidata gives this component\'s reference 0664-005 to Q2360379, and not to this item.');
-  });
-
-  it('says nothing of carriers read for another reference, or kept before the finder recorded which one', () => {
-    // The list renumbered the component since the pass read its carriers.
-    const renumbered = questionFor({
-      ...MERIDA, pointRef: '664rev-005',
-      evidence: { ...CANDIDATE.evidence, carriesReference: true, carriersFor: '664-005' }, carriers: AMPHITHEATRE,
-    });
-    expect(renumbered.instructions).not.toContain('gives this component');
-    // Evidence from before the pass recorded it, whatever its capped list of references holds.
-    const kept = questionFor({ ...MERIDA, evidence: { ...CANDIDATE.evidence, references: ['664-099'] }, carriers: AMPHITHEATRE });
-    expect(kept.instructions).not.toContain('gives this component');
   });
 });

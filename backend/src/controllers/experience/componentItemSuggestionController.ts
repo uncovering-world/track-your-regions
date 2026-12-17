@@ -35,9 +35,9 @@ import { candidateReadingSql } from './candidateReading.js';
 import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { recordsAnsweredUnderSql } from '../../db/membership.js';
+import { referenceCarriersSql } from '../../db/componentItemSites.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 import type { ItemEvidence, ReferenceCarrier } from '../../services/sync/componentItemEvidence.js';
-import { listRef } from '../../services/sync/unescoWikidata.js';
 
 interface CandidateRow {
   recordId: number;
@@ -128,27 +128,26 @@ export function evidenceWords(evidence: ItemEvidence | null): string {
 }
 
 /**
- * The other items Wikidata gives the component's reference to, for Jev (#1944): the card
- * warns the curator of them. Where the candidate carries the reference too, the number
- * alone does not tell them apart (Mérida's 664-005, offered a register entry while the
- * amphitheatre's own item carries the same number). Where it does not, the number sits on
- * another item and not on this one, which speaks against the candidate. Both come from the
- * finder's pass (`carriesReference`, `carriersFor`), read from every reference statement it
- * found the carriers from, and are said only while the reference they were read for is the
- * component's own, compared as the finder keys it (`listRef`, lower case): a component the
- * list renumbered since, or evidence kept before the pass recorded them, is told nothing of
- * them. A carrier with no label is named by its id, as on the card.
+ * The other items Wikidata gives the component's reference to, for Jev (#1944), as the card
+ * warns the curator of them (`referenceCarriersSql`: only those read for the reference the
+ * record states now). Where the candidate carries the reference too, the number alone does
+ * not tell them apart (Mérida's 664-005, offered a register entry while the amphitheatre's own
+ * item carries the same number). Where it does not, the number sits on another item and not on
+ * this one, which speaks against the candidate. Whether it carries it is what the finder
+ * recorded from every reference statement it found the carriers from (`carriesReference`). A
+ * carrier with no label is named by its id, as on the card. Nothing where no other item
+ * carries it.
  */
 export function carrierWords(
   reference: string | null, carriers: readonly ReferenceCarrier[], evidence: ItemEvidence | null,
 ): string {
-  const key = reference ? listRef(reference).toLowerCase() : null;
-  if (!carriers.length || key === null || evidence?.carriersFor !== key) return '';
+  if (!carriers.length) return '';
   const named = carriers.map(c => (c.label === c.item ? c.item : `"${c.label}" (${c.item})`)).join(', ');
-  return evidence.carriesReference
-    ? `Wikidata also gives this component's reference ${reference} to ${named}, so the reference alone does not `
+  const which = reference ? ` ${reference}` : '';
+  return evidence?.carriesReference
+    ? `Wikidata also gives this component's reference${which} to ${named}, so the reference alone does not `
       + 'make the item this component. '
-    : `Wikidata gives this component's reference ${reference} to ${named}, and not to this item. `;
+    : `Wikidata gives this component's reference${which} to ${named}, and not to this item. `;
 }
 
 /**
@@ -180,7 +179,7 @@ async function openCandidates(
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
-                      'evidence', p.evidence, 'carriers', COALESCE(p.reference_carriers, '[]'::jsonb),
+                      'evidence', p.evidence, 'carriers', ${referenceCarriersSql('p', 'rec')},
                       'stored', ${candidateReadingSql('p')}, 'asked', ${askedSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
