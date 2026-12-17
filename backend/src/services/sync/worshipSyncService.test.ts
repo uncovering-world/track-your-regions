@@ -47,7 +47,7 @@ vi.mock('./places/surroundingsTier.js', async (importOriginal) => ({
   surroundingsArrivals: vi.fn(async () => ({ items: [], filtered: [] })),
 }));
 // What the source's world tier last read (ADR-0175 decision 6) is its own module's (`places/worldMemory.ts`).
-const history = vi.hoisted(() => ({ memory: { bars: null, readers: new Map(), guided: new Map() }, keep: vi.fn() }));
+const history = vi.hoisted(() => ({ memory: { bars: null, readers: new Map(), guided: new Map() }, keep: vi.fn(), keepSurroundings: vi.fn() }));
 vi.mock('./places/worldMemory.js', () => ({ worldHistory: vi.fn(async () => history) }));
 vi.mock('./worship/worshipTest.js', () => ({ worshipVerdict: vi.fn() }));
 vi.mock('./worship/places.js', () => ({ WORSHIP_KIND: { name: 'places of worship' } }));
@@ -264,6 +264,8 @@ describe('what the worship run fetches', () => {
     const { worldHistory } = await import('./places/worldMemory.js');
     expect(vi.mocked(worldHistory)).toHaveBeenCalledWith(4, 913);
     expect(mockedCollect.mock.calls[0][0].placeWorld).toEqual({ history });
+    // The surroundings pool the run read (none in the spec) is kept as the run's own (#3095).
+    expect(history.keepSurroundings).toHaveBeenCalledWith(null);
   });
 
   it('leaves a place the surroundings tier holds as it stands when that tier was not read (ADR-0175 decision 6)', async () => {

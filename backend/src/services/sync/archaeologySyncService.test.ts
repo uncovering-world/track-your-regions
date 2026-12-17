@@ -384,6 +384,19 @@ describe('what the archaeology run fetches', () => {
     expect(result.fetchedCount).toBe(900);
   });
 
+  it('keeps the surroundings pool its sites were measured in as the run\'s own, as it hands the pool over (#3095)', async () => {
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
+    collected([museum()]);
+    const read = { rows: new Map([['Q1418543', {}], ['Q774967', {}]]), around: new Map(), seconds: 0, year: '2025-12 to 2026-11' };
+    const gather = vi.fn(async () => ({ gathered: { shares: new Map() }, sparql: vi.fn(), surroundings: async () => read }));
+    await archaeologySource(gather as never, {}).fetchItems(progress(), []);
+    const deps = mockedCollect.mock.calls[0][0];
+    expect((await deps.surroundings!()).pool).toBe(read);
+    const kept = mockedQuery.mock.calls.find(([sql]) => /INSERT INTO experience_sync_pools/.test(sql as string));
+    expect(kept?.[0]).toMatch(/'surroundings'/);
+    expect(kept?.[1]).toEqual([62, 2, '2025-12-01', '2026-11-01']);
+  });
+
   it('asks English Wikipedia through the one door, with the run\'s own agent', async () => {
     mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
     collected([museum()]);

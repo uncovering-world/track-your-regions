@@ -477,8 +477,10 @@ async function fetchLandmarkItems(
   let spareTier: 'surroundings' | undefined;
   if (classifier.surroundings) {
     const surroundingsHeld = await admittedExternalIds(sourceId, undefined, 'surroundings');
+    const pool = await surroundingsPool();
+    await history.keepSurroundings(pool);
     const surroundings = await classifier.surroundings.arrivals(
-      run, sparql, gathered, new Set(items.map((item) => item.qid)), await surroundingsPool(), surroundingsHeld, history.memory,
+      run, sparql, gathered, new Set(items.map((item) => item.qid)), pool, surroundingsHeld, history.memory,
     );
     mergeSurroundings(items, filtered, surroundings, (item) => item.qid, surroundingsHeld);
     // Not read this run (`surroundings.skipped`): its rows stay as they are.

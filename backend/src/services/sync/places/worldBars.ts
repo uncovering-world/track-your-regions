@@ -17,7 +17,8 @@
 import { why, type AdmissionEvidence, type AdmissionWhy } from '@tyr/shared/admission';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { chunk } from '../wikidataQueries.js';
-import { readershipYear, readWorks, type ReadershipYear } from '../../dumps/readership/workReadership.js';
+import { readershipYear, readWorks } from '../../dumps/readership/workReadership.js';
+import { yearInWords } from './candidates.js';
 import { latestUsage, usedByAGuide } from '../../dumps/wikivoyage/usageTables.js';
 import { fetchStreetArtMarks } from '../publicArt/streetArtQueries.js';
 import { WORLD_FRAME, type WorldFrame } from './admissionRegister.js';
@@ -287,9 +288,6 @@ export function barsLine(
 }
 
 const READ_BATCH = 5_000;
-
-/** A readership year in words, as a run's bars record it: its first and last month. */
-const yearInWords = (year: ReadershipYear) => `${year.months[0].slice(0, 7)} to ${year.months[year.months.length - 1].slice(0, 7)}`;
 
 /**
  * A year's readers and the guide's use of `qids`, read in batches. The Atlas

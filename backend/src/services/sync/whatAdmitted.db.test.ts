@@ -4,7 +4,7 @@ import { why } from '@tyr/shared/admission';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
 import { admittedExternalIds, countAdmitted, markRefused, restoreAdmission } from './admission.js';
 import { createSyncLog, lastLiveRunSql, updateSyncLog } from './syncUtils.js';
-import { keepWorldBars, readWorldMemory } from './places/worldMemory.js';
+import { keepSurroundingsPool, keepWorldBars, readWorldMemory } from './places/worldMemory.js';
 
 /**
  * What admitted a membership (#2650, ADR-0225 decisions 12 and 13), executed
@@ -198,6 +198,10 @@ describe("a run's mode and its bars", () => {
     // Places of worship's run 1054, as the keeper read it: 16 editions, 48,299 readers, 10,351 guided.
     await keepWorldBars(live, { editions: 16, readers: 48_299, guidedReaders: 10_351, pool: 56_990, year: '2025-11 to 2026-10' });
     await keepWorldBars(preview, { editions: 9, readers: 1_000, guidedReaders: 500, pool: 56_990, year: '2025-11 to 2026-10' });
+    // The surroundings pool the run measured its surroundings tier in, kept beside the world's (#3095): three items here.
+    const surroundingsPool = { rows: new Map([['Q1', {}], ['Q2', {}], ['Q3', {}]]), around: new Map(), seconds: 0, year: '2025-11 to 2026-10' };
+    await keepSurroundingsPool(live, surroundingsPool as never);
+    await keepSurroundingsPool(live, { ...surroundingsPool, rows: new Map([['Q1', {}], ['Q2', {}]]) } as never);
     const closed = { fetched: 0, created: 0, updated: 0, unchanged: 0, missing: 0, curatedConflicts: 0, held: 0, filtered: 0, errors: 0 };
     await updateSyncLog(live, 'success', closed as never);
     await updateSyncLog(preview, 'success', closed as never);
@@ -212,12 +216,18 @@ describe("a run's mode and its bars", () => {
 
     const memory = await readWorldMemory(worship);
     expect(memory.bars).toEqual({ readers: 48_299, guidedReaders: 10_351, year: '2025-11 to 2026-10', logId: live });
-    const pools = await pool.query<{ readers_from: string; readers_until: string }>(
-      `SELECT to_char(readers_from, 'YYYY-MM-DD') AS readers_from, to_char(readers_until, 'YYYY-MM-DD') AS readers_until
-         FROM experience_sync_pools WHERE sync_log_id = $1`,
+    const pools = await pool.query<{ tier: string; pool_size: number; readers_from: string; readers_until: string }>(
+      `SELECT tier, pool_size, to_char(readers_from, 'YYYY-MM-DD') AS readers_from, to_char(readers_until, 'YYYY-MM-DD') AS readers_until
+         FROM experience_sync_pools WHERE sync_log_id = $1 ORDER BY tier`,
       [live],
     );
-    expect(pools.rows).toEqual([{ readers_from: '2025-11-01', readers_until: '2026-10-01' }]);
+    // One row a tier: a second keep of the surroundings pool replaces the first, and no bar goes with it.
+    expect(pools.rows).toEqual([
+      { tier: 'surroundings', pool_size: 2, readers_from: '2025-11-01', readers_until: '2026-10-01' },
+      { tier: 'world', pool_size: 56_990, readers_from: '2025-11-01', readers_until: '2026-10-01' },
+    ]);
+    const bars = await pool.query('SELECT 1 FROM experience_sync_bars WHERE sync_log_id = $1 AND tier = $2', [live, 'surroundings']);
+    expect(bars.rowCount).toBe(0);
 
     await expect(pool.query(`UPDATE experience_sync_logs SET mode = 'dry' WHERE id = $1`, [live]))
       .rejects.toThrow(/experience_sync_logs_mode_check/);

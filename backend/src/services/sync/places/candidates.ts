@@ -8,7 +8,7 @@
 
 import type { WikidataLandmark } from '../types.js';
 import type { PoolEntity } from '../publicArt/queries.js';
-import { editionShares, readersAtRank, readershipYear, readWorks } from '../../dumps/readership/workReadership.js';
+import { editionShares, readersAtRank, readershipYear, readWorks, type ReadershipYear } from '../../dumps/readership/workReadership.js';
 import { chunk } from '../wikidataQueries.js';
 
 /**
@@ -37,16 +37,20 @@ export async function yearlyReadersAtRank(rank: number): Promise<number | null> 
 
 const MANY_BATCH = 5_000;
 
+/** A readership year in words, as a run's bars and pools record it: its first and last month (`2025-12 to 2026-11`). */
+export const yearInWords = (year: ReadershipYear) => `${year.months[0].slice(0, 7)} to ${year.months[year.months.length - 1].slice(0, 7)}`;
+
 /**
  * A year's readers of many items, by the counter `yearlyReaders` reads with,
  * the year and its editions' phone shares read once rather than once a batch:
  * the surroundings pool asks about hundreds of thousands of items, and the shares
  * are a pass over the whole year. Null when no year is folded. `step` runs
- * before every batch, where the run can be stopped.
+ * before every batch, where the run can be stopped. The year read is named in
+ * words (`yearInWords`), for the pool the readers are kept with.
  */
 export async function yearlyReadersOfMany(
   qids: readonly string[], logPrefix: string, step?: () => Promise<void>,
-): Promise<Map<string, number> | null> {
+): Promise<{ readers: Map<string, number>; year: string } | null> {
   const year = await readershipYear();
   if (!year) {
     console.log(`${logPrefix} No year of readership is folded with the redirects in place`);
@@ -58,7 +62,7 @@ export async function yearlyReadersOfMany(
     await step?.();
     for (const [qid, n] of (await readWorks(year, batch, shares)).views) readers.set(qid, n);
   }
-  return readers;
+  return { readers, year: yearInWords(year) };
 }
 
 /** The landmark a run writes for a candidate its kind admits, filed under `type`. */

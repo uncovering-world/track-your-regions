@@ -125,6 +125,7 @@ describe('classifyBridges when a run cannot read a signal (ADR-0175 decision 6)'
       guided: new Map(members.map((e) => [e.qid, GUIDED.includes(e.qid)])),
     },
     keep: vi.fn(async () => undefined),
+    keepSurroundings: vi.fn(async () => undefined),
   });
   const readWith = (year: typeof YEAR | null) => {
     vi.mocked(readershipYear).mockResolvedValue(year as never);
