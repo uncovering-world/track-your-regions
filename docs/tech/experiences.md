@@ -9288,9 +9288,54 @@ row (`markVisited`), and seeing a work writes the venue's (`markTreasureViewed`)
 seeing a work in Antwerp Cathedral marks the cathedral and no other of the Belfries of Belgium and
 France. Nothing is written for a whole when one of its parts is ticked.
 
+**A place and a work that are one object are one tick** (#3092, ADR-0225 decision 28). They are
+tied where a Wikidata item identifies the place in the registry (`place_identifiers`, identifying)
+and the work is known by the same item (`treasures.external_id`): `placeWorkTiesSql` in
+`db/visits.ts`, the one statement of the tie, read and never stored, as the target model's
+`place_work_ties` view is (`docs/research/2026-11-28-catalogue-target-model/schema/14-shown-rule.sql`).
+An item that only refers to a place ties nothing: Padua's fourteenth-century fresco cycles, a
+serial site whose item is also a work of the Scrovegni Chapel, stay apart, and so does an item two
+places claim. On the development catalogue on 2026-12-17 the tie holds for 8 places, among them the
+Temple of Dendur (place 10350, work 1885 at the Met), the Strasbourg astronomical clock, the
+Colossus of Constantine, three of Helsinki's statues held by HAM, and two cast groups, The Burghers
+of Calais (6919 / 1567 at the Musée Rodin) and The Gates of Hell (6949 / 819 at the Musée d'Orsay).
+Nothing is written twice; the reads take the two as one:
+
+- a work seen ticks the place it is one object with (`ticked` in `visitStatesSql`): the Temple of
+  Dendur seen in the Met's list is visited and its pin ticked, and so is every place it lies within
+  and every whole above it. A cast group is the exception, since a cast a museum holds is that
+  museum's work and one of the group's casts (the display rule of `refuseHeldInMuseums` and of a
+  cast group's pins stands): The Burghers of Calais seen at the Musée Rodin visits the group as a
+  tick under the cast in Calais does, with no tick of the group's own and no count, rather than as
+  the group ticked itself, which the target model's `reach_of()` reads it as;
+- a place ticked is its work seen (`seenWorksSql`, the one read of a work seen, which
+  `GET /api/users/me/viewed-treasures/ids` answers): the Strasbourg astronomical clock ticked reads
+  seen in the cathedral's list. A cast ticked sees no museum's cast: every cast is an object of its
+  own, so the cast in Calais leaves The Burghers of Calais unseen in the Musée Rodin's list. This
+  departs from the target model, whose `visit_groups()` makes a cast's tick its group's work seen
+  (`seen_work_id`): a museum row reading seen for a cast the traveller never stood before would be
+  a claim about the wrong object, and a checkbox whose untick finds nothing to take back;
+- an untick takes back the one tick from either side, each removed visit in its answer for the
+  Undo: the place's untick, and its card's *Unmark all*, remove the visit of the work it is one
+  object with (`placeTickWorksSql`), *Unmark all* counting each place once, and the work's untick
+  the own visit of the place (`workTickPlacesSql`), the venue's visit staying in both. The work's
+  untick takes the place's visit only where a reader may still be shown the place, read under the
+  share lock a place's untick takes: a place a curator refused since keeps its visit and its trips,
+  which no Undo could put back (`visitTargetSql`), and no longer sees its work, so the work's row
+  reads as its own visit has it and never offers an untick with nothing to take back. A cast
+  group's own tick takes back no work, since the work seen is one of its casts;
+- a tick's trips stay on the side it was made on (`ownVisitSql` in `tripController.ts` reads the
+  referent's own visit): the Temple of Dendur seen at the Met reads ticked on its place card with
+  no trips there, and its dates stay on the work's sighting at the Met.
+
+A region is painted by the visit's own ground, as before: a work seen paints its venue's, which
+the venue's visit carries, and never the tied place's (the model's `visit_ground()` reads the tick's
+own ground too). Seeing a work still writes its venue's visit and nothing else (ADR-0199 decision 6).
+
 What a traveller has visited is read one way, in `db/visits.ts`, for Map mode and Discover alike:
 
-- a pin is ticked when its place has a visit of its own (`pinTickedIds` in the ids read), and a
+- a pin is ticked by its place's own visit, or by a seen work the place is one object with
+  (`ticked` in `visitStatesSql`, `pinTickedIds` in the ids read), and a
   place's pins are its own and its leaves' (`whole_leaves`, ADR-0211), as every reader shows them
   (`placePins.ts`); the City of Graz after one house is visited, and its own pin unticked;
 - a place's state has two values (`VISITED_STATUSES`, `@tyr/shared/visits`, ADR-0206 decision
