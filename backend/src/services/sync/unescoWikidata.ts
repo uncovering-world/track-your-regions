@@ -521,6 +521,19 @@ function itemId(value: string | null): string | null {
  */
 const comparableRef = (value: string): string => value.trim().toLowerCase().replace(/\s+/g, ' ');
 
+/**
+ * The component statements a site's references may be stated in: those under
+ * the property's own number and under each number its references carry. The
+ * list numbers some properties' components under another number: the Jesuit
+ * Missions of the Guaranis is 275, and its parts are 291-001 to 291-005, the
+ * number the Argentine missions were inscribed under before the two were
+ * joined. A statement is still taken only for the full reference it states.
+ */
+export function componentCandidates(index: WorldHeritageIndex, site: string, refs: readonly string[]): Candidate[] {
+  const numbers = new Set([site.trim(), ...refs.map(ref => parseWhcRef(listRef(ref))?.site).filter((n): n is string => !!n)]);
+  return [...numbers].flatMap(number => index.bySite.get(number)?.component ?? []);
+}
+
 /** How a site's components resolved to their Wikidata items (#1269). */
 export interface ComponentResolution {
   /** Every distinct component reference of the site, with its item or none. */
@@ -535,7 +548,8 @@ export interface ComponentResolution {
 
 /**
  * Each component of a serial site, resolved to the Wikidata item whose World
- * Heritage Site ID (P757) equals its reference, read through every statement
+ * Heritage Site ID (P757) equals its reference, whatever property number that
+ * reference carries (`componentCandidates`), read through every statement
  * but one that is only deprecated: the item becomes the point's identity, which
  * #1250 merges on, and Wikidata keeps a deprecated value as wrong (ADR-0088
  * decision 1). One item resolves it; none leaves it without one; more
@@ -546,7 +560,7 @@ export interface ComponentResolution {
  */
 export function resolveComponents(index: WorldHeritageIndex, site: string, refs: readonly string[]): ComponentResolution {
   const byRef = new Map<string, Set<string>>();
-  for (const candidate of index.bySite.get(site)?.component ?? []) {
+  for (const candidate of componentCandidates(index, site, refs)) {
     const item = itemId(candidate.item);
     if (!item || candidate.deprecated) continue;
     const key = comparableRef(candidate.ref.raw);
@@ -606,7 +620,7 @@ export function componentContents(
   index: WorldHeritageIndex, site: string, items: readonly ResolvedComponent[],
 ): ComponentContent[] {
   const byItem = new Map<string, Candidate>();
-  for (const candidate of index.bySite.get(site)?.component ?? []) {
+  for (const candidate of componentCandidates(index, site, items.map(one => one.ref))) {
     const item = itemId(candidate.item);
     if (item && !candidate.deprecated && !byItem.has(item)) byItem.set(item, candidate);
   }
