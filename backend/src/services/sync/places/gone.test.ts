@@ -151,6 +151,17 @@ describe('siteEnd', () => {
     expect(siteEnd(facts({ ended: true, endedYear: 79 }))).toBeNull();
     expect(siteEnd(facts({ destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
   });
+
+  it('keeps standing the remains of a destroyed building its item names an archaeological site (#3093)', () => {
+    // The Temple of Antoninus and Faustina: a destroyed building, an archaeological site, permanently closed.
+    const temple = facts({ destroyedClass: true, archaeologicalSite: true, use: [PERMANENTLY_CLOSED], conservation: [DEMOLISHED] });
+    expect(siteEnd(temple)).toBeNull();
+    // Every other kind still reads the building as gone.
+    expect(buildingEnd(temple)).toEqual({ ending: 'destroyed', asked: false });
+    expect(structureEnd(temple)).toEqual({ ending: 'destroyed', asked: false });
+    // A site whose state of use says demolished is gone whatever its classes.
+    expect(siteEnd(facts({ archaeologicalSite: true, destroyedClass: true, use: [DEMOLISHED] }))).toEqual({ ending: 'destroyed', asked: false });
+  });
 });
 
 describe('neverBuiltReason', () => {
