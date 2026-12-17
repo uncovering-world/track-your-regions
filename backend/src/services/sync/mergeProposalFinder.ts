@@ -651,9 +651,11 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * 10 pairs an area or a line with parts as any place, never with its own part,
  * and asks the shared item only of a serial object (ADR-0218 decision 13,
  * #2934); 11 asks a place whose item states a part statement toward a place
- * with parts at any distance, and answers it within 10 km (ADR-0259, #3073).
+ * with parts at any distance, and answers it within 10 km (ADR-0259, #3073);
+ * 12 keeps apart only two components of one site, so a section of a site by a
+ * statement is asked about the site's components (ADR-0263, #3120).
  */
-export const PAIRING_RULE_VERSION = 11;
+export const PAIRING_RULE_VERSION = 12;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran

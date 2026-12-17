@@ -16,7 +16,7 @@
  */
 
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { ownPartSql, partsOfOneWholeSql } from '../../db/placeWholes.js';
+import { componentsOfOneSiteSql, ownPartSql } from '../../db/placeWholes.js';
 import { BEST } from './subset/entities.js';
 
 /** Within this distance of the whole's nearest place the pass answers a statement's pair part of (ADR-0259 decision 2). */
@@ -111,8 +111,8 @@ function standingSql(e: string): string {
  *   It is offered, standing and not folded, and read by every item it
  *   carries, as `wikidataPartsSql` reads it.
  * - Neither is already below the other at any depth (`ownPartSql`), nor are
- *   both below one whole (`partsOfOneWholeSql`), nor did a curator separate
- *   them (ADR-0144). A statement between a part and its own
+ *   both components of one site (`componentsOfOneSiteSql`, ADR-0263), nor
+ *   did a curator separate them (ADR-0144). A statement between a part and its own
  *   whole, most of them (a site's components state P361 toward it), is left
  *   out first, so the walk up the parts is asked of the few that remain:
  *   read over every place, as a new subset build asks (`statementRound`), the
@@ -151,7 +151,7 @@ export function statementPairsSql(among: string | null): string {
     CROSS JOIN LATERAL (SELECT ${groundSql('a')} AS part_ground, ${groundSql('w')} AS whole_ground) g
    WHERE ${standingSql('a')} AND ${standingSql('w')}
      AND NOT ${ownPartSql('a.id', 'w.id')}
-     AND NOT ${partsOfOneWholeSql('a.id', 'w.id')}
+     AND NOT ${componentsOfOneSiteSql('w.id', 'a.id')}
      AND NOT EXISTS (SELECT 1 FROM experience_separations sep
                       WHERE sep.undone_at IS NULL
                         AND ((sep.original_id = a.id AND sep.separated_id = w.id)

@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { leafCountSql } from '../../db/visits.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { listPlaceParts } from './partRecordRead.js';
 import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from './seriesAnswers.js';
@@ -66,12 +67,21 @@ async function hasPart(whole: string, part: string): Promise<void> {
 }
 
 /**
+ * How the wall itself is a part of the Frontiers, if at all: by a Wikidata
+ * statement, as the Upper Germanic-Rhaetian Limes is a section of the
+ * Frontiers of the Roman Empire, or as a listed component of its own, as
+ * Lokrum Island and the old town are of the Old City of Dubrovnik.
+ */
+type WallTie = 'statement' | 'component';
+
+/**
  * The wall, `listed` of its stretches as components of the Frontiers, and
  * `strays` offered places the list does not hold, every one named by the
  * wall's item as its part and lying 2 km and more east of its pin, so the
- * check asks it by its part claims.
+ * check asks it by its part claims; the wall a part of the Frontiers as `tie`
+ * says.
  */
-async function seed(listed: number, strays = 0): Promise<{ components: number[]; offered: number[] }> {
+async function seed(listed: number, strays = 0, tie?: WallTie): Promise<{ components: number[]; offered: number[] }> {
   await place(FRONTIERS, 'Frontiers of the Roman Empire (fixture)', 'UNESCO World Heritage Sites', -2.3311, 55.0131);
   await place(WALL, "Hadrian's Wall (fixture)", 'Archaeology', -2.6000, 54.9900);
   const components = STRETCHES.slice(0, listed);
@@ -86,6 +96,15 @@ async function seed(listed: number, strays = 0): Promise<{ components: number[];
        FROM unnest($2::int[]) WITH ORDINALITY AS c(part, n), experience_sources s WHERE s.id_scheme = 'whc-component'`,
     [FRONTIERS, components],
   );
+  if (tie !== undefined) {
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, curation_state, published_at)
+       SELECT $1::int, $2::int, s.id, $3::text, 'auto', NOW() FROM experience_sources s WHERE s.id_scheme = $4`,
+      tie === 'statement'
+        ? [WALL, FRONTIERS, `${item(WALL)}$00000000-0000-0000-0000-000000099400`, 'wikidata-statement']
+        : [WALL, FRONTIERS, `${FRONTIERS}-099`, 'whc-component'],
+    );
+  }
   await askSeriesQuestions(ALL);
   return { components, offered: [...components, ...others].sort((a, b) => a - b) };
 }
@@ -232,6 +251,47 @@ describe('the World Heritage list answers a group of places (ADR-0260)', () => {
        VALUES ($1::int, $2::int, 11, 'curator-' || $3::int || '-1', 'admitted', ARRAY['admission']::varchar[], 'verified', NOW())`,
       [WALL, components[5], adminId],
     );
+    expect(await answerSeriesFromTheList()).toBe(0);
+    expect(await question()).toMatchObject({ answer: null, answered_by_catalogue: false });
+    expect(await parts()).toEqual([]);
+    expect(await records()).toEqual([]);
+    expect(await history()).toEqual([]);
+  });
+});
+
+describe("a group the list answers that is itself a part of the site (ADR-0263)", () => {
+  /** The places a whole's "k of N" counts, and how many rows hold them: one each, the stretches being leaves. */
+  const counted = async (whole: number) => {
+    const rows = (await pool.query<{ place_id: number }>(
+      'SELECT place_id FROM whole_counted_places WHERE whole_id = $1 ORDER BY place_id', [whole],
+    )).rows.map(row => row.place_id);
+    const n = (await pool.query<{ n: number | null }>(`SELECT ${leafCountSql('$1::int')} AS n`, [whole])).rows[0].n;
+    return { rows, n };
+  };
+  const wholesOfWall = async () => (await pool.query<{ whole_id: number; reason: string }>(
+    'SELECT whole_id, reason FROM experience_parts WHERE part_id = $1 ORDER BY whole_id', [WALL],
+  )).rows;
+
+  it("makes a section of the site by a statement a group of the site's own components, as the Limes is of the Frontiers' watchtowers", async () => {
+    const { components } = await seed(12, 0, 'statement');
+    expect(await wholesOfWall()).toEqual([{ whole_id: FRONTIERS, reason: 'wikidata_part_of' }]);
+    expect(await answerSeriesFromTheList()).toBe(1);
+    expect(await question()).toMatchObject({ answer: 'series', answered_by_catalogue: true, member_ids: components });
+    expect(await parts()).toEqual(components);
+    // Each stretch stays a component of the Frontiers and is a part of the wall too, by the statement naming it.
+    const held = await pool.query<{ whole_id: number; reason: string }>(
+      'SELECT whole_id, reason FROM experience_parts WHERE part_id = $1 ORDER BY whole_id', [components[0]],
+    );
+    expect(held.rows).toEqual([{ whole_id: FRONTIERS, reason: 'component' }, { whole_id: WALL, reason: 'wikidata_part_of' }]);
+    // Counted once in each whole, never twice: the Frontiers read "of 12" over their list, the wall "of 12" over the stretches below it.
+    expect(await counted(FRONTIERS)).toEqual({ rows: components, n: 12 });
+    expect(await counted(WALL)).toEqual({ rows: components, n: 12 });
+  });
+
+  it("refuses a component of the site holding the site's other components, as Lokrum Island is never a part of the old town", async () => {
+    const { offered } = await seed(12, 0, 'component');
+    // Asked, and over the bar: only the rule keeps the list from answering it.
+    expect((await question()).offered_ids).toEqual(offered);
     expect(await answerSeriesFromTheList()).toBe(0);
     expect(await question()).toMatchObject({ answer: null, answered_by_catalogue: false });
     expect(await parts()).toEqual([]);

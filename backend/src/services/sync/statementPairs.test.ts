@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { ownPartSql } from '../../db/placeWholes.js';
+import { componentsOfOneSiteSql, ownPartSql } from '../../db/placeWholes.js';
 import { WIDEST_REACH_M } from './mergeProposalFinder.js';
 import { STATEMENT_ANSWER_REACH_M, partItemSql, statementPairsSql, waitsOnTwinSql } from './statementPairs.js';
 
@@ -44,8 +44,13 @@ describe('the pairs a part statement proposes', () => {
     }
   });
 
-  it('leaves out a place already below the other, and two places a curator separated', () => {
+  it('leaves out a place already below the other, two components of one site and two places a curator separated', () => {
     expect(sql).toContain(`AND NOT ${collapse(ownPartSql('a.id', 'w.id'))}`);
+    // Two components of one site only, never two places below one whole (ADR-0263): a section may hold its site's components.
+    expect(sql).toContain(`AND NOT ${collapse(componentsOfOneSiteSql('w.id', 'a.id'))}`);
+    expect(collapse(componentsOfOneSiteSql('w.id', 'a.id'))).toContain(
+      "comp_up.part_id IN (SELECT place_ancestors(ARRAY[(w.id)::int]))",
+    );
     expect(sql).toContain('(sep.original_id = a.id AND sep.separated_id = w.id)');
     expect(sql).toContain('(sep.original_id = w.id AND sep.separated_id = a.id)');
   });
