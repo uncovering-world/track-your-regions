@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-16
 **Status:** Accepted
-**Built by:** #3080
+**Built by:** #3080, #3120
 **Narrows:** [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md)
 decision 14 ("becoming a record with parts is a curator's answer");
 [ADR-0255](0255-a-places-shape-follows-what-it-holds-never-the-order-it-arrived-in.md)

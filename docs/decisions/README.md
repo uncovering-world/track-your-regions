@@ -345,10 +345,11 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0256](0256-a-national-register-is-read-through-one-connector-shape-into-a-kinds-regional-tier.md) | A national register is read through one connector shape, into a kind's regional tier | Accepted | 2026-12-13 |
 | [0257](0257-a-build-from-an-empty-database-drives-the-admin-api-stage-by-stage.md) | A build from an empty database drives the admin API stage by stage, in a stack of its own | Accepted | 2026-12-13 |
 | [0258](0258-the-readership-door-holds-what-it-admits-whatever-the-sources-gate.md) | The readership door holds what it admits, whatever the source's gate | Accepted | 2026-12-15 |
-| [0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md) | A part statement toward a place with parts is read at any distance, and answered within 10 km | Accepted | 2026-12-16 |
+| [0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md) | A part statement toward a place with parts is read at any distance, and answered within 10 km | Accepted — decision 4 narrowed by [0263](0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md): only two components of one site are kept apart | 2026-12-16 |
 | [0260](0260-the-world-heritage-list-answers-a-series-question-whose-offered-places-are-its-components.md) | The World Heritage list answers a series question whose offered places are its components | Accepted | 2026-12-16 |
 | [0261](0261-every-crowded-city-is-listed-and-a-curator-can-take-a-place-out-of-it.md) | Every crowded city is listed, and a curator can take a place out of it | Accepted | 2026-12-16 |
 | [0262](0262-the-review-queue-keeps-an-admins-keys-and-a-write-marks-them-stale.md) | The review queue keeps an admin's keys between reads, and a write marks them stale | Accepted | 2026-12-17 |
+| [0263](0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md) | Two components of one site are kept apart, and a section of a site holds its components | Accepted | 2026-12-17 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
