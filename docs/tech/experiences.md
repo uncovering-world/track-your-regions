@@ -3191,7 +3191,11 @@ path needs.
   `listRef`, #1393, which `claimsAnotherSite` reads too) — the inscription's variant
   included, since an extension can renumber the parts: Wikidata's `1591-004` is Boseong's tidal
   flat and the list's `1591bis-004` is Gochang's, so a reference under another variant is a
-  candidate for a curator through the finder's part-of door, never an identity (#1344) — and the run records it on
+  candidate for a curator through the finder's part-of door, never an identity (#1344). The
+  reference is looked up under the property number it carries as well as the property's own
+  (`componentCandidates`, #3127): the Jesuit Missions of the Guaranis is `275`, and the list
+  numbers its parts `291-001` to `291-005`, the number the Argentine missions were inscribed under
+  before the two were joined. The run records the item on
   the record of its list line (`wikidata_items`, ADR-0156 decision 2, ADR-0200): a part's record
   in its whole, or the site's record of its own line (§ A site's own line), written by
   `writeLineItems` (`componentLineWriter.ts`) under the site's lock. Whether some component already
