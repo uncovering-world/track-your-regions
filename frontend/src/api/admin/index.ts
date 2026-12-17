@@ -141,13 +141,16 @@ export async function fixPictures(sourceId: number): Promise<PictureRepairStarte
 
 /**
  * Search Wikidata for the items of a source's components that no item records
- * the reference of (#1272), for every site or for the one `experienceId` names
- * (#1429). Records the candidates the catalogue's rules take (ADR-0141,
+ * the reference of (#1272), for every site or for one: a site's card names it by
+ * its place (#1429), the admin panel by its number on the World Heritage List
+ * (#3117). Records the candidates the catalogue's rules take (ADR-0141,
  * ADR-0264); every other candidate waits for a curator's answer. Reports
  * through the same status endpoint a sync does.
  */
-export async function findComponentItems(sourceId: number, experienceId?: number): Promise<ComponentItemSearchStarted> {
-  return postAdminSyncSourcesBySourceIdFindComponentItems(sourceId, experienceId === undefined ? undefined : { experienceId });
+export async function findComponentItems(
+  sourceId: number, scope?: { experienceId: number } | { site: string },
+): Promise<ComponentItemSearchStarted> {
+  return postAdminSyncSourcesBySourceIdFindComponentItems(sourceId, scope);
 }
 
 /**

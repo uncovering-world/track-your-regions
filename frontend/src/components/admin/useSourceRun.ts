@@ -39,8 +39,8 @@ export interface SourceRun extends Pick<SyncStatusPolling, 'status' | 'lostTouch
     refresh: Start;
     askPins: Start;
     fixPictures: Start;
-    /** Narrowed to one site by its id, or every site. */
-    findComponents: Start<number | undefined>;
+    /** Narrowed to one site by its World Heritage number (#3117), or every site. */
+    findComponents: Start<string | undefined>;
   };
   cancel: () => void;
   isCancelling: boolean;
@@ -130,8 +130,8 @@ export function useSourceRun(sourceId: number, onStarted?: () => void): SourceRu
     // same status endpoint, so the card follows it the same way.
     fixPictures: useStart(() => fixPictures(sourceId), begin('repair')),
     // Every candidate it finds waits for a curator, save those the catalogue's
-    // rules record. A site's id narrows the search to that site (#1429).
-    findComponents: useStart((site: number | undefined) => findComponentItems(sourceId, site), begin('components')),
+    // rules record. A site's World Heritage number narrows the search to that site (#1429, #3117).
+    findComponents: useStart((site: string | undefined) => findComponentItems(sourceId, site === undefined ? undefined : { site }), begin('components')),
   };
 
   const isStarting = Object.values(starts).some((start) => start.isPending);

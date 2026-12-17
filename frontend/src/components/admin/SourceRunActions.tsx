@@ -153,7 +153,8 @@ export function SourceRunActions({ source, run, running, runningStatus, offers =
   const { starts } = run;
   const [componentSite, setComponentSite] = useState('');
   const [more, setMore] = useState(false);
-  const componentSiteId = /^\d+$/.test(componentSite.trim()) ? Number(componentSite.trim()) : undefined;
+  // A site's number on the World Heritage List, as an admin reads it off the List (#3117).
+  const componentSiteNumber = /^\d+$/.test(componentSite.trim()) ? componentSite.trim() : undefined;
   // `isStarting`, not one button's own request: while a preview or a no-cache
   // run is being started, an ordinary Start would be a second run launched
   // before the first has said it exists.
@@ -235,16 +236,16 @@ export function SourceRunActions({ source, run, running, runningStatus, offers =
                   )}
                   {source.findsComponentItems && (
                     <SecondaryAction when="After a rule of the search changes, or for one site: every component no item records the reference of is looked up in Wikidata again — about eight minutes over the whole list. An ordinary run looks only at the components it has just left without an item. Records a candidate whose answer is already known, or one Jev is sure of. Every other candidate waits for a curator.">
-                      <Button variant="outlined" size="small" onClick={() => starts.findComponents.mutate(componentSiteId)} disabled={disabled}>
-                        {componentSiteId === undefined ? 'Find component items' : 'Find component items for this site'}
+                      <Button variant="outlined" size="small" onClick={() => starts.findComponents.mutate(componentSiteNumber)} disabled={disabled}>
+                        {componentSiteNumber === undefined ? 'Find component items' : `Find component items for site ${componentSiteNumber}`}
                       </Button>
                       <TextField
                         size="small"
-                        label="One site (id)"
+                        label="World Heritage no."
                         value={componentSite}
                         onChange={(e) => setComponentSite(e.target.value)}
                         sx={{ width: 140 }}
-                        slotProps={{ htmlInput: { inputMode: 'numeric', 'aria-label': 'Search one site, by its id' } }}
+                        slotProps={{ htmlInput: { inputMode: 'numeric', 'aria-label': 'Search one site, by its World Heritage number' } }}
                       />
                     </SecondaryAction>
                   )}
