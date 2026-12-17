@@ -2075,8 +2075,12 @@ place as the world tier's where both name it, and the tier on the row's membersh
   so a missing build is never read as no guide: the cut reads no Wikivoyage test, new places or held, and a
   held place is read by whether a guide used it when last read, the world tier's memory of the source's
   memberships (`WorldMemory.guided`, `membership_fame.guides_read_at`, `places/worldMemory.ts`) that each
-  kind's step hands `surroundingsArrivals`. Each kind's part (`places/surroundingsTier.ts`, `surroundingsArrivals`)
-  takes the rows of its own classes the world tier did not admit, runs the cut, and only the survivors
+  kind's step hands `surroundingsArrivals`. Every source that reads the pool keeps it as its run's
+  own surroundings pool (`experience_sync_pools`, tier `surroundings`, `keepSurroundingsPool`): its
+  size and the year its readers were read over, and no bar, so a pool that grows with a kind's
+  classes leaves a size one run can be compared with the next by (#3095). Each kind's part (`places/surroundingsTier.ts`, `surroundingsArrivals`)
+  takes the rows of its own classes the world tier did not admit, runs the cut (`cutStandings`, which the
+  dry run of a class change reads too, [filling-a-kind.md § 11.3](filling-a-kind.md#113-how-a-number-moves)), and only the survivors
   are then asked about by id through the gather
   (`gatherPlaces` with a kind that has no pool question of its own, so what holds them and what they
   depict is read as for any candidate) and put to the kind's own rule: a museum's statue or a church's
