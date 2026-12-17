@@ -72,15 +72,17 @@ const MAP_ROOM = MAP_TOP + MAP_HEIGHT + 16;
 /**
  * Whether Jev's reading of a candidate contradicts the card's own hard
  * evidence: the item states it is part of the site and carries the
- * component's own name, and Jev, leaning or sure, calls it another place.
- * Prašuma Janj's item Janj is the shape. A reading Jev does not know is said
- * as such, since it holds no view to disagree with.
+ * component's own name, and Jev, leaning or sure, calls it another place, a
+ * part inside the component or a wider place holding it. Prašuma Janj's item
+ * Janj is the shape. A reading Jev does not know, or one that the facts do not
+ * decide, is said as such, since it holds no view to disagree with.
  */
 export function contradictsEvidence(
   candidate: Pick<Candidate, 'basis' | 'similarity'>,
   judgement: Pick<Judgement, 'judgement' | 'confidence'>,
 ): boolean {
-  return candidate.basis === 'part_of' && candidate.similarity >= 1 && judgement.judgement === 'other'
+  return candidate.basis === 'part_of' && candidate.similarity >= 1
+    && judgement.judgement !== 'same' && judgement.judgement !== 'unsure'
     && readingLevel(judgement.confidence) !== 'unknown';
 }
 

@@ -67,14 +67,25 @@ export function levelWords(confidence: number, what: string, sure = `Jev is sure
   }
 }
 
-/** What Jev makes of a candidate or a hint: the component's own place, or another. */
-const PLACE_WORDS: Record<'same' | 'other', string> = {
+/**
+ * What Jev makes of a candidate or a hint: the component's own place or another; and, for a
+ * candidate item, a part inside the component or a wider place that holds it (#1944).
+ */
+const PLACE_WORDS = {
   same: 'the same place',
   other: 'another place',
-};
+  part_of: 'a part inside the component',
+  contains: 'a wider place that holds the component',
+} as const;
+
+/** A reading that the facts Jev was sent do not decide, whatever its level. */
+export const JEV_FACTS_DO_NOT_DECIDE = 'Jev cannot tell from these facts';
 
 /** Jev's reading of whether a candidate or a hint is the component's place, at its level. */
-export function placeReadingWords(judgement: { judgement: 'same' | 'other'; confidence: number }): string {
+export function placeReadingWords(
+  judgement: { judgement: keyof typeof PLACE_WORDS | 'unsure'; confidence: number },
+): string {
+  if (judgement.judgement === 'unsure') return JEV_FACTS_DO_NOT_DECIDE;
   return levelWords(judgement.confidence, PLACE_WORDS[judgement.judgement]);
 }
 
