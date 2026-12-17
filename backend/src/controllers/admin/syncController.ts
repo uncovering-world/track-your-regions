@@ -44,6 +44,7 @@ import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/
 import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
+import { acceptSureReadings } from '../experience/sureReadings.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
 import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
@@ -101,8 +102,11 @@ const PICTURE_REPAIRS: Record<number, (triggeredBy: number | null) => Promise<vo
  * (#1272): the one whose objects are serial, with components a reference names.
  */
 const COMPONENT_ITEM_SEARCHES: Record<number, (triggeredBy: number | null, site?: { id: number; name: string }) => Promise<void>> = {
-  // The pass accepts the exact candidates nothing contradicts itself (ADR-0141).
-  [UNESCO_SOURCE_ID]: (triggeredBy, site) => findUnescoComponentItems(triggeredBy, site, acceptExactCandidates, readOpenCandidates),
+  // The pass accepts the exact candidates nothing contradicts itself (ADR-0141),
+  // asks Jev about the rest, and accepts what Jev is sure of (ADR-0264).
+  [UNESCO_SOURCE_ID]: (triggeredBy, site) => findUnescoComponentItems(
+    triggeredBy, site, acceptExactCandidates, readOpenCandidates, acceptSureReadings,
+  ),
 };
 
 /** Registry mapping source IDs to their sync functions */

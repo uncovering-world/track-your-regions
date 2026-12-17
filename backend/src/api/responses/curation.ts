@@ -710,7 +710,7 @@ export const ComponentItemSuggestions = z.strictObject({
       .describe('`same`: the item is the component; `part_of`: a part inside it; `contains`: a wider place that holds it; `other`: another place; `unsure`: the facts do not decide it.'),
     confidence: z.number().describe('Its confidence, 0 to 1.'),
   })),
-}).describe("Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; never applied.");
+}).describe("Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; a suggestion, save a sure *same* the search pass accepts as the catalogue's answer (ADR-0264).");
 export type ComponentItemSuggestions = z.infer<typeof ComponentItemSuggestions>;
 
 export const PointNamesakesAnswer = z.strictObject({

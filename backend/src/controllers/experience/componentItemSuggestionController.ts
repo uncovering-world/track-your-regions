@@ -13,7 +13,9 @@
  * it — and each answer is stored with its confidence
  * and the candidate it was about (`componentItemSuggestions.ts`). A deployment
  * without Jev answers that it has none. The judgement is shown beside the
- * candidate and never applied: a curator decides. A POST because a call may be
+ * candidate, and a curator decides, save a *same* at `SURE_READING` or more
+ * with nothing on the card against it, which the search pass accepts as the
+ * catalogue's answer (`sureReadings.ts`, ADR-0264). A POST because a call may be
  * made, and paid for.
  *
  * What Jev is sent is the catalogue's: the site's name and countries, the
@@ -325,23 +327,30 @@ export async function readOpenCandidates(
   siteId: number | undefined, run: { isCancelled: () => boolean },
 ): Promise<PassReadings> {
   if (!jevConfigured()) return { read: 0, sites: 0, left: 0 };
-  const unreadBySite = await pool.query<{ site: number; unread: number }>(
-    `SELECT ${recordAnswererSql('rec')} AS site, count(*)::int AS unread
+  // A search of one site covers its components, a component holding its own
+  // kind among them, which answers under itself (`recordAnswererSql`). Such a
+  // component's card also holds its records in its other wholes, so the pass
+  // asks only about the records the count selected.
+  const unreadBySite = await pool.query<{ site: number; unread: number; records: number[] }>(
+    `SELECT ${recordAnswererSql('rec')} AS site, count(*)::int AS unread, array_agg(DISTINCT rec.id) AS records
        FROM ${MEMBERSHIPS} rec
        JOIN experiences pl ON pl.id = rec.experience_id
        JOIN experience_component_item_proposals p ON p.record_id = rec.id
       WHERE ${openProposalSql('p', 'rec', 'pl')} AND ${candidateReadingSql('p')} IS NULL
+        AND ($1::int IS NULL OR ${recordAnswererSql('rec')} = $1 OR rec.whole_id = $1)
       GROUP BY 1 ORDER BY 1`,
+    [siteId ?? null],
   );
-  const wanted = unreadBySite.rows.filter(row => siteId === undefined || row.site === siteId);
+  const wanted = unreadBySite.rows;
   const unreadInAll = wanted.reduce((sum, row) => sum + row.unread, 0);
   let asked = 0;
   let read = 0;
   let sites = 0;
-  for (const { site } of wanted) {
+  for (const { site, records } of wanted) {
     if (run.isCancelled() || asked >= PASS_QUESTIONS) break;
     const place = await openCandidates(site);
-    const unread = place?.candidates.filter(c => !c.stored).slice(0, PASS_QUESTIONS - asked) ?? [];
+    const inScope = new Set(records);
+    const unread = place?.candidates.filter(c => !c.stored && inScope.has(c.recordId)).slice(0, PASS_QUESTIONS - asked) ?? [];
     if (!place || unread.length === 0) continue;
     const judged = await judge(site, place, unread);
     asked += unread.length;

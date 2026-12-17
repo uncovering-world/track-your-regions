@@ -254,9 +254,11 @@ CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
 -- component; other, another place; null, an answer the client refused. One row per question, for
 -- the question as recorded in asked (everything it is built from, askedSql), and stale once any of
 -- that changes or the question is worded anew; input_tokens is the question's share of
--- what its call cost, Jev being priced per input token. Never applied. Writer:
--- controllers/experience/componentItemSuggestions.ts, under the site's lock. Reader:
--- controllers/experience/componentItemSuggestionController.ts, and the admin panel's usage figures.
+-- what its call cost, Jev being priced per input token. Shown to a curator, and applied only as
+-- ADR-0264 says: a sure same, the catalogue's answer. Writer:
+-- controllers/experience/componentItemSuggestions.ts, under the site's lock. Readers:
+-- controllers/experience/componentItemSuggestionController.ts, controllers/experience/sureReadings.ts,
+-- and the admin panel's usage figures.
 CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
     id serial CONSTRAINT experience_component_item_suggestions_pkey PRIMARY KEY,
     record_id integer NOT NULL

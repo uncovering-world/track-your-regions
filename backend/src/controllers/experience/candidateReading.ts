@@ -25,9 +25,13 @@ import { askedSql } from './componentItemSuggestions.js';
 import { hintAskedSql } from './pointHintSuggestions.js';
 import { CANDIDATE_HINTS } from './reviewQueueApproximatePoints.js';
 
-/** The component-items card's reading of the proposal `p` as it stands. */
-function itemReadingSql(p: string): string {
-  return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
+/**
+ * The component-items card's reading of the proposal `p` as it stands; with
+ * `withModel`, also the model that gave it, which the catalogue's rule on a
+ * sure reading checks (`sureReadings.ts`).
+ */
+export function itemReadingSql(p: string, withModel = false): string {
+  return `(SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence${withModel ? ", 'model', g.model" : ''})
              FROM experience_component_item_suggestions g
             WHERE g.record_id = ${p}.record_id AND g.wikidata_item = ${p}.wikidata_item AND g.asked = ${askedSql(p)}
             ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)`;

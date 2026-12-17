@@ -6171,7 +6171,7 @@
     "/api/admin/sync/sources/{sourceId}/find-component-items": {
       "post": {
         "operationId": "postAdminSyncSourcesBySourceIdFindComponentItems",
-        "summary": "Start a search for the Wikidata items of a source's components, proposed to a curator, for every site or one",
+        "summary": "Start a search for the Wikidata items of a source's components, for every site or one; a curator answers each candidate the catalogue does not record",
         "tags": [
           "admin"
         ],
@@ -18167,7 +18167,7 @@
     "/api/experiences/{id}/component-item-suggestions": {
       "post": {
         "operationId": "postExperiencesByIdComponentItemSuggestions",
-        "summary": "Ask Jev whether each candidate item is the component it was proposed for; a suggestion, never applied",
+        "summary": "Ask Jev whether each candidate item is the component it was proposed for; a suggestion to the curator",
         "tags": [
           "experiences"
         ],
@@ -24817,7 +24817,7 @@
           "suggestions"
         ],
         "additionalProperties": false,
-        "description": "Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; never applied."
+        "description": "Jev's judgement of the candidate items of a site's components (#1272), per candidate it could judge; a suggestion, save a sure *same* the search pass accepts as the catalogue's answer (ADR-0264)."
       },
       "ComponentItems": {
         "type": "object",

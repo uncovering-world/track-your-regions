@@ -222,12 +222,12 @@ export const adminDeclaredRoutes = [
     handler: cancelDumpBuild,
   }),
   // Search Wikidata for the items of World Heritage components no item records
-  // the reference of (#1272). Proposals only — a curator answers each — but a
-  // run asks Wikidata a few hundred questions, so it stands behind the same
-  // limiter as the repair above.
+  // the reference of (#1272). A curator answers each candidate, save those the
+  // catalogue's rules record (ADR-0141, ADR-0264); a run asks Wikidata a few
+  // hundred questions, so it stands behind the same limiter as the repair above.
   defineRoute({
     ...ADMIN, method: 'post', path: '/sync/sources/:sourceId/find-component-items', limiter: expensiveAdminLimiter,
-    summary: 'Start a search for the Wikidata items of a source\'s components, proposed to a curator, for every site or one',
+    summary: 'Start a search for the Wikidata items of a source\'s components, for every site or one; a curator answers each candidate the catalogue does not record',
     params: sourceIdParamSchema,
     query: findComponentItemsQuerySchema,
     response: ComponentItemSearchStarted,

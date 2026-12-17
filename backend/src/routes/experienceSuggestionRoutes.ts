@@ -37,7 +37,7 @@ export const experienceSuggestionRoutes = [
   defineRoute({
     method: 'post', path: '/:id/component-item-suggestions', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
-    summary: "Ask Jev whether each candidate item is the component it was proposed for; a suggestion, never applied",
+    summary: "Ask Jev whether each candidate item is the component it was proposed for; a suggestion to the curator",
     params: idParamSchema,
     response: ComponentItemSuggestions,
     handler: suggestComponentItems,
