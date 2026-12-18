@@ -2285,6 +2285,7 @@ export const CuratorActivityEntryAction = {
   series_question_taken_back: 'series_question_taken_back',
   border_answered: 'border_answered',
   past_position_changed: 'past_position_changed',
+  ruin_changed: 'ruin_changed',
 } as const;
 
 /**
@@ -6487,6 +6488,7 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   series_question_taken_back: 'series_question_taken_back',
   border_answered: 'border_answered',
   past_position_changed: 'past_position_changed',
+  ruin_changed: 'ruin_changed',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6582,6 +6584,7 @@ export const GetAdminCurationActivityAction = {
   series_question_taken_back: 'series_question_taken_back',
   border_answered: 'border_answered',
   past_position_changed: 'past_position_changed',
+  ruin_changed: 'ruin_changed',
 } as const;
 
 export type GetAdminUsersSearchParams = {

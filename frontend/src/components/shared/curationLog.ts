@@ -159,6 +159,8 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   closure_changed: { label: 'Closure changed', color: BLUE },
   season_changed: { label: 'Season changed', color: BLUE },
   past_position_changed: { label: 'Earlier site changed', color: BLUE },
+  // A ruin set, dated, ended or taken back in the Dates section (#3135).
+  ruin_changed: { label: 'Ruins changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
   admission_changed: { label: 'Taken out by a run', color: AMBER },
   // A published place taken out of one kind from its own card, with no

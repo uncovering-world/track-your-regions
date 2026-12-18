@@ -68,6 +68,7 @@ export const CURATION_LOG_ACTIONS = [
   'series_question_taken_back',
   'border_answered',
   'past_position_changed',
+  'ruin_changed',
 ] as const;
 
 /** One act of the curation log. */
@@ -189,6 +190,7 @@ export const CURATION_REASON_CODES = [
   'never-seasonal',
   'same-spot',
   'never-there',
+  'never-ruined',
   'other',
 ] as const;
 
@@ -222,6 +224,7 @@ export const CURATION_REASON_WORDS = {
   'never-seasonal': 'It was never seasonal',
   'same-spot': 'It is the same spot',
   'never-there': 'It never stood there',
+  'never-ruined': 'It was never a ruin',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -329,6 +332,35 @@ export const PAST_POSITION_CONFIRM_REASON_CODES = [
 export const PAST_POSITION_REFUSE_REASON_CODES = [
   'same-spot',
   'never-there',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for saying a place stood in ruins, by hand
+ * (#3135, ADR-0267): the Kaiser-Wilhelm-Gedächtniskirche has been in ruins
+ * since its bombing on 22 November 1943, as its history says.
+ */
+export const RUIN_ADD_REASON_CODES = [
+  'place-history',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for dating a ruin, or ending it: its history
+ * says when it fell or was rebuilt, as the Church of Our Lady in Dresden was
+ * by 2005.
+ */
+export const RUIN_CHANGE_REASON_CODES = [
+  'place-history',
+  'official-notice',
+  'rebuilt',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a curator gives for taking a ruin off: the place was never one. */
+export const RUIN_REMOVE_REASON_CODES = [
+  'never-ruined',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 
