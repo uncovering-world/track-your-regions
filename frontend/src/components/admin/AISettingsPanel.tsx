@@ -39,7 +39,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { AISpendingLimitsCard } from './AISpendingLimitsCard';
 import { formatCost } from './aiCost';
 import { JevUsageCard } from './JevUsageCard';
-import { MODEL_SETTING_KEYS, type AISettingKey, type ModelSettingKey } from '@tyr/shared/aiSettings';
+import { JEV_COMPONENT_RUNS_SETTING, MODEL_SETTING_KEYS, type AISettingKey, type ModelSettingKey } from '@tyr/shared/aiSettings';
 import { featureModel } from './featureModel';
 import { unavailableMark } from './unavailableMark';
 
@@ -284,6 +284,30 @@ export function AISettingsPanel() {
           >
             <MenuItem value="javascript">JavaScript (OpenCV.js WASM)</MenuItem>
             <MenuItem value="python">Python (OpenCV + scikit-image)</MenuItem>
+          </Select>
+        </CardContent>
+      </Card>
+
+      {/* Jev's own runs over new component candidates (#3138) */}
+      <Card sx={{ mb: 3 }}>
+        <CardContent>
+          <Typography id="jev-component-runs-label" variant="h6" gutterBottom>
+            Jev reads new component candidates
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            After a World Heritage run and after each new Wikidata copy, Jev reads the open candidates of components without
+            an item. The ones it is sure of are recorded without a curator, at most 1,000 questions a pass, about two cents.
+            Off, these runs record only candidates of the same name at the point.
+          </Typography>
+          <Select
+            size="small"
+            labelId="jev-component-runs-label"
+            value={settingsData?.settings?.[JEV_COMPONENT_RUNS_SETTING] ?? 'on'}
+            onChange={(e) => updateMutation.mutate({ key: JEV_COMPONENT_RUNS_SETTING, value: e.target.value })}
+            sx={{ minWidth: 280 }}
+          >
+            <MenuItem value="on">On</MenuItem>
+            <MenuItem value="off">Off</MenuItem>
           </Select>
         </CardContent>
       </Card>
