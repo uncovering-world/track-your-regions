@@ -7839,7 +7839,7 @@ export const getAdminAiSettings = async ( options?: Parameters<typeof apiFetch>[
 
 
 
-export const getPutAdminAiSettingsByKeyUrl = (key: 'model.hierarchy_review' | 'model.review_children' | 'model.extraction' | 'model.extraction_interview' | 'model.rule_review' | 'model.vision_match' | 'model.cv_cluster_match' | 'model.lead_dedication' | 'cv_pipeline_implementation',) => {
+export const getPutAdminAiSettingsByKeyUrl = (key: 'model.hierarchy_review' | 'model.review_children' | 'model.extraction' | 'model.extraction_interview' | 'model.rule_review' | 'model.vision_match' | 'model.cv_cluster_match' | 'model.lead_dedication' | 'cv_pipeline_implementation' | 'jev_component_runs',) => {
 
 
 
@@ -7851,7 +7851,7 @@ export const getPutAdminAiSettingsByKeyUrl = (key: 'model.hierarchy_review' | 'm
  * Requires an admin.
  * @summary Save the value of one AI setting by its key
  */
-export const putAdminAiSettingsByKey = async (key: 'model.hierarchy_review' | 'model.review_children' | 'model.extraction' | 'model.extraction_interview' | 'model.rule_review' | 'model.vision_match' | 'model.cv_cluster_match' | 'model.lead_dedication' | 'cv_pipeline_implementation',
+export const putAdminAiSettingsByKey = async (key: 'model.hierarchy_review' | 'model.review_children' | 'model.extraction' | 'model.extraction_interview' | 'model.rule_review' | 'model.vision_match' | 'model.cv_cluster_match' | 'model.lead_dedication' | 'cv_pipeline_implementation' | 'jev_component_runs',
     aiSettingValueBody: AiSettingValueBody, options?: Parameters<typeof apiFetch>[1]): Promise<AISettingSaved> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
