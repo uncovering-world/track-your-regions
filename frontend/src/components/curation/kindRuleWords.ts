@@ -75,11 +75,23 @@ function ofTheMedian(share: number): string {
   return `${share} times that median`;
 }
 
+/**
+ * A test whose line rises among fewer places than its floor, down to the
+ * smallest group it reads: its share among the floor or more, and the share
+ * the smallest group asks, to one decimal ("2.2 times that median among 5").
+ */
+function risingWords(share: number, floor: number, near: Near): string {
+  const smallest = near.thinGroupMinimum;
+  const most = Math.round(share * (floor / smallest) ** near.thinGroupExponent * 10) / 10;
+  return `${ofTheMedian(share)} among ${floor} places or more, and more among fewer, up to `
+    + `${ofTheMedian(most)} among ${smallest}, the fewest it compares against`;
+}
+
 function nearWords(near: Near, kindId: number): string {
   const tests = [
     `• travel guides that use it reach ${ofTheMedian(near.guideShare)}, among ${near.guideGroupFloor} places or more`,
-    `• its Wikipedia languages reach ${ofTheMedian(near.editionsShare)}, among ${near.editionsGroupFloor} places or more`,
-    `• its readers reach ${ofTheMedian(near.readersShare)}, among ${near.readersGroupFloor} places or more`,
+    `• its Wikipedia languages reach ${risingWords(near.editionsShare, near.editionsGroupFloor, near)}`,
+    `• its readers reach ${risingWords(near.readersShare, near.readersGroupFloor, near)}`,
   ];
   if (near.venues) {
     const share = ofTheMedian(near.venues.share).replace('that median', 'the median of the liveliest places around it');
