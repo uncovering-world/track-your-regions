@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.chinahighlights.com/aboutus/terms.htm
 family: commercial
-kinds: [regional-food, places-of-worship, festivals-and-events, squares-and-streets, city-gates-and-walls, towers, neighbourhoods, historic-hotels-and-restaurants, world-heritage, parks-and-gardens, tombs-and-mausoleums, shows-and-performances, entertainment-venues, markets, palaces-and-residences, art-museums, intangible-heritage, natural-landmarks]
+kinds: [regional-food, places-of-worship, festivals-and-events, squares-and-streets, city-gates-and-walls, towers, neighbourhoods, historic-hotels-and-restaurants, world-heritage, parks-and-gardens, tombs-and-mausoleums, shows-and-performances, entertainment-venues, markets, palaces-and-residences, art-museums, intangible-heritage, natural-landmarks, beaches-and-swimming, viewpoints, zoos-and-aquariums]
 tier: regional
 unit: { level: country, code: CN, name: China }
 row:
@@ -78,3 +78,11 @@ activity 8, event 8, work 1, drink 1). On 6 of them nothing else but the surveyo
 names the entry. Since UNESCO's counts were checked again (#1981) the list holds 246 entries,
 and these figures are unchanged. The kinds in the front matter are those under which the survey
 filed two or more of the entries it is named on.
+
+**Sanya, 2026-12-18.** One page by fetch, the Sanya guide (`/sanya/`), which sorts the city by
+its bays, naming for each its sights, dishes and hotels; it carries no date but the footer's
+"© 1998-2026", and `/sanya/attraction/` answers 404. The Sanya survey of 2026-12-18 counted it on
+20 of the 57 entries of `db/catalogue-coverage/expectations/sanya.jsonl` (by type: place 18,
+food 2). On none of them is the surveyor's own list the only other source. It was named on two
+or more entries filed under beaches-and-swimming,
+natural-landmarks, viewpoints, zoos-and-aquariums and regional-food.

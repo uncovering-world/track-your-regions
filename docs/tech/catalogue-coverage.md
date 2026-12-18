@@ -88,8 +88,13 @@ missed, never as found or as missed; its note says what was searched.
 A control region becomes an ordinary one only by a decision recorded on the issue that promotes it,
 since a list once read by tuning is a control no longer. Bangkok, Lisbon and Cape Town were the
 control regions from 2026-11-01. Their misses were traced to causes in #2255, and the maintainer
-made them ordinary regions on 2026-11-04 (#2325). Since then the control regions are Seoul, Kraków
-and Quito, surveyed by agents that had read no catalogue.
+made them ordinary regions on 2026-11-04 (#2325). Seoul, Kraków and Quito, surveyed
+by agents that had read no catalogue, were the next; #3094 read them once on 2026-12-18, so they
+no longer serve as a control, and they stay marked until #3094 records whether they become
+ordinary regions. That read could not see the change it tested, since a rule acting only on
+places with fewer than 25 comparable neighbours moves nothing in three dense cities, so the
+control regions are now the Island of Mozambique, Mopti and Sanya, small towns where that rule
+acts, surveyed blind for #3094.
 
 ### `expectations/<region>.jsonl`: what a traveller expects there
 
