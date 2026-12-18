@@ -71,22 +71,26 @@ export const takeOutPartBodySchema = z.object({
  * one place, which is never asked again; or the same place as another
  * catalogue place, which merges the two.
  */
+/** A Wikidata item id, as a part's card names one (#1944). */
+const wikidataItemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
+
 export const seriesAnswerBodySchema = z.object({
   answer: z.enum(CHECK_VALUES.experience_series_proposals.answer),
-  members: z.array(bodyRowIdSchema).max(500).optional()
+  additions: z.strictObject({
+    version: z.string().regex(/^\d+$/).max(24),
+    items: z.array(wikidataItemSchema).min(1).max(1000),
+  }).optional().describe('Missing Wikidata parts approved for creation from the reviewed snapshot.'),
+  members: z.array(bodyRowIdSchema).max(1000).optional()
     .describe('For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.'),
   sameAs: bodyRowIdSchema.optional()
     .describe('For same_place only, and required there: the catalogue place it is the same place as, which the two are merged into one with.'),
-}).refine((body) => body.answer === 'series' || body.members === undefined, {
+}).refine((body) => body.answer === 'series' || (body.members === undefined && body.additions === undefined), {
   message: 'Members are named for a group of places, and only for one',
   path: ['members'],
 }).refine((body) => (body.answer === 'same_place') === (body.sameAs !== undefined), {
   message: 'The same place names the other place, and only it does',
   path: ['sameAs'],
 });
-
-/** A Wikidata item id, as a part's card names one (#1944). */
-const wikidataItemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
 
 /**
  * A part's item named on its own card (#1944): the item, or null to take it

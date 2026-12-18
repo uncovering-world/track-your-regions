@@ -28,7 +28,7 @@
  *
  * The question row keeps what the check read, which the card shows, since a
  * curator's route reads no workbench table (ADR-0124); it offers as members
- * only the catalogue places among the item's parts. Where the World Heritage
+ * catalogue matches for linking and the other items for explicit review. Where the World Heritage
  * list answers the question, no curator is asked: the after-step answers it
  * once the check has written it (`controllers/experience/seriesListAnswers.ts`,
  * ADR-0260), keying each part's record by the statement read here
@@ -55,9 +55,6 @@ export const FAR_CLAIM_M = 1000;
  * buildings, group of works, sculpture series, series of creative works.
  */
 export const GROUP_CLASSES = ['Q18247357', 'Q17489659', 'Q19479037', 'Q7725310'] as const;
-
-/** Most parts the card names one by one; past it, a count. */
-const PARTS_NAMED = 5;
 
 /** The English label of the item `item` (an expression), as the subset holds it. */
 function labelSql(item: string): string {
@@ -109,7 +106,7 @@ export function seriesItemSql(e: string): string {
 
 /**
  * The CTEs of the signals, ending in `series_signals`, one row per place read:
- * how many parts its item names, by name where five or fewer; how far apart
+ * every part its item names, with its review evidence; how far apart
  * those with a coordinate lie and how far the nearest is from its pin; how far
  * apart its own coordinates lie, and whether one states its part; the group
  * class it states; how many of the catalogue places among its parts lie over
@@ -125,7 +122,7 @@ function seriesSignalsCte(ids: string): string {
     SELECT p.id, c.subject FROM series_places p
       JOIN wikidata_claims c ON c.property = 'P361' AND c.value_item = p.item AND c.rank >= 0),
   series_part_located AS MATERIALIZED (
-    SELECT pa.id, k.pt FROM series_parts pa
+    SELECT pa.id, pa.part, k.pt FROM series_parts pa
       CROSS JOIN LATERAL (SELECT ${claimPointSql('c')} AS pt FROM wikidata_claims c
                            WHERE c.subject = pa.part AND c.property = 'P625' AND c.rank >= 0 AND c.value ? 'latitude'
                              AND ${onEarthSql('c')}
@@ -158,9 +155,15 @@ function seriesSignalsCte(ids: string): string {
   series_signals AS (
     SELECT p.id,
            (SELECT count(*) FROM series_parts pa WHERE pa.id = p.id)::int AS parts,
-           (SELECT CASE WHEN count(*) <= ${PARTS_NAMED}
-                        THEN jsonb_agg(jsonb_build_object('item', pa.part, 'label', ${labelSql('pa.part')}) ORDER BY pa.part) END
-              FROM series_parts pa WHERE pa.id = p.id) AS named_parts,
+           (SELECT jsonb_agg(jsonb_build_object(
+                     'item', pa.part, 'label', ${labelSql('pa.part')},
+                     'latitude', ST_Y(loc.pt), 'longitude', ST_X(loc.pt),
+                     'parent', p.item,
+                     'redirected', EXISTS (SELECT 1 FROM workbench.wikidata_redirects d WHERE d.source = pa.part),
+                     'aliases', ARRAY(SELECT d.source FROM workbench.wikidata_redirects d WHERE d.target = pa.part)
+                   ) ORDER BY pa.part)
+              FROM series_parts pa LEFT JOIN series_part_located loc USING (id, part)
+             WHERE pa.id = p.id) AS named_parts,
            CASE WHEN pp.located >= 2 THEN pp.spread_m END AS parts_spread_m, pp.nearest_m AS nearest_part_m,
            CASE WHEN op.n >= 2 THEN op.spread_m END AS own_spread_m, coalesce(op.for_a_part, false) AS own_for_a_part,
            gc.item AS group_class, ${labelSql('gc.item')} AS group_class_label,
@@ -180,7 +183,7 @@ function seriesSignalsCte(ids: string): string {
 export interface SeriesSignals {
   id: number;
   parts: number;
-  named_parts: Array<{ item: string; label: string | null }> | null;
+  named_parts: SeriesQuestion['namedParts'];
   parts_spread_m: number | null;
   nearest_part_m: number | null;
   own_spread_m: number | null;

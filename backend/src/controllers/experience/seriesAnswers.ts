@@ -10,8 +10,8 @@
  *   any is shown. Each member ticked becomes a part by a curator's record in
  *   the whole, as an add from the place's card writes it (`addWithin`), held to
  *   the same refusals: a loop or a chain over four places refuses the whole
- *   answer, naming the chain. The members are offered only among the catalogue
- *   places the item's parts are, as the check read them (`offered_ids`). The Catacombs of Rome is
+ *   answer, naming the chain. Members are catalogue matches or places
+ *   explicitly approved from the check's snapshot. The Catacombs of Rome is
  *   made a group of its four catacombs; the Airlift Memorial, whose three
  *   memorials the catalogue holds none of, a group with no part yet.
  * - **One place** is the answer alone, and the place is never asked again.
@@ -47,6 +47,7 @@ import { CURATOR_SOURCE_ID, MEMBERSHIPS, STATEMENT_SOURCE_ID } from '../../db/me
 import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { seriesAnswerBodySchema, seriesTakeBackBodySchema } from '../../types/partSchemas.js';
+import { addSelectedPlaces } from './seriesAdditions.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import { withdrawCuratorPartRecord } from './membershipWriter.js';
@@ -144,7 +145,7 @@ export async function answerSeriesQuestionRoute(
   if (members.includes(placeId)) throw badRequest('A place cannot be a part of itself');
   const regions = await scopeOver(caller, [placeId, ...members]);
   const answered = settle(body.answer === 'series'
-    ? await answerGroupUnderLock(placeId, caller, members, regions)
+    ? await answerGroupUnderLock(placeId, caller, members, regions, body.additions)
     : await answerOnePlaceUnderLock(placeId, caller.id, regions.get(placeId) ?? null));
   // A group gives its pin up, and is placed by its parts: as every shape a curator pins.
   if (answered.answer !== 'series') return answered;
@@ -153,14 +154,17 @@ export async function answerSeriesQuestionRoute(
 
 /** *A group of places*, with its parts ticked, under the locks; `regions` names the region each place's history records. */
 async function answerGroupUnderLock(
-  placeId: number, caller: Pick<Express.User, 'id' | 'role'>, members: readonly number[], regions: Regions,
+  placeId: number, caller: Pick<Express.User, 'id' | 'role'>, members: readonly number[], regions: Regions, additions: SeriesAnswer['additions'],
 ): Promise<Outcome<SeriesQuestionAnswered>> {
   return underLocks(placeId, members, async (client, locks) => {
     const question = await openQuestion(client, placeId);
     if (question === null) return { refusal: { status: 409, error: ANSWERED } };
-    const refusal = await makeGroup(client, { placeId, offered: question.offered_ids }, locks, members, caller, regions);
+    const created = additions ? await addSelectedPlaces(client, placeId, caller, additions, locks, regions) : [];
+    const selected = [...members, ...created];
+    const offered = [...question.offered_ids, ...created];
+    const refusal = await makeGroup(client, { placeId, offered }, locks, selected, caller, regions);
     if (refusal) return { refusal };
-    return recordAnswer(client, locks.get(placeId)!, question.id, caller.id, members, regions.get(placeId) ?? null);
+    return recordAnswer(client, locks.get(placeId)!, question.id, caller.id, selected, regions.get(placeId) ?? null, created);
   });
 }
 
@@ -182,13 +186,13 @@ export async function answerOnePlaceUnderLock(
 /** The answer on the question and in the place's history: a group with its members, or one place where `members` is null. */
 async function recordAnswer(
   client: PoolClient, place: LockedExperience, proposalId: number, userId: number, members: readonly number[] | null,
-  logRegionId: number | null,
+  logRegionId: number | null, created: number[] = [],
 ): Promise<Outcome<SeriesQuestionAnswered>> {
   const answer = members === null ? 'not_series' : 'series';
-  await answerSeriesQuestion(client, place, answer, userId, { memberIds: members });
+  await answerSeriesQuestion(client, place, answer, userId, { memberIds: members, created });
   await logCurationAct(client, {
     experienceId: place.id, curatorId: userId, action: 'series_question_answered', regionId: logRegionId,
-    details: { proposalId, answer, members: await namesOf(client, members ?? []) },
+    details: { proposalId, answer, ...(created.length ? { created } : {}), members: await namesOf(client, members ?? []) },
   });
   return { result: { experienceId: place.id, answer, members: [...members ?? []], mergeId: null } };
 }

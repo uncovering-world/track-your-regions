@@ -17745,6 +17745,56 @@
         }
       }
     },
+    "/api/experiences/{id}/series-question/candidates": {
+      "get": {
+        "operationId": "getExperiencesByIdSeriesQuestionCandidates",
+        "summary": "Review all Wikidata parts of a proposed group before adding places",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesCandidates"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/series-question": {
       "post": {
         "operationId": "postExperiencesByIdSeriesQuestion",
@@ -50071,9 +50121,34 @@
               "same_place"
             ]
           },
+          "additions": {
+            "description": "Missing Wikidata parts approved for creation from the reviewed snapshot.",
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 24,
+                "pattern": "^\\d+$"
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^Q[1-9]\\d{0,11}$"
+                }
+              }
+            },
+            "required": [
+              "version",
+              "items"
+            ],
+            "additionalProperties": false
+          },
           "members": {
             "description": "For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.",
-            "maxItems": 500,
+            "maxItems": 1000,
             "type": "array",
             "items": {
               "type": "integer",
@@ -50132,6 +50207,76 @@
         "additionalProperties": false,
         "description": "A series answer taken back: the question is asked again."
       },
+      "SeriesCandidates": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "A Wikidata item, \"Q741051\"."
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "latitude": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "longitude": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "memberId": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "item",
+                "label",
+                "latitude",
+                "longitude",
+                "memberId",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "version",
+          "candidates"
+        ],
+        "additionalProperties": false
+      },
       "SeriesQuestion": {
         "type": "object",
         "properties": {
@@ -50164,6 +50309,10 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "How many parts Wikidata names for its item, by P527 on it and P361 on them."
+          },
+          "hasCandidates": {
+            "description": "A full snapshot is available for this question.",
+            "type": "boolean"
           },
           "partsNamed": {
             "type": "array",

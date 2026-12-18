@@ -4,6 +4,7 @@ import { pool } from '../../db/index.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { addPart, takeOutPart } from './partRecordController.js';
 import { listPlaceParts } from './partRecordRead.js';
+import { getSeriesCandidates } from './seriesAdditions.js';
 import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from './seriesAnswers.js';
 import { querySeriesQuestions } from './seriesQuestions.js';
 
@@ -63,6 +64,8 @@ const ITEMS = [...ALL.map(item), SANT_AGNESE, GENEROSA, ...AIRLIFT_PARTS, ...OST
 let adminId = 0;
 
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE created_by IN (SELECT id FROM users WHERE uuid = $1)', [ADMIN]);
+  await pool.query('DELETE FROM wikidata_labels WHERE id = ANY($1::text[])', [[SANT_AGNESE, GENEROSA]]);
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [ALL]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ALL]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ALL]);
@@ -317,6 +320,38 @@ describe('the series card (#2126)', () => {
 });
 
 describe("a curator's answer to the series question (#2126)", () => {
+  it('publishes the selected missing part, keeps its identity and visit on take-back, and rejects stale evidence', async () => {
+    await pool.query(`INSERT INTO wikidata_labels (id, language, label) VALUES
+      ($1, 'en', 'Sant Agnese'), ($2, 'en', 'Generosa')`, [SANT_AGNESE, GENEROSA]);
+    await ask();
+    const params = { id: CATACOMBS };
+    const caller = admin();
+    const read = () => getSeriesCandidates({ params, caller });
+    const save = (version: string, ...items: string[]) => answerSeriesQuestionRoute({
+      params, caller, body: { answer: 'series', members: MEMBERS, additions: { version, items } },
+    });
+    const first = await read();
+    expect(first.candidates).toHaveLength(6);
+    expect(first.candidates.find(c => c.item === GENEROSA)?.reason).toMatch(/coordinates/);
+    await expect(save(first.version, GENEROSA)).rejects.toMatchObject({ statusCode: 409 });
+    await expect(save(first.version, item(OSTIA))).rejects.toMatchObject({ statusCode: 409 });
+    await ask();
+    await expect(save(first.version, SANT_AGNESE)).rejects.toMatchObject({ statusCode: 409 });
+    const { version } = await read();
+    const saved = await save(version, SANT_AGNESE);
+    expect(saved.members).toHaveLength(5);
+    const added = saved.members[4];
+    expect(await parts(CATACOMBS)).toEqual([...MEMBERS, added]);
+    expect((await pool.query('SELECT offered FROM whole_leaves WHERE whole_id=$1 AND leaf_id=$2', [CATACOMBS, added])).rows)
+      .toEqual([{ offered: true }]);
+    await expect(save(version, SANT_AGNESE)).rejects.toMatchObject({ statusCode: 409 });
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [adminId, added]);
+    await takeBack(CATACOMBS);
+    expect(await parts(CATACOMBS)).toEqual([]);
+    expect((await pool.query('SELECT 1 FROM user_visits WHERE experience_id=$1', [added])).rowCount).toBe(1);
+    expect((await read()).candidates.find(c => c.item === SANT_AGNESE)?.memberId).toBe(added);
+  });
+
   it('makes the Catacombs a group of its four catacombs: its pin goes and the question is not asked again', async () => {
     await ask();
     expect(await answer(CATACOMBS, { answer: 'series', members: MEMBERS }))

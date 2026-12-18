@@ -13,7 +13,8 @@
 import { defineRoute } from '../api/route.js';
 import { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
 import { LiesWithinRefused, PartItemPreview, PartItemSet, PartItems } from '../api/responses/curation.js';
-import { SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
+import { getSeriesCandidates } from '../controllers/experience/seriesAdditions.js';
+import { SeriesCandidates, SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
 import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
 import {
@@ -85,6 +86,13 @@ export const experiencePartRoutes = [
     params: liesWithinParamsSchema,
     response: LiesWithinRefused,
     handler: refuseLiesWithinAnswer,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/series-question/candidates', access: 'curator', cache: 'no-store',
+    summary: 'Review all Wikidata parts of a proposed group before adding places',
+    params: idParamSchema,
+    response: SeriesCandidates,
+    handler: getSeriesCandidates,
   }),
   // A curator's answer to the series check (#2126), from its review card: a
   // group of places pins the shape none and writes a curator's record in the
