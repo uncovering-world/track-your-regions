@@ -3,23 +3,24 @@
  * page (#2649, ADR-0217), mounted at /api/experiences with the curation
  * routes (ADR-0071): whether it still stands, a list of its dates a run held
  * back, a closure or a season OpenStreetMap proposes, the closures and
- * seasons a curator confirmed, and the sites the place stood at before (#2893). Every write is limited as the curator's other
- * writes are.
+ * seasons a curator confirmed, the sites the place stood at before (#2893), and when it stood in ruins (#3135). Every write is
+ * limited as the curator's other writes are.
  */
 
 import { defineRoute } from '../api/route.js';
 import { ExperienceStandingResult } from '../api/responses/curation.js';
-import { ClosuresChanged, PlaceClosuresAndSeasons, PlacePastPositions, PlaceStanding } from '../api/responses/periods.js';
+import { ClosuresChanged, PlaceClosuresAndSeasons, PlacePastPositions, PlaceRuins, PlaceStanding } from '../api/responses/periods.js';
 import { HeldPeriodAnswered, TimeProposalAnswered } from '../api/responses/reviewQueue.js';
 import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
 import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
 import { answerTimeProposalRoute } from '../controllers/experience/timeProposals.js';
 import { changePlaceClosure, changePlaceSeason, getPlaceClosures } from '../controllers/experience/closuresController.js';
 import { changePlacePastPosition, getPlacePastPositions } from '../controllers/experience/pastPositionsController.js';
+import { changePlaceRuin, getPlaceRuins } from '../controllers/experience/ruinsController.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import {
   closureChangeBodySchema, heldPeriodAnswerBodySchema, idParamSchema, pastPositionChangeBodySchema, placeStandingBodySchema,
-  seasonChangeBodySchema, timeProposalAnswerBodySchema,
+  ruinChangeBodySchema, seasonChangeBodySchema, timeProposalAnswerBodySchema,
 } from '../types/index.js';
 
 export const experienceTimeRoutes = [
@@ -91,5 +92,20 @@ export const experienceTimeRoutes = [
     body: pastPositionChangeBodySchema,
     response: ClosuresChanged,
     handler: changePlacePastPosition,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/ruins', access: 'curator', cache: 'no-store',
+    summary: 'When a place stood in ruins, and whose word each ruin is, for the curate dialog',
+    params: idParamSchema,
+    response: PlaceRuins,
+    handler: getPlaceRuins,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/ruins', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Say a place stood in ruins, date or end a ruin, or take one off',
+    params: idParamSchema,
+    body: ruinChangeBodySchema,
+    response: ClosuresChanged,
+    handler: changePlaceRuin,
   }),
 ];
