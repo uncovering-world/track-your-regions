@@ -2805,7 +2805,7 @@ export const CHECK_VALUES = {
   place_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held", "sited", "founded"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
     until_span: ["decade", "century", "millennium"],
   },
   points_of_view: {
@@ -2825,12 +2825,12 @@ export const CHECK_VALUES = {
     until_span: ["decade", "century", "millennium"],
   },
   record_period_questions: {
-    says: ["stood", "used", "closed", "held", "sited", "founded"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
   },
   record_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held", "sited", "founded"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
     until_span: ["decade", "century", "millennium"],
   },
   record_rule_reads: {

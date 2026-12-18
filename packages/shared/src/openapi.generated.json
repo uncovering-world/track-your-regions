@@ -34145,7 +34145,8 @@
               "closed",
               "held",
               "sited",
-              "founded"
+              "founded",
+              "ruined"
             ],
             "description": "What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893)."
           },
@@ -34217,7 +34218,8 @@
               "closed",
               "held",
               "sited",
-              "founded"
+              "founded",
+              "ruined"
             ]
           },
           "answer": {
