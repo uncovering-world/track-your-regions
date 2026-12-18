@@ -408,6 +408,9 @@ memorials run, #2472).
     training by default, abuse-monitoring logs are kept up to 30 days, and the Responses API stores
     state 30 days unless `store` is false;
   - the usage policies page refused our fetch on 2026-11-04 and is to be read by a person.
+- *Model list:* `GET /v1/models` is read at start, when the editor's AI dialogs open, and when AI
+  Settings opens and the last read is over an hour old (`readModelListIfStale`); its `shutdown_date`
+  says which models are retired (#3140).
 - *Unverified* until a person reads the usage policies; nothing read so far is broken. The SDK sends its own User-Agent, an exception to `userAgent.ts`; the
   web-search calls do not set `store: false`.
 
