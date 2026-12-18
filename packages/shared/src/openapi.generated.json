@@ -7615,7 +7615,8 @@
                 "model.vision_match",
                 "model.cv_cluster_match",
                 "model.lead_dedication",
-                "cv_pipeline_implementation"
+                "cv_pipeline_implementation",
+                "jev_component_runs"
               ]
             },
             "required": true

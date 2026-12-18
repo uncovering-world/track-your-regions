@@ -2,7 +2,7 @@
  * A start is followed by the run's after-steps (#1805, `afterRun.ts`): the
  * join of the places claiming one item, the items of the components the run
  * left without one, the near-places pairing — once the run is over, however it
- * ended. The steps themselves are `afterRun.test.ts`'s; this checks that every
+ * ended, with Jev's steps beside the exact candidates (#3138). The steps themselves are `afterRun.test.ts`'s; this checks that every
  * start hands them the source and its pass, with the catalogue's own answer
  * to the exact candidates.
  */
@@ -25,6 +25,8 @@ import { pool } from '../../db/index.js';
 import { runningSyncs, syncPlacePass } from '../../services/sync/index.js';
 import { afterRun } from './afterRun.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
+import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
+import { acceptSureReadings } from '../experience/sureReadings.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { adminDeclaredRoutes } from '../../routes/adminDeclaredRoutes.js';
 
@@ -64,7 +66,9 @@ describe('a start is followed by the run\'s after-steps', () => {
 
     await start(false);
 
-    await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(4, expect.arrayContaining([4]), acceptExactCandidates));
+    await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(
+      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings },
+    ));
     // After the run, never beside it.
     expect(mockedAfter.mock.invocationCallOrder[0]).toBeGreaterThan(mockedSync.mock.invocationCallOrder[0]);
   });
@@ -87,6 +91,8 @@ describe('a start is followed by the run\'s after-steps', () => {
 
     await start(false);
 
-    await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(4, expect.arrayContaining([4]), acceptExactCandidates));
+    await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(
+      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings },
+    ));
   });
 });

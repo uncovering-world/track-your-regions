@@ -40,15 +40,22 @@ export interface CatalogueAnswers {
 /** The catalogue's own answer to the exact candidates nothing contradicts (ADR-0141), the controller's. */
 export type AcceptExact = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<CatalogueAnswers>;
 
-/** What the pass read with Jev of its open candidates (#1408): the answers recorded, their sites, and what is left unread. */
+/**
+ * What the pass read with Jev of its open candidates (#1408): the answers
+ * recorded, their sites, what is left unread, and the candidates whose kept
+ * answer stands, so Jev was not asked again (#3108).
+ */
 export interface JevReadings {
   read: number;
   sites: number;
   left: number;
+  kept: number;
 }
 
-/** Jev's reading of the open candidates no reading answers yet (#1408), the controller's. */
-export type ReadOpen = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<JevReadings>;
+/** Jev's reading of the open candidates no reading answers yet (#1408), of the component records named where a run names them (#3138), the controller's. */
+export type ReadOpen = (
+  siteId: number | undefined, run: { isCancelled: () => boolean }, recordIds?: readonly number[],
+) => Promise<JevReadings>;
 
 /** What one search covers: every component, one site's (#1429), or the component records named (#1805). */
 export interface SearchScope {
@@ -101,7 +108,7 @@ export async function runComponentItemSearch(
   const taken = accept ? await accept(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
   if (progress.cancel) return null;
   progress.statusMessage = 'Asking Jev about the open candidates...';
-  const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }, scope.recordIds) : null;
   if (progress.cancel) return null;
   progress.statusMessage = 'Recording the candidates Jev is sure of...';
   const sure = acceptRead ? await acceptRead(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
@@ -217,9 +224,10 @@ const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`
 
 /** What the pass read with Jev, as a sentence of the closing line, or nothing where it read nothing and left nothing. */
 function readSentence(readings: JevReadings | null): string {
-  if (!readings || (readings.read === 0 && readings.left === 0)) return '';
+  if (!readings || (readings.read === 0 && readings.left === 0 && readings.kept === 0)) return '';
   const left = readings.left > 0 ? `, and ${counted(readings.left, 'open candidate')} left for the next pass` : '';
-  return `. Jev read ${counted(readings.read, 'open candidate')} on ${counted(readings.sites, 'site')}${left}`;
+  const kept = readings.kept > 0 ? `. Read from Jev's kept answers, their question unchanged: ${readings.kept}` : '';
+  return `. Jev read ${counted(readings.read, 'open candidate')} on ${counted(readings.sites, 'site')}${left}${kept}`;
 }
 
 /** What the pass recorded on Jev's sure readings (ADR-0264), as a sentence of the closing line. */

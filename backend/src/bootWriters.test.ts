@@ -1,7 +1,8 @@
 /**
  * A read-only preview of a branch starts none of the boot's writers (#2966),
  * where an ordinary boot starts every one: the closers of what a previous
- * process left running, the pairing drain, the standing sweep and the timers.
+ * process left running, the pairing drain, the search over a new Wikidata
+ * copy, the standing sweep and the timers.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,6 +17,7 @@ const writers = vi.hoisted(() => ({
   sweepStanding: vi.fn(async () => undefined),
   findUserByEmail: vi.fn(async () => null),
   markKeptKeysStale: vi.fn(async () => undefined),
+  searchComponentsOfNewCopy: vi.fn(async () => undefined),
 }));
 
 vi.mock('./services/sync/syncUtils.js', () => ({
@@ -28,6 +30,9 @@ vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sw
 vi.mock('./services/authService.js', () => ({ findUserByEmail: writers.findUserByEmail }));
 vi.mock('./services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn() }));
 vi.mock('./controllers/experience/reviewQueueKept.js', () => ({ markKeptKeysStale: writers.markKeptKeysStale }));
+vi.mock('./controllers/admin/newCopySearch.js', () => ({
+  NEW_COPY_EVERY_MS: 600_000, searchComponentsOfNewCopy: writers.searchComponentsOfNewCopy,
+}));
 
 import { startBootWriters } from './bootWriters.js';
 
@@ -63,8 +68,9 @@ describe('the boot writers', () => {
     expect(query).toHaveBeenCalledWith(expect.stringContaining('UPDATE import_runs'));
     expect(writers.drainPairing).toHaveBeenCalled();
     expect(writers.sweepStanding).toHaveBeenCalled();
+    expect(writers.searchComponentsOfNewCopy).toHaveBeenCalled();
     expect(writers.findUserByEmail).toHaveBeenCalledWith('admin@example.test');
-    // The drain, the standing sweep and the token cleanup keep running.
-    expect(vi.getTimerCount()).toBe(3);
+    // The drain, the look for a new Wikidata copy, the standing sweep and the token cleanup keep running.
+    expect(vi.getTimerCount()).toBe(4);
   });
 });

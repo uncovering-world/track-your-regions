@@ -8,7 +8,9 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { inTransaction, pool } from '../../db/index.js';
 import type { AiSettingsRow } from '../../db/schema.generated.js';
-import { MODEL_FEATURES, type ModelFeature, type UnavailableMark, type UnavailableSettingKey } from '@tyr/shared/aiSettings';
+import {
+  JEV_COMPONENT_RUNS_SETTING, MODEL_FEATURES, type ModelFeature, type UnavailableMark, type UnavailableSettingKey,
+} from '@tyr/shared/aiSettings';
 import { isRetiredModel } from './modelRetirement.js';
 
 const CACHE_TTL_MS = 60_000;
@@ -76,6 +78,11 @@ export async function getModelForFeature(feature: ModelFeature): Promise<string>
 export async function getSetting(key: string): Promise<string | undefined> {
   const settings = await loadCache();
   return settings.get(key);
+}
+
+/** Whether Jev reads new component candidates by itself (#3138): on unless an admin turned it off. */
+export async function jevComponentRunsOn(): Promise<boolean> {
+  return (await getSetting(JEV_COMPONENT_RUNS_SETTING)) !== 'off';
 }
 
 /** Get all AI settings (for admin page). */

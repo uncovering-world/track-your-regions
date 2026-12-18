@@ -6,7 +6,9 @@
  * search (`canSearchTheWeb`).
  */
 
-import { CV_PIPELINE_IMPLEMENTATIONS, CV_PIPELINE_SETTING } from '@tyr/shared/aiSettings';
+import {
+  CV_PIPELINE_IMPLEMENTATIONS, CV_PIPELINE_SETTING, JEV_COMPONENT_RUNS_SETTING, JEV_COMPONENT_RUNS_VALUES,
+} from '@tyr/shared/aiSettings';
 import { badRequest } from '../../middleware/errorHandler.js';
 import { canSearchTheWeb, offeredModelIds } from './openaiShared.js';
 import { isRetiredModel } from './modelRetirement.js';
@@ -39,8 +41,14 @@ export function requireWebSearchModel(modelId: string): void {
   }
 }
 
-/** @throws a 400 unless `value` is one the setting `key` takes: a priced model OpenAI has not retired, or a CV pipeline. */
+/** @throws a 400 unless `value` is one the setting `key` takes: a priced model OpenAI has not retired, a CV pipeline, or on or off. */
 export function requireSettingValue(key: string, value: string): void {
+  if (key === JEV_COMPONENT_RUNS_SETTING) {
+    if (!(JEV_COMPONENT_RUNS_VALUES as readonly string[]).includes(value)) {
+      throw badRequest('Jev reads new component candidates by itself on or off.');
+    }
+    return;
+  }
   if (key === CV_PIPELINE_SETTING) {
     if (!(CV_PIPELINE_IMPLEMENTATIONS as readonly string[]).includes(value)) {
       throw badRequest(`The CV pipeline runs in ${CV_PIPELINE_IMPLEMENTATIONS.join(' or ')}.`);

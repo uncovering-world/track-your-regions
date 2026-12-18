@@ -308,40 +308,51 @@ export async function suggestComponentItems(
  */
 export const PASS_QUESTIONS = 1000;
 
-/** What one pass read with Jev: the candidates answered, their sites, and the open candidates left unread for the next pass. */
+/**
+ * What one pass read with Jev: the candidates answered, their sites, the open
+ * candidates left unread for the next pass, and those whose kept answer still
+ * stands, since their question has not changed (#3108), so Jev was not asked.
+ */
 export interface PassReadings {
   read: number;
   sites: number;
   left: number;
+  kept: number;
 }
 
 /**
  * Ask Jev about every open candidate no reading answers yet (#1408), site by
  * site as the card asks it (`openCandidates`, `judge`), up to `PASS_QUESTIONS`
- * questions: of the site `siteId`, or of every site. Nothing where Jev is not
+ * questions: of the site `siteId`, or of every site, and of the component
+ * records `recordIds` only where a run names them (#3138). Nothing where Jev is not
  * set up. A site whose call fails is left for the card or the next pass, as
  * on the card, and the AI spending limit stops the pass at its first refusal.
  * What it read counts only the answers recorded.
  */
 export async function readOpenCandidates(
-  siteId: number | undefined, run: { isCancelled: () => boolean },
+  siteId: number | undefined, run: { isCancelled: () => boolean }, recordIds?: readonly number[],
 ): Promise<PassReadings> {
-  if (!jevConfigured()) return { read: 0, sites: 0, left: 0 };
+  if (!jevConfigured()) return { read: 0, sites: 0, left: 0, kept: 0 };
   // A search of one site covers its components, a component holding its own
   // kind among them, which answers under itself (`recordAnswererSql`). Such a
   // component's card also holds its records in its other wholes, so the pass
   // asks only about the records the count selected.
-  const unreadBySite = await pool.query<{ site: number; unread: number; records: number[] }>(
-    `SELECT ${recordAnswererSql('rec')} AS site, count(*)::int AS unread, array_agg(DISTINCT rec.id) AS records
+  const bySite = await pool.query<{ site: number; unread: number; kept: number; records: number[] }>(
+    `SELECT ${recordAnswererSql('rec')} AS site,
+            count(*) FILTER (WHERE ${candidateReadingSql('p')} IS NULL)::int AS unread,
+            count(*) FILTER (WHERE ${candidateReadingSql('p')} IS NOT NULL)::int AS kept,
+            array_agg(DISTINCT rec.id) FILTER (WHERE ${candidateReadingSql('p')} IS NULL) AS records
        FROM ${MEMBERSHIPS} rec
        JOIN experiences pl ON pl.id = rec.experience_id
        JOIN experience_component_item_proposals p ON p.record_id = rec.id
-      WHERE ${openProposalSql('p', 'rec', 'pl')} AND ${candidateReadingSql('p')} IS NULL
+      WHERE ${openProposalSql('p', 'rec', 'pl')}
         AND ($1::int IS NULL OR ${recordAnswererSql('rec')} = $1 OR rec.whole_id = $1)
+        AND ($2::int[] IS NULL OR rec.id = ANY($2::int[]))
       GROUP BY 1 ORDER BY 1`,
-    [siteId ?? null],
+    [siteId ?? null, recordIds ?? null],
   );
-  const wanted = unreadBySite.rows;
+  const kept = bySite.rows.reduce((sum, row) => sum + row.kept, 0);
+  const wanted = bySite.rows.filter(row => row.unread > 0);
   const unreadInAll = wanted.reduce((sum, row) => sum + row.unread, 0);
   let asked = 0;
   let read = 0;
@@ -358,5 +369,5 @@ export async function readOpenCandidates(
     if (judged.read > 0) sites += 1;
     if (judged.atTheLimit) break;
   }
-  return { read, sites, left: Math.max(unreadInAll - read, 0) };
+  return { read, sites, left: Math.max(unreadInAll - read, 0), kept };
 }

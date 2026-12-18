@@ -2,8 +2,8 @@
  * What the backend writes as it boots, and the timers that keep writing
  * (#2966): the closers of what a previous process left running, the mark
  * that the review queue's kept admin keys are stale (ADR-0262), the
- * near-places pairing's drain, the admin promotion, the standing sweep and the
- * token cleanup. A read-only preview of a branch starts none of them
+ * near-places pairing's drain, the component search over a new Wikidata copy
+ * (#3138), the admin promotion, the standing sweep and the token cleanup. A read-only preview of a branch starts none of them
  * (`isReadOnlyPreview`): against the dev stack's database, a second process
  * would close the runs, builds and computations the stack's own processes are
  * running, and drain the stack's pairing with the branch's code.
@@ -79,6 +79,13 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   };
   void drainAndSay();
   setInterval(() => { void drainAndSay(); }, PAIRING_DRAIN_MS);
+
+  // A new Wikidata copy the dump worker swapped in is searched for the
+  // components still without an item, once a copy (#3138). Not awaited, and
+  // the search logs its own failure.
+  const { NEW_COPY_EVERY_MS, searchComponentsOfNewCopy } = await import('./controllers/admin/newCopySearch.js');
+  void searchComponentsOfNewCopy();
+  setInterval(() => { void searchComponentsOfNewCopy(); }, NEW_COPY_EVERY_MS);
 
   // Promote the ADMIN_EMAIL account to admin on startup if it already exists.
   // This is also the backstop for accounts that predate ADMIN_EMAIL or that only

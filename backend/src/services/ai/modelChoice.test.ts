@@ -16,7 +16,7 @@ vi.mock('openai', () => ({
 vi.spyOn(console, 'log').mockImplementation(() => {});
 vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-import { CV_PIPELINE_SETTING } from '@tyr/shared/aiSettings';
+import { CV_PIPELINE_SETTING, JEV_COMPONENT_RUNS_SETTING } from '@tyr/shared/aiSettings';
 import { aiSettingKeyParamSchema } from '../../types/index.js';
 import { requireOfferedModel, requirePricedModel, requireSettingValue, requireWebSearchModel } from './modelChoice.js';
 import {
@@ -55,15 +55,18 @@ describe('choosing a model', () => {
   it('holds each setting to its own values', () => {
     expect(() => requireSettingValue(CV_PIPELINE_SETTING, 'python')).not.toThrow();
     expect(() => requireSettingValue(CV_PIPELINE_SETTING, 'gpt-4.1')).toThrow(/javascript or python/);
+    expect(() => requireSettingValue(JEV_COMPONENT_RUNS_SETTING, 'off')).not.toThrow();
+    expect(() => requireSettingValue(JEV_COMPONENT_RUNS_SETTING, 'gpt-4.1')).toThrow(/on or off/);
     expect(() => requireSettingValue('model.rule_review', 'gpt-5-mini')).not.toThrow();
     expect(() => requireSettingValue('model.rule_review', 'python')).toThrow(/has no price/);
   });
 });
 
 describe('the settings an admin writes', () => {
-  it('are a feature\'s model or the CV pipeline, never a key nothing reads', () => {
+  it('are a feature\'s model, the CV pipeline or the switch on Jev\'s own runs, never a key nothing reads', () => {
     expect(aiSettingKeyParamSchema.safeParse({ key: 'model.rule_review' }).success).toBe(true);
     expect(aiSettingKeyParamSchema.safeParse({ key: CV_PIPELINE_SETTING }).success).toBe(true);
+    expect(aiSettingKeyParamSchema.safeParse({ key: JEV_COMPONENT_RUNS_SETTING }).success).toBe(true);
     expect(aiSettingKeyParamSchema.safeParse({ key: 'model.matching' }).success).toBe(false);
     expect(aiSettingKeyParamSchema.safeParse({ key: 'spending_limit.day_usd' }).success).toBe(false);
   });
