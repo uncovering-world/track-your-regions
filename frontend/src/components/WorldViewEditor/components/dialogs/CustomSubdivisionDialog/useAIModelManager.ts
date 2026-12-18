@@ -15,9 +15,9 @@ export function useAIModelManager() {
   const [aiAvailable, setAiAvailable] = useState<boolean | null>(null);
   const [aiMessage, setAiMessage] = useState('');
   const [checkingStatus, setCheckingStatus] = useState(true);
-  const [currentModel, setCurrentModel] = useState('gpt-4.1');
+  const [currentModel, setCurrentModel] = useState('gpt-5.4');
   const [availableModels, setAvailableModels] = useState<AIModel[]>([]);
-  const [webSearchModelId, setWebSearchModelId] = useState('gpt-4.1');
+  const [webSearchModelId, setWebSearchModelId] = useState('gpt-5.4');
   const [webSearchModels, setWebSearchModels] = useState<AIModel[]>([]);
   const [unlistedModels, setUnlistedModels] = useState<string[]>([]);
   const [changingModel, setChangingModel] = useState(false);
@@ -101,7 +101,7 @@ export function useAIModelManager() {
     availableModels,
     webSearchModelId,
     webSearchModels,
-    // A selected model OpenAI no longer lists, until another is chosen in its place (#2931)
+    // A selected model OpenAI has retired, until another is chosen in its place (#2931)
     unlistedModels: unlistedModels.filter(id => id === currentModel || id === webSearchModelId),
     modelError,
     changingModel,
