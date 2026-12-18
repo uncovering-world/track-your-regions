@@ -22,7 +22,6 @@ import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { TimeProposalCard } from './TimeProposalCard';
 import { HandPlacementCard } from './HandPlacementCard';
-import { SeriesQuestionCard } from './SeriesQuestionCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -36,6 +35,7 @@ import { AnswerBenchContext, type AnswerStage, type AsideLine } from '../../hook
 
 // Its own chunk, loaded when a border ask comes up: the review page's chunk stays within its budget.
 const BorderAskCard = lazyChunk(() => import('./BorderAskCard').then(m => ({ default: m.BorderAskCard })));
+const SeriesQuestionCard = lazyChunk(() => import('./SeriesQuestionCard').then(m => ({ default: m.SeriesQuestionCard })));
 
 /**
  * What this kind of question means, above the card that answers it.
@@ -186,7 +186,9 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'hand-placements' && row.items && <HandPlacementCard items={row.items} onDone={onDone} onSkip={onSkip} />}
-      {row.kind === 'series-questions' && row.item && <SeriesQuestionCard item={row.item} onDone={onDone} onSkip={onSkip} />}
+      {row.kind === 'series-questions' && row.item && (
+        <ChunkBoundary><SeriesQuestionCard item={row.item} onDone={onDone} onSkip={onSkip} /></ChunkBoundary>
+      )}
       {row.kind === 'border-asks' && row.item && (
         <ChunkBoundary><BorderAskCard item={row.item} onDone={onDone} onSkip={onSkip} /></ChunkBoundary>
       )}

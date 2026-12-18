@@ -10,7 +10,7 @@
  * its answers: "Is Catacombs of Rome one place, or a group of places? [A group
  * of places] [One place] [Not sure]". A pick only chooses. *A group of places*
  * opens the step that ticks its parts among the catalogue places, all ticked
- * at first, and says the pin goes; one button records it, "Save: a group of
+ * at first. Missing candidates require an explicit tick before publication. The step says the pin goes; one button records it, "Save: a group of
  * 4". The Airlift Memorial, whose three memorials the catalogue holds none of,
  * is a group with no part yet, and the step says nothing is drawn until one is
  * added. *One place* keeps its pin, and the question is not asked again.
@@ -23,11 +23,13 @@
  */
 
 import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Box, Card, CardContent, Checkbox, Link, Stack, Typography } from '@mui/material';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Box, Button, Card, CardContent, Checkbox, Link, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 
-import { answerSeriesQuestion, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
+import { queryKeys } from '../../api/queryKeys';
+import { SeriesParts } from './SeriesParts';
+import { getSeriesCandidates, answerSeriesQuestion, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
 import type { PartCandidate } from '../../api/parts';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { ApiError } from '../../api/fetchUtils';
@@ -123,7 +125,7 @@ function ReadTable({ question }: { question: SeriesQuestion }) {
       ? `${held.toLocaleString()} of its parts`
       : <Box key="none" component="span" sx={{ color: 'text.disabled' }}>None of its parts</Box>],
   });
-  for (const member of question.members) {
+  for (const member of question.hasCandidates ? [] : question.members) {
     rows.push({
       label: <Box component="span" sx={{ fontWeight: 500, pl: 1.75 }}>{member.place.name}</Box>,
       cells: [fromPin(member) ?? ''],
@@ -269,7 +271,13 @@ function bodyOf(picked: Picked, members: number[], same: Same | null) {
  * One card per place asked. "Not sure" calls `onSkip`, which opens the next
  * place; without `onSkip` the card offers none.
  */
-export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueueItem; onDone: OnDone; onSkip?: () => void }) {
+type CardProps = { item: ReviewQueueItem; onDone: OnDone; onSkip?: () => void };
+
+export function SeriesQuestionCard(props: CardProps) {
+  return <SeriesReview key={`${props.item.id}-${props.item.series_question?.readAt}`} {...props} />;
+}
+
+function SeriesReview({ item, onDone, onSkip }: CardProps) {
   const question = item.series_question;
   const [picked, setPicked] = useState<Picked | null>(null);
   const [same, setSame] = useState<Same | null>(null);
@@ -277,15 +285,30 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
   const [ticked, setTicked] = useState<ReadonlySet<number>>(
     () => new Set((question?.members ?? []).filter((member) => member.inScope).map((member) => member.place.id)),
   );
+  const [browse, setBrowse] = useState(false);
+  const [added, setAdded] = useState<ReadonlySet<string>>(new Set());
+  const snapshot = useQuery({
+    queryKey: queryKeys.curation.seriesCandidates(item.id, question?.readAt),
+    enabled: !!question?.hasCandidates && (browse || picked === 'series'),
+    queryFn: () => getSeriesCandidates(item.id),
+    // The evidence stays fixed, but a reopened question needs fresh catalogue matches.
+    staleTime: Infinity,
+    gcTime: 0,
+  });
   const answering = useReviewAnswer({ placeId: item.id, onDone });
   const queryClient = useQueryClient();
   if (!question) return null;
   const busy = answering.busy;
   // A member the caller's scope no longer reaches shows unticked and disabled, and is not sent.
+  const eligible = new Set(snapshot.data?.candidates.map(c => c.memberId));
   const members = question.members
-    .filter((member) => member.inScope && ticked.has(member.place.id))
+    .filter(({ inScope, place }) => inScope && ticked.has(place.id) && (!snapshot.data || eligible.has(place.id)))
     .map((member) => member.place.id);
-  const parts = picked === 'series' ? members.length : 0;
+  const parts = picked === 'series' ? members.length + added.size : 0;
+  const loading = picked === 'series' && question.hasCandidates && !snapshot.data;
+  const candidates = snapshot.isError
+    ? <Button onClick={() => void snapshot.refetch()}>Could not load parts. Retry</Button>
+    : <Typography variant="body2">Loading parts…</Typography>;
   const ask = `Is ${item.name} one place, or a group of places?`;
   const tick = (id: number, on: boolean) => setTicked((before) => {
     const after = new Set(before);
@@ -293,16 +316,27 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
     return after;
   });
   const save = () => {
-    if (!picked || (picked === 'same_place' && !same)) return;
+    if (!picked || loading || (picked === 'same_place' && !same)) return;
     answering.press({
-      send: () => answerSeriesQuestion(item.id, bodyOf(picked, members, same)),
+      send: () => answerSeriesQuestion(item.id, {
+        ...bodyOf(picked, members, same),
+        ...(picked === 'series' && added.size && snapshot.data
+          ? { additions: { version: snapshot.data.version, items: [...added] } } : {}),
+      }),
+      onSaved: () => queryClient.removeQueries({
+        queryKey: queryKeys.curation.seriesCandidates(item.id, question.readAt),
+      }),
       said: saidWords(picked, parts, same),
       outcome: (data) => (data.placementFailed
         ? `${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)}. Tell an admin.`
         : undefined),
       // Answered elsewhere, or its parts changed: the queue is read again.
       onRefused: (error) => {
-        if (error instanceof ApiError && error.status === 409) invalidateExperiences(queryClient, { experienceId: item.id });
+        if (error instanceof ApiError && error.status === 409) {
+          setAdded(new Set());
+          if (question.hasCandidates) void snapshot.refetch();
+          invalidateExperiences(queryClient, { experienceId: item.id });
+        }
       },
     });
   };
@@ -311,6 +345,12 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
       <CardContent>
         <ItemHeader item={item} />
         <ReadTable question={question} />
+        {question.hasCandidates && picked !== 'series' && (
+          <>
+            <Button onClick={() => setBrowse(!browse)}>{browse ? 'Hide parts' : `View all ${question.parts} parts`}</Button>
+            {browse && (snapshot.data ? <SeriesParts data={snapshot.data} question={question} /> : candidates)}
+          </>
+        )}
         <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{ask}</Typography>
         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={ask}>
           <ChoiceButton on={picked === 'series'} disabled={busy} onClick={() => setPicked('series')}>A group of places</ChoiceButton>
@@ -326,7 +366,31 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
             {picked === 'series' && (
               <>
                 <Typography component="h4" sx={{ fontSize: 16, fontWeight: 500 }}>Which places are its parts?</Typography>
-                <GroupStep question={question} ticked={ticked} busy={busy} onTick={tick} />
+                {!question.hasCandidates && <GroupStep question={question} ticked={ticked} busy={busy} onTick={tick} />}
+                {question.hasCandidates && !snapshot.data && candidates}
+                {question.hasCandidates && snapshot.data && (
+                    <>
+                      <Typography variant="body2">
+                        The group loses its pin. New places are published immediately as parts of this group.
+                        An unchecked place can still be added later.
+                      </Typography>
+                      <SeriesParts data={snapshot.data} question={question} selection={{
+                        linked: ticked, added, busy,
+                        change: (key, on) => {
+                          if (typeof key === 'number') tick(key, on);
+                          else setAdded(before => {
+                            const next = new Set(before);
+                            if (on) next.add(key); else next.delete(key);
+                            return next;
+                          });
+                        },
+                      }} />
+                      <Typography variant="body2" fontWeight={600} aria-live="polite">
+                        Link {members.length} existing · Publish {added.size} new
+                      </Typography>
+                      {!parts && <Typography variant="body2">Nothing will appear on the map until a part is added.</Typography>}
+                    </>
+                  )}
               </>
             )}
             {picked === 'not_series' && (
@@ -340,7 +404,7 @@ export function SeriesQuestionCard({ item, onDone, onSkip }: { item: ReviewQueue
             )}
             <AnswerRefusal reason={answering.refusal} />
             <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <AnswerButton variant="contained" busy={busy} disabled={picked === 'same_place' && !same} onClick={save}>
+              <AnswerButton variant="contained" busy={busy} disabled={loading || (picked === 'same_place' && !same)} onClick={save}>
                 {saveLabel(savedWords(picked, parts, same))}
               </AnswerButton>
             </Box>

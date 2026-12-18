@@ -29,7 +29,7 @@ import {
   postExperiencesByIdVisitSuggestion, postExperiencesByIdVisitQuestion, type VisitQuestionAnswerBody,
   getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
   type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
-  postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
+  getExperiencesByIdSeriesQuestionCandidates as getSeriesCandidates, postExperiencesByIdSeriesQuestion, type SeriesAnswerBody, postExperiencesByIdSeriesQuestionTakeBack,
   postExperiencesByIdBorderAsk, type BorderAnswerBody,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
@@ -73,7 +73,7 @@ export type {
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
   PlaceStanding, PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
-  SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
+  SeriesCandidates, SeriesQuestion, SeriesQuestionMembersItem, SeriesAnswerBody, SeriesQuestionAnswered, SeriesAnswerTakenBack,
   BorderAsk, BorderAnswerBody, BorderAnswered,
 } from './client.generated';
 
@@ -802,3 +802,5 @@ export async function fetchExperienceStanding(experienceId: number): Promise<Pla
 export async function answerBorderAsk(experienceId: number, body: BorderAnswerBody): Promise<BorderAnswered> {
   return postExperiencesByIdBorderAsk(experienceId, body);
 }
+
+export { getSeriesCandidates };
