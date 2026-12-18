@@ -34,6 +34,7 @@ import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } fro
 import { placeDateRows, standingRows } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
+import { RuinsRows } from './RuinsRows';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -226,6 +227,8 @@ export function PlaceDatesSection({ experienceId, name, kindIds, regionId, onAns
       />
       {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
       <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
+      {/* When it stood in ruins (#3135): a condition, never an end, which the card says. */}
+      <RuinsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
       {answer.isError && !editing && (
         <Alert severity="error" sx={{ mt: 1 }}>Could not change it: {(answer.error as Error).message}</Alert>
       )}

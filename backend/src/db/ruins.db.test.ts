@@ -120,12 +120,12 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
       return setPlaceStanding(client, locked!.lock, { gone: true, end: { until: on(year), ending: 'demolished' } }, curator);
     });
     expect(await gone()).toEqual({
-      stranded: 'This place has been in ruins since 1943. Those dates would leave its ruin outside the time it stood',
+      stranded: 'This place has been in ruins since 1943. Those dates would leave its ruin outside the time it stood. Change or remove the ruin under Dates first',
     });
     expect(await standing()).toMatchObject([{ ended: false }]);
     await written([period(on(1943), on(1959))]);
     expect(await gone(1950)).toEqual({
-      stranded: 'This place stood in ruins from 1943 until 1959. Those dates would leave its ruin outside the time it stood',
+      stranded: 'This place stood in ruins from 1943 until 1959. Those dates would leave its ruin outside the time it stood. Change or remove the ruin under Dates first',
     });
     expect(await gone()).toBeNull();
   });

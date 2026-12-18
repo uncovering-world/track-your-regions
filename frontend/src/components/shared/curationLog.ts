@@ -46,6 +46,7 @@ import type { ImageCredit } from '../../api/experiences';
 import type { CurationLogEntry } from '../../api/curation';
 import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered } from './closureLogWords';
 import { formatPastPositionChanged } from './pastPositionLogWords';
+import { formatRuinChanged } from './ruinLogWords';
 
 // Six hues, and the sense each carries. The colour is the reader's first cue down a
 // column of chips, so two acts that mean opposite things must not share one.
@@ -632,6 +633,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   past_position_changed: d => formatPastPositionChanged(d),
+  ruin_changed: d => formatRuinChanged(d),
   kept_out: d => formatKeptOut(d),
   kind_added: (d, entry) => formatKindAdded(d, entry.kind_id ?? null),
   find_site_answered: d => formatFindSiteAnswered(d),

@@ -12,8 +12,8 @@ type Details = Record<string, unknown>;
 
 const isSpan = (value: unknown): value is DateSpan => (DATE_SPANS as readonly unknown[]).includes(value);
 
-/** One end of the site's stay as the log holds it, its span and circa read where the entry kept them. */
-const dayOf = (value: unknown): PeriodDate | null => {
+/** One end of a stay as the log holds it, its span and circa read where the entry kept them; a ruin's too (`ruinLogWords.ts`). */
+export const logDayOf = (value: unknown): PeriodDate | null => {
   const d = value as { year?: unknown; month?: unknown; day?: unknown; span?: unknown; circa?: unknown } | null | undefined;
   return d && typeof d.year === 'number'
     ? {
@@ -29,7 +29,7 @@ export function formatPastPositionChanged(d: Details): string | null {
   const act = d.act === 'add' ? 'added' : 'removed';
   if (d.act !== 'add' && d.act !== 'remove') return null;
   const site = typeof d.latitude === 'number' && typeof d.longitude === 'number'
-    ? `: ${d.latitude.toFixed(4)}, ${d.longitude.toFixed(4)}, ${stayWords(dayOf(d.from), dayOf(d.until))}`
+    ? `: ${d.latitude.toFixed(4)}, ${d.longitude.toFixed(4)}, ${stayWords(logDayOf(d.from), logDayOf(d.until))}`
     : '';
   if (d.act === 'add' && site === '') return null;
   const words = `Earlier site ${act}${site}`;

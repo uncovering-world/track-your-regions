@@ -37,6 +37,9 @@ export interface Act {
 /** A curator's own no, whose why is the reason they picked rather than a rule's (#863, #3084). */
 const CURATOR_REFUSALS = new Set<CurationLogAction>(['kept_out', 'arrival_refused']);
 
+/** A curator's word on a place's dates whose reason the history reads beside it (#2893, #3135). */
+const CURATOR_DATED_WORDS = new Set<CurationLogAction>(['past_position_changed', 'ruin_changed']);
+
 /** One row of an act: the fact and its two values, or a sentence where it lays out none. */
 export interface ActRow {
   fact: string | null;
@@ -283,11 +286,13 @@ export function actNote(act: Act): string | null {
  * words (`admissionLine`). An act logged before the codes holds the rule's
  * sentence of the time, shown as it was recorded. A curator's own no — a
  * place kept out of a kind, an arrival turned away — reads the reason the
- * curator picked, where the reader carries it (#3084); an act no rule decided
- * has none.
+ * curator picked, where the reader carries it (#3084), and so does a curator's
+ * word on an earlier site or a ruin; any other act no rule decided has none.
  */
 export function actWhy(act: Act): string | null {
-  if (CURATOR_REFUSALS.has(act.action)) return act.reason_code ? CURATION_REASON_WORDS[act.reason_code] : null;
+  if (CURATOR_REFUSALS.has(act.action) || CURATOR_DATED_WORDS.has(act.action)) {
+    return act.reason_code ? CURATION_REASON_WORDS[act.reason_code] : null;
+  }
   if (!['admission_overridden', 'admission_confirmed', 'admission_pin_released'].includes(act.action)) return null;
   const why = recordedWhy(act.details?.why);
   if (why) return why.code === 'curator' ? null : admissionLine(why).text;
