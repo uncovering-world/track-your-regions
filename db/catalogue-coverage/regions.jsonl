@@ -32,3 +32,6 @@
 {"slug": "port-of-spain", "name": "Port of Spain", "country": "Trinidad and Tobago", "country_code": "TT", "lat": 10.657, "lon": -61.513, "radius_km": 40, "surveyed": "2026-12-17"}
 {"slug": "higuey", "name": "Higüey", "country": "Dominican Republic", "country_code": "DO", "lat": 18.617, "lon": -68.712, "radius_km": 22, "surveyed": "2026-12-18"}
 {"slug": "bobo-dioulasso", "name": "Bobo-Dioulasso", "country": "Burkina Faso", "country_code": "BF", "lat": 11.18, "lon": -4.29, "radius_km": 60, "surveyed": "2026-12-18"}
+{"slug": "mopti", "name": "Mopti", "country": "Mali", "country_code": "ML", "lat": 14.4958, "lon": -4.1975, "radius_km": 20, "surveyed": "2026-12-18", "role": "control"}
+{"slug": "ilha-de-mocambique", "name": "Ilha de Moçambique", "country": "Mozambique", "country_code": "MZ", "lat": -15.035, "lon": 40.735, "radius_km": 25, "surveyed": "2026-12-18", "role": "control"}
+{"slug": "sanya", "name": "Sanya", "country": "China", "country_code": "CN", "lat": 18.253, "lon": 109.512, "radius_km": 60, "surveyed": "2026-12-18", "role": "control"}

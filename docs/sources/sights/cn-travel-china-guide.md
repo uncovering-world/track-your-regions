@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.travelchinaguide.com/tour/terms.htm
 family: commercial
-kinds: [entertainment-venues, squares-and-streets, festivals-and-events, city-gates-and-walls, towers, neighbourhoods, regional-food, shows-and-performances, historic-hotels-and-restaurants, markets, world-heritage, parks-and-gardens, art-museums, places-of-worship, natural-landmarks, shops, palaces-and-residences, intangible-heritage, towns-and-villages, tours-and-cruises, architecture, history-museums, outdoor-activities]
+kinds: [entertainment-venues, squares-and-streets, festivals-and-events, city-gates-and-walls, towers, neighbourhoods, regional-food, shows-and-performances, historic-hotels-and-restaurants, markets, world-heritage, parks-and-gardens, art-museums, places-of-worship, natural-landmarks, shops, palaces-and-residences, intangible-heritage, towns-and-villages, tours-and-cruises, architecture, history-museums, outdoor-activities, beaches-and-swimming, zoos-and-aquariums, public-art, theme-parks, national-parks-and-reserves]
 tier: regional
 unit: { level: country, code: CN, name: China }
 row:
@@ -88,3 +88,13 @@ withdrawn in the second, as a directory of everything: 92 counts with it. The Be
 entry. Since UNESCO's counts were checked again (#1981) the list holds 246 entries, and these
 figures are unchanged. The kinds in the front matter are those under which the survey filed two
 or more of the entries it is named on.
+
+**Sanya, 2026-12-18.** Three pages by fetch: the Sanya city guide (last updated 2026-07-08), the
+"Top 10 Things to Do in Sanya" article and the Sanya attraction index (both last updated
+2025-08-08). The index lists 17 attractions under two headings, all of them named on the city
+guide as well, so no count rests on the index alone. The Sanya survey of 2026-12-18 counted it on
+28 of the 57 entries of `db/catalogue-coverage/expectations/sanya.jsonl` (by type: place 22,
+food 3, activity 2, work 1). On 3 of them nothing else but the surveyor's own list names the
+entry. It was named on two or more entries filed under beaches-and-swimming, natural-landmarks,
+parks-and-gardens, zoos-and-aquariums, regional-food, outdoor-activities, public-art,
+theme-parks and national-parks-and-reserves.
