@@ -24,7 +24,7 @@ vi.mock('../../services/ai/openaiShared.js', async (importOriginal) => ({
   getOpenAIClient: () => ({}),
   isOpenAIAvailable: () => true,
 }));
-vi.mock('../../services/ai/aiSettingsService.js', () => ({ getModelForFeature: async () => 'gpt-4.1' }));
+vi.mock('../../services/ai/aiSettingsService.js', () => ({ DEFAULT_MODEL: 'gpt-5.4-mini', getModelForFeature: async () => 'gpt-4.1' }));
 vi.mock('../../services/ai/aiUsageLogger.js', () => ({ logAIUsage: (entry: unknown) => logAIUsage(entry) }));
 vi.mock('../../services/ai/learnedRulesService.js', () => ({
   PREDEFINED_RULES: [{ code: 'extraction.6', feature: 'extraction', ruleText: 'Cities are always leaf nodes.' }],

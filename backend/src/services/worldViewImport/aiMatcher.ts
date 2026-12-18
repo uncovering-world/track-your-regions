@@ -18,6 +18,7 @@
 
 import OpenAI from 'openai';
 import { pool } from '../../db/index.js';
+import { DEFAULT_MODEL } from '../ai/aiSettingsService.js';
 import { logAIUsage } from '../ai/aiUsageLogger.js';
 import { chatCompletion } from '../ai/chatCompletion.js';
 import { isOpenAIAvailable } from '../ai/openaiService.js';
@@ -74,7 +75,8 @@ interface UnresolvedLeaf {
 }
 
 const BATCH_SIZE = 25;
-const MODEL = 'gpt-4.1-mini';
+// The AI features' default model, which replaced gpt-4.1-mini before OpenAI retired it (#3140).
+const MODEL = DEFAULT_MODEL;
 
 /**
  * Extract the JSON payload from a model response that may be wrapped in a

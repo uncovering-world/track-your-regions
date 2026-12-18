@@ -46,13 +46,31 @@ describe('reading a setting', () => {
   });
 
   it('falls back to the per-feature default, then the global one', async () => {
-    expect(await service.getModelForFeature('cv_cluster_match')).toBe('o4-mini');
-    expect(await service.getModelForFeature('rule_review')).toBe('gpt-4.1-mini');
+    expect(await service.getModelForFeature('cv_cluster_match')).toBe('gpt-5.4-mini');
+    expect(await service.getModelForFeature('rule_review')).toBe(service.DEFAULT_MODEL);
     expect(await service.getSetting('absent')).toBeUndefined();
   });
 
+  it('runs a feature whose chosen model OpenAI retired on its default, and keeps the choice stored (#3140)', async () => {
+    // The module the service reads, as this test's fresh copy of the service loaded it.
+    const retirement = await import('./modelRetirement.js');
+    mockedQuery.mockResolvedValue({ rows: [{ key: 'model.extraction', value: 'gpt-4.1' }, { key: 'model.rule_review', value: 'gpt-4.1-mini' }] });
+    retirement.recordModelList([{ id: 'gpt-4.1', shutdownDate: '2027-01-14' }, { id: 'gpt-5.4-mini', shutdownDate: null }]);
+
+    // gpt-4.1 is listed and not yet shut down; gpt-4.1-mini is no longer listed at all.
+    vi.useFakeTimers({ now: Date.parse('2027-01-13T12:00:00Z') });
+    expect(await service.getModelForFeature('extraction')).toBe('gpt-4.1');
+    expect(await service.getModelForFeature('rule_review')).toBe(service.DEFAULT_MODEL);
+    vi.setSystemTime(Date.parse('2027-01-14T00:00:00Z'));
+    expect(await service.getModelForFeature('extraction')).toBe(service.DEFAULT_MODEL);
+    vi.useRealTimers();
+    expect(await service.getSetting('model.extraction')).toBe('gpt-4.1');
+  });
+
   it('names each feature default as the setting it stands for, so the panel shows the model a run uses', () => {
-    expect(service.featureDefaultSettings()).toMatchObject({ 'model.cv_cluster_match': 'o4-mini', 'model.lead_dedication': 'gpt-6-luna' });
+    expect(service.featureDefaultSettings()).toMatchObject({
+      'model.cv_cluster_match': 'gpt-5.4-mini', 'model.lead_dedication': 'gpt-6-luna', 'model.extraction': service.DEFAULT_MODEL,
+    });
   });
 });
 

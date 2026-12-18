@@ -9,6 +9,7 @@
 
 import OpenAI from 'openai';
 import { calculateCost, isPricedModel, loadPricing } from './pricingService.js';
+import { isRetiredModel, recordModelList } from './modelRetirement.js';
 import { assertWithinSpendingLimit } from './spendingLimit.js';
 import {
   buildRequestSignal,
@@ -41,6 +42,9 @@ export function initOpenAI(): boolean {
     console.log('✅ OpenAI API initialized');
     // Load pricing data
     loadPricing();
+    // The model list says which models are retired (#3140), which the AI
+    // features' defaults and the admin's choices are checked against.
+    void fetchAvailableModelsFromAPI();
     return true;
   }
   console.log('⚠️  OpenAI API key not configured - AI features disabled');
@@ -55,14 +59,18 @@ export function isOpenAIAvailable(): boolean {
 // Model selection
 // =============================================================================
 
-// Current selected model (default to gpt-4.1, will be updated when models are fetched)
-let currentModel: string = 'gpt-4.1';
-let webSearchModel: string = 'gpt-4.1';
+// The editor's models until an admin picks others: the current model of
+// gpt-4.1's tier, which OpenAI retires on 2027-01-14 (#3140). Not measured.
+let currentModel: string = 'gpt-5.4';
+let webSearchModel: string = 'gpt-5.4';
 
 // Cache for available models: the chat models OpenAI lists that the pricing table names
 let cachedModels: AIModel[] = [];
-// Every model OpenAI listed at the last read, chat or not, priced or not; null before a read answered
-let listedModelIds: Set<string> | null = null;
+// Whether a read of the list has answered; which models it held is modelRetirement.ts's
+let listRead = false;
+// When the list was last read, for a reader that wants it no older than an hour
+let listReadAt = 0;
+const MODEL_LIST_MAX_AGE_MS = 60 * 60 * 1000;
 
 export function setModel(modelId: string): boolean {
   currentModel = modelId;
@@ -98,6 +106,9 @@ const WEB_SEARCH_CAPABLE_MODELS = [
   'gpt-5-nano',
   'gpt-5.1',
   'gpt-5.2',
+  'gpt-5.4',
+  'gpt-5.4-mini',
+  'gpt-5.5',
 ];
 
 /** A dated snapshot of a model: `gpt-4.1-2025-04-14` of `gpt-4.1`. */
@@ -119,18 +130,22 @@ export function getWebSearchCapableModels(): AIModel[] {
 
 /** The ids the editor offers (the listed chat models that have a price), or null before a read answered. */
 export function offeredModelIds(): string[] | null {
-  return listedModelIds ? cachedModels.map(m => m.id) : null;
+  return listRead ? cachedModels.map(m => m.id) : null;
 }
 
 /**
- * The selected models OpenAI no longer lists, at its last answer (#2931). A
- * selection is never replaced on its own: the editor says which is gone, and an
- * admin chooses another.
+ * The selected models OpenAI no longer lists, or lists past their shutdown
+ * date, at its last answer (#2931, #3140). A selection is never replaced on its
+ * own: the editor says which is gone, and an admin chooses another.
  */
 export function unlistedSelectedModels(): string[] {
-  if (!listedModelIds) return [];
-  const listed = listedModelIds;
-  return [...new Set([currentModel, webSearchModel])].filter(id => !listed.has(id));
+  return [...new Set([currentModel, webSearchModel])].filter(id => isRetiredModel(id));
+}
+
+/** Reads the model list again where the last read is older than an hour, or none answered. */
+export async function readModelListIfStale(): Promise<void> {
+  if (listRead && Date.now() - listReadAt < MODEL_LIST_MAX_AGE_MS) return;
+  await fetchAvailableModelsFromAPI();
 }
 
 // Substrings that disqualify a model from being used as a chat model
@@ -187,17 +202,22 @@ export async function fetchAvailableModelsFromAPI(): Promise<AIModel[]> {
     console.log(`✅ Found ${chatModels.length} chat models:`);
     chatModels.forEach(m => console.log(`   - ${m.id}`));
 
+    // The list gives each model's shutdown date where OpenAI has set one
+    // (#3140); the SDK's type does not name the field.
+    recordModelList(models.map(m => ({ id: m.id, shutdownDate: (m as { shutdown_date?: string | null }).shutdown_date ?? null })));
+
     // Offered: the listed models the pricing table names, so the AI spending
-    // limit counts their calls at their price (#2931).
-    const availableModels: AIModel[] = chatModels.filter(m => isPricedModel(m.id)).map(m => ({
+    // limit counts their calls at their price (#2931), and none retired (#3140).
+    const availableModels: AIModel[] = chatModels.filter(m => isPricedModel(m.id) && !isRetiredModel(m.id)).map(m => ({
       id: m.id,
       name: m.id,
       description: new Date(m.created * 1000).toLocaleDateString(),
     }));
 
     cachedModels = availableModels;
-    listedModelIds = new Set(models.map(m => m.id));
-    for (const id of unlistedSelectedModels()) console.warn(`⚠️  The selected model ${id} is no longer listed by OpenAI`);
+    listRead = true;
+    listReadAt = Date.now();
+    for (const id of unlistedSelectedModels()) console.warn(`⚠️  OpenAI has retired the selected model ${id}: past its shutdown date or no longer listed`);
 
     return availableModels;
   } catch (error) {

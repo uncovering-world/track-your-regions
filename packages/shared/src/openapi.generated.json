@@ -19953,7 +19953,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931)."
+            "description": "The selected models OpenAI has retired, past their shutdown date or no longer listed, which are kept as chosen rather than replaced (#2931, #3140)."
           }
         },
         "required": [
@@ -19997,12 +19997,32 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AIModelOption"
-            }
+            },
+            "description": "The models a setting may name: priced, and none OpenAI has retired."
+          },
+          "defaults": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Each feature's default model by its setting's key: the model it runs on where its chosen one is retired."
+          },
+          "retired": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The models the settings name that OpenAI has retired: past their shutdown date, or no longer listed."
           }
         },
         "required": [
           "settings",
-          "models"
+          "models",
+          "defaults",
+          "retired"
         ],
         "additionalProperties": false,
         "description": "The AI settings, and the models they can name."
@@ -20069,7 +20089,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931)."
+            "description": "The selected models OpenAI has retired, past their shutdown date or no longer listed, which are kept as chosen rather than replaced (#2931, #3140)."
           }
         },
         "required": [

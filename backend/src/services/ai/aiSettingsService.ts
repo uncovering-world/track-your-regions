@@ -8,7 +8,8 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { inTransaction, pool } from '../../db/index.js';
 import type { AiSettingsRow } from '../../db/schema.generated.js';
-import type { ModelFeature, UnavailableMark, UnavailableSettingKey } from '@tyr/shared/aiSettings';
+import { MODEL_FEATURES, type ModelFeature, type UnavailableMark, type UnavailableSettingKey } from '@tyr/shared/aiSettings';
+import { isRetiredModel } from './modelRetirement.js';
 
 const CACHE_TTL_MS = 60_000;
 let cache: Map<string, string> | null = null;
@@ -30,23 +31,45 @@ function invalidateCache(): void {
   cache = null;
 }
 
-/** Per-feature default models (override the global default). */
+/**
+ * The model a feature with no default of its own runs on: the current model of
+ * gpt-4.1-mini's tier, which OpenAI retires on 2027-01-14 (#3140). Not
+ * measured: no feature that falls back to it has a sample to measure on.
+ */
+export const DEFAULT_MODEL = 'gpt-5.4-mini';
+
+/**
+ * Per-feature default models (override the global default). ADR-0265: a default
+ * moves only by a measurement on the feature's own sample, recorded on the issue
+ * that moves it, and before its provider's shutdown date.
+ */
 const FEATURE_DEFAULTS: Partial<Record<ModelFeature, string>> = {
-  cv_cluster_match: 'o4-mini',
+  // The current model of o4-mini's tier, which OpenAI no longer lists (#3140). Not measured.
+  cv_cluster_match: 'gpt-5.4-mini',
   // The OpenAI half of the pair that reads a monument's dedication from its lead (ADR-0201): the model the
   // pair was measured with on #2472's 64 leads, 24 right and none wrong with Claude Haiku (#3086).
   lead_dedication: 'gpt-6-luna',
 };
 
-/** Each feature's own default model as the setting it stands for (`model.<feature>`), for a reader of the settings to show what runs. */
-export function featureDefaultSettings(): Record<string, string> {
-  return Object.fromEntries(Object.entries(FEATURE_DEFAULTS).map(([feature, model]) => [`model.${feature}`, model]));
+/** The model `feature` runs on with no choice of an admin's: its own default, or `DEFAULT_MODEL`. */
+export function featureDefault(feature: ModelFeature): string {
+  return FEATURE_DEFAULTS[feature] ?? DEFAULT_MODEL;
 }
 
-/** Get the model ID configured for a feature. Uses per-feature default, then global default (gpt-4.1-mini). */
+/** Every feature's default model as the setting it stands for (`model.<feature>`), for a reader of the settings to show what runs. */
+export function featureDefaultSettings(): Record<string, string> {
+  return Object.fromEntries(MODEL_FEATURES.map(feature => [`model.${feature}`, featureDefault(feature)]));
+}
+
+/**
+ * The model a feature runs on: the admin's choice, unless OpenAI has retired
+ * it (#3140), and otherwise the feature's default. A retired choice stays
+ * stored, and AI Settings shows it as retired until an admin picks another.
+ */
 export async function getModelForFeature(feature: ModelFeature): Promise<string> {
   const settings = await loadCache();
-  return settings.get(`model.${feature}`) ?? FEATURE_DEFAULTS[feature] ?? 'gpt-4.1-mini';
+  const chosen = settings.get(`model.${feature}`);
+  return chosen && !isRetiredModel(chosen) ? chosen : featureDefault(feature);
 }
 
 /** Get a raw setting value by key. */

@@ -18,7 +18,7 @@ const { chatCompletion, logAIUsage, poolQuery, apiGet } = vi.hoisted(() => ({
 vi.mock('../../db/index.js', () => ({ pool: { query: (...args: unknown[]) => poolQuery(...args) } }));
 vi.mock('../../services/ai/chatCompletion.js', () => ({ chatCompletion: (...args: unknown[]) => chatCompletion(...args) }));
 vi.mock('../../services/ai/openaiService.js', () => ({ isOpenAIAvailable: () => true }));
-vi.mock('../../services/ai/aiSettingsService.js', () => ({ getModelForFeature: async () => 'gpt-4.1-mini' }));
+vi.mock('../../services/ai/aiSettingsService.js', () => ({ DEFAULT_MODEL: 'gpt-5.4-mini', getModelForFeature: async () => 'gpt-4.1-mini' }));
 vi.mock('../../services/ai/aiUsageLogger.js', () => ({ logAIUsage: (entry: unknown) => logAIUsage(entry) }));
 vi.mock('../../services/ai/pricingService.js', () => ({
   calculateCost: (prompt: number, completion: number) => ({ totalCost: (prompt + completion) / 1e6 }),

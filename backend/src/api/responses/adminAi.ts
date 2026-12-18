@@ -34,7 +34,10 @@ export type AIModelOption = z.infer<typeof AIModelOption>;
 
 export const AISettings = z.strictObject({
   settings: z.record(z.string(), z.string()).describe('Each setting by its key, such as the model a feature uses.'),
-  models: z.array(AIModelOption),
+  models: z.array(AIModelOption).describe('The models a setting may name: priced, and none OpenAI has retired.'),
+  defaults: z.record(z.string(), z.string())
+    .describe('Each feature\'s default model by its setting\'s key: the model it runs on where its chosen one is retired.'),
+  retired: z.array(z.string()).describe('The models the settings name that OpenAI has retired: past their shutdown date, or no longer listed.'),
 }).describe('The AI settings, and the models they can name.');
 export type AISettings = z.infer<typeof AISettings>;
 

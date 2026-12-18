@@ -9,6 +9,7 @@
 import { CV_PIPELINE_IMPLEMENTATIONS, CV_PIPELINE_SETTING } from '@tyr/shared/aiSettings';
 import { badRequest } from '../../middleware/errorHandler.js';
 import { canSearchTheWeb, offeredModelIds } from './openaiShared.js';
+import { isRetiredModel } from './modelRetirement.js';
 import { isPricedModel } from './pricingService.js';
 
 /** @throws a 400 unless `modelId` is a model the pricing table names. */
@@ -38,7 +39,7 @@ export function requireWebSearchModel(modelId: string): void {
   }
 }
 
-/** @throws a 400 unless `value` is one the setting `key` takes: a priced model, or a CV pipeline. */
+/** @throws a 400 unless `value` is one the setting `key` takes: a priced model OpenAI has not retired, or a CV pipeline. */
 export function requireSettingValue(key: string, value: string): void {
   if (key === CV_PIPELINE_SETTING) {
     if (!(CV_PIPELINE_IMPLEMENTATIONS as readonly string[]).includes(value)) {
@@ -47,4 +48,5 @@ export function requireSettingValue(key: string, value: string): void {
     return;
   }
   requirePricedModel(value);
+  if (isRetiredModel(value)) throw badRequest(`OpenAI has retired ${value}. Choose a model from the list.`);
 }

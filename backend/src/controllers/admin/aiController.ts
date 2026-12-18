@@ -29,13 +29,19 @@ import { getAllPricing, updatePricingFromRemote } from '../../services/ai/pricin
 import { requireSettingValue } from '../../services/ai/modelChoice.js';
 import { getAllRules, addRule, deleteRule, updateRuleText, deleteRules, PREDEFINED_RULES } from '../../services/ai/learnedRulesService.js';
 import { reviewRules } from '../../services/ai/ruleReviewService.js';
-import { isOpenAIAvailable } from '../../services/ai/openaiShared.js';
+import { isOpenAIAvailable, readModelListIfStale } from '../../services/ai/openaiShared.js';
+import { isRetiredModel } from '../../services/ai/modelRetirement.js';
 
 export async function getAISettings(): Promise<AISettings> {
-  // A feature with its own default and no stored choice shows that default, the model it runs on.
-  const settings = { ...featureDefaultSettings(), ...await getAllSettings() };
-  const models = getAllPricing().map(p => ({ id: p.model, inputPer1M: p.inputPer1M, outputPer1M: p.outputPer1M }));
-  return { settings, models };
+  // Which models are retired is read off OpenAI's list, no older than an hour (#3140).
+  await readModelListIfStale();
+  const defaults = featureDefaultSettings();
+  // A feature with no stored choice shows its default, the model it runs on.
+  const settings = { ...defaults, ...await getAllSettings() };
+  const models = getAllPricing().filter(p => !isRetiredModel(p.model))
+    .map(p => ({ id: p.model, inputPer1M: p.inputPer1M, outputPer1M: p.outputPer1M }));
+  const retired = [...new Set(Object.keys(defaults).map(key => settings[key]))].filter(model => isRetiredModel(model));
+  return { settings, models, defaults, retired };
 }
 
 export async function updateAISetting(
