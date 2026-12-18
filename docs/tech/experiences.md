@@ -11550,9 +11550,16 @@ of can be the catalogue's answer. After asking, the pass accepts every candidate
 same place with a confidence of at least `SURE_READING` (0.9), and nothing on its card against it
 (`acceptSureReadings` in `sureReadings.ts`, ADR-0264). The reading is the component-items question's own
 (`itemReadingSql`), never the *Where is it?* card's reading of the candidate as a hint, which asks
-where the component stands and offers no *part of* or *contains*. It is the reading of the model the line was measured on
-(`MEASURED_MODEL`), asked in the question version it was measured on (`MEASURED_QUESTION`), so
-any other reading stays a hint until the line is measured again. A deployment without Jev records nothing
+where the component stands and offers no *part of* or *contains*. It is the reading of a model the line was measured on
+(`MEASURED_MODELS`), asked in the question version it was measured on (`MEASURED_QUESTION`), so
+any other reading stays a hint until the line is measured again. The line was measured on
+jev-1.14.0 (#1408) and again on jev-1.16.0, the model the client asks (#3142): asked every stored
+reading anew, 1.16 put 169 candidates over the line where 1.14 put 108, and of the 76 it added, 74
+were the component, one the complex it stands in (Herrenchiemsee for its New Palace) and one a
+district that is the historic centre (Graz's Innere Stadt), while it left the Weissenhof Estate,
+1.14's one imprecision, under it. The client names its model by version (`MODEL` in
+`jevClient.ts`) rather than by the alias `jev-latest`, which moves when TypeSafe promotes a
+release; the pin moves after the new version's answers are compared in the same way. A deployment without Jev records nothing
 on its stored readings. Both rules ask the site again
 under the writer's lock (`acceptBySite`, `ruleStillTakes`), so a site with a candidate the rule no
 longer takes, its component renamed or its reading gone stale during the content read, waits for

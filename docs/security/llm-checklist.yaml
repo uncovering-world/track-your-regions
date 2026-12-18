@@ -116,7 +116,7 @@ items:
       notes: "Claude's model is a constant (CLAUDE_LEAD_MODEL); OpenAI's is the lead_dedication setting, a model the pricing table names (#2931). Both SDKs are pinned by package-lock.json, and each kept answer names its model."
     S4_jev:
       status: pass
-      notes: "No SDK: one fetch to a fixed endpoint (jevClient.ts ENDPOINT). The model is the alias jev-latest, and every stored answer records the model the service says answered it."
+      notes: "No SDK: one fetch to a fixed endpoint (jevClient.ts ENDPOINT). The model is pinned to the version jev-1.16.0 (MODEL in jevClient.ts), never the moving alias, and moves only by a commit once the new version is measured against the stored questions (#3142). Every stored answer records the model the service says answered it, and the acceptance rule takes only the measured models (MEASURED_MODELS in sureReadings.ts)."
 
   LLM05_data_and_model_poisoning:
     desc: "Nothing a model or a third party writes persists into a later prompt or the catalogue without review"
@@ -161,7 +161,7 @@ items:
       notes: "Written to the catalogue without a curator (ADR-0201): two providers must name the same link from the lead, and its Wikidata item must be a person, an occurrence or a group; a curator's claim wins."
     S4_jev:
       status: pass
-      notes: "Shown beside the decision as a suggestion; a curator decides, save ADR-0264's line: a component candidate Jev reads *same* at 0.9 or more with nothing against it is accepted, measured on 2026-12-17 at one imprecision in 103 (a whole for its part, #1408), and named in the history as Jev's reading."
+      notes: "Shown beside the decision as a suggestion; a curator decides, save ADR-0264's line: a component candidate Jev reads *same* at 0.9 or more with nothing against it is accepted, measured on 2026-12-17 on jev-1.14.0 at one imprecision in 103 (a whole for its part, #1408) and on 2026-12-18 on jev-1.16.0 at two imprecisions among the 76 readings 1.16 adds (a complex for its palace, a district for a historic centre, #3142), and named in the history as Jev's reading."
 
   LLM08_hidden_context_exposure:
     desc: "What a prompt holds that the person at the screen should not see (instructions, another caller's data, a secret) is not exposed"

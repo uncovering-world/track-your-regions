@@ -369,7 +369,9 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
 - *Complies:* yes, on the terms read on 2026-12-13. The source record is
   `docs/sources/heritage/br-iphan-sicg.md`.
 
-**Jev** (`api.typesafe.ai/v1/systemone`, `services/jev/jevClient.ts`, keyed).
+**Jev** (`api.typesafe.ai/v1/systemone`, `services/jev/jevClient.ts`, keyed), asked as
+`jev-1.16.0`, a version and not the moving alias `jev-latest` (#3142): served to at least
+2028-12-16, with a year's notice before it retires.
 - *Sent:* catalogue data — names, countries, kinds, each source's values, a picture's file name and
   credit, coordinates, an OSM tag — and up to 1,500 characters of an English Wikipedia lead for a
   visit reading and a kind reading, the kind reading with the catalogue's kinds and the coverage
@@ -385,7 +387,8 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
 - *Complies*: Wikidata is CC0 and Wikipedia CC BY-SA. A curator decides on every reading (ADR-0087)
   but one kind: the *Find component items* pass records a component candidate read as the same place
   at 0.9 or more (ADR-0264). Its output was evaluated independently before that use: a traveller's
-  check of every such reading in the pass of 2026-12-17, of jev-1.14.0 on question version 5, the only model and question the
+  check of every such reading in the pass of 2026-12-17, of jev-1.14.0 on question version 5, and of
+  every reading 1.16 adds over the line, asked anew on 2026-12-18 (#3142): the models and question the
   rule takes. Each acceptance also passes the card's deterministic guards, and the history shows it
   and takes it back. The run path sends `userAgent()` without the bot marker; the API is keyed.
 
