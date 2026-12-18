@@ -11051,6 +11051,30 @@ export interface PublishResult {
   placementFailedWorldViews?: PlacementFailure[];
 }
 
+export interface CertificationBody {
+  certified: boolean;
+  /**
+     * @minItems 2
+     * @maxItems 2000
+     * @items.maximum 2147483647
+     * @items.exclusiveMinimum 0
+     */
+  members: number[];
+}
+
+export interface GroupCertification {
+  certified: boolean;
+}
+
+/**
+ * Only on a complete view of a group eligible for visitor progress.
+ */
+export type PlacePartsCertification = {
+  certified: boolean;
+  proposed: number | null;
+  omitted: string[];
+};
+
 /**
  * UNESCO's list names the place among the whole's components.
  */
@@ -11198,6 +11222,8 @@ export type PlacePartsOfferedItem = {
  * A place's parts and the wholes it is a part of, with whose word makes each one, for the curator's card (#2118).
  */
 export interface PlaceParts {
+  /** Only on a complete view of a group eligible for visitor progress. */
+  certification?: PlacePartsCertification;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -11474,6 +11500,8 @@ export type SeriesAnswerBodyAdditions = {
 };
 
 export interface SeriesAnswerBody {
+  /** Certify exactly the selected group members for visitor progress. */
+  certify?: boolean;
   answer: SeriesAnswerBodyAnswer;
   /** Missing Wikidata parts approved for creation from the reviewed snapshot. */
   additions?: SeriesAnswerBodyAdditions;
@@ -20015,6 +20043,46 @@ export const deleteExperiencesByIdRemoveFromRegionByRegionId = async (id: number
     method: 'DELETE'
 
 
+  }
+);}
+
+
+
+export const getPostExperiencesByIdPartsCertificationUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/parts/certification`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Certify the current group members for visitor progress or withdraw certification
+ */
+export const postExperiencesByIdPartsCertification = async (id: number,
+    certificationBody: CertificationBody, options?: Parameters<typeof apiFetch>[1]): Promise<GroupCertification> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<GroupCertification>(getPostExperiencesByIdPartsCertificationUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(certificationBody)
   }
 );}
 

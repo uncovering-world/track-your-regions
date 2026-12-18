@@ -75,7 +75,11 @@ const PartCandidate = z.strictObject({
   ),
 });
 
+export const GroupCertification = z.strictObject({ certified: z.boolean() });
+
 export const PlaceParts = z.strictObject({
+  certification: GroupCertification.extend({ proposed: z.number().int().nullable(), omitted: z.array(z.string()) }).optional()
+    .describe('Only on a complete view of a group eligible for visitor progress.'),
   experienceId: z.number().int(),
   name: z.string(),
   in_kind: z.boolean().describe(

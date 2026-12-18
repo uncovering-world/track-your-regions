@@ -152,6 +152,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   user_visit_trips: 'serving',
   user_visits: 'serving',
   users: 'serving',
+  group_certifications: 'serving',
   whole_counted_places: 'serving',
   whole_leaves: 'serving',
   wikidata_cache_policy: 'workbench',

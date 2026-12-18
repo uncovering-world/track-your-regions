@@ -11,12 +11,12 @@
  */
 
 import { defineRoute } from '../api/route.js';
-import { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
+import { GroupCertification, PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
 import { LiesWithinRefused, PartItemPreview, PartItemSet, PartItems } from '../api/responses/curation.js';
 import { getSeriesCandidates } from '../controllers/experience/seriesAdditions.js';
 import { SeriesCandidates, SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
-import { answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
+import { setGroupCertification, answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
 import {
   addPart, findPartCandidates, getPartItems, listPlaceParts, previewPartItem, releasePartItem, replacePartPlace, setPartItem,
   takeOutPart,
@@ -24,11 +24,19 @@ import {
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
 import { componentRecordParamsSchema, idParamSchema, liesWithinParamsSchema } from '../types/index.js';
 import {
-  partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema,
+  certificationBodySchema, partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema,
   partCandidatesQuerySchema, partWordBodySchema, replacePartBodySchema, seriesAnswerBodySchema, seriesTakeBackBodySchema, takeOutPartBodySchema,
 } from '../types/partSchemas.js';
 
 export const experiencePartRoutes = [
+  defineRoute({
+    method: 'post', path: '/:id/parts/certification', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Certify the current group members for visitor progress or withdraw certification',
+    params: idParamSchema,
+    body: certificationBodySchema,
+    response: GroupCertification,
+    handler: setGroupCertification,
+  }),
   // What a place's card shows of its parts and wholes, and the places a curator
   // may add (#2118): reads, in the scope of the place.
   defineRoute({

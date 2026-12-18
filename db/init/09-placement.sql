@@ -617,6 +617,29 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION whole_leaves_expected(integer[]) IS 'The whole_leaves rows these wholes are expected to hold; NULL names every whole (ADR-0206): what refresh_whole_leaves() writes and the catalogue check whole-leaves-out-of-step compares.';
 
+-- A certification names exactly the places the curator reviewed (ADR-0269).
+CREATE TABLE IF NOT EXISTS group_certifications (
+    whole_id integer PRIMARY KEY REFERENCES experiences(id) ON DELETE CASCADE,
+    members integer[] NOT NULL CHECK (cardinality(members) >= 2)
+);
+COMMENT ON TABLE group_certifications IS 'Active sets written by db/groupCertificationWriter.ts under the group lock. Read by whole_counted_expected() and withdrawn by refresh_whole_counted() when the set changes.';
+
+-- Class (c): only a flat group of visitable places can have a curator total.
+CREATE OR REPLACE FUNCTION certifiable_members(group_id integer) RETURNS integer[]
+LANGUAGE sql STABLE AS $$
+  SELECT array_agg(p.part_id ORDER BY p.part_id)
+    FROM experience_parts p
+    JOIN experiences member ON member.id = p.part_id
+    LEFT JOIN whole_leaves wl ON wl.whole_id = p.whole_id AND wl.leaf_id = p.part_id
+   WHERE p.whole_id = group_id AND place_is_whole(group_id)
+     AND NOT EXISTS (SELECT 1 FROM source_records r WHERE r.experience_id = group_id AND r.kind_id = 1)
+     AND NOT EXISTS (SELECT 1 FROM experience_parts parent WHERE parent.part_id = group_id)
+  HAVING count(*) >= 2 AND bool_and(p.reason IN ('curator', 'wikidata_part_of')
+         AND member.merged_into_id IS NULL AND member.pin IS NOT NULL AND wl.offered IS TRUE
+         AND NOT EXISTS (SELECT 1 FROM experience_parts child WHERE child.whole_id = p.part_id))
+$$;
+COMMENT ON FUNCTION certifiable_members(integer) IS 'Sorted direct members of a flat, top-level group outside World Heritage. NULL when an exact visitor count is unavailable (ADR-0269).';
+
 -- Class (c): the rows the wholes `wholes` are expected to hold in whole_counted_places (ADR-0259
 -- decision 5); NULL names every whole. Read off their whole_leaves rows, so called once those are
 -- written. The places a whole counts are the target model's whole_leaves: a walk down from a site
@@ -682,6 +705,10 @@ LANGUAGE sql STABLE AS $$
   SELECT counted.whole_id, counted.place_id, wl.leaf_id
     FROM counted JOIN whole_leaves own ON own.whole_id = counted.place_id
     JOIN whole_leaves wl ON wl.whole_id = counted.whole_id AND wl.leaf_id = own.leaf_id
+  UNION
+  SELECT c.whole_id, member_id, member_id
+    FROM group_certifications c CROSS JOIN LATERAL unnest(c.members) member_id
+   WHERE (wholes IS NULL OR c.whole_id = ANY(wholes)) AND c.members = certifiable_members(c.whole_id)
 $$;
 COMMENT ON FUNCTION whole_counted_expected(integer[]) IS 'The whole_counted_places rows these wholes are expected to hold, read off their whole_leaves rows; NULL names every whole (ADR-0259 decision 5): what refresh_whole_counted() writes.';
 
@@ -692,6 +719,9 @@ COMMENT ON FUNCTION whole_counted_expected(integer[]) IS 'The whole_counted_plac
 -- differs, and returns how many rows it wrote or removed.
 CREATE OR REPLACE FUNCTION refresh_whole_counted(wholes INTEGER[]) RETURNS INTEGER
 LANGUAGE sql AS $$
+  DELETE FROM group_certifications c
+   WHERE c.whole_id = ANY(wholes) AND c.members IS DISTINCT FROM certifiable_members(c.whole_id);
+
   WITH expected AS MATERIALIZED (
     SELECT x.whole_id, x.place_id, x.leaf_id FROM whole_counted_expected(wholes) x
   ),
@@ -800,6 +830,11 @@ DECLARE
 BEGIN
   IF cardinality(places) > 0 THEN
     PERFORM refresh_place_regions(with_leaves(places));
+    -- A newly listed site can retain shape none and have no parent to refresh it.
+    -- The region keys are held now. Recheck any certification on the site itself.
+    PERFORM refresh_whole_counted(array_agg(c.whole_id))
+      FROM new_records n JOIN group_certifications c ON c.whole_id = n.experience_id
+     WHERE n.kind_id = 1 AND c.whole_id = ANY(places) HAVING count(*) > 0;
   END IF;
   RETURN NULL;
 END;
@@ -832,6 +867,11 @@ DECLARE
 BEGIN
   IF cardinality(places) > 0 THEN
     PERFORM refresh_place_regions(with_leaves(places));
+    -- A newly listed site can retain shape none and have no parent to refresh it.
+    -- The region keys are held now. Recheck any certification on the site itself.
+    PERFORM refresh_whole_counted(array_agg(c.whole_id))
+      FROM new_records n JOIN group_certifications c ON c.whole_id = n.experience_id
+     WHERE n.kind_id = 1 AND c.whole_id = ANY(places) HAVING count(*) > 0;
   END IF;
   RETURN NULL;
 END;

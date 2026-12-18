@@ -75,6 +75,7 @@ export const takeOutPartBodySchema = z.object({
 const wikidataItemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
 
 export const seriesAnswerBodySchema = z.object({
+  certify: z.boolean().optional().describe('Certify exactly the selected group members for visitor progress.'),
   answer: z.enum(CHECK_VALUES.experience_series_proposals.answer),
   additions: z.strictObject({
     version: z.string().regex(/^\d+$/).max(24),
@@ -84,7 +85,7 @@ export const seriesAnswerBodySchema = z.object({
     .describe('For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.'),
   sameAs: bodyRowIdSchema.optional()
     .describe('For same_place only, and required there: the catalogue place it is the same place as, which the two are merged into one with.'),
-}).refine((body) => body.answer === 'series' || (body.members === undefined && body.additions === undefined), {
+}).refine((body) => body.answer === 'series' || (body.members === undefined && body.additions === undefined && body.certify === undefined), {
   message: 'Members are named for a group of places, and only for one',
   path: ['members'],
 }).refine((body) => (body.answer === 'same_place') === (body.sameAs !== undefined), {
@@ -110,4 +111,9 @@ export const partItemReleaseBodySchema = z.object({
 /** The item whose contents a part's card previews before it is saved. */
 export const partItemPreviewQuerySchema = z.object({
   item: wikidataItemSchema,
+});
+
+export const certificationBodySchema = z.strictObject({
+  certified: z.boolean(),
+  members: z.array(bodyRowIdSchema).min(2).max(2000),
 });
