@@ -66,7 +66,7 @@ import {
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPeriod, writePlacePeriods, writeRecordPeriods,
   type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
@@ -245,8 +245,8 @@ function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods 
  * What the gate does with one of the place's own lists the run reads
  * (`listAction`, which gates an institution's founding as it gates a use:
  * asked on a place readers see, #3105), less a standing that would leave one
- * of the place's earlier sites outside it, which is the curator's to settle
- * (#2893): held, never written.
+ * of the place's earlier sites or ruins outside it, which is the curator's to
+ * settle (#2893, #3135): held, never written.
  */
 function placeListAction(
   says: PeriodSays, next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>,
@@ -254,7 +254,7 @@ function placeListAction(
 ): ListAction {
   const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today, answered);
   if (says !== PLACE_STOOD || (action !== 'fill' && action !== 'write')) return action;
-  return strandedPosition(stored[PLACE_SITED]?.periods ?? [], next, today) ? 'hold' : action;
+  return strandedPeriod(stored, next, today) ? 'hold' : action;
 }
 
 /**
@@ -565,7 +565,7 @@ export async function writeStandingInKind(
   // A kind closed, and every other reads nothing of the building: the place keeps its list.
   const place = union?.length === 0 && standing.length > 0 ? placeBefore : union;
   if (!place || periodsFault(PLACE_STOOD, place, today)) return { day: true };
-  const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], place, today);
+  const stranded = strandedPeriod(stored, place, today);
   if (stranded) return { stranded };
   if (alone) {
     await writePlacePeriods(client, lock, PLACE_STOOD, place, by);
@@ -607,7 +607,7 @@ async function soleKindStanding(
   const ends = building.length > 0 && !standsBy(building, today) && !sameList(building, placeBefore);
   if (ends) {
     if (periodsFault(PLACE_STOOD, building, today)) return { day: true };
-    const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], building, today);
+    const stranded = strandedPeriod(stored, building, today);
     if (stranded) return { stranded };
     await writePlacePeriods(client, lock, PLACE_STOOD, building, answer.by);
   }
