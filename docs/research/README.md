@@ -44,3 +44,4 @@ and says so in its first lines.
 | [2026-11-15 — The venue share for streets read along their lines](2026-11-15-the-venue-share-for-streets-read-along-their-lines.md) | #2450 |
 | [2026-11-28 — The catalogue's target model, frozen as a reference map](2026-11-28-catalogue-target-model/README.md) | #2634, ADR-0226 |
 | [2026-12-16 — The fresh catalogue against the old one](2026-12-16-the-fresh-catalogue-against-the-old-one.md) | #2130 |
+| [2026-12-18 — The surroundings floor in thin groups](2026-12-18-the-surroundings-floor-in-thin-groups.md) | #3094, ADR-0266 |
