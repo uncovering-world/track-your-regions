@@ -50,7 +50,7 @@ const SITE_ROW = {
 
 const DETAILS = {
   id: SITE, subtitle: null, description: PARAGRAPH, description_source: null, description_adapted: false,
-  metadata: null, time: { stood: [], sited: [], used: [], founded: null, kinds: [] }, commemorates: [], depicts: [], makers: [],
+  metadata: null, time: { stood: [], sited: [], used: [], founded: null, ruined: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
   kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null,
   date_inscribed: null, area_km2: null,
 };

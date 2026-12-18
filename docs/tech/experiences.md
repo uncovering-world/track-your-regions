@@ -9370,15 +9370,16 @@ moves the card to another section opens that one (Liverpool's, from *No longer l
 kind whose section holds it (`useKindlessCard`), though that kind may offer it no more.
 
 A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes an
-institution's founding, the place's standing periods, its uses and its standing in each kind it
-is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
+institution's founding, the place's standing periods, its uses, its ruins and its standing in each
+kind it is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
 one sentence per event: "Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000."
 A museum founded elsewhere reads "Founded in 1830." (#3105): a standing that starts on the
 founding says nothing more, and one that starts later is when it came here, "Founded in 1830.
 In this building since 1998.", or "from 1998" where that building's standing ended. One that
-starts earlier is the building's own date: "Founded in 1830. Built in 1700." It sits after the kind
-chips and before the description, and is drawn only
-where the place holds a period.
+starts earlier is the building's own date: "Founded in 1830. Built in 1700." A ruin is one
+sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
+1945 until 2005.", or "In ruins." where its start is not known. It sits after the kind
+chips and before the description, and is drawn only where the place holds a period.
 
 A moved place's card says where it stood before (#3044, `PastSitesLine` in `components/shared/`),
 one line under the dates line per earlier site, the latest first and at most three, from the same

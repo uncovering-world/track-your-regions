@@ -3,12 +3,13 @@
  * the mark of a place in its kind's section ("Destroyed in 1966", "Delisted
  * in 2021", "Closed in 2024", "Stood until 1505"), the section's heading, and
  * the card's dates line ("Built in 1883. Destroyed on 5 December 1931. Rebuilt
- * on 19 August 2000."). A date is written to its precision, a day in the
+ * on 19 August 2000.", "In ruins since 22 November 1943."). A date is written to its precision, a day in the
  * reader's locale; "around" stands for circa, and a span reads as one ("the
  * 10th millennium BC"). How a standing ended is `endingWord`, over
  * `ENDING_WORDS` (`@tyr/shared/lifetime`), the one list both sides read.
  */
 
+import { readsAbout } from '@tyr/shared/dateWords';
 import { comparePlaceDates, type PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
@@ -25,27 +26,52 @@ const WORLD_HERITAGE_KIND_ID = 1;
 /** What a place gone before `FIRST_VISIT_YEAR` shows in place of its tick. */
 export const NO_TICK_BEFORE_1900 = `No visit can be recorded before ${FIRST_VISIT_YEAR}.`;
 
-/** The date's words, "the" before a span: "1966", "8 March 1966", "the 1880s". */
+/**
+ * The date's words, "the" before a span: "1966", "8 March 1966", "the 1880s".
+ * A span that reads "about" its year takes no "the": "about AD 267" (`readsAbout`).
+ */
 function dateWords(date: EndDate): string {
   const core = dateCoreWords(date);
-  return date.span ? `the ${core}` : core;
+  return date.span && !readsAbout(date) ? `the ${core}` : core;
 }
+
+/** Whether "around" goes before the date: circa, unless its words already say "about". */
+const around = (date: EndDate): boolean => date.circa && !readsAbout(date);
 
 /** When something happened, with its preposition: "in 1966", "on 8 March 1966", "around 1505". */
 export function whenWords(date: EndDate): string {
-  if (date.circa) return `around ${dateWords(date)}`;
+  if (around(date)) return `around ${dateWords(date)}`;
   return date.day !== null && date.span === null ? `on ${dateWords(date)}` : `in ${dateWords(date)}`;
 }
 
 /** From when something holds: "since 1998", "since around 1890". */
-const sinceWords = (date: EndDate): string => (date.circa ? `since around ${dateWords(date)}` : `since ${dateWords(date)}`);
+const sinceWords = (date: EndDate): string => afterWord('since', date);
 
 /** From when something held, where it has ended since: "from 1998", "from around 1890". */
-const fromWords = (date: EndDate): string => (date.circa ? `from around ${dateWords(date)}` : `from ${dateWords(date)}`);
+const fromWords = (date: EndDate): string => afterWord('from', date);
 
-/** Up to when something held: "until 1505", "until around 7000 BC". */
+/** Up to when something held: "until 1505", "until around 7000 BC", "until about AD 267". */
 export function untilWords(date: EndDate): string {
-  return date.circa ? `until around ${dateWords(date)}` : `until ${dateWords(date)}`;
+  return around(date) ? `until around ${dateWords(date)}` : `until ${dateWords(date)}`;
+}
+
+/** A date after its preposition, "around" before it where circa: "since around 1540", "from 1945". */
+function afterWord(word: string, date: EndDate): string {
+  return around(date) ? `${word} around ${dateWords(date)}` : `${word} ${dateWords(date)}`;
+}
+
+/**
+ * A ruin as the dates line says it (#3135, ADR-0267): "In ruins since
+ * 22 November 1943.", "In ruins from 1945 until 2005.", or "In ruins." where
+ * its start is not known. A ruin is a condition of the place, never an end:
+ * the place stands all that time.
+ */
+export function ruinSentence(ruin: Period): string {
+  const { from, until } = ruin;
+  if (!ruin.ended) return from ? `In ruins ${afterWord('since', from)}.` : 'In ruins.';
+  const start = from ? ` ${afterWord('from', from)}` : '';
+  const end = until ? ` ${untilWords(until)}` : '';
+  return start || end ? `In ruins${start}${end}.` : 'Once in ruins.';
 }
 
 /** The date to its year, for a chip: 8 March 1966 reads "1966". */
@@ -73,7 +99,7 @@ function listingWords(mark: NoLongerMark, kindId: number): { label: string; titl
   if (mark.ending === 'dropped' && mark.kept_outside) {
     const who = heritage ? 'UNESCO has listed it as part of another site' : 'Its list has named it under another entry';
     return until
-      ? { label: `Merged ${whenWords(yearOf(until))}`, title: `${who} since ${until.circa ? 'around ' : ''}${dateWords(until)}.` }
+      ? { label: `Merged ${whenWords(yearOf(until))}`, title: `${who} ${afterWord('since', until)}.` }
       : { label: 'Merged', title: `${who}. The date is not known.` };
   }
   const who = heritage ? 'UNESCO delisted it' : 'Its list struck it off';
@@ -161,9 +187,9 @@ const sameDate = (a: EndDate | null, b: EndDate | null): boolean => a !== null &
 
 /**
  * The card's dates line (mock V2): an institution's founding, the place's own
- * standing, its uses, and its standing in each kind it is offered in, each
- * event its own sentence. Null where the place holds no period, so the card
- * shows nothing.
+ * standing, its uses, its ruins, and its standing in each kind it is offered
+ * in, each event its own sentence. Null where the place holds no period, so
+ * the card shows nothing.
  *
  * A museum founded elsewhere says so (#3105): "Founded in 1830." Its standing
  * that starts on the founding says nothing more, since that start is the
@@ -186,6 +212,7 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
     return period.ending ? `${endingWord(period.ending)}.` : null;
   })];
   const used = time.used.flatMap(period => (period.ended && period.until ? [`In use ${untilWords(period.until)}.`] : []));
+  const ruined = time.ruined.map(ruinSentence);
   const kinds = time.kinds.flatMap(({ kind_id: kindId, periods }) => {
     const as = asWhat(kindId, kindNames.get(kindId) ?? '');
     return standingSentences(periods, `Opened as ${as}`, `Reopened as ${as}`, (period) => {
@@ -193,7 +220,7 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
       return period.until ? `${word} ${whenWords(period.until)}.` : `${word}.`;
     });
   });
-  const sentences = [...founded, ...own, ...used, ...kinds];
+  const sentences = [...founded, ...own, ...used, ...ruined, ...kinds];
   return sentences.length > 0 ? sentences.join(' ') : null;
 }
 

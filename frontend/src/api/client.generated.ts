@@ -4072,6 +4072,44 @@ export const PlaceTimeFoundedSpan = {
 /**
  * A decade, century or millennium stated by one of its years.
  */
+export type PlaceTimeRuinedItemFromSpan = typeof PlaceTimeRuinedItemFromSpan[keyof typeof PlaceTimeRuinedItemFromSpan] | null;
+
+
+export const PlaceTimeRuinedItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeRuinedItemUntilSpan = typeof PlaceTimeRuinedItemUntilSpan[keyof typeof PlaceTimeRuinedItemUntilSpan] | null;
+
+
+export const PlaceTimeRuinedItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeRuinedItemEnding = typeof PlaceTimeRuinedItemEnding[keyof typeof PlaceTimeRuinedItemEnding] | null;
+
+
+export const PlaceTimeRuinedItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
 export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPeriodsItemFromSpan[keyof typeof PlaceTimeKindsItemPeriodsItemFromSpan] | null;
 
 
@@ -4269,6 +4307,50 @@ export type PlaceTimeFounded = {
 /**
  * When it began, to its precision; null where that is not known.
  */
+export type PlaceTimeRuinedItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeRuinedItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeRuinedItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeRuinedItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeRuinedItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeRuinedItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeRuinedItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeRuinedItemEnding;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
 export type PlaceTimeKindsItemPeriodsItemFrom = {
   /**
      * A year before the common era is negative.
@@ -4331,6 +4413,8 @@ export interface PlaceTime {
   used: PlaceTimeUsedItem[];
   /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
   founded: PlaceTimeFounded;
+  /** When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943. */
+  ruined: PlaceTimeRuinedItem[];
   /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */
   kinds: PlaceTimeKindsItem[];
 }

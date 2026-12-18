@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { datesLine, noLongerSectionWords, noLongerWords, workLeftWords } from './noLongerWords';
+import { datesLine, noLongerSectionWords, noLongerWords, ruinSentence, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
 const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
@@ -9,7 +9,7 @@ const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
   ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
 const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
   ({ from, ended, until, ending });
-const noTime: PlaceTime = { stood: [], sited: [], used: [], founded: null, kinds: [] };
+const noTime: PlaceTime = { stood: [], sited: [], used: [], founded: null, ruined: [], kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
 describe('noLongerWords', () => {
@@ -162,6 +162,37 @@ describe('datesLine', () => {
     // A building known to its century may be older than an 1890 founding or not: no arrival is read into it.
     const century: PlaceTime = { ...noTime, founded: on(1890), stood: [period(on(1900, { span: 'century' }), null)] };
     expect(datesLine(century, kindNames)).toBe('Founded in 1890. Built in the 19th century.');
+  });
+
+  it('reads the Kaiser-Wilhelm-Gedächtniskirche in ruins since its bombing, after its end of use (#3135)', () => {
+    const time: PlaceTime = {
+      ...noTime,
+      stood: [period(on(1895), null)],
+      used: [period(null, on(1943))],
+      ruined: [period(on(1943, { month: 11, day: 22 }), null)],
+    };
+    expect(datesLine(time, kindNames)).toBe(
+      `Built in 1895. In use until 1943. In ruins since ${formatApproximateDate({ year: 1943, month: 11, day: 22 })}.`,
+    );
+  });
+
+  it('reads a ruin that ended, one whose start is not known, and one that only ended (#3135)', () => {
+    // The Church of Our Lady in Dresden, rebuilt by 2005; the Parthenon, in ruins since a day not known.
+    expect(ruinSentence(period(on(1945), on(2005)))).toBe('In ruins from 1945 until 2005.');
+    expect(ruinSentence(period(null, null))).toBe('In ruins.');
+    expect(ruinSentence(period(null, on(1953)))).toBe('In ruins until 1953.');
+    expect(ruinSentence(period(null, null, null, true))).toBe('Once in ruins.');
+    expect(ruinSentence(period(on(1540, { circa: true }), null))).toBe('In ruins since around 1540.');
+  });
+
+  it('says "about" once, and no "the", of a span that reads about its year (#3135)', () => {
+    // The Odeon of Herodes Atticus, sacked in the decade of 267 by a source's reading, rebuilt by 1953.
+    const sacked = on(267, { span: 'decade', circa: true });
+    expect(ruinSentence(period(sacked, on(1953)))).toBe('In ruins from about AD 267 until 1953.');
+    expect(ruinSentence(period(on(161), sacked))).toBe('In ruins from AD 161 until about AD 267.');
+    expect(noLongerWords(mark({ ending: 'destroyed', until: sacked }), 5, 'Archaeology').title)
+      .toBe('Destroyed in about AD 267.');
+    expect(ruinSentence(period(on(1880, { span: 'decade', circa: true }), null))).toBe('In ruins since around the 1880s.');
   });
 
   it("reads Frick Madison's standing as an art museum", () => {
