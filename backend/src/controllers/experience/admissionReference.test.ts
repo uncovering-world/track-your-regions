@@ -23,6 +23,12 @@ describe('current rule documentation, separate from saved thresholds', () => {
     expect(bridges.some(row => row.key === 'kind.guideTypes')).toBe(true);
     expect(bridges.some(row => row.key === 'kind.namedRuin')).toBe(false);
   });
+  it('explains the rise of the language and readership lines among fewer neighbours, and only with those comparisons', () => {
+    const nearby = admissionReference(false, true, false);
+    expect(nearby.find(row => row.key === 'nearby.smallGroup')).toMatchObject({ value: '5', evidence: SURROUNDINGS_REGISTER.thinGroupMinimum.evidence });
+    expect(nearby.find(row => row.key === 'nearby.smallGroupRise')).toMatchObject({ value: '0.5', date: '2026-12-18' });
+    expect(admissionReference(true, false, false).some(row => row.key.startsWith('nearby.smallGroup'))).toBe(false);
+  });
   it('does not attach the street venue parameters to a rule without that test', () => {
     expect(admissionReference(false, true, false).some(row => row.key.startsWith('nearby.venues'))).toBe(false);
     expect(admissionReference(false, true, true).some(row => row.key === 'nearby.venuesLine')).toBe(true);

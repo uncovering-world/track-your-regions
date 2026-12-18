@@ -36203,7 +36203,8 @@
                   "editionsGroupFloor": {
                     "type": "integer",
                     "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "description": "The editions test reads its share in an area of this many places or more; in a smaller one its line rises."
                   },
                   "readersShare": {
                     "type": "number"
@@ -36211,7 +36212,18 @@
                   "readersGroupFloor": {
                     "type": "integer",
                     "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "description": "The readers test reads its share in an area of this many places or more; in a smaller one its line rises."
+                  },
+                  "thinGroupMinimum": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "The smallest area the editions and readers tests read, at a raised line (ADR-0266)."
+                  },
+                  "thinGroupExponent": {
+                    "type": "number",
+                    "description": "Under its floor, a test's line is raised by the floor over the area's places to this power."
                   },
                   "guideOnlyTypes": {
                     "type": "array",
@@ -36299,6 +36311,8 @@
                   "editionsGroupFloor",
                   "readersShare",
                   "readersGroupFloor",
+                  "thinGroupMinimum",
+                  "thinGroupExponent",
                   "guideOnlyTypes",
                   "heritageTypes",
                   "venues",

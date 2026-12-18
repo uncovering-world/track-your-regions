@@ -71,6 +71,8 @@ function surroundingsOf(
     editionsGroupFloor: R.editionsGroupFloor.value,
     readersShare: R.readersShare.value,
     readersGroupFloor: R.readersGroupFloor.value,
+    thinGroupMinimum: R.thinGroupMinimum.value,
+    thinGroupExponent: R.thinGroupExponent.value,
     // The register's types are Bridges' vocabulary: they bind that kind alone.
     guideOnlyTypes: bridges ? [...R.guideForTypes.value] : [],
     heritageTypes: bridges ? [...R.heritageForTypes.value] : [],

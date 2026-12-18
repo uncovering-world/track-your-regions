@@ -55,6 +55,7 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
     expect(body.surroundings).toEqual({
       radiusKm: 150, best: 10, minLanguages: 2, minReaders: 3000,
       guideShare: 0.25, guideGroupFloor: 5, editionsShare: 1, editionsGroupFloor: 25, readersShare: 1.5, readersGroupFloor: 25,
+      thinGroupMinimum: 5, thinGroupExponent: 0.5,
       guideOnlyTypes: [], heritageTypes: [], venues: null, mapped: null,
     });
   });
