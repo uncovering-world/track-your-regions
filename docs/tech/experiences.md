@@ -2249,7 +2249,8 @@ place as the world tier's where both name it, and the tier on the row's membersh
   against the median of the `best` highest of its neighbours among the places that carry the signal:
   its editions reach `editionsShare` of the editions reference, in a group of at least
   `editionsGroupFloor` places; its readers reach `readersShare` of the readers reference, in a group of
-  at least `readersGroupFloor`; or the Wikivoyage editions that use it reach `guideShare` of the guide
+  at least `readersGroupFloor`; in a thinner group of at least `thinGroupMinimum` either line is raised
+  by (floor / group)^`thinGroupExponent` rather than closed (`raisedLine`, ADR-0266); or the Wikivoyage editions that use it reach `guideShare` of the guide
   reference, in a group of at least `guideGroupFloor`. A kind that reads the venues around its places
   (`SurroundingsKind.venues`: Squares & streets, ADR-0192) has a fourth test: the food-and-drink venues
   within `venueRadiusM` of its point reach `venueShare` of the median of the `best` highest counts among
@@ -2300,7 +2301,8 @@ place as the world tier's where both name it, and the tier on the row's membersh
   reads its numbers from the register (`SURROUNDINGS_REGISTER` in `places/admissionRegister.ts`, ADR-0175
   decisions 2 and 3, ADR-0181): 150 km, a density at the 20th-nearest place and a ratio of 4, the 10
   best, a Wikivoyage share of a quarter, the editions reference whole and the readers reference at one
-  and a half, groups of 5, 25 and 25 places, two editions, the readers of the 889,568th most read
+  and a half, groups of 5, 25 and 25 places with the editions and readers lines raised by √(25/n) in a
+  group of n down to 5 (`thinGroupMinimum`, `thinGroupExponent`, ADR-0266), two editions, the readers of the 889,568th most read
   item of the year (3,000 a year on the year to September 2026, ADR-0184), a guide for tunnels,
   dams, locks and bridges, a bridge also kept by a heritage designation, a stay at 0.8 (2,400 readers on that year, 0.8 of the readers share),
   and the venue test's 200 m, half and 25 places. Two more
@@ -2329,8 +2331,9 @@ place as the world tier's where both name it, and the tier on the row's membersh
   medians of the best around it (`editionsReference`, `readersReference`, `guideReference`,
   `venueReference`), the evidence holds `editionsLine`, `readersLine`, `guideLine` and, for a kind
   that reads venues, `venueLine`: the share of the median a place had to reach, a held place's at its
-  stay shares, null where the test was not read (fewer places around than its group floor, or none
-  carrying the signal). The doors test the same lines (`linesOf`, `doorsOf` in `surroundingsCut.ts`),
+  stay shares, an editions or readers line raised in a group under its floor (ADR-0266), null where the
+  test was not read (fewer places around than its group floor, or than the 5 the editions and readers
+  tests read down to, or none carrying the signal). The doors test the same lines (`linesOf`, `doorsOf` in `surroundingsCut.ts`),
   unrounded, while the evidence keeps each to two decimals (`roundLine`), so the line a card draws
   is the one the run crossed or fell under, to the hundredth: a street read at 0.6145 venues per
   100 m against a line of 0.6149 is refused, and its card draws the line at 0.61. Whether a test
@@ -10355,7 +10358,8 @@ holds; the three world bars the kind's last real run read off its pool
 (`experience_sync_bars` and `experience_sync_pools`, as the coverage report reads them from the last live closed run), with their quantiles, the
 stay share of `admissionRegister.ts` and the marks that count as a guide's (a World Heritage
 listing too, for Archaeology); and the surroundings tier from the same register: the median of the
-best places within the radius, the three tests at their shares and group floors, and a kind's own
+best places within the radius, the three tests at their shares and group floors, the editions and
+readers lines' rise among fewer places down to the fewest they read, and a kind's own
 conditions (Bridges' types that enter only by a guide, Squares & streets' venue test, Archaeology's
 map). Under Towers it reads "Wikipedia articles in 19 languages or more (the top
 3 %)" among 3,103 places.

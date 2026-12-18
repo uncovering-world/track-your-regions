@@ -213,7 +213,8 @@ OpenStreetMap's `tourism=museum` objects as the enumeration. For Wikidata the un
   a quarter of the median of its 10 best neighbours by Wikivoyage's use, among 5 places or more;
   its Wikipedia editions reach the median of its 10 best neighbours by Wikipedia editions, among 25
   places or more; or its readers reach one and a half times the median of its 10 best neighbours
-  by readers, among 25 places or more (ADR-0175 decision 3, ADR-0181, read from the register,
+  by readers, among 25 places or more. Among 5 to 24 places those two lines rise rather than close,
+  up to 2.2 times among 5 (ADR-0175 decision 3, ADR-0181, ADR-0266, read from the register,
   § 11);
 - a kind that reads the venues around its places has a fourth test (Squares & streets alone,
   [ADR-0192](../decisions/0192-a-walked-street-is-read-from-the-cafes-restaurants-and-bars-around-it.md)):
@@ -925,6 +926,16 @@ read item that year, 3,000 on the year to September 2026 ([ADR-0184](../decision
 - **Readers:** its readers reach one and a half times the reference, in an area of at least 25
   places.
 
+**In an area of fewer than 25 places** the editions and readers tests are still read, down to 5
+places, at a line raised by the square root of 25 over the area's places
+([ADR-0266](../decisions/0266-a-thin-group-raises-the-surroundings-tiers-editions-and-readers-lines.md),
+`thinGroupMinimum` and `thinGroupExponent`): 1.02 times the line among 24, 1.58 times among 10 and
+2.24 times among 5. One neighbour more or less moves the line a little; it no longer takes a city's
+cathedral from measured to not measured. Among 5 places a place must reach 2.24 times its group's
+median, so the fifth church of five is still not a top, while the Basílica of Higüey, the national
+shrine, enters with 10 editions against a line of 3.35. Under 5 places no test but the venue test reads
+(`too-few-neighbours`). A held place stays at 0.8 of the raised line, as it does of the whole one.
+
 A tunnel, a dam, a lock or a bridge enters only when a Wikivoyage edition uses it, a bridge also
 when a heritage designation holds (the Luding Bridge, #2324). A place the tier holds
 stays while it keeps two editions, reaches 0.8 of the floor (2,400 on that year) and passes one test, the readers test
@@ -1011,10 +1022,11 @@ Before the change merges, one dry run of the whole pass shows that no other kind
 
 **Adding a kind, or changing a kind's classes, moves the other kinds' surroundings lines.** The
 surroundings pool is every live kind's items (ADR-0171), so a new kind's places become every other
-kind's neighbours. They change who counts as a neighbour, the best ten around a place and whether its
-group reaches a floor. The Skyscrapers kind merged without this check: its first runs refused 28 records of
-other kinds and admitted 8. Among them were the cathedral and the main square of Santa Cruz de la Sierra
-(#3095). So a pull request that adds a kind, or changes the classes of one, runs the dry run of the
+kind's neighbours. They change who counts as a neighbour, the best ten around a place and how far its
+group's size raises its line. The Skyscrapers kind merged without this check: its first runs refused 28 records of
+other kinds and admitted 8. Among them were the cathedral and the main square of Santa Cruz de la Sierra,
+whose group fell from 28 places to 24, under the floor that then closed the editions and readers tests
+(#3095, #3094; ADR-0266 raises the line there instead). So a pull request that adds a kind, or changes the classes of one, runs the dry run of the
 surroundings pool and carries the table it prints:
 
 ```bash
@@ -1048,8 +1060,9 @@ place and what the catalogue holds of it, whether it leaves or enters, and the c
 and after. It also gives the neighbours counted, each test's figure with its line before and after,
 and the best place around by readers after. A record that moves changes at the next run. A place no record holds
 is put to its kind's rule first, which may refuse it. Read the rows as a traveller would: a district
-temple that one Wikivoyage edition names leaving is the cut at work, while a city's cathedral leaving
-because its group fell under a floor is a finding for the maintainer before the change merges (#3094).
+temple that one Wikivoyage edition names leaving is the cut at work, and so is a place whose line rose a
+little because its group shrank, while a city's cathedral leaving is a finding for the maintainer before
+the change merges.
 
 Every place run also keeps the surroundings pool it read as its own (`experience_sync_pools`, tier
 `surroundings`, `keepSurroundingsPool`), its size and its readers' year, so one run's pool can be

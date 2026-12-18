@@ -117,15 +117,16 @@ describe('surroundingsVerdict', () => {
     });
   });
 
-  it('reads the guide test among five places and the editions test among twenty-five', () => {
-    // Eight neighbours of a Dakar mosque. The guide test reads (floor 5): the Grande Mosquée, used by three
-    // editions where the best are used by three, enters; the editions test does not read (floor 25).
+  it('reads the guide test whole among five places and the editions test at a raised line under twenty-five', () => {
+    // Eight neighbours of a Dakar mosque. The guide test reads at its share (floor 5): the Grande Mosquée, used by
+    // three editions where the best are used by three, enters.
     const dakar: Surroundings = { groupSize: 8, topEditions: [30, 12, 10, 9, 7, 5, 4, 3], topGuideEditions: [5, 4, 3, 3, 1], topReaders: [40_000, 9_000, 4_000] };
     const v = surroundingsVerdict({ editions: 10, guideEditions: 3, readers: read }, dakar);
     expect(v.in && v.why.evidence.by).toEqual(['guides']);
-    // The same place with no guide: its 10 editions would reach the median of the best (9), but the group is under 25.
+    // The same place with no guide: its 10 editions reach the median of the best (8), but not the line a group of
+    // eight asks, 8 × √(25/8) (ADR-0266).
     const w = surroundingsVerdict({ editions: 10, guideEditions: 0, readers: read }, dakar);
-    expect(w.in).toBe(false);
+    expect(w).toMatchObject({ in: false, why: { code: 'below-surroundings-cut', evidence: { editionsReference: 8, editionsLine: 14.14 } } });
   });
 
   it('refuses where fewer neighbours than the smaller floor share the place\'s density', () => {
@@ -166,6 +167,7 @@ describe('surroundingsVerdict', () => {
     expect(SURROUNDINGS_CUT).toEqual({
       enabled: true, neighbours: 'all', radiusKm: 150, densityNeighbours: 20, densityRatio: 4, best: 10,
       guideShare: 0.25, editionsShare: 1, readersShare: 1.5, guideGroupFloor: 5, editionsGroupFloor: 25, readersGroupFloor: 25,
+      thinGroupMinimum: 5, thinGroupExponent: 0.5,
       minLanguages: 2, minReaders: 3_000, minReadersRank: 889_568, guideForTypes: ['tunnel', 'dam', 'lock', 'bridge'], heritageForTypes: ['bridge'], stayReadersShare: 0.8, stayEditionsShare: 0.8,
       venueRadiusM: 200, venueLineM: 25, venueLineMinM: 50, venueShare: 0.5, venueGroupFloor: 25,
     });
@@ -269,14 +271,85 @@ describe('the surroundings tier on real places (ADR-0175 decision 3, ADR-0181)',
     expect(surroundingsVerdict({ ...wat, editions: 4 }, sangkhla, SURROUNDINGS_CUT, true).in).toBe(false);
   });
 
-  it('keeps the line each test was read at: a held place\'s stay lines, and none where the group is under a test\'s floor (#2179)', () => {
+  it('keeps the line each test was read at: a held place\'s stay lines, and the raised lines of a group under the floor (#2179, ADR-0266)', () => {
     // The Peace Tower held at Ottawa falls under its stay lines: 0.8 of the editions median, 1.2 times the readers median.
     const peace = surroundingsVerdict({ editions: 6, guideEditions: 0, readers: 23_645 }, ottawa, SURROUNDINGS_CUT, true);
     expect(peace).toMatchObject({ in: false, why: { code: 'below-surroundings-cut', evidence: { readersLine: 24_783.6 } } });
     const sparse: Surroundings = { groupSize: 10, topEditions: [9, 8], topGuideEditions: [2], topReaders: [40_000] };
     const v = surroundingsVerdict({ editions: 9, guideEditions: 2, readers: 5_000 }, sparse);
-    // Ten places around: the guide test reads an area of five, the editions and readers tests one of twenty-five.
-    expect(v.why.evidence).toMatchObject({ editionsLine: null, readersLine: null, guideLine: 0.5 });
+    // Ten places around: the guide line is a quarter of its median, the editions and readers lines are raised by √(25/10).
+    expect(v.why.evidence).toMatchObject({ editionsLine: 13.44, readersLine: 94_868.33, guideLine: 0.5 });
+  });
+});
+
+// A schematic group whose editions median is 11 and readers median 10,000, at any size: only the size moves.
+const groupOf = (groupSize: number): Surroundings => ({
+  groupSize,
+  topEditions: [20, 18, 16, 14, 12, 10, 9, 8, 7, 6],
+  topGuideEditions: [],
+  topReaders: [16_000, 14_000, 12_000, 11_000, 10_500, 9_500, 9_000, 8_000, 7_000, 6_000],
+});
+const noGuide = { guideEditions: 0, readers: read };
+
+describe('a group under the editions and readers tests\' floor (ADR-0266)', () => {
+  it('judges a place among 25 places or more exactly as before: its line is its share of the median', () => {
+    for (const size of [25, 195]) {
+      expect(surroundingsVerdict({ ...noGuide, editions: 11 }, groupOf(size))).toMatchObject({
+        in: true, why: { evidence: { by: ['editions'], editionsLine: 11, readersLine: 15_000 } },
+      });
+      expect(surroundingsVerdict({ ...noGuide, editions: 10 }, groupOf(size)).in).toBe(false);
+      expect(surroundingsVerdict({ editions: 3, guideEditions: 0, readers: 15_000 }, groupOf(size)).in).toBe(true);
+      expect(surroundingsVerdict({ editions: 3, guideEditions: 0, readers: 14_999 }, groupOf(size)).in).toBe(false);
+    }
+    // One place fewer no longer closes the tests: the line rises by 2 %, so the median itself falls short.
+    expect(surroundingsVerdict({ ...noGuide, editions: 11 }, groupOf(24))).toMatchObject({
+      in: false, why: { code: 'below-surroundings-cut', evidence: { neighbours: 24, editionsLine: 11.23 } },
+    });
+  });
+
+  it('reads a group of ten at the median times √(25/10), and a group of five at √5 times it', () => {
+    // Among 10: editions line 11 × 1.58 = 17.39, readers line 1.5 × 10,000 × 1.58 = 23,717.
+    expect(surroundingsVerdict({ ...noGuide, editions: 18 }, groupOf(10))).toMatchObject({
+      in: true, why: { evidence: { by: ['editions'], editionsLine: 17.39, readersLine: 23_717.08 } },
+    });
+    expect(surroundingsVerdict({ ...noGuide, editions: 17 }, groupOf(10)).in).toBe(false);
+    expect(surroundingsVerdict({ editions: 3, guideEditions: 0, readers: 23_718 }, groupOf(10)).in).toBe(true);
+    expect(surroundingsVerdict({ editions: 3, guideEditions: 0, readers: 23_717 }, groupOf(10)).in).toBe(false);
+    // Among 5: editions line 11 × 2.24 = 24.6.
+    expect(surroundingsVerdict({ ...noGuide, editions: 25 }, groupOf(5))).toMatchObject({
+      in: true, why: { evidence: { by: ['editions'], editionsLine: 24.6 } },
+    });
+    expect(surroundingsVerdict({ ...noGuide, editions: 24 }, groupOf(5)).in).toBe(false);
+  });
+
+  it('reads no group under five, however far a place stands out in it', () => {
+    expect(surroundingsVerdict({ editions: 200, guideEditions: 0, readers: 1_000_000 }, groupOf(4))).toMatchObject({
+      in: false, why: { code: 'too-few-neighbours', evidence: { neighbours: 4, floor: 5 } },
+    });
+    expect(surroundingsVerdict({ editions: 200, guideEditions: 0, readers: 1_000_000 }, groupOf(5)).in).toBe(true);
+  });
+
+  it('keeps a place it holds at 0.8 of the raised line', () => {
+    // Among 10 the editions stay line is 0.8 × 17.39 = 13.91.
+    expect(surroundingsVerdict({ ...noGuide, editions: 14 }, groupOf(10), SURROUNDINGS_CUT, true)).toMatchObject({
+      in: true, why: { code: 'stays-surroundings', evidence: { by: ['editions'], editionsLine: 13.91 } },
+    });
+    expect(surroundingsVerdict({ ...noGuide, editions: 13 }, groupOf(10), SURROUNDINGS_CUT, true).in).toBe(false);
+  });
+
+  it('lets in the Basílica of Higüey, the first sight of its town among five places, and not a shrine a little less read', () => {
+    // The Basílica Catedral Nuestra Señora de la Altagracia (Q4868422) on the dev catalogue of 2026-12-17, the lists
+    // schematic: five places of its density within 150 km, an editions median of 1.5 and a readers median of 9,250.
+    const higuey: Surroundings = { groupSize: 5, topEditions: [10, 2, 1, 1], topGuideEditions: [], topReaders: [17_852, 648] };
+    const basilica = { editions: 10, guideEditions: 0, readers: 17_852 };
+    expect(surroundingsVerdict(basilica, higuey)).toMatchObject({
+      in: true, reference: { editions: 1.5, readers: 9_250 },
+      // 1.5 × √5 = 3.35 editions; 1.5 × 9,250 × √5 = 31,025 readers, which its 17,852 do not reach.
+      why: { code: 'admitted-surroundings', evidence: { by: ['editions'], editionsLine: 3.35, readersLine: 31_025.44 } },
+    });
+    expect(surroundingsVerdict({ ...basilica, editions: 3 }, higuey)).toMatchObject({
+      in: false, why: { code: 'below-surroundings-cut', evidence: { editionsLine: 3.35 } },
+    });
   });
 });
 

@@ -14,6 +14,12 @@
  *   test's floor;
  * - its readers reach that median, in an area of the readers test's floor.
  *
+ * ADR-0266: under its floor the editions and readers tests are still read,
+ * down to the smallest group (`thinGroupMinimum`), at a line raised by the
+ * floor over the group to the register's power (`thinGroupExponent`, a square
+ * root): one neighbour more or less moves the line a little, where a hard
+ * floor took a city's cathedral from measured to not measured at once.
+ *
  * Where fewer than the best places carry a signal, the reference is the median
  * of those that do, and a place that carries none sets no reference. A tunnel,
  * a dam, a lock or a bridge enters only when a Wikivoyage edition uses it, since
@@ -83,10 +89,18 @@ export interface SurroundingsCut {
   readersShare: number;
   /** The smallest group of places within the radius the guide test reads, so one listing among four places is not a top. */
   guideGroupFloor: number;
-  /** The smallest group the editions test reads, so the fifth church of five is not a top. */
+  /** The group from which the editions test reads its line at its share; under it the line rises (ADR-0266). */
   editionsGroupFloor: number;
-  /** The smallest group the readers test reads. */
+  /** The group from which the readers test reads its line at its share; under it the line rises. */
   readersGroupFloor: number;
+  /** The smallest group the editions and readers tests read at a raised line. */
+  thinGroupMinimum: number;
+  /**
+   * The power of a group's floor over its size the editions and readers lines
+   * are raised by under the floor, so the fifth church of five is not a top:
+   * a half asks 2.24 times the reference among 5.
+   */
+  thinGroupExponent: number;
   /** The fewest Wikipedia editions a place must have, whatever its surroundings. */
   minLanguages: number;
   /**
@@ -131,6 +145,8 @@ export const SURROUNDINGS_CUT: SurroundingsCut = {
   guideGroupFloor: SURROUNDINGS_REGISTER.guideGroupFloor.value,
   editionsGroupFloor: SURROUNDINGS_REGISTER.editionsGroupFloor.value,
   readersGroupFloor: SURROUNDINGS_REGISTER.readersGroupFloor.value,
+  thinGroupMinimum: SURROUNDINGS_REGISTER.thinGroupMinimum.value,
+  thinGroupExponent: SURROUNDINGS_REGISTER.thinGroupExponent.value,
   minLanguages: SURROUNDINGS_REGISTER.minLanguages.value,
   minReaders: SURROUNDINGS_REGISTER.minReaders.value.yieldedThen,
   minReadersRank: SURROUNDINGS_REGISTER.minReaders.value.rank,
@@ -274,11 +290,13 @@ export function medianOf(values: readonly number[]): number | null {
 interface TestShares { editionsShare: number; readersShare: number; venueShare: number }
 
 /**
- * The line each test is read at: its share of the reference, null where the
- * test is not read — too few places around for its group floor, no place
- * around carrying the signal, or no guide's use read. The guide test reads its
- * whole share whether the place is held or new (ADR-0187). What the doors
- * test and what the evidence keeps, so a card shows the line the run crossed.
+ * The line each test is read at: its share of the reference, raised in a
+ * group under the editions or readers test's floor (`raisedLine`), null where
+ * the test is not read — too few places around for its group floor or the
+ * smallest group, no place around carrying the signal, or no guide's use
+ * read. The guide test reads its whole share whether the place is held or new
+ * (ADR-0187). What the doors test and what the evidence keeps, so a card shows
+ * the line the run crossed.
  */
 export interface SurroundingsLines {
   editions: number | null;
@@ -291,12 +309,26 @@ export interface SurroundingsLines {
 /** A line as evidence: the product of a share and a median, without its floating-point tail. */
 const roundLine = (line: number): number => Math.round(line * 100) / 100;
 
+/**
+ * ADR-0266: the editions or readers test's line in a group of `groupSize`
+ * places, its share of the reference times the floor over the group to the
+ * register's power — the share itself from the floor up, and null under the
+ * smallest group the tests read.
+ */
+function raisedLine(
+  floor: number, groupSize: number, ref: number | null | undefined, share: number,
+  cut: Pick<SurroundingsCut, 'thinGroupMinimum' | 'thinGroupExponent'>,
+): number | null {
+  if (groupSize < cut.thinGroupMinimum || typeof ref !== 'number') return null;
+  return share * ref * Math.max(1, floor / groupSize) ** cut.thinGroupExponent;
+}
+
 function linesOf(around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, shares: TestShares): SurroundingsLines {
   const line = (floor: number, groupSize: number, ref: number | null | undefined, share: number) =>
     (groupSize >= floor && typeof ref === 'number' ? share * ref : null);
   const lines: SurroundingsLines = {
-    editions: line(cut.editionsGroupFloor, around.groupSize, reference.editions, shares.editionsShare),
-    readers: line(cut.readersGroupFloor, around.groupSize, reference.readers, shares.readersShare),
+    editions: raisedLine(cut.editionsGroupFloor, around.groupSize, reference.editions, shares.editionsShare, cut),
+    readers: raisedLine(cut.readersGroupFloor, around.groupSize, reference.readers, shares.readersShare, cut),
     guides: line(cut.guideGroupFloor, around.groupSize, reference.guide, cut.guideShare),
   };
   if (reference.venues === undefined) return lines;
@@ -344,7 +376,7 @@ export function surroundingsVerdict(
   if (candidate.readers < floor) {
     return { in: false, why: why('under-surroundings-readers', { ...minimums, readers: Math.round(candidate.readers), floor: Math.round(floor), held }) };
   }
-  const smallest = Math.min(cut.guideGroupFloor, cut.editionsGroupFloor, cut.readersGroupFloor);
+  const smallest = Math.min(cut.guideGroupFloor, cut.thinGroupMinimum);
   if (around.groupSize < smallest && !venuesDecide(candidate, around, cut, held)) {
     return { in: false, why: why('too-few-neighbours', { ...minimums, readers: Math.round(candidate.readers), neighbours: around.groupSize, radius: cut.radiusKm, floor: smallest }) };
   }
@@ -374,7 +406,7 @@ const staySharesOf = (cut: SurroundingsCut): TestShares => ({
  * Whether the venue test can decide a place too few neighbours of its own
  * density measure: it reads an area of its own, the kind's places within the
  * radius (ADR-0192), and a held place that last stood by it is kept while the
- * run reads no venue. The other tests read their own group floors.
+ * run reads no venue. The other tests read their own smallest groups.
  */
 function venuesDecide(candidate: SurroundingsCandidate, around: Surroundings, cut: SurroundingsCut, held: boolean): boolean {
   if (candidate.venues === undefined) return false;

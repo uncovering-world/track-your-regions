@@ -68,6 +68,13 @@ const rankedOnTheYear = (value: ReadersRank, derivation: string): Parameter<Read
   value, derivation, evidence: `${RANK_RECORD} § Measurement`, date: '2026-11-08',
 });
 
+const THIN_GROUPS_REPORT = 'docs/research/2026-12-18-the-surroundings-floor-in-thin-groups.md';
+
+/** A value the thin-groups measurement of #3094 derived, by ADR-0175 decision 5's four steps (ADR-0266). */
+const thinGroupsMeasured = <T>(value: T, derivation: string, section: string): Parameter<T> => ({
+  value, derivation, evidence: `${THIN_GROUPS_REPORT} § ${section}`, date: '2026-12-18',
+});
+
 /** A value the neighbourhood measurement of #2297 moved (ADR-0181). */
 const remeasured = <T>(value: T, derivation: string, section: string): Parameter<T> => ({
   value, derivation, evidence: `${NEIGHBOURHOOD_REPORT} § ${section}`, date: DERIVED,
@@ -106,7 +113,8 @@ export const WORLD_REGISTER = {
  * The surroundings tier (ADR-0175 decisions 2 and 3, ADR-0171's cut, its
  * neighbourhood and shares narrowed by ADR-0181), read by `SURROUNDINGS_CUT`
  * in `surroundingsCut.ts`: the neighbourhood and its reference, the three
- * tests and their group floors, the languages and readers' floor, the types
+ * tests and their group floors, the rise of the editions and readers lines in
+ * a group under its floor (ADR-0266), the languages and readers' floor, the types
  * that need a guide, the share a held place stays at, and the venue test of a
  * kind that reads the venues around its places (ADR-0192).
  */
@@ -142,15 +150,21 @@ export const SURROUNDINGS_REGISTER = {
   editionsShare: derived(1,
     'The editions test passes at the reference: the editions reference moved nothing in the screening and is fixed.',
     'Method, The search'),
-  editionsGroupFloor: derived(25,
-    'The editions test reads an area of 25 places or more, as the tier did from its start (ADR-0171).',
-    'Results, The point'),
+  editionsGroupFloor: thinGroupsMeasured(25,
+    'The editions test reads its line at its share of the reference in an area of 25 places or more, the group the tier was first measured at (ADR-0171); in a smaller one, down to the smallest the tier reads, the line rises, so a group that falls from 25 places to 24 moves the line by 2 % where it used to close the test.',
+    'The rule'),
   readersShare: remeasured(1.5,
     'The readers test passes at one and a half times the reference, in an area of 25 places or more: at the reference itself it shows 233 more places (12,886) for no more demanded and the same canon.',
     'The point'),
-  readersGroupFloor: derived(25,
-    'The readers test reads an area of 25 places or more, as the editions test does.',
-    'Results, The point'),
+  readersGroupFloor: thinGroupsMeasured(25,
+    'The readers test reads its line at its share of the reference in an area of 25 places or more, and its line rises in a smaller one, as the editions test\'s does.',
+    'The rule'),
+  thinGroupMinimum: thinGroupsMeasured(5,
+    'The editions and readers tests read an area down to 5 places, the smallest the tier reads by any test: a floor of 15 or 10 keeps a cliff of its own, and missed the first sights of Bobo-Dioulasso (its Grand Mosque, among 13) and Higüey (its basilica, among 5).',
+    'The candidates'),
+  thinGroupExponent: thinGroupsMeasured(0.5,
+    'Under 25 places the editions and readers lines are multiplied by the square root of 25 over the group (2.24 among 5, 1.58 among 10, 1.02 among 24), the margin a median of fewer places needs: it shows about 64 more places worldwide at 8 % judged noise, against 57 at 9 % for 25 over the group itself, and on a blind control of three small towns it showed 6 of their 40 first sights against 3, with no noise (the maintainer\'s choice of 2026-12-18, which may be revisited).',
+    'The candidates'),
   guideForTypes: bridgesMeasured<readonly PlaceTypeOf<'bridges-and-engineering'>[]>(['tunnel', 'dam', 'lock', 'bridge'],
     'A tunnel, a dam, a lock (#2177: 370 places out, noise 9.1 % to 6.5 %) and a bridge (#2324) enter the surroundings tier only when a Wikivoyage edition uses them, and stay only while one still does: with the bridge, 146 shown places out, judged noise 6.67 % to 5.00 %, demand and canon unmoved.',
     'The measurement'),
