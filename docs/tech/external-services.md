@@ -385,10 +385,12 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
 
   No public rate limit; one retry on a 429 or 529.
 - *Complies*: Wikidata is CC0 and Wikipedia CC BY-SA. A curator decides on every reading (ADR-0087)
-  but one kind: the *Find component items* pass records a component candidate read as the same place
-  at 0.9 or more (ADR-0264). Its output was evaluated independently before that use: a traveller's
-  check of every such reading in the pass of 2026-12-17, of jev-1.14.0 on question version 5, and of
-  every reading 1.16 adds over the line, asked anew on 2026-12-18 (#3142): the models and question the
+  but one kind: the *Find component items* pass, and the same search after a World Heritage run
+  and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
+  candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently
+  before that use: a traveller's check of every such reading in the pass of 2026-12-17, of
+  jev-1.14.0 on question version 5, and of every reading 1.16 adds over the line, asked anew on
+  2026-12-18 (#3142): the models and question the
   rule takes. Each acceptance also passes the card's deterministic guards, and the history shows it
   and takes it back. The run path sends `userAgent()` without the bot marker; the API is keyed.
 

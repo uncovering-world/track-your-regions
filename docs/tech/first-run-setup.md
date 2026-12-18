@@ -108,7 +108,11 @@ table of Dacia's components, #3110).
 A run's own step after it (`afterRun.ts`) searches only the components the run
 created without an item and writes no hint, so a build that left the search
 out held none: on the build of 2026-12-15 the table was empty against 564 rows
-in the development database. The search goes after the cut and before the
+in the development database. The backend's own search over a new Wikidata copy
+(`newCopySearch.ts`, #3138) may start once the build has swapped its subset in, and
+the stage's start then answers 409: the build lets it finish and starts its own
+(`startBeside`), since only the stage's search is sure to read the cut it
+follows. The search goes after the cut and before the
 picture repairs, which read neither the layer nor what it writes, and costs
 about eight minutes and three hundred requests to Wikidata's API. One already
 running when the stage starts, an admin's for one site or for every one, is let
