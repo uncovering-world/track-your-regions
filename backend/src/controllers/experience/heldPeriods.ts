@@ -35,7 +35,7 @@ import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, PLACE_END_FIRST, strandedPositionWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
+  recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -201,7 +201,7 @@ async function writeYes(
   });
   if (!fault) return null;
   if ('placeEnded' in fault) return PLACE_END_FIRST;
-  return 'stranded' in fault ? strandedPositionWords(fault.stranded) : "That day does not fit the place's other dates. Choose another day";
+  return 'stranded' in fault ? strandedWords(fault.stranded) : "That day does not fit the place's other dates. Choose another day";
 }
 
 /** The answer under the place's lock, in one transaction. */

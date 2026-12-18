@@ -130,8 +130,10 @@ order:
 | `closed` | it could not be visited | the Pergamon Museum: October 2023 → 2027 |
 | `held` | an event took place there | Holy Week in Seville: 21 → 28 March 2027 |
 | `sited` | it stood at another site, held in `location` | the Arch of Neutrality in central Ashgabat: 12 December 1998 → 2010 |
+| `ruined` | it stood in ruins: a condition of the place, never an end (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md)) | the Kaiser-Wilhelm-Gedächtniskirche in Berlin: 22 November 1943 → open |
 
-Only the end of the place's standing says the place is gone; the end of a use never does. Each
+Only the end of the place's standing says the place is gone; the end of a use never does, and a
+ruin never does either. Each
 source's view of the same periods is in `record_periods`, keyed by its record, as its view of the
 name and the picture is its `reported_*` columns (ADR-0084). The question a run raised about one
 list of that view is a row of its own in `record_period_questions`, keyed by the record and the
@@ -808,7 +810,7 @@ word; `writePlacePeriods` refuses a `sited` list. Positions are held in one tota
 (`positionOrder`: a start not known first, then by the days each may have ended and started on,
 then by its site), which the writer sorts by, and the rule reads them as a set, so the order a
 source states them in decides neither whether its list stands nor how it is held. The rule holds the other way too
-(`strandedPosition`): a curator's change of the place's standing that would leave a site outside
+(`strandedPeriod`, which asks a ruin the same): a curator's change of the place's standing that would leave a site outside
 it, the Arch marked gone in 2005, is refused with the site named, from the standing card and from
 a held list's yes alike, and a run's standing that would is held for a curator (`decideLifetime`)
 rather than written. The run's reader asks `positionsFault` too, without the standing, so a list
@@ -842,6 +844,28 @@ the last site off is not asked again until a source reports another view of them
 leaves it standing. The list's rows are
 replaced on each write, so a row's id names one site for as long as it stands, and a *Remove* from
 a stale screen is a 409 rather than taking another site off.
+
+**A place's ruins** (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md)).
+A ruin is a period of the place that says `ruined`, `kind_id` null: the place stood in ruins from
+one date until another, or still does. It is a condition, never an end: a ruin stands, so the
+place stays on today's maps and in every kind it is offered in, a ruined temple among Places of
+worship included, and a dated trip to a ruin fits. The Kaiser-Wilhelm-Gedächtniskirche has stood
+in ruins since 22 November 1943; the Church of Our Lady in Dresden from 1945 until it was
+consecrated again in 2005. The rule both sides ask is `ruinsFault` in `@tyr/shared/lifetime`: no
+two ruins overlap, none lies ahead, and each lies within a time the place stood, an open ruin
+within an open standing. A ruin stands, so a dated one that spans a gap in the place's standing
+closes it (`bridgedStanding`): the Church of Our Lady, held as gone from 15 February 1945 until 30
+October 2005, stands from 1726 once a curator says it was in ruins all that time, and a trip of
+1980 to it fits; a ruin whose start is not known closes no gap, since nothing says it spans one.
+`writeRuins` (`db/placePeriodsWriter.ts`) is the one writer, under the place's lock: it writes the
+list whole as the curator's, writes the closed standing as the curator's first where a ruin
+bridges a gap, and returns the rule's fault, writing nothing, where the list breaks it;
+`writePlacePeriods` refuses a `ruined` list. A change of the standing that would leave a ruin
+outside it is the curator's to settle, as for a past position (`strandedPeriod`): the
+Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
+place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood"
+(`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet.
+The rows are replaced on each write, so an id is never handed to another ruin.
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 

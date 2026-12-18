@@ -30,7 +30,7 @@ import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { sourcedDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  closedStanding, heldPeriodsOf, membershipStandingsOf, PLACE_END_FIRST, refuseAskedStanding, setPlaceStanding, standingTakenBack, strandedPositionWords,
+  closedStanding, heldPeriodsOf, membershipStandingsOf, PLACE_END_FIRST, refuseAskedStanding, setPlaceStanding, standingTakenBack, strandedWords,
   type PeriodEnd, type SourcedPeriod, type StandingAnswer, type StandingFault,
 } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
@@ -255,7 +255,7 @@ async function setKindStanding(
   });
   if (!fault) return null;
   if ('placeEnded' in fault) return { refusal: PLACE_END_FIRST };
-  return 'stranded' in fault ? { stranded: strandedPositionWords(fault.stranded) } : { day: 'union' };
+  return 'stranded' in fault ? { stranded: strandedWords(fault.stranded) } : { day: 'union' };
 }
 
 /** Why the writes wrote nothing: a kind outside the curator's scope holds the place as gone (409), or a day that does not fit (400). */
