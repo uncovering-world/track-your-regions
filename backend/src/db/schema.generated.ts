@@ -1074,6 +1074,12 @@ export interface GeometryComputationsRow {
   error: string | null;
 }
 
+/** The table `group_certifications`. */
+export interface GroupCertificationsRow {
+  whole_id: number;
+  members: number[];
+}
+
 /** The table `import_runs`. */
 export interface ImportRunsRow {
   id: number;
@@ -2071,6 +2077,7 @@ export const RELATION_SCHEMAS = {
   find_site_links: "public",
   gathered_work_venues: "workbench",
   geometry_computations: "public",
+  group_certifications: "public",
   import_runs: "public",
   lead_dedication_readings: "workbench",
   membership_crowding: "public",

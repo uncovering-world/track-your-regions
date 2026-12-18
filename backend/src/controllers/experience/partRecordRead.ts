@@ -176,11 +176,25 @@ export async function listPlaceParts(
   { params: { id }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceParts> {
   const name = await requirePlaceScope(id, caller);
-  const facts = await pool.query<{ in_kind: boolean; merged_onto: boolean; series: boolean }>(
+  const facts = await pool.query<{
+    in_kind: boolean; merged_onto: boolean; series: boolean; eligible: number[] | null;
+    certified: boolean; proposed: number | null; omitted: string[];
+  }>(
     `SELECT ${shownByPartsSql('e')}
               AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = $1 AND ${kindRecordSql('own')}) AS in_kind,
             ${shownByPartsSql('e')} AND ${standingMergeOntoSql('$1')} AS merged_onto,
-            ${confirmedSeriesSql('e')} AS series
+            ${confirmedSeriesSql('e')} AS series,
+            certifiable_members(e.id) AS eligible,
+            EXISTS (SELECT 1 FROM group_certifications c WHERE c.whole_id = e.id) AS certified,
+            (SELECT q.parts FROM experience_series_proposals q WHERE q.experience_id = e.id) AS proposed,
+            ARRAY(SELECT COALESCE(a.label, a.item)
+                    FROM experience_series_proposals q
+                    CROSS JOIN LATERAL jsonb_to_recordset(q.named_parts) a(item text, label text, aliases text[])
+                   WHERE q.experience_id = e.id AND a.item IS NOT NULL AND NOT EXISTS (
+                     SELECT 1 FROM place_identifiers pi JOIN experience_parts p ON p.part_id = pi.experience_id
+                      WHERE p.whole_id = e.id AND pi.identifies AND pi.scheme = 'wikidata'
+                        AND pi.value = ANY(array_prepend(a.item, a.aliases)))
+                   ORDER BY a.item) AS omitted
        FROM experiences e WHERE e.id = $1`,
     [id],
   );
@@ -249,13 +263,17 @@ export async function listPlaceParts(
       note: row.note,
     },
   });
-  const series = facts.rows[0].series;
+  const { series, eligible, certified, proposed, omitted } = facts.rows[0];
+  const parts = pairs.rows.filter(row => row.side === 'part').map(rowOf);
+  const standing = new Set(parts.filter(row => row.standing).map(row => row.place.id));
   return {
     experienceId: id,
     name,
     in_kind: facts.rows[0].in_kind,
     merged_onto: facts.rows[0].merged_onto,
-    parts: pairs.rows.filter(row => row.side === 'part').map(rowOf),
+    parts,
+    ...(eligible && eligible.length === standing.size && eligible.every(member => standing.has(member))
+      ? { certification: { certified, proposed, omitted } } : {}),
     wholes: pairs.rows.filter(row => row.side === 'whole').map(rowOf),
     series,
     offered: series ? await offeredParts(id, caller) : [],

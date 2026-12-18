@@ -661,6 +661,12 @@
  ],
  "table_writers": [
   {
+   "table": "group_certifications",
+   "writer": "db/groupCertificationWriter.ts",
+   "reader": "whole_counted_expected()",
+   "when": "a curator certifies or withdraws a group; refresh_whole_counted() removes stale sets"
+  },
+  {
    "table": "place_periods",
    "writer": "db/placePeriodsWriter.ts",
    "reader": "controllers/experience/heldPeriods.ts",

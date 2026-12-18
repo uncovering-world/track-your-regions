@@ -17376,6 +17376,66 @@
         }
       }
     },
+    "/api/experiences/{id}/parts/certification": {
+      "post": {
+        "operationId": "postExperiencesByIdPartsCertification",
+        "summary": "Certify the current group members for visitor progress or withdraw certification",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificationBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupCertification"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/parts": {
       "get": {
         "operationId": "getExperiencesByIdParts",
@@ -23080,6 +23140,29 @@
         ],
         "additionalProperties": false,
         "description": "How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog."
+      },
+      "CertificationBody": {
+        "type": "object",
+        "properties": {
+          "certified": {
+            "type": "boolean"
+          },
+          "members": {
+            "minItems": 2,
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        },
+        "required": [
+          "certified",
+          "members"
+        ],
+        "additionalProperties": false
       },
       "ChangePasswordBody": {
         "type": "object",
@@ -33331,6 +33414,18 @@
         ],
         "description": "The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals."
       },
+      "GroupCertification": {
+        "type": "object",
+        "properties": {
+          "certified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "certified"
+        ],
+        "additionalProperties": false
+      },
       "GroupDescriptions": {
         "type": "object",
         "properties": {
@@ -42674,6 +42769,39 @@
       "PlaceParts": {
         "type": "object",
         "properties": {
+          "certification": {
+            "description": "Only on a complete view of a group eligible for visitor progress.",
+            "type": "object",
+            "properties": {
+              "certified": {
+                "type": "boolean"
+              },
+              "proposed": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "omitted": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "certified",
+              "proposed",
+              "omitted"
+            ],
+            "additionalProperties": false
+          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -50113,6 +50241,10 @@
       "SeriesAnswerBody": {
         "type": "object",
         "properties": {
+          "certify": {
+            "description": "Certify exactly the selected group members for visitor progress.",
+            "type": "boolean"
+          },
           "answer": {
             "type": "string",
             "enum": [

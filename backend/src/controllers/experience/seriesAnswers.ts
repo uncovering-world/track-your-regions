@@ -38,6 +38,7 @@
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../../api/responses/seriesQuestion.js';
+import { writeGroupCertification } from '../../db/groupCertificationWriter.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { holdPairingShared, lockPlaces, pinShape, unpinShape, type LockedExperience } from '../../db/experienceWriter.js';
@@ -46,7 +47,7 @@ import { WORLD_HERITAGE_LIST, answerSeriesQuestion, reopenSeriesQuestion } from 
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, STATEMENT_SOURCE_ID } from '../../db/membership.js';
 import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema } from '../../types/index.js';
-import type { seriesAnswerBodySchema, seriesTakeBackBodySchema } from '../../types/partSchemas.js';
+import type { certificationBodySchema, seriesAnswerBodySchema, seriesTakeBackBodySchema } from '../../types/partSchemas.js';
 import { addSelectedPlaces } from './seriesAdditions.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -145,7 +146,7 @@ export async function answerSeriesQuestionRoute(
   if (members.includes(placeId)) throw badRequest('A place cannot be a part of itself');
   const regions = await scopeOver(caller, [placeId, ...members]);
   const answered = settle(body.answer === 'series'
-    ? await answerGroupUnderLock(placeId, caller, members, regions, body.additions)
+    ? await answerGroupUnderLock(placeId, caller, members, regions, body.additions, body.certify)
     : await answerOnePlaceUnderLock(placeId, caller.id, regions.get(placeId) ?? null));
   // A group gives its pin up, and is placed by its parts: as every shape a curator pins.
   if (answered.answer !== 'series') return answered;
@@ -154,7 +155,8 @@ export async function answerSeriesQuestionRoute(
 
 /** *A group of places*, with its parts ticked, under the locks; `regions` names the region each place's history records. */
 async function answerGroupUnderLock(
-  placeId: number, caller: Pick<Express.User, 'id' | 'role'>, members: readonly number[], regions: Regions, additions: SeriesAnswer['additions'],
+  placeId: number, caller: Pick<Express.User, 'id' | 'role'>, members: readonly number[], regions: Regions,
+  additions: SeriesAnswer['additions'], certify?: boolean,
 ): Promise<Outcome<SeriesQuestionAnswered>> {
   return underLocks(placeId, members, async (client, locks) => {
     const question = await openQuestion(client, placeId);
@@ -164,7 +166,11 @@ async function answerGroupUnderLock(
     const offered = [...question.offered_ids, ...created];
     const refusal = await makeGroup(client, { placeId, offered }, locks, selected, caller, regions);
     if (refusal) return { refusal };
-    return recordAnswer(client, locks.get(placeId)!, question.id, caller.id, selected, regions.get(placeId) ?? null, created);
+    const whole = locks.get(placeId)!;
+    const region = regions.get(placeId) ?? null;
+    const result = await recordAnswer(client, whole, question.id, caller.id, selected, region, created);
+    if (certify) await writeGroupCertification(client, whole, selected, true, caller.id, region);
+    return result;
   });
 }
 
@@ -392,4 +398,14 @@ async function withdrawMembers(
     ]);
   }
   return withdrawn;
+}
+
+/** Certification edits the group only. Its members and their visits are untouched. */
+export async function setGroupCertification({ params: { id }, caller, body }: {
+  params: { id: number }; caller: Express.User; body: z.output<typeof certificationBodySchema>;
+}) {
+  const regions = await scopeOver(caller, [id]);
+  return settle(await underLocks(id, [], async (client, locks) => ({
+    result: await writeGroupCertification(client, locks.get(id)!, body.members, body.certified, caller.id, regions.get(id) ?? null),
+  })));
 }

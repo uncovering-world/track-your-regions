@@ -4,7 +4,9 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
 import { getSeriesCandidates } from './seriesAdditions.js';
-import { answerSeriesQuestionRoute } from './seriesAnswers.js';
+import { visitStatesSql, leafCountSql } from '../../db/visits.js';
+import { listPlaceParts } from './partRecordRead.js';
+import { answerSeriesQuestionRoute, setGroupCertification } from './seriesAnswers.js';
 
 const whole = 98960;
 const buildings = [
@@ -65,12 +67,92 @@ const save = (version: string, items: string[]) => answerSeriesQuestionRoute({
 });
 
 describe('publishing missing places in a series', () => {
+  it.each(['heritage', 'member pin', 'whole shape'])('retires the entire total after a change to %s', async mode => {
+    const { version } = await getSeriesCandidates({ params, caller });
+    await answerSeriesQuestionRoute({
+      params, caller, body: { answer: 'series', members, additions: { version, items: missing }, certify: true },
+    });
+    const total = async () => (await pool.query(`SELECT ${leafCountSql('$1')} AS n`, [whole])).rows[0].n;
+    expect(await total()).toBe(7);
+    if (mode === 'heritage') {
+      await pool.query(`INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+        VALUES ($1, 1, 1, $1::int::text, 'verified', NOW())`, [whole]);
+    } else {
+      await pool.query(`UPDATE experiences SET shape = $2, shape_pinned_by = $3, shape_pinned_at = NOW()
+        WHERE id = $1`, mode === 'whole shape' ? [whole, 'area', caller.id] : [members[0], 'none', caller.id]);
+    }
+    expect(await total()).toBeNull();
+    expect((await pool.query('SELECT 1 FROM group_certifications WHERE whole_id=$1', [whole])).rowCount).toBe(0);
+    if (mode === 'member pin') {
+      await pool.query("UPDATE experiences SET shape = 'point', location = ST_Point(37.64953, 55.76939, 4326) WHERE id = $1", [members[0]]);
+      expect(await total()).toBeNull();
+    }
+  });
+
+  it('counts certified buildings once and withdraws a total without removing visits or parts', async () => {
+    const { version } = await getSeriesCandidates({ params, caller });
+    const saved = await answerSeriesQuestionRoute({
+      params, caller, body: { answer: 'series', members, additions: { version, items: missing }, certify: true },
+    });
+    const ids = saved.members;
+    const change = (certified: boolean, selected = ids) =>
+      setGroupCertification({ params, caller, body: { members: selected, certified } });
+    const counts = async () => (await pool.query(
+      `SELECT ticked, leaves, leaves_visited FROM ${visitStatesSql('$1')} states WHERE place_id = $2`, [caller.id, whole],
+    )).rows[0];
+    const total = async () => (await pool.query(`SELECT ${leafCountSql('$1')} AS n`, [whole])).rows[0].n;
+    expect(await total()).toBe(7);
+    expect((await listPlaceParts({ params, caller })).certification).toEqual({ certified: true, proposed: 7, omitted: [] });
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2), ($1, $3)', [caller.id, ids[0], ids[6]]);
+    expect(await counts()).toMatchObject({ ticked: false, leaves: 7, leaves_visited: 2 });
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [caller.id, ids[0]]);
+    expect(await counts()).toMatchObject({ leaves_visited: 2 });
+    await change(false);
+    expect(await total()).toBeNull();
+    expect(await counts()).toMatchObject({ ticked: false, leaves: 0 });
+    await expect(change(true, ids.slice(1))).rejects.toMatchObject({ statusCode: 409 });
+    await change(true, [...ids].reverse());
+    expect(await counts()).toMatchObject({ leaves: 7, leaves_visited: 2 });
+    const history = await pool.query(`SELECT details->'groupCertification'->'certified' AS certified
+      FROM experience_curation_log WHERE experience_id=$1 AND details ? 'groupCertification' ORDER BY id`, [whole]);
+    expect(history.rows.map(row => row.certified)).toEqual([true, false, true]);
+    await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND whole_id IS NOT NULL", [ids[6]]);
+    expect(await total()).toBeNull();
+  });
+
+  it('keeps a direct visit separate and requires fresh confirmation after a hidden member returns', async () => {
+    const { version } = await getSeriesCandidates({ params, caller });
+    const saved = await save(version, missing);
+    const total = async () => (await pool.query(`SELECT ${leafCountSql('$1')} AS n`, [whole])).rows[0].n;
+    expect(await total()).toBeNull();
+    const body = { members: saved.members, certified: true };
+    await expect(setGroupCertification({ params, body, caller: { ...caller, role: 'curator' } }))
+      .rejects.toMatchObject({ statusCode: 403 });
+    await setGroupCertification({ params, caller, body });
+    await pool.query('INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)', [caller.id, whole]);
+    const direct = await pool.query(
+      `SELECT ticked, leaves, leaves_visited FROM ${visitStatesSql('$1')} states WHERE place_id = $2`, [caller.id, whole]);
+    expect(direct.rows[0]).toMatchObject({ ticked: true, leaves: 7, leaves_visited: 0 });
+    const arrival = saved.members.find(id => !members.includes(id));
+    await pool.query(`INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
+      VALUES ($1, 10, 13, $2, 'pending')`, [arrival, missing[0]]);
+    expect(await total()).toBeNull();
+    await pool.query(`UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+      WHERE experience_id = $1 AND kind_id = 10`, [arrival]);
+    expect(await total()).toBeNull();
+    await setGroupCertification({ params, caller, body });
+    expect(await total()).toBe(7);
+  });
+
   it.each([2, 3])('links four and publishes exactly %i new buildings without independent memberships', async n => {
     const { version, candidates } = await getSeriesCandidates({ params, caller });
     expect(candidates.filter(c => !c.reason)).toHaveLength(7);
     expect(candidates.filter(c => c.memberId === null).map(c => c.item)).toEqual(missing);
     const saved = await save(version, missing.slice(0, n));
     expect(saved.members).toHaveLength(4 + n);
+    expect((await listPlaceParts({ params, caller })).certification).toEqual({
+      certified: false, proposed: 7, omitted: buildings.slice(4 + n).map(row => row[0]),
+    });
     const read = await pool.query(`SELECT pi.value, r.kind_id, r.whole_id, r.curation_state FROM place_identifiers pi
       JOIN source_records r ON r.experience_id = pi.experience_id
       WHERE pi.value = ANY($1) AND pi.identifies ORDER BY pi.value`, [missing]);

@@ -648,15 +648,14 @@ CREATE TRIGGER trg_place_identifiers_place_change
 -- listed whole as its component or by a cast group as a cast (a copy). Its
 -- shape settles after its parts change (trg_place_shape_part_*), which is after their leaves were
 -- written (trg_place_leaves_part_*, 01-schema.sql), so the count is rewritten here once the shape
--- has moved (refresh_whole_leaves()). Only for such a part: no other place's shape moves a count,
--- so a run writing a thousand coordinates pays the WHEN and no call. Beside the standing's trigger
--- (trg_place_leaves_standing, 05-time.sql), here since the shape column is this file's. No column
--- list, as for the identifier registry's above.
+-- has moved (refresh_whole_leaves()). A certified group also loses its total when its shape
+-- stops being none, or when a direct member loses its pin or is merged (ADR-0269). Check the
+-- relations before refreshing so moving an ordinary pin does no work here.
 CREATE OR REPLACE FUNCTION whole_leaves_follow_shape() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM experience_parts up WHERE up.part_id = NEW.id AND up.reason IN ('component', 'copy'))
-     AND EXISTS (SELECT 1 FROM experience_parts down WHERE down.whole_id = NEW.id AND down.reason = 'component') THEN
+  IF EXISTS (SELECT 1 FROM experience_parts up WHERE up.part_id = NEW.id)
+     OR EXISTS (SELECT 1 FROM experience_parts down WHERE down.whole_id = NEW.id) THEN
     PERFORM refresh_whole_leaves(ARRAY[NEW.id]);
   END IF;
   RETURN NULL;
@@ -666,7 +665,9 @@ $$;
 DROP TRIGGER IF EXISTS trg_place_leaves_shape ON experiences;
 CREATE TRIGGER trg_place_leaves_shape
     AFTER UPDATE ON experiences
-    FOR EACH ROW WHEN ((OLD.shape = 'none') IS DISTINCT FROM (NEW.shape = 'none'))
+    FOR EACH ROW WHEN ((OLD.shape = 'none') IS DISTINCT FROM (NEW.shape = 'none')
+                    OR (OLD.pin IS NULL) IS DISTINCT FROM (NEW.pin IS NULL)
+                    OR (OLD.merged_into_id IS NULL) IS DISTINCT FROM (NEW.merged_into_id IS NULL))
     EXECUTE FUNCTION whole_leaves_follow_shape();
 
 -- Class (b): a place's shape follows its kind records (ADR-0218 decision 3): a square's record makes
