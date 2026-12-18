@@ -28,7 +28,16 @@ import { userAgent } from '../../config/userAgent.js';
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 
 const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
-const MODEL = 'jev-latest';
+/**
+ * The model every call asks, by its version (#3142). An alias such as
+ * `jev-latest` moves when TypeSafe promotes a release, and its answers and
+ * confidences move with it, while the catalogue accepts a component
+ * candidate on a confidence measured on named versions (`MEASURED_MODELS`
+ * in `sureReadings.ts`). jev-1.16.0 is TypeSafe's first long-term model,
+ * served to at least 2028-12-16 with a year's notice before it retires. The
+ * pin moves only after the new version's answers are compared with these.
+ */
+const MODEL = 'jev-1.16.0';
 const TIMEOUT_MS = 15_000;
 /** The pause before the one retry a 429 or a 529 gets, where the service names none. */
 const BACKOFF_MS = 2_000;
@@ -42,7 +51,7 @@ const BACKED_OFF = new Set([429, 529]);
 /**
  * What one call is filled to, in tokens by `estimatedTokens`: Jev reads 64k
  * per request, the state and every question together (docs.typesafe.ai,
- * models, `jev-latest`), and refuses a longer one with a 400. The margin
+ * models), and refuses a longer one with a 400. The margin
  * covers the estimate's error and what Jev adds of its own to every call:
  * on the development catalogue on 2026-11-09 a call of one hint cost about
  * 600 tokens and each further hint about 310.
