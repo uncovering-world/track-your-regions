@@ -20,7 +20,12 @@
  * every open candidate: of the 103 candidates this rule takes, 102 were the
  * component and one was the whole the component stands in (the Weissenhof
  * Estate for Le Corbusier's houses in it); below 0.9, eight of 126 were
- * another object, a part or a whole. The acceptance goes through the
+ * another object, a part or a whole. Measured again on jev-1.16.0 on
+ * 2026-12-18 (#3142), every stored reading asked anew: 169 readings cross the
+ * line, 76 of them new; of those, 74 were the component, one the complex the
+ * component stands in (Herrenchiemsee for its New Palace) and one a district
+ * that is the historic centre (Graz's Innere Stadt). 1.16 leaves the
+ * Weissenhof Estate under the line. The acceptance goes through the
  * curator's writer, as the exact rule's does (`acceptBySite`), and is taken
  * back the same way.
  */
@@ -40,10 +45,11 @@ import { openProposalSql } from './reviewQueuePredicates.js';
 export const SURE_READING = 0.9;
 
 /**
- * The model the line was measured on (ADR-0264). A reading another model gave
- * stays a hint until the line is measured again on that model's answers.
+ * The models the line was measured on (ADR-0264): jev-1.14.0 on #1408, and
+ * jev-1.16.0, the model the client now asks, on #3142. A reading another model
+ * gave stays a hint until the line is measured again on that model's answers.
  */
-export const MEASURED_MODEL = 'jev-1.14.0';
+export const MEASURED_MODELS: readonly string[] = ['jev-1.14.0', 'jev-1.16.0'];
 
 /** The component-items question version the line was measured on (`COMPONENT_ITEM_QUESTION_VERSION`). */
 export const MEASURED_QUESTION = 5;
@@ -63,7 +69,7 @@ async function sureCandidates(siteId?: number, db: Queryable = pool): Promise<Ma
         WHERE ${openProposalSql('p', 'rec', 'pl')})
      SELECT c.site_id, c.record_id, c.wikidata_item FROM open c
       WHERE c.reading->>'judgement' = 'same' AND (c.reading->>'confidence')::float >= $2
-        AND c.reading->>'model' = $3
+        AND c.reading->>'model' = ANY($3::text[])
         AND c.unwarned AND c.taken_back_at IS NULL AND NOT c.register_disagrees
         AND ($1::int IS NULL OR c.site_id = $1 OR c.whole_id = $1)
         AND NOT EXISTS (SELECT 1 FROM open other
@@ -73,7 +79,7 @@ async function sureCandidates(siteId?: number, db: Queryable = pool): Promise<Ma
                          WHERE other.wikidata_item = c.wikidata_item AND other.record_id <> c.record_id
                            AND other.whole_id = c.whole_id)
       ORDER BY c.site_id, c.id`,
-    [siteId ?? null, SURE_READING, MEASURED_MODEL],
+    [siteId ?? null, SURE_READING, MEASURED_MODELS],
   );
   const bySite = new Map<number, CandidateKey[]>();
   for (const row of result.rows) {

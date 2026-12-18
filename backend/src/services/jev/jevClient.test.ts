@@ -62,7 +62,7 @@ describe('the Jev client', () => {
     expect(headers.Authorization).toBe('Bearer test-key');
     expect(headers['User-Agent']).toBe(userAgent());
     expect(JSON.parse(init.body as string)).toMatchObject({
-      model: 'jev-latest', state: QUESTION.state,
+      model: 'jev-1.16.0', state: QUESTION.state,
       questions: { pick: { type: 'choice', instructions: QUESTION.instructions, criteria: QUESTION.criteria } },
     });
   });

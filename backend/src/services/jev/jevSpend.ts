@@ -2,7 +2,9 @@
  * What Jev's calls cost (#2955), for the AI spending limit and Jev's own card.
  *
  * Jev is priced per input token, output free: `JEV_USD_PER_MILLION_INPUT_TOKENS`,
- * as published on 2026-10-08 for `jev-1.13.0`, which `jev-latest` names.
+ * the price TypeSafe gives `jev-1.16.0`, the model the client asks (`MODEL` in
+ * `jevClient.ts`), the same as 1.13's and 1.14's (docs.typesafe.ai/models,
+ * read 2026-12-17). 1.16's half price until 2026-12-31 is not counted.
  *
  * Each answer keeps what it cost on its own row, in one table per question
  * (`JEV_ASKED_TABLES`), with the time it was asked: a call of several

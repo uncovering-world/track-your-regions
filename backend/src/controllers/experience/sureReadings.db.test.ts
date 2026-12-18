@@ -8,7 +8,7 @@ import { pool } from '../../db/index.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { askedSql } from './componentItemSuggestions.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
-import { acceptSureReadings, MEASURED_MODEL, SURE_READING } from './sureReadings.js';
+import { acceptSureReadings, MEASURED_MODELS, SURE_READING } from './sureReadings.js';
 
 /**
  * The catalogue accepts a component candidate Jev is sure of (#1408,
@@ -55,7 +55,7 @@ async function proposal(recordId: number, item: string, label: string): Promise<
 }
 
 /** Jev's reading of the candidate `id`, stored for the candidate as it stands. */
-async function reading(id: number, judgement: string, confidence: number, model = MEASURED_MODEL): Promise<void> {
+async function reading(id: number, judgement: string, confidence: number, model = 'jev-1.16.0'): Promise<void> {
   await pool.query(
     `INSERT INTO experience_component_item_suggestions
             (record_id, wikidata_item, asked, judgement, confidence, probabilities, model)
@@ -173,6 +173,15 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
 
     expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
     expect(await itemOf(rashti)).toBeNull();
+  });
+
+  it('takes a reading of each model the line was measured on (#3142)', async () => {
+    expect(MEASURED_MODELS).toEqual(['jev-1.14.0', 'jev-1.16.0']);
+    const rashti = await line('9864-049', 'Rashti', 54.01);
+    await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95, 'jev-1.14.0');
+
+    expect(await accept()).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await itemOf(rashti)).toBe(RASHTI);
   });
 
   it('leaves a reading another model gave to a curator, however sure (ADR-0264)', async () => {
