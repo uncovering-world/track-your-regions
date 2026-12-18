@@ -15,7 +15,11 @@
  *    accepted (ADR-0141). A run that created no itemless component skips the
  *    search, which is the ordinary run: the list changes yearly, and a full
  *    search costs eight minutes and three hundred requests to Wikidata, so
- *    that stays the card's own action for after a rule changes.
+ *    that stays the card's own action for after a rule changes, or a new
+ *    Wikidata copy's (`newCopySearch.ts`). Unless an admin turned it off in
+ *    AI Settings (`jevComponentRunsOn`, #3138), Jev then reads the searched
+ *    components' open candidates and the ones it is sure of are recorded
+ *    (ADR-0264), as the card's pass does.
  * 3. The places whose pairing inputs the run changed — created, renamed,
  *    moved, admitted, refused — are paired again with near places of similar
  *    names (#1950, `drainPairing`), with every other place marked since.
@@ -55,7 +59,8 @@ import { pool } from '../../db/index.js';
 import { Operation } from '../../services/operationProgress.js';
 import { FINDER_STEPS } from '../../services/sync/componentItemFinder.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
-import { runComponentItemSearch, type AcceptExact } from '../../services/sync/componentItemJob.js';
+import { runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
+import { jevComponentRunsOn } from '../../services/ai/aiSettingsService.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
 import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
@@ -97,13 +102,20 @@ async function newItemlessComponents(logId: number): Promise<number[]> {
   return result.rows.map(row => row.id);
 }
 
+/** Jev's reading of the searched components' open candidates and the catalogue's answer to the sure ones (#3138), the controller's. */
+export interface JevSteps {
+  read: ReadOpen;
+  acceptRead: AcceptExact;
+}
+
 /**
  * The World Heritage step: the finder on the component records this run
- * created without an item, or nothing where it created none. Answers the
- * closing clause, or null where there is nothing to say.
+ * created without an item, or nothing where it created none, then Jev's
+ * readings where AI Settings leaves them on. Answers the closing clause, or
+ * null where there is nothing to say.
  */
 async function searchNewComponents(
-  shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact,
+  shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact, jev?: JevSteps,
 ): Promise<string | null> {
   const records = await newItemlessComponents(logId);
   if (records.length === 0) {
@@ -120,7 +132,8 @@ async function searchNewComponents(
     return `${components} left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items`;
   }
   shown.statusMessage = `Looking for the items of ${records.length} components this run left without one...`;
-  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept);
+  const asksJev = jev && await jevComponentRunsOn() ? jev : undefined;
+  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept, asksJev?.read, asksJev?.acceptRead);
   if (found === null) {
     operation.note('Cancelled during the search');
     return null;
@@ -206,7 +219,7 @@ async function guarded(name: string, logId: SyncProgress['logId'], step: () => P
  * they end. `accept` is the catalogue's own answer to the exact candidates
  * (ADR-0141), the controller's, since it is a curator-side write.
  */
-export async function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact): Promise<void> {
+export async function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact, jev?: JevSteps): Promise<void> {
   // Every entry read before the first step: a step has no time limit, and
   // meanwhile the writers' release timers run out and, every entry being
   // closed, a new start may replace one.
@@ -255,7 +268,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     }
     await run('the joining of places claiming one item', async () => { await joinPlacesClaimingOneItem(); return null; });
     if (searches) {
-      await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept));
+      await run('the search for the new components\' items', () => searchNewComponents(shown, operation, shown.logId!, accept, jev));
     }
     await run('the pairing of near places', () => pairNearPlaces(shown, operation, before + 1));
     await run('the display of crowded cities', () => recountCrowding(shown, operation, before + 2));

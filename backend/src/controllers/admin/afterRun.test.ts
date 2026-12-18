@@ -31,6 +31,8 @@ vi.mock('../../services/sync/seriesCandidates.js', async (importOriginal) => ({
 vi.mock('../experience/seriesListAnswers.js', () => ({
   answerSeriesFromTheList: vi.fn(async () => 1),
 }));
+const jevSwitch = vi.hoisted(() => ({ on: vi.fn(async () => true) }));
+vi.mock('../../services/ai/aiSettingsService.js', () => ({ jevComponentRunsOn: jevSwitch.on }));
 vi.mock('../experience/equalItemMerges.js', () => ({
   joinPlacesClaimingOneItem: vi.fn(async () => ({ merged: [], refused: [] })),
 }));
@@ -47,6 +49,10 @@ import { afterRun } from './afterRun.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const accept = vi.fn(async () => ({ accepted: 0, sites: 0, leftForNextPass: 0 }));
+const jev = {
+  read: vi.fn(async () => ({ read: 0, sites: 0, left: 0, kept: 0 })),
+  acceptRead: vi.fn(async () => ({ accepted: 0, sites: 0, leftForNextPass: 0 })),
+};
 
 function ended(logId: number, status: SyncProgress['status'] = 'complete', dryRun = false): SyncProgress {
   return {
@@ -155,13 +161,24 @@ describe('the steps after a run', () => {
     runningSyncs.set(1, run);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }, { id: 5002 }] });
 
-    await afterRun(1, [1], accept);
+    await afterRun(1, [1], accept, jev);
 
-    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept, jev.read, jev.acceptRead);
     expect(run.statusMessage).toBe('Sync completed: 201; 2 of 3 components without an item have a candidate; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
     // World Heritage is no place kind of Wikidata's: its sites are wholes by their list.
     expect(askSeriesQuestions).not.toHaveBeenCalled();
     expect(answerSeriesFromTheList).not.toHaveBeenCalled();
+  });
+
+  it('asks Jev nothing after the run where AI Settings turned it off, and still accepts the exact candidates (#3138)', async () => {
+    const run = ended(203);
+    runningSyncs.set(1, run);
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5001 }] });
+    jevSwitch.on.mockResolvedValueOnce(false);
+
+    await afterRun(1, [1], accept, jev);
+
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001] }, accept, undefined, undefined);
   });
 
   it('skips the search when the run left no new component without an item', async () => {

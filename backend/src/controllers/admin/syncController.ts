@@ -216,7 +216,7 @@ export async function startSync(
     // entry: nothing else starts before this callback runs, and a pass holds
     // every one of its sources' entries until its last run ends
     // (`runSyncPass`).
-    .then(() => afterRun(sourceId, pass, acceptExactCandidates));
+    .then(() => afterRun(sourceId, pass, acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings }));
 
   return {
     started: true,

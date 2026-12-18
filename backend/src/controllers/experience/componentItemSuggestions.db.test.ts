@@ -172,17 +172,24 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
 
   it("asks in the pass about the open candidates no reading answers, and the card then asks nothing (#1408)", async () => {
     const running = { isCancelled: () => false };
-    expect(await readOpenCandidates(SITE, { isCancelled: () => true })).toEqual({ read: 0, sites: 0, left: 3 });
+    expect(await readOpenCandidates(SITE, { isCancelled: () => true })).toEqual({ read: 0, sites: 0, left: 3, kept: 0 });
     expect(mockedAsk).not.toHaveBeenCalled();
 
-    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 3, sites: 1, left: 0 });
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 3, sites: 1, left: 0, kept: 0 });
     expect(mockedAsk).toHaveBeenCalledTimes(1);
     expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([FORT(), TOWER(), BUCIUMI()]);
 
-    // Read already: neither a second pass nor the card asks again.
-    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 0 });
+    // Read already: neither a second pass nor the card asks again, and the pass says the answers were kept (#3138).
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 0, kept: 3 });
     expect((await ask()).suggestions).toHaveLength(3);
     expect(mockedAsk).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks a run's step only about the component records it names (#3138)", async () => {
+    const read = await readOpenCandidates(undefined, { isCancelled: () => false }, [records.buciumi]);
+
+    expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([BUCIUMI()]);
+    expect(read).toEqual({ read: 1, sites: 1, left: 0, kept: 0 });
   });
 
   it('asks a search of one site only about its own records of a component that holds a kind of its own', async () => {
@@ -208,13 +215,13 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
 
     const asked = (await pool.query<{ record_id: number }>('SELECT DISTINCT record_id FROM experience_component_item_suggestions WHERE record_id = ANY($1::int[])', [[records.bologa, records.buciumi, elsewhere]])).rows.map(row => row.record_id);
     expect(asked.sort()).toEqual([records.bologa, records.buciumi].sort());
-    expect(read).toEqual({ read: 3, sites: 2, left: 0 });
+    expect(read).toEqual({ read: 3, sites: 2, left: 0, kept: 0 });
   });
 
   it('counts nothing read when the call fails, and stops at the AI spending limit (#1408)', async () => {
     const running = { isCancelled: () => false };
     mockedAsk.mockRejectedValueOnce(new Error('Jev did not answer'));
-    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 3 });
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 3, kept: 0 });
     expect(await stored()).toEqual([]);
   });
 
