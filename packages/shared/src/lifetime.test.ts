@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf, periodsFault, positionOrder, positionsFault, samePlaceDate, standsBy,
+  bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf,
+  periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy,
   type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
@@ -312,6 +313,63 @@ describe('a period of a place (#2578, ADR-0217)', () => {
       expect(positionsFault([ended(date(1998), null)], ARCH_STOOD, TODAY)).toBe('a past position ends on a known date');
       expect(positionsFault([ended(date(1998), date(2027))], ARCH_STOOD, TODAY)).toBe('its end is not a date');
       expect(positionsFault([ended(date(1998), date(2026, { month: 12, day: 1 }))], ARCH_STOOD, TODAY)).toBe('it lies in the future');
+    });
+  });
+
+  describe('a ruin (#3135, ADR-0267)', () => {
+    // The Church of Our Lady in Dresden: built 1726, held gone 1945 to 2005, in ruins all that time.
+    const DRESDEN = [ended(date(1726), date(1945, { month: 2, day: 15 })), open(date(2005))];
+    const DRESDEN_RUIN = ended(date(1945, { month: 2, day: 15 }), date(2005));
+    // The Kaiser-Wilhelm-Gedächtniskirche: built 1891, in ruins since 22 November 1943.
+    const KWG = [open(date(1891))];
+    const KWG_RUIN = open(date(1943, { month: 11, day: 22 }));
+
+    it('lies within an open standing, dated or not, and with no standing at all', () => {
+      expect(ruinsFault([KWG_RUIN], KWG, TODAY)).toBeNull();
+      expect(ruinsFault([open(null)], KWG, TODAY)).toBeNull();
+      expect(ruinsFault([KWG_RUIN], [], TODAY)).toBeNull();
+    });
+
+    it('refuses a ruin before the place was built, and one still open on a place that has gone', () => {
+      expect(ruinsFault([open(date(1800))], KWG, TODAY)).toBe('it lies outside the time the place stood');
+      // Urakami Cathedral: its ruins were cleared in 1958, so a ruin still open on a place gone in 1958 is refused.
+      const URAKAMI = [ended(date(1877), date(1958))];
+      expect(ruinsFault([open(date(1945))], URAKAMI, TODAY)).toBe('it lies outside the time the place stood');
+      expect(ruinsFault([ended(date(1945), date(1958))], URAKAMI, TODAY)).toBeNull();
+    });
+
+    it('refuses ruins that overlap, are out of order or lie ahead, as standing periods are', () => {
+      expect(ruinsFault([ended(date(1940), date(1960)), ended(date(1950), date(1970))], KWG, TODAY)).toBe('two periods overlap');
+      expect(ruinsFault([open(date(1940)), open(date(1950))], KWG, TODAY)).toBe('a period that has not ended is followed by another');
+      expect(ruinsFault([ended(date(1950), date(1960)), ended(date(1940), date(1945))], KWG, TODAY)).toBe('the periods are not in time order');
+      expect(ruinsFault([open(date(2026, { month: 12, day: 1 }))], KWG, TODAY)).toBe('it lies in the future');
+      expect(periodsFault('ruined', [ended(date(1940), date(1960)), ended(date(1950), date(1970))], TODAY)).toBe('two periods overlap');
+    });
+
+    it('closes the gap a dated ruin spans, keeping the first start and the last end', () => {
+      expect(ruinsFault([DRESDEN_RUIN], DRESDEN, TODAY)).toBe('it lies outside the time the place stood');
+      const bridged = bridgedStanding(DRESDEN, [DRESDEN_RUIN]);
+      expect(bridged).toEqual([open(date(1726))]);
+      expect(ruinsFault([DRESDEN_RUIN], bridged, TODAY)).toBeNull();
+    });
+
+    it('keeps the later end at a seam where the first end is the less precise date', () => {
+      // Held as standing until 1945, and again from March until June 1945: it stood all of 1945.
+      const SEAM = [ended(date(1700), date(1945)), ended(date(1945, { month: 3, day: 1 }), date(1945, { month: 6, day: 1 }))];
+      const ruin = ended(date(1945), date(1945, { month: 3, day: 1 }));
+      expect(bridgedStanding(SEAM, [ruin])).toEqual([ended(date(1700), date(1945))]);
+      expect(bridgedStanding(DRESDEN, [DRESDEN_RUIN])).toEqual([open(date(1726))]);
+    });
+
+    it('leaves a gap a ruin spans only in part, or that a ruin with no start would span', () => {
+      expect(bridgedStanding(DRESDEN, [ended(date(1945), date(1990))])).toEqual(DRESDEN);
+      expect(bridgedStanding(CATHEDRAL, [open(null)])).toEqual(CATHEDRAL);
+      expect(bridgedStanding(CATHEDRAL, [])).toEqual(CATHEDRAL);
+    });
+
+    it('holds the ruin with no start first, then by the day each may have begun', () => {
+      const held = [ended(date(1945), date(1950)), open(date(1960)), ended(null, date(1900))].sort(ruinOrder);
+      expect(held.map((ruin) => ruin.from?.year ?? null)).toEqual([null, 1945, 1960]);
     });
   });
 });
