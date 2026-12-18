@@ -1,9 +1,9 @@
 # ADR-0201: A dedication two language models read alike from a place's lead is written without a curator's yes
 
 **Date:** 2026-11-12
-**Status:** Accepted — decisions 1 and 4 narrowed by [ADR-0208](0208-a-monuments-dedication-is-also-read-from-its-lead-in-its-countrys-language.md); decision 1 narrowed by [ADR-0245](0245-a-monuments-line-says-what-it-commemorates-today.md)
+**Status:** Accepted — decisions 1 and 4 narrowed by [ADR-0208](0208-a-monuments-dedication-is-also-read-from-its-lead-in-its-countrys-language.md); decision 1 narrowed by [ADR-0245](0245-a-monuments-line-says-what-it-commemorates-today.md); decision 2's default model governed by [ADR-0265](0265-a-features-model-is-a-setting-whose-default-moves-by-measurement-before-its-provider-retires-it.md)
 **Issue:** [#2472](https://github.com/uncovering-world/track-your-regions/issues/2472), research [#2435](https://github.com/uncovering-world/track-your-regions/issues/2435)
-**Built by:** #2472, #2491, #2507, #2692, #2707
+**Built by:** #2472, #2491, #2507, #2692, #2707, #3086
 
 ---
 
