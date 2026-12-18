@@ -7218,7 +7218,8 @@
                 "series_question_answered",
                 "series_question_taken_back",
                 "border_answered",
-                "past_position_changed"
+                "past_position_changed",
+                "ruin_changed"
               ]
             }
           },
@@ -7400,7 +7401,8 @@
                 "series_question_answered",
                 "series_question_taken_back",
                 "border_answered",
-                "past_position_changed"
+                "past_position_changed",
+                "ruin_changed"
               ]
             }
           },
@@ -27330,7 +27332,8 @@
               "series_question_answered",
               "series_question_taken_back",
               "border_answered",
-              "past_position_changed"
+              "past_position_changed",
+              "ruin_changed"
             ]
           },
           "region_id": {
@@ -27463,6 +27466,7 @@
                   "never-seasonal",
                   "same-spot",
                   "never-there",
+                  "never-ruined",
                   "other"
                 ]
               },
@@ -27670,7 +27674,8 @@
               "series_question_answered",
               "series_question_taken_back",
               "border_answered",
-              "past_position_changed"
+              "past_position_changed",
+              "ruin_changed"
             ]
           },
           "created_at": {
@@ -42720,6 +42725,7 @@
                   "never-seasonal",
                   "same-spot",
                   "never-there",
+                  "never-ruined",
                   "other"
                 ]
               },
@@ -49866,6 +49872,7 @@
                   "never-seasonal",
                   "same-spot",
                   "never-there",
+                  "never-ruined",
                   "other"
                 ]
               },
