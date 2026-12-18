@@ -1,8 +1,8 @@
 # ADR-0259: A part statement toward a place with parts is read at any distance, and answered within 10 km
 
 **Date:** 2026-12-16
-**Status:** Accepted — decision 4 narrowed by [ADR-0263](0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md): only two components of one site are kept apart, and a section of a site by a statement holds the site's components
-**Built by:** #3073, #3120, #3157
+**Status:** Accepted — decision 4 narrowed by [ADR-0263](0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md): only two components of one site are kept apart, and a section of a site by a statement holds the site's components; decision 5 narrowed by [ADR-0269](0269-a-curator-certifies-a-groups-complete-list.md) for explicitly certified groups
+**Built by:** #3073, #3120, #3157, #3158
 **Narrows:** [ADR-0150](0150-wikidatas-part-of-answers-a-near-pair.md) decision 1 (which pairs a
 statement answers); [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md)
 decision 14 (a Wikidata part statement proposes the question: built, and the pass's answer bounded)
