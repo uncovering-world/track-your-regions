@@ -6,12 +6,17 @@
  */
 
 import {
+  postExperiencesByIdPartsCertification, type CertificationBody,
   getExperiencesByIdPartCandidates, getExperiencesByIdParts, postExperiencesByIdParts, postExperiencesByIdPartsReplace,
   postExperiencesByIdPartsTakeOut,
 } from './client.generated';
 import type {
   PartCandidates, PartLineMoved, PartWordAnswered, PartWordBody, PlaceParts, ReplacePartBody, TakeOutPartBody,
 } from './client.generated';
+
+export function setGroupCertification(id: number, body: CertificationBody) {
+  return postExperiencesByIdPartsCertification(id, body);
+}
 
 export type { PartCandidates, PartLineMoved, PartWordAnswered, PlaceParts };
 /** One row of either section: a part of the place, or a whole it is a part of. */

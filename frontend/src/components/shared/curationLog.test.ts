@@ -811,3 +811,11 @@ describe('an answer to a run\'s visit question (#1770, #3085)', () => {
     expect(formatLogDetails(entry('visit_question_answered', { answer: 'maybe' }))).toBeNull();
   });
 });
+
+it('identifies the exact set on both confirmation and withdrawal', () => {
+  const line = (certified: boolean) => formatLogDetails(entry('edited', {
+    groupCertification: { certified, members: [22188, 22161] },
+  }));
+  expect(line(true)).toBe('Confirmed the complete list · 2 places · #22188, #22161');
+  expect(line(false)).toBe('Removed the group visit total · 2 places · #22188, #22161');
+});

@@ -36,6 +36,7 @@ import { queryKeys } from '../../../api/queryKeys';
 import { refusalLine, useReviewAnswer } from '../../../hooks/useReviewAnswer';
 import { plural } from '../../../utils/plural';
 import { AnswerButton, AnswerRefusal } from '../../shared/AnswerButton';
+import { EditProgress } from './GroupProgress';
 import { PartRow } from './PartRow';
 import { Candidate, PartSearch } from './PartSearch';
 
@@ -244,6 +245,8 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
             title={standing.length > 0 ? `Parts (${standing.length})` : 'Parts'}
             {...partsCaption(standing.length, data.series, data.offered.length)}
           />
+          {data.certification && <EditProgress data={data}
+            key={JSON.stringify([experienceId, data.certification, standing.map(row => row.place.id)])} />}
           <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
             {rowsOf(shownParts, 'parts')}
             {hiddenParts > 0 && (
