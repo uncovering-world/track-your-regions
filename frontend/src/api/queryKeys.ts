@@ -181,6 +181,7 @@ export const queryKeys = {
 
   curation: {
     /** Every page of the queue, under whatever filter: what an answer invalidates. */
+    seriesCandidates: (id: Id, readAt?: string) => ['curation', 'seriesCandidates', id, readAt] as const,
     reviewQueueAll: ['curation', 'reviewQueue'] as const,
     reviewQueue: (...page: readonly unknown[]) => ['curation', 'reviewQueue', ...page] as const,
     /** The names of the places a short list on the queue's map shows (#2501): outside `reviewQueueAll`, since an answer renames nothing. */

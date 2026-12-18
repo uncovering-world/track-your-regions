@@ -14,11 +14,12 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 vi.mock('../../api/curation', async (original) => ({
   ...await original<typeof import('../../api/curation')>(),
   answerSeriesQuestion: vi.fn(),
+  getSeriesCandidates: vi.fn(),
 }));
 
 vi.mock('../../api/parts', () => ({ findPartCandidates: vi.fn() }));
 
-import { answerSeriesQuestion } from '../../api/curation';
+import { getSeriesCandidates, answerSeriesQuestion } from '../../api/curation';
 import { findPartCandidates, type PartCandidate } from '../../api/parts';
 import { SeriesQuestionCard } from './SeriesQuestionCard';
 
@@ -92,6 +93,28 @@ describe('a place that may be a group of places', () => {
     const answers = within(screen.getByRole('group', { name: QUESTION })).getAllByRole('button').map((b) => b.textContent);
     expect(answers).toEqual(['A group of places', 'One place', 'The same place as …', 'Not sure']);
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
+  });
+
+  it('shows missing names, carries selection across pages and sends only the reviewed item keys', async () => {
+    const candidates = Array.from({ length: 888 }, (_, i) => ({
+      item: `Q${1000 + i}`, label: `Tower ${i}`, latitude: 55, longitude: 37, reason: null, memberId: null,
+    }));
+    vi.mocked(getSeriesCandidates).mockResolvedValue({ version: '12345', candidates });
+    mockedAnswer.mockResolvedValue({ experienceId: 53204, answer: 'series', members: [1, 2] });
+    show(item(53204, 'Dura-Europos', { ...CATACOMBS_QUESTION, parts: 888, hasCandidates: true, members: [] }));
+    fireEvent.click(screen.getByRole('button', { name: 'View all 888 parts' }));
+    expect(await screen.findByText('Tower 0')).toBeTruthy();
+    expect(mockedAnswer).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'A group of places' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Tower 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Go to next page' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Tower 12' }));
+    fireEvent.change(screen.getByLabelText('Find a part'), { target: { value: 'Tower 887' } });
+    expect(screen.getByText('Tower 887')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a group of 2' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(53204, {
+      answer: 'series', members: [], additions: { version: '12345', items: ['Q1001', 'Q1012'] },
+    }));
   });
 
   it('makes it a group of the places ticked, all four at first', async () => {
