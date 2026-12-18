@@ -28,8 +28,11 @@ export interface SeriesQuestion {
   experienceId: number;
   foundBy: CheckValue<'experience_series_proposals', 'found_by'>;
   parts: number;
-  /** The parts by name where five or fewer, else null. */
-  namedParts: Array<{ item: string; label: string | null }> | null;
+  /** Evidence for every part. Only the card summary limits names to five. */
+  namedParts: Array<{
+    item: string; label: string | null; latitude: number | null; longitude: number | null;
+    parent: string; redirected: boolean; aliases: string[];
+  }> | null;
   partsSpreadM: number | null;
   nearestPartM: number | null;
   ownSpreadM: number | null;
@@ -90,14 +93,15 @@ export async function writeSeriesQuestions(
  */
 export async function answerSeriesQuestion(
   client: PoolClient, place: LockedExperience, answer: CheckValue<'experience_series_proposals', 'answer'>, curatorId: number,
-  { memberIds = null, mergeId = null }: { memberIds?: readonly number[] | null; mergeId?: number | null } = {},
+  { memberIds = null, mergeId = null, created = [] }: { created?: number[]; memberIds?: readonly number[] | null; mergeId?: number | null } = {},
 ): Promise<Date | null> {
   const answered = await client.query<{ answered_at: Date }>(
     `UPDATE experience_series_proposals
-        SET answer = $2, answered_at = NOW(), answered_by = $3, member_ids = $4::int[], merge_id = $5::int
+        SET answer = $2, answered_at = NOW(), answered_by = $3, member_ids = $4::int[], merge_id = $5::int,
+            offered_ids = offered_ids || $6::int[]
       WHERE experience_id = $1 AND answer IS NULL
       RETURNING answered_at`,
-    [place.id, answer, curatorId, memberIds, mergeId],
+    [place.id, answer, curatorId, memberIds, mergeId, created],
   );
   return answered.rows[0]?.answered_at ?? null;
 }

@@ -45,7 +45,10 @@ export async function querySeriesQuestions(ids: number[], ctx: SeriesQuestionsCo
            'series-questions' AS kind, NULL::jsonb AS proposed,
            jsonb_build_object(
              'item', ${seriesItemSql('e')}, 'askedAt', q.proposed_at, 'readAt', q.read_at, 'parts', q.parts,
-             'partsNamed', COALESCE(q.named_parts, '[]'::jsonb),
+             'partsNamed', CASE WHEN q.parts <= 5 THEN COALESCE((
+               SELECT jsonb_agg(jsonb_build_object('item', a.item, 'label', a.label))
+                 FROM jsonb_to_recordset(q.named_parts) a(item text, label text)), '[]'::jsonb) ELSE '[]'::jsonb END,
+             'hasCandidates', COALESCE(q.named_parts->0 ? 'parent', false),
              'partsSpreadM', q.parts_spread_m, 'nearestPartM', q.nearest_part_m, 'ownSpreadM', q.own_spread_m,
              'groupClass', CASE WHEN q.group_class IS NOT NULL
                                 THEN jsonb_build_object('item', q.group_class, 'label', q.group_class_label) END,

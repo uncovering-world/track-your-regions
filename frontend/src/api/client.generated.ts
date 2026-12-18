@@ -7557,6 +7557,8 @@ export interface SeriesQuestion {
      * @maximum 9007199254740991
      */
   parts: number;
+  /** A full snapshot is available for this question. */
+  hasCandidates?: boolean;
   /** Those parts by name where Wikidata names five or fewer; empty otherwise. */
   partsNamed: SeriesQuestionPartsNamedItem[];
   /**
@@ -11426,6 +11428,25 @@ export interface LiesWithinRefused {
   outerId: number;
 }
 
+export type SeriesCandidatesCandidatesItem = {
+  /** A Wikidata item, "Q741051". */
+  item: string;
+  /** @nullable */
+  label: string | null;
+  /** @nullable */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+  memberId: number | null;
+  /** @nullable */
+  reason: string | null;
+};
+
+export interface SeriesCandidates {
+  version: string;
+  candidates: SeriesCandidatesCandidatesItem[];
+}
+
 export type SeriesAnswerBodyAnswer = typeof SeriesAnswerBodyAnswer[keyof typeof SeriesAnswerBodyAnswer];
 
 
@@ -11435,11 +11456,30 @@ export const SeriesAnswerBodyAnswer = {
   same_place: 'same_place',
 } as const;
 
+/**
+ * Missing Wikidata parts approved for creation from the reviewed snapshot.
+ */
+export type SeriesAnswerBodyAdditions = {
+  /**
+     * @maxLength 24
+     * @pattern ^\d+$
+     */
+  version: string;
+  /**
+     * @minItems 1
+     * @maxItems 1000
+     * @items.pattern ^Q[1-9]\d{0,11}$
+     */
+  items: string[];
+};
+
 export interface SeriesAnswerBody {
   answer: SeriesAnswerBodyAnswer;
+  /** Missing Wikidata parts approved for creation from the reviewed snapshot. */
+  additions?: SeriesAnswerBodyAdditions;
   /**
      * For series only: the catalogue places the card offered that the curator ticked; none makes a group with no part yet.
-     * @maxItems 500
+     * @maxItems 1000
      * @items.maximum 2147483647
      * @items.exclusiveMinimum 0
      */
@@ -20179,6 +20219,31 @@ export const postExperiencesByIdLiesWithinByOuterIdRefuse = async (id: number,
   {
     ...options,
     method: 'POST'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByIdSeriesQuestionCandidatesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/series-question/candidates`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Review all Wikidata parts of a proposed group before adding places
+ */
+export const getExperiencesByIdSeriesQuestionCandidates = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<SeriesCandidates> => {
+
+  return apiFetch<SeriesCandidates>(getGetExperiencesByIdSeriesQuestionCandidatesUrl(id),
+  {
+    ...options,
+    method: 'GET'
 
 
   }

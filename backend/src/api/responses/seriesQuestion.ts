@@ -19,6 +19,7 @@ export const SeriesQuestion = z.strictObject({
   askedAt: z.iso.datetime({ offset: true }).describe('When the check first asked it.'),
   readAt: z.iso.datetime({ offset: true }).describe('When the check last read its item: what the card shows is that read.'),
   parts: z.number().int().describe('How many parts Wikidata names for its item, by P527 on it and P361 on them.'),
+  hasCandidates: z.boolean().optional().describe('A full snapshot is available for this question.'),
   partsNamed: z.array(z.strictObject({ item, label: z.string().nullable() }))
     .describe('Those parts by name where Wikidata names five or fewer; empty otherwise.'),
   partsSpreadM: metres.describe('How far apart the two farthest parts with a coordinate lie; null under two.'),
@@ -34,6 +35,15 @@ export const SeriesQuestion = z.strictObject({
   })).describe('The catalogue places among those parts, nearest first: what a group of places is offered as its parts.'),
 }).describe('A place the series check asks about: one place, or a group of places? (#2126).');
 export type SeriesQuestion = z.infer<typeof SeriesQuestion>;
+
+export const SeriesCandidates = z.strictObject({
+  version: z.string(),
+  candidates: z.array(z.strictObject({
+    item, label: z.string().nullable(), latitude: z.number().nullable(), longitude: z.number().nullable(),
+    memberId: z.number().int().nullable(), reason: z.string().nullable(),
+  })),
+});
+export type SeriesCandidates = z.infer<typeof SeriesCandidates>;
 
 export const SeriesQuestionAnswered = z.strictObject({
   experienceId: z.number().int(),
