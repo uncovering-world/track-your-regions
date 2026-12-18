@@ -12545,16 +12545,26 @@ export type KindRuleSurroundings = {
   guideGroupFloor: number;
   editionsShare: number;
   /**
+     * The editions test reads its share in an area of this many places or more; in a smaller one its line rises.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   editionsGroupFloor: number;
   readersShare: number;
   /**
+     * The readers test reads its share in an area of this many places or more; in a smaller one its line rises.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   readersGroupFloor: number;
+  /**
+     * The smallest area the editions and readers tests read, at a raised line (ADR-0266).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  thinGroupMinimum: number;
+  /** Under its floor, a test's line is raised by the floor over the area's places to this power. */
+  thinGroupExponent: number;
   /** The types of the kind that enter only when a Wikivoyage edition uses them. */
   guideOnlyTypes: string[];
   /** Of those, the types a heritage designation that still holds lets in as a guide would. */

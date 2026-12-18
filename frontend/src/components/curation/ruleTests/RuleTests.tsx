@@ -336,6 +336,7 @@ function NearbyGroup({ nearby, reference, minimumsOpen, onMinimumsToggle }: {
             />
             <ThresholdOrigin line={test.line} median={test.median} reference={reference} keys={[
               `nearby.${test.signal}`, `nearby.${test.signal}Group`, 'nearby.best',
+              ...(test.signal === 'editions' || test.signal === 'readers' ? ['nearby.smallGroup', 'nearby.smallGroupRise'] : []),
               ...(test.signal === 'venues' ? ['nearby.venuesRadius', 'nearby.venuesLine', 'nearby.venuesMinLine'] : []),
             ]} />
           </Box>

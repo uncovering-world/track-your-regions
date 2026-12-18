@@ -5,6 +5,7 @@ import { kindRuleWords } from './kindRuleWords';
 const NEAR = {
   radiusKm: 150, best: 10, minLanguages: 2, minReaders: 3000,
   guideShare: 0.25, guideGroupFloor: 5, editionsShare: 1, editionsGroupFloor: 25, readersShare: 1.5, readersGroupFloor: 25,
+  thinGroupMinimum: 5, thinGroupExponent: 0.5,
   guideOnlyTypes: [], heritageTypes: [], venues: null, mapped: null,
 };
 
@@ -50,8 +51,10 @@ describe("a kind's rule in plain words (#2185)", () => {
     const text = kindRuleWords(TOWERS, 7, 'Towers')!;
     expect(text).toContain('measured against the median of the 10 best places within 150 km');
     expect(text).toContain('travel guides that use it reach a quarter of that median, among 5 places or more');
-    expect(text).toContain('its Wikipedia languages reach that median, among 25 places or more');
-    expect(text).toContain('its readers reach 1.5 times that median, among 25 places or more');
+    // Among fewer than 25 places the editions and readers lines rise, down to the five places the guide test reads too.
+    expect(text).toContain('its Wikipedia languages reach that median among 25 places or more, and more among fewer, up to 2.2 times that median among 5, the fewest it compares against');
+    expect(text).toContain('its readers reach 1.5 times that median among 25 places or more, and more among fewer, up to 3.4 times that median among 5, the fewest it compares against');
+    expect(text).not.toContain('that median, among 25 places or more');
   });
 
   it("says Bridges' types that need a guide, Squares' venue test and Archaeology's listing and map", () => {
