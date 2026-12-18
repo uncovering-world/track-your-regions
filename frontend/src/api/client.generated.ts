@@ -13578,6 +13578,119 @@ export type PastPositionChangeBody = {
   regionId?: number;
 };
 
+/**
+ * One of a place's ruins as the Dates section lists it (#3135, ADR-0267).
+ */
+export interface Ruin {
+  /**
+     * The row that holds it, which a curator dates, ends or takes it off by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  period: Period;
+  /** Whose word it is: Curators, or the source a run read it from. */
+  source: string;
+}
+
+/**
+ * When a place stood in ruins, for the curate dialog (#3135): the Church of Our Lady in Dresden, 1945 until 2005.
+ */
+export interface PlaceRuins {
+  /** In time order: the one whose start is not known first. */
+  ruins: Ruin[];
+}
+
+export type RuinChangeBody = {
+  act: 'add';
+  /** The first day it stood in ruins, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day it stood in ruins, rebuilt or cleared; null while it still does. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'change';
+  /**
+     * The ruin, as the ruins read names it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  ruinId: number;
+  /** The first day it stood in ruins, or null where that is not known. */
+  from: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** The last day it stood in ruins, rebuilt or cleared; null while it still does. */
+  until: {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'place-history' | 'official-notice' | 'rebuilt' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'remove';
+  /**
+     * The ruin, as the ruins read names it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  ruinId: number;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'never-ruined' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
+
 export type HandPlacementAnswerBodyAnswer = typeof HandPlacementAnswerBodyAnswer[keyof typeof HandPlacementAnswerBodyAnswer];
 
 
@@ -21460,6 +21573,71 @@ return apiFetch<ClosuresChanged>(getPostExperiencesByIdPastPositionsUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(pastPositionChangeBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdRuinsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/ruins`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary When a place stood in ruins, and whose word each ruin is, for the curate dialog
+ */
+export const getExperiencesByIdRuins = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceRuins> => {
+
+  return apiFetch<PlaceRuins>(getGetExperiencesByIdRuinsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdRuinsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/ruins`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Say a place stood in ruins, date or end a ruin, or take one off
+ */
+export const postExperiencesByIdRuins = async (id: number,
+    ruinChangeBody: RuinChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdRuinsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(ruinChangeBody)
   }
 );}
 

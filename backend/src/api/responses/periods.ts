@@ -69,6 +69,17 @@ export const PlacePastPositions = z.strictObject({
 }).describe("The sites a place stood at before, for the curate dialog (#2893).");
 export type PlacePastPositions = z.infer<typeof PlacePastPositions>;
 
+export const Ruin = z.strictObject({
+  id: z.number().int().describe('The row that holds it, which a curator dates, ends or takes it off by.'),
+  period: Period,
+  source: z.string().describe('Whose word it is: Curators, or the source a run read it from.'),
+}).describe("One of a place's ruins as the Dates section lists it (#3135, ADR-0267).");
+
+export const PlaceRuins = z.strictObject({
+  ruins: z.array(Ruin).describe('In time order: the one whose start is not known first.'),
+}).describe('When a place stood in ruins, for the curate dialog (#3135): the Church of Our Lady in Dresden, 1945 until 2005.');
+export type PlaceRuins = z.infer<typeof PlaceRuins>;
+
 /** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */
 const ReadFrom = z.strictObject({
   osmRef: z.string().describe('The OpenStreetMap object, `way/313659704`.'),

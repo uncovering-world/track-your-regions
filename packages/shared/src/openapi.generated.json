@@ -19479,6 +19479,114 @@
         }
       }
     },
+    "/api/experiences/{id}/ruins": {
+      "get": {
+        "operationId": "getExperiencesByIdRuins",
+        "summary": "When a place stood in ruins, and whose word each ruin is, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceRuins"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdRuins",
+        "summary": "Say a place stood in ruins, date or end a ruin, or take one off",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuinChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosuresChanged"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/hand-placements": {
       "post": {
         "operationId": "postExperiencesByIdHandPlacements",
@@ -43312,6 +43420,23 @@
         "additionalProperties": false,
         "description": "One place found by name."
       },
+      "PlaceRuins": {
+        "type": "object",
+        "properties": {
+          "ruins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ruin"
+            },
+            "description": "In time order: the one whose start is not known first."
+          }
+        },
+        "required": [
+          "ruins"
+        ],
+        "additionalProperties": false,
+        "description": "When a place stood in ruins, for the curate dialog (#3135): the Church of Our Lady in Dresden, 1945 until 2005."
+      },
       "PlaceSearch": {
         "type": "object",
         "properties": {
@@ -50482,6 +50607,338 @@
         ],
         "additionalProperties": false,
         "description": "One suggestion of a rule review, applied."
+      },
+      "Ruin": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The row that holds it, which a curator dates, ends or takes it off by."
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "source": {
+            "type": "string",
+            "description": "Whose word it is: Curators, or the source a run read it from."
+          }
+        },
+        "required": [
+          "id",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false,
+        "description": "One of a place's ruins as the Dates section lists it (#3135, ADR-0267)."
+      },
+      "RuinChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The first day it stood in ruins, or null where that is not known."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The last day it stood in ruins, rebuilt or cleared; null while it still does."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "from",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "change"
+              },
+              "ruinId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The ruin, as the ruins read names it."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The first day it stood in ruins, or null where that is not known."
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The last day it stood in ruins, rebuilt or cleared; null while it still does."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "place-history",
+                  "official-notice",
+                  "rebuilt",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "ruinId",
+              "from",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "remove"
+              },
+              "ruinId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The ruin, as the ruins read names it."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "never-ruined",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "ruinId",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
       },
       "RuleReviewResult": {
         "type": "object",
