@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-08
 **Status:** Accepted — decision 1's last sentence ("every answer to the queue is still a person's") narrowed by [ADR-0141](0141-the-catalogue-accepts-a-component-candidate-of-the-points-own-name-at-the-point.md) and [ADR-0150](0150-wikidatas-part-of-answers-a-near-pair.md): the catalogue answers an exact component candidate, and a near pair Wikidata's part-of settles, by a rule and with no model, while Jev's suggestion is still never applied, save a component candidate it reads as the same place at 0.9 or more with nothing against it, which [ADR-0264](0264-the-catalogue-accepts-a-component-candidate-jev-reads-as-the-same-place-and-is-sure-of.md) has the catalogue accept; the dedication [ADR-0201](0201-a-dedication-two-language-models-read-alike-from-a-places-lead-is-written-without-a-curators-yes.md) writes is a run's value, not an answer to the queue, and leaves decision 1 standing
-**Built by:** #1408
+**Built by:** #1408, #3138, #3139
 
 ---
 
