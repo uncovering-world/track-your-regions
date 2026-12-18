@@ -92,6 +92,22 @@ describe('the models OpenAI lists', () => {
     expect(unlistedSelectedModels()).toEqual(['gpt-4.1']);
   });
 
+  it('offers no model past the shutdown date OpenAI lists, and names a selected one as gone (#3140)', async () => {
+    modelsList.mockResolvedValue({ data: [
+      { id: 'gpt-4.1', created: 1_700_000_000, shutdown_date: '2027-01-14' },
+      { id: 'gpt-5.4', created: 1_700_000_001, shutdown_date: null },
+    ] });
+    vi.useFakeTimers({ now: Date.parse('2027-01-14T09:00:00Z') });
+    try {
+      expect((await fetchAvailableModelsFromAPI()).map(m => m.id)).toEqual(['gpt-5.4']);
+      expect(unlistedSelectedModels()).toEqual(['gpt-4.1']);
+      expect(() => requireSettingValue('model.rule_review', 'gpt-4.1')).toThrow(/OpenAI has retired gpt-4.1/);
+      expect(() => requireSettingValue('model.rule_review', 'gpt-5.4')).not.toThrow();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('holds the editor\'s choice to the models it offers, and counts any listed model as listed', async () => {
     modelsList.mockResolvedValue(listed('gpt-4.1', 'o4-mini', 'gpt-4o-audio-preview'));
     await fetchAvailableModelsFromAPI();

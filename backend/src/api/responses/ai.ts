@@ -36,7 +36,7 @@ const modelChoice = {
   webSearchModel: z.string().describe('The model id a request with web search uses.'),
   availableModels: z.array(AIModel),
   webSearchModels: z.array(AIModel).describe('The models that can search the web.'),
-  unlistedModels: z.array(z.string()).describe('The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931).'),
+  unlistedModels: z.array(z.string()).describe('The selected models OpenAI has retired, past their shutdown date or no longer listed, which are kept as chosen rather than replaced (#2931, #3140).'),
 };
 
 export const AIModels = z.strictObject(modelChoice)

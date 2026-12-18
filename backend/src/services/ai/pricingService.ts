@@ -81,15 +81,14 @@ export function loadPricing(): void {
 }
 
 /**
- * Set default pricing as fallback
+ * Set default pricing as fallback: the AI features' default models, priced
+ * from OpenAI's price page on 18 December 2026 (#3140).
  */
 function setDefaultPricing(): void {
   const defaults: ModelPricing[] = [
-    { model: 'gpt-4.1', inputPer1M: 2.0, cachedInputPer1M: 0.5, outputPer1M: 8.0, serviceTier: 'default' },
-    { model: 'gpt-4.1-mini', inputPer1M: 0.4, cachedInputPer1M: 0.1, outputPer1M: 1.6, serviceTier: 'default' },
-    { model: 'gpt-4o', inputPer1M: 2.5, cachedInputPer1M: 1.25, outputPer1M: 10.0, serviceTier: 'default' },
-    { model: 'gpt-4o-mini', inputPer1M: 0.15, cachedInputPer1M: 0.075, outputPer1M: 0.6, serviceTier: 'default' },
-    { model: 'gpt-3.5-turbo', inputPer1M: 0.5, cachedInputPer1M: null, outputPer1M: 1.5, serviceTier: 'default' },
+    { model: 'gpt-5.4', inputPer1M: 2.5, cachedInputPer1M: 0.25, outputPer1M: 15.0, serviceTier: 'default' },
+    { model: 'gpt-5.4-mini', inputPer1M: 0.75, cachedInputPer1M: 0.075, outputPer1M: 4.5, serviceTier: 'default' },
+    { model: 'gpt-6-luna', inputPer1M: 0.1, cachedInputPer1M: 0.01, outputPer1M: 0.5, serviceTier: 'default' },
   ];
 
   for (const pricing of defaults) {

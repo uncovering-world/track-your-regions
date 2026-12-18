@@ -66,7 +66,7 @@ describe('the batch AI match', () => {
     expect(chatCreate).toHaveBeenCalledTimes(2);
     expect(logAIUsage).toHaveBeenCalledTimes(2);
     expect(logAIUsage).toHaveBeenNthCalledWith(1, expect.objectContaining({
-      feature: 'matching', model: 'gpt-4.1-mini', apiCalls: 1, promptTokens: 2000, completionTokens: 500,
+      feature: 'matching', model: 'gpt-5.4-mini', apiCalls: 1, promptTokens: 2000, completionTokens: 500,
       description: 'Match 25 imported regions to GADM divisions',
     }));
   });

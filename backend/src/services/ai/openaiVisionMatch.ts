@@ -65,12 +65,13 @@ export async function matchDivisionsByVision(
     throw new Error('OpenAI API is not configured. Please set OPENAI_API_KEY in .env');
   }
 
-  // Vision requires models with strong image analysis — override non-vision models
-  const VISION_CAPABLE = ['gpt-4o', 'gpt-4.1', 'gpt-5'];
+  // Vision requires models with strong image analysis — override non-vision
+  // models with the current model of gpt-4o's tier (#3140, not measured).
+  const VISION_CAPABLE = ['gpt-4o', 'gpt-4.1', 'gpt-5', 'gpt-6'];
   const configuredModel = await getModelForFeature('vision_match');
   const visionModel = VISION_CAPABLE.some(v => configuredModel.startsWith(v))
     ? configuredModel
-    : 'gpt-4o';
+    : 'gpt-5.4';
 
   const divCount = divisions.length;
 
