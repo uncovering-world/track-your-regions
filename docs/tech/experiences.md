@@ -900,11 +900,13 @@ bridges a gap, and returns the rule's fault, writing nothing, where the list bre
 `writePlacePeriods` refuses a `ruined` list. A change of the standing that would leave a ruin
 outside it is the curator's to settle, as for a past position (`strandedPeriod`): the
 Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
-place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood"
-(`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet;
+place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood.
+Change or remove the ruin under Dates first" (`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet;
 a curator writes one by answering a source's long gap *Yes, its ruin stood* (below).
-A curator adds one, dates or ends one, or takes one off in the curate dialog's Dates section:
-`GET /api/experiences/:id/ruins` lists them with whose word each is, `POST /:id/ruins` adds
+A curator adds one, dates or ends one, or takes one off in the curate dialog's Dates section
+(`RuinsRows`, under the earlier sites: *It stood in ruins…*, and *Change…* and *Remove* on each
+ruin, whose *In ruins until* offers *Still in ruins* for no end; the place's history reads the act
+through `formatRuinChanged`): `GET /api/experiences/:id/ruins` lists them with whose word each is, `POST /:id/ruins` adds
 (`from`, `until` or null while it still stands), changes (`ruinId`) or removes one
 (`ruinsController.ts`), each with a reason from its act's list (`RUIN_ADD_REASON_CODES`,
 `RUIN_CHANGE_REASON_CODES`, `RUIN_REMOVE_REASON_CODES`, *It was never a ruin*), logged as

@@ -1,14 +1,24 @@
 /**
  * The days a place stood at a site, as a past position's line, question and
  * button say them (#2893): "from 12 Dec 1998 until 2010", "until 1971" where
- * the start is not known.
+ * the start is not known; and a ruin's (#3135).
  */
 
 import { dayWords, type PickedDay } from './DayChoice';
 import { periodDateWords, type PeriodDate } from './periodWords';
 
-export function stayWords(from: PickedDay | PeriodDate | null, until: PickedDay | PeriodDate | null): string {
-  const words = (day: PickedDay | PeriodDate) => ('span' in day ? periodDateWords(day) : dayWords(day));
+/** A day as a form picked it, or as a period holds it. */
+type StayDay = PickedDay | PeriodDate;
+
+export function stayWords(from: StayDay | null, until: StayDay | null): string {
+  const words = (day: StayDay) => ('span' in day ? periodDateWords(day) : dayWords(day));
   const since = from ? `from ${words(from)} ` : '';
   return until ? `${since}until ${words(until)}` : since.trim();
+}
+
+/** The days of a ruin, as its row, its button and its log entry say them: "since 22 Nov 1943", "from 1945 until 2005". */
+export function ruinDays(from: StayDay | null, until: StayDay | null): string {
+  if (until) return stayWords(from, until);
+  if (!from) return 'since a date not known';
+  return `since ${'span' in from ? periodDateWords(from) : dayWords(from)}`;
 }

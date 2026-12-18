@@ -203,6 +203,8 @@ export const queryKeys = {
     placeStanding: (experienceId: Id) => ['curation', 'placeStanding', experienceId] as const,
     placeClosures: (experienceId: Id) => ['curation', 'placeClosures', experienceId] as const,
     pastPositions: (experienceId: Id) => ['curation', 'pastPositions', experienceId] as const,
+    /** A place's ruins (#3135). A change invalidates the place's, and its standing, which a ruin over a gap closes. */
+    ruins: (experienceId: Id) => ['curation', 'ruins', experienceId] as const,
     /** A place's parts and the wholes it is a part of (#2118). A word on a pair invalidates every place's, since it moves two cards. */
     placePartsAll: ['curation', 'placeParts'] as const,
     placeParts: (experienceId: Id) => ['curation', 'placeParts', experienceId] as const,

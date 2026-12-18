@@ -305,12 +305,13 @@ function ruinYears({ from, ended, until }: SourcedPeriod): string {
  * What a curator reads where a change of the place's standing would leave one
  * of its earlier sites, or one of its ruins, outside it: "This place stood in
  * ruins from 1945 until 2005. Those dates would leave its ruin outside the
- * time it stood".
+ * time it stood. Change or remove the ruin under Dates first", the In ruins
+ * row of the place's Dates section.
  */
 export function strandedWords(period: SourcedPeriod): string {
   if (!period.at) {
     const ruin = period.ended ? `stood in ruins${ruinYears(period)}` : `has been in ruins${ruinYears(period)}`;
-    return `This place ${ruin}. Those dates would leave its ruin outside the time it stood`;
+    return `This place ${ruin}. Those dates would leave its ruin outside the time it stood. Change or remove the ruin under Dates first`;
   }
   return `The earlier site at ${period.at.lat.toFixed(4)}, ${period.at.lon.toFixed(4)} lies outside those dates. Remove it or change its dates under Dates first`;
 }

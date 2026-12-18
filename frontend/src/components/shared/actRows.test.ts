@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CURATION_REASON_WORDS } from '@tyr/shared/curationLog';
 import { actNote, actRecord, actRows, actWhy, againstTheRule, type Act } from './actRows';
 
 /** Acts as dev's curation log holds them (2026-11-17). */
@@ -80,6 +81,16 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     // A curator's own no reads the reason they picked, where the reader carries it (#3084).
     expect(actWhy({ ...refused, reason_code: 'duplicate' })).toBe('Same as another');
     expect(actWhy({ ...act('kept_out', null, 'Squares & streets'), reason_code: 'not-worth-a-visit' })).toBe('Nothing to see');
+    // A curator's word on a ruin or an earlier site reads its reason too (#3135).
+    expect(actWhy({ ...act('ruin_changed', { act: 'add' }, null), reason_code: 'official-notice' }))
+      .toBe(CURATION_REASON_WORDS['official-notice']);
+    expect(actWhy({ ...act('ruin_changed', { act: 'change' }, null), reason_code: 'rebuilt' }))
+      .toBe(CURATION_REASON_WORDS.rebuilt);
+    expect(actWhy({ ...act('ruin_changed', { act: 'remove' }, null), reason_code: 'never-ruined' }))
+      .toBe(CURATION_REASON_WORDS['never-ruined']);
+    expect(actWhy(act('ruin_changed', { act: 'remove' }, null))).toBeNull();
+    expect(actWhy({ ...act('past_position_changed', { act: 'remove' }, null), reason_code: 'never-there' }))
+      .toBe(CURATION_REASON_WORDS['never-there']);
 
     const confirmed = act('admission_confirmed', { reason: 'no monument or memorial class' }, 'Monuments & memorials');
     expect(actRows(confirmed)[0]).toMatchObject({ before: 'Out, by the rule', after: 'Out' });
