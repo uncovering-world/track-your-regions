@@ -13000,6 +13000,8 @@ export interface HeldPeriodAnswerBody {
   ending?: HeldPeriodAnswerBodyEnding;
   /** With yes: the day it opened instead of the source's; null where not known. */
   from?: HeldPeriodAnswerBodyFrom;
+  /** With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135). */
+  ruinStood?: boolean;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893). */
   reasonCode: HeldPeriodAnswerBodyReasonCode;
   /** @maxLength 1000 */
@@ -13024,6 +13026,11 @@ export interface HeldPeriodAnswered {
   experienceId: number;
   /** Whether the place is gone once the answer is written. */
   gone: boolean;
+  /**
+     * Whether the ruin a gap's "its ruin stood" asks for was written: false where the place's own dates do not take it, and the answer stands; null where none was asked.
+     * @nullable
+     */
+  ruinWritten: boolean | null;
 }
 
 export type TimeProposalAnswerBodyAnswer = typeof TimeProposalAnswerBodyAnswer[keyof typeof TimeProposalAnswerBodyAnswer];

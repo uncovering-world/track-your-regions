@@ -133,7 +133,8 @@ const dayTail = (word: string, day: PickedDay | null | undefined): string => (da
 /**
  * The two answers of a shape, the yes first as the card always drew them. A
  * gap's yes is that a ruin stood, which keeps the place standing: the answer
- * the server reads is its no.
+ * the server reads is its no, which on the place's own standing also writes
+ * the ruin over the gap (`ruinStood`, #3135).
  */
 function answersOf(shape: HeldShape['shape'], day: PickedDay | null | undefined): [Answer, Answer] {
   switch (shape) {
@@ -213,7 +214,7 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
   const answer = answers.find((a) => a.label === chosen) ?? null;
   const reason = answer ? known[answer.label] ?? null : null;
 
-  const send = (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'note'>) => {
+  const send = (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'ruinStood' | 'note'>) => {
     onSend();
     answering.press({
       send: () => answerHeldPeriod(item.id, {
@@ -221,6 +222,10 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
         expected: { askedAt: held.askedAt }, ...body,
       }),
       said: settles ? SAID.saved : undefined,
+      // A ruin the place's own dates do not take is left out, and the answer still stands.
+      outcome: (saved) => (saved.ruinWritten === false
+        ? `${item.name}: your answer is saved, without the ruin. It does not fit the place's own dates.`
+        : undefined),
     });
   };
   // The source's day is sent as nothing: the source's list is written as it stands.
@@ -232,12 +237,14 @@ function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }:
   // A yes that gives a day shows its fields, and waits for a day: an unfinished one is no day yet.
   const asksDay = answer?.value === 'yes' && (shape.shape === 'gone' || shape.shape === 'closed' || shape.shape === 'opening');
   const ready = !!answer && !!reason && !(asksDay && day === undefined);
+  // A ruin is the place's condition, so only a gap in its own standing writes one; a kind's gap keeps its periods.
+  const ruinStood = (chosenAnswer: Answer) => shape.shape === 'gap' && chosenAnswer.value === 'no' && !held.ofMembership;
   const record = () => {
     if (!answer || !reason) return;
     const words = answerNote(reason, note);
     send({
       answer: answer.value, reasonCode: reason.reasonCode as HeldPeriodAnswerBody['reasonCode'],
-      ...(answer.value === 'yes' ? extra : {}), ...(words ? { note: words } : {}),
+      ...(answer.value === 'yes' ? extra : {}), ...(ruinStood(answer) ? { ruinStood: true } : {}), ...(words ? { note: words } : {}),
     });
   };
   const busy = answering.busy;

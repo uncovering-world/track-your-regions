@@ -61,7 +61,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, longGapsOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
@@ -164,27 +164,11 @@ export function fills(standing: boolean, held: readonly GatedPeriod[], next: rea
       toldTheSame(period, other) && (period.until === null || samePlaceDate(period.until, other.until)))));
 }
 
-/** How long a gap in a place's standing a run may fill in unasked, in years. */
-export const LONGEST_GAP_FILLED = 100;
-
-/** The days of `LONGEST_GAP_FILLED` years, in the count `periodOf` orders days by: every month has 31. */
-const LONGEST_GAP_DAYS = LONGEST_GAP_FILLED * 12 * 31;
-
-/**
- * Whether `next` opens a gap in the place's standing that is certainly longer
- * than `LONGEST_GAP_FILLED` years and that the place does not hold: from the
- * last day one period may have ended to the first day the next may have
- * begun. A gap with an end not known has no length.
- */
+/** Whether `next` opens a gap in the place's standing longer than `LONGEST_GAP_FILLED` years (`longGapsOf`) that the place does not hold. */
 function opensLongGap(held: readonly SourcedPeriod[], next: readonly SourcedPeriod[]): boolean {
   const holds = (until: SourcedDate, from: SourcedDate) => held.some((period, index) =>
     samePlaceDate(period.until, until) && samePlaceDate(held[index + 1]?.from ?? null, from));
-  return next.some((period, index) => {
-    const until = period.until;
-    const from = next[index + 1]?.from;
-    if (!until || !from || holds(until, from)) return false;
-    return periodOf(from).first - periodOf(until).last > LONGEST_GAP_DAYS;
-  });
+  return longGapsOf(next).some(({ until, from }) => !holds(until, from));
 }
 
 /**

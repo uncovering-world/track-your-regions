@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
   bridgedStanding, comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, outerDaysOf, periodOf,
-  periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy,
+  longGapsOf, periodsFault, positionOrder, positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy,
   type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
@@ -351,6 +351,22 @@ describe('a period of a place (#2578, ADR-0217)', () => {
       const bridged = bridgedStanding(DRESDEN, [DRESDEN_RUIN]);
       expect(bridged).toEqual([open(date(1726))]);
       expect(ruinsFault([DRESDEN_RUIN], bridged, TODAY)).toBeNull();
+    });
+
+    it('reads a gap as long only where it is certainly over a century, as the run, the card and the ruin do', () => {
+      // The Odeon of Herodes Atticus: 267 to 1953.
+      expect(longGapsOf([ended(date(161), date(267)), open(date(1953))])).toEqual([{ until: date(267), from: date(1953) }]);
+      // The century of 1800 may end in 1899, some 60 years before 1960.
+      expect(longGapsOf([ended(date(1700), date(1800, { span: 'century' })), open(date(1960))])).toEqual([]);
+      expect(longGapsOf([ended(date(1700), null), open(date(1960))])).toEqual([]);
+    });
+
+    it('counts no year zero in a gap from BC to AD', () => {
+      // 31 December 50 BC to 1 January AD 51 is 99 years and a day; to AD 52, a century and a day.
+      const end = date(-50, { month: 12, day: 31 });
+      expect(longGapsOf([ended(date(-200), end), open(date(51, { month: 1, day: 1 }))])).toEqual([]);
+      expect(longGapsOf([ended(date(-200), end), open(date(52, { month: 1, day: 1 }))]))
+        .toEqual([{ until: end, from: date(52, { month: 1, day: 1 }) }]);
     });
 
     it('keeps the later end at a seam where the first end is the less precise date', () => {

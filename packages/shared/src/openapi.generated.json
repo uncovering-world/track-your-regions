@@ -34340,6 +34340,10 @@
               }
             ]
           },
+          "ruinStood": {
+            "description": "With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135).",
+            "type": "boolean"
+          },
           "reasonCode": {
             "type": "string",
             "enum": [
@@ -34405,11 +34409,19 @@
           "gone": {
             "type": "boolean",
             "description": "Whether the place is gone once the answer is written."
+          },
+          "ruinWritten": {
+            "description": "Whether the ruin a gap's \"its ruin stood\" asks for was written: false where the place's own dates do not take it, and the answer stands; null where none was asked.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "required": [
           "experienceId",
-          "gone"
+          "gone",
+          "ruinWritten"
         ],
         "additionalProperties": false,
         "description": "A held list answered."
