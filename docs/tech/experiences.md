@@ -12205,9 +12205,9 @@ whole: the series check asks and a curator answers, unless the list itself answe
 
   The row (`experience_series_proposals`, written by `db/seriesQuestionWriter.ts` alone) keeps
   what the check read, which the card shows, since a curator's route reads no workbench table
-  (ADR-0124): how many parts, by name where five or fewer, the spread, the pin's distance from the
+  (ADR-0124): each part’s item, name, coordinate and redirect keys, the spread, the pin's distance from the
   nearest part, its own coordinates' spread, the group class, and the catalogue places among its
-  parts (`offered_ids`), all a group may take. An open question is read again on the next run; one
+  parts (`offered_ids`). An open question is read again on the next run; one
   the check no longer asks is taken back; an answered one stays, and is never asked again.
 - **Open** is `seriesQuestionOpenSql` (`seriesQuestionPredicates.ts`), read by the keys phase, the
   card and the answer alike: unanswered, on a place not folded, with no part and no shape a
@@ -12221,10 +12221,20 @@ whole: the series check asks and a curator answers, unless the list itself answe
   as …* and *Not sure*.
   A catalogue place a curator kept out of the place is left out: it is put back from its card,
   where the take-back can undo it, never by the answer.
-  *A group of places* opens the step: the catalogue places among its parts, each ticked at first
-  where the curator's scope reaches it, and "Its pin goes"; Save says "Save: a group of 4". With no
-  catalogue place among its parts (the Airlift Memorial's three memorials) the step says nothing
-  is drawn until a part is added, and Save says "Save: a group, no part yet". *One place* keeps its
+  *View all parts* opens the searchable list before the decision. The queue summary includes
+  names for up to five parts. The full list comes from `GET /api/experiences/:id/series-question/candidates`
+  on demand. Questions from before #3157 retain their catalogue choices until the next check.
+  *A group of places* starts with the eligible catalogue matches ticked. New places are opt-in.
+  The selection persists across pages and filters. Save previews the two totals. Without any
+  selection the group stays in lists but draws nothing.
+- **New parts** ([ADR-0268](../decisions/0268-a-curator-can-publish-a-missing-place-in-a-group-from-the-series-check.md)).
+  `seriesAdditions.ts` checks the snapshot version and reserves the chosen Wikidata identifiers,
+  including redirect keys. Adding the buildings missing from Moscow's Seven Sisters writes a
+  place and its identifying verdict for each selection. The answer publishes them through their
+  curator records in the group. No kind membership is created. Take-back leaves the identities
+  and visits in place and the new places among the question's catalogue choices. Leaving a part
+  unchecked does not veto a later source claim. Progress totals follow ADR-0259 as before.
+- **Other answers.** *One place* keeps its
   pin and is not asked again. *The same place as …* opens a place search (`PartSearch`, role
   `same`) with the places within a kilometre first: Medinet Habu is offered the Mortuary Temple of
   Ramesses III, 70 m away, "Wikidata says it is a part". A place the merge would refuse says why
