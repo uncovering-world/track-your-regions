@@ -2917,7 +2917,7 @@ export interface AIStatus {
   availableModels: AIModel[];
   /** The models that can search the web. */
   webSearchModels: AIModel[];
-  /** The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931). */
+  /** The selected models OpenAI has retired, past their shutdown date or no longer listed, which are kept as chosen rather than replaced (#2931, #3140). */
   unlistedModels: string[];
 }
 
@@ -2932,7 +2932,7 @@ export interface AIModels {
   availableModels: AIModel[];
   /** The models that can search the web. */
   webSearchModels: AIModel[];
-  /** The selected models OpenAI no longer lists, which are kept as chosen rather than replaced (#2931). */
+  /** The selected models OpenAI has retired, past their shutdown date or no longer listed, which are kept as chosen rather than replaced (#2931, #3140). */
   unlistedModels: string[];
 }
 

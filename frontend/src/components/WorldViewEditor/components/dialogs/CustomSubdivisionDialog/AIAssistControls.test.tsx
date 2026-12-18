@@ -1,5 +1,5 @@
 /**
- * A selected model OpenAI no longer lists is kept, never replaced on its own,
+ * A selected model OpenAI has retired is kept, never replaced on its own,
  * and the controls say so (#2931): the admin chooses another.
  */
 
@@ -28,11 +28,11 @@ function renderControls(unlistedModels: string[], modelError: string | null = nu
   );
 }
 
-describe('a selected model OpenAI no longer lists', () => {
+describe('a selected model OpenAI has retired', () => {
   it('is named, with the call to choose another', () => {
     renderControls(['gpt-4.1']);
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'OpenAI no longer lists gpt-4.1, so its calls may fail. Choose another model.',
+      'OpenAI has retired gpt-4.1, so its calls may fail. Choose another model.',
     );
   });
 

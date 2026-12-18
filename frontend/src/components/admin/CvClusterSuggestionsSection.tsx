@@ -35,6 +35,7 @@ import type { CvMatchDialogState } from './useCvMatchPipeline';
 import { ClusterCard } from './CvClusterCard';
 import { safeHref } from '../../utils/safeHref';
 import { getAISettings, updateAISetting } from '../../api/admin/ai';
+import { featureModel } from './featureModel';
 
 // ─── Cluster Suggestions ────────────────────────────────────────────────────
 
@@ -138,8 +139,10 @@ export function CvClusterSuggestionsSection({
 
   const handleOpenModelPicker = useCallback(async () => {
     try {
-      const { settings, models } = await getAISettings();
-      const current = settings['model.cv_cluster_match'] || 'o4-mini';
+      const data = await getAISettings();
+      const { models } = data;
+      // The model the match runs on: the chosen one, or the default where OpenAI retired it (#3140).
+      const current = featureModel(data, 'model.cv_cluster_match').runsOn;
       setModelPickerModels(models);
       setModelPickerGlobal(current);
       setModelPickerSelected(aiModelOverride || current);

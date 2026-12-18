@@ -2510,6 +2510,11 @@ export type UserSearchResults = UserSearchResult[];
 export type AISettingsSettings = {[key: string]: string};
 
 /**
+ * Each feature's default model by its setting's key: the model it runs on where its chosen one is retired.
+ */
+export type AISettingsDefaults = {[key: string]: string};
+
+/**
  * A model with a known price, which a feature can be set to use.
  */
 export interface AIModelOption {
@@ -2526,7 +2531,12 @@ export interface AIModelOption {
 export interface AISettings {
   /** Each setting by its key, such as the model a feature uses. */
   settings: AISettingsSettings;
+  /** The models a setting may name: priced, and none OpenAI has retired. */
   models: AIModelOption[];
+  /** Each feature's default model by its setting's key: the model it runs on where its chosen one is retired. */
+  defaults: AISettingsDefaults;
+  /** The models the settings name that OpenAI has retired: past their shutdown date, or no longer listed. */
+  retired: string[];
 }
 
 export interface AiSettingValueBody {

@@ -64,7 +64,7 @@ interface AIAssistControlsProps {
   availableModels: AIModel[];
   webSearchModelId: string;
   webSearchModels: AIModel[];
-  /** The selected models OpenAI no longer lists (#2931). */
+  /** The selected models OpenAI has retired: past their shutdown date, or no longer listed (#2931, #3140). */
   unlistedModels: string[];
   /** Why the last model change was refused, or null. */
   modelError: string | null;
@@ -221,7 +221,7 @@ export function AIAssistControls({
       {/* Model selector row */}
       {unlistedModels.length > 0 && (
         <Alert severity="warning" sx={{ mb: 2 }}>
-          OpenAI no longer lists {unlistedModels.join(' or ')}, so its calls may fail. Choose another model.
+          OpenAI has retired {unlistedModels.join(' or ')}, so its calls may fail. Choose another model.
         </Alert>
       )}
       {modelError && <Alert severity="error" sx={{ mb: 2 }}>{modelError}</Alert>}

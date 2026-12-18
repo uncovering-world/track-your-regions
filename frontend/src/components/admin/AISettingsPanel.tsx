@@ -40,6 +40,7 @@ import { AISpendingLimitsCard } from './AISpendingLimitsCard';
 import { formatCost } from './aiCost';
 import { JevUsageCard } from './JevUsageCard';
 import { MODEL_SETTING_KEYS, type AISettingKey, type ModelSettingKey } from '@tyr/shared/aiSettings';
+import { featureModel } from './featureModel';
 import { unavailableMark } from './unavailableMark';
 
 /** One row per feature whose model a setting chooses (`MODEL_SETTING_KEYS`), so no row saves a setting nothing reads (#2931). */
@@ -196,9 +197,11 @@ export function AISettingsPanel() {
               <TableBody>
                 {MODEL_SETTING_KEYS.map(key => {
 
-                  const currentValue = settingsData?.settings[key] ?? 'gpt-4.1-mini';
-                  const models = settingsData?.models ?? [];
-                  const currentModel = models.find(m => m.id === currentValue);
+                  // A choice OpenAI retired is kept as chosen and shown, while the feature runs on its default (#3140).
+                  const { chosen: currentValue, retired, runsOn } = featureModel(settingsData, key);
+                  const models = settingsData.models;
+                  // Priced as the model the feature runs on: a retired choice is no longer among the models.
+                  const currentModel = models.find(m => m.id === runsOn);
                   const info = currentModel ? sessionCostInfo(currentModel, key) : null;
                   const unavailable = unavailableMark(settingsData.settings, key, currentValue);
                   return (
@@ -215,11 +218,17 @@ export function AISettingsPanel() {
                           onChange={e => updateMutation.mutate({ key, value: e.target.value })}
                           sx={{ minWidth: 200 }}
                         >
+                          {retired && <MenuItem value={currentValue} disabled>{currentValue}</MenuItem>}
                           {models.map(m => (
                             <MenuItem key={m.id} value={m.id}>{m.id}</MenuItem>
                           ))}
                         </Select>
-                        {unavailable && (
+                        {retired && (
+                          <Typography variant="caption" color="error" component="p" sx={{ mt: 0.5, maxWidth: 320 }}>
+                            OpenAI has retired {currentValue}. This runs on {runsOn} until you pick another model.
+                          </Typography>
+                        )}
+                        {unavailable && !retired && (
                           <Typography variant="caption" color="error" component="p" sx={{ mt: 0.5, maxWidth: 320 }}>
                             On {formatDate(unavailable.at)}, OpenAI told a run that it no longer serves {unavailable.model}. Pick another model.
                           </Typography>
