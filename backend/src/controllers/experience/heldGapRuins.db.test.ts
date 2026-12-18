@@ -6,14 +6,16 @@ import {
   heldPeriodsOf, ruinsOf, setRecordAsked, writePlacePeriods, writeRecordPeriods, writeRuins, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { answerHeldPeriodUnderLock } from './heldPeriods.js';
+import { placeTimeOf, placeTimeSql } from './placeTime.js';
 
 /**
  * A source's long gap answered *Yes, its ruin stood* (#3135, ADR-0267),
  * against PostgreSQL. The Odeon of Herodes Atticus was built in 161, sacked
  * in 267 and restored in 1953; a source that states those two periods leaves
- * a gap of 1,686 years, and its ruin stood all that time. Where the place's
- * own dates do not take the ruin, the no is saved and none is written. What
- * the writer refuses is `db/ruins.db.test.ts`'s.
+ * a gap of 1,686 years, and its ruin stood all that time, which its card
+ * then says. Where the place's own dates do not take the ruin, the no is
+ * saved and none is written. What the writer refuses is
+ * `db/ruins.db.test.ts`'s.
  */
 
 const PLACE = 9898;
@@ -89,6 +91,14 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
     const twoGaps = [period(on(161), on(267), 'destroyed'), period(on(600), on(700), 'destroyed'), period(on(1953), null)];
     expect(await ruinStood(await asked(twoGaps))).toMatchObject({ result: { ruinWritten: true } });
     expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 267 }, ended: true, until: { year: 600 } } }]);
+  });
+
+  it('gives its card the ruin, which the dates line says', async () => {
+    await ruinStood(await asked());
+    const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
+      `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [PLACE],
+    );
+    expect(placeTimeOf(rows[0].time).ruined).toMatchObject([{ from: { year: 267 }, ended: true, until: { year: 1953 } }]);
   });
 
   it('saves the no and writes no ruin where the place\'s own standing begins only in 1953, and says so', async () => {
