@@ -41,9 +41,11 @@ const SurroundingsLines = z.strictObject({
   guideShare: z.number().describe("The Wikivoyage test passes at this share of the reference's guide editions."),
   guideGroupFloor: z.number().int().describe('The Wikivoyage test reads an area of this many places or more.'),
   editionsShare: z.number(),
-  editionsGroupFloor: z.number().int(),
+  editionsGroupFloor: z.number().int().describe('The editions test reads its share in an area of this many places or more; in a smaller one its line rises.'),
   readersShare: z.number(),
-  readersGroupFloor: z.number().int(),
+  readersGroupFloor: z.number().int().describe('The readers test reads its share in an area of this many places or more; in a smaller one its line rises.'),
+  thinGroupMinimum: z.number().int().describe('The smallest area the editions and readers tests read, at a raised line (ADR-0266).'),
+  thinGroupExponent: z.number().describe("Under its floor, a test's line is raised by the floor over the area's places to this power."),
   guideOnlyTypes: z.array(z.string()).describe('The types of the kind that enter only when a Wikivoyage edition uses them.'),
   heritageTypes: z.array(z.string()).describe('Of those, the types a heritage designation that still holds lets in as a guide would.'),
   venues: z.strictObject({ radiusM: z.number().int(), share: z.number(), groupFloor: z.number().int() }).nullable().describe(
