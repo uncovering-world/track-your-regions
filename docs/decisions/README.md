@@ -352,6 +352,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0263](0263-two-components-of-one-site-are-kept-apart-and-a-section-of-a-site-holds-its-components.md) | Two components of one site are kept apart, and a section of a site holds its components | Accepted | 2026-12-17 |
 | [0264](0264-the-catalogue-accepts-a-component-candidate-jev-reads-as-the-same-place-and-is-sure-of.md) | The catalogue accepts a component candidate Jev reads as the same place and is sure of | Accepted | 2026-12-17 |
 | [0265](0265-a-features-model-is-a-setting-whose-default-moves-by-measurement-before-its-provider-retires-it.md) | A feature's model is a setting whose default moves by measurement, before its provider retires it | Accepted | 2026-12-18 |
+| [0268](0268-a-curator-can-publish-a-missing-place-in-a-group-from-the-series-check.md) | A curator can publish a missing place in a group from the series check | Draft | 2026-12-18 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
