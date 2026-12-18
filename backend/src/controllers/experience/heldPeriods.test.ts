@@ -104,7 +104,7 @@ describe('answerHeldPeriodUnderLock', () => {
 
     const outcome = await answerHeldPeriodUnderLock(5, CURATOR, null, { ...ANSWER, answer: 'yes', reasonCode: 'own-website' });
 
-    expect(outcome.result).toEqual({ experienceId: 5, gone: false });
+    expect(outcome.result).toEqual({ experienceId: 5, gone: false, ruinWritten: null });
     const write = queries.find(q => q.sql.includes('INSERT INTO place_periods'));
     // The membership's own list (kind 2), the source's (2), with who decided.
     expect(write?.params.slice(0, 5)).toEqual([5, expect.any(String), 2, CURATOR, 2]);

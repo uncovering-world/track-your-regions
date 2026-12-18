@@ -771,8 +771,15 @@ the record's view and what the place holds (`heldPeriodOpenSql`: asked, not refu
 membership), last in the queue's order. Its shape follows the list (`heldShape`): *Is the Kakhovka
 Dam gone?* with the day and how it ended to take or change; *Did Frick Madison close?* for a
 membership's closing; *Was anything of the Odeon of Herodes Atticus left to see from 267 to 1953?*
-for a gap over a century, where a ruin that stood answers no; an opening still ahead; or the two
-lists side by side. The curator picks one of the two answers, its day and how it ended where a
+for a gap certainly over a century by the rule the run asks it by (`longGapsOf`, `@tyr/shared/lifetime`:
+the century of 1800 to 1960 may be 60 years and is asked as dates); an opening still ahead; or the
+two lists side by side. A gap's ruin that stood answers no, and on the place's own standing writes
+a ruin over the gap the card asked, the list's first (`ruinStood`, #3135), from the end before it
+until the start after; a later gap of the same list was never asked and takes no ruin from this
+answer. A gap from a BC day to an AD one counts no year zero: 31 December 50 BC to 1 January AD 51
+is 99 years and a day. Where the place's ruins or standing do not take it, the Odeon held as standing
+only from 1953, the no is saved without the ruin and the answer says so (`ruinWritten`), which the
+card's notice line reads. The curator picks one of the two answers, its day and how it ended where a
 yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
 gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
@@ -864,7 +871,8 @@ bridges a gap, and returns the rule's fault, writing nothing, where the list bre
 outside it is the curator's to settle, as for a past position (`strandedPeriod`): the
 Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
 place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood"
-(`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet.
+(`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet;
+a curator writes one by answering a source's long gap *Yes, its ruin stood* (below).
 The rows are replaced on each write, so an id is never handed to another ruin.
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)

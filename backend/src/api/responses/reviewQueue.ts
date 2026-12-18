@@ -446,6 +446,9 @@ export type HeldPeriod = z.infer<typeof HeldPeriod>;
 export const HeldPeriodAnswered = z.strictObject({
   experienceId: z.number().int(),
   gone: z.boolean().describe('Whether the place is gone once the answer is written.'),
+  ruinWritten: z.boolean().nullable().describe(
+    "Whether the ruin a gap's \"its ruin stood\" asks for was written: false where the place's own dates do not take it, and the answer stands; null where none was asked.",
+  ),
 }).describe('A held list answered.');
 export type HeldPeriodAnswered = z.infer<typeof HeldPeriodAnswered>;
 

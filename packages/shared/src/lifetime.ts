@@ -501,6 +501,44 @@ export function ruinOrder(a: PlacePeriod, b: PlacePeriod): number {
   return Math.sign(first(a) - first(b)) || 0;
 }
 
+/** How long a gap in a place's standing may be, in years, before the years between are asked rather than filled (#3093). */
+export const LONGEST_GAP_FILLED = 100;
+
+/** The days of `LONGEST_GAP_FILLED` years, in the count `periodOf` orders days by: every month has 31. */
+const LONGEST_GAP_DAYS = LONGEST_GAP_FILLED * 12 * 31;
+
+/**
+ * The days between the last day one period may have ended and the first day
+ * the next may have begun. The count `periodOf` orders days by holds a year
+ * zero that no calendar has, so a gap from a BC day to an AD one is a year
+ * shorter than the difference: 31 December 50 BC to 1 January AD 51 is 99
+ * years and a day.
+ */
+function gapDays(until: PlaceDate, from: PlaceDate): number {
+  const last = periodOf(until).last;
+  const first = periodOf(from).first;
+  const yearZero = { first: dayIndex(0, 1, 1), last: dayIndex(0, 12, 31) };
+  return first - last - (last < yearZero.first && first > yearZero.last ? yearZero.last - yearZero.first + 1 : 0);
+}
+
+/**
+ * The gaps in a standing list that are certainly longer than
+ * `LONGEST_GAP_FILLED` years, each by the end before it and the start after:
+ * from the last day one period may have ended to the first day the next may
+ * have begun. A gap with an end not known has no length, and one that ends in
+ * the century of 1800 and reopens in 1960 may be as short as 60 years. The
+ * Odeon of Herodes Atticus: 267 to 1953. A run asks such a gap rather than
+ * filling it, the held card asks it as a gap, and a curator's *Yes, its ruin
+ * stood* writes a ruin over it (#3135): one rule for all three.
+ */
+export function longGapsOf<D extends PlaceDate>(periods: readonly { from: D | null; until: D | null }[]): { until: D; from: D }[] {
+  return periods.flatMap((period, index) => {
+    const until = period.until;
+    const from = periods[index + 1]?.from;
+    return until && from && gapDays(until, from) > LONGEST_GAP_DAYS ? [{ until, from }] : [];
+  });
+}
+
 /**
  * The place's standing periods with every gap a ruin spans closed (#3135): a
  * ruin stands, so where one begins no later than a standing period ends and
