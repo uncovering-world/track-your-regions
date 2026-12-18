@@ -30,3 +30,5 @@
 {"slug": "santa-cruz-de-la-sierra", "name": "Santa Cruz de la Sierra", "country": "Bolivia", "country_code": "BO", "lat": -17.7834, "lon": -63.1822, "radius_km": 100, "surveyed": "2026-12-17"}
 {"slug": "margarita-island", "name": "Margarita Island", "country": "Venezuela", "country_code": "VE", "lat": 11.0, "lon": -64.05, "radius_km": 45, "surveyed": "2026-12-17"}
 {"slug": "port-of-spain", "name": "Port of Spain", "country": "Trinidad and Tobago", "country_code": "TT", "lat": 10.657, "lon": -61.513, "radius_km": 40, "surveyed": "2026-12-17"}
+{"slug": "higuey", "name": "Higüey", "country": "Dominican Republic", "country_code": "DO", "lat": 18.617, "lon": -68.712, "radius_km": 22, "surveyed": "2026-12-18"}
+{"slug": "bobo-dioulasso", "name": "Bobo-Dioulasso", "country": "Burkina Faso", "country_code": "BF", "lat": 11.18, "lon": -4.29, "radius_km": 60, "surveyed": "2026-12-18"}
