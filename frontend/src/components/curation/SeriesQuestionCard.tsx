@@ -29,7 +29,7 @@ import { alpha } from '@mui/material/styles';
 
 import { queryKeys } from '../../api/queryKeys';
 import { SeriesParts } from './SeriesParts';
-import { getSeriesCandidates, answerSeriesQuestion, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
+import { getSeriesCandidates, answerSeriesQuestion, type SeriesCandidates, type SeriesQuestion, type SeriesQuestionMembersItem } from '../../api/curation';
 import type { PartCandidate } from '../../api/parts';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { ApiError } from '../../api/fetchUtils';
@@ -42,6 +42,7 @@ import { worldViewList } from '../../utils/worldViewList';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
+import { ProgressChoice } from './parts/GroupProgress';
 import { PartSearch } from './parts/PartSearch';
 import { placeLine } from './parts/partWords';
 import { ReadFold, type ReadRow } from './ReadFold';
@@ -277,6 +278,22 @@ export function SeriesQuestionCard(props: CardProps) {
   return <SeriesReview key={`${props.item.id}-${props.item.series_question?.readAt}`} {...props} />;
 }
 
+function previewOf(
+  question: SeriesQuestion, members: number[], added: ReadonlySet<string>,
+  snapshot: SeriesCandidates | undefined,
+) {
+  const selected = new Set(members);
+  const chosen = question.members.filter(m => selected.has(m.place.id));
+  const waiting = chosen.some(m => m.place.waiting);
+  const names = chosen.map(m => m.place.name);
+  const omitted: string[] = [];
+  for (const candidate of snapshot?.candidates ?? []) {
+    if (added.has(candidate.item)) names.push(candidate.label ?? candidate.item);
+    else if (candidate.memberId === null || !selected.has(candidate.memberId)) omitted.push(candidate.label ?? candidate.item);
+  }
+  return { waiting, names, omitted };
+}
+
 function SeriesReview({ item, onDone, onSkip }: CardProps) {
   const question = item.series_question;
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -285,6 +302,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
   const [ticked, setTicked] = useState<ReadonlySet<number>>(
     () => new Set((question?.members ?? []).filter((member) => member.inScope).map((member) => member.place.id)),
   );
+  const [certifiedSet, setCertifiedSet] = useState<string | null>(null);
   const [browse, setBrowse] = useState(false);
   const [added, setAdded] = useState<ReadonlySet<string>>(new Set());
   const snapshot = useQuery({
@@ -305,6 +323,11 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
     .filter(({ inScope, place }) => inScope && ticked.has(place.id) && (!snapshot.data || eligible.has(place.id)))
     .map((member) => member.place.id);
   const parts = picked === 'series' ? members.length + added.size : 0;
+  const { waiting, names, omitted } = previewOf(question, members, added, snapshot.data);
+  // A queue reread may change scope or publication without changing the proposal timestamp.
+  const selection = JSON.stringify([members, [...added], snapshot.data?.version]);
+  const certify = !waiting && certifiedSet === selection;
+  if (certifiedSet !== null && !certify) setCertifiedSet(null);
   const loading = picked === 'series' && question.hasCandidates && !snapshot.data;
   const candidates = snapshot.isError
     ? <Button onClick={() => void snapshot.refetch()}>Could not load parts. Retry</Button>
@@ -320,6 +343,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
     answering.press({
       send: () => answerSeriesQuestion(item.id, {
         ...bodyOf(picked, members, same),
+        ...(picked === 'series' && certify && parts >= 2 ? { certify: true } : {}),
         ...(picked === 'series' && added.size && snapshot.data
           ? { additions: { version: snapshot.data.version, items: [...added] } } : {}),
       }),
@@ -333,6 +357,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
       // Answered elsewhere, or its parts changed: the queue is read again.
       onRefused: (error) => {
         if (error instanceof ApiError && error.status === 409) {
+          setCertifiedSet(null);
           setAdded(new Set());
           if (question.hasCandidates) void snapshot.refetch();
           invalidateExperiences(queryClient, { experienceId: item.id });
@@ -366,7 +391,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
             {picked === 'series' && (
               <>
                 <Typography component="h4" sx={{ fontSize: 16, fontWeight: 500 }}>Which places are its parts?</Typography>
-                {!question.hasCandidates && <GroupStep question={question} ticked={ticked} busy={busy} onTick={tick} />}
+                {!question.hasCandidates && <GroupStep question={question} ticked={ticked} busy={busy} onTick={(id, on) => { setCertifiedSet(null); tick(id, on); }} />}
                 {question.hasCandidates && !snapshot.data && candidates}
                 {question.hasCandidates && snapshot.data && (
                     <>
@@ -377,6 +402,7 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
                       <SeriesParts data={snapshot.data} question={question} selection={{
                         linked: ticked, added, busy,
                         change: (key, on) => {
+                          setCertifiedSet(null);
                           if (typeof key === 'number') tick(key, on);
                           else setAdded(before => {
                             const next = new Set(before);
@@ -393,6 +419,12 @@ function SeriesReview({ item, onDone, onSkip }: CardProps) {
                   )}
               </>
             )}
+            {parts >= 2 && !loading && (waiting ? (
+              <Typography variant="body2">Confirm the complete list in Parts once all selected places are published.</Typography>
+            ) : (
+              <ProgressChoice omitted={omitted} names={names} proposed={question.parts} checked={certify}
+                onChange={on => setCertifiedSet(on ? selection : null)} busy={busy} />
+            ))}
             {picked === 'not_series' && (
               <Typography sx={STEP_TEXT}>It keeps its one pin, and this question is not asked again.</Typography>
             )}

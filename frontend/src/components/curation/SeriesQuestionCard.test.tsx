@@ -117,6 +117,32 @@ describe('a place that may be a group of places', () => {
     }));
   });
 
+  it('withholds the complete-list choice while a selected member awaits publication', () => {
+    show(CATACOMBS);
+    fireEvent.click(screen.getByRole('button', { name: 'A group of places' }));
+    expect(screen.queryByRole('checkbox', { name: /complete list of group members/ })).toBeNull();
+    expect(screen.getByText(/once all selected places are published/)).toBeTruthy();
+  });
+
+  it('certifies only an explicit choice and resets it after a member changes', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 13534, answer: 'series', members: [56101, 56102, 56103] });
+    show(item(13534, 'Catacombs of Rome', { ...CATACOMBS_QUESTION,
+      members: CATACOMBS_QUESTION.members.map(m => ({ ...m, place: { ...m.place, waiting: false } })),
+    }));
+    fireEvent.click(screen.getByRole('button', { name: 'A group of places' }));
+    const choice = screen.getByRole('checkbox', { name: /complete list of group members/ }) as HTMLInputElement;
+    expect(choice.checked).toBe(false);
+    fireEvent.click(choice);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Catacombs of San Sebastiano' }));
+    expect(choice.checked).toBe(false);
+    expect(screen.getByText(/Wikidata named 43 parts/)).toBeTruthy();
+    fireEvent.click(choice);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: a group of 3' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(13534, {
+      answer: 'series', members: [56101, 56102, 56103], certify: true,
+    }));
+  });
+
   it('makes it a group of the places ticked, all four at first', async () => {
     mockedAnswer.mockResolvedValue({ experienceId: 13534, answer: 'series', members: [56101, 56102, 56103] });
     show(CATACOMBS);
@@ -249,4 +275,25 @@ describe('the same place as … (#2126)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Choose' }));
     expect(screen.getByText(/^Medinet Habu temple folds into Medinet Habu, the older entry\./)).toBeTruthy();
   });
+});
+
+it('drops confirmation when a queue reread changes scope without a new timestamp', () => {
+  const client = new QueryClient();
+  const members = CATACOMBS_QUESTION.members.map(m => ({ ...m, place: { ...m.place, waiting: false } }));
+  const card = (lastInScope: boolean) => (
+    <QueryClientProvider client={client}>
+      <SeriesQuestionCard item={item(13534, 'Catacombs of Rome', {
+        ...CATACOMBS_QUESTION, members: members.map((m, i) => ({ ...m, inScope: i !== 3 || lastInScope })),
+      })} onDone={vi.fn()} />
+    </QueryClientProvider>
+  );
+  const { rerender } = render(card(true));
+  fireEvent.click(screen.getByRole('button', { name: 'A group of places' }));
+  const choice = () => screen.getByRole('checkbox', { name: /complete list of group members/ }) as HTMLInputElement;
+  fireEvent.click(choice());
+  expect(choice().checked).toBe(true);
+  rerender(card(false));
+  expect(choice().checked).toBe(false);
+  rerender(card(true));
+  expect(choice().checked).toBe(false);
 });

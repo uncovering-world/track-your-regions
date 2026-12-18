@@ -12,6 +12,7 @@ import type { PartCandidate, PartRow, PlaceParts as Parts } from '../../../api/p
 
 vi.mock('../../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn() }));
 vi.mock('../../../api/parts', () => ({
+  setGroupCertification: vi.fn(),
   fetchPlaceParts: vi.fn(),
   findPartCandidates: vi.fn(),
   addPart: vi.fn(),
@@ -19,7 +20,7 @@ vi.mock('../../../api/parts', () => ({
   replacePartLine: vi.fn(),
 }));
 
-import { addPart, fetchPlaceParts, findPartCandidates, replacePartLine, takeOutPart } from '../../../api/parts';
+import { setGroupCertification, addPart, fetchPlaceParts, findPartCandidates, replacePartLine, takeOutPart } from '../../../api/parts';
 import { ApiError } from '../../../api/fetchUtils';
 import { PlaceParts } from './PlaceParts';
 
@@ -343,4 +344,29 @@ describe('a group of places a curator made, with no part yet (#2126, mock M3)', 
     expect(await screen.findByText('No part yet.')).toBeInTheDocument();
     expect(screen.getByText('Nothing is drawn on the map until one is added.')).toBeInTheDocument();
   });
+});
+
+it('withdraws progress for exactly the standing members without taking any out', async () => {
+  mockedParts.mockResolvedValue({
+    ...SITE, series: true, parts: [CATHEDRAL, row(GIRALDA.place)], certification: { certified: true, proposed: 2, omitted: [] },
+  });
+  vi.mocked(setGroupCertification).mockResolvedValue({ certified: false });
+  show(SEVILLE, false);
+  fireEvent.click(await screen.findByRole('checkbox', { name: /complete list of group members/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Remove visit total' }));
+  await waitFor(() => expect(setGroupCertification).toHaveBeenCalledWith(SEVILLE, {
+    certified: false, members: [CATHEDRAL.place.id, GIRALDA.place.id],
+  }));
+});
+
+it('rereads the parts and clears the stale choice after a certification conflict', async () => {
+  mockedParts.mockClear().mockResolvedValue({
+    ...SITE, series: true, parts: [CATHEDRAL, row(GIRALDA.place)], certification: { certified: false, proposed: 2, omitted: [] },
+  });
+  vi.mocked(setGroupCertification).mockRejectedValueOnce(new ApiError('Conflict', 409, 'Review the current parts.', undefined));
+  show(SEVILLE, false);
+  fireEvent.click(await screen.findByRole('checkbox', { name: /complete list of group members/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm complete list' }));
+  await waitFor(() => expect(mockedParts).toHaveBeenCalledTimes(2));
+  expect(screen.queryByRole('button', { name: 'Confirm complete list' })).toBeNull();
 });

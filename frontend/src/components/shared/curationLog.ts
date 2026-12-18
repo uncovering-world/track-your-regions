@@ -299,6 +299,12 @@ export function logValue(value: unknown, max = 40): string {
 }
 
 function formatEditedChanges(d: Record<string, unknown>): string | null {
+  const group = d.groupCertification as { certified?: boolean; members?: unknown[] } | undefined;
+  if (group && Array.isArray(group.members)) {
+    const places = group.members.map(id => `#${id}`).join(', ');
+    const action = group.certified ? 'Confirmed the complete list' : 'Removed the group visit total';
+    return `${action} · ${group.members.length} places · ${places}`;
+  }
   const changes: string[] = [];
   for (const [field, val] of Object.entries(d)) {
     const change = val as { old?: unknown; new?: unknown } | undefined;
