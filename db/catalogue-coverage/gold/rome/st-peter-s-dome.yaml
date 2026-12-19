@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climbing-the-dome-of-st-peter-s
+ids: {wikidata: Q3699559}
+statements:
+  name: St Peter's Dome
+  alias: [Cupola di San Pietro]
+  shape: point
+  location: {lat: 41.90243, lon: 12.45328}
+  placed_in: Vatican City
+  part_of: {value: st-peter-s-basilica, role: feature, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica}
+  construction: {from: "1547", until: "1590"}
+  maker:
+    - {value: Michelangelo, role: architect}
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Domenico Fontana, role: builder}
+  access: open
+kinds:
+  viewpoints: {}
+sources:
+  - https://www.basilicasanpietro.va/it/products/la-cupola
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
+notes: |
+  The survey lists the climb, an activity. The gold writes the place climbed: the dome, a feature of the
+  basilica (concepts.md, DEC-504), with a ticket of its own that includes the basilica. Michelangelo designed
+  it from 1547; Giacomo della Porta and Domenico Fontana closed it in 1590.

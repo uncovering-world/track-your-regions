@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: apollo-belvedere
+ids: {wikidata: Q619135}
+statements:
+  name: Apollo Belvedere
+  held_at:
+    - {value: museo-pio-clementino, from: "1816", source: https://en.wikipedia.org/wiki/Apollo_Belvedere}
+    - {value: world/louvre, from: "1798", until: "1815", source: https://en.wikipedia.org/wiki/Apollo_Belvedere}
+    - {value: museo-pio-clementino, from: "1511", until: "1798", source: https://en.wikipedia.org/wiki/Apollo_Belvedere}
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Apollo_Belvedere
+unmodelled:
+  - fact: "The Apollo Belvedere is a Roman copy of a lost Greek bronze attributed to Leochares"
+    missing: "a copy of an original that no longer exists, whose maker is known only by attribution"
+notes: |
+  A Roman marble copy, of about 120-140 AD, of a lost Greek bronze attributed to Leochares. Shown from 1511,
+  in the Louvre from 1798, back after 1815. A copy of a lost original by an attributed maker is not held
+  (gaps.yaml).

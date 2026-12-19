@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-peter-s-basilica
+ids: {wikidata: Q12512}
+statements:
+  name: St Peter's Basilica
+  alias: [Basilica di San Pietro, Basilica Papale di San Pietro in Vaticano]
+  shape: area
+  location: {lat: 41.90222, lon: 12.45342}
+  placed_in: Vatican City
+  construction: {from: "1506-04-18", until: "1626-11-18"}
+  maker:
+    - {value: Donato Bramante, role: architect}
+    - {value: Michelangelo, role: architect}
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Carlo Maderno, role: architect}
+    - {value: Gian Lorenzo Bernini, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://www.basilicasanpietro.va/it/san-pietro/la-basilica
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
+notes: |
+  The foundation stone was laid on 18 April 1506, and the basilica was consecrated on 18 November 1626.
+  It stands where Old St Peter's stood. The older basilica was taken down as the new one rose, and has no
+  file here.

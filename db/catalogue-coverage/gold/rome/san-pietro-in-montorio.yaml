@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1258576}
+statements:
+  name: San Pietro in Montorio
+  shape: area
+  location: {lat: 41.8886, lon: 12.4667}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Pietro_in_Montorio
+notes: |
+  Written because a work in the gold was held here; the churches cluster completes it.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sistine-chapel
+ids: {wikidata: Q2943}
+statements:
+  name: Sistine Chapel
+  alias: [Cappella Sistina]
+  shape: point
+  location: {lat: 41.90296, lon: 12.45443}
+  placed_in: Vatican City
+  part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina.html}
+  construction: {from: "1477", until: "1480"}
+  maker: {value: Baccio Pontelli, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: chapel}
+  art-museums: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+  - https://en.wikipedia.org/wiki/Sistine_Chapel
+notes: |
+  Sixtus IV had the old Cappella Magna rebuilt between 1477 and 1480; it was consecrated on 15 August 1483.
+  A visitor enters it only on the Vatican Museums' route, which ends here. Conclaves are held in it.

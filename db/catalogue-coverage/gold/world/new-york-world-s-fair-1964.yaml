@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1189910}
+statements:
+  name: 1964 New York World's Fair
+  shape: area
+  placed_in: United States > New York > New York City
+  occurrence: {from: "1964-04-22", until: "1965-10-17"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/1964_New_York_World%27s_Fair
+notes: |
+  In the gold for the Pietà's one journey out of St Peter's, a loan to the fair's Vatican Pavilion.

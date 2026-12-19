@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vatican-museums
+ids: {wikidata: Q182955}
+statements:
+  name: Vatican Museums
+  alias: [Musei Vaticani]
+  shape: area
+  location: {lat: 41.90639, lon: 12.45444}
+  placed_in: Vatican City
+  access: open
+  website: https://www.museivaticani.va/
+kinds:
+  art-museums: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei.html
+  - https://en.wikipedia.org/wiki/Vatican_Museums
+unmodelled:
+  - fact: "The Vatican Museums date their beginning to 1506; the Pinacoteca's gallery is older than its 1932 building"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  One entrance, on Viale Vaticano, and one ticket for every museum, room and chapel inside. The museums
+  date their beginning to 1506, when Julius II showed the Laocoön; the model's snapshot has no field for an
+  institution's founding (gaps.yaml).

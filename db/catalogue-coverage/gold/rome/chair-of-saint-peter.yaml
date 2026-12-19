@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: chair-of-saint-peter-bernini
+ids: {wikidata: Q733893}
+statements:
+  name: Chair of Saint Peter
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: st-peter-s-basilica, from: "1666", source: https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro}
+kinds:
+  notable-works: {}
+sources:
+  - https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro
+notes: |
+  Completed in 1666 after ten years of work, for Alexander VII.

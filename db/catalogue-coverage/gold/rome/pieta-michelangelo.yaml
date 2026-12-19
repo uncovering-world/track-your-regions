@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: pieta-michelangelo
+ids: {wikidata: Q235242}
+statements:
+  name: Pietà
+  maker: {value: Michelangelo, role: artist}
+  held_at:
+    - {value: st-peter-s-basilica, source: https://www.basilicasanpietro.va/it/san-pietro/la-pieta-di-san-pietro}
+    - {value: world/new-york-world-s-fair-1964, role: loan, from: "1964-04", until: "1965-10", source: https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)}
+kinds:
+  notable-works: {}
+sources:
+  - https://www.basilicasanpietro.va/it/san-pietro/la-pieta-di-san-pietro
+  - https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)
+unmodelled:
+  - fact: "The Pietà was made in 1498-1499"
+    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+notes: |
+  Made in 1498-1499 for the tomb of Cardinal Jean de Bilhères in the Chapel of the King of France in Old St
+  Peter's. It was moved into the new basilica as the old one came down; no source read dates that move, so the period
+  has no start. It has stood in the first chapel of the north aisle since the 18th century, and was lent to the
+  1964 New York World's Fair, which closed in October 1965; it was back in the basilica in November. Its making is not held (gaps.yaml).

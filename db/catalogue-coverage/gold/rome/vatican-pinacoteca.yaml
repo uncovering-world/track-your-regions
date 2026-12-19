@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vatican-pinacoteca
+ids: {wikidata: Q774940}
+statements:
+  name: Vatican Pinacoteca
+  alias: [Pinacoteca Vaticana]
+  shape: point
+  location: {lat: 41.90573, lon: 12.45277}
+  placed_in: Vatican City
+  part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/la-pinacoteca/la-pinacoteca.html}
+  construction: {until: "1932-10-27"}
+  maker: {value: Luca Beltrami, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/la-pinacoteca/la-pinacoteca.html
+notes: |
+  Its building, by Luca Beltrami for Pius XI, was inaugurated on 27 October 1932. The gallery itself is
+  older; the paintings Napoleon took came back to the Vatican in 1816.

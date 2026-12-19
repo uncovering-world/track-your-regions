@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-last-judgment-michelangelo
+ids: {wikidata: Q567861}
+statements:
+  name: The Last Judgment
+  maker: {value: Michelangelo, role: artist}
+  held_at: {value: sistine-chapel, from: "1541", source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html}
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+notes: |
+  On the altar wall, painted from 1536 to the autumn of 1541.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feast-of-saints-peter-and-paul-29-june
+ids: {wikidata: Q153043}
+statements:
+  name: Feast of Saints Peter and Paul
+  shape: none
+  placed_in: Italy > Lazio > Rome
+  held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul}
+  season: held:06-29/06-29
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Feast_of_Saints_Peter_and_Paul
+unmodelled:
+  - fact: "The feast of 29 June is kept by the whole Church, and Rome celebrates it as its patrons' day"
+    missing: "a celebration in one place of a feast kept everywhere; the gold can name only one place for one subject"
+notes: |
+  On 29 June, Rome's patron saints' day and a holiday in the city; the pope celebrates Mass in the basilica.
+  The item, Q153043, is the feast as the Church keeps it everywhere; the file stands for Rome's
+  celebration of it, which has no item of its own.

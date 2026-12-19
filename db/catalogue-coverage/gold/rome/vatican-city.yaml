@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vatican-city
+ids: {wikidata: Q237, whc: "286"}
+statements:
+  name: Vatican City
+  shape: area
+  location: {lat: 41.904, lon: 12.453}
+  placed_in: Vatican City
+  claimed_by: {value: VA, from: "1929-02-11"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1984"}
+    criterion: [i, ii, iv, vi]
+sources:
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
+  - https://en.wikipedia.org/wiki/Vatican_City
+notes: |
+  The whole state is the World Heritage property 286, inscribed in 1984 on criteria (i), (ii), (iv) and (vi).
+  Its area in hectares is left out: UNESCO's page refuses automated readers (403), and no other source read
+  states the property's area. The state dates from the Lateran Treaty, 11 February 1929.
