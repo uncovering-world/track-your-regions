@@ -1845,7 +1845,7 @@ curation gate's, declared in `db/init/02-gate.sql` beside the act vocabulary of
 one and takes only its own acts (`CATALOGUE_ACTIONS`, `@tyr/shared/curationLog`): a merge of
 two places on one Wikidata item (`merged`, ADR-0086), an exact component candidate its rule
 accepts (`component_items_answered`, ADR-0141), a near pair Wikidata answers *part of*
-(`merge_proposal_answered`, ADR-0150), a run's refusal of a membership it had admitted
+(`merge_proposal_answered`, ADR-0150) or the World Heritage list answers *two places* (the same act, ADR-0272), a run's refusal of a membership it had admitted
 (`admission_changed`), a run's publication of an arrival gone at a dated end (`published`,
 ADR-0228, § A place's periods), and a group of places the World Heritage list answers
 (`series_question_answered`, ADR-0260, § Review Queue). The writer's input type allows a null curator on those alone, a run's
@@ -12004,6 +12004,35 @@ arrives with a later subset build, marks no place (`mark_pairing_due()` has no t
 `place_identifiers` or `wikidata_claims`), so such a pair stays a question until something else
 marks one of its places, or the rule's version moves.
 
+**The World Heritage list answers two of its components *two places*** (#3162,
+[ADR-0272](../decisions/0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md)).
+After Wikidata's answer, the drain answers *two places* an open pair a near rule found by names
+(`found_by` `similar` or `words`) whose places are both components of one site, each under its own
+record of World Heritage components there, the two references distinct (`answerComponentsApart`,
+`componentsApartSql` in `services/sync/componentPairs.ts`). Two such places are never one place
+(ADR-0203 decision 4), and the list names them apart. A pair is left to a curator where its places
+claim one Wikidata item (L'Arc and Cova de l'Arc of the Rock Art of the Mediterranean Basin both
+carry Q43128537), where a P361 or P527 statement of the local subset ties their items either way,
+where the two records carry one reference, where the subset holds no build to read those from, or
+holds one whose unlogged tables a database crash emptied (`ENTITIES_HELD_SQL`, `heldSubset`'s rule
+in `subsetTables.ts`), where a curator took the answer back (`taken_back_at`), and where a curator is
+answering it at that moment (the pair's advisory lock, as Wikidata's answer takes it). A pair that
+waited for the subset is asked again by the next build swapped in, whose round pairs the places of
+every pair the list answers (`statementRound`), marked or not. The answer names no curator:
+`answered_by` is null, `answered_by_catalogue` is true and `answer_statement` is null, which the
+widened `experience_merge_proposals_catalogue_check` allows for *two places* alone (migration 336).
+Its `merge_proposal_answered` row, on the pair's `place_a`, carries
+`catalogue: 'world-heritage-list'` and `basis: {siteId, siteName, ref, otherRef}`, this place's
+reference first, and the history shows it as *The catalogue, from the World Heritage list*, with
+"The World Heritage list: two components of Rock Art of the Mediterranean Basin on the Iberian
+Peninsula, 874-197 and 874-190" under the pair. The statement is staged: the batch's open pairs,
+then those of two components, then the Wikidata tables of those few, 18 ms for a batch of 200
+places at Barranc de l'Infern and 21 ms over the whole catalogue on the development catalogue on
+2026-12-19. Rule version 13 brought it: on that catalogue it answers 897 of the 901 open pairs of
+two components, among them the 650 of the Rock Art of the Mediterranean Basin's shelters and the 56
+of the Dilmun Burial Mounds, and takes 220 of the 226 cards those pairs made off the queue, from
+1,383 open pairs on 560 cards to 486 on 340. The run's closing line counts them (`pairingSentence`).
+
 **A part statement toward a place with parts, at any distance** (#3073,
 [ADR-0259](../decisions/0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md)).
 The near rules pair pins with alike names, and leave every serial object out, so a statement toward
@@ -12041,8 +12070,8 @@ answered either. A pair a curator took back stays while it waits, with its mark 
 so the pass never answers it after the twin question is settled, and its distance follows its
 places as an open pair's does, since its card shows it. A statement a later subset build adds or drops marks no place, so the drain
 records the build whose statements it last read (`experience_pairing_rule.statements_build_id`)
-and, when a newer one is swapped in, pairs the places of every statement pair over the catalogue
-and of every open one first (`statementRound`, 0.7 s on the development catalogue on
+and, when a newer one is swapped in, pairs the places of every statement pair over the catalogue,
+of every open one and of every open pair the World Heritage list answers first (`statementRound`, 0.7 s on the development catalogue on
 2026-12-16). The pair is measured between the nearest pins of the two, each place's own or its
 offered leaves' (the wall's 214 m from the Grindon camp), keeps its statement in `found_statement`
 (`{property, subject, value, partId}`, migration 328) and takes `STATEMENT_ANSWER_REACH_M`, 10 km,
@@ -12225,13 +12254,16 @@ named; a merge's answer is taken back by the merge's own *Undo*, which opens the
 and *unrelated* from their history rows, as any pair's.
 
 **A *part of* or *two places* is taken back from the history** (#1991, ADR-0150 decision 4). The
-`merge_proposal_answered` row of either answer, the pass's or a curator's, offers *Take back this
-answer* until a later row names the same pair (`takeablePair`, `curationLog.ts`).
+`merge_proposal_answered` row of either answer, the pass's, the World Heritage list's (ADR-0272) or
+a curator's, offers *Take back this answer* until a later row names the same pair (`takeablePair`,
+`curationLog.ts`).
 `POST /api/experiences/:id/merge-proposals/:proposalId/take-back`
 (`mergeProposalTakeBackController.ts`) takes the pair's advisory lock, then both places' locks, and
 is scoped by the sources of both places' memberships. It opens the pair again
 (`takeBackMergeProposal`, `mergeProposalAnswers.ts`) and stamps `taken_back_at`, so the pair is back
-on the queue and the pass never answers it from Wikidata again. It writes one
+on the queue and the pass never answers it from Wikidata or the World Heritage list again; the row
+names whose answer it took back (`catalogue`: `wikidata` or `world-heritage-list`), read as
+"— taken back from the World Heritage list, asked again". It writes one
 `merge_proposal_taken_back` row on the card's place (`id`): the pair's `place_a`, or either place of a pair one item proposed, whose card follows the serial object's shape and moves when a curator pins it an area. A curator's no to lying within is taken
 back the same way, in the `place` scope of both places: its row is deleted rather than opened, since
 it was never a question, or given back the names' answer it replaced, and the pair is derived again
