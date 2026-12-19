@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: curia-julia
+ids: {wikidata: Q1144514}
+statements:
+  name: Curia Julia
+  shape: point
+  location: {lat: 41.89293, lon: 12.4854}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  The Senate's house.

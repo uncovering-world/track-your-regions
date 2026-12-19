@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-fora
+ids: {wikidata: Q216568}
+statements:
+  name: Imperial Fora
+  alias: [Fori Imperiali]
+  shape: area
+  location: {lat: 41.89444, lon: 12.48556}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di
+  - https://en.wikipedia.org/wiki/Imperial_fora
+notes: |
+  The fora the emperors built beside the Roman Forum, seen from Via dei Fori Imperiali and walked on a ticket
+  of their own. Rome's Sovrintendenza Capitolina runs them, not the state's Colosseum park.

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-saturn
+ids: {wikidata: Q746721}
+statements:
+  name: Temple of Saturn
+  shape: point
+  location: {lat: 41.89243, lon: 12.48411}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
