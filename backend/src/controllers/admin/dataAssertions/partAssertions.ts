@@ -7,8 +7,9 @@
  */
 
 import {
-  MEMBERSHIPS, membershipAdmittedSql, partRecordSql, placeOfferedSql,
+  MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, partRecordSql, placeOfferedSql,
 } from '../../../db/membership.js';
+import { itemReadingSql } from '../../experience/candidateReading.js';
 import {
   hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql,
 } from '../../../db/readerPredicates.js';
@@ -183,6 +184,43 @@ const itemHoldingAnotherPart: CatalogueAssertion = {
 };
 
 /**
+ * A component candidate the catalogue refused on Jev's reading (#3139,
+ * ADR-0271): Jev read it as another place, sure of it, standing 150 m or more
+ * from the component, with nothing on its card for it. Each row is legitimate
+ * by that rule, so it is a watch: the list is where the catalogue's refusals
+ * are read back across every site, with the reading and the distance that
+ * made each, and a refusal a curator reads as wrong is taken back from the
+ * History of the site's card. Measured on the development catalogue on
+ * 2026-12-19, before the first pass refused any: four candidates, all four
+ * another place by the hand review on #3139.
+ */
+const candidateRefusedOnReading: CatalogueAssertion = {
+  id: 'component-candidate-refused-on-reading',
+  area: 'places',
+  title: "A component candidate the catalogue refused on Jev's reading",
+  kind: 'watch',
+  meaning:
+    'Jev was sure the candidate is another place, standing apart from the component. '
+    + 'Nothing on its card spoke for it, so the catalogue refused it without a curator. '
+    + 'Where it is the component after all, a curator takes the refusal back in the History of the site\'s card.',
+  sql: `SELECT rec.whole_id, w.name AS whole_name, rec.external_id AS reference, part.name AS part_name,
+               p.wikidata_item AS item, p.item_label AS label, p.distance_m AS metres,
+               (${itemReadingSql('p')}) ->> 'confidence' AS confidence
+          FROM experience_component_item_proposals p
+          JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id AND ${componentRecordSql('rec')}
+          JOIN experiences part ON part.id = rec.experience_id
+          JOIN experiences w ON w.id = rec.whole_id
+         WHERE p.answer = 'refused' AND p.answered_by_catalogue
+         ORDER BY w.name, rec.external_id, p.wikidata_item`,
+  describe: (row: AssertionRow) => {
+    const confidence = row.confidence === null || row.confidence === undefined
+      ? '' : `, Jev sure at ${Number(row.confidence).toFixed(2)}`;
+    return `${text(row, 'whole_name')} (#${count(row, 'whole_id')}), ${text(row, 'reference')} ${text(row, 'part_name')}: `
+      + `${text(row, 'label')} (${text(row, 'item')}), ${count(row, 'metres')} m away${confidence}`;
+  },
+};
+
+/**
  * How far the check walks a chain down, past any depth a writer makes: a chain
  * to this many places, and a loop of up to this many, whose closing step back
  * to its start is taken at the limit.
@@ -314,6 +352,7 @@ export const partAssertions: CatalogueAssertion[] = [
   partsOfOneWholeAtOneSpot,
   itemOnFarParts,
   itemHoldingAnotherPart,
+  candidateRefusedOnReading,
   partsInALoopOrTooDeep,
   wholeShapeDrift,
 ];

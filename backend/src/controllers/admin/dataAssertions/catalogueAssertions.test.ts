@@ -64,10 +64,12 @@ describe('the catalogue assertions as a set', () => {
     // holds (#1246), and which of two views is right differs place by place.
     // A part whose item holds another part of its site is #1944's: most such
     // items are a route holding its stages or an ensemble its buildings, so
-    // each row is a curator's look rather than a binding that is wrong.
+    // each row is a curator's look rather than a binding that is wrong. A
+    // candidate the catalogue refused on Jev's reading is ADR-0271's: refused by
+    // the rule, and listed so the refusals are read back and taken back.
     const watches = everyAssertion.filter(a => a.kind === 'watch').map(a => a.id);
     expect(watches).toEqual([
-      'item-holding-another-part',
+      'item-holding-another-part', 'component-candidate-refused-on-reading',
       'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'outline-under-the-inscribed-area', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
       'anchor-far-from-its-region',
       'work-makers-unconfirmed', 'archaeology-site-twin-of-a-world-heritage-row',

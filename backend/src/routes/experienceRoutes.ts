@@ -25,6 +25,7 @@ import {
   MergeProposalTakenBack,
   CurationLog,
   PointItemTakenBack,
+  CatalogueRefusalTakenBack,
   DeclineHeldResult,
   DeclineSourceResult,
   ExperienceEditResult,
@@ -60,7 +61,7 @@ import { takeBackMergeProposalAnswer } from '../controllers/experience/mergeProp
 import { askNamesakes } from '../controllers/experience/pointNamesakesController.js';
 import { searchReviewRegions } from '../controllers/experience/reviewRegionSearchController.js';
 import { getReviewQueueMap, getReviewQueueMapNames } from '../controllers/experience/reviewQueueMapController.js';
-import { takeBackPointItem } from '../controllers/experience/pointItemTakeBackController.js';
+import { takeBackCatalogueRefusal, takeBackPointItem } from '../controllers/experience/pointItemTakeBackController.js';
 import { getNearbyPictures } from '../controllers/experience/nearbyPicturesController.js';
 import { setPartRecordState } from '../controllers/experience/partRecordStateController.js';
 import { getWebsiteChecks } from '../controllers/experience/websiteChecksController.js';
@@ -687,6 +688,19 @@ export const experienceCurationRoutes = [
     body: takeBackPointItemBodySchema,
     response: PointItemTakenBack,
     handler: takeBackPointItem,
+  }),
+  // The way back from the catalogue's refusal of a candidate on Jev's reading
+  // (#3139, ADR-0271): the candidate open again, marked so only a curator
+  // answers it. A curator's refusal is not taken back. Scoped and limited as
+  // the item's take-back.
+  defineRoute({
+    method: 'post', path: '/:id/component-items/:recordId/refusal/take-back', access: 'curator', cache: 'no-store',
+    limiter: authenticatedLimiter,
+    summary: "Take back the catalogue's refusal of a component's candidate item",
+    params: componentRecordParamsSchema,
+    body: takeBackPointItemBodySchema,
+    response: CatalogueRefusalTakenBack,
+    handler: takeBackCatalogueRefusal,
   }),
 
   // A curator's correction to one work of one museum: what it is called, who made

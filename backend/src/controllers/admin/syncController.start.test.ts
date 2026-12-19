@@ -26,7 +26,7 @@ import { runningSyncs, syncPlacePass } from '../../services/sync/index.js';
 import { afterRun } from './afterRun.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
-import { acceptSureReadings } from '../experience/sureReadings.js';
+import { answerSureReadings } from '../experience/sureReadings.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { adminDeclaredRoutes } from '../../routes/adminDeclaredRoutes.js';
 
@@ -67,7 +67,7 @@ describe('a start is followed by the run\'s after-steps', () => {
     await start(false);
 
     await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(
-      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings },
+      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, answerRead: answerSureReadings },
     ));
     // After the run, never beside it.
     expect(mockedAfter.mock.invocationCallOrder[0]).toBeGreaterThan(mockedSync.mock.invocationCallOrder[0]);
@@ -92,7 +92,7 @@ describe('a start is followed by the run\'s after-steps', () => {
     await start(false);
 
     await vi.waitFor(() => expect(mockedAfter).toHaveBeenCalledWith(
-      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings },
+      4, expect.arrayContaining([4]), acceptExactCandidates, { read: readOpenCandidates, answerRead: answerSureReadings },
     ));
   });
 });

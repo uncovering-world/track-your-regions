@@ -24,14 +24,19 @@ import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget } from '../../services/sync/wikidataUtils.js';
 import type { PoolClient } from 'pg';
 import {
-  answerComponentItemsUnderLock, keyOf, readItemContents, type CatalogueRule, type ItemContents,
+  answerComponentItemsUnderLock, keyOf, readItemContents, type CandidateAnswer, type CatalogueRule, type ItemContents,
 } from './componentItemController.js';
-import type { CandidateKey } from './componentItemAnswers.js';
+import type { ProposalAnswer } from './componentItemAnswers.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 
-/** What a pass accepted: the components recorded, on how many sites, and the candidates left for the next pass. */
+/**
+ * What a pass answered: the components recorded, the candidates refused (only
+ * the rule on Jev's sure readings refuses, ADR-0271), on how many sites, and
+ * the candidates left for the next pass.
+ */
 export interface ExactAcceptance {
   accepted: number;
+  refused: number;
   sites: number;
   /** Candidates whose item's content could not be read, or whose site changed under the lock. */
   leftForNextPass: number;
@@ -49,7 +54,7 @@ export interface AcceptanceRun {
 }
 
 /** The open candidates the rule accepts, by the place that answers for their components (`recordAnswererSql`). */
-async function acceptable(siteId?: number, db: Queryable = pool): Promise<Map<number, CandidateKey[]>> {
+async function acceptable(siteId?: number, db: Queryable = pool): Promise<Map<number, CandidateAnswer[]>> {
   const result = await db.query<{ site_id: number; record_id: number; wikidata_item: string }>(
     `WITH open AS (
        SELECT ${recordAnswererSql('rec')} AS site_id, rec.whole_id, p.id, p.record_id, p.wikidata_item,
@@ -69,9 +74,11 @@ async function acceptable(siteId?: number, db: Queryable = pool): Promise<Map<nu
       ORDER BY c.site_id, c.id`,
     [siteId ?? null],
   );
-  const bySite = new Map<number, CandidateKey[]>();
+  const bySite = new Map<number, CandidateAnswer[]>();
   for (const row of result.rows) {
-    bySite.set(row.site_id, [...(bySite.get(row.site_id) ?? []), { recordId: row.record_id, item: row.wikidata_item }]);
+    bySite.set(row.site_id, [
+      ...(bySite.get(row.site_id) ?? []), { recordId: row.record_id, item: row.wikidata_item, answer: 'accepted' },
+    ]);
   }
   return bySite;
 }
@@ -82,23 +89,29 @@ async function acceptable(siteId?: number, db: Queryable = pool): Promise<Map<nu
  * answered one meanwhile) is refused by the writer and left for the next pass.
  */
 export async function acceptExactCandidates(siteId?: number, run: AcceptanceRun = {}): Promise<ExactAcceptance> {
-  return acceptBySite(acceptable, 'exact', run, siteId);
+  return answerBySite(acceptable, 'exact', run, siteId);
 }
 
 /** What a rule reads with: the pool, or the writer's client under the site's lock. */
 export type Queryable = Pick<PoolClient, 'query'>;
 
-/** The open candidates a catalogue rule accepts, by the place that answers for their components. */
-export type CandidatesByRule = (siteId?: number, db?: Queryable) => Promise<ReadonlyMap<number, readonly CandidateKey[]>>;
+/** The open candidates a catalogue rule answers and the answer it gives each, by the place that answers for their components. */
+export type CandidatesByRule = (siteId?: number, db?: Queryable) => Promise<ReadonlyMap<number, readonly CandidateAnswer[]>>;
+
+/** The answer the rule gives each candidate of the site, as the writer asks it under the lock. */
+async function answersOf(candidates: CandidatesByRule, site: number, db: Queryable): Promise<ReadonlyMap<string, ProposalAnswer>> {
+  return new Map((await candidates(site, db)).get(site)?.map(c => [keyOf(c), c.answer]) ?? []);
+}
 
 /**
- * Accept the candidates `candidates` finds, site by site, as the catalogue's
- * answer under `rule`: the items' content read first, then one transaction a
- * site through the curator's writer, which asks the rule again under the
- * site's lock, so that what changed during the read (a component renamed, a
- * reading gone stale) leaves the site for the next pass.
+ * Answer the candidates `candidates` finds, site by site, as the catalogue's
+ * answer under `rule`: the content of the items it accepts read first, then
+ * one transaction a site through the curator's writer, which asks the rule
+ * again under the site's lock, so that what changed during the read (a
+ * component renamed, a reading gone stale) leaves the site for the next pass.
+ * A refusal writes nothing on the component, so it reads no content.
  */
-export async function acceptBySite(
+export async function answerBySite(
   candidates: CandidatesByRule, rule: CatalogueRule, run: AcceptanceRun = {}, siteId?: number,
 ): Promise<ExactAcceptance> {
   const bySite = await candidates(siteId);
@@ -107,35 +120,36 @@ export async function acceptBySite(
   const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
   const read = run.readContents ?? (items => readItemContents(items, { budget, strict: true }));
   let accepted = 0;
+  let refused = 0;
   let sites = 0;
   let leftForNextPass = 0;
   for (const [site, siteCandidates] of bySite) {
     if (run.isCancelled?.()) break;
-    let contents: ItemContents;
+    const items = [...new Set(siteCandidates.filter(c => c.answer === 'accepted').map(c => c.item))];
+    let contents: ItemContents = new Map();
     try {
-      contents = await read([...new Set(siteCandidates.map(c => c.item))]);
+      if (items.length > 0) contents = await read(items);
     } catch (error) {
-      console.warn('[Component items] The contents of site %d could not be read; it waits for the next pass:', site, error);
-      leftForNextPass += siteCandidates.length;
-      continue;
+      // The site's acceptances wait; its refusals need no content and are written.
+      console.warn('[Component items] The contents of site %d could not be read; its acceptances wait for the next pass:', site, error);
     }
     // An item the read could not give its content, its picture's credit, waits
-    // alone: the site's other candidates are accepted.
-    const ready = siteCandidates.filter(c => contents.has(c.item));
+    // alone: the site's other candidates are answered.
+    const ready = siteCandidates.filter(c => c.answer !== 'accepted' || contents.has(c.item));
     leftForNextPass += siteCandidates.length - ready.length;
     // Asked again after the read, which can take minutes: a pass cancelled
     // meanwhile writes this site no more than the next.
     if (ready.length === 0 || run.isCancelled?.()) continue;
     const outcome = await answerComponentItemsUnderLock(
-      site, null, null, ready.map(c => ({ ...c, answer: 'accepted' as const })), contents, rule,
-      async client => new Set((await candidates(site, client)).get(site)?.map(keyOf) ?? []),
+      site, null, null, ready, contents, rule, client => answersOf(candidates, site, client),
     );
     if (outcome.result) {
       accepted += outcome.result.accepted;
+      refused += outcome.result.refused;
       sites += 1;
     } else {
       leftForNextPass += ready.length;
     }
   }
-  return { accepted, sites, leftForNextPass };
+  return { accepted, refused, sites, leftForNextPass };
 }

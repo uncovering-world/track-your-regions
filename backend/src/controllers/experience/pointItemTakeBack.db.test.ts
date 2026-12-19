@@ -3,7 +3,7 @@ import { pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
 import { answerComponentItemsUnderLock, openCandidates } from './componentItemController.js';
-import { takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
+import { takeBackCatalogueRefusalUnderLock, takeBackRecordItemUnderLock } from './pointItemTakeBackController.js';
 
 /**
  * A confirmed component item taken back (#1317), against PostgreSQL, by the
@@ -212,5 +212,56 @@ describe('a confirmed component item taken back (#1317)', () => {
     expect(outcome.result).toEqual({ recordId: line, item: 'Q98700', cleared: [], followed: [] });
     expect(await stored(line)).toMatchObject({ wikidata_item: null, claimed: false });
     expect(await openCandidates(SITE, 'all')).toEqual(expect.arrayContaining([{ recordId: line, item: 'Q98700' }]));
+  });
+});
+
+/**
+ * The catalogue's refusal of a candidate on Jev's reading taken back (#3139,
+ * ADR-0271): the candidate is open again and marked, so only a curator
+ * answers it; a curator's refusal stays.
+ */
+describe("the catalogue's refusal of a component candidate taken back", () => {
+  /** The candidate as it stands: its answer, who gave it, and whether it is marked taken back. */
+  const proposalRow = async () => (await pool.query<{ answer: string | null; answered_by: number | null; by_catalogue: boolean; marked: boolean }>(
+    `SELECT answer, answered_by, answered_by_catalogue AS by_catalogue, taken_back_at IS NOT NULL AS marked
+       FROM experience_component_item_proposals WHERE id = $1`, [fort],
+  )).rows[0];
+
+  it('opens the candidate again, marked so only a curator answers it, and logs it as a refusal taken back', async () => {
+    await pool.query(
+      `UPDATE experience_component_item_proposals
+          SET answer = 'refused', answered_at = NOW(), answered_by_catalogue = true WHERE id = $1`, [fort],
+    );
+
+    const outcome = await takeBackCatalogueRefusalUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT);
+
+    expect(outcome.result).toEqual({ recordId: bologa, item: BOLOGA_FORT });
+    expect(await proposalRow()).toEqual({ answer: null, answered_by: null, by_catalogue: false, marked: true });
+    expect(await openCandidates(SITE, 'all')).toEqual([{ recordId: bologa, item: BOLOGA_FORT }]);
+    const log = await pool.query<{ action: string; curator_id: number | null; details: unknown }>(
+      `SELECT action, curator_id, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id`, [SITE],
+    );
+    expect(log.rows).toEqual([{
+      action: 'component_item_taken_back', curator_id: curatorId,
+      details: { recordId: bologa, point: 'Bologa', item: BOLOGA_FORT, label: 'Castrul Bologa', refusal: true },
+    }]);
+  });
+
+  it("leaves a curator's refusal refused, and refuses a candidate no longer refused or not the place's", async () => {
+    await pool.query(
+      `UPDATE experience_component_item_proposals
+          SET answer = 'refused', answered_at = NOW(), answered_by = $2 WHERE id = $1`, [fort, curatorId],
+    );
+    expect((await takeBackCatalogueRefusalUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT)).refusal)
+      .toEqual({ status: 409, error: "A curator refused this candidate, and a curator's no stays" });
+    expect(await proposalRow()).toEqual({ answer: 'refused', answered_by: curatorId, by_catalogue: false, marked: false });
+
+    await pool.query('UPDATE experience_component_item_proposals SET answer = NULL, answered_by = NULL WHERE id = $1', [fort]);
+    expect((await takeBackCatalogueRefusalUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT)).refusal)
+      .toEqual({ status: 409, error: 'This candidate is no longer refused — reload the history' });
+    expect((await takeBackCatalogueRefusalUnderLock(bologa, SITE, curatorId, null, 'Q98799')).refusal)
+      .toEqual({ status: 404, error: 'No component of this place has that candidate' });
+    const log = await pool.query('SELECT 1 FROM experience_curation_log WHERE experience_id = $1', [SITE]);
+    expect(log.rowCount).toBe(0);
   });
 });
