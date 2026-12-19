@@ -52,6 +52,9 @@ const WIKIDATA_STATEMENTS: Readonly<Record<string, string>> = {
   // (`places/lifetime.ts`), or at an end time where it states no lifetime:
   // Malpasset Dam's, read where those ends are stated.
   used: 'P576 and P3999 and P582',
+  // An institution's founding: its earliest inception or opening (#3105), or
+  // its start time where it states neither.
+  founded: 'P571 and P1619 and P580',
   'metadata.imageCredit': 'P18',
   'metadata.website': 'P856',
   'metadata.wikipediaUrl': 'sitelink',

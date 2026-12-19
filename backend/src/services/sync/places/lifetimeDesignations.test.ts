@@ -156,8 +156,10 @@ describe('a designation\'s item reports no beginning, and a building keeps its o
 
   it('asks whether a class is a built structure only of the classes the designations carry', async () => {
     await readLifetimes(subsetOnlyDoor(), keyed(NAMED));
-    expect(subsetRootsOfClasses).toHaveBeenCalledTimes(1);
-    const [classes, roots] = vi.mocked(subsetRootsOfClasses).mock.calls[0];
+    // The other question is whether an item is an institution's (#3105, `institutionsOf`), asked of every item's classes.
+    const asked = vi.mocked(subsetRootsOfClasses).mock.calls.filter(([, roots]) => roots.length === 1);
+    expect(asked).toHaveLength(1);
+    const [classes, roots] = asked[0];
     expect(roots).toEqual(['Q811979']);
     expect([...classes].sort()).toEqual(ASKED);
   });
@@ -255,8 +257,11 @@ describe('the live service reads a designation as the subset does (#2850)', () =
     expect(live).toEqual(subset);
     expect(live.get('Q326183')?.place.stood).toHaveLength(1);
     expect(live.get('Q184429')).toEqual({ place: {} });
-    // The question is one the parity harness reads back against the subset.
-    const asked = sparql.mock.calls.map(([query]) => query).filter((query) => query.includes('VALUES ?c'));
+    // The question is one the parity harness reads back against the subset. The other asks
+    // whether an item is an institution's (#3105, `institutionsOf`), of every item's classes.
+    const questions = sparql.mock.calls.map(([query]) => query).filter((query) => query.includes('VALUES ?c'));
+    expect(questions).toHaveLength(2);
+    const asked = questions.filter((query) => /VALUES \?root \{\s*wd:Q811979\s*\}/.test(query));
     expect(asked).toHaveLength(1);
     const shape = SHAPES.find((candidate) => candidate.asked(asked[0]) !== null);
     const answer = shape?.asked(asked[0]) ?? [];

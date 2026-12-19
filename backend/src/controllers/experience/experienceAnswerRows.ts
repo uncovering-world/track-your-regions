@@ -13,10 +13,11 @@
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  CommemoratedSubject, Experience, ExperienceDetail, ListedKind, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  Experience, ExperienceDetail, ListedKind, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
   ListedImageCredit,
   LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
+import type { CommemoratedSubject } from '../../api/responses/placePeople.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import type { CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';

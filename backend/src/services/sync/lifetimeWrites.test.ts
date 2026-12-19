@@ -349,6 +349,34 @@ describe('a past position the run reads (#2893)', () => {
   });
 });
 
+describe('an institution\'s founding the run reads (#3105)', () => {
+  const FOUNDED_1830 = [open(on(1830))];
+  const founded = (decision: ReturnType<typeof decideLifetime>) => decision.write.founded;
+
+  it('writes the Gemäldegalerie\'s first founding unasked on a place readers see, filed as passed', () => {
+    const decision = decide({}, { founded: FOUNDED_1830 }, gate());
+    expect(founded(decision)).toEqual(FOUNDED_1830);
+    expect(decision.changes).toMatchObject([{ field: 'founded', passedTheGate: 'first-date' }]);
+    expect(decision.asked).toEqual([]);
+  });
+
+  it('asks of its own source\'s new reading or a dropped one on a place readers see, and writes it on one no reader sees yet', () => {
+    const changed = decide({ founded: held([open(on(1831))]) }, { founded: FOUNDED_1830 }, gate());
+    expect([founded(changed), changed.asked]).toEqual([undefined, [{ says: 'founded', ofMembership: false }]]);
+    const dropped = decide({ founded: held(FOUNDED_1830) }, {}, gate());
+    expect([founded(dropped), dropped.asked]).toEqual([undefined, [{ says: 'founded', ofMembership: false }]]);
+    const unseen = decide({ founded: held([open(on(1831))]) }, { founded: FOUNDED_1830 }, gate({ held: false }));
+    expect([founded(unseen), unseen.asked]).toEqual([FOUNDED_1830, []]);
+  });
+
+  it('asks of a founding another source gave on a place readers see, and keeps a curator\'s unasked', () => {
+    const other = decide({ founded: held([open(on(1831))], 2) }, { founded: FOUNDED_1830 }, gate());
+    expect([founded(other), other.asked]).toEqual([undefined, [{ says: 'founded', ofMembership: false }]]);
+    const curated = decide({ founded: held([open(on(1831))], CURATOR, 7) }, { founded: FOUNDED_1830 }, gate());
+    expect([founded(curated), curated.asked]).toEqual([undefined, []]);
+  });
+});
+
 describe('the gate reads a place\'s standing by the role each kind offers it in (#3093)', () => {
   const TEMPLE_GONE = [until(on(142), null, 'destroyed')];
   const TEMPLE_STANDS = [open(on(142))];
