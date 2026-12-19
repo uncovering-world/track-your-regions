@@ -3296,7 +3296,7 @@ INSERT INTO experience_sources (name, description, api_endpoint, api_config, dis
 VALUES (
     'Art Museums',
     'World''s most notable museums ranked by artwork fame, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     2,
     true,
@@ -3312,7 +3312,7 @@ INSERT INTO experience_sources (name, description, api_endpoint, api_config, dis
 VALUES (
     'Public art',
     'Notable outdoor sculptures, statues, fountains and murals worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     3,
     true,
@@ -3331,7 +3331,7 @@ VALUES (
     4,
     'Places of worship',
     'Cathedrals, churches, mosques, temples and shrines the world knows, and the works inside them, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{"enterSitelinks": 22, "staySitelinks": 18}'::jsonb,
     4,
     true,
@@ -3351,7 +3351,7 @@ VALUES (
     5,
     'Archaeology',
     'Archaeological sites and archaeology museums the world knows, and the finds inside the museums, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{"enterSitelinks": 22, "staySitelinks": 18, "findEnterSitelinks": 18, "findStaySitelinks": 15}'::jsonb,
     5,
     true,
@@ -3370,7 +3370,7 @@ VALUES (
     6,
     'Monuments & memorials',
     'Notable monuments, memorials, triumphal arches, columns and obelisks worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     6,
     true,
@@ -3388,7 +3388,7 @@ VALUES (
     7,
     'Towers',
     'Bell towers, minarets, pagodas, clock towers, TV towers and towers standing on their own worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     7,
     true,
@@ -3408,7 +3408,7 @@ VALUES (
     8,
     'Bridges & engineering marvels',
     'Bridges, aqueducts, dams, tunnels and a canal''s locks and lifts a traveller goes to or through, worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     8,
     true,
@@ -3426,7 +3426,7 @@ VALUES (
     9,
     'Squares & streets',
     'Squares, streets, promenades and stairways a visitor walks as a sight, worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     9,
     true,
@@ -3507,7 +3507,7 @@ VALUES (
     13,
     'Skyscrapers',
     'Skyscrapers a traveller looks at from the street or goes up for the view, worldwide, sourced from Wikidata',
-    'https://query.wikidata.org/sparql',
+    'https://query-next.wikidata.org/sparql',
     '{}'::jsonb,
     13,
     true,
@@ -5853,7 +5853,7 @@ COMMENT ON TABLE workbench.ai_learned_rules IS 'User-provided rules injected int
 -- Wikidata query cache (migration 029)
 -- =============================================================================
 
--- Answers from query.wikidata.org, kept so a failed run resumes where it stopped
+-- Answers from the Wikidata Query Service, kept so a failed run resumes where it stopped
 -- rather than at the first phase, and so a repeated question costs their cluster
 -- nothing. Museum run 61 died having already paid for 1166 artwork classes and
 -- threw them away.
@@ -5900,7 +5900,7 @@ CREATE TABLE IF NOT EXISTS workbench.wikidata_cache_policy (
 
 COMMENT ON TABLE workbench.wikidata_cache_policy IS 'Per-kind overrides for how long a cached Wikidata answer stays fresh. Absent kind = the default in wikidataCache.ts, which states why that number and not another.';
 
-COMMENT ON TABLE workbench.wikidata_query_cache IS 'Answers from query.wikidata.org, kept so a failed run resumes where it stopped and a repeated question costs their cluster nothing. Never a source of truth: every row carries its own expiry, a run can be told to ignore the cache entirely, and the admin panel shows each kind''s age and expiry with a button to drop it.';
+COMMENT ON TABLE workbench.wikidata_query_cache IS 'Answers from the Wikidata Query Service, kept so a failed run resumes where it stopped and a repeated question costs their cluster nothing. Never a source of truth: every row carries its own expiry, a run can be told to ignore the cache entirely, and the admin panel shows each kind''s age and expiry with a button to drop it.';
 COMMENT ON COLUMN workbench.wikidata_query_cache.query_hash IS 'SHA-256 of the asking source''s source_id and the exact query text (ADR-0047). The query is the question, so a changed filter is a different key and misses by construction rather than by remembering to invalidate.';
 COMMENT ON COLUMN workbench.wikidata_query_cache.expires_at IS 'Stored rather than derived: the row keeps the rule that applied when it was written, and the panel shows the same expiry the reader honours.';
 
