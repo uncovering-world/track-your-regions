@@ -82,6 +82,16 @@ describe('sparqlQuery', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('asks the QLever service, naming the timeout with its unit, which it refuses bare (#3099)', async () => {
+    fetchMock.mockResolvedValue(ok(GOOD_BODY));
+
+    await runWithTimers(sparqlQuery('SELECT * {}', '[Test]'));
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://query-next.wikidata.org/sparql');
+    expect(new URLSearchParams(init.body as string).get('timeout')).toBe('55000ms');
+  });
+
   it('retries a body that will not parse, and succeeds when the next one does', async () => {
     fetchMock
       .mockResolvedValueOnce(ok(MALFORMED_BODY))
@@ -142,9 +152,9 @@ describe('sparqlQuery', () => {
 
     await runWithTimers(sparqlQuery('SELECT * {}', '[Test]'));
 
-    // Their hard deadline is 60s and asking above it moves nothing: the query
-    // still dies there, but as a *gateway* error that says nothing about what
-    // went wrong. Under the ceiling the query engine answers instead.
+    // Their hard deadline is 60s and asking above it moves nothing. Asking
+    // under it ends a query that cannot finish sooner, and gives the service's
+    // time back to the queue.
     const body = String((fetchMock.mock.calls[0][1] as { body: string }).body);
     const asked = Number(/timeout=(\d+)/.exec(body)?.[1]);
     expect(asked).toBeLessThan(60000);
