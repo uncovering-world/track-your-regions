@@ -112,12 +112,15 @@ export type FieldSignificance = 'major' | 'minor';
  * A view of the place's periods that only fills in what the place holds
  * passes as well (`first-date`, ADR-0217 decision 3), decided by
  * `lifetimeWrites.ts`, and so does a list of makers where the place shows
- * none (`first-makers`), decided by `makerWrites.ts`.
+ * none (`first-makers`), decided by `makerWrites.ts`. A name where the place
+ * holds its own Wikidata item as its name (`first-name`, #3164) fills a name a
+ * reader never had: an id is never a name.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
+  'first-name',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 
@@ -681,11 +684,22 @@ function textDifferences(before: ExperienceSnapshot, incoming: ExperienceSnapsho
     }));
 }
 
+/**
+ * Whether the place holds its own Wikidata item as its name: a run that found
+ * no label once wrote the id (#3164). A name that only looks like an id is kept:
+ * the Warsaw skyscraper is called "Q22", and its item is Q15661493.
+ */
+function heldItsIdAsName(before: ExperienceSnapshot): boolean {
+  const item = before.metadata?.wikidataQid;
+  return typeof item === 'string' && WIKIDATA_ITEM.test(item) && before.name === item;
+}
+
 /** The class a text field's rewrite passes the gate as, if any. */
 function textPass(
   field: 'name' | 'subtitle' | 'description' | 'type' | 'imageUrl', before: ExperienceSnapshot, incoming: ExperienceSnapshot,
 ): { passedTheGate?: GatePass } {
   if (field === 'subtitle' && isEmptyValue(before.subtitle)) return { passedTheGate: 'first-subtitle' };
+  if (field === 'name' && heldItsIdAsName(before)) return { passedTheGate: 'first-name' };
   const passed = field === 'type' ? typePass(before.type, incoming.type, incoming.typeVocabulary) : null;
   if (passed) return { passedTheGate: passed };
   if (field !== 'type' && field !== 'imageUrl' && sameTypography(before[field], incoming[field])) {
