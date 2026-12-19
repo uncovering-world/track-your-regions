@@ -6948,8 +6948,10 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     -- The Catacombs of Rome (one pin in the city, its catacombs 20 km apart); the Airlift Memorial.
     experience_id integer NOT NULL CONSTRAINT experience_series_proposals_experience_id_key UNIQUE CONSTRAINT experience_series_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
     -- The first signal that asked, in this order: far_parts (Wikidata parts with coordinates of their
-    -- own over 3 km apart), second_point (a second coordinate over 1 km off), ensemble_class (a group
-    -- class stated directly), part_claims (catalogue places whose items name it as their whole).
+    -- own over 3 km apart), ensemble_class (a group class stated directly), part_claims (catalogue
+    -- places whose items name it as their whole). second_point (a second coordinate of its own over
+    -- 1 km off) is asked no more, an item's coordinates being the run's to choose among (ADR-0204),
+    -- and stays on the answered questions it asked.
     found_by      varchar(14) NOT NULL
                   CONSTRAINT experience_series_proposals_found_by_check CHECK (found_by IN ('far_parts', 'second_point', 'ensemble_class', 'part_claims')),
     proposed_at   timestamptz NOT NULL DEFAULT now(),
@@ -6960,7 +6962,7 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     named_parts   jsonb,        -- those parts by name where five or fewer, [{"item", "label"}]
     parts_spread_m integer,     -- how far apart the two farthest parts with a coordinate lie
     nearest_part_m integer,     -- how far its pin lies from the nearest part with a coordinate
-    own_spread_m  integer,      -- how far apart its own coordinates lie, none stating its part (P518)
+    own_spread_m  integer,      -- how far apart its own coordinates at their best rank, not ended (P582), lie; null where one states its part (P518)
     group_class   varchar(20),  -- the group class it states directly (P31), Q19479037 sculpture series
     group_class_label text,
     -- The catalogue places among its parts: what a group is offered as its parts, and all it may take.
