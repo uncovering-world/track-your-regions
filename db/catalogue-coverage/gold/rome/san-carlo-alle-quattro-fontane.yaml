@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-carlo-alle-quattro-fontane
+ids: {wikidata: Q867329}
+statements:
+  name: San Carlo alle Quattro Fontane
+  alias: [San Carlino, Saint Charles at the Four Fountains]
+  shape: area
+  location: {lat: 41.90181, lon: 12.49074}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1638", until: "1641"}
+  maker: {value: Francesco Borromini, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane
+notes: |
+  Borromini's first independent commission, for the Spanish Trinitarians on the Quirinal: commissioned in 1634,
+  the church built in 1638-1641 and dedicated in 1646. At his death in 1667 the façade still had no ornament;
+  its completion is not dated on the page read.

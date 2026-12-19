@@ -26,6 +26,9 @@
 - fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/basilica-of-st-john-lateran
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+- fact: "The Scala Santa's sanctuary stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status"
+  subject: rome/scala-santa
+  missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
 - fact: "Michelangelo's Moses is the centrepiece of the tomb of Pope Julius II in San Pietro in Vincoli, a monument with other figures of its own"
   subject: rome/moses-michelangelo
   missing: "a work that is part of another work; part_of is a place's field, and a work's parts and wholes cannot be stated"
@@ -35,3 +38,6 @@
 - fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
   subject: rome/st-paul-outside-the-walls
   missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+- fact: "The obelisk Bernini's elephant carries was raised by Pharaoh Apries at Sais about 580 BC and found in 1665 beside Santa Maria sopra Minerva; the monument was unveiled in 1667"
+  subject: rome/elephant-and-obelisk-bernini
+  missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"

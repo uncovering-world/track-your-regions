@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: church-of-the-gesu
+ids: {wikidata: Q719794}
+statements:
+  name: Church of the Gesù
+  alias: [Chiesa del Gesù, Chiesa del Santissimo Nome di Gesù]
+  shape: area
+  location: {lat: 41.89583, lon: 12.47972}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1568-06-26", until: "1584-11-25"}
+  maker:
+    - {value: Giacomo Barozzi da Vignola, role: architect}
+    - {value: Giacomo della Porta, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9
+notes: |
+  The mother church of the Jesuits, on Piazza del Gesù. Building began on 26 June 1568 to Vignola's design, and
+  the church was consecrated on 25 November 1584. Giacomo della Porta built the vault, dome and apse and revised
+  Vignola's façade; Giovanni Tristano and Giovanni de Rosis also directed the works but are not counted among
+  its main architects by the page read.

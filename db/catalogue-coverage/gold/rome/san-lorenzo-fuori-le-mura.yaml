@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-lorenzo-fuori-le-mura
+ids: {wikidata: Q738214}
+statements:
+  name: San Lorenzo fuori le Mura
+  alias: [Basilica of Saint Lawrence outside the Walls]
+  shape: area
+  location: {lat: 41.90253, lon: 12.52055}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Lorenzo_fuori_le_mura
+notes: |
+  Outside the walls, beside the Verano cemetery, over the tomb of St Lawrence. Pelagius II's church of the 580s
+  and Honorius III's 13th-century church in front of it were joined; the portico of about 1220 is the
+  Vassalletto family's. American bombs hit it in 1943; it was restored until 1948 and its façade rebuilt. No one construction
+  period or maker is written.

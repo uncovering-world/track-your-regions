@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-degli-angeli-e-dei-martiri
+ids: {wikidata: Q569253}
+statements:
+  name: Santa Maria degli Angeli e dei Martiri
+  alias: [Basilica of St. Mary of the Angels and of the Martyrs]
+  shape: area
+  location: {lat: 41.90306, lon: 12.49694}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Michelangelo, role: architect}
+    - {value: Jacopo Del Duca, role: architect}
+    - {value: Luigi Vanvitelli, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri
+notes: |
+  On Piazza della Repubblica, built inside the frigidarium and tepidarium of the Baths of Diocletian (297-306).
+  Pius IV ordered the church in 1561; Michelangelo adapted the ruin in 1563-1564, his pupil Jacopo Del Duca
+  carried on after his death, and Luigi Vanvitelli directed later work in 1749. No one construction period is
+  written. The church's relation to the baths, which are another place, is left to the archaeology cluster.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trinita-dei-monti
+ids: {wikidata: Q1229008}
+statements:
+  name: Trinità dei Monti
+  alias: [Santissima Trinità dei Monti, La Trinité-des-Monts]
+  shape: area
+  location: {lat: 41.90592, lon: 12.48364}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1502", until: "1585"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Trinit%C3%A0_dei_Monti
+notes: |
+  Above the Spanish Steps. Louis XII began the church in 1502 for the French Minims; it was consecrated by
+  Sixtus V in 1585. The architect of the façade is not known for certain, so no maker is written. The
+  Sallustian obelisk in front of it was moved there in 1789.

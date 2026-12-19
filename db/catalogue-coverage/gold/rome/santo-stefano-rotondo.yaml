@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santo-stefano-rotondo
+ids: {wikidata: Q919456}
+statements:
+  name: Santo Stefano Rotondo
+  alias: [Santo Stefano al Monte Celio, Basilica of St. Stephen in the Round on the Caelian Hill]
+  shape: area
+  location: {lat: 41.88452, lon: 12.49676}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio
+notes: |
+  Rome's first church on a circular plan, on the Caelian. Commissioned under Leo I (its roof beams date to about
+  455) and consecrated by Simplicius between 468 and 483; Innocent II rebuilt it in 1139-1143, abandoning the
+  outer ambulatory, and Bernardo Rossellino restored it in the 1450s. No one construction period or maker is
+  written.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-francesco-a-ripa
+ids: {wikidata: Q571088}
+statements:
+  name: San Francesco a Ripa
+  shape: area
+  location: {lat: 41.88517, lon: 12.47315}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  construction: {from: "1603", until: "1701"}
+  maker:
+    - {value: Onorio Longhi, role: architect}
+    - {value: Mattia de Rossi, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Francesco_a_Ripa
+  - https://en.wikipedia.org/wiki/Aurelian_Walls
+notes: |
+  In Trastevere, by the convent where St Francis stayed. The present church was begun in 1603 by Onorio Longhi,
+  starting with the apse; the façade was finished in 1681-1701 to Mattia de Rossi's designs. It served as
+  Bersaglieri barracks from 1873 to 1943, a use not written here. It holds Bernini's Beata Ludovica Albertoni
+  (1671-1675) in the Paluzzi-Albertoni chapel.

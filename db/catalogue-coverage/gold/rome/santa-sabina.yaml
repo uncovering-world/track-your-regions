@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-sabina
+ids: {wikidata: Q592244}
+statements:
+  name: Santa Sabina
+  alias: [Basilica of Saint Sabina, Santa Sabina all'Aventino]
+  shape: area
+  location: {lat: 41.88444, lon: 12.47972}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "0422", until: "0432"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Sabina
+notes: |
+  On the Aventine; built in 422-432 by Peter of Illyria, a Dalmatian priest who founded it (a patron, not its
+  architect, so no maker is written). The oldest Roman basilica to keep its original colonnaded plan; its
+  cypress doors were carved in 430-432. The mother church of the Dominicans; St Dominic took up residence here in 1220.

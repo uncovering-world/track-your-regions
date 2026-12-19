@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elephant-and-obelisk-bernini
+ids: {wikidata: Q826635}
+statements:
+  name: Elephant and Obelisk
+  shape: point
+  location: {lat: 41.89797, lon: 12.47753}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "1667"}
+  maker: {value: Gian Lorenzo Bernini, role: designer}
+  access: open
+kinds:
+  monuments-and-memorials: {type: obelisk}
+  public-art: {type: sculpture}
+sources:
+  - https://en.wikipedia.org/wiki/Elephant_and_Obelisk
+unmodelled:
+  - fact: "The obelisk Bernini's elephant carries was raised by Pharaoh Apries at Sais about 580 BC and found in 1665 beside Santa Maria sopra Minerva; the monument was unveiled in 1667"
+    missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+notes: |
+  Designed by Bernini for Alexander VII and unveiled in 1667 in Piazza della Minerva, beside Santa Maria sopra
+  Minerva. The marble elephant was probably carved by Ercole Ferrata, an attribution, so he is not a maker. The
+  obelisk is 5.47 m tall, the smallest of Rome's 13 ancient obelisks.

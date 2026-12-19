@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santi-giovanni-e-paolo-al-celio
+ids: {wikidata: Q1586946}
+statements:
+  name: Santi Giovanni e Paolo al Celio
+  alias: [Basilica of Saints John and Paul on the Caelian Hill]
+  shape: area
+  location: {lat: 41.88627, lon: 12.49266}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santi_Giovanni_e_Paolo_al_Celio
+notes: |
+  Built in 398 by the senator Pammachius over the house of the martyrs John and Paul; damaged in 410 and 442,
+  restored by Paschal I and again after 1084, when a monastery and bell tower were added around 1099. The
+  Passionists' house; St Paul of the Cross is buried here. No one construction period or maker is written.

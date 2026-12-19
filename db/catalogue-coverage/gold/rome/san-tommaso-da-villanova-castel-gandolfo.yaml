@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-tommaso-da-villanova-castel-gandolfo
+ids: {wikidata: Q3682906}
+statements:
+  name: San Tommaso da Villanova
+  alias: [Collegiata di San Tommaso da Villanova, Collegiata di San Tommaso]
+  shape: area
+  location: {lat: 41.74627, lon: 12.65076}
+  placed_in: {value: Italy > Lazio > Rome > Castel Gandolfo, source: judgement, note: "the town of Castel Gandolfo, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  construction: {from: "1658", until: "1661"}
+  maker: {value: Gian Lorenzo Bernini, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://it.wikipedia.org/wiki/Collegiata_di_San_Tommaso_da_Villanova
+notes: |
+  The main church of Castel Gandolfo, designed by Bernini for Alexander VII as the palatine chapel of the papal
+  palace; built from 1658 and consecrated in 1661, when Antonio Raggi finished the stucco. It stands on the
+  square opposite the papal palace, a building of its own, so no part_of is written. No page read says whether
+  the church shares the palace's extraterritorial status, so none is recorded.

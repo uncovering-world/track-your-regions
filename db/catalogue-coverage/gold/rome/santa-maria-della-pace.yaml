@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-della-pace-and-the-chiostro-del-bramante
+ids: {wikidata: Q1514683}
+statements:
+  name: Santa Maria della Pace
+  shape: area
+  location: {lat: 41.89974, lon: 12.47149}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker: {value: Pietro da Cortona, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
+notes: |
+  Near Piazza Navona, rebuilt in 1482 for Sixtus IV on the foundations of Sant'Andrea de Aquarizariis; the
+  designer of that church is not known (Baccio Pontelli is only proposed). Pietro da Cortona gave it its
+  Baroque façade and semicircular portico in 1656-1667. Raphael's Sibyls are over the arch of the Chigi Chapel.
+  The survey line names the church and the Chiostro del Bramante together; its item is the church's, and the
+  cloister, which has its own door at Via Arco della Pace 5, has a file of its own (chiostro-del-bramante).
