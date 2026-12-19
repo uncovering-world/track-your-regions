@@ -12,6 +12,7 @@
  *   wikivoyage <Title>... [--save <dir>]   what each article names, by section, and the districts and day trips it links
  *   search <phrase>...                     the Wikidata items a name could be
  *   facts <lat> <lon> <Qid>...             label, sitelinks, distance from the centre and classes of each item
+ *   statements <Qid>...                    what Wikidata states of each item that a gold file states (ADR-0270), with qualifiers and references
  *   unesco <CC|id>...                      the World Heritage properties of each country (ISO code) or id, with their components
  *
  * A phrase or a title with spaces is one quoted argument. Phrases and ids are
@@ -26,6 +27,7 @@ import { userAgent } from '../config/userAgent.js';
 import { pool } from '../db/index.js';
 import { worldHeritageReading } from '../services/catalogueCoverage/worldHeritageReading.js';
 import { assertRobotsAllow, RobotsRefusal } from '../services/robots/robotsSignals.js';
+import { namedIds, statementLines, type StatementEntity } from '../services/catalogueCoverage/itemStatements.js';
 
 const WIKIVOYAGE_API = 'https://en.wikivoyage.org/w/api.php';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
@@ -290,6 +292,14 @@ async function facts(lat: number, lon: number, ids: string[]): Promise<void> {
   }
 }
 
+async function statements(ids: string[]): Promise<void> {
+  const entities = await entitiesOf(ids, 'labels|claims|sitelinks') as Record<string, StatementEntity>;
+  const named = [...new Set(ids.flatMap((id) => namedIds(entities[id])))];
+  const words = await entitiesOf(named, 'labels');
+  const labels = new Map(named.map((id) => [id, words[id]?.labels?.en?.value ?? Object.values(words[id]?.labels ?? {})[0]?.value ?? '?']));
+  for (const id of ids) for (const line of statementLines(id, entities[id], labels)) console.log(line);
+}
+
 /** The properties and components of each country or id asked, read off the catalogue's UNESCO rows. */
 async function unesco(asked: string[]): Promise<void> {
   // An argument that is neither would read as "the catalogue holds nothing here",
@@ -319,7 +329,7 @@ async function fromStdin(): Promise<string[]> {
   return Buffer.concat(chunks).toString('utf8').split('\n').map(line => line.trim()).filter(line => line !== '');
 }
 
-const USAGE = 'Usage: wikivoyage <Title>... [--save <dir>] | search <phrase>... | facts <lat> <lon> <Qid>... | unesco <CC|id>...';
+const USAGE = 'Usage: wikivoyage <Title>... [--save <dir>] | search <phrase>... | facts <lat> <lon> <Qid>... | statements <Qid>... | unesco <CC|id>...';
 
 /** Each command, given the arguments after its name. */
 const COMMANDS: Record<string, (rest: string[]) => Promise<void>> = {
@@ -340,6 +350,10 @@ const COMMANDS: Record<string, (rest: string[]) => Promise<void>> = {
     }
     const asked = ids.length > 0 ? ids : await fromStdin();
     await facts(Number(lat), Number(lon), asked.map(line => line.split(/\s/)[0]).filter(id => /^Q[1-9]\d*$/.test(id)));
+  },
+  statements: async (rest) => {
+    const asked = (rest.length > 0 ? rest : await fromStdin()).map((line) => line.split(/\s/)[0]);
+    await statements(asked.filter((id) => /^Q[1-9]\d*$/.test(id)));
   },
   unesco: async (rest) => unesco(rest.length > 0 ? rest : await fromStdin()),
 };
