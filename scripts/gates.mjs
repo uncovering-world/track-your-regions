@@ -34,11 +34,13 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  * for the `runners` pattern.
  */
 const TOOL_SCRIPTS = [
-  'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
+  'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
   'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gold-registry.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
+  // The commit-msg hook git runs and the script that installs it, never a lane (#3190).
+  'git-hooks/', 'install-git-hooks.sh',
   // The SQL gates (#2654): run by name, as gates of their own; a name ending in / is a directory.
   'check-owners.mjs', 'sql-db-check.mjs', 'sql-gate.mjs', 'sql-gate/',
 ].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (name.endsWith('/') ? '.*' : ''));
@@ -252,8 +254,8 @@ export const INPUTS = [
   },
   {
     id: 'shell',
-    // lint:shell leaves docs/research/ out with the same pattern.
-    paths: [/^(?!docs\/research\/).*\.sh$/],
+    // lint:shell leaves docs/research/ out with the same pattern, and reads the git hooks, which carry no extension.
+    paths: [/^(?!docs\/research\/).*\.sh$/, 'scripts/git-hooks/'],
     note: 'shellcheck reads the scripts themselves; nothing else changes its verdict. A script kept in a research report is a dated copy that may not be edited to satisfy a lint, so shellcheck leaves it out.',
   },
   {
