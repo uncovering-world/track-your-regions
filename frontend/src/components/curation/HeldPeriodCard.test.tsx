@@ -114,6 +114,18 @@ describe('a place a source calls gone', () => {
   });
 });
 
+describe('an institution\'s founding a source reads otherwise (#3105)', () => {
+  it('asks whether the Gemäldegalerie\'s dates change, and sets the founding beside it as founded, not built', () => {
+    show(heldItem(303, 'Gemäldegalerie', {
+      ofMembership: false, says: 'founded', current: [open(on(1830))], proposed: [open(on(1998))],
+    }));
+    expect(screen.getByText('Do Gemäldegalerie\'s dates change?')).toBeTruthy();
+    const row = screen.getByRole('row', { name: /Founded/ });
+    expect(within(row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['Founded', '1830', '1998']);
+    expect(screen.queryByRole('row', { name: /Built/ })).toBeNull();
+  });
+});
+
 describe('a gap in a place\'s standing', () => {
   it('records "its ruin stood" as the no the server reads, from the button that names it', async () => {
     show(ODEON);

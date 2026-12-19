@@ -4060,6 +4060,18 @@ export const PlaceTimeUsedItemEnding = {
 /**
  * A decade, century or millennium stated by one of its years.
  */
+export type PlaceTimeFoundedSpan = typeof PlaceTimeFoundedSpan[keyof typeof PlaceTimeFoundedSpan] | null;
+
+
+export const PlaceTimeFoundedSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
 export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPeriodsItemFromSpan[keyof typeof PlaceTimeKindsItemPeriodsItemFromSpan] | null;
 
 
@@ -4238,6 +4250,23 @@ export type PlaceTimeUsedItem = {
 };
 
 /**
+ * When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known.
+ */
+export type PlaceTimeFounded = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeFoundedSpan;
+  circa: boolean;
+} | null;
+
+/**
  * When it began, to its precision; null where that is not known.
  */
 export type PlaceTimeKindsItemPeriodsItemFrom = {
@@ -4300,6 +4329,8 @@ export interface PlaceTime {
   sited: PlaceTimeSitedItem[];
   /** What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC. */
   used: PlaceTimeUsedItem[];
+  /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
+  founded: PlaceTimeFounded;
   /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */
   kinds: PlaceTimeKindsItem[];
 }
@@ -7159,6 +7190,7 @@ export const HeldPeriodSays = {
   closed: 'closed',
   held: 'held',
   sited: 'sited',
+  founded: 'founded',
 } as const;
 
 export interface PastSite {
@@ -12877,6 +12909,7 @@ export const HeldPeriodAnswerBodySays = {
   closed: 'closed',
   held: 'held',
   sited: 'sited',
+  founded: 'founded',
 } as const;
 
 export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];

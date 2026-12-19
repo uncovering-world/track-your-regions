@@ -9,7 +9,7 @@ const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
   ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
 const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
   ({ from, ended, until, ending });
-const noTime: PlaceTime = { stood: [], sited: [], used: [], kinds: [] };
+const noTime: PlaceTime = { stood: [], sited: [], used: [], founded: null, kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
 describe('noLongerWords', () => {
@@ -133,6 +133,35 @@ describe('datesLine', () => {
       used: [period(null, on(-6500, { span: 'millennium' }))],
     };
     expect(datesLine(time, kindNames)).toBe('Built around the 10th millennium BC. In use until the 7th millennium BC.');
+  });
+
+  it('names the Gemäldegalerie\'s 1830 a founding, not a building date (#3105)', () => {
+    const time: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1830), null)] };
+    expect(datesLine(time, kindNames)).toBe('Founded in 1830.');
+  });
+
+  it('says since when a museum founded elsewhere is in its building, where its standing starts later (#3105)', () => {
+    const time: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1998), null)] };
+    expect(datesLine(time, kindNames)).toBe('Founded in 1830. In this building since 1998.');
+    const around: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1890, { circa: true }), null)] };
+    expect(datesLine(around, kindNames)).toBe('Founded in 1830. In this building since around 1890.');
+  });
+
+  it('says from when, not since, where the museum\'s first building ended, and goes on to its rebuilding (#3105)', () => {
+    const time: PlaceTime = {
+      ...noTime, founded: on(1830), stood: [period(on(1998), on(2000), 'destroyed'), period(on(2010), null)],
+    };
+    expect(datesLine(time, kindNames)).toBe('Founded in 1830. In this building from 1998. Destroyed in 2000. Rebuilt in 2010.');
+    const around: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1890, { circa: true }), on(1945), 'destroyed')] };
+    expect(datesLine(around, kindNames)).toBe('Founded in 1830. In this building from around 1890. Destroyed in 1945.');
+  });
+
+  it('keeps a building older than the museum as its building\'s date, never as an arrival (#3105)', () => {
+    const time: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1700), null)] };
+    expect(datesLine(time, kindNames)).toBe('Founded in 1830. Built in 1700.');
+    // A building known to its century may be older than an 1890 founding or not: no arrival is read into it.
+    const century: PlaceTime = { ...noTime, founded: on(1890), stood: [period(on(1900, { span: 'century' }), null)] };
+    expect(datesLine(century, kindNames)).toBe('Founded in 1890. Built in the 19th century.');
   });
 
   it("reads Frick Madison's standing as an art museum", () => {
