@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forum-of-augustus
+ids: {wikidata: Q770797}
+statements:
+  name: Forum of Augustus
+  shape: area
+  location: {lat: 41.89417, lon: 12.48667}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Imperial_fora

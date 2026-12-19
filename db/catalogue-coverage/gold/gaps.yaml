@@ -17,3 +17,9 @@
 - fact: "The feast of 29 June is kept by the whole Church, and Rome celebrates it as its patrons' day"
   subject: rome/feast-of-saints-peter-and-paul
   missing: "a celebration in one place of a feast kept everywhere; the gold can name only one place for one subject"
+- fact: "The design of Trajan's Market is attributed to Apollodorus of Damascus"
+  subject: rome/trajan-s-market
+  missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
+  subject: rome/trajan-s-column
+  missing: a maker held as an attribution, apart from a maker known for certain

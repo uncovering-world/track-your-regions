@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trajan-s-market
+ids: {wikidata: Q478642}
+statements:
+  name: Trajan's Market
+  alias: [Mercati di Traiano, Museum of the Imperial Fora]
+  shape: area
+  location: {lat: 41.89561, lon: 12.48619}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: imperial-fora, role: component, source: https://www.mercatiditraiano.it/en}
+  construction: {from: "0100~", until: "0110~"}
+  access: open
+  website: https://www.mercatiditraiano.it/en
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://www.mercatiditraiano.it/en
+  - https://www.mercatiditraiano.it/en/informazioni_pratiche/biglietti_e_videoguide
+  - https://en.wikipedia.org/wiki/Trajan%27s_Market
+unmodelled:
+  - fact: "The design of Trajan's Market is attributed to Apollodorus of Damascus"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Built probably between 100 and 110, inaugurated in 113. Since 2007 it holds the Museum of the Imperial
+  Fora, with a ticket of its own. Its design is attributed to Apollodorus of Damascus.

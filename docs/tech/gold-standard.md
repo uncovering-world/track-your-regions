@@ -217,8 +217,19 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a
   work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's.
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
-  null`. Its parts name it. Trajan's, Augustus's and Caesar's fora are `part_of` the Imperial Fora with the
-  role `component`. The whole's own kinds are the ones a traveller would file it under.
+  null`. Its parts name it. The Colosseum, the Roman Forum and the Palatine are `part_of` the Colosseum
+  Archaeological Park with the role `component`, and the park has no survey line. The whole's own kinds are
+  the ones a traveller would file it under.
+- **A place that stands inside an area of the gold carries `within` it**: the Arch of Constantine within
+  Rome's historic centre, St Peter's within Vatican City. This is the containment a tick reads, so a tick on
+  the Arch of Constantine also visits the historic centre. The model derives most of these from geometry
+  (`lies_within`) and stores a stated `within` only where geometry cannot decide. The gold states each one,
+  and the comparison reads the catalogue's `lies_within`, which holds both kinds. A part does not repeat
+  its whole's `within`. The comparison expects a place to stand within every place it reaches through
+  `within` and `part_of` together, save its own direct whole, which `part_of` already states and
+  `refresh_lies_within()` leaves out. So the Colosseum stands within the historic centre through the park,
+  the Arch of Titus within the park through the Roman Forum, and the Arch of Constantine within the World
+  Heritage property 91 through the historic centre, its first component.
 - **An imprecise date is written at its precision, never filled in.** "About 1345 BC" is `-1345~`, "the
   1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).

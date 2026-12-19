@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trajan-s-column
+ids: {wikidata: Q192784}
+statements:
+  name: Trajan's Column
+  alias: [Colonna Traiana]
+  shape: point
+  location: {lat: 41.89583, lon: 12.48417}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: trajan-s-forum, role: component, source: https://en.wikipedia.org/wiki/Trajan%27s_Column}
+  construction: {until: "0113-05-12"}
+  access: open
+kinds:
+  archaeology: {type: site}
+  monuments-and-memorials: {type: column}
+sources:
+  - https://en.wikipedia.org/wiki/Trajan%27s_Column
+unmodelled:
+  - fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+notes: |
+  Dedicated on 12 May 113 in Trajan's Forum, and seen from the street around it. Its design is
+  attributed to Apollodorus of Damascus.

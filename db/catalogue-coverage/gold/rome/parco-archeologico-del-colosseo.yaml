@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q108436146}
+statements:
+  name: Colosseum Archaeological Park
+  alias: [Parco archeologico del Colosseo]
+  shape: area
+  location: {lat: 41.8904, lon: 12.4894}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+  website: https://colosseo.it/en/
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di
+notes: |
+  The state's archaeological park of the Colosseum, the Roman Forum and the Palatine, whose ticket admits to
+  its sites. The survey does not name it; its sites name it.

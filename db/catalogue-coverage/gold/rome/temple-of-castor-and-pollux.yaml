@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-castor-and-pollux
+ids: {wikidata: Q380530}
+statements:
+  name: Temple of Castor and Pollux
+  shape: point
+  location: {lat: 41.89167, lon: 12.48556}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum

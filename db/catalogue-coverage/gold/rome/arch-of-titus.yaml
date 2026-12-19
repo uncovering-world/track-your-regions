@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arch-of-titus
+ids: {wikidata: Q723887}
+statements:
+  name: Arch of Titus
+  alias: [Arco di Tito]
+  shape: point
+  location: {lat: 41.89072, lon: 12.48859}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  construction: {until: "0081~"}
+  access: open
+kinds:
+  archaeology: {type: site}
+  monuments-and-memorials: {type: arch}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  Built about AD 81 on the Via Sacra, at a gate of the Forum.

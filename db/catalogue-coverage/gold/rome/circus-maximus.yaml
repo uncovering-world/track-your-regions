@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circus-maximus
+ids: {wikidata: Q207808}
+statements:
+  name: Circus Maximus
+  alias: [Circo Massimo]
+  shape: area
+  location: {lat: 41.8859, lon: 12.4857}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Circus_Maximus
+  - https://www.sovraintendenzaroma.it/content/circo-maximo-experience-2026
+notes: |
+  A public park on the ground of the circus. A paid virtual-reality tour of about 40 minutes is shown in
+  its archaeological area.

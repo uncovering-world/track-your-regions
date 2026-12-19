@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-caesar
+ids: {wikidata: Q1133288}
+statements:
+  name: Temple of Caesar
+  shape: point
+  location: {lat: 41.89204, lon: 12.48609}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
