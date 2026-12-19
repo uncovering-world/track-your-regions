@@ -10,6 +10,7 @@
 #   scripts/catalogue-coverage.sh lookup wikivoyage <Title>... [--save <dir>]
 #   scripts/catalogue-coverage.sh lookup search <phrase>...
 #   scripts/catalogue-coverage.sh lookup facts <lat> <lon> <Qid>...
+#   scripts/catalogue-coverage.sh lookup statements <Qid>...
 #   scripts/catalogue-coverage.sh lookup unesco <CC|id>...
 #       what a survey looks up while a list is compiled: what Wikivoyage names,
 #       which Wikidata items a name could be, what Wikidata holds about an item,
@@ -31,7 +32,7 @@ DB_NAME="$(get_active_db)"
 export DB_HOST DB_PORT DB_USER DB_PASSWORD DB_NAME
 
 usage() {
-    echo "Usage: scripts/catalogue-coverage.sh load [--dir <path>] | report [--region <slug>]... [--json] | lookup wikivoyage|search|facts|unesco ..." >&2
+    echo "Usage: scripts/catalogue-coverage.sh load [--dir <path>] | report [--region <slug>]... [--json] | lookup wikivoyage|search|facts|statements|unesco ..." >&2
 }
 
 case "${1:-}" in
