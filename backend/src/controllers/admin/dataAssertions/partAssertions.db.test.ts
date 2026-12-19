@@ -172,6 +172,49 @@ describe("a part whose item holds another part of its site (#1944)", () => {
   });
 });
 
+describe("a component candidate the catalogue refused on Jev's reading (#3139)", () => {
+  /** A candidate for the North parcel's record, refused by `by`: the catalogue, a curator, or nobody yet. */
+  async function candidate(item: string, by: 'catalogue' | 'curator' | 'open'): Promise<void> {
+    await pool.query(
+      `INSERT INTO experience_component_item_proposals
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, basis, answer, answered_at, answered_by_catalogue)
+       SELECT rec.id, $2, 'Maroantsetra lighthouse', 4200, 0.1, 'near',
+              CASE WHEN $3 <> 'open' THEN 'refused' END, CASE WHEN $3 <> 'open' THEN NOW() END, $3 = 'catalogue'
+         FROM source_records rec WHERE rec.experience_id = $1 AND rec.whole_id = $4`,
+      [NORTH, item, by, SITE],
+    );
+  }
+
+  it("lists the catalogue's refusals with the component, the item and the distance, and no curator's or open candidate", async () => {
+    await candidate('Q9680101', 'catalogue');
+    await candidate('Q9680102', 'curator');
+    await candidate('Q9680103', 'open');
+
+    const rows = await rowsOf('component-candidate-refused-on-reading');
+    expect(rows.map(row => [row.reference, row.item, row.metres])).toEqual([['9680-001', 'Q9680101', 4200]]);
+    const rule = partAssertions.find(assertion => assertion.id === 'component-candidate-refused-on-reading')!;
+    expect(rule.describe({ ...rows[0], confidence: '0.97' })).toBe(
+      `Rainforests of the Atsinanana (parts fixture) (#${SITE}), 9680-001 Parc National de Masoala (${NORTH}): `
+      + 'Maroantsetra lighthouse (Q9680101), 4200 m away, Jev sure at 0.97',
+    );
+  });
+
+  it('shows the reading the refusal rested on, though the question has since changed, and none given after it', async () => {
+    await candidate('Q9680101', 'catalogue');
+    const reading = async (judgement: string, confidence: number, when: string) => pool.query(
+      `INSERT INTO experience_component_item_suggestions (record_id, wikidata_item, asked, judgement, confidence, probabilities, model, asked_at)
+       SELECT rec.id, 'Q9680101', '{"component": "a name since changed"}', $2, $3, '{}', 'jev-1.16.0', NOW() + $4::interval
+         FROM source_records rec WHERE rec.experience_id = $1 AND rec.whole_id = $5`,
+      [NORTH, judgement, confidence, when, SITE],
+    );
+    await reading('other', 0.91, '-2 hours');
+    await reading('other', 0.95, '-1 hour');
+    await reading('other', 0.99, '1 hour');
+
+    expect((await rowsOf('component-candidate-refused-on-reading')).map(row => Number(row.confidence))).toEqual([0.95]);
+  });
+});
+
 describe('two parts of one site under one reference at one spot', () => {
   it('lists a copy of a line, hidden or not, and stops once its line is turned down', async () => {
     expect(await rowsOf('parts-of-one-whole-at-one-spot')).toEqual([]);

@@ -67,8 +67,9 @@ const RELOAD = ' — reload to see where it stands';
 
 /**
  * The rules a catalogue-made answer names on its log row: an exact candidate
- * nothing contradicts (ADR-0141), or one Jev read as the same place, sure
- * enough and with nothing on the card against it (ADR-0264).
+ * nothing contradicts (ADR-0141), or one Jev is sure of with nothing on the
+ * card against its reading: accepted where Jev read the same place (ADR-0264),
+ * refused where it read another place standing apart (ADR-0271).
  */
 export const CATALOGUE_RULES = ['exact', 'reading'] as const;
 export type CatalogueRule = typeof CATALOGUE_RULES[number];
@@ -188,7 +189,8 @@ function logged(candidate: NamedCandidate, pictured?: boolean) {
  * changing nothing, a batch any candidate of which cannot be answered as sent.
  *
  * `userId` null is the catalogue's own answer (ADR-0141): an exact candidate
- * accepted by its rule, written by the same statements with no curator named,
+ * accepted by its rule, or a candidate answered on Jev's sure reading
+ * (ADR-0264, ADR-0271), written by the same statements with no curator named,
  * and marked so on the log row (`catalogue`) for the history to say so.
  */
 export async function answerComponentItemsUnderLock(
@@ -198,7 +200,7 @@ export async function answerComponentItemsUnderLock(
   answers: readonly CandidateAnswer[],
   contents: ItemContents,
   rule: CatalogueRule = 'exact',
-  ruleStillTakes?: (client: PoolClient) => Promise<ReadonlySet<string>>,
+  ruleStillTakes?: (client: PoolClient) => Promise<ReadonlyMap<string, ProposalAnswer>>,
 ): Promise<{ result?: ComponentItemsAnswered; refusal?: AnswerRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -237,10 +239,11 @@ export async function answerComponentItemsUnderLock(
     // The catalogue's rule asked again under the lock (`ruleStillTakes`): what
     // changed since the pass chose these candidates, a component renamed or a
     // reading gone stale during the minutes of the content read, refuses the
-    // site for the next pass.
+    // site for the next pass. A refusal is asked as an acceptance is: the rule
+    // must still give the candidate the same answer.
     if (userId === null && ruleStillTakes) {
       const still = await ruleStillTakes(client);
-      if (answers.some(one => one.answer === 'accepted' && !still.has(keyOf(one)))) {
+      if (answers.some(one => still.get(keyOf(one)) !== one.answer)) {
         return await refuse(409, 'A candidate no longer meets the catalogue\'s rule');
       }
     }
