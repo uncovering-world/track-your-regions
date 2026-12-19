@@ -1,0 +1,298 @@
+/**
+ * The shape of one gold file (#3175, #3176), built from the model's field
+ * registry so the two cannot drift: a subject (a place or a work), its
+ * identifiers, every statement the registry allows about it with the qualifiers
+ * each field takes, and its kinds with the statements a membership holds.
+ *
+ * A statement is written short, as its bare value (`shape: point`), or whole,
+ * as an object (`{value: neues-museum, from: "2009-10"}`), and a field takes
+ * one statement or a list of them. A relation's value is a gold subject's slug:
+ * `neues-museum` in the same city, `berlin/neues-museum` in another, or
+ * `world/hadrians-wall` for a whole no one city holds. What this schema cannot
+ * hold of a statement on its own (a role allowed months, a period's order) is
+ * checked by its refinement; what needs the other files (a reference that
+ * resolves, a cycle) is `validate.ts`'s.
+ */
+import { IDENTIFIER_SHAPES, isOsmObject } from '@tyr/shared/identifiers';
+import { TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
+import { z } from 'zod';
+import { endsBeforeItStarts, isEdtf } from './edtf.js';
+import type { GoldField, GoldRegistry } from './registry.js';
+
+/** A gold subject's slug, alone (same city) or under its city's folder or `world`. */
+export const SUBJECT_REF = /^(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*$/;
+export const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+const QID = /^Q[1-9]\d*$/;
+const COUNTRY = /^(?:[A-Z]{2}|x-[a-z0-9-]+)$/;
+const LANG = /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/;
+
+/** The relations whose source must be more than Wikidata, which the extractors read (#3175). */
+export const RELATIONS = ['part_of', 'within', 'held_at', 'replica_of', 'copy_of', 'replaced_by', 'found_at'] as const;
+
+const pointSchema = z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) });
+const osmSchema = z.strictObject({
+  osm: z.union([z.string(), z.array(z.string()).min(1)]).refine(
+    (refs) => (Array.isArray(refs) ? refs : [refs]).every(isOsmObject),
+    'an OpenStreetMap object is node/…, way/… or relation/…',
+  ),
+});
+
+/**
+ * A pattern of the registry, compiled once. Every pattern comes from the model's snapshot through the
+ * committed registry JSON, which `gold:check` holds to the snapshot; none comes from a gold file or a request.
+ */
+const compiled = new Map<string, RegExp>();
+function registryPattern(source: string): RegExp {
+  let pattern = compiled.get(source);
+  if (!pattern) {
+    // eslint-disable-next-line security/detect-non-literal-regexp -- the registry's own pattern, from the model's snapshot
+    pattern = new RegExp(source); // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- the registry's own pattern, from the model's snapshot through the committed registry JSON; a gold file only supplies the text tested against it
+    compiled.set(source, pattern);
+  }
+  return pattern;
+}
+
+function textSchema(field: GoldField): z.ZodType<string> {
+  const domain = field.domain ?? {};
+  let schema = z.string().min(1);
+  if (domain.trimmed) schema = schema.refine((text) => text === text.trim(), 'no space around the text');
+  for (const refused of domain.textRefuses ?? []) schema = schema.refine((text) => !registryPattern(refused).test(text), `refused by ${refused}`);
+  for (const wanted of domain.textMatches ?? []) schema = schema.refine((text) => registryPattern(wanted).test(text), `must match ${wanted}`);
+  return schema;
+}
+
+/** The value a field's datatype takes, with its domain's bounds; null for a field with no value (`none`). */
+function valueSchema(field: GoldField): z.ZodType | null {
+  const domain = field.domain ?? {};
+  switch (field.datatype) {
+    case 'text':
+    case 'url':
+    case 'picture':
+    case 'region':
+      return textSchema(field);
+    case 'code':
+      if (domain.codes) return z.enum(domain.codes as [string, ...string[]]);
+      return domain.pattern ? z.string().regex(registryPattern(domain.pattern)) : z.string().min(1);
+    case 'number': {
+      let schema = domain.integer ? z.number().int() : z.number();
+      if (domain.min !== undefined) schema = schema.min(domain.min);
+      return schema;
+    }
+    case 'place':
+    case 'work':
+      return z.string().regex(SUBJECT_REF, 'a gold subject: slug, city/slug or world/slug');
+    case 'item':
+      return z.string().regex(QID, 'a Wikidata item, Q…');
+    case 'concept':
+      return z.string().min(1);
+    case 'country':
+      return z.string().regex(COUNTRY, 'a country key: two capital letters, or x-…');
+    case 'geometry':
+      return domain.geometry?.includes('POINT') ? pointSchema : osmSchema;
+    case 'none':
+      return null;
+  }
+}
+
+const statementKeys = {
+  rule: z.string().min(1).optional(),
+  role: z.string().optional(),
+  from: z.string().optional(),
+  until: z.string().optional(),
+  lang: z.string().regex(LANG).optional(),
+  months: z.string().optional(),
+  ordinal: z.number().int().min(1).optional(),
+  withdrawn: z.literal(true).optional(),
+  reason: z.string().optional(),
+  source: z.string().min(1).optional(),
+  note: z.string().min(1).optional(),
+};
+
+type Statement = {
+  value?: unknown; rule?: string; role?: string; from?: string; until?: string; lang?: string; months?: string;
+  ordinal?: number; withdrawn?: true; reason?: string; source?: string; note?: string;
+};
+
+/** What a statement's value, rule and period say wrong of `field`. */
+function valueAndPeriodProblems(statement: Statement, field: GoldField, hasValueType: boolean): string[] {
+  const problems: string[] = [];
+  const domain = field.domain ?? {};
+  if (statement.rule !== undefined && field.goldClass !== 'acceptable') problems.push('a rule stands only for a field of several equally right values');
+  const unnamedEnd = domain.unnamedEnd === true && statement.until !== undefined;
+  if (hasValueType && statement.value === undefined && statement.rule === undefined && !statement.withdrawn && !unnamedEnd) {
+    problems.push('a value, or a rule the value must meet');
+  }
+  const { from, until } = statement;
+  if (!field.timed && (from !== undefined || until !== undefined)) problems.push('the field has no period');
+  if (from !== undefined && !isEdtf(from)) problems.push(`from "${from}" is not a date of the model's EDTF subset`);
+  if (until !== undefined && !isEdtf(until, true)) problems.push(`until "${until}" is not a date of the model's EDTF subset`);
+  if (from !== undefined && until !== undefined && endsBeforeItStarts(from, until)) problems.push(`the period ends (${until}) before it starts (${from})`);
+  if (statement.lang !== undefined && field.datatype !== 'text') problems.push('only a text carries a language');
+  return problems;
+}
+
+/** What a statement's role says wrong of `field`: one it does not take, or none where one is needed. */
+function roleProblems(statement: Statement, field: GoldField): string[] {
+  const domain = field.domain ?? {};
+  const { role } = statement;
+  if (role === undefined) {
+    if (field.roleIsKey) return ['the role is the key of this field: name it'];
+    return domain.roles && !domain.roles.includes(null) ? [`a role: one of ${domain.roles.join(', ')}`] : [];
+  }
+  if (!domain.roles && !domain.rolePattern && domain.freeRole === undefined) return ['the field takes no role'];
+  const problems: string[] = [];
+  if (domain.roles && !domain.roles.includes(role)) problems.push(`role ${role} is not one of ${domain.roles.filter(Boolean).join(', ')}`);
+  if (domain.rolePattern && !registryPattern(domain.rolePattern).test(role)) problems.push(`role ${role} does not match ${domain.rolePattern}`);
+  if (domain.freeRole !== undefined && role.length > domain.freeRole) problems.push(`a role of at most ${domain.freeRole} characters`);
+  return problems;
+}
+
+/** What a statement's months, ordinal, reason and source say wrong of `field`. */
+function qualifierProblems(statement: Statement, field: GoldField, window: RegExp): string[] {
+  const domain = field.domain ?? {};
+  const role = statement.role ?? null;
+  const problems: string[] = [];
+  if (statement.months !== undefined && !(domain.monthsRoles ?? []).includes(role)) problems.push('months stand only on a role that takes them');
+  else if (statement.months !== undefined && !window.test(statement.months)) {
+    problems.push(`months "${statement.months}" is no window of the year (MM[-DD]/MM[-DD], ~ for a shifting one)`);
+  }
+  if (statement.ordinal !== undefined && !(domain.ordinalRoles ?? []).includes(role ?? '')) problems.push('an ordinal stands only on a role that takes one');
+  if (statement.reason !== undefined && !(domain.reasons ?? []).includes(statement.reason)) {
+    problems.push(domain.reasons ? `reason ${statement.reason} is not one of ${domain.reasons.join(', ')}` : 'the field takes no reason');
+  }
+  if (statement.source === 'judgement' && statement.note === undefined) problems.push('a judgement carries its note');
+  return problems;
+}
+
+/** One statement of `name` written whole. */
+function statementObject(name: string, field: GoldField, seasonWindow: string) {
+  const value = valueSchema(field);
+  const shape = value ? { value: value.optional(), ...statementKeys } : statementKeys;
+  const window = registryPattern(`^${seasonWindow}$`);
+  return z.strictObject(shape).superRefine((written, ctx) => {
+    const statement = written as Statement;
+    const problems = [
+      ...valueAndPeriodProblems(statement, field, value !== null),
+      ...roleProblems(statement, field),
+      ...qualifierProblems(statement, field, window),
+    ];
+    for (const problem of problems) ctx.addIssue({ code: 'custom', message: `${name}: ${problem}` });
+  });
+}
+
+function holdsOne(statements: unknown[]): boolean {
+  const current = statements.filter((statement) => !(typeof statement === 'object' && statement !== null && 'withdrawn' in statement));
+  return current.length <= 1;
+}
+
+/** A field: one statement or a list, each short or whole. */
+function fieldSchemaOf(name: string, field: GoldField, seasonWindow: string): z.ZodType {
+  const value = valueSchema(field);
+  const whole = statementObject(name, field, seasonWindow);
+  // a field whose every statement names its role (a part's component or member, a classification's property)
+  // has no short form: a bare value would be a statement without one
+  const roleRequired = field.roleIsKey === true || (field.domain?.roles !== undefined && !field.domain.roles.includes(null));
+  const one = roleRequired ? whole : z.union([value ?? z.literal(true), whole]);
+  // a field of one value states one: a second shape or length leaves the comparison no answer. A period, a
+  // language or a list of accepted values is what lets a field of one value hold several statements
+  const single = !field.many && !field.timed && field.datatype !== 'text' && field.goldClass !== 'acceptable';
+  const list = z.array(one).min(1);
+  return z.union([one, single ? list.refine(holdsOne, `${name}: a field of one value, stated once`) : list]);
+}
+
+/** Which fields stand where: on the subject itself, or under one of its kinds. */
+function fieldsFor(registry: GoldRegistry, where: 'place' | 'work' | 'kind'): Record<string, z.ZodType> {
+  const scopes = {
+    place: ['place', 'any', 'place_or_kind', 'any_or_kind'],
+    work: ['work', 'any', 'any_or_kind'],
+    kind: ['membership', 'place_or_kind', 'any_or_kind'],
+  }[where];
+  const entries = Object.entries(registry.fields)
+    .filter(([, field]) => field.goldClass !== 'machinery' && scopes.includes(field.scope))
+    .map(([name, field]) => [name, fieldSchemaOf(name, field, registry.seasonWindow).optional()] as const);
+  return Object.fromEntries(entries);
+}
+
+/** The kinds a gold file may file its subject under, by slug, and which of them is World Heritage. */
+export interface GoldKinds { slugs: string[]; worldHeritage: string | undefined }
+
+const idsSchema = z.strictObject(Object.fromEntries(Object.entries(IDENTIFIER_SHAPES).map(([scheme, shape]) => {
+  const one = z.string().regex(shape);
+  return [scheme, z.union([one, z.array(one).min(1)]).optional()];
+})));
+
+/** A gold file: the subject and everything the gold states about it. */
+export function goldFileSchema(registry: GoldRegistry, kinds: GoldKinds) {
+  const placeFields = fieldsFor(registry, 'place');
+  const workFields = fieldsFor(registry, 'work');
+  const kindFields = fieldsFor(registry, 'kind');
+  const kindKeyed = new Set(Object.entries(registry.fields).filter(([, field]) => field.domain?.kindKey !== undefined).map(([name]) => name));
+  const membership = z.strictObject(kindFields);
+  const common = {
+    expectation: z.string().regex(SLUG).nullable(),
+    ids: idsSchema.optional(),
+    kinds: z.partialRecord(z.enum(kinds.slugs as [string, ...string[]]), membership).optional(),
+    sources: z.array(z.string().min(1)).min(1),
+    unmodelled: z.array(z.strictObject({ fact: z.string().min(1), missing: z.string().min(1) })).optional(),
+    notes: z.string().optional(),
+  };
+  return z.discriminatedUnion('subject', [
+    z.strictObject({ subject: z.literal('place'), ...common, statements: z.strictObject(placeFields) }),
+    z.strictObject({ subject: z.literal('work'), ...common, statements: z.strictObject(workFields) }),
+  ]).superRefine((file, ctx) => {
+    for (const [slug, held] of Object.entries(file.kinds ?? {})) {
+      for (const [field, message] of kindProblems(slug, held as Record<string, unknown>, file.subject, kindKeyed, kinds.worldHeritage)) {
+        ctx.addIssue({ code: 'custom', path: ['kinds', slug, ...(field ? [field] : [])], message });
+      }
+    }
+  });
+}
+
+/** What a subject's statements under one kind say wrong: a type outside the kind's vocabulary, a field of another kind. */
+function kindProblems(
+  slug: string, statements: Record<string, unknown>, subject: 'place' | 'work', kindKeyed: Set<string>, worldHeritage: string | undefined,
+): [string | null, string][] {
+  if (subject === 'work') {
+    return Object.keys(statements).length > 0 ? [[null, 'a work is filed under a kind, and holds no membership statement']] : [];
+  }
+  const problems: [string | null, string][] = [];
+  const vocabulary = (TYPE_VOCABULARIES as Record<string, readonly { value: string }[]>)[slug];
+  const types = statementsOf(statements.type).map(statementValue);
+  if (types.length > 0 && !vocabulary) problems.push(['type', `${slug} has no type vocabulary: no type stands under it`]);
+  for (const type of types) {
+    if (vocabulary && !vocabulary.some((entry) => entry.value === type)) problems.push(['type', `${String(type)} is not a type of ${slug}`]);
+  }
+  for (const name of Object.keys(statements)) {
+    if (kindKeyed.has(name) && slug !== worldHeritage) problems.push([name, `${name} stands only under ${worldHeritage}`]);
+  }
+  return problems;
+}
+
+export type GoldFile = z.infer<ReturnType<typeof goldFileSchema>>;
+
+/** A city's own file: which survey region it is, whether it is done, and the survey lines it leaves out with why. */
+export const cityFileSchema = z.strictObject({
+  complete: z.boolean(),
+  skipped: z.array(z.strictObject({ slug: z.string().regex(SLUG), reason: z.string().min(1) })).default([]),
+  notes: z.string().optional(),
+});
+
+/** One fact the model could not hold, where it was met, and what would hold it. */
+export const gapsFileSchema = z.array(z.strictObject({
+  fact: z.string().min(1),
+  subject: z.string().regex(SUBJECT_REF),
+  missing: z.string().min(1),
+  proposal: z.string().optional(),
+}));
+
+/** A statement's value as written, short or whole: a point or an OpenStreetMap reference is a value itself. */
+export function statementValue(statement: unknown): unknown {
+  const whole = statement !== null && typeof statement === 'object' && !Array.isArray(statement) && !('lat' in statement) && !('osm' in statement);
+  return whole ? (statement as { value?: unknown }).value : statement;
+}
+
+/** A field's statements as a list, whichever way it was written. */
+export function statementsOf(field: unknown): unknown[] {
+  if (field === undefined) return [];
+  return Array.isArray(field) ? field : [field];
+}
