@@ -9,7 +9,7 @@
  * `ENDING_WORDS` (`@tyr/shared/lifetime`), the one list both sides read.
  */
 
-import type { PlaceEnding } from '@tyr/shared/lifetime';
+import { comparePlaceDates, type PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
@@ -36,6 +36,12 @@ export function whenWords(date: EndDate): string {
   if (date.circa) return `around ${dateWords(date)}`;
   return date.day !== null && date.span === null ? `on ${dateWords(date)}` : `in ${dateWords(date)}`;
 }
+
+/** From when something holds: "since 1998", "since around 1890". */
+const sinceWords = (date: EndDate): string => (date.circa ? `since around ${dateWords(date)}` : `since ${dateWords(date)}`);
+
+/** From when something held, where it has ended since: "from 1998", "from around 1890". */
+const fromWords = (date: EndDate): string => (date.circa ? `from around ${dateWords(date)}` : `from ${dateWords(date)}`);
 
 /** Up to when something held: "until 1505", "until around 7000 BC". */
 export function untilWords(date: EndDate): string {
@@ -149,17 +155,36 @@ function standingSentences(periods: readonly Period[], first: string, again: str
   });
 }
 
+/** Whether two dates are stated alike: the same year, month, day, span and circa. */
+const sameDate = (a: EndDate | null, b: EndDate | null): boolean => a !== null && b !== null
+  && a.year === b.year && a.month === b.month && a.day === b.day && a.span === b.span && a.circa === b.circa;
+
 /**
- * The card's dates line (mock V2): the place's own standing, its uses, and
- * its standing in each kind it is offered in, each event its own sentence.
- * Null where the place holds no period, so the card shows nothing.
+ * The card's dates line (mock V2): an institution's founding, the place's own
+ * standing, its uses, and its standing in each kind it is offered in, each
+ * event its own sentence. Null where the place holds no period, so the card
+ * shows nothing.
+ *
+ * A museum founded elsewhere says so (#3105): "Founded in 1830." Its standing
+ * that starts on the founding says nothing more, since that start is the
+ * founding's, and one that starts later is when it came here: "Founded in
+ * 1830. In this building since 1998.", or "from 1998" where that standing
+ * ended. One that starts earlier is its building's own date: "Built in 1700."
  */
 export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>): string | null {
   if (!time) return null;
-  const own = standingSentences(time.stood, 'Built', 'Rebuilt', (period) => {
+  const founded = time.founded ? [`Founded ${whenWords(time.founded)}.`] : [];
+  const [first] = time.stood;
+  // The standing's first start is the founding's, or when the museum came here, or its building's own date.
+  const arrived = time.founded && first?.from && comparePlaceDates(first.from, time.founded) > 0 ? first.from : null;
+  const sameStart = time.founded && first?.from && (arrived !== null || sameDate(first.from, time.founded));
+  const fromWhen = arrived && (first.ended ? fromWords(arrived) : sinceWords(arrived));
+  const here = fromWhen ? [`In this building ${fromWhen}.`] : [];
+  const stood = sameStart ? [{ ...first, from: null }, ...time.stood.slice(1)] : time.stood;
+  const own = [...here, ...standingSentences(stood, 'Built', 'Rebuilt', (period) => {
     if (period.until) return period.ending ? `${endingWord(period.ending)} ${whenWords(period.until)}.` : `Stood ${untilWords(period.until)}.`;
     return period.ending ? `${endingWord(period.ending)}.` : null;
-  });
+  })];
   const used = time.used.flatMap(period => (period.ended && period.until ? [`In use ${untilWords(period.until)}.`] : []));
   const kinds = time.kinds.flatMap(({ kind_id: kindId, periods }) => {
     const as = asWhat(kindId, kindNames.get(kindId) ?? '');
@@ -168,7 +193,7 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
       return period.until ? `${word} ${whenWords(period.until)}.` : `${word}.`;
     });
   });
-  const sentences = [...own, ...used, ...kinds];
+  const sentences = [...founded, ...own, ...used, ...kinds];
   return sentences.length > 0 ? sentences.join(' ') : null;
 }
 

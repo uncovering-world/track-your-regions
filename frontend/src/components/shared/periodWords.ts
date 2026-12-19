@@ -52,14 +52,22 @@ export function endingWord(ending: PlaceEnding | null): string {
 /** One line of a place's dates: what happened, and when. */
 export interface DateRow { label: string; when: string }
 
+/** Whose periods a list of lines reads: the place's standing, its standing in one kind, or an institution's founding. */
+type RowsOf = 'place' | 'kind' | 'founding';
+
+const STARTS: Record<RowsOf, readonly [string, string]> = {
+  place: ['Built', 'Rebuilt'], kind: ['Opened', 'Reopened'], founding: ['Founded', 'Founded'],
+};
+
 /**
  * A place's standing periods as lines: its first start is when it was built,
  * or, for its standing in one kind (a museum in Art Museums), when it opened,
- * a later one when it was rebuilt, and each end says how it ended. A date not
+ * a later one when it was rebuilt, and each end says how it ended. An
+ * institution's founding (#3105) reads as when it was founded. A date not
  * known reads as "No date"; a start not known is left out.
  */
-export function standingRows(periods: readonly Period[], of: 'place' | 'kind' = 'place'): DateRow[] {
-  const [first, again] = of === 'place' ? ['Built', 'Rebuilt'] : ['Opened', 'Reopened'];
+export function standingRows(periods: readonly Period[], of: RowsOf = 'place'): DateRow[] {
+  const [first, again] = STARTS[of];
   return periods.flatMap((period, index) => [
     ...(period.from ? [{ label: index === 0 ? first : again, when: periodDateWords(period.from) }] : []),
     ...(period.ended ? [{ label: endingWord(period.ending), when: period.until ? periodDateWords(period.until) : 'No date' }] : []),

@@ -80,9 +80,15 @@ export function heldQuestion(name: string, held: Pick<HeldPeriod, 'source'>, sha
   }
 }
 
+/** Whose periods the table reads: an institution's founding (#3105), a kind's standing or the place's. */
+function rowsOf(held: HeldPeriod): 'founding' | 'kind' | 'place' {
+  if (held.says === 'founded') return 'founding';
+  return held.ofMembership ? 'kind' : 'place';
+}
+
 /** The two lists side by side, fact by fact: what readers see now and what the source says. */
 function DatesTable({ held }: { held: HeldPeriod }) {
-  const of = held.ofMembership ? 'kind' : 'place';
+  const of = rowsOf(held);
   const current = standingRows(held.current, of);
   const proposed = standingRows(held.proposed, of);
   const facts: string[] = [];

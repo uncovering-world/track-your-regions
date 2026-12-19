@@ -22,6 +22,11 @@ describe('standingRows', () => {
     expect(standingRows([{ from: on(2021), ended: true, until: null, ending: 'closed' }], 'kind'))
       .toEqual([{ label: 'Opened', when: '2021' }, { label: 'Closed', when: 'No date' }]);
   });
+
+  it('reads the Gemäldegalerie\'s founding as founded, not built (#3105)', () => {
+    expect(standingRows([{ from: on(1830), ended: false, until: null, ending: null }], 'founding'))
+      .toEqual([{ label: 'Founded', when: '1830' }]);
+  });
 });
 
 describe('periodDateWords', () => {
