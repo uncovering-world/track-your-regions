@@ -534,6 +534,29 @@ describe('a confirmed component item taken back (#1317)', () => {
     expect(takeableItems(takenBack, [takenBack, confirmed])).toEqual([]);
   });
 
+  it("offers the catalogue's refusals on Jev's reading back, and never a curator's (#3139)", () => {
+    const catalogue = {
+      id: 6, action: 'component_items_answered', created_at: '2026-12-19T10:00:00Z',
+      details: {
+        accepted: [],
+        refused: [{ recordId: 744, point: 'Pöchlarn – Kastell Hufeisenturm Ost', item: 'Q38119485', label: 'Burgerturm, Pöchlarn' }],
+        catalogue: 'reading',
+      },
+    };
+    expect(takeableItems(catalogue, [catalogue])).toEqual([{
+      recordId: 744, item: 'Q38119485', point: 'Pöchlarn – Kastell Hufeisenturm Ost', label: 'Burgerturm, Pöchlarn', refusal: true,
+    }]);
+    // The curator's row above turned Buciumi down: that no stays.
+    expect(takeableItems(confirmed, [confirmed]).map(c => c.refusal)).toEqual([false, false]);
+    const reopened = {
+      id: 7, action: 'component_item_taken_back', created_at: '2026-12-19T11:00:00Z',
+      details: { recordId: 744, point: 'Pöchlarn – Kastell Hufeisenturm Ost', item: 'Q38119485', label: 'Burgerturm, Pöchlarn', refusal: true },
+    };
+    expect(takeableItems(catalogue, [reopened, catalogue])).toEqual([]);
+    expect(formatLogDetails(entry('component_item_taken_back', reopened.details)))
+      .toBe('Pöchlarn – Kastell Hufeisenturm Ost: Burgerturm, Pöchlarn (Q38119485) no longer refused; asked again');
+  });
+
   it('is not fooled by a take-back older than the confirmation, which took back an earlier confirmation', () => {
     // Bologa confirmed, taken back, confirmed again: the second confirmation is still open.
     // Ordered by the log's id, not the timestamp, which two rows can share.
