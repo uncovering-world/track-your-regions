@@ -13,11 +13,12 @@ import type { CurationLogEntry } from '../../api/curation';
 vi.mock('../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn() }));
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
-  takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(),
+  takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(), takeBackCatalogueRefusal: vi.fn(),
 }));
 
 import {
-  fetchCurationLog, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
+  fetchCurationLog, takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer,
+  undoPlaceMerge,
 } from '../../api/curation';
 import { CurationHistory } from './CurationHistory';
 
@@ -165,6 +166,23 @@ describe('a confirmed component item in the history of its site', () => {
 
     expect(await screen.findByText('Bologa: Castrul Bologa (Q98501) taken back; the picture and the description came off with it')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Take back/ })).toBeNull();
+  });
+
+  it("names the catalogue on its refusal on Jev's reading, and takes the refusal back (#3139)", async () => {
+    const refused = {
+      ...CONFIRMED, id: 5, curator_name: null,
+      details: { accepted: [], refused: [{ recordId: 502, point: 'Buciumi', item: 'Q98503', label: 'Castrul Buciumi' }], catalogue: 'reading' },
+    } as unknown as CurationLogEntry;
+    const mockedRefusalTakeBack = takeBackCatalogueRefusal as unknown as ReturnType<typeof vi.fn>;
+    mockedRefusalTakeBack.mockReset();
+    mockedRefusalTakeBack.mockResolvedValue({ recordId: 502, item: 'Q98503' });
+    mockedLog.mockResolvedValue([refused]);
+    openHistory(9850);
+
+    expect(await screen.findByText("The catalogue, on Jev's reading")).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Take back: Buciumi is not Castrul Buciumi' }));
+    await waitFor(() => expect(mockedRefusalTakeBack).toHaveBeenCalledWith(9850, 502, 'Q98503'));
+    expect(mockedTakeBack).not.toHaveBeenCalled();
   });
 });
 

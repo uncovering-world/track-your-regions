@@ -29,8 +29,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import {
-  fetchCurationLog, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
-  undoSeparation, type CurationLogEntry,
+  fetchCurationLog, takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer,
+  undoPlaceMerge, undoSeparation, type CurationLogEntry,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -59,10 +59,11 @@ function undoableAct(entry: CurationLogEntry, log: readonly CurationLogEntry[], 
   return separationId === null ? null : { separation: separationId };
 }
 
-/** The words of a take-back button: the component, then the item it was confirmed as. */
+/** The words of a take-back button: the component, then the item it was confirmed as, or the catalogue said it is not. */
 function takeBackLabel(item: TakeableItem): string {
   const point = item.point ?? `component #${item.recordId}`;
-  return `Take back: ${point} ← ${item.label ?? item.item}`;
+  const label = item.label ?? item.item;
+  return item.refusal ? `Take back: ${point} is not ${label}` : `Take back: ${point} ← ${label}`;
 }
 
 /** What a History row offers beside its act: undoing a merge or a separation, taking back an item or a pair's answer. */
@@ -72,7 +73,7 @@ function HistoryActions({
   /** Present on a merge, or a separation (ADR-0144), this place can still undo. */
   onUndo?: () => void;
   undoLabel?: string;
-  /** The confirmed component items this row can still take back (#1317). */
+  /** The confirmed component items, and the catalogue's refusals (#3139), this row can still take back (#1317). */
   takeBacks?: TakeableItem[];
   onTakeBack?: (item: TakeableItem) => void;
   /** Present on a pair's answer (#1991), a series answer (#2126) or a keep-out (#3084) this place can still take back. */
@@ -163,9 +164,13 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
     : answer.press({ send: () => undoSeparation(act.separation), onSaved: ({ separatedId }) => otherRead(separatedId) }));
   // The item the row showed goes with the component's record: a history read before another
   // curator changed it is refused rather than taking the newer item off. The component has
-  // no item again, and its candidate is open again in the queue, marked (#1336).
-  const takeBack = ({ recordId, item }: TakeableItem) => answer.press({
-    send: () => takeBackPointItem(experienceId, recordId, item), onSaved: historyRead,
+  // no item again, and its candidate is open again in the queue, marked (#1336). A refusal
+  // the catalogue made on Jev's reading opens its candidate again the same way (#3139).
+  const takeBack = ({ recordId, item, refusal }: TakeableItem) => answer.press({
+    send: () => (refusal
+      ? takeBackCatalogueRefusal(experienceId, recordId, item)
+      : takeBackPointItem(experienceId, recordId, item)),
+    onSaved: historyRead,
   });
   // The pair is open again, and asked about again in the queue.
   const takeBackPair = (proposalId: number) => answer.press({

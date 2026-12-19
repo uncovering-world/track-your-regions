@@ -9225,6 +9225,20 @@ export interface PointItemTakenBack {
   followed: PointItemTakenBackFollowedItem[];
 }
 
+/**
+ * The catalogue's refusal of a component candidate on Jev's reading taken back (#3139, ADR-0271): the candidate is back in the queue, open and marked taken back, so only a curator answers it again.
+ */
+export interface CatalogueRefusalTakenBack {
+  /**
+     * The component's record the candidate was refused for.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
+  /** The candidate Wikidata item, open again. */
+  item: string;
+}
+
 export type EditWorkBodyMade = {
   /**
      * @minimum -9007199254740991
@@ -18942,6 +18956,48 @@ export const postExperiencesByIdComponentItemsByRecordIdTakeBack = async (id: nu
     return headers;
   };
 return apiFetch<PointItemTakenBack>(getPostExperiencesByIdComponentItemsByRecordIdTakeBackUrl(id,recordId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(takeBackPointItemBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdComponentItemsByRecordIdRefusalTakeBackUrl = (id: number,
+    recordId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/component-items/${encodeURIComponent(String(recordId))}/refusal/take-back`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Take back the catalogue's refusal of a component's candidate item
+ */
+export const postExperiencesByIdComponentItemsByRecordIdRefusalTakeBack = async (id: number,
+    recordId: number,
+    takeBackPointItemBody: TakeBackPointItemBody, options?: Parameters<typeof apiFetch>[1]): Promise<CatalogueRefusalTakenBack> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<CatalogueRefusalTakenBack>(getPostExperiencesByIdComponentItemsByRecordIdRefusalTakeBackUrl(id,recordId),
   {
     ...options,
     method: 'POST',
