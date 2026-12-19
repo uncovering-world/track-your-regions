@@ -71,10 +71,17 @@ interface DayChoiceProps {
   onType: (typed: TypedDay) => void;
   /** Whether a year before the common era may be typed. */
   withEra?: boolean;
+  /**
+   * How the choice of no day reads: "Not known", or what no day means where it
+   * is not a date not known, "No founding" (#3174); null where none is offered.
+   */
+  unknownLabel?: string | null;
 }
 
 /** The pop-up list, and the fields of another day once it is picked. */
-export function DayChoice({ label, offer, offerLabel, source, pick, onPick, typed, onType, withEra = false }: DayChoiceProps) {
+export function DayChoice({
+  label, offer, offerLabel, source, pick, onPick, typed, onType, withEra = false, unknownLabel = 'Not known',
+}: DayChoiceProps) {
   return (
     <Stack spacing={1}>
       <TextField
@@ -90,7 +97,7 @@ export function DayChoice({ label, offer, offerLabel, source, pick, onPick, type
       >
         {offer && <MenuItem value="source">{offerLabel ?? dayWords(offer)}</MenuItem>}
         <MenuItem value="other">Another date…</MenuItem>
-        <MenuItem value="unknown">Not known</MenuItem>
+        {unknownLabel !== null && <MenuItem value="unknown">{unknownLabel}</MenuItem>}
       </TextField>
       {pick === 'other' && (
         // Wraps on a phone: year, era, month and day side by side are wider

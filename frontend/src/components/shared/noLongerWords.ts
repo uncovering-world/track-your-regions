@@ -10,12 +10,12 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { comparePlaceDates, type PlaceEnding } from '@tyr/shared/lifetime';
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
 import { kindNoun } from '../../utils/experienceTypes';
-import { dateCoreWords, endingWord } from './periodWords';
+import { besideFounding, dateCoreWords, endingWord } from './periodWords';
 
 /** One end of a period: a year, with a month and a day where known, a span where coarser, and circa. */
 type EndDate = NonNullable<NoLongerMark['until']>;
@@ -181,10 +181,6 @@ function standingSentences(periods: readonly Period[], first: string, again: str
   });
 }
 
-/** Whether two dates are stated alike: the same year, month, day, span and circa. */
-const sameDate = (a: EndDate | null, b: EndDate | null): boolean => a !== null && b !== null
-  && a.year === b.year && a.month === b.month && a.day === b.day && a.span === b.span && a.circa === b.circa;
-
 /**
  * The card's dates line (mock V2): an institution's founding, the place's own
  * standing, its uses, its ruins, and its standing in each kind it is offered
@@ -200,13 +196,10 @@ const sameDate = (a: EndDate | null, b: EndDate | null): boolean => a !== null &
 export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>): string | null {
   if (!time) return null;
   const founded = time.founded ? [`Founded ${whenWords(time.founded)}.`] : [];
-  const [first] = time.stood;
   // The standing's first start is the founding's, or when the museum came here, or its building's own date.
-  const arrived = time.founded && first?.from && comparePlaceDates(first.from, time.founded) > 0 ? first.from : null;
-  const sameStart = time.founded && first?.from && (arrived !== null || sameDate(first.from, time.founded));
-  const fromWhen = arrived && (first.ended ? fromWords(arrived) : sinceWords(arrived));
+  const { arrived, stood } = besideFounding(time.founded, time.stood);
+  const fromWhen = arrived && (time.stood[0].ended ? fromWords(arrived) : sinceWords(arrived));
   const here = fromWhen ? [`In this building ${fromWhen}.`] : [];
-  const stood = sameStart ? [{ ...first, from: null }, ...time.stood.slice(1)] : time.stood;
   const own = [...here, ...standingSentences(stood, 'Built', 'Rebuilt', (period) => {
     if (period.until) return period.ending ? `${endingWord(period.ending)} ${whenWords(period.until)}.` : `Stood ${untilWords(period.until)}.`;
     return period.ending ? `${endingWord(period.ending)}.` : null;
