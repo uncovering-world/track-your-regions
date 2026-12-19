@@ -125,6 +125,9 @@ beforeAll(async () => {
        ($2, 'it', 'Leonardo da Vinci', NULL), ($3, 'en', 'Room 325', NULL)`,
     [LOUVRE, LEONARDO, ROOM_325],
   );
+  await pool.query(`INSERT INTO wikidata_labels (id, language, label) VALUES ($1, 'en', 'Maman')`, [MAMAN]);
+  // The Mona Lisa's English article, as its entity's sitelinks name it, is how a run names it without a label.
+  await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, $2, $3)', [MONA_LISA, 'enwiki', 'Mona Lisa']);
   for (const [host] of CASTS) {
     await pool.query(`INSERT INTO wikidata_labels (id, language, label) VALUES ($1, 'en', $2)`, [host, `place ${host}`]);
   }
@@ -162,7 +165,12 @@ describe('Public Art read from the subset (#1459)', () => {
 
   it('answers an entity asked for by id with no point, placeless', async () => {
     const [mona] = await fetchEntitiesByIds(door, [MONA_LISA]);
-    expect(mona).toMatchObject({ qid: MONA_LISA, label: MONA_LISA, lat: null, lon: null });
+    // No label in the reading languages: named from its English article, never by its id (#3164).
+    expect(mona).toMatchObject({ qid: MONA_LISA, label: 'Mona Lisa', lat: null, lon: null });
+  });
+
+  it('pools no entity it can name neither from a label nor from an article (#3164)', async () => {
+    expect(await fetchEntitiesByIds(door, [KAILASH])).toEqual([]);
   });
 
   it('reads where a work stands today, who made it, whom it depicts and its genre', async () => {
