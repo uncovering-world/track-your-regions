@@ -12408,19 +12408,42 @@ whole: the series check asks and a curator answers, unless the list itself answe
   for one where none is built. It reads every place with an admitted record in a Wikidata place
   kind, no part, not folded, no shape a curator pinned and no class item, whose item no whole
   holds (a shared item is a question of its own, ADR-0218 decision 14: Khajuraho in Places of
-  worship, whose item the World Heritage site holds). Four signals, the first that holds naming
+  worship, whose item the World Heritage site holds). Three signals, the first that holds naming
   the question (`found_by`):
   - *far parts*: two or more of the item's parts (P527 on it, P361 on them) with coordinates of
     their own over 3 km apart (`FAR_PARTS_M`). The Catacombs of Rome: 43 parts, 20.1 km. Under it
     are a site's own buildings: Ostia (2.0 km), Pompeii (1.8 km);
-  - *a second point*: two coordinates of its own over 1 km apart, none stating the part it applies
-    to (P518), which is how a cast states its own;
   - *a group class* stated directly (P31): a group of structures or buildings, a group of works, a
     sculpture series, a series of creative works (`GROUP_CLASSES`). The Airlift Memorial. Through
     the class closure those classes would catch every monastery and shopping street;
   - *part claims*: a catalogue place among its parts over 1 km from its pin: Angkor, the Theban
     Necropolis. Catalogue places nearer are a site's own buildings, however many: Pompeii's five,
     the Acropolis's eight, the Tower of London's two.
+
+  **The item's own coordinates ask nothing** (#3165). Two coordinates of its own far apart are
+  what the run chooses the place's coordinate among
+  ([ADR-0204](../decisions/0204-a-run-chooses-among-its-items-coordinates-by-the-places-outline-and-other-views.md)):
+  the place's outline or another source's view picks one, and what nothing decides between is the
+  catalogue check `item-coordinates-disagree`'s question, a pin to correct. A line's two ends are
+  a line's (ADR-0218 decision 3), and a coordinate it stood at before a move is ended (P582) or
+  outranked. The check asked by a second point, over 1 km apart and none stating the part it
+  applies to (P518), until #3165. On 2026-12-19 that held 88 open questions, and none was a group
+  of places:
+
+  | What the second coordinate was | Places | Examples |
+  |--------------------------------|-------:|----------|
+  | Not at the item's best rank: the run reads one coordinate | 15 | Temple of Taffeh (Nubia, ended 1971), Piraeus Lion, Kiruna Church, Kensington Runestone, Simplon Tunnel |
+  | Off the place's outline, which picks the other | 33 | Aizanoi, Pergamon, Messene (15.6 km), Kalabsha's temple before its move (36 km) |
+  | Undecided, so already listed by `item-coordinates-disagree` | 40 | Gleinalm Tunnel's two portals (7.9 km), Monument Avenue, Rumtek Monastery, Ustyurt Plateau (188 km) |
+
+  The 28 with parts named theirs within 3 km or with fewer than two located: a site's own
+  buildings, as far parts reads them. Nikko's three shrines stand within 610 m of its pin. Site of
+  Palmyra stays asked by its part claims, the Temple of Bel 1.5 km from its pin. The one second
+  point a curator had answered, the Arch of Neutrality, moved across Ashgabat, was answered *One
+  place*. A group whose item names no parts and no group class is made so on its card
+  (ADR-0250 decision 1). Its own coordinates are still read for the card's *Its own coordinates*
+  row: at the item's best rank, as the run reads them (`itemPointsOf`), none ended, and none where
+  one states its part.
 
   A spread is the longest distance on the ground between two of the points, measured for every
   pair (`spreadSql`): a longest line picked in degrees picks the wrong pair across the

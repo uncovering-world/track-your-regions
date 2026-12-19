@@ -2,6 +2,7 @@
 
 **Date:** 2026-11-13
 **Status:** Accepted
+**Built by:** #2119, #3165
 **Issue:** [#2119](https://github.com/uncovering-world/track-your-regions/issues/2119), Epic #2115
 **Narrows:** [ADR-0085](0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md) decision 1, the coordinate rule
 
