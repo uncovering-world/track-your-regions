@@ -21,6 +21,7 @@
     "catalogue:coverage:load": "tsx src/scripts/loadCatalogueCoverage.ts",
     "catalogue:coverage": "tsx src/scripts/catalogueCoverageReport.ts",
     "catalogue:coverage:lookup": "tsx src/scripts/catalogueCoverageLookup.ts",
+    "gold:check": "tsx src/scripts/goldStandardCheck.ts",
     "pins:release-batch": "tsx src/scripts/releaseBatchPins.ts",
     "subset:parity": "tsx src/scripts/subsetParity.ts",
     "surroundings:dry-run": "tsx src/scripts/surroundingsDryRun.ts",
