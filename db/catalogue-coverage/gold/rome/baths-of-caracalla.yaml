@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baths-of-caracalla
+ids: {wikidata: Q502098}
+statements:
+  name: Baths of Caracalla
+  alias: [Terme di Caracalla, Thermae Antoninianae]
+  shape: area
+  location: {lat: 41.88026, lon: 12.49276}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "0216", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "inaugurated in AD 216; decoration went on under Elagabalus and Severus Alexander"}
+  use:
+    - {value: summer season of the Rome Opera, from: "2001", until: "2025", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "the 2026 season moved to the Circus Maximus while the baths are restored (https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html); resumed on a movable stage outside the main structure"}
+    - {value: summer season of the Rome Opera, from: "1937", until: "1993", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "in the caldarium"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Baths_of_Caracalla
+  - https://it.wikipedia.org/wiki/Terme_di_Caracalla
+  - https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html
+notes: |
+  Rome's second largest imperial baths after Diocletian's, probably begun under Septimius Severus and inaugurated
+  by Caracalla in AD 216, in the Regio XII Piscina Publica; the main block is 214 by 110 m, with a circular
+  caldarium 35 m across, a natatio, two libraries and the largest documented mithraeum, found in 1912. In use
+  until the 530s, then ruined; the Farnese Bull and the Farnese Hercules were recovered from it. The Rome Opera's
+  summer season was held in the caldarium from 1937 to 1993, and since 2001 on a movable stage outside it.

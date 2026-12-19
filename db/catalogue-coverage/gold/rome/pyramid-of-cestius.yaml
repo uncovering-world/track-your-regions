@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pyramid-of-cestius
+ids: {wikidata: Q725404}
+statements:
+  name: Pyramid of Cestius
+  alias: [Piramide Cestia, Piramide di Caio Cestio, Sepulcrum Cestii]
+  shape: area
+  location: {lat: 41.87639, lon: 12.48083}
+  placed_in: Italy > Lazio > Rome
+  within: {value: testaccio, source: https://www.openstreetmap.org/relation/5454344, note: "OpenStreetMap's rione Testaccio holds its point"}
+  construction: {from: "-0018", until: "-0012", source: https://it.wikipedia.org/wiki/Piramide_Cestia}
+  access: {value: restricted, source: https://it.wikipedia.org/wiki/Piramide_Cestia, note: "entered on scheduled free openings with compulsory booking, from Via Raffaele Persichetti; it reopened on 4 September 2026 after about three years of closure"}
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pyramid_of_Cestius
+  - https://it.wikipedia.org/wiki/Piramide_Cestia
+notes: |
+  The tomb of Gaius Cestius Epulo, a praetor, tribune of the plebs and septemvir of the Epulones, built between 18
+  and 12 BC by the Via Ostiensis in the style of the Nubian pyramids: brick-faced concrete under white marble, 100
+  Roman feet square and 125 high, with a frescoed burial chamber opened in 1660. The Aurelian Walls took it in as
+  a triangular bastion in 271-275 (the English page; the Italian one gives the Soprintendenza's dating of
+  272-279), which kept it whole; it stands by Porta San Paolo, against the Non-Catholic Cemetery (another file).
+  Run by the Soprintendenza speciale di Roma. It stands in the rione Testaccio, whose outline in OpenStreetMap holds
+  its point, and reaches the historic centre through the rione. A visit to it is not a visit to the walls, so it
+  is not written a part of the Aurelian Walls.

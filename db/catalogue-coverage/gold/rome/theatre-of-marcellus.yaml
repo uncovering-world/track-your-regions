@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: theatre-of-marcellus
+ids: {wikidata: Q659138}
+statements:
+  name: Theatre of Marcellus
+  alias: [Teatro di Marcello, Theatrum Marcelli]
+  shape: area
+  location: {lat: 41.89191, lon: 12.47948}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "-0013", source: https://en.wikipedia.org/wiki/Theatre_of_Marcellus, note: "completed in 13 BC and inaugurated by Augustus in 12 BC"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Theatre_of_Marcellus
+  - https://it.wikipedia.org/wiki/Teatro_di_Marcello
+notes: |
+  The open-air theatre of the end of the Republic in the rione Sant'Angelo: space was cleared by Caesar, it was
+  far enough on by 17 BC to hold part of the Secular Games, completed in 13 BC and inaugurated in 12 BC by
+  Augustus, named after his nephew Marcellus; 111 m across, the largest theatre of ancient Rome. The Orsini
+  residence designed by Baldassare Peruzzi was built on its ruins in the 16th century; its surroundings hold small
+  summer concerts. Its ruins are seen from the street and the archaeological area round it, so access is written
+  open. The Portico of Octavia lies to its north-west, leading to the Roman Ghetto; no page read places the
+  theatre inside the ghetto's walls, so no within the ghetto is written.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fosse-ardeatine-memorial
+ids: {wikidata: Q55377948}
+statements:
+  name: Mausoleo delle Fosse Ardeatine
+  alias: [Fosse Ardeatine memorial]
+  shape: area
+  location: {lat: 41.85683, lon: 12.5107}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "1947-11-22", until: "1949-03-24", source: https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine, note: "the building site opened on 22 November 1947; the whole complex was inaugurated on 24 March 1949, the fifth anniversary of the massacre"}
+  maker:
+    - {value: Nello Aprile, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Cino Calcaprina, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Aldo Cardelli, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Mario Fiorentino, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Giuseppe Perugini, role: architect, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Francesco Coccia, role: artist, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+    - {value: Mirko Basaldella, role: artist, source: https://en.wikipedia.org/wiki/Fosse_Ardeatine}
+  commemorates: Q638761
+  access: open
+kinds:
+  historical-sites: {}
+sources:
+  - https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine
+  - https://en.wikipedia.org/wiki/Fosse_Ardeatine
+  - https://en.wikipedia.org/wiki/Ardeatine_massacre
+notes: |
+  The civil and military cemetery and memorial at Via Ardeatina 174, in the Tor Marancia area, built on the
+  quarries where German occupation troops killed 335 civilians and political prisoners on 24 March 1944, in
+  reprisal for the Via Rasella attack. Under a roof shaped as a monumental tombstone lie the 335 granite tombs of
+  the victims and one more for all the martyrs of the war of liberation; the bronze entrance gate is Mirko
+  Basaldella's. It came of a national competition whose two joint winners met the families' opposition, settled by
+  a new commission; the English page names its makers as five architects and two sculptors. Run by the Ministry of
+  Defence's office for the culture and memory of defence with ANFIM, the association of the victims' families,
+  which also hold the guided visits; a memorial cemetery and national monument open daily. The survey line's own
+  id is the massacre's item (Q638761), which the file names as what the memorial commemorates; its id is the
+  monument's item, which the line gives as the same subject.
+  OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data, does not hold the
+  memorial's point, though it holds San Callisto 200 m to the north, so no within the park is written.

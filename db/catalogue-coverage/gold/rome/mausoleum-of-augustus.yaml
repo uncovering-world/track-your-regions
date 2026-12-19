@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausoleum-of-augustus
+ids: {wikidata: Q770847}
+statements:
+  name: Mausoleum of Augustus
+  alias: [Mausoleo di Augusto, Mausoleum Augusti]
+  shape: area
+  location: {lat: 41.9061, lon: 12.4764}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "-0028", source: https://it.wikipedia.org/wiki/Mausoleo_di_Augusto, note: "begun by Augustus in 28 BC on his return from Alexandria"}
+  closure: {from: "2022-06-06", source: https://turismoroma.it/it/luoghi/mausoleo-di-augusto}
+  access: open
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Mausoleum_of_Augustus
+  - https://it.wikipedia.org/wiki/Mausoleo_di_Augusto
+  - https://turismoroma.it/it/luoghi/mausoleo-di-augusto
+notes: |
+  The great circular tomb Augustus began in 28 BC on the Campus Martius, now in the rione Campo Marzio on Piazza
+  Augusto Imperatore between San Carlo al Corso and the Ara Pacis; 90 m across and 42 m high when complete. By the
+  12th century it was fortified as a castle of the Colonna; a concert hall, the Augusteo, until the 1930s, it was
+  then cleared of the buildings round it, and Piazza Augusto Imperatore was laid out by 1938 to Vittorio Ballio
+  Morpurgo's design. After fourteen years of restoration it reopened on 1 March 2021 for booked visits, free until
+  21 April and closed again on 6 June 2022 for the works on the square and its inner museum route, whose end the
+  Italian page and Turismo Roma expect by the end of 2026; no page read says it has reopened, so the closure is
+  written open- ended. No end of construction is stated.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Appia Antica Regional Park
+  alias: [Parco regionale dell'Appia antica, Parco dell'Appia Antica]
+  shape: area
+  location: {lat: 41.86417, lon: 12.51583}
+  placed_in:
+    - {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "in the comuni of Rome, Ciampino and Marino; the path's levels are the annotator's reading of the region tree"}
+    - {value: Italy > Lazio > Rome > Ciampino, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica}
+    - {value: Italy > Lazio > Rome > Marino, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica}
+  access: open
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+notes: |
+  A protected area of about 4,580 ha set up by the Lazio region in 1988, the largest urban park in Europe by the
+  Italian page: a green wedge between the centre of Rome and the Alban Hills, bounded by the Aurelian Walls to the
+  north, the Via Ardeatina and the Rome-Naples railway to the west (the Tor Marancia estate, added in 2002, lies beyond the Ardeatina) and the Via Appia Nuova to the east, reaching
+  Frattocchie and Santa Maria delle Mole to the south. It holds 16 km of the Via Appia Antica and its
+  surroundings, the Caffarella valley (200 ha), the archaeological areas of the Aqueducts (240 ha), Tor Fiscale
+  and the tombs of the Via Latina, and the estates of Tor Marancia and the Farnesiana. Antonio Cederna, who had
+  fought for the Appia since the late 1950s, was its president from 1993. The survey does not name it; places in
+  it name it. No Wikidata item was looked up for it.

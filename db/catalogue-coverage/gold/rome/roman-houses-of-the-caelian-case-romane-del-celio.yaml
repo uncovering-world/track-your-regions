@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roman-houses-of-the-caelian-case-romane-del-celio
+ids: {wikidata: Q3661653}
+statements:
+  name: Roman Houses of the Caelian
+  alias: [Case Romane del Celio]
+  shape: area
+  location: {lat: 41.8864, lon: 12.492}
+  placed_in: Italy > Lazio > Rome
+  within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Case_romane_del_Celio, note: "under the basilica of Santi Giovanni e Paolo, in the rione Celio"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://it.wikipedia.org/wiki/Case_romane_del_Celio
+  - https://turismoroma.it/it/node/1127
+notes: |
+  The rooms of Roman houses beneath the basilica of Santi Giovanni e Paolo (another file): two blocks of flats,
+  one of about 111 with a bath on the ground floor, the other of the next century with shops, joined in the 3rd
+  century into one richly frescoed domus, which in the 4th century became the titulus of the senator Byzas and his
+  son Pammachius; the 5th-century basilica above buried it. Brought to light at the end of the 19th century by the
+  basilica's rector, Father Germano of St Stanislaus; over 20 rooms, 13 of them frescoed, and a small museum of
+  finds. They are entered from the Clivo di Scauro with a ticket of their own (Turismo Roma), not through the
+  church, so they are a place of their own and no feature of the basilica; they are written within the Caelian,
+  which the basilica's file also names.

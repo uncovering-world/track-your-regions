@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: largo-di-torre-argentina
+ids: {wikidata: Q1541068}
+statements:
+  name: Largo di Torre Argentina
+  alias: [Area Sacra, Largo Argentina]
+  shape: area
+  location: {lat: 41.89528, lon: 12.47694}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina
+  - https://it.wikipedia.org/wiki/Largo_di_Torre_Argentina
+notes: |
+  A square of the historic centre on the border of the rioni Pigna, Sant'Angelo and Sant'Eustachio, made in
+  1926-1929 by demolishing a medieval quarter; the demolition laid bare, in 1927, a sacred area of the Republic
+  with four temples and part of the Theatre of Pompey, where Caesar is believed to have been killed in the Curia
+  of Pompey. The square is named for the Torre Argentina of Johannes Burckardt's house of 1503; a colony of cats
+  lives among the ruins. The survey files it under archaeology, for the sacred area seen from the street round it.
+  In 2019 the mayor announced walkways to let the public into the ruins; when they opened is not stated on a page
+  read, so access is written open for the square only. The Teatro Argentina (another file) faces it.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiber-island
+ids: {wikidata: Q545404}
+statements:
+  name: Tiber Island
+  alias: [Isola Tiberina, Insula Tiberina]
+  shape: area
+  location: {lat: 41.89083, lon: 12.47722}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the Tiber between the rione Sant'Angelo and Trastevere, both inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tiber_Island
+  - https://it.wikipedia.org/wiki/Isola_Tiberina
+notes: |
+  The only island of the Tiber in Rome, boat-shaped, about 270 m long and 67 m wide, in the river's southern bend;
+  joined since antiquity by the Ponte Fabricio to the rione Sant'Angelo and the Ponte Cestio to Trastevere. The
+  temple of Asclepius, inaugurated in 289 BC, stood where the church of San Bartolomeo all'Isola, of the 10th
+  century, now stands, and the Fatebenefratelli Hospital, founded in the 16th century, keeps the island's tie to
+  healing. The rione the island belongs to is not stated on a page read; it is written within the historic centre
+  by judgement.

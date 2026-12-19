@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q741051}
+statements:
+  name: Catacombs of Rome
+  alias: [Catacombe di Roma]
+  shape: none
+  placed_in: Italy > Lazio > Rome
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+notes: |
+  The ancient underground burial places in and around Rome, Christian, Jewish and pagan, dug from the 2nd century
+  AD because burial within the city was banned; over 60 are known, built along the consular roads out of the city,
+  and the Christian ones hold most of the early Christian art before about 400. All the Christian catacombs belong
+  to the Catholic Church; the Pontifical Commission of Sacred Archaeology directs their excavation and
+  restoration. They have no ground of their own as one place, so the file is a group of shape none, and the five
+  the survey names are its members, each a place with its own entrance. The survey does not name the group.

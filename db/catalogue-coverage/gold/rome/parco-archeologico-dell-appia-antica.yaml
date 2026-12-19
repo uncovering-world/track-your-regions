@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Appia Antica Archaeological Park
+  alias: [Parco archeologico dell'Appia Antica]
+  shape: area
+  location: {lat: 41.86343, lon: 12.53287}
+  placed_in: Italy > Lazio > Rome
+  access: open
+  website: https://www.parcoarcheologicoappiaantica.it/
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://it.wikipedia.org/wiki/Parco_archeologico_dell%27Appia_Antica
+  - https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/
+notes: |
+  The state's archaeological park of the Appia Antica, set up in 2016 by the Ministry of Culture as an institute
+  with special autonomy, over the archaeological area along the road from the Aurelian Walls to Frattocchie in the
+  comune of Marino; its perimeter in fact matches the regional park's, which has the nature in its care. To it
+  belong the state's stretch of the road from no. 195 to Frattocchie, the aqueducts of the Acqua Claudia, Acqua
+  Marcia and Anio Novus, the Tomb of Caecilia Metella, the tombs of the Via Latina, the Villa of the Quintilii and
+  Santa Maria Nova, the Villa dei Sette Bassi and Capo di Bove. Its Regina Viarum ticket, from 1 December 2026,
+  admits to the Tomb of Caecilia Metella with the Castrum Caetani and the Villa of the Quintilii with Santa Maria
+  Nova, which are written as its components. The survey does not name it; its sites name it. The survey line is
+  null, so no Wikidata item was looked up for it.

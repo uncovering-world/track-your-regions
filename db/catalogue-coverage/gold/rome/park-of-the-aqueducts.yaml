@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: park-of-the-aqueducts
+ids: {wikidata: Q3895477}
+statements:
+  name: Parco degli Acquedotti
+  alias: [Park of the Aqueducts]
+  shape: area
+  location: {lat: 41.847, lon: 12.562}
+  placed_in: Italy > Lazio > Rome
+  within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_degli_Acquedotti, note: "a city park of about 240 ha that is part of the Appia Antica regional park"}
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+  archaeology: {type: site}
+sources:
+  - https://it.wikipedia.org/wiki/Parco_degli_Acquedotti
+  - https://en.wikipedia.org/wiki/Parco_degli_Acquedotti
+  - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+notes: |
+  A public park of about 240 ha in the Municipio VII, south-east of the centre, between the Appio Claudio quarter
+  and Via delle Capannelle, named for the aqueducts that cross it on their arches: the Aqua Marcia, the Tepula,
+  Iulia and Felice, and the Claudia with the Anio Novus above it, with a stretch of the Via Latina and the remains
+  of the Villa delle Vignacce. Once called Roma Vecchia; a film set for La Dolce Vita, Mamma Roma and La grande
+  bellezza, among others. The arches of the Claudia, Marcia and Anio Novus are in the care of the state
+  archaeological park, but the park is open ground with no ticket, so it is written within the regional park only.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-hadrian-piazza-di-pietra
+ids: {wikidata: Q431062}
+statements:
+  name: Temple of Hadrian
+  alias: [Tempio di Adriano, Hadrianeum, Aedes Divi Hadriani]
+  shape: area
+  location: {lat: 41.89972, lon: 12.47944}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "0145", source: https://en.wikipedia.org/wiki/Temple_of_Hadrian, note: "dedicated by Antoninus Pius in 145"}
+  access: {value: open, source: judgement, note: "its eleven columns and cella wall stand as the front of a building on the open Piazza di Pietra"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Temple_of_Hadrian
+  - https://it.wikipedia.org/wiki/Tempio_di_Adriano
+notes: |
+  The temple Antoninus Pius dedicated to the deified Hadrian in 145 on the Campus Martius, long called the
+  Basilica of Neptune. One cella wall and eleven columns of its colonnade survive, built in 1695 by Carlo Fontana
+  into the papal customs house on Piazza di Pietra, which became the Rome stock exchange in 1831 and the Chamber
+  of Commerce in 1874, whose seat of representation it still is, let as a conference hall. Since June 2022 the
+  Chamber shows Hadrianeum, an immersive video reconstruction, there.

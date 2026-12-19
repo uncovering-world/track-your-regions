@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-and-circus-of-maxentius
+ids: {wikidata: [Q2363459, Q1457351]}
+statements:
+  name: Villa of Maxentius
+  alias: [Villa di Massenzio, Circus of Maxentius, Circo di Massenzio, Villa and Circus of Maxentius]
+  shape: area
+  location: {lat: 41.85547, lon: 12.51941}
+  placed_in: Italy > Lazio > Rome
+  within: {value: appia-antica-regional-park, source: https://en.wikipedia.org/wiki/Circus_of_Maxentius, note: "the circus is part of the Appian Way Regional Park"}
+  construction: {from: "0306", until: "0312", source: https://en.wikipedia.org/wiki/Circus_of_Maxentius, note: "erected by Maxentius between AD 306 and 312, before his defeat by Constantine"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Circus_of_Maxentius
+  - https://en.wikipedia.org/wiki/Villa_of_Maxentius
+  - https://it.wikipedia.org/wiki/Villa_di_Massenzio
+  - https://it.wikipedia.org/wiki/Circo_di_Massenzio
+notes: |
+  The complex the emperor Maxentius built between AD 306 and 312 between the second and third miles of the Via
+  Appia Antica, over a Republican villa that Herodes Atticus had once made part of his estate: the palace, the
+  circus and the dynastic mausoleum, the Tomb of Romulus, for his son Valerius Romulus, who died young in 309. The
+  circus is the best preserved in the area of Rome and second in size only to the Circus Maximus; it was perhaps
+  never used. The Comune of Rome acquired the complex in 1943; it has been one of the Musei in Comune since 2008,
+  free to enter since 2014. The survey line's item is the circus; the villa's item, which holds it, is the first
+  id, as the file is the whole complex.
