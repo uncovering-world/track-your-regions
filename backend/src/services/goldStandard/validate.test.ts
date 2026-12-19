@@ -24,7 +24,7 @@ const BERLIN: Record<string, string> = {
   'museum-island.yaml': `
 subject: place
 expectation: museum-island
-ids: {wikidata: Q151340, whc: "896"}
+ids: {wikidata: Q151963, whc: "896"}
 statements:
   name: [{value: Museum Island, lang: en}, {value: Museumsinsel, lang: de}]
   shape: area
@@ -40,7 +40,7 @@ sources: [https://whc.unesco.org/en/list/896/]
   'neues-museum.yaml': `
 subject: place
 expectation: neues-museum
-ids: {wikidata: Q157635}
+ids: {wikidata: Q157316}
 statements:
   name: Neues Museum
   shape: point
@@ -55,7 +55,7 @@ sources: [${MUSEUM_SITE}]
   'bust-of-nefertiti.yaml': `
 subject: work
 expectation: bust-of-nefertiti
-ids: {wikidata: Q154470}
+ids: {wikidata: Q582172}
 statements:
   name: Bust of Nefertiti
   maker: {value: Thutmose, role: artist}
@@ -64,7 +64,7 @@ statements:
   iconic: true
 kinds:
   notable-works: {}
-sources: [https://www.wikidata.org/wiki/Q154470, ${MUSEUM_SITE}]
+sources: [https://www.wikidata.org/wiki/Q582172, ${MUSEUM_SITE}]
 `,
   'currywurst.yaml': `
 subject: place
@@ -178,7 +178,7 @@ describe('validateGold', () => {
 
   it('refuses a slug or a Wikidata item used twice', () => {
     const twin = BERLIN['neues-museum.yaml']?.replace('expectation: neues-museum', 'expectation: null') ?? '';
-    expect(problemsWith({ 'neues-museum-twin.yaml': twin }).join('\n')).toMatch(/wikidata:Q157635 already identifies berlin\/neues-museum/);
+    expect(problemsWith({ 'neues-museum-twin.yaml': twin }).join('\n')).toMatch(/wikidata:Q157316 already identifies berlin\/neues-museum/);
     const sameLine = BERLIN['currywurst.yaml']?.replace('ids: {wikidata: Q176063}', '') ?? '';
     expect(problemsWith({ 'currywurst-2.yaml': sameLine }).join('\n')).toMatch(/expectation currywurst is already/);
   });
@@ -189,6 +189,13 @@ describe('validateGold', () => {
     const complete = problemsWith({ 'city.yaml': 'complete: true\nskipped: [{slug: pergamon-altar, reason: "moved out of view until 2027"}]\n' });
     expect(complete.join('\n')).toMatch(/survey line pergamon-museum has no gold file and is not skipped/);
     expect(complete.join('\n')).not.toMatch(/survey line pergamon-altar/);
+  });
+
+  it('refuses a file whose Wikidata item is not its survey line\'s', () => {
+    const other = BERLIN['neues-museum.yaml']?.replace('Q157316', 'Q157635') ?? '';
+    expect(problemsWith({ 'neues-museum.yaml': other }).join('\n')).toMatch(/survey line neues-museum is Q157316, and the file names Q157635/);
+    const none = BERLIN['neues-museum.yaml']?.replace('ids: {wikidata: Q157316}', '') ?? '';
+    expect(problemsWith({ 'neues-museum.yaml': none }).join('\n')).toMatch(/the file names no Wikidata item/);
   });
 
   it('refuses a relation sourced by Wikidata alone, and a judgement with no note', () => {
