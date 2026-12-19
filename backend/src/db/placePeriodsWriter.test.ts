@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from './experienceWriter.js';
 import {
-  closedStanding, standingTakenBack, writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod,
+  closedStanding, standingFromFounding, standingTakenBack, writePlacePeriods, writeRecordPeriods, type SourcedDate, type SourcedPeriod,
 } from './placePeriodsWriter.js';
 
 /**
@@ -50,6 +50,24 @@ describe('closedStanding', () => {
     const pillar = [ended(on(1809), on(1966))];
     expect(closedStanding(pillar, TODAY, { until: null, ending: 'destroyed' }))
       .toEqual([{ ...pillar[0], until: null, ending: 'destroyed' }]);
+  });
+});
+
+describe('standingFromFounding (#3174)', () => {
+  it('moves the Gemäldegalerie\'s standing, read from its founding of 1930, to the 1830 a curator gives, and keeps the rest', () => {
+    expect(standingFromFounding([open(on(1930))], on(1930), on(1830), TODAY)).toEqual([open(on(1830))]);
+    expect(standingFromFounding([ended(on(1930), on(1943)), open(on(1998))], on(1930), on(1830), TODAY))
+      .toEqual([ended(on(1830), on(1943)), open(on(1998))]);
+  });
+
+  it('moves nothing where the start is the building\'s own, the founding is taken off or set first, or the move breaks the list', () => {
+    expect(standingFromFounding([open(on(1560))], on(1765), on(1581), TODAY)).toBeNull();
+    expect(standingFromFounding([open(on(1930))], on(1930), null, TODAY)).toBeNull();
+    expect(standingFromFounding([open(on(1930))], null, on(1830), TODAY)).toBeNull();
+    expect(standingFromFounding([open(on(1930))], on(1930), on(1930), TODAY)).toBeNull();
+    expect(standingFromFounding([], on(1930), on(1830), TODAY)).toBeNull();
+    // A start after the period's own end is no list the shared rule takes.
+    expect(standingFromFounding([ended(on(1930), on(1943)), open(on(1998))], on(1930), on(1950), TODAY)).toBeNull();
   });
 });
 

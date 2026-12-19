@@ -43534,6 +43534,21 @@
           "byCurator": {
             "type": "boolean",
             "description": "Whether a curator set them, or decided the source's view."
+          },
+          "founded": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the institution the place is was founded (#3174); null where it holds no founding."
+          },
+          "foundingByCurator": {
+            "type": "boolean",
+            "description": "Whether a curator set the founding or took it off, so no run fills it (#3174)."
           }
         },
         "required": [
@@ -43542,7 +43557,9 @@
           "kinds",
           "source",
           "item",
-          "byCurator"
+          "byCurator",
+          "founded",
+          "foundingByCurator"
         ],
         "additionalProperties": false,
         "description": "A place's standing as the curate dialog shows it (#2649)."
@@ -43554,7 +43571,55 @@
             "type": "string",
             "enum": [
               "gone",
-              "stands"
+              "stands",
+              "founded"
+            ]
+          },
+          "founded": {
+            "description": "With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "until": {
@@ -43663,6 +43728,73 @@
             "properties": {
               "gone": {
                 "type": "boolean"
+              },
+              "founded": {
+                "description": "With founded: the founding as the curator saw it, null for none.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "span": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "decade",
+                              "century",
+                              "millennium"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "circa": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day",
+                      "span",
+                      "circa"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [

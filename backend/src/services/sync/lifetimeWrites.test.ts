@@ -375,6 +375,24 @@ describe('an institution\'s founding the run reads (#3105)', () => {
     const curated = decide({ founded: held([open(on(1831))], CURATOR, 7) }, { founded: FOUNDED_1830 }, gate());
     expect([founded(curated), curated.asked]).toEqual([undefined, []]);
   });
+
+  it('keeps a founding a curator took off, unasked, on a place readers see or not (#3174)', () => {
+    // The curator's empty list, as the place's claim reads it (`placeStandingsOf`): the item still says 1830.
+    for (const seen of [true, false]) {
+      const off = decide({ founded: held([], CURATOR) }, { founded: FOUNDED_1830 }, gate({ held: seen }));
+      expect([founded(off), off.asked, off.changes]).toEqual([undefined, [], []]);
+    }
+  });
+
+  it('reads the standing the item starts on its founding from the curator\'s founding, and asks nothing of either (#3174)', () => {
+    // The Gemäldegalerie's item says 1930 for both; the curator's 1830 moved the place's standing with it.
+    const stored = { founded: held(FOUNDED_1830, CURATOR, 7), stood: held(FOUNDED_1830) };
+    const again = decide(stored, { founded: [open(on(1930))], stood: [open(on(1930))] }, gate());
+    expect([again.write, again.asked, again.changes]).toEqual([{}, [], []]);
+    // A building's own start is the item's, whatever the founding: the Uffizi's 1560 beside a founding of 1765 read and 1581 given.
+    const uffizi = decide({ founded: held([open(on(1581))], CURATOR, 7) }, { founded: [open(on(1765))], stood: [open(on(1560))] }, gate());
+    expect(uffizi.write).toEqual({ stood: [open(on(1560))] });
+  });
 });
 
 describe('the gate reads a place\'s standing by the role each kind offers it in (#3093)', () => {
