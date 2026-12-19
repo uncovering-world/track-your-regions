@@ -12811,6 +12811,10 @@ export interface PlaceStanding {
   item: string | null;
   /** Whether a curator set them, or decided the source's view. */
   byCurator: boolean;
+  /** When the institution the place is was founded (#3174); null where it holds no founding. */
+  founded: PeriodDate | null;
+  /** Whether a curator set the founding or took it off, so no run fills it (#3174). */
+  foundingByCurator: boolean;
 }
 
 export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeof PlaceStandingBodyAnswer];
@@ -12819,7 +12823,21 @@ export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeo
 export const PlaceStandingBodyAnswer = {
   gone: 'gone',
   stands: 'stands',
+  founded: 'founded',
 } as const;
+
+/**
+ * With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.
+ */
+export type PlaceStandingBodyFounded = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
 
 /**
  * With gone: the day it ended, a year before the common era negative; null or absent where it is not known.
@@ -12864,12 +12882,40 @@ export const PlaceStandingBodyReasonCode = {
   'official-notice': 'official-notice',
 } as const;
 
+export type PlaceStandingBodyExpectedFoundedSpan = typeof PlaceStandingBodyExpectedFoundedSpan[keyof typeof PlaceStandingBodyExpectedFoundedSpan] | null;
+
+
+export const PlaceStandingBodyExpectedFoundedSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * With founded: the founding as the curator saw it, null for none.
+ */
+export type PlaceStandingBodyExpectedFounded = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  span: PlaceStandingBodyExpectedFoundedSpan;
+  circa: boolean;
+} | null;
+
 export type PlaceStandingBodyExpected = {
   gone: boolean;
+  /** With founded: the founding as the curator saw it, null for none. */
+  founded?: PlaceStandingBodyExpectedFounded;
 };
 
 export interface PlaceStandingBody {
   answer: PlaceStandingBodyAnswer;
+  /** With founded: the day the institution was founded, a year before the common era negative; null takes the founding off. */
+  founded?: PlaceStandingBodyFounded;
   /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
   until?: PlaceStandingBodyUntil;
   /** With gone: how it ended; null or absent where it is not known. closed only with a kind: a museum closes, its building does not. */

@@ -36,7 +36,7 @@ import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
 import { formatCoordinates } from '../../utils/coordinateParser';
 import { dayWords } from './DayChoice';
-import { madeWords } from './periodWords';
+import { madeWords, periodDateWords, type PeriodDate } from './periodWords';
 import type { MadeDate } from '../../api/experiences';
 import { creators } from '../../utils/creatorList';
 import { makersSentence } from '../../utils/makerList';
@@ -240,6 +240,9 @@ function isImageCredit(value: unknown): value is ImageCredit {
     && ('author' in value || 'license' in value);
 }
 
+/** A founding edit's fields as the history names them (#3174). */
+const FOUNDING_FIELDS: Record<string, string> = { founded: 'Founded', stoodFrom: 'Standing from' };
+
 /**
  * A value as text, and the shapes `String()` cannot render: a coordinate pair, a
  * creator list, a picture's credit.
@@ -319,6 +322,13 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
     if (field === 'made') {
       const words = (value: unknown) => madeWords(value as MadeDate | null) ?? 'not known';
       changes.push(`made: "${words(change.old)}" → "${words(change.new)}"`);
+      continue;
+    }
+    // An institution's founding (#3174), in the words the Dates section reads, "none" where it was taken off,
+    // and the standing's start that moved with it.
+    if (field in FOUNDING_FIELDS) {
+      const words = (value: unknown) => (value ? periodDateWords(value as PeriodDate) : 'none');
+      changes.push(`${FOUNDING_FIELDS[field]}: "${words(change.old)}" → "${words(change.new)}"`);
       continue;
     }
     changes.push(`${field}: "${logValue(change.old)}" → "${logValue(change.new)}"`);

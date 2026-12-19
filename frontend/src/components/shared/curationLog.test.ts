@@ -111,6 +111,14 @@ describe('a point verdict in the object’s history', () => {
     expect(line).toContain('43.265973888');
   });
 
+  it('words a founding the curator changed or took off as the Dates section reads it (#3174)', () => {
+    const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+    expect(formatLogDetails(entry('edited', { founded: { old: year(1930), new: year(1830) }, stoodFrom: { old: year(1930), new: year(1830) } })))
+      .toBe('Founded: "1930" → "1830"\nStanding from: "1930" → "1830"');
+    expect(formatLogDetails(entry('edited', { founded: { old: year(1560), new: null }, note: 'A palace, not an institution' })))
+      .toBe('Founded: "1560" → "none"');
+  });
+
   it('leaves the other kinds of entry as they were', () => {
     expect(formatLogDetails(entry('rejected', { reason: 'duplicate' }))).toBe('Reason: duplicate');
     expect(formatLogDetails(entry('added_to_region', { regionId: 4 }))).toBeNull();
