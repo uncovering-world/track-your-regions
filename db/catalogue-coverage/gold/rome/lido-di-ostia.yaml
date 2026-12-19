@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lido-di-ostia
+ids: {wikidata: Q11171297}
+statements:
+  name: Lido di Ostia
+  alias: [Ostia, Ostia Lido, Ostia Nuova]
+  shape: area
+  location: {lat: 41.73324, lon: 12.27894}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a seaside frazione of the comune of Rome, in its Municipio X; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ostia_(Rome)
+  - https://it.wikipedia.org/wiki/Ostia_(Roma)
+notes: |
+  Rome's own seaside on the Tyrrhenian, officially Lido di Ostia: a frazione of the comune in the Municipio X,
+  split into the quarters Lido di Ostia Ponente, Lido di Ostia Levante and Lido di Castel Fusano, bounded to the
+  north-west by the Tiber, the border with Fiumicino. Many Romans spend the summer on its beaches; the first great
+  bathing establishment, the Stabilimento Roma, opened in 1927; the Porto Turistico di Roma (another file) lies on
+  its shore, and the ancient city of Ostia Antica about 5 km away is a place of its own.

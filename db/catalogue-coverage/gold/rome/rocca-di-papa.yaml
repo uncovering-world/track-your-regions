@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rocca-di-papa
+ids: {wikidata: Q243228}
+statements:
+  name: Rocca di Papa
+  shape: area
+  location: {lat: 41.76197, lon: 12.70687}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Rocca_di_Papa
+  - https://it.wikipedia.org/wiki/Rocca_di_Papa
+notes: |
+  A small town of the Castelli Romani, about 25 km south-east of Rome, on the slopes of Monte Cavo, at the centre
+  of the Parco Regionale dei Castelli Romani; named Castrum Rocce de Papa in 12th-century documents because Pope
+  Eugene III lived there. The location is the Italian page's; the English page gives none.

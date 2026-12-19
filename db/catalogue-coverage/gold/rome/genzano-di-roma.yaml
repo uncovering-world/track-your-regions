@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: genzano-di-roma
+ids: {wikidata: Q242683}
+statements:
+  name: Genzano di Roma
+  alias: [Genzano]
+  shape: area
+  location: {lat: 41.70222, lon: 12.6925}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Genzano_di_Roma
+  - https://it.wikipedia.org/wiki/Genzano_di_Roma
+notes: |
+  One of the Castelli Romani, 29 km from Rome on the outer slope of the crater of Lake Nemi; the name is first
+  found in a bull of 2 April 1183. Known for its Infiorata. Palazzo Sforza-Cesarini, a file of its own, stands
+  within the town. The location is the Italian page's.

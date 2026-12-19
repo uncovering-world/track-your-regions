@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: frascati
+ids: {wikidata: Q190963}
+statements:
+  name: Frascati
+  shape: area
+  location: {lat: 41.81667, lon: 12.68333}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Frascati
+  - https://it.wikipedia.org/wiki/Frascati
+notes: |
+  A city on the Alban Hills 20 km south-east of Rome, close to the ancient Tusculum (its own file); by the Liber
+  Pontificalis a little village in the 9th century. It gives its name to the white wine and holds the Ville
+  Tuscolane, among them Villa Aldobrandini and Villa Falconieri, and the Scuderie Aldobrandini (files of their
+  own that stand within the town); several scientific laboratories stand here.

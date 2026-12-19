@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.7471, lon: 12.6503}
   placed_in: {value: Italy > Lazio > Rome > Castel Gandolfo, source: judgement, note: "the town of Castel Gandolfo, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castel-gandolfo, source: judgement, note: "in the town of Castel Gandolfo"}
   construction:
     - {from: "1623", until: "1629", source: https://it.wikipedia.org/wiki/Palazzo_Pontificio, note: "Urban VIII began the building on his election in 1623; Maderno, with Bartolomeo Breccioli and Domenico Castelli, realised it in 1629. The English page has Urban VIII using it from the spring of 1626"}
     - {from: "1655", until: "1667", source: https://it.wikipedia.org/wiki/Palazzo_Pontificio, note: "Alexander VII completed it with the main front and the west wing, Bernini contributing; the page dates the work by his pontificate only"}

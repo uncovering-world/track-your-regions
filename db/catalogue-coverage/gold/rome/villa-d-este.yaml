@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-d-este
+ids: {wikidata: Q746063, whc: "1025"}
+statements:
+  name: Villa d'Este
+  shape: area
+  location: {lat: 41.9625, lon: 12.79611}
+  placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: tivoli, source: https://it.wikipedia.org/wiki/Tivoli, note: "one of the two World Heritage properties wholly inside the comune's territory"}
+  construction: {until: "1572-09", source: "https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)", note: "inaugurated in September 1572 with Gregory XIII's visit"}
+  maker:
+    - {value: Pirro Ligorio, role: architect, source: "https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)"}
+    - {value: Alberto Galvani, role: architect, source: https://en.wikipedia.org/wiki/Villa_d%27Este}
+  access: open
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2001"}
+    criterion: [i, ii, iii, iv, vi]
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_d%27Este
+  - https://it.wikipedia.org/wiki/Villa_d%27Este_(Tivoli)
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+  - https://it.wikipedia.org/wiki/Tivoli
+notes: |
+  Cardinal Ippolito II d'Este's villa in Tivoli, who had been made governor of Tivoli for life: a terraced
+  Renaissance garden of fountains and basins, a model for European garden design, and the palace above it, now a
+  state museum. Pirro Ligorio laid out the garden, with Tommaso Chiruchi for the waterworks; the English page has
+  the Este court architect Alberto Galvani directing the palace's plans, the Italian page gives the works to
+  Ligorio. Work was delayed by the cardinal's fall in 1555; terraces were built up in 1563-1565, and the villa was
+  inaugurated in September 1572, months before his death on 2 December, while his successors finished fountains
+  after him, so only the inauguration is written as construction's end. Inscribed in 2001 on criteria (i), (ii),
+  (iii), (iv) and (vi) (the English list). Since 2016 run with Hadrian's Villa by the VILLAE institute.

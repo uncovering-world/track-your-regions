@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bioparco
+ids: {wikidata: Q864639}
+statements:
+  name: Bioparco di Roma
+  alias: [Bioparco, Giardino zoologico di Roma]
+  shape: area
+  location: {lat: 41.91747, lon: 12.48519}
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-borghese-gardens, source: https://it.wikipedia.org/wiki/Bioparco_di_Roma, note: "in the northern part of Villa Borghese"}
+  use: {value: zoo, from: "1911-01-05", source: https://en.wikipedia.org/wiki/Bioparco_di_Roma}
+  access: open
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bioparco_di_Roma
+  - https://it.wikipedia.org/wiki/Bioparco_di_Roma
+notes: |
+  Rome's zoo, the oldest in Italy, on about 17 ha of the northern part of Villa Borghese, run by a foundation
+  controlled by Roma Capitale. Conceived in 1907-1908 and designed by Carl Hagenbeck on the Hamburg model, with
+  ditches instead of bars, it opened on 5 January 1911; Raffaele De Vico added the great aviary and the reptile
+  house in the 1930s. The English page counts 1,114 animals of 222 species, the Italian about 1,200 of 150;
+  552,468 visitors in 2022.

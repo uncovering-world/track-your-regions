@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoomarine
+ids: {wikidata: Q3576051}
+statements:
+  name: Zoomarine
+  shape: area
+  location: {lat: 41.63361, lon: 12.45667}
+  placed_in: {value: Italy > Lazio > Rome > Pomezia, source: judgement, note: "at Torvaianica, in the comune of Pomezia in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  use: {value: marine park, from: "2005-09", source: https://it.wikipedia.org/wiki/Zoomarine}
+  access: open
+kinds:
+  theme-parks: {}
+  zoos-and-aquariums: {}
+sources:
+  - https://it.wikipedia.org/wiki/Zoomarine
+  - https://en.wikipedia.org/wiki/Zoomarine
+notes: |
+  A marine park at Torvaianica, in the comune of Pomezia on the coast south-west of Rome, opened in September
+  2005: 40,000 m², the largest marine park in Italy by the Italian page, mainly zoological, with one of the three
+  Italian dolphinariums, rides and a water park; owned by Dolphin Discovery since August 2015.

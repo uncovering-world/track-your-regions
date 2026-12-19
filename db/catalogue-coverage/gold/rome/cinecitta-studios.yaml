@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cinecitta-studios
+ids: {wikidata: Q728399}
+statements:
+  name: Cinecittà
+  alias: [Cinecittà Studios, Studi di Cinecittà, Cinecittà si Mostra]
+  shape: area
+  location: {lat: 41.85, lon: 12.56667}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "1936-01-29", until: "1937-04-28", source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà", note: "the first stone was laid on 29 January 1936; Mussolini inaugurated the studios on 28 April 1937"}
+  maker: {value: Gino Peressutti, role: architect, source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
+  use: {value: film and television studios, from: "1937-04-28", source: "https://it.wikipedia.org/wiki/Studi_di_Cinecittà"}
+  access: {value: restricted, source: judgement, note: "working studios; the public sees them through the permanent exhibition Cinecittà si Mostra and the museum on the lot, not by walking in"}
+kinds:
+  theme-parks: {}
+sources:
+  - https://it.wikipedia.org/wiki/Studi_di_Cinecittà
+  - https://en.wikipedia.org/wiki/Cinecittà
+notes: |
+  Rome's film and television studios on the Via Tuscolana, 400,000 m², the largest in Europe by the Italian page:
+  begun on 29 January 1936 and inaugurated on 28 April 1937, designed by Gino Peressutti; Fellini, Visconti, Leone
+  and many others worked here, and Teatro 5 is where Fellini shot La Dolce Vita. The exhibition Cinecittà si
+  Mostra, opened on 29 April 2011 on the studios' history, was made permanent, and the Museo italiano
+  dell'audiovisivo e del cinema opened at the studios in December 2019. The survey files the visit as a theme park
+  and calls it a tour; the pages read do not describe the tour, so access is written restricted by judgement.

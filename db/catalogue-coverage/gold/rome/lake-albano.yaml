@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-albano
+ids: {wikidata: Q849448}
+statements:
+  name: Lake Albano
+  alias: [Lago Albano, Lago di Castel Gandolfo, Lacus Albanus]
+  shape: area
+  location: {lat: 41.75, lon: 12.665}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "in the metropolitan city of Rome, between the comuni round its crater; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://it.wikipedia.org/wiki/Lago_Albano, note: "a lake in the area of the Castelli Romani, on the Alban Hills"}
+  access: open
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lake_Albano
+  - https://it.wikipedia.org/wiki/Lago_Albano
+notes: |
+  A volcanic crater lake in the Alban Hills at the foot of Monte Cavo, 20 km south-east of Rome, formed by two
+  overlapping craters; about 170 m deep, the deepest in Lazio, 3.5 km long and 2.3 km wide. Castel Gandolfo and
+  the Papal Palace overlook it. It held the rowing and canoeing of the 1960 Olympic Games. Its shores keep the
+  artificial emissary and the Doric and Bergantino nymphaea, the latter part of Domitian's Alban villa.

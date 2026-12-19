@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.74627, lon: 12.65076}
   placed_in: {value: Italy > Lazio > Rome > Castel Gandolfo, source: judgement, note: "the town of Castel Gandolfo, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castel-gandolfo, source: judgement, note: "in the town of Castel Gandolfo"}
   construction: {from: "1658", until: "1661"}
   maker: {value: Gian Lorenzo Bernini, role: architect}
   access: open

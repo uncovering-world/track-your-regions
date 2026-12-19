@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: subiaco-and-its-monasteries
+ids: {wikidata: Q243467}
+statements:
+  name: Subiaco
+  shape: area
+  location: {lat: 41.93333, lon: 13.1}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Subiaco,_Lazio
+  - https://it.wikipedia.org/wiki/Subiaco
+notes: |
+  A comune about 50 km east of Rome and 40 km up the Aniene from Tivoli, visited for the Sacro Speco, the grotto
+  of St Benedict in the medieval Monastery of San Benedetto, and the Abbey of Santa Scolastica; one of I Borghi
+  più belli d'Italia. Its name comes from the lakes of Nero's villa (Sublaqueum, under the lake); the first books
+  printed in Italy were produced here in the late 15th century. The survey's item is the town; the two
+  monasteries have their own doors and items and no survey line of their own, so they are not written here.
