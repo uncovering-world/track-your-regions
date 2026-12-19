@@ -2052,6 +2052,19 @@ with the kept entities and their labels read through `sync/subset/entities.ts`.
 A work the subset does not keep (no point, and no location, part or collection
 statement reaching a kept place, ADR-0105) is in none of their answers, where
 the live pool collects it and the pipeline counts it as held nowhere.
+An id is never a name (#3164). Where an item has no label in `LABEL_LANGS`, its
+name is the title of one of its Wikipedia articles, with the edition's
+disambiguation in brackets left out: the English article, else the article in
+its country's language (`ownArticleOf`), else the first edition by name
+(`namedTermsOf` in `sync/subset/names.ts`). That names, for instance, the memorial
+to the children of Krasny Bereg (Q96781729), which has only Belarusian and
+Russian articles. An item with neither a label nor an article is in no pool row
+of either source and is no venue: an unnamed place is offered to no reader. A
+container is the exception, since only a refusal's reason names it to a
+curator, who is then shown its id. A work's maker is named by its label alone: a
+person's article is titled the way the wiki files them ("Репин, Илья Ефимович"),
+which no card should show as a name, so a maker with no label is left out of the
+work's makers, as a place's makers are.
 Archaeology's own two are in `sync/subset/archaeology.ts` (#1462): what a find
 is and where it was dug up (`subsetFindFacts`: best P31, the first standing
 P189 with its label), and the facts a site is judged on (`subsetSiteFacts`: a
@@ -2810,6 +2823,11 @@ under the place's lock and files it with its class beside the run's other fields
 question, sets no held pointer and demotes no verified membership.
 A twelfth, `first-makers`, is a list of makers where the place shows none (#2710), decided by
 `makerWrites.ts` the same way (§ A place's makers).
+Another, `first-name`, is a name where the place holds its own Wikidata item as its name
+(#3164): a run that found no label once wrote the id, and a reader saw "Q96781729" on the
+memorial to the children of Krasny Bereg. An id is never a name, so the first real one fills it
+(`heldItsIdAsName` in `changeSet.ts`). A name that only looks like an id stays a question to
+rewrite: the Warsaw skyscraper is called "Q22", and its item is Q15661493.
 
 **And a field of a part readers can already see is held the same way**
 ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md)). A run rewrote a
