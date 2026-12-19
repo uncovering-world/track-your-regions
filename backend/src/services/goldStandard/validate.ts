@@ -1,0 +1,261 @@
+/**
+ * Reads the gold folder whole and returns every problem in it (#3176): each
+ * file against its schema, then what only the files together can say: a
+ * reference that resolves to a subject of the right sort, a cycle of parts, a
+ * slug or a Wikidata item used twice, a survey line named twice or missing from
+ * a complete city, and a relation sourced by Wikidata alone.
+ *
+ * Layout (`docs/tech/gold-standard.md`): `gold/<city>/<slug>.yaml`, one file per
+ * subject, the city's `city.yaml`, `gold/world/` for a whole no one city holds,
+ * and `gold/gaps.yaml`. A city's folder is named by its survey region's slug.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import type { CoverageFiles } from '../catalogueCoverage/files.js';
+import {
+  RELATIONS, SLUG, cityFileSchema, gapsFileSchema, goldFileSchema, statementsOf, statementValue,
+  type GoldFile, type GoldKinds,
+} from './fileSchema.js';
+import type { GoldRegistry } from './registry.js';
+
+export const WORLD = 'world';
+const CITY_FILE = 'city.yaml';
+const GAPS_FILE = 'gaps.yaml';
+
+/** A gold subject as read: its key (`city/slug`), its file and what it states. */
+export interface GoldSubject { key: string; city: string; slug: string; file: string; data: GoldFile }
+
+export interface GoldRead { subjects: Map<string, GoldSubject>; problems: string[] }
+
+function readYaml(path: string, label: string, problems: string[]): unknown {
+  try {
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- a file listed from the repository's gold folder
+    return parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    problems.push(`${label}: not YAML (${error instanceof Error ? error.message : String(error)})`);
+    return undefined;
+  }
+}
+
+function issues(label: string, error: { issues: { path: PropertyKey[]; message: string }[] }, problems: string[]): void {
+  for (const issue of error.issues) {
+    const where = issue.path.length > 0 ? `${issue.path.map(String).join('.')}: ` : '';
+    problems.push(`${label}: ${where}${issue.message}`);
+  }
+}
+
+/** The kinds a gold file may name, from the coverage register. */
+export function goldKinds(coverage: CoverageFiles): GoldKinds {
+  return {
+    slugs: coverage.kinds.map((kind) => kind.slug),
+    worldHeritage: coverage.kinds.find((kind) => kind.experience_kind_id === 1)?.slug,
+  };
+}
+
+/** Resolve a reference written in `city` to a subject key. */
+function resolve(reference: string, city: string): string {
+  return reference.includes('/') ? reference : `${city}/${reference}`;
+}
+
+function isWikidataSource(source: string): boolean {
+  return /(^|\/\/|\.)wikidata\.org(\/|$)/.test(source);
+}
+
+type City = { complete: boolean; skipped: { slug: string; reason: string }[] };
+
+/** One city's folder: its city.yaml (none for world/) and each subject file held to the schema. */
+function readFolder(
+  goldDir: string, city: string, schema: ReturnType<typeof goldFileSchema>, read: GoldRead, cities: Map<string, City>,
+): void {
+  const dir = join(goldDir, city);
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- a folder of the repository's gold folder
+  const entries = readdirSync(dir).sort();
+  const files = entries.filter((name) => name.endsWith('.yaml') && SLUG.test(name.slice(0, -'.yaml'.length)));
+  for (const name of entries.filter((entry) => !files.includes(entry))) {
+    read.problems.push(`${city}/${name}: a gold folder holds <slug>.yaml files only, a slug of lowercase letters, digits and hyphens`);
+  }
+  if (city !== WORLD) readCityFile(dir, city, files, read.problems, cities);
+  for (const name of files.filter((file) => file !== CITY_FILE)) {
+    const slug = name.replace(/\.yaml$/, '');
+    const label = `${city}/${name}`;
+    const parsed = schema.safeParse(readYaml(join(dir, name), label, read.problems));
+    if (parsed.success) read.subjects.set(`${city}/${slug}`, { key: `${city}/${slug}`, city, slug, file: label, data: parsed.data });
+    else issues(label, parsed.error, read.problems);
+  }
+}
+
+function readCityFile(dir: string, city: string, files: string[], problems: string[], cities: Map<string, City>): void {
+  if (!files.includes(CITY_FILE)) {
+    problems.push(`${city}/${CITY_FILE}: the file is missing`);
+    return;
+  }
+  const parsed = cityFileSchema.safeParse(readYaml(join(dir, CITY_FILE), `${city}/${CITY_FILE}`, problems));
+  if (parsed.success) cities.set(city, parsed.data);
+  else issues(`${city}/${CITY_FILE}`, parsed.error, problems);
+}
+
+/** Every problem the gold folder holds, and the subjects it read. */
+export function validateGold(goldDir: string, registry: GoldRegistry, coverage: CoverageFiles): GoldRead {
+  const read: GoldRead = { subjects: new Map(), problems: [] };
+  const schema = goldFileSchema(registry, goldKinds(coverage));
+  const regions = new Set(coverage.regions.map((region) => region.slug));
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
+  const folders = existsSync(goldDir) ? readdirSync(goldDir).filter((name) => statSync(join(goldDir, name)).isDirectory()).sort() : [];
+  const cities = new Map<string, City>();
+  for (const city of folders) {
+    if (city !== WORLD && !regions.has(city)) read.problems.push(`${city}/: no survey region has this slug (regions.jsonl)`);
+    readFolder(goldDir, city, schema, read, cities);
+  }
+  const { subjects, problems } = read;
+  checkReferences(subjects, registry, problems);
+  checkCycles(subjects, problems);
+  checkIdentifiers(subjects, problems);
+  const named = nameSurveyLines(subjects, coverage, problems);
+  checkCities(named, cities, coverage, problems);
+  checkRelationSources(subjects, problems);
+  checkGaps(goldDir, subjects, problems);
+  return read;
+}
+
+/** Each relation a subject states: the field, and the reference as written. */
+function relationsOf(subject: GoldSubject, registry: GoldRegistry): [string, string][] {
+  const statements = subject.data.statements as Record<string, unknown>;
+  return Object.entries(statements).flatMap(([name, field]) => {
+    const sort = registry.fields[name]?.datatype;
+    if (sort !== 'place' && sort !== 'work') return [];
+    return statementsOf(field).map(statementValue).filter((value): value is string => typeof value === 'string')
+      .map((reference): [string, string] => [name, reference]);
+  });
+}
+
+/** Every relation's target exists, and is a place where the field takes a place and a work where it takes a work. */
+function checkReferences(subjects: Map<string, GoldSubject>, registry: GoldRegistry, problems: string[]): void {
+  for (const subject of subjects.values()) {
+    for (const [name, reference] of relationsOf(subject, registry)) {
+      const sort = registry.fields[name]?.datatype;
+      const target = subjects.get(resolve(reference, subject.city));
+      if (!target) problems.push(`${subject.file}: ${name} names ${reference}, which no gold file is`);
+      else if (target.data.subject !== sort) problems.push(`${subject.file}: ${name} names ${reference}, a ${target.data.subject}, where a ${sort} stands`);
+      else if (target.key === subject.key) problems.push(`${subject.file}: ${name} names the subject itself`);
+    }
+  }
+}
+
+/** No subject is, through its wholes, a part of itself. */
+function checkCycles(subjects: Map<string, GoldSubject>, problems: string[]): void {
+  const wholes = new Map<string, string[]>();
+  for (const subject of subjects.values()) {
+    const partOf = (subject.data.statements as Record<string, unknown>).part_of;
+    wholes.set(subject.key, statementsOf(partOf).map(statementValue).filter((value): value is string => typeof value === 'string')
+      .map((reference) => resolve(reference, subject.city)));
+  }
+  const reported = new Set<string>();
+  for (const start of wholes.keys()) {
+    const path: string[] = [];
+    const walk = (key: string): void => {
+      if (path.includes(key)) {
+        const cycle = path.slice(path.indexOf(key));
+        const id = [...cycle].sort().join(' ');
+        if (!reported.has(id)) {
+          reported.add(id);
+          problems.push(`part_of goes round: ${[...cycle, key].join(' → ')}`);
+        }
+        return;
+      }
+      path.push(key);
+      for (const whole of wholes.get(key) ?? []) walk(whole);
+      path.pop();
+    };
+    walk(start);
+  }
+}
+
+/** One Wikidata item, World Heritage reference or OpenStreetMap object identifies one gold subject. */
+function checkIdentifiers(subjects: Map<string, GoldSubject>, problems: string[]): void {
+  const seen = new Map<string, string>();
+  for (const subject of subjects.values()) {
+    for (const [scheme, values] of Object.entries(subject.data.ids ?? {})) {
+      for (const value of [values].flat()) {
+        if (typeof value !== 'string') continue;
+        const id = `${scheme}:${value}`;
+        const first = seen.get(id);
+        if (first) problems.push(`${subject.file}: ${id} already identifies ${first}`);
+        else seen.set(id, subject.file);
+      }
+    }
+  }
+}
+
+/** Each survey line a gold file names, by `city/slug`, with the file; a line named twice or no line of its city is a problem. */
+function nameSurveyLines(subjects: Map<string, GoldSubject>, coverage: CoverageFiles, problems: string[]): Map<string, string> {
+  const named = new Map<string, string>();
+  for (const subject of subjects.values()) {
+    const line = subject.data.expectation;
+    if (line === null) continue;
+    if (subject.city === WORLD) {
+      problems.push(`${subject.file}: a subject of world/ names no one city's survey line`);
+      continue;
+    }
+    if (!(coverage.expectations.get(subject.city) ?? []).some((entry) => entry.slug === line)) {
+      problems.push(`${subject.file}: expectation ${line} is no line of expectations/${subject.city}.jsonl`);
+    }
+    const first = named.get(`${subject.city}/${line}`);
+    if (first) problems.push(`${subject.file}: expectation ${line} is already ${first}'s`);
+    else named.set(`${subject.city}/${line}`, subject.file);
+  }
+  return named;
+}
+
+/** A skipped line has no gold file, and a complete city answers each of its survey lines with a file or a skip. */
+function checkCities(named: Map<string, string>, cities: Map<string, City>, coverage: CoverageFiles, problems: string[]): void {
+  for (const [city, held] of cities) {
+    const skipped = new Set(held.skipped.map((entry) => entry.slug));
+    const lines = new Set((coverage.expectations.get(city) ?? []).map((entry) => entry.slug));
+    for (const slug of skipped) {
+      if (!lines.has(slug)) problems.push(`${city}/${CITY_FILE}: ${slug} is skipped, but it is no line of expectations/${city}.jsonl`);
+      if (named.has(`${city}/${slug}`)) problems.push(`${city}/${CITY_FILE}: ${slug} is skipped and also has a gold file`);
+    }
+    if (!held.complete) continue;
+    const unanswered = (coverage.expectations.get(city) ?? []).filter((entry) => !named.has(`${city}/${entry.slug}`) && !skipped.has(entry.slug));
+    for (const entry of unanswered) problems.push(`${city}: the city is complete, but survey line ${entry.slug} has no gold file and is not skipped`);
+  }
+}
+
+/** Whether a relation's statement rests on Wikidata alone: its own source is Wikidata, or it has none and the file names nothing else. */
+function sourcedByWikidataAlone(statement: unknown, fileHasOtherSource: boolean): boolean {
+  const own = typeof statement === 'object' && statement !== null ? (statement as { source?: string }).source : undefined;
+  return own === undefined ? !fileHasOtherSource : isWikidataSource(own);
+}
+
+/** A relation is sourced beyond Wikidata: its own source, or one of its file's, or a judgement with its note. */
+function checkRelationSources(subjects: Map<string, GoldSubject>, problems: string[]): void {
+  for (const subject of subjects.values()) {
+    const fileHasOtherSource = subject.data.sources.some((source) => !isWikidataSource(source));
+    const statements = subject.data.statements as Record<string, unknown>;
+    for (const name of RELATIONS) {
+      for (const statement of statementsOf(statements[name]).filter((one) => sourcedByWikidataAlone(one, fileHasOtherSource))) {
+        problems.push(`${subject.file}: ${name} ${String(statementValue(statement))} is sourced by Wikidata alone, which the extractors read`);
+      }
+    }
+  }
+}
+
+/** The register of what the model could not hold, each entry naming a subject the gold has. */
+function checkGaps(goldDir: string, subjects: Map<string, GoldSubject>, problems: string[]): void {
+  const path = join(goldDir, GAPS_FILE);
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
+  if (!existsSync(path)) {
+    problems.push(`${GAPS_FILE}: the file is missing`);
+    return;
+  }
+  const parsed = gapsFileSchema.safeParse(readYaml(path, GAPS_FILE, problems) ?? []);
+  if (!parsed.success) {
+    issues(GAPS_FILE, parsed.error, problems);
+    return;
+  }
+  for (const gap of parsed.data) {
+    if (!gap.subject.includes('/')) problems.push(`${GAPS_FILE}: ${gap.subject}: name the subject as city/slug`);
+    else if (!subjects.has(gap.subject)) problems.push(`${GAPS_FILE}: ${gap.subject} is no gold file`);
+  }
+}
