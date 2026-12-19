@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sant-andrea-della-valle
+ids: {wikidata: Q1631593}
+statements:
+  name: Sant'Andrea della Valle
+  shape: area
+  location: {lat: 41.89598, lon: 12.47469}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1590~", until: "1663"}
+  maker:
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Pier Paolo Olivieri, role: architect}
+    - {value: Carlo Maderno, role: architect}
+    - {value: Carlo Rainaldi, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Sant%27Andrea_della_Valle
+notes: |
+  The Theatines' church on Corso Vittorio Emanuele. Begun around 1590 to designs by Giacomo della Porta and
+  Pier Paolo Olivieri; from 1608 built to a larger plan mainly by Carlo Maderno, the interior completed by 1650;
+  Carlo Rainaldi added the façade in 1655-1663. Lanfranco painted the dome (finished 1627).

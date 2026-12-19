@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tempietto-of-bramante
+ids: {wikidata: Q12960184}
+statements:
+  name: Tempietto of Bramante
+  alias: [Tempietto del Bramante, Tempietto di San Pietro in Montorio]
+  shape: area
+  location: {lat: 41.88875, lon: 12.46642}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  maker: {value: Donato Bramante, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - https://en.wikipedia.org/wiki/Tempietto_del_Bramante
+  - https://it.wikipedia.org/wiki/Tempietto_del_Bramante
+  - https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_in_Montorio
+notes: |
+  A small round martyrium on the Janiculum, marking the traditional place of St Peter's crucifixion,
+  commissioned from Bramante by Ferdinand and Isabella. It stands in the first courtyard of the convent of San
+  Pietro in Montorio, today the Royal Spanish Academy, not inside the church, so it is a place of its own and not
+  a feature of san-pietro-in-montorio. Its date is unsettled: the English page says completed about 1502, the
+  Italian one perhaps designed in 1502 with some dating it about 1510; no construction is written.

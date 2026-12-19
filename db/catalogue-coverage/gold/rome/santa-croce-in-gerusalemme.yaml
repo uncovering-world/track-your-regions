@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-croce-in-gerusalemme
+ids: {wikidata: Q685940}
+statements:
+  name: Santa Croce in Gerusalemme
+  alias: [Basilica of the Holy Cross in Jerusalem]
+  shape: area
+  location: {lat: 41.88778, lon: 12.51639}
+  placed_in: Italy > Lazio > Rome
+  maker:
+    - {value: Pietro Passalacqua, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme}
+    - {value: Domenico Gregorini, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Croce_in_Gerusalemme
+  - https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce_in_Gerusalemme
+notes: |
+  One of the Seven Pilgrim Churches. By tradition consecrated about 325 to house the relics of the Passion that
+  Helena brought from the Holy Land, now in the Chapel of the Relics (1930). It took its late Baroque form under
+  Benedict XIV (1740-1758), who gave the work, the travertine façade included, to Pietro Passalacqua and
+  Domenico Gregorini. They are its makers; the church itself is far older and its first builders are not named.

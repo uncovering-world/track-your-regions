@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q25100007}
+statements:
+  name: Chiostro del Bramante
+  alias: [Cloisters of Bramante]
+  shape: area
+  location: {lat: 41.90007, lon: 12.4716}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1500", until: "1504"}
+  maker: {value: Donato Bramante, role: architect}
+  address: Via Arco della Pace 5, Roma
+  website: https://www.chiostrodelbramante.it/
+  access: open
+kinds:
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/Chiostro_del_Bramante
+  - https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
+  - https://www.chiostrodelbramante.it/
+notes: |
+  Bramante's first work in Rome, built in 1500-1504 for Cardinal Oliviero Carafa as the cloister of the convent
+  of Santa Maria della Pace. Today an exhibition space with a café, entered from Via Arco della Pace 5, apart
+  from the church; from its upper floor Raphael's Sibyls in the church can be seen. Written because the survey
+  line of Santa Maria della Pace names it. Its point is Wikidata's, which cites no source. Its kind is a
+  judgement: a traveller comes for Bramante's architecture; the exhibitions change.

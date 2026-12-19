@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-cecilia-in-trastevere
+ids: {wikidata: Q1479873}
+statements:
+  name: Santa Cecilia in Trastevere
+  alias: [Basilica di Santa Cecilia in Trastevere]
+  shape: area
+  location: {lat: 41.88756, lon: 12.47589}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  maker: {value: Ferdinando Fuga, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Cecilia_in_Trastevere
+  - https://en.wikipedia.org/wiki/Aurelian_Walls
+notes: |
+  Rebuilt under Paschal I in the 9th century on a church probably founded in the 3rd; Ferdinando Fuga built the
+  façade enclosing its courtyard in 1725, and is the only architect named. It holds Cavallini's Last Judgement
+  (1289-1293), Arnolfo di Cambio's ciborium (1293) and Stefano Maderno's St Cecilia (1600).

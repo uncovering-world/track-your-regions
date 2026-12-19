@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: scala-santa
+ids: {wikidata: [Q1768461, Q1997122]}
+statements:
+  name: Scala Santa
+  alias: [Scala Sancta, Holy Stairs, Pontifical Sanctuary of the Holy Stairs, Sancta Sanctorum]
+  shape: area
+  location: {lat: 41.88722, lon: 12.50694}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the sanctuary stands on such a property (https://en.wikipedia.org/wiki/Scala_Sancta)"}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - https://en.wikipedia.org/wiki/Scala_Sancta
+  - https://en.wikipedia.org/wiki/Sancta_Sanctorum_(Lateran,_Rome)
+  - https://en.wikipedia.org/wiki/Properties_of_the_Holy_See
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+  - https://it.wikipedia.org/wiki/Scala_Santa
+unmodelled:
+  - fact: "The Scala Santa's sanctuary stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status"
+    missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+notes: |
+  Twenty-eight marble steps, by tradition those of Pilate's praetorium, climbed only on one's knees, in the
+  Pontifical Sanctuary of the Holy Stairs beside the Lateran; Sixtus V moved them here in 1589, in front of the
+  Sancta Sanctorum, the old papal chapel at their top. The survey keeps the Sancta Sanctorum's item as the same
+  thing, so both ids are written: the sanctuary is one visit. The English page puts the building on
+  extraterritorial property of the Holy See, which makes it a component of the World Heritage property 91, as
+  the Lateran is; the Italian page does not mention the status.

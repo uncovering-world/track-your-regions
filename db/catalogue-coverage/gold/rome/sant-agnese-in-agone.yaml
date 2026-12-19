@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sant-agnese-in-agone
+ids: {wikidata: Q1192577}
+statements:
+  name: Sant'Agnese in Agone
+  alias: [Sant'Agnese in Piazza Navona]
+  shape: area
+  location: {lat: 41.89877, lon: 12.4726}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Girolamo Rainaldi, role: architect}
+    - {value: Carlo Rainaldi, role: architect}
+    - {value: Francesco Borromini, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Sant%27Agnese_in_Agone
+notes: |
+  On Piazza Navona, begun in 1652 for Innocent X to designs by Girolamo and Carlo Rainaldi; Borromini took over
+  and resigned in 1657, and Carlo Rainaldi was reinstated in 1668. The page read gives no completion date, so
+  the construction period is not written.

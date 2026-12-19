@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-in-trastevere
+ids: {wikidata: Q1137391}
+statements:
+  name: Santa Maria in Trastevere
+  alias: [Basilica di Santa Maria in Trastevere]
+  shape: area
+  location: {lat: 41.88944, lon: 12.46972}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  construction: {from: "1140", until: "1143"}
+  maker: {value: Carlo Fontana, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_in_Trastevere
+  - https://en.wikipedia.org/wiki/Aurelian_Walls
+notes: |
+  Re-erected on its old foundations in 1140-1143 under Innocent II, on the site of a church rebuilt by
+  Julius I in 340. Carlo Fontana restored the façade in 1702 and replaced the ancient porch with the
+  present one; he is the only architect the sources name.

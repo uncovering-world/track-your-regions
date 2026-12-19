@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sant-ivo-alla-sapienza
+ids: {wikidata: Q1324617}
+statements:
+  name: Sant'Ivo alla Sapienza
+  shape: area
+  location: {lat: 41.89822, lon: 12.47473}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1642", until: "1660"}
+  maker: {value: Francesco Borromini, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Sant%27Ivo_alla_Sapienza
+notes: |
+  At the end of the courtyard of the Palazzo della Sapienza, the old seat of the University of Rome, now the
+  State Archives; built by Borromini in 1642-1660. Its opening hours were not read on any page; access open is
+  the annotator's word for a church a visitor may enter.
