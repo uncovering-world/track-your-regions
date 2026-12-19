@@ -99,13 +99,17 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
 
   // A place's periods (#2578, ADR-0217): what a run reports of them, the
   // periods in which the place stood and the end of a use, each a whole list
-  // and the place's whichever kind's run read it. No surface shows them yet;
-  // their gate is `lifetimeWrites.ts`'s (a view that only fills in what the
+  // and the place's whichever kind's run read it. The card's dates line shows
+  // them (`datesLine`), but their gate is `lifetimeWrites.ts`'s (a view that only fills in what the
   // place holds passes, any other difference and the end of the place's
   // standing are asked under a gated source where a reader sees the place),
   // not this mark.
   stood: place('unseen'),
   used: place('unseen'),
+  // An institution's founding (#3105), which a card's dates line says
+  // ("Founded in 1830"), gated by `lifetimeWrites.ts` as a use is: it takes
+  // no place on or off a list.
+  founded: place('shown'),
 
   // What the list says of a World Heritage Site, the kind's (#2648). A card
   // says the year it was inscribed while it is listed ("Inscribed: 1996") and
