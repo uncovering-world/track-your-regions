@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q3867996}
+statements:
+  name: Museum of the Ara Pacis
+  alias: [Museo dell'Ara Pacis]
+  shape: area
+  location: {lat: 41.90765, lon: 12.47474}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "2000", until: "2006"}
+  maker: {value: Richard Meier, role: architect, source: https://en.wikipedia.org/wiki/Ara_Pacis}
+  access: open
+kinds:
+  history-museums: {}
+sources:
+  - https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis
+  - https://en.wikipedia.org/wiki/Ara_Pacis
+  - https://it.wikipedia.org/wiki/Ara_Pacis
+notes: |
+  Richard Meier's glass and steel building on Lungotevere in Augusta, which replaced Morpurgo's pavilion of
+  1938 round the Ara Pacis; the Italian page on the altar dates the works from 2000 to their completion in 2006.
+  The survey names the altar, not the museum, so the museum has no survey line; it is written because the altar
+  is held there.

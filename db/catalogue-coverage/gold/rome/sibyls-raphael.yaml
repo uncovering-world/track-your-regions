@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: sibyls-raphael
+ids: {wikidata: Q1639900}
+statements:
+  name: Sibyls
+  alias: [Sibyls receiving instruction from Angels, Sibille e angeli]
+  maker: {value: Raphael, role: artist}
+  held_at: {value: santa-maria-della-pace, from: "1514", source: https://en.wikipedia.org/wiki/Sibyls_(Raphael)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Sibyls_(Raphael)
+  - https://en.wikipedia.org/wiki/Santa_Maria_della_Pace
+notes: |
+  Painted in 1514 for Agostino Chigi in Santa Maria della Pace: the Cumaean, Persian, Phrygian and Tiburtine
+  Sibyls with angels, over the arch of the Chigi Chapel.

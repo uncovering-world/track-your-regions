@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centrale-montemartini
+ids: {wikidata: Q1054090}
+statements:
+  name: Centrale Montemartini
+  shape: area
+  location: {lat: 41.86703, lon: 12.478991}
+  placed_in: Italy > Lazio > Rome
+  maker: {value: Corrado Puccioni, role: designer}
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://it.wikipedia.org/wiki/Centrale_Montemartini
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+notes: |
+  Rome's first public power station on Via Ostiense, designed by the engineer Corrado Puccioni and opened on
+  30 June 1912, shut in 1968; since 1997 it shows ancient sculpture of the Capitoline Museums among its
+  turbines and engines, as their second site. It has its own door in the Ostiense quarter, far from the
+  Campidoglio and outside the Aurelian Walls, and a visit there is no visit to the Capitoline Museums, so no
+  part_of is written.

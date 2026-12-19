@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maxxi
+ids: {wikidata: Q1881229}
+statements:
+  name: MAXXI
+  alias: [Museo nazionale delle arti del XXI secolo, National Museum of 21st-Century Arts]
+  shape: area
+  location: {lat: 41.928644, lon: 12.466467}
+  placed_in: Italy > Lazio > Rome
+  construction: {until: "2010"}
+  maker: {value: Zaha Hadid, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - https://en.wikipedia.org/wiki/MAXXI
+notes: |
+  The national museum of contemporary art and architecture in the Flaminio quarter, on the site of a former
+  barracks. Zaha Hadid won the 1998 competition; the building took more than ten years and opened in 2010,
+  when it won the Stirling Prize. It holds MAXXI Art and MAXXI Architecture; its branch in L'Aquila, opened in
+  2020, is another place.

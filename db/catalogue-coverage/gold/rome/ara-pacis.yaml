@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: ara-pacis
+ids: {wikidata: Q623612}
+statements:
+  name: Ara Pacis
+  alias: [Ara Pacis Augustae, Altar of Augustan Peace]
+  held_at: {value: museum-of-the-ara-pacis, from: "2006", source: https://en.wikipedia.org/wiki/Ara_Pacis}
+  found_at_item: Q54863408
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ara_Pacis
+  - https://it.wikipedia.org/wiki/Ara_Pacis
+  - https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis
+unmodelled:
+  - fact: "The Ara Pacis was made in 13-9 BC"
+    missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
+notes: |
+  The altar the Senate voted on 4 July 13 BC for Augustus's return from Hispania and Gaul, consecrated on
+  30 January 9 BC; no page read names its sculptors. It is written as a work, the way the guideline writes the
+  Pergamon Altar: it was dug out and reassembled, and it stands inside a museum built round it, reached through
+  the museum's door. Its fragments were found under Palazzo Peretti in Via in Lucina in 1568, the later Palazzo
+  Fiano (Wikidata's Palazzo Fiano al Corso, found under its alias Palazzo Fiano-Almagià; the Italian page
+  dates the last dig "sotto palazzo Fiano" to 1937), with more in 1859 under the Teatro Olimpia and in the digs
+  of 1903 and 1937-1938. Reassembled near the Mausoleum of Augustus for 23 September 1938 under a pavilion by
+  Vittorio Ballio Morpurgo, which has no file; Richard Meier's museum replaced the pavilion in 2006 on the same
+  ground, so only the stay in the museum is written as a holding. It first stood in the north-east of the
+  Campus Martius, west of the Via Flaminia, and was turned 90 degrees when reassembled.

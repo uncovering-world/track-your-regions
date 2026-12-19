@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: rest-on-the-flight-into-egypt-caravaggio
+ids: {wikidata: Q745098}
+statements:
+  name: Rest on the Flight into Egypt
+  alias: [Riposo durante la fuga in Egitto]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)
+  - https://it.wikipedia.org/wiki/Riposo_durante_la_fuga_in_Egitto_(Caravaggio)
+notes: |
+  Caravaggio's first large painting, of about 1597; its date and first owner are disputed. With the Penitent
+  Magdalene it came to the Pamphilj, by a route the pages read tell differently, so the holding has no start.

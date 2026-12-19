@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-altemps
+ids: {wikidata: [Q1094986, Q1816007]}
+statements:
+  name: Palazzo Altemps
+  alias: [Palazzo Riario]
+  shape: area
+  location: {lat: 41.901337, lon: 12.472968}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Palazzo_Altemps}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://it.wikipedia.org/wiki/Palazzo_Altemps
+  - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+notes: |
+  A 15th-century palace on Piazza Sant'Apollinare, a few dozen metres from Piazza Navona, bought in 1568 by
+  Cardinal Marco Sittico Altemps; the state's since 1982 and one of the four sites of the Museo Nazionale
+  Romano, with the Renaissance collections of antiquities (the Ludovisi throne among them). The Italian page
+  credits its 15th-century design to Melozzo da Forlì, but the palace grew under many owners, so no maker or
+  construction is written. The English page's point for it is Palazzo Massimo's; the Italian page's is used.
+  Wikidata keeps the museum seat as a second item.

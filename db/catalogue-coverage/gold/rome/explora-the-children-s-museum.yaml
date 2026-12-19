@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: explora-the-children-s-museum
+ids: {wikidata: Q55377956}
+statements:
+  name: Explora
+  alias: [Explora - Il Museo dei Bambini di Roma, "Explora, the children's museum"]
+  shape: area
+  location: {lat: 41.9147, lon: 12.47476}
+  placed_in: Italy > Lazio > Rome
+  address: Via Flaminia 82
+  website: https://www.mdbr.it/
+  access: open
+sources:
+  - https://www.mdbr.it/
+  - https://www.wikidata.org/wiki/Q55377956
+unmodelled:
+  - fact: "Explora is a children's museum, where children learn through play"
+    missing: "a kind of the register for a children's museum; the survey line files it under no kind, and none of the register's museum kinds fits it"
+notes: |
+  Rome's children's museum, in a pavilion at Via Flaminia 82, a few steps from Piazza del Popolo and Piazzale
+  Flaminio, outside the Aurelian Walls; visits go in timed slots, Tuesday to Sunday (its own site). No
+  Wikipedia article was found; the point is Wikidata's, from the Italian cultural heritage catalogue.

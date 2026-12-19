@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casina-delle-civette
+ids: {wikidata: Q3867590}
+statements:
+  name: Casina delle Civette
+  alias: [Museo della Casina delle Civette]
+  shape: area
+  location: {lat: 41.914242, lon: 12.513031}
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette}
+  maker: {value: Giuseppe Jappelli, role: architect}
+  access: open
+kinds:
+  historic-houses: {}
+sources:
+  - https://it.wikipedia.org/wiki/Museo_Casina_delle_Civette
+  - https://it.wikipedia.org/wiki/Villa_Torlonia_(Roma)
+notes: |
+  A former Torlonia residence in the park of Villa Torlonia, now a museum, named for the owls that recur in its
+  decoration and stained glass. It began as the "Swiss Hut" Giuseppe Jappelli designed in 1840 for Alessandro
+  Torlonia, of which today's house keeps only the L-shaped walls; restored in 1992-1997.

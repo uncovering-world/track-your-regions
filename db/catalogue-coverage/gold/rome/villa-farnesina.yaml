@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-farnesina
+ids: {wikidata: Q1126723}
+statements:
+  name: Villa Farnesina
+  alias: [Villa Chigi]
+  shape: area
+  location: {lat: 41.893611, lon: 12.4675}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "on Via della Lungara north of Porta Settimiana, the last gate of the Aurelian Walls on the right bank, so outside them, but inside the Janiculum Walls, which close the historic centre on the right bank (it.wikipedia Centro storico di Roma); in the rione Trastevere"}
+  construction: {from: "1506", until: "1510"}
+  maker: {value: Baldassare Peruzzi, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Farnesina
+  - https://it.wikipedia.org/wiki/Villa_Farnesina
+  - https://it.wikipedia.org/wiki/Mura_aureliane
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  The suburban villa of the banker Agostino Chigi on Via della Lungara, designed and built by Baldassare Peruzzi
+  in 1506-1510, perhaps with Giuliano da Sangallo; the Farnese's from 1577, hence its name. Its frescoes by
+  Raphael and others are in place, and its principal rooms can be visited; the state owns it and it is the seat
+  of the Accademia Nazionale dei Lincei. The Aurelian Walls reached Via della Lungara at Porta Settimiana, south
+  of the villa, so its within the historic centre rests on the Janiculum Walls.

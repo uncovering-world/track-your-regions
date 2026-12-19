@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: crypta-balbi
+ids: {wikidata: Q3005742}
+statements:
+  name: Crypta Balbi
+  shape: area
+  location: {lat: 41.894444, lon: 12.478611}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: museo-nazionale-romano, role: member, source: https://it.wikipedia.org/wiki/Crypta_Balbi}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://it.wikipedia.org/wiki/Crypta_Balbi
+  - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+notes: |
+  The porticoed courtyard of the Theatre of Balbus (13 BC) and the block of buildings over it, with the churches
+  of Santa Caterina dei Funari and Santo Stanislao dei Polacchi, bought by the state in 1981; opened at the
+  start of the 21st century as the Museo Nazionale Romano's site of early medieval Rome and urban archaeology,
+  the crypt itself among its exhibits. Whether it is open now was not confirmed on a page read, so access is
+  left out.

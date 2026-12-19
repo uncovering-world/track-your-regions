@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castel-sant-angelo
+ids: {wikidata: Q486382}
+statements:
+  name: Castel Sant'Angelo
+  alias: [Mausoleum of Hadrian, Mausoleo di Adriano, Museo Nazionale di Castel Sant'Angelo]
+  shape: area
+  location: {lat: 41.9031, lon: 12.4663}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists it among the sights of the rione Borgo, one of the centre's 22 rioni"}
+  construction: {from: "013X", until: "0139"}
+  access: open
+kinds:
+  castles-and-fortresses: {}
+  palaces-and-residences: {}
+  tombs-and-mausoleums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Castel_Sant%27Angelo
+  - https://it.wikipedia.org/wiki/Castel_Sant%27Angelo
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+  - https://en.wikipedia.org/wiki/Borgo_(rione_of_Rome)
+notes: |
+  Hadrian's mausoleum on the right bank of the Tiber, finished under Antoninus Pius in 139; the English page
+  dates the building from 134, the Italian from 135, so the start is written as the decade. Honorius took it
+  into the Aurelian Walls about 403 as a bridgehead fort; the popes made it a fortress, residence and prison
+  (until 1901), and it is now the Museo Nazionale di Castel Sant'Angelo. The Italian page names Hadrian's
+  architect Demetriano, Wikidata Decrianus: the name is not settled, so no maker is written. It stands in the
+  rione Borgo, on the right bank. The Italian page on the centre excludes a part of Borgo from it without
+  saying which, and lists the castle among Borgo's sights, so the castle is written within the centre. The survey
+  files it as a castle and a residence; it is also filed as the mausoleum it was built as.

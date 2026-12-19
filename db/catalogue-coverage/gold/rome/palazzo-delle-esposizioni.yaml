@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-delle-esposizioni
+ids: {wikidata: Q2579612}
+statements:
+  name: Palazzo delle Esposizioni
+  alias: [Palazzo Esposizioni Roma]
+  shape: area
+  location: {lat: 41.899494, lon: 12.490119}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "1883"}
+  maker: {value: Pio Piacentini, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_delle_Esposizioni
+  - https://it.wikipedia.org/wiki/Palazzo_delle_Esposizioni
+notes: |
+  A neoclassical exhibition hall on Via Nazionale, designed by Pio Piacentini and opened in 1883 with the Fine
+  Arts Exhibition of that year; it has no permanent collection and shows temporary exhibitions.

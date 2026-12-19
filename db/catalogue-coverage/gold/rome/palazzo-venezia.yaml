@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-venezia
+ids: {wikidata: [Q1123879, Q1954305]}
+statements:
+  name: Palazzo Venezia
+  alias: [Palazzo Barbo, Palazzo di San Marco, Museo Nazionale del Palazzo di Venezia]
+  shape: area
+  location: {lat: 41.89611, lon: 12.48167}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  palaces-and-residences: {}
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Venezia
+  - https://it.wikipedia.org/wiki/Palazzo_Venezia
+notes: |
+  The early Renaissance palace north of the Capitoline Hill, rebuilt from 1451 by Cardinal Pietro Barbo, Pope
+  Paul II from 1464, enlarged in 1466-1469 and finished after his death in 1471; given to the Venetian embassy
+  in 1564. It encloses the Basilica of Saint Mark and houses the Museo Nazionale del Palazzo di Venezia, which
+  Wikidata keeps as an item of its own (the second id). With so many campaigns no one construction is written.

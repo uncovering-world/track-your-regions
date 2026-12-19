@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: scuderie-del-quirinale
+ids: {wikidata: Q26840128}
+statements:
+  name: Scuderie del Quirinale
+  alias: [Scuderie papali del Quirinale]
+  shape: area
+  location: {lat: 41.8987, lon: 12.48603}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1722", until: "1732"}
+  maker:
+    - {value: Alessandro Specchi, role: architect}
+    - {value: Ferdinando Fuga, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://it.wikipedia.org/wiki/Scuderie_del_Quirinale
+notes: |
+  The papal stables facing the Quirinal Palace, built in 1722-1732 to Alessandro Specchi's design and finished by
+  Ferdinando Fuga; used for carriages until 1938, restored by Gae Aulenti in 1997-1999 and since then a hall for
+  temporary exhibitions, with no permanent collection.

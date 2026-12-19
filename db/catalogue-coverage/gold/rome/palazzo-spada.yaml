@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-spada
+ids: {wikidata: [Q1058475, Q3757699]}
+statements:
+  name: Palazzo Spada
+  alias: [Galleria Spada]
+  shape: area
+  location: {lat: 41.894028, lon: 12.471806}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  maker:
+    - {value: Bartolomeo Baronino, role: architect}
+    - {value: Francesco Borromini, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+  palaces-and-residences: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Spada
+  - https://en.wikipedia.org/wiki/Galleria_Spada
+  - https://it.wikipedia.org/wiki/Galleria_Spada
+notes: |
+  The palace on Piazza Capo di Ferro in the rione Regola, commissioned by Cardinal Girolamo Capodiferro with
+  Bartolomeo Baronino as architect (the English pages say 1540, the Italian gallery page from 1548, so no
+  construction is written); bought by Cardinal Bernardino Spada in 1632, who had Francesco Borromini remodel
+  it. The Galleria Spada, the cardinal's collection of 16th- and 17th-century painting, is on the first floor;
+  Wikidata keeps it as an item of its own (the second id). Borromini's perspective gallery is a feature of the
+  palace with a file of its own.

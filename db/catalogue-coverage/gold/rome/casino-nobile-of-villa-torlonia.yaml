@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casino-nobile-of-villa-torlonia
+ids: {wikidata: Q3661799}
+statements:
+  name: Casino Nobile of Villa Torlonia
+  alias: [Casino Nobile, Musei di Villa Torlonia]
+  shape: area
+  location: {lat: 41.914821, lon: 12.511321}
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-torlonia, source: https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia}
+  maker: {value: Giuseppe Valadier, role: architect}
+  access: open
+kinds:
+  historic-houses: {}
+sources:
+  - https://it.wikipedia.org/wiki/Casino_nobile_di_Villa_Torlonia
+  - https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome
+notes: |
+  The main house of Villa Torlonia, reached from the park's entrance on Via Nomentana; its ticket office is on
+  the villa's entrance forecourt. Giuseppe Valadier restored and enlarged it for Giovanni Raimondo Torlonia in
+  1802-1806 and designed its façade. It holds the Museo della Villa and the Museo della Scuola Romana.

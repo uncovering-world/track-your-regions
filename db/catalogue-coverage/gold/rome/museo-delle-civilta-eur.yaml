@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-delle-civilta-eur
+ids: {wikidata: Q55685697}
+statements:
+  name: Museo delle Civiltà
+  alias: [MuCiv, Museum of Civilisations]
+  shape: area
+  location: {lat: 41.83260, lon: 12.47151}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Museo_delle_Civilt%C3%A0
+  - https://it.wikipedia.org/wiki/Museo_delle_civilt%C3%A0
+notes: |
+  A state museum in EUR, created in 2016 by bringing the collections of four national museums under one
+  administration, among them the Pigorini prehistory and ethnography museum and the museum of the Early Middle
+  Ages, both in the Palace of Sciences since 1967, and the museum of popular arts and traditions in its own
+  palace. The survey's second item, Q304735, is the Pigorini museum, a part of it, so it is not written as
+  this museum's id.

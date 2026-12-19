@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: garden-frescoes-of-the-villa-of-livia
+ids: {wikidata: Q1238926}
+statements:
+  name: Garden frescoes of the Villa of Livia
+  alias: [Affreschi del ninfeo sotterraneo della villa di Livia]
+  held_at: {value: palazzo-massimo-alle-terme, source: https://it.wikipedia.org/wiki/Affreschi_del_ninfeo_sotterraneo_della_villa_di_Livia}
+  found_at_item: Q639179
+kinds:
+  notable-works: {}
+sources:
+  - https://it.wikipedia.org/wiki/Affreschi_del_ninfeo_sotterraneo_della_villa_di_Livia
+  - https://en.wikipedia.org/wiki/Villa_of_Livia
+  - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
+notes: |
+  The illusionistic garden painted on the four walls of the underground summer room of Livia's villa ad
+  Gallinas Albas at Prima Porta, of about 40-20 BC, the oldest Roman garden painting known. After damage in
+  the Second World War the frescoes were detached in 1951-1952 and have since belonged to the Museo Nazionale
+  Romano; they are on the second floor of Palazzo Massimo. The Italian page has them at Palazzo Massimo from
+  the detachment, but the palace was bought only in 1981 and opened in 1995-1998, so the holding has no start.
+  The Italian page dates their finding to 1836, the English page reports the villa's great finds in 1863.

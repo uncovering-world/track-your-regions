@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: passetto-di-borgo
+ids: {wikidata: Q1329589}
+statements:
+  name: Passetto di Borgo
+  alias: [Er Coridore di Borgo, Passetto]
+  shape: line
+  location: {lat: 41.90333, lon: 12.46167}
+  placed_in:
+    - Vatican City
+    - Italy > Lazio > Rome
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - https://en.wikipedia.org/wiki/Passetto_di_Borgo
+  - https://it.wikipedia.org/wiki/Passetto_di_Borgo
+notes: |
+  An elevated passage about 800 m long, made inside an old wall of the Leonine City, from the Apostolic Palace
+  in the Vatican to the bastion of San Marco of Castel Sant'Angelo. The wall goes back to Totila's (547) and
+  Leo IV's (about 852); the Italian page dates the passage to Nicholas III in 1277, the English one to 1277 or
+  the 14th century, so no construction is written. Alexander VI fled along it in 1494 and Clement VII in 1527.
+  It is a stretch of wall a traveller sees from the streets of Borgo, with ground of its own between the two
+  places it joins, so it is no feature of the castle and no part_of is written; it is a section of the Leonine
+  Wall, which has no gold file. It runs from Vatican City into Rome, hence both placements. How and when it can
+  be walked was not confirmed on a page read, so access is left out. Its line from OpenStreetMap is left to a
+  later pass.

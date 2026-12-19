@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-the-walls-porta-san-sebastiano
+ids: {wikidata: Q3868150}
+statements:
+  name: Museum of the Walls
+  alias: [Museo delle Mura, Porta San Sebastiano, Porta Appia]
+  shape: area
+  location: {lat: 41.8734, lon: 12.5014}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the centre's page lists Porta San Sebastiano among the sights of the rione Ripa"}
+  access: open
+kinds:
+  history-museums: {}
+  city-gates-and-walls: {}
+sources:
+  - https://en.wikipedia.org/wiki/Museo_delle_Mura
+  - https://it.wikipedia.org/wiki/Museo_delle_mura
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  A free museum of the walls of Rome on two floors of Porta San Sebastiano, the gate of the Aurelian Walls at
+  the start of the Appian Way, opened in its present form in 1990; a stretch of the Aurelian Walls is open to
+  visitors. The gate is itself part of the walls, which have no gold file (their survey line,
+  aurelian-walls, is another cluster's), so no part_of is written. The Italian page on the centre lists the
+  gate among the sights of one of its rioni, so it is written within the centre, as Castel Sant'Angelo is.

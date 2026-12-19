@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-torlonia
+ids: {wikidata: Q474857}
+statements:
+  name: Villa Torlonia
+  shape: area
+  location: {lat: 41.91574, lon: 12.51128}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Torlonia,_Rome
+  - https://it.wikipedia.org/wiki/Villa_Torlonia_(Roma)
+notes: |
+  The Torlonia family's villa and park, entered from Via Nomentana, in the Nomentano quarter outside the
+  Aurelian Walls; designed by Giuseppe Valadier for the banker Giovanni Torlonia, begun in 1806 and finished by
+  his son Alessandro. Mussolini's residence from the
+  1920s; bought by the city in 1977 and a public park since 1978. Its historic buildings hold the Musei di
+  Villa Torlonia, among them the Casino Nobile and the Casina delle Civette. The survey line is in the parks
+  cluster's scope; the file is written here because those two museums stand within it.
