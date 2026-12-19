@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasta-alla-gricia
+ids: {wikidata: Q55641393}
+statements:
+  name: Pasta alla gricia
+  alias: [Gricia, Amatriciana bianca]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Cucina_romana, note: "listed among the pastas of Roman cuisine; the English page says it originates in Lazio"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pasta_alla_gricia
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Pasta with guanciale, pecorino romano and black pepper, the amatriciana without tomato. Its name is explained
+  either by the grici, sellers of common foods in papal Rome, or by Grisciano near Amatrice; neither theory is
+  written as the dish's origin, so it is placed in Rome only.

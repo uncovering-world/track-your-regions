@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carciofi-alla-romana
+ids: {wikidata: Q15827024}
+statements:
+  name: Carciofi alla romana
+  alias: [Roman-style artichokes]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, months: "02/04~", source: https://en.wikipedia.org/wiki/Carciofi_alla_romana, note: "prepared in springtime in every Roman household and restaurant, with Romanesco artichokes harvested between February and April"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Carciofi_alla_romana
+notes: |
+  Romanesco artichokes stuffed with parsley, mentuccia and garlic and braised standing on their stems in oil and
+  water. The artichokes come from the coast north-west of Rome, between Ladispoli and Civitavecchia.

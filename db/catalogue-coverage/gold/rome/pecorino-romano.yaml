@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pecorino-romano
+ids: {wikidata: Q1246024}
+statements:
+  name: Pecorino romano
+  shape: none
+  placed_in:
+    - {value: Italy > Lazio, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "it originated in Lazio, one of the three areas of its PDO"}
+    - {value: Italy > Sardinia, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "nearly all of its production has moved to Sardinia, one of the three areas of its PDO"}
+    - {value: Italy > Tuscany > Grosseto, source: https://en.wikipedia.org/wiki/Pecorino_romano, note: "the province of Grosseto, the third area of its PDO; the path's levels are the annotator's reading of the region tree"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pecorino_romano
+unmodelled:
+  - fact: "Pecorino romano has had a protected designation of origin (PDO) since 1996, under which it must be made in Sardinia, Lazio or the province of Grosseto"
+    missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "Pecorino romano is the grating cheese of Roman pasta that a traveller in Rome expects, though its PDO is made in Lazio, Sardinia and the province of Grosseto"
+    missing: "a product of a wider region that a city's travellers expect: placed in Lazio it is not listed in Rome, and placing it in Rome would claim for the city what its PDO gives to three areas"
+notes: |
+  A hard, salty sheep's-milk cheese, the grating cheese of Roman pasta; described by Varro and Pliny and fed to the
+  legions. It was made mainly around Rome until the end of the 19th century, then largely moved to Sardinia. The
+  placements follow the PDO's three areas; the English page dates the PDO to 1996.

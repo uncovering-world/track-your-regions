@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: filetti-di-baccala
+statements:
+  name: Filetti di baccalà
+  alias: [Filetto di baccalà, Baccalà fritto]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Baccal%C3%A0, note: "the page: in Rome the battered and fried fillet of salt cod is one of the pieces of the traditional fritto misto alla romana"}
+kinds:
+  regional-food: {}
+sources:
+  - https://it.wikipedia.org/wiki/Baccal%C3%A0
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Fillets of salt cod dipped in batter and fried, served in Rome with fried courgette flowers, supplì and
+  carciofi alla giudia. No Wikidata item for the dish was found. A tie to Roman Jewish cuisine is suggested by
+  some guides but not stated on a page read, so it is not a member of roman-jewish-cuisine.

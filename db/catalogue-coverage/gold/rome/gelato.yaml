@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gelato
+ids: {wikidata: Q1362405}
+statements:
+  name: Gelato
+  shape: none
+  placed_in: {value: Italy, source: https://en.wikipedia.org/wiki/Gelato, note: "the page: a type of ice cream of Italian origin; nothing makes it Rome's"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gelato
+unmodelled:
+  - fact: "Gelato is an Italian ice cream that a traveller in Rome expects to eat there, at parlours such as Giolitti and the Palazzo del Freddo Giovanni Fassi"
+    missing: "a dish of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's; nor can a dish name the places of the gold that serve it, since held_at places an event or a work and part_of of role seen_here answers only for a class"
+notes: |
+  Italian ice cream, lower in butterfat and denser than other styles; its invention is credited variously to
+  16th-century Florence and to Sicily. It is placed in Italy, where it belongs; Rome's historic parlours have
+  files of their own (giolitti, palazzo-del-freddo-giovanni-fassi).

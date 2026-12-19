@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roman-jewish-cuisine
+ids: {wikidata: Q51549704}
+statements:
+  name: Roman Jewish cuisine
+  alias: [Cucina giudaico-romanesca]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Roman_Ghetto}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Ghetto
+  - https://en.wikipedia.org/wiki/Carciofi_alla_giudia
+unmodelled:
+  - fact: "Roman Jewish cuisine is served in the restaurants of the former Ghetto, among them its specialities carciofi alla giudia and filled courgette flowers"
+    missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
+notes: |
+  The cooking of Rome's Jewish community, which lived in the Ghetto that Paul IV established in 1555. A group of
+  dishes with no ground of its own, shown by its members: carciofi-alla-giudia and fiori-di-zucca-fritti state it
+  as their whole, so a tick on one of them is one of its dishes. The quarter has its own file, jewish-ghetto.

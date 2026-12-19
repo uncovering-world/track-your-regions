@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nemi-wild-strawberries
+statements:
+  name: Fragoline di Nemi
+  alias: [Nemi strawberries, Fragole di Nemi]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome > Nemi, source: https://it.wikipedia.org/wiki/Nemi, note: "the town of Nemi, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree; the page: the strawberry has been a characteristic product of Nemi for centuries"}
+kinds:
+  regional-food: {}
+sources:
+  - https://it.wikipedia.org/wiki/Nemi
+notes: |
+  The strawberries of Nemi, grown in two varieties, "di stagione" and
+  "rifiorenti". The survey line joins them with the strawberry festival of June, which has no file of its own. No Wikidata item for the strawberries was found, and no protected designation
+  is stated on a page read.

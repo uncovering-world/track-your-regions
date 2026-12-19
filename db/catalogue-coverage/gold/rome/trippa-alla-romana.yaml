@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trippa-alla-romana
+ids: {wikidata: Q63527491}
+statements:
+  name: Trippa alla romana
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Trippa_alla_romana}
+  season_rule: {value: "Traditionally eaten at Saturday lunch; historic trattorias put up a sign that says Sabato Trippa", source: https://en.wikipedia.org/wiki/Trippa_alla_romana}
+  part_of: {value: quinto-quarto-offal-dishes, role: member, source: https://en.wikipedia.org/wiki/Trippa_alla_romana, note: "the page: it is part of quinto quarto, the offal of butchered animals"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Trippa_alla_romana
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Beef tripe cooked in tomato sauce with pecorino romano and Roman mint (mentuccia or pennyroyal), a dish of the
+  quinto quarto, the offal that was left to the poor. A tick on it is one of the quinto quarto's dishes.

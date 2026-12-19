@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gnocchi-giovedi-gnocchi-gnocchi-alla-romana
+ids: {wikidata: Q1533235}
+statements:
+  name: Gnocchi alla romana
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Gnocchi_alla_romana, note: "the page: a typical dish of Roman cuisine"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Gnocchi_alla_romana
+notes: |
+  Gnocchi of semolina, whole milk, butter and Parmesan. The survey line joins these with the potato
+  gnocchi Romans eat on Thursdays ("giovedì gnocchi"); its item is the semolina dish, and the Thursday custom is
+  not stated on a page read, so it is left out.

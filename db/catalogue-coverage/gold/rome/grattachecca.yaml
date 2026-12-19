@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grattachecca
+ids: {wikidata: Q3775863}
+statements:
+  name: Grattachecca
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Grattachecca, note: "the page: a shaved ice originating in Rome"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Grattachecca
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Hand-shaved ice topped with sweet syrups, sold at kiosks and bars as street food; the oldest kiosk, Alla fonte
+  d'oro, has served it since 1913 (English page). The survey line's note puts the kiosks by the Tiber in summer;
+  no page read states the season, so the placement carries no months, and the kiosk has no gold file.

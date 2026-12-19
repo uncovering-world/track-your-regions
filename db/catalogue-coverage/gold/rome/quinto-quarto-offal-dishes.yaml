@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quinto-quarto-offal-dishes
+ids: {wikidata: Q7272467}
+statements:
+  name: Quinto quarto
+  alias: [Fifth quarter]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Quinto_quarto, note: "the page: in the cuisine of modern Rome, the offal of butchered animals"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Quinto_quarto
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  The offal left after the four quarters were sold to the nobles, the clergy, the bourgeoisie and the soldiers,
+  and the cooking of Rome's poor and of its slaughterhouse workers, paid partly in kind; richest in spring, when
+  lamb and kid offal reach the trattorie. A group of dishes with no ground of its own, shown by its members:
+  trippa-alla-romana and coda-alla-vaccinara state it as their whole. The other dishes the page names (pajata,
+  coratella, testarelle) have no survey line or file.

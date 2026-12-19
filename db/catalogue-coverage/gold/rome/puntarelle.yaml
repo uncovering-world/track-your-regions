@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puntarelle
+ids: {wikidata: Q1633480}
+statements:
+  name: Puntarelle
+  alias: [Cicoria di catalogna, Cicoria asparago]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Puntarelle, note: "the shoots are the ingredient of the Roman salad of the same name; the Italian page on Roman cuisine lists them among its greens"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Puntarelle
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  The curled shoots of a chicory, served as a salad dressed with anchovy, garlic, vinegar and olive oil. The item
+  is the vegetable, whose Roman salad the survey line means. Its season is not stated on a page read, so the
+  placement carries no months.

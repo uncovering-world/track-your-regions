@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porchetta-di-ariccia
+ids: {wikidata: Q3398148}
+statements:
+  name: Porchetta di Ariccia
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome > Ariccia, source: https://it.wikipedia.org/wiki/Porchetta_di_Ariccia, note: "the town of Ariccia, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree; the IGP's production area is the whole comune of Ariccia"}
+kinds:
+  regional-food: {}
+sources:
+  - https://it.wikipedia.org/wiki/Porchetta_di_Ariccia
+unmodelled:
+  - fact: "Porchetta di Ariccia has been a protected geographical indication (IGP) of the European Union since 14 June 2011, its production area the whole comune of Ariccia"
+    missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  The porchetta of Ariccia, in the Alban Hills. The Italian page calls it a
+  tradition of millennia, presumably going back to the Latins, and dates its present reputation to 1950, when the
+  Sagra della Porchetta was first held; the sagra is held every September in the town's historic centre and has
+  no file of its own.

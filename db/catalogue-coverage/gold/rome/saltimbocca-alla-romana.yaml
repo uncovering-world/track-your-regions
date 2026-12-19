@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saltimbocca-alla-romana
+ids: {wikidata: Q1060834}
+statements:
+  name: Saltimbocca alla romana
+  alias: [Saltimbocca]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Saltimbocca, note: "the page: the original version of the dish is saltimbocca alla romana"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Saltimbocca
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Veal with prosciutto and sage, cooked in butter and white wine. The item is saltimbocca at large, whose
+  original form the English page calls the Roman one.
