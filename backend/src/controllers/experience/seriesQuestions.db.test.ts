@@ -41,8 +41,10 @@ const OSTIA_FORUM = 98817;
 const DATELINE = 98818;
 const MOON = 98819;
 const POLAR = 98820;
+const TAFFEH = 98821;
+const TUNNEL = 98822;
 const MEMBERS = [CALLIXTUS, DOMITILLA, SEBASTIANO, PRISCILLA];
-const ALL = [CATACOMBS, ...MEMBERS, AIRLIFT, KHAJURAHO_SITE, KHAJURAHO, KANDARIYA, MAMAN, MAMAN_CAST, OSTIA, ...ABOVE, OSTIA_THEATRE, OSTIA_FORUM, DATELINE, MOON, POLAR];
+const ALL = [CATACOMBS, ...MEMBERS, AIRLIFT, KHAJURAHO_SITE, KHAJURAHO, KANDARIYA, MAMAN, MAMAN_CAST, OSTIA, ...ABOVE, OSTIA_THEATRE, OSTIA_FORUM, DATELINE, MOON, POLAR, TAFFEH, TUNNEL];
 const ADMIN = '00000000-0000-4000-8000-000000098801';
 
 const item = (id: number) => `Q${id}`;
@@ -98,16 +100,22 @@ async function curatorPart(whole: number, part: number, admission: 'admitted' | 
 }
 
 let statements = 0;
-async function claim(subject: string, property: string, value: unknown, valueItem: string | null): Promise<void> {
+async function claim(
+  subject: string, property: string, value: unknown, valueItem: string | null,
+  { rank = 0, qualifiers = null }: { rank?: number; qualifiers?: Record<string, unknown> | null } = {},
+): Promise<void> {
   statements += 1;
   await pool.query(
-    'INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value) VALUES ($1, $2, $3, 0, $4, $5)',
-    [subject, property, `${subject}$fixture-${statements}`, valueItem, JSON.stringify(value)],
+    'INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers) VALUES ($1, $2, $3, $4, $5, $6, $7)',
+    [subject, property, `${subject}$fixture-${statements}`, rank, valueItem, JSON.stringify(value), qualifiers && JSON.stringify(qualifiers)],
   );
 }
 const hasPart = (whole: string, part: string) => claim(whole, 'P527', part, part);
 const partOf = (part: string, whole: string) => claim(part, 'P361', whole, whole);
-const located = (subject: string, lon: number, lat: number) => claim(subject, 'P625', { latitude: lat, longitude: lon }, null);
+const located = (subject: string, lon: number, lat: number, ranked: { rank?: number; qualifiers?: Record<string, unknown> } = {}) =>
+  claim(subject, 'P625', { latitude: lat, longitude: lon }, null, ranked);
+/** A coordinate's end time (P582) or start time (P580), the year `year`, as the subset holds a qualifier. */
+const time = (year: number) => [{ time: `+${year}-00-00T00:00:00Z`, precision: 9 }];
 
 beforeEach(async () => {
   await clear();
@@ -289,6 +297,46 @@ describe('the series check (#2126)', () => {
     expect(found.get(DATELINE)).toBe('far_parts');
     expect(found.get(POLAR)).toBe('far_parts');
     expect(found.has(MOON)).toBe(false);
+  });
+
+  it("asks no place by its own coordinates: a move's old one, or a tunnel's two portals", async () => {
+    // The Temple of Taffeh: in Leiden since 1971, its coordinate in Nubia ended that year and outranked.
+    await place(TAFFEH, 'Temple of Taffeh (fixture)', 'Places of worship', 4.4858, 52.1583);
+    await located(item(TAFFEH), 4.4858, 52.1583, { rank: 1, qualifiers: { P580: time(1971) } });
+    await located(item(TAFFEH), 32.8721, 23.6197, { qualifiers: { P582: time(1971) } });
+    // A road tunnel's north and south portals, 7.9 km apart at one rank.
+    await place(TUNNEL, 'Gleinalm Tunnel (fixture)', 'Bridges & engineering marvels', 15.1530, 47.2950);
+    await located(item(TUNNEL), 15.1530, 47.2950);
+    await located(item(TUNNEL), 15.2140, 47.2400);
+    await ask();
+    const asked = (await questions()).map(q => q.experience_id);
+    expect(asked).not.toContain(TAFFEH);
+    expect(asked).not.toContain(TUNNEL);
+  });
+
+  it('takes back an open question a second coordinate asked once', async () => {
+    await place(TUNNEL, 'Gleinalm Tunnel (fixture)', 'Bridges & engineering marvels', 15.1530, 47.2950);
+    await located(item(TUNNEL), 15.1530, 47.2950);
+    await located(item(TUNNEL), 15.2140, 47.2400);
+    await pool.query(
+      "INSERT INTO experience_series_proposals (experience_id, found_by, own_spread_m) VALUES ($1, 'second_point', 7943)", [TUNNEL],
+    );
+    expect(await ask()).toEqual({ asked: 2, withdrawn: 1 });
+    expect(await card(TUNNEL)).toBeUndefined();
+  });
+
+  it('shows on the card its own coordinates as the run reads them: at their best rank, none ended', async () => {
+    // Berlin and Celle at the best rank, Celle stated as not ended (no value); Frankfurt outranked,
+    // and once more at the best rank but ended.
+    await located(item(AIRLIFT), 13.4011, 52.4836, { rank: 1 });
+    await located(item(AIRLIFT), 10.0567, 52.6258, { rank: 1, qualifiers: { P582: [{ novalue: true }] } });
+    await located(item(AIRLIFT), 8.6011, 50.0390);
+    await located(item(AIRLIFT), 8.6011, 50.0390, { rank: 1, qualifiers: { P582: time(2005) } });
+    await ask();
+    const { ownSpreadM } = (await card(AIRLIFT))!;
+    // Berlin to Celle, 227 km; Berlin to Frankfurt would be 431 km.
+    expect(ownSpreadM).toBeGreaterThan(220_000);
+    expect(ownSpreadM).toBeLessThan(235_000);
   });
 
   it('keeps the question of a place a curator made a group from its card since, as it read it', async () => {

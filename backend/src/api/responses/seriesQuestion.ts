@@ -24,7 +24,7 @@ export const SeriesQuestion = z.strictObject({
     .describe('Those parts by name where Wikidata names five or fewer; empty otherwise.'),
   partsSpreadM: metres.describe('How far apart the two farthest parts with a coordinate lie; null under two.'),
   nearestPartM: metres.describe('How far its pin lies from the nearest part with a coordinate.'),
-  ownSpreadM: metres.describe('How far apart its own coordinates lie, where it states two or more and none names the part it applies to.'),
+  ownSpreadM: metres.describe('How far apart its own coordinates lie at their best rank, none ended, where it states two or more and none names the part it applies to.'),
   groupClass: z.strictObject({ item, label: z.string().nullable() }).nullable()
     .describe('The group class its item states directly: a sculpture series, a group of buildings.'),
   members: z.array(z.strictObject({
