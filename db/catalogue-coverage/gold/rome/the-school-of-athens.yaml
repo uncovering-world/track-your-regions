@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-school-of-athens-raphael
+ids: {wikidata: Q186953}
+statements:
+  name: The School of Athens
+  maker: {value: Raphael, role: artist}
+  held_at: {value: raphael-rooms, from: "1511", source: https://en.wikipedia.org/wiki/The_School_of_Athens}
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_School_of_Athens
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanze-di-raffaello.html
+notes: |
+  A fresco of 1509-1511 in the Stanza della Segnatura, the first of the Raphael Rooms to be painted.

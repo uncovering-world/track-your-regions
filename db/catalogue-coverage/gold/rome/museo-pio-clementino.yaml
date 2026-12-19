@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-pio-clementino
+ids: {wikidata: Q1439912}
+statements:
+  name: Museo Pio-Clementino
+  shape: point
+  location: {lat: 41.90673, lon: 12.45351}
+  placed_in: Vatican City
+  part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Museo-Pio-Clementino.html}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Museo-Pio-Clementino.html
+notes: |
+  Named for Clement XIV (1769-1774) and Pius VI (1775-1799), under whom it was founded. Its Octagonal Court is
+  the Cortile delle Statue where Julius II showed the Laocoön and the Apollo Belvedere.

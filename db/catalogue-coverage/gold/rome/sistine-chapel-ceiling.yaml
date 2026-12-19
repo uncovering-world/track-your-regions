@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: sistine-chapel-ceiling
+ids: {wikidata: Q844675}
+statements:
+  name: Sistine Chapel ceiling
+  maker: {value: Michelangelo, role: artist}
+  held_at: {value: sistine-chapel, from: "1512-10", source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html}
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html
+notes: |
+  Painted from 1508 and finished in October 1512; the chapel reopened on 1 November 1512.

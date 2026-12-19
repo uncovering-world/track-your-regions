@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Sunday Angelus
+  shape: none
+  placed_in: Vatican City
+  held_at: {value: st-peter-s-square, source: https://en.wikipedia.org/wiki/Angelus}
+  access: open
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Angelus
+notes: |
+  At noon every Sunday the pope leads the Angelus from a window of the Apostolic Palace over the square.

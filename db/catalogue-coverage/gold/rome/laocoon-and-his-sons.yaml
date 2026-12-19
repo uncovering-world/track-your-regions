@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: laocoon-and-his-sons
+ids: {wikidata: Q465762}
+statements:
+  name: Laocoön and His Sons
+  maker:
+    - {value: Agesander, role: artist}
+    - {value: Athenodoros, role: artist}
+    - {value: Polydorus, role: artist}
+  held_at:
+    - {value: museo-pio-clementino, from: "1816-01", source: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons}
+    - {value: world/louvre, from: "1798-07", until: "1816-01", source: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons}
+    - {value: museo-pio-clementino, from: "1506", until: "1798-07", source: https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons}
+  found_at_item: Q1036262
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons
+notes: |
+  Found on 14 January 1506 on the Oppian Hill and shown by Julius II in the statue court that is now the
+  Pio-Clementino's Octagonal Court. Taken to France in July 1798, back in Rome in January 1816.

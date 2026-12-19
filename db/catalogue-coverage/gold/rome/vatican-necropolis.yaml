@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vatican-necropolis
+ids: {wikidata: Q2119637}
+statements:
+  name: Vatican Necropolis
+  alias: [Scavi]
+  shape: point
+  location: {lat: 41.9023, lon: 12.45329}
+  placed_in: Vatican City
+  part_of: {value: st-peter-s-basilica, role: feature, source: https://www.basilicasanpietro.va/it/products/la-necropoli}
+  access: restricted
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://www.basilicasanpietro.va/it/products/la-necropoli
+  - https://en.wikipedia.org/wiki/Vatican_Necropolis
+notes: |
+  Under the basilica. It is seen only on a tour booked in advance with the Excavations Office, for a limited
+  number of visitors; hence restricted access.

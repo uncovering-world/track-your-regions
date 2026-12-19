@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: papal-audience-and-the-sunday-angelus
+statements:
+  name: Papal general audience
+  shape: none
+  placed_in: Vatican City
+  held_at: {value: st-peter-s-square, source: https://en.wikipedia.org/wiki/General_audience}
+  access: open
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/General_audience
+unmodelled:
+  - fact: "The general audience is held every Wednesday, in the square in the warm months and in the Paul VI Audience Hall in the cold ones"
+    missing: "a weekly recurrence, and a venue that changes with the season; season holds windows of the year only"
+notes: |
+  The survey line joins two events: the Wednesday general audience, here, and the Sunday Angelus, a file of
+  its own. The audience is held in the square, and in the Paul VI Audience Hall in the cold months; a weekly
+  recurrence and a venue by season are not held by the model (gaps.yaml).

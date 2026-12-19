@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raphael-rooms
+ids: {wikidata: Q249449}
+statements:
+  name: Raphael Rooms
+  alias: [Stanze di Raffaello]
+  shape: point
+  location: {lat: 41.90361, lon: 12.45639}
+  placed_in: Vatican City
+  part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello.html}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanze-di-raffaello.html
+notes: |
+  Four rooms of the Apostolic Palace: the Hall of Constantine and the Rooms of Heliodorus, the Segnatura and
+  the Fire in the Borgo, painted by Raphael and his school between 1508 and 1524. The survey lists them as a
+  work; they are rooms a visitor walks through, so the gold writes a place, a feature of the Vatican Museums,
+  and the frescoes as works held there (The School of Athens).

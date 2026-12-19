@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vatican-gardens
+ids: {wikidata: Q42003}
+statements:
+  name: Vatican Gardens
+  alias: [Giardini Vaticani]
+  shape: area
+  location: {lat: 41.90306, lon: 12.45056}
+  placed_in: Vatican City
+  access: restricted
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Vatican_Gardens
+notes: |
+  Visited only on guided tours the Vatican Museums sell. They are not a part of the museums: the gardens
+  cover most of the state's ground, and the tours start from the museums' entrance.

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q19675}
+statements:
+  name: Louvre
+  shape: area
+  location: {lat: 48.861, lon: 2.336}
+  placed_in: France > Île-de-France > Paris
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Louvre
+notes: |
+  In the gold for the works Napoleon's armies took from Rome to Paris, 1797-1815.

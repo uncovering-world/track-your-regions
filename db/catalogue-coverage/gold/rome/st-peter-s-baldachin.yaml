@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: st-peter-s-baldachin-bernini
+ids: {wikidata: Q2439030}
+statements:
+  name: St Peter's Baldachin
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: st-peter-s-basilica, from: "1634", source: https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin
+notes: |
+  Made from 1623 to 1634 for Urban VIII, over the high altar.

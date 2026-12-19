@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-peter-s-square
+ids: {wikidata: Q83425}
+statements:
+  name: St Peter's Square
+  alias: [Piazza San Pietro]
+  shape: area
+  location: {lat: 41.90218, lon: 12.45724}
+  placed_in: Vatican City
+  construction: {from: "1656", until: "1667"}
+  maker: {value: Gian Lorenzo Bernini, role: architect}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://en.wikipedia.org/wiki/St._Peter%27s_Square

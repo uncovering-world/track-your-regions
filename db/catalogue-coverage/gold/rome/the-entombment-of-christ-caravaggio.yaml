@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-entombment-of-christ-caravaggio
+ids: {wikidata: Q1213151}
+statements:
+  name: The Entombment of Christ
+  maker: {value: Caravaggio, role: artist}
+  held_at:
+    - {value: vatican-pinacoteca, from: "1816", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
+    - {value: world/louvre, from: "1797", until: "1815", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
+    - {value: santa-maria-in-vallicella, from: "1604", until: "1797", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)
+notes: |
+  Painted in 1603-1604 for the Vittrice chapel of Santa Maria in Vallicella; in Paris from 1797; in the Vatican from 1816.

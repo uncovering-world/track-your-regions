@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tomb-of-alexander-vii-bernini
+ids: {wikidata: Q1808677}
+statements:
+  name: Tomb of Pope Alexander VII
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: st-peter-s-basilica, from: "1678", source: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII
+notes: |
+  Built from 1671 to 1678.
