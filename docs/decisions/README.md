@@ -362,4 +362,20 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 
 ## When to create an ADR
 
-See `CLAUDE.md` § Architecture Decision Records.
+**When to create an ADR** — before implementing any change that involves:
+- Choosing a library, framework, or external service
+- Changing database schema design patterns or API conventions
+- Choosing between fundamentally different technical approaches
+- Any decision that would be surprising or hard to reverse later
+
+Do **not** create an ADR for: bug fixes, routine feature additions, styling changes, or anything that follows already-established patterns.
+
+**When to read ADRs** — before proposing any architectural change, check `docs/decisions/` for existing decisions. Either follow them or explicitly propose superseding with a new ADR.
+
+**Linking in code** — add a short comment at the relevant entry point:
+```typescript
+// ADR-0064: row types are generated from the schema, and queries stay SQL
+const result = await pool.query<Pick<RegionsRow, 'id' | 'name'>>('SELECT id, name FROM regions WHERE id = $1', [id]);
+```
+
+An ADR is never deleted: one that no longer holds is marked `Superseded by ADR-XXXX`, or `Accepted — decision N narrowed by ADR-XXXX` when only part of it changed.

@@ -4,8 +4,10 @@ What the review bot looks for in a pull request and how it weighs it. The
 pull-request reviewer (`.github/workflows/claude-review.yml`) reads this file
 from `main`, never from the branch under review, and its prompt holds the
 mechanics: which commands it runs, the two channels a finding goes to, and
-how a re-review converges. Claude Code's local `/code-review` reads the same
-file. Project conventions stay in `CLAUDE.md`; this file holds only what a
+how a re-review converges. Claude Code's local `/code-review` (v2.1.333 or
+later) reads the same file, also as `main` holds it, as of the checkout's last
+`git fetch`: an edit here reaches it only after it merges and is fetched.
+Project conventions stay in `CLAUDE.md`; this file holds only what a
 reviewer applies.
 
 ## CRITICAL INSTRUCTIONS

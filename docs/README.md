@@ -49,6 +49,7 @@ decided. § Where things live says what goes where.
 | [gold-standard.md](tech/gold-standard.md) | The gold standard of the reference cities — one YAML file per place or work in the catalogue model's shape, its classes of field, the gate that checks it and the annotation guidelines (ADR-0270, #3175) |
 | [performance.md](tech/performance.md) | Performance lane — what is measured, the baseline, the budgets and their ratchet rule, known breaches |
 | [review-surface.md](tech/review-surface.md) | How much review a branch asks for — the baseline over merged PRs, the budget it sets and the rule for moving it |
+| [work-tracking.md](tech/work-tracking.md) | How work is tracked — the board and the metadata an issue carries, picking work, the queues, triage and how an issue is written |
 | [shared-frontend-patterns.md](tech/shared-frontend-patterns.md) | Shared UI components and utilities — full inventory with "use this, not that" reference |
 | [interface-writing.md](tech/interface-writing.md) | How the text on screen is written: sentence length, figures, dates, the source named, what a card asks first, each role's words |
 | [maplibre-patterns.md](tech/maplibre-patterns.md) | MapLibre + react-map-gl patterns and pitfalls — overlapping layers, MVT properties, feature IDs, fonts, paint priority |
