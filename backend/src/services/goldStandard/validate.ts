@@ -2,12 +2,13 @@
  * Reads the gold folder whole and returns every problem in it (#3176): each
  * file against its schema, then what only the files together can say: a
  * reference that resolves to a subject of the right sort, a cycle of parts, a
- * slug or a Wikidata item used twice, a survey line named twice or missing from
- * a complete city, and a relation sourced by Wikidata alone.
+ * slug or a Wikidata item used twice, a file whose item is not its survey
+ * line's, a survey line named twice or missing from a complete city, a relation
+ * sourced by Wikidata alone, and an unmodelled fact the gaps list lacks.
  *
  * Layout (`docs/tech/gold-standard.md`): `gold/<city>/<slug>.yaml`, one file per
- * subject, the city's `city.yaml`, `gold/world/` for a whole no one city holds,
- * and `gold/gaps.yaml`. A city's folder is named by its survey region's slug.
+ * subject, the city's `city.yaml`, `gold/world/` for what no reference city
+ * holds, and `gold/gaps.yaml`. A city's folder is named by its survey region's slug.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -270,5 +271,12 @@ function checkGaps(goldDir: string, subjects: Map<string, GoldSubject>, problems
   for (const gap of parsed.data) {
     if (!gap.subject.includes('/')) problems.push(`${GAPS_FILE}: ${gap.subject}: name the subject as city/slug`);
     else if (!subjects.has(gap.subject)) problems.push(`${GAPS_FILE}: ${gap.subject} is no gold file`);
+  }
+  // A file's unmodelled fact is the gap's record in the subject; the list is what the model check reads.
+  const listed = new Set(parsed.data.map((gap) => `${gap.subject}\n${gap.fact}`));
+  for (const subject of subjects.values()) {
+    for (const { fact } of subject.data.unmodelled ?? []) {
+      if (!listed.has(`${subject.key}\n${fact}`)) problems.push(`${subject.file}: unmodelled "${fact}" is not in ${GAPS_FILE} under ${subject.key}`);
+    }
   }
 }

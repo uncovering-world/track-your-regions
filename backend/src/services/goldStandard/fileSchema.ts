@@ -8,7 +8,7 @@
  * as an object (`{value: neues-museum, from: "2009-10"}`), and a field takes
  * one statement or a list of them. A relation's value is a gold subject's slug:
  * `neues-museum` in the same city, `berlin/neues-museum` in another, or
- * `world/hadrians-wall` for a whole no one city holds. What this schema cannot
+ * `world/hadrians-wall` for what no reference city holds. What this schema cannot
  * hold of a statement on its own (a role allowed months, a period's order) is
  * checked by its refinement; what needs the other files (a reference that
  * resolves, a cycle) is `validate.ts`'s.

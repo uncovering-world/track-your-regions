@@ -209,6 +209,10 @@ describe('validateGold', () => {
     expect(problemsWith({ 'city.yaml': null }).join('\n')).toMatch(/berlin\/city\.yaml: the file is missing/);
     const gaps = '- {fact: "the bust is shown under a glass of its own", subject: berlin/glass-case, missing: "a work inside a work"}\n';
     expect(problemsWith({}, gaps).join('\n')).toMatch(/gaps\.yaml: berlin\/glass-case is no gold file/);
+    const unlisted = `${BERLIN['bust-of-nefertiti.yaml'] ?? ''}unmodelled:\n  - {fact: "the bust lacks its left eye", missing: "a work's state"}\n`;
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }).join('\n')).toMatch(/unmodelled "the bust lacks its left eye" is not in gaps\.yaml under berlin\/bust-of-nefertiti/);
+    const listed = '- {fact: "the bust lacks its left eye", subject: berlin/bust-of-nefertiti, missing: "a work\'s state"}\n';
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, listed)).toEqual([]);
     mkdirSync(join(dir, 'atlantis'));
     expect(validateGold(dir, registry, coverage).problems.join('\n')).toMatch(/atlantis\/: no survey region has this slug/);
   });
