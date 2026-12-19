@@ -861,7 +861,7 @@ What such a change supersedes is one of five kinds:
 | **Duplicated constant or type** | `frontend/src/utils/labelFold.ts`, the frontend's copy of the label fold | the shared package (#789) — file deleted |
 | **Handwritten adapter or type** | `backend/src/db/schema.ts` (Drizzle's hand-kept table types) and `columnBounds.test.ts`, which held Zod bounds to the column widths | generated row types (#792) — both deleted |
 | **Lint rule** | the two Cache-Control `no-restricted-syntax` rules in `backend/eslint.config.mjs` | the route declaration (#793), once no route bypasses it |
-| **Reviewer cross-check** | a pair in the review bot's "places this repo states the same thing twice" list (`.github/workflows/claude-review.yml`, Phase 4) | the slice that gives the pair a home, which deletes the line when it lands, as #993 deleted the backend-response ⇄ frontend-consumer pair; a `[retired by #N]` mark names the owning slice while it is open, and the mark is not the retirement, the deletion is |
+| **Reviewer cross-check** | a pair in the review bot's "places this repo states the same thing twice" list (`REVIEW.md`, Phase 4) | the slice that gives the pair a home, which deletes the line when it lands, as #993 deleted the backend-response ⇄ frontend-consumer pair; a `[retired by #N]` mark names the owning slice while it is open, and the mark is not the retirement, the deletion is |
 
 **The rule.** What the new owner makes deletable is deleted **in the same slice**, and the pull request's description lists the deletion as part of the result, beside what was added. A plan for such a change names the guard it deletes before any code is written; `/refactor-check` walks the five kinds on the branch and drafts that paragraph.
 
@@ -1019,6 +1019,13 @@ reviewed, not because something was found (#483). `/review` does review such a
 PR — an `issue_comment` run reads `main`'s copy of the workflow — and its
 summary, not that red check, is the round's answer; what the change itself does
 is seen on the first PR after it merges.
+
+What the bot looks for and how it weighs a finding is `REVIEW.md`, which the
+workflow reads from `main` and hands the model as part of its system prompt, so
+a branch never sets its own reviewer's rules; Claude Code's local `/code-review`
+reads the same file. The workflow's prompt keeps the mechanics. At most five
+Minor or Note findings reach one summary, the largest first (`REVIEW.md` §
+VOLUME), since each is a disposition the next round owes.
 
 What the bot posts arrives through two channels, and severity with provenance
 decides which. An inline thread is opened only for a Critical or Major finding
