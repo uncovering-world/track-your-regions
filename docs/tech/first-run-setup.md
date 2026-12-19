@@ -55,7 +55,7 @@ skip it entirely.
 |----------|--------------------|-------|
 | Google login | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | redirect URI `http://localhost:3001/api/auth/google/callback` |
 | AI features | `OPENAI_API_KEY` | enables AI grouping / descriptions / geocoding / image matching |
-| Review suggestions | `JEV_API_KEY` | Jev's suggested answers on the review page (ADR-0087), and the *Find component items* search's acceptance of a candidate Jev is sure of (ADR-0264) |
+| Review suggestions | `JEV_API_KEY` | Jev's suggested answers on the review page (ADR-0087), and the *Find component items* search's acceptance of a candidate Jev is sure is the component, and its refusal of one Jev is sure is another place (ADR-0264, ADR-0271) |
 | Dedications from a lead | `ANTHROPIC_API_KEY` | with `OPENAI_API_KEY`, a monument's dedication read from its English Wikipedia lead, or, where that names none, from its lead in its country's language, where Claude and the OpenAI model agree (ADR-0201, ADR-0208) |
 | Map data (GADM) | runs `npm run db:load-gadm` | offered only when `administrative_divisions` is empty; takes tens of minutes |
 
