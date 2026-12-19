@@ -95,7 +95,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     const nagatsuka = await line('1593-030', 'Nagatsuka Kofun', 135.48);
     const id = await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
 
-    expect(await accept({ readContents })).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await accept({ readContents })).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
     expect(await lineOf(nagatsuka)).toEqual({ item: NAGATSUKA, image: PICTURE, claimed: true });
     const answer = (await pool.query(
       'SELECT answer, answered_by, answered_by_catalogue FROM experience_component_item_proposals WHERE id = $1', [id],
@@ -115,7 +115,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     await proposal(twice, OTHER, 'Twin Kofun', true);
     await proposal(shared, NAGATSUKA, 'Shared Kofun', true);
 
-    expect(await accept({ readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept({ readContents })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
   });
 
   it('leaves a candidate a register disagrees with, one taken back, and a partial name', async () => {
@@ -128,7 +128,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [two]);
     await proposal(partial, 'Q98393', 'Partial Kofun Group', false);
 
-    expect(await accept({ readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept({ readContents })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
   });
 
   it('leaves a site whose items could not be read for the next pass, rather than accept it without its picture', async () => {
@@ -136,7 +136,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
     const failing = async () => { throw new Error('Wikidata answered 429'); };
 
-    expect(await accept({ readContents: failing })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 1 });
+    expect(await accept({ readContents: failing })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 1 });
     expect(await lineOf(nagatsuka)).toEqual({ item: null, image: null, claimed: false });
   });
 
@@ -145,7 +145,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     await proposal(nagatsuka, NAGATSUKA, 'Nagatsuka Kofun', true);
 
     expect(await accept({ readContents, isCancelled: () => true }))
-      .toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+      .toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
     expect((await lineOf(nagatsuka)).item).toBeNull();
   });
 
@@ -157,7 +157,7 @@ describe("the catalogue's own answer to an exact candidate", () => {
     // The other item's picture had no credit, so the read left it out.
     const partial = async (items: readonly string[]) => new Map([...(await readContents(items))].filter(([item]) => item === NAGATSUKA));
 
-    expect(await accept({ readContents: partial })).toEqual({ accepted: 1, sites: 1, leftForNextPass: 1 });
+    expect(await accept({ readContents: partial })).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 1 });
     expect((await lineOf(nagatsuka)).item).toBe(NAGATSUKA);
     expect((await lineOf(other)).item).toBeNull();
   });

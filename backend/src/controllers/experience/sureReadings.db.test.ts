@@ -8,7 +8,9 @@ import { pool } from '../../db/index.js';
 import { jevConfigured } from '../../services/jev/jevClient.js';
 import { askedSql } from './componentItemSuggestions.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
-import { acceptSureReadings, MEASURED_MODELS, SURE_READING } from './sureReadings.js';
+import {
+  answerSureReadings, MEASURED_MODELS, MEASURED_REFUSAL_MODELS, SURE_OTHER_DISTANCE_M, SURE_READING, sureAnswers,
+} from './sureReadings.js';
 
 /**
  * The catalogue accepts a component candidate Jev is sure of (#1408,
@@ -44,13 +46,24 @@ async function line(ref: string, name: string, lon: number): Promise<number> {
   )).rows[0].id;
 }
 
-/** A near candidate for the record `recordId`, not exact. */
-async function proposal(recordId: number, item: string, label: string): Promise<number> {
+/** How a candidate was found, where a case asks for other than a near one 16 m off with half its name alike. */
+interface Found {
+  distance?: number;
+  similarity?: number;
+  exact?: boolean;
+  basis?: 'near' | 'part_of' | 'numbered' | 'toponym';
+  registerCode?: string | null;
+  registerDisagrees?: boolean;
+}
+
+/** A candidate for the record `recordId`, near and not exact unless `found` says otherwise. */
+async function proposal(recordId: number, item: string, label: string, found: Found = {}): Promise<number> {
   return (await pool.query<{ id: number }>(
     `INSERT INTO experience_component_item_proposals
-            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis)
-     VALUES ($1, $2, $3, 16, 0.6, false, 'near') RETURNING id`,
-    [recordId, item, label],
+            (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, register_code, register_disagrees)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
+    [recordId, item, label, found.distance ?? 16, found.similarity ?? 0.6, found.exact ?? false, found.basis ?? 'near',
+      found.registerCode ?? null, found.registerDisagrees ?? false],
   )).rows[0].id;
 }
 
@@ -73,7 +86,7 @@ const readContents = async (items: readonly string[]) => new Map(items.map(item 
   item, { imageUrl: null, credit: null, description: 'caravanserai in Iran', articleUrl: null },
 ]));
 
-const accept = () => acceptSureReadings(SITE, { readContents });
+const accept = () => answerSureReadings(SITE, { readContents });
 
 beforeEach(async () => {
   await clear();
@@ -100,7 +113,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     const id = await proposal(rashti, RASHTI, 'Rashti Caravanserai');
     await reading(id, 'same', 0.95);
 
-    expect(await accept()).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
     expect(await itemOf(rashti)).toBe(RASHTI);
     const answer = (await pool.query(
       'SELECT answer, answered_by, answered_by_catalogue FROM experience_component_item_proposals WHERE id = $1', [id],
@@ -123,7 +136,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     await reading(back, 'same', 0.99);
     await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [back]);
 
-    expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
     expect(await itemOf(low)).toBeNull();
   });
 
@@ -136,7 +149,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     const sharing = await line('9864-050', 'Chameshk II', 54.07);
     await proposal(sharing, OTHER, 'Chameshk Caravanserai');
 
-    expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
   });
 
   it("keeps a sibling candidate a curator took back when it accepts another for the component", async () => {
@@ -145,7 +158,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [back]);
     await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95);
 
-    expect(await accept()).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
     const kept = (await pool.query<{ answer: string | null; taken_back: boolean }>(
       'SELECT answer, taken_back_at IS NOT NULL AS taken_back FROM experience_component_item_proposals WHERE id = $1', [back],
     )).rows;
@@ -162,7 +175,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     );
     await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95);
 
-    expect(await accept()).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
     expect(await itemOf(rashti)).toBe(RASHTI);
   });
 
@@ -171,7 +184,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95);
     vi.mocked(jevConfigured).mockReturnValueOnce(false);
 
-    expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
     expect(await itemOf(rashti)).toBeNull();
   });
 
@@ -180,7 +193,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     const rashti = await line('9864-049', 'Rashti', 54.01);
     await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95, 'jev-1.14.0');
 
-    expect(await accept()).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
     expect(await itemOf(rashti)).toBe(RASHTI);
   });
 
@@ -188,7 +201,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     const rashti = await line('9864-049', 'Rashti', 54.01);
     await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.97, 'jev-2.0.0');
 
-    expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
   });
 
   it('refuses to write a candidate a curator took back after the pass read it (ADR-0141 decision 4)', async () => {
@@ -216,7 +229,7 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
       return readContents(items);
     };
 
-    expect(await acceptSureReadings(SITE, { readContents: renaming })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 1 });
+    expect(await answerSureReadings(SITE, { readContents: renaming })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 1 });
     expect(await itemOf(rashti)).toBeNull();
   });
 
@@ -226,6 +239,102 @@ describe("the catalogue's answer to a candidate Jev is sure of", () => {
     await reading(id, 'same', 0.95);
     await pool.query('UPDATE experience_component_item_proposals SET distance_m = 900 WHERE id = $1', [id]);
 
-    expect(await accept()).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
+  });
+});
+
+/**
+ * The catalogue's refusal of a candidate Jev is sure is another place (#3139,
+ * ADR-0271): read as *other* at 0.9 or more by the model it was measured on,
+ * standing 150 m or more from its component, and nothing on its card for it.
+ */
+describe("the catalogue's refusal of a candidate Jev is sure is another place", () => {
+  /** A line with one candidate Jev read as another place, sure, unless the case says otherwise. Answers the record and the proposal. */
+  async function readOther(
+    ref: string, item: string, found: Found, { confidence = 0.97, model = 'jev-1.16.0' } = {},
+  ): Promise<{ record: number; id: number }> {
+    const record = await line(ref, `Component ${ref}`, 54 + Number(ref.slice(-3)) / 100);
+    const id = await proposal(record, item, `Caravanserai ${ref}`, found);
+    await reading(id, 'other', confidence, model);
+    return { record, id };
+  }
+
+  it("refuses it as the catalogue's answer, names the rule and no curator, and records no item", async () => {
+    const { record, id } = await readOther('9864-031', OTHER, { distance: 400 });
+
+    expect(await accept()).toEqual({ accepted: 0, refused: 1, sites: 1, leftForNextPass: 0 });
+    expect(await itemOf(record)).toBeNull();
+    const answer = (await pool.query(
+      'SELECT answer, answered_by, answered_by_catalogue FROM experience_component_item_proposals WHERE id = $1', [id],
+    )).rows[0];
+    expect(answer).toEqual({ answer: 'refused', answered_by: null, answered_by_catalogue: true });
+    const log = (await pool.query<{ curator_id: number | null; details: unknown }>(
+      `SELECT curator_id, details FROM experience_curation_log
+        WHERE experience_id = $1 AND action = 'component_items_answered'`, [SITE],
+    )).rows;
+    expect(log).toEqual([{
+      curator_id: null,
+      details: {
+        accepted: [], refused: [{ recordId: record, point: 'Component 9864-031', item: OTHER, label: 'Caravanserai 9864-031' }],
+        catalogue: 'reading',
+      },
+    }]);
+  });
+
+  it('refuses only a reading of the model it was measured on, standing apart, with nothing on its card for it', async () => {
+    expect(MEASURED_REFUSAL_MODELS).toEqual(['jev-1.16.0']);
+    const atTheLine = await readOther('9864-031', 'Q98651', { distance: SURE_OTHER_DISTANCE_M });
+    // A register entry of another kind than the site's other candidates speaks against it, not for it.
+    const otherEntry = await readOther('9864-032', 'Q98652', { distance: 400, registerCode: 'IR-1', registerDisagrees: true });
+    // A building on or in the component reads as another place within the distance.
+    await readOther('9864-033', 'Q98653', { distance: SURE_OTHER_DISTANCE_M - 1 });
+    await readOther('9864-034', 'Q98654', { distance: 400 }, { confidence: SURE_READING - 0.01 });
+    await readOther('9864-035', 'Q98655', { distance: 400 }, { model: 'jev-1.14.0' });
+    await readOther('9864-036', 'Q98656', { distance: -1 });
+    await readOther('9864-037', 'Q98657', { distance: 400, exact: true });
+    await readOther('9864-038', 'Q98658', { distance: 400, registerCode: 'IR-2', registerDisagrees: false });
+    await readOther('9864-039', 'Q98659', { distance: 400, basis: 'numbered' });
+    await readOther('9864-040', 'Q98660', { distance: 400, basis: 'part_of', similarity: 1 });
+    const back = await readOther('9864-041', 'Q98661', { distance: 400 });
+    await pool.query('UPDATE experience_component_item_proposals SET taken_back_at = NOW() WHERE id = $1', [back.id]);
+    // Another item carries the component's own reference: the card warns about it.
+    const carried = await line('9864-042', 'Component 9864-042', 54.42);
+    const warned = await proposal(carried, 'Q98662', 'Caravanserai 9864-042', { distance: 400 });
+    await pool.query(
+      `UPDATE experience_component_item_proposals
+          SET reference_carriers = '[{"item": "Q98663", "label": "Another caravanserai"}]'::jsonb,
+              evidence = jsonb_build_object('carriersFor', '9864-042')
+        WHERE id = $1`, [warned],
+    );
+    await reading(warned, 'other', 0.97);
+
+    expect(await sureAnswers(SITE)).toEqual(new Map([[SITE, [
+      { recordId: atTheLine.record, item: 'Q98651', answer: 'refused' },
+      { recordId: otherEntry.record, item: 'Q98652', answer: 'refused' },
+    ]]]));
+  });
+
+  it('refuses nothing on a stored reading once the deployment has no Jev', async () => {
+    const { record } = await readOther('9864-031', OTHER, { distance: 400 });
+    vi.mocked(jevConfigured).mockReturnValueOnce(false);
+
+    expect(await accept()).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
+    expect(await sureAnswers(SITE)).toEqual(new Map([[SITE, [{ recordId: record, item: OTHER, answer: 'refused' }]]]));
+  });
+
+  it('leaves the site for the next pass when a refusal no longer meets the rule under the lock', async () => {
+    const rashti = await line('9864-049', 'Rashti', 54.01);
+    await reading(await proposal(rashti, RASHTI, 'Rashti Caravanserai'), 'same', 0.95);
+    const { id } = await readOther('9864-031', OTHER, { distance: 400 });
+    // While the acceptance's content is read, the finder places the other candidate on the component.
+    const moving = async (items: readonly string[]) => {
+      await pool.query('UPDATE experience_component_item_proposals SET distance_m = 60 WHERE id = $1', [id]);
+      return readContents(items);
+    };
+
+    expect(await answerSureReadings(SITE, { readContents: moving })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 2 });
+    expect(await itemOf(rashti)).toBeNull();
+    const answer = (await pool.query('SELECT answer FROM experience_component_item_proposals WHERE id = $1', [id])).rows[0];
+    expect(answer).toEqual({ answer: null });
   });
 });

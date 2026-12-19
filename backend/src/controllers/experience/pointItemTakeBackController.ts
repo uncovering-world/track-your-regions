@@ -24,10 +24,16 @@
  * as a whole where it has none. The request names the item the history
  * showed: a history read before another curator took that item back and
  * confirmed a different one cannot take the newer one off.
+ *
+ * The catalogue's refusal of a candidate on Jev's reading (#3139, ADR-0271) is
+ * taken back the same way, from its history row:
+ * POST /api/experiences/:id/component-items/:recordId/refusal/take-back
+ * The candidate is open again, marked so that only a curator answers it again.
+ * A curator's refusal is not taken back.
  */
 
 import type { z } from 'zod/v4';
-import type { PointItemTakenBack } from '../../api/responses/curation.js';
+import type { CatalogueRefusalTakenBack, PointItemTakenBack } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { lockPartRows } from '../../db/partFieldsWriter.js';
@@ -36,7 +42,7 @@ import { claimedSql } from '../../db/claims.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql, siteMembershipSql } from '../../db/membership.js';
 import type { componentRecordParamsSchema, takeBackPointItemBodySchema } from '../../types/index.js';
-import { releaseRecordItem, reopenConfirmed } from './componentItemAnswers.js';
+import { releaseRecordItem, reopenCatalogueRefusal, reopenConfirmed } from './componentItemAnswers.js';
 import { readRemainingChoice, refuseChangedChoice } from './partItemContent.js';
 import { resolveExperienceScope } from './experienceScope.js';
 
@@ -125,6 +131,77 @@ export async function takeBackRecordItemUnderLock(
   }
 }
 
+/** A candidate as the take-back of a refusal finds it under the lock. */
+interface RefusedCandidate {
+  name: string | null;
+  label: string;
+  answer: string | null;
+  by_catalogue: boolean;
+  holds_item: boolean;
+}
+
+/**
+ * Take back the catalogue's refusal of one candidate of a component (#3139,
+ * ADR-0271), under the lock of the place the component's record answers
+ * under: the candidate is open again and marked taken back, so the card asks
+ * about it and only a curator answers it again. Refuses, changing nothing, a
+ * candidate that place does not answer for, one no longer refused (taken back
+ * meanwhile), and a curator's refusal, which stays as it is.
+ */
+export async function takeBackCatalogueRefusalUnderLock(
+  recordId: number,
+  experienceId: number,
+  userId: number,
+  logRegionId: number | null,
+  item: string,
+): Promise<{ result?: CatalogueRefusalTakenBack; refusal?: TakeBackRefusal }> {
+  const client = await pool.connect();
+  let unusable: Error | undefined;
+  try {
+    await client.query('BEGIN');
+    const refuse = async (status: number, error: string): Promise<{ refusal: TakeBackRefusal }> => {
+      unusable = await rollbackQuietly(client);
+      return { refusal: { status, error } };
+    };
+    const locked = await lockExperience(client, experienceId);
+    if (!locked) return await refuse(404, 'Experience not found');
+    const { lock } = locked;
+
+    const found = await client.query<RefusedCandidate>(
+      `SELECT pl.name, p.item_label AS label, p.answer, p.answered_by_catalogue AS by_catalogue,
+              rec.wikidata_items[1] IS NOT NULL AS holds_item
+         FROM experience_component_item_proposals p
+         JOIN ${MEMBERSHIPS} rec ON rec.id = p.record_id
+         JOIN experiences pl ON pl.id = rec.experience_id
+        WHERE p.record_id = $1 AND p.wikidata_item = $2 AND ${componentRecordSql('rec')} AND ${recordAnswererSql('rec')} = $3`,
+      [recordId, item, experienceId],
+    );
+    const candidate = found.rows[0];
+    if (!candidate) return await refuse(404, 'No component of this place has that candidate');
+    if (candidate.answer !== 'refused') {
+      return await refuse(409, 'This candidate is no longer refused — reload the history');
+    }
+    if (!candidate.by_catalogue) return await refuse(409, "A curator refused this candidate, and a curator's no stays");
+    // A component that holds an item is asked about no candidate, so the one reopened would wait unseen.
+    if (candidate.holds_item) {
+      return await refuse(409, `${candidate.name} already has an item — take that back first, then this refusal`);
+    }
+
+    await reopenCatalogueRefusal(client, lock, { recordId, item });
+    await logCurationAct(client, {
+      experienceId, curatorId: userId, action: 'component_item_taken_back', regionId: logRegionId,
+      details: { recordId, point: candidate.name, item, label: candidate.label, refusal: true },
+    });
+    await client.query('COMMIT');
+    return { result: { recordId, item } };
+  } catch (error) {
+    unusable = await rollbackQuietly(client);
+    throw error;
+  } finally {
+    client.release(unusable);
+  }
+}
+
 /**
  * Whether the caller may write on a component's record, and the region the act
  * is logged under: in the scope of the source of its site's World Heritage
@@ -169,6 +246,20 @@ export async function takeBackPointItem(
   // A part whose record in another site holds a curator's choice takes that item's fields: read before the lock (#1944).
   const remaining = await readRemainingChoice(recordId, pool);
   const outcome = await takeBackRecordItemUnderLock(recordId, id, caller.id, logRegionId, body.item, remaining);
+  if (outcome.refusal) {
+    const { status, ...rest } = outcome.refusal;
+    throw new Refusal(status, rest);
+  }
+  return outcome.result!;
+}
+
+export async function takeBackCatalogueRefusal(
+  { params: { id, recordId }, body, caller }: {
+    params: z.output<typeof componentRecordParamsSchema>; body: z.output<typeof takeBackPointItemBodySchema>; caller: Express.User;
+  },
+): Promise<CatalogueRefusalTakenBack> {
+  const { logRegionId } = await componentRecordScope(caller, recordId, id);
+  const outcome = await takeBackCatalogueRefusalUnderLock(recordId, id, caller.id, logRegionId, body.item);
   if (outcome.refusal) {
     const { status, ...rest } = outcome.refusal;
     throw new Refusal(status, rest);

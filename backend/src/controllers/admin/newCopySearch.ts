@@ -30,7 +30,7 @@ import { findUnescoComponentItems } from '../../services/sync/componentItemJob.j
 import { isTerminalSyncStatus, runningSyncs } from '../../services/sync/types.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
-import { acceptSureReadings } from '../experience/sureReadings.js';
+import { answerSureReadings } from '../experience/sureReadings.js';
 
 /** The copies the search reads, whose build it waits out. */
 const READ_DUMPS = ['wikidata-entities', 'osm-planet'] as const;
@@ -63,7 +63,7 @@ export async function searchComponentsOfNewCopy(): Promise<void> {
     try {
       await findUnescoComponentItems(
         null, undefined, acceptExactCandidates,
-        asksJev ? readOpenCandidates : undefined, asksJev ? acceptSureReadings : undefined,
+        asksJev ? readOpenCandidates : undefined, asksJev ? answerSureReadings : undefined,
       );
     } finally {
       await updateSetting(SEARCHED_COPY, copy.dumpDate);
