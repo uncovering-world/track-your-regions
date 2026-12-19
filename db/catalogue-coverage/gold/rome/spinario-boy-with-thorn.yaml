@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: spinario-boy-with-thorn
+ids: {wikidata: Q1187500}
+statements:
+  name: Spinario
+  alias: [Boy with Thorn, Fedele]
+  held_at:
+    - {value: capitoline-museums, from: "1815", source: https://it.wikipedia.org/wiki/Spinario}
+    - {value: world/louvre, from: "1798", until: "1815", source: https://it.wikipedia.org/wiki/Spinario}
+    - {value: capitoline-museums, from: "1471", until: "1798", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Boy_with_Thorn
+  - https://it.wikipedia.org/wiki/Spinario
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+notes: |
+  The bronze boy pulling a thorn from his foot stood outside the Lateran Palace in the 12th century and was
+  among the bronzes Sixtus IV gave to Rome in 1471. Napoleon seized it in 1798 for the Musée Napoléon (the
+  Louvre), and it was returned to the Capitoline in 1815 through Canova. It stands in the Hall of Triumphs of
+  the Palazzo dei Conservatori. Recent scholarship dates it to the first century BC or AD, with an older head.

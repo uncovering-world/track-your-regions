@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: judith-beheading-holofernes-caravaggio
+ids: {wikidata: Q2470123}
+statements:
+  name: Judith Beheading Holofernes
+  alias: [Giuditta e Oloferne]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)
+  - https://it.wikipedia.org/wiki/Giuditta_e_Oloferne_(Caravaggio)
+notes: |
+  Painted about 1599-1600 or 1602 for the banker Ottavio Costa; rediscovered in 1950 and now in the Galleria
+  Nazionale d'Arte Antica in Palazzo Barberini. No page read says when the gallery acquired it, so the holding
+  has no start.

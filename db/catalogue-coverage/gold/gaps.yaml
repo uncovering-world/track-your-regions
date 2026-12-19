@@ -41,3 +41,18 @@
 - fact: "The obelisk Bernini's elephant carries was raised by Pharaoh Apries at Sais about 580 BC and found in 1665 beside Santa Maria sopra Minerva; the monument was unveiled in 1667"
   subject: rome/elephant-and-obelisk-bernini
   missing: "a part of a place made long before it and elsewhere; the place holds one construction, and its reused parts have no time or origin of their own"
+- fact: "The Capitoline Museums date their beginning to 1471, when Sixtus IV gave the Lateran bronzes to the people of Rome, and opened to the public in 1734"
+  subject: rome/capitoline-museums
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Capitoline Venus is an Antonine marble copy of a lost late Hellenistic statue that derives from Praxiteles' Aphrodite of Knidos"
+  subject: rome/capitoline-venus
+  missing: "a copy of an original that no longer exists"
+- fact: "The Capitoline Wolf was long held an Etruscan bronze of the 5th century BC, and radiocarbon dating puts it in the 11th-12th century; its twins were added in the late 15th century, probably by Antonio del Pollaiuolo"
+  subject: rome/capitoline-wolf
+  missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
+  subject: rome/dying-gaul
+  missing: "a copy of an original that no longer exists"
+- fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
+  subject: rome/narcissus-caravaggio
+  missing: "a maker held as an attribution, apart from a maker known for certain"

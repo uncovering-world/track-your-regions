@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: david-with-the-head-of-goliath-caravaggio
+ids: {wikidata: Q2627056}
+statements:
+  name: David with the Head of Goliath
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: galleria-borghese, source: "https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)"}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)
+  - https://en.wikipedia.org/wiki/Galleria_Borghese
+notes: |
+  Dated between 1605 and 1609-1610; in Cardinal Scipione Borghese's collection by 1650. Goliath's head is a
+  self-portrait. It hangs in the Room of Silenus. No page read dates its arrival in the villa, so the holding
+  has no start.

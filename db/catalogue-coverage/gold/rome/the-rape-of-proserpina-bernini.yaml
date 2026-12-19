@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-rape-of-proserpina-bernini
+ids: {wikidata: Q2352789}
+statements:
+  name: The Rape of Proserpina
+  alias: [Ratto di Proserpina, The Abduction of Proserpina]
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: galleria-borghese, from: "1908", source: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_Rape_of_Proserpina
+  - https://it.wikipedia.org/wiki/Ratto_di_Proserpina_(Bernini)
+notes: |
+  Carved in 1621-1622 for Cardinal Scipione Borghese, who gave it to Cardinal Ludovico Ludovisi; it stayed
+  with the Ludovisi, at their villa and from the 1890s in Palazzo Piombino, until the Italian state bought it
+  in 1908 and placed it in the Galleria Borghese, in the centre of the Hall of the Emperors. The Ludovisi
+  houses have no gold file.

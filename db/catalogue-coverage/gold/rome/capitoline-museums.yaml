@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capitoline-museums
+ids: {wikidata: Q333906}
+statements:
+  name: Capitoline Museums
+  alias: [Musei Capitolini]
+  shape: area
+  location: {lat: 41.8931, lon: 12.4828}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  art-museums: {}
+  archaeology: {type: museum}
+sources:
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+  - https://it.wikipedia.org/wiki/Musei_Capitolini
+unmodelled:
+  - fact: "The Capitoline Museums date their beginning to 1471, when Sixtus IV gave the Lateran bronzes to the people of Rome, and opened to the public in 1734"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  The Palazzo dei Conservatori and the Palazzo Nuovo face each other across Michelangelo's Piazza del
+  Campidoglio and are joined underground by the Galleria Lapidaria, dug in the 1930s, from which the Tabularium
+  is reached; the Exedra of Marcus Aurelius (2005) and the Pinacoteca Capitolina are rooms of the same
+  museum. The palaces are not written as files of their own: every work the survey names is held by the
+  museum, and no relation needs a palace. The Centrale Montemartini, the museum's branch since 1997, stands
+  in the Ostiense quarter outside the walls and has a file of its own, written with the rest of the museums.

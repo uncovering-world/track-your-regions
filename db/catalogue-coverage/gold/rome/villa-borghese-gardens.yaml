@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-borghese-gardens
+ids: {wikidata: Q678313}
+statements:
+  name: Villa Borghese gardens
+  alias: [Villa Borghese]
+  shape: area
+  location: {lat: 41.913647, lon: 12.485104}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Borghese_gardens
+  - https://it.wikipedia.org/wiki/Villa_Borghese
+notes: |
+  A landscape park of 80 ha, begun by Cardinal Scipione Borghese in 1605 around his villa; bought by the state
+  in 1901 and given to the city, open to the public since 1903. Most of it lies in the Pinciano quarter and a
+  small part, the Pincio side, in the rione Campo Marzio, the two divided by the Aurelian Walls (Italian page);
+  standing partly outside the walls, the park is not written within the historic centre. Villa Giulia adjoins
+  it but stands outside the park's perimeter.

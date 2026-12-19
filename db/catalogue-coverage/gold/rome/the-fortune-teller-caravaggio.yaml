@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-fortune-teller-caravaggio
+ids: {wikidata: Q16534183}
+statements:
+  name: The Fortune Teller
+  alias: [Buona ventura]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: capitoline-museums, source: https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)}
+kinds:
+  notable-works: {}
+sources:
+  - https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)
+notes: |
+  Painted about 1593-1594, when Caravaggio worked in the Cavalier d'Arpino's shop; owned by Cardinal del Monte,
+  then by Pio of Savoy, in whose collection it was valued in 1750 for Benedict XIV, who was buying for the
+  Capitoline. It hangs in the Pinacoteca Capitolina. No page read dates its arrival, so the holding has no
+  start. Another version is in the Louvre.

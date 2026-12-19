@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: david-bernini
+ids: {wikidata: Q766487}
+statements:
+  name: David
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: galleria-borghese, from: "1624", source: https://en.wikipedia.org/wiki/David_(Bernini)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/David_(Bernini)
+  - https://en.wikipedia.org/wiki/Galleria_Borghese
+notes: |
+  Carved in eight months in 1623-1624 to decorate Cardinal Scipione Borghese's villa, where it still stands, in
+  Hall II.
