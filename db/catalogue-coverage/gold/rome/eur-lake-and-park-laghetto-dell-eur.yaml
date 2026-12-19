@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eur-lake-and-park-laghetto-dell-eur
+ids: {wikidata: Q3895410}
+statements:
+  name: Parco Centrale del Lago
+  alias: [Laghetto dell'EUR, Parco Lago dell'EUR, EUR lake]
+  shape: area
+  location: {lat: 41.82821, lon: 12.46789}
+  placed_in: Italy > Lazio > Rome
+  within: {value: eur, source: https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago}
+  maker: {value: Raffaele De Vico, role: designer}
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago
+notes: |
+  The park of about 16 ha around the artificial lake between the two carriageways of Via Cristoforo Colombo, in
+  EUR, below the Palazzo dello Sport. Planned with the E42 from 1937; the working group under Raffaele De Vico's
+  guidance formed in 1939, works stopped by 1943, and De Vico saw the project through after the war (Marcello
+  Piacentini chaired the commission that examined it). Its completion date is not written: the page read gives
+  none.

@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: 41.86703, lon: 12.478991}
   placed_in: Italy > Lazio > Rome
+  within: {value: ostiense, source: judgement, note: "on Via Ostiense, in the Ostiense quarter"}
   maker: {value: Corrado Puccioni, role: designer}
   access: open
 kinds:

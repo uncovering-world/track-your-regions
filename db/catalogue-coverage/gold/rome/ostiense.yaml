@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ostiense
+ids: {wikidata: Q1114050}
+statements:
+  name: Ostiense
+  alias: [Quartiere Ostiense]
+  shape: area
+  location: {lat: 41.86365, lon: 12.47891}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ostiense
+  - https://it.wikipedia.org/wiki/Ostiense
+notes: |
+  The 10th quartiere, along the Via Ostiense from Porta San Paolo to the Magliana viaduct, outside the Aurelian
+  Walls, which part it from Testaccio and San Saba. It began to grow as an industrial area in 1907; after the town
+  plan of 1909 the river port, the Mercati Generali, the gasometer and the Centrale Montemartini were built there; it holds Garbatella
+  within its borders. The Centrale Montemartini and St Paul Outside the Walls (other files) stand in it.

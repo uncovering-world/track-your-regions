@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eur
+ids: {wikidata: Q1368377}
+statements:
+  name: EUR
+  alias: [Esposizione Universale Roma, E42]
+  shape: area
+  location: {lat: 41.836, lon: 12.466}
+  placed_in: Italy > Lazio > Rome
+  maker: {value: Marcello Piacentini, role: designer}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/EUR,_Rome
+  - https://it.wikipedia.org/wiki/EUR
+notes: |
+  The district laid out south-west of the centre for the world's fair of 1942, which was to mark twenty years of
+  Fascism and never took place; the agency E42 was set up on 26 December 1936 and works began on 26 April 1937,
+  when Mussolini planted a pine on the site. Marcello Piacentini headed the project, with Pagano, Piccinato,
+  Vietti, Libera and others. Works stopped in 1942; the district was completed in the 1950s and for the 1960
+  Olympics as a business and residential quarter, the 32nd quartiere. With works spread over thirty years and no
+  date of completion on a page read, no construction period is written. A quartiere, not one of the 22 rioni of the
+  historic centre, so it is not written within it. The Museo delle Civiltà, the EUR lake and the Planetarium in
+  the building of the Museo della Civiltà Romana (other files) stand in it.

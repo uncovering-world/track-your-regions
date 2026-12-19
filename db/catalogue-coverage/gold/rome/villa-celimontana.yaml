@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-celimontana
+ids: {wikidata: Q3558489}
+statements:
+  name: Villa Celimontana
+  alias: [Villa Mattei]
+  shape: area
+  location: {lat: 41.88423, lon: 12.49435}
+  placed_in: Italy > Lazio > Rome
+  within: {value: caelian-hill-celio, source: https://en.wikipedia.org/wiki/Villa_Celimontana, note: "on the summit of the Caelian Hill, in the rione Celio"}
+  maker: {value: Giacomo Del Duca, role: architect}
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Celimontana
+  - https://it.wikipedia.org/wiki/Villa_Celimontana
+notes: |
+  The former Villa Mattei on the Caelian: the Mattei bought the vineyard in 1553 and Ciriaco Mattei had Giacomo
+  Del Duca build the villa and its first garden from 1580. The state expropriated it from the Hoffmann family in
+  1921; it was granted to the city in 1926 and has been a public park since 1928, entered from Via della
+  Navicella beside Santa Maria in Domnica. The Palazzetto Mattei is the seat of the Società Geografica Italiana;
+  the garden keeps an Egyptian obelisk of Ramesses II. A summer jazz festival is held in the park.

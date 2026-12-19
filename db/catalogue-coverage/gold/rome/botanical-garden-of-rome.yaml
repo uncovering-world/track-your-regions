@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: botanical-garden-of-rome
+ids: {wikidata: Q1072277}
+statements:
+  name: Botanical Garden of Rome
+  alias: [Orto Botanico di Roma, "Orto Botanico dell'Università di Roma La Sapienza"]
+  shape: area
+  location: {lat: 41.8923, lon: 12.46585}
+  placed_in: Italy > Lazio > Rome
+  within:
+    - {value: trastevere, source: https://en.wikipedia.org/wiki/Trastevere, note: "the rione's page lists Palazzo Corsini, whose former garden the botanical garden is, and the Acqua Paola fountain above it among its sights; the rione runs from the Tiber to the Janiculum walls"}
+    - {value: janiculum-hill, source: https://en.wikipedia.org/wiki/Orto_Botanico_dell%27Universit%C3%A0_di_Roma_%22La_Sapienza%22, note: "sited on the slopes of the Janiculum"}
+  access: open
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - https://en.wikipedia.org/wiki/Orto_Botanico_dell%27Universit%C3%A0_di_Roma_%22La_Sapienza%22
+  - https://it.wikipedia.org/wiki/Orto_botanico_di_Roma
+  - https://en.wikipedia.org/wiki/Trastevere
+notes: |
+  The botanical garden of the Sapienza University, 12 ha on the slope of the Janiculum behind Palazzo Corsini, at
+  Largo Cristina di Svezia 24, open daily with an admission fee. The successor of the papal gardens of the
+  Renaissance, it reached its present extent in 1883, when the state acquired the garden of the Villa Corsini.
+  More than 3,000 species, a Japanese garden, bamboo groves and greenhouses.

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-ada
+ids: {wikidata: Q2000387}
+statements:
+  name: Villa Ada
+  alias: [Villa Ada Savoia, Villa Savoia]
+  shape: area
+  location: {lat: 41.93204, lon: 12.5015}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Ada
+  - https://it.wikipedia.org/wiki/Villa_Ada
+notes: |
+  A wooded park of about 160-180 ha in the quartiere Parioli, in the north of the city; entrance free. The House
+  of Savoy bought it in 1872; sold in 1878 to Count Giuseppe Telfener, who named it for his wife Ada, it was a
+  royal residence again from 1904 to 1946 as Villa Savoia, with the air-raid shelter Mussolini had built for the
+  royal family beside it, restored and open to visits since April 2016. The part towards Via Salaria became public in 1957; the Villa
+  Reale and its grounds are the Egyptian embassy and consulate and stay closed, so a part of the park is private.

@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.893611, lon: 12.4675}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "on Via della Lungara north of Porta Settimiana, the last gate of the Aurelian Walls on the right bank, so outside them, but inside the Janiculum Walls, which close the historic centre on the right bank (it.wikipedia Centro storico di Roma); in the rione Trastevere"}
+  within: {value: trastevere, source: judgement, note: "on Via della Lungara, in the rione Trastevere"}
   construction: {from: "1506", until: "1510"}
   maker: {value: Baldassare Peruzzi, role: architect}
   access: open

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: protestant-cemetery
+ids: {wikidata: Q1187723}
+statements:
+  name: Non-Catholic Cemetery
+  alias: [Protestant Cemetery, Cimitero Acattolico, English Cemetery, Cimitero degli Inglesi]
+  shape: area
+  location: {lat: 41.8764, lon: 12.47994}
+  placed_in: Italy > Lazio > Rome
+  within: {value: testaccio, source: "https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome", note: "a private cemetery in the rione of Testaccio"}
+  use: {value: cemetery, from: "1716", source: "https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome"}
+kinds:
+  cemeteries: {}
+sources:
+  - https://en.wikipedia.org/wiki/Protestant_Cemetery,_Rome
+  - https://it.wikipedia.org/wiki/Cimitero_acattolico_di_Roma
+notes: |
+  The private cemetery of the non-Catholics who died in Rome, by Porta San Paolo, against the Pyramid of Cestius
+  and the stretch of the Aurelian Walls it is built into; cypresses, pomegranates and a meadow. The earliest known
+  burial, a Scottish doctor named Arthur, is of 1716, so its use is written from then. Keats and Shelley lie here,
+  and the painter Karl Briullov, Antonio Gramsci and President Giorgio Napolitano. When and how it can be visited
+  is not stated on a page read, so no access is written.

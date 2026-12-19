@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pincio
+ids: {wikidata: Q550215}
+statements:
+  name: Pincio
+  alias: [Pincian Hill, Pincio terrace, Giardino del Pincio, Monte Pincio]
+  shape: area
+  location: {lat: 41.91176, lon: 12.47965}
+  placed_in: Italy > Lazio > Rome
+  within:
+    - {value: historic-centre-of-rome-centro-storico, source: https://en.wikipedia.org/wiki/Pincian_Hill, note: "the hill lies within the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+    - {value: villa-borghese-gardens, source: https://it.wikipedia.org/wiki/Villa_Borghese, note: "the Italian page counts the Pincio garden, which corresponds to the hill, as the southern part of the Villa Borghese park"}
+  maker: {value: Giuseppe Valadier, role: designer}
+  access: open
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Pincian_Hill
+  - https://it.wikipedia.org/wiki/Pincio
+  - https://it.wikipedia.org/wiki/Villa_Borghese
+notes: |
+  The hill north of the Quirinal, over the Campus Martius and Piazza del Popolo, inside the Aurelian Walls. On its
+  top is Rome's oldest public garden, designed by Giuseppe Valadier between 1810 and 1818 (the English page says
+  1809-1814); its terrace over Piazza del Popolo, at the top of the ramps from the square, gives one of the city's
+  famous views. The gold writes the garden and terrace a traveller means. The English page treats it as apart from
+  the Villa Borghese gardens, linked to them by a bridge over the Muro Torto; the Italian page of the park counts
+  the Pincio garden as its southern part, reached by one of the park's nine entrances, the ramps from Piazza del
+  Popolo. It is open ground with no gate of its own to pass, so it is not a feature of the park but within it, a
+  judgement. The Villa Medici, on the hill and contiguous with the Borghese gardens, is a walled villa with its own gate
+  and is not written within the Pincio.

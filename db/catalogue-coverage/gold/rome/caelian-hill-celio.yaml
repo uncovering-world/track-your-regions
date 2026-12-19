@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caelian-hill-celio
+ids: {wikidata: Q216104}
+statements:
+  name: Caelian Hill
+  alias: [Celio, Caelius]
+  shape: area
+  location: {lat: 41.88359, lon: 12.49499}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "the hill is in the rione Celio (en.wikipedia Caelian Hill), one of the 22 rioni inside the Aurelian Walls that make up the historic centre (it.wikipedia Centro storico di Roma)"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Caelian_Hill
+  - https://it.wikipedia.org/wiki/Celio
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  One of the seven hills, a promontory about 2 km long south-east of the Colosseum, today in the rione of the
+  same name; the survey files it as a neighbourhood. Santi Giovanni e Paolo and Santo Stefano Rotondo (other
+  files) stand on it by the Italian page.

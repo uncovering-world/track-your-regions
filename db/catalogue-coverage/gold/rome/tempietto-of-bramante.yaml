@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 41.88875, lon: 12.46642}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  within:
+    - {value: trastevere, source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "in a courtyard of the convent of San Pietro in Montorio, which its own page puts in the rione Trastevere"}
+    - {value: janiculum-hill, source: https://it.wikipedia.org/wiki/Tempietto_di_San_Pietro_in_Montorio, note: "\"al centro di uno dei cortili del convento di San Pietro in Montorio a Roma, sul colle Gianicolo\""}
   maker: {value: Donato Bramante, role: architect}
   access: open
 kinds:

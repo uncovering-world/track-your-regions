@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.899494, lon: 12.490119}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: monti, source: "https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)", note: "the rione's page lists \"Palazzo delle Esposizioni, su via Nazionale\" among its palaces"}
   construction: {until: "1883"}
   maker: {value: Pio Piacentini, role: architect}
   access: open

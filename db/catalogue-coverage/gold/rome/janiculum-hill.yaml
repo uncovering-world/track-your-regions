@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: janiculum-hill
+ids: {wikidata: Q303001}
+statements:
+  name: Janiculum
+  alias: [Gianicolo, Janiculum Hill]
+  shape: area
+  location: {lat: 41.89167, lon: 12.46111}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  viewpoints: {}
+sources:
+  - https://en.wikipedia.org/wiki/Janiculum
+  - https://it.wikipedia.org/wiki/Gianicolo
+unmodelled:
+  - fact: "A cannon on the Janiculum fires a blank shot every day at noon, a time signal kept there since 1904, with a break from 1939 to 1959"
+    missing: "a daily recurrence at a fixed hour; season holds windows of the year only"
+notes: |
+  The hill on the right bank of the Tiber, 88 m at its highest, not one of the seven hills; Trastevere lies at the
+  foot of its eastern slope and the older part of Monteverde on its western one. One of the city's great
+  viewpoints: the two avenues of the Passeggiata del Gianicolo, whose last stretch was built in 1939, meet
+  at Piazzale Garibaldi under Gallori's
+  equestrian Garibaldi of 1895, with the view over the centre to the Alban Hills. The Aurelian Walls took in part of
+  it and Urban VIII's Janiculum walls more in the 17th century, but its western slope is the older part of
+  Monteverde, and the Villa Doria Pamphilj lies on its slopes just outside the Janiculum walls; standing partly
+  outside the bound of the historic centre, the hill is not written within it. The noon cannon was moved here from Castel
+  Sant'Angelo in 1904, stopped in 1939 and resumed on 21 April 1959. San Pietro in Montorio and the Tempietto, the
+  botanical garden and the Villa Doria Pamphili (other files) stand on it. Places of the city's other list stand on it
+  too (monument-to-garibaldi-on-the-janiculum, fontana-dell-acqua-paola); their files say whether they stand within it.

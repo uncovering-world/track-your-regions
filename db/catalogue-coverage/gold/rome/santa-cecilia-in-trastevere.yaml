@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.88756, lon: 12.47589}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}
   maker: {value: Ferdinando Fuga, role: architect}
   access: open
 kinds:

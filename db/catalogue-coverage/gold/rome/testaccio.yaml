@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: testaccio
+ids: {wikidata: Q1751443}
+statements:
+  name: Testaccio
+  alias: [Rione Testaccio]
+  shape: area
+  location: {lat: 41.87611, lon: 12.475}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the historic centre is made of the 22 rioni, all inside the Aurelian and Janiculum walls save Borgo and Prati; Testaccio is the 20th, bounded on the south by the Aurelian Walls (en.wikipedia Testaccio)"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Testaccio
+  - https://it.wikipedia.org/wiki/Testaccio
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  The 20th rione, named for Monte Testaccio, the hill of broken amphorae of the ancient river port. A part of
+  Ripa until it was made a rione of its own in 1921; the town plan of 1873 gave the area to industry, and the rione
+  grew as the workers' quarter of the plants along the Via Ostiense; it became a centre of the butchers' trade. The Tiber bounds it on the west and north
+  and the Aurelian Walls on the south. Its market moved from Piazza Testaccio to Via Galvani in 2012.
