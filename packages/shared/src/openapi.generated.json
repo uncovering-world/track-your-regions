@@ -51546,7 +51546,7 @@
             ]
           },
           "ownSpreadM": {
-            "description": "How far apart its own coordinates lie, where it states two or more and none names the part it applies to.",
+            "description": "How far apart its own coordinates lie at their best rank, none ended, where it states two or more and none names the part it applies to.",
             "type": [
               "number",
               "null"

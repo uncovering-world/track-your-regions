@@ -7737,7 +7737,7 @@ export interface SeriesQuestion {
      */
   nearestPartM: number | null;
   /**
-     * How far apart its own coordinates lie, where it states two or more and none names the part it applies to.
+     * How far apart its own coordinates lie at their best rank, none ended, where it states two or more and none names the part it applies to.
      * @nullable
      */
   ownSpreadM: number | null;

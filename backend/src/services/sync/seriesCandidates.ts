@@ -8,16 +8,13 @@
  * It reads the local Wikidata subset (ADR-0105) for the places with no part,
  * not folded, whose shape no curator pinned, holding no class item, and whose
  * item no whole holds (a shared item is a question of its own, ADR-0218
- * decision 14). Four signals, each calibrated on the development catalogue,
+ * decision 14). Three signals, each calibrated on the development catalogue,
  * the first that holds naming the question:
  *
  * - **far parts:** two or more of the item's parts (P527 out, P361 in) with
  *   coordinates of their own, over 3 km apart. The Catacombs of Rome: 43
  *   parts, 20.1 km apart. Under 3 km it is a site's own buildings: Ostia,
  *   Pompeii, Charles Bridge;
- * - **a second point:** two coordinates of its own over 1 km apart, none
- *   stating the part it applies to (P518), which is how a cast states its own
- *   (ADR-0145): the Temple of Taffeh in Leiden and in Nubia;
  * - **a group class:** a group of buildings, of works, a sculpture series or a
  *   series of works stated directly (P31). Through the class closure those
  *   classes catch every monastery and shopping street; directly, the Airlift
@@ -25,6 +22,17 @@
  * - **part claims:** a catalogue place among its parts over 1 km from its
  *   pin: Angkor, the Theban Necropolis. Catalogue places nearer are a site's
  *   own buildings, however many: Pompeii's five, the Acropolis's eight.
+ *
+ * The item's own coordinates ask nothing (#3165): several far apart are what
+ * the run chooses the place's coordinate among (ADR-0204), and what nothing
+ * decides between is the catalogue check `item-coordinates-disagree`'s
+ * question, a pin to correct. They are other readings of one place, a line's
+ * two ends (ADR-0218 decision 3: the Gleinalm Tunnel's portals), or where it
+ * stood before a move, ended (P582) or outranked: the Temple of Taffeh in
+ * Nubia before Leiden. Nothing in them tells a group of places from those,
+ * and a curator who knows one is a group says so on its card (ADR-0250
+ * decision 1). They are still read for the card to show: at the best rank, as
+ * the run reads them, and none ended.
  *
  * The question row keeps what the check read, which the card shows, since a
  * curator's route reads no workbench table (ADR-0124); it offers as members
@@ -41,12 +49,11 @@ import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql } from '../../db/memb
 import { writeSeriesQuestions, type SeriesQuestion } from '../../db/seriesQuestionWriter.js';
 import { PLACE_KIND_SOURCES } from './passes.js';
 import { statementKeySql } from './statementPairs.js';
+import { BEST, STANDING } from './subset/entities.js';
 import { onEarthSql } from './subset/kit.js';
 
 /** Parts spread over this many metres make a group: Ostia's and Pompeii's spread under it. */
 export const FAR_PARTS_M = 3000;
-/** A second coordinate of the item's own this far off. */
-export const SECOND_POINT_M = 1000;
 /** A catalogue place naming it as its whole this far from its pin is a claim on its own. */
 export const FAR_CLAIM_M = 1000;
 
@@ -108,7 +115,8 @@ export function seriesItemSql(e: string): string {
  * The CTEs of the signals, ending in `series_signals`, one row per place read:
  * every part its item names, with its review evidence; how far apart
  * those with a coordinate lie and how far the nearest is from its pin; how far
- * apart its own coordinates lie, and whether one states its part; the group
+ * apart its own coordinates lie, at its best rank as the run reads them
+ * (`itemPointsOf`) and none ended (P582), and whether one states its part; the group
  * class it states; how many of the catalogue places among its parts lie over
  * 1 km from its pin, and those places, which are what a group of places is
  * offered as its parts, never every part its item names.
@@ -136,7 +144,7 @@ function seriesSignalsCte(ids: string): string {
     SELECT p.id, ${claimPointSql('c')} AS pt, coalesce(c.qualifiers ? 'P518', false) AS for_a_part
       FROM series_places p
       JOIN wikidata_claims c ON c.subject = p.item AND c.property = 'P625' AND c.rank >= 0 AND c.value ? 'latitude'
-       AND ${onEarthSql('c')}),
+       AND ${onEarthSql('c')} AND ${BEST('c')} AND ${STANDING('c')}),
   series_own_spread AS (${spreadSql('series_own_located')}),
   series_own_points AS (
     SELECT l.id, count(*) AS n, bool_or(l.for_a_part) AS for_a_part, sp.spread_m
@@ -197,7 +205,6 @@ export interface SeriesSignals {
 /** The first signal that asks the place, in the table's order, or null where none does. */
 function foundByOf(row: SeriesSignals): SeriesQuestion['foundBy'] | null {
   if (row.parts_spread_m !== null && Number(row.parts_spread_m) > FAR_PARTS_M) return 'far_parts';
-  if (row.own_spread_m !== null && !row.own_for_a_part && Number(row.own_spread_m) > SECOND_POINT_M) return 'second_point';
   if (row.group_class !== null) return 'ensemble_class';
   if (row.far_claims >= 1) return 'part_claims';
   return null;
