@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: planetarium-and-astronomical-museum
+ids: {wikidata: Q3906240}
+statements:
+  name: Planetarium and Astronomical Museum
+  alias: [Planetario di Roma, Planetario e museo astronomico]
+  shape: point
+  location: {lat: 41.83121, lon: 12.4775}
+  placed_in: Italy > Lazio > Rome
+  closure: {from: "2014", until: "2022-04-22"}
+  access: open
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico
+notes: |
+  A municipal planetarium and astronomy museum in the building of the Museo della Civiltà Romana in EUR, opened
+  there on 26 May 2004, more than twenty years after the old planetarium in the Octagonal Hall of the Baths of
+  Diocletian closed. Closed in 2014 for works and reopened on 22 April 2022. It occupies part of a building, so
+  its shape is a point.

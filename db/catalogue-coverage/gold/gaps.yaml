@@ -53,6 +53,15 @@
 - fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
   subject: rome/dying-gaul
   missing: "a copy of an original that no longer exists"
+- fact: "Explora is a children's museum, where children learn through play"
+  subject: rome/explora-the-children-s-museum
+  missing: "a kind of the register for a children's museum; the survey line files it under no kind, and none of the register's museum kinds fits it"
+- fact: "The Museo Nazionale Romano was established by a law of 7 March 1889 and opened the following year"
+  subject: rome/museo-nazionale-romano
+  missing: "an institution's founding, apart from the construction of the building it is in"
+- fact: "The Ara Pacis was made in 13-9 BC"
+  subject: rome/ara-pacis
+  missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
 - fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
   subject: rome/narcissus-caravaggio
   missing: "a maker held as an attribution, apart from a maker known for certain"

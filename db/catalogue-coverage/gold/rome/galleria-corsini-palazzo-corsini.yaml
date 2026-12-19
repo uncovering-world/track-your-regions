@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galleria-corsini-palazzo-corsini
+ids: {wikidata: [Q2517648, Q3757768]}
+statements:
+  name: Galleria Corsini
+  alias: [Palazzo Corsini, Galleria Nazionale d'Arte Antica in Palazzo Corsini]
+  shape: area
+  location: {lat: 41.893329, lon: 12.466586}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "on Via della Lungara north of Porta Settimiana, the last gate of the Aurelian Walls on the right bank, so outside them, but inside the Janiculum Walls, which close the historic centre on the right bank (it.wikipedia Centro storico di Roma); in the rione Trastevere"}
+  construction: {from: "1730", until: "1740"}
+  maker: {value: Ferdinando Fuga, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Corsini,_Rome
+  - https://it.wikipedia.org/wiki/Palazzo_Corsini_alla_Lungara
+  - https://it.wikipedia.org/wiki/Mura_aureliane
+notes: |
+  The Corsini family's late Baroque palace on Via della Lungara beside the Villa Farnesina, built in 1730-1740
+  to Ferdinando Fuga's designs over the Riarios' 15th-century villa. Sold to the state with its contents in
+  1883; the collection, gathered by Cardinal Neri Maria Corsini and Clement XII's family, is shown where it was
+  formed, on the first floor, as a seat of the Galleria Nazionale d'Arte Antica. The palace is also a seat of
+  the Accademia dei Lincei. Wikidata keeps the gallery as an item of its own (the second id).

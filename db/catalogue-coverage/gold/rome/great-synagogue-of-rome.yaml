@@ -8,16 +8,17 @@ statements:
   shape: area
   location: {lat: 41.89195, lon: 12.47799}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  part_of: {value: jewish-museum-of-rome, role: feature, source: https://en.wikipedia.org/wiki/Jewish_Museum_of_Rome}
   construction: {from: "1901", until: "1904"}
   maker:
     - {value: Vincenzo Costa, role: architect}
     - {value: Osvaldo Armanni, role: architect}
+  access: open
 kinds:
   places-of-worship: {type: synagogue}
 sources:
   - https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome
 notes: |
-  On Lungotevere de' Cenci, overlooking the former ghetto; built in 1901-1904. The Jewish Museum of Rome is
-  inside the building. How a visitor gets in (with the museum's ticket, on a guided visit) was not confirmed on
-  a page read, so access is left out.
+  On Lungotevere de' Cenci, overlooking the former ghetto; built in 1901-1904. A visitor sees it on the guided
+  tour the Jewish Museum's ticket includes, the museum being in its basement; so it is a feature of the
+  museum, as the Sistine Chapel is of the Vatican Museums, and stands within the historic centre through it.

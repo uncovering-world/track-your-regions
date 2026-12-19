@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: keats-shelley-house
+ids: {wikidata: Q1133966}
+statements:
+  name: Keats–Shelley House
+  alias: [Keats–Shelley Memorial House, Keats-Shelley House]
+  shape: point
+  location: {lat: 41.90576, lon: 12.48261}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  famous-peoples-places: {}
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Keats%E2%80%93Shelley_Memorial_House
+notes: |
+  The second-floor apartment beside the foot of the Spanish Steps where John Keats died on 23 February 1821,
+  nursed by Joseph Severn. Bought in 1906 and dedicated in April 1909 by the Keats–Shelley Memorial
+  Association, it is a museum of Keats, Shelley and the Romantics in Rome. The museum is a flat in a building,
+  so its shape is a point.

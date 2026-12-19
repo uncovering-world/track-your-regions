@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macro
+ids: {wikidata: Q2669644}
+statements:
+  name: MACRO
+  alias: [Museo d'Arte Contemporanea di Roma, Museum of Contemporary Art of Rome]
+  shape: area
+  location: {lat: 41.913264, lon: 12.503081}
+  placed_in: Italy > Lazio > Rome
+  access: open
+  address: Via Nizza
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Rome
+  - https://it.wikipedia.org/wiki/Museo_di_arte_contemporanea_(Roma)
+notes: |
+  The city's museum of contemporary art in the former Peroni brewery on Via Nizza, in the Salario quarter
+  outside the Aurelian Walls; six rooms opened in September 1999 and the museum officially on 11 October 2002.
+  The English page also names a second site in the former slaughterhouse at Testaccio; it has no survey line,
+  and whether it is still the museum's was not confirmed, so it is not written. The survey line's point is
+  the Via Nizza building, which this file describes.

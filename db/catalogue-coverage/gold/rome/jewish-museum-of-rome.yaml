@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-museum-of-rome
+ids: {wikidata: Q6756984}
+statements:
+  name: Jewish Museum of Rome
+  alias: [Museo Ebraico di Roma]
+  shape: point
+  location: {lat: 41.89202, lon: 12.47833}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Jewish_Museum_of_Rome
+  - https://it.wikipedia.org/wiki/Museo_ebraico_(Roma)
+notes: |
+  Founded in 1960 in a room behind the Great Synagogue's Torah ark and opened in the synagogue's basement, beside
+  the Spanish Synagogue, on 22 November 2005. A visit includes a guided tour of the Great Synagogue and the
+  Spanish Synagogue. Its entrance and ticket are the visitor's way into the Great Synagogue, which is a feature
+  of the museum.

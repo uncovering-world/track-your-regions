@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-massimo-alle-terme
+ids: {wikidata: Q3890451}
+statements:
+  name: Palazzo Massimo alle Terme
+  alias: [National Roman Museum of Palazzo Massimo]
+  shape: area
+  location: {lat: 41.901311, lon: 12.498361}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: museo-nazionale-romano, role: member, source: https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1883", until: "1887"}
+  maker: {value: Camillo Pistrucci, role: architect}
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Massimo_alle_Terme
+  - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
+  - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+notes: |
+  The main of the Museo Nazionale Romano's four sites, near Termini. Built in 1883-1887 by Camillo Pistrucci as
+  the Jesuits' college (the Italian page has 1883-1886); bought by the state in 1981 and opened as the museum's
+  seat of ancient art in 1995, completed in 1998.

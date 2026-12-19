@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nazionale-romano
+ids: {wikidata: Q1135392}
+statements:
+  name: Museo Nazionale Romano
+  alias: [National Roman Museum]
+  shape: none
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://en.wikipedia.org/wiki/Museo_Nazionale_Romano
+  - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+unmodelled:
+  - fact: "The Museo Nazionale Romano was established by a law of 7 March 1889 and opened the following year"
+    missing: "an institution's founding, apart from the construction of the building it is in"
+notes: |
+  One state museum on four sites, each in its own building with its own door: the Museum of the Baths of
+  Diocletian, its first seat in the baths' ruin; Palazzo Massimo alle Terme, the main one, with the ancient
+  art; Palazzo Altemps, with the Renaissance collections of antiquities; and the Crypta Balbi, with early medieval Rome. The 2016 decree that
+  gave it special autonomy confirmed the four. Its sites lie apart across the centre and a traveller visits
+  them one by one, so the museum is a group with no ground of its own (shape none) and its sites are its
+  members; a visit to one is "1 of 4". Each site states its own within, since the group has none.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vittoriano-victor-emmanuel-ii-monument
+ids: {wikidata: Q506234}
+statements:
+  name: Vittoriano
+  alias: [Victor Emmanuel II Monument, Altare della Patria, Monumento Nazionale a Vittorio Emanuele II]
+  shape: area
+  location: {lat: 41.8947, lon: 12.4831}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1885", until: "1935"}
+  maker: {value: Giuseppe Sacconi, role: architect}
+  access: open
+kinds:
+  monuments-and-memorials: {type: monument}
+  architecture: {}
+  history-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument
+  - https://it.wikipedia.org/wiki/Vittoriano
+notes: |
+  The national monument to Victor Emmanuel II, the first king of united Italy, between Piazza Venezia and the
+  Capitoline Hill; designed by Giuseppe Sacconi and built in 1885-1935. It holds the Altare della Patria with
+  the tomb of the Unknown Soldier and, in its base, the Central Museum of the Risorgimento; a lift added in
+  2007 goes up to the roof terrace.

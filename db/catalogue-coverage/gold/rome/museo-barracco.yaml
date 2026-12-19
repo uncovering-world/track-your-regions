@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-barracco
+ids: {wikidata: Q2729588}
+statements:
+  name: Museo Barracco
+  alias: [Museo di Scultura Antica Giovanni Barracco, Giovanni Barracco Museum of Ancient Sculpture]
+  shape: area
+  location: {lat: 41.896772, lon: 12.472597}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Museo_di_Scultura_Antica_Giovanni_Barracco
+  - https://it.wikipedia.org/wiki/Museo_Barracco
+notes: |
+  Giovanni Barracco's collection of ancient sculpture, given to the city in 1902 and housed since 1948 in the
+  Renaissance Palazzetto Le Roy, expanded underground over the excavated remains of a Roman house; a free
+  museum of Rome's civic system.

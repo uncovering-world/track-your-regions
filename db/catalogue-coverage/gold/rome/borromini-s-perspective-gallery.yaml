@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: borromini-s-perspective-gallery
+statements:
+  name: Borromini's perspective gallery
+  alias: [Galleria prospettica, Prospettiva del Borromini, Colonnata]
+  shape: point
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: palazzo-spada, role: feature, source: https://it.wikipedia.org/wiki/Galleria_Spada}
+  construction: {from: "1652", until: "1653"}
+  maker: {value: Francesco Borromini, role: architect}
+  access: open
+kinds:
+  architecture: {}
+sources:
+  - https://it.wikipedia.org/wiki/Galleria_Spada
+  - https://it.wikipedia.org/wiki/Palazzo_Spada
+  - https://en.wikipedia.org/wiki/Palazzo_Spada
+notes: |
+  A colonnade of shrinking columns and a rising floor that looks some 35-37 m long and is under 9 m, with a
+  60 cm statue at its end that looks life-size. Borromini built it in 1652-1653 with the Augustinian
+  mathematician Giovanni Maria da Bitonto, replacing a painted perspective by Giovanni Battista Magni; the
+  statue's cast was set there in 1861. The survey lists it as a work; it is built into the palace and cannot be
+  lent or moved, and it is seen from the palace's courtyard, reached through the palace's main entrance, so the
+  gold writes a place, a feature of Palazzo Spada, filed as architecture. The survey line holds no item and
+  none is written. No page read gives its point.

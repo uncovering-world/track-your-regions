@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: penitent-magdalene-caravaggio
+ids: {wikidata: Q2732274}
+statements:
+  name: Penitent Magdalene
+  alias: [Repentant Magdalene, Maddalena penitente]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)
+  - https://it.wikipedia.org/wiki/Maddalena_penitente_(Caravaggio)
+notes: |
+  Painted about 1594-1595. The Italian page records it in Cardinal Pietro Aldobrandini's inventory of 1627 and
+  then says it came to the Pamphilj from the Vittrice family; with the route disputed, the holding has no start.

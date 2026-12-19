@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baths-of-diocletian
+ids: {wikidata: Q836108}
+statements:
+  name: Baths of Diocletian
+  alias: [Terme di Diocleziano, Thermae Diocletiani]
+  shape: area
+  location: {lat: 41.902778, lon: 12.498333}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "0298", until: "0306"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Baths_of_Diocletian
+  - https://it.wikipedia.org/wiki/Terme_di_Diocleziano
+  - https://it.wikipedia.org/wiki/Museo_Nazionale_Romano
+notes: |
+  The largest of the imperial baths, on the Viminal near today's Piazza della Repubblica and Termini; begun by
+  Maximian in the autumn of 298 and opened in 306, after the two emperors' abdication. Its ruins hold the
+  basilica of Santa Maria degli Angeli e dei Martiri, San Bernardo alle Terme and the first seat of the Museo
+  Nazionale Romano, through whose door the baths' halls and the charterhouse cloister are visited. This file
+  is the whole ruin, the survey line's item. The museum's seat has a file of its own, a member of the Museo
+  Nazionale Romano within the ruin, and so has the basilica, within the ruin by its own door: a tick on the
+  free basilica visits the baths and is no visit to the museum.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-the-roman-ships-nemi
+ids: {wikidata: Q24248172}
+statements:
+  name: Museum of the Roman Ships
+  alias: [Museo delle Navi Romane]
+  shape: area
+  location: {lat: 41.722139, lon: 12.701936}
+  placed_in: {value: Italy > Lazio > Rome > Nemi, source: judgement, note: "the town of Nemi, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  maker: {value: Vittorio Ballio Morpurgo, role: architect}
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://it.wikipedia.org/wiki/Museo_delle_navi_romane_di_Nemi
+notes: |
+  On the shore of Lake Nemi, a double concrete hangar Vittorio Ballio Morpurgo designed to the size of the two
+  great ships, Caligula's by the stamps on their lead pipes, raised when the lake was lowered under the plan
+  announced in 1927. Fire destroyed both ships on the night of 31 May to 1 June 1944; the museum shows what was
+  saved, with 1:5 models of the ships. It belongs to the state's museums of Lazio. Nemi's survey line has no gold file, so no within is written.

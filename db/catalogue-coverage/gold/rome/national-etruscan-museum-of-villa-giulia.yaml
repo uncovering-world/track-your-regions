@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-etruscan-museum-of-villa-giulia
+ids: {wikidata: Q15055388}
+statements:
+  name: National Etruscan Museum of Villa Giulia
+  alias: [Museo Nazionale Etrusco di Villa Giulia, Villa Giulia]
+  shape: area
+  location: {lat: 41.918636, lon: 12.476265}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "1551", until: "1553"}
+  maker:
+    - {value: Giacomo Barozzi da Vignola, role: architect}
+    - {value: Bartolomeo Ammannati, role: architect}
+    - {value: Giorgio Vasari, role: architect}
+  access: open
+kinds:
+  archaeology: {type: museum}
+sources:
+  - https://en.wikipedia.org/wiki/National_Etruscan_Museum_of_Villa_Giulia
+  - https://en.wikipedia.org/wiki/Villa_Giulia
+  - https://it.wikipedia.org/wiki/Museo_nazionale_etrusco_di_Villa_Giulia
+  - https://it.wikipedia.org/wiki/Villa_Borghese
+notes: |
+  The national museum of the Etruscan and Faliscan civilisations, in Pope Julius III's suburban villa of
+  1551-1553, designed by Vignola with Ammannati's nymphaeum under Vasari's supervision. The villa adjoins the
+  Villa Borghese park but stands outside its perimeter (Italian page of Villa Borghese), and outside the
+  Aurelian Walls, so no within is written.
