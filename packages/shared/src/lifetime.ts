@@ -270,13 +270,14 @@ export function statedAfter(a: PlaceDate, b: PlaceDate): boolean {
 }
 
 /**
- * What a period of a place says was so (ADR-0217 decision 2), in the order a
- * card reads them: the place itself stood, it was used for something, it was
- * closed, an event was held there, or it stood at a site it has since left
- * (`sited`, a past position, #2893): the Arch of Neutrality stood in the
- * centre of Ashgabat from 1998 until 2010 and was set up again 7 km south.
+ * What a period of a place says was so (ADR-0217 decision 2): the place
+ * itself stood, it was used for something, it was closed, an event was held
+ * there, it stood at a site it has since left (`sited`, a past position,
+ * #2893): the Arch of Neutrality stood in the centre of Ashgabat from 1998
+ * until 2010 and was set up again 7 km south; or the institution it is was
+ * founded (`founded`, #3105).
  */
-export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held', 'sited'] as const;
+export const PERIOD_SAYS = ['stood', 'used', 'closed', 'held', 'sited', 'founded'] as const;
 export type PeriodSays = (typeof PERIOD_SAYS)[number];
 
 /** The one thing a place is gone by: it has periods that say it stood, and none is open. */
@@ -292,12 +293,22 @@ export const PLACE_STOOD: PeriodSays = 'stood';
 export const PLACE_SITED: PeriodSays = 'sited';
 
 /**
- * What a run reports of a place: the periods in which it stood, and the end of
- * a use. A closure is a curator's: OpenStreetMap's `opening_hours` proposes
+ * The founding of the institution a place is (#3105): one open period from
+ * the day the museum was founded, wherever it stood then. The Gemäldegalerie
+ * was founded in 1830 in the Altes Museum and has stood at the Kulturforum
+ * since 1998. A founding is no standing: the place's standing periods say
+ * when it was there, and the founding bounds them from below, since a museum
+ * was nowhere before it was founded.
+ */
+export const PLACE_FOUNDED: PeriodSays = 'founded';
+
+/**
+ * What a run reports of a place: the periods in which it stood, the end of a
+ * use, and the founding of the institution it is. A closure is a curator's: OpenStreetMap's `opening_hours` proposes
  * it, and only a curator's yes writes it (#2649). An occurrence has no source
  * yet (ADR-0217 decision 9).
  */
-export const REPORTED_SAYS: readonly PeriodSays[] = ['stood', 'used'];
+export const REPORTED_SAYS: readonly PeriodSays[] = ['stood', 'used', 'founded'];
 
 /** What may lie ahead of today: a closure announced until 2027, next year's Holy Week. */
 const MAY_LIE_AHEAD: readonly PeriodSays[] = ['closed', 'held'];
@@ -411,10 +422,14 @@ function periodFault(period: PlacePeriod, says: PeriodSays, today: CalendarDay):
  *   decision 2).
  * - Past positions are a set, in whatever order they are given
  *   (`positionsFault`).
+ * - A founding is one period, open, from a known date (`PLACE_FOUNDED`).
  */
 export function periodsFault(says: PeriodSays, periods: readonly PlacePeriod[], today: CalendarDay): string | null {
   // Past positions are a set whose verdict no order decides; the order they are held in is `positionOrder`'s.
   if (says === PLACE_SITED) return positionsFault(periods, [], today);
+  if (says === PLACE_FOUNDED && (periods.length > 1 || periods.some((period) => !period.from || period.ended))) {
+    return 'a founding is one open period from a known date';
+  }
   for (const [index, period] of periods.entries()) {
     const fault = periodFault(period, says, today)
       ?? followerFault(says, period, periods[index + 1]);
