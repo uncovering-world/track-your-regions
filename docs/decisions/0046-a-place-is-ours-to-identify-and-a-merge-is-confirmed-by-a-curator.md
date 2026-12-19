@@ -18,6 +18,8 @@ Decision 6 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geo
 Decision 4 narrowed by [ADR-0272](0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md): the World Heritage list answers *two places* to two of its components a near pair joins, where nothing ties them further.
 Every other decision stands
 
+**Built by:** #3162
+
 ---
 
 ## Context
