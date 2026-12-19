@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-maggiore
+ids: {wikidata: Q186282}
+statements:
+  name: Santa Maria Maggiore
+  alias: [Basilica of Saint Mary Major, Papal Basilica of Saint Mary the Great]
+  shape: area
+  location: {lat: 41.8975, lon: 12.49861}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the basilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "0434-08-05"}
+  maker: {value: Ferdinando Fuga, role: architect}
+  access: open
+  website: https://www.basilicasantamariamaggiore.va/
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_Maggiore
+  - https://en.wikipedia.org/wiki/Properties_of_the_Holy_See
+  - https://www.basilicasantamariamaggiore.va/
+unmodelled:
+  - fact: "Santa Maria Maggiore stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+    missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+notes: |
+  Built under Celestine I and consecrated by Sixtus III on 5 August 434. Ferdinando Fuga built the present
+  façade and loggia for Benedict XIV in 1743 and modified the interior; the architect of the 5th-century
+  church is not known. Italian territory with extraterritorial status.
+  Pope Francis was buried here in 2025, between the Sforza and Pauline chapels.

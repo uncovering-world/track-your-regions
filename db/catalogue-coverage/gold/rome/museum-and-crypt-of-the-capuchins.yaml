@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Museo e Cripta dei Cappuccini
+  shape: point
+  location: {lat: 41.90464, lon: 12.48867}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  address: Via Vittorio Veneto 27, 00187 Roma
+  website: https://www.museoecriptacappuccini.it/
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://museoecriptacappuccini.it/
+  - https://www.museoecriptacappuccini.it/la-cripta/
+notes: |
+  Written because the Capuchin Crypt is entered only on its route. The museum, in the Capuchin convent on Via
+  Veneto, shows the order's sacred art and history (among it a St Francis in Meditation attributed to
+  Caravaggio) and the crypt; it is open every day, with tickets sold by the museum. No Wikidata item for the museum was
+  found, so it has no ids; its point is the crypt's. Its kind is a judgement: an ecclesiastical museum of
+  sacred art, filed with the art museums.

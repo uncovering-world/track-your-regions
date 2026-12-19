@@ -23,3 +23,15 @@
 - fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
   subject: rome/trajan-s-column
   missing: a maker held as an attribution, apart from a maker known for certain
+- fact: "St John Lateran stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+  subject: rome/basilica-of-st-john-lateran
+  missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+- fact: "Michelangelo's Moses is the centrepiece of the tomb of Pope Julius II in San Pietro in Vincoli, a monument with other figures of its own"
+  subject: rome/moses-michelangelo
+  missing: "a work that is part of another work; part_of is a place's field, and a work's parts and wholes cannot be stated"
+- fact: "Santa Maria Maggiore stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+  subject: rome/santa-maria-maggiore
+  missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+- fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+  subject: rome/st-paul-outside-the-walls
+  missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"

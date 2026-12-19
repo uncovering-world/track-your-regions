@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mithraeum-of-san-clemente
+ids: {wikidata: Q3859478}
+statements:
+  name: Mithraeum of San Clemente
+  alias: [Mitreo di San Clemente]
+  shape: point
+  location: {lat: 41.88944, lon: 12.4975}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: basilica-of-san-clemente, role: feature, source: https://www.basilicasanclemente.com/}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
+  - https://en.wikipedia.org/wiki/San_Clemente,_Rome
+  - https://www.basilicasanclemente.com/
+notes: |
+  In the second quarter of the 3rd century the courtyard of an imperial-era house was turned into a mithraeum,
+  with a low vault painted with stars and an altar carved with the tauroctony; its floor was filled in when the
+  first basilica was built over it in the 4th century. It is reached only by going down through the basilica,
+  on the excavations' ticket, so it is a feature of the basilica.

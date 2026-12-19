@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: the-calling-of-st-matthew-caravaggio
+ids: {wikidata: Q969377}
+statements:
+  name: The Calling of Saint Matthew
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: san-luigi-dei-francesi, from: "1600", source: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew
+  - https://en.wikipedia.org/wiki/Contarelli_Chapel
+notes: |
+  Commissioned in July 1599 with the Martyrdom for the Contarelli Chapel and completed in 1599-1600 (final
+  payment July 1600); it has hung there since, on the chapel's left wall.

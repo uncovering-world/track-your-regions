@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-in-cosmedin
+ids: {wikidata: Q609293}
+statements:
+  name: Santa Maria in Cosmedin
+  alias: [Basilica di Santa Maria in Cosmedin]
+  shape: area
+  location: {lat: 41.88812, lon: 12.48157}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_in_Cosmedin
+notes: |
+  A 6th-century diaconia, rebuilt around 780 by Hadrian I and renovated in the early 12th century, begun under
+  Gelasius II and finished under Callixtus II, who reconsecrated it in May 1123; the campanile is 12th-century. The Baroque façade of 1718
+  was removed in 1894-1899. With so many campaigns no one construction period is written. The Mouth of
+  Truth stands in its portico.
