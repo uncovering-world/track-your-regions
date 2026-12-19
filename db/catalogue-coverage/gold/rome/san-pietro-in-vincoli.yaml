@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.89387, lon: 12.49307}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli, note: "\"situato nel rione Monti, sul colle Oppio\""}
   access: open
 kinds:
   places-of-worship: {type: church}

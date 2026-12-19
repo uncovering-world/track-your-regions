@@ -8,6 +8,7 @@ statements:
   location: {lat: 41.89417, lon: 12.48667}
   placed_in: Italy > Lazio > Rome
   part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Foro_di_Augusto, note: "the page files it under Roma R. I Monti, and OpenStreetMap's rione Monti holds its point"}
   access: open
 kinds:
   archaeology: {type: site}

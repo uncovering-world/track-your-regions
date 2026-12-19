@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aventine-hill
+ids: {wikidata: Q194103}
+statements:
+  name: Aventine Hill
+  alias: [Aventino, Aventine]
+  shape: area
+  location: {lat: 41.88333, lon: 12.48333}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "it belongs to the rione Ripa (en.wikipedia Aventine Hill), one of the 22 rioni inside the Aurelian Walls that make up the historic centre (it.wikipedia Centro storico di Roma)"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Aventine_Hill
+  - https://it.wikipedia.org/wiki/Aventino
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  The southernmost of the seven hills, above the Tiber and the Circus Maximus, belonging to the rione Ripa; the
+  lesser height to the south-east, the Piccolo Aventino, was made the rione San Saba in 1921. The survey files it
+  as a neighbourhood: the quiet residential hill of Santa Sabina, the Orange Garden and Piranesi's Piazza dei
+  Cavalieri di Malta, laid out in 1765. Santa Sabina (another file) stands on it.

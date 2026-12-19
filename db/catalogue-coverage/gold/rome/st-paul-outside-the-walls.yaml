@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.85861, lon: 12.47722}
   placed_in: Italy > Lazio > Rome
+  within: {value: ostiense, source: judgement, note: "on Via Ostiense, in the Ostiense quarter"}
   part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property's name, Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura, names the basilica"}
   maker:
     - {value: Pasquale Belli, role: architect}

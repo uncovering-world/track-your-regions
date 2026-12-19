@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 41.83121, lon: 12.4775}
   placed_in: Italy > Lazio > Rome
+  within: {value: eur, source: https://it.wikipedia.org/wiki/Planetario_e_museo_astronomico, note: "\"presso il medesimo edificio del Museo della civiltà romana, nel quartiere Europa di Roma\""}
   closure: {from: "2014", until: "2022-04-22"}
   access: open
 kinds:

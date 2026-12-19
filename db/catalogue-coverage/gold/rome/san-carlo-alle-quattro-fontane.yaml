@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.90181, lon: 12.49074}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Carlo_alle_Quattro_Fontane, note: "\"un luogo di culto cattolico di Roma, nel rione Monti\""}
   construction: {from: "1638", until: "1641"}
   maker: {value: Francesco Borromini, role: architect}
   access: open

@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.89561, lon: 12.48619}
   placed_in: Italy > Lazio > Rome
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}
   part_of: {value: imperial-fora, role: component, source: https://www.mercatiditraiano.it/en}
   construction: {from: "0100~", until: "0110~"}
   access: open

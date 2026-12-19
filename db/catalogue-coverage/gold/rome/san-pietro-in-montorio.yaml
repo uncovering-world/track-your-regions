@@ -7,7 +7,9 @@ statements:
   shape: area
   location: {lat: 41.8886, lon: 12.4667}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within:
+    - {value: trastevere, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_in_Montorio, note: "\"situato sul Gianicolo, nel rione di Trastevere\""}
+    - {value: janiculum-hill, source: https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_in_Montorio, note: "\"situato sul Gianicolo\""}
   access: open
 kinds:
   places-of-worship: {type: church}

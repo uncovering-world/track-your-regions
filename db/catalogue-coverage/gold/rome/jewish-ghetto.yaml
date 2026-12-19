@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-ghetto
+ids: {wikidata: Q527647}
+statements:
+  name: Jewish Ghetto
+  alias: [Roman Ghetto, Ghetto di Roma]
+  shape: area
+  location: {lat: 41.8925, lon: 12.4775}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "in the rione Sant'Angelo (en.wikipedia Roman Ghetto), inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  use: {value: Jewish ghetto, from: "1555", until: "1870", source: https://en.wikipedia.org/wiki/Roman_Ghetto}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Ghetto
+  - https://it.wikipedia.org/wiki/Ghetto_di_Roma
+notes: |
+  The walled quarter of the rione Sant'Angelo by the Tiber and the Theatre of Marcellus where Paul IV's bull Cum
+  nimis absurdum of 14 July 1555 confined the Jews of Rome; save brief interruptions it lasted until the capture
+  of Rome in 1870. Its walls were torn down in 1888 and the ghetto almost wholly demolished; the Great Synagogue
+  was built on the site in 1904. The neighbourhood a traveller walks today is the former ghetto, around Via del
+  Portico d'Ottavia. The Great Synagogue and the Jewish Museum (other files) stand in it.

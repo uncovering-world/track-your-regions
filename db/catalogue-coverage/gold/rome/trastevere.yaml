@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trastevere
+ids: {wikidata: Q914255}
+statements:
+  name: Trastevere
+  alias: [Rione Trastevere]
+  shape: area
+  location: {lat: 41.88722, lon: 12.46556}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the historic centre is made of the 22 rioni, all inside the Aurelian and Janiculum walls save Borgo and Prati; Trastevere is the 13th"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Trastevere
+  - https://it.wikipedia.org/wiki/Trastevere
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  The 13th rione of Rome, on the right bank of the Tiber between the river and the Janiculum; the river bounds
+  it on the east and the Janiculum walls on the west and south. Aurelian took part of it inside his wall; Benedict
+  XIV gave the rione its present limits in 1744. Places of other files stand in it (Santa Maria in Trastevere and
+  Santa Cecilia, the Villa Farnesina and Palazzo Corsini, by the English page, and San Pietro in Montorio with the Tempietto and San Francesco a Ripa by their own pages).

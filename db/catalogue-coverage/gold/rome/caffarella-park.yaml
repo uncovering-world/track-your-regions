@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caffarella-park
+ids: {wikidata: Q3649575}
+statements:
+  name: Caffarella Park
+  alias: [Parco della Caffarella, Valle della Caffarella]
+  shape: area
+  location: {lat: 41.8642, lon: 12.5158}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Park_of_the_Caffarella
+  - https://it.wikipedia.org/wiki/Valle_della_Caffarella
+notes: |
+  The Caffarella valley between the Via Latina and the Via Appia Antica, from the railway near the Aurelian
+  Walls eastwards, about 132 ha of public green; named for the Caffarelli, who farmed the area in the 16th
+  century. It keeps the tomb of Annia Regilla, the Nymphaeum of Egeria, Sant'Urbano and medieval towers, and a
+  working farm. The English page makes it part of the Appia Antica Regional Park, the Italian page partly; the
+  regional park has no gold file, so no relation is written.

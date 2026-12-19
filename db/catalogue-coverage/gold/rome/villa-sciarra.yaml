@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-sciarra
+ids: {wikidata: Q14479150}
+statements:
+  name: Villa Sciarra
+  shape: area
+  location: {lat: 41.8835, lon: 12.4649}
+  placed_in: Italy > Lazio > Rome
+  within: {value: trastevere, source: https://en.wikipedia.org/wiki/Trastevere, note: "the rione's page lists Villa Sciarra, in Via Calandrelli, among its sights; the park stands against the Janiculum walls, on the land within them (it and en Villa Sciarra)"}
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://it.wikipedia.org/wiki/Villa_Sciarra_(Roma)
+  - https://en.wikipedia.org/wiki/Villa_Sciarra_(Rome)
+  - https://en.wikipedia.org/wiki/Trastevere
+notes: |
+  A public park of 7.5 ha on the slope of the Janiculum between Trastevere and Monteverde Vecchio, against the
+  Janiculum walls, entered from Piazzale Wurts and Largo Filippo Minutilli. Cardinal Antonio Barberini's estate in the
+  17th century, the Colonna di Sciarra's from 1811; its last owners, George Washington Wurts and Henrietta Tower, bought it in
+  1902 and laid out the garden with 18th-century statues and fountains brought from an 18th-century Lombard villa near Milan, and the widow
+  gave it to Mussolini on condition it become a public park (1930 by the Italian page, 1932 by the English, so no
+  date is written). The Casino Barberini houses the Istituto italiano di studi germanici. The English page puts it
+  between Trastevere, the Gianicolo and Monteverde, so it is not written within the Janiculum.

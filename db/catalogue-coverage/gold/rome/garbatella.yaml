@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garbatella
+ids: {wikidata: Q2249573}
+statements:
+  name: Garbatella
+  shape: area
+  location: {lat: 41.86055, lon: 12.48815}
+  placed_in: Italy > Lazio > Rome
+  within: {value: ostiense, source: https://it.wikipedia.org/wiki/Garbatella, note: "the zona urbanistica 11C, inside the quartiere Q. X Ostiense"}
+  construction: {from: "1920-02-18"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Garbatella
+  - https://it.wikipedia.org/wiki/Garbatella
+notes: |
+  A garden suburb on the hills above St Paul Outside the Walls, founded on 18 February 1920, when King Victor
+  Emmanuel III laid the first stone in Piazza Benedetto Brin; its first architecture followed the English
+  garden-city model, workers' housing with large green spaces. The construction is written from that day, with no end:
+  no page read dates its completion.

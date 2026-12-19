@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.83260, lon: 12.47151}
   placed_in: Italy > Lazio > Rome
+  within: {value: eur, source: judgement, note: "in the EUR quarter, in the Palazzo delle Scienze and its neighbours"}
   access: open
 kinds:
   history-museums: {}

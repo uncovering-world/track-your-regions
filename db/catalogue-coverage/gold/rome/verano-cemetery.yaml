@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: verano-cemetery
+ids: {wikidata: Q27426}
+statements:
+  name: Campo Verano
+  alias: [Cimitero del Verano, Verano, Cimitero monumentale del Verano]
+  shape: area
+  location: {lat: 41.90152, lon: 12.5203}
+  placed_in: Italy > Lazio > Rome
+  maker:
+    - {value: Giuseppe Valadier, role: designer}
+    - {value: Virginio Vespignani, role: architect}
+  use: {value: cemetery, from: "1835", source: https://en.wikipedia.org/wiki/Campo_Verano, note: "consecrated in 1835"}
+  access: open
+kinds:
+  cemeteries: {}
+sources:
+  - https://en.wikipedia.org/wiki/Campo_Verano
+  - https://it.wikipedia.org/wiki/Cimitero_del_Verano
+notes: |
+  Rome's monumental municipal cemetery, 83 ha in the quartiere Tiburtino beside San Lorenzo fuori le Mura, outside
+  the walls. Planned under Napoleon's Edict of Saint-Cloud, with Giuseppe Valadier's design (Camporese and Stern
+  had chosen the site, and Camporese drew a project of his own, by the Italian page); works began in 1811, stopped in
+  1814 and resumed under Gregory XVI. Consecrated in 1835; Pius IX had Virginio Vespignani build the church of
+  Santa Maria della Misericordia (consecrated 1860) and the monumental entrance. It holds a Jewish section of 1895,
+  a Protestant section and a war memorial; a gallery of tombs from Neoclassicism to Art Nouveau. With works from
+  1811 into the late 19th century, no construction period is written. The basilica of San Lorenzo is a separate
+  place and the San Lorenzo district lies beside it, not around it.

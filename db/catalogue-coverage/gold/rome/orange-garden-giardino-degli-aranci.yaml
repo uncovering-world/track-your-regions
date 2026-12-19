@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: orange-garden-giardino-degli-aranci
+ids: {wikidata: Q3763895}
+statements:
+  name: Orange Garden
+  alias: [Giardino degli Aranci, Parco Savello]
+  shape: area
+  location: {lat: 41.8851, lon: 12.4804}
+  placed_in: Italy > Lazio > Rome
+  within: {value: aventine-hill, source: https://it.wikipedia.org/wiki/Giardino_degli_Aranci}
+  construction: {from: "1932", until: "1932"}
+  maker: {value: Raffaele De Vico, role: architect}
+  access: open
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Orange_Garden,_Rome
+  - https://it.wikipedia.org/wiki/Giardino_degli_Aranci
+notes: |
+  A garden of about 7,800 m2 on the Aventine, in the rione Ripa, beside Santa Sabina, named for its bitter orange
+  trees; laid out in 1932 by the architect Raffaele De Vico on the Dominicans' kitchen garden, within the walls of
+  the Savelli fortress of 1285-1287, to open a new belvedere over the city beside those of the Pincio and the
+  Janiculum. Three entrances, the main one in Piazza Pietro d'Illiria.

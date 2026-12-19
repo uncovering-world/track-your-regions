@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.89139, lon: 12.49528}
   placed_in: Italy > Lazio > Rome
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}
   part_of: {value: parco-archeologico-del-colosseo, role: component, source: judgement, note: "the park runs it, on the Oppian Hill beside the Colosseum; colosseo.it did not answer when read"}
   construction: {from: "0064", until: "0068~"}
 kinds:

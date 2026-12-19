@@ -7,7 +7,7 @@ statements:
   shape: area
   location: {lat: 41.88517, lon: 12.47315}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; the walls took in Trastevere on the right bank"}
+  within: {value: trastevere, source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa, note: "the infobox: district Trastevere, at Piazza di S. Francesco d'Assisi 88"}
   construction: {from: "1603", until: "1701"}
   maker:
     - {value: Onorio Longhi, role: architect}

@@ -8,7 +8,7 @@ statements:
   shape: area
   location: {lat: 41.88627, lon: 12.49266}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: caelian-hill-celio, source: https://it.wikipedia.org/wiki/Celio_(rione_di_Roma)}
   access: open
 kinds:
   places-of-worship: {type: church}

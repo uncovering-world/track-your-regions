@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rose-garden-roseto-comunale
+ids: {wikidata: Q1072271}
+statements:
+  name: Rose Garden
+  alias: [Roseto Comunale, Roseto di Roma, Rome Rose Garden]
+  shape: area
+  location: {lat: 41.8852, lon: 12.48345}
+  placed_in: Italy > Lazio > Rome
+  within: {value: aventine-hill, source: https://en.wikipedia.org/wiki/Rome_Rose_Garden, note: "opposite the Circus Maximus on the Aventine Hill; on its slopes, by the Italian page"}
+  use:
+    - {value: rose garden, from: "195X", source: https://it.wikipedia.org/wiki/Roseto_di_Roma}
+    - {value: Jewish cemetery, from: "1645", until: "1934", source: https://it.wikipedia.org/wiki/Roseto_di_Roma}
+  season:
+    - {value: "open:04/06~", source: https://www.turismoroma.it/it/eventi/apertura-primaverile-del-roseto-comunale-di-roma-0}
+    - {value: "open:10/11~", source: https://www.turismoroma.it/it/eventi/roseto-comunale-apertura-autunnale-2026}
+  season_rule: {value: "Open for the spring flowering, traditionally from 21 April, the birthday of Rome, to mid-June, and for a short autumn flowering opening; the city announces the dates each year", source: https://www.turismoroma.it/it/eventi/apertura-primaverile-del-roseto-comunale-di-roma-0}
+  access: open
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - https://en.wikipedia.org/wiki/Rome_Rose_Garden
+  - https://it.wikipedia.org/wiki/Roseto_di_Roma
+  - https://www.turismoroma.it/it/eventi/apertura-primaverile-del-roseto-comunale-di-roma-0
+  - https://www.turismoroma.it/it/eventi/roseto-comunale-apertura-autunnale-2026
+notes: |
+  The city's rose garden of about 10,000 m2 on the slope of the Aventine facing the Circus Maximus, with some 1,100
+  varieties and the trial beds of the Premio Roma competition. Founded in 1931 near the Colosseum at the urging of Countess Mary Gayley Senni,
+  it was destroyed in the war; in 1950 the city decided to re-create it here, on the site of the Jewish cemetery of
+  1645-1934, the Ortaccio degli Ebrei, and its paths draw a menorah. It opens only in the flowering
+  seasons: in 2026 from 11 April to 14 June and from 25 October to 8 November. The Italian page's "open from May to
+  October" is contradicted by the city's announcements and is not written.

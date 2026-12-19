@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-lorenzo
+ids: {wikidata: Q541703}
+statements:
+  name: San Lorenzo
+  alias: [Quartiere San Lorenzo]
+  shape: area
+  location: {lat: 41.8971, lon: 12.51575}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)
+  - https://it.wikipedia.org/wiki/San_Lorenzo_(Roma)
+notes: |
+  The working-class district between the Aurelian Walls at Porta Tiburtina and the Verano cemetery, on both sides
+  of the first stretch of the Via Tiburtina, outside the walls; named for the basilica of San Lorenzo fuori le
+  Mura. Its first housing, for the freight yard's railwaymen and for workers, was
+  built in 1884-1888; bombed by the Allies on 19 July
+  1943; today the student quarter of the Sapienza. The Italian page puts it in the zona urbanistica 3B, bordering
+  the zona 3Y Verano, so the Verano cemetery and the basilica are not written within it.

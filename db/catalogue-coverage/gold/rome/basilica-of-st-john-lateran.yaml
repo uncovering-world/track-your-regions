@@ -9,7 +9,7 @@ statements:
   location: {lat: 41.88591, lon: 12.50616}
   placed_in: Italy > Lazio > Rome
   part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the archbasilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "\"la cattedrale di Roma, nel Rione Monti\""}
   maker:
     - {value: Francesco Borromini, role: architect}
     - {value: Alessandro Galilei, role: architect}

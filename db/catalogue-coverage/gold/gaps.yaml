@@ -65,3 +65,6 @@
 - fact: "Narcissus was attributed to Caravaggio by Roberto Longhi in 1916, and others give it to Spadarino"
   subject: rome/narcissus-caravaggio
   missing: "a maker held as an attribution, apart from a maker known for certain"
+- fact: "A cannon on the Janiculum fires a blank shot every day at noon, a time signal kept there since 1904, with a break from 1939 to 1959"
+  subject: rome/janiculum-hill
+  missing: "a daily recurrence at a fixed hour; season holds windows of the year only"

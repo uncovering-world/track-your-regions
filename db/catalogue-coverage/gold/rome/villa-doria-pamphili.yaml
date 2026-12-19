@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-doria-pamphili
+ids: {wikidata: Q774654}
+statements:
+  name: Villa Doria Pamphili
+  alias: [Villa Doria Pamphilj, Villa Pamphili]
+  shape: area
+  location: {lat: 41.88777, lon: 12.45056}
+  placed_in: Italy > Lazio > Rome
+  within: {value: janiculum-hill, source: https://en.wikipedia.org/wiki/Villa_Doria_Pamphili, note: "in Monteverde, on the Gianicolo, just outside Porta San Pancrazio"}
+  maker:
+    - {value: Alessandro Algardi, role: designer}
+    - {value: Giovanni Francesco Grimaldi, role: designer}
+  access: open
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_Doria_Pamphili
+  - https://it.wikipedia.org/wiki/Villa_Doria_Pamphilj
+notes: |
+  The largest landscaped public park in Rome, about 180 ha in the quartiere Gianicolense, on the slopes of the
+  Janiculum just outside the Janiculum walls and Porta San Pancrazio, where the Via Aurelia starts; so it is not
+  within the historic centre. Pamfilo Pamphili bought the old villa on 23 October 1630; after Innocent X's
+  election in 1644 the new villa was designed by Alessandro Algardi and Giovanni Francesco Grimaldi, with the
+  Casino del Bel Respiro, built in 1645-1647. A battlefield of the Roman Republic in June 1849. Expropriated from
+  1939; the western part opened to the public in 1965 and the rest on 22 May 1971 (the Italian page; it also
+  gives 1972 in its summary). The Casino is used by the Presidency of the Council of Ministers.

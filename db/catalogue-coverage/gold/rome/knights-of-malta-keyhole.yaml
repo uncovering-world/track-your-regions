@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: knights-of-malta-keyhole
+ids: {wikidata: Q123752976}
+statements:
+  name: Knights of Malta keyhole
+  alias: [Aventine Keyhole, Buco della serratura dei Cavalieri di Malta]
+  shape: point
+  location: {lat: 41.88293, lon: 12.47841}
+  placed_in: Italy > Lazio > Rome
+  within: {value: aventine-hill, source: https://it.wikipedia.org/wiki/Piazza_dei_Cavalieri_di_Malta, note: "the keyhole is in the gate of the Villa del Priorato di Malta, which opens on the Piazza dei Cavalieri di Malta on the top of the Aventine"}
+  access: open
+kinds:
+  viewpoints: {}
+sources:
+  - https://it.wikipedia.org/wiki/Villa_del_Priorato_di_Malta
+  - https://it.wikipedia.org/wiki/Piazza_dei_Cavalieri_di_Malta
+notes: |
+  The keyhole of the entrance gate of the Villa del Priorato di Malta, which houses the Order of Malta's embassy to
+  Italy, on the Piazza dei Cavalieri di Malta, designed by Piranesi in 1765: through it the dome of St Peter's is framed exactly
+  at the end of the garden. A traveller looks through it from the square and does not enter. The villa, which
+  holds extraterritorial rights since 1869, has no file, so no part_of is written; the keyhole has no Wikipedia
+  page, and its maker is not stated on a page read.

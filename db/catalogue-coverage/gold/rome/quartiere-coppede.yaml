@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quartiere-coppede
+ids: {wikidata: Q3927173}
+statements:
+  name: Quartiere Coppedè
+  alias: [Coppedè]
+  shape: area
+  location: {lat: 41.91877, lon: 12.50096}
+  placed_in: Italy > Lazio > Rome
+  maker:
+    - {value: Gino Coppedè, role: architect}
+    - {value: Paolo Emilio André, role: architect}
+  access: open
+kinds:
+  neighbourhoods: {}
+  architecture: {}
+sources:
+  - https://it.wikipedia.org/wiki/Quartiere_Coppedè
+notes: |
+  Not a quartiere in the administrative sense but a group of eighteen palazzi and twenty-seven smaller buildings
+  around Piazza Mincio, in the quartiere Trieste outside the walls, named after the architect who designed it,
+  Gino Coppedè. Coppedè was commissioned in 1915 by the financiers Cerruti and Becchi and
+  first presented the project on 19 October 1916; the Palazzi degli Ambasciatori were
+  finished in 1921, and Paolo Emilio André completed the quarter after Coppedè's death in 1927. Pevsner's
+  dictionary, cited on the Italian page, gives 1912; no construction period is written.

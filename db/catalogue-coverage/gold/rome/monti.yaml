@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monti
+ids: {wikidata: Q1419959}
+statements:
+  name: Monti
+  alias: [Rione Monti]
+  shape: area
+  location: {lat: 41.89496, lon: 12.48923}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: https://it.wikipedia.org/wiki/Centro_storico_di_Roma, note: "the historic centre is made of the 22 rioni, all inside the Aurelian and Janiculum walls save Borgo and Prati; Monti is the 1st"}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/Monti_(rione_of_Rome)
+  - https://it.wikipedia.org/wiki/Centro_storico_di_Roma
+notes: |
+  The first rione of Rome, named for the hills it took in, the Esquiline (now in the rione Esquilino), the Viminal
+  and parts of the Quirinal and the Caelian; the ancient Suburra lay here. Between 1924 and 1936 much of it was
+  demolished for the Via dei Fori Imperiali. Places of other files stand in it: the Colosseum, the Domus Aurea and
+  Trajan's Market by the English page; Santa Maria Maggiore by the Italian page on the historic centre; San Pietro
+  in Vincoli, Santa Prassede, San Clemente, St John Lateran and San Carlo alle Quattro Fontane by their own Italian
+  pages; the Palazzo delle Esposizioni by this rione's page; and the Forum of Augustus and Trajan's Forum by their
+  pages' category and OpenStreetMap's rione. The Colosseum, on its border with the Celio, is written within
+  neither: it stands in the historic centre through the archaeological park it is a component of.
+  The Scala Santa stands in the rione Esquilino, by its page's category and OpenStreetMap, and the gold has no
+  area for that rione.
