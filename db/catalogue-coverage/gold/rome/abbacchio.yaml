@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abbacchio
+ids: {wikidata: Q1115085}
+statements:
+  name: Abbacchio
+  alias: [Abbacchio a scottadito, Abbacchio alla romana, Abbacchio Romano]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Abbacchio, note: "the page: a preparation of lamb typical of the Roman cuisine"}
+  season_rule: {value: "Eaten above all at Easter, and in central Italy at Christmas too; prepared all year round as well, especially for Sunday lunch", source: https://en.wikipedia.org/wiki/Abbacchio}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Abbacchio
+  - https://it.wikipedia.org/wiki/Cucina_romana
+unmodelled:
+  - fact: "Abbacchio is protected by the European Union with the PGI mark, as Abbacchio Romano IGP"
+    missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+notes: |
+  Suckling lamb in the Romanesco sense, the offspring of the sheep still suckling or just weaned; roasted
+  alla romana or grilled as ribs a scottadito. The year of its PGI registration is not stated on a page read.

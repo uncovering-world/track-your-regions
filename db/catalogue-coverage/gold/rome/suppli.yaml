@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suppli
+statements:
+  name: Supplì
+  alias: [Supplì al telefono]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Suppl%C3%AC, note: "the page: typical of Roman cuisine"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Suppl%C3%AC
+  - https://it.wikipedia.org/wiki/Cucina_romana
+unmodelled:
+  - fact: "The name supplì is first attested in the 19th century, a corruption of the French en surprise"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A fried ball of rice with tomato sauce; the Roman supplì al telefono is a cylinder of rice in meat sauce with a
+  heart of mozzarella (Italian page on Roman cuisine). No Wikidata item for the dish was found.

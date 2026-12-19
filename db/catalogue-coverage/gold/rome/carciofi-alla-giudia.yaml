@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carciofi-alla-giudia
+ids: {wikidata: Q5038172}
+statements:
+  name: Carciofi alla giudia
+  alias: [Carciofi alla giudea, Jewish-style artichokes]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, months: "02/04~", source: https://en.wikipedia.org/wiki/Carciofi_alla_romana, note: "made with Romanesco artichokes (Carciofi alla giudia page), which are harvested between February and April (Carciofi alla romana page); the giudia page says it is served in the springtime"}
+  part_of: {value: roman-jewish-cuisine, role: member, source: https://en.wikipedia.org/wiki/Carciofi_alla_giudia, note: "the page: among the best-known dishes of Roman Jewish cuisine"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Carciofi_alla_giudia
+  - https://en.wikipedia.org/wiki/Carciofi_alla_romana
+unmodelled:
+  - fact: "Carciofi alla giudia is a speciality of the Roman Ghetto, served by its Jewish restaurants in the springtime"
+    missing: "a dish tied to the quarter of the city it is a speciality of; placed_in names a region of the region tree, and the Ghetto is a place"
+notes: |
+  A Romanesco artichoke deep-fried whole, twice, so that its leaves open like a flower; the recipe originated in
+  the Jewish community of Rome. In 2018 the Chief Rabbinate of Israel declared it not kosher, a ruling Roman Jews
+  resisted.

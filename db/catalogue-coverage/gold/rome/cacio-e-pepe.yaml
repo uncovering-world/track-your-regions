@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cacio-e-pepe
+ids: {wikidata: Q5016033}
+statements:
+  name: Cacio e pepe
+  alias: [Pasta cacio e pepe, Tonnarelli cacio e pepe]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Cucina_romana, note: "listed among the pastas of Roman cuisine; the English page calls it typical of Lazio"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Cacio_e_pepe
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Tonnarelli or spaghetti with grated pecorino romano and black pepper, bound with starchy cooking water. The
+  English page tells as "a common story" that shepherds of central Italy made it in the 18th or 19th century;
+  no date is written.

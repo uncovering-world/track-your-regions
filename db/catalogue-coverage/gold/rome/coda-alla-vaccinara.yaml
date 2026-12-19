@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coda-alla-vaccinara
+ids: {wikidata: Q1105503}
+statements:
+  name: Coda alla vaccinara
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Coda_alla_vaccinara}
+  part_of: {value: quinto-quarto-offal-dishes, role: member, source: https://en.wikipedia.org/wiki/Coda_alla_vaccinara, note: "the page: the tail is considered offal, nicknamed in Rome the quinto quarto"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Coda_alla_vaccinara
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  Oxtail stewed with a great deal of celery, tomato and red wine, often sweet and sour. Originally the speciality
+  of the vaccinari, the butchers of the rione Regola, whose people were nicknamed magnacode; today often found in
+  the trattorie of Testaccio and Trastevere (English page). The rione Regola has no gold file.

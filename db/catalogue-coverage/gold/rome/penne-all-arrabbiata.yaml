@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: penne-all-arrabbiata
+ids: {wikidata: Q1891043}
+statements:
+  name: Penne all'arrabbiata
+  alias: [Arrabbiata, Sugo all'arrabbiata]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Arrabbiata_sauce, note: "the page: the sauce originates from the city of Rome"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Arrabbiata_sauce
+  - https://it.wikipedia.org/wiki/Cucina_romana
+unmodelled:
+  - fact: "Arrabbiata sauce was invented in Rome in the 1950s and 1960s, when spicy food was in fashion in Roman cuisine"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Pasta in arrabbiata sauce. The item is the sauce, whose usual pasta, penne, the survey
+  line names.

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maritozzo
+ids: {wikidata: Q3849360}
+statements:
+  name: Maritozzo
+  alias: [Maritozzo con la panna]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Maritozzo, note: "the page: typical of Roman, Marche and Abruzzo cuisine; the Roman one is the bun filled with whipped cream"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Maritozzo
+  - https://it.wikipedia.org/wiki/Cucina_romana
+notes: |
+  A soft sweet bun split and filled with whipped cream. The English page tells its name's origin in the custom of
+  men giving one to their betrothed on the first Friday of March, and the Lenten maritozzo of medieval Rome; Belli
+  wrote of it in 1833. Since 2017 Rome has kept a Maritozzo Day on the first Saturday of December. It is also made
+  in the Marche and the Abruzzo, which are not written as placements: the survey line is Rome's.

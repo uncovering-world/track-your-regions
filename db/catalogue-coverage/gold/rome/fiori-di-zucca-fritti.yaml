@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fiori-di-zucca-fritti
+ids: {wikidata: Q106715582}
+statements:
+  name: Fiori di zucca fritti
+  alias: [Fried courgette flowers, Fiori di zucca]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Roman_Ghetto}
+  part_of: {value: roman-jewish-cuisine, role: member, source: https://en.wikipedia.org/wiki/Roman_Ghetto, note: "the page names the filled zucchini blossoms, fiori di zucca, beside carciofi alla giudia among the Roman Jewish specialities of the Ghetto's restaurants"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Ghetto
+  - https://it.wikipedia.org/wiki/Baccal%C3%A0
+  - https://www.irishtimes.com/life-and-style/food-and-drink/recipes/fiori-di-zucca-fritti-alla-romana-deep-fried-stuffed-courgette-flowers-1.1411993
+notes: |
+  Courgette flowers stuffed with mozzarella and anchovy (the Irish Times recipe of 2013), battered and fried;
+  served with the fried salt cod and supplì of the fritto misto alla romana. The item, fiori di zucca, is the
+  flowers, a part of the squash blossom; it is the survey line's. Their season is not stated on a page read.

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thin-roman-pizza-pizza-tonda-romana
+ids: {wikidata: Q62019316}
+statements:
+  name: Pizza tonda romana
+  alias: [Roman pizza, Pizza romana, Pizza bassa, Pizza scrocchiarella]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Roman_pizza, note: "the page: a style of pizza originating in Rome"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_pizza
+notes: |
+  The thin, crisp round pizza most sit-down pizzerias in Rome serve, its dough made with oil; the Romanesco word
+  for its crunch is scrocchiarella. The item, Roman pizza, covers both Roman styles, the tonda and the al taglio;
+  the second has a survey line and an item of its own (pizza-al-taglio), so this file stands for the tonda. Unlike
+  Neapolitan pizza it has no TSG or UNESCO recognition.

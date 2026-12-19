@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pizza-al-taglio
+ids: {wikidata: Q7199983}
+statements:
+  name: Pizza al taglio
+  alias: [Pizza al trancio, Pizza by the slice]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Pizza_al_taglio, note: "the page: this type of pizza was developed in Rome"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pizza_al_taglio
+  - https://en.wikipedia.org/wiki/Roman_pizza
+notes: |
+  Pizza baked in large rectangular trays and sold by weight in slices, a casual takeaway food; developed in Rome
+  and now common throughout Italy.

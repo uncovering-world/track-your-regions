@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spaghetti-alla-carbonara
+ids: {wikidata: Q876624}
+statements:
+  name: Spaghetti alla carbonara
+  alias: [Carbonara, Pasta alla carbonara]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Carbonara, note: "typical of Lazio; its first mentions are of restaurants in Trastevere, and Gillian Riley calls it an urban dish from Rome"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Carbonara
+  - https://it.wikipedia.org/wiki/Cucina_romana
+unmodelled:
+  - fact: "The name spaghetti alla carbonara first appears in print in 1939, of a restaurant in Trastevere; the first recipe was published in Chicago in 1952, and the first in Italy in 1954"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Pasta with guanciale, pecorino romano, eggs and black pepper. Its origin is obscure: the English page sets out
+  a pre-war theory (a descendant of cacio e uova) and a post-war one (a dish of the Allied liberation of Rome in
+  1944); neither is written as a fact. The dish is placed in Rome, where the earliest mentions put it.

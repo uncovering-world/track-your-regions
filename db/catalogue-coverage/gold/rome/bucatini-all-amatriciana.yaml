@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bucatini-all-amatriciana
+ids: {wikidata: Q997633}
+statements:
+  name: Bucatini all'amatriciana
+  alias: [Amatriciana, Matriciana, Spaghetti all'amatriciana]
+  shape: none
+  placed_in:
+    - {value: Italy > Lazio > Rieti > Amatrice, source: https://en.wikipedia.org/wiki/Amatriciana, note: "the comune of Amatrice, in the province of Rieti, where the sauce originates; the path's levels are the annotator's reading of the region tree"}
+    - {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Cucina_romana, note: "brought to Rome from Amatrice and a classic of Roman cuisine, where it is served with bucatini"}
+kinds:
+  regional-food: {}
+sources:
+  - https://en.wikipedia.org/wiki/Amatriciana
+  - https://it.wikipedia.org/wiki/Cucina_romana
+unmodelled:
+  - fact: "Amatriciana is a prodotto agroalimentare tradizionale (PAT) of Lazio, and amatriciana tradizionale is registered as a traditional speciality guaranteed (STG) in the EU and the UK"
+    missing: "a protected designation of a food or wine (DOP, IGP, DOC, DOCG, STG, PAT) and when it was granted; no field holds a designation that is neither a membership of a kind nor a heritage listing"
+  - fact: "The earliest known recipe named amatriciana is Amedeo Pettini's of 1914; the name is attested in 1911 for a dish without tomato"
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A pasta sauce of guanciale, tomato and pecorino from Amatrice, in the mountains of the province of Rieti,
+  which became a classic of Roman cuisine: in Amatrice it is eaten with spaghetti, in Rome mostly with bucatini
+  (English page). The survey line names the Roman form, so the dish is placed both in Amatrice, where it comes
+  from, and in Rome, where a traveller meets it as bucatini. It derives from pasta alla gricia, the same sauce
+  without tomato.
