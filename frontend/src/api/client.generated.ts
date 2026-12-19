@@ -10659,7 +10659,7 @@ export const MergeProposalTakenBackAnswer = {
 } as const;
 
 /**
- * A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it from Wikidata again.
+ * A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list.
  */
 export interface MergeProposalTakenBack {
   /**
@@ -10671,7 +10671,7 @@ export interface MergeProposalTakenBack {
   answer: MergeProposalTakenBackAnswer;
   /** The place a *part of* answer named as the part; null for *two places*. */
   partId: number | null;
-  /** Whether the answer was the pass's, read off Wikidata (ADR-0150), rather than a curator's. */
+  /** Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's. */
   catalogue: boolean;
 }
 

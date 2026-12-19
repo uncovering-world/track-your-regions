@@ -592,8 +592,9 @@ export async function takeBackCatalogueRefusal(
 
 /**
  * A near pair's *part of* or *two places* taken back (#1991), the pass's
- * answer from Wikidata or a curator's: the pair is open on the review queue
- * again, and the pass never answers it from Wikidata again.
+ * answer (Wikidata's *part of*, or the World Heritage list's *two places*,
+ * ADR-0272) or a curator's: the pair is open on the review queue again, and
+ * the pass never answers it again.
  */
 export async function takeBackMergeProposal(experienceId: number, proposalId: number): Promise<MergeProposalTakenBack> {
   return postExperiencesByIdMergeProposalsByProposalIdTakeBack(experienceId, proposalId);

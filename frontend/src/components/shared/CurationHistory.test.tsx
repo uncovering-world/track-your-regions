@@ -222,6 +222,23 @@ describe("a near pair's answer in the history of the place it is recorded on", (
     await waitFor(() => expect(mockedTakeBackPair).toHaveBeenCalledWith(202, 51));
   });
 
+  it("names the World Heritage list as the catalogue's source of a two places, and offers it back (ADR-0272)", async () => {
+    mockedLog.mockResolvedValue([{
+      ...ANSWERED, id: 31, created_at: '2026-12-19T21:00:00Z',
+      details: {
+        proposalId: 961, otherId: 4809, otherName: "Barranc de l'Infern Conj. 3, abrigo III", answer: 'two', catalogue: 'world-heritage-list',
+        basis: { siteId: 4092, siteName: 'Rock Art of the Mediterranean Basin on the Iberian Peninsula', ref: '874-197', otherRef: '874-190' },
+      },
+    }]);
+    mockedTakeBackPair.mockResolvedValue({ proposalId: 961, answer: 'two', partId: null, catalogue: true });
+    openHistory(4804);
+
+    expect(await screen.findByText('The catalogue, from the World Heritage list')).toBeTruthy();
+    expect(screen.getByText(/two components of Rock Art of the Mediterranean Basin on the Iberian Peninsula, 874-197 and 874-190/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Take back this answer' }));
+    await waitFor(() => expect(mockedTakeBackPair).toHaveBeenCalledWith(4804, 961));
+  });
+
   it('offers nothing once the answer was taken back', async () => {
     mockedLog.mockResolvedValue([TAKEN_BACK, ANSWERED]);
     openHistory(202);

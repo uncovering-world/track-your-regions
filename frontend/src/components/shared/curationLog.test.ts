@@ -712,6 +712,49 @@ describe("a near pair's part of, read off Wikidata and taken back (#1991)", () =
   });
 });
 
+/**
+ * Two rock shelters of Barranc de l'Infern, lines 874-197 and 874-190 of the
+ * Rock Art of the Mediterranean Basin, at the list's one point for all of
+ * them: the pass answers the pair two places from the list (#3162, ADR-0272).
+ * The first is listed as "Conj. 3 abrigo IIl", the line its source spells.
+ */
+describe("a near pair the World Heritage list answers two places (ADR-0272)", () => {
+  const details = {
+    proposalId: 961, otherId: 4809, otherName: "Barranc de l'Infern Conj. 3, abrigo III", answer: 'two',
+    catalogue: 'world-heritage-list',
+    basis: { siteId: 4092, siteName: 'Rock Art of the Mediterranean Basin on the Iberian Peninsula', ref: '874-197', otherRef: '874-190' },
+  };
+  const answered = { id: 31, action: 'merge_proposal_answered', details };
+
+  it('names the catalogue and the two lines of the site it rests on, this place\'s first', () => {
+    expect(catalogueActor(answered)).toBe('The catalogue, from the World Heritage list');
+    expect(formatLogDetails(entry('merge_proposal_answered', details))).toBe(
+      "Barranc de l'Infern Conj. 3, abrigo III (#4809): two places\n"
+      + 'The World Heritage list: two components of Rock Art of the Mediterranean Basin on the Iberian Peninsula, 874-197 and 874-190',
+    );
+  });
+
+  it('says nothing it cannot read of a basis, and reads a curator\'s two places as before', () => {
+    expect(formatLogDetails(entry('merge_proposal_answered', { ...details, basis: { siteName: 'Rock Art', ref: '874-197' } })))
+      .toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places");
+    const curator = { ...details, catalogue: undefined, basis: undefined };
+    expect(catalogueActor({ action: 'merge_proposal_answered', details: curator })).toBeNull();
+    expect(formatLogDetails(entry('merge_proposal_answered', curator))).toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places");
+    // The list's word on another act names no actor of the list.
+    expect(catalogueActor({ action: 'merge_proposal_taken_back', details })).toBeNull();
+  });
+
+  it('offers it back, and reads the take-back as the list\'s answer taken back', () => {
+    expect(takeablePair(answered, [answered])).toBe(961);
+    const takenBack = { id: 32, action: 'merge_proposal_taken_back', details: { ...details, basis: undefined } };
+    expect(takeablePair(answered, [takenBack, answered])).toBeNull();
+    expect(formatLogDetails(entry('merge_proposal_taken_back', takenBack.details)))
+      .toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places — taken back from the World Heritage list, asked again");
+    expect(formatLogDetails(entry('merge_proposal_taken_back', { ...takenBack.details, catalogue: 'elsewhere' })))
+      .toBe("Barranc de l'Infern Conj. 3, abrigo III (#4809): two places — taken back, asked again");
+  });
+});
+
 describe('a curator\'s answer to the border ask (#2999)', () => {
   it('says which side, the border reported, or where the point moved', () => {
     expect(formatLogDetails(entry('border_answered', { placeId: 39585, answer: 'stands', regionId: 1, regionName: 'Borski' })))
