@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roman-forum
+ids: {wikidata: Q180212}
+statements:
+  name: Roman Forum
+  alias: [Foro Romano]
+  shape: area
+  location: {lat: 41.8922, lon: 12.4852}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: parco-archeologico-del-colosseo, role: component, source: https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  One fenced area with the Palatine, entered among others by the gate at the Arch of Titus on the Via Sacra.

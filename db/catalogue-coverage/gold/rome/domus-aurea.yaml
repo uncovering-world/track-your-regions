@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: domus-aurea
+ids: {wikidata: Q622438}
+statements:
+  name: Domus Aurea
+  alias: [Golden House of Nero]
+  shape: area
+  location: {lat: 41.89139, lon: 12.49528}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: parco-archeologico-del-colosseo, role: component, source: judgement, note: "the park runs it, on the Oppian Hill beside the Colosseum; colosseo.it did not answer when read"}
+  construction: {from: "0064", until: "0068~"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Domus_Aurea
+notes: |
+  Nero's palace, begun after the fire of 64. About a third of its rooms are open; it reopened in 2014. How it
+  is visited, on booked tours on some days, was not read from the park's own page, so access is left out.

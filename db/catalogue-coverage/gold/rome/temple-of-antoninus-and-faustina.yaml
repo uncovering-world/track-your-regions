@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-antoninus-and-faustina
+ids: {wikidata: Q752555}
+statements:
+  name: Temple of Antoninus and Faustina
+  shape: point
+  location: {lat: 41.89214, lon: 12.48669}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  Later the church of San Lorenzo in Miranda, built into it.

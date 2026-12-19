@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arch-of-constantine
+ids: {wikidata: Q5786}
+statements:
+  name: Arch of Constantine
+  alias: [Arco di Costantino]
+  shape: point
+  location: {lat: 41.88983, lon: 12.49061}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "0315-07-25"}
+  access: open
+kinds:
+  archaeology: {type: site}
+  monuments-and-memorials: {type: arch}
+sources:
+  - https://en.wikipedia.org/wiki/Arch_of_Constantine
+notes: |
+  Between the Colosseum and the Palatine, in the open square. Dedicated on 25 July 315.

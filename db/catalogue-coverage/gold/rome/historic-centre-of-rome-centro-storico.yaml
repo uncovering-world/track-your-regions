@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-centre-of-rome-centro-storico
+ids: {wikidata: Q523026}
+statements:
+  name: Historic centre of Rome
+  alias: [Centro Storico]
+  shape: area
+  location: {lat: 41.899, lon: 12.47}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy}
+  access: open
+kinds:
+  neighbourhoods: {}
+sources:
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+notes: |
+  The survey line files the centre under World Heritage and neighbourhoods. The inscription is the whole's,
+  91, of which the centre is the first component; the centre itself is a neighbourhood a traveller walks.

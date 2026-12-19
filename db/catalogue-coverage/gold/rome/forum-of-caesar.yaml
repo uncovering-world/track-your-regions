@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forum-of-caesar
+ids: {wikidata: Q856968}
+statements:
+  name: Forum of Caesar
+  shape: area
+  location: {lat: 41.89401, lon: 12.48494}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Imperial_fora

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trajan-s-forum
+ids: {wikidata: Q211295}
+statements:
+  name: Trajan's Forum
+  shape: area
+  location: {lat: 41.89542, lon: 12.48587}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: imperial-fora, role: component, source: https://en.wikipedia.org/wiki/Imperial_fora}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Imperial_fora

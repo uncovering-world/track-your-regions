@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: via-sacra
+ids: {wikidata: Q655172}
+statements:
+  name: Via Sacra
+  shape: line
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  The Forum's main street, from the Capitoline to the Arch of Titus.

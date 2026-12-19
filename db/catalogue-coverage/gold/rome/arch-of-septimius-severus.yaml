@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arch-of-septimius-severus
+ids: {wikidata: Q162353}
+statements:
+  name: Arch of Septimius Severus
+  alias: [Arco di Settimio Severo]
+  shape: point
+  location: {lat: 41.89278, lon: 12.48472}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: roman-forum, role: feature, source: https://en.wikipedia.org/wiki/Roman_Forum}
+  construction: {until: "0203"}
+  access: open
+kinds:
+  archaeology: {type: site}
+  monuments-and-memorials: {type: arch}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Forum
+notes: |
+  Dedicated in 203.
