@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: villa-of-the-quintilii
+ids: {wikidata: Q1235515}
+statements:
+  name: Villa of the Quintilii
+  alias: [Villa dei Quintili]
+  shape: area
+  location: {lat: 41.83143, lon: 12.55248}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: parco-archeologico-dell-appia-antica, role: component, source: https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/, note: "a site of the state's archaeological park, with its own entrance, admitted on the park's Regina Viarum ticket"}
+  within: {value: appia-antica-regional-park, source: "https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica", note: "the park holds the Via Appia Antica and its surroundings for 16 km, \"compresa la Villa dei Quintili\""}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Villa_of_the_Quintilii
+  - https://it.wikipedia.org/wiki/Villa_dei_Quintili
+  - https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/
+unmodelled:
+  - fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
+    missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+notes: |
+  A great Roman villa beyond the fifth milestone of the Via Appia Antica, reaching to the seventh kilometre of the
+  Via Appia Nuova: built in Hadrian's time by the brothers Sextus Quintilius Condianus and Sextus Quintilius
+  Valerius Maximus, consuls in 151, as brick stamps show; Commodus had them put to death in 182 and took it for
+  himself, and later emperors enlarged it. A visitor sees the nymphaeum, the tepidarium hall and the baths, and
+  the medieval Casale di Santa Maria Nova, built over a Roman cistern, which the park admits to on the same
+  ticket. No construction period is written, as the pages give only a reign.

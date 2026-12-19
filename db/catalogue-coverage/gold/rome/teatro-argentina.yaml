@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-argentina
+ids: {wikidata: Q588377}
+statements:
+  name: Teatro Argentina
+  shape: area
+  location: {lat: 41.89556, lon: 12.47611}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "1732-01-31", source: https://en.wikipedia.org/wiki/Teatro_Argentina, note: "built in 1731 and inaugurated on 31 January 1732"}
+  maker: {value: Gerolamo Theodoli, role: architect, source: https://en.wikipedia.org/wiki/Teatro_Argentina}
+  use: {value: theatre, from: "1732-01-31", source: https://en.wikipedia.org/wiki/Teatro_Argentina}
+  access: open
+kinds:
+  entertainment-venues: {}
+sources:
+  - https://en.wikipedia.org/wiki/Teatro_Argentina
+  - https://it.wikipedia.org/wiki/Teatro_Argentina
+notes: |
+  One of Rome's oldest theatres, on Largo di Torre Argentina over part of the Theatre of Pompey: commissioned by
+  the Sforza-Cesarini, designed by Gerolamo Theodoli with a horseshoe auditorium, built in 1731 and inaugurated on
+  31 January 1732 with Sarro's Berenice. Rossini's Barber of Seville had its premiere here on 20 February 1816,
+  and Verdi's I due Foscari in 1844. Today the first seat of the Fondazione Teatro di Roma, with drama and music;
+  it holds the Museo Storico del Teatro, with guided visits. Access is written open as a theatre that sells
+  tickets to the public.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catacombs-of-domitilla
+ids: {wikidata: Q287041}
+statements:
+  name: Catacombs of Domitilla
+  alias: [Catacombe di Domitilla]
+  shape: area
+  location: {lat: 41.85891, lon: 12.50553}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of Domitilla"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Catacombs_of_Domitilla
+  - https://it.wikipedia.org/wiki/Catacombe_di_Domitilla
+  - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+notes: |
+  Among the largest catacombs of Rome, on the Via Ardeatina near San Callisto, in the Ardeatino quarter: 17 km of
+  galleries on four levels with about 15,000 burials, dug in the 2nd and 3rd centuries on land of Flavia Domitilla
+  of Vespasian's family. The only Roman catacomb with an underground basilica, of Saints Nereus and Achilleus,
+  built under Pope Damasus, and one of five open to the public; in the care of the Society of the Divine Word
+  since January 2009. OpenStreetMap's relation of the Appia Antica regional park, drawn from Rome's open data,
+  does not hold the catacomb's point, so no within the park is written.

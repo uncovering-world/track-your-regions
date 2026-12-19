@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tomb-of-cecilia-metella
+ids: {wikidata: Q1540920}
+statements:
+  name: Tomb of Caecilia Metella
+  alias: [Mausoleo di Cecilia Metella, Mausoleum of Caecilia Metella, Tomb of Cecilia Metella]
+  shape: area
+  location: {lat: 41.85217, lon: 12.52092}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "-0030?", until: "-0010?", source: https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella, note: "probably built in 30-10 BC by her son"}
+  part_of: {value: parco-archeologico-dell-appia-antica, role: component, source: https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/, note: "a site of the state's archaeological park, with its own entrance, admitted on the park's Regina Viarum ticket"}
+  within: {value: appia-antica-regional-park, source: "https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica", note: "the park holds 16 km of the Via Appia Antica and its surroundings; OpenStreetMap's relation of the park holds the tomb's point"}
+  access: open
+kinds:
+  archaeology: {type: site}
+  tombs-and-mausoleums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tomb_of_Caecilia_Metella
+  - https://it.wikipedia.org/wiki/Mausoleo_di_Cecilia_Metella
+  - https://www.parcoarcheologicoappiaantica.it/in-evidenza/nasce-il-biglietto-regina-viarum/
+notes: |
+  The great drum tomb on a square podium at the third mile of the Via Appia Antica, raised for Caecilia Metella,
+  daughter of the consul Quintus Caecilius Metellus Creticus and wife of Marcus Licinius Crassus, probably in
+  30-10 BC by her son; the drum is 29.5 m across, 100 Roman feet, and its frieze of bucrania gave the area its
+  name, Capo di Bove. At the end of the 13th century the Caetani, Boniface VIII's family, made it the keep of a
+  castle, the Castrum Caetani, with towers, a borgo and the church of San Nicola, whose walls stand; tomb and
+  castle are one archaeological continuum, visited together. Its construction is written as the English page gives
+  it, probable.

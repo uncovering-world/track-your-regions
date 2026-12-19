@@ -101,3 +101,6 @@
 - fact: "The Porta Portese market is held every Sunday morning"
   subject: rome/porta-portese-flea-market
   missing: "a weekly recurrence; season holds windows of the year only"
+- fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
+  subject: rome/villa-of-the-quintilii
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"

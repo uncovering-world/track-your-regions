@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catacombs-of-san-sebastiano
+ids: {wikidata: Q546419}
+statements:
+  name: Catacombs of San Sebastiano
+  alias: [Catacombe di San Sebastiano]
+  shape: area
+  location: {lat: 41.85576, lon: 12.51648}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: catacombs-of-rome, role: member, source: https://en.wikipedia.org/wiki/Catacombs_of_Rome, note: "described among the Catacombs of Rome, in its section Catacombs of San Sebastiano"}
+  within: {value: appia-antica-regional-park, source: judgement, note: "on the Via Appia Antica, within the 16 km of the road and its surroundings the regional park holds"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Catacombs_of_San_Sebastiano
+  - https://it.wikipedia.org/wiki/Catacombe_di_San_Sebastiano
+  - https://en.wikipedia.org/wiki/Catacombs_of_Rome
+  - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+notes: |
+  A catacomb on the Via Appia Antica in the Ardeatino quarter, beneath the basilica of San Sebastiano fuori le
+  mura, one of the very few Christian cemeteries always accessible, and so one of the least preserved: of its four
+  floors the first is almost gone. From the 3rd century it was called in memoria apostolorum, for the relics of
+  Peter and Paul kept there for a time, and a sandy hollow there perhaps gave it the name ad catacumbas, which
+  later spread to the others. The basilica has no gold file, so no relation to it is written.

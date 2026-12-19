@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.8642, lon: 12.5158}
   placed_in: Italy > Lazio > Rome
+  within: {value: appia-antica-regional-park, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "the regional park takes in the Caffarella valley"}
   access: open
 kinds:
   parks-and-gardens: {type: park}

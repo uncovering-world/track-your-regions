@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monte-testaccio
+ids: {wikidata: Q781595}
+statements:
+  name: Monte Testaccio
+  alias: [Monte dei Cocci, Monte Testaceo]
+  shape: area
+  location: {lat: 41.87595, lon: 12.47569}
+  placed_in: Italy > Lazio > Rome
+  within: {value: testaccio, source: https://it.wikipedia.org/wiki/Monte_Testaccio, note: "in the 20th rione, to which it gives its name, between the Aurelian Walls and the left bank of the Tiber"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Monte_Testaccio
+  - https://it.wikipedia.org/wiki/Monte_Testaccio
+notes: |
+  An artificial hill of broken Roman amphorae, almost all olive-oil jars of the Dressel 20 type from Baetica,
+  about 35 m high, 2 ha at its base and nearly a kilometre round, with the remains of an estimated 53 million
+  amphorae; built up in ordered terraces near the Horrea Galbae, from deposits dated about AD 140 to 250, and used
+  until about the 260s. Later a place of festivals, the ottobrate among them. It stands in the rione named after
+  it. How it can be visited is not stated on a page read, so no access is written.
