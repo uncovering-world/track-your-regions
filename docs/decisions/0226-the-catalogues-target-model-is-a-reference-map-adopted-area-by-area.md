@@ -3,7 +3,7 @@
 **Date:** 2026-11-28
 **Status:** Accepted — the maintainer's decision of 2026-11-28 ([#2458, 16:23Z](https://github.com/uncovering-world/track-your-regions/issues/2458#issuecomment-7242212390))
 **Issue:** [#2634](https://github.com/uncovering-world/track-your-regions/issues/2634), queue #2458
-**Built by:** #2634, #2647, #2131, #2654, #2648, #2649, #2650, #2651, #2652, #2653, #587, #3175, #3176, #3181
+**Built by:** #2634, #2647, #2131, #2654, #2648, #2649, #2650, #2651, #2652, #2653, #587, #3175, #3176, #3181, #3183
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) decisions 1 and 2 (its tables are no longer the schema the slices are built to, and its migrations from 263 on and its slice plan give way to the area slices). Every other decision of ADR-0225 stands.
 
 ---

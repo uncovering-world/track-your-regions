@@ -21,11 +21,12 @@ db/catalogue-coverage/gold/
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
     city.yaml               whether the city is complete, and the survey lines it leaves out, each with its reason
     <slug>.yaml             one subject: a place or a work
-  world/                    the wholes no one city holds: a serial site whose parts lie in several cities
+  world/                    what no reference city holds: a serial site whose parts lie in several cities,
+                            or a place outside them a subject points at (the Louvre, where Napoleon took Rome's works)
 ```
 
 The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
-`calibration/`). A gold file names its survey line, and the survey lines are not changed.
+`calibration/`). A gold file names its survey line, and the survey lines are not changed, save to correct a line's Wikidata item with its source.
 
 ### A subject's file
 
@@ -36,7 +37,7 @@ The first line names the schema, so an editor completes and checks the file as i
 # yaml-language-server: $schema=../schema.generated.json
 subject: work                      # place or work
 expectation: bust-of-nefertiti     # the survey line's slug, or null for a subject the survey does not list
-ids: {wikidata: Q154470}           # wikidata, whc, osm (@tyr/shared/identifiers), one or a list
+ids: {wikidata: Q582172}           # wikidata, whc, osm (@tyr/shared/identifiers), one or a list
 statements:
   name: Bust of Nefertiti
   maker: {value: Thutmose, role: artist}
@@ -49,7 +50,7 @@ statements:
 kinds:
   notable-works: {}
 sources:
-  - https://www.wikidata.org/wiki/Q154470
+  - https://www.wikidata.org/wiki/Q582172
   - https://www.smb.museum/en/museums-institutions/neues-museum/home/
 notes: |
   On show in the Neues Museum since it reopened in October 2009.
@@ -70,7 +71,7 @@ notes: |
 - **`sources`** are the pages the file was written from. A statement can name its own `source`.
   `judgement` stands for the annotator's word, and its `note` says why.
 - **`unmodelled`** lists the facts about this subject that the model could not hold, each with what it
-  lacks. The same fact goes into `gaps.yaml`.
+  lacks. The same fact goes into `gaps.yaml`, word for word, and the check refuses a file whose fact is missing there.
 
 ### A statement
 
@@ -154,15 +155,23 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a relation naming no gold file, or a work where a place stands;
 - a cycle of parts;
 - a Wikidata item, World Heritage reference or OpenStreetMap object identifying two subjects;
-- a survey line named twice or missing from its city;
+- a survey line named twice or missing from its city, or a file whose Wikidata item is not its survey
+  line's (the line is corrected, with its source, where the line holds the wrong item);
+- a file that is no `<slug>.yaml`, or a skipped slug that is no survey line;
+- a field of one value stated twice;
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
-- a gap naming no gold file.
+- a gap naming no gold file, and a file's `unmodelled` fact that `gaps.yaml` does not list under it.
 
 ## Annotation guidelines
 
 The gold is written from the world and from independent sources. The catalogue is never opened while it is
 written: a gold copied from the catalogue would agree with it and catch nothing.
+
+An item's id is taken from the survey line or from a lookup, never from memory. What Wikidata states of an
+item, with each statement's qualifiers and references, is read with
+`./scripts/catalogue-coverage.sh lookup statements <Qid>...`: a statement with no reference, or one only
+imported from a Wikipedia, is a lead to check against an independent source, never a source itself.
 
 - **The item is chosen by what the place is.** Take the item the sources mean by the place: the museum
   rather than its building, the work rather than one of its casts, the stelae field rather than the
