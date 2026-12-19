@@ -236,6 +236,12 @@ A line, in full:
 The reading a kind's line was chosen on is in its record in `docs/sources/global/`; the canon
 is what the line is checked against afterwards.
 
+### `gold/`: how each expectation is laid out
+
+The survey lines say what a traveller expects; the gold standard beside them says how each is laid out in
+the catalogue's model, one YAML file per place or work (ADR-0270, #3175). The reader and the load never read
+that folder. Its format, its gate and its annotation guidelines are in `docs/tech/gold-standard.md`.
+
 ## What the reader refuses
 
 `readCoverageFiles` in `backend/src/services/catalogueCoverage/files.ts` reads the directory

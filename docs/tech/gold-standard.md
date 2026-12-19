@@ -1,0 +1,220 @@
+# The gold standard of the reference cities
+
+The reference cities' survey lists (`docs/tech/catalogue-coverage.md`) say what a traveller expects
+in a city. The gold standard says how each of those things is laid out in the catalogue's model:
+- what it is part of, and what it stands within;
+- where a work is held, and over which period;
+- which kinds and types it has;
+- its shape;
+- its periods and seasons.
+
+The catalogue is measured against it (ADR-0270, #3175). This document covers the format, how a file is
+checked, and the annotation guidelines.
+
+## The files
+
+```text
+db/catalogue-coverage/gold/
+  registry.generated.json   the model's field registry with each field's gold class (scripts/gold-registry.mjs)
+  schema.generated.json     the JSON Schema of a gold file, for an editor (npm --prefix backend run gold:check -- --write)
+  gaps.yaml                 what the model could not hold
+  <city>/                   a city, named by its survey region's slug (regions.jsonl)
+    city.yaml               whether the city is complete, and the survey lines it leaves out, each with its reason
+    <slug>.yaml             one subject: a place or a work
+  world/                    the wholes no one city holds: a serial site whose parts lie in several cities
+```
+
+The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
+`calibration/`). A gold file names its survey line, and the survey lines are not changed.
+
+### A subject's file
+
+One file holds one subject of the model, a place or a work, and every statement the gold makes about it.
+The first line names the schema, so an editor completes and checks the file as it is typed:
+
+```yaml
+# yaml-language-server: $schema=../schema.generated.json
+subject: work                      # place or work
+expectation: bust-of-nefertiti     # the survey line's slug, or null for a subject the survey does not list
+ids: {wikidata: Q154470}           # wikidata, whc, osm (@tyr/shared/identifiers), one or a list
+statements:
+  name: Bust of Nefertiti
+  maker: {value: Thutmose, role: artist}
+  held_at:
+    - {value: neues-museum, from: "2009-10"}
+    - {value: altes-museum, from: "2005", until: "2009-10"}
+    - {value: egyptian-museum-charlottenburg, from: "1967", until: "2005"}
+  found_at: amarna
+  iconic: true
+kinds:
+  notable-works: {}
+sources:
+  - https://www.wikidata.org/wiki/Q154470
+  - https://www.smb.museum/en/museums-institutions/neues-museum/home/
+notes: |
+  On show in the Neues Museum since it reopened in October 2009.
+```
+
+- **`statements`** holds the subject's own fields, under the registry's names. A place takes the fields
+  scoped `place`, `any`, `place_or_kind` and `any_or_kind`; a work takes `work`, `any` and `any_or_kind`.
+- **`kinds`** files the subject under kinds of the register (`kinds.jsonl`), live or proposed. Under a
+  place's kind stand the membership's fields:
+  - `type`, taken only from the kind's vocabulary in `@tyr/shared/placeTypes`. A kind with no vocabulary
+    takes no type.
+  - `listed`.
+  - World Heritage's `criterion`, `area_ha`, `buffer_ha`, `buffer_outline` and `danger`, which stand under
+    `world-heritage` alone.
+  - the `place_or_kind` fields where they hold for one kind only.
+
+  A work is filed under its kinds and holds no membership statement.
+- **`sources`** are the pages the file was written from. A statement can name its own `source`.
+  `judgement` stands for the annotator's word, and its `note` says why.
+- **`unmodelled`** lists the facts about this subject that the model could not hold, each with what it
+  lacks. The same fact goes into `gaps.yaml`.
+
+### A statement
+
+A statement is written short, as its bare value, or whole, as an object. A field takes one statement or a
+list of them:
+
+| key | what it is |
+| --- | --- |
+| `value` | the value, of the field's datatype (below) |
+| `rule` | for an acceptable field only: the rule a right value meets, in place of the value |
+| `role` | one of the field's roles; a field whose roles do not include "no role" (`part_of`, `arrival_point`, `classified_as`) has no short form |
+| `from`, `until` | a period, on a timed field only, in the model's EDTF subset, always quoted |
+| `lang` | a text's language |
+| `months` | a window of the year, on a role that takes one (a `seen_here` part, a placement) |
+| `ordinal` | a stop's place in its itinerary's order, on a `member` part |
+| `withdrawn` | `true`: the fact does not hold |
+| `reason` | one of the field's reasons (a `stood`'s ending) |
+| `source`, `note` | as above |
+
+The value a field takes depends on its datatype:
+- **Text, code, number, url, picture, region:** written as is. A picture is a Commons file name. A region
+  is written as its path, for example `Germany > Berlin`.
+- **Place or work:** another gold subject's slug.
+  - `neues-museum` names a subject in the same city.
+  - `berlin/neues-museum` names a subject in another city.
+  - `world/hadrians-wall` names a whole that no one city holds.
+- **Item:** a Wikidata item.
+- **Point:** `{lat, lon}`.
+- **Outline or line:** `{osm: way/…}` or a list of such objects, never a hand-drawn shape.
+- **Field with no value** (`stood`, `occurrence`, `construction`, `iconic`): written `true`, or as an
+  object with its period.
+
+**Dates** follow the model's EDTF subset:
+- `[-]YYYY[-MM[-DD]]`, with no year zero, so 250 BC is `-0250`;
+- a decade `YYYX` or a century `YYXX`;
+- an optional trailing `~`, `?` or `%`;
+- as an end only, `''` (it ended, when is not known) or `'..'` (open).
+
+Always quote a date: YAML reads an unquoted `1855` as a number, and the schema refuses it.
+
+### The side a relation is written on
+
+A relation stands where the model stores it, and only there:
+- `part_of`, with its role, on the part;
+- `held_at` on the work;
+- `within` on the inner place;
+- `replica_of` and `copy_of` on the copy;
+- `replaced_by` on the place replaced;
+- `found_at` on the work.
+
+A whole's list of parts is never written: the comparison derives it. Writing it on both sides would let
+the two drift apart.
+
+### Field classes
+
+Each field of the registry has a class in the gold, which `scripts/gold-registry.mjs` states and the
+comparison reads:
+
+| class | fields | how the catalogue is held to it |
+| --- | --- | --- |
+| strict | names, shape, location, periods (`stood`, `construction`, `occurrence`, `season`, `closure`), uses, access, the relations, kinds and types, World Heritage fields, maker, `iconic` | the gold states it whole. A catalogue value beyond it or other than it is an extraction error |
+| acceptable | alias, description, subtitle, picture, Wikipedia article, website, address, outline, line, length, stops, arrival points, buffer outline, what it depicts, commemorates or is dedicated to, classifications, season rule | several values are equally right. The gold states the ones it accepts or a rule. A catalogue value it says nothing of goes to review |
+| machinery | admission, tier, crowding, editions, readers, guide editions, OSM tags, component reference, list ordinal, kind answer, a source's named countries | a means of the pipeline, never stated. What it leads to, whether a place is shown, is asked of the screen |
+
+The gold is right by assumption, and every difference is adjudicated: if the gold was wrong, it is
+corrected with a source (ADR-0270 decision 3).
+
+## The check
+
+```bash
+npm run gold:check                                  # the gate: registry current, schema current, every file valid
+node scripts/gold-registry.mjs                      # rewrite the registry after the model's registry changes
+npm --prefix backend run gold:check -- --write      # rewrite the editor's schema after the registry or the kinds change
+```
+
+`gold:check` is a `check`-tier gate (`docs/tech/gates.md`). It reads only the repository and needs no
+database. `backend/src/services/goldStandard/validate.ts` reports every problem at once:
+- a file off its schema: an unknown or machinery field, a role the field does not take, a type its kind
+  does not have, a World Heritage field under another kind;
+- a date outside the subset, or a period that ends before it starts;
+- a relation naming no gold file, or a work where a place stands;
+- a cycle of parts;
+- a Wikidata item, World Heritage reference or OpenStreetMap object identifying two subjects;
+- a survey line named twice or missing from its city;
+- in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
+- a relation sourced by Wikidata alone;
+- a gap naming no gold file.
+
+## Annotation guidelines
+
+The gold is written from the world and from independent sources. The catalogue is never opened while it is
+written: a gold copied from the catalogue would agree with it and catch nothing.
+
+- **The item is chosen by what the place is.** Take the item the sources mean by the place: the museum
+  rather than its building, the work rather than one of its casts, the stelae field rather than the
+  village. This is the rule of the calibration lists (`docs/tech/catalogue-coverage.md`). Another item
+  for the same thing goes into `ids` as a second value.
+- **A relation needs a source beyond Wikidata.**
+  - This covers `part_of`, `within`, `held_at`, `replica_of`, `copy_of`, `replaced_by` and `found_at`.
+    The extractors read Wikidata's part-of and location statements, so a gold taken from them repeats
+    their errors.
+  - Name the museum's or the site's own page, UNESCO's list of components, a guide, or `judgement` with
+    the reason.
+  - Wikidata may stand beside these, to identify.
+- **A museum inside a museum is a part with the role `feature`:** the Vatican Pinacoteca in the Vatican
+  Museums. The test is the door. The Vatican Museums have one entrance and one ticket, and the Pinacoteca,
+  the Raphael Rooms and the Sistine Chapel are reached only through them, on one visit. So the Pinacoteca is
+  a feature of the Vatican Museums, with its own file and kinds. How much of a place a traveller saw is a
+  count beside its tick, never a tick of its own. A museum that has its own door and ticket is a place of its
+  own, even when it shares an island or an inscription with others. It is `part_of` that ensemble with the
+  role `component`: the Neues Museum on Museum Island.
+
+  What a traveller should see of a feature (the maintainer, 2026-12-19) is the same whatever its fame:
+  - search finds it, and it has a card of its own;
+  - the lists and the map show it inside its whole ("Sistine Chapel, in the Vatican Museums"), never as a
+    line beside the Colosseum.
+
+  The Sistine Chapel and the Pinacoteca are shown alike. So are St Peter's dome and the Vatican Necropolis,
+  the Colosseum's underground, Topkapı's Harem, the Kremlin's Armoury and cathedrals, and the Alhambra's
+  Nasrid Palaces, even where a feature has a ticket of its own. A city's view checks hold this.
+- **A part of one whole can be a feature of another place**, and it carries both `part_of`s. Cologne's
+  Praetorium is a `component` of the Lower German Limes and a `feature` of the Archaeological Zone of
+  Cologne, whose underground route is the only way to it. The Zone gets a file of its own whatever the
+  catalogue holds of it. The Mithraeum under San Clemente in Rome is a `feature` of the basilica in the same
+  way. The registry still allows a `within` of role `only_inside`, but the gold does not write it: a
+  `feature` says the same, and #3181 drops the role from the model. A plain `within` stays for a place that
+  stands inside a building which is no sight to show it in, such as the London Mithraeum under the
+  Bloomberg building.
+- **A group of places is a whole with no ground of its own, shown by its parts**, which a traveller visits
+  one by one: the Catacombs of Rome along the old roads, Moscow's Seven Sisters. Its shape is `none`, and
+  its parts are `member`s. A whole with ground, an entrance or an inscribed area of its own is no group,
+  however many parts it has. This covers the Vatican Museums' building and Museum Island.
+- **A work is a work while it is a thing a venue holds and could lend or move.** A painting, a statue in a
+  hall, the Pergamon Altar: each is a `work`, `held_at` its venue. A thing that is the room itself is a
+  place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a
+  work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's.
+- **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
+  null`. Its parts name it. Trajan's, Augustus's and Caesar's fora are `part_of` the Imperial Fora with the
+  role `component`. The whole's own kinds are the ones a traveller would file it under.
+- **An imprecise date is written at its precision, never filled in.** "About 1345 BC" is `-1345~`, "the
+  1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
+- **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
+  - A dish has the shape `none` and is `placed_in` its region.
+  - A festival has the shape `none`, a `season` of `held:` and its `occurrence` periods.
+  - A route has the shape `line`, given by OpenStreetMap, and its stops.
+- **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
+  subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
