@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.90218, lon: 12.45724}
   placed_in: Vatican City
+  within: {value: vatican-city, source: judgement, note: "inside the walls and borders of the Vatican City State"}
   construction: {from: "1656", until: "1667"}
   maker: {value: Gian Lorenzo Bernini, role: architect}
   access: open
