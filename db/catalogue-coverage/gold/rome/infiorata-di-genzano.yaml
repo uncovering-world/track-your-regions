@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: infiorata-di-genzano
+ids: {wikidata: Q3798580}
+statements:
+  name: Infiorata di Genzano
+  alias: [Infiorata, Genzano flower festival]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome > Genzano di Roma, source: https://it.wikipedia.org/wiki/Infiorata_di_Genzano, note: "the town of Genzano di Roma, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  held_at: {value: genzano-di-roma, source: https://it.wikipedia.org/wiki/Infiorata_di_Genzano, note: "the carpet of flowers is laid in Via Italo Belardi, from the main square, Piazza IV Novembre, up to Santa Maria della Cima; the street has no gold file"}
+  season: {value: "held:05/06~", source: https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx, note: "held at Corpus Domini, a moveable feast whose Sunday falls between 24 May and 27 June; the 2026 edition was held 12-15 June"}
+  season_rule: {value: "Held at the feast of Corpus Domini: the carpet is laid on the Saturday night and Sunday, and the children break it up on the Monday evening", source: https://it.wikipedia.org/wiki/Infiorata_di_Genzano}
+  occurrence: {from: "2026-06-12", until: "2026-06-15", source: https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx, note: "the municipality's press release for the 248th edition"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://it.wikipedia.org/wiki/Infiorata_di_Genzano
+  - https://service.exibart.com/wp-content/uploads/formidable/7/COMUNICATO_STAMPA_OPEN_CALL_INFIORATA_2026.docx
+unmodelled:
+  - fact: "The first Infiorata of Genzano is dated by some to 1778 and by others to 6 June 1782; it has been laid in Via Italo Belardi since 1875"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A carpet of flower petals of about 1,890 m2, laid in pictures along Via Italo Belardi, the street that climbs from
+  Piazza IV Novembre to the church of Santa Maria della Cima, for Corpus Domini; on the Monday evening the children
+  break it up (the spallamento). The 2026 edition, the 248th, ran from 12 to 15 June on the theme of the
+  Republic's 80 years (the municipality's press release). The town is the other list's subject genzano-di-roma.

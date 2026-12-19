@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: walk-or-cycle-along-the-banks-of-the-tiber
+statements:
+  name: Tiber cycle path
+  alias: [Pista ciclabile del Tevere, Lungotevere]
+  shape: line
+  placed_in: Italy > Lazio > Rome
+  length_km: 35
+  access: open
+kinds:
+  hiking-trails-and-walks: {}
+  cycling-routes: {}
+sources:
+  - https://siviaggia.it/idee-di-viaggio/pista-ciclabile-tevere-percorso-ed-informazioni/156780/
+  - https://en.wikipedia.org/wiki/Lungotevere
+notes: |
+  The path along the Tiber's banks (banchine) below the embankment walls, from Labaro in the far north of the city to
+  Tor di Valle in the south-west, about 35 km, passing Ponte Milvio, Castel Sant'Angelo, the Tiber Island and the
+  Gazometro (SiViaggia, 2024). It is under water when the river floods. The embankments and their boulevards, the
+  Lungotevere, were built after a law of 6 July 1875 to tame the floods. Other pages give other lengths for other
+  definitions of the route; the length is the one page's "about 35 km". The places it passes are not stops of an
+  itinerary, so no member is written, and its line is not drawn.

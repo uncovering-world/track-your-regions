@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: summer-opera-at-the-baths-of-caracalla
+statements:
+  name: Caracalla Festival
+  alias: [Summer opera at the Baths of Caracalla, Teatro dell'Opera di Roma summer season]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Baths_of_Caracalla}
+  held_at:
+    - {value: circus-maximus, from: "2026-06-29", until: "2026-07-31", source: https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html, note: "moved for the 2026 season to allow restoration work at the Baths of Caracalla"}
+    - {value: baths-of-caracalla, from: "2001", until: "2025", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "resumed in 2001 on a temporary movable stage outside the main structure; the 2025 season was held there and in the Basilica of Maxentius (https://turismoroma.it/en/node/132700)"}
+    - {value: baths-of-caracalla, from: "1937", until: "1993", source: https://en.wikipedia.org/wiki/Baths_of_Caracalla, note: "the caldarium was the summer home of the Rome Opera from 1937 to 1993"}
+  season: {value: "held:06/08~", source: https://turismoroma.it/en/node/132700, note: "the 2025 season ran from 3 June to 7 August, the 2026 one from 29 June to 31 July"}
+  occurrence: {from: "2026-06-29", until: "2026-07-31", source: https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Baths_of_Caracalla
+  - https://turismoroma.it/en/node/132700
+  - https://www.wantedinrome.com/news/rome-summer-opera-festival-moves-to-circus-maximus-in-2026.html
+notes: |
+  The summer season of the Teatro dell'Opera di Roma. Its stage stood in the caldarium of the baths from 1937 to
+  1993; since 2001 it has stood on a movable stage beside the ruins. For 2026 the season moved to the Circus Maximus
+  while the baths are restored; no page read says when it returns. The baths are the other list's subject
+  baths-of-caracalla. The Basilica of Maxentius, a second venue in 2025, has no gold file.

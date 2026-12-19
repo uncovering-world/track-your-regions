@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: food-tour-or-market-visit-in-testaccio
+statements:
+  name: Food tour of Testaccio
+  alias: [Market visit in Testaccio]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio}
+  held_at:
+    - {value: testaccio-market, source: https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio, note: "the neighbourhood's food market, the market a visit is of"}
+    - {value: testaccio, source: https://it.wikipedia.org/wiki/Testaccio, note: "the rione of the market, of the former slaughterhouse and of the trattorie"}
+kinds:
+  food-experiences: {}
+sources:
+  - https://www.turismoroma.it/it/luoghi/mercato-rionale-testaccio
+  - https://it.wikipedia.org/wiki/Testaccio
+notes: |
+  The survey line is the experience of eating one's way through Testaccio, its market first. Written as an
+  activity held at the market and in the rione, as a performance is. The market moved from Piazza Testaccio to Via
+  Galvani, by the MACRO, in 2012 (Italian page); the slaughterhouse that fed the quarter's offal cooking became a
+  wholesale meat market in 1994 and moved away. No page read describes the food tours themselves, so nothing more is
+  written of them.

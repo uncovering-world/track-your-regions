@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festa-de-noantri
+ids: {wikidata: Q3743877}
+statements:
+  name: Festa de' Noantri
+  alias: [Festa de Noantri]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Festa_de_Noantri}
+  held_at: {value: trastevere, source: https://it.wikipedia.org/wiki/Festa_de_Noantri, note: "held in the rione Trastevere; the procession carries the statue from Sant'Agata to San Crisogono and, the next Sunday, by boat on the Tiber"}
+  season: {value: "held:07-16/07-30", source: https://it.wikipedia.org/wiki/Festa_de_Noantri, note: "from 16 to 30 July, the feast of Our Lady of Mount Carmel"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://it.wikipedia.org/wiki/Festa_de_Noantri
+unmodelled:
+  - fact: "The religious feast of the Madonna del Carmine in Trastevere is traced to 1535, and the popular Festa de' Noantri to the 1920s"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Trastevere's festival in honour of Our Lady of Mount Carmel, from 16 to 30 July: the statue kept in Sant'Agata
+  is carried in procession to San Crisogono and, the following Sunday, up the Tiber by boat; the streets fill with
+  stalls, music and open-air taverns. Neither church has a gold file.

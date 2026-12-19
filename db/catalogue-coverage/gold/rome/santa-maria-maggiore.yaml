@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 41.8975, lon: 12.49861}
   placed_in: Italy > Lazio > Rome
-  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the basilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
+  part_of:
+    - {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the basilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
+    - {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 7, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
   within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}
   construction: {until: "0434-08-05"}
   maker: {value: Ferdinando Fuga, role: architect}

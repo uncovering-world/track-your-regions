@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: passeggiata-and-shopping-on-via-del-corso-and-via-dei-condotti
+statements:
+  name: Passeggiata on Via del Corso and Via dei Condotti
+  alias: [Passeggiata, Shopping on Via Condotti]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Via_del_Corso}
+  held_at:
+    - {value: via-del-corso, source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "the page: today a popular place for the passeggiata, the evening stroll, and an important shopping street"}
+    - {value: via-dei-condotti, source: https://en.wikipedia.org/wiki/Via_dei_Condotti, note: "the page: a centre of fashion shopping in Rome, home of the great fashion houses' flagship boutiques"}
+  access: open
+  season_rule: {value: "The passeggiata is kept in the evening", source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "the page: the passeggiata, the evening stroll"}
+kinds:
+  local-customs: {}
+sources:
+  - https://en.wikipedia.org/wiki/Via_del_Corso
+  - https://en.wikipedia.org/wiki/Via_dei_Condotti
+notes: |
+  The evening stroll and the shopping on Rome's main street and on the fashion street that leads from it to the
+  Spanish Steps. Written as a custom held on the two streets, which have files of their own (expectation null).

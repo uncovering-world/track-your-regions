@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pilgrimage-of-the-seven-churches
+ids: {wikidata: Q2166566}
+statements:
+  name: Pilgrimage of the Seven Churches
+  alias: [Giro delle Sette Chiese, Seven Pilgrim Churches of Rome, Seven Church Walk]
+  shape: line
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
+  maker: {value: Philip Neri, role: creator}
+  season_rule: {value: "Traditionally walked on the Wednesday of Holy Week", source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome
+unmodelled:
+  - fact: "Philip Neri began the walk to the seven churches around 1553"
+    missing: "the date a route or itinerary was first laid out; construction is a building's period"
+notes: |
+  The walk Philip Neri drew up around 1553, in this order: St Peter's, St Paul Outside the Walls, San Sebastiano,
+  St John Lateran, Santa Croce in Gerusalemme, San Lorenzo Outside the Walls and Santa Maria Maggiore, with a meal in
+  the gardens of the Villa Mattei on the way. An itinerary, whose stops are its members, each with its place in the
+  order: the stops state it from their side (part_of of role member, with ordinal 1 to 7), as
+  basilica-of-san-sebastiano-fuori-le-mura does with 3. For the Jubilee of 2000 the Sanctuary of Our Lady of Divine
+  Love replaced San Sebastiano among the pilgrim churches, but many pilgrims keep the traditional seven, and San
+  Sebastiano was a pilgrim church again for the Jubilee of 2025; the file is Neri's walk. Its line is not drawn.

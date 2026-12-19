@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: christmas-and-the-befana-market-at-piazza-navona
+statements:
+  name: Festa di Piazza Navona
+  alias: [Mercatino di Natale di Piazza Navona, Christmas market of Piazza Navona, Befana market]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://www.turismoroma.it/it/node/180308}
+  held_at: {value: piazza-navona, source: https://www.turismoroma.it/it/node/180308}
+  season: {value: "held:12/01-06~", source: https://www.turismoroma.it/it/node/180308, note: "from early December to the Epiphany, 6 January; the en.wikipedia Befana page: between Christmas and the Epiphany"}
+  occurrence: {from: "2026-12-05", until: "2027-01-06", source: https://www.turismoroma.it/it/node/180308}
+  access: open
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://www.turismoroma.it/it/node/180308
+  - https://en.wikipedia.org/wiki/Befana
+notes: |
+  The Christmas market in Piazza Navona, with stalls of nativity scenes, decorations, toys, coal candy and
+  Befana dolls; it closes on 6 January with the feast of the Befana. The 2026-27 edition, with 63 stalls, runs
+  from 5 December 2026 to 6 January 2027 (Turismo Roma). No page read dates the market's beginning in the square.

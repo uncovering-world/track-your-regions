@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori
+statements:
+  name: Walk through the centro storico
+  alias: [Trevi to Campo de' Fiori walk]
+  shape: line
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "all four stops stand inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Trevi_Fountain
+  - https://en.wikipedia.org/wiki/Piazza_Navona
+notes: |
+  The classic walk across the centre from the Trevi Fountain to the Pantheon, Piazza Navona and Campo de' Fiori. No
+  page read describes it as a route, so it is written from its survey line, a judgement: an itinerary whose stops
+  are its members in that order, which the stops state from their side (trevi-fountain 1, pantheon 2, piazza-navona
+  3, campo-de-fiori 4). Its line is not drawn.

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1032122}
+statements:
+  name: Via dei Condotti
+  alias: [Via Condotti]
+  shape: line
+  location: {lat: 41.9051, lon: 12.4805}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre; it runs from Via del Corso to Piazza di Spagna"}
+  access: open
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - https://en.wikipedia.org/wiki/Via_dei_Condotti
+notes: |
+  The pedestrian street of the great fashion houses, from Via del Corso to the foot of the Spanish Steps, named for
+  the conduits that carried water to the Baths of Agrippa. The Antico Caffè Greco stands at no. 86 and has its own
+  file. Written as a venue of the passeggiata. Its line from OpenStreetMap is left to a later pass.

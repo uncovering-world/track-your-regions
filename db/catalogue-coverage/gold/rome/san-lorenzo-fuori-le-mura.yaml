@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.90253, lon: 12.52055}
   placed_in: Italy > Lazio > Rome
+  part_of: {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 6, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
   access: open
 kinds:
   places-of-worship: {type: church}

@@ -8,6 +8,7 @@ statements:
   shape: point
   location: {lat: 41.90093, lon: 12.48331}
   placed_in: Italy > Lazio > Rome
+  part_of: {value: walk-through-the-centro-storico-trevi-pantheon-piazza-navona-campo-de-fiori, role: member, ordinal: 1, source: judgement, note: "the order the survey line names the walk's stops in"}
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "1732", until: "1762-05-22"}
   maker:

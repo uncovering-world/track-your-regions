@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: espresso-at-the-historic-coffee-bars
+statements:
+  name: Espresso at Rome's historic coffee bars
+  alias: [Caffè, Gran caffè, Granita di caffè]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio}
+  held_at: {value: sant-eustachio-il-caffe, source: https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio, note: "the page: Romans hold its espresso one of the best in the capital"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://fr.wikipedia.org/wiki/Caff%C3%A8_Sant%27Eustachio
+notes: |
+  The survey line is an experience, an espresso standing at the bar of one of Rome's historic coffee bars, and is
+  written like a performance, held at the bars that have files. Sant'Eustachio Il Caffè, founded in 1938 and
+  roasting over a wood fire, is known for its gran caffè and granita di caffè. Tazza d'Oro, which the survey also
+  names, has no gold file, and the Antico Caffè Greco has been closed since October 2025, so neither is written.
+  No Wikidata item stands for the custom.
