@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: football-match-at-the-stadio-olimpico-as-roma-or-ss-lazio
+statements:
+  name: Football at the Stadio Olimpico
+  alias: [AS Roma, SS Lazio, Derby della Capitale]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
+  held_at: {value: stadio-olimpico, from: "1953-05", source: https://en.wikipedia.org/wiki/Stadio_Olimpico, note: "home of SS Lazio and AS Roma since it opened on 17 May 1953; their first club matches there followed in the next weeks"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - https://en.wikipedia.org/wiki/Stadio_Olimpico
+notes: |
+  A Serie A match of AS Roma or SS Lazio, the city's two clubs, which share the Olimpico in the Foro Italico. The
+  stadium opened on 17 May 1953 with Italy against Hungary; Lazio played Juventus there the following Sunday and
+  Roma SPAL the matchday after. The match season is not stated on a page read, so no season is written. The
+  stadium is the other list's subject stadio-olimpico.

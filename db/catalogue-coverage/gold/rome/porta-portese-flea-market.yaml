@@ -9,6 +9,7 @@ statements:
   location: {value: {lat: 41.8789674, lon: 12.4671817}, source: https://www.openstreetmap.org/way/243714018, note: "OpenStreetMap's marketplace Porta Portese, open on Sundays 06:30-14:00 by its tags"}
   placed_in: Italy > Lazio > Rome
   use: {value: Sunday flea market, from: "1945~", source: https://www.turismoroma.it/it/luoghi/mercato-di-porta-portese}
+  season_rule: {value: "Every Sunday morning, 06:30-14:00 by OpenStreetMap's tags", source: https://www.turismoroma.it/it/luoghi/mercato-di-porta-portese}
   access: open
 kinds:
   markets: {}
@@ -16,9 +17,6 @@ sources:
   - https://www.turismoroma.it/it/luoghi/mercato-di-porta-portese
   - https://turismoroma.it/en/places/porta-portese-market
   - https://en.wikipedia.org/wiki/Porta_Portese
-unmodelled:
-  - fact: "The Porta Portese market is held every Sunday morning"
-    missing: "a weekly recurrence; season holds windows of the year only"
 notes: |
   Rome's great Sunday flea market, born around 1945 out of the black market that had been held around Campo de'
   Fiori; it spreads over the streets between Piazza Ippolito Nievo, Via Ettore Rolli and Via Portuense, outside the

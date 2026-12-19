@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puppet-shows-on-the-janiculum-and-in-villa-borghese
+statements:
+  name: Teatrino dei Burattini del Gianicolo
+  alias: [Teatrino di Pulcinella al Gianicolo, Janiculum puppet theatre]
+  shape: point
+  location: {value: {lat: 41.891333, lon: 12.460776}, source: https://turismoroma.it/it/node/3283, note: "Turismo Roma's point, 41° 53' 28.7988\" N, 12° 27' 38.7936\" E, at Piazzale Giuseppe Garibaldi"}
+  placed_in: Italy > Lazio > Rome
+  within: {value: janiculum-hill, source: https://turismoroma.it/it/node/3283, note: "an open-air puppet show by the Janiculum's panoramic terrace, at Piazzale Giuseppe Garibaldi"}
+  use: {value: puppet theatre, from: "1959", source: https://turismoroma.it/it/node/3283}
+kinds:
+  shows-and-performances: {}
+sources:
+  - https://turismoroma.it/it/node/3283
+notes: |
+  The open-air puppet booth of Pulcinella by the terrace of the Janiculum, active since 1959 (Turismo Roma). The
+  survey line joins two puppet theatres; this one is written for the line, and the San Carlino in Villa Borghese has
+  a file of its own (san-carlino-teatro-dei-burattini). A booth with its own spot is a venue a traveller goes to,
+  so it is a place with a point; its show days and whether a show is free are not stated on the page read, so no access is written.

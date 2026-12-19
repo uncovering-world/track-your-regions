@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Sagra delle fragole di Nemi
+  alias: [Nemi strawberry festival]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome > Nemi, source: https://it.wikipedia.org/wiki/Nemi, note: "the town of Nemi, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  held_at: {value: nemi, source: https://it.wikipedia.org/wiki/Nemi, note: "the page: Nemi's strawberry festival, held there every year"}
+  season: {value: "held:06-01/06-07~", source: https://it.wikipedia.org/wiki/Nemi, note: "the first Sunday of June"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://it.wikipedia.org/wiki/Nemi
+unmodelled:
+  - fact: "The municipal archives of Nemi first record the strawberry festival in 1922"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The festival of Nemi's strawberries, held every year on the first Sunday of June, with a procession in costume.
+  The survey names it with the strawberries (nemi-wild-strawberries); it is written apart because a festival is
+  held on its days and a food is not. The town is the other list's subject nemi. No edition's dates were read,
+  so no occurrence is written.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: may-day-concert-at-san-giovanni-concerto-del-primo-maggio
+ids: {wikidata: Q3686090}
+statements:
+  name: Concerto del Primo Maggio
+  alias: [May Day concert, Concertone]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+  held_at:
+    - {value: piazza-di-porta-san-giovanni, from: "2025", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio, note: "back in the square in 2025; the 2026 edition was held there too (https://www.turismoroma.it/it/eventi/concerto-del-primo-maggio-2026)"}
+    - {value: circus-maximus, from: "2024-05-01", until: "2024-05-01", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+    - {value: piazza-di-porta-san-giovanni, from: "2022-05-01", until: "2022-05-01", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+    - {value: auditorium-parco-della-musica, from: "2021-05-01", until: "2021-05-01", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+    - {value: piazza-di-porta-san-giovanni, from: "2001", until: "2019", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio, note: "the page: held every year since 1990 in the square in front of the basilica, save the years it names; 2000 was at Tor Vergata, which has no gold file"}
+    - {value: piazza-di-porta-san-giovanni, from: "1990", until: "1999", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+  season: {value: "held:05-01/05-01", source: https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio}
+  access: open
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio
+  - https://www.turismoroma.it/it/eventi/concerto-del-primo-maggio-2026
+unmodelled:
+  - fact: "The Concerto del Primo Maggio has been organised every year since 1990 by the trade unions CGIL, CISL and UIL"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A free open-air concert on Labour Day, 1 May, promoted by the three union confederations, held in the square in
+  front of the Lateran basilica, Piazza di Porta San Giovanni. Its venue has changed in some years: Tor Vergata in 2000,
+  the Teatro delle Vittorie and other places in 2020, the Auditorium Parco della Musica in 2021, the Circus Maximus
+  in 2024; the square was its venue again in 2022, 2025 and 2026. The square is written for every other year
+  from 1990, as the page gives it; Tor Vergata and the Teatro delle Vittorie have no gold file, and the page names
+  no venue for 2023, so those years are not written.

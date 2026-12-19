@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gladiator-school-on-the-appian-way
+statements:
+  name: Scuola Gladiatori Roma
+  alias: [Gladiator school, Gruppo Storico Romano]
+  shape: point
+  location: {value: {lat: 41.869787, lon: 12.502101}, source: https://turismoroma.it/it/luoghi/gruppo-storico-romano, note: "Turismo Roma's point for the Gruppo Storico Romano, Via Appia Antica 18"}
+  placed_in: Italy > Lazio > Rome
+  address: Via Appia Antica 18, Rome
+kinds: {}
+sources:
+  - https://turismoroma.it/it/luoghi/gruppo-storico-romano
+  - https://www.slate.com/blogs/atlas_obscura/2013/12/20/duel_like_an_ancient_roman_at_this_gladiator_school_in_italy.html
+unmodelled:
+  - fact: "The Gruppo Storico Romano runs a gladiator school on the Via Appia Antica, a two-hour class of sword training with a tour of its museum"
+    missing: "a kind of the register for a class in historical re-enactment; the survey line files it under no kind, and none of the register's activity kinds fits it"
+notes: |
+  The school of the Gruppo Storico Romano, a re-enactment association founded on 21 April 1994 (Turismo Roma),
+  at its seat at Via Appia Antica 18. Its two-hour class includes a tour of the
+  museum and sword-fight training (Slate, 2013). That the school is at the association's seat is read from the two
+  pages together, a judgement. The Appia Antica is a line, so no within is written; the regional park it stands in
+  has no gold file. Access is not written: no page read states how the class is booked.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycling-or-walking-the-appian-way
+statements:
+  name: Via Appia Antica through the Appia Antica Regional Park
+  alias: [Cycling the Appian Way, Walking the Appian Way]
+  shape: line
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: appian-way-via-appia-antica, role: section, source: https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica, note: "the stretch of the Via Appia Antica the regional park takes in, the one walked and cycled from Rome"}
+  length_km: 16
+  access: open
+  season_rule: {value: "Closed to traffic on Sundays and public holidays, a pedestrian island", source: "https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica", note: "the Italian page: \"La domenica e i giorni festivi l'Appia Antica è isola pedonale\""}
+kinds:
+  hiking-trails-and-walks: {}
+  cycling-routes: {}
+sources:
+  - https://it.wikipedia.org/wiki/Parco_regionale_dell%27Appia_antica
+  - https://en.wikipedia.org/wiki/Appian_Way
+notes: |
+  The survey line is the walk or ride along the ancient road; it is written as the stretch of the Via Appia Antica
+  the Appia Antica Regional Park takes in, about 16 km, a section of the Appian Way. The park, of about 4,580 ha, was
+  established by the Lazio region in 1988 and has no gold file. Its start and end points are not stated on a page
+  read, and its line is not drawn. The road as a whole is the other list's subject appian-way-via-appia-antica.

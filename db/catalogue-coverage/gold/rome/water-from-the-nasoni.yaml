@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: water-from-the-nasoni
+ids: {wikidata: Q3336209}
+statements:
+  name: Nasone
+  alias: [Nasoni, Fontanella, Fontanelle]
+  shape: none
+  is_class: true
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Nasone, note: "the page: a type of drinking fountain found in Rome, of which there are about 2,500 to 2,800"}
+  access: open
+kinds:
+  local-customs: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nasone
+unmodelled:
+  - fact: "The city of Rome began installing nasoni in the 1870s, the first in 1872 or 1874"
+    missing: "the date a class of objects first appeared in a place; a class object has no period of its own"
+notes: |
+  Rome's cast-iron drinking fountains, named for the nose-like spout from which drinking water runs freely;
+  blocking the spout's lower hole sends the water up through a hole on top to drink from. There are about 2,500
+  to 2,800, at their peak about 5,000. A class object, like a species: a tick on it is "I drank from one", and the
+  file is the nasone, which the survey line's custom of drinking from them means.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noon-cannon-on-the-janiculum
+ids: {wikidata: Q72686034}
+statements:
+  name: Noon cannon
+  alias: [Cannone di Mezzogiorno, Cannone del Gianicolo]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Janiculum}
+  held_at:
+    - {value: janiculum-hill, from: "1959-04-21", source: https://en.wikipedia.org/wiki/Janiculum, note: "resumed on 21 April 1959 after a twenty-year interruption"}
+    - {value: janiculum-hill, from: "1904", until: "1939", source: https://en.wikipedia.org/wiki/Janiculum}
+    - {value: castel-sant-angelo, from: "1847-12", until: "1904", source: https://en.wikipedia.org/wiki/Janiculum, note: "the cannon of Castel Sant'Angelo gave the bell towers the signal to ring at noon from December 1847"}
+  access: open
+  season_rule: {value: "Fires once every day at noon, towards the Tiber, as a time signal", source: https://en.wikipedia.org/wiki/Janiculum}
+kinds:
+  on-site-activities: {}
+sources:
+  - https://en.wikipedia.org/wiki/Janiculum
+notes: |
+  A gun fired once every day at noon from the Janiculum towards the Tiber, a time signal begun at Castel Sant'Angelo
+  in December 1847, moved to the Janiculum in 1904, stopped in 1939 and resumed on 21 April 1959. Written as an
+  event held at the hill, as a performance is. Its daily firing is its season rule.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sagra-dell-uva-di-marino
+ids: {wikidata: Q23936542}
+statements:
+  name: Sagra dell'Uva di Marino
+  alias: [Marino Wine Festival, Marino grape festival]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome > Marino, source: https://en.wikipedia.org/wiki/Marino_Wine_Festival, note: "the town of Marino, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  held_at: {value: marino, source: https://en.wikipedia.org/wiki/Marino_Wine_Festival, note: "its heart is the Fountain of the Four Moors in Piazza Matteotti, which runs with wine; the fountain has no gold file"}
+  season: {value: "held:09-28/10-07~", source: https://en.wikipedia.org/wiki/Marino_Wine_Festival, note: "the first Sunday of October and the days before it, which fall in late September when that Sunday is early: the editions of 2010, 2014 and 2016 ran 1-4, 3-6 and 1-3 October"}
+  access: open
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Marino_Wine_Festival
+unmodelled:
+  - fact: "The Sagra dell'Uva of Marino was established in 1925 by the poet Leone Ciprelli, its first edition held on 4 October 1925"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Marino's grape festival on the first Sunday of October, whose high point is the "miracle of the fountains": the
+  water is cut off and the town's fountains, the Fountain of the Four Moors first, run with wine. The dates of the
+  latest editions were read only in secondary listings that disagree, so no occurrence is written. The town is the
+  other list's subject marino.

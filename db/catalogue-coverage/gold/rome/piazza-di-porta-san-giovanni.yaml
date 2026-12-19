@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q109593225}
+statements:
+  name: Piazza di Porta San Giovanni
+  alias: [Piazza San Giovanni]
+  shape: area
+  location: {value: {lat: 41.886433, lon: 12.508111}, source: https://www.wikidata.org/wiki/Q109593225, note: "Wikidata's point, in the square between the basilica's east front and the gate"}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://www.turismoroma.it/it/eventi/concerto-del-primo-maggio-2026
+  - https://it.wikipedia.org/wiki/Irene_Grandi
+  - https://it.wikipedia.org/wiki/Concerto_del_Primo_Maggio
+notes: |
+  The large square between the east front of the Lateran basilica and the Aurelian Walls at Porta San Giovanni,
+  written as the venue of the May Day concert. Turismo Roma puts the concert "nella piazza antistante alla
+  Basilica", the square in front of the basilica's front, and the Italian page on Irene Grandi names it "piazza di
+  Porta San Giovanni"; Romans call it Piazza San Giovanni. Piazza di San Giovanni in Laterano, with the Lateran
+  obelisk by the basilica's north side, is another square: Turismo Roma's map point for the concert falls there, so
+  it is not used. The basilica has its own file (basilica-of-st-john-lateran). No Wikipedia article on the square
+  was found; the square's own history and extent are left to a later pass.

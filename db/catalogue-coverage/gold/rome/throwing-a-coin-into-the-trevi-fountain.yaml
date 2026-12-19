@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: throwing-a-coin-into-the-trevi-fountain
+statements:
+  name: Throwing a coin into the Trevi Fountain
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://en.wikipedia.org/wiki/Trevi_Fountain}
+  held_at: {value: trevi-fountain, source: https://en.wikipedia.org/wiki/Trevi_Fountain}
+  access: open
+kinds:
+  local-customs: {}
+sources:
+  - https://en.wikipedia.org/wiki/Trevi_Fountain
+notes: |
+  The custom of throwing a coin into the fountain before leaving Rome, with the right hand over the left shoulder,
+  to be sure of coming back; the theme of the 1954 film Three Coins in the Fountain. About 3,000 euros a day are
+  thrown in, and the money goes to Caritas. Since 2 February 2026 non-residents pay 2 euros to go down to the basin
+  by day, and access is free after 10 p.m.; the fountain itself stays open to all, so access is open. Written as a
+  thing done at a place, held at the fountain, as a performance is.

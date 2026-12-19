@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: San Carlino - Teatro dei burattini
+  alias: [San Carlino, Teatro San Carlino]
+  shape: point
+  location: {value: {lat: 41.912305, lon: 12.480392}, source: https://www.turismoroma.it/it/node/3521, note: "Turismo Roma's point, 41° 54' 44.298\" N, 12° 28' 49.4112\" E, on Viale dei Bambini"}
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-borghese-gardens, source: https://www.turismoroma.it/it/node/3521, note: "the page: a place inside the great park of Villa Borghese, on Viale dei Bambini"}
+  use: {value: puppet theatre, source: https://www.turismoroma.it/it/node/3521}
+kinds:
+  shows-and-performances: {}
+sources:
+  - https://www.turismoroma.it/it/node/3521
+notes: |
+  A puppet theatre in Villa Borghese where Pulcinella plays with puppets, actors, musicians and dancers. Written as
+  the second of the two theatres the survey line puppet-shows-on-the-janiculum-and-in-villa-borghese joins. The page
+  gives no founding year and sends visitors to the theatre for its hours, so neither a use's start nor access is
+  written.

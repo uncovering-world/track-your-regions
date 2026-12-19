@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aperitivo
+statements:
+  name: Aperitivo
+  shape: none
+  placed_in: {value: Italy, source: https://en.wikipedia.org/wiki/Ap%C3%A9ritif_and_digestif, note: "the page: apéritifs became widespread in 19th-century Italy, served in the fashionable cafés of Turin, Rome, Genoa, Florence, Milan and Venice"}
+kinds:
+  local-customs: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ap%C3%A9ritif_and_digestif
+unmodelled:
+  - fact: "The aperitivo, a drink before dinner, is an Italian custom that a traveller in Rome expects to keep there"
+    missing: "a custom of a whole country that a city's travellers expect: placed in Italy it is not listed in Rome, and placing it in Rome too would claim it as Rome's"
+notes: |
+  The pre-dinner drink, usually dry, often with something to eat. It belongs to Italy, Turin, where modern vermouth
+  was created, among its cities, and not to Rome alone; it is placed in Italy. No Wikidata item for the Italian custom was found.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estate-romana
+ids: {wikidata: Q3733371}
+statements:
+  name: Estate Romana
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://turismoroma.it/it/eventi/estate-romana-2025}
+  maker: {value: Renato Nicolini, role: creator}
+  season: {value: "held:06/10~", source: https://turismoroma.it/it/eventi/estate-romana-2025, note: "the 2025 edition ran from 15 June to 15 October"}
+  occurrence: {from: "2025-06-15", until: "2025-10-15", source: https://turismoroma.it/it/eventi/estate-romana-2025}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://it.wikipedia.org/wiki/Estate_romana
+  - https://turismoroma.it/it/eventi/estate-romana-2025
+unmodelled:
+  - fact: "The Estate Romana was conceived by the architect Renato Nicolini and began on 25 August 1977 with film screenings in the Basilica of Maxentius"
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The city's summer programme of open-air cinema, concerts, performances, exhibitions and guided visits, promoted
+  by Roma Capitale's culture department, across its streets, squares, parks and beaches. Its venues change every
+  year, so none is written. The 2025 edition, the latest whose dates were read, ran from 15 June to 15 October; the
+  2026 edition's dates were not read on an official page.

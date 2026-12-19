@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q658051}
+statements:
+  name: San Sebastiano fuori le mura
+  alias: [Basilica of St Sebastian Outside the Walls, San Sebastiano ad Catacumbas, Basilica Apostolorum]
+  shape: point
+  location: {lat: 41.8556, lon: 12.5156}
+  placed_in: Italy > Lazio > Rome
+  address: Via Appia Antica 136, Rome
+  part_of: {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 3, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome, note: "the third church of Philip Neri's itinerary, after St Peter's and St Paul's"}
+  construction: {from: "1609", until: "", source: https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura, note: "Scipione Borghese commissioned the present church from Flaminio Ponzio in 1609; after Ponzio's death in 1613 Giovanni Vasanzio completed it, in a year the page does not give"}
+  maker:
+    - {value: Flaminio Ponzio, role: architect}
+    - {value: Giovanni Vasanzio, role: architect}
+  use: {value: church, source: https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura
+  - https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome
+notes: |
+  A basilica on the Via Appia Antica, built in the first half of the 4th century by Constantine as the Basilica
+  Apostolorum over the catacombs of St Sebastian, hence "ad catacumbas", and rebuilt for Cardinal Scipione Borghese
+  from 1609. Written as a stop of the Pilgrimage of the Seven Churches, which it was until the Jubilee of 2000 and
+  again in 2025. The catacombs beneath are the other list's subject catacombs-of-san-sebastiano; how they relate to
+  the church is that file's to say. The church stands outside the Aurelian Walls, so it is not within the
+  historic centre; whether it stands in the Appia Antica Regional Park is not stated on a page read, and the park has
+  no gold file. The point is the English page's.

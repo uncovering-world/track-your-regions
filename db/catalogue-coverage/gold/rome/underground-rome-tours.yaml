@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: underground-rome-tours
+statements:
+  name: Underground Rome tours
+  alias: [Roma sotterranea]
+  shape: none
+  placed_in: {value: Italy > Lazio > Rome, source: https://www.turismoroma.it/it/luoghi/roma-sotterranea-speleologia-larcheologia}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://www.turismoroma.it/it/luoghi/roma-sotterranea-speleologia-larcheologia
+notes: |
+  Guided visits of Rome's underground, run by associations such as Roma Sotterranea, which researches and explores
+  the city's underground, manages some of its sites and takes individuals, groups and schools to them (Turismo
+  Roma). The page names no site, so no venue is written; the underground places of the gold (the Mithraeum of San
+  Clemente, the Vatican Necropolis, the Domus Aurea) are visits of their own. No Wikidata item was found.

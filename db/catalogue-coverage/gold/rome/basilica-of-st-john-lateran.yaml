@@ -8,7 +8,9 @@ statements:
   shape: area
   location: {lat: 41.88591, lon: 12.50616}
   placed_in: Italy > Lazio > Rome
-  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the archbasilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
+  part_of:
+    - {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property is the Historic Centre of Rome with the Properties of the Holy See in that City Enjoying Extraterritorial Rights; the archbasilica is one of those properties (https://en.wikipedia.org/wiki/Properties_of_the_Holy_See)"}
+    - {value: pilgrimage-of-the-seven-churches, role: member, ordinal: 4, source: https://en.wikipedia.org/wiki/Seven_Pilgrim_Churches_of_Rome}
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano, note: "\"la cattedrale di Roma, nel Rione Monti\""}
   maker:
     - {value: Francesco Borromini, role: architect}

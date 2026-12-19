@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-meal-at-a-fraschetta-in-the-castelli-romani
+statements:
+  name: Fraschetta
+  alias: [Fraschette, A meal at a fraschetta]
+  shape: none
+  is_class: true
+  placed_in: {value: Italy > Lazio > Rome, source: https://it.wikipedia.org/wiki/Fraschetta, note: "the page: found mainly in the Castelli Romani, which lie in the metropolitan city of Rome; Ariccia is the centre of them"}
+kinds:
+  food-experiences: {}
+sources:
+  - https://it.wikipedia.org/wiki/Fraschetta
+notes: |
+  A tavern pouring the new wine from the cask, named for the leafy branch (frasca) hung over the door to say the
+  wine was in; once customers brought their own food, and today most serve porchetta, cured meats, cheese and
+  Roman pastas. Found mainly in the Castelli Romani, with Ariccia, where some streets and a square are lined with
+  them, as their centre. A class object, like the nasone: there are many, and a tick on it is "I ate at one". The
+  places where one is met state it from their side (part_of of role seen_here); Ariccia, the other list's subject
+  ariccia, is the one the page names. No Wikidata item for the kind of tavern was found.
