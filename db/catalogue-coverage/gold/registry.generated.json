@@ -1,0 +1,790 @@
+{
+  "source": "docs/research/2026-11-28-catalogue-target-model/fields.ts",
+  "datatypes": [
+    "text",
+    "code",
+    "number",
+    "place",
+    "work",
+    "item",
+    "geometry",
+    "picture",
+    "url",
+    "country",
+    "region",
+    "concept",
+    "none"
+  ],
+  "seasonWindow": "(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?",
+  "fields": {
+    "name": {
+      "datatype": "text",
+      "scope": "any",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "trimmed": true,
+        "textRefuses": [
+          "^Q[1-9][0-9]*$",
+          "^[0-9]+[a-z]*(-([0-9]{3}[A-Za-z]*|[0-9]+[A-Za-z]+)( [0-9]+)?(#[1-9][0-9]*)?|#[1-9][0-9]*)$",
+          "^(node|way|relation)/[1-9][0-9]*$",
+          "<[^>]*>"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "alias": {
+      "datatype": "text",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "goldClass": "acceptable"
+    },
+    "description": {
+      "datatype": "text",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "reasons": [
+          "adapted-from-unesco",
+          "own"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "subtitle": {
+      "datatype": "text",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "acceptable"
+    },
+    "picture": {
+      "datatype": "picture",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "acceptable"
+    },
+    "wikipedia_url": {
+      "datatype": "url",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "textMatches": [
+          "^https://[a-z][a-z0-9-]*\\.(m\\.)?wikipedia\\.org/wiki/[^\\s]+$"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "website": {
+      "datatype": "url",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "textRefuses": [
+          "^https?://whc\\.unesco\\.org(/|$)"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "address": {
+      "datatype": "text",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "trimmed": true
+      },
+      "goldClass": "acceptable"
+    },
+    "shape": {
+      "datatype": "code",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "codes": [
+          "point",
+          "area",
+          "line",
+          "none"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "location": {
+      "datatype": "geometry",
+      "scope": "place",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "geometry": [
+          "POINT"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "outline": {
+      "datatype": "geometry",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "geometry": [
+          "POLYGON",
+          "MULTIPOLYGON"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "line": {
+      "datatype": "geometry",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "geometry": [
+          "LINESTRING",
+          "MULTILINESTRING"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "length_km": {
+      "datatype": "number",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "min": 0
+      },
+      "goldClass": "acceptable"
+    },
+    "stop": {
+      "datatype": "geometry",
+      "scope": "place",
+      "many": true,
+      "combine": "replace",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "geometry": [
+          "POINT"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "arrival_point": {
+      "datatype": "geometry",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "asked": true,
+      "domain": {
+        "geometry": [
+          "POINT"
+        ],
+        "roles": [
+          "entrance",
+          "visitor_centre",
+          "ticket_office",
+          "trailhead",
+          "landing"
+        ],
+        "trimmed": true,
+        "textRefuses": [
+          "^$"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "country": {
+      "datatype": "country",
+      "scope": "any",
+      "many": true,
+      "combine": "replace",
+      "timed": false,
+      "shown": true,
+      "goldClass": "machinery"
+    },
+    "placed_in": {
+      "datatype": "region",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "monthsRoles": [
+          null
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "hidden_in": {
+      "datatype": "region",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "held_in": {
+      "datatype": "region",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "claimed_by": {
+      "datatype": "country",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "osm_tag": {
+      "datatype": "code",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": false,
+      "goldClass": "machinery"
+    },
+    "stood": {
+      "datatype": "none",
+      "scope": "any_or_kind",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "reasons": [
+          "destroyed",
+          "demolished",
+          "removed",
+          "collapsed",
+          "closed"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "closure": {
+      "datatype": "none",
+      "scope": "place_or_kind",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "asked": true,
+      "goldClass": "strict"
+    },
+    "season": {
+      "datatype": "code",
+      "scope": "place_or_kind",
+      "many": true,
+      "combine": "replace",
+      "timed": true,
+      "shown": true,
+      "asked": true,
+      "domain": {
+        "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
+      },
+      "goldClass": "strict"
+    },
+    "season_rule": {
+      "datatype": "text",
+      "scope": "place_or_kind",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "asked": true,
+      "goldClass": "acceptable"
+    },
+    "occurrence": {
+      "datatype": "none",
+      "scope": "place",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "construction": {
+      "datatype": "none",
+      "scope": "place",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "use": {
+      "datatype": "text",
+      "scope": "place",
+      "many": true,
+      "combine": "replace",
+      "timed": true,
+      "shown": true,
+      "asked": true,
+      "domain": {
+        "unnamedEnd": true
+      },
+      "goldClass": "strict"
+    },
+    "access": {
+      "datatype": "code",
+      "scope": "place",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "codes": [
+          "open",
+          "restricted",
+          "none"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "visible": {
+      "datatype": "code",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "reported": true,
+      "domain": {
+        "codes": [
+          "something",
+          "unknown",
+          "nothing"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "replaced_by": {
+      "datatype": "place",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "replica_of": {
+      "datatype": "place",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "asked": true,
+      "goldClass": "strict"
+    },
+    "is_class": {
+      "datatype": "none",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "part_of": {
+      "datatype": "place",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "roles": [
+          "component",
+          "member",
+          "feature",
+          "section",
+          "copy",
+          "seen_here"
+        ],
+        "ordinalRoles": [
+          "member"
+        ],
+        "monthsRoles": [
+          "seen_here"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "component_ref": {
+      "datatype": "code",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "pattern": "^[0-9]+[a-z]*(-[0-9]+[A-Za-z]*( [0-9]+)?)?$"
+      },
+      "goldClass": "machinery"
+    },
+    "within": {
+      "datatype": "place",
+      "scope": "place",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "roles": [
+          null,
+          "only_inside"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "commemorates": {
+      "datatype": "item",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "freeRole": 60,
+        "readings": "commemorates"
+      },
+      "goldClass": "acceptable"
+    },
+    "depicts": {
+      "datatype": "item",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "freeRole": 60,
+        "readings": "depicts"
+      },
+      "goldClass": "acceptable"
+    },
+    "dedicated_to": {
+      "datatype": "item",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "goldClass": "acceptable"
+    },
+    "listed": {
+      "datatype": "none",
+      "scope": "membership",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "danger": {
+      "datatype": "none",
+      "scope": "membership",
+      "many": false,
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "kindKey": 1
+      },
+      "goldClass": "strict"
+    },
+    "criterion": {
+      "datatype": "code",
+      "scope": "membership",
+      "many": true,
+      "combine": "replace",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "kindKey": 1,
+        "codes": [
+          "i",
+          "ii",
+          "iii",
+          "iv",
+          "v",
+          "vi",
+          "vii",
+          "viii",
+          "ix",
+          "x"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "area_ha": {
+      "datatype": "number",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "kindKey": 1,
+        "min": 0
+      },
+      "goldClass": "strict"
+    },
+    "buffer_ha": {
+      "datatype": "number",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "kindKey": 1,
+        "min": 0
+      },
+      "goldClass": "strict"
+    },
+    "buffer_outline": {
+      "datatype": "geometry",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "kindKey": 1,
+        "geometry": [
+          "POLYGON",
+          "MULTIPOLYGON"
+        ]
+      },
+      "goldClass": "acceptable"
+    },
+    "admission": {
+      "datatype": "code",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "codes": [
+          "admitted",
+          "refused"
+        ]
+      },
+      "goldClass": "machinery"
+    },
+    "type": {
+      "datatype": "code",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "kindTypes": true
+      },
+      "goldClass": "strict"
+    },
+    "tier": {
+      "datatype": "code",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "codes": [
+          "world",
+          "surroundings",
+          "regional"
+        ]
+      },
+      "goldClass": "machinery"
+    },
+    "crowding": {
+      "datatype": "code",
+      "scope": "membership",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "curatorOnly": true,
+      "domain": {
+        "codes": [
+          "list",
+          "shadow"
+        ]
+      },
+      "goldClass": "machinery"
+    },
+    "editions": {
+      "datatype": "number",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "min": 0,
+        "integer": true
+      },
+      "goldClass": "machinery"
+    },
+    "readers": {
+      "datatype": "number",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "min": 0
+      },
+      "goldClass": "machinery"
+    },
+    "guide_editions": {
+      "datatype": "number",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "min": 0,
+        "integer": true
+      },
+      "goldClass": "machinery"
+    },
+    "held_at": {
+      "datatype": "place",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": true,
+      "shown": true,
+      "domain": {
+        "roles": [
+          null,
+          "loan"
+        ],
+        "reasons": [
+          "wikipedia-shelf"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "maker": {
+      "datatype": "text",
+      "scope": "any",
+      "many": true,
+      "combine": "replace",
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "roles": [
+          null,
+          "creator",
+          "architect",
+          "artist",
+          "builder",
+          "designer"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "work_type": {
+      "datatype": "code",
+      "scope": "work",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "copy_of": {
+      "datatype": "work",
+      "scope": "any",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "domain": {
+        "roles": [
+          null,
+          "version"
+        ]
+      },
+      "goldClass": "strict"
+    },
+    "iconic": {
+      "datatype": "none",
+      "scope": "work",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "kind_answer": {
+      "datatype": "none",
+      "scope": "work_in_kind",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "curatorOnly": true,
+      "goldClass": "machinery"
+    },
+    "found_at": {
+      "datatype": "place",
+      "scope": "work",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "found_at_item": {
+      "datatype": "item",
+      "scope": "work",
+      "many": false,
+      "timed": false,
+      "shown": true,
+      "goldClass": "strict"
+    },
+    "list_ordinal": {
+      "datatype": "number",
+      "scope": "place",
+      "many": false,
+      "timed": false,
+      "shown": false,
+      "domain": {
+        "min": 1,
+        "integer": true
+      },
+      "goldClass": "machinery"
+    },
+    "classified_as": {
+      "datatype": "concept",
+      "scope": "any",
+      "many": true,
+      "combine": "union",
+      "timed": false,
+      "shown": true,
+      "roleIsKey": true,
+      "domain": {
+        "rolePattern": "^P[1-9][0-9]*$"
+      },
+      "goldClass": "acceptable"
+    }
+  }
+}

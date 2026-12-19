@@ -1,0 +1,4939 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/__schema0"
+    },
+    {
+      "$ref": "#/$defs/__schema120"
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "const": "place"
+        },
+        "expectation": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "ids": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "kinds": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "sources": {
+          "$ref": "#/$defs/__schema40"
+        },
+        "unmodelled": {
+          "$ref": "#/$defs/__schema42"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema43"
+        },
+        "statements": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema44"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema44"
+                  }
+                }
+              ]
+            },
+            "alias": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema46"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema46"
+                  }
+                }
+              ]
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema48"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema48"
+                  }
+                }
+              ]
+            },
+            "subtitle": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema50"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema50"
+                  }
+                }
+              ]
+            },
+            "picture": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema52"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema52"
+                  }
+                }
+              ]
+            },
+            "wikipedia_url": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema54"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema54"
+                  }
+                }
+              ]
+            },
+            "website": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema56"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema56"
+                  }
+                }
+              ]
+            },
+            "address": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema58"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema58"
+                  }
+                }
+              ]
+            },
+            "shape": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema60"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema60"
+                  }
+                }
+              ]
+            },
+            "location": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema62"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema62"
+                  }
+                }
+              ]
+            },
+            "outline": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema65"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema65"
+                  }
+                }
+              ]
+            },
+            "line": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema67"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema67"
+                  }
+                }
+              ]
+            },
+            "length_km": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema69"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema69"
+                  }
+                }
+              ]
+            },
+            "stop": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema71"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema71"
+                  }
+                }
+              ]
+            },
+            "arrival_point": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema73"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema73"
+                  }
+                }
+              ]
+            },
+            "placed_in": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema75"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema75"
+                  }
+                }
+              ]
+            },
+            "hidden_in": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema77"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema77"
+                  }
+                }
+              ]
+            },
+            "held_in": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema79"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema79"
+                  }
+                }
+              ]
+            },
+            "claimed_by": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema81"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema81"
+                  }
+                }
+              ]
+            },
+            "stood": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema83"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema83"
+                  }
+                }
+              ]
+            },
+            "closure": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema84"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema84"
+                  }
+                }
+              ]
+            },
+            "season": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema85"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema85"
+                  }
+                }
+              ]
+            },
+            "season_rule": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema87"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema87"
+                  }
+                }
+              ]
+            },
+            "occurrence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema89"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema89"
+                  }
+                }
+              ]
+            },
+            "construction": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema90"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema90"
+                  }
+                }
+              ]
+            },
+            "use": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema91"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema91"
+                  }
+                }
+              ]
+            },
+            "access": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema93"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema93"
+                  }
+                }
+              ]
+            },
+            "visible": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema95"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema95"
+                  }
+                }
+              ]
+            },
+            "replaced_by": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema97"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema97"
+                  }
+                }
+              ]
+            },
+            "replica_of": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema99"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema99"
+                  }
+                }
+              ]
+            },
+            "is_class": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema101"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema101"
+                  }
+                }
+              ]
+            },
+            "part_of": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema102"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema102"
+                  }
+                }
+              ]
+            },
+            "within": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema104"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema104"
+                  }
+                }
+              ]
+            },
+            "commemorates": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema106"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema106"
+                  }
+                }
+              ]
+            },
+            "depicts": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema108"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema108"
+                  }
+                }
+              ]
+            },
+            "dedicated_to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema110"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema110"
+                  }
+                }
+              ]
+            },
+            "held_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema112"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema112"
+                  }
+                }
+              ]
+            },
+            "maker": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema114"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema114"
+                  }
+                }
+              ]
+            },
+            "copy_of": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema116"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema116"
+                  }
+                }
+              ]
+            },
+            "classified_as": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema118"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema118"
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "subject",
+        "expectation",
+        "sources",
+        "statements"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "wikidata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema3"
+            },
+            {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema3"
+              }
+            }
+          ]
+        },
+        "whc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema4"
+            },
+            {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema4"
+              }
+            }
+          ]
+        },
+        "osm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema5"
+            },
+            {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema5"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema3": {
+      "type": "string",
+      "pattern": "^Q\\d+$"
+    },
+    "__schema4": {
+      "type": "string",
+      "pattern": "^\\d+[a-z]*(-\\d+)?$"
+    },
+    "__schema5": {
+      "type": "string",
+      "pattern": "^(node|way|relation)\\/[1-9]\\d*$"
+    },
+    "__schema6": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "world-heritage",
+          "art-museums",
+          "public-art",
+          "monuments-and-memorials",
+          "places-of-worship",
+          "archaeology",
+          "notable-works",
+          "natural-history-specimens",
+          "history-museums",
+          "science-and-nature-museums",
+          "specialty-museums",
+          "towers",
+          "skyscrapers",
+          "lighthouses",
+          "city-gates-and-walls",
+          "historic-waterworks",
+          "architecture",
+          "palaces-and-residences",
+          "castles-and-fortresses",
+          "historic-houses",
+          "bridges-and-engineering",
+          "squares-and-streets",
+          "neighbourhoods",
+          "towns-and-villages",
+          "markets",
+          "shops",
+          "harbours-and-marinas",
+          "parks-and-gardens",
+          "natural-landmarks",
+          "cultural-landscapes",
+          "national-parks-and-reserves",
+          "beaches-and-swimming",
+          "baths-and-spas",
+          "viewpoints",
+          "zoos-and-aquariums",
+          "theme-parks",
+          "entertainment-venues",
+          "live-music-venues",
+          "sports-venues",
+          "historic-hotels-and-restaurants",
+          "wineries-and-vineyards",
+          "farms-and-workshops",
+          "mines-and-industrial-heritage",
+          "cemeteries",
+          "tombs-and-mausoleums",
+          "historical-sites",
+          "famous-peoples-places",
+          "universities-and-libraries",
+          "historic-colleges",
+          "traditional-arts-schools",
+          "observatories-and-planetariums",
+          "regional-food",
+          "regional-drinks",
+          "food-experiences",
+          "festivals-and-events",
+          "seasonal-phenomena",
+          "hiking-trails-and-walks",
+          "cycling-routes",
+          "day-trips-and-itineraries",
+          "iconic-transport",
+          "outdoor-activities",
+          "on-site-activities",
+          "wellness",
+          "tours-and-cruises",
+          "wildlife-encounters",
+          "shows-and-performances",
+          "intangible-heritage",
+          "local-customs",
+          "costume-dressing",
+          "traditional-stays",
+          "regional-sports-and-games",
+          "books",
+          "films",
+          "podcasts",
+          "music",
+          "notable-people",
+          "wildlife",
+          "lazarus-species",
+          "coins",
+          "regional-crafts",
+          "soundscapes",
+          "casinos"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "stood": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema7"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema7"
+                }
+              }
+            ]
+          },
+          "closure": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema19"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema19"
+                }
+              }
+            ]
+          },
+          "season": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema20"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema20"
+                }
+              }
+            ]
+          },
+          "season_rule": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema22"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema22"
+                }
+              }
+            ]
+          },
+          "listed": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema24"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema24"
+                }
+              }
+            ]
+          },
+          "danger": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema25"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema25"
+                }
+              }
+            ]
+          },
+          "criterion": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema26"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema26"
+                }
+              }
+            ]
+          },
+          "area_ha": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema28"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema28"
+                }
+              }
+            ]
+          },
+          "buffer_ha": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema30"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema30"
+                }
+              }
+            ]
+          },
+          "buffer_outline": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema32"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema32"
+                }
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema38"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema38"
+                }
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "__schema7": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema8": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema9": {
+      "type": "string"
+    },
+    "__schema10": {
+      "type": "string"
+    },
+    "__schema11": {
+      "type": "string"
+    },
+    "__schema12": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$"
+    },
+    "__schema13": {
+      "type": "string"
+    },
+    "__schema14": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "__schema15": {
+      "type": "boolean",
+      "const": true
+    },
+    "__schema16": {
+      "type": "string"
+    },
+    "__schema17": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema18": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema19": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema20": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?\\/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema21"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema21": {
+      "type": "string",
+      "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?\\/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
+    },
+    "__schema22": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema23"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema23": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema24": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema25": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema26": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema27"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema27": {
+      "type": "string",
+      "enum": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ]
+    },
+    "__schema28": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema29"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema29": {
+      "type": "number",
+      "minimum": 0
+    },
+    "__schema30": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema31"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema31": {
+      "type": "number",
+      "minimum": 0
+    },
+    "__schema32": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema33"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema37"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema33": {
+      "type": "object",
+      "properties": {
+        "osm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema34"
+            },
+            {
+              "$ref": "#/$defs/__schema35"
+            }
+          ]
+        }
+      },
+      "required": [
+        "osm"
+      ],
+      "additionalProperties": false
+    },
+    "__schema34": {
+      "type": "string"
+    },
+    "__schema35": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema36"
+      }
+    },
+    "__schema36": {
+      "type": "string"
+    },
+    "__schema37": {
+      "$ref": "#/$defs/__schema33"
+    },
+    "__schema38": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema39"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema39": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema40": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema41"
+      }
+    },
+    "__schema41": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema42": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "missing": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "fact",
+          "missing"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema43": {
+      "type": "string"
+    },
+    "__schema44": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema45"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema45": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema46": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema47"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema47": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema48": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema49"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema49": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema50": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema51"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema51": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema52": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema53"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema53": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema54": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema55"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema55": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema56": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema57"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema57": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema58": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema59"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema59": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema60": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "point",
+            "area",
+            "line",
+            "none"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema61"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema61": {
+      "type": "string",
+      "enum": [
+        "point",
+        "area",
+        "line",
+        "none"
+      ]
+    },
+    "__schema62": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema63"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema64"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema63": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "additionalProperties": false
+    },
+    "__schema64": {
+      "$ref": "#/$defs/__schema63"
+    },
+    "__schema65": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema33"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema66"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema66": {
+      "$ref": "#/$defs/__schema33"
+    },
+    "__schema67": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema33"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema68"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema68": {
+      "$ref": "#/$defs/__schema33"
+    },
+    "__schema69": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema70"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema70": {
+      "type": "number",
+      "minimum": 0
+    },
+    "__schema71": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema63"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema72"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema72": {
+      "$ref": "#/$defs/__schema63"
+    },
+    "__schema73": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/__schema74"
+        },
+        "rule": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "from": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "until": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "lang": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "months": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "ordinal": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "withdrawn": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema18"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema74": {
+      "$ref": "#/$defs/__schema63"
+    },
+    "__schema75": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema76"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema76": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema77": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema78"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema78": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema79": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema80"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema80": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema81": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[A-Z]{2}|x-[a-z0-9-]+)$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema82"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema82": {
+      "type": "string",
+      "pattern": "^(?:[A-Z]{2}|x-[a-z0-9-]+)$"
+    },
+    "__schema83": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema84": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema85": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?\\/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema86"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema86": {
+      "type": "string",
+      "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?\\/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
+    },
+    "__schema87": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema88"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema88": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema89": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema90": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema91": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema92"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema92": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema93": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "open",
+            "restricted",
+            "none"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema94"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema94": {
+      "type": "string",
+      "enum": [
+        "open",
+        "restricted",
+        "none"
+      ]
+    },
+    "__schema95": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "something",
+            "unknown",
+            "nothing"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema96"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema96": {
+      "type": "string",
+      "enum": [
+        "something",
+        "unknown",
+        "nothing"
+      ]
+    },
+    "__schema97": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema98": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema99": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema100": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema101": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema102": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/__schema103"
+        },
+        "rule": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "from": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "until": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "lang": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "months": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "ordinal": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "withdrawn": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema18"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema103": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema104": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema105"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema105": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema106": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema107"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema107": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema108": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema109"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema109": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema110": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema111"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema111": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema112": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema113"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema113": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema114": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema115"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema115": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema116": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema117"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema117": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema118": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/__schema119"
+        },
+        "rule": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "from": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "until": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "lang": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "months": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "ordinal": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "withdrawn": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema18"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema119": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema120": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "const": "work"
+        },
+        "expectation": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "ids": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "kinds": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "sources": {
+          "$ref": "#/$defs/__schema40"
+        },
+        "unmodelled": {
+          "$ref": "#/$defs/__schema42"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema43"
+        },
+        "statements": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema121"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema121"
+                  }
+                }
+              ]
+            },
+            "alias": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema123"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema123"
+                  }
+                }
+              ]
+            },
+            "subtitle": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema125"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema125"
+                  }
+                }
+              ]
+            },
+            "picture": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema127"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema127"
+                  }
+                }
+              ]
+            },
+            "wikipedia_url": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema129"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema129"
+                  }
+                }
+              ]
+            },
+            "stood": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema131"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema131"
+                  }
+                }
+              ]
+            },
+            "commemorates": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema132"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema132"
+                  }
+                }
+              ]
+            },
+            "depicts": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema134"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema134"
+                  }
+                }
+              ]
+            },
+            "dedicated_to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema136"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema136"
+                  }
+                }
+              ]
+            },
+            "held_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema138"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema138"
+                  }
+                }
+              ]
+            },
+            "maker": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema140"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema140"
+                  }
+                }
+              ]
+            },
+            "work_type": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema142"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema142"
+                  }
+                }
+              ]
+            },
+            "copy_of": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema144"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema144"
+                  }
+                }
+              ]
+            },
+            "iconic": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema146"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema146"
+                  }
+                }
+              ]
+            },
+            "found_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema147"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema147"
+                  }
+                }
+              ]
+            },
+            "found_at_item": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema149"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema149"
+                  }
+                }
+              ]
+            },
+            "classified_as": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema151"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema151"
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "subject",
+        "expectation",
+        "sources",
+        "statements"
+      ],
+      "additionalProperties": false
+    },
+    "__schema121": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema122"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema122": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema123": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema124"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema124": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema125": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema126"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema126": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema127": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema128"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema128": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema129": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema130"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema130": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema131": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema132": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema133"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema133": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema134": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema135"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema135": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema136": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema137"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema137": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema138": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema139"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema139": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema140": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema141"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema141": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema142": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema143"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema143": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema144": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema145"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema145": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema146": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema147": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema148"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema148": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9][a-z0-9-]*\\/)?[a-z0-9][a-z0-9-]*$"
+    },
+    "__schema149": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/__schema150"
+            },
+            "rule": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "role": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "until": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "lang": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "months": {
+              "$ref": "#/$defs/__schema13"
+            },
+            "ordinal": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "withdrawn": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "reason": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema17"
+            },
+            "note": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema150": {
+      "type": "string",
+      "pattern": "^Q[1-9]\\d*$"
+    },
+    "__schema151": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/__schema152"
+        },
+        "rule": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "from": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "until": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "lang": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "months": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "ordinal": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "withdrawn": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema18"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema152": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
