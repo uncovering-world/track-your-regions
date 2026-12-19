@@ -728,10 +728,13 @@ function formatComponentItemsAnswered(d: Record<string, unknown>): string | null
  * A confirmed item taken back off a component (#1317): "Bologa: Castra of
  * Bologa (Q12345) taken back; picture and description came off with it", or,
  * where another site's curator chose the part's item (#1944), "…; picture now
- * from the item another site's curator chose".
+ * from the item another site's curator chose". The catalogue's refusal taken
+ * back (#3139): "Pöchlarn: Burgerturm (Q38119485) no longer refused; asked
+ * again".
  */
 function formatComponentItemTakenBack(d: Record<string, unknown>): string | null {
   if (typeof d.item !== 'string') return null;
+  if (d.refusal === true) return `${candidateLine(d, 'no longer refused')}; asked again`;
   const words = (value: unknown) => (Array.isArray(value) ? value.filter((f): f is string => typeof f === 'string') : [])
     .map(f => CLEARED_WORDS[f] ?? f).join(' and ');
   const cleared = words(d.cleared);
@@ -1073,44 +1076,57 @@ export function undoableSeparation(
   return undone ? null : separationId;
 }
 
-/** One confirmed component item a history row can still take back (#1317). */
+/** One component candidate's answer a history row can still take back: a confirmed item (#1317), or the catalogue's refusal (#3139). */
 export interface TakeableItem {
   /** The component's record the item was confirmed on (#2652). */
   recordId: number;
   item: string;
   point: string | null;
   label: string | null;
+  /** The catalogue's refusal of the candidate on Jev's reading (ADR-0271), rather than a confirmed item. */
+  refusal: boolean;
+}
+
+/** The candidates a row's list names, keyed on the component's record; a candidate of a row written before that names a point and is left out. */
+function keyedCandidates(list: unknown): { recordId: number; item: string; point?: unknown; label?: unknown }[] {
+  return (Array.isArray(list) ? list : [])
+    .filter((c): c is { recordId: number; item: string; point?: unknown; label?: unknown } =>
+      typeof c === 'object' && c !== null && typeof (c as { recordId?: unknown }).recordId === 'number'
+      && typeof (c as { item?: unknown }).item === 'string');
 }
 
 /**
- * The confirmed items a `component_items_answered` row can still take back:
- * each candidate it confirmed with no later `component_item_taken_back` row
- * for the same component's record and item — later by the log's id, since
- * two rows can carry one timestamp. Whether the take-back may run now — the
- * record still holding that item as a curator's choice — is the server's
- * answer, as it is for a merge's undo. A row written before the items were
- * keyed on the record names a point and is not offered.
+ * The answers a `component_items_answered` row can still take back: each
+ * candidate it confirmed, and each the catalogue refused on Jev's reading
+ * (ADR-0271) — a curator's refusal stays — with no later
+ * `component_item_taken_back` row for the same component's record and item,
+ * later by the log's id, since two rows can carry one timestamp. Whether the
+ * take-back may run now — the record still holding that item as a curator's
+ * choice, the candidate still refused — is the server's answer, as it is for
+ * a merge's undo. A row written before the items were keyed on the record
+ * names a point and is not offered.
  */
 export function takeableItems(
   entry: { id: number; action: string; details?: unknown },
   log: readonly { id: number; action: string; details?: unknown }[],
 ): TakeableItem[] {
   if (entry.action !== 'component_items_answered') return [];
-  const details = entry.details as { accepted?: unknown } | null | undefined;
-  if (!Array.isArray(details?.accepted)) return [];
+  const details = entry.details as { accepted?: unknown; refused?: unknown; catalogue?: unknown } | null | undefined;
   const takenBack = (recordId: number, item: string) => log.some(other => {
     if (other.action !== 'component_item_taken_back') return false;
     const d = other.details as { recordId?: unknown; item?: unknown } | null | undefined;
     return d?.recordId === recordId && d?.item === item && other.id > entry.id;
   });
-  return details.accepted
-    .filter((c): c is { recordId: number; item: string; point?: unknown; label?: unknown } =>
-      typeof c === 'object' && c !== null && typeof (c as { recordId?: unknown }).recordId === 'number'
-      && typeof (c as { item?: unknown }).item === 'string')
-    .filter(c => !takenBack(c.recordId, c.item))
-    .map(c => ({
+  const refusals = details?.catalogue === undefined ? [] : keyedCandidates(details.refused);
+  return [
+    ...keyedCandidates(details?.accepted).map(c => ({ c, refusal: false })),
+    ...refusals.map(c => ({ c, refusal: true })),
+  ]
+    .filter(({ c }) => !takenBack(c.recordId, c.item))
+    .map(({ c, refusal }) => ({
       recordId: c.recordId, item: c.item,
       point: typeof c.point === 'string' ? c.point : null, label: typeof c.label === 'string' ? c.label : null,
+      refusal,
     }));
 }
 
@@ -1177,7 +1193,8 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * or null for a curator's row: its own merge of two places on one Wikidata
  * item (ADR-0086), its own acceptance of component candidates of the
  * point's own name at the point (ADR-0141) or that Jev read as the same place
- * and was sure of (ADR-0264), its own *part of* read off
+ * and was sure of (ADR-0264), its refusal of one Jev was sure is another place
+ * (ADR-0271), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
  * (#2650), a run that let in a place gone at a date its source gives
  * (ADR-0228), and a group of places the World Heritage list answered

@@ -40,6 +40,7 @@ vi.mock('../../api/curation', () => ({
   undoPlaceMerge: vi.fn(),
   undoSeparation: vi.fn(),
   takeBackPointItem: vi.fn(),
+  takeBackCatalogueRefusal: vi.fn(),
   searchCommemorationSubjects: vi.fn(async () => []),
 }));
 vi.mock('../../api/experiences', () => ({

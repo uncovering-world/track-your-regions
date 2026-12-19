@@ -12,7 +12,7 @@ import type {
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
   DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
-  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
+  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, CatalogueRefusalTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
@@ -42,7 +42,8 @@ import {
   postExperiencesByIdDeclineSource, postExperiencesByIdPublish, postExperiencesByIdRefuseArrival,
   postExperiencesByIdRefuseContents, postExperiencesByIdReject, postExperiencesByIdState,
   postExperiencesByIdUnrefuseContents, postExperiencesByIdUnreject,
-  postExperiencesByIdComponentItemsByRecordIdTakeBack, getExperiencesByIdNearbyPictures,
+  postExperiencesByIdComponentItemsByRecordIdTakeBack, postExperiencesByIdComponentItemsByRecordIdRefusalTakeBack,
+  getExperiencesByIdNearbyPictures,
   postExperiencesByIdPartRecordsByRecordIdState,
   getExperiencesByIdWebsiteChecks, getExperiencesCommemoratesSearch,
   postExperiencesByIdPointNamesakesByRecordId,
@@ -64,7 +65,7 @@ export type {
   ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
-  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
+  PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, CatalogueRefusalTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
   RefuseContentsResult,
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
@@ -575,6 +576,18 @@ export async function chooseSourceViews(experienceId: number, choices: ChooseVie
  */
 export async function takeBackPointItem(experienceId: number, recordId: number, item: string): Promise<PointItemTakenBack> {
   return postExperiencesByIdComponentItemsByRecordIdTakeBack(experienceId, recordId, { item });
+}
+
+/**
+ * Take back the catalogue's refusal of a component's candidate on Jev's
+ * reading (#3139, ADR-0271): the candidate is back in the queue, open and
+ * marked, so only a curator answers it again. `experienceId` is the place the
+ * card answers it under.
+ */
+export async function takeBackCatalogueRefusal(
+  experienceId: number, recordId: number, item: string,
+): Promise<CatalogueRefusalTakenBack> {
+  return postExperiencesByIdComponentItemsByRecordIdRefusalTakeBack(experienceId, recordId, { item });
 }
 
 /**
