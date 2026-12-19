@@ -14,7 +14,7 @@ vi.mock('../../services/sync/componentItemJob.js', () => ({
 }));
 vi.mock('../../services/sync/mergeProposalFinder.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/mergeProposalFinder.js')>()),
-  drainPairing: vi.fn(async () => ({ places: 2, wholeCatalogue: false, open: 1, fromWikidata: 0 })),
+  drainPairing: vi.fn(async () => ({ places: 2, wholeCatalogue: false, open: 1, fromWikidata: 0, fromList: 0 })),
 }));
 vi.mock('../../services/dumps/wikidata/subsetTables.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/dumps/wikidata/subsetTables.js')>()),

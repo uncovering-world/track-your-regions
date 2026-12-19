@@ -133,11 +133,20 @@ describe('a place\'s folded names', () => {
 
 describe('a drain in words', () => {
   it('says how many pairs Wikidata answered part of, and nothing of it where none (#1991)', () => {
-    expect(pairingSentence({ places: 3, wholeCatalogue: false, open: 2, fromWikidata: 1 }))
+    expect(pairingSentence({ places: 3, wholeCatalogue: false, open: 2, fromWikidata: 1, fromList: 0 }))
       .toBe('3 changed places paired again with near places, 2 near pairs open, 1 answered part of from Wikidata among them');
-    expect(pairingSentence({ places: 0, wholeCatalogue: true, open: 26, fromWikidata: 13 }))
+    expect(pairingSentence({ places: 0, wholeCatalogue: true, open: 26, fromWikidata: 13, fromList: 0 }))
       .toBe("the whole catalogue paired again under the pairing rule's new version, 26 near pairs open, 13 answered part of from Wikidata");
-    expect(pairingSentence({ places: 1, wholeCatalogue: false, open: 1, fromWikidata: 0 }))
+    expect(pairingSentence({ places: 1, wholeCatalogue: false, open: 1, fromWikidata: 0, fromList: 0 }))
       .toBe('1 changed place paired again with near places, 1 near pair open among them');
+  });
+
+  it('says how many pairs the World Heritage list answered two places, after Wikidata\'s (ADR-0272)', () => {
+    expect(pairingSentence({ places: 0, wholeCatalogue: true, open: 486, fromWikidata: 0, fromList: 897 }))
+      .toBe("the whole catalogue paired again under the pairing rule's new version, 486 near pairs open, "
+        + '897 answered two places from the World Heritage list');
+    expect(pairingSentence({ places: 16, wholeCatalogue: false, open: 0, fromWikidata: 2, fromList: 120 }))
+      .toBe('16 changed places paired again with near places, 0 near pairs open, 2 answered part of from Wikidata, '
+        + '120 answered two places from the World Heritage list among them');
   });
 });

@@ -34,6 +34,10 @@
  * ADR-0259): Hadrian's Wall, whose item states P361 toward the Frontiers of
  * the Roman Empire's, a serial site no near rule pairs. The pass answers it
  * *part of* only within 10 km of the whole's nearest place.
+ * And two components of one site that nothing ties further are answered *two
+ * places* from the World Heritage list (`componentPairs.ts`, ADR-0272): two
+ * lines of one list are never one place (ADR-0203 decision 4), and the
+ * sixteen shelters of Barranc de l'Infern, at one rough point, made 120 pairs.
  * The second universal signal is weaker and is a proposal: two places whose
  * pins stand within the pair's reach and whose names reach a
  * trigram similarity of 0.5 on unaccented lower case — the Statue of Liberty
@@ -94,6 +98,8 @@ import {
   STATEMENT_ANSWER_REACH_M, partItemSql, statementKeySql, statementPairsSql, waitsOnStoredTwinSql, waitsOnTwinSql,
 } from './statementPairs.js';
 import { BEST } from './subset/entities.js';
+import { componentsApartSql } from './componentPairs.js';
+import { WORLD_HERITAGE_LIST } from '../../db/seriesQuestionWriter.js';
 
 /** The reach every place has. */
 export const BASE_REACH_M = 300;
@@ -571,6 +577,41 @@ async function answerFromWikidata(client: PoolClient, among: readonly number[]):
 }
 
 /**
+ * Answer "two places" every open pair whose two places are components of one
+ * site under distinct references that nothing ties further
+ * (`componentsApartSql`, ADR-0272), inside the drain's transaction, naming no
+ * curator, each with its row in the curation history on the pair's lower
+ * place: the World Heritage list's answer, with the site and the two
+ * references it rests on. A pair a curator is answering at that moment holds
+ * its advisory lock and is left for the curator. Answers how many it
+ * answered.
+ */
+async function answerComponentsApart(client: PoolClient, among: readonly number[]): Promise<number> {
+  const answered = await client.query<{
+    id: number; place_a: number; place_b: number; other_name: string;
+    site_id: number; site_name: string; ref_a: string; ref_b: string;
+  }>(
+    `WITH apart AS (${componentsApartSql(HOLDS_ONE)})
+     UPDATE experience_merge_proposals p
+        SET answer = 'two', answered_by = NULL, answered_at = NOW(), answered_by_catalogue = true
+       FROM apart
+      WHERE p.id = apart.id AND p.answer IS NULL
+        AND pg_try_advisory_xact_lock(hashtext('merge_proposal:' || p.id))
+      RETURNING p.id, p.place_a, p.place_b, (SELECT b.name FROM experiences b WHERE b.id = p.place_b) AS other_name,
+                apart.site_id, apart.site_name, apart.ref_a, apart.ref_b`,
+    [among],
+  );
+  await logCurationActs(client, answered.rows.map(pair => ({
+    experienceId: pair.place_a, curatorId: null, action: 'merge_proposal_answered' as const,
+    details: {
+      proposalId: pair.id, otherId: pair.place_b, otherName: pair.other_name, answer: 'two', catalogue: WORLD_HERITAGE_LIST,
+      basis: { siteId: pair.site_id, siteName: pair.site_name, ref: pair.ref_a, otherRef: pair.ref_b },
+    },
+  })));
+  return answered.rows.length;
+}
+
+/**
  * Write the part each answer of the catalogue names (#2125, ADR-0225 decision
  * 20): for every pair the pass answered part of from Wikidata among `among`,
  * the record of the statement it rests on, read again from the subset by its
@@ -653,20 +694,24 @@ async function writeCatalogueParts(client: PoolClient, among: readonly number[])
  * #2934); 11 asks a place whose item states a part statement toward a place
  * with parts at any distance, and answers it within 10 km (ADR-0259, #3073);
  * 12 keeps apart only two components of one site, so a section of a site by a
- * statement is asked about the site's components (ADR-0263, #3120).
+ * statement is asked about the site's components (ADR-0263, #3120); 13 answers
+ * two places to two components of one site that nothing ties further, from the
+ * World Heritage list (ADR-0272, #3162).
  */
-export const PAIRING_RULE_VERSION = 12;
+export const PAIRING_RULE_VERSION = 13;
 
 /**
  * What one drain did: how many marked places it paired again, whether it ran
- * over the whole catalogue, how many pairs it left open among them, and how
- * many it answered "part of" from Wikidata, each with its part written.
+ * over the whole catalogue, how many pairs it left open among them, how many
+ * it answered "part of" from Wikidata, each with its part written, and how
+ * many "two places" from the World Heritage list (ADR-0272).
  */
 export interface PairingDrain {
   places: number;
   wholeCatalogue: boolean;
   open: number;
   fromWikidata: number;
+  fromList: number;
 }
 
 /**
@@ -698,7 +743,8 @@ interface Round {
  * is begun again by the next drain. Else, when a Wikidata subset build was
  * swapped in since the part statements were last read
  * (`experience_pairing_rule.statements_build_id`), it pairs the places of
- * every statement pair first (`statementRound`), and records the build alike.
+ * every statement pair and of every pair the World Heritage list answers
+ * first (`statementRound`), and records the build alike.
  *
  * A round works in batches of `batch` places, each its own transaction under
  * the pairing key (`PAIRING_LOCK`, #2842), so a curator's answer waits for
@@ -726,9 +772,11 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
     const wholeCatalogue = rule.rows[0]?.rule_version !== PAIRING_RULE_VERSION;
     const build = await latestSubsetBuild(client);
     const paired = new Set<number>();
-    let fromWikidata = 0;
+    const answered = { fromWikidata: 0, fromList: 0 };
     const pair = async (round: Round) => {
-      fromWikidata += await pairRound(client!, round, batch);
+      const counted = await pairRound(client!, round, batch);
+      answered.fromWikidata += counted.fromWikidata;
+      answered.fromList += counted.fromList;
       for (const place of round.places) paired.add(place);
     };
     if (wholeCatalogue) {
@@ -746,7 +794,7 @@ export async function drainPairing(batch = PAIRING_BATCH): Promise<PairingDrain 
         WHERE p.answer IS NULL AND (p.place_a = ANY($1::int[]) OR p.place_b = ANY($1::int[]))`,
       [[...paired]],
     );
-    return { places: paired.size, wholeCatalogue, open: open.rows[0].n, fromWikidata };
+    return { places: paired.size, wholeCatalogue, open: open.rows[0].n, ...answered };
   } catch (error) {
     await client?.query('ROLLBACK').catch(() => undefined);
     console.error('[merge] pairing the changed places with near places failed:', error);
@@ -777,15 +825,18 @@ async function latestSubsetBuild(client: PoolClient): Promise<number | null> {
  * that adds or drops a part statement marks no place, so the places of every
  * pair a statement proposes over the whole catalogue (`statementPairsSql`),
  * and those of every open statement pair, which a dropped statement takes
- * back, are paired again. Clears no mark: the marked rounds that follow pair
- * those places as their writers left them.
+ * back, are paired again. So are those of every open pair the World Heritage
+ * list answers on this build (`componentsApartSql`, ADR-0272), which waited
+ * while no build, or an emptied one, was held. Clears no mark: the marked
+ * rounds that follow pair those places as their writers left them.
  */
 async function statementRound(client: PoolClient): Promise<Round> {
   const places = await client.query<{ id: number }>(
-    `WITH stated AS (${statementPairsSql(null)})
+    `WITH stated AS (${statementPairsSql(null)}), apart AS (${componentsApartSql('true')})
      SELECT place_a AS id FROM stated UNION SELECT place_b FROM stated
      UNION SELECT unnest(ARRAY[p.place_a, p.place_b]) FROM experience_merge_proposals p
       WHERE p.answer IS NULL AND p.found_by = 'statement'
+     UNION SELECT unnest(ARRAY[place_a, place_b]) FROM apart
      ORDER BY 1`,
   );
   return { places: places.rows.map(row => row.id), marks: new Map() };
@@ -826,19 +877,24 @@ async function roundOf(client: PoolClient, wholeCatalogue: boolean): Promise<Rou
  * Pair a round's places, one step at a time over all of them, in batches of
  * `batch` places, each batch its own transaction under the pairing key taken
  * first (`PAIRING_LOCK`): their pairs; the statement pairs a twin another
- * batch found holds back (`holdForTwins`); the answers Wikidata gives; the parts
- * those answers name; then what lies within what (ADR-0232 decision 6) and
- * the round's marks on them cleared. Every pair is found before any part is
+ * batch found holds back (`holdForTwins`); the answers Wikidata gives; the
+ * answers the World Heritage list gives (ADR-0272); the parts Wikidata's
+ * answers name; then what lies within what (ADR-0232 decision 6) and the
+ * round's marks on them cleared. Every pair is found before any part is
  * written, as the parts would take their wholes out of pairing. Answers how
- * many pairs Wikidata answered with a part written.
+ * many pairs Wikidata answered with a part written, and how many the list
+ * answered.
  */
-async function pairRound(client: PoolClient, round: Round, batch: number): Promise<number> {
-  let fromWikidata = 0;
+async function pairRound(
+  client: PoolClient, round: Round, batch: number,
+): Promise<Pick<PairingDrain, 'fromWikidata' | 'fromList'>> {
+  const answered = { fromWikidata: 0, fromList: 0 };
   const steps: ((places: number[]) => Promise<unknown>)[] = [
     places => writeProposals(client, places),
     places => holdForTwins(client, places),
     places => answerFromWikidata(client, places),
-    async places => { fromWikidata += await writeCatalogueParts(client, places); },
+    async places => { answered.fromList += await answerComponentsApart(client, places); },
+    async places => { answered.fromWikidata += await writeCatalogueParts(client, places); },
     async places => {
       await client.query('SELECT refresh_lies_within($1::int[])', [places]);
       await clearMarks(client, places, round.marks);
@@ -852,7 +908,7 @@ async function pairRound(client: PoolClient, round: Round, batch: number): Promi
       await client.query('COMMIT');
     }
   }
-  return fromWikidata;
+  return answered;
 }
 
 /**
@@ -877,8 +933,8 @@ async function clearMarks(client: PoolClient, places: readonly number[], marks: 
 /** A drain in words, for a run's closing line and the server log. */
 export function pairingSentence(drain: PairingDrain | null): string {
   if (drain === null) return 'the pairing of near places failed; the server log has the cause';
-  const answered = drain.fromWikidata === 0 ? ''
-    : `, ${drain.fromWikidata} answered part of from Wikidata`;
+  const answered = (drain.fromWikidata === 0 ? '' : `, ${drain.fromWikidata} answered part of from Wikidata`)
+    + (drain.fromList === 0 ? '' : `, ${drain.fromList} answered two places from the World Heritage list`);
   const open = `${drain.open} near pair${drain.open === 1 ? '' : 's'} open${answered}`;
   if (drain.wholeCatalogue) return `the whole catalogue paired again under the pairing rule's new version, ${open}`;
   if (drain.places === 0) return 'no place changed what pairs it with near places';

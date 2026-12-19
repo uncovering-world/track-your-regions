@@ -619,8 +619,8 @@ export const MergeProposalTakenBack = z.strictObject({
   proposalId: z.number().int(),
   answer: z.enum(['part_of', 'two']).describe('The answer taken back.'),
   partId: z.number().int().nullable().describe('The place a *part of* answer named as the part; null for *two places*.'),
-  catalogue: z.boolean().describe("Whether the answer was the pass's, read off Wikidata (ADR-0150), rather than a curator's."),
-}).describe("A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it from Wikidata again.");
+  catalogue: z.boolean().describe("Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's."),
+}).describe("A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list.");
 export type MergeProposalTakenBack = z.infer<typeof MergeProposalTakenBack>;
 
 export const LiesWithinRefused = z.strictObject({
