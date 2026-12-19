@@ -1,6 +1,8 @@
 /**
  * The curate dialog's Dates section (#2649, mock C4): when the place was
- * built, when and how it ended, when it was rebuilt, and whose word that is.
+ * built, when and how it ended, when it was rebuilt, and whose word that is;
+ * for an institution, when it was founded, which a curator sets, changes or
+ * takes off here (`FoundingEdit`, #3174).
  * A curator answers the place's standing here, through its own endpoint
  * (`setExperienceStanding`): a gone place still stands, its end is another
  * day or word, or a standing place no longer stands. Each act asks its reason
@@ -29,7 +31,8 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
 import { ReasonedButton, ReasonPick, type PickedReason } from './ReasonPick';
 import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from './DayChoice';
-import { standingRows } from './periodWords';
+import { placeDateRows, standingRows } from './periodWords';
+import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
@@ -59,17 +62,26 @@ export function EndingChoice<E extends PlaceEnding = PlaceEndingChoice>({ value,
 interface Props {
   experienceId: number;
   name: string;
+  /** The kinds the place is offered in: an art museum's founding can be added (`FoundingEdit`). */
+  kindIds: readonly number[];
   /** The region the curator has open, which the log names (#863). */
   regionId?: number | null;
   /** After an answer landed: the caller refreshes what shows the place. */
   onAnswered: () => void;
 }
 
-/** A period list as the section's two-column lines, in a place's words or a kind's ("Opened", "Closed"). */
-function DateRows({ periods, of = 'place' }: { periods: PlaceStanding['periods']; of?: 'place' | 'kind' }) {
+/**
+ * A period list as the section's two-column lines, in a place's words or a
+ * kind's ("Opened", "Closed"); the place's with its founding first ("Founded
+ * 1830", #3174), and no "Built 1830" where its standing starts on it.
+ */
+function DateRows({ periods, of = 'place', founded = null }: {
+  periods: PlaceStanding['periods']; of?: 'place' | 'kind'; founded?: PlaceStanding['founded'];
+}) {
+  const rows = of === 'place' ? placeDateRows(periods, founded) : standingRows(periods, of);
   return (
     <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0 }}>
-      {standingRows(periods, of).map((row) => (
+      {rows.map((row) => (
         <Box key={`${row.label}-${row.when}`} sx={{ display: 'contents' }}>
           <Typography component="dt" variant="body2" color="text.secondary">{row.label}</Typography>
           <Typography component="dd" variant="body2" sx={{ m: 0 }}>{row.when}</Typography>
@@ -135,7 +147,7 @@ function endFormOf(data: PlaceStanding, endOf: KindRow | null, offer: PickedDay 
   };
 }
 
-export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: Props) {
+export function PlaceDatesSection({ experienceId, name, kindIds, regionId, onAnswered }: Props) {
   const queryClient = useQueryClient();
   const standing = useQuery({
     queryKey: queryKeys.curation.placeStanding(experienceId),
@@ -193,9 +205,9 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
         <Typography variant="subtitle2">Dates</Typography>
         <HelpHint label="what happens to these dates" text="A later run that reads other dates asks you on the review page." />
       </Stack>
-      {data.periods.length === 0
+      {data.periods.length === 0 && !data.founded
         ? <Typography variant="body2" color="text.secondary">No dates recorded.</Typography>
-        : <DateRows periods={data.periods} />}
+        : <DateRows periods={data.periods} founded={data.founded} />}
       {data.source && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
           {sourceHref ? <Link href={sourceHref} target="_blank" rel="noopener noreferrer">From {data.source}: {name}</Link> : `From ${data.source}`}
@@ -230,6 +242,9 @@ export function PlaceDatesSection({ experienceId, name, regionId, onAnswered }: 
         ) : (
           <Button size="small" variant="outlined" onClick={openEnd}>It no longer stands…</Button>
         )}
+        <FoundingEdit
+          experienceId={experienceId} name={name} standing={data} kindIds={kindIds} regionId={regionId} onAnswered={onAnswered}
+        />
       </Stack>
 
       <Dialog open={editing} onClose={() => setEditing(false)} maxWidth="xs" fullWidth>

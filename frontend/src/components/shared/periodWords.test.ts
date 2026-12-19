@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { madeWords, periodDateWords, standingRows, type Period, type PeriodDate } from './periodWords';
+import { madeWords, periodDateWords, placeDateRows, standingRows, type Period, type PeriodDate } from './periodWords';
 
 const on = (year: number, rest: Partial<PeriodDate> = {}): PeriodDate =>
   ({ year, month: null, day: null, span: null, circa: false, property: null, statement: null, ...rest });
@@ -26,6 +26,29 @@ describe('standingRows', () => {
   it('reads the Gemäldegalerie\'s founding as founded, not built (#3105)', () => {
     expect(standingRows([{ from: on(1830), ended: false, until: null, ending: null }], 'founding'))
       .toEqual([{ label: 'Founded', when: '1830' }]);
+  });
+});
+
+describe('placeDateRows (#3174)', () => {
+  const open = (from: PeriodDate): Period => ({ from, ended: false, until: null, ending: null });
+
+  it('reads the Gemäldegalerie, standing from its founding, as founded 1830 and never also built 1830', () => {
+    expect(placeDateRows([open(on(1830))], on(1830))).toEqual([{ label: 'Founded', when: '1830' }]);
+  });
+
+  it('says when a museum founded earlier came to this building, since or from', () => {
+    expect(placeDateRows([open(on(1998))], on(1830))).toEqual([
+      { label: 'Founded', when: '1830' }, { label: 'In this building since', when: '1998' },
+    ]);
+    expect(placeDateRows([{ from: on(1998), ended: true, until: on(2020), ending: null }], on(1830))).toEqual([
+      { label: 'Founded', when: '1830' }, { label: 'In this building from', when: '1998' }, { label: 'Ended', when: '2020' },
+    ]);
+  });
+
+  it('keeps a building older than the founding as built, and a place with no founding as its standing alone', () => {
+    // The Uffizi's building of 1560, beside a gallery founded in 1581.
+    expect(placeDateRows([open(on(1560))], on(1581))).toEqual([{ label: 'Founded', when: '1581' }, { label: 'Built', when: '1560' }]);
+    expect(placeDateRows([open(on(1560))], null)).toEqual([{ label: 'Built', when: '1560' }]);
   });
 });
 
