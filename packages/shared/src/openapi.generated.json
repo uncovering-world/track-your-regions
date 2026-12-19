@@ -38566,7 +38566,7 @@
           },
           "catalogue": {
             "type": "boolean",
-            "description": "Whether the answer was the pass's, read off Wikidata (ADR-0150), rather than a curator's."
+            "description": "Whether the answer was the pass's, a *part of* read off Wikidata (ADR-0150) or the World Heritage list's *two places* (ADR-0272), rather than a curator's."
           }
         },
         "required": [
@@ -38576,7 +38576,7 @@
           "catalogue"
         ],
         "additionalProperties": false,
-        "description": "A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it from Wikidata again."
+        "description": "A near pair's answer taken back (#1991): the pair is open on the review queue again, and the pass never answers it again, from Wikidata or the World Heritage list."
       },
       "MergeProposalsAnswered": {
         "type": "object",

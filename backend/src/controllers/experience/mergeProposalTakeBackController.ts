@@ -3,10 +3,11 @@
  * POST /api/experiences/:id/merge-proposals/:proposalId/take-back
  *
  * The answer may be the pass's, read off Wikidata's statement that one
- * place's item is part of the other's (ADR-0150), or a curator's. Either way
+ * place's item is part of the other's (ADR-0150) or off the World Heritage
+ * list's two components of one site (ADR-0272), or a curator's. Either way
  * the take-back opens the pair again, so it is back on the review queue, and
- * marks it, so the pass never answers it from Wikidata a second time: a
- * curator who said no to the statement is not overruled by the next drain.
+ * marks it, so the pass never answers it a second time: a curator who said
+ * no to the catalogue's answer is not overruled by the next drain.
  * *One place* is not taken back here: its merge is undone from the history,
  * which opens the pair with it (`reopenMergedPair`). A *part of* takes the
  * part out with it (#2125): the record the answer stands on is withdrawn, the
@@ -27,6 +28,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { holdPairingShared, lockTwoExperiences, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
+import { WORLD_HERITAGE_LIST } from '../../db/seriesQuestionWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { mergeProposalParamsSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
@@ -158,7 +160,9 @@ function takenBackDetails(pair: AnsweredPair, taken: TakenBackPair): Record<stri
   return {
     proposalId: pair.id, otherId: pair.other_id, otherName: pair.other_name, answer: taken.answer,
     ...(taken.foundBy === 'shared_item' ? { foundBy: 'shared_item' } : {}),
-    ...(taken.partId === null ? {} : { partId: taken.partId }), ...(taken.catalogue ? { catalogue: 'wikidata' } : {}),
+    ...(taken.partId === null ? {} : { partId: taken.partId }),
+    // The catalogue answers part of from Wikidata, and two places from the World Heritage list (ADR-0272).
+    ...(taken.catalogue ? { catalogue: taken.answer === 'two' ? WORLD_HERITAGE_LIST : 'wikidata' } : {}),
     ...(taken.foundBy === 'within' ? { foundBy: 'within', innerId: taken.innerId, outerId: taken.outerId } : {}),
   };
 }

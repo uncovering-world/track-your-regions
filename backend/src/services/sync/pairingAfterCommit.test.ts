@@ -11,7 +11,7 @@ import { drainPairing } from './mergeProposalFinder.js';
 import { pairAfterCommit, pairingSettled } from './pairingAfterCommit.js';
 
 const drain = vi.mocked(drainPairing);
-const done = { places: 1, wholeCatalogue: false, open: 0, fromWikidata: 0 };
+const done = { places: 1, wholeCatalogue: false, open: 0, fromWikidata: 0, fromList: 0 };
 
 /** A drain that ends when the test says so. */
 function heldDrain(): () => void {

@@ -727,12 +727,18 @@ export async function carryRingLabels(signal: AbortSignal): Promise<void> {
 }
 
 /**
+ * Whether the entities table holds any row, as SQL, for a statement that reads
+ * the subset and must not read an emptied one as answered (`entitiesAreHeld`).
+ */
+export const ENTITIES_HELD_SQL = 'EXISTS (SELECT 1 FROM wikidata_entities)';
+
+/**
  * Whether the entities table holds any row. It is unlogged (ADR-0105 decision
  * 5): a crash of the database empties it while the logged record of the build
  * still says a subset is in place.
  */
 export async function entitiesAreHeld(): Promise<boolean> {
-  const result = await pool.query<{ held: boolean }>('SELECT EXISTS (SELECT 1 FROM wikidata_entities) AS held');
+  const result = await pool.query<{ held: boolean }>(`SELECT ${ENTITIES_HELD_SQL} AS held`);
   return Boolean(result.rows[0]?.held);
 }
 

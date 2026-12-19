@@ -4,9 +4,9 @@
  * places' locks (ADR-0077 decision 4, ADR-0086 decision 6).
  *
  * The table's writers are a closed list the backend lint names
- * (`MERGE_PROPOSAL_WRITE_RULES`): the pass, which proposes and answers
- * *part of* from Wikidata (`services/sync/mergeProposalFinder.ts`), and this
- * module. An answer is kept, never deleted: *two places* is what keeps a pair
+ * (`MERGE_PROPOSAL_WRITE_RULES`): the pass, which proposes, answers *part of*
+ * from Wikidata and *two places* from the World Heritage list
+ * (`services/sync/mergeProposalFinder.ts`), and this module. An answer is kept, never deleted: *two places* is what keeps a pair
  * from being proposed again, *one place* records the merge the curator ran,
  * and *part of* records which place is the part, whose record makes it one
  * (#2125). A curator's no to a place lying within another is the pair
@@ -108,9 +108,9 @@ export interface TakenBackPair extends AnsweredPair {
 
 /**
  * Take a pair's *part of* or *two places* back (#1991), the pass's answer from
- * Wikidata or a curator's, under both places' locks: the pair is open again,
- * on the review queue, and marked, so the pass never answers it from Wikidata
- * again. A curator's no to lying within (#2125) was never a question on the
+ * Wikidata or the World Heritage list (ADR-0272) or a curator's, under both
+ * places' locks: the pair is open again, on the review queue, and marked, so
+ * the pass never answers it again. A curator's no to lying within (#2125) was never a question on the
  * queue: taking it back gives back the *two places* on the names it replaced,
  * as the history row of the no recorded it, or deletes the pair where there
  * was none. `expected` is the answer and the question the caller's scope was
@@ -142,7 +142,8 @@ export async function takeBackMergeProposal(
        DELETE FROM experience_merge_proposals p USING was
         WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NULL
      ), given_back AS (
-       UPDATE experience_merge_proposals p SET found_by = $6, answered_by = $7, answered_at = $8::timestamptz
+       UPDATE experience_merge_proposals p
+          SET found_by = $6, answered_by = $7, answered_at = $8::timestamptz, answered_by_catalogue = $10
          FROM was
         WHERE p.id = was.id AND was.found_by = 'within' AND $6::text IS NOT NULL
      ), opened AS (
@@ -154,7 +155,7 @@ export async function takeBackMergeProposal(
      )
      SELECT id, answer, part_id, catalogue, found_by FROM was`,
     [proposalId, locks.a.id, locks.b.id, TAKEABLE_ANSWERS, expected.foundBy,
-      before?.foundBy ?? null, before?.answeredBy ?? null, before?.answeredAt ?? null, expected.answer],
+      before?.foundBy ?? null, before?.answeredBy ?? null, before?.answeredAt ?? null, expected.answer, before?.catalogue ?? false],
   );
   const row = result.rows[0];
   if (!row) return null;
@@ -169,6 +170,8 @@ export interface ReplacedAnswer {
   foundBy: string;
   answeredBy: number | null;
   answeredAt: string;
+  /** Whether it was the catalogue's: the World Heritage list's *two places* (ADR-0272); absent on a row logged before it. */
+  catalogue?: boolean;
 }
 
 /**
@@ -195,7 +198,9 @@ async function refusedPairSides(
  * places' locks. A pair a curator answered two places because their names
  * are alike becomes this answer, since the curator has now said no to the
  * other question too, and the answer it replaced is answered, for the history
- * row, so a take-back gives it back; a pair the pass holds open, merged or
+ * row, so a take-back gives it back; the World Heritage list's *two places* on
+ * two components (ADR-0272) becomes the curator's alike, and is given back as
+ * the list's; a pair the pass holds open, merged or
  * answered part of is never within, and is left as it is. Measured as the
  * pass measures a pair: between the places' pins, with the similarity of
  * their names. Answers the pair's id, or null where it was left.
@@ -206,7 +211,8 @@ export async function refuseLiesWithin(
   userId: number,
 ): Promise<{ id: number; replaced: ReplacedAnswer | null } | null> {
   const prior = await client.query<ReplacedAnswer>(
-    `SELECT found_by AS "foundBy", answered_by AS "answeredBy", to_json(answered_at)#>>'{}' AS "answeredAt"
+    `SELECT found_by AS "foundBy", answered_by AS "answeredBy", to_json(answered_at)#>>'{}' AS "answeredAt",
+            answered_by_catalogue AS catalogue
        FROM experience_merge_proposals
       WHERE place_a = LEAST($1::int, $2::int) AND place_b = GREATEST($1::int, $2::int)
         AND answer = 'two' AND found_by <> 'within'`,
@@ -221,7 +227,8 @@ export async function refuseLiesWithin(
        FROM experiences i, experiences o
       WHERE i.id = $1 AND o.id = $2
      ON CONFLICT (place_a, place_b) DO UPDATE
-        SET found_by = 'within', answered_by = EXCLUDED.answered_by, answered_at = EXCLUDED.answered_at
+        SET found_by = 'within', answered_by = EXCLUDED.answered_by, answered_at = EXCLUDED.answered_at,
+            answered_by_catalogue = false
       WHERE p.answer = 'two' AND p.found_by <> 'within'
      RETURNING p.id`,
     [locks.inner.id, locks.outer.id, userId],
