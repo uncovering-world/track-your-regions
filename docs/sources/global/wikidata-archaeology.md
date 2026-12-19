@@ -4,8 +4,8 @@ name: Wikidata, the world's archaeological sites, archaeology museums and the fi
 publisher: Wikimedia Foundation and the Wikidata community
 urls:
   home: https://www.wikidata.org/
-  dataset: https://query.wikidata.org/
-  api: https://query.wikidata.org/sparql
+  dataset: https://query-next.wikidata.org/
+  api: https://query-next.wikidata.org/sparql
   terms: https://www.wikidata.org/wiki/Wikidata:Licensing
 family: global
 kinds: [archaeology]

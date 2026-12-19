@@ -73,17 +73,27 @@ A case waits out a busy service for two minutes at most, then reports that it co
 - *Compression:* the [robot policy](https://wikitech.wikimedia.org/wiki/Robot_policy) asks for
   gzip. The runtime's `fetch` sends `Accept-Encoding: gzip` by default; nothing sets it by hand.
 
-**Wikidata Query Service** (`query.wikidata.org/sparql`).
-- *Rules* ([user manual § Query limits](https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual)):
-  - 60 s of processing time per minute per client;
-  - 30 failing queries a minute;
-  - 5 parallel queries per address;
-  - a 60 s deadline;
-  - a 429 with `Retry-After` is to be honoured, and a client that keeps sending after one can be banned.
-- *Code:* `sync/wikidataUtils.ts` `sparqlQuery` → `inTurn`, POST, bot UA, a 55 s server timeout.
-  Every query in the process takes one turn, and the next starts after the last one's duration
-  (#1307). A curator's image suggestion (`geocodeController.ts`) has its own short client and skips
-  the layer on a 429.
+**Wikidata Query Service** (`query-next.wikidata.org/sparql`, the QLever-backed service, #3099;
+read on **2026-12-19**). The Blazegraph service at `query.wikidata.org` may degrade from February 2027
+and is switched off in June 2027, and its hostname does not move over.
+- *Rules* ([API § Rate limits](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/API)),
+  for an unauthenticated client, per address or User-Agent:
+  - about 4 queries a second and no more than 240 a minute;
+  - about 18 queries at once;
+  - a 60 s deadline, and a `timeout` parameter carries its unit (`55000ms`): a bare number is a 400;
+  - a 429 past those limits, which the page says may change; limits by query cost are announced for
+    January 2027;
+  - the User-Agent follows the [Wikimedia APIs access policy](https://www.mediawiki.org/wiki/Wikimedia_APIs/Access_policy).
+- *What the engine reads differently* ([Migrate](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate)):
+  `hint:` lines are ignored, `SERVICE wikibase:label` works and `wikibase:around` does not exist.
+  A point's neighbours are found by a `geof:distance` filter, in kilometres and with no unit argument
+  ([the geospatial rewrite](https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/Rewrite_of_Geospatial_Services_and_Functions)).
+  A query that runs out of time comes back as a 504, which the run retries as it does any 5xx.
+- *Code:* `sync/wikidataUtils.ts` `sparqlQuery` → `inTurn`, POST, bot UA, a 55 s server timeout, to
+  `WIKIDATA_ENDPOINT`. Every query in the process takes one turn, and the next starts after the last
+  one's duration (#1307), so the process never asks two at once. A curator's image suggestion
+  (`geocodeController.ts`) asks the same endpoint through its own short client and skips the layer
+  on a 429.
 - *Route:* bulk questions read the local subset (ADR-0101, ADR-0119); live is the fallback.
   A source whose runs read the subset reads one Wikidata of one date (#3096): its *Fix pictures*
   reads the image from the copy too (`subsetImages` in `wikidataPictureRepair.ts`), so a picture

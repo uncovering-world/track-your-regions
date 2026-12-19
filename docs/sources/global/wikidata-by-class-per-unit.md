@@ -4,7 +4,7 @@ name: Wikidata, a kind's classes read within a unit
 publisher: Wikimedia Foundation and the Wikidata community
 urls:
   home: https://www.wikidata.org/
-  dataset: https://query.wikidata.org/
+  dataset: https://query-next.wikidata.org/
   api: https://qlever.dev/api/wikidata
   terms: https://www.wikidata.org/wiki/Wikidata:Licensing
 family: global
