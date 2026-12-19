@@ -34,12 +34,13 @@ import {
   type PeriodEnd, type SourcedPeriod, type StandingAnswer, type StandingFault,
 } from '../../db/placePeriodsWriter.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
+import { answerFoundingUnderLock } from './placeFounding.js';
 import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import type { UserRole } from '../../types/auth.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_STOOD, samePlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_FOUNDED, PLACE_STOOD, samePlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
 
 /** What a curator sends about whether a place stands, and whether it was gone as they saw it. */
 export interface StandingVerdict {
@@ -74,7 +75,13 @@ export async function setExperienceStanding(
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
 
   const regionId = await loggedRegion(caller, experienceId, body.regionId, logRegionId);
-  const outcome = await answerStandingUnderLock(experienceId, caller.id, regionId, body);
+  const { answer, founded, expected, ...said } = body;
+  const outcome = answer === 'founded'
+    // A founding is the place's own (#3174): written as the curator's, a standing it started moving with it.
+    ? await answerFoundingUnderLock(experienceId, caller.id, regionId, {
+      founded: founded ?? null, reasonCode: said.reasonCode, note: said.note, expected: { founded: expected.founded ?? null },
+    })
+    : await answerStandingUnderLock(experienceId, caller.id, regionId, { ...said, answer, expected: { gone: expected.gone } });
   if (outcome.refusal) {
     const { status, ...payload } = outcome.refusal;
     throw new Refusal(status, payload);
@@ -360,7 +367,7 @@ async function kindStandingsOf(client: PoolClient, experienceId: number, caller:
 /**
  * The place's standing as the curate dialog shows it (#2649): its standing
  * periods for every kind, whose view they are, and the item that source knows
- * the place by.
+ * the place by, and the founding of the institution it is (#3174).
  * GET /api/experiences/:id/standing
  */
 export async function getExperienceStanding(
@@ -372,15 +379,16 @@ export async function getExperienceStanding(
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
   const client = await pool.connect();
   try {
-    const held = (await heldPeriodsOf(client, experienceId))[PLACE_STOOD];
-    const { rows: [place] } = await client.query<{ gone: boolean; source: string | null; item: string | null }>(
-      `SELECT e.gone, src.name AS source,
+    const lists = await heldPeriodsOf(client, experienceId);
+    const held = lists[PLACE_STOOD];
+    const { rows: [place] } = await client.query<{ gone: boolean; source: string | null; item: string | null; founding_claimed: boolean }>(
+      `SELECT e.gone, src.name AS source, $3 = ANY(e.curated_fields) AS founding_claimed,
               (SELECT m.external_id FROM ${MEMBERSHIPS} m
                 WHERE m.experience_id = e.id AND m.source_id = src.id AND m.external_id ~ '^Q[1-9][0-9]*$'
                 ORDER BY m.id LIMIT 1) AS item
          FROM experiences e LEFT JOIN experience_sources src ON src.id = $2
         WHERE e.id = $1`,
-      [experienceId, held?.sourceId ?? null],
+      [experienceId, held?.sourceId ?? null, PLACE_FOUNDED],
     );
     if (!place) throw notFound('Experience not found');
     return {
@@ -390,6 +398,8 @@ export async function getExperienceStanding(
       source: held && held.sourceId !== CURATOR_SOURCE_ID ? place.source : null,
       item: held && held.sourceId !== CURATOR_SOURCE_ID ? place.item : null,
       byCurator: decidedByCurator(held),
+      founded: lists[PLACE_FOUNDED]?.periods[0]?.from ?? null,
+      foundingByCurator: place.founding_claimed,
     };
   } finally {
     client.release();

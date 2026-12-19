@@ -147,6 +147,9 @@ export const CLAIM_FIELDS = {
     'subjects.commemorates', 'subjects.depicts',
     // Who made it and in what role, as its makers list holds them (#2651).
     'makers',
+    // The institution's founding, as its periods hold it (#3174): a curator's
+    // date, or a curator's word that it has none, which no run fills again.
+    'founded',
   ],
   // A membership's: its admission, its type within the kind, a part's
   // confirmed Wikidata items (ADR-0200), and what the List says of a World
