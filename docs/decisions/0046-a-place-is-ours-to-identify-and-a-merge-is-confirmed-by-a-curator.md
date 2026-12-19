@@ -15,6 +15,7 @@ a proposal. Decision 7 narrowed by [ADR-0199](0199-a-visit-is-one-row-on-the-pla
 a visit to a part is read upward, never written there. Decision 2 narrowed by
 [ADR-0203](0203-a-place-made-of-parts-is-never-merged-and-claims-no-item.md): a place made of parts is never merged, on an equal item or otherwise.
 Decision 6 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): geometry derives "lies within" without a curator's answer, and never a part.
+Decision 4 narrowed by [ADR-0272](0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md): the World Heritage list answers *two places* to two of its components a near pair joins, where nothing ties them further.
 Every other decision stands
 
 ---

@@ -1,7 +1,7 @@
 # ADR-0150: Wikidata's part-of answers a near pair
 
 **Date:** 2026-10-25
-**Status:** Accepted — decision 1 narrowed by [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md): a statement answers a near pair without a curator only toward a record that already has parts; decision 1 narrowed by [ADR-0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md): a statement toward a place with parts proposes a pair at any distance, and the pass answers it only within 10 km
+**Status:** Accepted — decision 1 narrowed by [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md): a statement answers a near pair without a curator only toward a record that already has parts; decision 1 narrowed by [ADR-0259](0259-a-part-statement-toward-a-place-with-parts-is-read-at-any-distance-and-answered-within-10-km.md): a statement toward a place with parts proposes a pair at any distance, and the pass answers it only within 10 km; decision 2 narrowed by [ADR-0272](0272-the-world-heritage-list-answers-two-of-its-components-a-near-pair-joins-two-places.md): the catalogue also answers *two places*, with no statement, to two components of one site
 **Issue:** [#1991](https://github.com/uncovering-world/track-your-regions/issues/1991)
 
 ---
