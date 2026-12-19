@@ -225,9 +225,9 @@ newer main (a rewritten-past head is compared by its tree, #1391); the
 commands it marks `run here` go on the `Touched:` line of the
 wave's `Review round <n> — dispositions` comment, and `/pr-create` § 8 *Done*
 runs them on the head to be merged.
-This paragraph is the one statement of that rule; `CLAUDE.md`,
-`CONTRIBUTING.md` § Testing, `/pr-create` § 2.6 and the development
-guide's § Verification Workflow carry it in one sentence and point here.
+This paragraph is the one statement of that rule; `CONTRIBUTING.md`
+§ Testing, `/pr-create` § 2.6 and the development guide's § Verification
+Workflow carry it in one sentence and point here.
 
 The smoke lane stands up the isolated test stack and seeds its fixture
 automatically before running the Playwright smoke specs; `test:db` runs
