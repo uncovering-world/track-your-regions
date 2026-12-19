@@ -195,7 +195,7 @@ cathedral's first period and before the `from_first` of its second.
   year, so a period from "the century of 1900" until 18 February 1870 is refused although the
   century's span holds 1870; a closure and an occurrence may lie
   ahead. `PERIOD_SAYS` is the vocabulary, which `curationLogActions.test.ts` holds to the
-  schema's, and `REPORTED_SAYS` what a run reports of it (`stood` and `used`).
+  schema's, and `REPORTED_SAYS` what a run reports of it.
 - The writer, `db/placePeriodsWriter.ts`, the only module that writes the two tables (ADR-0069,
   `PLACE_PERIOD_WRITE_RULES`), under the place's `LockedExperience`: `writePlacePeriods` replaces
   the place's whole list of periods that say one thing, or a membership's when it is given a kind
@@ -432,6 +432,32 @@ refusals or in the facts any verdict reads.
   2026-12-07. A beginning a run wrote before the rule is taken off by the gate below, as any
   period the source no longer reports: written under a trusted source or on a place no reader
   sees, and asked on a place a reader sees under a gated one.
+- An institution's beginning is its founding (#3105, `institutionsOf` in
+  `places/institutions.ts`). A museum's item most often describes the museum, and its inception
+  or opening is the day the collection was founded, wherever it was kept then. The Gemäldegalerie
+  states 1830, when it opened in the Altes Museum, and has stood at the Kulturforum since 1998.
+  Such an item reports its beginning a second time, as a founding (`founded`, `PLACE_FOUNDED` in
+  `@tyr/shared/lifetime`): one open period from that date, which the card's dates line names
+  ("Founded in 1830."). The founding also stays the start of the standing the run reads, because
+  a museum was nowhere before it was founded. Neither designation rule above takes it away: a
+  museum typed with a designation's class, or listed on the day it was founded, keeps its
+  founding as its beginning. Tate Modern, founded in 2000, is not offered as of 1990. No item
+  dates the present building (measured on #3105, 2026-12-18), so the Gemäldegalerie is offered as
+  of 1950 until a curator dates its building.
+
+  An item is an institution's where a class of it lies under *museum* and no class of it names a
+  place of its own. Such a class is a building outside the museum tree (a *palace*, a *castle*, a
+  *chapel*, a *villa*), a *garden*, a *park*, an *archaeological site*, or a house museum class
+  (`HOUSE_MUSEUM_CLASSES`). *Museum building* and *architectural landmark* name no place of their
+  own. The roots are asked of the items' classes in one question (`fetchRootsOfClasses`). On the
+  development catalogue on 2026-12-19, 246 places whose standing starts on an inception or an
+  opening read as institutions: 143 art museums, 107 in Archaeology, 13 in Monuments & memorials
+  and one place of worship, the Creation Museum (a place offered in two kinds counted in each).
+  Among those that keep their building's beginning are the Uffizi (a palace, 1560), Windsor Castle
+  and the Scrovegni Chapel. A founding is gated as a use is (`listAction` in
+  `lifetimeWrites.ts`). The first a source reports passes as a fill, and a curator's founding is kept.
+  On a place readers see, a gated source's other founding, or one it no longer reports, is asked on
+  the dates card (`HeldPeriodCard`), whose table says "Founded". It takes no place on or off a list.
 - A gap is an end the place outlived and the first start wholly after it (`gapsOf`): the
   Cathedral of Christ the Saviour in Moscow, opened in 1883 and blown up on 5 December 1931,
   states an inception of 19 August 2000, and reads as two standing periods, 1883 → 5 December
@@ -9293,11 +9319,16 @@ moves the card to another section opens that one (Liverpool's, from *No longer l
 2023 to *Not yet listed* as of 1980). A card Map mode hands Discover without a kind opens in the
 kind whose section holds it (`useKindlessCard`), though that kind may offer it no more.
 
-A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes the
-place's standing periods, its uses and its standing in each kind it is offered in, from the by-id
-read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`), one sentence per event:
-"Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000." It sits after the kind
-chips and before the description, and is drawn only where the place holds a period.
+A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes an
+institution's founding, the place's standing periods, its uses and its standing in each kind it
+is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
+one sentence per event: "Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000."
+A museum founded elsewhere reads "Founded in 1830." (#3105): a standing that starts on the
+founding says nothing more, and one that starts later is when it came here, "Founded in 1830.
+In this building since 1998.", or "from 1998" where that building's standing ended. One that
+starts earlier is the building's own date: "Founded in 1830. Built in 1700." It sits after the kind
+chips and before the description, and is drawn only
+where the place holds a period.
 
 A moved place's card says where it stood before (#3044, `PastSitesLine` in `components/shared/`),
 one line under the dates line per earlier site, the latest first and at most three, from the same
