@@ -6,14 +6,16 @@
  *   closed as a museum on 3 March 2024);
  * - `gone`: the place's standing ends where readers see it standing (the
  *   Kakhovka Dam, 6 June 2023), dated or not (the Colossus of Rhodes);
- * - `gap`: more than a century between an end and the next start, which the
- *   item cannot say was empty (the Odeon of Herodes Atticus, 267 to 1953);
+ * - `gap`: certainly more than a century between an end and the next start,
+ *   which the item cannot say was empty (the Odeon of Herodes Atticus, 267 to
+ *   1953), by the rule the run asks it by and a ruin is written over it by
+ *   (`longGapsOf`);
  * - `opening`: a start still ahead the kind's rule doubts, beside a sign the
  *   place is open;
  * - `dates`: any other difference a gated source reports.
  */
 
-import { latestDayOnEarth, periodOf } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, longGapsOf, periodOf } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import type { Period, PeriodDate } from '../shared/periodWords';
 
@@ -23,9 +25,6 @@ export type HeldShape =
   | { shape: 'gap'; from: PeriodDate; to: PeriodDate; since: PeriodDate | null }
   | { shape: 'opening' }
   | { shape: 'dates' };
-
-/** How many years apart an end and the next start must be for the years between to be asked. */
-const LONG_GAP_YEARS = 100;
 
 const asDate = (date: PeriodDate) => ({ year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa });
 
@@ -46,12 +45,6 @@ export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'curr
       : { shape: 'gone', until: last.until, ending: last.ending };
   }
   if (!last.ended && beginsAhead(last)) return { shape: 'opening' };
-  for (let i = 0; i + 1 < held.proposed.length; i += 1) {
-    const end = held.proposed[i].until;
-    const start = held.proposed[i + 1].from;
-    if (end && start && start.year - end.year > LONG_GAP_YEARS) {
-      return { shape: 'gap', from: end, to: start, since: held.current[0]?.from ?? null };
-    }
-  }
-  return { shape: 'dates' };
+  const [gap] = longGapsOf(held.proposed);
+  return gap ? { shape: 'gap', from: gap.until, to: gap.from, since: held.current[0]?.from ?? null } : { shape: 'dates' };
 }

@@ -30,6 +30,15 @@ describe('heldShape', () => {
     })).toEqual({ shape: 'gap', from: on(267), to: on(1953), since: on(161) });
   });
 
+  it('asks no gap where the years between may be less than a century: the century of 1800 to 1960', () => {
+    // The century of 1800 may end on 31 December 1899, some 60 years before 1960.
+    const century = { ...on(1800), span: 'century' as const };
+    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), century), open(on(1960))] }))
+      .toEqual({ shape: 'dates' });
+    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), on(1800)), open(on(1960))] }))
+      .toEqual({ shape: 'gap', from: on(1800), to: on(1960), since: on(1700) });
+  });
+
   it('asks whether a place is open where its opening is still ahead', () => {
     expect(heldShape({ ofMembership: false, says: 'stood', current: [], proposed: [open(on(2999))] })).toEqual({ shape: 'opening' });
   });

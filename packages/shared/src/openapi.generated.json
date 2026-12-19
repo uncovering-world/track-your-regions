@@ -34145,7 +34145,8 @@
               "closed",
               "held",
               "sited",
-              "founded"
+              "founded",
+              "ruined"
             ],
             "description": "What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893)."
           },
@@ -34217,7 +34218,8 @@
               "closed",
               "held",
               "sited",
-              "founded"
+              "founded",
+              "ruined"
             ]
           },
           "answer": {
@@ -34338,6 +34340,10 @@
               }
             ]
           },
+          "ruinStood": {
+            "description": "With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135).",
+            "type": "boolean"
+          },
           "reasonCode": {
             "type": "string",
             "enum": [
@@ -34403,11 +34409,19 @@
           "gone": {
             "type": "boolean",
             "description": "Whether the place is gone once the answer is written."
+          },
+          "ruinWritten": {
+            "description": "Whether the ruin a gap's \"its ruin stood\" asks for was written: false where the place's own dates do not take it, and the answer stands; null where none was asked.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         },
         "required": [
           "experienceId",
-          "gone"
+          "gone",
+          "ruinWritten"
         ],
         "additionalProperties": false,
         "description": "A held list answered."
@@ -44298,6 +44312,183 @@
             ],
             "description": "When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known."
           },
+          "ruined": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it began, to its precision; null where that is not known."
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it ended; null on an open period and on one that ended on a day not known."
+                },
+                "ending": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "destroyed",
+                        "demolished",
+                        "removed",
+                        "collapsed",
+                        "closed"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "How a standing period ended, where its source says."
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until",
+                "ending"
+              ],
+              "additionalProperties": false
+            },
+            "description": "When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943."
+          },
           "kinds": {
             "type": "array",
             "items": {
@@ -44499,6 +44690,7 @@
           "sited",
           "used",
           "founded",
+          "ruined",
           "kinds"
         ],
         "additionalProperties": false,

@@ -561,15 +561,13 @@ const ReadPeriod = z.strictObject({
 
 export const PlaceTime = z.strictObject({
   stood: z.array(ReadPeriod).describe('The periods the place itself stood, in time order (ADR-0217 decision 5).'),
-  sited: z.array(z.strictObject({
-    period: ReadPeriod,
-    at: z.strictObject({ longitude: z.number(), latitude: z.number() }),
-  })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
+  sited: z.array(z.strictObject({ period: ReadPeriod, at: z.strictObject({ longitude: z.number(), latitude: z.number() }) })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
   used: z.array(ReadPeriod).describe('What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC.'),
   founded: EndDay.nullable().describe(
     'When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the'
     + ' Altes Museum. Null where the place is no institution, or its founding is not known.',
   ),
+  ruined: z.array(ReadPeriod).describe('When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943.'),
   kinds: z.array(z.strictObject({ kind_id: z.number().int(), periods: z.array(ReadPeriod) })).describe(
     'Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from'
     + ' 2021 until 3 March 2024. Only kinds with such periods.',

@@ -390,6 +390,9 @@ export const heldPeriodAnswerBodySchema = z.object({
   ending: z.enum(PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]])
     .nullable().optional().describe('With yes, on the place\'s standing: how it ended instead of the source\'s word; null where not known.'),
   from: heldDaySchema.nullable().optional().describe('With yes: the day it opened instead of the source\'s; null where not known.'),
+  ruinStood: z.boolean().optional().describe(
+    'With no, on the place\'s standing: its ruin stood in the source\'s long gap, which is written as a ruin over it (#3135).',
+  ),
   reasonCode: z.enum(reasonsOf(
     reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES),
     reasonsOf(PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES),
@@ -403,4 +406,7 @@ export const heldPeriodAnswerBodySchema = z.object({
 }).refine(b => !b.ofMembership || b.ending === undefined, {
   message: 'A kind\'s own standing ends by closing, and takes no other word',
   path: ['ending'],
+}).refine(b => !b.ruinStood || (b.answer === 'no' && b.says === 'stood' && !b.ofMembership), {
+  message: 'Only a no to the place\'s standing says its ruin stood',
+  path: ['ruinStood'],
 });

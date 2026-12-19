@@ -130,8 +130,10 @@ order:
 | `closed` | it could not be visited | the Pergamon Museum: October 2023 → 2027 |
 | `held` | an event took place there | Holy Week in Seville: 21 → 28 March 2027 |
 | `sited` | it stood at another site, held in `location` | the Arch of Neutrality in central Ashgabat: 12 December 1998 → 2010 |
+| `ruined` | it stood in ruins: a condition of the place, never an end (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md)) | the Kaiser-Wilhelm-Gedächtniskirche in Berlin: 22 November 1943 → open |
 
-Only the end of the place's standing says the place is gone; the end of a use never does. Each
+Only the end of the place's standing says the place is gone; the end of a use never does, and a
+ruin never does either. Each
 source's view of the same periods is in `record_periods`, keyed by its record, as its view of the
 name and the picture is its `reported_*` columns (ADR-0084). The question a run raised about one
 list of that view is a row of its own in `record_period_questions`, keyed by the record and the
@@ -769,8 +771,15 @@ the record's view and what the place holds (`heldPeriodOpenSql`: asked, not refu
 membership), last in the queue's order. Its shape follows the list (`heldShape`): *Is the Kakhovka
 Dam gone?* with the day and how it ended to take or change; *Did Frick Madison close?* for a
 membership's closing; *Was anything of the Odeon of Herodes Atticus left to see from 267 to 1953?*
-for a gap over a century, where a ruin that stood answers no; an opening still ahead; or the two
-lists side by side. The curator picks one of the two answers, its day and how it ended where a
+for a gap certainly over a century by the rule the run asks it by (`longGapsOf`, `@tyr/shared/lifetime`:
+the century of 1800 to 1960 may be 60 years and is asked as dates); an opening still ahead; or the
+two lists side by side. A gap's ruin that stood answers no, and on the place's own standing writes
+a ruin over the gap the card asked, the list's first (`ruinStood`, #3135), from the end before it
+until the start after; a later gap of the same list was never asked and takes no ruin from this
+answer. A gap from a BC day to an AD one counts no year zero: 31 December 50 BC to 1 January AD 51
+is 99 years and a day. Where the place's ruins or standing do not take it, the Odeon held as standing
+only from 1953, the no is saved without the ruin and the answer says so (`ruinWritten`), which the
+card's notice line reads. The curator picks one of the two answers, its day and how it ended where a
 yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
 gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
@@ -808,7 +817,7 @@ word; `writePlacePeriods` refuses a `sited` list. Positions are held in one tota
 (`positionOrder`: a start not known first, then by the days each may have ended and started on,
 then by its site), which the writer sorts by, and the rule reads them as a set, so the order a
 source states them in decides neither whether its list stands nor how it is held. The rule holds the other way too
-(`strandedPosition`): a curator's change of the place's standing that would leave a site outside
+(`strandedPeriod`, which asks a ruin the same): a curator's change of the place's standing that would leave a site outside
 it, the Arch marked gone in 2005, is refused with the site named, from the standing card and from
 a held list's yes alike, and a run's standing that would is held for a curator (`decideLifetime`)
 rather than written. The run's reader asks `positionsFault` too, without the standing, so a list
@@ -842,6 +851,29 @@ the last site off is not asked again until a source reports another view of them
 leaves it standing. The list's rows are
 replaced on each write, so a row's id names one site for as long as it stands, and a *Remove* from
 a stale screen is a 409 rather than taking another site off.
+
+**A place's ruins** (#3135, [ADR-0267](../decisions/0267-a-places-ruin-is-a-period-of-its-condition-it-stands-keeps-its-roles-and-is-shown-as-a-mark.md)).
+A ruin is a period of the place that says `ruined`, `kind_id` null: the place stood in ruins from
+one date until another, or still does. It is a condition, never an end: a ruin stands, so the
+place stays on today's maps and in every kind it is offered in, a ruined temple among Places of
+worship included, and a dated trip to a ruin fits. The Kaiser-Wilhelm-Gedächtniskirche has stood
+in ruins since 22 November 1943; the Church of Our Lady in Dresden from 1945 until it was
+consecrated again in 2005. The rule both sides ask is `ruinsFault` in `@tyr/shared/lifetime`: no
+two ruins overlap, none lies ahead, and each lies within a time the place stood, an open ruin
+within an open standing. A ruin stands, so a dated one that spans a gap in the place's standing
+closes it (`bridgedStanding`): the Church of Our Lady, held as gone from 15 February 1945 until 30
+October 2005, stands from 1726 once a curator says it was in ruins all that time, and a trip of
+1980 to it fits; a ruin whose start is not known closes no gap, since nothing says it spans one.
+`writeRuins` (`db/placePeriodsWriter.ts`) is the one writer, under the place's lock: it writes the
+list whole as the curator's, writes the closed standing as the curator's first where a ruin
+bridges a gap, and returns the rule's fault, writing nothing, where the list breaks it;
+`writePlacePeriods` refuses a `ruined` list. A change of the standing that would leave a ruin
+outside it is the curator's to settle, as for a past position (`strandedPeriod`): the
+Kaiser-Wilhelm-Gedächtniskirche marked gone in 1961 while its ruin is open is refused with "This
+place has been in ruins since 22 November 1943. Those dates would leave its ruin outside the time it stood"
+(`strandedWords`, its dates worded by `services/sentenceDates.ts`), and a run's standing that would is held. A run writes no ruin yet;
+a curator writes one by answering a source's long gap *Yes, its ruin stood* (below).
+The rows are replaced on each write, so an id is never handed to another ruin.
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 
@@ -9338,15 +9370,16 @@ moves the card to another section opens that one (Liverpool's, from *No longer l
 kind whose section holds it (`useKindlessCard`), though that kind may offer it no more.
 
 A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes an
-institution's founding, the place's standing periods, its uses and its standing in each kind it
-is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
+institution's founding, the place's standing periods, its uses, its ruins and its standing in each
+kind it is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
 one sentence per event: "Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000."
 A museum founded elsewhere reads "Founded in 1830." (#3105): a standing that starts on the
 founding says nothing more, and one that starts later is when it came here, "Founded in 1830.
 In this building since 1998.", or "from 1998" where that building's standing ended. One that
-starts earlier is the building's own date: "Founded in 1830. Built in 1700." It sits after the kind
-chips and before the description, and is drawn only
-where the place holds a period.
+starts earlier is the building's own date: "Founded in 1830. Built in 1700." A ruin is one
+sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
+1945 until 2005.", or "In ruins." where its start is not known. It sits after the kind
+chips and before the description, and is drawn only where the place holds a period.
 
 A moved place's card says where it stood before (#3044, `PastSitesLine` in `components/shared/`),
 one line under the dates line per earlier site, the latest first and at most three, from the same

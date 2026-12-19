@@ -108,8 +108,9 @@ CREATE TABLE IF NOT EXISTS place_periods (
     kind_id integer CONSTRAINT place_periods_kind_id_fkey REFERENCES experience_kinds(id),
     -- stood (the place itself stood), used (what it housed or was used for), closed (it could not be
     -- visited), held (an event took place there), sited (it stood at a point it has since left, a
-    -- past position). Only a stood period that ends takes the place, or its membership in the
-    -- period's kind, off today's lists. Its CHECK is place_periods_says_check, below.
+    -- past position), ruined (it stood in ruins, a condition and never an end). Only a stood period
+    -- that ends takes the place, or its membership in the period's kind, off today's lists. Its
+    -- CHECK is place_periods_says_check, below.
     says varchar(8) NOT NULL,
     -- Time order among the place's periods of the same kind (or none) that say the same, from 1.
     ordinal smallint NOT NULL CONSTRAINT place_periods_ordinal_check CHECK (ordinal > 0),
@@ -189,7 +190,7 @@ CREATE INDEX IF NOT EXISTS idx_place_periods_proposal ON place_periods (proposal
 -- (positionsFault in @tyr/shared/lifetime). A run proposes one and only a curator's word writes it.
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_says_check;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
 ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS location geometry(Point,4326);
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_sited_holds_a_point;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_sited_holds_a_point CHECK ((says = 'sited') = (location IS NOT NULL));
@@ -211,7 +212,15 @@ ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_founded_is_a_d
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_founded_is_a_date
     CHECK (says <> 'founded' OR (from_year IS NOT NULL AND NOT ended AND kind_id IS NULL AND ordinal = 1));
 
-COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, ADR-0217): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, or was founded as an institution. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
+-- A ruin (#3135, ADR-0267): a period saying the place stood in ruins, a condition of the place and
+-- never an end of it. The Kaiser-Wilhelm-Gedächtniskirche in Berlin is in ruins since 22 November
+-- 1943; the Church of Our Lady in Dresden was from 1945 until 2005. A ruin names no kind
+-- (place_periods_kind_of_standing), no ending (place_periods_ending_of_standing), no words
+-- (place_periods_what_of_use) and no point (place_periods_sited_holds_a_point): the checks above
+-- hold all of that. That ruins do not overlap, never lie ahead, and lie within the time the place
+-- stood is the rule both sides apply (ruinsFault in @tyr/shared/lifetime), asked by the writer.
+
+COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, or stood in ruins. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
 -- source last reported, in the shape of place_periods, written whole by the run beside the record's
@@ -255,7 +264,7 @@ CREATE TABLE IF NOT EXISTS record_periods (
 -- item's coordinate dated with an end time (P625 with P582).
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_says_check;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
 -- A source's view of the institution's founding (#3105), as place_periods holds it.
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_founded_is_a_date;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_founded_is_a_date
@@ -297,7 +306,7 @@ CREATE TABLE IF NOT EXISTS record_period_questions (
 
 ALTER TABLE record_period_questions DROP CONSTRAINT IF EXISTS record_period_questions_says_check;
 ALTER TABLE record_period_questions ADD CONSTRAINT record_period_questions_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
 
 COMMENT ON TABLE record_period_questions IS 'The question a run raised about one list of a record''s view of a place''s periods, and a curator''s no to it (#2865, ADR-0217 decision 3). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 

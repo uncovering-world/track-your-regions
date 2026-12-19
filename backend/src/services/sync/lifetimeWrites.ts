@@ -61,12 +61,12 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, longGapsOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPeriod, writePlacePeriods, writeRecordPeriods,
   type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
@@ -164,27 +164,11 @@ export function fills(standing: boolean, held: readonly GatedPeriod[], next: rea
       toldTheSame(period, other) && (period.until === null || samePlaceDate(period.until, other.until)))));
 }
 
-/** How long a gap in a place's standing a run may fill in unasked, in years. */
-export const LONGEST_GAP_FILLED = 100;
-
-/** The days of `LONGEST_GAP_FILLED` years, in the count `periodOf` orders days by: every month has 31. */
-const LONGEST_GAP_DAYS = LONGEST_GAP_FILLED * 12 * 31;
-
-/**
- * Whether `next` opens a gap in the place's standing that is certainly longer
- * than `LONGEST_GAP_FILLED` years and that the place does not hold: from the
- * last day one period may have ended to the first day the next may have
- * begun. A gap with an end not known has no length.
- */
+/** Whether `next` opens a gap in the place's standing longer than `LONGEST_GAP_FILLED` years (`longGapsOf`) that the place does not hold. */
 function opensLongGap(held: readonly SourcedPeriod[], next: readonly SourcedPeriod[]): boolean {
   const holds = (until: SourcedDate, from: SourcedDate) => held.some((period, index) =>
     samePlaceDate(period.until, until) && samePlaceDate(held[index + 1]?.from ?? null, from));
-  return next.some((period, index) => {
-    const until = period.until;
-    const from = next[index + 1]?.from;
-    if (!until || !from || holds(until, from)) return false;
-    return periodOf(from).first - periodOf(until).last > LONGEST_GAP_DAYS;
-  });
+  return longGapsOf(next).some(({ until, from }) => !holds(until, from));
 }
 
 /**
@@ -245,8 +229,8 @@ function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods 
  * What the gate does with one of the place's own lists the run reads
  * (`listAction`, which gates an institution's founding as it gates a use:
  * asked on a place readers see, #3105), less a standing that would leave one
- * of the place's earlier sites outside it, which is the curator's to settle
- * (#2893): held, never written.
+ * of the place's earlier sites or ruins outside it, which is the curator's to
+ * settle (#2893, #3135): held, never written.
  */
 function placeListAction(
   says: PeriodSays, next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>,
@@ -254,7 +238,7 @@ function placeListAction(
 ): ListAction {
   const action = listAction(says === PLACE_STOOD, next, stored[says], gate, today, answered);
   if (says !== PLACE_STOOD || (action !== 'fill' && action !== 'write')) return action;
-  return strandedPosition(stored[PLACE_SITED]?.periods ?? [], next, today) ? 'hold' : action;
+  return strandedPeriod(stored, next, today) ? 'hold' : action;
 }
 
 /**
@@ -565,7 +549,7 @@ export async function writeStandingInKind(
   // A kind closed, and every other reads nothing of the building: the place keeps its list.
   const place = union?.length === 0 && standing.length > 0 ? placeBefore : union;
   if (!place || periodsFault(PLACE_STOOD, place, today)) return { day: true };
-  const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], place, today);
+  const stranded = strandedPeriod(stored, place, today);
   if (stranded) return { stranded };
   if (alone) {
     await writePlacePeriods(client, lock, PLACE_STOOD, place, by);
@@ -607,7 +591,7 @@ async function soleKindStanding(
   const ends = building.length > 0 && !standsBy(building, today) && !sameList(building, placeBefore);
   if (ends) {
     if (periodsFault(PLACE_STOOD, building, today)) return { day: true };
-    const stranded = strandedPosition(stored[PLACE_SITED]?.periods ?? [], building, today);
+    const stranded = strandedPeriod(stored, building, today);
     if (stranded) return { stranded };
     await writePlacePeriods(client, lock, PLACE_STOOD, building, answer.by);
   }

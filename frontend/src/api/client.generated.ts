@@ -4072,6 +4072,44 @@ export const PlaceTimeFoundedSpan = {
 /**
  * A decade, century or millennium stated by one of its years.
  */
+export type PlaceTimeRuinedItemFromSpan = typeof PlaceTimeRuinedItemFromSpan[keyof typeof PlaceTimeRuinedItemFromSpan] | null;
+
+
+export const PlaceTimeRuinedItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeRuinedItemUntilSpan = typeof PlaceTimeRuinedItemUntilSpan[keyof typeof PlaceTimeRuinedItemUntilSpan] | null;
+
+
+export const PlaceTimeRuinedItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeRuinedItemEnding = typeof PlaceTimeRuinedItemEnding[keyof typeof PlaceTimeRuinedItemEnding] | null;
+
+
+export const PlaceTimeRuinedItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
 export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPeriodsItemFromSpan[keyof typeof PlaceTimeKindsItemPeriodsItemFromSpan] | null;
 
 
@@ -4269,6 +4307,50 @@ export type PlaceTimeFounded = {
 /**
  * When it began, to its precision; null where that is not known.
  */
+export type PlaceTimeRuinedItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeRuinedItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeRuinedItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeRuinedItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeRuinedItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeRuinedItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeRuinedItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeRuinedItemEnding;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
 export type PlaceTimeKindsItemPeriodsItemFrom = {
   /**
      * A year before the common era is negative.
@@ -4331,6 +4413,8 @@ export interface PlaceTime {
   used: PlaceTimeUsedItem[];
   /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
   founded: PlaceTimeFounded;
+  /** When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943. */
+  ruined: PlaceTimeRuinedItem[];
   /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */
   kinds: PlaceTimeKindsItem[];
 }
@@ -7193,6 +7277,7 @@ export const HeldPeriodSays = {
   held: 'held',
   sited: 'sited',
   founded: 'founded',
+  ruined: 'ruined',
 } as const;
 
 export interface PastSite {
@@ -12912,6 +12997,7 @@ export const HeldPeriodAnswerBodySays = {
   held: 'held',
   sited: 'sited',
   founded: 'founded',
+  ruined: 'ruined',
 } as const;
 
 export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
@@ -12998,6 +13084,8 @@ export interface HeldPeriodAnswerBody {
   ending?: HeldPeriodAnswerBodyEnding;
   /** With yes: the day it opened instead of the source's; null where not known. */
   from?: HeldPeriodAnswerBodyFrom;
+  /** With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135). */
+  ruinStood?: boolean;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no; a past position's own (#2893). */
   reasonCode: HeldPeriodAnswerBodyReasonCode;
   /** @maxLength 1000 */
@@ -13022,6 +13110,11 @@ export interface HeldPeriodAnswered {
   experienceId: number;
   /** Whether the place is gone once the answer is written. */
   gone: boolean;
+  /**
+     * Whether the ruin a gap's "its ruin stood" asks for was written: false where the place's own dates do not take it, and the answer stands; null where none was asked.
+     * @nullable
+     */
+  ruinWritten: boolean | null;
 }
 
 export type TimeProposalAnswerBodyAnswer = typeof TimeProposalAnswerBodyAnswer[keyof typeof TimeProposalAnswerBodyAnswer];

@@ -134,7 +134,52 @@ describe('a gap in a place\'s standing', () => {
     expect(mockedAnswer).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Save: its ruin stood' }));
 
-    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.objectContaining({ answer: 'no', reasonCode: 'place-history' })));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.objectContaining({
+      answer: 'no', reasonCode: 'place-history', ruinStood: true,
+    })));
+  });
+
+  it('says no ruin stood with "nothing was left", and none on a kind\'s own gap (#3135)', async () => {
+    show(ODEON);
+    fireEvent.click(screen.getByRole('button', { name: 'No, nothing was left' }));
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: nothing was left' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.not.objectContaining({ ruinStood: expect.anything() })));
+  });
+
+  it('says the answer is saved without the ruin where the place\'s own dates do not take it', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 302, gone: false, ruinWritten: false });
+    const onDone = vi.fn();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <HeldPeriodCard items={[ODEON]} onDone={onDone} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, its ruin stood' }));
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: its ruin stood' }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(
+      "Odeon of Herodes Atticus: your answer is saved, without the ruin. It does not fit the place's own dates.",
+    ));
+  });
+
+  it('asks the ordinary dates question where the gap may be under a century, by the rule the server reads', () => {
+    // The century of 1800 may end in 1899, some 60 years before 1960: no gap a ruin is written over.
+    const century = { ...on(1800), span: 'century' as const };
+    show(heldItem(303, 'Old Mill', {
+      ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), century), open(on(1960))],
+    }));
+    expect(screen.getByText("Do Old Mill's dates change?")).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Yes, its ruin stood' })).toBeNull();
+  });
+
+  it('writes no ruin over a gap in a kind\'s own standing, which is no condition of the place (#3135)', async () => {
+    show({ ...ODEON, held_period: { ...ODEON.held_period!, ofMembership: true } } as ReviewQueueItem);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, its ruin stood' }));
+    knowFrom(/history says so/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: its ruin stood' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.not.objectContaining({ ruinStood: expect.anything() })));
   });
 });
 

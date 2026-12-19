@@ -13,40 +13,13 @@
  * date to its precision.
  */
 
-import { readsAbout, spanWords, yearWords } from '@tyr/shared/dateWords';
+import { readsAbout } from '@tyr/shared/dateWords';
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { EndDate, MisfitFacts } from '../../db/visits.js';
 import type { Refused } from '../../db/visitWriter.js';
 import { Refusal } from '../../middleware/errorHandler.js';
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
-  'November', 'December'];
-
-/**
- * A date's words, to its precision: "8 March 1966", "October 2023", "1966",
- * "AD 320", "the 1960s", "the 19th century", "about 1503". The span and the
- * year are `@tyr/shared/dateWords`', as the web app prints them; a month and
- * a day are worded here, in the English of the sentence.
- */
-function dateWords(date: EndDate): string {
-  const spanned = spanWords(date);
-  if (spanned !== null || date.month === null) {
-    return date.span && !readsAbout(date) ? `the ${spanned}` : spanned ?? yearWords(date.year);
-  }
-  const month = `${MONTHS[date.month - 1]} ${yearWords(date.year)}`;
-  return date.day === null ? month : `${date.day} ${month}`;
-}
-
-/**
- * A date's words where the sentence gives it no preposition ("stood until",
- * "since", "from"), with "about" on a date its source gives as approximate:
- * "stood until about 1966", never "until 1966" of a circa end. A span that
- * already reads "about" its year is not said twice.
- */
-function bareWords(date: EndDate): string {
-  return date.circa && !readsAbout(date) ? `about ${dateWords(date)}` : dateWords(date);
-}
+import { bareWords, dateWords } from '../../services/sentenceDates.js';
 
 /** When something happened, with its preposition: "on 8 March 1966", "in 1973", "around 1966". */
 function whenWords(date: EndDate): string {

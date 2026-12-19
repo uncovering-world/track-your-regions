@@ -6,13 +6,14 @@
  * where a place holds no period. Closures and occurrences are a curator's
  * entries the card does not print. Its past positions are the sites it stood at
  * before, which the card says under the dates line (#3044). An institution's
- * founding opens the dates line, "Founded in 1830." (#3105).
+ * founding opens the dates line, "Founded in 1830." (#3105). Its ruins are a
+ * condition it stood in (#3135, ADR-0267): "In ruins since 22 November 1943."
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { stoodPeriodSql } from '../../db/readerPredicates.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
-import { PLACE_FOUNDED, PLACE_SITED } from '@tyr/shared/lifetime';
+import { PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED } from '@tyr/shared/lifetime';
 
 /** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
 function periodJsonSql(p: string): string {
@@ -24,7 +25,7 @@ function periodJsonSql(p: string): string {
 
 /**
  * The place's time as one `json` value: its own standing periods (`stood`), its
- * uses (`used`), and per kind it is offered in, the periods its standing in
+ * uses (`used`), its ruins (`ruined`), and per kind it is offered in, the periods its standing in
  * that kind holds (`kinds`), each list in time order. `place` is the
  * `experiences` alias.
  */
@@ -44,6 +45,8 @@ export function placeTimeSql(place = 'e'): string {
       -- The institution's founding (#3105): one open period from its date (place_periods_founded_is_a_date).
       'founded', (SELECT ${periodJsonSql('fp')} -> 'from' FROM place_periods fp
                    WHERE fp.experience_id = ${place}.id AND fp.kind_id IS NULL AND fp.says = '${PLACE_FOUNDED}'),
+      -- When it stood in ruins (#3135): the Church of Our Lady in Dresden, 1945 until 2005.
+      'ruined', ${own(`tp.says = '${PLACE_RUINED}'`)},
       'kinds', COALESCE((SELECT json_agg(json_build_object('kind_id', tm.kind_id, 'periods', kinds.periods)
                                          ORDER BY tk.display_priority, tm.kind_id)
                   FROM ${MEMBERSHIPS} tm
@@ -75,6 +78,7 @@ export function placeTimeOf(time: PlaceTime | null): PlaceTime {
     })),
     used: (time?.used ?? []).map(periodOf),
     founded: time?.founded ? periodOf({ from: time.founded, ended: false, until: null, ending: null }).from : null,
+    ruined: (time?.ruined ?? []).map(periodOf),
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),
   };
 }

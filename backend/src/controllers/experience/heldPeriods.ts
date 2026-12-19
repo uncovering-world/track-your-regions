@@ -23,6 +23,13 @@
  * Yes writes them through `writePastPositions`, which refuses a site that
  * overlaps another or lies outside the time the place stood; the curator may
  * give both of its days instead of the source's.
+ *
+ * A gap's no says what stood in it: *Yes, its ruin stood* keeps the place
+ * standing and writes a ruin over the long gap the card asked, the first the
+ * source states (`ruinStood`, #3135, ADR-0267): the Odeon of Herodes Atticus in ruins from
+ * 267 until 1953, a gap the place held closed with it (`writeRuins`). Where
+ * the place's own dates do not take the ruin, the no is saved without it, and
+ * the answer says so (`ruinWritten`).
  */
 
 import type { PoolClient, QueryResult } from 'pg';
@@ -35,7 +42,8 @@ import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  recordListOf, refuseRecordedPositions, refuseRecordPeriods, setRecordAsked, PLACE_END_FIRST, strandedPositionWords, writePastPositions, writePlacePeriods, type RecordList, type SourcedPeriod,
+  recordListOf, refuseRecordedPositions, refuseRecordPeriods, ruinsOf, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions,
+  writePlacePeriods, writeRuins, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -43,7 +51,7 @@ import type { heldPeriodAnswerBodySchema, idParamSchema } from '../../types/inde
 import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, periodsFault, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, longGapsOf, periodsFault, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
@@ -201,7 +209,28 @@ async function writeYes(
   });
   if (!fault) return null;
   if ('placeEnded' in fault) return PLACE_END_FIRST;
-  return 'stranded' in fault ? strandedPositionWords(fault.stranded) : "That day does not fit the place's other dates. Choose another day";
+  return 'stranded' in fault ? strandedWords(fault.stranded) : "That day does not fit the place's other dates. Choose another day";
+}
+
+/**
+ * A gap's *its ruin stood* (#3135): a ruin over the long gap the card asked,
+ * the list's first (`heldShape`), from the end before it until the start
+ * after, beside the place's other ruins. A later gap of the same list was
+ * never put to the curator, so no ruin is written over it on this answer.
+ * Whether it was written: a ruin the place's own dates do not take is
+ * left out and the answer stands, since the no is true whatever the place
+ * holds. The Odeon held as standing only from 1953 does not take a ruin from
+ * 267, and the curator is told so rather than refused an answer they cannot
+ * change. A list with no long gap is a body the card never sends.
+ */
+async function writeGapRuins(
+  client: PoolClient, lock: LockedExperience, list: RecordList, userId: number,
+): Promise<{ refusal: string } | { written: boolean }> {
+  const [gap] = longGapsOf(await recordListOf(client, list));
+  if (!gap) return { refusal: 'The source states no long gap for a ruin to fill' };
+  const held = (await ruinsOf(client, lock.id)).map((one) => one.period);
+  const ruin: SourcedPeriod = { from: gap.until, ended: true, until: gap.from, ending: null, what: null };
+  return { written: !('fault' in await writeRuins(client, lock, [...held, ruin], userId)) };
 }
 
 /** The answer under the place's lock, in one transaction. */
@@ -236,8 +265,12 @@ export async function answerHeldPeriodUnderLock(
     const record = open.rows[0];
     if (!record) return await refuse({ status: 409, error: 'Already answered, or the source has said something else since. Reload to see it' });
 
+    let ruinWritten: boolean | null = null;
     if (answer.answer === 'no') {
       await refuseRecordPeriods(client, locked.lock, list, userId);
+      const ruin = answer.ruinStood ? await writeGapRuins(client, locked.lock, list, userId) : null;
+      if (ruin && 'refusal' in ruin) return await refuse({ status: 400, error: ruin.refusal });
+      ruinWritten = ruin?.written ?? null;
     } else {
       const fault = await writeYes(client, locked.lock, list, answer, { ...record, userId });
       if (fault) return await refuse({ status: 400, error: fault });
@@ -251,11 +284,11 @@ export async function answerHeldPeriodUnderLock(
       details: {
         answer: answer.answer, says: list.says, ofMembership: list.ofMembership,
         until: answer.until ?? null, ending: answer.ending ?? null, from: answer.from ?? null,
-        note: answer.note ?? null,
+        ...(answer.ruinStood ? { ruinStood: true, ruinWritten } : {}), note: answer.note ?? null,
       },
     });
     await client.query('COMMIT');
-    return { result: { experienceId, gone } };
+    return { result: { experienceId, gone, ruinWritten } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;
