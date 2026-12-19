@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palatine-hill
+ids: {wikidata: Q200642}
+statements:
+  name: Palatine Hill
+  alias: [Palatino]
+  shape: area
+  location: {lat: 41.88833, lon: 12.48694}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: parco-archeologico-del-colosseo, role: component, source: https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://www.sovraintendenzaroma.it/content/forum-pass-alla-scoperta-dei-fori-foro-romano-palatino-e-fori-imperiali-un-unico-percorso-di
+  - https://en.wikipedia.org/wiki/Palatine_Hill

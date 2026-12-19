@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: colosseum
+ids: {wikidata: Q10285}
+statements:
+  name: Colosseum
+  alias: [Colosseo, Flavian Amphitheatre]
+  shape: area
+  location: {lat: 41.89028, lon: 12.49222}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: parco-archeologico-del-colosseo, role: component, source: judgement, note: "the park is named for it and its ticket admits to it; colosseo.it did not answer when read"}
+  construction: {from: "0072", until: "0080"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Colosseum
+notes: |
+  Begun under Vespasian in AD 72 and completed under Titus in 80. Its underground is a feature a later
+  pass can write.

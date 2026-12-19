@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q18448486, whc: "91"}
+statements:
+  name: Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura
+  alias: [Historic Centre of Rome]
+  shape: area
+  location: {lat: 41.899, lon: 12.47}
+  placed_in: Italy > Lazio > Rome
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1980"}
+    criterion: [i, ii, iii, iv, vi]
+sources:
+  - https://www.wikidata.org/wiki/Q18448486
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+notes: |
+  The property UNESCO lists as 91: the historic centre within the Aurelian Walls, and the properties of the
+  Holy See in Rome outside the Vatican, among them the Lateran, Santa Maria Maggiore and St Paul Outside the
+  Walls (Wikidata's list of its parts). Inscribed in 1980 on criteria (i), (ii), (iii), (iv) and (vi), and
+  shared with the Holy See. Its area and the year of its extension are left out: UNESCO's page refuses
+  automated readers, and no source read states them.
