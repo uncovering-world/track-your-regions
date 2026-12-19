@@ -187,6 +187,19 @@ function checkIdentifiers(subjects: Map<string, GoldSubject>, problems: string[]
   }
 }
 
+/**
+ * The gold and its survey line name one item. An id written from memory is the error this catches; where the
+ * survey line holds the wrong item, the line is corrected with its source, never the gold left to disagree.
+ */
+function itemProblems(subject: GoldSubject, entry: { slug: string; wikidata: string | null; same_as: string[] }): string[] {
+  if (!entry.wikidata) return [];
+  const held = statementsOf(subject.data.ids?.wikidata);
+  const line = [entry.wikidata, ...entry.same_as];
+  if (held.some((id) => line.includes(String(id)))) return [];
+  const named = held.length > 0 ? `names ${held.join(', ')}` : 'names no Wikidata item';
+  return [`${subject.file}: survey line ${entry.slug} is ${line.join(' or ')}, and the file ${named}: the two name one item`];
+}
+
 /** Each survey line a gold file names, by `city/slug`, with the file; a line named twice or no line of its city is a problem. */
 function nameSurveyLines(subjects: Map<string, GoldSubject>, coverage: CoverageFiles, problems: string[]): Map<string, string> {
   const named = new Map<string, string>();
@@ -197,9 +210,9 @@ function nameSurveyLines(subjects: Map<string, GoldSubject>, coverage: CoverageF
       problems.push(`${subject.file}: a subject of world/ names no one city's survey line`);
       continue;
     }
-    if (!(coverage.expectations.get(subject.city) ?? []).some((entry) => entry.slug === line)) {
-      problems.push(`${subject.file}: expectation ${line} is no line of expectations/${subject.city}.jsonl`);
-    }
+    const entry = (coverage.expectations.get(subject.city) ?? []).find((candidate) => candidate.slug === line);
+    if (!entry) problems.push(`${subject.file}: expectation ${line} is no line of expectations/${subject.city}.jsonl`);
+    else problems.push(...itemProblems(subject, entry));
     const first = named.get(`${subject.city}/${line}`);
     if (first) problems.push(`${subject.file}: expectation ${line} is already ${first}'s`);
     else named.set(`${subject.city}/${line}`, subject.file);
