@@ -766,15 +766,42 @@ const CLEARED_WORDS: Record<string, string> = {
 };
 
 /**
+ * The word a history row of the World Heritage list's answer carries: to the
+ * series question (ADR-0260), and *two places* to two of a site's components
+ * a near pair joins (ADR-0272).
+ */
+const WORLD_HERITAGE_LIST = 'world-heritage-list';
+
+/**
  * A near place with a name alike answered (#1249): "Dzordzor Chapel and The
  * main chapel (Dzordzor) (#41532): one place", "Durham Cathedral (#13341): two
- * places", "…: part of this place" or "…: this place is part of it".
+ * places", "…: part of this place" or "…: this place is part of it". The
+ * catalogue's answer adds what it rests on: Wikidata's statement, or the World
+ * Heritage list's two components.
  */
 function formatMergeProposalAnswered(d: Record<string, unknown>): string | null {
   const answer = pairAnswerLine(d);
   if (answer === null) return null;
-  const statement = d.catalogue === 'wikidata' ? wikidataStatementLine(d) : null;
-  return statement === null ? answer : `${answer}\n${statement}`;
+  const basis = catalogueBasisLine(d);
+  return basis === null ? answer : `${answer}\n${basis}`;
+}
+
+/** What the catalogue's answer to a pair rests on: Wikidata's statement, or the World Heritage list's two lines. */
+function catalogueBasisLine(d: Record<string, unknown>): string | null {
+  if (d.catalogue === 'wikidata') return wikidataStatementLine(d);
+  if (d.catalogue === WORLD_HERITAGE_LIST) return componentsBasisLine(d.basis);
+  return null;
+}
+
+/**
+ * What the World Heritage list's *two places* rests on (ADR-0272), this
+ * place's reference first: "The World Heritage list: two components of Rock
+ * Art of the Mediterranean Basin, 874-190 and 874-197".
+ */
+function componentsBasisLine(value: unknown): string | null {
+  const basis = value as { siteName?: unknown; ref?: unknown; otherRef?: unknown } | null | undefined;
+  if (typeof basis?.siteName !== 'string' || typeof basis.ref !== 'string' || typeof basis.otherRef !== 'string') return null;
+  return `The World Heritage list: two components of ${basis.siteName}, ${basis.ref} and ${basis.otherRef}`;
 }
 
 /** The pair and what it was answered, in the history's words. */
@@ -825,13 +852,21 @@ function wikidataStatementLine(d: Record<string, unknown>): string | null {
   return `Wikidata: ${subject} ${statement.subject} states “${property}” (${statement.property}) ${value} ${statement.value}`;
 }
 
-/** A pair's answer taken back (#1991): "Sassi di Matera (#202): part of this place — taken back, asked again". */
+/** Whose answer a take-back names, beside a curator's: Wikidata's or the World Heritage list's. */
+const TAKEN_BACK_FROM: Record<string, string> = { wikidata: ' from Wikidata', [WORLD_HERITAGE_LIST]: ' from the World Heritage list' };
+
+/**
+ * A pair's answer taken back (#1991): "Sassi di Matera (#202): part of this
+ * place — taken back from Wikidata, asked again", "…: two places — taken back
+ * from the World Heritage list, asked again" (ADR-0272).
+ */
 function formatMergeProposalTakenBack(d: Record<string, unknown>): string | null {
   const answer = pairAnswerLine(d);
   if (answer === null) return null;
   // A no to lying within, taken back, asks nothing: the place lies within the other again (#2125).
   if (d.foundBy === 'within') return `${answer} — taken back`;
-  return `${answer} — taken back${d.catalogue === 'wikidata' ? ' from Wikidata' : ''}, asked again`;
+  const from = typeof d.catalogue === 'string' ? TAKEN_BACK_FROM[d.catalogue] ?? '' : '';
+  return `${answer} — taken back${from}, asked again`;
 }
 
 /** The names a series act lists, in its order: a group's members, or the parts its take-back withdrew. */
@@ -839,9 +874,6 @@ function namesIn(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((place: { name?: unknown } | null) => (typeof place?.name === 'string' ? [place.name] : []));
 }
-
-/** The word a history row of the World Heritage list's answer to the series question carries (ADR-0260). */
-const WORLD_HERITAGE_LIST = 'world-heritage-list';
 
 /**
  * What the World Heritage list's answer rests on (ADR-0260): "The World
@@ -1211,8 +1243,8 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * (ADR-0271), its own *part of* read off
  * Wikidata's statement (ADR-0150), a run that refused a place it had let in
  * (#2650), a run that let in a place gone at a date its source gives
- * (ADR-0228), and a group of places the World Heritage list answered
- * (ADR-0260).
+ * (ADR-0228), and a group of places (ADR-0260) or two places (ADR-0272) the
+ * World Heritage list answered.
  */
 export function catalogueActor(entry: { action: string; details?: unknown }): string | null {
   if (catalogueMerge(entry)) return 'The catalogue — one Wikidata item';
@@ -1226,7 +1258,8 @@ export function catalogueActor(entry: { action: string; details?: unknown }): st
     return "The catalogue, on Jev's reading";
   }
   if (entry.action === 'merge_proposal_answered' && details?.catalogue === 'wikidata') return 'The catalogue — Wikidata';
-  if (entry.action === 'series_question_answered' && details?.catalogue === WORLD_HERITAGE_LIST) {
+  if ((entry.action === 'series_question_answered' || entry.action === 'merge_proposal_answered')
+    && details?.catalogue === WORLD_HERITAGE_LIST) {
     return 'The catalogue, from the World Heritage list';
   }
   return null;
