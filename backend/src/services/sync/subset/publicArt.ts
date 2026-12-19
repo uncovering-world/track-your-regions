@@ -19,6 +19,7 @@ import { castKey, namingPart } from '../publicArt/castNaming.js';
 import type { SubjectFacts } from '../publicArt/subjects.js';
 import { parseWktPoint, preferredCoordinate, withCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
+import { namedTermsOf } from './names.js';
 import {
   articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, pictureOf, picturesOf, standingStatements, textOf,
   wktOf, yearOf,
@@ -73,10 +74,16 @@ function castsOf(
   });
 }
 
-/** The pool row's facts about one kept entity; null for one with no point where a point is required. */
+/**
+ * The pool row's facts about one kept entity; null for one with no point where
+ * a point is required, and for one with no name (`namedTermsOf`), which is
+ * never named by its id (#3164).
+ */
 function poolEntity(
   id: string, kept: Kept, terms: Map<string, Terms>, placeless: boolean,
 ): PoolEntity | null {
+  const label = terms.get(id)?.label;
+  if (!label) return null;
   const { claims } = kept.entity;
   const points = bestStatements(claims.P625).filter(s => parseWktPoint(wktOf(s.value) ?? '') !== null);
   const wkt = preferredCoordinate(points.map(s => wktOf(s.value)));
@@ -88,7 +95,7 @@ function poolEntity(
   const enwiki = kept.entity.sitelinks.enwiki;
   return {
     qid: id,
-    label: terms.get(id)?.label ?? id,
+    label,
     description: terms.get(id)?.description ?? null,
     lat: at?.lat ?? null,
     lon: at?.lon ?? null,
@@ -125,7 +132,7 @@ async function poolOf(ids: string[], placeless: boolean): Promise<PoolEntity[]> 
   const kept = await entitiesOf(ids);
   const parts = [...new Set([...kept.values()].flatMap(({ entity }) => bestStatements(entity.claims.P625).flatMap(partsOf)))];
   // The parts' labels name an edition's casts (#880).
-  const terms = await termsOf([...kept.keys(), ...parts]);
+  const terms = await namedTermsOf([...kept.keys(), ...parts]);
   return [...kept].map(([id, entity]) => poolEntity(id, entity, terms, placeless))
     .filter((e): e is PoolEntity => e !== null);
 }
@@ -233,11 +240,12 @@ export async function subsetSubjectFacts(ids: string[]): Promise<Map<string, Sub
 /** What each container is called, is, and stands in or is part of, as `fetchContainerFacts` answers. */
 export async function subsetContainerFacts(ids: string[]): Promise<Map<string, ContainerFacts>> {
   const kept = await entitiesOf(ids);
-  const terms = await termsOf(ids);
+  const terms = await namedTermsOf(ids);
   const out = new Map<string, ContainerFacts>();
   for (const [id, { entity }] of kept) {
     const { claims } = entity;
     out.set(id, {
+      // Only a refusal's reason names a container, to a curator: one with no name is told by its id.
       label: terms.get(id)?.label ?? id,
       classes: itemsOf(bestStatements(claims.P31)),
       parents: [...itemsOf(standingStatements(claims.P276)), ...itemsOf(standingStatements(claims.P361))],

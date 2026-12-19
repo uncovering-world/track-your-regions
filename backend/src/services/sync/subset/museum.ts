@@ -20,6 +20,7 @@ import type { VenueHolding, WorkDetails } from '../museum/venueSideQueries.js';
 import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
 import { isQid, parseWktPoint, preferredCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
+import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
@@ -54,12 +55,18 @@ function creatorsOf(statements: CompactStatement[] | undefined, terms: Map<strin
   return out;
 }
 
-/** The pool row of a kept work, typed by `type` (the class it was collected under) or the generic one. */
-function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { label: string; qid: string | null }): PoolWork {
+/**
+ * The pool row of a kept work, typed by `type` (the class it was collected
+ * under) or the generic one; null for a work with no name (`namedTermsOf`),
+ * which is never named by its id (#3164).
+ */
+function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { label: string; qid: string | null }): PoolWork | null {
   const { claims } = kept.entity;
+  const label = terms.get(id)?.label;
+  if (!label) return null;
   return {
     qid: id,
-    label: terms.get(id)?.label ?? id,
+    label,
     sitelinks: kept.sitelinks,
     imageUrl: pictureOf(claims.P18),
     creators: creatorsOf(claims.P170, terms),
@@ -69,10 +76,17 @@ function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { lab
   };
 }
 
-/** Labels of the works and of everything their pool rows name: makers and the given classes. */
+/**
+ * Labels of the works and of everything their pool rows name: makers and the
+ * given classes. Only a work with no label is named from its articles: a
+ * maker's article is titled the way its wiki files a person ("Репин, Илья
+ * Ефимович"), which is no name for a work's card, and a place's makers are
+ * read by their labels alone too.
+ */
 async function poolTerms(kept: Map<string, Kept>, more: string[] = []): Promise<Map<string, Terms>> {
   const makers = [...kept.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P170)));
-  return termsOf([...kept.keys(), ...makers, ...more]);
+  const [works, others] = await Promise.all([namedTermsOf([...kept.keys()]), termsOf([...makers, ...more])]);
+  return new Map([...others, ...works]);
 }
 
 /**
@@ -99,10 +113,11 @@ export async function subsetWorkPool(
     const label = asked.has(qid) ? terms.get(qid)?.label : null;
     return label && !isQid(label) ? label : null;
   };
-  return [...kept].map(([id, work]) => {
+  return [...kept].flatMap(([id, work]) => {
     const own = itemsOf(bestStatements(work.entity.claims.P31));
     // Every class, in the item's own order, for a gather several kinds share (`PoolWork.classes`).
-    const withClasses = (made: PoolWork): PoolWork => ({ ...made, classes: own.map(qid => ({ qid, label: labelOf(qid) })) });
+    const withClasses = (made: PoolWork | null): PoolWork[] =>
+      (made ? [{ ...made, classes: own.map(qid => ({ qid, label: labelOf(qid) })) }] : []);
     if (root) return withClasses(poolWork(id, work, terms, { label: root.type, qid: root.qid }));
     const cls = own.find(qid => asked.has(qid)) ?? null;
     return withClasses(poolWork(id, work, terms, { label: (cls && labelOf(cls)) ?? 'artwork', qid: cls }));
@@ -185,14 +200,17 @@ export function closedForGood(claims: Record<string, CompactStatement[]>): boole
 /** A candidate venue's single-valued facts, as `fetchEntityDetails` answers before its recount. */
 export async function subsetEntityDetails(qids: string[]): Promise<Map<string, EntityDetails>> {
   const kept = await entitiesOf(qids);
-  const terms = await termsOf([...kept.keys()]);
+  const terms = await namedTermsOf([...kept.keys()]);
   const out = new Map<string, EntityDetails>();
   for (const [id, { sitelinks, entity }] of kept) {
     const { claims } = entity;
+    // A venue with no name is no venue a reader is offered (#3164).
+    const label = terms.get(id)?.label;
+    if (!label) continue;
     const at = (() => { const wkt = pointOf(claims.P625); return wkt ? parseWktPoint(wkt) : null; })();
     out.set(id, {
       qid: id,
-      label: terms.get(id)?.label ?? id,
+      label,
       description: terms.get(id)?.description ?? null,
       lat: at?.lat ?? null,
       lon: at?.lon ?? null,
@@ -293,7 +311,8 @@ export async function subsetWorksByIds(qids: string[]): Promise<Map<string, Work
       const label = terms.get(cls)?.label;
       return [cls, label && !isQid(label) ? label : cls] as [string, string];
     }));
-    out.set(id, { work: poolWork(id, work, terms, { label: 'object', qid: null }), classes });
+    const named = poolWork(id, work, terms, { label: 'object', qid: null });
+    if (named) out.set(id, { work: named, classes });
   }
   return out;
 }

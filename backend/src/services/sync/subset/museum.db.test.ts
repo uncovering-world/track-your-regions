@@ -29,6 +29,8 @@ const run = { sparql: door, phase: () => {}, step: async () => {} };
 const LOUVRE = 'Q19675';
 const MONA_LISA = 'Q12418';
 const LEONARDO = 'Q762';
+/** A maker with no label in the reading languages, whose one article is titled the way its wiki files a person (#3164). */
+const UNLABELLED_MAKER = 'Q100000031';
 const MUSEUM = 'Q33506';
 const PAINTING = 'Q3305213';
 const PALACE = 'Q1075988';
@@ -68,13 +70,14 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
         statement('M5', FRANCE, { rank: 'deprecated' }), statement('M6', { somevalue: true }),
         statement('M11', PALACE, { qualifiers: OPEN_ENDED }),
       ],
-      P170: [statement('M7', LEONARDO), statement('M8', { somevalue: true })],
+      P170: [statement('M7', LEONARDO), statement('M8', { somevalue: true }), statement('M12', UNLABELLED_MAKER)],
       P18: [statement('M9', 'Mona Lisa.jpg')],
       P571: [statement('M10', { time: '+1503-00-00T00:00:00Z', precision: 9 })],
     },
     sitelinks: { enwiki: 'Mona Lisa' },
   }],
   [PALACE, 60, { claims: {}, sitelinks: {} }],
+  [UNLABELLED_MAKER, 1, { claims: {}, sitelinks: { ruwiki: 'Репин, Илья Ефимович' } }],
   [FRICK, 40, { claims: { P31: [statement('F1', ART_MUSEUM)], P625: [statement('F2', point(40.7711, -73.9672))] }, sitelinks: {} }],
   [FRICK_MADISON, 1, {
     claims: {
@@ -123,6 +126,8 @@ beforeAll(async () => {
     }
   }
   await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, $2, $3)', [MONA_LISA, 'commonswiki', 'Mona Lisa']);
+  // A maker's article title is no maker's name: the work names its makers by their labels alone (#3164).
+  await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, $2, $3)', [UNLABELLED_MAKER, 'ruwiki', 'Репин, Илья Ефимович']);
   await pool.query(
     `INSERT INTO wikidata_labels (id, language, label, description) VALUES
        ($1, 'en', 'Louvre', 'art museum in Paris'), ($2, 'en', 'France', NULL), ($3, 'it', 'Leonardo da Vinci', NULL),
