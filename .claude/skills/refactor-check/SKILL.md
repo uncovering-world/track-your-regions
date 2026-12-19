@@ -36,7 +36,7 @@ If it did, walk the five kinds of guard the owner may have made obsolete, search
 | Duplicated constant or type | grep the moved symbol's name (and its literal values) across `backend/src`, `frontend/src` and `packages/shared` — a second definition is a twin |
 | Handwritten adapter or type | hand-kept types, mappers or bound tables that the new owner now generates or declares |
 | Lint rule | `no-restricted-syntax` / `no-restricted-imports` entries in `backend/eslint.config.mjs` and `frontend/eslint.config.mjs` that police the old duplication |
-| Reviewer cross-check | the pairs in `.github/workflows/claude-review.yml` § Phase 4 ("places this repo states the same thing twice") whose home just landed |
+| Reviewer cross-check | the pairs in `REVIEW.md` § Phase 4 ("places this repo states the same thing twice") whose home just landed |
 
 For each item found:
 - **Deletable now** → delete it on this branch — with the owner's own change when that is still uncommitted (the refactoring workflow runs this check before `/commit`), or folded into the commit that introduced the owner with `/pr-changes-amend` when it is already committed (`/feature` § 8 runs it after) — and re-run the gate it belonged to so the deletion is proven harmless.

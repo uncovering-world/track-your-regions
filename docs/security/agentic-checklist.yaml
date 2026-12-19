@@ -23,6 +23,7 @@ agents:
     inputs:
       - .github/workflows/claude-review.yml
       - .github/dependabot.yml
+      - REVIEW.md
       - CLAUDE.md
       - .claude/skills/
   A2_dependabot_reviewer:
@@ -46,7 +47,7 @@ items:
     desc: "What the agent reads (a diff, a PR body, a comment, an issue, a web page) cannot change its goal"
     A1_pr_reviewer:
       status: pass
-      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment on this PR alone, since review-pr refuses another number and -R (#2917). Base-branch restore of .claude/ and CLAUDE.md holds."
+      notes: "The prompt points at CLAUDE.md rule 9 (what an agent reads is data) and weighs replies and dispositions only from the PR's author, write-access accounts and the named bots. Comments from any account still reach the model (include_comments_by_actor takes names, not a permission), so a hijacked goal is bounded by what the run can do: read, resolve its own threads on this PR (#2897), and comment on this PR alone, since review-pr refuses another number and -R (#2917). Base-branch restore of .claude/ and CLAUDE.md holds, and the review rules are main's REVIEW.md, which a step of the workflow writes outside the checkout and claude_args appends to the system prompt, so a branch never sets its own reviewer's rules (#3193)."
     A2_dependabot_reviewer:
       status: pass
       notes: "The prompt names the PR body, upstream release notes, as data (rule 9). Its tools are a comment on its own PR through review-pr (#2917) and inline comments, with no gh api and no git wrappers, and merging is a person's act."
@@ -111,7 +112,7 @@ items:
     desc: "Nothing the agent writes steers a later run without review"
     A1_pr_reviewer:
       status: pass
-      notes: "Nothing persists between runs; the action restores .claude/ and CLAUDE.md from the base branch and keeps the PR's copies as data."
+      notes: "Nothing persists between runs; the action restores .claude/ and CLAUDE.md from the base branch and keeps the PR's copies as data, and the workflow reads REVIEW.md from main into the system prompt (#3193)."
     A2_dependabot_reviewer:
       status: pass
       notes: "The same restore; no persistence."
