@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anzio
+ids: {wikidata: Q241717}
+statements:
+  name: Anzio
+  shape: area
+  location: {lat: 41.44722, lon: 12.62833}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Anzio
+  - https://it.wikipedia.org/wiki/Anzio
+notes: |
+  A resort town and fishing port about 51 km south of Rome, on the ancient Antium, with beaches and resorts along
+  its coast and ferries to the Pontine Islands. The Allied landing of Operation Shingle in the Second World War took place here;
+  the Anzio War Cemetery and the Beachhead Museum are by the communal cemetery, and the Beach Head War Cemetery 5
+  km north. The location is the Italian page's; the English page gives none.

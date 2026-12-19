@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nemi
+ids: {wikidata: Q243101}
+statements:
+  name: Nemi
+  shape: area
+  location: {lat: 41.72185, lon: 12.71809}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Nemi
+  - https://it.wikipedia.org/wiki/Nemi
+notes: |
+  A small town at 521 m in the Alban Hills over Lake Nemi, about 30 km south-east of Rome and the second smallest
+  comune of the Castelli Romani; named from nemus, the holy wood of the Temple of Diana Nemorensis on the lake's
+  northern shore. Known for its strawberries; the Museum of the Roman Ships, a file of its own within the
+  town, stands on the shore. One of I Borghi più belli d'Italia. The lake's surface is not in the
+  comune's territory, only its shores. The location is the Italian page's.

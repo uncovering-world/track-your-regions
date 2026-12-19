@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ostia-antica
+ids: {wikidata: Q1012797}
+statements:
+  name: Ostia Antica
+  alias: [Scavi di Ostia Antica]
+  shape: area
+  location: {lat: 41.75583, lon: 12.29167}
+  placed_in: Italy > Lazio > Rome
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Ostia_Antica
+  - https://it.wikipedia.org/wiki/Ostia_(città_antica)
+  - https://it.wikipedia.org/wiki/Parco_archeologico_di_Ostia_antica
+notes: |
+  The excavated Roman city of Ostia, Rome's port at the mouth of the Tiber, about 25 km south-west of Rome and,
+  the coast having silted up, now 3 km from the sea. The visible city grew from a castrum of the 4th century BC
+  (tradition puts the first one in the 7th); Agrippa built its theatre in 18-12 BC, and its streets, houses,
+  frescoes and mosaics are kept as at Pompeii. It is the heart of the state's Parco archeologico di Ostia antica,
+  an institute of the Ministry of Culture over 150 ha in the comuni of Rome and Fiumicino that also holds the
+  Museo Ostiense, the Castle of Julius II and the medieval borgo, the imperial harbours of Claudius and Trajan,
+  the Necropolis of Porto and the Museum of the Ships; the institute has no gold file, so no relation to it is
+  written. Lido di Ostia, the modern seaside quarter about 5 km away, is a place of its own (another file): the
+  ancient city is not inside it.

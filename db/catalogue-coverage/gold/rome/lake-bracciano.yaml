@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-bracciano
+ids: {wikidata: Q896551}
+statements:
+  name: Lake Bracciano
+  alias: [Lago di Bracciano, Lago Sabatino, Lacus Sabatinus]
+  shape: area
+  location: {lat: 42.12111, lon: 12.23194}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "in the north of the metropolitan city of Rome, its waters shared between the comuni of Bracciano, Anguillara Sabazia and Trevignano Romano; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  natural-landmarks: {}
+sources:
+  - https://en.wikipedia.org/wiki/Lake_Bracciano
+  - https://it.wikipedia.org/wiki/Lago_di_Bracciano
+notes: |
+  A lake of volcanic and tectonic origin 32 km north-west of Rome, ringed by the Monti Sabatini; 56.5 km2, about
+  160 m deep, the second lake of Lazio after Bolsena, with a shore of about 32 km and the Arrone as its outflow.
+  Bracciano, Anguillara Sabazia and Trevignano Romano stand on its shores; it is a drinking-water reservoir for
+  Rome, so motorboats are forbidden. Since 1999 it is in the Parco naturale regionale di Bracciano-Martignano,
+  which has no gold file, so no within is written. The Castello Orsini-Odescalchi (another file) stands in the town
+  of Bracciano above it.

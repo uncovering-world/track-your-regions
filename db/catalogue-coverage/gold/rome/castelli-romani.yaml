@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castelli-romani
+ids: {wikidata: Q1048792}
+statements:
+  name: Castelli Romani
+  alias: [Roman Castles]
+  shape: area
+  location: {lat: 41.75194, lon: 12.73083}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a group of comuni of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Roman_Castles
+  - https://it.wikipedia.org/wiki/Castelli_Romani
+notes: |
+  The towns on the Alban Hills south-east of Rome, round the old volcano whose craters hold Lake Albano and Lake
+  Nemi. The name goes back to the 14th century, when Romans took refuge in the feudal castles of the Savelli,
+  Annibaldi, Orsini and Colonna, and came into common use in the 19th and 20th centuries. Which comuni belong is
+  debated: the Italian page counts fourteen historic ones, with Velletri and Lariano sixteen, 435.86 km2 in all;
+  the English page lists the sixteen. The survey files it as a town; it is written as an area, the ground of those
+  comuni, since it has ground of its own and is no group: a tick on Frascati or Nemi is a tick inside it, and the
+  towns, the lakes and Tusculum state their within. Which comuni it holds is left to the towns' files, so a comune
+  the sources dispute (Velletri, Lariano, Ciampino) is not settled here.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hadrian-s-villa-villa-adriana
+ids: {wikidata: Q272777, whc: "907"}
+statements:
+  name: Hadrian's Villa
+  alias: [Villa Adriana, Villa Hadriana]
+  shape: area
+  location: {lat: 41.94194, lon: 12.77528}
+  placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: tivoli, source: https://it.wikipedia.org/wiki/Tivoli, note: "one of the two World Heritage properties wholly inside the comune's territory"}
+  construction: {from: "0118~", source: https://en.wikipedia.org/wiki/Hadrian%27s_Villa, note: "begun at the end of 118 or the beginning of 119; building went on into the late 130s"}
+  access: open
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1999"}
+    criterion: [i, ii, iii]
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Hadrian%27s_Villa
+  - https://it.wikipedia.org/wiki/Villa_Adriana
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+  - https://it.wikipedia.org/wiki/Tivoli
+notes: |
+  Hadrian's imperial villa a few kilometres from Tivoli: over 30 buildings on artificial terraces among gardens,
+  pools and nymphaea, over at least a square kilometre (about 120 ha by the Italian page), much of it unexcavated.
+  Hadrian began it at the end of 118 or the beginning of 119 over Republican villas; he lived there from about
+  128, and brick stamps show building into the late 130s, some perhaps unfinished at his death in 138.
+  Construction is written from about 118, with no end, since no page read names one. Inscribed in 1999 on criteria
+  (i), (ii) and (iii) (the English list). Since September 2016 it is run with Villa d'Este and three smaller sites
+  as one autonomous institute, VILLAE, which has no gold file. The Canopus is a feature of it, in its own file.

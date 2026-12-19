@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.805887, lon: 12.680983}
   placed_in: {value: Italy > Lazio > Rome > Frascati, source: judgement, note: "the town of Frascati, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: frascati, source: judgement, note: "in the town of Frascati"}
   access: open
 kinds:
   archaeology: {type: museum}
@@ -16,5 +17,4 @@ sources:
 notes: |
   The museum of finds from Tusculum and the Frascati area, founded in 1903 as the Antiquarium Tuscolano and
   housed on the ground floor of the 17th-century Aldobrandini stables, restored by Massimiliano Fuksas; it
-  also shows wooden models of the Tusculan villas. Frascati's survey line has no gold file, so no within is
-  written.
+  also shows wooden models of the Tusculan villas. It stands within Frascati.

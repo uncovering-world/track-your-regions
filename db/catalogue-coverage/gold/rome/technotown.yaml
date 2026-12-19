@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: technotown
+statements:
+  name: Technotown
+  shape: area
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-torlonia, source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia, note: "in the Villino Medioevale of Villa Torlonia, Via Lazzaro Spallanzani 1/a"}
+  use: {value: creative science hub, from: "2006", source: https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia}
+  address: Via Lazzaro Spallanzani 1/a, Rome
+  access: open
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - https://www.turismoroma.it/en/places/technotown-creative-science-hub-villa-torlonia
+notes: |
+  The city's creative science hub in the Villino Medioevale of Villa Torlonia, there since 2006: a thematic
+  exhibition, an augmented-reality work, workshops, talks and science cafés, now for visitors from 12 up (Turismo
+  Roma). Open Tuesday to Sunday. That it began as a technology playroom for children and reopened in May 2022
+  after two years' closure was seen only in search summaries, not on a page read, so it is left out. The survey
+  line has no Wikidata item and the search found none, so the file has no ids; no page read gives its coordinates,
+  so its location is left out.

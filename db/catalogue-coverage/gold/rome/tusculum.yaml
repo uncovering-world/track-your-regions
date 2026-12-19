@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tusculum
+ids: {wikidata: Q754314}
+statements:
+  name: Tusculum
+  alias: [Tuscolo]
+  shape: area
+  location: {lat: 41.79833, lon: 12.71083}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "the site lies in the comuni of Monte Porzio Catone, Monte Compatri, Frascati and Grottaferrata (it.wikipedia Tuscolo); the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://it.wikipedia.org/wiki/Tuscolo, note: "on Monte Tuscolo in the area now known as the Castelli Romani"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Tusculum
+  - https://it.wikipedia.org/wiki/Tuscolo
+notes: |
+  The ancient Latin city on Monte Tuscolo, 670 m, on the northern rim of the Alban crater about 3 km south-east of
+  Frascati; a power of the Latin League, then a Roman municipium whose territory held the villas of Cicero and
+  Lucullus. The Counts of Tusculum ruled it from the 10th to the 12th century; it was largely abandoned in 1167 and
+  razed by the Romans in 1191. The site, much of it unexcavated, keeps the theatre of the 1st century BC in the
+  forum, used again for summer shows since 2003, the road of tombs and the amphitheatre; it is protected by the
+  Parco archeologico culturale di Tuscolo of the Comunità montana Castelli Romani e Prenestini, and a visitors'
+  route was opened in 2010. How it is visited is not stated beyond that; it is written open as an outdoor site.
+  The city's end in 1191 is not written as a stood: the place is the archaeological site, which stands.

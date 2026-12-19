@@ -104,3 +104,6 @@
 - fact: "The Villa of the Quintilii was built in Hadrian's reign (117-138) by the brothers Quintilius, as brick stamps of the reception rooms show"
   subject: rome/villa-of-the-quintilii
   missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"
+- fact: "The Canopus of Hadrian's Villa was built before 132, the year of Hadrian's stay in Egypt, as the brick stamps suggest"
+  subject: rome/canopus-of-hadrian-s-villa
+  missing: "a construction known only to fall within a span or before a year: construction holds a start and an end, not bounds on them"

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-severa
+ids: {wikidata: Q592987}
+statements:
+  name: Santa Severa
+  shape: area
+  location: {lat: 42.02528, lon: 11.94833}
+  placed_in: {value: Italy > Lazio > Rome > Santa Marinella, source: judgement, note: "the only frazione of the comune of Santa Marinella, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Severa
+  - https://it.wikipedia.org/wiki/Santa_Severa_(Santa_Marinella)
+notes: |
+  The only frazione of Santa Marinella, a seaside resort on the Via Aurelia about 50 km north of Rome, named for
+  the 2nd-century martyr Severa. Its medieval castle faces the sea on the site of Pyrgi, the Etruscan port of
+  Caere, where the Pyrgi Tablets were found in 1964, and holds the civic museums of the castle and of the sea;
+  the beaches of the grottini bound the frazione on the north. The castle has no gold file. The location is the
+  Italian page's.

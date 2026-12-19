@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porto-turistico-di-roma-ostia
+ids: {wikidata: Q30888866}
+statements:
+  name: Porto Turistico di Roma
+  alias: [Marina of Rome, Rome Harbour]
+  shape: area
+  location: {lat: 41.73806, lon: 12.25}
+  placed_in: Italy > Lazio > Rome
+  within: {value: lido-di-ostia, source: https://it.wikipedia.org/wiki/Porto_turistico_di_Roma, note: "it stretches for about a kilometre along the shore in the seaside frazione of Ostia"}
+  construction: {from: "1998", until: "2001-06-24", source: https://it.wikipedia.org/wiki/Porto_turistico_di_Roma, note: "works began in 1998 and the marina was inaugurated on 24 June 2001"}
+  access: open
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - https://it.wikipedia.org/wiki/Porto_turistico_di_Roma
+  - https://en.wikipedia.org/wiki/Marina_of_Rome
+notes: |
+  Rome's marina, about a kilometre along the shore of Ostia in the Municipio X, its main entrance on the Lungomare
+  Duca degli Abruzzi: built from 1998 as part of the redevelopment of the Ostia seaplane base and inaugurated on
+  24 June 2001. It has 833 berths, 80 shops and restaurants, about 1,200 m of promenade with a cycle path
+  continuing along the seafront, an open-air amphitheatre and a shipyard; under judicial administration since its
+  manager's arrest in 2015. The Italian page's coordinates fall off the marina, so the location is the English
+  page's, which agrees with the survey line.

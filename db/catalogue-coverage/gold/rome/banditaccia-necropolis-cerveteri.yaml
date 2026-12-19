@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banditaccia-necropolis-cerveteri
+ids: {wikidata: Q859735}
+statements:
+  name: Banditaccia Necropolis
+  alias: [Necropoli della Banditaccia]
+  shape: area
+  location: {lat: 41.99908, lon: 12.09677}
+  placed_in: {value: Italy > Lazio > Rome > Cerveteri, source: judgement, note: "on a tufa height north-west of Cerveteri, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  part_of: {value: etruscan-necropolises-of-cerveteri-and-tarquinia, role: component, source: https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia, note: "inscribed in July 2004 together with the Monterozzi of Tarquinia"}
+  access: open
+kinds:
+  archaeology: {type: site}
+sources:
+  - https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia
+  - https://en.wikipedia.org/wiki/Cerveteri
+notes: |
+  The cemetery of the Etruscan city of Caere, on a tufa height north-west of Cerveteri, crossed by a 2 km road of
+  tombs; hundreds of tumuli from the Villanovan 9th century BC to the Hellenistic period, and an estimated 20,000
+  chamber tombs. The Italian page gives about 20 ha, the English one 400 ha of which 10 can be visited, with about
+  1,000 tombs; no area is written. Most of its finds are in the Villa Giulia museum in Rome and others, a few in the
+  Museo nazionale cerite. A multimedia route inside some tombs was added in 2012.

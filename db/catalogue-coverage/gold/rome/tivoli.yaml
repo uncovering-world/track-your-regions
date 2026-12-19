@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tivoli
+ids: {wikidata: Q159605}
+statements:
+  name: Tivoli
+  alias: [Tibur]
+  shape: area
+  location: {lat: 41.96667, lon: 12.8}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Tivoli,_Lazio
+  - https://it.wikipedia.org/wiki/Tivoli
+notes: |
+  The ancient Tibur, 30 km north-east of Rome at the falls of the Aniene where it leaves the Sabine Hills, with a
+  wide view over the Roman Campagna. Its comune wholly holds two World Heritage properties, Hadrian's Villa and
+  Villa d'Este, which state their within; Villa Gregoriana (a file of its own that stands within the town) is
+  the park in the Aniene gorge below the acropolis with the round temple of Vesta. Not one of the Castelli
+  Romani. The location is the Italian page's.

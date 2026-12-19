@@ -7,6 +7,7 @@ statements:
   shape: area
   location: {lat: 41.96556, lon: 12.80139}
   placed_in: {value: Italy > Lazio > Rome > Tivoli, source: judgement, note: "the town of Tivoli, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: tivoli, source: judgement, note: "in the town of Tivoli"}
   access: open
 kinds:
   parks-and-gardens: {type: park}
@@ -18,5 +19,4 @@ notes: |
   Waterfall, the caves of Neptune and the Sirens and the small round Roman temple of Vesta. It grew out
   of Gregory XVI's works after the flood of 1826, which turned the river through two tunnels under Monte
   Catillo; inaugurated in 1835. Fallen into ruin, it was restored by the FAI from 2002 and reopened in 2005. A
-  romantic garden in the Italian page's words; the survey files it as a park. Tivoli has no gold file, so no
-  within is written.
+  romantic garden in the Italian page's words; the survey files it as a park. It stands within Tivoli.

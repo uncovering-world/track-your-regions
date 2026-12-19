@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cinecitta-world
+ids: {wikidata: Q3677153}
+statements:
+  name: Cinecittà World
+  shape: area
+  location: {lat: 41.71274, lon: 12.44908}
+  placed_in: Italy > Lazio > Rome
+  use: {value: film and television theme park, from: "2014-07-24", source: "https://it.wikipedia.org/wiki/Cinecittà_World"}
+  access: open
+kinds:
+  theme-parks: {}
+sources:
+  - https://it.wikipedia.org/wiki/Cinecittà_World
+  - https://en.wikipedia.org/wiki/Cinecittà_World
+notes: |
+  A film and television theme park in the comune of Rome at Castel Romano, on the grounds of Dino De Laurentiis'
+  Dinocittà studios of the 1960s; 300,000 m² with sets by Dante Ferretti, opened on 24 July 2014 on the initiative
+  of Luigi Abete, Aurelio De Laurentiis and Diego Della Valle. Visitors enter through the jaws of the Temple of
+  Moloch from Cabiria.

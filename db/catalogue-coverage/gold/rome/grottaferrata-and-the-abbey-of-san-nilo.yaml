@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grottaferrata-and-the-abbey-of-san-nilo
+ids: {wikidata: Q242703}
+statements:
+  name: Grottaferrata
+  shape: area
+  location: {lat: 41.8, lon: 12.66667}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Grottaferrata
+  - https://it.wikipedia.org/wiki/Grottaferrata
+notes: |
+  A comune on the lower slopes of the Alban Hills, 20 km south-east of Rome, grown up around the Abbey of Santa
+  Maria di Grottaferrata, the Basilian monastery Saint Nilus the Younger founded in 1004 on the site of a Roman
+  villa; the name comes from the iron grates of the old tomb turned oratory (Cryptaferrata). The survey line
+  names the town and its abbey and holds the town's item; the abbey, which has its own door, has an item of its
+  own and no survey line, so it is not written here and is left for a later pass. The location is the Italian
+  page's; the English page gives none.

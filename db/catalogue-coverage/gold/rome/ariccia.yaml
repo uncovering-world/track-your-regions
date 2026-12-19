@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ariccia
+ids: {wikidata: Q241744}
+statements:
+  name: Ariccia
+  alias: [Aricia]
+  shape: area
+  location: {lat: 41.71667, lon: 12.66667}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ariccia
+  - https://it.wikipedia.org/wiki/Ariccia
+notes: |
+  One of the Castelli Romani, 25 km south-east of Rome in the Alban Hills, inside the Parco Regionale dei
+  Castelli Romani; Aricia was one of the oldest cities of Latium and led the Latin League. The Savelli sold the
+  fief to the Chigi, whose palace and Bernini's square and church are its monumental centre
+  (palazzo-chigi-and-piazza-di-corte-ariccia, a file of its own that stands within the town). Known for its
+  porchetta and its wine. The location is the Italian page's; the English page gives none.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: albano-laziale
+ids: {wikidata: Q191115}
+statements:
+  name: Albano Laziale
+  alias: [Albano]
+  shape: area
+  location: {lat: 41.73333, lon: 12.66667}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Albano_Laziale
+  - https://it.wikipedia.org/wiki/Albano_Laziale
+  - https://it.wikipedia.org/wiki/Lago_Albano
+notes: |
+  A comune on the Alban Hills, 25 km from Rome, partly inside the Parco Regionale dei Castelli Romani; a
+  suburbicarian bishopric since the 5th century, a principality of the Savelli, and from 1699 to 1798 an
+  inalienable possession of the Holy See. Its historic centre stands largely on the Castra Albana, the Severan
+  legionary camp (Italian page Lago Albano).

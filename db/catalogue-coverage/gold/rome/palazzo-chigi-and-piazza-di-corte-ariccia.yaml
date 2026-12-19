@@ -8,6 +8,7 @@ statements:
   shape: area
   location: {lat: 41.72154, lon: 12.67222}
   placed_in: {value: Italy > Lazio > Rome > Ariccia, source: judgement, note: "the town of Ariccia, in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: ariccia, source: judgement, note: "in the town of Ariccia"}
   construction: {from: "1664", until: "1672"}
   maker:
     - {value: Gian Lorenzo Bernini, role: architect}

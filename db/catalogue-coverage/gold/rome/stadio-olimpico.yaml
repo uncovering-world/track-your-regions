@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stadio-olimpico
+ids: {wikidata: Q159884}
+statements:
+  name: Stadio Olimpico
+  alias: [Olympic Stadium, l'Olimpico, Stadio dei Centomila]
+  shape: area
+  location: {lat: 41.93389, lon: 12.45472}
+  placed_in: Italy > Lazio > Rome
+  construction: {from: "1928", until: "1953-05-17", source: https://en.wikipedia.org/wiki/Stadio_Olimpico, note: "begun in 1928 under Enrico Del Debbio, expanded in 1937 by Luigi Moretti, completed after the war and opened on 17 May 1953"}
+  maker:
+    - {value: Enrico Del Debbio, role: architect, source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
+    - {value: Luigi Moretti, role: architect, source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
+  use: {value: home ground of S.S. Lazio and A.S. Roma, from: "1953-05-17", source: https://en.wikipedia.org/wiki/Stadio_Olimpico}
+  access: open
+kinds:
+  sports-venues: {}
+sources:
+  - https://en.wikipedia.org/wiki/Stadio_Olimpico
+  - https://it.wikipedia.org/wiki/Stadio_Olimpico_(Roma)
+notes: |
+  Rome's largest sports ground, seating over 70,000, in the Foro Italico complex in the north-west of the city;
+  owned by Sport e Salute and run by the Italian Olympic Committee (CONI). Begun in 1928 under Enrico Del Debbio
+  and expanded in 1937 by Luigi Moretti, it was completed after the war and opened on 17 May 1953 with Italy
+  against Hungary, and named Olimpico in 1955. Home of S.S. Lazio and A.S. Roma since its opening, the main
+  stadium of the 1960 Olympics, and the venue of the finals of the 1968 and 1980 European Championships and of the
+  1990 World Cup; rebuilt for 1990 and since used for concerts too. The Foro Italico has no gold file, so no
+  within is written. Access is written open as a ground that sells tickets to its matches.

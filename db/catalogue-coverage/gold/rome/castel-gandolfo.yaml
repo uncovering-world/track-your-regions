@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castel-gandolfo
+ids: {wikidata: Q242105}
+statements:
+  name: Castel Gandolfo
+  alias: [Castrum Gandulphi]
+  shape: area
+  location: {lat: 41.74694, lon: 12.65194}
+  placed_in: {value: Italy > Lazio > Rome, source: judgement, note: "a comune of the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+  within: {value: castelli-romani, source: https://en.wikipedia.org/wiki/Roman_Castles, note: "listed among the comuni of the Castelli Romani"}
+  access: open
+kinds:
+  towns-and-villages: {}
+sources:
+  - https://en.wikipedia.org/wiki/Castel_Gandolfo
+  - https://it.wikipedia.org/wiki/Castel_Gandolfo
+  - https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo
+notes: |
+  A small town on a hilltop of the Alban Hills over Lake Albano, 25 km south-east of Rome, one of I Borghi più
+  belli d'Italia. Within its boundaries lies the Apostolic Palace, the popes' summer residence since 1626, an
+  extraterritorial property of the Holy See (papal-palace-of-castel-gandolfo, a file of its own that stands within
+  the town, as San Tommaso da Villanova does). In July 2025 Leo XIV stayed in the complex's Villa Barberini while
+  the palace was still a museum; the palace itself became the summer residence again on 5 July 2026
+  (https://en.wikipedia.org/wiki/Palace_of_Castel_Gandolfo).

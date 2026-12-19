@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: etruscan-necropolises-of-cerveteri-and-tarquinia
+ids: {wikidata: Q15602246, whc: "1158"}
+statements:
+  name: Etruscan Necropolises of Cerveteri and Tarquinia
+  shape: area
+  location: {lat: 42.00683, lon: 12.10189}
+  placed_in:
+    - {value: Italy > Lazio > Rome > Cerveteri, source: judgement, note: "the Banditaccia, north-west of Cerveteri in the metropolitan city of Rome; the path's levels are the annotator's reading of the region tree"}
+    - {value: Italy > Lazio > Viterbo > Tarquinia, source: judgement, note: "the Monterozzi, at Tarquinia in the province of Viterbo; the path's levels are the annotator's reading of the region tree"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2004-07"}
+    criterion: [i, iii, iv]
+sources:
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+  - https://it.wikipedia.org/wiki/Necropoli_della_Banditaccia
+  - https://en.wikipedia.org/wiki/Cerveteri
+notes: |
+  The World Heritage property 1158: two Etruscan cemeteries of the 9th to the 1st century BC, the Banditaccia at
+  Cerveteri and the Monterozzi at Tarquinia, whose tombs echo Etruscan houses and keep wall paintings of daily
+  life. Inscribed in July 2004 (Italian page Banditaccia) on criteria (i), (iii) and (iv) (the English list). The
+  Banditaccia, within reach, is its component in its own file; the Monterozzi has no survey line and no file
+  yet, and would name the property the same way. The location is the point Wikidata
+  gives the property, referenced to UNESCO's list, near the Banditaccia; its area is left out, as no page read
+  states it. The Banditaccia belongs to the state's Parco archeologico di Cerveteri e Tarquinia (the Italian page's
+  link to it), which has no gold file.
