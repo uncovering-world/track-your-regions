@@ -395,6 +395,7 @@ for `unesco`:
 ./scripts/catalogue-coverage.sh lookup wikivoyage "Yerevan" --save <dir>   # what the article names, by section, and the articles it links
 ./scripts/catalogue-coverage.sh lookup search "Zvartnots Cathedral"        # the Wikidata items a name could be
 ./scripts/catalogue-coverage.sh lookup facts 40.18 44.51 Q17054090         # label, sitelinks, distance from that centre, coordinates, classes, World Heritage id
+./scripts/catalogue-coverage.sh lookup statements Q582172                 # what Wikidata states of an item that a gold file states, with qualifiers and references
 ./scripts/catalogue-coverage.sh lookup unesco PE 1459                       # the World Heritage properties placed in a country, or by id, with their components
 ```
 
