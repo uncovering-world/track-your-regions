@@ -35,7 +35,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  */
 const TOOL_SCRIPTS = [
   'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
-  'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
+  'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gold-registry.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
@@ -83,9 +83,9 @@ export const INPUTS = [
   },
   {
     id: 'database',
-    // All of db/ but the coverage lists, which are data with one reader and
-    // a class of their own below. Anything else that lands beside them stays here.
-    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$)/],
+    // All of db/ but the coverage lists and the gold standard, which are data
+    // with classes of their own below. Anything else that lands beside them stays here.
+    paths: [/^db\/(?!catalogue-coverage\/.*\.jsonl$|catalogue-coverage\/gold\/)/],
     note:
       'The schema, the migrations and the loaders: what a database is built'
       + ' from. The backend unit lane reads db/ through repoFile() — the schema'
@@ -159,6 +159,16 @@ export const INPUTS = [
       + ' lane. The load and the report read them from a command, and their'
       + ' specs use fixtures; no lint, build or stack lane sees a line of them.'
       + ' The Semgrep scan does, for a secret in what agents copied from the web.',
+  },
+  {
+    id: 'gold',
+    paths: ['db/catalogue-coverage/gold/'],
+    note:
+      'The reference cities\' gold standard (#3175): one YAML file per place or work in the target model\'s'
+      + ' shape, the registry and the JSON Schema generated beside them. Its own gate, gold:check, holds each'
+      + ' file to the schema and the files to each other; the backend unit lane\'s spec reads the registry'
+      + ' file. The coverage reader and the load never read the folder, and Semgrep leaves YAML and JSON out'
+      + ' (.semgrepignore), so gitleaks alone reads it for a secret.',
   },
   {
     id: 'schema',
@@ -409,6 +419,9 @@ export const GATES = [
   // each function's class and no planner hint (sql:gate), and the owner table,
   // db/init/owners.json (sql:owners). `node` because libpg_query is installed
   // with the backend, where the gates' specs run.
+  // the gold standard (#3176): the registry written from the model's snapshot, the schema from the registry, and
+  // every gold file held to both and to each other; research is an input because the snapshot is the registry's
+  { id: 'gold:check', tier: 'check', inputs: ['gold', 'coverage', 'backend', 'shared', 'research'], command: ['npm', 'run', 'gold:check'], job: 'check', setup: 'node', config: ['scripts/gold-registry.mjs'] },
   { id: 'sql:gate', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:gate'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   { id: 'sql:owners', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:owners'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   // A screen-text allowance only goes down unless a commit names why (#2433):
@@ -421,7 +434,7 @@ export const GATES = [
   { id: 'check:py', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'check:py'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'security:py:bandit', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'security:py:bandit'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
-  { id: 'test:backend', tier: 'test', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'coverage'], command: ['node', 'scripts/test-report.mjs', 'backend-unit'], job: 'test', setup: 'node', config: ['.github/workflows/ci.yml', 'docs/tech/gates.md', 'package.json'] },
+  { id: 'test:backend', tier: 'test', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'coverage', 'gold'], command: ['node', 'scripts/test-report.mjs', 'backend-unit'], job: 'test', setup: 'node', config: ['.github/workflows/ci.yml', 'docs/tech/gates.md', 'package.json'] },
   { id: 'test:frontend', tier: 'test', inputs: ['web', 'shared', 'runners', 'compose'], command: ['node', 'scripts/test-report.mjs', 'frontend-unit'], job: 'test', setup: 'node' },
   { id: 'test:py', tier: 'test', inputs: ['python', 'db-python'], command: ['npm', 'run', 'test:py'], job: 'python-tests', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   // The Node scan is pointed at the whole checkout, and its rule packs

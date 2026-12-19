@@ -95,6 +95,7 @@ describe('what a change asks for', () => {
       'security:secrets',
       'lint:pointers',
       'lint:retired',
+      'gold:check',
       'lint:allowance',
       'lint:shrunk',
       'test:backend',
@@ -268,18 +269,31 @@ describe('what a change asks for', () => {
     expect(applying(['db/requirements.txt'])).toContain('security:py:deps');
   });
 
-  it('asks only the backend unit lane and the secrets scan for a change of the coverage lists', () => {
+  it('asks the gold standard\'s gate, the backend unit lane and gitleaks for a gold file, and no Semgrep scan', () => {
+    // `.semgrepignore` leaves YAML and JSON out, which is every file of the gold folder, so the Semgrep job
+    // would read nothing; gitleaks reads every file. The unit lane's spec reads the generated registry, and a
+    // YAML file is prose too, whose notes the pointer lint reads.
+    for (const path of ['db/catalogue-coverage/gold/rome/colosseum.yaml', 'db/catalogue-coverage/gold/gaps.yaml']) {
+      expect(applying([path]), path).toEqual(['security:secrets', 'lint:pointers', 'gold:check', 'lint:shrunk', 'test:backend']);
+      const out = outputs([path]);
+      expect(out.job_security_node, path).toBe('false');
+      for (const job of ['job_build', 'job_smoke', 'job_api_contract', 'job_perf']) expect(out[job], `${path} ${job}`).toBe('false');
+    }
+  });
+
+  it('asks the backend unit lane, the gold standard\'s gate and the secrets scan for a change of the coverage lists', () => {
     // files.test.ts is the one spec that reads the committed register, regions
     // and lists, and it runs in that lane; nothing of the stack tier reads them.
     // The Node Semgrep scan does: `.semgrepignore` leaves `.jsonl` in, and its
     // `p/secrets` pack is what would find a provider's key an agent copied in;
     // gitleaks reads every file for a generic one, so the check job starts.
+    // The gold standard's files name the survey lines and kinds (#3176), so its gate reads them too.
     for (const path of [
       'db/catalogue-coverage/expectations/rome.jsonl',
       'db/catalogue-coverage/kinds.jsonl',
       'db/catalogue-coverage/regions.jsonl',
     ]) {
-      expect(applying([path]), path).toEqual(['security:secrets', 'lint:shrunk', 'test:backend', 'security:scan']);
+      expect(applying([path]), path).toEqual(['security:secrets', 'gold:check', 'lint:shrunk', 'test:backend', 'security:scan']);
       const out = outputs([path]);
       expect(out.job_test, path).toBe('true');
       expect(out.job_security_node, path).toBe('true');
@@ -570,6 +584,7 @@ describe('the CI outputs', () => {
       'db-python': 'db/gadm_levels.py',
       'db-image': 'db/Dockerfile',
       coverage: 'db/catalogue-coverage/expectations/rome.jsonl',
+      gold: 'db/catalogue-coverage/gold/rome/colosseum.yaml',
       schema: 'db/init/01-schema.sql',
       migrations: 'db/migrations/061-y.sql',
       'node-deps': 'backend/package-lock.json',
