@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-della-vittoria
+ids: {wikidata: Q863593}
+statements:
+  name: Santa Maria della Vittoria
+  shape: area
+  location: {lat: 41.90466, lon: 12.49434}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1608", until: "1626"}
+  maker:
+    - {value: Carlo Maderno, role: architect}
+    - {value: Giovanni Battista Soria, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome
+notes: |
+  On Via XX Settembre at Largo Santa Susanna. Carlo Maderno's church was built in 1608-1620 for the Discalced
+  Carmelites and rededicated after the Battle of White Mountain; Giovanni Battista Soria added the façade in
+  1624-1626. It holds Bernini's Ecstasy of Saint Teresa in the Cornaro Chapel.

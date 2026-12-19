@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: conversion-of-saint-paul-caravaggio
+ids: {wikidata: Q2273517}
+statements:
+  name: Conversion of Saint Paul
+  alias: [Conversion on the Way to Damascus, Conversione di San Paolo]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus
+notes: |
+  Painted in 1601 for the Cerasi Chapel and installed there on 1 May 1605. Baglione reports that the first
+  versions of both Cerasi paintings were rejected; that first Conversion is another work, not this one.

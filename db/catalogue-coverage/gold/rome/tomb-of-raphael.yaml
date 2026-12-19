@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tomb-of-raphael
+ids: {wikidata: Q124048981}
+statements:
+  name: Tomb of Raphael
+  held_at: {value: pantheon, source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Pantheon,_Rome
+  - https://en.wikipedia.org/wiki/Raphael
+notes: |
+  Raphael died on 6 April 1520 and lies in the third niche of the Pantheon, in a sarcophagus given by
+  Gregory XVI, under Pietro Bembo's epitaph; behind it stands the Madonna del Sasso, which Raphael
+  commissioned and Lorenzetto made in 1524. No source read names the sarcophagus's maker or the year it
+  was set, so the tomb has no maker and its placement no start.

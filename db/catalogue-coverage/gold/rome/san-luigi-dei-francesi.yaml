@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-luigi-dei-francesi
+ids: {wikidata: Q638283}
+statements:
+  name: San Luigi dei Francesi
+  alias: [Church of St. Louis of the French, Saint Louis des Français]
+  shape: area
+  location: {lat: 41.89958, lon: 12.47467}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1518", until: "1589"}
+  maker:
+    - {value: Giacomo della Porta, role: architect}
+    - {value: Domenico Fontana, role: builder}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi
+notes: |
+  France's national church in Rome, near Piazza Navona. Begun in 1518 to a design by Jean de Chenevières that
+  was abandoned; completed by Domenico Fontana and Giacomo della Porta, who designed the façade, and
+  consecrated on 8 October 1589. Caravaggio's three canvases of St Matthew hang in the Contarelli Chapel,
+  the first to the left of the apse, which has no file of its own.
