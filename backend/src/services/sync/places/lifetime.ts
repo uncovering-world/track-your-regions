@@ -32,11 +32,20 @@
  *   Jefferson Memorial, whose item names only that class and its architect,
  *   stands from 1943, and the Coronado National Memorial, ground set aside in
  *   1952, names nobody and reports no beginning.
+ * - **An institution's beginning is its founding** (#3105, `institutionsOf`):
+ *   where the item is a museum's and names no place of its own, its beginning
+ *   is the day the museum was founded, wherever it stood then, and is reported
+ *   as that founding (`founded`) beside the standing it bounds. The
+ *   Gemäldegalerie was founded in 1830 and stands at the Kulturforum since
+ *   1998; the Uffizi, a palace, keeps its building's 1560 as a beginning only.
  * - **A beginning on the day of a listing** is the listing's (#2855): where
  *   an item that is no built structure states its beginning on the day one of
  *   its designations started (`designatedSince`), as the Danube Delta's
  *   inception and its World Heritage listing are both 1991, it reports no
  *   beginning, as a designation's item does.
+ * - **Neither holds for an institution** (#3105): a museum's beginning is its
+ *   founding, whether a class of it is a designation's or it was listed on the
+ *   day it was founded.
  * - **A gap**: an end the place outlived, one after the beginning that a
  *   start follows, and the first start wholly after it (`gapsOf`). The place
  *   stood in one period more than its gaps: the Cathedral of Christ the
@@ -121,7 +130,7 @@
 import { SOURCE_ID_SHAPES } from '@tyr/shared/identifiers';
 import {
   comparePlaceDates, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
-  periodsFault, statedAfter,
+  periodsFault, PLACE_FOUNDED, statedAfter,
   type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { dateOfStatement } from '../statedDate.js';
@@ -137,6 +146,7 @@ import { LOST_CLASSES } from '../publicArt/classes.js';
 import { LOST_WORK_ROOT } from '../museum/worksGather.js';
 import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
 import { fetchStandingFacts, type EndFacts, type EndReading, type EndRule } from './gone.js';
+import { institutionsOf } from './institutions.js';
 import { pastPositionsOf } from './pastPositions.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
@@ -486,7 +496,9 @@ function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): Sou
  * membership's own standing where the kind reads one (`membership`, Art
  * Museums: `house` where the item is itself the museum). An end that a start follows wholly after it, or one whose day
  * has not come, is no end of the place. A designation's item (`designation`, `designationsOf`) reports no
- * beginning. Writes nothing.
+ * beginning; an institution's (`institution`, `institutionsOf`) reports its beginning as its founding too,
+ * whether or not it is a designation's as well.
+ * Writes nothing.
  */
 export function lifetimeOf(
   facts: StandingFacts,
@@ -494,8 +506,10 @@ export function lifetimeOf(
   today: CalendarDay = latestDayOnEarth(new Date()),
   membership: 'house' | 'venue' | null = null,
   designation = false,
+  institution = false,
 ): LifetimeView {
-  const dates = datesOf(facts, today, designation);
+  // An institution's beginning is its founding, even on the day it was listed: never a designation's.
+  const dates = datesOf(facts, today, designation && !institution);
   const finalEnd = latest(dates.ends);
   const outlived = finalEnd !== null && dates.starts.some((start) => compare(start, finalEnd) > 0);
   const live = end && !dates.onlyEndAhead && !outlived ? end : null;
@@ -507,9 +521,17 @@ export function lifetimeOf(
     view.place = { ...view.place, stood: undefined };
   }
   if (membership) view.membership = membershipOf(dates, membership === 'house', today);
+  const founded = institution ? foundingOf(dates, today) : [];
+  if (founded.length > 0) view.place = { ...view.place, [PLACE_FOUNDED]: founded };
   const positions = pastPositionsOf(facts.coordinates, today);
   if (positions.length > 0) view.positions = positions;
   return view;
+}
+
+/** An institution's founding, from its beginning, as one open period; none where it states no beginning. */
+function foundingOf(dates: ItemDates, today: CalendarDay): SourcedPeriod[] {
+  const list = dates.began ? [{ from: dates.began.date, ended: false, until: null, ending: null, what: null }] : [];
+  return periodsFault(PLACE_FOUNDED, list, today) === null ? list : [];
 }
 
 /** How a kind reads its places' time: the rule of their end, and whether it reads a membership's own standing. */
@@ -684,6 +706,7 @@ export async function readLifetimes(
   const classes = reading.end ? await goneClassesOf(sparql) : null;
   const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
   const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()));
+  const institutions = await institutionsOf(sparql, facts);
   const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);
@@ -699,7 +722,7 @@ export async function readLifetimes(
       house,
     };
     const end = reading.end ? reading.end(endFacts) : null;
-    out.set(key, lifetimeOf(known, end, undefined, membershipReading(houses, house), designations.has(qid)));
+    out.set(key, lifetimeOf(known, end, undefined, membershipReading(houses, house), designations.has(qid), institutions.has(qid)));
   }
   return out;
 }

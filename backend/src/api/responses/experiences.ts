@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
-import { MAKER_ROLES } from '@tyr/shared/makers';
+import { CommemoratedSubject, PlaceMaker } from './placePeople.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -552,27 +552,6 @@ export const RegionTailCountsResponse = z.strictObject({
 }).describe('Shadowed places in a map view, counted by kind and type without loading their cards.');
 export type RegionTailCountsResponse = z.infer<typeof RegionTailCountsResponse>;
 
-export const CommemoratedSubject = z.strictObject({
-  qid: z.string().describe('The subject\'s Wikidata item.'),
-  label: z.string(),
-  article_url: z.string().nullable().describe('Its English Wikipedia article, or null where it has none.'),
-  role: z.string().nullable().describe(
-    'The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.',
-  ),
-}).describe('One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).');
-export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
-
-export const PlaceMaker = z.strictObject({
-  qid: z.string().nullable().describe('The maker\'s Wikidata item; null for a maker a curator named by hand.'),
-  label: z.string(),
-  role: z.enum(MAKER_ROLES).describe('The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy.'),
-  article_url: z.string().nullable().describe(
-    'The maker\'s English Wikipedia article, which the card links the name to (#2712): Gian Lorenzo Bernini\'s on Saint Peter\'s'
-    + ' Square. Null for a maker with no item, or whose item has no English article.',
-  ),
-}).describe('One person or firm who made a place, in the role they had (#2651).');
-export type PlaceMaker = z.infer<typeof PlaceMaker>;
-
 const ReadPeriod = z.strictObject({
   from: EndDay.nullable().describe('When it began, to its precision; null where that is not known.'),
   ended: z.boolean(),
@@ -587,6 +566,10 @@ export const PlaceTime = z.strictObject({
     at: z.strictObject({ longitude: z.number(), latitude: z.number() }),
   })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
   used: z.array(ReadPeriod).describe('What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC.'),
+  founded: EndDay.nullable().describe(
+    'When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the'
+    + ' Altes Museum. Null where the place is no institution, or its founding is not known.',
+  ),
   kinds: z.array(z.strictObject({ kind_id: z.number().int(), periods: z.array(ReadPeriod) })).describe(
     'Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from'
     + ' 2021 until 3 March 2024. Only kinds with such periods.',

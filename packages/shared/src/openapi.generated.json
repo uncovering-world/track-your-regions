@@ -34143,7 +34143,8 @@
               "used",
               "closed",
               "held",
-              "sited"
+              "sited",
+              "founded"
             ],
             "description": "What the periods say: that the place stood, was used, or stood at another site before (`sited`, #2893)."
           },
@@ -34214,7 +34215,8 @@
               "used",
               "closed",
               "held",
-              "sited"
+              "sited",
+              "founded"
             ]
           },
           "answer": {
@@ -44225,6 +44227,76 @@
             },
             "description": "What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC."
           },
+          "founded": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "A year before the common era is negative."
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "span": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "decade",
+                          "century",
+                          "millennium"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A decade, century or millennium stated by one of its years."
+                  },
+                  "circa": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "span",
+                  "circa"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known."
+          },
           "kinds": {
             "type": "array",
             "items": {
@@ -44425,6 +44497,7 @@
           "stood",
           "sited",
           "used",
+          "founded",
           "kinds"
         ],
         "additionalProperties": false,

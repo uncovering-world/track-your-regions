@@ -5,13 +5,14 @@
  * Destroyed on 5 December 1931. Rebuilt on 19 August 2000.", and shows nothing
  * where a place holds no period. Closures and occurrences are a curator's
  * entries the card does not print. Its past positions are the sites it stood at
- * before, which the card says under the dates line (#3044).
+ * before, which the card says under the dates line (#3044). An institution's
+ * founding opens the dates line, "Founded in 1830." (#3105).
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { stoodPeriodSql } from '../../db/readerPredicates.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
-import { PLACE_SITED } from '@tyr/shared/lifetime';
+import { PLACE_FOUNDED, PLACE_SITED } from '@tyr/shared/lifetime';
 
 /** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
 function periodJsonSql(p: string): string {
@@ -40,6 +41,9 @@ export function placeTimeSql(place = 'e'): string {
              FROM place_periods sp WHERE sp.experience_id = ${place}.id AND sp.kind_id IS NULL AND sp.says = '${PLACE_SITED}'),
              '[]'::json),
       'used', ${own("tp.says = 'used'")},
+      -- The institution's founding (#3105): one open period from its date (place_periods_founded_is_a_date).
+      'founded', (SELECT ${periodJsonSql('fp')} -> 'from' FROM place_periods fp
+                   WHERE fp.experience_id = ${place}.id AND fp.kind_id IS NULL AND fp.says = '${PLACE_FOUNDED}'),
       'kinds', COALESCE((SELECT json_agg(json_build_object('kind_id', tm.kind_id, 'periods', kinds.periods)
                                          ORDER BY tk.display_priority, tm.kind_id)
                   FROM ${MEMBERSHIPS} tm
@@ -70,6 +74,7 @@ export function placeTimeOf(time: PlaceTime | null): PlaceTime {
       period: periodOf(site.period), at: { longitude: site.at.longitude, latitude: site.at.latitude },
     })),
     used: (time?.used ?? []).map(periodOf),
+    founded: time?.founded ? periodOf({ from: time.founded, ended: false, until: null, ending: null }).from : null,
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),
   };
 }

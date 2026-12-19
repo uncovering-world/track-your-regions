@@ -44,6 +44,12 @@
  * - Periods the source no longer reports are taken off the place only where
  *   the source wrote them, by the same gate as any other difference.
  *
+ * - **A founding is gated as a use is** (#3105): the first a source reports
+ *   passes as a fill, a curator's is kept, and any other difference is asked
+ *   under a gated source on a place readers see, so the founding and the
+ *   standing it bounds change together. It takes no place on or off a list,
+ *   and words a card's dates line ("Founded in 1830").
+ *
  * - **A past position is never written by a run** (#2893): the item's
  *   coordinate dated with an end time is the record's view, asked on a place
  *   readers see where the place holds no past position yet, and only a
@@ -237,9 +243,10 @@ function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods 
 
 /**
  * What the gate does with one of the place's own lists the run reads
- * (`listAction`), less a standing that would leave one of the place's
- * earlier sites outside it, which is the curator's to settle (#2893): held,
- * never written.
+ * (`listAction`, which gates an institution's founding as it gates a use:
+ * asked on a place readers see, #3105), less a standing that would leave one
+ * of the place's earlier sites outside it, which is the curator's to settle
+ * (#2893): held, never written.
  */
 function placeListAction(
   says: PeriodSays, next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>,
