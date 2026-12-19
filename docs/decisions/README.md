@@ -355,6 +355,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0266](0266-a-thin-group-raises-the-surroundings-tiers-editions-and-readers-lines.md) | A thin group raises the surroundings tier's editions and readers lines instead of closing them | Accepted | 2026-12-18 |
 | [0268](0268-a-curator-can-publish-a-missing-place-in-a-group-from-the-series-check.md) | A curator can publish a missing place in a group from the series check | Draft | 2026-12-18 |
 | [0269](0269-a-curator-certifies-a-groups-complete-list.md) | A curator certifies a group's complete list | Draft | 2026-12-18 |
+| [0270](0270-the-reference-cities-gold-standard-is-written-in-the-models-shape-and-is-right-by-assumption.md) | The reference cities' gold standard is written in the model's shape and is right by assumption | Draft | 2026-12-19 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
