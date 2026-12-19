@@ -178,6 +178,20 @@ describe('suggestImage', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it('asks the QLever service for pictured items within 2 km by distance, not through wikibase:around (#3099)', async () => {
+    reply({ results: { bindings: [{
+      item: { value: 'http://www.wikidata.org/entity/Q603622' }, itemLabel: { value: 'Kazan Kremlin' },
+      image: { value: 'http://commons.wikimedia.org/wiki/Special:FilePath/Kazan%20Kremlin.jpg' },
+    }] } });
+    expect(await suggest({ lat: '55.7987', lng: '49.1064' })).toMatchObject({ wikidataId: 'Q603622' });
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const query = new URLSearchParams(init.body as string).get('query') ?? '';
+    expect(url).toBe('https://query-next.wikidata.org/sparql');
+    expect(query).toContain('BIND(geof:distance("Point(49.1064 55.7987)"^^geo:wktLiteral, ?loc) AS ?dist)');
+    expect(query).toContain('FILTER(?dist <= 2)');
+    expect(query).not.toContain('wikibase:around');
+  });
+
   it('answers 400 when it is given nothing to look for', async () => {
     await expect(suggest({})).rejects.toMatchObject({ statusCode: 400 });
     expect(fetchMock).not.toHaveBeenCalled();

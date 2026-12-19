@@ -29,7 +29,14 @@ export type { SourceWait } from './sourceRetry.js';
 // Constants
 // =============================================================================
 
-export const WIKIDATA_ENDPOINT = 'https://query.wikidata.org/sparql';
+/**
+ * The Wikidata Query Service every live question is asked of, the run's and the
+ * curator's geocoder alike: the QLever-backed service (#3099). The Blazegraph one
+ * at `query.wikidata.org` degrades from 2027-02-01 and is switched off on
+ * 2027-06-30, and its hostname does not move over. Its rules are in
+ * `docs/tech/external-services.md` (ADR-0148).
+ */
+export const WIKIDATA_ENDPOINT = 'https://query-next.wikidata.org/sparql';
 /**
  * What every run tells Wikidata and Commons it is. Built by `userAgent()` and
  * named here because the sync services pass it on to the credit and picture
@@ -55,10 +62,13 @@ export const LABEL_LANGS = 'en,mul,en-gb,de,fr,es,it,nl';
  * **Their deadline is 60 seconds and asking for more does not move it.** We used
  * to send `timeout=120000`, which the server clamps, so a query that could not
  * finish spent their full 60 seconds and then came back to us as a *gateway*
- * error — 504 or 502 from the front end, which says nothing about what went
- * wrong. Asking for 55 gets the answer from the query engine instead: a clean
- * SPARQL timeout, classified as such, five seconds sooner, and five seconds of
- * their cluster returned to whoever is next in the queue.
+ * error — 504 or 502 from the front end. Asking for 55 ends a query that
+ * cannot finish five seconds sooner, and returns five seconds of their cluster
+ * to whoever is next in the queue. The QLever service still answers such a
+ * query with a 504, which the run retries as it does any 5xx.
+ *
+ * The service reads the value with its unit (`55000ms`): a bare number is
+ * refused as a bad request.
  *
  * The client-side abort sits above it with room for the response to travel:
  * without one a socket that never closes hangs a whole run.
@@ -281,7 +291,7 @@ async function fetchSparqlResponse(query: string, signal: AbortSignal): Promise<
       'Accept': 'application/sparql-results+json',
       'User-Agent': WIKIDATA_USER_AGENT,
     },
-    body: `query=${encodeURIComponent(query)}&timeout=${SPARQL_SERVER_TIMEOUT_MS}`,
+    body: `query=${encodeURIComponent(query)}&timeout=${SPARQL_SERVER_TIMEOUT_MS}ms`,
     signal,
   });
 }
@@ -384,14 +394,13 @@ function classifySparqlException(
 }
 
 /**
- * The query service's processing-time rule, kept for the whole process.
+ * The query service's pace, kept for the whole process.
  *
- * One client — our User-Agent from this address — is allowed 60 seconds of the
- * service's processing time in every 60, and a client over it is throttled
- * (Wikidata Query Service User Manual, § Query limits). Every query this
+ * The service throttles a client past its rate limits, which
+ * `docs/tech/external-services.md` § Wikidata Query Service records. Every query this
  * process sends therefore takes its turn here: one at a time, whichever run
  * sent it, and the next starts only after a pause at least as long as the last
- * attempt took. That keeps a run near half the allowance however slow the
+ * attempt took. That keeps a run far under its limits however slow the
  * service is that day. A query that ran into the deadline — 55 seconds asked,
  * answered with a timeout or a gateway error — is the case it was written for:
  * its retry waits out a minute of the service's time rather than the 5 seconds

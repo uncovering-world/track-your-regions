@@ -57,7 +57,7 @@ afterAll(() => { reportLiveQuestions(); });
 
 describe('Wikidata', () => {
   it('the Query Service answers the World Heritage facts question, and site 292 is Cologne Cathedral with its picture', async (ctx) => {
-    await askLive(ctx, { service: 'query.wikidata.org', question: 'every World Heritage id (p:P757) with its item, article and picture' },
+    await askLive(ctx, { service: 'query-next.wikidata.org', question: 'every World Heritage id (p:P757) with its item, article and picture' },
       (budget) => fetchWorldHeritageFacts(progress(), budget),
       (index) => {
         expect(index, 'the query service did not answer').not.toBeNull();
@@ -85,7 +85,7 @@ describe('Wikidata', () => {
 describe('Wikidata, for the components of a World Heritage site the List gives none', () => {
   it("the Query Service answers 1567's component marks, and FL08 is Tyne Cot's cemetery and memorial", async (ctx) => {
     const FIRST_WORLD_WAR = { site: '1567', items: ['Q64685453'] };
-    await askLive(ctx, { service: 'query.wikidata.org', question: "the items carrying a site's component id (P757), a designation naming it (P1435 + P361) or part of it (P361), with their codes (P217), points and labels" },
+    await askLive(ctx, { service: 'query-next.wikidata.org', question: "the items carrying a site's component id (P757), a designation naming it (P1435 + P361) or part of it (P361), with their codes (P217), points and labels" },
       (budget) => fetchSiteComponentItems(liveSparql(progress(), budget), [FIRST_WORLD_WAR]),
       (reads) => {
         const { lines } = siteComponentLines('1567', reads.get('1567') ?? []);
@@ -99,7 +99,7 @@ describe('Wikidata, for the components of a World Heritage site the List gives n
 describe('Wikidata, for a skyscraper\'s deck', () => {
   it('the Query Service answers the decks a skyscraper has, and sky100 is part of the International Commerce Centre', async (ctx) => {
     const ICC = 'Q317034';
-    await askLive(ctx, { service: 'query.wikidata.org', question: 'the observation-deck tree, then each building\'s parts (P527) and what is part (P361) of it, of those classes' },
+    await askLive(ctx, { service: 'query-next.wikidata.org', question: 'the observation-deck tree, then each building\'s parts (P527) and what is part (P361) of it, of those classes' },
       (budget) => fetchDeckParts(liveSparql(progress(), budget), [ICC]),
       (decks) => {
         expect(decks.get(ICC)).toContain('Q7537147');

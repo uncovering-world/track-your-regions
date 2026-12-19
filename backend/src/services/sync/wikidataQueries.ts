@@ -333,7 +333,9 @@ export interface Band {
 }
 
 /**
- * Blazegraph's query hints, which is what makes a band affordable.
+ * Blazegraph's query hints, which made a band affordable there. The QLever
+ * service the runs ask now ignores them, and answers the bands without them;
+ * they stay harmless.
  *
  * `optimizer "None"` fixes the join order to the order written — without it the
  * planner puts the class first again, which is the shape that times out — and

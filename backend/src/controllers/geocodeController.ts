@@ -17,10 +17,10 @@ import type { geocodeSearchQuerySchema, suggestImageQuerySchema } from '../types
 import { userAgent } from '../config/userAgent.js';
 import { NominatimError, searchNominatim } from '../services/nominatim.js';
 import { passedStatus, unreachedStatus } from '../services/outsideStatus.js';
+import { WIKIDATA_ENDPOINT } from '../services/sync/wikidataUtils.js';
 
 // No bot marker: both lookups here run while a curator waits on the dialog.
 const USER_AGENT = userAgent();
-const WIKIDATA_ENDPOINT = 'https://query.wikidata.org/sparql';
 /**
  * How long each of this file's two lookups may take **in total** — every request it
  * makes to somebody else, not each one separately. Both numbers are statements about
@@ -104,8 +104,8 @@ async function sparqlQuery(query: string, signal: AbortSignal, retries = 2): Pro
       // A 429 is the query service throttling us, and it says when to come back
       // in `Retry-After` — later than a dialog can wait. So it is not retried:
       // the layer that asked finds nothing, rather than sending a retry the
-      // service asked us not to send (Wikidata Query Service User Manual,
-      // § Query limits).
+      // service asked us not to send (the API page's § Rate limits, as
+      // `docs/tech/external-services.md` § Wikidata Query Service records it).
       if (attempt < retries && response.status >= 500) {
         const backoff = (attempt + 1) * 3000;
         await delay(backoff);
@@ -200,18 +200,19 @@ async function lookupByQid(qid: string, signal: AbortSignal): Promise<ItemFacts 
 }
 
 /**
- * Layer 2: SPARQL spatial search — find nearby entities with images
+ * Layer 2: SPARQL spatial search — find nearby entities with images, within 2 km.
+ *
+ * A distance filter rather than `wikibase:around`, which the QLever-backed
+ * service does not have (#3099): its spatial index answers the filter, and
+ * `geof:distance` always returns kilometres there, taking no unit.
  */
 async function lookupBySpatial(lat: number, lng: number, signal: AbortSignal): Promise<{ imageUrl: string; entityLabel: string; wikidataId: string; description?: string } | null> {
   const query = `
     SELECT ?item ?itemLabel ?itemDescription ?image WHERE {
-      SERVICE wikibase:around {
-        ?item wdt:P625 ?loc .
-        bd:serviceParam wikibase:center "Point(${lng} ${lat})"^^geo:wktLiteral .
-        bd:serviceParam wikibase:radius "2" .
-      }
+      ?item wdt:P625 ?loc .
+      BIND(geof:distance("Point(${lng} ${lat})"^^geo:wktLiteral, ?loc) AS ?dist)
+      FILTER(?dist <= 2)
       ?item wdt:P18 ?image .
-      BIND(geof:distance(?loc, "Point(${lng} ${lat})"^^geo:wktLiteral) AS ?dist)
       SERVICE wikibase:label { bd:serviceParam wikibase:language "en" }
     }
     ORDER BY ?dist
