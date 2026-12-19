@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapel-of-san-zenone
+statements:
+  name: Chapel of San Zenone
+  alias: [Cappella di San Zenone, Chapel of Saint Zeno]
+  shape: point
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: santa-prassede, role: feature, source: https://en.wikipedia.org/wiki/Santa_Prassede}
+  access: open
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - https://en.wikipedia.org/wiki/Santa_Prassede
+  - https://it.wikipedia.org/wiki/Basilica_di_Santa_Prassede
+notes: |
+  The funerary chapel Pope Paschal I built for his mother Theodora, off the right aisle of Santa Prassede,
+  famous for its mosaics. The survey lists it as a work; it is a room entered from the church, so the gold
+  writes a place, a feature of Santa Prassede, and its mosaics have no file. The survey line holds no item:
+  the one Wikidata item of the name found (Q55163981, "San Zenone Chapel") states nothing that ties it to Santa
+  Prassede, so no id is written. No source read dates the chapel or gives its point.

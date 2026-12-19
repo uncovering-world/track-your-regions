@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pantheon
+ids: {wikidata: Q99309}
+statements:
+  name: Pantheon
+  alias: [Santa Maria ad Martyres, Basilica of St Mary and the Martyrs, Santa Maria Rotonda]
+  shape: area
+  location: {lat: 41.89861, lon: 12.47694}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {until: "0126~"}
+  use:
+    - {value: church, from: "0609-05-13", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
+    - {value: temple, until: "0609-05-13", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/Pantheon,_Rome
+notes: |
+  Hadrian's rebuilding of Agrippa's temple, probably dedicated about 126; the date is uncertain because
+  the new building carries Agrippa's old inscription, and one study dates its start to 114 under Trajan.
+  Phocas gave it to Boniface IV, who consecrated it as a church of St Mary and the Martyrs on 13 May 609.
+  The architect is not known: Apollodorus of Damascus is proposed on stylistic grounds only, so no maker
+  is written. Raphael is buried here (tomb-of-raphael).

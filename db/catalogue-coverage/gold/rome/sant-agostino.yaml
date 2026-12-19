@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sant-agostino
+ids: {wikidata: Q1424095}
+statements:
+  name: Sant'Agostino
+  alias: [Basilica di Sant'Agostino in Campo Marzio]
+  shape: area
+  location: {lat: 41.9008, lon: 12.47426}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1479", until: "1483"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome
+notes: |
+  The present basilica was begun in 1479 for Sixtus IV and paid for by Cardinal d'Estouteville, whose inscription dates it 1483. Restored by Luigi Vanvitelli (1763). St Monica is buried here;
+  it holds Caravaggio's Madonna di Loreto and Raphael's Prophet Isaiah (1512). No maker is written: English
+  Wikipedia names Baccio Pontelli, while Italian sources give the church to Giacomo da Pietrasanta and
+  Sebastiano Fiorentino.

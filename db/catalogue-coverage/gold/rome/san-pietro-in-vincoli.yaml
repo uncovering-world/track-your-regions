@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-pietro-in-vincoli
+ids: {wikidata: Q542070}
+statements:
+  name: San Pietro in Vincoli
+  alias: [Saint Peter in Chains, Basilica Eudoxiana]
+  shape: area
+  location: {lat: 41.89387, lon: 12.49307}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli
+notes: |
+  On the Oppian Hill, built in 432-440 on older foundations to house the chains of St Peter and consecrated
+  by Sixtus III; rebuilt by Cardinal della Rovere between 1471 and 1503, its vault lowered in 1705 by
+  Francesco Fontana. No one construction period is written. The portico is attributed to Baccio Pontelli and
+  the cloister to Giuliano da Sangallo, attributions only, so no maker is written. It holds Michelangelo's
+  Moses.

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: ecstasy-of-saint-teresa-bernini
+ids: {wikidata: Q1333433}
+statements:
+  name: Ecstasy of Saint Teresa
+  alias: [Saint Teresa in Ecstasy, L'Estasi di Santa Teresa]
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: santa-maria-della-vittoria, from: "1652", source: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa
+notes: |
+  The marble altarpiece of the Cornaro Chapel in the left transept, designed and carved by Bernini, who also
+  designed the chapel around it for Cardinal Federico Cornaro; the commission was completed in 1652. The
+  chapel has no file of its own.

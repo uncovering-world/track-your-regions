@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capuchin-crypt
+ids: {wikidata: Q5037115}
+statements:
+  name: Capuchin Crypt
+  alias: [Cripta dei Cappuccini]
+  shape: point
+  location: {lat: 41.90464, lon: 12.48867}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: museum-and-crypt-of-the-capuchins, role: feature, source: https://www.museoecriptacappuccini.it/la-cripta/}
+  access: open
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - https://en.wikipedia.org/wiki/Capuchin_Crypt
+  - https://www.museoecriptacappuccini.it/la-cripta/
+notes: |
+  A corridor of about thirty metres with six small rooms beneath the church of Santa Maria della Concezione
+  dei Cappuccini, holding the remains of about 3,700 people, mostly Capuchin friars, arranged in its five
+  ossuary chapels; the sixth room is a chapel for the Mass of the dead. The friars arrived in 1631. It is
+  shown as part of the ticketed visit of the Capuchin museum (Museo e Cripta dei Cappuccini, Via Vittorio Veneto 27),
+  not through the church above, so it is a feature of the museum. The survey's alias names the church, which
+  has an item of its own (Q546141) and no file here.

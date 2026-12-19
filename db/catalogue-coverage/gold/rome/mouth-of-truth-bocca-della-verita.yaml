@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: mouth-of-truth-bocca-della-verita
+ids: {wikidata: Q729490}
+statements:
+  name: Mouth of Truth
+  alias: [Bocca della Verità]
+  held_at: {value: santa-maria-in-cosmedin, from: "12XX?", source: https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Bocca_della_Verit%C3%A0
+notes: |
+  An ancient Roman marble mask, probably of Oceanus, against the left wall of the church's portico. It was
+  probably taken from the Temple of Hercules Victor in the 13th century and set against the church's wall,
+  and moved into the portico in the 17th century. Its maker is not known.
