@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: bust-of-medusa-bernini
+ids: {wikidata: Q6807341}
+statements:
+  name: Medusa
+  alias: [Bust of Medusa]
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: capitoline-museums, from: "1731", source: https://en.wikipedia.org/wiki/Medusa_(Bernini)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Medusa_(Bernini)
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+notes: |
+  A marble bust, probably of the 1640s; first documented in 1731, when it was given to the Palazzo dei
+  Conservatori, where it is in the Hall of the Geese. The English page gives it to Bernini while noting that
+  parts of its execution have made some doubt his hand. It was lent to Moscow's Pushkin Museum in 2011 and to
+  San Francisco's Legion of Honor in 2011-2012; those venues have no gold file, so the loans are not written.

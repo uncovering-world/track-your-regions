@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: dying-gaul
+ids: {wikidata: Q848790}
+statements:
+  name: Dying Gaul
+  alias: [Dying Galatian, Galata morente, Dying Gladiator]
+  held_at:
+    - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Dying_Gaul}
+    - {value: world/louvre, from: "1798-07", until: "1815-10", source: https://en.wikipedia.org/wiki/Dying_Gaul}
+    - {value: capitoline-museums, from: "1734", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Dying_Gaul
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+unmodelled:
+  - fact: "The Dying Gaul is a Roman marble copy of a lost Hellenistic bronze, perhaps from Attalus I's monument at Pergamon"
+    missing: a copy of an original that no longer exists
+notes: |
+  First recorded in the Ludovisi collection in 1623; bought for the Capitoline Museum from the Ludovisi heirs
+  in 1734 (the Capitoline page). Taken under the Treaty of Tolentino in 1797, it reached Paris in July 1798 and
+  was shown in the Musée Central des Arts at the Louvre until October 1815; back in Rome in 1816, it returned
+  to the Capitoline that year. It lies in the Hall of the Dying Gaul of the Palazzo Nuovo. The English page
+  also says it was placed there in 1733, before the purchase it describes, so the purchase year is written.

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: pauline-bonaparte-as-venus-victrix-canova
+ids: {wikidata: Q1093113}
+statements:
+  name: Pauline Bonaparte as Venus Victrix
+  alias: [Venus Victrix, Paolina Borghese]
+  maker: {value: Antonio Canova, role: artist}
+  held_at: {value: galleria-borghese, from: "1838~", source: https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Venus_Victrix_(Canova)
+  - https://en.wikipedia.org/wiki/Galleria_Borghese
+notes: |
+  Commissioned by Camillo Borghese and carved in Rome in 1805-1808; it went to his house in Turin, then to
+  Genoa, and reached the Galleria Borghese around 1838. It stands in Hall I. Turin and Genoa have no gold file.

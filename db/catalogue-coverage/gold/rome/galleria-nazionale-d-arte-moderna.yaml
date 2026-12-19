@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galleria-nazionale-d-arte-moderna
+ids: {wikidata: Q1492387}
+statements:
+  name: Galleria Nazionale d'Arte Moderna
+  alias: [La Galleria Nazionale, Galleria Nazionale d'Arte Moderna e Contemporanea]
+  shape: area
+  location: {lat: 41.917046, lon: 12.47998}
+  placed_in: Italy > Lazio > Rome
+  within: {value: villa-borghese-gardens, source: https://en.wikipedia.org/wiki/Villa_Borghese_gardens}
+  construction: {from: "1911", until: "1915"}
+  maker: {value: Cesare Bazzani, role: architect}
+  access: open
+  address: Viale delle Belle Arti 131
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Galleria_Nazionale_d%27Arte_Moderna
+  - https://en.wikipedia.org/wiki/Villa_Borghese_gardens
+notes: |
+  The national gallery of 19th- to 21st-century art, founded in 1883. Its building on Viale delle Belle Arti,
+  in the grounds of the Villa Borghese gardens, was designed by Cesare Bazzani and built in 1911-1915, and
+  doubled by him in 1934.

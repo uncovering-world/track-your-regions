@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: equestrian-statue-of-marcus-aurelius
+ids: {wikidata: Q907387}
+statements:
+  name: Equestrian Statue of Marcus Aurelius
+  alias: [Statua equestre di Marco Aurelio]
+  held_at: {value: capitoline-museums, from: "1990", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Equestrian_statue_of_Marcus_Aurelius
+  - https://en.wikipedia.org/wiki/Capitoline_Museums
+notes: |
+  The Roman bronze stood in the Middle Ages on the Campus Lateranensis, on a pedestal Sixtus IV gave it in
+  1474, and Paul III had it moved to the Piazza del Campidoglio in 1538, onto Michelangelo's pedestal. Taken
+  in for restoration, it was moved into the museum in 1990 and has stood since 2005 in the glass Exedra of
+  Marcus Aurelius; a bronze replica, made from 1981, stands in the square. The Campus Lateranensis is no
+  place of the gold. The stay in the Piazza del Campidoglio, from 1538 until it was taken down for
+  restoration in 1981, is owed as a holding once the square's file is written with Rome's squares.

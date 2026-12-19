@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: apollo-and-daphne-bernini
+ids: {wikidata: Q945850}
+statements:
+  name: Apollo and Daphne
+  alias: [Apollo e Dafne]
+  maker: {value: Gian Lorenzo Bernini, role: artist}
+  held_at: {value: galleria-borghese, from: "1625-09", source: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)
+  - https://en.wikipedia.org/wiki/Galleria_Borghese
+notes: |
+  Carved in 1622-1625 for Cardinal Scipione Borghese, the last of his commissions to Bernini to be finished,
+  and moved to the cardinal's villa in September 1625. It stands in Hall III, named after it.

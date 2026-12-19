@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: la-fornarina-raphael
+ids: {wikidata: Q153441}
+statements:
+  name: La Fornarina
+  alias: [Portrait of a Young Woman]
+  maker: {value: Raphael, role: artist}
+  held_at:
+    - {value: palazzo-barberini, from: "197X", source: https://it.wikipedia.org/wiki/La_Fornarina}
+    - {value: galleria-borghese, from: "196X", until: "197X", source: https://it.wikipedia.org/wiki/La_Fornarina}
+    - {value: palazzo-barberini, until: "196X", source: https://en.wikipedia.org/wiki/La_Fornarina}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/La_Fornarina
+  - https://it.wikipedia.org/wiki/La_Fornarina
+notes: |
+  Painted in 1518-1519 and signed on the armband; probably in Raphael's studio at his death in 1520. Recorded in
+  1595 in the collection of Caterina Nobili Sforza, then the Boncompagni's, and in the Barberini inventories
+  from 1642. The Italian page says it was moved for some years to the Galleria Borghese in the 1960s-1970s,
+  so those holdings are written at the precision of the decade; no page read says when it first hung in the
+  palace.

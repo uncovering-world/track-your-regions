@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palazzo-barberini
+ids: {wikidata: Q1136614}
+statements:
+  name: Palazzo Barberini
+  alias: [Galleria Nazionale d'Arte Antica, Barberini Palace]
+  shape: area
+  location: {lat: 41.90361, lon: 12.49028}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1627", until: "1633"}
+  maker:
+    - {value: Carlo Maderno, role: architect}
+    - {value: Francesco Borromini, role: architect}
+    - {value: Gian Lorenzo Bernini, role: architect}
+  access: open
+kinds:
+  art-museums: {}
+sources:
+  - https://en.wikipedia.org/wiki/Palazzo_Barberini
+  - https://it.wikipedia.org/wiki/Palazzo_Barberini
+notes: |
+  Urban VIII's family palace in the rione Trevi, begun by Carlo Maderno in 1627 with his nephew Borromini and
+  finished by Bernini in 1633 (the Italian page dates the building 1625-1633, from the purchase of the site).
+  Bought by the state in 1949, it houses the Galleria Nazionale d'Arte Antica: for a traveller the palace and
+  the gallery are one visit. The gallery's other seat, Palazzo Corsini, has a file of its own, written with the rest of the museums. The survey
+  line's second item, Q2266081, is the gallery as an institution with both seats, so it is written as neither
+  palace's id, and the institution is not written as a whole.

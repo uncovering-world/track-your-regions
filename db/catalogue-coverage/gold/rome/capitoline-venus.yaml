@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: capitoline-venus
+ids: {wikidata: Q1728619}
+statements:
+  name: Capitoline Venus
+  alias: [Venere capitolina]
+  held_at:
+    - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
+    - {value: capitoline-museums, from: "1752", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Capitoline_Venus
+  - https://it.wikipedia.org/wiki/Venere_capitolina
+unmodelled:
+  - fact: "The Capitoline Venus is an Antonine marble copy of a lost late Hellenistic statue that derives from Praxiteles' Aphrodite of Knidos"
+    missing: a copy of an original that no longer exists
+notes: |
+  Found on the Viminal under Clement X (1670-1676) near San Vitale; Benedict XIV bought it from the Stazi
+  family in 1752 and gave it to the Capitoline Museums, where it stands in the Cabinet of Venus of the
+  Palazzo Nuovo. Taken to Paris under the Treaty of Tolentino in 1797; the pages read name no Paris venue,
+  so that period is not written. The English page has it back in the museum in 1816, the Italian back in Rome
+  in 1815.

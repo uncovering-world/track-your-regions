@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: colossus-of-constantine
+ids: {wikidata: Q1289781}
+statements:
+  name: Colossus of Constantine
+  alias: [Statua colossale di Costantino I]
+  held_at: {value: capitoline-museums, source: https://en.wikipedia.org/wiki/Colossus_of_Constantine}
+  found_at_item: Q371921
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/Colossus_of_Constantine
+  - https://it.wikipedia.org/wiki/Statua_colossale_di_Costantino_I
+notes: |
+  The marble fragments of an acrolithic seated statue of Constantine (between 313 and 324) from the apse of the
+  Basilica of Maxentius, brought to light there in 1486 under Innocent VIII and moved to the courtyard of the
+  Palazzo dei Conservatori; no page read dates the move, so the holding has no start. The full-size
+  reconstruction set up in the gardens of Villa Caffarelli on 6 February 2024 is another object and is not
+  written.
