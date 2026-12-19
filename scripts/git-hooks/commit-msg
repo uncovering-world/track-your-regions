@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit message that links a Claude session (#3190). The root
+# `npm install` sets core.hooksPath to this directory.
+exec node "$(git rev-parse --show-toplevel)/scripts/check-commit-message.mjs" "$1"
