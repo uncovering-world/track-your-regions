@@ -653,6 +653,12 @@ export const PointItemTakenBack = z.strictObject({
 }).describe("A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).");
 export type PointItemTakenBack = z.infer<typeof PointItemTakenBack>;
 
+export const CatalogueRefusalTakenBack = z.strictObject({
+  recordId: z.number().int().describe("The component's record the candidate was refused for."),
+  item: z.string().describe('The candidate Wikidata item, open again.'),
+}).describe("The catalogue's refusal of a component candidate on Jev's reading taken back (#3139, ADR-0271): the candidate is back in the queue, open and marked taken back, so only a curator answers it again.");
+export type CatalogueRefusalTakenBack = z.infer<typeof CatalogueRefusalTakenBack>;
+
 const PartField = z.enum(['image_url', 'subtitle', 'metadata.wikipediaUrl']);
 
 export const PartItems = z.strictObject({

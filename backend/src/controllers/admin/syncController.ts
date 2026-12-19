@@ -44,7 +44,7 @@ import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/
 import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
-import { acceptSureReadings } from '../experience/sureReadings.js';
+import { answerSureReadings } from '../experience/sureReadings.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
 import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
@@ -106,7 +106,7 @@ const COMPONENT_ITEM_SEARCHES: Record<number, (triggeredBy: number | null, site?
   // The pass accepts the exact candidates nothing contradicts itself (ADR-0141),
   // asks Jev about the rest, and accepts what Jev is sure of (ADR-0264).
   [UNESCO_SOURCE_ID]: (triggeredBy, site) => findUnescoComponentItems(
-    triggeredBy, site, acceptExactCandidates, readOpenCandidates, acceptSureReadings,
+    triggeredBy, site, acceptExactCandidates, readOpenCandidates, answerSureReadings,
   ),
 };
 
@@ -216,7 +216,7 @@ export async function startSync(
     // entry: nothing else starts before this callback runs, and a pass holds
     // every one of its sources' entries until its last run ends
     // (`runSyncPass`).
-    .then(() => afterRun(sourceId, pass, acceptExactCandidates, { read: readOpenCandidates, acceptRead: acceptSureReadings }));
+    .then(() => afterRun(sourceId, pass, acceptExactCandidates, { read: readOpenCandidates, answerRead: answerSureReadings }));
 
   return {
     started: true,

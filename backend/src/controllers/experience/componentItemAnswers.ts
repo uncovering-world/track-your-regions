@@ -106,9 +106,10 @@ export async function clearMootProposals(
  * curator has read, so a take-back is as often "not yet" as "not it"; the
  * "not it" costs one more click on the card. Marked taken back, so neither
  * batch confirmation takes it again: only a click on the candidate can.
- * Only an acceptance is reopened: a candidate a curator refused stays
+ * Only an acceptance is reopened here: a candidate a curator refused stays
  * refused, whatever the card's item was meanwhile, so it never comes back to
- * the queue. Answers whether a row was found.
+ * the queue, and the catalogue's refusal is reopened by
+ * `reopenCatalogueRefusal`. Answers whether a row was found.
  */
 export async function reopenConfirmed(
   client: PoolClient,
@@ -119,6 +120,28 @@ export async function reopenConfirmed(
     `UPDATE experience_component_item_proposals p
         SET answer = NULL, answered_by = NULL, answered_at = NULL, answered_by_catalogue = false, taken_back_at = NOW()
       WHERE p.record_id = $2 AND p.wikidata_item = $3 AND p.answer = 'accepted' AND ${answeredUnderLock('p')}`,
+    [lock.id, key.recordId, key.item],
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
+/**
+ * The catalogue's refusal of a candidate taken back (#3139, ADR-0271): its row
+ * is open again and marked taken back, so the card asks about it at once and
+ * only a curator answers it again, as `reopenConfirmed` leaves a confirmation.
+ * Only the catalogue's refusal, on Jev's reading, is reopened: a curator's
+ * stays refused. Answers whether a row was found.
+ */
+export async function reopenCatalogueRefusal(
+  client: PoolClient,
+  lock: LockedExperience,
+  key: CandidateKey,
+): Promise<boolean> {
+  const result = await client.query(
+    `UPDATE experience_component_item_proposals p
+        SET answer = NULL, answered_by = NULL, answered_at = NULL, answered_by_catalogue = false, taken_back_at = NOW()
+      WHERE p.record_id = $2 AND p.wikidata_item = $3 AND p.answer = 'refused' AND p.answered_by_catalogue
+        AND ${answeredUnderLock('p')}`,
     [lock.id, key.recordId, key.item],
   );
   return (result.rowCount ?? 0) > 0;

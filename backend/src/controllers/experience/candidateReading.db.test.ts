@@ -32,7 +32,7 @@ import { answerComponentItemsUnderLock } from './componentItemController.js';
 import { suggestComponentItems } from './componentItemSuggestionController.js';
 import { askedSql, recordComponentItemSuggestions } from './componentItemSuggestions.js';
 import { suggestPointHints } from './pointHintSuggestionController.js';
-import { acceptSureReadings } from './sureReadings.js';
+import { answerSureReadings } from './sureReadings.js';
 
 const mockedAsk = askJevChoices as unknown as ReturnType<typeof vi.fn>;
 
@@ -125,7 +125,7 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
     const readContents = async (items: readonly string[]) => new Map(items.map(item => [
       item, { imageUrl: null, credit: null, description: null, articleUrl: null },
     ]));
-    expect(await acceptSureReadings(SITE, { readContents })).toEqual({ accepted: 0, sites: 0, leftForNextPass: 0 });
+    expect(await answerSureReadings(SITE, { readContents })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
 
     // The component-items card would show the hint's reading and ask nothing,
     // so its own reading is stored as a search pass would store it.
@@ -136,7 +136,7 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
          FROM experience_component_item_proposals p WHERE p.record_id = $1`,
       [recordId],
     );
-    expect(await acceptSureReadings(SITE, { readContents })).toEqual({ accepted: 1, sites: 1, leftForNextPass: 0 });
+    expect(await answerSureReadings(SITE, { readContents })).toEqual({ accepted: 1, refused: 0, sites: 1, leftForNextPass: 0 });
   });
 
   it("shows the component-items card's reading on the Where card, and asks Jev nothing more", async () => {

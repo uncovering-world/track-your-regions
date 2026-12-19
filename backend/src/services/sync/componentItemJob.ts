@@ -30,14 +30,19 @@ import { holdCopiesForReading } from '../dumps/swapGuard.js';
 const UNESCO_SOURCE_ID = 1;
 const LOG_PREFIX = '[Component items]';
 
-/** What the pass's own answers recorded: the components, on how many sites, and the candidates left for the next pass. */
+/**
+ * What the pass's own answers recorded: the components, the candidates refused
+ * (on Jev's sure reading of another place, ADR-0271), on how many sites, and
+ * the candidates left for the next pass.
+ */
 export interface CatalogueAnswers {
   accepted: number;
+  refused: number;
   sites: number;
   leftForNextPass: number;
 }
 
-/** The catalogue's own answer to the exact candidates nothing contradicts (ADR-0141), the controller's. */
+/** The catalogue's own answer to the candidates its rule answers (ADR-0141, ADR-0264, ADR-0271), the controller's. */
 export type AcceptExact = (siteId: number | undefined, run: { isCancelled: () => boolean }) => Promise<CatalogueAnswers>;
 
 /**
@@ -85,7 +90,7 @@ export async function runComponentItemSearch(
   scope: SearchScope,
   accept?: AcceptExact,
   read?: ReadOpen,
-  acceptRead?: AcceptExact,
+  answerRead?: AcceptExact,
 ): Promise<SearchOutcome | null> {
   const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
   const { report } = await findComponentItems({
@@ -110,8 +115,8 @@ export async function runComponentItemSearch(
   progress.statusMessage = 'Asking Jev about the open candidates...';
   const readings = read ? await read(scope.site?.id, { isCancelled: () => progress.cancel }, scope.recordIds) : null;
   if (progress.cancel) return null;
-  progress.statusMessage = 'Recording the candidates Jev is sure of...';
-  const sure = acceptRead ? await acceptRead(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
+  progress.statusMessage = 'Answering the candidates Jev is sure of...';
+  const sure = answerRead ? await answerRead(scope.site?.id, { isCancelled: () => progress.cancel }) : null;
   if (progress.cancel) return null;
   return {
     sentence: sentenceOf(report, scope.site) + acceptedSentence(taken) + readSentence(readings) + sureSentence(sure),
@@ -125,7 +130,7 @@ export async function findUnescoComponentItems(
   site?: { id: number; name: string },
   accept?: AcceptExact,
   read?: ReadOpen,
-  acceptRead?: AcceptExact,
+  answerRead?: AcceptExact,
 ): Promise<void> {
   const existing = runningSyncs.get(UNESCO_SOURCE_ID);
   if (existing && !isTerminalSyncStatus(existing.status)) {
@@ -162,7 +167,7 @@ export async function findUnescoComponentItems(
 
   try {
     releaseCopies = await holdCopiesForReading();
-    const found = await runComponentItemSearch(progress, operation, { site }, accept, read, acceptRead);
+    const found = await runComponentItemSearch(progress, operation, { site }, accept, read, answerRead);
     if (found === null) {
       progress.status = 'cancelled';
       progress.statusMessage = 'Cancelled.';
@@ -230,11 +235,16 @@ function readSentence(readings: JevReadings | null): string {
   return `. Jev read ${counted(readings.read, 'open candidate')} on ${counted(readings.sites, 'site')}${left}${kept}`;
 }
 
-/** What the pass recorded on Jev's sure readings (ADR-0264), as a sentence of the closing line. */
-function sureSentence(sure: CatalogueAnswers | null): string {
+/**
+ * What the pass answered on Jev's sure readings, as a sentence of the closing
+ * line: the candidates recorded as the same place (ADR-0264) and refused as
+ * another place (ADR-0271), side by side.
+ */
+export function sureSentence(sure: CatalogueAnswers | null): string {
   if (!sure) return '';
   const left = sure.leftForNextPass > 0 ? `. Left for the next pass: ${sure.leftForNextPass}` : '';
-  return `. Recorded without a curator, read by Jev as the same place: ${sure.accepted}, on ${counted(sure.sites, 'site')}${left}`;
+  return `. Answered without a curator on Jev's sure reading, on ${counted(sure.sites, 'site')}: `
+    + `${sure.accepted} recorded as the same place, ${sure.refused} refused as another place${left}`;
 }
 
 /** What the pass's own answers recorded, as a sentence of the closing line. */

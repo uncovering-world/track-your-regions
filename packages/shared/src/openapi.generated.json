@@ -15452,6 +15452,76 @@
         }
       }
     },
+    "/api/experiences/{id}/component-items/{recordId}/refusal/take-back": {
+      "post": {
+        "operationId": "postExperiencesByIdComponentItemsByRecordIdRefusalTakeBack",
+        "summary": "Take back the catalogue's refusal of a component's candidate item",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "recordId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TakeBackPointItemBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueRefusalTakenBack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/works/{treasureId}/edit": {
       "patch": {
         "operationId": "patchExperiencesByIdWorksByTreasureIdEdit",
@@ -23141,6 +23211,27 @@
         ],
         "additionalProperties": false,
         "description": "How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog."
+      },
+      "CatalogueRefusalTakenBack": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The component's record the candidate was refused for."
+          },
+          "item": {
+            "type": "string",
+            "description": "The candidate Wikidata item, open again."
+          }
+        },
+        "required": [
+          "recordId",
+          "item"
+        ],
+        "additionalProperties": false,
+        "description": "The catalogue's refusal of a component candidate on Jev's reading taken back (#3139, ADR-0271): the candidate is back in the queue, open and marked taken back, so only a curator answers it again."
       },
       "CertificationBody": {
         "type": "object",

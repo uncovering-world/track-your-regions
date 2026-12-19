@@ -48,10 +48,10 @@ import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
 import { afterRun } from './afterRun.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
-const accept = vi.fn(async () => ({ accepted: 0, sites: 0, leftForNextPass: 0 }));
+const accept = vi.fn(async () => ({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 }));
 const jev = {
   read: vi.fn(async () => ({ read: 0, sites: 0, left: 0, kept: 0 })),
-  acceptRead: vi.fn(async () => ({ accepted: 0, sites: 0, leftForNextPass: 0 })),
+  answerRead: vi.fn(async () => ({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 })),
 };
 
 function ended(logId: number, status: SyncProgress['status'] = 'complete', dryRun = false): SyncProgress {
@@ -163,7 +163,7 @@ describe('the steps after a run', () => {
 
     await afterRun(1, [1], accept, jev);
 
-    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept, jev.read, jev.acceptRead);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept, jev.read, jev.answerRead);
     expect(run.statusMessage).toBe('Sync completed: 201; 2 of 3 components without an item have a candidate; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
     // World Heritage is no place kind of Wikidata's: its sites are wholes by their list.
     expect(askSeriesQuestions).not.toHaveBeenCalled();

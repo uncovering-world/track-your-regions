@@ -105,7 +105,7 @@ async function newItemlessComponents(logId: number): Promise<number[]> {
 /** Jev's reading of the searched components' open candidates and the catalogue's answer to the sure ones (#3138), the controller's. */
 export interface JevSteps {
   read: ReadOpen;
-  acceptRead: AcceptExact;
+  answerRead: AcceptExact;
 }
 
 /**
@@ -133,7 +133,7 @@ async function searchNewComponents(
   }
   shown.statusMessage = `Looking for the items of ${records.length} components this run left without one...`;
   const asksJev = jev && await jevComponentRunsOn() ? jev : undefined;
-  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept, asksJev?.read, asksJev?.acceptRead);
+  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept, asksJev?.read, asksJev?.answerRead);
   if (found === null) {
     operation.note('Cancelled during the search');
     return null;

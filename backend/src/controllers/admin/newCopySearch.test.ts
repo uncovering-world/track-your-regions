@@ -23,14 +23,14 @@ vi.mock('../../services/dumps/wikidata/subsetTables.js', () => ({ heldSubset: vi
 vi.mock('../../services/sync/componentItemJob.js', () => ({ findUnescoComponentItems: vi.fn(async () => undefined) }));
 vi.mock('../experience/exactCandidates.js', () => ({ acceptExactCandidates: vi.fn() }));
 vi.mock('../experience/componentItemSuggestionController.js', () => ({ readOpenCandidates: vi.fn() }));
-vi.mock('../experience/sureReadings.js', () => ({ acceptSureReadings: vi.fn() }));
+vi.mock('../experience/sureReadings.js', () => ({ answerSureReadings: vi.fn() }));
 
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
-import { acceptSureReadings } from '../experience/sureReadings.js';
+import { answerSureReadings } from '../experience/sureReadings.js';
 import { SEARCHED_COPY, searchComponentsOfNewCopy } from './newCopySearch.js';
 
 beforeEach(() => {
@@ -47,7 +47,7 @@ describe('the component search over a new Wikidata copy', () => {
     await searchComponentsOfNewCopy();
 
     expect(findUnescoComponentItems).toHaveBeenCalledTimes(1);
-    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, readOpenCandidates, acceptSureReadings);
+    expect(findUnescoComponentItems).toHaveBeenCalledWith(null, undefined, acceptExactCandidates, readOpenCandidates, answerSureReadings);
     expect(settings.stored.get(SEARCHED_COPY)).toBe('2026-12-14');
   });
 
