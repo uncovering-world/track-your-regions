@@ -23,7 +23,7 @@ import {
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
 import {
-  EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf,
+  DATE_SPANS, EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf,
   PLACE_ENDINGS, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
@@ -270,10 +270,26 @@ const placeEndDaySchema = z.object({
   day: z.number().int().min(1).max(31).nullable(),
 }).refine((d) => isPastDay(d), { message: 'A place ends on a day that exists and is not still ahead' });
 
+/** A day a curator gives for a held list or a founding, a year before the common era negative. */
+export const heldDaySchema = z.object({
+  year: z.number().int(),
+  month: z.number().int().min(1).max(12).nullable(),
+  day: z.number().int().min(1).max(31).nullable(),
+}).refine((d) => isPastDay(d), { message: 'A day that exists and is not still ahead' });
+
 /** How a place ended, of the endings its own standing takes: a membership's *closed* is not one. */
 const placeEndingSchema = z.enum(
   PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]],
 );
+
+/** A founding as the Dates section drew it: the date to its precision, or null for none. */
+const shownFoundingSchema = z.object({
+  year: z.number().int(),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+  span: z.enum(DATE_SPANS).nullable(),
+  circa: z.boolean(),
+}).nullable();
 
 /**
  * A curator's word on whether a place still stands (ADR-0217 decision 5,
@@ -290,9 +306,16 @@ const placeEndingSchema = z.enum(
  * membership's standing alone (#3093): the Serapeum stands again in Places of
  * worship, its standing in Archaeology unmoved; a museum's ends closed (the
  * Rodin Gallery in 2016), an ending only a kind takes.
+ *
+ * `founded` sets, changes or takes off the founding of the institution the
+ * place is (#3174), the place's and never a kind's, against the founding the
+ * curator saw (`expected.founded`), with a correction's reasons: the
+ * Gemäldegalerie was founded in 1830.
  */
 export const placeStandingBodySchema = z.object({
-  answer: z.enum(['gone', 'stands']),
+  answer: z.enum(['gone', 'stands', 'founded']),
+  founded: heldDaySchema.nullable().optional()
+    .describe('With founded: the day the institution was founded, a year before the common era negative; null takes the founding off.'),
   until: placeEndDaySchema.nullable().optional()
     .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
   ending: z.enum(PLACE_ENDINGS).nullable().optional()
@@ -304,17 +327,27 @@ export const placeStandingBodySchema = z.object({
   kindId: bodyRowIdSchema.nullable().optional()
     .describe("The kind whose membership's standing this is (#3093): the place no longer there in that kind, or there again; null or absent for the place's own."),
   /** Whether the place, or its membership in the kind named, was gone as the curator saw it, compared under the write lock. */
-  expected: z.object({ gone: z.boolean() }),
+  expected: z.object({
+    gone: z.boolean(),
+    founded: shownFoundingSchema.optional().describe('With founded: the founding as the curator saw it, null for none.'),
+  }),
 }).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
   message: 'Only a gone answer gives a day or says how it ended',
   path: ['until'],
 }).refine(b => b.ending !== MEMBERSHIP_ENDING || b.kindId != null, {
   message: 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands',
   path: ['ending'],
+}).refine(b => (b.answer === 'founded') === (b.founded !== undefined) && (b.answer !== 'founded' || b.expected.founded !== undefined), {
+  message: 'Only a founded answer gives a founding, and it says the founding it saw',
+  path: ['founded'],
+}).refine(b => b.answer !== 'founded' || b.kindId == null, {
+  message: "A founding is the place's, never a kind's",
+  path: ['kindId'],
 });
 
-/** The reasons a standing answer offers, by the answer and whether the place was gone. */
-export function standingReasons(answer: 'gone' | 'stands', wasGone: boolean): readonly CurationReasonCode[] {
+/** The reasons a standing answer offers, by the answer and whether the place was gone; a founding's are a correction's. */
+export function standingReasons(answer: 'gone' | 'stands' | 'founded', wasGone: boolean): readonly CurationReasonCode[] {
+  if (answer === 'founded') return PERIOD_CORRECTION_REASON_CODES;
   if (answer === 'stands') return STANDS_REASON_CODES;
   return wasGone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES;
 }
@@ -364,13 +397,6 @@ export const workMadeDaySchema = z.strictObject({
   month: z.number().int().min(1).max(12).nullable(),
   day: z.number().int().min(1).max(31).nullable(),
 }).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
-
-/** A day a curator gives for a held list, a year before the common era negative. */
-export const heldDaySchema = z.object({
-  year: z.number().int(),
-  month: z.number().int().min(1).max(12).nullable(),
-  day: z.number().int().min(1).max(31).nullable(),
-}).refine((d) => isPastDay(d), { message: 'A day that exists and is not still ahead' });
 
 /**
  * A curator's answer to a list of a place's periods a run held back (#2649,

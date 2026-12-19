@@ -48,7 +48,10 @@
  *   passes as a fill, a curator's is kept, and any other difference is asked
  *   under a gated source on a place readers see, so the founding and the
  *   standing it bounds change together. It takes no place on or off a list,
- *   and words a card's dates line ("Founded in 1830").
+ *   and words a card's dates line ("Founded in 1830"). A curator's is a date
+ *   of theirs, or none where they took it off, which the place's claim keeps
+ *   (`placeStandingsOf`, #3174), and a standing the run reads from the
+ *   source's founding starts on the curator's (`withCuratorsFounding`).
  *
  * - **A past position is never written by a run** (#2893): the item's
  *   coordinate dated with an end time is the record's view, asked on a place
@@ -61,12 +64,14 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, periodsFault, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, periodOf, periodsFault, PLACE_FOUNDED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
+import { claimedSql } from '../../db/claims.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, membershipStandingsOf, setRecordAsked, strandedPosition, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, membershipStandingsOf, setRecordAsked, standingFromFounding, strandedPosition, writePlacePeriods, writeRecordPeriods,
   type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
@@ -306,6 +311,27 @@ function ownStanding(view: LifetimeView, storedMembership: HeldPeriods | undefin
 }
 
 /**
+ * The run's view with the standing its founding started moved to the
+ * curator's founding (#3174, `standingFromFounding`), as the curator's edit
+ * moved the place's: a run that reads the Gemäldegalerie's 1930 again, its
+ * founding corrected to 1830, reads its standing from 1830 too, and keeps
+ * both. The record still holds what the source states. A membership's own
+ * standing (a museum's closing) is the kind's, and is left as it reads.
+ */
+function withCuratorsFounding(view: LifetimeView, held: HeldPeriods | undefined, today: CalendarDay): LifetimeView {
+  const now = decidedByCurator(held) ? held!.periods[0]?.from ?? null : null;
+  const was = view.place[PLACE_FOUNDED]?.[0]?.from ?? null;
+  if (!now || !was) return view;
+  const follow = (list: readonly SourcedPeriod[]) => standingFromFounding(list, was, now, today) ?? list;
+  const stood = view.place[PLACE_STOOD];
+  return {
+    ...view,
+    place: stood ? { ...view.place, [PLACE_STOOD]: follow(stood) } : view.place,
+    ...(view.asked ? { asked: follow(view.asked) } : {}),
+  };
+}
+
+/**
  * The gate over one place: what of the run's view it writes and holds back,
  * with the place's standing read on `today`, the day the schema derives it on.
  * `stored` is what the place holds for every kind, `storedMembership` what its
@@ -324,6 +350,7 @@ export function decideLifetime(
   storedMembership: HeldPeriods | undefined = undefined,
   roles: OtherRoles = { others: [] },
 ): LifetimeDecision {
+  view = withCuratorsFounding(view, stored[PLACE_FOUNDED], today);
   const decision: LifetimeDecision = { write: {}, changes: [], asked: [] };
   const file = (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => {
     decision.changes.push({
@@ -486,11 +513,32 @@ function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[])
   return one.dated ? placeStood : [];
 }
 
-/** The place's periods and its memberships' standings, as the gate weighs a run of `kindId` against them. */
+/**
+ * A founding a curator took off (#3174): the place holds none, and its claim
+ * on the founding says that is the curator's word, which no run fills again
+ * (`decidedByCurator`). A place read as an institution that is not one keeps
+ * its building's start as its building's.
+ */
+const CURATORS_NO_FOUNDING: HeldPeriods = { periods: [], sourceId: CURATOR_SOURCE_ID, decidedBy: null };
+
+/** Whether a curator claimed the place's founding, a date of their own or none. */
+async function foundingClaimed(client: Pick<PoolClient, 'query'>, placeId: number): Promise<boolean> {
+  const { rows: [row] } = await client.query<{ claimed: boolean }>(
+    `SELECT ${claimedSql('e', PLACE_FOUNDED)} AS claimed FROM experiences e WHERE e.id = $1`, [placeId],
+  );
+  return row?.claimed ?? false;
+}
+
+/**
+ * The place's periods and its memberships' standings, as the gate weighs a
+ * run of `kindId` against them; a founding a curator took off as the
+ * curator's empty list.
+ */
 export async function placeStandingsOf(
   client: Pick<PoolClient, 'query'>, placeId: number, kindId: number | null,
 ): Promise<PlaceStandings> {
   const stored = await heldPeriodsOf(client, placeId);
+  if (!stored[PLACE_FOUNDED] && await foundingClaimed(client, placeId)) stored[PLACE_FOUNDED] = CURATORS_NO_FOUNDING;
   const memberships = await membershipStandingsOf(client, placeId);
   const placeStood = stored[PLACE_STOOD]?.periods ?? [];
   const others = memberships.filter((one) => one.kindId !== kindId);

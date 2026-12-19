@@ -51,6 +51,8 @@ export const PlaceStanding = z.strictObject({
   source: z.string().nullable().describe('The source whose view they are; null where none is held.'),
   item: z.string().nullable().describe('The Wikidata item that source knows the place by, where its ids are Wikidata\'s.'),
   byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
+  founded: PeriodDate.nullable().describe('When the institution the place is was founded (#3174); null where it holds no founding.'),
+  foundingByCurator: z.boolean().describe('Whether a curator set the founding or took it off, so no run fills it (#3174).'),
 }).describe("A place's standing as the curate dialog shows it (#2649).");
 export type PlaceStanding = z.infer<typeof PlaceStanding>;
 

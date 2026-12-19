@@ -54,7 +54,8 @@
 
 import type { PoolClient } from 'pg';
 import {
-  CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault, standsBy,
+  CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_FOUNDED, PLACE_SITED, PLACE_STOOD, positionOrder, positionsFault,
+  samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays, type PlaceDate, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from './experienceWriter.js';
@@ -461,13 +462,29 @@ export async function refuseRecordedPositions(
 export async function refuseAskedStanding(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number, kindId?: number,
 ): Promise<void> {
+  await refuseAsked(client, lock, decidedBy, PLACE_STOOD, kindId ?? null);
+}
+
+/**
+ * A curator's own founding of the place settles every source's held view of
+ * it (#3174): each is refused, as a no on its card would be, until its run
+ * reports another, which the place's claim then keeps out (`foundingClaimed`).
+ */
+export async function refuseAskedFounding(client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number): Promise<void> {
+  await refuseAsked(client, lock, decidedBy, PLACE_FOUNDED, null);
+}
+
+/** Refuse the asked views of one list: the place's (`kindId` null), or those the records of one kind hold. */
+async function refuseAsked(
+  client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number, says: PeriodSays, kindId: number | null,
+): Promise<void> {
   await client.query(
     `UPDATE record_period_questions q SET refused_at = clock_timestamp(), refused_by = $2
        FROM source_records s
       WHERE s.id = q.record_id AND s.experience_id = $1
         AND (CASE WHEN $4::int IS NULL THEN NOT q.of_membership ELSE s.kind_id = $4::int END)
         AND q.says = $3 AND q.asked_at IS NOT NULL AND q.refused_at IS NULL`,
-    [lock.id, decidedBy, PLACE_STOOD, kindId ?? null],
+    [lock.id, decidedBy, says, kindId],
   );
 }
 interface PeriodRow {
@@ -617,6 +634,24 @@ export function standingTakenBack(stood: readonly SourcedPeriod[]): readonly Sou
   return [...stood.slice(0, -1), { ...last, ended: false, until: null, ending: null }];
 }
 
+/**
+ * The standing periods once an institution's founding moves from `was` to
+ * `now` (#3174): a first start that is `was` is the run's reading of the
+ * founding, since an institution was nowhere before it was founded, and moves
+ * with it. The Gemäldegalerie's standing from 1930, read from a founding a
+ * curator corrects to 1830, stands from 1830. Null where nothing moves: no
+ * founding before or after, a first start of the building's own (Tate
+ * Modern's), or a move the shared rule refuses (a start after the first end).
+ */
+export function standingFromFounding(
+  stood: readonly SourcedPeriod[], was: PlaceDate | null, now: SourcedDate | null, today: CalendarDay,
+): readonly SourcedPeriod[] | null {
+  const [first, ...rest] = stood;
+  if (!first || !was || !now || !samePlaceDate(first.from, was) || samePlaceDate(was, now)) return null;
+  const moved = [{ ...first, from: now }, ...rest];
+  return periodsFault(PLACE_STOOD, moved, today) === null ? moved : null;
+}
+
 /** A curator's word on whether a place stands: gone, on a day or none and told how, or standing. */
 export type StandingAnswer = { gone: true; end: PeriodEnd } | { gone: false };
 
@@ -651,6 +686,35 @@ export async function setPlaceStanding(
   if (stranded) return { stranded: strandedPositionWords(stranded) };
   await writePlacePeriods(client, lock, PLACE_STOOD, next, { sourceId: CURATOR_SOURCE_ID, decidedBy });
   return null;
+}
+
+/**
+ * A curator's founding of the institution the place is (#3174): one open
+ * period from the day the curator gives, or none, written as the curator's
+ * list, so no run moves it (`decidedByCurator`). The Gemäldegalerie was
+ * founded in 1830. A standing the founding started moves with it
+ * (`standingFromFounding`), kept as whose it was, where `stood` names that
+ * list as nobody's word but a source's (`moves`): one a curator holds, a
+ * start of the building's own, and every standing on a founding taken off
+ * stay as they stand, and so does one the move would leave an earlier site
+ * outside. Returns what is wrong with the day (`periodsFault`), writing
+ * nothing, or the standing's start before and after where it moved.
+ */
+export async function setPlaceFounding(
+  client: PoolClient, lock: LockedExperience, change: { was: PlaceDate | null; now: SourcedDate | null; moves: boolean },
+  decidedBy: number,
+): Promise<{ fault: string } | { moved: { from: SourcedDate | null; to: SourcedDate } | null }> {
+  const next: SourcedPeriod[] = change.now ? [{ from: change.now, ended: false, until: null, ending: null, what: null }] : [];
+  const today = latestDayOnEarth(new Date());
+  const fault = periodsFault(PLACE_FOUNDED, next, today);
+  if (fault) return { fault };
+  await writePlacePeriods(client, lock, PLACE_FOUNDED, next, { sourceId: CURATOR_SOURCE_ID, decidedBy });
+  const held = change.moves ? await heldPeriodsOf(client, lock.id) : {};
+  const stood = held[PLACE_STOOD];
+  const moved = stood ? standingFromFounding(stood.periods, change.was, change.now, today) : null;
+  if (!stood || !moved || strandedPosition(held[PLACE_SITED]?.periods ?? [], moved, today)) return { moved: null };
+  await writePlacePeriods(client, lock, PLACE_STOOD, moved, { sourceId: stood.sourceId, decidedBy: stood.decidedBy });
+  return { moved: { from: stood.periods[0].from, to: change.now as SourcedDate } };
 }
 
 /**
