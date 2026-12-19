@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-paul-outside-the-walls
+ids: {wikidata: Q231699}
+statements:
+  name: St Paul Outside the Walls
+  alias: [Basilica of Saint Paul Outside the Walls, San Paolo fuori le Mura]
+  shape: area
+  location: {lat: 41.85861, lon: 12.47722}
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: historic-centre-of-rome-world-heritage, role: component, source: https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy, note: "the property's name, Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura, names the basilica"}
+  maker:
+    - {value: Pasquale Belli, role: architect}
+    - {value: Luigi Poletti, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - https://en.wikipedia.org/wiki/Basilica_of_Saint_Paul_Outside_the_Walls
+  - https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy
+unmodelled:
+  - fact: "St Paul Outside the Walls stands on Italian territory but, as a property of the Holy See, enjoys extraterritorial status under the Lateran Treaty of 1929"
+    missing: "a place's extraterritorial status: a jurisdiction granted on another state's territory, which is neither the region it is placed in, a holding nor a claim"
+notes: |
+  Outside the Aurelian Walls, over the traditional burial place of St Paul; the Holy See owns it and it is
+  extraterritorial. The ancient basilica burned on 15 July 1823; the rebuilding,
+  begun under Pasquale Belli and carried on by Luigi Poletti from 1833, had its transept consecrated in October
+  1840 and the whole reconsecrated in 1854, with work continuing into the 20th century. Those dates are too
+  layered for one construction period, so none is written.

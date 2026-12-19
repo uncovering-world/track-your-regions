@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-of-san-clemente
+ids: {wikidata: Q385910}
+statements:
+  name: Basilica of San Clemente
+  alias: [San Clemente al Laterano]
+  shape: area
+  location: {lat: 41.8893, lon: 12.49756}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  construction: {from: "1099~", until: "1120~"}
+  access: open
+  website: https://www.basilicasanclemente.com/
+kinds:
+  places-of-worship: {type: church}
+  archaeology: {type: site}
+sources:
+  - https://en.wikipedia.org/wiki/San_Clemente,_Rome
+  - https://www.basilicasanclemente.com/
+notes: |
+  Three levels: the present basilica, rebuilt in one campaign by Cardinal Anastasius about 1099 to about 1120;
+  beneath it the 4th-century basilica with its medieval frescoes; and beneath that Roman buildings with the
+  Mithraeum. Joseph Mullooly began the excavations in 1857. They are visited from the basilica on
+  a ticket booked at the basilica's own site.

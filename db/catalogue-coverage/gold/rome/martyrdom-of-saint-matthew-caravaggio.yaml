@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: martyrdom-of-saint-matthew-caravaggio
+ids: {wikidata: Q2338417}
+statements:
+  name: The Martyrdom of Saint Matthew
+  alias: [Martirio di San Matteo]
+  maker: {value: Caravaggio, role: artist}
+  held_at: {value: san-luigi-dei-francesi, from: "1600-07", source: https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)}
+kinds:
+  notable-works: {}
+sources:
+  - https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)
+notes: |
+  Painted in 1599-1600; the first of the three canvases to be installed in the Contarelli Chapel, in July
+  1600, on the right wall.

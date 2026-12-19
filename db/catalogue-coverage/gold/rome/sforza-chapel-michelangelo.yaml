@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sforza-chapel-michelangelo
+ids: {wikidata: Q104590933}
+statements:
+  name: Sforza Chapel
+  alias: [Cappella Sforza]
+  shape: point
+  placed_in: Italy > Lazio > Rome
+  part_of: {value: santa-maria-maggiore, role: feature, source: https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html}
+  maker:
+    - {value: Michelangelo, role: architect}
+    - {value: Tiberio Calcagni, role: architect}
+    - {value: Giacomo della Porta, role: architect}
+  access: open
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - https://www.basilicasantamariamaggiore.va/it/basilica/storia-e-arte/cappelle/sforza.html
+notes: |
+  The mausoleum of the cardinals Guido Ascanio and Alessandro Sforza. In 1562 they brought the 87-year-old
+  Michelangelo into the project, who planned its oblique rectangular plan with elliptical side apses; after
+  his death the work went on under Tiberio Calcagni and Giacomo della Porta, who designed the side tombs.
+  The survey lists it as a work; it is a room entered only from the basilica, so the gold writes a place,
+  a feature of Santa Maria Maggiore. The survey line has no point and no source read gives one, so it has
+  no location.
