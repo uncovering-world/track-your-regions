@@ -4308,7 +4308,7 @@ ALTER TABLE experience_merge_proposals
     ADD COLUMN IF NOT EXISTS answered_by_catalogue BOOLEAN NOT NULL DEFAULT false,
     ADD COLUMN IF NOT EXISTS answer_statement JSONB,
     ADD COLUMN IF NOT EXISTS taken_back_at TIMESTAMPTZ;
-COMMENT ON COLUMN experience_merge_proposals.answered_by_catalogue IS 'Whether the pairing pass answered this pair from Wikidata rather than a curator (#1991, ADR-0150): part_of, from the statement in answer_statement. answered_by is null then, as it is for a curator since deleted.';
+COMMENT ON COLUMN experience_merge_proposals.answered_by_catalogue IS 'Whether the pairing pass answered this pair rather than a curator: part_of from Wikidata, from the statement in answer_statement (#1991, ADR-0150), or two, from the World Heritage list, two components of one site under distinct references (#3162, ADR-0272). answered_by is null then, as it is for a curator since deleted.';
 COMMENT ON COLUMN experience_merge_proposals.answer_statement IS 'The Wikidata statement a catalogue answer rests on: {property, subject, value}, P361 "part of" stated by the part''s item toward the whole''s, or P527 "has part" stated by the whole''s toward the part''s.';
 COMMENT ON COLUMN experience_merge_proposals.taken_back_at IS 'When a curator last took this pair''s answer back (#1991): open again, and never answered by the pass again, only by a curator.';
 ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS matched_words TEXT[];
@@ -4316,7 +4316,9 @@ COMMENT ON COLUMN experience_merge_proposals.matched_words IS 'For a pair found 
 
 ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_catalogue_check;
 ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_catalogue_check
-    CHECK (NOT answered_by_catalogue OR (answer = 'part_of' AND answered_by IS NULL AND answer_statement IS NOT NULL));
+    CHECK (NOT answered_by_catalogue
+           OR (answered_by IS NULL AND ((answer = 'part_of' AND answer_statement IS NOT NULL)
+                                        OR (answer = 'two' AND answer_statement IS NULL))));
 ALTER TABLE experience_merge_proposals DROP CONSTRAINT IF EXISTS experience_merge_proposals_statement_check;
 ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_statement_check
     CHECK (answer_statement IS NULL OR answered_by_catalogue);
