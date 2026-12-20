@@ -12,10 +12,13 @@
  *   (`longGapsOf`);
  * - `opening`: a start still ahead the kind's rule doubts, beside a sign the
  *   place is open;
+ * - `begins`: a kind's own standing that begins later than what the
+ *   membership stands as, its own list or the place's (#3133): the Valentin
+ *   submarine pens, built from 1943, a memorial since 2015;
  * - `dates`: any other difference a gated source reports.
  */
 
-import { latestDayOnEarth, longGapsOf, periodOf } from '@tyr/shared/lifetime';
+import { comparePlaceDates, latestDayOnEarth, longGapsOf, periodOf } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import type { Period, PeriodDate } from '../shared/periodWords';
 
@@ -24,6 +27,7 @@ export type HeldShape =
   | { shape: 'gone'; until: PeriodDate | null; ending: Period['ending'] }
   | { shape: 'gap'; from: PeriodDate; to: PeriodDate; since: PeriodDate | null }
   | { shape: 'opening' }
+  | { shape: 'begins'; from: PeriodDate; built: PeriodDate | null; since: PeriodDate }
   | { shape: 'dates' };
 
 const asDate = (date: PeriodDate) => ({ year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa });
@@ -35,7 +39,16 @@ function beginsAhead(period: Period): boolean {
   return periodOf(asDate(period.from)).first > periodOf({ ...today, span: null, circa: false }).first;
 }
 
-export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'current' | 'proposed'>): HeldShape {
+/** A membership's one open period that begins later than what the membership stands as now: its own list, else the place's. */
+function laterStart(held: Pick<HeldPeriod, 'ofMembership' | 'current' | 'proposed' | 'placeStood'>): HeldShape | null {
+  const [only] = held.proposed;
+  if (!held.ofMembership || held.proposed.length !== 1 || only.ended || !only.from) return null;
+  const since = (held.current.length > 0 ? held.current : held.placeStood)[0]?.from;
+  if (!since || comparePlaceDates(asDate(only.from), asDate(since)) <= 0) return null;
+  return { shape: 'begins', from: only.from, built: held.placeStood[0]?.from ?? null, since };
+}
+
+export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'current' | 'proposed' | 'placeStood'>): HeldShape {
   const last = held.proposed.at(-1);
   const standsNow = held.current.length === 0 || held.current.some((period) => !period.ended);
   if (held.says !== 'stood' || !last) return { shape: 'dates' };
@@ -45,6 +58,8 @@ export function heldShape(held: Pick<HeldPeriod, 'ofMembership' | 'says' | 'curr
       : { shape: 'gone', until: last.until, ending: last.ending };
   }
   if (!last.ended && beginsAhead(last)) return { shape: 'opening' };
+  const begins = laterStart(held);
+  if (begins) return begins;
   const [gap] = longGapsOf(held.proposed);
   return gap ? { shape: 'gap', from: gap.until, to: gap.from, since: held.current[0]?.from ?? null } : { shape: 'dates' };
 }

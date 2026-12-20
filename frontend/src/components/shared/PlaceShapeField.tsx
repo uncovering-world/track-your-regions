@@ -17,7 +17,7 @@
 import { useId } from 'react';
 import { FormControl, InputLabel, ListItemText, MenuItem, Select, Typography } from '@mui/material';
 import type { ExperienceDetail } from '../../api/experiences';
-import { typeLabelFor } from '../../utils/experienceTypes';
+import { typeLabelFor, withArticle } from '../../utils/experienceTypes';
 
 /** A shape, as `experiences.shape` holds it. */
 export type PlaceShape = ExperienceDetail['shape'];
@@ -38,11 +38,6 @@ function shapeWords(shape: PlaceShape): string {
 
 /** A World Heritage site's types are adjectives ("cultural"), so its rule is named without one. */
 const WORLD_HERITAGE_KIND_ID = 1;
-
-/** "a square", "an aqueduct". */
-function withArticle(word: string): string {
-  return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
-}
 
 /** A kind the place is in, with its type there. */
 export interface KindType { kind_id: number; type: string | null }

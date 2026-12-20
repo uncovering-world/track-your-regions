@@ -76,15 +76,20 @@ interface DayChoiceProps {
    * is not a date not known, "No founding" (#3174); null where none is offered.
    */
   unknownLabel?: string | null;
+  /**
+   * Whether the pop-up list is drawn: false where the answer already chose
+   * another day ("Another year…", #3133), whose fields stand alone.
+   */
+  listed?: boolean;
 }
 
 /** The pop-up list, and the fields of another day once it is picked. */
 export function DayChoice({
-  label, offer, offerLabel, source, pick, onPick, typed, onType, withEra = false, unknownLabel = 'Not known',
+  label, offer, offerLabel, source, pick, onPick, typed, onType, withEra = false, unknownLabel = 'Not known', listed = true,
 }: DayChoiceProps) {
   return (
     <Stack spacing={1}>
-      <TextField
+      {listed && <TextField
         select
         size="small"
         label={label}
@@ -98,7 +103,7 @@ export function DayChoice({
         {offer && <MenuItem value="source">{offerLabel ?? dayWords(offer)}</MenuItem>}
         <MenuItem value="other">Another date…</MenuItem>
         {unknownLabel !== null && <MenuItem value="unknown">{unknownLabel}</MenuItem>}
-      </TextField>
+      </TextField>}
       {pick === 'other' && (
         // Wraps on a phone: year, era, month and day side by side are wider
         // than a dialog at 400 px, and squeezed they read "A…" and "D…".

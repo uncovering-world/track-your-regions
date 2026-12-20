@@ -128,6 +128,25 @@ export function typeLabelFor(kindId: number | null | undefined, value: string): 
   return typeOptionsFor(kindId).find(option => option.value === value)?.label ?? value;
 }
 
+/** "a temple", "an amphitheatre": a word as a sentence takes it. */
+export function withArticle(word: string): string {
+  return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
+}
+
+/** Monuments & memorials, whose role is named by its type's purpose, never its form. */
+const MONUMENTS_KIND_ID = 6;
+
+/**
+ * What a membership makes its place, as a question names it (#3133): a role,
+ * never a form. In Monuments & memorials "a memorial" for a memorial and "a
+ * monument" for any other type or none, so the Gateway Arch becomes a
+ * monument in 1967, not an arch; elsewhere the kind's noun, "an art museum".
+ */
+export function roleWords(kindId: number, kindName: string, type: string | null): string {
+  if (kindId === MONUMENTS_KIND_ID) return type === 'memorial' ? 'a memorial' : 'a monument';
+  return kindNoun(kindId) ?? withArticle(kindName.toLowerCase().replace(/s$/, ''));
+}
+
 /** A type as a chip names it: the vocabulary's word, or the stored value capitalised where it has none ("cultural" reads "Cultural"). */
 export function typeWordFor(kindId: number | null | undefined, type: string): string {
   const label = typeLabelFor(kindId, type);

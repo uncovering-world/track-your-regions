@@ -11,41 +11,59 @@ const ended = (from: PeriodDate | null, until: PeriodDate | null, ending: Period
 describe('heldShape', () => {
   it('asks whether a place readers see standing is gone: the Kakhovka Dam, 6 June 2023', () => {
     const until = on(2023, 6, 6);
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1956))], proposed: [ended(on(1956), until, 'destroyed')] }))
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [open(on(1956))], proposed: [ended(on(1956), until, 'destroyed')] }))
       .toEqual({ shape: 'gone', until, ending: 'destroyed' });
     // Gone with no date given: the Colossus of Rhodes as a source might read it.
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [], proposed: [ended(null, null)] }))
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [], proposed: [ended(null, null)] }))
       .toEqual({ shape: 'gone', until: null, ending: null });
   });
 
   it('asks whether a kind\'s own standing closed: Frick Madison, 3 March 2024', () => {
     const until = on(2024, 3, 3);
-    expect(heldShape({ ofMembership: true, says: 'stood', current: [open(on(2021, 3, 18))], proposed: [ended(on(2021, 3, 18), until, 'closed')] }))
+    expect(heldShape({ placeStood: [], ofMembership: true, says: 'stood', current: [open(on(2021, 3, 18))], proposed: [ended(on(2021, 3, 18), until, 'closed')] }))
       .toEqual({ shape: 'closed', until });
   });
 
   it('asks what was left between an end and a start more than a century apart: the Odeon of Herodes Atticus, 267 to 1953', () => {
     expect(heldShape({
-      ofMembership: false, says: 'stood', current: [open(on(161))], proposed: [ended(on(161), on(267)), open(on(1953))],
+      placeStood: [], ofMembership: false, says: 'stood', current: [open(on(161))], proposed: [ended(on(161), on(267)), open(on(1953))],
     })).toEqual({ shape: 'gap', from: on(267), to: on(1953), since: on(161) });
   });
 
   it('asks no gap where the years between may be less than a century: the century of 1800 to 1960', () => {
     // The century of 1800 may end on 31 December 1899, some 60 years before 1960.
     const century = { ...on(1800), span: 'century' as const };
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), century), open(on(1960))] }))
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), century), open(on(1960))] }))
       .toEqual({ shape: 'dates' });
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), on(1800)), open(on(1960))] }))
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [open(on(1700))], proposed: [ended(on(1700), on(1800)), open(on(1960))] }))
       .toEqual({ shape: 'gap', from: on(1800), to: on(1960), since: on(1700) });
   });
 
   it('asks whether a place is open where its opening is still ahead', () => {
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [], proposed: [open(on(2999))] })).toEqual({ shape: 'opening' });
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [], proposed: [open(on(2999))] })).toEqual({ shape: 'opening' });
+  });
+
+  it('asks when a kind\'s standing began where it begins later than the place: the Valentin submarine pens, 1943 and 2015 (#3133)', () => {
+    const built = [open(on(1943, 2))];
+    expect(heldShape({ placeStood: built, ofMembership: true, says: 'stood', current: [], proposed: [open(on(2015))] }))
+      .toEqual({ shape: 'begins', from: on(2015), built: on(1943, 2), since: on(1943, 2) });
+    // Against the kind's own list where it holds one.
+    expect(heldShape({ placeStood: built, ofMembership: true, says: 'stood', current: [open(on(2000))], proposed: [open(on(2015))] }))
+      .toEqual({ shape: 'begins', from: on(2015), built: on(1943, 2), since: on(2000) });
+  });
+
+  it('asks no start of the place\'s own list, nor one no later than what the membership stands as', () => {
+    const built = [open(on(1943))];
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: built, proposed: [open(on(2015))] })).toEqual({ shape: 'dates' });
+    expect(heldShape({ placeStood: built, ofMembership: true, says: 'stood', current: [], proposed: [open(on(1943))] })).toEqual({ shape: 'dates' });
+    expect(heldShape({ placeStood: built, ofMembership: true, says: 'stood', current: [open(on(2015))], proposed: [open(on(2015))] }))
+      .toEqual({ shape: 'dates' });
+    expect(heldShape({ placeStood: [], ofMembership: true, says: 'stood', current: [], proposed: [open(on(2015))] })).toEqual({ shape: 'dates' });
   });
 
   it('asks a plain change of dates otherwise, and of any list but the standing', () => {
-    expect(heldShape({ ofMembership: false, says: 'stood', current: [open(on(1883))], proposed: [ended(on(1883), on(1931)), open(on(2000))] }))
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'stood', current: [open(on(1883))], proposed: [ended(on(1883), on(1931)), open(on(2000))] }))
       .toEqual({ shape: 'dates' });
-    expect(heldShape({ ofMembership: false, says: 'used', current: [], proposed: [ended(null, on(1900))] })).toEqual({ shape: 'dates' });
+    expect(heldShape({ placeStood: [], ofMembership: false, says: 'used', current: [], proposed: [ended(null, on(1900))] })).toEqual({ shape: 'dates' });
   });
 });
