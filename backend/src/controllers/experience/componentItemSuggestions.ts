@@ -33,7 +33,7 @@ export type Judgement = CheckValue<'experience_component_item_suggestions', 'jud
  * A change of its words, its options or what it is told is a new question, so
  * it moves with them, and no answer to the old wording stands for the new one.
  */
-export const COMPONENT_ITEM_QUESTION_VERSION = 5;
+export const COMPONENT_ITEM_QUESTION_VERSION = 6;
 
 /**
  * Everything the question about the proposal row `p` is built from: what a

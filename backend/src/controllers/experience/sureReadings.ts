@@ -25,7 +25,13 @@
  * line, 76 of them new; of those, 74 were the component, one the complex the
  * component stands in (Herrenchiemsee for its New Palace) and one a district
  * that is the historic centre (Graz's Innere Stadt). 1.16 leaves the
- * Weissenhof Estate under the line.
+ * Weissenhof Estate under the line. Measured again on question version 6
+ * (#3179), which tells Jev what a later building on the component's ground
+ * is and what makes a name the component's own: 211 readings cross the line
+ * where version 5 put 174, none of those 174 is read otherwise, four of them
+ * fall under the line, and the 39 it adds that no earlier check had read were
+ * each the component, 28 of them components of the beech forests read as
+ * the reserve or the forest of their name.
  *
  * The opposite answer (#3139, ADR-0271): a candidate Jev read as another
  * place, at the same line, standing `SURE_OTHER_DISTANCE_M` or more from its
@@ -40,7 +46,10 @@
  * standing on or in the component (a cathedral over a legionary camp, a church
  * on a watchtower, an abbey over a camp, a palace inside a historic centre)
  * all stood within 82 m, and nine of the ten readings of another place stood
- * 157 m or more away.
+ * 157 m or more away. Question version 6 (#3179) reads those four as a part
+ * of the component or a wider place holding it, and the nine readings of
+ * another place it puts over the line standing apart were all read by hand
+ * there: eight of the ten another place, and Pöchlarn's Burgerturm.
  *
  * Both answers go through the curator's writer, as the exact rule's does
  * (`answerBySite`), and are taken back from the history the same way.
@@ -82,8 +91,15 @@ export const MEASURED_MODELS: readonly string[] = ['jev-1.14.0', 'jev-1.16.0'];
  */
 export const MEASURED_REFUSAL_MODELS: readonly string[] = ['jev-1.16.0'];
 
-/** The component-items question version the line was measured on (`COMPONENT_ITEM_QUESTION_VERSION`). */
-export const MEASURED_QUESTION = 5;
+/**
+ * The component-items question version both lines were measured on (`COMPONENT_ITEM_QUESTION_VERSION`):
+ * version 6, every stored reading of version 5 asked with both on jev-1.16.0 on 2026-12-20
+ * (#3179). None of the 174 the old question read as the same place at the line was read
+ * otherwise, and every one the new question adds over it was read by hand and was the
+ * component; its readings of another place over the line, standing apart, are some of those
+ * read by hand on #3139.
+ */
+export const MEASURED_QUESTION = 6;
 
 /** A candidate Jev is sure is its component, and nothing on the card speaks against (ADR-0264). */
 const SURE_SAME = `c.reading->>'judgement' = 'same' AND (c.reading->>'confidence')::float >= $2
