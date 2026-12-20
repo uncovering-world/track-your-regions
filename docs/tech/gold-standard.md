@@ -234,7 +234,12 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   1960s" `196X`, and "in the 19th century" `18XX`. A day is written only when a source gives it.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
-  - A festival has the shape `none`, a `season` of `held:` and its `occurrence` periods.
+  - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
+    of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
+    edition a primary page gives, one edition and no more.
   - A route has the shape `line`, given by OpenStreetMap, and its stops.
+- **A recurrence is a season rule, not a gap.** `season_rule` is text, so it holds what months cannot: a
+  day of the week, an hour of each day, a day fixed by a moveable feast. The Porta Portese market is held
+  every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
 - **What the model cannot hold** goes into the file's `unmodelled` and into `gaps.yaml`: the fact, the
   subject, and what is missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
