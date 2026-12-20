@@ -57,7 +57,7 @@ export interface JevReadings {
   kept: number;
 }
 
-/** Jev's reading of the open candidates no reading answers yet (#1408), of the component records named where a run names them (#3138), the controller's. */
+/** Jev's reading of the open candidates `candidateUnreadSql` names (#1408), of the component records named where a run names them (#3138), the controller's. */
 export type ReadOpen = (
   siteId: number | undefined, run: { isCancelled: () => boolean }, recordIds?: readonly number[],
 ) => Promise<JevReadings>;
@@ -79,7 +79,7 @@ export interface SearchOutcome {
 /**
  * Run the finder on `progress`, reporting its steps through `operation`, then
  * accept the exact candidates nothing contradicts, then ask Jev about the
- * candidates left open that no reading answers yet. Answers what the search
+ * candidates left open that `candidateUnreadSql` names. Answers what the search
  * came to, or null where it was cancelled. The caller owns the entry, its
  * status and its counts; this writes the status message and the operation's
  * steps.

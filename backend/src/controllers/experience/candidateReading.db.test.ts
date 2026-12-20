@@ -29,8 +29,8 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { askJevChoices } from '../../services/jev/jevClient.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerComponentItemsUnderLock } from './componentItemController.js';
-import { suggestComponentItems } from './componentItemSuggestionController.js';
-import { askedSql, recordComponentItemSuggestions } from './componentItemSuggestions.js';
+import { readOpenCandidates, suggestComponentItems } from './componentItemSuggestionController.js';
+import { askedSql, COMPONENT_ITEM_QUESTION_VERSION, recordComponentItemSuggestions } from './componentItemSuggestions.js';
 import { suggestPointHints } from './pointHintSuggestionController.js';
 import { answerSureReadings } from './sureReadings.js';
 
@@ -305,5 +305,54 @@ describe('the five answers of the component-items question (#1944)', () => {
     const afterUnsure = await usageOf('componentItems');
     expect({ compared: afterUnsure.compared - before.compared, agreed: afterUnsure.agreed - before.agreed })
       .toEqual({ compared: 0, agreed: 0 });
+  });
+});
+
+describe('a component-items reading under an older question beside the Where card\'s (#3213)', () => {
+  const running = { isCancelled: () => false };
+
+  /** The pair read as a part on the component-items card, then where it stands on the Where card, and the first question worded anew since. */
+  async function readBeforeTheQuestionChanged(): Promise<void> {
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'part_of', confidence: 0.6 } }));
+    await askItems();
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.55 } }));
+    await askHints();
+    await pool.query(
+      `UPDATE experience_component_item_suggestions SET asked = jsonb_set(asked, '{question}', to_jsonb($2::int)) WHERE record_id = $1`,
+      [recordId, COMPONENT_ITEM_QUESTION_VERSION - 1],
+    );
+    mockedAsk.mockReset();
+  }
+
+  it('asks the pass again, and the card then shows the new reading and asks nothing', async () => {
+    await readBeforeTheQuestionChanged();
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'same', confidence: 0.91 } }));
+
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 1, sites: 1, left: 0, kept: 0 });
+    expect(Object.keys(mockedAsk.mock.calls[0][1])).toEqual([itemQuestion()]);
+
+    expect((await askItems()).suggestions).toEqual([{ recordId, item: ITEM, judgement: 'same', confidence: 0.91 }]);
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks the card again, and shows the Where card's reading only while the new ask records nothing", async () => {
+    await readBeforeTheQuestionChanged();
+    mockedAsk.mockRejectedValueOnce(new Error('Jev is down'));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect((await askItems()).suggestions).toEqual([{ recordId, item: ITEM, judgement: 'same', confidence: 0.55 }]);
+    consoleError.mockRestore();
+
+    mockedAsk.mockResolvedValue(jevSays({ [itemQuestion()]: { choice: 'other', confidence: 0.7 } }));
+    expect((await askItems()).suggestions).toEqual([{ recordId, item: ITEM, judgement: 'other', confidence: 0.7 }]);
+    expect(mockedAsk).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not ask about a candidate only the Where card has read: its reading stands for it", async () => {
+    mockedAsk.mockResolvedValue(jevSays({ h0: { choice: 'same', confidence: 0.38 } }));
+    await askHints();
+
+    expect(await readOpenCandidates(SITE, running)).toEqual({ read: 0, sites: 0, left: 0, kept: 1 });
+    expect(mockedAsk).toHaveBeenCalledTimes(1);
   });
 });

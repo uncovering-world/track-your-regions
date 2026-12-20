@@ -13,7 +13,7 @@ import { questionFor } from './componentItemSuggestionController.js';
 const CANDIDATE = {
   recordId: 1, pointName: 'Kastell Zugmantel', pointRef: '430ter-034', lat: 50.1952, lon: 8.1531,
   item: 'Q98450', label: 'Watchtower Wp 3/12', distanceM: 640, similarity: 0.3, basis: 'part_of' as const,
-  itemLat: 50.199, itemLon: 8.1601, stored: null, asked: {}, carriers: [] as { item: string; label: string }[],
+  itemLat: 50.199, itemLon: 8.1601, stored: null, unread: true, asked: {}, carriers: [] as { item: string; label: string }[],
   evidence: {
     description: 'Roman watchtower in Germany',
     names: [['de', 'Wachtturm Wp 3/12']] as [string, string][],

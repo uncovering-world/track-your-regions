@@ -6,8 +6,8 @@
  * For each open candidate of the components the place answers for, the stored judgement where one was made
  * for the candidate as it stands — or, where none was, the *Where is it?*
  * card's of the candidate as a hint, since the two cards read one pair alike
- * (`candidateReadingSql`, #2188) — or a new one: the candidates not yet judged
- * go to Jev together, in as many calls as its context needs (`callsFor`), a
+ * (`candidateReadingSql`, #2188) — or a new one: the candidates
+ * `candidateUnreadSql` names go to Jev together, in as many calls as its context needs (`callsFor`), a
  * `choice` question per candidate — the item is this component, a part inside
  * it, a wider place holding it or another place, or the facts do not decide
  * it — and each answer is stored with its confidence
@@ -34,7 +34,7 @@ import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../service
 import { AISpendingLimitReached } from '../../services/ai/spendingLimit.js';
 import type { idParamSchema } from '../../types/index.js';
 import { componentItemsScope } from './componentItemController.js';
-import { candidateReadingSql } from './candidateReading.js';
+import { candidateReadingSql, candidateUnreadSql } from './candidateReading.js';
 import { askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql } from '../../db/membership.js';
@@ -62,6 +62,8 @@ interface CandidateRow {
   /** The other items Wikidata gives the component's reference to (#1944); none where no other carries it. */
   carriers: ReferenceCarrier[];
   stored: { judgement: Judgement | null; confidence: number } | null;
+  /** Whether Jev is asked about it (`candidateUnreadSql`): no reading stands, or only the hint card's after an older answer of this card. */
+  unread: boolean;
   /** The question's key as the candidate stands when its question is built (`askedSql`). */
   asked: unknown;
 }
@@ -232,7 +234,8 @@ async function openCandidates(
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
                       'evidence', p.evidence, 'carriers', ${referenceCarriersSql('p', 'rec')},
-                      'stored', ${candidateReadingSql('p')}, 'asked', ${askedSql('p')}) ORDER BY p.id)
+                      'stored', ${candidateReadingSql('p')}, 'unread', ${candidateUnreadSql('p')},
+                      'asked', ${askedSql('p')}) ORDER BY p.id)
                FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
                JOIN experiences pl ON pl.id = rec.experience_id
                JOIN experience_component_item_proposals p ON p.record_id = rec.id
@@ -339,12 +342,14 @@ export async function suggestComponentItems(
   const place = await openCandidates(id);
   if (!place) throw notFound('Experience not found');
   // Judged already for the candidate as it stands: Jev's word, or none where
-  // its answer was refused — either way not asked, nor paid for, again.
+  // its answer was refused — either way not asked, nor paid for, again. A
+  // candidate asked again keeps the hint card's reading on show where the ask
+  // recorded nothing.
+  const fresh = await judge(id, place, place.candidates.filter(c => c.unread));
   const kept = place.candidates
-    .filter(c => c.stored)
+    .filter(c => c.stored && (!c.unread || fresh.read === 0))
     .map(c => shown(c, c.stored!.judgement, c.stored!.confidence))
     .filter((s): s is Suggestion => s !== null);
-  const fresh = await judge(id, place, place.candidates.filter(c => !c.stored));
   return { configured: true, suggestions: [...kept, ...fresh.shown] };
 }
 
@@ -370,7 +375,7 @@ export interface PassReadings {
 }
 
 /**
- * Ask Jev about every open candidate no reading answers yet (#1408), site by
+ * Ask Jev about every open candidate `candidateUnreadSql` names (#1408), site by
  * site as the card asks it (`openCandidates`, `judge`), up to `PASS_QUESTIONS`
  * questions: of the site `siteId`, or of every site, and of the component
  * records `recordIds` only where a run names them (#3138). Nothing where Jev is not
@@ -388,9 +393,9 @@ export async function readOpenCandidates(
   // asks only about the records the count selected.
   const bySite = await pool.query<{ site: number; unread: number; kept: number; records: number[] }>(
     `SELECT ${recordAnswererSql('rec')} AS site,
-            count(*) FILTER (WHERE ${candidateReadingSql('p')} IS NULL)::int AS unread,
-            count(*) FILTER (WHERE ${candidateReadingSql('p')} IS NOT NULL)::int AS kept,
-            array_agg(DISTINCT rec.id) FILTER (WHERE ${candidateReadingSql('p')} IS NULL) AS records
+            count(*) FILTER (WHERE ${candidateUnreadSql('p')})::int AS unread,
+            count(*) FILTER (WHERE NOT ${candidateUnreadSql('p')})::int AS kept,
+            array_agg(DISTINCT rec.id) FILTER (WHERE ${candidateUnreadSql('p')}) AS records
        FROM ${MEMBERSHIPS} rec
        JOIN experiences pl ON pl.id = rec.experience_id
        JOIN experience_component_item_proposals p ON p.record_id = rec.id
@@ -410,7 +415,7 @@ export async function readOpenCandidates(
     if (run.isCancelled() || asked >= PASS_QUESTIONS) break;
     const place = await openCandidates(site);
     const inScope = new Set(records);
-    const unread = place?.candidates.filter(c => !c.stored && inScope.has(c.recordId)).slice(0, PASS_QUESTIONS - asked) ?? [];
+    const unread = place?.candidates.filter(c => c.unread && inScope.has(c.recordId)).slice(0, PASS_QUESTIONS - asked) ?? [];
     if (!place || unread.length === 0) continue;
     const judged = await judge(site, place, unread);
     asked += unread.length;
