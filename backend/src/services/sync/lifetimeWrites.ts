@@ -64,14 +64,14 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, longGapsOf, periodsFault, PLACE_FOUNDED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, samePlaceDate, standsBy,
+  latestDayOnEarth, longGapsOf, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, ruinsFault, samePlaceDate, standsBy,
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import { claimedSql } from '../../db/claims.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, membershipStandingsOf, setRecordAsked, standingFromFounding, strandedPeriod, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, membershipStandingsOf, recordListOf, setRecordAsked, standingFromFounding, strandedPeriod, writePlacePeriods, writeRecordPeriods, writeRuins,
   type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
@@ -324,6 +324,48 @@ function withCuratorsFounding(
   };
 }
 
+/** Whether a list of ruins holds one open: the place is in ruins today. */
+const inRuins = (ruins: readonly SourcedPeriod[]): boolean => ruins.some((ruin) => !ruin.ended);
+
+/**
+ * What the gate does with the place's ruins a run reads (#3135, ADR-0267
+ * decision 4). A ruin ends nothing, so the first a source reads, or a date it
+ * gives one, is a fill. A curator's list is kept, an empty one among them (a
+ * ruin taken back, the place's claim on `ruined`): only a run that reads the
+ * place in ruins where the curator's list has it in none asks, once, and a no
+ * stays (`setRecordAsked`). Another source's list is kept unless the run's only
+ * fills it in, so two kinds that read one item alike never ask each other. The
+ * run's own list it no longer reads is asked under a gated source on a place
+ * readers see, as any other list is, and a list the place's standing cannot
+ * hold (`ruinsFault`) is never written.
+ */
+function ruinsAction(
+  next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>, standingWritten: readonly SourcedPeriod[] | undefined,
+  gate: LifetimeGate, today: CalendarDay,
+): ListAction {
+  const held = stored[PLACE_RUINED];
+  const periods = held?.periods ?? [];
+  if (decidedByCurator(held)) return gate.held && inRuins(next) && !inRuins(periods) ? 'hold' : 'keep';
+  if (sameList(periods, next) || ruinsFault(next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
+  if (fills(false, periods, next, today)) return 'fill';
+  if (held && held.sourceId !== gate.sourceId) return 'keep';
+  return gate.gated && gate.held ? 'hold' : 'write';
+}
+
+/** The run's ruins through the gate (`ruinsAction`): written and filed, asked, or kept; none where the run read none. */
+function decideRuins(
+  decision: LifetimeDecision,
+  file: (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => void,
+  ruins: readonly SourcedPeriod[] | undefined, stored: Partial<Record<PeriodSays, HeldPeriods>>, gate: LifetimeGate, today: CalendarDay,
+): void {
+  if (!ruins) return;
+  const action = ruinsAction(ruins, stored, decision.write[PLACE_STOOD], gate, today);
+  if (action === 'hold') decision.asked.push({ says: PLACE_RUINED, ofMembership: false });
+  if (action !== 'fill' && action !== 'write') return;
+  decision.write[PLACE_RUINED] = ruins;
+  file(PLACE_RUINED, stored[PLACE_RUINED], ruins, action);
+}
+
 /**
  * The gate over one place: what of the run's view it writes and holds back,
  * with the place's standing read on `today`, the day the schema derives it on.
@@ -371,6 +413,7 @@ export function decideLifetime(
   if (gate.held && (view.positions?.length ?? 0) > 0 && stored[PLACE_SITED] === undefined) {
     decision.asked.push({ says: PLACE_SITED, ofMembership: false });
   }
+  decideRuins(decision, file, view.place[PLACE_RUINED], stored, gate, today);
   const conflicted = conflictsWithTheOthers(view, storedMembership, roles, today);
   decideRole(decision, file, { stored, view, gate, today, storedMembership, shared, answered, conflicted });
   return decision;
@@ -507,31 +550,34 @@ function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[])
 }
 
 /**
- * A founding a curator took off (#3174): the place holds none, and its claim
- * on the founding says that is the curator's word, which no run fills again
- * (`decidedByCurator`). A place read as an institution that is not one keeps
- * its building's start as its building's.
+ * A founding or the ruins a curator took off (#3174, #3135): the place holds
+ * none, and its claim on the list says that is the curator's word, which no
+ * run fills again (`decidedByCurator`). A place read as an institution that is
+ * not one keeps its building's start as its building's; a place rebuilt under
+ * a ruins tag the map still holds is in ruins no longer.
  */
-const CURATORS_NO_FOUNDING: HeldPeriods = { periods: [], sourceId: CURATOR_SOURCE_ID, decidedBy: null };
+const CURATORS_NONE: HeldPeriods = { periods: [], sourceId: CURATOR_SOURCE_ID, decidedBy: null };
 
-/** Whether a curator claimed the place's founding, a date of their own or none. */
-async function foundingClaimed(client: Pick<PoolClient, 'query'>, placeId: number): Promise<boolean> {
-  const { rows: [row] } = await client.query<{ claimed: boolean }>(
-    `SELECT ${claimedSql('e', PLACE_FOUNDED)} AS claimed FROM experiences e WHERE e.id = $1`, [placeId],
-  );
-  return row?.claimed ?? false;
+/** The lists a curator may take off whole, which the place's claim on them keeps empty. */
+const CLAIMED_EMPTY = [PLACE_FOUNDED, PLACE_RUINED] as const;
+
+/** Which of `CLAIMED_EMPTY` a curator claimed on the place: a list of their own, or none. */
+async function claimedLists(client: Pick<PoolClient, 'query'>, placeId: number): Promise<PeriodSays[]> {
+  const columns = CLAIMED_EMPTY.map((says) => claimedSql('e', says) + ' AS ' + says).join(', ');
+  const { rows: [row] } = await client.query<Record<string, boolean>>(`SELECT ${columns} FROM experiences e WHERE e.id = $1`, [placeId]);
+  return CLAIMED_EMPTY.filter((says) => row?.[says]);
 }
 
 /**
  * The place's periods and its memberships' standings, as the gate weighs a
- * run of `kindId` against them; a founding a curator took off as the
+ * run of `kindId` against them; a founding or ruins a curator took off as the
  * curator's empty list.
  */
 export async function placeStandingsOf(
   client: Pick<PoolClient, 'query'>, placeId: number, kindId: number | null,
 ): Promise<PlaceStandings> {
   const stored = await heldPeriodsOf(client, placeId);
-  if (!stored[PLACE_FOUNDED] && await foundingClaimed(client, placeId)) stored[PLACE_FOUNDED] = CURATORS_NO_FOUNDING;
+  for (const says of await claimedLists(client, placeId)) stored[says] ??= CURATORS_NONE;
   const memberships = await membershipStandingsOf(client, placeId);
   const placeStood = stored[PLACE_STOOD]?.periods ?? [];
   const others = memberships.filter((one) => one.kindId !== kindId);
@@ -675,6 +721,9 @@ export async function writeLifetime(
   const standings = await placeStandingsOf(client, lock.id, record.kindId);
   const shared = standings.roles.others.length > 0;
   const place = { ...view.place, [PLACE_SITED]: view.positions ?? [] };
+  // A run that read nothing of the ruins (no layer, or an end asked beside them) keeps the record's view of them,
+  // so a no a curator gave to it stays.
+  if (!view.place[PLACE_RUINED]) place[PLACE_RUINED] = await recordListOf(client, { recordId: record.id, ofMembership: false, says: PLACE_RUINED });
   await writeRecordPeriods(client, lock, record.id, view.asked && !shared ? { ...place, stood: view.asked } : place);
   const roleView = shared ? view.asked ?? view.membership ?? view.place[PLACE_STOOD] ?? [] : view.membership;
   if (roleView) await writeRecordPeriods(client, lock, record.id, { stood: roleView }, true);
@@ -685,13 +734,15 @@ export async function writeLifetime(
     const periods = decision.write[says];
     if (periods) await writePlacePeriods(client, lock, says, periods, by);
   }
+  const ruins = decision.write[PLACE_RUINED];
+  if (ruins) await writeRuins(client, lock, ruins, by);
   const before = stored[PLACE_STOOD];
   await settleRoles(
     client, lock, { periods: before?.periods ?? [], by: before ?? by },
     { kindId: record.kindId, standing: decision.role, by },
   );
   const lists: ViewList[] = [
-    ...[...REPORTED_SAYS, PLACE_SITED].map((says) => ({ says, ofMembership: false })),
+    ...[...REPORTED_SAYS, PLACE_SITED, PLACE_RUINED].map((says) => ({ says, ofMembership: false })),
     ...(roleView ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
   ];
   for (const list of lists) {

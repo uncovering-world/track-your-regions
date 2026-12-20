@@ -118,7 +118,7 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
   it('saves the no beside a ruin the place holds already over the gap, writing no second one', async () => {
     await inTransaction(async (client) => {
       const locked = await lockExperience(client, PLACE);
-      await writeRuins(client, locked!.lock, [period(on(300), on(1000))], curator);
+      await writeRuins(client, locked!.lock, [period(on(300), on(1000))], { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
     });
     expect(await ruinStood(await asked())).toMatchObject({ result: { ruinWritten: false } });
     expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 300 }, until: { year: 1000 } } }]);

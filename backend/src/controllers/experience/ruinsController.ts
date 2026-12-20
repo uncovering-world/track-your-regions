@@ -22,6 +22,7 @@ import {
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { sourcedDay } from './kindListingController.js';
 import { placeScope } from './pastPositionsController.js';
+import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 
 type RuinChange = z.output<typeof ruinChangeBodySchema>;
 
@@ -133,7 +134,7 @@ export async function changePlaceRuin(
     const held = await ruinsOf(client, experienceId);
     const next = ruinsAfter(held, body);
     if (!next) return await refuse(409, 'That ruin is no longer there. Reload to see it');
-    const written = await writeRuins(client, locked.lock, next, caller.id);
+    const written = await writeRuins(client, locked.lock, next, { sourceId: CURATOR_SOURCE_ID, decidedBy: caller.id });
     if ('fault' in written) return await refuse(400, ruinRefusal(written.fault));
     // A gap the ruin closed is the curator's word on the place's standing, which settles a source's view held back.
     if (written.bridged) await refuseAskedStanding(client, locked.lock, caller.id);

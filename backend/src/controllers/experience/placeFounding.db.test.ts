@@ -148,7 +148,7 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
     await inTransaction(async (client) => {
       const locked = await lockExperience(client, GALLERY);
       const ruin: SourcedPeriod = { from: year(1850), ended: true, until: year(1900), ending: null, what: null };
-      expect(await writeRuins(client, locked!.lock, [ruin], userId)).toEqual({ bridged: false });
+      expect(await writeRuins(client, locked!.lock, [ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })).toEqual({ bridged: false });
     });
     await answerFoundingUnderLock(GALLERY, userId, null, {
       founded: { year: 1930, month: null, day: null }, reasonCode: 'place-history', expected: { founded: shown(1830) },

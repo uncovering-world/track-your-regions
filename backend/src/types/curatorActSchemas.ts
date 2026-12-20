@@ -419,6 +419,9 @@ export const heldPeriodAnswerBodySchema = z.object({
   ruinStood: z.boolean().optional().describe(
     'With no, on the place\'s standing: its ruin stood in the source\'s long gap, which is written as a ruin over it (#3135).',
   ),
+  inRuinsSince: z.boolean().optional().describe(
+    'With no, on the place\'s standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135).',
+  ),
   reasonCode: z.enum(reasonsOf(
     reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES),
     reasonsOf(PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES),
@@ -435,4 +438,7 @@ export const heldPeriodAnswerBodySchema = z.object({
 }).refine(b => !b.ruinStood || (b.answer === 'no' && b.says === 'stood' && !b.ofMembership), {
   message: 'Only a no to the place\'s standing says its ruin stood',
   path: ['ruinStood'],
+}).refine(b => !b.inRuinsSince || (b.answer === 'no' && b.says === 'stood' && !b.ofMembership && !b.ruinStood), {
+  message: 'Only a no to the place\'s end says it stands in ruins since',
+  path: ['inRuinsSince'],
 });
