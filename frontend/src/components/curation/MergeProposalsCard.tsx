@@ -40,7 +40,7 @@ import { JevReading, levelNode, readingLevel } from './JevReading';
 import { GroupOnMap, GroupPlacesTable } from './MergeGroupPlaces';
 import { SharedItemQuestion } from './SharedItemQuestion';
 import {
-  groupHead, joinsPartsOfOneWhole, pairAnswers, partnersOf, partsOfOneWhole, picksAmong, savedWords, shownPick, withPick,
+  groupHead, joinsPartsOfOneWhole, pairAnswers, partnersOf, partsOfOneWhole, picksAmong, regionWords, savedWords, shownPick, withPick,
   type GroupPair, type GroupPlace, type MergeGroup, type PlacePick, type Picks,
 } from './mergeGroup';
 
@@ -92,14 +92,6 @@ function kindsWords(places: readonly GroupPlace[]): string {
     if (whole) said.add(whole.kinds.length > 0 ? `${whole.kinds.join(', ')} (${whole.name})` : `Part of ${whole.name}`);
   }
   return [...said].join(' · ');
-}
-
-/** "West Azarbaijan, Iran": where the group stands, its narrowest two regions, the broadest left off. */
-function regionWords(item: ReviewQueueItem): string {
-  const all = item.region_names ?? [];
-  const top = item.top_region_names ?? [];
-  const narrowestFirst = [...top.filter(name => all.includes(name)), ...all.filter(name => !top.includes(name))].reverse();
-  return narrowestFirst.slice(0, Math.min(2, Math.max(1, narrowestFirst.length - 1))).join(', ');
 }
 
 /** How the pass found the group's near pairs, in one sentence. */
@@ -274,7 +266,7 @@ function GroupCard({ item, group, onDone, onSkip }: {
       <CardContent>
         <Box sx={{ mb: 1.5 }}>
           <Typography component="h2" sx={{ fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>{head}</Typography>
-          <Typography sx={{ ...QUIET, mt: 0.25 }}>{[kindsWords(places), regionWords(item)].filter(Boolean).join(' · ')}</Typography>
+          <Typography sx={{ ...QUIET, mt: 0.25 }}>{[kindsWords(places), regionWords(places)].filter(Boolean).join(' · ')}</Typography>
           <GroupOnMap group={group} head={head} />
         </Box>
         <GroupPlacesTable group={group} footer={<Typography sx={{ ...QUIET, mt: 0.75 }}>{found}</Typography>} />

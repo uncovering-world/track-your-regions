@@ -50,7 +50,7 @@ const item = (id: number, name: string, kindId: number, kindName: string, kindTy
   id, external_id: null, name, kind_id: kindId, kind_name: kindName, kind_type: kindType, kind: 'merge-proposals',
   proposed: null, region_names: ['Asia'], top_region_names: ['Asia'],
   // A pair's places in the order the table holds them, the lower id first.
-  merge_group: { places: [], spreadM: null, pairs: pairs.map(one => ({
+  merge_group: { places: [], spreadM: null, commonRegion: null, pairs: pairs.map(one => ({
     ...one, placeA: Math.min(id, one.placeA), placeB: Math.max(id, one.placeA),
   })) },
 } as unknown as ReviewQueueItem);
@@ -194,7 +194,7 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
   it('counts a curator’s part on the site, but not among the parts UNESCO lists', () => {
     const [baalbek] = BAALBEK.merge_group!.pairs;
     const shared = baalbek.sharedItem!;
-    const withCuratorPart = { ...BAALBEK, merge_group: { places: [], spreadM: null, pairs: [{ ...baalbek, sharedItem: {
+    const withCuratorPart = { ...BAALBEK, merge_group: { places: [], spreadM: null, commonRegion: null, pairs: [{ ...baalbek, sharedItem: {
       ...shared, parts: [...shared.parts, part(37304, 'Great Mosque of Baalbek', null, 300)],
     } }] } } as ReviewQueueItem;
     show(withCuratorPart, vi.fn());
@@ -227,10 +227,11 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
     const place = (id: number, name: string) => ({
       id, name, kinds: ['Places of worship'], partOf: null, imageUrl: null, imageCredit: null, latitude: null, longitude: null,
       wikidataItem: null, itemClaimed: false, wikidataLabel: null, wikidataDescription: null, nearestM: 40,
+      regionNames: ['Madhya Pradesh', 'India', 'Asia'],
     });
     const both = { ...KHAJURAHO, merge_group: {
       places: [place(13685, 'Khajuraho Group of Monuments'), place(13690, 'Kandariya Mahadeva Temple')],
-      pairs: [khajuraho, second, near], spreadM: 40,
+      pairs: [khajuraho, second, near], spreadM: 40, commonRegion: 'Madhya Pradesh',
     } } as ReviewQueueItem;
     const onSkip = vi.fn();
     show(both, onSkip);
