@@ -4,7 +4,10 @@
  * reference that resolves to a subject of the right sort, a cycle of parts, a
  * slug or a Wikidata item used twice, a file whose item is not its survey
  * line's, a survey line named twice or missing from a complete city, a relation
- * sourced by Wikidata alone, and an unmodelled fact the gaps list lacks.
+ * sourced by Wikidata alone, an unmodelled fact the gaps list lacks, and a
+ * city's declared fields held to the field table: a field the table renamed or
+ * removed, one declared at an older version than the table's, and a statement in
+ * a field its city has not declared (ADR-0270 decisions 2 and 3).
  *
  * Layout (`docs/tech/gold-standard.md`): `gold/<city>/<slug>.yaml`, one file per
  * subject, the city's `city.yaml`, `gold/world/` for what no reference city
@@ -27,7 +30,12 @@ const GAPS_FILE = 'gaps.yaml';
 /** A gold subject as read: its key (`city/slug`), its file and what it states. */
 export interface GoldSubject { key: string; city: string; slug: string; file: string; data: GoldFile }
 
-export interface GoldRead { subjects: Map<string, GoldSubject>; problems: string[] }
+export interface GoldRead {
+  subjects: Map<string, GoldSubject>;
+  problems: string[];
+  /** each city's declared fields, by the field's name, at the version it was annotated at */
+  declared: Map<string, Record<string, number>>;
+}
 
 function readYaml(path: string, label: string, problems: string[]): unknown {
   try {
@@ -39,10 +47,16 @@ function readYaml(path: string, label: string, problems: string[]): unknown {
   }
 }
 
-function issues(label: string, error: { issues: { path: PropertyKey[]; message: string }[] }, problems: string[]): void {
+type Issue = { code?: string; path: PropertyKey[]; message: string; keys?: string[] };
+
+/** Each schema issue as a problem; a key the field table retired is named with what became of it. */
+function issues(label: string, error: { issues: Issue[] }, problems: string[], retired: Record<string, string> = {}): void {
   for (const issue of error.issues) {
     const where = issue.path.length > 0 ? `${issue.path.map(String).join('.')}: ` : '';
     problems.push(`${label}: ${where}${issue.message}`);
+    for (const key of issue.code === 'unrecognized_keys' ? issue.keys ?? [] : []) {
+      if (Object.hasOwn(retired, key)) problems.push(`${label}: ${where}${key} is retired: ${retired[key]}`);
+    }
   }
 }
 
@@ -63,11 +77,12 @@ function isWikidataSource(source: string): boolean {
   return /(^|\/\/|\.)wikidata\.org(\/|$)/.test(source);
 }
 
-type City = { complete: boolean; skipped: { slug: string; reason: string }[] };
+type City = { complete: boolean; fields: Record<string, number>; skipped: { slug: string; reason: string }[] };
 
 /** One city's folder: its city.yaml (none for world/) and each subject file held to the schema. */
 function readFolder(
   goldDir: string, city: string, schema: ReturnType<typeof goldFileSchema>, read: GoldRead, cities: Map<string, City>,
+  retired: Record<string, string>,
 ): void {
   const dir = join(goldDir, city);
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- a folder of the repository's gold folder
@@ -82,7 +97,7 @@ function readFolder(
     const label = `${city}/${name}`;
     const parsed = schema.safeParse(readYaml(join(dir, name), label, read.problems));
     if (parsed.success) read.subjects.set(`${city}/${slug}`, { key: `${city}/${slug}`, city, slug, file: label, data: parsed.data });
-    else issues(label, parsed.error, read.problems);
+    else issues(label, parsed.error, read.problems, retired);
   }
 }
 
@@ -98,7 +113,7 @@ function readCityFile(dir: string, city: string, files: string[], problems: stri
 
 /** Every problem the gold folder holds, and the subjects it read. */
 export function validateGold(goldDir: string, registry: GoldRegistry, coverage: CoverageFiles): GoldRead {
-  const read: GoldRead = { subjects: new Map(), problems: [] };
+  const read: GoldRead = { subjects: new Map(), problems: [], declared: new Map() };
   const schema = goldFileSchema(registry, goldKinds(coverage));
   const regions = new Set(coverage.regions.map((region) => region.slug));
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
@@ -106,7 +121,7 @@ export function validateGold(goldDir: string, registry: GoldRegistry, coverage: 
   const cities = new Map<string, City>();
   for (const city of folders) {
     if (city !== WORLD && !regions.has(city)) read.problems.push(`${city}/: no survey region has this slug (regions.jsonl)`);
-    readFolder(goldDir, city, schema, read, cities);
+    readFolder(goldDir, city, schema, read, cities, registry.retired);
   }
   const { subjects, problems } = read;
   checkReferences(subjects, registry, problems);
@@ -114,6 +129,8 @@ export function validateGold(goldDir: string, registry: GoldRegistry, coverage: 
   checkIdentifiers(subjects, problems);
   const named = nameSurveyLines(subjects, coverage, problems);
   checkCities(named, cities, coverage, problems);
+  checkDeclarations(subjects, cities, registry, problems);
+  for (const [city, held] of cities) read.declared.set(city, held.fields);
   checkRelationSources(subjects, problems);
   checkGaps(goldDir, subjects, problems);
   return read;
@@ -233,6 +250,40 @@ function checkCities(named: Map<string, string>, cities: Map<string, City>, cove
     if (!held.complete) continue;
     const unanswered = (coverage.expectations.get(city) ?? []).filter((entry) => !named.has(`${city}/${entry.slug}`) && !skipped.has(entry.slug));
     for (const entry of unanswered) problems.push(`${city}: the city is complete, but survey line ${entry.slug} has no gold file and is not skipped`);
+  }
+}
+
+/** A city's declaration against the field table: a field it names that the table retired, lacks or holds at another version. */
+function declarationProblems(city: string, declared: Record<string, number>, registry: GoldRegistry): string[] {
+  const label = `${city}/${CITY_FILE}`;
+  return Object.entries(declared).flatMap(([name, version]) => {
+    if (Object.hasOwn(registry.retired, name)) return [`${label}: ${name} is declared, and the field table retired it: ${registry.retired[name]}`];
+    const field = Object.hasOwn(registry.fields, name) ? registry.fields[name] : undefined;
+    if (!field) return [`${label}: ${name} is declared, and the field table has no such field`];
+    if (field.goldClass === 'machinery') return [`${label}: ${name} is declared, and it is the pipeline's machinery, which the gold never states`];
+    if (version < field.version) {
+      return [`${label}: ${name} is declared at version ${version}, and the field table holds it at ${field.version}: its meaning changed, so migrate the city's values and raise the declaration, or withdraw it`];
+    }
+    if (version > field.version) return [`${label}: ${name} is declared at version ${version}, and the field table holds it at ${field.version}`];
+    return [];
+  });
+}
+
+/** The fields a subject states, on itself and under its kinds. */
+function fieldsStated(subject: GoldSubject): Set<string> {
+  const kinds = Object.values(subject.data.kinds ?? {}) as Record<string, unknown>[];
+  return new Set([...Object.keys(subject.data.statements), ...kinds.flatMap((held) => Object.keys(held))]);
+}
+
+/** Each city's declaration holds to the field table, and a city's subject states only the fields its city declared. */
+function checkDeclarations(subjects: Map<string, GoldSubject>, cities: Map<string, City>, registry: GoldRegistry, problems: string[]): void {
+  for (const [city, held] of cities) problems.push(...declarationProblems(city, held.fields, registry));
+  for (const subject of subjects.values()) {
+    const declared = cities.get(subject.city)?.fields;
+    if (!declared) continue;
+    for (const name of fieldsStated(subject)) {
+      if (!Object.hasOwn(declared, name)) problems.push(`${subject.file}: ${name} is stated, and ${subject.city}/${CITY_FILE} does not declare it`);
+    }
   }
 }
 

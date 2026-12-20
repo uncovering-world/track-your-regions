@@ -271,7 +271,7 @@ describe('what a change asks for', () => {
 
   it('asks the gold standard\'s gate, the backend unit lane and gitleaks for a gold file, and no Semgrep scan', () => {
     // `.semgrepignore` leaves YAML and JSON out, which is every file of the gold folder, so the Semgrep job
-    // would read nothing; gitleaks reads every file. The unit lane's spec reads the generated registry, and a
+    // would read nothing; gitleaks reads every file. The unit lane's comparison spec reads Rome's gold, and a
     // YAML file is prose too, whose notes the pointer lint reads.
     for (const path of ['db/catalogue-coverage/gold/rome/colosseum.yaml', 'db/catalogue-coverage/gold/gaps.yaml']) {
       expect(applying([path]), path).toEqual(['security:secrets', 'lint:pointers', 'gold:check', 'lint:shrunk', 'test:backend']);

@@ -4,23 +4,25 @@
  * file per subject. The good Berlin passes whole, and each problem the gate
  * exists for is made once and found.
  */
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readCoverageFiles } from '../catalogueCoverage/files.js';
 import { repoFile } from '../../testSupport/repoFile.js';
 import { endsBeforeItStarts, isEdtf } from './edtf.js';
-import { readGoldRegistry } from './registry.js';
+import { goldRegistry } from './registry.js';
 import { validateGold } from './validate.js';
 
 const coverage = readCoverageFiles(repoFile('db', 'catalogue-coverage'));
-const registry = readGoldRegistry(repoFile('db', 'catalogue-coverage', 'gold'));
+const registry = goldRegistry();
 
 const MUSEUM_SITE = 'https://www.smb.museum/en/museums-institutions/neues-museum/home/';
 
+const DECLARED = 'fields: {name: 1, shape: 1, location: 1, outline: 1, part_of: 1, construction: 1, maker: 1, held_at: 1, iconic: 1, placed_in: 1, type: 1, criterion: 1, listed: 1}\n';
+
 const BERLIN: Record<string, string> = {
-  'city.yaml': 'complete: false\n',
+  'city.yaml': `complete: false\n${DECLARED}`,
   'museum-island.yaml': `
 subject: place
 expectation: museum-island
@@ -82,7 +84,6 @@ let dir: string;
 
 function write(files: Record<string, string>, gaps = '[]\n'): void {
   mkdirSync(join(dir, 'berlin'), { recursive: true });
-  copyFileSync(repoFile('db', 'catalogue-coverage', 'gold', 'registry.generated.json'), join(dir, 'registry.generated.json'));
   writeFileSync(join(dir, 'gaps.yaml'), gaps);
   for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, 'berlin', name), text);
 }
@@ -169,7 +170,7 @@ describe('validateGold', () => {
     const problems = problemsWith({ 'Neues_Museum.yaml': BERLIN['currywurst.yaml'] ?? '', 'notes.yml': 'x: 1\n' }).join('\n');
     expect(problems).toMatch(/berlin\/Neues_Museum\.yaml: a gold folder holds <slug>\.yaml files only/);
     expect(problems).toMatch(/berlin\/notes\.yml: a gold folder holds <slug>\.yaml files only/);
-    const typo = problemsWith({ 'city.yaml': 'complete: false\nskipped: [{slug: pergamon-alter, reason: "closed"}]\n' });
+    const typo = problemsWith({ 'city.yaml': `complete: false\n${DECLARED}skipped: [{slug: pergamon-alter, reason: "closed"}]\n` });
     expect(typo.join('\n')).toMatch(/pergamon-alter is skipped, but it is no line of expectations\/berlin\.jsonl/);
   });
 
@@ -195,7 +196,7 @@ describe('validateGold', () => {
   it('refuses a survey line that is not in the city, and a complete city that leaves one out', () => {
     const stray = BERLIN['currywurst.yaml']?.replace('expectation: currywurst', 'expectation: colosseum') ?? '';
     expect(problemsWith({ 'currywurst.yaml': stray }).join('\n')).toMatch(/expectation colosseum is no line of expectations\/berlin\.jsonl/);
-    const complete = problemsWith({ 'city.yaml': 'complete: true\nskipped: [{slug: pergamon-altar, reason: "moved out of view until 2027"}]\n' });
+    const complete = problemsWith({ 'city.yaml': `complete: true\n${DECLARED}skipped: [{slug: pergamon-altar, reason: "moved out of view until 2027"}]\n` });
     expect(complete.join('\n')).toMatch(/survey line pergamon-museum has no gold file and is not skipped/);
     expect(complete.join('\n')).not.toMatch(/survey line pergamon-altar/);
   });
@@ -224,6 +225,38 @@ describe('validateGold', () => {
     expect(problemsWith({ 'bust-of-nefertiti.yaml': unlisted }, listed)).toEqual([]);
     mkdirSync(join(dir, 'atlantis'));
     expect(validateGold(dir, registry, coverage).problems.join('\n')).toMatch(/atlantis\/: no survey region has this slug/);
+  });
+});
+
+describe('a city\'s declared fields (ADR-0270 decisions 2 and 3)', () => {
+  const declaring = (fields: string): string => `complete: false\nfields: {${fields}}\n`;
+  const all = DECLARED.slice('fields: {'.length, -'}\n'.length);
+
+  it('refuses a statement in a field its city has not declared, on the subject and under a kind', () => {
+    const problems = problemsWith({ 'city.yaml': declaring(all.replace(', iconic: 1', '').replace(', criterion: 1', '')) }).join('\n');
+    expect(problems).toMatch(/bust-of-nefertiti\.yaml: iconic is stated, and berlin\/city\.yaml does not declare it/);
+    expect(problems).toMatch(/museum-island\.yaml: criterion is stated, and berlin\/city\.yaml does not declare it/);
+  });
+
+  it('refuses a declared field the table lacks, holds at another version, or calls machinery', () => {
+    const problems = problemsWith({ 'city.yaml': declaring(`${all}, height_m: 1, editions: 1, constructor: 1`) }).join('\n');
+    expect(problems).toMatch(/berlin\/city\.yaml: height_m is declared, and the field table has no such field/);
+    expect(problems).toMatch(/berlin\/city\.yaml: constructor is declared, and the field table has no such field/);
+    expect(problems).toMatch(/editions is declared, and it is the pipeline's machinery/);
+    const later = { ...registry, fields: { ...registry.fields, construction: { ...registry.fields.construction!, version: 2 } } };
+    write(BERLIN);
+    expect(validateGold(dir, later, coverage).problems.join('\n'))
+      .toMatch(/construction is declared at version 1, and the field table holds it at 2: its meaning changed/);
+  });
+
+  it('names a field the table retired, in a file and in a declaration', () => {
+    const fields = { ...registry.fields };
+    delete fields.iconic;
+    const retired = { ...registry, fields, retired: { iconic: 'renamed to famous (#0)' } };
+    write(BERLIN);
+    const problems = validateGold(dir, retired, coverage).problems.join('\n');
+    expect(problems).toMatch(/bust-of-nefertiti\.yaml: statements: iconic is retired: renamed to famous/);
+    expect(problems).toMatch(/berlin\/city\.yaml: iconic is declared, and the field table retired it: renamed to famous/);
   });
 });
 
