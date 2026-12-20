@@ -219,6 +219,24 @@
    "kind": "mark"
   },
   {
+   "trigger": "pairing_due_identifier",
+   "table": "place_identifiers",
+   "function": "mark_pairing_due",
+   "kind": "mark"
+  },
+  {
+   "trigger": "pairing_due_identifier_gone",
+   "table": "place_identifiers",
+   "function": "mark_pairing_due",
+   "kind": "mark"
+  },
+  {
+   "trigger": "pairing_due_identifier_update",
+   "table": "place_identifiers",
+   "function": "mark_pairing_due",
+   "kind": "mark"
+  },
+  {
    "trigger": "trg_ground_follows_views",
    "table": "record_geometries",
    "function": "ground_follows_views",
