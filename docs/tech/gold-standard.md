@@ -255,6 +255,8 @@ steps:
    - Where the live model holds less than the gold, the comparison says so rather than counting it: one name
      where the gold holds one a language, a whole with no role, a work's makers with no role, a venue with no
      loan.
+   - The catalogue's one name agrees when it is one of the gold's names or aliases, folded, St read as Saint:
+     the Bocca della Verità is the Mouth of Truth.
    - `within` is compared as the containment a visit reaches, on both sides: every place the subject
      reaches through `within` and `part_of`, save its direct whole.
    - A withdrawn statement is not compared, and an end written `..` is as open as one not written.

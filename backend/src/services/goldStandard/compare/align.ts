@@ -39,9 +39,10 @@ export interface Alignment {
 
 const SCHEMES = ['wikidata', 'whc', 'osm'] as const;
 
-/** A name folded for matching: its typesetting and accents removed. */
+/** A name folded for matching: its typesetting, case and accents removed, and St read as Saint. */
 export function foldName(name: string): string {
-  return foldLabel(name).normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // "St Peter's" and "Saint Peter's" are one name
+  return foldLabel(name).normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/(^| )st(?= |$)/gu, '$1saint');
 }
 
 function trigrams(name: string): Set<string> {

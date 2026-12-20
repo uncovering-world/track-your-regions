@@ -14,7 +14,7 @@ import { repoFile } from '../../../testSupport/repoFile.js';
 import { endsAgree } from '../edtf.js';
 import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
-import { align, goldPoint, nameSimilarity } from './align.js';
+import { align, foldName, goldPoint, nameSimilarity } from './align.js';
 import { commonsFile, edtfEnd, periodOf } from './catalogue.js';
 import { compareField } from './fields.js';
 import { compareCity, expectedWithin, renderCityReport, table } from './report.js';
@@ -27,12 +27,13 @@ const LIVE = { place: liveOf('place'), work: liveOf('work') };
 const SITE = 'https://www.smb.museum/';
 
 const BERLIN: Record<string, string> = {
-  'city.yaml': 'complete: false\nfields: {name: 1, shape: 1, location: 1, part_of: 1, within: 1, maker: 1, held_at: 1, iconic: 1, picture: 1, construction: 1, type: 1, listed: 1}\n',
+  'city.yaml': 'complete: false\nfields: {name: 1, alias: 1, shape: 1, location: 1, part_of: 1, within: 1, maker: 1, held_at: 1, iconic: 1, picture: 1, construction: 1, type: 1, listed: 1}\n',
   'museum-island.yaml': `subject: place
 expectation: museum-island
 ids: {wikidata: Q151963}
 statements:
   name: [{value: Museum Island, lang: en}, {value: Museumsinsel, lang: de}]
+  alias: [Spree Island]
   shape: area
   location: {lat: 52.5169, lon: 13.4019}
 kinds:
@@ -187,6 +188,11 @@ describe('align', () => {
     expect(goldPoint(moved)).toEqual({ lat: 3, lon: 3 });
   });
 
+  it('reads St and Saint as one word, and leaves st inside a word', () => {
+    expect(nameSimilarity("St Peter's Square", "Saint Peter's Square")).toBe(1);
+    expect(foldName('St. Øst Stø')).toBe('saint øst stø');
+  });
+
   it('holds a name alike by its trigrams, whatever its accents and case', () => {
     expect(nameSimilarity('Palazzo Altemps', 'palazzo altemps')).toBe(1);
     expect(nameSimilarity('Basilica di San Clemente', 'Basilica of San Clemente')).toBeGreaterThan(0.5);
@@ -211,6 +217,27 @@ describe('compareCity', () => {
     expect(field('part_of').cases).toEqual([{ gold: 'neues-museum', outcome: 'only in the gold', goldSays: 'museum-island', catalogueSays: '—' }]);
   });
 
+  it('takes the catalogue\'s one name when the gold lists it as an alias, and not otherwise', () => {
+    const named = (name: string): CatalogueSubject[] => CATALOGUE.map((held) => (held.sort === 'place' && held.id === 2 ? { ...held, statements: { ...held.statements, name: [{ value: name }] } } : held));
+    const outcome = (name: string) => compareCity('berlin', gold.subjects, gold.declared.get('berlin')!, registry, align('berlin', gold.subjects, named(name)), LIVE, (key) => key)
+      .fields.find((entry) => entry.name === 'name')!.cases.find((entry) => entry.gold === 'museum-island')?.outcome ?? 'agree';
+    expect(outcome('Spree Island')).toBe('agree');
+    expect(outcome('Fischerinsel')).toBe('differ');
+  });
+
+  it('takes a name from the aliases of a subject the gold names by aliases alone', () => {
+    const island = gold.subjects.get('berlin/museum-island')!;
+    const aliasOnly = new Map(gold.subjects);
+    aliasOnly.set(island.key, { ...island, data: { ...island.data, statements: { ...island.data.statements, name: undefined } } });
+    // found by its item, so the name alone is compared
+    const named = (name: string): CatalogueSubject[] => CATALOGUE.map((held) => (held.sort === 'place' && held.id === 2
+      ? { ...held, ids: { wikidata: ['Q151963'], whc: [], osm: [] }, statements: { ...held.statements, name: [{ value: name }] } } : held));
+    const outcome = (name: string) => compareCity('berlin', aliasOnly, gold.declared.get('berlin')!, registry, align('berlin', aliasOnly, named(name)), LIVE, (key) => key)
+      .fields.find((entry) => entry.name === 'name')!.cases.find((entry) => entry.gold === 'museum-island')?.outcome ?? 'agree';
+    expect(outcome('Spree Island')).toBe('agree');
+    expect(outcome('Fischerinsel')).toBe('only in the catalogue');
+  });
+
   it('compares the live kinds and each kind\'s statements, and lists what it could not compare', () => {
     const result = report();
     expect(result.kinds.cases).toEqual([{ gold: 'neues-museum', outcome: 'differ', goldSays: 'archaeology', catalogueSays: 'archaeology, art-museums' }]);
@@ -218,7 +245,7 @@ describe('compareCity', () => {
     expect(result.fields.find((entry) => entry.name === 'listed')?.counts.agree).toBe(1);
     expect(result.notLive.map((entry) => entry.name)).toContain('construction');
     expect(result.fields.map((entry) => entry.name)).not.toContain('construction');
-    expect(result.notAnnotated).toContain('alias');
+    expect(result.notAnnotated).toContain('website');
     expect(result.notAnnotated).not.toContain('editions');
     const text = renderCityReport(result);
     expect(text).toMatch(/\| found by name and point \| 1 \| 0 \| 0 \|/);
