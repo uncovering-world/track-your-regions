@@ -104,7 +104,11 @@ export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): 
              'current', COALESCE((SELECT jsonb_agg(${periodJsonSql('pp')} ORDER BY pp.ordinal)
                  FROM place_periods pp
                 WHERE pp.experience_id = e.id AND pp.says = l.says
-                  AND pp.kind_id IS NOT DISTINCT FROM (CASE WHEN l.of_membership THEN m.kind_id END)), '[]'::jsonb)
+                  AND pp.kind_id IS NOT DISTINCT FROM (CASE WHEN l.of_membership THEN m.kind_id END)), '[]'::jsonb),
+             -- A membership's list beside the place's own standing, which a start later than it is told against (#3133).
+             'placeStood', CASE WHEN l.of_membership THEN COALESCE((SELECT jsonb_agg(${periodJsonSql('pp')} ORDER BY pp.ordinal)
+                 FROM place_periods pp
+                WHERE pp.experience_id = e.id AND pp.says = '${PLACE_STOOD}' AND pp.kind_id IS NULL), '[]'::jsonb) ELSE '[]'::jsonb END
            ) AS held_period
     FROM experiences e
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
