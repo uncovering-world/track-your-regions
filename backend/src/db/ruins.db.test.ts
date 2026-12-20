@@ -53,7 +53,7 @@ async function seed(name: string, stood: SourcedPeriod[]): Promise<void> {
 
 const written = (ruins: SourcedPeriod[]) => inTransaction(async (client) => {
   const locked = await lockExperience(client, PLACE);
-  return writeRuins(client, locked!.lock, ruins, curator);
+  return writeRuins(client, locked!.lock, ruins, { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
 });
 const standing = async () => (await heldPeriodsOf(pool, PLACE)).stood?.periods ?? [];
 const stoodIn = async (year: number) => (await pool.query<{ fits: boolean }>(

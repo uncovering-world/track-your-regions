@@ -34552,6 +34552,10 @@
             "description": "With no, on the place's standing: its ruin stood in the source's long gap, which is written as a ruin over it (#3135).",
             "type": "boolean"
           },
+          "inRuinsSince": {
+            "description": "With no, on the place's standing the source ends: it stands in ruins since that end, which is written as a ruin from it (#3135).",
+            "type": "boolean"
+          },
           "reasonCode": {
             "type": "string",
             "enum": [

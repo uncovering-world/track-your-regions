@@ -29,7 +29,15 @@
  * source states (`ruinStood`, #3135, ADR-0267): the Odeon of Herodes Atticus in ruins from
  * 267 until 1953, a gap the place held closed with it (`writeRuins`). Where
  * the place's own dates do not take the ruin, the no is saved without it, and
- * the answer says so (`ruinWritten`).
+ * the answer says so (`ruinWritten`). A place's end has a third answer, *It
+ * stands, in ruins since* that end (`inRuinsSince`, ADR-0267 decision 4),
+ * which is the no and writes the ruin from that day: where an item says the
+ * place was destroyed beside a ruin class or a ruins tag, its run asks the end
+ * rather than deciding it (the Colossus of Rhodes, Basilica Aemilia).
+ *
+ * A source's ruins are asked too, where its run reads the place in ruins and a
+ * curator's list holds none, or where it no longer reads a ruin it wrote. Yes
+ * writes them as the place's (`writeRuins`), no keeps the list.
  */
 
 import type { PoolClient, QueryResult } from 'pg';
@@ -51,7 +59,7 @@ import type { heldPeriodAnswerBodySchema, idParamSchema } from '../../types/inde
 import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
-import { latestDayOnEarth, longGapsOf, periodsFault, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
+import { latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, type PeriodSays } from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
@@ -177,6 +185,24 @@ export async function answerHeldPeriod(
 }
 
 /**
+ * A yes to a list with a writer of its own: past positions, settling another
+ * source's view asked beside them since the list is now the curator's; or a
+ * source's ruins, the place's, decided by the curator, wherever its standing
+ * takes them (#3135).
+ */
+async function writeYesOfItsOwn(
+  client: PoolClient, lock: LockedExperience, says: typeof PLACE_SITED | typeof PLACE_RUINED,
+  periods: readonly SourcedPeriod[], by: { sourceId: number; decidedBy: number },
+): Promise<string | null> {
+  if (says === PLACE_RUINED) {
+    return 'fault' in await writeRuins(client, lock, periods, by) ? "Those dates do not fit the place's other dates" : null;
+  }
+  if (await writePastPositions(client, lock, periods, by)) return PAST_POSITION_REFUSED;
+  await refuseRecordedPositions(client, lock, by.decidedBy);
+  return null;
+}
+
+/**
  * A yes written onto the place: the source's list, decided by the curator,
  * which its runs keep, or, changed, the curator's own. What the curator reads
  * where it does not fit, or null once written.
@@ -188,12 +214,7 @@ async function writeYes(
   const written = answeredList(await recordListOf(client, list), answer, list.says);
   if (!written) return 'That day or ending does not fit what the source says';
   const by = { sourceId: written.changed ? CURATOR_SOURCE_ID : record.source_id, decidedBy: record.userId };
-  if (list.says === PLACE_SITED) {
-    if (await writePastPositions(client, lock, written.periods, by)) return PAST_POSITION_REFUSED;
-    // The list is now the curator's: another source's view asked beside it is settled with it.
-    await refuseRecordedPositions(client, lock, record.userId);
-    return null;
-  }
+  if (list.says === PLACE_SITED || list.says === PLACE_RUINED) return writeYesOfItsOwn(client, lock, list.says, written.periods, by);
   const today = latestDayOnEarth(new Date());
   if (periodsFault(list.says, written.periods, today)) {
     return "That day does not fit the place's other dates. Choose another day";
@@ -213,24 +234,39 @@ async function writeYes(
 }
 
 /**
- * A gap's *its ruin stood* (#3135): a ruin over the long gap the card asked,
- * the list's first (`heldShape`), from the end before it until the start
- * after, beside the place's other ruins. A later gap of the same list was
- * never put to the curator, so no ruin is written over it on this answer.
- * Whether it was written: a ruin the place's own dates do not take is
- * left out and the answer stands, since the no is true whatever the place
- * holds. The Odeon held as standing only from 1953 does not take a ruin from
- * 267, and the curator is told so rather than refused an answer they cannot
- * change. A list with no long gap is a body the card never sends.
+ * The ruin a no writes (#3135): over the long gap the card asked, the list's
+ * first (`heldShape`), from the end before it until the start after, where
+ * its ruin stood (`ruinStood`); or since the end the source states, where the
+ * place stands in ruins (`inRuinsSince`): the Colossus of Rhodes's question
+ * offers it beside its end, which the item's destroyed class says (ADR-0267
+ * decision 4). A later gap of the same list was never put to the curator, so
+ * no ruin is written over it on this answer. Null for a list the answer does
+ * not fit, a body the card never sends.
  */
-async function writeGapRuins(
-  client: PoolClient, lock: LockedExperience, list: RecordList, userId: number,
+function answeredRuin(proposed: readonly SourcedPeriod[], answer: Pick<HeldPeriodAnswer, 'inRuinsSince'>): SourcedPeriod | null {
+  if (answer.inRuinsSince) {
+    const last = proposed.at(-1);
+    return last?.ended ? { from: last.until, ended: false, until: null, ending: null, what: null } : null;
+  }
+  const [gap] = longGapsOf(proposed);
+  return gap ? { from: gap.until, ended: true, until: gap.from, ending: null, what: null } : null;
+}
+
+/**
+ * A no's ruin beside the place's other ruins (`answeredRuin`), and whether it
+ * was written: a ruin the place's own dates do not take is left out and the
+ * answer stands, since the no is true whatever the place holds. The Odeon of
+ * Herodes Atticus held as standing only from 1953 does not take a ruin from
+ * 267, and the curator is told so rather than refused an answer they cannot
+ * change.
+ */
+async function writeAnsweredRuin(
+  client: PoolClient, lock: LockedExperience, list: RecordList, answer: HeldPeriodAnswer, userId: number,
 ): Promise<{ refusal: string } | { written: boolean }> {
-  const [gap] = longGapsOf(await recordListOf(client, list));
-  if (!gap) return { refusal: 'The source states no long gap for a ruin to fill' };
+  const ruin = answeredRuin(await recordListOf(client, list), answer);
+  if (!ruin) return { refusal: answer.inRuinsSince ? 'The source ends no standing for a ruin to start at' : 'The source states no long gap for a ruin to fill' };
   const held = (await ruinsOf(client, lock.id)).map((one) => one.period);
-  const ruin: SourcedPeriod = { from: gap.until, ended: true, until: gap.from, ending: null, what: null };
-  return { written: !('fault' in await writeRuins(client, lock, [...held, ruin], userId)) };
+  return { written: !('fault' in await writeRuins(client, lock, [...held, ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })) };
 }
 
 /** The answer under the place's lock, in one transaction. */
@@ -268,7 +304,7 @@ export async function answerHeldPeriodUnderLock(
     let ruinWritten: boolean | null = null;
     if (answer.answer === 'no') {
       await refuseRecordPeriods(client, locked.lock, list, userId);
-      const ruin = answer.ruinStood ? await writeGapRuins(client, locked.lock, list, userId) : null;
+      const ruin = answer.ruinStood || answer.inRuinsSince ? await writeAnsweredRuin(client, locked.lock, list, answer, userId) : null;
       if (ruin && 'refusal' in ruin) return await refuse({ status: 400, error: ruin.refusal });
       ruinWritten = ruin?.written ?? null;
     } else {
@@ -284,7 +320,8 @@ export async function answerHeldPeriodUnderLock(
       details: {
         answer: answer.answer, says: list.says, ofMembership: list.ofMembership,
         until: answer.until ?? null, ending: answer.ending ?? null, from: answer.from ?? null,
-        ...(answer.ruinStood ? { ruinStood: true, ruinWritten } : {}), note: answer.note ?? null,
+        ...(answer.ruinStood ? { ruinStood: true, ruinWritten } : {}),
+        ...(answer.inRuinsSince ? { inRuinsSince: true, ruinWritten } : {}), note: answer.note ?? null,
       },
     });
     await client.query('COMMIT');

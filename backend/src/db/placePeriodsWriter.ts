@@ -62,7 +62,8 @@ import {
   bridgedStanding, CLOSURE_REASONS, latestDayOnEarth, periodsFault, PERIOD_SAYS, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, positionOrder,
   positionsFault, ruinOrder, ruinsFault, samePlaceDate, standsBy, type CalendarDay, type PeriodSays, type PlaceDate, type PlaceEnding,
 } from '@tyr/shared/lifetime';
-import type { LockedExperience } from './experienceWriter.js';
+import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
+import { withClaimSql } from './claims.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { bareWords } from '../services/sentenceDates.js';
 
@@ -353,32 +354,41 @@ export async function ruinsOf(client: Pick<PoolClient, 'query'>, placeId: number
 }
 
 /**
- * Write the place's ruins whole, as the curator's (#3135, ADR-0267): their own
- * list once they add, date, end or take one off. A dated ruin that spans a gap
- * in the place's standing closes it first, since a ruin stands
- * (`bridgedStanding`): the Church of Our Lady, held as gone from 1945 until
- * 2005, stands from 1726 once a curator says it was in ruins all that time,
- * and the standing is then the curator's too. The rule both sides apply is
- * asked against that standing (`ruinsFault`): a ruin that overlaps another,
- * lies ahead, or lies outside the time the place stood writes nothing and
- * comes back as what is wrong. The rows are replaced rather than rewritten by
- * ordinal, so an id is never handed to another ruin: a word sent for a list
- * since changed names a row that is gone (`ruinsOf`).
+ * Write the place's ruins whole (#3135, ADR-0267): a curator's own list once
+ * they add, date, end or take one off, a source's list a curator said yes to,
+ * or a run's fill (`by.decidedBy` null). A dated ruin a curator's word holds
+ * that spans a gap in the place's standing closes it first, since a ruin
+ * stands (`bridgedStanding`): the Church of Our Lady, held as gone from 1945
+ * until 2005, stands from 1726 once a curator says it was in ruins all that
+ * time, and the standing is then the curator's too. A run's closes none. The
+ * rule both sides apply is asked against that standing (`ruinsFault`): a ruin
+ * that overlaps another, lies ahead, or lies outside the time the place stood
+ * writes nothing and comes back as what is wrong. A curator's word claims the
+ * place's ruins (`ruined`), so a list they emptied stays empty against a run
+ * that reads a ruins tag again (`lifetimeWrites.ts`), and their own list
+ * settles every source's view of them held for a curator. The rows are replaced rather than
+ * rewritten by ordinal, so an id is never handed to another ruin: a word sent
+ * for a list since changed names a row that is gone (`ruinsOf`).
  */
 export async function writeRuins(
-  client: PoolClient, lock: LockedExperience, ruins: readonly SourcedPeriod[], decidedBy: number,
+  client: PoolClient, lock: LockedExperience, ruins: readonly SourcedPeriod[], by: PeriodsBy,
 ): Promise<{ fault: string } | { bridged: boolean }> {
   const stood = (await heldPeriodsOf(client, lock.id))[PLACE_STOOD]?.periods ?? [];
   const held = [...ruins].sort(ruinOrder);
-  const standing = bridgedStanding(stood, held);
+  const decidedBy = by.decidedBy;
+  const standing = decidedBy === null ? stood : bridgedStanding(stood, held);
   const fault = ruinsFault(held, standing, latestDayOnEarth(new Date()));
   if (fault) return { fault };
-  const by = { sourceId: CURATOR_SOURCE_ID, decidedBy };
   const bridged = standing.length !== stood.length;
   // Closing a gap only widens the standing, so an earlier site within it stays within.
-  if (bridged) await writeList(client, lock, PLACE_STOOD, standing, by, null);
+  if (bridged) await writeList(client, lock, PLACE_STOOD, standing, { sourceId: CURATOR_SOURCE_ID, decidedBy }, null);
   await client.query('DELETE FROM place_periods WHERE experience_id = $1 AND kind_id IS NULL AND says = $2', [lock.id, PLACE_RUINED]);
   await writeList(client, lock, PLACE_RUINED, held, by, null);
+  if (decidedBy !== null) {
+    await updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', PLACE_RUINED)}`], []);
+    // The curator's own list settles every source's view held beside it; a yes to one source's leaves the others asked.
+    if (by.sourceId === CURATOR_SOURCE_ID) await refuseAsked(client, lock, decidedBy, PLACE_RUINED, null);
+  }
   return { bridged };
 }
 
@@ -560,7 +570,7 @@ export async function refuseAskedStanding(
 /**
  * A curator's own founding of the place settles every source's held view of
  * it (#3174): each is refused, as a no on its card would be, until its run
- * reports another, which the place's claim then keeps out (`foundingClaimed`).
+ * reports another, which the place's claim then keeps out (`claimedLists` in `placeStandingsOf`, `lifetimeWrites.ts`).
  */
 export async function refuseAskedFounding(client: Pick<PoolClient, 'query'>, lock: LockedExperience, decidedBy: number): Promise<void> {
   await refuseAsked(client, lock, decidedBy, PLACE_FOUNDED, null);

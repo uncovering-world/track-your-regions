@@ -23,3 +23,17 @@ describe('heldPeriodAnswerBodySchema with ruinStood', () => {
     }
   });
 });
+
+describe('heldPeriodAnswerBodySchema with inRuinsSince (ADR-0267 decision 4)', () => {
+  const SINCE = { ...ANSWER, ruinStood: undefined, inRuinsSince: true };
+
+  it('is taken on a no to the place\'s standing, the Colossus of Rhodes\'s "It stands, in ruins since 226 BC"', () => {
+    expect(heldPeriodAnswerBodySchema.safeParse(SINCE).success).toBe(true);
+  });
+
+  it('is refused with a yes, on a kind\'s own standing, on any other list, and beside a ruin over a gap', () => {
+    for (const other of [{ answer: 'yes' }, { ofMembership: true }, { says: 'ruined' }, { ruinStood: true }]) {
+      expect(heldPeriodAnswerBodySchema.safeParse({ ...SINCE, ...other }).success).toBe(false);
+    }
+  });
+});
