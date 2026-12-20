@@ -79,9 +79,9 @@ import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidat
 import { readsSubset } from '../subset/reader.js';
 import {
   APPLIES_TO_PART, CANCELLED_EVENTS, CIRCA, CLASS_TIME_QUALIFIERS, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, EVENT_ENDINGS, eventWordOf,
-  LIFETIME_PROPERTIES, MAKER_PROPERTIES, earlierBound, subsetStandingFacts,
-  type ClassTime, type ClassTimeQualifier, type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type QualifierTime, type StandingFacts,
-  type StatedCoordinate, type StatedTime,
+  LIFETIME_PROPERTIES, MAKER_PROPERTIES, USE_PROPERTIES, earlierBound, subsetStandingFacts,
+  type ClassTime, type ClassTimeQualifier, type DatedEvent, type DatedStatement, type DatedUse, type EventDateQualifier, type LifetimeProperty,
+  type QualifierTime, type StandingFacts, type StatedCoordinate, type StatedTime, type UseProperty,
 } from '../subset/standing.js';
 import { dateOfStatement } from '../statedDate.js';
 import { liveTimeOf } from '../wikidataYears.js';
@@ -472,6 +472,8 @@ interface LiveFacts {
   coordinates: Map<string, StatedCoordinate>;
   /** By statement, each dated by the qualifiers it carries (#3135), and whether it ended (#3133). */
   classTimes: Map<string, { cls: string; by: Partial<Record<ClassTimeQualifier, StatedTime>>; ended: boolean }>;
+  /** By statement, so a dated class or use the answer names twice counts once (#3133). */
+  datedUses: Map<string, DatedUse>;
 }
 
 /**
@@ -531,6 +533,32 @@ function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   });
 }
 
+/** A time read twice for one statement, where both rows read the same: a statement that states two reads as stating neither (`onlyTime`). */
+const oneTime = (a: QualifierTime | null, b: QualifierTime | null): QualifierTime | null => (JSON.stringify(a) === JSON.stringify(b) ? a : null);
+
+/**
+ * What one row of the live answer adds to its item's dated uses (#3133): one
+ * class or use statement not deprecated, with the times it states, read as
+ * the subset reads them (`datedUsesOf`). A time read here is never Julian.
+ */
+function addUseRow(facts: LiveFacts, row: SparqlBinding): void {
+  const property = (USE_PROPERTIES as readonly string[]).includes(row.useProperty?.value ?? '') ? row.useProperty!.value as UseProperty : null;
+  const cls = extractQid(row.usedAs?.value ?? '');
+  if (!property || !row.useStatement?.value || !isQid(cls)) return;
+  const statement = statementIdOf(row.useStatement.value);
+  const timed = (time: StatedTime | null) => (time ? { time, julian: false } : null);
+  const read: DatedUse = {
+    property, cls, statement,
+    from: timed(liveTimeOf(row.useFrom, row.useFromPrecision)),
+    ended: row.useEnded?.value !== undefined,
+    until: timed(liveTimeOf(row.useUntil, row.useUntilPrecision)),
+  };
+  const before = facts.datedUses.get(statement);
+  facts.datedUses.set(statement, before
+    ? { ...read, ended: read.ended || before.ended, from: oneTime(before.from, read.from), until: oneTime(before.until, read.until) }
+    : read);
+}
+
 /** What one row of the live answer adds to its item's facts: one statement. */
 function addRow(facts: LiveFacts, row: SparqlBinding): void {
   if (row.end?.value) {
@@ -553,6 +581,7 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
   addEventRow(facts, row);
   addCoordinateRow(facts, row);
   addClassTimeRow(facts, row);
+  addUseRow(facts, row);
 }
 
 /** The globe the service names for a coordinate on this planet. */
@@ -580,9 +609,8 @@ function addCoordinateRow(facts: LiveFacts, row: SparqlBinding): void {
     until: timed(liveTimeOf(row.coordUntil, row.coordUntilPrecision)),
   };
   const before = facts.coordinates.get(statement);
-  const one = (a: QualifierTime | null, b: QualifierTime | null) => (JSON.stringify(a) === JSON.stringify(b) ? a : null);
   facts.coordinates.set(statement, before
-    ? { ...read, ended: read.ended || before.ended, from: one(before.from, read.from), until: one(before.until, read.until) }
+    ? { ...read, ended: read.ended || before.ended, from: oneTime(before.from, read.from), until: oneTime(before.until, read.until) }
     : read);
 }
 
@@ -629,6 +657,20 @@ const CLASS_TIME_BRANCHES = CLASS_TIME_QUALIFIERS.map((qualifier) => `
           pqv:${qualifier} [ wikibase:timeValue ?classAt ; wikibase:timePrecision ?classAtPrecision ] . BIND("${qualifier}" AS ?classQualifier)
         OPTIONAL { ?classStatement pq:P582 ?classEnded } }`).join('');
 
+/**
+ * One branch per use property (#3133), each by fixed predicates: every class
+ * or use statement not deprecated that carries a start or an end time, with
+ * the times it states. Hagia Sophia's museum from 1935 until 2020 is of
+ * normal rank, which `wikibase:BestRank` would not bind.
+ */
+const USE_BRANCHES = USE_PROPERTIES.map((property) => `
+      UNION { ?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .
+          FILTER(?useRank != wikibase:DeprecatedRank && (EXISTS { ?useStatement pq:P580 ?useStart } || EXISTS { ?useStatement pq:P582 ?useEnd }))
+          BIND("${property}" AS ?useProperty)
+        OPTIONAL { ?useStatement pqv:P580 [ wikibase:timeValue ?useFrom ; wikibase:timePrecision ?useFromPrecision ] }
+        OPTIONAL { ?useStatement pq:P582 ?useEnded }
+        OPTIONAL { ?useStatement pqv:P582 [ wikibase:timeValue ?useUntil ; wikibase:timePrecision ?useUntilPrecision ] } }`).join('');
+
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
 
@@ -646,8 +688,9 @@ const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${propert
  * item has not), so an item that states none of these facts is answered with
  * none, as the subset answers it, and its lifetime reads as empty rather than
  * unread (#1719). The item's dated events are two more branches of the same
- * query (`EVENT_BRANCHES`, #2578), and an end whose value is unknown is dated
- * by its point in time in one more (`END_DATED_BY_QUALIFIER`, #2683).
+ * query (`EVENT_BRANCHES`, #2578), an end whose value is unknown is dated
+ * by its point in time in one more (`END_DATED_BY_QUALIFIER`, #2683), and its
+ * dated classes and uses whatever their rank in two more (`USE_BRANCHES`, #3133).
  */
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
@@ -656,7 +699,8 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca
            ?coordStatement ?coordLat ?coordLon ?coordGlobe ?coordFrom ?coordFromPrecision ?coordEnded
-           ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision ?classEnded WHERE {
+           ?coordUntil ?coordUntilPrecision ?classStatement ?timedClass ?classQualifier ?classAt ?classAtPrecision ?classEnded
+           ?useProperty ?useStatement ?usedAs ?useFrom ?useFromPrecision ?useEnded ?useUntil ?useUntilPrecision WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
@@ -685,7 +729,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
         ?coordStatement psv:P625 [ wikibase:geoLatitude ?coordLat ; wikibase:geoLongitude ?coordLon ; wikibase:geoGlobe ?coordGlobe ] .
         OPTIONAL { ?coordStatement pqv:P580 [ wikibase:timeValue ?coordFrom ; wikibase:timePrecision ?coordFromPrecision ] }
         OPTIONAL { ?coordStatement pq:P582 ?coordEnded }
-        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }${CLASS_TIME_BRANCHES}
+        OPTIONAL { ?coordStatement pqv:P582 [ wikibase:timeValue ?coordUntil ; wikibase:timePrecision ?coordUntilPrecision ] } }${CLASS_TIME_BRANCHES}${USE_BRANCHES}
     }`, { kind: 'entities', label: `whether ${qids.length} places still stand` });
   const out = new Map<string, LiveFacts>();
   for (const row of rows) {
@@ -695,15 +739,15 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
       designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(), made: false,
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
-      coordinates: new Map<string, StatedCoordinate>(), classTimes: new Map(),
+      coordinates: new Map<string, StatedCoordinate>(), classTimes: new Map(), datedUses: new Map<string, DatedUse>(),
     };
     addRow(facts, row);
     out.set(qid, facts);
   }
-  return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, classTimes, ...f }]) => [qid, {
+  return new Map([...out].map(([qid, { designations, dated, datedEvents, coordinates, classTimes, datedUses, ...f }]) => [qid, {
     ...f, classes: [...f.classes], classTimes: classTimesOfLive(classTimes), use: [...f.use], conservation: [...f.conservation], events: [...f.events],
     heritage: designations.size > 0, designatedSince: [...designations.values()], dated: [...dated.values()],
-    datedEvents: [...datedEvents.values()], coordinates: [...coordinates.values()],
+    datedEvents: [...datedEvents.values()], coordinates: [...coordinates.values()], datedUses: [...datedUses.values()],
   }]));
 }
 

@@ -82,12 +82,14 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     const reading = { membership: { houses: ['Q33506'] } };
     await orchestrateSync(makeConfig({
       processItem, lifetimeItem: (item) => (item.id === '1' ? 'Q214944' : null), lifetimeReading: reading,
+      // The type the run files the item under, which its named uses are told against (#3133).
+      lifetimeType: () => 'site',
     }), 1);
     expect(wikidataRunDoor).toHaveBeenCalledTimes(1);
     expect(vi.mocked(wikidataRunDoor).mock.calls[0][0]).toBe(TEST_SOURCE_ID);
     expect(readLifetimes).toHaveBeenCalledTimes(1);
     // The ruins tags are read off the map's layer (#3135).
-    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944' }], reading, ruinsTaggedInLayer]);
+    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944', type: 'site' }], reading, ruinsTaggedInLayer]);
     const contexts = processItem.mock.calls.map((call) => call[2] as SyncRunContext);
     expect(contexts.map((context) => context.lifetimes?.get('1'))).toEqual([STOOD, STOOD]);
   });
@@ -103,7 +105,7 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     await orchestrateSync(makeConfig({
       fetchItems, processItem, lifetimeItem: (item) => ITEMS.get(item.id),
     }), 1);
-    expect(vi.mocked(readLifetimes).mock.calls[0][1]).toEqual([{ key: '1', qid: 'Q214944' }]);
+    expect(vi.mocked(readLifetimes).mock.calls[0][1]).toEqual([{ key: '1', qid: 'Q214944', type: null }]);
     const lifetimes = (processItem.mock.calls[0][2] as SyncRunContext).lifetimes;
     expect([lifetimes?.get('1'), lifetimes?.get('2'), lifetimes?.has('3')]).toEqual([STOOD, { place: {} }, false]);
   });

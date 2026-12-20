@@ -61,12 +61,13 @@ export interface GatedPeriod {
   until: SourcedPeriod['until'];
   ending: string | null;
   what?: string | null;
+  useClass?: string | null;
 }
 
-/** The same period: its dates, whether it ended, how, and what it is called. Where it was read from is not compared. */
+/** The same period: its dates, whether it ended, how, what it is called and the use it names. Where it was read from is not compared. */
 const samePeriod = (a: GatedPeriod, b: GatedPeriod): boolean =>
   a.ended === b.ended && samePlaceDate(a.from, b.from) && samePlaceDate(a.until, b.until) && a.ending === b.ending
-  && (a.what ?? null) === (b.what ?? null);
+  && (a.what ?? null) === (b.what ?? null) && (a.useClass ?? null) === (b.useClass ?? null);
 
 export const sameList = (a: readonly GatedPeriod[], b: readonly GatedPeriod[]): boolean =>
   a.length === b.length && a.every((period, index) => samePeriod(period, b[index]));

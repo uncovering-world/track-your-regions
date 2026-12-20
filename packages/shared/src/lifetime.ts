@@ -245,6 +245,64 @@ export function periodOf(date: PlaceDate): { first: number; last: number } {
 }
 
 /**
+ * The order a list of uses is held and shown in (#3133): the one whose start
+ * is not known first, then by the year each start is stated under, then by
+ * the first day it may be. It is the order `periodsFault` holds a list to
+ * (`statedAfter`), so a sorted list is never refused for its order: a museum
+ * since the century of 2000, which may have begun in 1901, still comes after
+ * a use since 1950. A sort's comparator: `[...uses].sort(startOrder)`.
+ */
+export function startOrder(a: { from: PlaceDate | null }, b: { from: PlaceDate | null }): number {
+  if (!a.from || !b.from) return (a.from ? 1 : 0) - (b.from ? 1 : 0);
+  if (a.from.year !== b.from.year) return a.from.year < b.from.year ? -1 : 1;
+  const left = periodOf(a.from).first;
+  const right = periodOf(b.from).first;
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+}
+
+/** A use as it is told from another (#3133): what it says, a type or not in worship, and its days as stated. */
+interface UseShape {
+  from: PlaceDate | null;
+  ended: boolean;
+  until: PlaceDate | null;
+  what?: string | null;
+  useClass?: string | null;
+}
+
+/**
+ * A use's identity as one string: what it says (`what`: a type of the kind's
+ * vocabulary, or `NOT_IN_WORSHIP`, `@tyr/shared/placeTypes`), whether it ended, and its days as stated,
+ * whichever class it was read from. What a curator's answer names each use
+ * the place holds by, so a list that changed under the card is told from the
+ * one the card showed (`sameUse`).
+ */
+export function keyOfUse(use: UseShape): string {
+  const day = (date: PlaceDate | null) => (date ? [date.year, date.month ?? '', date.day ?? '', date.span ?? '', date.circa ? 'c' : ''].join('.') : '');
+  return [use.what ?? '', use.ended ? 'ended' : 'open', day(use.from), day(use.until)].join('|');
+}
+
+/**
+ * Whether a use names what the place was used as (#3133): Hagia Sophia's
+ * mosque or its span not in worship, read from a class or given by a curator,
+ * does; Göbekli Tepe's end of use does not. A use list where one does is
+ * answered use by use.
+ */
+export function namesUse(use: { what?: string | null }): boolean {
+  return (use.what ?? null) !== null;
+}
+
+/**
+ * Whether two uses are the same use: the same type, or both not in worship,
+ * over the same days as stated (`keyOfUse`). Hagia Sophia's span not in
+ * worship from 1935 until 2020 that the place holds and the one a source
+ * reads are one; one from 1935 still open is another.
+ */
+export function sameUse(a: UseShape, b: UseShape): boolean {
+  return keyOfUse(a) === keyOfUse(b);
+}
+
+/**
  * The one order of two dates (#1719, #2008): -1 where `a` is wholly before
  * `b`, 1 where wholly after, and 0 where the days they may be overlap and
  * either may be the other (1859 and 6 September 1859, the 1950s and 1955). A

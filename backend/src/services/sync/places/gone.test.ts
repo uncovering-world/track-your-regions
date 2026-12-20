@@ -31,7 +31,7 @@ const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [],
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], datedUses: [],
   destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
 const RULES: readonly [string, EndRule][] = [
@@ -274,7 +274,7 @@ describe('neverBuiltReason: a project its item says was cancelled (#3173)', () =
 /** The facts as the service reads them, before a kind's rule adds what a class says. */
 const standing = (over: Partial<StandingFacts>): StandingFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [], classTimes: [],
-  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], ...over,
+  designatedSince: [], inceptions: [], placedSince: [], events: [], made: false, dated: [], datedEvents: [], coordinates: [], datedUses: [], ...over,
 });
 
 describe('fetchStandingFacts on the live service', () => {
@@ -493,5 +493,101 @@ describe('refuseNeverBuilt', () => {
     expect(filtered).toContainEqual({
       externalId: 'Q1', name: 'A proposed tower', why: { code: 'not-built', evidence: { state: 'proposed building or structure' } }, type: 'tower',
     });
+  });
+});
+
+describe('the dated classes and uses of an item, whatever their rank (#3133)', () => {
+  const JULIAN = 'http://www.wikidata.org/entity/Q1985786';
+  const year = (y: number, calendarmodel?: string) => ({ time: `+${y}-00-00T00:00:00Z`, precision: 9, ...(calendarmodel ? { calendarmodel } : {}) });
+  const read = (claims: Record<string, unknown[]>) => standingFactsOf(claims as Record<string, CompactStatement[]>).datedUses;
+  /** Each use as its property, class, statement, start year, whether it ended and its end year. */
+  const brief = (uses: readonly StandingFacts['datedUses'][number][]) =>
+    uses.map((one) => [one.property, one.cls, one.statement, one.from?.time.year ?? null, one.ended, one.until?.time.year ?? null]);
+
+  // Hagia Sophia's dated classes and use, cut to what the rule reads: a mosque from 1453 until 1931, the museum
+  // from 1935 until 2020 at normal rank by P31 and by P366, and the preferred mosque since 10 July 2020.
+  const HAGIA_SOPHIA = {
+    P31: [
+      { id: 'Q12506$a', value: 'Q32815', qualifiers: { P580: [year(1453, JULIAN)], P582: [year(1931)] } },
+      { id: 'Q12506$b', value: 'Q33506', qualifiers: { P580: [year(1935)], P582: [year(2020)] } },
+      { id: 'Q12506$c', value: 'Q32815', rank: 'preferred', qualifiers: { P580: [{ time: '+2020-07-10T00:00:00Z', precision: 11 }] } },
+      // Undated, deprecated, and dated by no value: none is a dated use.
+      { id: 'Q12506$d', value: 'Q16970' },
+      { id: 'Q12506$e', value: 'Q33506', rank: 'deprecated', qualifiers: { P580: [year(1934)] } },
+      { id: 'Q12506$f', value: 'Q33506', qualifiers: { P580: [{ novalue: true }] } },
+    ],
+    P366: [{ id: 'Q12506$g', value: 'Q33506', qualifiers: { P580: [year(1935)], P582: [year(2020)] } }],
+  };
+
+  it('reads every dated class and use statement not deprecated from the subset, at normal rank too', () => {
+    expect(brief(read(HAGIA_SOPHIA))).toEqual([
+      ['P31', 'Q32815', 'Q12506$a', 1453, true, 1931],
+      ['P31', 'Q33506', 'Q12506$b', 1935, true, 2020],
+      ['P31', 'Q32815', 'Q12506$c', 2020, false, null],
+      ['P366', 'Q33506', 'Q12506$g', 1935, true, 2020],
+    ]);
+    expect(read(HAGIA_SOPHIA)[0].from?.julian).toBe(true);
+    expect(read(HAGIA_SOPHIA)[2].from?.time).toEqual({ year: 2020, month: 7, day: 10, precision: 11 });
+  });
+
+  it('reads an end of a value not known as ended on no day, two ends as neither, and an end of no value as none', () => {
+    const one = (qualifiers: Record<string, unknown[]>) => read({ P31: [{ id: 'Q1$a', value: 'Q33506', qualifiers }] });
+    expect(brief(one({ P580: [year(1950)], P582: [{ somevalue: true }] }))).toEqual([['P31', 'Q33506', 'Q1$a', 1950, true, null]]);
+    expect(brief(one({ P580: [year(1950)], P582: [year(1960), year(1961)] }))).toEqual([['P31', 'Q33506', 'Q1$a', 1950, true, null]]);
+    expect(brief(one({ P580: [year(1950)], P582: [{ novalue: true }] }))).toEqual([['P31', 'Q33506', 'Q1$a', 1950, false, null]]);
+    // A class of no item is no use.
+    expect(read({ P31: [{ id: 'Q1$b', value: { somevalue: true }, qualifiers: { P580: [year(1950)] } }] })).toEqual([]);
+  });
+
+  const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+  const lit = (value: string) => ({ type: 'literal', value });
+  const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
+  const row = (property: string, statement: string, cls: string, from: number | null, until: number | null | 'unknown') => ({
+    e: e('Q12506'), useProperty: lit(property), useStatement: node(statement), usedAs: e(cls),
+    ...(from !== null ? { useFrom: lit(`${from}-01-01T00:00:00Z`), useFromPrecision: lit('9') } : {}),
+    ...(until !== null ? { useEnded: lit(until === 'unknown' ? 't1' : `${until}-01-01T00:00:00Z`) } : {}),
+    ...(until !== null && until !== 'unknown' ? { useUntil: lit(`${until}-01-01T00:00:00Z`), useUntilPrecision: lit('9') } : {}),
+  }) as SparqlBinding;
+
+  it('reads them on the live service as the subset does', async () => {
+    const rows = [
+      row('P31', 'Q12506-a', 'Q32815', 1453, 1931), row('P31', 'Q12506-b', 'Q33506', 1935, 2020),
+      row('P31', 'Q12506-c', 'Q32815', 2020, null), row('P366', 'Q12506-g', 'Q33506', 1935, 2020),
+      // The same statement bound twice counts once.
+      row('P31', 'Q12506-a', 'Q32815', 1453, 1931),
+    ];
+    const live = (await fetchStandingFacts(() => Promise.resolve(rows), ['Q12506'])).get('Q12506')!.datedUses;
+    expect(brief(live)).toEqual(brief(read(HAGIA_SOPHIA)));
+    expect(live.every((one) => [one.from, one.until].every((time) => time === null || time.julian === false))).toBe(true);
+  });
+
+  it('reads an end of a value not known, and a statement bound with two ends, as the subset does, whichever row comes first', async () => {
+    const unknown = (await fetchStandingFacts(() => Promise.resolve([row('P31', 'Q1-a', 'Q33506', 1950, 'unknown')]), ['Q12506'])).get('Q12506');
+    expect(brief(unknown!.datedUses)).toEqual([['P31', 'Q33506', 'Q1$a', 1950, true, null]]);
+    const twice = [row('P31', 'Q1-a', 'Q33506', 1950, 1960), row('P31', 'Q1-a', 'Q33506', 1950, 1961)];
+    for (const rows of [twice, [...twice].reverse()]) {
+      const answer = (await fetchStandingFacts(() => Promise.resolve(rows), ['Q12506'])).get('Q12506');
+      expect(brief(answer!.datedUses)).toEqual([['P31', 'Q33506', 'Q1$a', 1950, true, null]]);
+    }
+  });
+
+  it('reads no use from a row of another property or of a class that is no item', async () => {
+    const rows = [
+      row('P279', 'Q1-a', 'Q33506', 1950, null),
+      { ...row('P31', 'Q1-b', 'Q33506', 1950, null), usedAs: lit('a museum') } as SparqlBinding,
+    ];
+    expect((await fetchStandingFacts(() => Promise.resolve(rows), ['Q12506'])).get('Q12506')?.datedUses).toEqual([]);
+  });
+});
+
+describe('the live question of an item\'s dated classes and uses (#3133)', () => {
+  it('asks each use property by fixed predicates at every rank but deprecated, never the best rank alone', async () => {
+    const queries: string[] = [];
+    await fetchStandingFacts((query) => { queries.push(query.replace(/\s+/g, ' ')); return Promise.resolve([]); }, ['Q12506']);
+    for (const property of ['P31', 'P366']) {
+      expect(queries[0]).toContain(`UNION { ?e p:${property} ?useStatement . ?useStatement wikibase:rank ?useRank ; ps:${property} ?usedAs .`);
+    }
+    expect(queries[0]).toContain('FILTER(?useRank != wikibase:DeprecatedRank');
+    expect(queries[0]).not.toMatch(/\?useStatement a wikibase:BestRank/);
   });
 });

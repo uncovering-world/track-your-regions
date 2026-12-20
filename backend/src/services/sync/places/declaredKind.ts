@@ -29,6 +29,8 @@ import type { WorldHistory } from './worldMemory.js';
 import { surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './surroundingsTier.js';
 import type { PlaceClassifier } from '../landmarkSyncService.js';
 import type { WikidataLandmark } from '../types.js';
+import { fetchRootsOfClasses } from '../publicArt/streetArtQueries.js';
+import type { UsesKind } from './uses.js';
 
 /** Classes a declaration names: the trees under `roots`, and `classes` asked by themselves, never their trees. */
 export interface ClassRef {
@@ -283,6 +285,42 @@ function refusedByTheKind<Type extends string>(decl: PlaceKindDeclaration<Type>,
   return (decl.exceptions ?? []).find((exception) => exceptionRefuses(decl, exception, classes, own, trees))?.why ?? null;
 }
 
+/**
+ * What the kind reads a place's uses as (#3133, `UsesKind`): each dated
+ * class's type by the kind's own rule (`declaredType`), its retype included,
+ * where the class is of one of its types or of the kind at all, its fallback
+ * then: a *railway bridge* is a bridge, and a lock that is a power station's
+ * dam is a dam. Any other class bears on nothing. Asks only these classes,
+ * never a whole tree.
+ */
+export function declaredUses<Type extends string>(decl: PlaceKindDeclaration<Type>): UsesKind {
+  const retypeTree = decl.retype ? decl.trees?.[decl.retype.whenTree] : undefined;
+  return async (sparql, classes) => {
+    const refs: ClassRef[] = [decl.place, ...(retypeTree ? [retypeTree] : []), ...decl.types.flatMap((type) => {
+      const ref = decl.typeClasses[type];
+      return ref ? [ref, ...(ref.minus ? [ref.minus] : [])] : [];
+    })];
+    const under = await fetchRootsOfClasses(sparql, [...classes], refs.flatMap((ref) => ref.roots ?? []));
+    const setOf = (ref: ClassRef | undefined): Set<string> => new Set(ref
+      ? classes.filter((cls) => (ref.classes ?? []).includes(cls) || (ref.roots ?? []).some((root) => under.get(cls)?.includes(root)))
+      : []);
+    const types: Partial<Record<Type, ReadonlySet<string>>> = {};
+    for (const type of decl.types) {
+      const ref = decl.typeClasses[type];
+      if (!ref) continue;
+      const minus = setOf(ref.minus);
+      types[type] = new Set([...setOf(ref)].filter((cls) => !minus.has(cls)));
+    }
+    const named = decl.retype && retypeTree ? { [decl.retype.whenTree]: setOf(retypeTree) } : {};
+    const trees: DeclaredTrees<Type> = { place: setOf(decl.place), types, kills: {}, others: {}, noClass: {}, shared: {}, named };
+    const out = new Map<string, string>();
+    for (const cls of classes) {
+      if (trees.place.has(cls) || decl.types.some((type) => trees.types[type]?.has(cls))) out.set(cls, declaredType(decl, [cls], trees));
+    }
+    return { types: out, worship: null };
+  };
+}
+
 /** Whether a candidate is a place of the kind a traveller visits, and the type it is filed under (the order is the module's). */
 export function declaredVerdict<Type extends string>(decl: PlaceKindDeclaration<Type>, facts: PlaceFacts, trees: DeclaredTrees<Type>): DeclaredVerdict<Type> {
   const refused = refusedByItsClasses(decl, facts.classes, trees) ?? refusedByTheKind(decl, facts.classes, trees);
@@ -333,6 +371,7 @@ export function declaredKind<Type extends WikidataLandmark['type']>(decl: PlaceK
     types: decl.types,
     tag: decl.tag,
     surroundings: surroundingsReader(surroundings),
+    uses: declaredUses(decl),
   };
   return { kind, verdict, typeOf, classify, surroundings, classifier };
 }

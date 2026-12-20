@@ -6,8 +6,9 @@
  * (`P793`), the start time of each coordinate (`P625`) that still holds, and
  * each heritage designation (`P1435`) that still holds, with its start time,
  * and whether the item names who made it (`MAKER_PROPERTIES`); and every dated statement and dated event a place's lifetime is read from
- * (#1719, #2578, `places/lifetime.ts`), and every coordinate with the times it
- * held (#2893, `places/pastPositions.ts`).
+ * (#1719, #2578, `places/lifetime.ts`), every coordinate with the times it
+ * held (#2893, `places/pastPositions.ts`), and every dated class and use
+ * whatever its rank (#3133, `places/uses.ts`).
  */
 
 import type { PlaceEnding } from '@tyr/shared/lifetime';
@@ -69,6 +70,37 @@ export interface StandingFacts {
    * normal rank, until 2010, beside its preferred site today.
    */
   coordinates: readonly StatedCoordinate[];
+  /**
+   * Every dated class (`P31`) and use (`P366`) statement at a rank not
+   * deprecated (#3133): what the place was used as, and when, read by
+   * `places/uses.ts`. Hagia Sophia's museum from 1935 until 2020 is a
+   * normal-rank statement beside its preferred mosque since 2020, so the
+   * best rank alone would never see it.
+   */
+  datedUses: readonly DatedUse[];
+}
+
+/** The properties a named use is read from: what the item is an instance of, and what it is used as. */
+export const USE_PROPERTIES = ['P31', 'P366'] as const;
+export type UseProperty = (typeof USE_PROPERTIES)[number];
+
+/**
+ * One class or use statement that carries a start time (`P580`) or an end
+ * time (`P582`), dated or of a value not known, at a rank not deprecated
+ * (#3133).
+ */
+export interface DatedUse {
+  property: UseProperty;
+  /** The class it names: Hagia Sophia's *museum* (`Q33506`). */
+  cls: string;
+  /** The statement's id, as Wikidata's JSON gives it. */
+  statement: string;
+  /** Its start time, where it states exactly one. */
+  from: QualifierTime | null;
+  /** It carries an end time, dated or not. */
+  ended: boolean;
+  /** Its end time, where it states exactly one. */
+  until: QualifierTime | null;
 }
 
 /** One best-rank class statement's time, with the statement it is read from. */
@@ -434,6 +466,23 @@ function coordinatesOf(statements: CompactStatement[] | undefined): StatedCoordi
   });
 }
 
+/**
+ * Each class or use statement not deprecated that carries a start or an end
+ * time, with the times it states (`onlyTime`, as a coordinate's).
+ */
+function datedUsesOf(claims: Record<string, CompactStatement[]>): DatedUse[] {
+  return USE_PROPERTIES.flatMap((property) => (claims[property] ?? []).flatMap((statement) => {
+    const cls = itemOf(statement.value);
+    const qualifiers = statement.qualifiers ?? {};
+    const dated = [...(qualifiers.P580 ?? []), ...(qualifiers.P582 ?? [])].some((value) => !isNoValue(value));
+    if (statement.rank === 'deprecated' || !cls || !dated) return [];
+    return [{
+      property, cls, statement: statement.id,
+      from: onlyTime(qualifiers.P580), ended: hasEnded(statement), until: onlyTime(qualifiers.P582),
+    }];
+  }));
+}
+
 /** Each best-rank class statement that dates itself, by the first of `CLASS_TIME_QUALIFIERS` it carries. */
 function classTimesOf(statements: CompactStatement[] | undefined): ClassTime[] {
   return bestStatements(statements).flatMap((statement) => {
@@ -471,6 +520,7 @@ export function standingFactsOf(
     dated: datedStatementsOf(claims),
     datedEvents: datedEventsOf(claims, eventClasses),
     coordinates: coordinatesOf(claims.P625),
+    datedUses: datedUsesOf(claims),
   };
 }
 

@@ -149,7 +149,7 @@ function holyPlaceRefusal(e: WorshipFacts, trees: WorshipTrees): AdmissionWhy | 
  * `TYPE_OVERRIDES` runs first, and holds one class: a Thai `wat` is a temple
  * whatever the class graph files it under. Everything else is the precedence.
  */
-export function typeOf(classes: string[], trees: WorshipTrees): WorshipType | null {
+export function typeOf(classes: readonly string[], trees: Pick<WorshipTrees, 'types'>): WorshipType | null {
   for (const cls of classes) {
     const override = TYPE_OVERRIDES[cls];
     if (override) return override;

@@ -64,6 +64,7 @@ import { attachMakers } from './places/makers.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
+import { worshipUses } from './worship/uses.js';
 
 export const WORSHIP_SOURCE_ID = 4;
 
@@ -484,7 +485,8 @@ export function worshipSource(
     processItem: processPlace,
     // Each place's lifetime, from its own item, with the end a building's rule reads (#1719, #2649).
     lifetimeItem: (p) => p.qid,
-    lifetimeReading: { end: buildingEnd },
+    lifetimeType: (p) => p.type,
+    lifetimeReading: { end: buildingEnd, uses: worshipUses },
     getItemName: (p) => p.label,
     getItemId: (p) => p.qid,
   };

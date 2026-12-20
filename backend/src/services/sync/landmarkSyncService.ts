@@ -98,6 +98,8 @@ export interface PlaceClassifier {
   end?: EndRule;
   /** How the kind reads its membership's own start, where it reads one: Monuments & memorials' (#3133). */
   begins?: LifetimeReading['begins'];
+  /** How the kind reads its places' named uses, where it reads them: a declared kind's (`declaredUses`, #3133). */
+  uses?: LifetimeReading['uses'];
   /**
    * A type read from more than the classes, once the tiers and the never-built refusal have
    * decided: Towers files a broadcast mast as a mast from OpenStreetMap's layer (#2275).
@@ -591,7 +593,12 @@ export function placeSource(
     processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, credits, landmark, context),
     // Each place's lifetime, from its own item, with the end the kind's rule reads (#1719, #2649).
     lifetimeItem: (lm) => lm.qid,
-    lifetimeReading: { end: classifier.end ?? structureEnd, ...(classifier.begins ? { begins: classifier.begins } : {}) },
+    lifetimeType: (lm) => lm.type,
+    lifetimeReading: {
+      end: classifier.end ?? structureEnd,
+      ...(classifier.begins ? { begins: classifier.begins } : {}),
+      ...(classifier.uses ? { uses: classifier.uses } : {}),
+    },
     getItemName: (lm) => lm.label,
     getItemId: (lm) => lm.qid,
   };

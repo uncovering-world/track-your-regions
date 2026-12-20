@@ -161,3 +161,46 @@ export type PlaceTypeOf<K extends TypedKindSlug> = (typeof TYPE_VOCABULARIES)[K]
 export function typeValues<K extends TypedKindSlug>(kind: K): readonly PlaceTypeOf<K>[] {
   return TYPE_VOCABULARIES[kind].map((entry) => entry.value) as readonly PlaceTypeOf<K>[];
 }
+
+/** The kind whose vocabulary holds a type value, told from the value alone, or null for a value no kind declares. */
+export function typeKindOf(value: string): TypedKindSlug | null {
+  const kinds = Object.keys(TYPE_VOCABULARIES) as TypedKindSlug[];
+  return kinds.find((kind) => TYPE_VOCABULARIES[kind].some((entry) => entry.value === value)) ?? null;
+}
+
+/** The word a reader sees for a type value, in sentence case ("Clock tower"), or null for a value no kind declares. */
+export function typeLabelOf(value: string): string | null {
+  const kind = typeKindOf(value);
+  return kind ? TYPE_VOCABULARIES[kind].find((entry) => entry.value === value)?.label ?? null : null;
+}
+
+/**
+ * A place of worship's span not in worship (#3133): a use of the place that
+ * names no worship, a museum or a warehouse, while no use of worship holds.
+ * Hagia Sophia from 1935 until 2020. It is the value a use holds in place of a
+ * type of a kind's vocabulary.
+ */
+export const NOT_IN_WORSHIP = 'not-in-worship';
+
+/** The kind a use's value is of: a type's, or Places of worship's for a span not in worship (#3133). */
+function kindOfUse(what: string): TypedKindSlug | null {
+  return what === NOT_IN_WORSHIP ? 'places-of-worship' : typeKindOf(what);
+}
+
+/**
+ * What a curator may add a place's use as, beside the named uses a card
+ * shows (#3133): the vocabularies of the kinds those uses are of, in each
+ * kind's order, and *Not in worship* where one of them is Places of worship.
+ * Hagia Sophia's mosque offers Cathedral … Holy site and Not in worship,
+ * never a bridge, nor Archaeology's Site where its card asks Archaeology's
+ * end of use beside the mosque. The card's menu offers these, and the server
+ * takes an added use only among them.
+ */
+export function addableUses(shown: readonly (string | null | undefined)[]): readonly PlaceTypeEntry[] {
+  const kinds = [...new Set(shown.flatMap((what) => {
+    const kind = what ? kindOfUse(what) : null;
+    return kind ? [kind] : [];
+  }))];
+  const types = kinds.flatMap((kind): readonly PlaceTypeEntry[] => TYPE_VOCABULARIES[kind]);
+  return kinds.includes('places-of-worship') ? [...types, { value: NOT_IN_WORSHIP, label: 'Not in worship' }] : types;
+}

@@ -102,7 +102,7 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
   if (!lifetimeItem) return new Map();
   const asked = items.flatMap((item) => {
     const qid = lifetimeItem(item);
-    return qid ? [{ key: config.getItemId(item), qid }] : [];
+    return qid ? [{ key: config.getItemId(item), qid, type: config.lifetimeType?.(item) ?? null }] : [];
   });
   // An item the source read and found no one item for has an empty view, so
   // the dates its source wrote before are taken off through the gate.
