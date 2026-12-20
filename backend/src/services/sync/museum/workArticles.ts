@@ -27,8 +27,8 @@
  * and not the work's.
  */
 
+import { editionHost } from '@tyr/shared/wikipedia';
 import { editionViews, readershipYear } from '../../dumps/readership/workReadership.js';
-import { editionHost } from '../../wikipediaEditionNames.js';
 import { articleUrl } from '../subset/values.js';
 import type { ProcessedContent } from '../types.js';
 import { fetchWikipediaArticles, unique, type QueryRunner } from '../wikidataQueries.js';

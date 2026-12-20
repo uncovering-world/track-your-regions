@@ -32,11 +32,12 @@
  * by that order, which is an order and no judgement about the territory.
  */
 
+import { editionHost } from '@tyr/shared/wikipedia';
 import { readsSubset } from '../subset/reader.js';
 import { REGIONAL_QUALIFIERS, subsetLanguageFacts, type LanguageFacts } from '../subset/ownLanguage.js';
 import { chunk, EDITION_SITE, fetchWikipediaArticles, standing, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid } from '../wikidataUtils.js';
-import { editionHost, wikiOfLanguage } from '../../wikipediaEditionNames.js';
+import { wikiOfLanguage } from '../../wikipediaEditionNames.js';
 import { codesOfLanguages, type LanguageNode } from './languageCodes.js';
 
 const BATCH = 50;

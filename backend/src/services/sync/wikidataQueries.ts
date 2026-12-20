@@ -9,11 +9,11 @@
  * works, of a pool of monuments) stays with the source that asks it.
  */
 
+import { wikiOfHost } from '@tyr/shared/wikipedia';
 import { readsSubset } from './subset/reader.js';
 import { subsetClassTree, subsetEnglishArticles, subsetSubclasses, subsetWikipediaArticles, subsetWikipediaEditions } from './subset/kit.js';
 import { extractQid, isQid, type SparqlBinding } from './wikidataUtils.js';
 import type { CacheDescriptor } from './wikidataCache.js';
-import { wikiOfHost } from '../wikipediaEditionNames.js';
 
 /**
  * A door to the source, optionally told what the question is about.
