@@ -11678,7 +11678,8 @@ the card asks `POST /api/experiences/:id/component-item-suggestions`
 (`componentItemSuggestionController.ts`) when it opens. The admin panel's *Find component items*
 pass asks the same question about every open candidate no reading answers yet, after it accepts
 the exact candidates (`readOpenCandidates`, #1408), up to `PASS_QUESTIONS` (1,000) a pass: about
-500,000 input tokens at the 507 a question measured on 2026-12-17, two cents at $0.042 a million.
+a million input tokens at the 1,046 a question of version 6 measured on 2026-12-20 (#3179), four
+cents at $0.042 a million.
 It asks site by site, as the card does, so the card finds the readings on hand and asks nothing.
 A site whose call fails is left for the card or the next pass, and the AI spending limit stops
 the pass at its first refusal. Its closing line says how many answers it recorded, how many
@@ -11716,7 +11717,13 @@ jev-1.14.0 (#1408) and again on jev-1.16.0, the model the client asks (#3142): a
 reading anew, 1.16 put 169 candidates over the line where 1.14 put 108, and of the 76 it added, 74
 were the component, one the complex it stands in (Herrenchiemsee for its New Palace) and one a
 district that is the historic centre (Graz's Innere Stadt), while it left the Weissenhof Estate,
-1.14's one imprecision, under it. The client names its model by version (`MODEL` in
+1.14's one imprecision, under it. Both lines were measured again when the question moved to
+version 6 (#3179): every stored reading of version 5, 388 of them, was asked on jev-1.16.0 with
+both questions in the same run, so that the model's drift and the question's change show apart.
+None of the 174 candidates the old question read as the same place at 0.9 or more was read
+otherwise; four of them fell under the line, to 0.82–0.87. The new question put 211 over it, and
+the 39 of them that no earlier check had read were each the component, 28 of them components of
+the beech forests read as the reserve or the forest of their name. So `MEASURED_QUESTION` is 6. The client names its model by version (`MODEL` in
 `jevClient.ts`) rather than by the alias `jev-latest`, which moves when TypeSafe promotes a
 release; the pin moves after the new version's answers are compared in the same way. A deployment without Jev records nothing
 on its stored readings. Both rules ask the site again
@@ -11753,7 +11760,11 @@ it reads no item content. The distance is what keeps the buildings that stand on
 component: Jev reads Regensburg Cathedral, inside the legionary camp, as another place, and it
 stood 82 m off; of the fifteen readings of another place at 0.9 or more read by hand on #3139, none
 was the component, the four standing on or in it were all within 82 m, and nine of the ten
-readings of another place stood 157 m or more away. A curator takes a refusal back from its
+readings of another place stood 157 m or more away. Question version 6 (#3179) reads those four as
+a part of the component or a wider place holding it, and the nine readings of another place it puts
+over the line standing apart are all among those read by hand: eight of the ten another place, and
+Pöchlarn's Burgerturm. It also gives Rusovce's mansion, 520 m from Gerulata's vicus, 0.85 rather
+than 0.99, so the rule refuses one candidate fewer. A curator takes a refusal back from its
 History row, as a confirmed item is (`takeableItems`, *Take back: Pöchlarn – Kastell
 Hufeisenturm Ost is not Burgerturm, Pöchlarn*): `POST
 /api/experiences/:id/component-items/:recordId/refusal/take-back`
@@ -11789,7 +11800,12 @@ suggestion the card treats as optional), each
 question carrying the site's name and countries, the component's name, reference and
 coordinate, the candidate's item, label and coordinate, the distance, the similarity, what
 Wikidata states of the item (its description, other names, classes, what it is part of, its
-designations, where it is and its World Heritage references, as the finder kept them), the other
+designations, where it is and its World Heritage references, as the finder kept them, a
+reference of the site under another of its inscriptions said to be one, and, where its part's number
+is the component's, said to be the component's number: an extension renumbers a site's parts, so
+read bare, Rouffignac Cave's `85-012` beside Cro de Granville's `85bis-012`, or the Lumi i Gashit
+reserve's `1133ter-016` beside the component's `1133quinquies-012`, looked like another component's
+(`referenceWords`, #3179)), the other
 items Wikidata gives the component's reference to, named as the card's warning names them: where
 the candidate carries the reference too, that the number alone does not make it the component
 (Mérida's 664-005 was offered a register entry while the amphitheatre's own item carries the same
@@ -11797,7 +11813,7 @@ number), and where it does not, that the number sits on those items and not on t
 the candidate carries it is what the finder recorded beside its evidence (`carriesReference`), read
 from every reference statement it found the carriers from and not from the capped best-ranked list
 Jev is shown; the carriers are those the card warns of, held to the reference they were read for
-(`referenceCarriersSql`, question version 5, `carrierWords`), and the
+(`referenceCarriersSql`, `carrierWords`), and the
 rule — for a part the site's own item names, that such an item's coordinate often stands a
 kilometre or two from the point, so the distance alone decides little: told nothing of it, the
 first reading on the Dacian frontier (2026-10-09) leaned *same* at 16–54 % on the forts of Olteni,
@@ -11810,6 +11826,26 @@ city it stands in (Köln's Praetorium was given the Roman city's item), the site
 and *unsure*, the facts given do not decide it. A part and a wider place each ask a curator
 something else than another place does, and a question too thin or contradictory to answer is
 never forced into a yes or a no. Before version 4 the first four were one option, *other*.
+Version 6 (#3179) says what a later building on the component's ground is, and what makes a name
+the component's own. Version 5 read Regensburg Cathedral inside the legionary fortress, the church
+built on St. Johann im Mauerthale's watchtower, the Niedermünster over the fortress's remains and the
+ducal palace inside the Dijon centre that the climat is as another place, at 0.6 to 1.0. It read the
+component's own other name as another place too, at low confidence: Cro de Granville for Rouffignac
+Cave, Fort of Garça for Nossa Senhora da Graça Fort, three beech-forest components for the reserves
+of their names. So *part_of* now takes a later building standing inside the component's ground,
+*contains* one standing on or over its remains, and *other* is a place beside the component, not on
+or in its ground (`CRITERIA`). The question gives the reach of what a component is (`GROUND`): a
+legionary fortress or a town's historic centre some 250 m from its point, a fort some 100 m, a small
+fort or a watchtower some 20 m. A church, abbey or palace within that reach stands on or in it, and
+the reach says nothing of an item that is the component itself, which often stands farther. *same*
+takes any of the component's names, the list's, another it goes by or one in another language or
+spelling. The naming note (`NAMING`) says the list adds another name in brackets or the place along a
+longer work after a bar, and that a reserve or forest component is the protected area of its name.
+Asked with both questions on 2026-12-20, the four buildings left *other* (two to *part_of*, two to
+*contains*, at 0.42 to 0.68), Bacharnsdorf 10 beside the watchtower built into no. 7 stayed *other* at
+0.99, and Fort of Garça and the three beech-forest components moved to *same*, at 0.68 to 0.95.
+Kerstendal stayed *other*, at 0.35, and Cro de Granville *same*, at 0.85. Each question then costs
+about 1,046 input tokens where version 5 cost 730.
 Every answer is recorded in `experience_component_item_suggestions` (migration 084, written
 only by `componentItemSuggestions.ts`), one row per question with its share of the call's input
 tokens, so the rows added up are what the calls cost; an answer the client refused is recorded
