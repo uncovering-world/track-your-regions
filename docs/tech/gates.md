@@ -676,7 +676,8 @@ Three things about that line are load-bearing.
   the same required check (ADR-0062 decision 2).
 
 **Every job that pulls or builds through Docker Hub logs in first** (`Lint & Type Check`, `Security
-Scan`, `Trivy Image Scan`, `E2E Smoke`, each part of `API Contract`, `Performance (Lighthouse)`;
+Scan`, `Trivy Image Scan`, `E2E Smoke`, `SQL Database Checks`, each part of `API Contract`,
+`Performance (Lighthouse)`;
 `docker/login-action`, pinned by commit). Anonymous pulls count against a budget every GitHub-hosted runner behind one address
 shares, and on 2026-10-09 a busy hour drew `toomanyrequests` on `redocly/cli`, `lycheeverse/lychee`,
 `semgrep/semgrep` and the test stack's `node:22-alpine` in one afternoon, failing four jobs on a
@@ -688,9 +689,23 @@ such a run pulls anonymously, as every run did before; a token without a user wo
 login rather than fall back, which is why both are required. Only whether both are set reaches
 the job's environment, never the token. A pull the registry refuses all the same is named as
 the environment's failure only where the gate runs through the runner (§ The tiers, the
-registry's case): `npm run check`, which is what `Lint & Type Check` runs. The other four jobs
+registry's case): `npm run check`, which is what `Lint & Type Check` runs. The other jobs
 call their gate's script or the compose stack directly, so a refusal there still reads as the
 job's own failure until its log is opened.
+
+**And it pulls through Google's Docker Hub mirror first** (#3123). Logged in, every job draws on
+the one account's budget, a full run spends a large share of it, and on 2026-12-20 a night of
+several sessions spent all of it within the hour, dropping pull requests from the merge queue
+on 429. So each of those jobs runs `scripts/ci-docker-mirror.sh`
+beside the login, whether or not the login ran: it sets `mirror.gcr.io` as the daemon's registry
+mirror and restarts the daemon. The daemon then asks the mirror first for every Docker Hub
+image, and Docker Hub only for what the mirror does not answer. The compose builds' `FROM`
+lines take the mirror too, since the workflow sets up no buildx builder and they build through
+the daemon. The mirror held every pinned digest when it was adopted. Image references are
+unchanged and their digests stay pinned: a digest names the content, whichever registry serves
+it. An unpinned tag (`node:22-alpine` in a `FROM` line) is answered from the mirror's copy of the
+tag, which can trail Docker Hub's for a while. The script stops the job when the daemon did not
+take the mirror, rather than let it spend the budget quietly.
 
 Inside the `check` job the setup steps have keys of their own: the root `npm ci`
 is unconditional, because `lint:md` needs markdownlint from there and is the one

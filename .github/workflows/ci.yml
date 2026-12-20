@@ -190,6 +190,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Docker Hub's images come through Google's mirror first, so a pull draws
+      # on no Docker Hub budget; Docker Hub answers only what the mirror lacks
+      # (scripts/ci-docker-mirror.sh, #3123). It runs whether or not the login
+      # above did: a fork's or Dependabot's run needs it most.
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -389,6 +396,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
+
       # Runs the same npm scripts as the local pre-push tier, rather than
       # restating the rulesets here, so "green locally" and "green in CI" cannot
       # drift apart. Both pin the semgrep image by digest, as scan-image.sh does
@@ -443,6 +454,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
+
       - name: Build cv-python image
         run: docker build -t track-your-regions/cv-python:scan ./cv-python
 
@@ -496,6 +511,10 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -587,6 +606,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -666,6 +689,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -710,6 +737,10 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Through Google's mirror first, for the reason the `check` job gives (#3123).
+      - name: Pull Docker Hub images through mirror.gcr.io
+        run: scripts/ci-docker-mirror.sh
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
