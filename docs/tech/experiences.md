@@ -4436,7 +4436,8 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   `museum` (Q33506) or of a house museum class (`MUSEUM_CLASS_ROOTS` in `venueTest.ts`),
   coordinates of its own (`P625`), not dissolved (`P576`), and not on a
   kill-list of curatorial departments, art/private collections, museum networks, never-built
-  structures and Wikimedia list articles (`KILL_CLASSES` in `venueTest.ts`). The house museum
+  structures, virtual museums (a website such as museum-digital, #3219) and Wikimedia list
+  articles (`KILL_CLASSES` in `venueTest.ts`). The house museum
   roots are read beside `museum` because Wikidata makes the historic house museum an instance of
   `museum` rather than a subclass: the tree under `museum` alone would lose Windsor Castle, Hampton
   Court Palace, Buckingham Palace and Holkham Hall. `fetchMuseumClasses` and the parts question
