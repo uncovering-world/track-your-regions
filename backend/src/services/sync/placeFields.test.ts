@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLACE_FIELDS, placeFieldMark } from '@tyr/shared/placeFields';
 import { computeChangeSet, SYNC_OWNED_METADATA_KEYS, type ExperienceSnapshot } from './changeSet.js';
 import { FAMILY_FIELDS } from './fieldFamilies.js';
-import { REPORTED_SAYS } from '@tyr/shared/lifetime';
+import { PLACE_RUINED, REPORTED_SAYS } from '@tyr/shared/lifetime';
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { SUBJECT_LINE_FIELDS } from '@tyr/shared/commemorates';
 import { MAKERS_FIELD } from '@tyr/shared/makers';
@@ -55,7 +55,7 @@ describe('the reader mark of every field a run writes', () => {
       'tags',
       ...METADATA_KEYS.map(key => `metadata.${key}`),
       // A place's periods, which the run files beside the change record (`lifetimeWrites.ts`, #2578).
-      ...REPORTED_SAYS,
+      ...REPORTED_SAYS, PLACE_RUINED,
       // What the List says of a World Heritage Site, which the run files beside it (`heritageWrites.ts`, #2648).
       ...Object.values(HERITAGE_FIELDS),
       // A monument's subject lines, which the run files beside it (`subjectWrites.ts`, #2650).

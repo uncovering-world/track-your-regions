@@ -110,6 +110,11 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // ("Founded in 1830"), gated by `lifetimeWrites.ts` as a use is: it takes
   // no place on or off a list.
   founded: place('shown'),
+  // A place's ruins (#3135, ADR-0267), which a card's dates line says ("In
+  // ruins since 1943"): a fill the run reads from a ruin class, a ruinous
+  // state or a ruins tag, gated by `lifetimeWrites.ts`. It takes no place on
+  // or off a list.
+  ruined: place('shown'),
 
   // What the list says of a World Heritage Site, the kind's (#2648). A card
   // says the year it was inscribed while it is listed ("Inscribed: 1996") and
@@ -150,6 +155,9 @@ export const CLAIM_FIELDS = {
     // The institution's founding, as its periods hold it (#3174): a curator's
     // date, or a curator's word that it has none, which no run fills again.
     'founded',
+    // The place's ruins, as its periods hold them (#3135): a curator's list,
+    // or a curator's word that it has none, which no run fills again.
+    'ruined',
   ],
   // A membership's: its admission, its type within the kind, a part's
   // confirmed Wikidata items (ADR-0200), and what the List says of a World
