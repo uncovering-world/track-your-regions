@@ -11,12 +11,14 @@
 import { useState, type ReactNode } from 'react';
 import { Box, Link, Typography } from '@mui/material';
 import { distanceLabel } from '../../utils/moveDescription';
+import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { ReadFold, type ReadRow } from './ReadFold';
+import { worldHeritagePartsHref } from './SourceId';
 import type { GroupPlace, MergeGroup } from './mergeGroup';
 
 /** Up to this many places the table is drawn open; a larger group folds it, its count in the title. */
@@ -24,14 +26,34 @@ export const READ_WHOLE = 6;
 
 /**
  * What a place is, in words: the kinds it is in, then, for a part, its line
- * on its site's list ("World Heritage list line 1262-007") or the whole it is
- * a part of.
+ * on its site's list with the site ("World Heritage list line 1262-007 of
+ * Armenian Monastic Ensembles of Iran") or the whole it is a part of.
  */
 export function whatItIs(place: GroupPlace): string {
   const whole = place.partOf;
-  const part = whole && (whole.ref ? `World Heritage list line ${whole.ref}` : `Part of ${whole.name}`);
+  const part = whole && (whole.ref ? `World Heritage list line ${whole.ref} of ${whole.name}` : `Part of ${whole.name}`);
   const said = [place.kinds.join(', '), part].filter(Boolean).join(', ');
   return said || 'In no kind';
+}
+
+/**
+ * What a place is, as its row shows it (#3263): `whatItIs`, with a list
+ * line linked to its site's table of parts on the World Heritage list
+ * (`worldHeritagePartsHref`), so a component carries a source to check as the
+ * Wikidata item does on another row: Pinnacle Point Site Complex is line
+ * 1723-002 of the Pleistocene Occupation Sites of South Africa.
+ */
+function WhatItIsCell({ place }: { place: GroupPlace }) {
+  const whole = place.partOf;
+  const href = whole?.ref ? safeHref(worldHeritagePartsHref(whole.ref)) : null;
+  if (!whole?.ref || !href) return <>{whatItIs(place)}</>;
+  const kinds = place.kinds.join(', ');
+  return (
+    <>
+      {kinds && `${kinds}, `}World Heritage list line{' '}
+      <Link href={href} target="_blank" rel="noopener noreferrer">{whole.ref} ↗</Link> of {whole.name}
+    </>
+  );
 }
 
 /** The place's Wikidata item, linked, with whether it is the place's own or only carried. */
@@ -57,7 +79,7 @@ function rowOf(place: GroupPlace): ReadRow {
         <Typography component="span" sx={{ fontSize: 14, fontWeight: 500 }}>{place.name}</Typography>{' '}
         <CuratePlaceButton placeId={place.id} name={place.name} />
       </Box>,
-      whatItIs(place),
+      <WhatItIsCell key="what" place={place} />,
       <ItemCell key="item" place={place} />,
       place.nearestM === null ? '—' : distanceLabel(place.nearestM),
     ],

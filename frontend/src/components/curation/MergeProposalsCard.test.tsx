@@ -116,7 +116,7 @@ describe('near places asked about as a group (#2829)', () => {
     expect(screen.getByText('Places of worship · World Heritage Sites (Armenian Monastic Ensembles of Iran) · West Azarbaijan, Iran'))
       .toBeTruthy();
     expect(screen.getByText('Dzordzor Chapel')).toBeTruthy();
-    expect(screen.getByText('World Heritage list line 1262-007')).toBeTruthy();
+    expect(screen.getByRole('link', { name: '1262-007 ↗' })).toBeTruthy();
     expect(screen.getByText('Found by names alike within 300 m.')).toBeTruthy();
     expect(screen.queryByText(/this card|this place|this one/i)).toBeNull();
     expect(screen.getByRole('heading', { level: 3, name: 'Which of these are one place?' })).toBeTruthy();
@@ -160,6 +160,30 @@ describe('near places asked about as a group (#2829)', () => {
     expect(chapel.textContent).toContain('Q2561858, its own');
     const main = rows.find(row => row.textContent?.includes('The main chapel'))!;
     expect(main.textContent).toContain('Q2561858, carried');
+  });
+
+  it("names a component's site and links its list line to the site's table of parts (#3263)", () => {
+    // Proposal 1507 on dev: Pinnacle Point Site Complex, line 1723-002 of a serial site, 47 m from Pinnacle Point in Archaeology.
+    const SITE = { id: 599, name: 'The Emergence of Modern Human Behaviour: The Pleistocene Occupation Sites of South Africa', kinds: ['World Heritage Sites'] };
+    const regions = ['Western Cape', 'South Africa', 'Africa'];
+    const pinnacle: Group = {
+      places: [
+        place(602, 'Pinnacle Point Site Complex', { partOf: { ...SITE, ref: '1723-002' }, wikidataItem: null, regionNames: regions }),
+        place(17774, 'Pinnacle Point', { kinds: ['Archaeology'], wikidataItem: 'Q1814354', itemClaimed: true, regionNames: regions }),
+      ],
+      pairs: [pair(1507, 602, 17774, { distanceM: 47 })],
+      spreadM: 47,
+      commonRegion: 'Western Cape',
+    };
+    renderCard(item(pinnacle, { id: 602, name: 'Pinnacle Point Site Complex' }));
+    const component = screen.getAllByRole('row').find(row => row.textContent?.includes('Pinnacle Point Site Complex'))!;
+    expect(component.textContent).toContain(`World Heritage list line 1723-002 ↗ of ${SITE.name}`);
+    const line = within(component).getByRole('link', { name: '1723-002 ↗' });
+    expect(line.getAttribute('href')).toBe('https://whc.unesco.org/en/list/1723/maps/');
+    // The place of a kind keeps its kind and links its item.
+    const archaeology = screen.getAllByRole('row').find(row => row.textContent?.startsWith('Pinnacle Point Curate'))!;
+    expect(archaeology.textContent).toContain('Archaeology');
+    expect(within(archaeology).getByRole('link', { name: 'Q1814354' })).toBeTruthy();
   });
 
   it('shows the places on one map, each by its name', () => {
