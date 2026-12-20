@@ -1,9 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, ruinsOf, setRecordAsked, writePlacePeriods, writeRecordPeriods, writeRuins, type SourcedDate, type SourcedPeriod,
+  heldPeriodsOf, conditionsOf, setRecordAsked, writePlacePeriods, writeRecordPeriods, writeConditions, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { answerHeldPeriodUnderLock } from './heldPeriods.js';
 import { placeTimeOf, placeTimeSql } from './placeTime.js';
@@ -82,7 +83,7 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
   it('keeps the place standing and writes the ruin over the gap, as the curator\'s', async () => {
     expect(await ruinStood(await asked())).toEqual({ result: { experienceId: PLACE, gone: false, ruinWritten: true } });
     expect(await standing()).toMatchObject([{ from: { year: 161 }, ended: false }]);
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([
       { sourceId: CURATOR_SOURCE_ID, period: { from: { year: 267 }, ended: true, until: { year: 1953 } } },
     ]);
   });
@@ -90,7 +91,7 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
   it('writes the ruin over the gap the card asked, the first, and over no later one', async () => {
     const twoGaps = [period(on(161), on(267), 'destroyed'), period(on(600), on(700), 'destroyed'), period(on(1953), null)];
     expect(await ruinStood(await asked(twoGaps))).toMatchObject({ result: { ruinWritten: true } });
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 267 }, ended: true, until: { year: 600 } } }]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ period: { from: { year: 267 }, ended: true, until: { year: 600 } } }]);
   });
 
   it('gives its card the ruin, which the dates line says', async () => {
@@ -109,7 +110,7 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
     const question = await asked();
     const answered = await ruinStood(question);
     expect(answered).toEqual({ result: { experienceId: PLACE, gone: false, ruinWritten: false } });
-    expect(await ruinsOf(pool, PLACE)).toEqual([]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toEqual([]);
     expect(await standing()).toMatchObject([{ from: { year: 1953 }, ended: false }]);
     // The no is saved: the question is no longer asked.
     expect((await ruinStood(question)).refusal).toMatchObject({ status: 409 });
@@ -118,9 +119,9 @@ describe('a gap a source states, answered "Yes, its ruin stood"', () => {
   it('saves the no beside a ruin the place holds already over the gap, writing no second one', async () => {
     await inTransaction(async (client) => {
       const locked = await lockExperience(client, PLACE);
-      await writeRuins(client, locked!.lock, [period(on(300), on(1000))], { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
+      await writeConditions(client, locked!.lock, PLACE_RUINED, [period(on(300), on(1000))], { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
     });
     expect(await ruinStood(await asked())).toMatchObject({ result: { ruinWritten: false } });
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 300 }, until: { year: 1000 } } }]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ period: { from: { year: 300 }, until: { year: 1000 } } }]);
   });
 });

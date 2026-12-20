@@ -2779,7 +2779,7 @@ export const CHECK_VALUES = {
     reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "other-kind"],
   },
   experiences: {
-    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],
@@ -2807,7 +2807,7 @@ export const CHECK_VALUES = {
   place_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined", "secular"],
     until_span: ["decade", "century", "millennium"],
   },
   points_of_view: {
@@ -2827,12 +2827,12 @@ export const CHECK_VALUES = {
     until_span: ["decade", "century", "millennium"],
   },
   record_period_questions: {
-    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined", "secular"],
   },
   record_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],
     from_span: ["decade", "century", "millennium"],
-    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined"],
+    says: ["stood", "used", "closed", "held", "sited", "founded", "ruined", "secular"],
     until_span: ["decade", "century", "millennium"],
   },
   record_rule_reads: {

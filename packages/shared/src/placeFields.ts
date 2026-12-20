@@ -158,6 +158,9 @@ export const CLAIM_FIELDS = {
     // The place's ruins, as its periods hold them (#3135): a curator's list,
     // or a curator's word that it has none, which no run fills again.
     'ruined',
+    // Its spans not in worship, as its periods hold them (#3254), kept as
+    // the ruins are.
+    'secular',
   ],
   // A membership's: its admission, its type within the kind, a part's
   // confirmed Wikidata items (ADR-0200), and what the List says of a World

@@ -27,7 +27,7 @@
  * A gap's no says what stood in it: *Yes, its ruin stood* keeps the place
  * standing and writes a ruin over the long gap the card asked, the first the
  * source states (`ruinStood`, #3135, ADR-0267): the Odeon of Herodes Atticus in ruins from
- * 267 until 1953, a gap the place held closed with it (`writeRuins`). Where
+ * 267 until 1953, a gap the place held closed with it (`writeConditions`). Where
  * the place's own dates do not take the ruin, the no is saved without it, and
  * the answer says so (`ruinWritten`). A place's end has a third answer, *It
  * stands, in ruins since* that end (`inRuinsSince`, ADR-0267 decision 4),
@@ -37,7 +37,7 @@
  *
  * A source's ruins are asked too, where its run reads the place in ruins and a
  * curator's list holds none, or where it no longer reads a ruin it wrote. Yes
- * writes them as the place's (`writeRuins`), no keeps the list.
+ * writes them as the place's (`writeConditions`), no keeps the list.
  *
  * A place's uses are asked one by one (#3133, ADR-0217 decision 2): Hagia
  * Sophia a mosque from 1453 until 1931, a museum from 1935 until 2020, a
@@ -61,8 +61,8 @@ import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { hasPinSql, lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
-  heldPeriodsOf, recordListOf, refuseRecordedPositions, refuseRecordPeriods, ruinsOf, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions,
-  writePlacePeriods, writeRuins, type RecordList, type SourcedPeriod,
+  heldPeriodsOf, recordListOf, refuseRecordedPositions, refuseRecordPeriods, conditionsOf, setRecordAsked, PLACE_END_FIRST, strandedWords, writePastPositions,
+  writePlacePeriods, writeConditions, type RecordList, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -71,8 +71,8 @@ import {
   PAST_POSITION_CONFIRM_REASON_CODES, PAST_POSITION_REFUSE_REASON_CODES, PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
 import {
-  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, sameUse,
-  startOrder, keyOfUse, type PeriodSays,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, isCondition, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, sameUse,
+  startOrder, keyOfUse, type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { addableUses } from '@tyr/shared/placeTypes';
 import { objectContextSelectSql } from './reviewQueueContext.js';
@@ -208,15 +208,16 @@ export async function answerHeldPeriod(
 /**
  * A yes to a list with a writer of its own: past positions, settling another
  * source's view asked beside them since the list is now the curator's; or a
- * source's ruins, the place's, decided by the curator, wherever its standing
- * takes them (#3135).
+ * source's view of a condition, its ruins (#3135) or its spans not in worship
+ * (#3254), the place's, decided by the curator, wherever its standing takes
+ * them.
  */
 async function writeYesOfItsOwn(
-  client: PoolClient, lock: LockedExperience, says: typeof PLACE_SITED | typeof PLACE_RUINED,
+  client: PoolClient, lock: LockedExperience, says: typeof PLACE_SITED | PlaceCondition,
   periods: readonly SourcedPeriod[], by: { sourceId: number; decidedBy: number },
 ): Promise<string | null> {
-  if (says === PLACE_RUINED) {
-    return 'fault' in await writeRuins(client, lock, periods, by) ? "Those dates do not fit the place's other dates" : null;
+  if (isCondition(says)) {
+    return 'fault' in await writeConditions(client, lock, says, periods, by) ? "Those dates do not fit the place's other dates" : null;
   }
   if (await writePastPositions(client, lock, periods, by)) return PAST_POSITION_REFUSED;
   await refuseRecordedPositions(client, lock, by.decidedBy);
@@ -258,7 +259,7 @@ async function writeYes(
     return ROLE_BEFORE_THE_PLACE;
   }
   const by = { sourceId: written.changed ? CURATOR_SOURCE_ID : record.source_id, decidedBy: record.userId };
-  if (list.says === PLACE_SITED || list.says === PLACE_RUINED) return writeYesOfItsOwn(client, lock, list.says, written.periods, by);
+  if (list.says === PLACE_SITED || isCondition(list.says)) return writeYesOfItsOwn(client, lock, list.says, written.periods, by);
   const today = latestDayOnEarth(new Date());
   if (periodsFault(list.says, written.periods, today)) {
     return "That day does not fit the place's other dates. Choose another day";
@@ -309,8 +310,8 @@ async function writeAnsweredRuin(
 ): Promise<{ refusal: string } | { written: boolean }> {
   const ruin = answeredRuin(await recordListOf(client, list), answer);
   if (!ruin) return { refusal: answer.inRuinsSince ? 'The source ends no standing for a ruin to start at' : 'The source states no long gap for a ruin to fill' };
-  const held = (await ruinsOf(client, lock.id)).map((one) => one.period);
-  return { written: !('fault' in await writeRuins(client, lock, [...held, ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })) };
+  const held = (await conditionsOf(client, lock.id, PLACE_RUINED)).map((one) => one.period);
+  return { written: !('fault' in await writeConditions(client, lock, PLACE_RUINED, [...held, ruin], { sourceId: CURATOR_SOURCE_ID, decidedBy: userId })) };
 }
 
 /** What a curator reads where the uses they confirmed and added do not make a list of uses. */

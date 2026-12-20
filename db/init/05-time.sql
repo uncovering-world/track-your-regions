@@ -108,7 +108,8 @@ CREATE TABLE IF NOT EXISTS place_periods (
     kind_id integer CONSTRAINT place_periods_kind_id_fkey REFERENCES experience_kinds(id),
     -- stood (the place itself stood), used (what it housed or was used for), closed (it could not be
     -- visited), held (an event took place there), sited (it stood at a point it has since left, a
-    -- past position), ruined (it stood in ruins, a condition and never an end). Only a stood period
+    -- past position), ruined (it stood in ruins) and secular (a place of worship not in worship), each a
+    -- condition and never an end. Only a stood period
     -- that ends takes the place, or its membership in the period's kind, off today's lists. Its
     -- CHECK is place_periods_says_check, below.
     says varchar(8) NOT NULL,
@@ -193,7 +194,7 @@ CREATE INDEX IF NOT EXISTS idx_place_periods_proposal ON place_periods (proposal
 -- (positionsFault in @tyr/shared/lifetime). A run proposes one and only a curator's word writes it.
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_says_check;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined', 'secular'));
 ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS location geometry(Point,4326);
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_sited_holds_a_point;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_sited_holds_a_point CHECK ((says = 'sited') = (location IS NOT NULL));
@@ -221,7 +222,13 @@ ALTER TABLE place_periods ADD CONSTRAINT place_periods_founded_is_a_date
 -- (place_periods_kind_of_standing), no ending (place_periods_ending_of_standing), no words
 -- (place_periods_what_of_use) and no point (place_periods_sited_holds_a_point): the checks above
 -- hold all of that. That ruins do not overlap, never lie ahead, and lie within the time the place
--- stood is the rule both sides apply (ruinsFault in @tyr/shared/lifetime), asked by the writer.
+-- stood is the rule both sides apply (conditionsFault in @tyr/shared/lifetime), asked by the writer.
+
+-- Not in worship (#3254, ADR-0274): a period saying a place of worship was not in worship, a
+-- condition of the place as a ruin is, which keeps its roles and its type. Hagia Sophia is a mosque
+-- that was not in worship from 1935 until 2020; the Tykocin synagogue has not been since 1941. The
+-- checks above hold it as they hold a ruin, and so does the rule both sides apply
+-- (conditionsFault), except that it closes no gap in the time the place stood.
 
 -- A named use (#3133, ADR-0217 decision 2): the Wikidata class a used period was read from, beside
 -- the type of the kind it says. Hagia Sophia was a mosque (Q32815) from 1453 until 1931, not in
@@ -234,7 +241,7 @@ ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_use_class_of_u
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_use_class_of_use
     CHECK (use_class IS NULL OR (says = 'used' AND what IS NOT NULL AND source_id_fits_scheme('wikidata', use_class)));
 
-COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, or stood in ruins. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
+COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, stood in ruins, or was not in worship (#3254, ADR-0274). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
 -- source last reported, in the shape of place_periods, written whole by the run beside the record's
@@ -278,7 +285,7 @@ CREATE TABLE IF NOT EXISTS record_periods (
 -- item's coordinate dated with an end time (P625 with P582).
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_says_check;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined', 'secular'));
 -- A source's view of the institution's founding (#3105), as place_periods holds it.
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_founded_is_a_date;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_founded_is_a_date
@@ -326,7 +333,7 @@ CREATE TABLE IF NOT EXISTS record_period_questions (
 
 ALTER TABLE record_period_questions DROP CONSTRAINT IF EXISTS record_period_questions_says_check;
 ALTER TABLE record_period_questions ADD CONSTRAINT record_period_questions_says_check
-    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined'));
+    CHECK (says IN ('stood', 'used', 'closed', 'held', 'sited', 'founded', 'ruined', 'secular'));
 
 COMMENT ON TABLE record_period_questions IS 'The question a run raised about one list of a record''s view of a place''s periods, and a curator''s no to it (#2865, ADR-0217 decision 3). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 

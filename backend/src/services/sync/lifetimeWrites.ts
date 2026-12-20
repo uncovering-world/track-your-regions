@@ -81,15 +81,15 @@
 
 import type { PoolClient } from 'pg';
 import {
-  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, ruinsFault,
+  comparePlaceDates, latestDayOnEarth, longGapsOf, periodsFault, PLACE_CONDITIONS, PLACE_FOUNDED, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, REPORTED_SAYS, conditionsFault,
   samePlaceDate, standsBy, type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import { claimedSql } from '../../db/claims.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, membershipStandingsOf, recordListOf, setRecordAsked, standingFromFounding, strandedPeriod, writePlacePeriods, writeRecordPeriods, writeRuins,
-  type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod,
+  heldPeriodsOf, membershipStandingsOf, recordListOf, setRecordAsked, standingFromFounding, strandedPeriod, writeConditions, writePlacePeriods,
+  writeRecordPeriods, type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod, type StrandedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
 import {
@@ -380,7 +380,7 @@ const inRuins = (ruins: readonly SourcedPeriod[]): boolean => ruins.some((ruin) 
  * fills it in, so two kinds that read one item alike never ask each other. The
  * run's own list it no longer reads is asked under a gated source on a place
  * readers see, as any other list is, and a list the place's standing cannot
- * hold (`ruinsFault`) is never written.
+ * hold (`conditionsFault`) is never written.
  */
 function ruinsAction(
   next: readonly SourcedPeriod[], stored: Partial<Record<PeriodSays, HeldPeriods>>, standingWritten: readonly SourcedPeriod[] | undefined,
@@ -389,7 +389,7 @@ function ruinsAction(
   const held = stored[PLACE_RUINED];
   const periods = held?.periods ?? [];
   if (decidedByCurator(held)) return gate.held && inRuins(next) && !inRuins(periods) ? 'hold' : 'keep';
-  if (sameList(periods, next) || ruinsFault(next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
+  if (sameList(periods, next) || conditionsFault(PLACE_RUINED, next, standingWritten ?? stored[PLACE_STOOD]?.periods ?? [], today)) return 'keep';
   if (fills(false, periods, next, today)) return 'fill';
   if (held && held.sourceId !== gate.sourceId) return 'keep';
   return gate.gated && gate.held ? 'hold' : 'write';
@@ -631,8 +631,8 @@ function standsAs(one: MembershipStanding, placeStood: readonly SourcedPeriod[],
  */
 const CURATORS_NONE: HeldPeriods = { periods: [], sourceId: CURATOR_SOURCE_ID, decidedBy: null };
 
-/** The lists a curator may take off whole, which the place's claim on them keeps empty. */
-const CLAIMED_EMPTY = [PLACE_FOUNDED, PLACE_RUINED] as const;
+/** The lists a curator may take off whole, which the place's claim on them keeps empty: a founding and every condition. */
+const CLAIMED_EMPTY = [PLACE_FOUNDED, ...PLACE_CONDITIONS] as const;
 
 /** Which of `CLAIMED_EMPTY` a curator claimed on the place: a list of their own, or none. */
 async function claimedLists(client: Pick<PoolClient, 'query'>, placeId: number): Promise<PeriodSays[]> {
@@ -687,7 +687,7 @@ export async function settleRoles(
 }
 
 /** Why a curator's standing in a kind wrote nothing: the place's standing it makes breaks the rule, or strands an earlier site. */
-export type KindStandingFault = { day: true } | { stranded: SourcedPeriod } | { placeEnded: true };
+export type KindStandingFault = { day: true } | { stranded: StrandedPeriod } | { placeEnded: true };
 
 /**
  * A curator's word on a kind's standing (#3093): a yes to a run's reading of
@@ -808,7 +808,7 @@ export async function writeLifetime(
     if (periods) await writePlacePeriods(client, lock, says, periods, by);
   }
   const ruins = decision.write[PLACE_RUINED];
-  if (ruins) await writeRuins(client, lock, ruins, by);
+  if (ruins) await writeConditions(client, lock, PLACE_RUINED, ruins, by);
   const before = stored[PLACE_STOOD];
   await settleRoles(
     client, lock, { periods: before?.periods ?? [], by: before ?? by },

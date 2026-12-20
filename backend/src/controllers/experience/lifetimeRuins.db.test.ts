@@ -1,10 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { claimedSql } from '../../db/claims.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  refuseRecordPeriods, ruinsOf, writeRuins, type SourcedDate, type SourcedPeriod,
+  refuseRecordPeriods, conditionsOf, writeConditions, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { answerHeldPeriodUnderLock } from './heldPeriods.js';
 import { writeLifetime, type LifetimeView } from '../../services/sync/lifetimeWrites.js';
@@ -54,7 +55,7 @@ const NO_REMAINS: LifetimeView = { place: { stood: [open(year(1195))], ruined: [
 
 /** The place's ruins: from which year, open or not, and whose word. */
 async function ruins(id: number) {
-  return (await ruinsOf(pool, id)).map(({ period, sourceId }) => ({ from: period.from?.year ?? null, ended: period.ended, sourceId }));
+  return (await conditionsOf(pool, id, PLACE_RUINED)).map(({ period, sourceId }) => ({ from: period.from?.year ?? null, ended: period.ended, sourceId }));
 }
 
 /** When the run's view of the place's ruins waits for a curator on the review page: the day it was asked, or null. */
@@ -75,7 +76,7 @@ const asCurator = (id: number, write: (client: Client, lock: Lock) => Promise<un
 });
 /** A curator's own list of the place's ruins, the empty one taking them off. */
 const curatorRuins = (id: number, list: SourcedPeriod[]) =>
-  asCurator(id, (client, lock) => writeRuins(client, lock, list, { sourceId: CURATOR_SOURCE_ID, decidedBy: userId }));
+  asCurator(id, (client, lock) => writeConditions(client, lock, PLACE_RUINED, list, { sourceId: CURATOR_SOURCE_ID, decidedBy: userId }));
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [PLACES]);
@@ -144,7 +145,7 @@ describe('the ruins a run reads (#3135, ADR-0267 decision 4)', () => {
     const overTheGap = [ended(year(1943), year(2000))];
     const written = await inTransaction(async (client) => {
       const locked = await lockExperience(client, ST_NICHOLAS);
-      return writeRuins(client, locked!.lock, overTheGap, { sourceId: runSource, decidedBy: null });
+      return writeConditions(client, locked!.lock, PLACE_RUINED, overTheGap, { sourceId: runSource, decidedBy: null });
     });
     expect(written).toHaveProperty('fault');
     expect(await ruins(ST_NICHOLAS)).toEqual([]);

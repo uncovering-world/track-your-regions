@@ -4,11 +4,12 @@
  * [It stood in ruins…]. A ruin is a condition of the place, never an end: the
  * place stands, in every kind it is offered in. The list a curator changes here
  * becomes their own, and a dated ruin that spans a gap in the place's standing
- * closes it (`writeRuins`): the Church of Our Lady in Dresden, held as gone
+ * closes it (`writeConditions`): the Church of Our Lady in Dresden, held as gone
  * from 1945 until 2005, stands from 1726 once a curator says it was in ruins
  * all that time, and a source's held view of its standing is settled with it.
  */
 
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import type { z } from 'zod/v4';
 import type { ClosuresChanged, PlaceRuins } from '../../api/responses/periods.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -17,7 +18,7 @@ import { loggedRegion } from '../../middleware/auth.js';
 import type { idParamSchema, ruinChangeBodySchema } from '../../types/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import {
-  refuseAskedStanding, ruinsOf, writeRuins, type HeldRuin, type SourcedDate, type SourcedPeriod,
+  conditionsOf, refuseAskedStanding, writeConditions, type HeldCondition, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { sourcedDay } from './kindListingController.js';
@@ -26,7 +27,7 @@ import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 
 type RuinChange = z.output<typeof ruinChangeBodySchema>;
 
-/** What a curator reads for each fault the ruins rule finds (`ruinsFault`), keyed by the rule's own words. */
+/** What a curator reads for each fault the ruins rule finds (`conditionsFault`), keyed by the rule's own words. */
 const RUIN_FAULT_WORDS: Readonly<Record<string, string>> = {
   'it ends before it starts': 'That ruin ends before it starts. Choose other dates',
   'a period that has not ended is followed by another':
@@ -50,7 +51,7 @@ export async function getPlaceRuins(
   { params: { id: experienceId }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<PlaceRuins> {
   await placeScope(experienceId, caller);
-  const held = await ruinsOf(pool, experienceId);
+  const held = await conditionsOf(pool, experienceId, PLACE_RUINED);
   const { rows: sources } = await pool.query<{ id: number; name: string }>(
     'SELECT id, name FROM experience_sources WHERE id = ANY($1::int[])', [held.map((one) => one.sourceId)],
   );
@@ -69,7 +70,7 @@ const ruinOf = (body: Extract<RuinChange, { act: 'add' | 'change' }>): SourcedPe
 };
 
 /** The list as the act leaves it, or null where the ruin it names is gone. */
-export function ruinsAfter(held: readonly HeldRuin[], body: RuinChange): SourcedPeriod[] | null {
+export function ruinsAfter(held: readonly HeldCondition[], body: RuinChange): SourcedPeriod[] | null {
   if (body.act === 'add') return [...held.map((one) => one.period), ruinOf(body)];
   if (!held.some((one) => one.id === body.ruinId)) return null;
   if (body.act === 'remove') return held.filter((one) => one.id !== body.ruinId).map((one) => one.period);
@@ -94,7 +95,7 @@ function keptEnds(held: SourcedPeriod, sent: SourcedPeriod): SourcedPeriod {
 }
 
 /** The ruin the act added, changed or took off, as the place's history names it: its days, before and after. */
-export function changedRuin(held: readonly HeldRuin[], body: RuinChange): Record<string, unknown> {
+export function changedRuin(held: readonly HeldCondition[], body: RuinChange): Record<string, unknown> {
   const day = (period: SourcedPeriod | undefined, end: 'from' | 'until') => {
     const d = period?.[end];
     return d ? { year: d.year, month: d.month, day: d.day, span: d.span, circa: d.circa } : null;
@@ -131,10 +132,10 @@ export async function changePlaceRuin(
     await client.query('BEGIN');
     const locked = await lockExperience(client, experienceId);
     if (!locked) return await refuse(404, 'Experience not found');
-    const held = await ruinsOf(client, experienceId);
+    const held = await conditionsOf(client, experienceId, PLACE_RUINED);
     const next = ruinsAfter(held, body);
     if (!next) return await refuse(409, 'That ruin is no longer there. Reload to see it');
-    const written = await writeRuins(client, locked.lock, next, { sourceId: CURATOR_SOURCE_ID, decidedBy: caller.id });
+    const written = await writeConditions(client, locked.lock, PLACE_RUINED, next, { sourceId: CURATOR_SOURCE_ID, decidedBy: caller.id });
     if ('fault' in written) return await refuse(400, ruinRefusal(written.fault));
     // A gap the ruin closed is the curator's word on the place's standing, which settles a source's view held back.
     if (written.bridged) await refuseAskedStanding(client, locked.lock, caller.id);

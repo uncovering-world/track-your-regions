@@ -1,10 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { PLACE_RUINED } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from './index.js';
 import { lockExperience } from './experienceWriter.js';
 import { marksOf, marksOfPlace } from '../controllers/experience/closureMarks.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import {
-  heldPeriodsOf, ruinsOf, setPlaceStanding, writePlacePeriods, writeRuins, type SourcedDate, type SourcedPeriod,
+  heldPeriodsOf, conditionsOf, setPlaceStanding, writePlacePeriods, writeConditions, type SourcedDate, type SourcedPeriod,
 } from './placePeriodsWriter.js';
 
 /**
@@ -53,7 +54,7 @@ async function seed(name: string, stood: SourcedPeriod[]): Promise<void> {
 
 const written = (ruins: SourcedPeriod[]) => inTransaction(async (client) => {
   const locked = await lockExperience(client, PLACE);
-  return writeRuins(client, locked!.lock, ruins, { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
+  return writeConditions(client, locked!.lock, PLACE_RUINED, ruins, { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
 });
 const standing = async () => (await heldPeriodsOf(pool, PLACE)).stood?.periods ?? [];
 const stoodIn = async (year: number) => (await pool.query<{ fits: boolean }>(
@@ -82,7 +83,7 @@ describe('the Church of Our Lady in Dresden, in ruins from 1945 until 2005', () 
     expect(await written([period(DESTROYED, CONSECRATED)])).toEqual({ bridged: true });
     expect(await standing()).toMatchObject([{ from: { year: 1726 }, ended: false }]);
     expect(await stoodIn(1980)).toBe(true);
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([
       { sourceId: CURATOR_SOURCE_ID, period: { from: { year: 1945, month: 2, day: 15 }, until: { year: 2005, month: 10, day: 30 } } },
     ]);
   });
@@ -106,7 +107,7 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
 
   it('holds an open ruin while the place stands', async () => {
     expect(await written([period(on(1943, 11, 22), null)])).toEqual({ bridged: false });
-    expect(await ruinsOf(pool, PLACE)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 }, ended: false } }]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toMatchObject([{ period: { from: { year: 1943, month: 11, day: 22 }, ended: false } }]);
     expect(await standing()).toMatchObject([{ ended: false }]);
   });
 
@@ -125,7 +126,7 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
     expect(await written([period(on(1943), null), period(on(1950), on(1960))])).toEqual({ fault: 'a period that has not ended is followed by another' });
     expect(await written([period(on(1943), on(1955)), period(on(1950), on(1960))])).toEqual({ fault: 'two periods overlap' });
     expect(await written([period(on(2999), null)])).toMatchObject({ fault: expect.any(String) });
-    expect(await ruinsOf(pool, PLACE)).toEqual([]);
+    expect(await conditionsOf(pool, PLACE, PLACE_RUINED)).toEqual([]);
   });
 
   it('refuses to mark the place gone while its ruin is still open, and takes it once the ruin ended', async () => {
@@ -145,10 +146,10 @@ describe('the Kaiser-Wilhelm-Gedächtniskirche, in ruins since 1943', () => {
     expect(await gone()).toBeNull();
   });
 
-  it('is written by writeRuins alone, never as a list of standing periods', async () => {
+  it('is written by writeConditions alone, never as a list of standing periods', async () => {
     await expect(inTransaction(async (client) => {
       const locked = await lockExperience(client, PLACE);
       await writePlacePeriods(client, locked!.lock, 'ruined', [period(on(1943), null)], { sourceId: CURATOR_SOURCE_ID, decidedBy: curator });
-    })).rejects.toThrow(/writeRuins/);
+    })).rejects.toThrow(/writeConditions/);
   });
 });

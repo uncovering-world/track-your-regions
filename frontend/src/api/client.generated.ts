@@ -7341,6 +7341,7 @@ export const HeldPeriodSays = {
   sited: 'sited',
   founded: 'founded',
   ruined: 'ruined',
+  secular: 'secular',
 } as const;
 
 export interface PastSite {
@@ -13131,6 +13132,7 @@ export const HeldPeriodAnswerBodySays = {
   sited: 'sited',
   founded: 'founded',
   ruined: 'ruined',
+  secular: 'secular',
 } as const;
 
 export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
