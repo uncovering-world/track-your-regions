@@ -338,6 +338,14 @@ describe('what lies within what', () => {
     expect(back.rows).toEqual([{ answer: 'two', found_by: 'words', answered_by: curatorId }]);
     await refresh([SAINT_BASIL]);
     expect(await pairs()).toContain(`${SAINT_BASIL}:${RED_SQUARE}:point`);
+
+    // The answer given back is the curator's on the names, and is taken back as any two places: the pair is asked again (#3206).
+    expect(await takeBack('words')).toMatchObject({ answer: 'two', foundBy: 'words', catalogue: false });
+    const open = await pool.query<{ answer: string | null; answered_by: number | null; marked: boolean }>(
+      'SELECT answer, answered_by, taken_back_at IS NOT NULL AS marked FROM experience_merge_proposals WHERE id = $1',
+      [refused.proposalId],
+    );
+    expect(open.rows).toEqual([{ answer: null, answered_by: null, marked: true }]);
   });
 
   it('deletes a no that replaced no answer when it is taken back, and derives the pair again', async () => {
