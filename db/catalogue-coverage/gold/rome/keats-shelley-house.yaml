@@ -14,6 +14,7 @@ statements:
   picture: "Keats-Shelley House.jpg"
   website: https://www.keats-shelley-house.org/
   address: Piazza di Spagna 26, Rome
+  stood: true
 kinds:
   famous-peoples-places: {}
   history-museums: {}

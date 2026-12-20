@@ -20,6 +20,7 @@ statements:
     - {value: museum, from: "1906-02-13", source: https://it.wikipedia.org/wiki/Castel_Sant%27Angelo, note: "first the museum of military engineering, opened on 13 February 1906; now the Museo Nazionale di Castel Sant'Angelo"}
     - {value: fortress, from: "0401", until: "", source: https://en.wikipedia.org/wiki/Castel_Sant%27Angelo, note: "converted to a fortress in 401 and taken into the Aurelian Walls under Honorius; the popes' fortress, refuge and prison, a barracks after unification"}
     - {value: mausoleum, until: "0401", source: https://en.wikipedia.org/wiki/Castel_Sant%27Angelo}
+  stood: {from: "0139", source: "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo"}
 kinds:
   castles-and-fortresses: {}
   palaces-and-residences: {}

@@ -24,6 +24,7 @@ statements:
   outline: {osm: relation/11384819}
   visible: something
   website: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/circo_massimo
+  stood: {from: "-0329", source: "https://it.wikipedia.org/wiki/Circo_Massimo"}
 kinds:
   archaeology: {type: site}
 sources:

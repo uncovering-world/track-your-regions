@@ -19,6 +19,7 @@ statements:
   outline: {osm: way/25610962}
   dedicated_to: [Q117044]
   website: https://www.chiesadelgesu.org/
+  stood: {from: "1584-11-25", source: "https://en.wikipedia.org/wiki/Church_of_the_Ges%C3%B9"}
 kinds:
   places-of-worship: {type: church}
 sources:

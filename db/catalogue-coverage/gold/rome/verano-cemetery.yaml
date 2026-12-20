@@ -28,6 +28,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_Verano
   picture: "Verano ingresso principale.jpg"
   outline: {osm: way/23772826}
+  stood: {from: "1814", source: "https://it.wikipedia.org/wiki/Cimitero_del_Verano"}
 kinds:
   cemeteries: {}
 sources:

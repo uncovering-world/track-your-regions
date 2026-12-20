@@ -29,6 +29,7 @@ statements:
     - {value: embassy of the Republic of Venice to the Holy See, from: "1564", until: "1797", source: https://en.wikipedia.org/wiki/Palazzo_Venezia}
     - {value: papal residence, from: "1469", until: "1564", source: https://en.wikipedia.org/wiki/Palazzo_Venezia}
   website: https://vive.cultura.gov.it/en/palazzo-venezia
+  stood: {from: "14XX", source: "https://en.wikipedia.org/wiki/Palazzo_Venezia"}
 kinds:
   palaces-and-residences: {}
   art-museums: {}

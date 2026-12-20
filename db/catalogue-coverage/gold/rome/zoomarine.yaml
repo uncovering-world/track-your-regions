@@ -13,6 +13,7 @@ statements:
   picture: "Zoomarine - panoramio (2).jpg"
   outline: {osm: way/76022022}
   website: https://www.zoomarine.it/
+  stood: {from: "2005-09", source: "https://it.wikipedia.org/wiki/Zoomarine"}
 kinds:
   theme-parks: {}
   zoos-and-aquariums: {}

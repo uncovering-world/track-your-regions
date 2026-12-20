@@ -23,6 +23,7 @@ statements:
   outline: {osm: way/201482365}
   dedicated_to: [Q3949145, Q345, Q107013]
   website: https://www.santamariadegliangeliroma.com/
+  stood: {from: "1564", source: "https://en.wikipedia.org/wiki/Santa_Maria_degli_Angeli_e_dei_Martiri"}
 kinds:
   places-of-worship: {type: church}
 sources:

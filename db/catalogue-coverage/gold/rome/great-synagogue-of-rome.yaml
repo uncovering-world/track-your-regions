@@ -18,6 +18,7 @@ statements:
   picture: "Great Synagogue of Rome.jpg"
   outline: {osm: relation/1840091}
   website: https://museoebraico.roma.it/
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome"}
 kinds:
   places-of-worship: {type: synagogue}
 sources:

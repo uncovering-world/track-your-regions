@@ -17,6 +17,7 @@ statements:
   website: https://parcocolosseo.it/area/domus-aurea/
   ruined: {source: https://en.wikipedia.org/wiki/Domus_Aurea, note: "stripped within a decade of Nero's death and buried under later buildings, at a date no page gives as its ruin's start"}
   access: {value: restricted, source: https://www.turismoroma.it/en/node/57874, note: "guided visits of 75 minutes in groups of at most 23, every 15 minutes, on tickets bought online; Turismo Roma's page is for the 2023-2024 season and its opening days contradict each other"}
+  stood: {from: "0068~", source: "https://en.wikipedia.org/wiki/Domus_Aurea"}
 kinds:
   archaeology: {type: site}
 sources:

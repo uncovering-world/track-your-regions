@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_del_Campidoglio
   picture: "Piazza del Campidoglio 2015.jpg"
   outline: {osm: way/23055100}
+  stood: true
 kinds:
   squares-and-streets: {type: square}
 sources:

@@ -12,6 +12,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_di_Spagna
   picture: "Scalinata della Trinità dei Monti.jpg"
   outline: {osm: relation/13474926}
+  stood: true
 kinds:
   squares-and-streets: {type: square}
 sources:

@@ -35,6 +35,7 @@ statements:
   outline: {osm: relation/36444}
   dedicated_to: [Q51625, Q302, Q40662, Q328804]
   website: https://www.basilicasangiovanni.va/
+  stood: {from: "0324", source: "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"}
 kinds:
   places-of-worship: {type: cathedral}
 sources:

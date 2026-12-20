@@ -22,6 +22,7 @@ statements:
   use:
     - {value: Galleria Spada, from: "1927", source: https://en.wikipedia.org/wiki/Galleria_Spada, note: "the state bought the palace and the Spada collection in November 1926 and opened the gallery in 1927"}
     - {value: seat of the Council of State, source: https://en.wikipedia.org/wiki/Palazzo_Spada, note: "bought by the state in 1927, it houses the Council of State; no page read dates the council's arrival"}
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Palazzo_Spada"}
 kinds:
   art-museums: {}
   palaces-and-residences: {}

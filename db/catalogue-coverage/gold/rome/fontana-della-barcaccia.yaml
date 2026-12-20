@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_della_Barcaccia
   picture: "Barcaccia e scalinata.jpg"
   depicts: [Q35872]
+  stood: {from: "1629", source: "https://en.wikipedia.org/wiki/Fontana_della_Barcaccia"}
 kinds:
   public-art: {type: fountain}
 sources:

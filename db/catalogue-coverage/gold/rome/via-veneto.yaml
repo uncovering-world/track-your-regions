@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Via_Veneto
   picture: "Via Veneto.jpg"
   line: [{osm: way/4951070}, {osm: way/35408716}, {osm: way/99498968}, {osm: way/124034719}, {osm: way/144962194}, {osm: way/144962198}, {osm: way/184686130}, {osm: way/185586093}, {osm: way/185586095}, {osm: way/185586096}, {osm: way/185586097}, {osm: way/185586098}, {osm: way/185586099}, {osm: way/204163778}, {osm: way/366692684}]
+  stood: {from: "188X", source: "https://en.wikipedia.org/wiki/Via_Veneto"}
 kinds:
   squares-and-streets: {type: street}
 sources:

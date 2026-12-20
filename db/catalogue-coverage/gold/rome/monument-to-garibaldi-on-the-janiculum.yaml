@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Monument_to_Garibaldi_(Rome)
   picture: "180MonumentoGaribaldi.JPG"
   depicts: [Q539]
+  stood: {from: "1895-09-20", source: "https://en.wikipedia.org/wiki/Monument_to_Garibaldi_(Rome)"}
 kinds:
   monuments-and-memorials: {type: monument}
   public-art: {type: equestrian-statue}

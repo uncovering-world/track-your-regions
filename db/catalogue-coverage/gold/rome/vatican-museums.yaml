@@ -15,6 +15,7 @@ statements:
   picture: "Mura vaticane - ingresso ai Musei 00410.JPG"
   outline: {osm: way/255959482}
   address: Viale Vaticano, 00165 Rome
+  stood: true
 kinds:
   art-museums: {}
 sources:

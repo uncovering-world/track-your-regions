@@ -15,6 +15,7 @@ statements:
   visible: something
   ruined: {source: https://it.wikipedia.org/wiki/Casal_Rotondo, note: "the core of the mausoleum, with a farmhouse built on it; at a date no page gives"}
   access: {value: open, source: https://www.turismoroma.it/en/places/casal-rotondo, note: "seen from the outside only, from the Via Appia Antica; the farmhouse on top is now a villa"}
+  stood: {from: "-0030~", source: "https://en.wikipedia.org/wiki/Casal_Rotondo"}
 kinds:
   archaeology: {type: site}
 sources:

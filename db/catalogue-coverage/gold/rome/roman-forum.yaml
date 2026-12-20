@@ -15,6 +15,7 @@ statements:
   picture: "Foro Romano Musei Capitolini Roma.jpg"
   outline: {osm: relation/1841080}
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

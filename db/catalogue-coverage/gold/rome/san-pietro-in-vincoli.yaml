@@ -25,6 +25,7 @@ statements:
   outline: {osm: way/201882369}
   dedicated_to: [Q1221069, Q33923]
   website: https://www.lateranensi.org/san-pietro-in-vincoli/
+  stood: {from: "03XX", source: "https://it.wikipedia.org/wiki/Basilica_di_San_Pietro_in_Vincoli"}
 kinds:
   places-of-worship: {type: church}
 sources:

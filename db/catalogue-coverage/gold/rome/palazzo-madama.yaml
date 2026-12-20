@@ -27,6 +27,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Madama,_Rome
   picture: "Palazzo Madama (Roma).jpg"
   outline: {osm: relation/76432}
+  stood: {from: "1503", source: "https://it.wikipedia.org/wiki/Palazzo_Madama_(Roma)"}
 kinds:
   palaces-and-residences: {}
 sources:

@@ -27,6 +27,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_Montecitorio
   picture: "Palazzo Montecitorio - esterno.jpg"
   outline: {osm: relation/2766788}
+  stood: {from: "1664", source: "https://it.wikipedia.org/wiki/Palazzo_Montecitorio"}
 kinds:
   palaces-and-residences: {}
 sources:

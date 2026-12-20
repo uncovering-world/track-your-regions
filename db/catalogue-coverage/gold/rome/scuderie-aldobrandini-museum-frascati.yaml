@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Museo_Tuscolano
   outline: {osm: way/177880175}
   maker: {value: Massimiliano Fuksas, role: architect, source: https://it.wikipedia.org/wiki/Museo_Tuscolano, note: "who restored the stables for the museum; no page read names the 17th-century builder"}
+  stood: {from: "16XX", source: "https://it.wikipedia.org/wiki/Museo_Tuscolano"}
 kinds:
   archaeology: {type: museum}
 sources:

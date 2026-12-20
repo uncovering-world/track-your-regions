@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Raphael_Rooms
   picture: "Raffael Stanza della Segnatura.jpg"
   website: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanze-di-raffaello.html
+  stood: true
 kinds:
   art-museums: {}
 sources:

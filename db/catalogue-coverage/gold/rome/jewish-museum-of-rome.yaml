@@ -14,6 +14,7 @@ statements:
   picture: "Great Synagogue of Rome.jpg"
   website: https://museoebraico.roma.it/
   address: Via Catalana, Rome
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome", note: "the basement of the Great Synagogue, built in 1901-1904"}
 kinds:
   history-museums: {}
 sources:

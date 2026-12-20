@@ -20,6 +20,7 @@ statements:
     - {from: "1894", until: "1894", source: https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/, note: "the second and last extension, which gave the cemetery its present size"}
     - {from: "1898", until: "1898", source: https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/, note: "the chapel"}
   access: {value: open, source: https://cemeteryrome.it/, note: "open Monday to Saturday 9:00-17:00 and on Sundays and holidays 9:00-13:00; groups book their visit"}
+  stood: {from: "18XX", source: "https://cemeteryrome.it/en/explore/history-of-the-non-catholic-cemetery-for-foreigners-in-testaccio-rome/"}
 kinds:
   cemeteries: {}
 sources:

@@ -28,6 +28,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Trevi_Fountain
   picture: "Trevi Fountain - Roma cropped.jpg"
   depicts: [Q161419, Q148030]
+  stood: {from: "1762-05-22", source: "https://en.wikipedia.org/wiki/Trevi_Fountain"}
 kinds:
   public-art: {type: fountain}
 sources:

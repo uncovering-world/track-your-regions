@@ -17,6 +17,7 @@ statements:
   outline: {osm: way/27351933}
   visible: something
   website: https://www.catacombesancallisto.it/
+  stood: {from: "03XX", source: "https://it.wikipedia.org/wiki/Catacombe_di_San_Callisto"}
 kinds:
   archaeology: {type: site}
 sources:

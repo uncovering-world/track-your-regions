@@ -20,6 +20,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Rome_Rose_Garden
   picture: "Roseto-di-roma-capitale---sito-di--il-cimitero-ebraico--dal-1645-fino-al-1934 9005796993 o 31.jpg"
   outline: {osm: relation/4649636}
+  stood: {from: "195X", source: "https://en.wikipedia.org/wiki/Rome_Rose_Garden"}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

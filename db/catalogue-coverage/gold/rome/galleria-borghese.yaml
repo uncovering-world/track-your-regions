@@ -18,6 +18,7 @@ statements:
   website: https://galleriaborghese.cultura.gov.it/
   construction: {from: "1607", until: "", source: https://it.wikipedia.org/wiki/Galleria_Borghese, note: "begun in 1607 to Flaminio Ponzio's design and completed by Giovanni Vasanzio after Ponzio's death in 1613; the gardens went on to 1620, and no end is given for the building"}
   use: {value: museum, from: "1902", source: https://it.wikipedia.org/wiki/Galleria_Borghese, note: "turned into a museum after the state acquired the Borghese collections in 1902; the English page dates the museum 1903"}
+  stood: {from: "16XX", source: "https://it.wikipedia.org/wiki/Galleria_Borghese"}
 kinds:
   art-museums: {}
 sources:

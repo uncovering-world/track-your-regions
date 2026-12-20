@@ -16,6 +16,7 @@ statements:
   picture: "Baths of Diocletian-Antmoose1.jpg"
   outline: {osm: way/201568922}
   visible: something
+  stood: {from: "0306", source: "https://en.wikipedia.org/wiki/Baths_of_Diocletian"}
 kinds:
   archaeology: {type: site}
 sources:

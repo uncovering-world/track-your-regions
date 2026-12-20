@@ -21,6 +21,7 @@ statements:
   dedicated_to: [Q345, Q107013]
   website: https://pantheonroma.org/
   visible: something
+  stood: {from: "0126~", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
 kinds:
   places-of-worship: {type: church}
   archaeology: {type: site}

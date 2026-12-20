@@ -14,6 +14,7 @@ statements:
   picture: "Babington's tea rooms.jpg"
   address: Piazza di Spagna 23, Rome
   website: https://babingtons.com/
+  stood: {from: "17XX", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "the 18th-century building whose ground floor it opened in, in 1893"}
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

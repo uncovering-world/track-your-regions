@@ -15,6 +15,7 @@ statements:
   website: https://www.santagnese.net/site/catacombe-mausoleo/
   construction: {from: "02XX", until: "03XX", source: https://it.wikipedia.org/wiki/Catacomba_di_Sant%27Agnese, note: "the first region was dug in the second half of the 3rd century, and the other three regions were added in the 4th, the fourth after Constantine built his basilica above it"}
   access: {value: restricted, source: https://www.santagnese.net/site/catacombe-mausoleo/, note: "visited on guided tours of at most 20 people, Monday to Saturday, when the catacomb office is open; booking is advised and is required for groups of more than 10"}
+  stood: {from: "03XX", source: "https://it.wikipedia.org/wiki/Catacomba_di_Sant%27Agnese"}
 kinds:
   archaeology: {type: site}
 sources:

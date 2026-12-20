@@ -13,6 +13,7 @@ statements:
   access: open
   website: https://museonazionaleromano.it/terme-di-diocleziano/
   address: Via Enrico de Nicola 78, Rome
+  stood: {from: "0306", source: "https://en.wikipedia.org/wiki/Baths_of_Diocletian", note: "the halls of the baths, opened in 306, which the museum fills since 1890"}
 kinds:
   archaeology: {type: museum}
 sources:

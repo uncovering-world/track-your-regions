@@ -8,8 +8,7 @@ statements:
   location: {value: {lat: 41.872726, lon: 12.479055}, source: https://www.openstreetmap.org/way/964310414, note: "the centre of OpenStreetMap's way 964310414, Porto Fluviale RecHouse, the building site of the former barracks whose façades the mural covered"}
   placed_in: Italy > Lazio > Rome
   within: {value: ostiense, source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/}
-  # stood is not declared for Rome until #3261 annotates it for every place; restore then:
-  # stood: {from: "2014", until: "", reason: removed, source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/}
+  stood: {from: "2014", until: "", reason: removed, source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/}
   access: {value: open, from: "2014", until: "", source: https://www.artribune.com/arti-visive/street-urban-art/2025/12/street-art-quartiere-ostiense-roma-porto-fluviale/, note: "painted over the whole façades of the former barracks, seen from Via del Porto Fluviale while it stood; removed, on a date no page gives"}
   maker: {value: Blu, role: artist}
 kinds:

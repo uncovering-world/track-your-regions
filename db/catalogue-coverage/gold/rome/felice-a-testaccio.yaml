@@ -12,6 +12,7 @@ statements:
   access: open
   address: Via Mastro Giorgio 29, Rome
   website: https://feliceatestaccio.com/
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

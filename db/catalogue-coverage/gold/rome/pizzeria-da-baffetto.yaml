@@ -12,6 +12,7 @@ statements:
   access: open
   address: Via del Governo Vecchio 114, Rome
   website: {value: http://www.pizzeriabaffetto.it, source: https://www.turismoroma.it/it/accoglienza/pizzeria-da-baffetto}
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

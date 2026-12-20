@@ -33,6 +33,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Chigi_Palace
   picture: "Palazzo Chigi - esterno.jpg"
   outline: {osm: relation/325553}
+  stood: {from: "15XX", source: "https://en.wikipedia.org/wiki/Chigi_Palace"}
 kinds:
   palaces-and-residences: {}
 sources:

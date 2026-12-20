@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Marina_of_Rome
   picture: "Porto Turistico Di Roma (150969995).jpeg"
   website: https://portoturisticodiroma.it/
+  stood: {from: "2001-06-24", source: "https://it.wikipedia.org/wiki/Porto_turistico_di_Roma"}
 kinds:
   harbours-and-marinas: {}
 sources:

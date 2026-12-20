@@ -16,6 +16,7 @@ statements:
   outline: {osm: way/23955329}
   visible: something
   website: http://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_sacra_di_largo_argentina
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

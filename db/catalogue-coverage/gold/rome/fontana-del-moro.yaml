@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_del_Moro
   picture: "Fontana del Moro 1.jpg"
   depicts: [Q148030, Q7369]
+  stood: {from: "1577", source: "https://en.wikipedia.org/wiki/Fontana_del_Moro"}
 kinds:
   public-art: {type: fountain}
 sources:

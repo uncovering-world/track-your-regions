@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
   picture: "San Clemente Mithraeum.jpg"
   visible: something
+  stood: {from: "0250", source: "https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente"}
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: temple}

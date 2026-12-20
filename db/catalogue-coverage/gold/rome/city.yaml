@@ -1,10 +1,10 @@
 complete: true
 # The fields Rome's gold is annotated in, each at the field table's version it was annotated at (ADR-0270
-# decision 3): every strict field but stood, and the acceptable ones written for every subject. Not scored for
-# Rome: stood (#3261), written only for the one place that stands no more, where the model holds the period every place
-# stood; and the acceptable description, subtitle, stops, arrival points, buffer outline and classifications.
+# decision 3): every strict field, and the acceptable ones written for every subject. Not scored for Rome: the
+# acceptable description, subtitle, stops, arrival points, buffer outline and classifications.
 fields:
   name: 1
+  stood: 1
   alias: 1
   picture: 1
   wikipedia_url: 1

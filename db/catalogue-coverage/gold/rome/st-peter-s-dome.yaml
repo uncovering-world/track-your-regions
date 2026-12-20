@@ -18,6 +18,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Cupola_di_San_Pietro
   picture: "Dome of Saint Peter's Basilica (exterior).jpg"
   website: https://www.basilicasanpietro.va/en
+  stood: {from: "1590", source: "https://www.basilicasanpietro.va/it/products/la-cupola"}
 kinds:
   viewpoints: {}
 sources:

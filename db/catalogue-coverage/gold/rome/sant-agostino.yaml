@@ -16,6 +16,7 @@ statements:
   outline: {osm: way/798082894}
   dedicated_to: [Q8018, Q2456880]
   website: https://www.agostiniani.it/comunita-agostiniane-provincia/basilica-s-agostino-roma/
+  stood: {from: "1483", source: "https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome"}
 kinds:
   places-of-worship: {type: church}
 sources:

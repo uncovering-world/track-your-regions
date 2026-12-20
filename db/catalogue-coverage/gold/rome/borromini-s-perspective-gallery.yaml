@@ -11,6 +11,7 @@ statements:
   construction: {from: "1652", until: "1653"}
   maker: {value: Francesco Borromini, role: architect}
   access: open
+  stood: {from: "1653", source: "https://it.wikipedia.org/wiki/Galleria_Spada"}
 kinds:
   architecture: {}
 sources:

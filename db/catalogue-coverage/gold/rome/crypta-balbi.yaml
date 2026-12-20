@@ -19,6 +19,7 @@ statements:
   access: open
   closure: {source: https://museonazionaleromano.it/crypta-balbi/, note: "the museum's page reads \"Attualmente chiusa per lavori\", closed for works, with no start or reopening date"}
   address: Via delle Botteghe Oscure 31, Rome
+  stood: {from: "-0013", source: "https://it.wikipedia.org/wiki/Crypta_Balbi"}
 kinds:
   archaeology: {type: museum}
 sources:

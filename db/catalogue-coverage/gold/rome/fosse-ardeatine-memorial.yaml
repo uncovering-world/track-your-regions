@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine
   picture: "Fosse Ardeatine 01.jpg"
   website: https://www.mausoleofosseardeatine.it/
+  stood: {from: "1949-03-24", source: "https://it.wikipedia.org/wiki/Mausoleo_delle_Fosse_Ardeatine"}
 kinds:
   historical-sites: {}
 sources:

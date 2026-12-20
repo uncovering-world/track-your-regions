@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Gardens_of_Vatican_City
   picture: "Vatikanische Gaerten Museen Rom.jpg"
   website: http://www.vaticanstate.va/content/vaticanstate/en/monumenti/giardini-vaticani.html
+  stood: {from: "1279", source: "https://en.wikipedia.org/wiki/Vatican_Gardens"}
 kinds:
   parks-and-gardens: {type: garden}
 sources:

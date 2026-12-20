@@ -18,6 +18,7 @@ statements:
   picture: "Catacombs S. Sebastiano Rome1.jpg"
   visible: something
   website: https://catacombe.org/
+  stood: {from: "01XX", source: "https://it.wikipedia.org/wiki/Catacombe_di_San_Sebastiano"}
 kinds:
   archaeology: {type: site}
 sources:

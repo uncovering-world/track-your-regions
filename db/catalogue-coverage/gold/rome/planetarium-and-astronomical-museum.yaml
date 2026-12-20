@@ -15,6 +15,7 @@ statements:
   picture: "Lentrée du musée de la civilisation romaine (EUR, Rome) (5904092579).jpg"
   website: https://www.planetarioroma.it/
   address: Piazza Giovanni Agnelli 10, 00144 Rome
+  stood: true
 kinds:
   observatories-and-planetariums: {}
 sources:

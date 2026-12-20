@@ -18,6 +18,7 @@ statements:
   outline: {osm: relation/2709954}
   visible: something
   website: http://www.mausoleodiaugusto.it
+  stood: true
 kinds:
   archaeology: {type: site}
   tombs-and-mausoleums: {}

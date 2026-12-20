@@ -13,6 +13,7 @@ statements:
   picture: "Altair cinecitta world.jpg"
   outline: {osm: way/312573940}
   website: https://www.cinecittaworld.it/
+  stood: {from: "2014-07-24", source: "https://it.wikipedia.org/wiki/Cinecittà_World"}
 kinds:
   theme-parks: {}
 sources:

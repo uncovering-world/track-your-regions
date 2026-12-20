@@ -23,6 +23,7 @@ statements:
   outline: {osm: way/198961070}
   dedicated_to: [Q676555]
   website: https://www.sanfrancescoaripa.it/
+  stood: {from: "1701", source: "https://en.wikipedia.org/wiki/San_Francesco_a_Ripa"}
 kinds:
   places-of-worship: {type: church}
 sources:

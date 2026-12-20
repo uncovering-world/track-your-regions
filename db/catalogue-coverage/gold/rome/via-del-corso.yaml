@@ -19,6 +19,7 @@ statements:
   picture: "Rom, die Straße Via del Corso, mittlerer Teil.JPG"
   line: {osm: relation/6890532}
   maker: {value: Latino Giovenale Manetti, role: builder, source: https://en.wikipedia.org/wiki/Via_del_Corso, note: "who directed the straightening of 1536 as Commissioner of Antiquities; the popes who ordered the works are patrons"}
+  stood: {from: "-0220", source: "https://en.wikipedia.org/wiki/Via_del_Corso"}
 kinds:
   squares-and-streets: {type: street}
 sources:

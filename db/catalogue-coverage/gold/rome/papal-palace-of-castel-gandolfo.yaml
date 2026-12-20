@@ -27,6 +27,7 @@ statements:
   picture: "Pontifical Palace (Castel Gandolfo).jpg"
   outline: {osm: relation/2169390}
   website: http://www.vaticanstate.va/content/vaticanstate/en/monumenti/castel-gandolfo.paginate.1.html
+  stood: {from: "1629", source: "https://it.wikipedia.org/wiki/Palazzo_Pontificio"}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

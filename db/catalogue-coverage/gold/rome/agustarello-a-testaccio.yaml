@@ -11,6 +11,7 @@ statements:
   within: {value: testaccio, source: https://turismoroma.it/it/accoglienza/agustarello-testaccio}
   access: open
   address: Via Giovanni Branca 98, Rome
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

@@ -11,6 +11,7 @@ statements:
   construction: {from: "0817", until: "0824", source: https://en.wikipedia.org/wiki/Santa_Prassede, note: "built by Paschal I for his mother Theodora; the years are the bounds of his reign, 817-824, which the page gives"}
   access: open
   dedicated_to: [Q141883341]
+  stood: {from: "0824", source: "https://en.wikipedia.org/wiki/Santa_Prassede"}
 kinds:
   places-of-worship: {type: chapel}
 sources:

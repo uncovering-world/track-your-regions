@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Farnese
   picture: "Piazza Farnese Rome.jpg"
   outline: {osm: way/22960987}
+  stood: {from: "1545", source: "https://it.wikipedia.org/wiki/Piazza_Farnese"}
 kinds:
   squares-and-streets: {type: square}
 sources:

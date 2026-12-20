@@ -13,6 +13,7 @@ statements:
   picture: "GiolittiCafeRoma.jpg"
   address: Via degli Uffici del Vicario 40, Rome
   website: https://www.giolitti.it/
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

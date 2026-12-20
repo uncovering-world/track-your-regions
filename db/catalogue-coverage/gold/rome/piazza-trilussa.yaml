@@ -11,6 +11,7 @@ statements:
   within: {value: trastevere, source: https://en.wikipedia.org/wiki/Piazza_Trilussa}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_Trilussa
+  stood: true
 kinds:
   squares-and-streets: {type: square}
 sources:

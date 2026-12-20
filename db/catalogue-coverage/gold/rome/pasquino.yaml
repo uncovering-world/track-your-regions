@@ -13,6 +13,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Pasquino
   picture: "Pasquino 2018.jpg"
   depicts: [Q171839, Q186271]
+  stood: {from: "1501", source: "https://en.wikipedia.org/wiki/Pasquino"}
 kinds:
   public-art: {type: sculpture}
 sources:

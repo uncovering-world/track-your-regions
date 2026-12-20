@@ -21,6 +21,7 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola
   picture: "Fontana dell'Acqua Paola - Rome, Italy 2024-03-03.jpg"
+  stood: {from: "1614", source: "https://en.wikipedia.org/wiki/Fontana_dell%27Acqua_Paola"}
 kinds:
   public-art: {type: fountain}
 sources:

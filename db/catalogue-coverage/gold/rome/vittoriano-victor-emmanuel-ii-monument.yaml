@@ -18,6 +18,7 @@ statements:
   commemorates: [Q168691]
   depicts: [Q168691]
   website: https://vive.cultura.gov.it/en/
+  stood: {from: "1911-06-04", source: "https://en.wikipedia.org/wiki/Victor_Emmanuel_II_National_Monument", note: "inaugurated on 4 June 1911, finished in 1935"}
 kinds:
   monuments-and-memorials: {type: monument}
   architecture: {}

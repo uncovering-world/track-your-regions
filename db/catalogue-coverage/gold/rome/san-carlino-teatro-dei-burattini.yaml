@@ -12,6 +12,7 @@ statements:
   use: {value: puppet theatre, source: https://www.turismoroma.it/it/node/3521}
   website: {value: http://www.sancarlino.it, source: https://www.turismoroma.it/it/node/3521}
   address: Viale dei Bambini, Villa Borghese, Rome
+  stood: true
 kinds:
   shows-and-performances: {}
 sources:

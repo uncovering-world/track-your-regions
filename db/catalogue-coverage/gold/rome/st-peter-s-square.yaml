@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/St._Peter%27s_Square
   picture: "St Peter's Square, Vatican City - April 2007.jpg"
   outline: {osm: relation/10044166}
+  stood: {from: "1667", source: "https://en.wikipedia.org/wiki/St._Peter%27s_Square"}
 kinds:
   squares-and-streets: {type: square}
 sources:

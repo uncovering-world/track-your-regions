@@ -15,6 +15,7 @@ statements:
   picture: "Sant'Ivo alla Sapienza -Rome.jpg"
   outline: {osm: way/128740194}
   dedicated_to: [Q358325]
+  stood: {from: "1660", source: "https://en.wikipedia.org/wiki/Sant%27Ivo_alla_Sapienza"}
 kinds:
   places-of-worship: {type: church}
 sources:

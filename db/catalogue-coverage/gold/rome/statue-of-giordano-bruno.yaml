@@ -16,6 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno
   picture: "Bronze statue of Giordano Bruno by Ettore Ferrari , Campo de' Fiori, Roma.jpg"
   depicts: [Q36330]
+  stood: {from: "1889-06-09", source: "https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno"}
 kinds:
   monuments-and-memorials: {type: monument}
   public-art: {type: sculpture}

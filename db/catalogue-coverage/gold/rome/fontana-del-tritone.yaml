@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_del_Tritone,_Rome
   picture: "Fontana del Tritone,Rome.jpg"
   depicts: [Q148030, Q7369]
+  stood: {from: "1643", source: "https://en.wikipedia.org/wiki/Fontana_del_Tritone,_Rome"}
 kinds:
   public-art: {type: fountain}
 sources:

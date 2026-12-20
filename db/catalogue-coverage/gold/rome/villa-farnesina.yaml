@@ -18,6 +18,7 @@ statements:
   use: {value: seat of the Accademia Nazionale dei Lincei, source: https://it.wikipedia.org/wiki/Villa_Farnesina, note: "the state's since 1927; the pages read do not date the academy's arrival"}
   website: https://www.villafarnesina.it/
   address: Via della Lungara 230, 00165 Rome
+  stood: {from: "1510", source: "https://en.wikipedia.org/wiki/Villa_Farnesina"}
 kinds:
   art-museums: {}
 sources:

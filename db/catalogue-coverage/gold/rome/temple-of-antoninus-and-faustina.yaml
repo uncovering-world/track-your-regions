@@ -14,6 +14,7 @@ statements:
   construction: {from: "0141", until: "", source: https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina, note: "Antoninus Pius began it in 141 for the deified Faustina; no end of the works is given"}
   use: {value: church of San Lorenzo in Miranda, from: "10XX", source: https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina, note: "perhaps a church as early as the 7th century, but attested only from the 11th-century Mirabilia Urbis Romae"}
   visible: something
+  stood: {from: "01XX", source: "https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina"}
 kinds:
   archaeology: {type: site}
   places-of-worship: {type: church}

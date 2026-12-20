@@ -22,6 +22,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Villa_Falconieri
   picture: "Falconieri front.jpg"
   outline: {osm: relation/19013899}
+  stood: {from: "1546~", source: "https://it.wikipedia.org/wiki/Villa_Falconieri"}
 kinds:
   architecture: {}
 sources:

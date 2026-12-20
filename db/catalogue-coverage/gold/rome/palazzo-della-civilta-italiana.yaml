@@ -21,6 +21,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
   picture: "Palazzo della civiltà del lavoro (EUR, Rome) (5904657870).jpg"
   outline: {osm: relation/1559654}
+  stood: {from: "1940-11-30", source: "https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana"}
 kinds:
   architecture: {}
 sources:

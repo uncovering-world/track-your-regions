@@ -16,6 +16,7 @@ statements:
   outline: {osm: way/201293294}
   website: https://www.arapacis.it/
   address: Lungotevere in Augusta, corner of Via Tomacelli, Rome
+  stood: {from: "2006", source: "https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis"}
 kinds:
   history-museums: {}
 sources:

@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://it.wikipedia.org/wiki/Parco_Centrale_del_Lago
   picture: "Roma EUR Laghetto vista dal basso.jpg"
   outline: {osm: relation/2426556}
+  stood: true
 kinds:
   parks-and-gardens: {type: park}
 sources:

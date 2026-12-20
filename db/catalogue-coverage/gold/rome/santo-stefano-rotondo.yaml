@@ -19,6 +19,7 @@ statements:
   picture: "RomaSStefanoRotIngresso.JPG"
   outline: {osm: relation/1576101}
   dedicated_to: [Q161775, Q177903]
+  stood: {from: "0483", source: "https://en.wikipedia.org/wiki/Santo_Stefano_al_Monte_Celio"}
 kinds:
   places-of-worship: {type: church}
 sources:

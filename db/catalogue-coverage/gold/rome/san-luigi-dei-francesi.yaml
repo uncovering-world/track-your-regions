@@ -19,6 +19,7 @@ statements:
   outline: {osm: way/52335646}
   dedicated_to: [Q346, Q345, Q244380]
   website: https://saintlouis-rome.net/
+  stood: {from: "1589", source: "https://en.wikipedia.org/wiki/San_Luigi_dei_Francesi"}
 kinds:
   places-of-worship: {type: church}
 sources:

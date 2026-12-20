@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Imperial_fora
   picture: {rule: "A photograph of the Imperial Fora's remains along Via dei Fori Imperiali", note: "Wikidata's picture is a scale model of the fora, not the place"}
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
 sources:

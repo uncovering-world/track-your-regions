@@ -14,6 +14,7 @@ statements:
   picture: "Macro Rome2.jpg"
   outline: {osm: relation/1391821}
   website: https://www.museomacro.it/
+  stood: true
 kinds:
   art-museums: {}
 sources:

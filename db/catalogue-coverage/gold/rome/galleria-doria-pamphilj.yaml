@@ -20,6 +20,7 @@ statements:
   picture: "Roma-palazzodoriapamphili.jpg"
   website: https://www.doriapamphilj.it/roma/
   address: Via del Corso 305, Rome
+  stood: {from: "16XX", source: "https://en.wikipedia.org/wiki/Galleria_Doria_Pamphilj"}
 kinds:
   art-museums: {}
 sources:

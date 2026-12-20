@@ -21,6 +21,7 @@ statements:
   outline: {osm: way/23442671}
   website: https://villamedici.it/
   access: {value: restricted, source: https://villamedici.it/visites/, note: "the historic gardens and apartment are seen only on the villa's guided visits; exhibitions are open from 10:00 to 18:30"}
+  stood: {from: "15XX", source: "https://it.wikipedia.org/wiki/Villa_Medici"}
 kinds:
   palaces-and-residences: {}
   parks-and-gardens: {type: garden}

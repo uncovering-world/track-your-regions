@@ -15,6 +15,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Campo_de%27_Fiori
   picture: "Il Valle delle Rose ....JPG"
   outline: {osm: way/4949430}
+  stood: {from: "1456", source: "https://en.wikipedia.org/wiki/Campo_de%27_Fiori"}
 kinds:
   squares-and-streets: {type: square}
   markets: {}

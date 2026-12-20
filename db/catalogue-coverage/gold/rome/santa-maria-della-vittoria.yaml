@@ -18,6 +18,7 @@ statements:
   outline: {osm: way/52457969}
   dedicated_to: [Q12043718]
   website: https://www.carmelitanicentroitalia.it/dove-siamo/conventi-della-provincia/s-maria-della-vittoria-roma/
+  stood: {from: "1626", source: "https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome"}
 kinds:
   places-of-worship: {type: church}
 sources:

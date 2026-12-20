@@ -9,6 +9,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   address: Via Appia Antica 18, Rome
   access: {value: open, source: https://italia.it/en/lazio/roma/experiences/gladiator-school-museum-rome-entry-ticket--2-hr-gladiator-training-tiqets-975328, note: "a two-hour class in English at the association's seat, Via Appia Antica 18, on a ticket bought in advance, which includes the school's museum"}
+  stood: true
 kinds: {}
 sources:
   - https://turismoroma.it/it/luoghi/gruppo-storico-romano

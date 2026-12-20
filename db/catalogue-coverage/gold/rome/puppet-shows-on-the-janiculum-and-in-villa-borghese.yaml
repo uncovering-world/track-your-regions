@@ -11,6 +11,7 @@ statements:
   access: {value: open, source: https://turismoroma.it/es/node/3283, note: "an open-air puppet show by the Janiculum terrace, played at weekends"}
   use: {value: puppet theatre, from: "1959", source: https://turismoroma.it/it/node/3283}
   address: Piazzale Giuseppe Garibaldi, Rome
+  stood: {from: "1959", source: "https://turismoroma.it/it/node/3283"}
 kinds:
   shows-and-performances: {}
 sources:

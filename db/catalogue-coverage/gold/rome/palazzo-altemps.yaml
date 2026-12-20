@@ -25,6 +25,7 @@ statements:
   outline: {osm: relation/537813}
   website: https://museonazionaleromano.it/palazzo-altemps/
   address: Piazza di Sant'Apollinare 46, Rome
+  stood: {from: "14XX", source: "https://it.wikipedia.org/wiki/Palazzo_Altemps"}
 kinds:
   archaeology: {type: museum}
 sources:

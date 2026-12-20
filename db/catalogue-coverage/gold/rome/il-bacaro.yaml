@@ -11,6 +11,7 @@ statements:
   access: open
   address: Via degli Spagnoli 27, Rome
   website: https://www.ilbacaroroma.com/
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

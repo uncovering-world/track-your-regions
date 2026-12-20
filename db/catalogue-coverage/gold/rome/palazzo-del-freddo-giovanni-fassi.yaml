@@ -14,6 +14,7 @@ statements:
   picture: "Giovanni Fassi ice cream shop (since.1880) in 2021.02.jpg"
   website: https://www.gelateriafassi.com/
   address: Via Principe Eugenio 65, Rome
+  stood: true
 kinds:
   historic-hotels-and-restaurants: {}
 sources:

@@ -11,6 +11,7 @@ statements:
   within: {value: aventine-hill, source: https://it.wikipedia.org/wiki/Piazza_dei_Cavalieri_di_Malta, note: "the keyhole is in the gate of the Villa del Priorato di Malta, which opens on the Piazza dei Cavalieri di Malta on the top of the Aventine"}
   access: open
   picture: "View of St Peter trough the holy keyhole (cropped).jpg"
+  stood: {from: "1765~", source: "https://it.wikipedia.org/wiki/Villa_del_Priorato_di_Malta"}
 kinds:
   viewpoints: {}
 sources:

@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Piazza_del_Popolo
   picture: "PIAZZA DEL POPOLO VISTA AEREA.jpg"
   outline: {osm: relation/318583}
+  stood: true
 kinds:
   squares-and-streets: {type: square}
 sources:

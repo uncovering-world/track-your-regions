@@ -13,6 +13,7 @@ statements:
   line: [{osm: way/995618433}, {osm: way/1391027809}]
   location: {lat: 41.89180, lon: 12.48610}
   visible: something
+  stood: true
 kinds:
   archaeology: {type: site}
   squares-and-streets: {type: street}

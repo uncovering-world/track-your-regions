@@ -20,6 +20,7 @@ statements:
   dedicated_to: [Q183332]
   website: https://www.sansebastianofuorilemura.org/
   access: {value: open, source: judgement, note: "a basilica in use for worship, entered from the Via Appia Antica; its own site gives the same address"}
+  stood: {from: "03XX", source: "https://en.wikipedia.org/wiki/San_Sebastiano_fuori_le_mura", note: "Constantine's Basilica Apostolorum of the first half of the 4th century"}
 kinds:
   places-of-worship: {type: church}
 sources:

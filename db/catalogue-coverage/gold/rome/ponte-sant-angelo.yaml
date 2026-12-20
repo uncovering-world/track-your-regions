@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo
   picture: "Roma - Ponte s. Angelo.jpg"
   line: {osm: way/134399943}
+  stood: {from: "013X", source: "https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo"}
 kinds:
   bridges-and-engineering: {type: bridge}
 sources:

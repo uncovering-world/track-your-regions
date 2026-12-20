@@ -17,6 +17,7 @@ statements:
     - {value: royal residence, from: "1904", until: "1946", source: https://it.wikipedia.org/wiki/Villa_Ada, note: "bought back by Victor Emmanuel III in 1904 and named Villa Savoia"}
     - {value: royal residence, from: "1872", until: "1878", source: https://en.wikipedia.org/wiki/Villa_Ada}
   website: https://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_ada_savoia
+  stood: true
 kinds:
   parks-and-gardens: {type: park}
 sources:

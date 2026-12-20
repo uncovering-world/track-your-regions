@@ -11,6 +11,7 @@ statements:
   access: open
   wikipedia_url: https://it.wikipedia.org/wiki/Via_del_Governo_Vecchio
   picture: "Via del Governo vecchio (Rome).jpg"
+  stood: true
 kinds:
   squares-and-streets: {type: street}
 sources:

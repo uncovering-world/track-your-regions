@@ -14,6 +14,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Via_dei_Coronari
   picture: {rule: "A photograph of the street with its antique shops", note: "Wikidata's picture is a close-up of one building's corner, not the street"}
   line: {osm: way/204003771}
+  stood: {from: "1484", source: "https://en.wikipedia.org/wiki/Via_dei_Coronari"}
 kinds:
   squares-and-streets: {type: street}
 sources:
