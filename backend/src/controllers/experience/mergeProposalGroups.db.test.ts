@@ -6,6 +6,7 @@ import { queryQueueKeys } from './reviewQueueKeys.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { holdPairingDrain, type PairingDrainHold } from '../../testSupport/pairingDrain.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
+import { sitePointsSql } from '../../db/placePins.js';
 import { mergeGroupCardsSql } from './reviewQueuePredicates.js';
 import { undoMerge } from './placeMerge.js';
 import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
@@ -35,7 +36,14 @@ const CENTRE = 928298;
 const PETER = 928299;
 const RIGA_SQUARE = 928300;
 const RIGA = 928301;
-const PLACES = [CHAPEL, ENSEMBLE, MAIN, VILLAGE, OLAF, OLAF_TOWER, SQUARE, CENTRE, PETER, RIGA_SQUARE, RIGA];
+/** The ensemble's other lines and a second site (#3264): parts the group does not hold. */
+const STEPANOS = 928302;
+const REFUSED = 928303;
+const ROUTE = 928304;
+const ROUTE_STOP = 928305;
+const PLACES = [
+  CHAPEL, ENSEMBLE, MAIN, VILLAGE, OLAF, OLAF_TOWER, SQUARE, CENTRE, PETER, RIGA_SQUARE, RIGA, STEPANOS, REFUSED, ROUTE, ROUTE_STOP,
+];
 const CURATOR = '00000000-0000-4000-8000-000000928290';
 /** A world view and its one region, the square's block of Tallinn's Old Town: the square and the Old Town lie in it, the church does not. */
 const WORLD_VIEW = 928290;
@@ -109,12 +117,12 @@ async function place(id: number, name: string, source: string | null, lon: numbe
   );
 }
 
-/** A line of the ensemble's list, a part of it with its record in World Heritage components. */
-async function line(id: number, name: string, ref: string): Promise<void> {
-  await place(id, name, null, 44.6211, 38.8912);
+/** A line of a site's list, the ensemble's by default, a part of it with its record in World Heritage components. */
+async function line(id: number, name: string, ref: string, at: { lon: number; lat: number; site?: number } = { lon: 44.6211, lat: 38.8912 }): Promise<void> {
+  await place(id, name, null, at.lon, at.lat);
   await pool.query(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items) VALUES ($1, $2, 10, $3, ARRAY['Q2561858'])`,
-    [id, ENSEMBLE, ref],
+    [id, at.site ?? ENSEMBLE, ref],
   );
 }
 
@@ -462,5 +470,72 @@ describe('the regions a near-places card names (#3263)', () => {
     const nowhere = (await group()).merge_group!;
     expect([nowhere.commonRegion, nowhere.everyCommonRegion]).toEqual([null, null]);
     expect(nowhere.places.map(place => place.regionNames)).toEqual([[], [], [], []]);
+  });
+});
+
+describe("the other places of a group's sites (#3264)", () => {
+  /** The card's group, as the statement reads it. */
+  async function wholesOf(place: number): Promise<MergeGroup['wholes']> {
+    const { rows } = await queryMergeProposals([place]);
+    return (rows[0] as QueueRow).merge_group!.wholes;
+  }
+
+  it("draws the ensemble's other lines around Dzordzor, never the group's own lines", async () => {
+    // Saint Stepanos, a line of the ensemble some 75 km off; and a line a curator refused, which no map shows.
+    await line(STEPANOS, 'Saint Stepanos Monastery', `${ENSEMBLE}-001`, { lon: 45.4664, lat: 38.9719 });
+    await line(REFUSED, 'A refused line', `${ENSEMBLE}-009`, { lon: 45.2, lat: 38.95 });
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1`, [REFUSED]);
+
+    const wholes = await wholesOf(CHAPEL);
+    expect(wholes).toEqual([{
+      id: ENSEMBLE,
+      otherPlaces: [expect.objectContaining({
+        placeId: STEPANOS, name: 'Saint Stepanos Monastery', ref: `${ENSEMBLE}-001`, latitude: 38.9719, longitude: 45.4664,
+      })],
+    }]);
+    // The same places the component-items card's map draws around the site, less the group's.
+    const site = await pool.query<{ points: Array<{ placeId: number }> }>(
+      `SELECT ${sitePointsSql('e')} AS points FROM experiences e WHERE e.id = $1`, [ENSEMBLE],
+    );
+    expect(site.rows[0].points.map(point => point.placeId).filter(id => ![MAIN, VILLAGE].includes(id)))
+      .toEqual(wholes[0].otherPlaces.map(point => point.placeId));
+  });
+
+  it("draws each site's other places where the group holds components of two", async () => {
+    await line(STEPANOS, 'Saint Stepanos Monastery', `${ENSEMBLE}-001`, { lon: 45.4664, lat: 38.9719 });
+    await place(ROUTE, 'A pilgrimage route (fixture)', 'UNESCO World Heritage Sites', 44.0, 39.5);
+    await line(ROUTE_STOP, 'A stop on the route', `${ROUTE}-002`, { lon: 44.1, lat: 39.4, site: ROUTE });
+    // The chapel is the route's first line too.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, $3)`,
+      [CHAPEL, ROUTE, `${ROUTE}-001`],
+    );
+    const wholes = await wholesOf(CHAPEL);
+    expect(wholes.map(whole => [whole.id, whole.otherPlaces.map(point => point.placeId)])).toEqual([
+      [ENSEMBLE, [STEPANOS]],
+      [ROUTE, [ROUTE_STOP]],
+    ]);
+  });
+
+  it("draws no other cast of a work the group's place is a cast of: a cast is no site's component", async () => {
+    // As Maman (London) beside the Millennium Bridge: another cast of the work stands across the world.
+    await place(ROUTE, 'A work cast more than once (fixture)', null, 44.0, 39.5);
+    await place(ROUTE_STOP, 'Another cast of the work', null, -73.9, 40.7);
+    for (const [cast, key] of [[CHAPEL, 'Q9741001'], [ROUTE_STOP, 'Q9741002']] as const) {
+      await pool.query(
+        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, part_role) VALUES ($1, $2, 3, $3, 'copy')`,
+        [cast, ROUTE, key],
+      );
+    }
+    const parts = await pool.query(`SELECT reason FROM experience_parts WHERE whole_id = $1 AND part_id = $2`, [ROUTE, CHAPEL]);
+    expect(parts.rows).toEqual([{ reason: 'copy' }]);
+    expect((await wholesOf(CHAPEL)).map(whole => whole.id)).not.toContain(ROUTE);
+  });
+
+  it('draws nothing where every place of the site is in the group, or no place of the group is a part', async () => {
+    // Dzordzor's two lines are the ensemble's every line, and both are the group's.
+    expect(await wholesOf(CHAPEL)).toEqual([]);
+    // Tallinn's places are parts of nothing.
+    expect(await wholesOf(OLAF)).toEqual([]);
   });
 });

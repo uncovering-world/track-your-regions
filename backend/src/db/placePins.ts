@@ -325,3 +325,31 @@ export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string): stri
       ST_Y(${alias}.pin) as latitude,
       CASE WHEN ${shownByPartsSql(alias)} THEN ${focus} END as focus`;
 }
+
+/**
+ * Every place the object `site` (an `experiences` alias) is made of, the
+ * object's own pin and its leaves' a curator in scope is shown
+ * (`pinsShownSql`), in the list's order, as a jsonb array of `SitePoint`s, or
+ * NULL where it shows none: what a curator's map draws around the question.
+ * `except`, an int[] expression, names the places left out: the near-places
+ * card draws a group's own places as the group's, never again as its site's
+ * (#3264).
+ */
+export function sitePointsSql(site: string, except?: string): string {
+  const leftOut = except ? `WHERE sp.id <> ALL(${except})` : '';
+  return `(SELECT jsonb_agg(jsonb_build_object(
+           'placeId', sp.id,
+           'name', ${pinNameSql('sp', site)},
+           'ref', ${pinReferenceSql('sp')},
+           'latitude', ST_Y(sp.pin),
+           'longitude', ST_X(sp.pin),
+           -- A part's picture is its own row's (ADR-0156 decision 3); the
+           -- object's own pin shows the object's picture on its card.
+           'imageUrl', CASE WHEN ${pinOfPartSql('sp')} THEN NULLIF(sp.image_url, '') END,
+           'imageCredit', CASE WHEN ${pinOfPartSql('sp')} THEN sp.metadata -> 'imageCredit' END)
+         ORDER BY sp.id = ${site}.id DESC,
+                  (SELECT min(sp_rec.listing_ordinal) FROM ${MEMBERSHIPS} sp_rec
+                    WHERE sp_rec.experience_id = sp.id AND sp_rec.whole_id = ${site}.id) NULLS LAST, sp.id)
+       FROM ${pinsShownSql(site + '.id', 'sp', 'pinned')}
+      ${leftOut})`;
+}
