@@ -35,7 +35,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  */
 const TOOL_SCRIPTS = [
   'adr-issues.sh', 'affected-specs.mjs', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
-  'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gold-registry.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
+  'db-types.sh', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs',
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
@@ -168,8 +168,8 @@ export const INPUTS = [
     note:
       'The reference cities\' gold standard (#3175): one YAML file per place or work in the target model\'s'
       + ' shape, the registry and the JSON Schema generated beside them. Its own gate, gold:check, holds each'
-      + ' file to the schema and the files to each other; the backend unit lane\'s spec reads the registry'
-      + ' file. The coverage reader and the load never read the folder, and Semgrep leaves YAML and JSON out'
+      + ' file to the schema and the files to each other; the backend unit lane\'s comparison spec reads Rome\'s'
+      + ' gold whole. The coverage reader and the load never read the folder, and Semgrep leaves YAML and JSON out'
       + ' (.semgrepignore), so gitleaks alone reads it for a secret.',
   },
   {
@@ -460,9 +460,9 @@ export const GATES = [
   // each function's class and no planner hint (sql:gate), and the owner table,
   // db/init/owners.json (sql:owners). `node` because libpg_query is installed
   // with the backend, where the gates' specs run.
-  // the gold standard (#3176): the registry written from the model's snapshot, the schema from the registry, and
-  // every gold file held to both and to each other; research is an input because the snapshot is the registry's
-  { id: 'gold:check', tier: 'check', inputs: ['gold', 'coverage', 'backend', 'shared', 'research'], command: ['npm', 'run', 'gold:check'], job: 'check', setup: 'node', config: ['scripts/gold-registry.mjs'] },
+  // the gold standard (#3176, #3249): the registry and the schema written from the field table, which the backend
+  // holds, and every gold file held to both, to each other and to its city's declared fields
+  { id: 'gold:check', tier: 'check', inputs: ['gold', 'coverage', 'backend', 'shared'], command: ['npm', 'run', 'gold:check'], job: 'check', setup: 'node' },
   { id: 'sql:gate', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:gate'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   { id: 'sql:owners', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:owners'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   // A screen-text allowance only goes down unless a commit names why (#2433):

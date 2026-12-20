@@ -38,15 +38,15 @@ const osmSchema = z.strictObject({
 });
 
 /**
- * A pattern of the registry, compiled once. Every pattern comes from the model's snapshot through the
- * committed registry JSON, which `gold:check` holds to the snapshot; none comes from a gold file or a request.
+ * A pattern of the registry, compiled once. Every pattern comes from the field table, a module of this
+ * backend; none comes from a gold file or a request.
  */
 const compiled = new Map<string, RegExp>();
 function registryPattern(source: string): RegExp {
   let pattern = compiled.get(source);
   if (!pattern) {
-    // eslint-disable-next-line security/detect-non-literal-regexp -- the registry's own pattern, from the model's snapshot
-    pattern = new RegExp(source); // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- the registry's own pattern, from the model's snapshot through the committed registry JSON; a gold file only supplies the text tested against it
+    // eslint-disable-next-line security/detect-non-literal-regexp -- the registry's own pattern, from the field table
+    pattern = new RegExp(source); // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- the registry's own pattern, from the field table in this backend's source; a gold file only supplies the text tested against it
     compiled.set(source, pattern);
   }
   return pattern;
@@ -270,9 +270,13 @@ function kindProblems(
 
 export type GoldFile = z.infer<ReturnType<typeof goldFileSchema>>;
 
-/** A city's own file: which survey region it is, whether it is done, and the survey lines it leaves out with why. */
+/**
+ * A city's own file: whether it is done, the fields it has annotated, each at the version of the field table it was
+ * annotated at (ADR-0270 decision 3), and the survey lines it leaves out with why.
+ */
 export const cityFileSchema = z.strictObject({
   complete: z.boolean(),
+  fields: z.record(z.string().regex(/^[a-z][a-z_]*$/), z.number().int().min(1)).default({}),
   skipped: z.array(z.strictObject({ slug: z.string().regex(SLUG), reason: z.string().min(1) })).default([]),
   notes: z.string().optional(),
 });

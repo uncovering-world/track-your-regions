@@ -1,20 +1,5 @@
 {
-  "source": "docs/research/2026-11-28-catalogue-target-model/fields.ts",
-  "datatypes": [
-    "text",
-    "code",
-    "number",
-    "place",
-    "work",
-    "item",
-    "geometry",
-    "picture",
-    "url",
-    "country",
-    "region",
-    "concept",
-    "none"
-  ],
+  "source": "backend/src/services/goldStandard/fieldTable.ts",
   "seasonWindow": "(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?",
   "fields": {
     "name": {
@@ -22,7 +7,6 @@
       "scope": "any",
       "many": false,
       "timed": true,
-      "shown": true,
       "domain": {
         "trimmed": true,
         "textRefuses": [
@@ -32,91 +16,114 @@
           "<[^>]*>"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.name, treasures.name; one name, held with no period"
     },
     "alias": {
       "datatype": "text",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experiences.name_local holds names by language, which no reader is shown: no alias list"
     },
     "description": {
       "datatype": "text",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "reasons": [
           "adapted-from-unesco",
           "own"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.description; its reason from descriptionSourceSql and descriptionAdaptedSql"
     },
     "subtitle": {
       "datatype": "text",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.subtitle"
     },
     "picture": {
       "datatype": "picture",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.image_url, treasures.image_url: a Commons file"
     },
     "wikipedia_url": {
       "datatype": "url",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "textMatches": [
           "^https://[a-z][a-z0-9-]*\\.(m\\.)?wikipedia\\.org/wiki/[^\\s]+$"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.metadata wikipediaUrl, treasures.wikipedia_url"
     },
     "website": {
       "datatype": "url",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
       "domain": {
         "textRefuses": [
           "^https?://whc\\.unesco\\.org(/|$)"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.metadata website: one value"
     },
     "address": {
       "datatype": "text",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "trimmed": true
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "shape": {
       "datatype": "code",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "codes": [
           "point",
@@ -125,82 +132,98 @@
           "none"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.shape"
     },
     "location": {
       "datatype": "geometry",
       "scope": "place",
       "many": false,
       "timed": true,
-      "shown": true,
       "domain": {
         "geometry": [
           "POINT"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experiences.location: today's point; a past one is a place_periods row of says 'sited'"
     },
     "outline": {
       "datatype": "geometry",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "geometry": [
           "POLYGON",
           "MULTIPOLYGON"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_geometries of role outline: the OpenStreetMap objects it was read from (object_refs)"
     },
     "line": {
       "datatype": "geometry",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "geometry": [
           "LINESTRING",
           "MULTILINESTRING"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_geometries of role line: the OpenStreetMap objects it was read from (object_refs)"
     },
     "length_km": {
       "datatype": "number",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "min": 0
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "source_records.reported_length_m exists and nothing writes it"
     },
     "stop": {
       "datatype": "geometry",
       "scope": "place",
       "many": true,
-      "combine": "replace",
       "timed": false,
-      "shown": true,
       "domain": {
         "geometry": [
           "POINT"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "arrival_point": {
       "datatype": "geometry",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
-      "asked": true,
       "domain": {
         "geometry": [
           "POINT"
@@ -217,73 +240,91 @@
           "^$"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "country": {
       "datatype": "country",
       "scope": "any",
       "many": true,
-      "combine": "replace",
       "timed": false,
-      "shown": true,
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "placed_in": {
       "datatype": "region",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
       "domain": {
         "monthsRoles": [
           null
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experience_regions holds the regions a place's ground falls in, derived and named by a world view; no stated region"
     },
     "hidden_in": {
       "datatype": "region",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "held_in": {
       "datatype": "region",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experience_relations of relation held_at to a region exists and nothing writes it"
     },
     "claimed_by": {
       "datatype": "country",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "derived only, from the attributions of a party's point of view"
     },
     "osm_tag": {
       "datatype": "code",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": false,
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "stood": {
       "datatype": "none",
       "scope": "any_or_kind",
       "many": false,
       "timed": true,
-      "shown": true,
       "domain": {
         "reasons": [
           "destroyed",
@@ -293,74 +334,90 @@
           "closed"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'stood', the place's (kind_id null) or a kind's, with its ending"
     },
     "closure": {
       "datatype": "none",
       "scope": "place_or_kind",
       "many": false,
       "timed": true,
-      "shown": true,
-      "asked": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'closed'"
     },
     "season": {
       "datatype": "code",
       "scope": "place_or_kind",
       "many": true,
-      "combine": "replace",
       "timed": true,
-      "shown": true,
-      "asked": true,
       "domain": {
         "pattern": "^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$"
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_seasons: windows of months a place is open in, with no period"
     },
     "season_rule": {
       "datatype": "text",
       "scope": "place_or_kind",
       "many": false,
       "timed": true,
-      "shown": true,
-      "asked": true,
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "occurrence": {
       "datatype": "none",
       "scope": "place",
       "many": false,
       "timed": true,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'held'"
     },
     "construction": {
       "datatype": "none",
       "scope": "place",
       "many": false,
       "timed": true,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "no period says construction; one of says 'founded' is an institution's founding"
     },
     "use": {
       "datatype": "text",
       "scope": "place",
       "many": true,
-      "combine": "replace",
       "timed": true,
-      "shown": true,
-      "asked": true,
       "domain": {
         "unnamedEnd": true
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'used', the use named in what"
     },
     "access": {
       "datatype": "code",
       "scope": "place",
       "many": false,
       "timed": true,
-      "shown": true,
       "domain": {
         "codes": [
           "open",
@@ -368,15 +425,17 @@
           "none"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "visible": {
       "datatype": "code",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
-      "reported": true,
       "domain": {
         "codes": [
           "something",
@@ -384,40 +443,54 @@
           "nothing"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "source_records.visitor_finds exists and nothing writes it"
     },
     "replaced_by": {
       "datatype": "place",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experience_relations exists and nothing writes it"
     },
     "replica_of": {
       "datatype": "place",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
-      "asked": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experience_relations exists and nothing writes it"
     },
     "is_class": {
       "datatype": "none",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null,
+      "note": "experiences.class_item exists and nothing writes it"
     },
     "part_of": {
       "datatype": "place",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
       "domain": {
         "roles": [
           "component",
@@ -434,89 +507,108 @@
           "seen_here"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_parts (whole_id, reason): the roles component, copy and section, with no period"
     },
     "component_ref": {
       "datatype": "code",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "pattern": "^[0-9]+[a-z]*(-[0-9]+[A-Za-z]*( [0-9]+)?)?$"
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "within": {
       "datatype": "place",
       "scope": "place",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "derives",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_lies_within: derived from ground, and from a stated within"
     },
     "commemorates": {
       "datatype": "item",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
       "domain": {
         "freeRole": 60,
         "readings": "commemorates"
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_subjects of line 'commemorates': a place's only"
     },
     "depicts": {
       "datatype": "item",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
       "domain": {
         "freeRole": 60,
         "readings": "depicts"
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_subjects of line 'depicts': a place's only"
     },
     "dedicated_to": {
       "datatype": "item",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "listed": {
       "datatype": "none",
       "scope": "membership",
       "many": false,
       "timed": true,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_listings of the membership"
     },
     "danger": {
       "datatype": "none",
       "scope": "membership",
       "many": false,
       "timed": true,
-      "shown": true,
       "domain": {
         "kindKey": 1
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_danger_periods of the World Heritage membership"
     },
     "criterion": {
       "datatype": "code",
       "scope": "membership",
       "many": true,
-      "combine": "replace",
       "timed": false,
-      "shown": true,
       "domain": {
         "kindKey": 1,
         "codes": [
@@ -532,38 +624,47 @@
           "x"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_heritage_inscriptions.criteria"
     },
     "area_ha": {
       "datatype": "number",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "kindKey": 1,
         "min": 0
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_heritage_inscriptions.area_ha"
     },
     "buffer_ha": {
       "datatype": "number",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "kindKey": 1,
         "min": 0
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "buffer_outline": {
       "datatype": "geometry",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "kindKey": 1,
         "geometry": [
@@ -571,39 +672,48 @@
           "MULTIPOLYGON"
         ]
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "record_geometries of role buffer, of the World Heritage membership"
     },
     "admission": {
       "datatype": "code",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "codes": [
           "admitted",
           "refused"
         ]
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "type": {
       "datatype": "code",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "kindTypes": true
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "source_records.type of the membership"
     },
     "tier": {
       "datatype": "code",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "codes": [
           "world",
@@ -611,65 +721,78 @@
           "regional"
         ]
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "crowding": {
       "datatype": "code",
       "scope": "membership",
       "many": false,
       "timed": false,
-      "shown": false,
-      "curatorOnly": true,
       "domain": {
         "codes": [
           "list",
           "shadow"
         ]
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "editions": {
       "datatype": "number",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "min": 0,
         "integer": true
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "readers": {
       "datatype": "number",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "min": 0
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "guide_editions": {
       "datatype": "number",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "min": 0,
         "integer": true
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "held_at": {
       "datatype": "place",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": true,
-      "shown": true,
       "domain": {
         "roles": [
           null,
@@ -679,15 +802,17 @@
           "wikipedia-shelf"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_treasures with experience_treasure_periods: no role loan"
     },
     "maker": {
       "datatype": "text",
       "scope": "any",
       "many": true,
-      "combine": "replace",
       "timed": false,
-      "shown": true,
       "domain": {
         "roles": [
           null,
@@ -698,105 +823,137 @@
           "designer"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "experience_makers (a place's, with roles); treasures.artists (a work's, names only)"
     },
     "work_type": {
       "datatype": "code",
       "scope": "work",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "treasures.treasure_type: a Wikidata class's label"
     },
     "copy_of": {
       "datatype": "work",
       "scope": "any",
       "many": false,
       "timed": false,
-      "shown": true,
       "domain": {
         "roles": [
           null,
           "version"
         ]
       },
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "iconic": {
       "datatype": "none",
       "scope": "work",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "treasures.is_iconic"
     },
     "kind_answer": {
       "datatype": "none",
       "scope": "work_in_kind",
       "many": false,
       "timed": false,
-      "shown": false,
-      "curatorOnly": true,
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "found_at": {
       "datatype": "place",
       "scope": "work",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "find_site_links of state confirmed"
     },
     "found_at_item": {
       "datatype": "item",
       "scope": "work",
       "many": false,
       "timed": false,
-      "shown": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "treasures.found_at_item"
     },
     "list_ordinal": {
       "datatype": "number",
       "scope": "place",
       "many": false,
       "timed": false,
-      "shown": false,
       "domain": {
         "min": 1,
         "integer": true
       },
-      "goldClass": "machinery"
+      "goldClass": "machinery",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "classified_as": {
       "datatype": "concept",
       "scope": "any",
       "many": true,
-      "combine": "union",
       "timed": false,
-      "shown": true,
       "roleIsKey": true,
       "domain": {
         "rolePattern": "^P[1-9][0-9]*$"
       },
-      "goldClass": "acceptable"
+      "goldClass": "acceptable",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": null
     },
     "ruined": {
       "datatype": "none",
       "scope": "place",
       "many": true,
       "timed": true,
-      "shown": true,
-      "asked": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "stores",
+      "gold": "shape",
+      "version": 1,
+      "live": "place_periods of says 'ruined'"
     },
     "not_in_worship": {
       "datatype": "none",
       "scope": "place",
       "many": true,
       "timed": true,
-      "shown": true,
-      "asked": true,
-      "goldClass": "strict"
+      "goldClass": "strict",
+      "model": "derives",
+      "gold": "observation",
+      "version": 1,
+      "live": null,
+      "note": "read from dated uses by the model's rule (#3254), not built yet"
     }
-  }
+  },
+  "retired": {}
 }

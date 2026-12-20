@@ -1,9 +1,10 @@
 /**
- * The gold standard's gate (#3176): every problem the gold folder holds, and
- * whether the JSON Schema an editor reads is the one its files are held to.
+ * The gold standard's gate (#3176, #3249): every problem the gold folder holds,
+ * and whether the registry and the JSON Schema beside it are the ones the field
+ * table and the files are held to.
  *
- *   npm --prefix backend run gold:check                  validate, and fail on a stale schema
- *   npm --prefix backend run gold:check -- --write       write db/catalogue-coverage/gold/schema.generated.json
+ *   npm run gold:check                                   validate, and fail on a stale registry or schema
+ *   npm --prefix backend run gold:check -- --write       write registry.generated.json and schema.generated.json
  *
  * The schema an editor reads is the gold file's Zod schema rendered as JSON
  * Schema, so the editor and the gate hold a file to one shape; a refinement
@@ -15,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { defaultCoverageDir, readCoverageFiles } from '../services/catalogueCoverage/files.js';
 import { goldFileSchema } from '../services/goldStandard/fileSchema.js';
-import { readGoldRegistry } from '../services/goldStandard/registry.js';
+import { REGISTRY_FILE, goldRegistry, renderRegistry } from '../services/goldStandard/registry.js';
 import { goldKinds, validateGold } from '../services/goldStandard/validate.js';
 
 const SCHEMA_FILE = 'schema.generated.json';
@@ -23,27 +24,33 @@ const SCHEMA_FILE = 'schema.generated.json';
 function main(): void {
   const coverageDir = defaultCoverageDir();
   const goldDir = join(coverageDir, 'gold');
-  const registry = readGoldRegistry(goldDir);
+  const registry = goldRegistry();
   const coverage = readCoverageFiles(coverageDir);
-  const rendered = `${JSON.stringify(z.toJSONSchema(goldFileSchema(registry, goldKinds(coverage)), { unrepresentable: 'any', reused: 'ref' }), null, 2)}\n`;
-  const schemaPath = join(goldDir, SCHEMA_FILE);
+  const generated = {
+    [REGISTRY_FILE]: renderRegistry(registry),
+    [SCHEMA_FILE]: `${JSON.stringify(z.toJSONSchema(goldFileSchema(registry, goldKinds(coverage)), { unrepresentable: 'any', reused: 'ref' }), null, 2)}\n`,
+  };
 
   if (process.argv.includes('--write')) {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder
-    writeFileSync(schemaPath, rendered);
-    console.log(`wrote db/catalogue-coverage/gold/${SCHEMA_FILE}`);
+    for (const [name, text] of Object.entries(generated)) {
+      // eslint-disable-next-line security/detect-non-literal-fs-filename -- the repository's gold folder, a name this module spells
+      writeFileSync(join(goldDir, name), text);
+      console.log(`wrote db/catalogue-coverage/gold/${name}`);
+    }
     return;
   }
 
   const problems: string[] = [];
-  let held = '';
-  try {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- same
-    held = readFileSync(schemaPath, 'utf8');
-  } catch {
-    held = '';
+  for (const [name, text] of Object.entries(generated)) {
+    let held = '';
+    try {
+      // eslint-disable-next-line security/detect-non-literal-fs-filename -- same
+      held = readFileSync(join(goldDir, name), 'utf8');
+    } catch {
+      held = '';
+    }
+    if (held !== text) problems.push(`${name} is not what the field table and the gold file's schema give: run npm --prefix backend run gold:check -- --write`);
   }
-  if (held !== rendered) problems.push(`${SCHEMA_FILE} is not the gold file's schema: run npm --prefix backend run gold:check -- --write`);
   const { subjects, problems: found } = validateGold(goldDir, registry, coverage);
   problems.push(...found);
   if (problems.length > 0) {
