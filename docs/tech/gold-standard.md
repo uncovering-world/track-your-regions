@@ -8,18 +8,19 @@ in a city. The gold standard says how each of those things is laid out in the ca
 - its shape;
 - its periods and seasons.
 
-The catalogue is measured against it (ADR-0270, #3175). This document covers the format, how a file is
-checked, and the annotation guidelines.
+The catalogue is measured against it (ADR-0270, #3175). This document covers the field table, the format,
+how a file is checked, how the catalogue is compared with it, and the annotation guidelines.
 
 ## The files
 
 ```text
 db/catalogue-coverage/gold/
-  registry.generated.json   the model's field registry with each field's gold class (scripts/gold-registry.mjs)
-  schema.generated.json     the JSON Schema of a gold file, for an editor (npm --prefix backend run gold:check -- --write)
+  registry.generated.json   the field table as JSON, for a reader outside the backend
+  schema.generated.json     the JSON Schema of a gold file, for an editor
   gaps.yaml                 what the model could not hold
   <city>/                   a city, named by its survey region's slug (regions.jsonl)
-    city.yaml               whether the city is complete, and the survey lines it leaves out, each with its reason
+    city.yaml               whether the city is complete, the fields it has annotated, and the survey lines
+                            it leaves out, each with its reason
     <slug>.yaml             one subject: a place or a work
   world/                    what no reference city holds: a serial site whose parts lie in several cities,
                             or a place outside them a subject points at (the Louvre, where Napoleon took Rome's works)
@@ -27,6 +28,62 @@ db/catalogue-coverage/gold/
 
 The coverage reader and its load never read this folder (`readCoverageFiles` reads `expectations/` and
 `calibration/`). A gold file names its survey line, and the survey lines are not changed, save to correct a line's Wikidata item with its source.
+
+### The field table
+
+`backend/src/services/goldStandard/fieldTable.ts` holds one line per field of the catalogue's model
+(ADR-0270 decision 2). Nothing else lists the model's fields beside it. The gold file's schema is built
+from it, the comparison reads it, and `registry.generated.json` is written from it. The target model's
+snapshot of 2026-11-28 seeded it. A line the snapshot does not hold, or holds otherwise, names its decision:
+- `ruined`, ADR-0267;
+- `not_in_worship`, #3133;
+- `within`, which takes no role only_inside, #3181.
+
+Each line gives the field's shape in the model: datatype, scope, whether it holds many values and whether
+it has periods, and its domain. Beside them stand the gold's columns:
+
+| column | what it says |
+| --- | --- |
+| `goldClass` | strict, acceptable or machinery (§ Field classes) |
+| `model` | whether the model stores the field or derives it from others: `within` from ground, `not_in_worship` from dated uses |
+| `gold` | whether the gold writes it in the model's shape or as an observation, what a traveller meets (ADR-0270 decision 7): `not_in_worship` |
+| `version` | raised when the field's meaning changes while its name and shape stay (decision 6) |
+| `live` | how the live catalogue holds the field, its tables and columns; null where it does not hold it yet, with a `note` saying why, and for machinery, which nothing compares |
+
+`RETIRED_FIELDS` beside the table names a field the table renamed or removed, with what became of it.
+
+**A model change carries the gold along mechanically, and never with values** (decision 6):
+- A rename, split, move or re-scope of a field ships, in the same pull request, a scripted migration of the
+  gold files, as a schema change ships its database migration.
+- A rename or a removal adds the old name to `RETIRED_FIELDS`, so a file or a declaration still naming it is
+  told where it went.
+- A re-scope keeps the name and the shape, so it raises the line's `version`. The migration raises a city's
+  declaration only where it maps the city's values to the new meaning. Where it cannot, it withdraws the
+  declaration, and the field falls back to not annotated.
+- A new field ships only its line. No city declares it until the gold's annotators fill it. The author of a
+  model change never writes the gold's values for that change's field: a gold written by the same hand as
+  the code reads the world through the code's eyes.
+
+### A city's declared fields
+
+A city's `city.yaml` names the fields its gold is annotated in, each at the table's version it was annotated
+at (ADR-0270 decision 3). Only the gold's annotators edit the list, save a model change's migration.
+
+```yaml
+complete: true
+fields:
+  name: 1
+  construction: 1
+  not_in_worship: 1
+```
+
+- A declared field is closed: a value the catalogue holds beyond the gold's is an error, or a review for an
+  acceptable field.
+- A field the city has not declared is not scored for it, and the comparison lists it as not annotated. A new
+  field in the model therefore makes no right value an error.
+- Rome declares every strict field but `stood`, and the acceptable fields written for every subject. `stood`
+  is written for one place only, so it waits for #3261.
+- `world/` declares nothing: its subjects are compared only as the wholes and venues a city's subjects name.
 
 ### A subject's file
 
@@ -127,9 +184,7 @@ the two drift apart.
 
 ### Field classes
 
-The registry holds the snapshot's fields and the fields decided after it, which `scripts/gold-registry.mjs`
-adds with the decision that made each: `ruined` (ADR-0267) and `not_in_worship` (#3133). Each field has a class in the gold, which
-the script states and the comparison reads:
+Each field has a class in the gold, which the field table states and the comparison reads:
 
 | class | fields | how the catalogue is held to it |
 | --- | --- | --- |
@@ -144,8 +199,7 @@ corrected with a source (ADR-0270 decision 3).
 
 ```bash
 npm run gold:check                                  # the gate: registry current, schema current, every file valid
-node scripts/gold-registry.mjs                      # rewrite the registry after the snapshot's fields or ADDED change
-npm --prefix backend run gold:check -- --write      # rewrite the editor's schema after the registry or the kinds change
+npm --prefix backend run gold:check -- --write      # rewrite the registry and the schema after the table or the kinds change
 ```
 
 `gold:check` is a `check`-tier gate (`docs/tech/gates.md`). It reads only the repository and needs no
@@ -162,7 +216,54 @@ database. `backend/src/services/goldStandard/validate.ts` reports every problem 
 - a field of one value stated twice;
 - in a city whose `city.yaml` says `complete: true`, a survey line with no file and no reason to skip it;
 - a relation sourced by Wikidata alone;
-- a gap naming no gold file, and a file's `unmodelled` fact that `gaps.yaml` does not list under it.
+- a gap naming no gold file, and a file's `unmodelled` fact that `gaps.yaml` does not list under it;
+- in a city's declaration, a field the table retired or does not have, a machinery field, and a field at
+  another version than the table's;
+- a statement, on the subject or under a kind, in a field its city has not declared.
+
+## The comparison
+
+```bash
+npm run gold:compare -- --city rome > rome.md     # the city's report, in Markdown
+```
+
+`gold:compare` holds the live catalogue to a city's gold (ADR-0270 decision 5). It reads the gold folder,
+which `gold:check` must pass, and the database in one `BEGIN READ ONLY` transaction that it rolls back. It
+never blocks a merge: it reads a database every run changes (decision 3). On the dev stack, a run takes a
+measurement slot from the stack's keeper. The code is `backend/src/services/goldStandard/compare/`, in four
+steps:
+
+1. **The catalogue in the gold's form** (`catalogue.ts`). It reads every place a traveller may be shown
+   (`placeOrPartOfferedSql`) that stands in a box around the city's gold points or holds one of its
+   identifiers, or one of a subject in `world/` or another city that the city's statements name, such as
+   the Louvre as a statue's venue from 1798 to 1815. It also reads the places a kind admitted that wait for a curator, and marks them so. With
+   them come the works a gold item names or such a place holds. Each field the table marks `live` is
+   brought into statements: a period's ends become dates of the gold's EDTF subset, a relation's value names
+   the catalogue subject, a picture's URL becomes its Commons file, and an outline or a line is the one a
+   reader is shown (`shown_view`).
+2. **Alignment** (`align.ts`). A gold subject is found by an identifier its place holds or claims (a
+   Wikidata item, a World Heritage reference, an OpenStreetMap object), then by a name or alias beside its
+   point, within 250 m, in a kind both hold. A café named for the church beside it is not the church. A
+   subject not found is held in another shape when the catalogue holds it as the other sort, only its whole
+   (the Vatican Pinacoteca as the Vatican Museums) or only its parts (the Colosseum Archaeological Park as
+   its monuments), or when its item leads to a catalogue place another gold subject was found as already.
+   The rest are missing, each with the catalogue's places that stand within 250 m of it.
+3. **Fields** (`fields.ts`, `report.ts`). Each declared field the live model holds is compared on the
+   subjects found, by its class. Two statements are one when their values, roles and periods agree, each end
+   of a period at the coarser of the two precisions: `1349` and `1349-05` agree. A field agrees, differs, goes
+   to review (an acceptable value the gold does not name), or is only in the catalogue or only in the gold.
+   - Where the live model holds less than the gold, the comparison says so rather than counting it: one name
+     where the gold holds one a language, a whole with no role, a work's makers with no role, a venue with no
+     loan.
+   - `within` is compared as the containment a visit reaches, on both sides: every place the subject
+     reaches through `within` and `part_of`, save its direct whole.
+   - A withdrawn statement is not compared, and an end written `..` is as open as one not written.
+   - A subject's live kinds are compared too, and each kind both hold, field by field.
+4. **The report.** It gives found, held in another shape and missing, per group: places in a live kind,
+   places in proposed kinds only, and works. Then come the fields, with each difference. Last come the
+   fields the city has not annotated and the declared fields the live model does not hold yet.
+
+Every difference is adjudicated: a gold that was wrong is corrected with a source (decision 3).
 
 ## Annotation guidelines
 

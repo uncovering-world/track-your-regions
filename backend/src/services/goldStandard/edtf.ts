@@ -77,3 +77,30 @@ export function endsBeforeItStarts(from: string, until: string): boolean {
   if (!start || !end) return false;
   return before(end.last, start.first);
 }
+
+/** An end as the comparison reads it: none and `'..'` are open, `''` ended at a day not known. */
+function endOf(text: string | undefined): 'open' | 'unknown' | string {
+  if (text === undefined || text === '..') return 'open';
+  return text === '' ? 'unknown' : text;
+}
+
+/** Whether an end leaves its period open: written as none or as `'..'`. */
+export function isOpenEnd(text: string | undefined): boolean {
+  return endOf(text) === 'open';
+}
+
+/**
+ * Whether two writings of one end name the same time, each at its own precision: `1349` and `1349-05` agree, as
+ * do `196X` and `1965`, since the coarser holds the finer; `''` agrees with any date, and an open end only with
+ * another open end (#3249).
+ */
+export function endsAgree(a: string | undefined, b: string | undefined): boolean {
+  const one = endOf(a);
+  const two = endOf(b);
+  if (one === 'open' || two === 'open') return one === two;
+  if (one === 'unknown' || two === 'unknown') return true;
+  const first = bounds(one);
+  const second = bounds(two);
+  if (!first || !second) return one === two;
+  return !before(first.last, second.first) && !before(second.last, first.first);
+}
