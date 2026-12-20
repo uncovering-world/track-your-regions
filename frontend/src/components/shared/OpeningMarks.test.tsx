@@ -32,6 +32,17 @@ describe('OpeningMarks', () => {
     expect(chip.getAttribute('tabindex')).toBeNull();
   });
 
+  it('draws a ruin by its year, plain and beside a closure, and "In ruins" where its start is not known (#3135)', () => {
+    const day = { month: 11, day: 22, span: null, circa: false };
+    const { rerender } = render(<OpeningMarks ruin={{ since: { year: 1943, ...day } }} />);
+    // St. Nicholas in Hamburg: a ruin is open to visit, so it takes no warning colour.
+    const chip = screen.getByText('In ruins since 1943').closest('.MuiChip-root') as HTMLElement;
+    expect(chip.className).not.toMatch(/colorWarning/);
+    rerender(<OpeningMarks ruin={{ since: null }} closure={{ until: null, why: null }} />);
+    expect(screen.getByText('In ruins')).toBeTruthy();
+    expect(screen.getByText('Closed for now')).toBeTruthy();
+  });
+
   it('draws nothing where the place holds neither', () => {
     const { container } = render(<OpeningMarksLine closure={null} season={null} />);
     expect(container.innerHTML).toBe('');

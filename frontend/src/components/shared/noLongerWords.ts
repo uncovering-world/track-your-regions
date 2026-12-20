@@ -12,7 +12,7 @@
 import { readsAbout } from '@tyr/shared/dateWords';
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
-import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
+import type { NoLongerMark, PlaceTime, RuinMark, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
 import { kindNoun } from '../../utils/experienceTypes';
 import { besideFounding, dateCoreWords, endingWord } from './periodWords';
@@ -76,6 +76,16 @@ export function ruinSentence(ruin: Period): string {
 
 /** The date to its year, for a chip: 8 March 1966 reads "1966". */
 const yearOf = (date: EndDate): EndDate => (date.span ? date : { ...date, month: null, day: null });
+
+/**
+ * A ruin in force as its chip on a list's row reads it (ADR-0267 decision 5):
+ * "In ruins since 1943" by its year, which a chip has room for, "In ruins
+ * since around 1700" as the dates line says it, and "In ruins" where its start
+ * is not known. A place's card says it once, in its dates line, to the day.
+ */
+export function ruinLabel(mark: RuinMark): string {
+  return mark.since ? `In ruins ${afterWord('since', yearOf(mark.since))}` : 'In ruins';
+}
 
 /** What one place of the kind is called: "an art museum", or the kind's name where it has no noun. */
 const asWhat = (kindId: number, kindName: string): string => kindNoun(kindId) ?? kindName;
