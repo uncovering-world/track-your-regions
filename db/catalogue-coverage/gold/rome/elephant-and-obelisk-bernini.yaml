@@ -7,7 +7,7 @@ statements:
   shape: point
   location: {lat: 41.89797, lon: 12.47753}
   placed_in: Italy > Lazio > Rome
-  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  within: {value: piazza-della-minerva, source: https://it.wikipedia.org/wiki/Piazza_della_Minerva, note: "at the centre of the square since 1667"}
   construction: {until: "1667"}
   maker: {value: Gian Lorenzo Bernini, role: designer}
   access: open

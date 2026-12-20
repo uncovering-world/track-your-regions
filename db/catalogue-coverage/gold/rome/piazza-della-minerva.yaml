@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2518575}
+statements:
+  name: Piazza della Minerva
+  shape: area
+  location: {lat: 41.89806, lon: 12.47750}
+  placed_in: Italy > Lazio > Rome
+  within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
+  access: open
+  wikipedia_url: https://en.wikipedia.org/wiki/Piazza_della_Minerva
+  outline: {osm: way/23840745}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - https://it.wikipedia.org/wiki/Piazza_della_Minerva
+  - https://en.wikipedia.org/wiki/Piazza_della_Minerva
+notes: |
+  The small square in front of Santa Maria sopra Minerva, a block south-east of the Pantheon, named for a temple
+  Pompey had built there. At its centre has stood since 1667 Bernini's Elephant and Obelisk, which stands within
+  it; around it are Palazzo Fonseca, the Hotel Minerva since 1832, and Palazzo Severoli. Neither page dates the
+  laying out of the square, so it has no construction. No survey names it; it is written as the square the
+  elephant stands in. The outline is OpenStreetMap's pedestrian square, which carries the Wikidata item (0.21 ha).
