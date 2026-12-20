@@ -2441,10 +2441,10 @@ cache would be live answers kept past the expiry the cache gives them
 
 The generic sync lifecycle (progress init, already-running check, sync log creation, processing loop with cancel checks, final status, error handling, delayed cleanup) is implemented once in `syncOrchestrator.ts`, which holds the order of a run's phases while each phase's writes live in a module beside it (§ Shared modules). Each service provides a `SyncServiceConfig<T>` (`syncContract.ts`, with the shapes it returns) with domain-specific callbacks:
 
-- **`fetchItems(progress, errorDetails)`** — Fetch and prepare items. Returns `{ items: T[], fetchedCount, filtered?, typeVocabulary?, refusedContents?, handOvers?, withdrawalSkippedReason?, unread?, spareTier? }` (`FetchResult` in `syncContract.ts`), where `filtered` names entities the source offered that this kind cannot hold — a Wikidata collection answering a museum query. Those are counted apart from errors and leave the run's status alone; genuine pre-processing failures still go to `errorDetails`. `unread` names the source's rows the run could read nothing about (on the local Wikidata subset, an item newer than the dump): missing detection, the admission sweep and the questions about a curator's pin leave them as they are. `withdrawalSkippedReason` is a collector's own verdict that it saw too little of the contents it holds to say what left (the museum run's works floor, ADR-0044): recorded on the log row, handed to every `processItem` through the context, and the run is `partial` while it stands. `typeVocabulary` is the kind's closed list of types where its rule declares one. `refusedContents` names what an admitted row holds that the kind's rule turned down (the venue-side read, #890), reported on the changeset and never marked; `handOvers` names works another kind's place holds part of (ADR-0102, #2036), recorded with the refusals' hand-overs. `spareTier` names a tier of the source's admissions the run did not read — the surroundings tier, while its step is off, on the live service (#2178) or with no year of readers read (#2252) — which the sweep, the stay line and the pin questions leave as they are.
+- **`fetchItems(progress, errorDetails)`** — Fetch and prepare items. Returns `{ items: T[], fetchedCount, filtered?, typeVocabulary?, refusedContents?, handOvers?, withdrawalSkippedReason?, scopedWithdrawalSkippedReason?, unread?, spareTier? }` (`FetchResult` in `syncContract.ts`), where `filtered` names entities the source offered that this kind cannot hold — a Wikidata collection answering a museum query. Those are counted apart from errors and leave the run's status alone; genuine pre-processing failures still go to `errorDetails`. `unread` names the source's rows the run could read nothing about (on the local Wikidata subset, an item newer than the dump): missing detection, the admission sweep and the questions about a curator's pin leave them as they are. `withdrawalSkippedReason` is a collector's own verdict that it saw too little of the contents it holds to say what left (the museum run's works floor, ADR-0044): recorded on the log row, handed to every `processItem` through the context, and the run is `partial` while it stands. `scopedWithdrawalSkippedReason` is the verdict of a floor over part of what the run writes, which the source applies there itself (Art Museums' venues it does not write, #3236): recorded on the log row beside the other and making the run `partial` the same way, but never handed to `processItem`, so the places outside that part withdraw by the run's own floor. `typeVocabulary` is the kind's closed list of types where its rule declares one. `refusedContents` names what an admitted row holds that the kind's rule turned down (the venue-side read, #890), reported on the changeset and never marked; `handOvers` names works another kind's place holds part of (ADR-0102, #2036), recorded with the refusals' hand-overs. `spareTier` names a tier of the source's admissions the run did not read — the surroundings tier, while its step is off, on the live service (#2178) or with no year of readers read (#2252) — which the sweep, the stay line and the pin questions leave as they are.
 - **`processItem(item, progress, context)`** — Process a single item and return a `ProcessItemResult`: the outcome (`'created'` / `'updated'` / `'unchanged'`), the change set, and whether the row had been flagged missing. `context` carries `dryRun`, so a service can skip its own writes in a preview, and `onLocationsChanged(experienceId)`, which a service calls **at the location write** to have the run place that experience before it ends. Called there rather than returned on the result on purpose: a service can throw after moving a point — the museum one upserts treasures afterwards — and a returned field would be lost with the throw while the point had already moved on disk. Throw to count as error.
 - **A record the source lists with nothing to place** is thrown as an `UnplaceableRecord` (`itemOutcome.ts`, #1814) before any write: a record any source sends at 0°, 0°, thrown by `upsertExperienceRecord` before it reads (#2766). That is no place but a coordinate read from nothing, and `experiences_pin_off_null_island` would refuse it (§ Location model, **A record's shape and its ground**). A World Heritage site the dataset sends with no point and no component is not one: it is still on the List, and the run writes it (§ UNESCO, #3068). A site point at 0°, 0° is no point there either (`resolveMainPoint`, #2766), so such a site with no component is written the same way, never thrown. A World Heritage component listed there is skipped as one with no point. The run records it as `filtered`, with its reason, rather than as an error. It still counts as seen, so its place is not marked missing, and missing detection still runs: a single error would skip it, and two such records in every UNESCO run had kept it from running at all. Any other throw stays an error.
-- **`afterItems(progress, context)`** (optional) — What the run does once every item is processed and before missing detection: a summary only the whole pass can make, such as the World Heritage run's account of its components' Wikidata items (#1269). A failure is logged and the run goes on.
+- **`afterItems(progress, context)`** (optional) — What the run does once every item is processed and before missing detection: what only the whole pass can do, such as the World Heritage run's account of its components' Wikidata items (#1269), Archaeology's outlines of the sites it refused, or Art Museums' works at the venues it holds a record of and does not write (#3236). It may write. It answers what it did at each place, and the run folds each in as an item's (`recordAfterItemsOutcomes`): what it moved in a place's contents (`AfterItemsContents`) is that place's `contents` change, or its `held` change, counted in `held`, where a field of a part the gate held is among it; a place it failed to write (`AfterItemsFailure`) is an error of the run and a `failed` change, as a failed item is. A failure of the whole step is logged and the run goes on.
 - **`getItemName(item)`** / **`getItemId(item)`** — Display name and external ID for progress messages and error reporting.
 
 Generic `getSyncStatus(sourceId)` and `cancelSync(sourceId)` replace per-service status/cancel functions. The controller dispatches via a registry map instead of if-else chains.
@@ -3132,7 +3132,10 @@ through `proposeHeldParts`), and the order they run in is what makes the column 
 upsert runs first and **clears** it where the object's own fields propose nothing, the part writers
 set it again where they held — so it names the newest run that held anything about the object, at
 either level, and is clear when nothing is. A part writer whose run's membership refuses a place no
-kind offers points nowhere, and files none of its held fields (#2393). The location writer points inside its own transaction;
+kind offers points nowhere, and files none of its held fields (#2393). Where a run writes a place's
+works with no object upsert before them (Art Museums' venues it does not write, #3236), nothing would
+clear the pointer, so that run clears it itself when it held nothing there (`clearPartsProposal`),
+keeping it where the run that set it also held a field of the place's own. The location writer points inside its own transaction;
 the treasures writer once per museum, after the works. A run with no log id records the hold and
 withholds the pointer, as the object's has always done.
 
@@ -4803,6 +4806,39 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   written after the old one. Every reader-facing read of today's works carries `offeredLinkSql`
   (`missing_since IS NULL AND here_today`); the works read takes `placedLinkSql` and answers the
   works that left on a stated day apart (§ When a work was at a place)
+- The run puts each work where it places it today, at every venue this source holds a record of,
+  whether it writes the venue or not (#3236): a works run places a work where the work's own
+  statements put it, whatever kind admits the venue. A venue below the tier's line, one the art
+  test refuses (a military museum holding Sargent's *Gassed*: the test asks only whether a venue
+  is an art museum, so the work is placed there before it), or an admitted museum with no
+  coordinate, is not written as an item, but the pipeline hands back the works it places there (`PipelineResult.unwritten`, from the records `readRecordedVenues` reads), and once
+  every museum is written (`afterItems`) they go through the same writer as a written museum's
+  (`upsertVenueTreasures`): a work placed there anew is linked under the same gate, a marked link
+  is given back, a work's fields are rewritten under the same hold, and a work placed elsewhere or
+  nowhere loses the run's placement. The venue's own record, name, picture and admission are left
+  as they stand. So the Scrovegni Chapel, below the tier's line and admitted as a place of worship,
+  holds Giotto's *Lamentation* and gains a work newly stated there, held until a curator passes it
+  on the chapel's Places of worship card, the kind a traveller sees it under (`linkMembershipSql`;
+  a venue no kind offers asks about none), and *The Night Watch* leaves the
+  Amsterdam Museum once the run places it at the Rijksmuseum alone. A venue with no record of this
+  source gets no work of it, since a placement is a record's; an entity kept out by name
+  (`EDITORIAL_OUT`) is left alone, nothing placed there and nothing withdrawn. Withdrawal there
+  waits on two floors. The run's own floor
+  counts only the museums it admits, and a museum that left the admitted set took its works out of
+  that floor's base, so a run whose pool came back thin would clear it. The works this source's
+  links hold today at the venues it does not write are therefore measured on their own: the run must
+  place 90 % of them somewhere today (`unwrittenFloorReason`), or nothing is withdrawn there, the
+  run is `partial` and its `withdrawal_skipped_reason` says so, scoped to these venues
+  (`scopedWithdrawalSkippedReason`), while the museums it writes still withdraw by their own floor.
+  A work the run places nowhere because it fell below the fame floor is its own decision and leaves
+  that base, as at the museums it writes. A venue it could not read is left as it stands. What moved
+  at each venue is recorded as its `contents` change on the run, or its `held` change where the run
+  held a work's field there; a venue whose write fails is an error of the run, and the next venue is
+  written. No object upsert runs at these venues to clear a held proposal the source has withdrawn,
+  so where the record points at an earlier run's proposal and this run holds nothing there, the
+  pointer is taken away under the venue's lock (`clearPartsProposal`), unless that run also held a
+  field of the venue's own, which this run did not read. The hold on a moved work's old link counts
+  these venues as places the run puts the work
 - Images use remote Wikimedia `Special:FilePath` URLs (not downloaded locally); Wikipedia article
   URL fetched via the same `schema:about` + `schema:isPartOf` SPARQL pattern UNESCO uses
 
@@ -13450,7 +13486,10 @@ question: it is the arrival's, drawn in its section and released with its publis
 placed — a link from before placements were recorded, and every part's record in its whole, which no
 run places — is asked through the place's offered membership holding a proposal, then the kinds'
 order (`unplacedContentsMembershipSql`), so a serial site's unread parts are its World Heritage
-question. Every act
+question. A work only refused records placed is asked the same way, through the kind a traveller
+sees the place under: a painting Art Museums places anew at the Scrovegni Chapel, whose Art Museums
+record is refused, is the chapel's Places of worship question, and a place no kind offers asks
+about none (#3236). Every act
 on the rows reaches the ones a membership's answer reaches (`pointAnsweredBySql`,
 `linkAnsweredBySql`: exactly the rows its section draws — the rows asked through it; for an
 arrival, the rows its run placed that no offered membership is asked through; and, for an arrival
