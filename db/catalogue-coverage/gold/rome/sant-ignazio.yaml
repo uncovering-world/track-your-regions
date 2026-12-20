@@ -4,7 +4,7 @@ expectation: sant-ignazio
 ids: {wikidata: Q1465674}
 statements:
   name: Sant'Ignazio
-  alias: [Sant'Ignazio di Loyola in Campo Marzio, Church of St. Ignatius of Loyola at Campus Martius]
+  alias: [Sant'Ignazio di Loyola in Campo Marzio, Church of St. Ignatius of Loyola at Campus Martius, Sant'Ignazio Church, Church of Sant'Ignazio]
   shape: point
   location: {lat: 41.899, lon: 12.47976}
   placed_in: Italy > Lazio > Rome

@@ -4,7 +4,7 @@ expectation: galleria-nazionale-d-arte-moderna
 ids: {wikidata: Q1492387}
 statements:
   name: Galleria Nazionale d'Arte Moderna
-  alias: [La Galleria Nazionale, Galleria Nazionale d'Arte Moderna e Contemporanea]
+  alias: [La Galleria Nazionale, Galleria Nazionale d'Arte Moderna e Contemporanea, Galleria Nazionale d'Arte Moderna e Contemporanea di Roma]
   shape: point
   location: {value: {lat: 41.91724, lon: 12.48253}, source: https://www.openstreetmap.org/relation/2980622, note: "the centre OpenStreetMap gives its relation 2980622, the museum's building at Viale delle Belle Arti 131; the earlier point lay on Piazza Thorvaldsen, about 200 m west"}
   placed_in: Italy > Lazio > Rome

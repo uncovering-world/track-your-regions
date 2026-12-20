@@ -4,7 +4,7 @@ expectation: palazzo-altemps
 ids: {wikidata: [Q1094986, Q1816007]}
 statements:
   name: Palazzo Altemps
-  alias: [Palazzo Riario]
+  alias: [Palazzo Riario, National Roman Museum of the Altemps Palace, Museo Nazionale Romano – Palazzo Altemps]
   shape: point
   location: {lat: 41.901337, lon: 12.472968}
   placed_in: Italy > Lazio > Rome
