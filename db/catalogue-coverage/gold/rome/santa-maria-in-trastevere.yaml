@@ -9,7 +9,9 @@ statements:
   location: {lat: 41.88944, lon: 12.46972}
   placed_in: Italy > Lazio > Rome
   within: {value: trastevere, source: judgement, note: "in the rione Trastevere, after which it is named"}
-  construction: {from: "1140", until: "1143"}
+  construction:
+    - {from: "1140", until: "1143"}
+    - {from: "1702", until: "1702", source: https://en.wikipedia.org/wiki/Santa_Maria_in_Trastevere, note: "Carlo Fontana's restoration of the façade and his new porch"}
   maker: {value: Carlo Fontana, role: architect}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_in_Trastevere

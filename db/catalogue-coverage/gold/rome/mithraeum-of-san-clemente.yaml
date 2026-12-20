@@ -16,6 +16,7 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://it.wikipedia.org/wiki/Mitreo_di_San_Clemente
   - https://en.wikipedia.org/wiki/San_Clemente,_Rome
@@ -28,3 +29,5 @@ notes: |
   with a low vault painted with stars and an altar carved with the tauroctony; its floor was filled in when the
   first basilica was built over it in the 4th century. It is reached only by going down through the basilica,
   on the excavations' ticket, so it is a feature of the basilica.
+  It is filed under places of worship too, as a structure built for worship that is now a ruin, which the kind's
+  definition admits.

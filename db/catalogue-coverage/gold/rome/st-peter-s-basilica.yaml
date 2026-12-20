@@ -13,8 +13,10 @@ statements:
   construction: {from: "1506-04-18", until: "1626-11-18"}
   maker:
     - {value: Donato Bramante, role: architect}
+    - {value: Antonio da Sangallo the Younger, role: architect, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica, note: "architect from 1536, whose built work was the strengthening of Bramante's piers"}
     - {value: Michelangelo, role: architect}
     - {value: Giacomo della Porta, role: architect}
+    - {value: Domenico Fontana, role: architect, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica, note: "who with della Porta brought the dome to completion in 1590 and completed the lantern"}
     - {value: Carlo Maderno, role: architect}
     - {value: Gian Lorenzo Bernini, role: architect}
   access: open
@@ -32,3 +34,7 @@ notes: |
   The foundation stone was laid on 18 April 1506, and the basilica was consecrated on 18 November 1626.
   It stands where Old St Peter's stood. The older basilica was taken down as the new one rose, and has no
   file here.
+  The makers are the architects whose work stands in the building. Giuliano da Sangallo, Fra Giocondo, Raphael
+  and Baldassare Peruzzi held the post between Bramante and Antonio da Sangallo the Younger, but their plans
+  were not carried out, and under Vignola, Michelangelo's successor, little happened (the English page), so none
+  of them is written. Rossellino's work for Nicholas V was on the old basilica.

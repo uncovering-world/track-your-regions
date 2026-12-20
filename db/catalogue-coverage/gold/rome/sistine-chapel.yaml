@@ -10,7 +10,9 @@ statements:
   placed_in: Vatican City
   part_of: {value: vatican-museums, role: feature, source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina.html}
   construction: {from: "1477", until: "1480"}
-  maker: {value: Baccio Pontelli, role: architect}
+  maker:
+    - {value: Baccio Pontelli, role: architect}
+    - {value: Giovannino de' Dolci, role: builder, source: https://en.wikipedia.org/wiki/Sistine_Chapel, note: "who supervised the building to Pontelli's design (the Italian page: from 1477)"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Sistine_Chapel
   picture: "Sistina-interno.jpg"

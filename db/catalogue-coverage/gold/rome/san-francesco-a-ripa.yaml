@@ -12,6 +12,10 @@ statements:
   maker:
     - {value: Onorio Longhi, role: architect}
     - {value: Mattia de Rossi, role: architect}
+  use:
+    - {value: church, until: "1873", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa}
+    - {value: barracks of the Bersaglieri, from: "1873", until: "1943", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa, note: "From 1873 to 1943 the church was used as barracks by the Bersaglieri"}
+    - {value: church, from: "1943", source: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/San_Francesco_a_Ripa
   picture: "San Francesco a Ripa - esterno.jpg"
@@ -26,5 +30,5 @@ sources:
 notes: |
   In Trastevere, by the convent where St Francis stayed. The present church was begun in 1603 by Onorio Longhi,
   starting with the apse; the façade was finished in 1681-1701 to Mattia de Rossi's designs. It served as
-  Bersaglieri barracks from 1873 to 1943, a use not written here. It holds Bernini's Beata Ludovica Albertoni
+  Bersaglieri barracks from 1873 to 1943, written as a use between its two uses as a church. It holds Bernini's Beata Ludovica Albertoni
   (1671-1675) in the Paluzzi-Albertoni chapel.

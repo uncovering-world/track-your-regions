@@ -11,11 +11,20 @@ statements:
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux
   picture: "RomaForoRomanoTempioCastori.jpg"
-  construction: {until: "0006", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "the remains visible today are of Tiberius' rebuilding after the fire of 14 BC, dedicated in AD 6, save the podium of Metellus' reconstruction of 117 BC; the first temple was dedicated in 484 BC"}
+  construction:
+    - {until: "-0484-07-15", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "the first temple, vowed after the battle of Lake Regillus and dedicated on the ides of July 484 BC; its start is not known"}
+    - {from: "-0117", until: "-0117", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "rebuilt and enlarged by Lucius Caecilius Metellus Dalmaticus; his podium stands"}
+    - {until: "0006", source: https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux, note: "Tiberius' rebuilding after the fire of 14 BC, dedicated in AD 6, whose remains are the ones visible today"}
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
 
   - https://en.wikipedia.org/wiki/Temple_of_Castor_and_Pollux
+notes: |
+  It is filed under places of worship too, as a structure built for worship that is now a ruin, which the
+  kind's definition admits.
+  Its building is written as its phases, as the Temple of Saturn's is: the first temple of 484 BC, Metellus' of
+  117 BC, whose podium stands, and Tiberius' of AD 6.

@@ -16,8 +16,10 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Roman_Forum
   - https://en.wikipedia.org/wiki/Temple_of_Antoninus_and_Faustina
 notes: |
-  Later the church of San Lorenzo in Miranda, built into it.
+  Later the church of San Lorenzo in Miranda, built into it. It is filed under places of worship too: it was
+  built for worship, and the church stands inside it.

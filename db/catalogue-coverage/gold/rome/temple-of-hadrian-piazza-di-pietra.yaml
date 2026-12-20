@@ -21,6 +21,7 @@ statements:
   visible: something
 kinds:
   archaeology: {type: site}
+  places-of-worship: {type: temple}
 sources:
   - https://en.wikipedia.org/wiki/Temple_of_Hadrian
   - https://it.wikipedia.org/wiki/Tempio_di_Adriano
@@ -30,3 +31,5 @@ notes: |
   into the papal customs house on Piazza di Pietra, which became the Rome stock exchange in 1831 and the Chamber
   of Commerce in 1874, whose seat of representation it still is, let as a conference hall. Since June 2022 the
   Chamber shows Hadrianeum, an immersive video reconstruction, there.
+  It is filed under places of worship too, as a structure built for worship that is now a ruin, which the kind's
+  definition admits.

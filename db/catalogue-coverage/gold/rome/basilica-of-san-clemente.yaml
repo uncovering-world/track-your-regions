@@ -9,7 +9,10 @@ statements:
   location: {lat: 41.8893, lon: 12.49756}
   placed_in: Italy > Lazio > Rome
   within: {value: monti, source: https://it.wikipedia.org/wiki/Basilica_di_San_Clemente_al_Laterano, note: "in the valley between the Esquiline and the Caelian, \"nel rione Monti\""}
-  construction: {from: "1099~", until: "1120~"}
+  construction:
+    - {from: "1099~", until: "1120~"}
+    - {from: "1713", until: "1719", source: https://it.wikipedia.org/wiki/Basilica_di_San_Clemente, note: "Clement XI's restoration by Carlo Stefano Fontana, which gave the church its present look; his façade over the old portico is of 1716"}
+  maker: {value: Carlo Stefano Fontana, role: architect, source: https://it.wikipedia.org/wiki/Basilica_di_San_Clemente, note: "the architect of Clement XI's restoration of 1713-1719, nephew of Domenico Fontana by the Italian page and of Carlo Fontana by the English one; the 12th-century builders are not known"}
   access: open
   website: https://www.basilicasanclemente.com/
   wikipedia_url: https://en.wikipedia.org/wiki/San_Clemente,_Rome
@@ -23,8 +26,11 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/San_Clemente,_Rome
   - https://www.basilicasanclemente.com/
+  - https://it.wikipedia.org/wiki/Basilica_di_San_Clemente
 notes: |
   Three levels: the present basilica, rebuilt in one campaign by Cardinal Anastasius about 1099 to about 1120;
   beneath it the 4th-century basilica with its medieval frescoes; and beneath that Roman buildings with the
   Mithraeum. Joseph Mullooly began the excavations in 1857. They are visited from the basilica on
   a ticket booked at the basilica's own site.
+  Its building is written as its phases: the upper church of the early 12th century and Clement XI's restoration
+  of 1713-1719.
