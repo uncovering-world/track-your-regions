@@ -10,7 +10,7 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { periodOf, type PlaceEnding } from '@tyr/shared/lifetime';
+import { periodOf, startOrder, type PlaceEnding } from '@tyr/shared/lifetime';
 import { NOT_IN_WORSHIP, typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { NoLongerMark, PlaceTime, RuinMark, WorkLeft } from '../../api/experiences';
@@ -102,12 +102,15 @@ function readDays(year: number | null): { first: number; last: number } {
   return periodOf({ year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate(), span: null, circa: false });
 }
 
+/** A named use or a span not in worship: its days, which the dates line weighs alike. */
+type Dated = Pick<Use, 'from' | 'ended' | 'until'>;
+
 /**
  * Whether a named use held within those days: begun by their end, or begun
  * on a day not known, and not ended before their start. A use that ended on a
  * day not known is in force on none.
  */
-function usedIn(use: Use, { first, last }: { first: number; last: number }): boolean {
+function usedIn(use: Dated, { first, last }: { first: number; last: number }): boolean {
   if (use.from && daysOf(use.from).first > last) return false;
   return !use.ended || (use.until !== null && daysOf(use.until).last >= first);
 }
@@ -120,7 +123,7 @@ const FLOOR_DAY = periodOf({ year: FIRST_VISIT_YEAR, month: null, day: null, spa
  * today: begun on or after it, or not ended before it. The floor picks the
  * uses, never their dates.
  */
-function heldSinceFloor(use: Use, today: { first: number; last: number }): boolean {
+function heldSinceFloor(use: Dated, today: { first: number; last: number }): boolean {
   if (use.from && daysOf(use.from).first > today.last) return false;
   if (use.from && daysOf(use.from).first >= FLOOR_DAY) return true;
   return usedIn(use, { first: FLOOR_DAY, last: today.last });
@@ -134,7 +137,7 @@ const yearAlone = (date: EndDate): boolean => date.month === null && date.day ==
  * 1642–1941.", "Not in worship since 1941.", "A mosque from 10 July 2020.",
  * "A church until 1923.", or "A mosque." where neither is known.
  */
-function sentenceOfUse(use: Use, words: string): string {
+function sentenceOfUse(use: Dated, words: string): string {
   const { from, until } = use;
   if (!use.ended) return from ? `${words} ${sinceWords(from)}.` : `${words}.`;
   if (from && until && yearAlone(from) && yearAlone(until)) return `${words} ${dateWords(from)}–${dateWords(until)}.`;
@@ -146,23 +149,26 @@ function sentenceOfUse(use: Use, words: string): string {
 export interface DatesPart { text: string; inForce?: boolean }
 
 /**
- * What a place was used as (#3133): every named use that held at some time
- * since `FIRST_VISIT_YEAR`, in order, each with its true dates, in its kind's
- * type word or as a span not in worship, as the list holds them (the reader
- * joins spans with no use of worship between them, and keeps apart two with
- * one between, which the list does not name), and the one in force on the
- * date the card is read as of, a past
- * year or today (null), marked, the latest begun where several are. Hagia
- * Sophia: "A mosque 1453–1931. Not in worship 1935–2020. A mosque since
- * 2020.", the span marked as of 1950 and the mosque since 2020 today.
+ * What a place was used as (#3133), and when a place of worship was not in
+ * worship, a condition (#3254, ADR-0274): every named use and span that held
+ * at some time since `FIRST_VISIT_YEAR`, in order of their starts, each with
+ * its true dates, in its kind's type word or as "Not in worship", and the one
+ * in force on the date the card is read as of, a past year or today (null),
+ * marked, the latest begun where several are. Hagia Sophia: "A mosque
+ * 1453–1931. Not in worship 1935–2020. A mosque since 2020.", the span marked
+ * as of 1950 and the mosque since 2020 today.
  */
-function partsOfUses(used: readonly Use[], year: number | null): DatesPart[] {
+function partsOfUses(used: readonly Use[], secular: readonly Period[], year: number | null): DatesPart[] {
   const today = readDays(null);
-  const named = used.filter((use) => use.what !== null)
+  // A span the place's condition holds is read from it alone: a use that still says not in worship would repeat it.
+  const uses = used.filter((use) => use.what !== null && !(secular.length > 0 && use.what === NOT_IN_WORSHIP))
     .flatMap((use) => {
       const words = wordsOfUse(use.what as string);
-      return words === null ? [] : [{ use, words }];
+      return words === null ? [] : [{ use: use as Dated, words }];
     });
+  const spans = secular.map((span) => ({ use: span as Dated, words: 'Not in worship' }));
+  // The writer's order (`startOrder`), a stable sort: two begun on the same day stay as their lists hold them, the uses first.
+  const named = [...uses, ...spans].sort((a, b) => startOrder(a.use, b.use));
   const inForce = named.filter(({ use }) => usedIn(use, readDays(year))).at(-1);
   return named.filter(({ use }) => heldSinceFloor(use, today))
     .map((one) => ({ text: sentenceOfUse(one.use, one.words), ...(one === inForce ? { inForce: true } : {}) }));
@@ -299,9 +305,10 @@ function standingSentences(periods: readonly Period[], first: string, again: str
  *
  * The named uses follow, each that held since `FIRST_VISIT_YEAR` with its
  * true dates, and the one in force on the date shown, `year` (null for today),
- * is marked (`partsOfUses`, #3133): "Built in AD 532. A mosque 1453–1931. Not
- * in worship 1935–2020. A mosque since 2020." A use no source names says only its
- * end, "In use until 1943.".
+ * is marked (`partsOfUses`, #3133), with the spans not in worship among them
+ * (#3254): "Built in AD 532. A mosque 1453–1931. Not in worship 1935–2020. A
+ * mosque since 2020." A use no source names says only its end, "In use until
+ * 1943.".
  */
 export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>, year: number | null = null): string | null {
   const parts = datesLineParts(time, kindNames, year);
@@ -332,7 +339,7 @@ export function datesLineParts(
     });
   });
   const plain = (sentences: string[]): DatesPart[] => sentences.map((text) => ({ text }));
-  const parts = [...plain([...founded, ...own]), ...partsOfUses(time.used, year), ...plain([...unnamed, ...ruined, ...kinds])];
+  const parts = [...plain([...founded, ...own]), ...partsOfUses(time.used, time.secular, year), ...plain([...unnamed, ...ruined, ...kinds])];
   return parts.length > 0 ? parts : null;
 }
 

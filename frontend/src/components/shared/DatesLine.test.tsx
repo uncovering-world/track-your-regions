@@ -1,11 +1,11 @@
 /**
  * The card's dates line marks the use in force on the date the lists are
- * read as of (#3133): Hagia Sophia's span not in worship as of 1950, its mosque today.
+ * read as of (#3133): Hagia Sophia's span not in worship as of 1950, a condition
+ * it held (#3254), its mosque today.
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { NOT_IN_WORSHIP } from '@tyr/shared/placeTypes';
 import type { PlaceTime } from '../../api/experiences';
 import { DatesLine } from './DatesLine';
 import { forgetPastYear, showYear } from './pastYear';
@@ -16,7 +16,8 @@ const usedAs = (from: number, until: number | null, what: string) =>
   ({ from: on(from), ended: until !== null, until: until === null ? null : on(until), ending: null, what, useClass: 'Q1' });
 const HAGIA_SOPHIA: PlaceTime = {
   stood: [], sited: [], founded: null, ruined: [], kinds: [],
-  used: [usedAs(1453, 1931, 'mosque'), usedAs(1935, 2020, NOT_IN_WORSHIP), usedAs(2020, null, 'mosque')],
+  used: [usedAs(1453, 1931, 'mosque'), usedAs(2020, null, 'mosque')],
+  secular: [{ from: on(1935), ended: true, until: on(2020), ending: null }],
 };
 
 describe('DatesLine', () => {

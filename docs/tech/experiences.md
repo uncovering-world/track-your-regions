@@ -1110,17 +1110,17 @@ place readers see under a gated source, and a list the place's standing cannot h
 written. A curator also writes one by answering a source's long gap *Yes, its ruin stood*, or a
 place's end *It stands, in ruins since* (below).
 A curator adds one, dates or ends one, or takes one off in the curate dialog's Dates section
-(`RuinsRows`, under the earlier sites: *It stood in ruins…*, and *Change…* and *Remove* on each
+(`ConditionRows` with `condition="ruined"`, under the earlier sites: *It stood in ruins…*, and *Change…* and *Remove* on each
 ruin, whose *In ruins until* offers *Still in ruins* for no end; the place's history reads the act
-through `formatRuinChanged`): `GET /api/experiences/:id/ruins` lists them with whose word each is, `POST /:id/ruins` adds
-(`from`, `until` or null while it still stands), changes (`ruinId`) or removes one
-(`ruinsController.ts`), each with a reason from its act's list (`RUIN_ADD_REASON_CODES`,
+through `formatConditionChanged`): `GET /api/experiences/:id/ruins` lists them with whose word each is, `POST /:id/ruins` adds
+(`from`, `until` or null while it still stands), changes (`periodId`) or removes one
+(`conditionsController.ts`, one controller for both conditions), each with a reason from its act's list (`RUIN_ADD_REASON_CODES`,
 `RUIN_CHANGE_REASON_CODES`, `RUIN_REMOVE_REASON_CODES`, *It was never a ruin*), logged as
 `ruin_changed` with its days, the days it had before on a change, and whether it closed a gap.
 A ruin that closes a gap is the curator's word on the standing too, and settles a source's view of
 it held back (`refuseAskedStanding`). The rows are replaced on each write, so an id is never
 handed to another ruin: a word from a stale screen is a 409. A list the rule refuses is a 400
-that names what is wrong (`ruinRefusal`): a ruin that ends before it starts, one that has not
+that names what is wrong (`conditionRefusal`): a ruin that ends before it starts, one that has not
 ended followed by another, an overlap, one outside the time the place stood, or one ahead.
 
 **A place of worship not in worship** (#3254, [ADR-0274](../decisions/0274-a-place-of-worship-not-in-worship-is-a-period-of-its-condition-and-is-shown-as-a-mark.md)).
@@ -1132,8 +1132,23 @@ closes no gap in the place's standing, since that a church was not in worship sa
 whether it stood. A curator's word claims it (`secular` in `curated_fields`), and a change of the
 standing that would leave a span outside it is refused with "This place has not been in worship
 since 1958. Those dates would leave that span outside the time it stood. Change or remove it under
-Dates first" (`strandedWords`). Nothing writes one yet: the run's reading and the curator's row are
-later slices of #3254.
+Dates first" (`strandedWords`).
+
+A curator adds a span, dates or ends one, or takes one off in the Dates section, under the ruins
+(`ConditionRows` with `condition="secular"`: *Not in worship · since 1958 (Places of worship)*,
+*Change…*, *Remove*, and *It was not in worship…*, whose form says "It stays in Places of worship.
+Its card and its rows say it is not in worship." and offers *Still not in worship* for no end).
+The link is offered only on a place offered in Places of worship, and the endpoint takes a new span
+only there (`placeOfferedInKindSql`): any other place is refused with "Only a place in Places of
+worship can be not in worship. Nothing was saved. Add the place to Places of worship first". A span
+a place holds is listed, dated and taken off wherever it is. `GET /api/experiences/:id/not-in-worship` lists them with whose word each is, `POST
+/:id/not-in-worship` takes the ruin's three acts (`conditionsController.ts`), each with a reason
+from its list (`WORSHIP_SET_REASON_CODES` to add or change, `WORSHIP_REMOVE_REASON_CODES` to take
+one off, *Services are held there*), logged as `worship_changed` and read in the place's history as
+"Span not in worship added: since 1958". A refusal names the span: "A span not in worship that has
+not ended would come before another. End the earlier one first, or choose other dates". The card's
+dates line reads the spans with the uses (below). No run writes one yet: the run's reading is a
+later slice of #3254.
 
 ### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
 
@@ -9731,7 +9746,7 @@ moves the card to another section opens that one (Liverpool's, from *No longer l
 kind whose section holds it (`useKindlessCard`), though that kind may offer it no more.
 
 A card's dates line (`DatesLine`, `datesLine` in `components/shared/noLongerWords.ts`) writes an
-institution's founding, the place's standing periods, its uses, its ruins and its standing in each
+institution's founding, the place's standing periods, its uses, its spans not in worship, its ruins and its standing in each
 kind it is offered in, from the by-id read's `time` (`placeTimeSql`, `controllers/experience/placeTime.ts`),
 one sentence per event: "Built in 1883. Destroyed on 5 December 1931. Rebuilt on 19 August 2000."
 A museum founded elsewhere reads "Founded in 1830." (#3105): a standing that starts on the
@@ -9740,9 +9755,11 @@ In this building since 1998.", or "from 1998" where that building's standing end
 starts earlier is the building's own date: "Founded in 1830. Built in 1700." A ruin is one
 sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
 1945 until 2005.", or "In ruins." where its start is not known. The named uses (#3133) are each
-one that held at some time since `FIRST_VISIT_YEAR` (`@tyr/shared/visits`), in order, with its true
-dates, in the kind's type word or as a span not in worship, as the list holds them, the reader
-having joined the spans with no use of worship between them (`partsOfUses`, `wordsOfUse`): Hagia Sophia reads "A mosque 1453–1931. Not in worship 1935–2020.
+one that held at some time since `FIRST_VISIT_YEAR` (`@tyr/shared/visits`), with its true
+dates, in the kind's type word, and the place's spans not in worship (`time.secular`, #3254) among
+them as "Not in worship", all in the writer's order of their starts (`startOrder`, `partsOfUses`,
+`wordsOfUse`), and a use that still says not in worship left out where the place's condition holds
+a span, so the span is read once: Hagia Sophia reads "A mosque 1453–1931. Not in worship 1935–2020.
 A mosque since 2020.", the Tykocin Synagogue "A synagogue 1642–1941. Not in worship since
 1941.", and the Fethiye Mosque in Kars "A church until 1923. Not in worship 1923–1985. A mosque
 since 1985.", the floor picking the uses and never their dates; a value no kind declares is never
@@ -10349,8 +10366,10 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, ruinStood?, inRuinsSince?, uses?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see, and on the place's own standing writes the ruin over its long gap (`ruinStood`) or from its end (`inRuinsSince`, #3135), each a no to the place's standing alone (400 otherwise). On a place's uses a yes carries `uses: { current, confirmed, added }` (#3133): each use the place holds, in its order, by its identity (`keyOfUse`), with a yes or no to it (`{ use, keep }`), the places in the source's list said yes to, and the uses the curator adds (`{ what, from, until }`, at most 20), carried by a yes to a `used` list where the source or the place names a use, whose bare yes is refused, and refused where neither does, on any other answer, beside `until`, `ending` or `from`, or answering nothing (400); a yes to a `used` list where neither names one is a yes to its dates, as on any other list; it writes them as the place's use list, the curator's, refuses with a 409 an answer whose uses are not the ones the place holds or that names a use the source no longer names, and with a 400 a list out of order. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone, ruinWritten }`, null where no ruin was asked. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
 | GET | `/api/experiences/:id/past-positions` | The sites the place stood at before, for the curate dialog's Dates section (#2893, `pastPositionsController.ts`): `{ positions: [{ id, period, source }], today }`, each period's `at` with the region its site lies in, and where the place stands today. Curator scope as `/state` |
 | POST | `/api/experiences/:id/past-positions` | `{ act: 'add', latitude, longitude, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', positionId, reasonCode, note?, regionId? }` (#2893) — add a site the place stood at before, with its days, or take one off. The list is written whole through `writePastPositions`, as the curator's; one that overlaps another or lies outside the time the place stood is a 400, a position already gone a 409. Reasons from `PAST_POSITION_CONFIRM_REASON_CODES` or `PAST_POSITION_REFUSE_REASON_CODES`. Records `past_position_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
-| GET | `/api/experiences/:id/ruins` | The place's ruins, for the curate dialog's Dates section (#3135, `ruinsController.ts`): `{ ruins: [{ id, period, source }] }`, in the order they are held, each with whose word it is. Curator scope as `/state` |
-| POST | `/api/experiences/:id/ruins` | `{ act: 'add', from, until, reasonCode, note?, regionId? }`, `{ act: 'change', ruinId, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', ruinId, reasonCode, note?, regionId? }` (#3135, ADR-0267) — add a ruin with its days, date or end one, or take one off. The list is written whole through `writeConditions`, as the curator's; a ruin that spans a gap in the standing closes it, and a ruin taken off or shortened leaves the standing as it is. A ruin the rule refuses (`conditionsFault`) is a 400 that names what is wrong, a ruin already gone a 409. Reasons from `RUIN_ADD_REASON_CODES`, `RUIN_CHANGE_REASON_CODES` or `RUIN_REMOVE_REASON_CODES`. Records `ruin_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
+| GET | `/api/experiences/:id/ruins` | The place's ruins, for the curate dialog's Dates section (#3135, `conditionsController.ts`): `{ periods: [{ id, period, source }] }`, in the order they are held, each with whose word it is. Curator scope as `/state` |
+| POST | `/api/experiences/:id/ruins` | `{ act: 'add', from, until, reasonCode, note?, regionId? }`, `{ act: 'change', periodId, from, until, reasonCode, note?, regionId? }` or `{ act: 'remove', periodId, reasonCode, note?, regionId? }` (#3135, ADR-0267) — add a ruin with its days, date or end one, or take one off. The list is written whole through `writeConditions`, as the curator's; a ruin that spans a gap in the standing closes it, and a ruin taken off or shortened leaves the standing as it is. A ruin the rule refuses (`conditionsFault`) is a 400 that names what is wrong, a ruin already gone a 409. Reasons from `RUIN_ADD_REASON_CODES`, `RUIN_CHANGE_REASON_CODES` or `RUIN_REMOVE_REASON_CODES`. Records `ruin_changed`. Curator scope as `/state`; carries `authenticatedLimiter` |
+| GET | `/api/experiences/:id/not-in-worship` | The place's spans not in worship, for the curate dialog's Dates section (#3254, `conditionsController.ts`): `{ periods: [{ id, period, source }] }`, as `/ruins`. Curator scope as `/state` |
+| POST | `/api/experiences/:id/not-in-worship` | The three acts of `/ruins` over the place's spans not in worship (#3254, ADR-0274), written whole through `writeConditions` as the curator's; a span closes no gap. Reasons from `WORSHIP_SET_REASON_CODES` (add, change) or `WORSHIP_REMOVE_REASON_CODES` (remove). Records `worship_changed`. An add on a place not offered in Places of worship is refused (409). Curator scope as `/state`; carries `authenticatedLimiter` |
 | PATCH | `/api/experiences/:id/place` | `{ name?, latitude?, longitude?, imageUrl?, description? }` — a curator's *correction* of one place, the object itself or one of its parts, keyed on the place its pin names (ADR-0232 decision 3: a place holds one coordinate; #2652, `placeCorrectionController.ts`, `correctPlace` in `db/experienceWriter.ts`). The coordinate arrives as a pair or not at all: half a move is not a place. Each value written is written on the place and claimed there (`experiences.curated_fields`), which is what makes the correction survive the next run; and a part whose coordinate is claimed is not moved when its record is followed (`partFollowsSql`). The picture and the description (the line under the name) only on a part of a whole — a place that is no part holds them in its own curation dialog, and a correction naming them is 400 — and a move of a place shown by its parts, which holds no coordinate (ADR-0218), is 400. A picture is held to `isDisplayablePictureUrl` and its credit read from Commons before the lock, as a curator's edit reads it. Scope and the trail are the place that answers for it (`answeringPlaceOfSql`: a part's site, or the part where it holds a kind of its own), and the act is one `location_edited` row naming `placeId` and only the keys it changed. A move re-places the place after the commit — answering `placementFailed`/`placementFailedWorldViews` where that failed. Answers `PlaceCorrected`: `{ success, placeId, imageCredit? }`. The *Where is it?* card's three answers are this correction too. `authenticatedLimiter` |
 | POST | `/api/experiences/:id/part-records/:recordId/state` | `{ membership?: 'present' \| 'former', gone?: boolean, note?, expected: { membership, gone, flagged } }`, a verdict that asks no reason — whether a serial site's part whose line the list stopped giving is off the list, gone, or was never gone (ADR-0216, ADR-0026, #2652, `partRecordStateController.ts`), written on the part's record in its whole: *former* on the record's listing (`answerListings`), which keeps the part off the map; the false alarm (`present`, not gone) opens the listing again and clears its mark until the site's next run finds the line missing again; *gone* on the part's standing periods (`setPlaceStanding`), and taking it back says the part still stands, not that the list gives it, so the record keeps its mark and the card asks again. `:id` is the place that answers for the record (`recordAnswererSql`: the site, or the part where it holds a kind of its own); any other is 404, and scope is that place's (`resolveExperienceScope`). Under the whole's lock and then the part's, the record is compared with `expected`, and a card drawn before someone else answered, or a repeated verdict, is 409. Logged under the answering place as `location_marked_former`, `location_marked_lost`, `location_state_restored` or `location_missing_dismissed`, naming `recordId` and `placeId`, so a site's seven parts cannot record seven indistinguishable verdicts; who answered is the log's. A verdict that shows or hides the part re-places the answering place after the commit. Answers `PartRecordStateResult`: `{ recordId, experienceId, sourceMembership, gone, offeredToReaders }`, with `placementFailed`/`placementFailedWorldViews` where placement failed. `authenticatedLimiter` |
 | GET | `/api/experiences/:id/nearby-pictures` | The Commons files geotagged near one place, offered to a curator picking a part's own picture in the place's correction (#1341, `nearbyPicturesController.ts`): asked about the place's own pin, never a coordinate the client names, in the scope of the place's correction (`answeringPlaceOfSql`). Read only; the pick is the correction. `authenticatedLimiter` |

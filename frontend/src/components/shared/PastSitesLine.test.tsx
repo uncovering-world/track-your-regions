@@ -16,7 +16,7 @@ const site = (from: number | null, until: number | null, at = { longitude: 58.38
   period: { from: from === null ? null : day(from), ended: true, until: until === null ? null : day(until), ending: null },
   at,
 });
-const arch = (sited = [site(1998, 2010)]) => ({ pin: TODAY, time: { stood: [], sited, used: [], founded: null, ruined: [], kinds: [] } });
+const arch = (sited = [site(1998, 2010)]) => ({ pin: TODAY, time: { stood: [], sited, used: [], founded: null, ruined: [], secular: [], kinds: [] } });
 
 afterEach(() => {
   act(() => forgetPastYear());

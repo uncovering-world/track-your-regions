@@ -23,7 +23,7 @@ import {
 } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GONE_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
-import { MEMBERSHIP_ENDING, PLACE_ENDINGS, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
+import { MEMBERSHIP_ENDING, PLACE_ENDINGS, PLACES_OF_WORSHIP_KIND_ID, ENDING_WORDS, type PlaceEnding } from '@tyr/shared/lifetime';
 import { fetchExperienceStanding, setExperienceStanding, type PlaceStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { safeHref } from '../../utils/safeHref';
@@ -34,7 +34,7 @@ import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } fro
 import { placeDateRows, standingRows } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
-import { RuinsRows } from './RuinsRows';
+import { ConditionRows } from './ConditionRows';
 
 /** How a place's standing may end, in the order the list offers them; a kind's closing is not among them. */
 export type PlaceEndingChoice = Exclude<PlaceEnding, 'closed'>;
@@ -227,8 +227,12 @@ export function PlaceDatesSection({ experienceId, name, kindIds, regionId, onAns
       />
       {/* The sites it stood at before (#2893), which lists of past years draw it at. */}
       <PastPositionsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
-      {/* When it stood in ruins (#3135): a condition, never an end, which the card says. */}
-      <RuinsRows experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
+      {/* When it stood in ruins (#3135), and when a place of worship was not in worship (#3254): conditions, never an end, which the card says. */}
+      <ConditionRows condition="ruined" experienceId={experienceId} name={name} regionId={regionId} onAnswered={onAnswered} />
+      <ConditionRows
+        condition="secular" experienceId={experienceId} name={name} addable={kindIds.includes(PLACES_OF_WORSHIP_KIND_ID)}
+        regionId={regionId} onAnswered={onAnswered}
+      />
       {answer.isError && !editing && (
         <Alert severity="error" sx={{ mt: 1 }}>Could not change it: {(answer.error as Error).message}</Alert>
       )}

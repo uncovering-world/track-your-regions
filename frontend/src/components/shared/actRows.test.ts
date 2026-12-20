@@ -89,6 +89,9 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(actWhy({ ...act('ruin_changed', { act: 'remove' }, null), reason_code: 'never-ruined' }))
       .toBe(CURATION_REASON_WORDS['never-ruined']);
     expect(actWhy(act('ruin_changed', { act: 'remove' }, null))).toBeNull();
+    // And on a span not in worship (#3254).
+    expect(actWhy({ ...act('worship_changed', { act: 'remove' }, null), reason_code: 'services-held' }))
+      .toBe(CURATION_REASON_WORDS['services-held']);
     expect(actWhy({ ...act('past_position_changed', { act: 'remove' }, null), reason_code: 'never-there' }))
       .toBe(CURATION_REASON_WORDS['never-there']);
 
